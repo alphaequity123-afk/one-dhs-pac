@@ -1,6 +1,9 @@
 import { briefGoals } from "./brief-goals.ts";
 import { application } from "./application.ts";
 import welcomeTranscript from "../../data/one-dsd-welcome-transcript.json" with { type: "json" };
+import { POSTER_LARGE_WIDTH, posterUrl } from "../poster-image.ts";
+
+const WELCOME_STILL = "/images/home/people-access-culture-hero-team-4k.jpg";
 import {
   agencyDirectory,
   hubs,
@@ -284,7 +287,7 @@ export function render(view: View, options: Options = {}) {
  <div class="welcome-media">
  <div class="welcome-bar"><button type="button" data-open="transcript" aria-haspopup="dialog">Transcript</button><span>Welcome!</span></div>
  <div class="welcome-frame">
- <video controls playsinline preload="none" poster="/images/home/people-access-culture-hero-team-4k.jpg" aria-label="One DSD welcome video" src="${href("/media/one-dsd-welcome/v1/video.mp4")}">
+ <video controls playsinline preload="none" ${portable ? `poster="${WELCOME_STILL}"` : `poster="${esc(posterUrl(WELCOME_STILL))}" data-poster-large="${esc(posterUrl(WELCOME_STILL, POSTER_LARGE_WIDTH))}"`} aria-label="One DSD welcome video" src="${href("/media/one-dsd-welcome/v1/video.mp4")}">
  <track src="/captions/one-dsd-welcome.vtt" kind="captions" srclang="en" label="English" default>
  </video>
  <span class="avatar-label" hidden>This is an avatar</span>

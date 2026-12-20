@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import transcript from "@/data/one-dsd-welcome-transcript.json";
+import { POSTER_LARGE_FROM, POSTER_LARGE_WIDTH, posterUrl } from "@/lib/poster-image";
+
+const STILL = "/images/home/people-access-culture-hero-team-4k.jpg";
 
 export function DsdWelcomeVideo() {
   const video = useRef<HTMLVideoElement>(null);
@@ -11,6 +14,9 @@ export function DsdWelcomeVideo() {
   const [intro, setIntro] = useState(false);
   const [fading, setFading] = useState(false);
   const [caption, setCaption] = useState("");
+  // A phone gets a 1200-pixel still; a screen that can show more asks for the full-size one once the page is open.
+  const [poster, setPoster] = useState(posterUrl(STILL));
+  useEffect(() => { if (window.innerWidth * window.devicePixelRatio > POSTER_LARGE_FROM) setPoster(posterUrl(STILL, POSTER_LARGE_WIDTH)); }, []);
   const clearTimers = () => { timers.current.forEach(window.clearTimeout); timers.current = []; };
   useEffect(() => () => { timers.current.forEach(window.clearTimeout); }, []);
   const reset = () => {
@@ -44,7 +50,7 @@ export function DsdWelcomeVideo() {
   return <div className="dsd-welcome-media pac-fullhero-image">
     <div className="dsd-welcome-bar"><details><summary>Transcript</summary><div className="dsd-welcome-transcript">{transcript}</div></details><span>Welcome!</span></div>
     <div className="dsd-welcome-frame">
-      <video ref={video} controls={started} preload="metadata" playsInline poster="/images/home/people-access-culture-hero-team-4k.jpg" aria-label="One DSD welcome video" onLoadedMetadata={activateCaptions} onPlay={() => { activateCaptions(); setStarted(true); }} onPlaying={revealVideoFrame} onEnded={reset}>
+      <video ref={video} controls={started} preload="metadata" playsInline poster={poster} aria-label="One DSD welcome video" onLoadedMetadata={activateCaptions} onPlay={() => { activateCaptions(); setStarted(true); }} onPlaying={revealVideoFrame} onEnded={reset}>
         <source src="/media/one-dsd-welcome/v1/video.mp4" type="video/mp4" />
         <track src="/captions/one-dsd-welcome.vtt" kind="captions" srcLang="en" label="English" />
       </video>

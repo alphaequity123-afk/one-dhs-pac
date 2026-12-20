@@ -240,7 +240,10 @@ it("labels every control on the compact pages in words, with no icons (owner, 20
 });
 
 it("keeps the full landing image, round header controls and credit on the compact pages", () => {
-  expect(render("home")).toContain("/images/home/people-access-culture-hero-team-4k.jpg");
+  // The landing image is the same approved picture. A phone is sent a 1200-pixel copy; larger screens ask for the full size.
+  expect(render("home")).toContain('poster="/_next/image?url=%2Fimages%2Fhome%2Fpeople-access-culture-hero-team-4k.jpg&amp;w=1200&amp;q=75"');
+  expect(render("home")).toContain('data-poster-large="/_next/image?url=%2Fimages%2Fhome%2Fpeople-access-culture-hero-team-4k.jpg&amp;w=3840&amp;q=75"');
+  expect(render("home", { portable: true })).toContain('poster="/images/home/people-access-culture-hero-team-4k.jpg"');
   expect(render("home")).toContain("A place to learn, practice and act.");
   expect(render("home")).not.toContain("A place to learn, plan and act.");
   for (const view of views) {

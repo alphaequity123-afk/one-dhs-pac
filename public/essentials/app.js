@@ -311,4 +311,9 @@
   }
   window.addEventListener("hashchange", reveal);
   reveal();
+  // A video still is 1200 pixels wide by default. A screen that can show more asks for the full-size one.
+  if (window.innerWidth * window.devicePixelRatio > 1400)
+    document.querySelectorAll("video[data-poster-large]").forEach((video) => {
+      video.poster = video.dataset.posterLarge;
+    });
 })();
