@@ -7,6 +7,8 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { LearningReturn } from "./learning-return";
 
 const SECTIONS: Array<[string, string]> = [["Home", "/"], ["Your work", "/work"], ["Across DHS", "/areas"], ["Learn", "/learn"], ["Navigator", "/culture-navigator"], ["Workplace", "/one-dsd/workplace"], ["Leadership", "/learn/leadership"], ["Library", "/library"], ["Topics A–Z", "/topics"], ["Communities", "/minnesota-communities"]];
+/** One DSD shows these in a row under the banner on wide screens; there the Menu lists only the pages this row lacks. */
+const QUICK: Array<[string, string]> = [["Home", "/"], ["Your work", "/work"], ["Communities", "/minnesota-communities"], ["Leadership", "/learn/leadership"], ["Learn", "/learn"], ["Workplace", "/one-dsd/workplace"], ["Topics A–Z", "/topics"]];
 function navigation(short: string) {
   return SECTIONS.map(([label, href]) => {
     if (short === "One DSD" && href === "/areas") return ["Begin with equity", "/start"];
@@ -30,7 +32,7 @@ export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, A
   // the person has moved on to another part of the page.
   useEffect(() => {
     if (!open) return;
-    if (openedByPerson.current) { openedByPerson.current = false; header.current?.querySelector<HTMLElement>("#site-nav a")?.focus(); }
+    if (openedByPerson.current) { openedByPerson.current = false; [...(header.current?.querySelectorAll<HTMLElement>("#site-nav a") ?? [])].find(link => link.offsetParent !== null)?.focus(); }
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       setOpenOn(null);
@@ -54,9 +56,9 @@ export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, A
         <button ref={menuButton} type="button" className="tool menu-button" aria-expanded={open} aria-controls="site-nav" onClick={() => { openedByPerson.current = !open; setOpenOn(open ? null : pathname); }}>Menu</button>
       </div>
     </div>
-    {short === "One DSD" ? <nav className="dsd-quick-nav" aria-label="Main navigation"><ul className="shell">{[["Home", "/"], ["Your work", "/work"], ["Communities", "/minnesota-communities"], ["Leadership", "/learn/leadership"], ["Learn", "/learn"], ["Workplace", "/one-dsd/workplace"], ["Topics A–Z", "/topics"]].map(([label, href], index) => <li key={label} className={`dsd-quick-${index}`}><HubLink href={href} aria-current={pathname === href ? "page" : undefined}>{label}</HubLink></li>)}</ul></nav> : null}
+    {short === "One DSD" ? <nav className="dsd-quick-nav" aria-label="Main navigation"><ul className="shell">{QUICK.map(([label, href], index) => <li key={label} className={`dsd-quick-${index}`}><HubLink href={href} aria-current={pathname === href ? "page" : undefined}>{label}</HubLink></li>)}</ul></nav> : null}
     <nav id="site-nav" aria-label="Program" className={open ? "nav is-open" : "nav"}>
-      <ul className="shell">{navigation(short).map(([label, href]) => <li key={label}><HubLink href={href} aria-current={pathname === href ? "page" : undefined}>{label}</HubLink></li>)}</ul>
+      <ul className="shell">{navigation(short).map(([label, href]) => <li key={label} className={QUICK.some(([, quick]) => quick === href) ? "in-quick-row" : undefined}><HubLink href={href} aria-current={pathname === href ? "page" : undefined}>{label}</HubLink></li>)}</ul>
     </nav>
   </header><Suspense fallback={null}><LearningReturn /></Suspense></>;
 }

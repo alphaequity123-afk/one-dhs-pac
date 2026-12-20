@@ -24,7 +24,7 @@ const courseTitles: Record<string, string> = {
 
 export default function AudioLibraryPage() {
   return <div className="shell" style={{ maxWidth: "70rem", paddingBottom: "3rem" }}>
-    <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / Audio library</nav>
+    <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> › Audio library</nav>
     <h1>Audio library</h1>
     <p className="lede">Listen to conversations and course recordings, or read the words alongside them.</p>
     <section aria-labelledby="conversations"><h2 id="conversations">Conversations</h2>
@@ -54,7 +54,7 @@ export default function AudioLibraryPage() {
       <div className="cards">{[f23, f24, a21, a22].map(course => <article className="card" key={course.id}>
         <h3>{course.title}</h3>
         {"src" in course && course.src ? <><audio controls preload="none" src={course.src} aria-label={`${course.title}: introduction`}>Your browser cannot play this recording.</audio><details><summary>Read the introduction</summary>{course.turns.map((turn, i) => <p key={i}>{turn.text}</p>)}</details></> : null}
-        {course.guidance.map(item => <div key={item.id}><h4>{item.title}</h4><audio controls preload="none" src={item.src} aria-label={item.title}>Your browser cannot play this recording.</audio><details><summary>Read the transcript</summary><p style={{ whiteSpace: "pre-line" }}>{item.text}</p></details></div>)}
+        {course.guidance.map(item => <div key={item.id}>{item.title.trim().toLowerCase() === course.title.trim().toLowerCase() ? null : <h4>{item.title}</h4>}<audio controls preload="none" src={item.src} aria-label={item.title}>Your browser cannot play this recording.</audio><details><summary>Read the transcript</summary><p style={{ whiteSpace: "pre-line" }}>{item.text}</p></details></div>)}
       </article>)}</div>
     </section>
     <section aria-labelledby="course-audio"><h2 id="course-audio">Listen within a course</h2>

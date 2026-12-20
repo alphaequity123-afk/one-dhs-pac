@@ -159,11 +159,12 @@ export function EquityGoalExperience({ resourceLinks = [], unit, siteName }: Equ
     </header>
 
     <section aria-label="The six Aging and Disability Services Administration goals" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: 20 }}>
-      {goals.map(goal => <article id={goal.id} key={goal.number} style={{ ...panel, borderTop: `6px solid ${goalAccents[goal.number - 1]}`, scrollMarginTop: 24 }}>
+      {goals.map(goal => <article id={goal.id} key={goal.number} style={{ ...panel, borderTop: `6px solid ${goalAccents[goal.number - 1]}`, scrollMarginTop: 24, display: "flex", flexDirection: "column" }}>
         <p style={{ margin: "0 0 6px", color: goalAccents[goal.number - 1], fontWeight: 700 }}>Goal {goal.number}</p>
         <h3 style={heading}>{goal.title}</h3>
-        <p style={paragraph}>{goal.summary}</p>
-        <details style={{ marginTop: 14, padding: "4px 12px", borderRadius: 6, background: "#f1f5f8" }}>
+        <p style={{ ...paragraph, marginBottom: 14 }}>{goal.summary}</p>
+        {/* Pushed to the foot of the card, so "Explore this goal" lines up across a row. */}
+        <details style={{ marginTop: "auto", padding: "4px 12px", borderRadius: 6, background: "#f1f5f8" }}>
           <summary style={{ cursor: "pointer", padding: "8px 0", fontWeight: 700 }}>Explore this goal</summary>
           <p style={paragraph}><strong>In practice:</strong> {goal.example}</p>
           <ul style={{ paddingLeft: 24 }}>{goal.questions.map(question => <li key={question} style={{ margin: "8px 0" }}>{question}</li>)}</ul>

@@ -1,4 +1,5 @@
 import { PageBand } from "@/components/page-band";
+import { descriptionBeyondTitle, resourceCount } from "@/lib/kb/list-labels";
 import { byUnit } from "@/lib/unit";
 import { RESOURCE_HOMES } from "@/lib/kb/organization";
 import Link from "next/link";
@@ -105,7 +106,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       <ul className="list">{listing.map(item => <li key={item.id}>
         <Link href={`/r/${item.slug}`}><strong>{item.title}</strong></Link>
         <div><span className="pill">{kindLabel(item.kind)}</span>{item.tier ? <span className={`pill ${item.tier}`}>{tierLabel(item.tier)}</span> : null}</div>
-        <p>{item.summary.slice(0, 240)}</p>
+        {descriptionBeyondTitle(item.title, item.summary) ? <p>{item.summary.slice(0, 240)}</p> : null}
       </li>)}</ul>
       {pagination}
     </section> : <>
@@ -116,7 +117,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
         <ul className="cards">{group.collections.map(c => <li className="card library-collection" key={c.id}>
           <h4><Link href={`/library?${new URLSearchParams({collection:c.id,...(includeReferences ? {scope:"all"} : {})})}`}>{c.title}</Link></h4>
           {COLLECTION_DESCRIPTIONS[c.id] ? <p>{COLLECTION_DESCRIPTIONS[c.id]}</p> : null}
-          <p className="meta">{c.count.toLocaleString("en-US")} resources</p>
+          {resourceCount(c.count) ? <p className="meta">{resourceCount(c.count)}</p> : null}
         </li>)}</ul>
       </section>)}
       <section className="library-learn" aria-labelledby="library-learn-title">

@@ -23,7 +23,8 @@ describe("Site menu and the keyboard", () => {
     expect(header).toContain("if (!active || active === document.body || header.current?.contains(active)) menuButton.current?.focus();");
   });
   it("moves focus into the menu when the person opens it", () => {
-    expect(header).toContain('header.current?.querySelector<HTMLElement>("#site-nav a")?.focus();');
+    // The first link that is showing: on a wide One DSD screen the menu leaves out the pages already in the row above it.
+    expect(header).toContain('querySelectorAll<HTMLElement>("#site-nav a") ?? [])].find(link => link.offsetParent !== null)?.focus();');
     expect(header).toContain("openedByPerson.current = !open;");
     expect(header).toMatch(/<button ref=\{menuButton\}[^>]*aria-expanded=\{open\} aria-controls="site-nav"/);
   });

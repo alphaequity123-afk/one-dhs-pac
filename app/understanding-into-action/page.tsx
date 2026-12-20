@@ -14,7 +14,7 @@ const principles = [
 export default function UnderstandingIntoAction() {
   const unit = currentUnit();
   return <div className="shell uia-page">
-    <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / Understanding into Action</nav>
+    <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> › Understanding into Action</nav>
     <header className="uia-intro"><h1>Understanding into Action</h1><p className="lead">Cultural understanding becomes useful when we apply it to the work in front of us.</p><p>The framework helps us listen, learn, make thoughtful decisions, adapt our approach, and follow through with the people affected.</p><p>It is a tool for learning and sound judgment, not a test or a mandatory checklist. Start with the principle that helps in the situation and return to others as you learn more.</p></header>
     <section aria-labelledby="principles-title"><h2 id="principles-title">Seven principles to remember</h2><p>Notice. Listen. Include. Explain. Adapt. Repair. Follow through.</p><ol className="uia-summary">{principles.map(p => <li key={p.id}><a href={`#${p.id}`}>{p.title}</a></li>)}</ol></section>
     <section aria-labelledby="practice-title"><h2 id="practice-title">The principles in practice</h2><div className="uia-principles">{principles.map(p => <section id={p.id} key={p.id} className="uia-principle"><h3>{p.title}</h3><p>{p.body}</p><p className="uia-question"><strong>Try asking or saying:</strong> {p.prompt}</p></section>)}</div></section>

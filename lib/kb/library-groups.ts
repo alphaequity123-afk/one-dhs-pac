@@ -43,5 +43,7 @@ export function groupLibraryCollections<T extends { id: string }>(collections: T
 /** Display names that replace a stored collection title. */
 export const COLLECTION_TITLES: Record<string, string> = {
   "curricula-water-we-swim-in-self-directed": "Practice for the Moments That Matter",
+  // One name for the page and its collection everywhere a person sees it.
+  "minnesota-communities": "Minnesota Communities",
 };
 export function collectionTitle(id: string, title: string) { return COLLECTION_TITLES[id] ?? title; }

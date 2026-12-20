@@ -1094,7 +1094,8 @@ html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *):disabled
    into rather than a box drawn on the page. */
 html body main :is(input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):not([type="file"]), select, textarea):not(.rise *) {
   background: #fff;
-  border: 1px solid var(--sheen-line);
+  /* #6b7f8f on white is 4.1:1, so the edge of a field can be seen (3:1 is the least a control's outline may have). */
+  border: 1px solid #6b7f8f;
   border-radius: 8px;
   padding: .55rem .7rem;
   box-shadow: 0 1px 2px rgba(11, 42, 74, .06) inset, 0 1px 0 rgba(255, 255, 255, .9);
