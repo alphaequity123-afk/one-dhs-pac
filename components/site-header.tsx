@@ -3,7 +3,7 @@ import "@/lib/ask/screen-context";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { LearningReturn } from "./learning-return";
 
 const SECTIONS: Array<[string, string]> = [["Home", "/"], ["Your work", "/work"], ["Across DHS", "/areas"], ["Learn", "/learn"], ["Navigator", "/culture-navigator"], ["Workplace", "/one-dsd/workplace"], ["Leadership", "/learn/leadership"], ["Library", "/library"], ["Topics A–Z", "/topics"], ["Communities", "/minnesota-communities"]];
@@ -22,7 +22,25 @@ export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, A
   // The menu remembers the page it was opened on, so moving to another page closes it.
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
-  return <><header className="site-header">
+  const header = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const openedByPerson = useRef(false);
+  // Opening the menu puts focus on its first link, so the next Tab continues inside the menu rather than through
+  // whatever sits between the button and the menu. Escape closes it and returns focus to the Menu button, unless
+  // the person has moved on to another part of the page.
+  useEffect(() => {
+    if (!open) return;
+    if (openedByPerson.current) { openedByPerson.current = false; header.current?.querySelector<HTMLElement>("#site-nav a")?.focus(); }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpenOn(null);
+      const active = document.activeElement;
+      if (!active || active === document.body || header.current?.contains(active)) menuButton.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+  return <><header ref={header} className="site-header">
     <a className="skip" href="#main">Skip to main content</a>
     <div className="shell brand-row">
       <HubLink href="/" className="brand" aria-label={`${name} home`}>
@@ -33,7 +51,7 @@ export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, A
         <Link className="tool tool-primary" href="/ask" aria-current={pathname === "/ask" ? "page" : undefined}>Ask</Link>
         <HubLink className="tool" href="/library" aria-current={pathname === "/library" ? "page" : undefined}>Search</HubLink>
         {owner ? <Link className="tool" href="/manage">Manage</Link> : null}
-        <button type="button" className="tool menu-button" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpenOn(open ? null : pathname)}>Menu</button>
+        <button ref={menuButton} type="button" className="tool menu-button" aria-expanded={open} aria-controls="site-nav" onClick={() => { openedByPerson.current = !open; setOpenOn(open ? null : pathname); }}>Menu</button>
       </div>
     </div>
     <nav id="site-nav" aria-label="Program" className={open ? "nav is-open" : "nav"}>

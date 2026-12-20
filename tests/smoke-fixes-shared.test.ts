@@ -10,3 +10,21 @@ describe("Sources and further reading on a narrow screen", () => {
     expect(css).toMatch(/\.source-list, \.source-list li \{ min-width: 0; \}/);
   });
 });
+
+describe("Site menu and the keyboard", () => {
+  const header = read("components/site-header.tsx");
+  it("closes with Escape and returns focus to the Menu button", () => {
+    expect(header).toContain('if (event.key !== "Escape") return;');
+    expect(header).toMatch(/setOpenOn\(null\);[\s\S]{0,200}menuButton\.current\?\.focus\(\);/);
+    expect(header).toContain('document.addEventListener("keydown", onKey);');
+    expect(header).toContain('return () => document.removeEventListener("keydown", onKey);');
+  });
+  it("does not pull focus back from another part of the page", () => {
+    expect(header).toContain("if (!active || active === document.body || header.current?.contains(active)) menuButton.current?.focus();");
+  });
+  it("moves focus into the menu when the person opens it", () => {
+    expect(header).toContain('header.current?.querySelector<HTMLElement>("#site-nav a")?.focus();');
+    expect(header).toContain("openedByPerson.current = !open;");
+    expect(header).toMatch(/<button ref=\{menuButton\}[^>]*aria-expanded=\{open\} aria-controls="site-nav"/);
+  });
+});
