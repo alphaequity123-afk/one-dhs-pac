@@ -82,3 +82,8 @@ html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8
 
 /* Home, "Coming up and keep learning": each card is as tall as its own rows (the shorter card was stretched). */
 html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) .od .home-row { align-items: start !important; }
+
+/* A recording that cannot be loaded says so under its player (components/media-failure.tsx). */
+.media-failure { margin: .4rem 0 0; color: #7a1f1f; font-weight: 600; }
+.media-failure:empty { margin: 0; }
+.media-failure a { font-weight: 600; }

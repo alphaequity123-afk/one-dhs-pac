@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import data from '@/data/equity-toolkit/everyday-decisions.json';
 import { hasReadyMedia, validCompleted, workbookText, type Curriculum, type Resource } from '@/lib/equity-toolkit/everyday-decisions';
 import './everyday-decisions.css';
+import { MediaFailure } from '@/components/media-failure';
 import { sentenceGroups } from "@/lib/equity-toolkit/paragraphs";
 
 const curriculum = data as unknown as Curriculum;
@@ -95,11 +96,11 @@ export default function EquityDecisionsCurriculum({ lessonId, downloads }: { les
       <p>Part {index + 1} of {curriculum.modules.length}{hasReadyMedia(lesson) ? ` · Video: about ${Math.ceil(lesson.durationSeconds! / 60)} minutes` : ''}</p>
       {hasReadyMedia(lesson) && <div className="media-panel"><section aria-labelledby="watch">
         <h2 id="watch">Watch and work through the lesson</h2>
-        <video ref={video} onPlay={event => document.querySelectorAll<HTMLMediaElement>('audio,video').forEach(other => { if (other !== event.currentTarget) other.pause(); })} controls preload="metadata" playsInline poster={lesson.poster} aria-label={lesson.title}>
+        <MediaFailure><video ref={video} onPlay={event => document.querySelectorAll<HTMLMediaElement>('audio,video').forEach(other => { if (other !== event.currentTarget) other.pause(); })} controls preload="metadata" playsInline poster={lesson.poster} aria-label={lesson.title}>
           <source src={lesson.video} type="video/mp4"/>
           <track kind="captions" src={lesson.captions} srcLang="en" label="English" default/>
           Your browser cannot play this video. The full transcript is below.
-        </video>
+        </video></MediaFailure>
         <a href={lesson.video}>Open the video</a> · <a href={lesson.captions}>Download captions</a>
         <details><summary>Go to a chapter</summary><ol>{lesson.chapters!.map(chapter => <li key={chapter.title}>
           <button type="button" onClick={() => { if (video.current) { video.current.currentTime = chapter.start; video.current.focus(); } }}>{chapter.title}</button>
