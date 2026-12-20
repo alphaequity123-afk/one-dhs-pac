@@ -15,7 +15,7 @@
     "typecheck": "tsc --noEmit",
     "pretest": "npm run kb:build",
     "test": "vitest run",
-    "kb:build": "node scripts/trainings/knowledge-manifest.ts && node scripts/leadership/development-manifest.ts && node scripts/kb/build-import.ts",
+    "kb:build": "node scripts/trainings/knowledge-manifest.ts && node scripts/leadership/development-manifest.ts && node scripts/kb/build-import.ts && node scripts/kb/build-rise.ts",
     "kb:load": "node --env-file-if-exists=.env.local scripts/kb/load.ts",
     "kb:blocks": "node --env-file-if-exists=.env.local scripts/kb/load-blocks.ts && node --env-file-if-exists=.env.local scripts/workforce/load.ts",
     "kb:audit": "node --env-file-if-exists=.env.local scripts/kb/audit.ts",

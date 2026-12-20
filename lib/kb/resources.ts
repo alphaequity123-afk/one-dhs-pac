@@ -55,6 +55,13 @@ export async function publishedChildren(parentId: string) {
     select slug, title, summary, legacy_href, kind from resources where parent_id = ${parentId} and status = 'published' order by position, title`.then(rows => rows.map(revisedSummary));
 }
 
+/** A course's lessons with the SHA-256 of each lesson's text, so a page can tell which still read as imported without loading them. */
+export async function publishedChildrenWithHash(parentId: string) {
+  if(parentId.startsWith("00000000-d5d3-4000-8000-") || parentId.startsWith("00000000-d5d0-4000-8000-")) return [];
+  return sql()<Array<{ slug: string; title: string; summary: string; legacy_href: string | null; kind: string; body_sha256: string }>>`
+    select slug, title, summary, legacy_href, kind, encode(sha256(convert_to(body, 'UTF8')), 'hex') as body_sha256 from resources where parent_id = ${parentId} and status = 'published' order by position, title`.then(rows => rows.map(revisedSummary));
+}
+
 /** A brief's parts with their full text, for a downloaded copy that prints each part in full. */
 export async function publishedChildrenWithText(parentId: string) {
   if(parentId.startsWith("00000000-d5d3-4000-8000-") || parentId.startsWith("00000000-d5d0-4000-8000-")) return [];
