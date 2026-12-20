@@ -1,3 +1,4 @@
+import { application } from "./application.ts";
 import welcomeTranscript from "../../data/one-dsd-welcome-transcript.json" with { type: "json" };
 import {
   agencyDirectory,
@@ -278,7 +279,7 @@ export function render(view: View, options: Options = {}) {
       : hub.section === "One DSD Workplace"
         ? link(hub.section, paths.workplace)
         : esc(hub.section);
-  const inWorkplace = view === "inside" || view === "amplify" || view === "practice";
+  const inWorkplace = view === "inside" || view === "amplify";
   return `<!doctype html><html lang="en"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
  <title>${view === "home" ? "" : esc(hub.title) + " · "}One DSD People, Access and Culture</title>
@@ -306,7 +307,7 @@ export function render(view: View, options: Options = {}) {
  <button type="button" hidden class="close-video">Close video ×</button>
  </div></div>
  <div class="program-title"><h1>${esc(hub.title)}</h1>
- <p class="tagline">A place to learn, plan and act.</p>
+ <p class="tagline">A place to learn, practice and act.</p>
  <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
  <a class="primary" href="${href(target)}">${icon("grid")}${cta}</a></div>
  </section>` : `<div class="banner"><div class="wrap hero">
@@ -314,7 +315,7 @@ export function render(view: View, options: Options = {}) {
  <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${icon(view === "inside" ? "idea" : view === "library" ? "search" : view === "work" ? "brief" : view === "learn" ? "book" : "grid")}${cta}</a></div>
  <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
  </div></div>`}
- <div class="wrap content">${news}${catalog}${fiveValues}${roles}${library}${view === "practice" ? practice() : ""}${cards}${tasks}
+ <div class="wrap content">${news}${view === "communities" ? application(view, true, href, esc) : ""}${catalog}${fiveValues}${roles}${library}${view === "practice" ? application(view, true, href, esc) + practice() : ""}${cards}${tasks}${view !== "practice" && view !== "communities" ? application(view, true, href, esc) : ""}
  <section class="ask-panel" aria-labelledby="prompt-title">
  <div><h2 id="prompt-title">Ask about this page</h2><p>“${esc(questions[view])}”</p>
  <p class="note">Edit this question or write your own before sending.</p></div>
