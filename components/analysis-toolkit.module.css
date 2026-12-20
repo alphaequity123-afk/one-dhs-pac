@@ -46,3 +46,7 @@
 .sr,.kit input.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media print {.nav,.actions,.back,.card button {display:none}.kit {max-width:none;padding:0}.panel {break-inside:avoid}.output {max-height:none;overflow:visible}}
 @media (forced-colors:active){.kit button[aria-pressed=true]{border:3px solid ButtonText}}
+/* Finish: cards in a row share one height, and "Open a saved workspace" has the same shape as the buttons beside it. */
+.grid:has(> .card) {align-items:stretch}
+.actions {align-items:center}
+.actions .filebtn {border-radius:999px;padding-inline:1.25rem;font-weight:600;margin:0}

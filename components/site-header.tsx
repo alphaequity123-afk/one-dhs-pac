@@ -30,7 +30,7 @@ export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, A
   // the person has moved on to another part of the page.
   useEffect(() => {
     if (!open) return;
-    if (openedByPerson.current) { openedByPerson.current = false; header.current?.querySelector<HTMLElement>("#site-nav a")?.focus(); }
+    if (openedByPerson.current) { openedByPerson.current = false; [...(header.current?.querySelectorAll<HTMLElement>("#site-nav a") ?? [])].find(link => link.offsetParent !== null)?.focus(); }
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       setOpenOn(null);

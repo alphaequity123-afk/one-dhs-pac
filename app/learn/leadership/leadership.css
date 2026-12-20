@@ -202,3 +202,14 @@
 .equity-courses { margin: .5rem 0 1rem; padding-left: 1.6rem; columns: 16rem; }
 .equity-courses li { break-inside: avoid; }
 .equity-courses a { display: inline-block; min-height: 44px; padding: .6rem 0; }
+
+/* Finish, 2026-12-20. Cards that follow one another keep a gap; the course list starts on the same edge in every
+   column; on a phone the two scale labels may wrap and the cards below make room for them. */
+.leadership-card + .leadership-card, .leadership-card + .equity-bar { margin-top: 1rem; }
+.equity-courses { padding-left: 0; list-style: none; }
+.equity-courses li { margin: 0; padding: 0; }
+@media (max-width: 560px) {
+  .equity-scale { margin-bottom: 3.4rem; }
+  .equity-scale span { white-space: normal; max-width: 46%; line-height: 1.25; }
+  .equity-scale span:last-child { text-align: right; }
+}

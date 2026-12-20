@@ -252,7 +252,6 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   const nearLimit = question.length >= MAX_QUESTION - 200;
   const mic = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>;
   const stopIcon = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="1.5" /></svg>;
-  const speakerIcon = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.5 5.5a9 9 0 0 1 0 13" /></svg>;
   const send = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>;
   return <div data-ask-panel className="ask-chat">
     <form ref={form} onSubmit={submit} className="ask-composer">
@@ -293,7 +292,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
             {turn.attachmentNote ? <p className="ask-note">{turn.attachmentNote}</p> : null}
             {turn.outcome === "stopped" ? <p className="ask-note">You stopped this answer before it was finished, so it has no sources.</p> : null}
             {turn.outcome !== "writing" && !writing ? <div className="ask-tools">
-              <button type="button" className="ask-icon ask-read" aria-pressed={reading === i} aria-label={reading === i ? "Stop reading aloud" : "Read aloud"} title={reading === i ? "Stop" : "Read aloud"} onClick={() => readAloud(turn, i)}>{reading === i ? stopIcon : speakerIcon}</button>
+              <button type="button" className="ask-read" aria-pressed={reading === i} onClick={() => readAloud(turn, i)}>{reading === i ? "Stop listening" : "Listen"}</button>
               <button type="button" onClick={() => void copyAnswer(turn, i)}>Copy</button>
               <button type="button" onClick={() => void shareAnswer(turn, i)}>Share</button>
               {returnTarget && i === last && turn.outcome !== "stopped" ? <button type="button" onClick={() => bringFeedback(turn)}>Use in my work</button> : null}

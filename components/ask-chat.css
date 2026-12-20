@@ -4,7 +4,7 @@
 html body:not(#ask-x) .ask-page { padding-top: 12px; }
 html body:not(#ask-x) .ask-page > h1 { margin: 0 0 12px; }
 html body:not(#ask-x) .ask-chat { max-width: 860px; }
-html body:not(#ask-x) .ask-composer { margin: 0 !important; padding: 10px 10px 8px 14px !important; max-width: none !important; border: 1px solid #c5cfda !important; border-radius: 16px !important; background: #fff !important; box-shadow: 0 1px 3px rgba(16, 24, 40, .08) !important; }
+html body:not(#ask-x) .ask-composer { margin: 0 !important; padding: 10px 10px 8px 14px !important; max-width: none !important; border: 1px solid #6b7f8f !important; border-radius: 16px !important; background: #fff !important; box-shadow: 0 1px 3px rgba(16, 24, 40, .08) !important; }
 html body:not(#ask-x) .ask-composer:focus-within { border-color: var(--r-navy) !important; box-shadow: 0 0 0 3px rgba(0, 56, 101, .12) !important; }
 html body:not(#ask-x) .ask-composer textarea { display: block; width: 100%; min-height: 2.6rem; max-height: 10rem; resize: none; border: 0 !important; outline: none; padding: 4px 0 !important; background: transparent !important; box-shadow: none !important; box-sizing: border-box; }
 html body:not(#ask-x) .ask-composer textarea:focus-visible { outline: none !important; }
