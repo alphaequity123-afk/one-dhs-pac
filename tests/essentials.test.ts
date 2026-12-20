@@ -3,7 +3,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { NextRequest } from "next/server";
 import { proxy } from "../proxy";
 import { portablePath, render } from "../lib/essentials/render";
-import { agencyDirectory, paths, views } from "../lib/essentials/content";
+import { agencyDirectory, navigation, paths, views } from "../lib/essentials/content";
 import { situations } from "../lib/essentials/application";
 import { AREAS } from "../lib/workforce/areas";
 import { WORKPLACE_PRACTICES } from "../lib/workplace-practice/practices";
@@ -256,4 +256,14 @@ it("keeps the full landing image, round header controls and credit on the compac
     expect(page).toContain("Gary Banks, Equity and Inclusion Operations Consultant");
     expect(page).not.toContain("Property of Gary Banks");
   }
+});
+
+it("lays the nine navigation links out in even rows on narrow screens (finish pass, 2026-12-20)", () => {
+  expect(navigation).toHaveLength(9);
+  const css = readFileSync(new URL("../public/essentials/style.css", import.meta.url), "utf8");
+  // Phones: three by three. The earlier placement of the last two links left "Communities" alone on a fourth row.
+  expect(css).toContain("grid-template-columns: 0.88fr 1fr 1.22fr;");
+  expect(css).not.toMatch(/\.nav a:nth-last-child/);
+  // Small tablets: five and four.
+  expect(css).toContain("grid-template-columns: repeat(5, minmax(0, 1fr));");
 });
