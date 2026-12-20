@@ -24,6 +24,24 @@ Measure retrieval relevance separately from answer usefulness and citation suppo
 
 Use reviewed expected sources and explicit pass/fail criteria. Automated checks identify structural failures; content review establishes whether the answer is accurate, useful, and appropriately qualified. Test faster configurations against the same cases before changing production defaults. Do not collect real staff conversations to build this evaluation set.
 
+## Canonical sources come first
+
+Owner direction, December 20, 2026: canonical sources have salience over everything else, people must be able to retrieve them, and Ask speaks as the program's guide rather than only finding passages.
+
+The register is `lib/ask/canonical-sources.ts`. It lists the DHS Equity Policy, the DHS Equity Analysis Toolkit, the 42 community briefs, the Tribal Nations guidance, Understanding into Action, the program charter, The Water We Swim In reflection and the named practice resources, with the names people use for each.
+
+- A question that names a canonical source reads that resource directly by its slug and places it first, ahead of similarity results. Its own child pages may follow it and never replace it.
+- A question about a community that does not say "brief" still has that community's brief among the first passages.
+- A question about contacting, consulting or engaging Tribal Nations leads with the Tribal Nations guidance, and the answer defers to the Office of Indian Affairs and the Department of Human Services offices that handle Tribal relations and consultation.
+- The writer is told which passages are canonical. They take precedence over other program pages and over the web when they address the question, and a disagreement is stated.
+- The library search (`/api/search`) follows the same order.
+
+The acceptance set is `evals/ask/canonical-retrieval.jsonl`: for every canonical source, at least one natural, synthetic question and the slug that must be returned. Each brief has a question that names it and a neutral question about a situation. `npm test` checks every case against a mocked database (`tests/ask-canonical-sources.test.ts`) and the read by slug against an in-memory Postgres (`tests/ask-canonical-database.test.ts`).
+
+Check a running site with `npm run ask:canonical -- --base https://…`. It calls only the library search, one request at a time, writes a receipt to `output/` and fails when any case misses. Add `--probe-missing` to tell a ranking problem from a missing index entry. Add `--ask` only when a capped sample of paid answers is intended.
+
+This set grows. Every retrieval miss found later, in review, in testing or reported by staff, is added to `evals/ask/canonical-retrieval.jsonl` as a synthetic question with its expected source before the fix is made. A case is never removed to make a run pass. A new canonical source is added to the register and to this set in the same change.
+
 ## Engineering references
 
 - [OpenAI evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices): representative evaluation cases and human-calibrated assessment.
