@@ -15,7 +15,7 @@ subsystems, and retrieval is one of them.
 | Ask Live | The page tells Ask what is on screen — address, title, the passage in view, main text. No pixels, nothing stored, nothing sent until a question is asked |
 | Spoken Ask | A live voice conversation through Google's live voice model, held open by an out-of-process relay, with a fixed set of approved voices |
 | Attachments | In-memory readers for Word, PowerPoint, Excel, PDF, CSV, TSV, text, Markdown, RTF, HTML and JSON — including a hand-written reader for pre-2007 OLE compound files |
-| Web search | Run in parallel with the library, each finding tied to the page it came from |
+| Web search | Run in parallel with the library, each finding tied to the page it came from; one second try in different words when a question that depends on an outside fact finds nothing; a status that says why a search came back empty |
 | Published research | OpenAlex, topic words only, never the question, with a daily budget and a short in-memory cache |
 | Policy reasoning | Eight modules governing scope, attribution, ownership, outreach, availability and occupational context |
 | Verification | Citation checking, and removal of any figure no source supplies |
