@@ -6,7 +6,7 @@ export const recordings = [
     id: "policy",
     path: "/audio/dhs-equity-policy-and-toolkit.mp3",
     type: "audio/mpeg",
-    size: 33693741,
+    size: 33546285,
   },
   {
     id: "outcome-map",
