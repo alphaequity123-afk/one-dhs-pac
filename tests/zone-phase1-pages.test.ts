@@ -6,7 +6,6 @@ vi.mock("server-only", () => ({}));
 vi.mock("@/lib/db", () => ({ databaseConfigured: () => false, sql: () => { throw new Error("no database in tests"); } }));
 import Hub, { metadata as hubTitle } from "@/app/learn/equity-toolkit/resources/page";
 import { GET as toolkit } from "@/app/learn/equity-toolkit/route";
-import { GET as previousToolkit } from "@/app/learn/equity-toolkit/previous/route";
 import Goals, { generateMetadata as goalsTitle } from "@/app/learn/equity-toolkit/goals/page";
 import Practice from "@/app/learn/equity-toolkit/practice/page";
 import Apply from "@/app/learn/equity-toolkit/apply/page";
@@ -80,9 +79,7 @@ describe("pages moved from the original One DSD app (zone retirement phase 1)", 
     expect(agency).toContain('src="/equity-toolkit-player/app.js"');
     expect(agency).toContain("One DHS · Learn");
     expect(agency).not.toContain(">Private<");
-    const earlier = await (await previousToolkit()).text();
-    expect(earlier).toContain('data-site="dhs"');
-    expect(earlier).toContain("<b>One DHS</b>");
+    expect(existsSync("public/equity-analysis")).toBe(false);
     expect(dhs).toContain("Department of Human Services Equity Policy");
     expect(dhs).toContain('href="/practice/analysis-toolkit"');
     expect(dhs).not.toContain('href="/practice/clas"');
