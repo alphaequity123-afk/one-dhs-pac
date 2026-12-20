@@ -92,3 +92,10 @@ than only answering: it understands the situation, names what to weigh, points t
 focused follow-up when it matters, and ends with a practical next step. Its tone is friendly, helpful and
 professional in the NPR manner, with a consultant's authority, and respect toward everyone. Test it with real
 questions and receipts.
+
+## 9. Still-image introductions
+
+The owner removed every still-portrait-and-voice introduction for now (December 20): the 22 training role
+introductions and the Kelly program-introduction video. The media and data are kept. He will decide in a
+later pass whether and how to bring any back. Character portraits inside lessons, scenarios and podcasts were
+not part of this removal.
