@@ -98,8 +98,32 @@ async function openAiSearch(input: string, timeoutMs: number): Promise<WebFindin
   return [];
 }
 
+const GOOGLE_REDIRECT = /^https:\/\/vertexaisearch\.cloud\.google\.com\/grounding-api-redirect\//;
+/**
+ * Google names each page it used by a temporary address on its own site that forwards to the publisher and later
+ * stops working. A citation has to keep working and show whose page it is, so the publisher's own address is read
+ * from that forward. The publisher's page is not requested. When the forward cannot be read in time, the address
+ * Google gave is kept, so the source is never lost.
+ */
+export async function publisherAddress(uri: string, timeoutMs = 4000, fetcher: typeof fetch = fetch): Promise<string> {
+  if (!GOOGLE_REDIRECT.test(uri)) return uri;
+  try {
+    const reply = await fetcher(uri, { redirect: "manual", signal: AbortSignal.timeout(timeoutMs) });
+    void reply.body?.cancel().catch(() => {});
+    const to = reply.status >= 300 && reply.status < 400 ? reply.headers.get("location") : null;
+    if (!to) return uri;
+    const address = new URL(to);
+    if (!/^https?:$/.test(address.protocol) || address.username || address.password || address.hostname === new URL(uri).hostname) return uri;
+    return address.href;
+  } catch { return uri; }
+}
+
 async function googleSearch(input: string, timeoutMs: number): Promise<WebFinding[]> {
   const reply = await vertexGroundedSearch({ model: process.env.VERTEX_WEB_MODEL || VERTEX_MODELS.rerank(), instructions: WEB_INSTRUCTIONS, input, timeoutMs });
+  const addresses = await Promise.all(reply.chunks.map(chunk => chunk.uri ? publisherAddress(chunk.uri) : ""));
+  const unread = addresses.filter(address => GOOGLE_REDIRECT.test(address)).length;
+  if (unread) console.warn(JSON.stringify({ event: "ask_web_publisher_address_unread", unread, of: addresses.length }));
+  reply.chunks.forEach((chunk, i) => { chunk.uri = addresses[i]; });
   // Google ties each supported passage of its reply to the pages behind it.
   // Its positions count bytes, so each passage is found by its own text where Google gives it.
   const cites: Cite[] = reply.supports.flatMap(s => {
