@@ -26,6 +26,7 @@ import { slugify, normalizeWhitespace, stripInternalIds } from "../../lib/kb/tex
 import { gunzipSync } from "node:zlib";
 import { ADDED_COURSES, partTranscript, type AddedCourse } from "../../lib/kb/added-courses.ts";
 import { readableImportBody, withoutTrailingSearchKeywords } from "../../lib/kb/import-text.ts";
+import { repairMojibake } from "../../lib/kb/mojibake.ts";
 import { createHash } from "node:crypto";
 import { applyEditorialRevisions, type EditorialRevision } from "../../lib/kb/editorial.ts";
 import { applySourceRevisions, type SourceRevision } from "../../lib/kb/source-editorial.ts";
@@ -259,7 +260,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   // Owner rule: whoever holds a responsibility is "the person or area responsible", never an office.
   // Recorded material keeps its exact words, so it still matches its audio.
   const spoken = new Set<string>(recordedBindings.map((binding: { legacyId: string }) => binding.legacyId));
-  const resources = process.argv.includes("--without-editorial") ? repaired : repaired.map(resource => spoken.has(resource.legacy_id) || resource.legacy_id.startsWith("added:") || resource.legacy_id.startsWith("training:") || resource.legacy_id.startsWith("leadership:") ? resource
+  // A few export records were saved with wrongly decoded punctuation (three stray characters for an apostrophe).
+  // Readers get the intended characters; the recorded-material bindings below are kept for the corrected text.
+  const decoded = repaired.map(resource => ({ ...resource, title: repairMojibake(resource.title), summary: repairMojibake(resource.summary), body: repairMojibake(resource.body) }));
+  const resources = process.argv.includes("--without-editorial") ? decoded : decoded.map(resource => spoken.has(resource.legacy_id) || resource.legacy_id.startsWith("added:") || resource.legacy_id.startsWith("training:") || resource.legacy_id.startsWith("leadership:") ? resource
     : { ...resource, title: responsibleWording(resource.title), summary: withoutSystemNotices(responsibleWording(resource.summary)), body: withoutSystemNotices(responsibleWording(resource.body)) })
     // Owner rule: no MMB leader-competency labels in visible text; recorded material keeps its exact words.
     .map(resource => spoken.has(resource.legacy_id) ? resource

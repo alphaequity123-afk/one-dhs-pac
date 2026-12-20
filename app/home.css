@@ -93,7 +93,7 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 .od .home-title{padding-block:28px 22px}
 .od .home-title h1{margin:0 0 6px;font-family:inherit;font-size:clamp(2rem,4.4vw,3rem);font-weight:600;line-height:1.1;letter-spacing:-.02em;color:var(--od-navy)}
 .od .home-title p{color:var(--od-muted);font-size:1.12rem;max-width:62ch}
-/* Keep the pilotâ€™s full-width crop for both the photo and video. */
+/* Keep the pilot’s full-width crop for both the photo and video. */
 .od .home-hero-image{display:block;width:100%;max-width:none;height:auto;aspect-ratio:3840/1748;object-fit:cover;object-position:center;margin:0 auto}
 .home-hero-motion { position: relative; margin-inline: auto; }
 .home-hero-frame { position: relative; }
