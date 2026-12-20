@@ -16,7 +16,7 @@ export async function GET() {
     .replace("<!-- app-links -->", '<a class="pac-work" href="/work" aria-label="Your work">Work</a><a class="pac-learn" href="/learn">Learn</a>')
     .replace("<!-- app-resources -->", '<a href="/learn/equity-toolkit/resources">Resources</a>')
     .replace("Public practice toolkit", `${unit.short} · Equity Analysis Toolkit`)
-    .replace('<a href="#evidence">Sources</a>', '<a href="#evidence">Sources</a><a href="/work">Your work</a><a href="/learn">Learn</a>');
+    .replace('<a href="#evidence">Sources</a>', '<a href="#evidence">Sources</a><a href="/learn">Learn</a><a href="/one-dsd/workplace/practice">Practice</a><a href="/work">Act</a>');
   return new Response(html, {
     headers: {
       "Content-Type": "text/html; charset=utf-8",

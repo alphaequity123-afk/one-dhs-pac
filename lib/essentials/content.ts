@@ -19,14 +19,9 @@ export const views = Object.keys(paths) as View[];
 export const viewOf = (path: string) =>
   views.find((key) => paths[key] === path);
 export const navigation: [View, string][] = [
-  ["home", "Home"],
-  ["work", "Your work"],
-  ["areas", "Across DHS"],
-  ["learn", "Learn"],
-  ["leadership", "Leadership"],
-  ["workplace", "Workplace"],
-  ["communities", "Communities"],
-  ["topics", "Topics A–Z"],
+  ["home", "Home"], ["learn", "Learn"], ["practice", "Practice"], ["work", "Act"],
+  ["areas", "Across DHS"], ["leadership", "Leadership"], ["workplace", "Workplace"],
+  ["communities", "Communities"], ["topics", "Topics A–Z"],
 ];
 export const recordings = [
   ["Watch the step-by-step demonstrations", "/user-guide#demonstrations-title"],
@@ -95,7 +90,7 @@ const workplace: Card = [
 ];
 const practice: Card = [
   "Everyday practice",
-  "Try one of ten workplace decisions.",
+  "Try a service or workplace decision.",
   paths.practice,
   "plan",
 ];
@@ -156,7 +151,7 @@ export const hubs: Record<View, Hub> = {
     title: "People, Access and Culture",
     section: "One DHS",
     image: "team",
-    lead: "A place to learn, plan and act. Find practical ways to bring equity into your work with colleagues and the Minnesotans you serve.",
+    lead: "A place to learn, practice and act. Find practical ways to bring equity into your work with colleagues and the Minnesotans you serve.",
     action: ["Find help by task", "#tasks"],
     group: "Explore One DHS",
     cards: [
@@ -233,7 +228,7 @@ export const hubs: Record<View, Hub> = {
     title: "Your work",
     section: "One DHS",
     image: "plan",
-    lead: "Choose a role to find learning and practical tools for your responsibilities. You can explore any role.",
+    lead: "Choose a role or a decision. Find a practical step you can take and a way to check whether it helped.",
     action: ["Choose a role", "#roles"],
     group: "Tools for everyday decisions",
     cards: [
@@ -400,7 +395,7 @@ export const hubs: Record<View, Hub> = {
     title: "Minnesota communities",
     section: "People and place",
     image: "community",
-    lead: "Use community briefs to prepare questions. Ask each person about their own experience, language and access preferences.",
+    lead: "Meet Minnesotans through their histories, traditions and contributions. Let people tell you what matters to them.",
     action: ["Find a community", "#directory"],
     group: "Plan a conversation",
     cards: [
@@ -443,8 +438,8 @@ export const hubs: Record<View, Hub> = {
     title: "Everyday practice",
     section: "One DSD Workplace",
     image: "plan",
-    lead: "Try a decision in a fictional workplace situation. Compare the effects of different choices and decide what you could try at work.",
-    action: ["Choose a situation", "#situations"],
+    lead: "Try a decision about services, partnerships or your workplace. See how each choice affects the people involved.",
+    action: ["Choose a situation", "#apply-title"],
     group: "Practice a decision",
     cards: [],
   },
