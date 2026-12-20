@@ -6,7 +6,7 @@ import { askCitationHref, isEquityPolicyCitation, isResearchCitation, isWebCitat
 import { useEffect, useRef, useState } from "react";
 import { AnswerText } from "./answer-text";
 import "./ask-chat.css";
-import { KellySpeaker, Listener, speechRecognitionAvailable } from "./ask-speech";
+import { KellySpeaker, Listener } from "./ask-speech";
 import { captureScreen } from "@/lib/ask/screen-context";
 import { MAX_ASK_FEEDBACK_SOURCES, ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
 
@@ -43,7 +43,6 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
   }
   // Ask (owner, 2026-12-01): the person can speak and see their words typed into the box, then send them; each
   // written answer can be read aloud in John's approved voice (owner, 2026-12-02; Kelly remains deployed as the fallback). There is no live voice conversation.
-  const [canDictate, setCanDictate] = useState(false);
   const [dictating, setDictating] = useState(false);
   const [reading, setReading] = useState<number | null>(null);
   const [autoRead, setAutoRead] = useState(automaticVoice);
@@ -57,7 +56,6 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
   }, [automaticVoice]);
   const speaker = useRef<KellySpeaker | null>(null);
   const listener = useRef<Listener | null>(null);
-  useEffect(() => { setCanDictate(speechRecognitionAvailable()); }, []);
   // The Ask page exists to take a question, so the cursor starts in the box. Only there:
   // the compact Ask that sits at the foot of every other page must not steal focus from
   // the page the person came to read, and must not move a screen reader mid-document.
@@ -75,7 +73,8 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
     const join = (text: string) => before ? `${before} ${text}` : text;
     listener.current = new Listener(text => takeQuestion(join(text)), text => { takeQuestion(join(text)); setDictating(false); }, message => { setError(message); setDictating(false); }, 4000);
     listener.current.start();
-    setDictating(true);
+    // Where the browser has no speech recognition, starting reports that in the message area and nothing is listening.
+    setDictating(listener.current.listening);
   }
   function stopReading() {
     speechVersion.current++;
@@ -287,9 +286,10 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
   }
 
   const clip = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 11.5 12.4 20a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.5 3.5 0 0 1 5 5l-9 9a1.5 1.5 0 0 1-2.1-2.1l8.2-8.2" /></svg>;
+  const plus = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>;
   const fileButton = <>
     <input ref={fileInput} type="file" id="ask-attachment" aria-hidden="true" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.tsv,.txt,.md,.rtf,.html,.htm,.json" className="ask-hidden-input" tabIndex={-1} onChange={event => { const next = event.target.files?.[0] ?? null; setFile(next); setAttachment(null); setError(""); }} />
-    <button type="button" className="ask-icon" onClick={() => fileInput.current?.click()} aria-label="Attach a file" title="Attach" disabled={busy}>{clip}</button>
+    <button type="button" className="ask-icon ask-attach" onClick={() => fileInput.current?.click()} aria-label="Attach a file" title="Attach a file" disabled={busy}>{plus}</button>
   </>;
 
 
@@ -308,17 +308,20 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
         placeholder={dictating ? "Listening…" : compact ? "Ask about this page. Leave out names and case details." : "Ask anything. Leave out names and case details."}
         onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); armSpeech(); e.currentTarget.form?.requestSubmit(); } }} />
       <div className="ask-composer-row">
-        {file || attachment ? <span className="ask-attached">{clip} {file?.name ?? attachment?.title}<button type="button" className="ask-remove" aria-label="Remove attachment" onClick={() => { setFile(null); setAttachment(null); if (fileInput.current) fileInput.current.value = ""; }} disabled={busy}>×</button></span> : null}
+        <span className="ask-start">
+          {fileButton}
+          {file || attachment ? <span className="ask-attached">{clip}<span className="ask-attached-name">{file?.name ?? attachment?.title}</span><button type="button" className="ask-remove" aria-label="Remove attachment" onClick={() => { setFile(null); setAttachment(null); if (fileInput.current) fileInput.current.value = ""; }} disabled={busy}>×</button></span> : null}
+        </span>
         <span className="ask-sr" role="status" aria-live="polite" aria-atomic="true">{status}</span>
         <span className="ask-icons">
-          {fileButton}
-          {canDictate ? <button type="button" className={dictating ? "ask-icon ask-read" : "ask-icon"} aria-pressed={dictating} onClick={toggleDictation} disabled={busy}
-            aria-label={dictating ? "Stop dictation" : "Dictate"} title={dictating ? "Stop" : "Dictate"}>{dictating ? stopIcon : mic}</button> : null}
+          {dictating ? <span className="ask-listening">Listening…</span> : null}
+          <button type="button" className={dictating ? "ask-icon ask-read" : "ask-icon"} aria-pressed={dictating} onClick={toggleDictation} disabled={busy}
+            aria-label={dictating ? "Stop dictation" : "Dictate"} title={dictating ? "Stop" : "Dictate"}>{dictating ? stopIcon : mic}</button>
           {/* Stop and Send are separate elements (distinct keys). If one button changed type in place, stopping
               would turn the pressed button into Send before the press finished and send the question again. */}
           {busy
             ? <button key="stop" className="ask-icon ask-send ask-stop" type="button" onClick={stopAnswer} aria-label="Stop this answer" title="Stop">{stopIcon}</button>
-            : <button key="send" className="ask-icon ask-send" type="submit" onClick={armSpeech} disabled={!ready} aria-disabled={!ready} aria-label="Send" title="Send">{send}</button>}
+            : <button key="send" className="ask-icon ask-send theme-plain" type="submit" onClick={armSpeech} disabled={!ready} aria-disabled={!ready} aria-label="Send" title="Send">{send}</button>}
         </span>
       </div>
       {note ? <p id="ask-note" className="ask-note ask-composer-note">{note}</p> : null}
