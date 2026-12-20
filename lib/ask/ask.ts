@@ -2,6 +2,7 @@ import { REASONING_GUIDANCE } from "./reasoning-guidance";
 import { researchQuery, shouldSearchResearch, shouldSearchWeb } from "./search-policy";
 import { responseShape, retrievalQuestion } from "./response-shape";
 import "server-only";
+import { TRIBAL_DEFERENCE_GUIDANCE, keepTribalDeference, tribalDeferenceApplies } from "./tribal-deference";
 import { groundOwnership, ownershipGuidance, ownershipRequest } from "./requested-ownership";
 import { answerFailedNotice } from "./answer-failed";
 import { coachingScope, keepStatedScope, scopeGuidance } from "./coaching-scope";
@@ -132,6 +133,8 @@ export async function ask(question: string, history: Array<{ question: string; a
   const answerHistory = requester || policy?.sourceUrl === DHS_EQUITY_POLICY_URL + "#page=5"
     ? history.map(turn => ({ question: turn.question, answer: "" }))
     : history;
+  // Tribal matters: the answer defers to the responsible offices, as the Tribal Nations guidance does.
+  const tribal = tribalDeferenceApplies(searchQuestion);
   const curriculum = developmentContext(searchQuestion, options.leadershipModule, options.learningTopic);
   const leadershipGuidance = [
     policyPracticeGuidance(policyContext),
@@ -142,6 +145,7 @@ export async function ask(question: string, history: Array<{ question: string; a
     outreach ? "For this disability-outreach task, use the linked One DSD disability outreach guide. The DHS Equity Policy applies across DHS." : "",
     outreach === "division" ? "Keep the answer and suggested questions with the DSD decision described. Identify the division staff who can act. The formal procedure comes from the agency policy." : "",
     outreach === "adoption" ? "Revisit who can authorize adoption in the new administration, its scope and the common policy conditions that apply." : "",
+    tribal ? TRIBAL_DEFERENCE_GUIDANCE : "",
     updateDue ? "Agree a reliable time for the employee to update the person on availability, including if the arrangement cannot yet be confirmed. Give a negotiable example, such as asking whether an update by 4 p.m. would work if the employee can meet that time. Use the person’s actual timing if provided. No call or appointment is guaranteed." : "",
   ].filter(Boolean).join("\n");
 
@@ -167,6 +171,7 @@ export async function ask(question: string, history: Array<{ question: string; a
     t = Date.now();
     const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + leadershipGuidance + webGuidance + researchGuidance + "\n" + shape.guidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress, shape.detailed));
     general.answer = applyCaseFacts(general.answer);
+    if (tribal) general.answer = keepTribalDeference(general.answer);
     if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: general.answer });
     mark("answer_ms", t);
     return finish(question, { answer: general.answer, citations: [], outcome: "answered", timings, retrieved: 0, related: [], followUps: suggestedQuestions(general.followUps) }, started, [], family);
@@ -206,7 +211,10 @@ export async function ask(question: string, history: Array<{ question: string; a
     try {
       const pool = passages.slice(0, RERANK_POOL);
       const scores = parseRerank(await respond({ model: MODELS.rerank(), instructions: RERANK_INSTRUCTIONS, input: rerankInput(question, pool.map(p => ({ id: p.passageId, title: p.parentTitle ? `${p.parentTitle} › ${p.title}` : p.title, content: p.content }))), json: true, timeoutMs: budget }));
-      chosen = applyRerank(pool, scores, EVIDENCE_COUNT);
+      // Re-ordering never drops a canonical source the question names: those passages keep their place at the front.
+      const pinned = passages.filter(p => p.canonicalSource).slice(0, EVIDENCE_COUNT);
+      const ranked = applyRerank(pool, scores, EVIDENCE_COUNT);
+      chosen = ranked.length || pinned.length ? [...pinned, ...ranked.filter(p => !pinned.includes(p))].slice(0, EVIDENCE_COUNT) : [];
       if (!chosen.length) chosen = passages.slice(0, 3);
     } catch (error) { console.error("rerank skipped; using search order", error instanceof Error ? error.message : error); }
   }
@@ -256,8 +264,11 @@ export async function ask(question: string, history: Array<{ question: string; a
   const grounded = dropUnsupportedSpecifics(complete.answer, complete.evidence, curriculum + attachment + screen);
   observeGuard("unsupported_specifics", complete.answer, grounded.text, timings);
   if (grounded.dropped) console.info(JSON.stringify({ event: "ask_dropped_unsupported", clauses: grounded.dropped }));
-  const checked = checkCitations(grounded.text, complete.evidence);
-  observeGuard("citations", grounded.text, checked.text, timings);
+  const cited = checkCitations(grounded.text, complete.evidence);
+  observeGuard("citations", grounded.text, cited.text, timings);
+  const checked = tribal
+    ? { ...cited, text: observeGuard("tribal_deference", cited.text, keepTribalDeference(cited.text), timings) }
+    : (skipGuard("tribal_deference", timings), cited);
   logGuards(timings);
   if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: checked.text });
   timings.uncited_sentences = checked.uncitedSentences;
