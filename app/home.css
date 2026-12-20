@@ -232,26 +232,6 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
    over it, which hid the bottom of the picture. Phones stack the photo above the text. */
 .od .pac-fullhero{position:relative;width:100%;margin:0 0 8px;padding:0;background:#eef2f6;border-bottom:0}
 .od .pac-fullhero-image{display:block;width:100%;max-width:none;height:auto;aspect-ratio:3/2;object-fit:contain}
-/* The welcome video fills its half of the banner, as the photograph does on One DHS. */
-.od .dsd-welcome-media{width:100%;height:auto;aspect-ratio:auto;justify-self:stretch;background:transparent;object-fit:initial}
-.dsd-welcome-transcript{max-height:20rem;max-width:min(28rem,85vw);overflow:auto;white-space:pre-wrap;font-weight:400;padding:8px}
-.dsd-welcome-frame{position:relative}
-.dsd-welcome-frame video{display:block;width:100%;height:auto;aspect-ratio:3 / 2;object-fit:cover}
-.dsd-welcome-intro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#073560;z-index:2}
-.dsd-welcome-intro img{display:block;width:100%;height:100%;object-fit:contain}
-.dsd-welcome-intro::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity .4s ease}
-.dsd-welcome-intro.is-fading::after{opacity:1}
-@media (prefers-reduced-motion:reduce){.dsd-welcome-intro::after{transition:none}}
-.dsd-avatar-label{position:absolute;bottom:3px;left:12px;color:#fff;font-size:9px!important;text-shadow:0 1px 3px #000;pointer-events:none}
-html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) .dsd-avatar-label{font-size:8px!important;font-weight:400!important}
-.dsd-welcome-play{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);min-height:44px;padding:0 24px;border:2px solid #fff;border-radius:999px;background:#0a3b60e8;color:#fff;font-size:1rem;font-weight:600;cursor:pointer}
-.dsd-welcome-play:focus-visible,.dsd-welcome-close:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #003865}
-/* The transcript opens under the video, where a reader expects it. */
-.od .dsd-welcome-more{margin:0;padding:6px 12px;text-align:left;font-size:.95rem;color:#12395c}
-html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) main .dsd-welcome-more{background:transparent!important;box-shadow:none!important;border:0!important}
-.od .dsd-welcome-more summary{cursor:pointer;font-weight:600;background:transparent!important;box-shadow:none!important;border:0!important}
-.dsd-welcome-close{position:absolute;z-index:3;right:3px;top:2px;border:1px solid #fff;border-radius:20px;background:#0a3b60e8;color:#fff;padding:6px 10px;cursor:pointer}
-.dsd-welcome-captions{height:5.5em;box-sizing:border-box;overflow:auto;display:flex;align-items:center;justify-content:center;text-align:center;color:#12395c;padding:8px}
 .od .pac-fullhero-title{padding:20px 20px 0}
 .od .pac-fullhero-lead{padding:14px 20px 24px}
 .od .pac-fullhero h1{color:var(--r-navy);margin:0;font-size:clamp(2rem,3.2vw,2.7rem);font-weight:600;line-height:1.1}
@@ -265,9 +245,6 @@ html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7) .pac-fu
   .od .pac-fullhero{display:grid;grid-template-columns:minmax(300px,1fr) auto;grid-template-rows:1fr auto auto 1fr;column-gap:40px;padding-left:max(24px,calc((100% - 1280px)/2 + 32px))}
   .od .pac-fullhero-photo{display:contents}
   .od .pac-fullhero-image{grid-column:2;grid-row:1 / -1;width:auto;height:min(calc(100svh - 172px), calc(62vw * 2 / 3))}
-  .od[data-unit="dsd"] .pac-fullhero{box-sizing:border-box;grid-template-columns:300px minmax(0,1fr);column-gap:40px;padding-right:0}
-  /* Same size rule as the One DHS photograph: as large as the screen allows, flush with the right edge. */
-  .od .dsd-welcome-media{width:min(100%, calc(min(100svh - 172px, 62vw * 2 / 3) * 1.5));height:auto;min-width:0;align-self:start;justify-self:end;margin-top:0}
   .od .pac-fullhero-title{grid-column:1;grid-row:2;padding:0}
   .od .pac-fullhero-lead{grid-column:1;grid-row:3;padding:14px 0 0}
 }

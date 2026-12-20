@@ -1,17 +1,16 @@
 import Link from "next/link";
 import introductionData from "@/data/program-introduction.json";
-import { isPlayable, type ProgramIntroduction } from "@/lib/program-introduction/types";
-import { ProgramIntroductionPlayer } from "@/components/program-introduction-player";
+import { type ProgramIntroduction } from "@/lib/program-introduction/types";
 
 const introduction = introductionData as ProgramIntroduction;
 
 /**
- * The program introduction, written out in full. A server component on purpose: with no recording
- * yet there is nothing to interact with, so the page carries no client JavaScript. The player is a
- * separate client component, mounted only once a recording exists.
+ * The program introduction, written out in full. A server component on purpose: there is nothing to
+ * interact with, so the page carries no client JavaScript. It is a page to read; the video player
+ * once prepared for it was removed with the avatar videos (owner, 2026-12-20,
+ * docs/RETIRED-AVATAR-VIDEOS.md).
  */
 export function ProgramIntroduction() {
-  const playable = isPlayable(introduction);
   const { segments, approxMinutes } = introduction;
   return <article className="program-introduction">
     <h2>What this introduction covers</h2>
@@ -22,9 +21,7 @@ export function ProgramIntroduction() {
     </ul>
     <p id="introduction-help">Twelve short segments, about {approxMinutes} minutes read end to end. Every segment is written out below with links to the pages it names. Read it in order for the whole picture, or take the one segment you came for.</p>
 
-    {playable
-      ? <ProgramIntroductionPlayer />
-      : <p className="introduction-note">This is the written introduction, and it is complete — it is the whole thing, not a summary of a recording. A narrated version is planned; when it is ready it will appear here, with captions and a transcript, and these segments will become its chapters.</p>}
+    <p className="introduction-note">This is the written introduction, and it is complete.</p>
 
     <nav aria-label="Introduction segments"><h2>The twelve segments</h2><ol className="introduction-contents">
       {segments.map(s => <li key={s.number}><a href={`#segment-${s.number}`}>{s.title}</a></li>)}

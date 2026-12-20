@@ -1002,19 +1002,3 @@ fieldset label {
  .mast .tools {position:static;gap:.5rem;max-width:100%}
  .mast .tool {width:3.5rem;height:3.5rem;font-size:.875rem}
 }
-
-.welcome-media {position:relative;min-width:0;background:#e8ebed}
-.welcome-bar {display:flex;align-items:center;gap:2rem;padding:.35rem 1rem;color:#12395c;font-weight:600}
-.welcome-bar button {background:transparent;color:inherit;padding:.45rem;border:0;cursor:pointer;text-decoration:underline}
-.transcript-copy {white-space:pre-wrap}
-.welcome-frame {position:relative}
-.welcome-frame .close-video,.avatar-label {position:absolute;top:.5rem;color:white;border:1px solid white;background:#003865ed;border-radius:2rem;padding:.5rem;font-size:.875rem}
-.close-video {right:.5rem;cursor:pointer}
-.avatar-label {left:.5rem}
-@media(min-width:821px) {
- .program-hero {grid-template-columns:300px minmax(0,1fr)}
- .welcome-media {width:68%;justify-self:center;margin-block:.35rem}
-}
-@media(min-width:821px) and (max-width:1050px) {
- .welcome-media {width:95%}
-}

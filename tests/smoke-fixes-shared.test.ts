@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+const has = (path: string) => existsSync(new URL(`../${path}`, import.meta.url));
 
 describe("Sources and further reading on a narrow screen", () => {
   it("wraps a long web address inside the panel", () => {
@@ -44,15 +45,12 @@ describe("Feedback form when the reply is not readable", () => {
 });
 
 describe("No icons outside the Ask box (owner, 2026-12-20)", () => {
-  it("labels the welcome video controls in words alone", () => {
-    const video = read("components/dsd-welcome-video.tsx");
-    expect(video).toContain("onClick={begin}>Watch</button>");
-    expect(video).toContain('aria-label="Watch the One DSD welcome video"');
-    expect(video).not.toMatch(/[▶►⏵]/);
-    // The transcript opens under the video, not in a bar above it.
-    expect(video.indexOf("dsd-welcome-more")).toBeGreaterThan(video.indexOf("dsd-welcome-frame"));
-    expect(video).not.toContain("dsd-welcome-bar");
-    expect(video).toContain("onClick={reset}>Close video</button>");
+  it("shows the team photograph on Home, with no welcome video controls (owner, 2026-12-20)", () => {
+    expect(has("components/dsd-welcome-video.tsx")).toBe(false);
+    const home = read("app/page.tsx");
+    expect(home).toContain("{heroImage}");
+    expect(home).not.toMatch(/DsdWelcomeVideo|[▶►⏵]/);
+    expect(read("app/home.css")).not.toMatch(/dsd-welcome|dsd-avatar/);
   });
   it("uses the browser's own disclosure marker on Approaches and Impact", () => {
     const css = read("app/approaches-and-impact/approaches-impact.css");

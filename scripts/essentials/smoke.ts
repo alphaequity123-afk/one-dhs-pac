@@ -152,11 +152,11 @@ try {
     const html = await res.text();
     if (anchor)
       assert(html.includes(`id="${anchor}"`), "Missing media section " + url);
-    if (path === "/?full=1")
-      assert(
-        html.includes("/media/one-dsd-welcome/v1/video.mp4"),
-        "Welcome video missing",
-      );
+    // The avatar videos were retired on 2026-12-20 (docs/RETIRED-AVATAR-VIDEOS.md).
+    assert(
+      !/one-dsd-welcome|program-walkthrough-dsd\/v1\/video/.test(html),
+      "Retired avatar video on " + url,
+    );
     if (path === "/audio-library")
       assert(html.includes("<audio"), "Audio player missing");
     if (path.startsWith("/trainings/"))

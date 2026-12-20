@@ -1,6 +1,5 @@
 import { briefGoals } from "./brief-goals.ts";
 import { application } from "./application.ts";
-import welcomeTranscript from "../../data/one-dsd-welcome-transcript.json" with { type: "json" };
 import {
   agencyDirectory,
   hubs,
@@ -193,7 +192,7 @@ export function render(view: View, options: Options = {}) {
             ["Find learning for my role", paths.work],
             ["Ask a question", "/ask"],
             ["Start a new role", "/onboarding"],
-            ["Watch the introduction", "/program-introduction"],
+            ["Read the introduction", "/program-introduction"],
             ["Find a planning tool", "/learn/tools"],
             ["Prepare for a conversation", "/culture-navigator"],
             ["Check the Culture Calendar", "/calendar"],
@@ -281,15 +280,7 @@ export function render(view: View, options: Options = {}) {
   <nav aria-label="Main navigation"><div class="wrap nav">${navigation.map(([key, label]) => `<a href="${href(paths[key])}"${key === view ? ' aria-current="page"' : inWorkplace && key === "workplace" ? ' aria-current="true"' : ""}>${label}</a>`).join("")}</div></nav></header>
  ${options.pathways ? `<aside hidden class="wrap return" id="trail" aria-label="Return to learning pathway" data-paths="${esc(JSON.stringify(Object.fromEntries(options.pathways.map((p) => [p.id, p.title]))))}" data-families="${JOB_FAMILIES.map((j) => j.id).join(",")}"><a href="/learn">Return to learning pathway</a></aside>` : ""}
  <main tabindex="-1" id="main">${view === "home" ? `<section class="program-hero" aria-label="People, Access and Culture">
- <div class="welcome-media">
- <div class="welcome-bar"><button type="button" data-open="transcript" aria-haspopup="dialog">Transcript</button><span>Welcome!</span></div>
- <div class="welcome-frame">
- <video controls playsinline preload="none" poster="/images/home/people-access-culture-hero-team-4k.jpg" aria-label="One DSD welcome video" src="${href("/media/one-dsd-welcome/v1/video.mp4")}">
- <track src="/captions/one-dsd-welcome.vtt" kind="captions" srclang="en" label="English" default>
- </video>
- <span class="avatar-label" hidden>This is an avatar</span>
- <button type="button" hidden class="close-video">Close video</button>
- </div></div>
+ <img class="team-photo" src="/images/home/people-access-culture-hero-team-4k.jpg" width="3840" height="2560" fetchpriority="high" alt="Nine colleagues of different ages and backgrounds smile together around a conference table.">
  <div class="program-title"><h1>${esc(hub.title)}</h1>
  <p class="tagline">A place to learn, practice and act.</p>
  <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
@@ -310,7 +301,7 @@ export function render(view: View, options: Options = {}) {
  ${link("Support", "/support")}${link("Accessibility", "/accessibility")}<a href="${full}">Full page</a>
  ${feedback ? '<button data-open="feedback-dialog">Page feedback</button>' : ""}
  <details><summary>All resources</summary><ul>${rows(reference)}</ul></details></div><small>Gary Banks, Equity and Inclusion Operations Consultant</small></div></footer>
- ${view === "home" ? dialog("transcript", "Welcome video transcript", `<div class="transcript-copy">${esc(welcomeTranscript)}</div>`) : ""}${menu}${search}${media}${idea}${feedback}${saved}<div id="toast" class="toast" role="status"></div>
+ ${menu}${search}${media}${idea}${feedback}${saved}<div id="toast" class="toast" role="status"></div>
  </body></html>`;
 }
 

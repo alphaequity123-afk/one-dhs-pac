@@ -25,8 +25,8 @@ export default function ProgramIntroductionPage() {
     {unit.id === "dsd" ? (
       <section className="introduction-note" aria-labelledby="dsd-equity-practice">
         <h2 id="dsd-equity-practice">Equity in practice</h2>
-        <p>A team reports that 90% finished online. Who is missing from that count? Join Gary Banks for a short introduction, examine the evidence and practice using the DHS Equity Analysis Toolkit.</p>
-        <p><a href="/dsd-equity-practice.html?v=386f42c">Start the practice case</a> · About 20 minutes · Fictional data</p>
+        <p>A team reports that 90% finished online. Who is missing from that count? Examine the evidence and practice using the DHS Equity Analysis Toolkit.</p>
+        <p><a href="/dsd-equity-practice.html?v=20261220">Start the practice case</a> · About 20 minutes · Fictional data</p>
       </section>
     ) : null}
     <ProgramIntroduction />

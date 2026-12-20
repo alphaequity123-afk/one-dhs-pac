@@ -132,10 +132,10 @@ describe("One DSD Essentials", () => {
         "/trainings/assertive-communication",
         "/learn/equity-in-practice",
         "/learn/leadership?full=1#style-courses",
-        "/?full=1",
-        "/walkthrough",
       ])
         expect(page).toContain(`href="${path}"`);
+      // The avatar videos are retired (owner, 2026-12-20): the menu no longer offers them.
+      expect(page).not.toMatch(/welcome video|video tour/i);
     }
   });
   it("keeps all pages directly accessible and assets local", () => {
@@ -229,7 +229,11 @@ it("labels every control on the compact pages in words, with no icons (owner, 20
   // Situations and values open with the browser's own disclosure marker.
   expect(render("practice")).toMatch(/<details id="[^"]+" name="practice">\s*<summary>[^<]+<\/summary>/);
   expect(render("start")).toContain("<summary>Dignity</summary>");
-  expect(render("home")).toContain('class="close-video">Close video</button>');
+  // Home shows the approved team photograph; the welcome video is retired (owner, 2026-12-20).
+  const home = render("home");
+  expect(home).toContain('<img class="team-photo" src="/images/home/people-access-culture-hero-team-4k.jpg"');
+  expect(home).not.toMatch(/one-dsd-welcome|This is an avatar|close-video|data-open="transcript"/);
+  expect(home).toContain('<a href="/program-introduction">Read the introduction</a>');
   const css = readFileSync(new URL("../public/essentials/style.css", import.meta.url), "utf8");
   expect(css).not.toMatch(/\.icon\b/);
   expect(css).not.toMatch(/\.round\b/);
