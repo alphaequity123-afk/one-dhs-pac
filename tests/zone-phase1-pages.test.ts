@@ -6,6 +6,7 @@ vi.mock("server-only", () => ({}));
 vi.mock("@/lib/db", () => ({ databaseConfigured: () => false, sql: () => { throw new Error("no database in tests"); } }));
 import Hub, { metadata as hubTitle } from "@/app/learn/equity-toolkit/resources/page";
 import { GET as toolkit } from "@/app/learn/equity-toolkit/route";
+import { GET as previousToolkit } from "@/app/learn/equity-toolkit/previous/route";
 import Goals, { generateMetadata as goalsTitle } from "@/app/learn/equity-toolkit/goals/page";
 import Practice from "@/app/learn/equity-toolkit/practice/page";
 import Apply from "@/app/learn/equity-toolkit/apply/page";
@@ -75,8 +76,13 @@ describe("pages moved from the original One DSD app (zone retirement phase 1)", 
     const dhs = await html(Hub());
     expect(hubTitle.title).toBe("Equity Analysis Toolkit resources");
     const agency = await (await toolkit()).text();
-    expect(agency).toContain('data-site="dhs"');
-    expect(agency).toContain("<b>One DHS</b>");
+    // The owner's toolkit player replaced the earlier interactive toolkit here on 2026-12-20.
+    expect(agency).toContain('src="/equity-toolkit-player/app.js"');
+    expect(agency).toContain("One DHS · Learn");
+    expect(agency).not.toContain(">Private<");
+    const earlier = await (await previousToolkit()).text();
+    expect(earlier).toContain('data-site="dhs"');
+    expect(earlier).toContain("<b>One DHS</b>");
     expect(dhs).toContain("Department of Human Services Equity Policy");
     expect(dhs).toContain('href="/practice/analysis-toolkit"');
     expect(dhs).not.toContain('href="/practice/clas"');
@@ -85,8 +91,9 @@ describe("pages moved from the original One DSD app (zone retirement phase 1)", 
     const dsd = await html(Hub());
     expect(hubTitle.title).toBe("Equity Analysis Toolkit resources");
     const division = await (await toolkit()).text();
-    expect(division).toContain('data-site="dsd"');
-    expect(division).toContain("<b>One DSD</b>");
+    expect(division).toContain('src="/equity-toolkit-player/app.js"');
+    expect(division).toContain("One DSD · Learn");
+    expect(division).toContain('src="/equity-toolkit-additions/introductions.js"');
     expect(dsd).toContain('href="/equity-review/toolkit"');
     expect(dsd).toContain('href="/practice/clas"');
   });
