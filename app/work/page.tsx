@@ -1,3 +1,4 @@
+import { rolePrompts } from "@/lib/workforce/brief-goals";
 import { PageBand } from "@/components/page-band";
 import Link from "next/link";
 import { byUnit, currentUnit } from "@/lib/unit";
@@ -60,6 +61,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       <section className="work-context" aria-labelledby="work-context-title">
         <h2 id="work-context-title">Resources for {info.title.toLowerCase()}</h2>
         <p className="meta">{info.typical_roles}</p>
+        <p className="reading">{rolePrompts[info.id].question} <a href={`/work#decision-${rolePrompts[info.id].area}`}>Try a decision for your role</a> · <a href="/work#brief-goals">Explore all work areas</a></p>
         {["policy-program", "licensing-integrity", "data-research", "finance-contracts", "managers", "supervisors"].includes(info.id) ? <p>For waiver, rate and program changes, start with the <Link href="/one-dsd/workplace/project-practice/policy-tools">HCBS policy and program tools</Link> or the <Link href="/practice/analysis-toolkit">analysis toolkit</Link>.</p> : null}
         <a href="#job-family">Change role or choose All staff</a>
       </section>
