@@ -16,7 +16,9 @@ describe("the program introduction", () => {
       expect(s.links.length, `segment ${s.number} has no links`).toBeGreaterThan(0);
       for (const link of s.links) {
         expect(link.href.startsWith("/"), `${link.href} is not a site path`).toBe(true);
-        expect(existsSync(`app${link.href}/page.tsx`), `${link.href} has no page`).toBe(true);
+        // A page, or a route handler that serves a complete document at that address, as the
+        // Equity Analysis Toolkit has done since December 18, 2026 (app/learn/equity-toolkit/route.ts).
+        expect(["page.tsx", "route.ts"].some(file => existsSync(`app${link.href}/${file}`)), `${link.href} has no page`).toBe(true);
       }
     }
   });
