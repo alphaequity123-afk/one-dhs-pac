@@ -8,6 +8,8 @@ type Props = {
   subject: string; objective?: string; context?: string;
   person?: Situation; portrait?: CSSProperties;
   transfer?: string;
+  /** The page already prints the objective just above; keep it in the field guide without repeating it here. */
+  objectiveShown?: boolean;
 };
 
 const courseSteps = ["Learn", "Practice", "Reflect", "Act"];
@@ -18,7 +20,7 @@ export function faceStyle(face: number): CSSProperties {
     backgroundPosition: (face % 6) * 20 + "% " + Math.floor(face / 6) * 20 + "%" };
 }
 
-export function InPractice({ subject, objective, context, person, portrait, transfer }: Props) {
+export function InPractice({ subject, objective, context, person, portrait, transfer, objectiveShown }: Props) {
   const brief = !!person;
   const story = person ?? courseSituation(subject + " " + (context ?? ""));
   const steps = brief ? briefSteps : courseSteps;
@@ -64,7 +66,7 @@ export function InPractice({ subject, objective, context, person, portrait, tran
     <h3 ref={heading} tabIndex={-1}>{step === "Learn" ? (brief ? "Explore the conversation" : "Start with the situation") :
       step === "Practice" ? "What would you do first?" : step === "Act" ? "Plan your next step" : "Think it through"}</h3>
     {step === "Learn" && <>
-      {objective && objective.trim() !== subject.trim() && <p>{objective}</p>}
+      {objective && !objectiveShown && objective.trim() !== subject.trim() && <p>{objective}</p>}
       {brief ? <>
         <p>This is one person’s story. Use the reading to prepare questions and give {story.name} room to answer.</p>
         <div className={styles.lenses}>{lenses.map(([name],i) => <button key={name} type="button" aria-pressed={i === look} onClick={() => setLook(i)}>{name}</button>)}</div>
