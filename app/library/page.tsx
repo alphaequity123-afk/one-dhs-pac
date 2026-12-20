@@ -83,14 +83,14 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
     {selected ? <p className="library-scope">Searching within: <strong>{selected.title}</strong>. <Link href={query ? `/library?q=${encodeURIComponent(query)}` : "/library"} prefetch={false}>Search all resources</Link></p> : null}
     {query && (!selected || selected.id === "leadership-learning") ? <LeadershipSearchResults query={query} /> : null}
     {query ? <>
-      <h2>{results.length ? `Top matching resources for “${query}”` : `No additional catalog results for “${query}”`}</h2>
+      <h2>{results.length ? `Top matching resources for “${query}”` : `No Library resources matched “${query}”`}</h2>
       {results.length ? <p className="meta">Showing {results.length} top {results.length === 1 ? "match" : "matches"}, up to 20 resources. This is a ranked selection; browse a collection to explore its full list.</p> : null}
-      {!results.length ? <p className="reading">Try a value, a work task, or a broader topic. If you selected a collection, <Link href={`/library?q=${encodeURIComponent(query)}`}>search across all collections</Link> to include related material.</p> : null}
-      <ul className="list">{results.map(hit => <li key={hit.passageId}>
+      {!results.length ? <p className="reading">Check the spelling, or try a broader topic, a work task or a program name. {selected ? <><Link href={`/library?q=${encodeURIComponent(query)}`}>Search across all collections</Link> to include related material. </> : null}If you have a question in mind, <Link href={`/ask?${new URLSearchParams({ draft: query })}`}>bring it to Ask</Link>.</p> : null}
+      {results.length ? <ul className="list">{results.map(hit => <li key={hit.passageId}>
         <Link href={`/r/${hit.slug}`}><strong>{hit.parentTitle ? `${hit.parentTitle} › ` : ""}{hit.title}</strong></Link>
         <div><span className="pill">{kindLabel(hit.kind)}</span>{hit.tier ? <span className={`pill ${hit.tier}`}>{tierLabel(hit.tier)}</span> : null}</div>
         <p>{hit.content.slice(0, 280)}…</p>
-      </li>)}</ul>
+      </li>)}</ul> : null}
     </> : selected ? <section id="collection-results" className="library-results" aria-labelledby="collection-results-title">
       <h2 id="collection-results-title">Resources in this collection</h2>
       <p className="meta">{listing.length ? `Showing ${offset + 1}–${offset + listing.length} of ${selected.count.toLocaleString("en-US")} resources` : "No resources are available on this page. Return to the collection’s first page."}</p>

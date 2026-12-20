@@ -5,7 +5,11 @@ import { keywordQuery } from "./text";
 import { staffVisible } from "./staff-visibility";
 import { aiConfigured, embed } from "@/lib/ask/openai";
 
-/** Filter before ranking and limiting, so background material cannot crowd out visible results. */
+/**
+ * Filter before ranking and limiting, so background material cannot crowd out visible results.
+ * A search with no word found in any visible passage returns nothing, so the page can say that nothing matched
+ * instead of listing unrelated resources.
+ */
 export async function searchLibrary(question: string, collection?: string, includeReferences = false, semantic = true) {
   const db = sql();
   let vector: number[] | null = null;
@@ -25,7 +29,11 @@ export async function searchLibrary(question: string, collection?: string, inclu
     ), semantics as (
       select p.id, row_number() over (order by p.embedding <=> ${embedding}::vector, p.id) as rank
       from passages p join visible v on v.id = p.resource_id
-      where ${embedding}::vector is not null and p.embedding is not null order by rank limit 80
+      where ${embedding}::vector is not null and p.embedding is not null
+        -- Meaning-based search always has a nearest passage, even for a word that appears nowhere. It adds to and
+        -- reorders real matches; when no passage contains any of the words, the search reports no results.
+        and exists (select 1 from keywords)
+      order by rank limit 80
     ), scored as (
       select coalesce(k.id, s.id) as id, coalesce(1.0 / (60 + k.rank), 0) + coalesce(1.0 / (60 + s.rank), 0) as score
       from keywords k full outer join semantics s on s.id = k.id
