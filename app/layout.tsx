@@ -4,6 +4,7 @@ import "./unified.css";
 import "./recovered-theme.css";
 import "./text-standard.css";
 import "./calm-theme.css";
+import "./finish.css";
 import "./print.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
