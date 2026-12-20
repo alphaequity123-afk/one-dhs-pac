@@ -34,3 +34,31 @@ describe("Ask: focus after sending", () => {
     expect(form).toMatch(/role="status" aria-live="polite" aria-atomic="true">\{status\}/);
   });
 });
+
+describe("Ask: long questions and corrected errors", () => {
+  it("does not let the browser cut a long question off without a message", () => {
+    const box = form.slice(form.indexOf('<textarea id="ask-question"'), form.indexOf("/>", form.indexOf('<textarea id="ask-question"')));
+    expect(box).not.toContain("maxLength");
+    expect(box).toContain("onChange={e => takeQuestion(e.target.value)}");
+  });
+  it("says so, on the page and to a screen reader, when a question is shortened to 2,000 characters", () => {
+    const take = body("takeQuestion");
+    expect(take).toContain("setQuestion(text.slice(0, MAX_QUESTION)); tell(SHORTENED);");
+    expect(form).toContain("const MAX_QUESTION = 2000;");
+    expect(form).toMatch(/const SHORTENED = "Your question was shortened to 2,000 characters/);
+    expect(form).toContain("const tell = (text: string) => { setNote(text); setStatus(text); };");
+    expect(form).toContain('{note ? <p id="ask-note"');
+    expect(form).toContain('note ? "ask-note" : ""');
+  });
+  it("applies the same rule to dictated words", () => {
+    expect(body("toggleDictation")).toContain("takeQuestion(join(text))");
+    expect(body("toggleDictation")).not.toContain(".slice(0, 2000)");
+  });
+  it("shows a character count as the question nears the limit", () => {
+    expect(form).toContain("const nearLimit = question.length >= MAX_QUESTION - 200;");
+    expect(form).toContain('{question.length.toLocaleString("en-US")} of 2,000 characters');
+  });
+  it("clears an earlier error as soon as the person edits the question", () => {
+    expect(body("takeQuestion")).toMatch(/^[^\n]*\n\s*setError\(""\);/);
+  });
+});
