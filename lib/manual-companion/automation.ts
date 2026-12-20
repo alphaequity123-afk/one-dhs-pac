@@ -3,6 +3,8 @@
  * own open workspace: nothing is stored, sent or scheduled on a server. Reminders leave the
  * application only as a calendar file the person chooses to download and open.
  */
+import { currentUnit } from '../unit';
+
 export type FollowUp = { id: string; page: string; area: string; question: string; finding: string; owner: string; status: 'Open' | 'Ready to discuss' | 'Follow-up needed' | 'Closed'; note: string; due?: string };
 
 export const POLICY_STAGES = ['Scope', 'Sources and requirements', 'Impact', 'Options', 'Implementation', 'Evaluation'] as const;
@@ -97,5 +99,5 @@ export function calendarFile(items: readonly FollowUp[], stamp = new Date()) {
       `SUMMARY:${esc(summary)}`, ...(description ? [`DESCRIPTION:${esc(description)}`] : []), 'TRANSP:TRANSPARENT',
       'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(summary)}`, 'TRIGGER:-P1D', 'END:VALARM', 'END:VEVENT'];
   });
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//One DSD//Practice Companion//EN', 'CALSCALE:GREGORIAN', ...events, 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//${currentUnit().short}//Practice Companion//EN`, 'CALSCALE:GREGORIAN', ...events, 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
 }

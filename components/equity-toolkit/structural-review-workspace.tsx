@@ -4,10 +4,18 @@ import { useEffect, useRef, useState } from "react";
 import { STRUCTURAL_GUIDANCE, STRUCTURAL_STEPS, type StructuralField, type StructuralStepId } from "@/lib/structural-review/content";
 import { freshStructuralDraft, isStructuralCalendarDate, parseStructuralDraft, structuralChecks, structuralProgress, structuralRouteWarning, STRUCTURAL_DRAFT_MAX_BYTES, STRUCTURAL_FIELD_MAX_LENGTH, STRUCTURAL_TABLE_MAX_ROWS, type StructuralDraft, type StructuralValue } from "@/lib/structural-review/draft";
 import { structuralRecordText, structuralReportHtml } from "@/lib/structural-review/report";
+import { currentUnit } from "@/lib/unit";
 import styles from "./structural-review-workspace.module.css";
 
 export const STRUCTURAL_DRAFT_KEY = "one-dsd-structural-review-draft";
 export const STRUCTURAL_IMPORT_LIMIT = STRUCTURAL_DRAFT_MAX_BYTES;
+/** Download names carry the name of the application the person is using ("One-DHS-Structural-Review.docx"). */
+export function structuralFileName(kind: "report-html" | "report-word" | "working-copy" | "notes", unitShort = currentUnit().short) {
+  const unit = unitShort.replace(/\s+/g, "-");
+  if (kind === "notes") return `${unit.toLowerCase()}-structural-review-notes.txt`;
+  if (kind === "working-copy") return `${unit}-Structural-Review-Working-Copy.json`;
+  return `${unit}-Structural-Review.${kind === "report-word" ? "docx" : "html"}`;
+}
 const SUMMARY = STRUCTURAL_STEPS.length;
 
 function text(value: StructuralValue | undefined) { return typeof value === "string" ? value : ""; }
@@ -147,19 +155,19 @@ export function StructuralReviewWorkspace() {
     try {
       const snapshot = parseStructuralDraft(draftNow.current);
       if (format === "notes") {
-        download(new Blob([structuralRecordText(snapshot)], { type: "text/plain;charset=utf-8" }), "one-dsd-structural-review-notes.txt");
-        setNotice("Analysis notes download requested. You can upload this file in the Consultant Workspace.");
+        download(new Blob([structuralRecordText(snapshot)], { type: "text/plain;charset=utf-8" }), structuralFileName("notes"));
+        setNotice("Analysis notes download requested. Check your downloads.");
       } else if (format === "word") {
         const { structuralWordBlob } = await import("@/lib/structural-review/word-report");
-        download(await structuralWordBlob(snapshot), "One-DSD-Structural-Review.docx");
+        download(await structuralWordBlob(snapshot), structuralFileName("report-word"));
         countFinishedReview();
         setNotice("Word report download requested. Check your downloads.");
       } else if (format === "copy") {
-        download(new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" }), "One-DSD-Structural-Review-Working-Copy.json");
+        download(new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" }), structuralFileName("working-copy"));
         setNotice("Working copy download requested. Keep it to reopen and continue editing.");
       } else {
         const report = new Blob([structuralReportHtml(snapshot)], { type: "text/html" });
-        const file = new File([report], "One-DSD-Structural-Review.html", { type: "text/html" });
+        const file = new File([report], structuralFileName("report-html"), { type: "text/html" });
         if (format === "share" && navigator.canShare?.({ files: [file] }) && navigator.share) {
           try { await navigator.share({ files: [file], title: "Structural equity review" }); countFinishedReview(); setNotice("Report shared through your chosen application."); return; }
           catch (failure) { if (failure instanceof DOMException && failure.name === "AbortError") { setNotice("Sharing cancelled. Your work is unchanged."); return; } }
