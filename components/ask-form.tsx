@@ -1,5 +1,5 @@
 "use client";
-import { withoutInlineCitations } from "@/lib/ask/answer-display";
+import { plainAnswerText } from "@/lib/ask/answer-display";
 import Link from "next/link";
 import type { AskNavigation } from "@/lib/ask/policy-navigation";
 import { askCitationHref, isEquityPolicyCitation, isResearchCitation, isWebCitation } from "@/lib/ask/citation-href";
@@ -204,8 +204,9 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   const [actionNote, setActionNote] = useState<{ turn: number; text: string } | null>(null);
   /** The answer as plain text, with its sources, ready to paste into an email, a document or a message. */
   function answerAsText(turn: Turn) {
-    const answer = withoutInlineCitations(turn.answer);
-    const sources = turn.citations.map(c => `- ${c.parentTitle ? `${c.parentTitle} › ` : ""}${c.title} — ${new URL(askCitationHref(c), window.location.origin).href}`);
+    const answer = plainAnswerText(turn.answer);
+    // Sources read as they do on the page, without the "Web:" and "Research:" labels used to sort them.
+    const sources = turn.citations.map(c => `\u2022 ${c.parentTitle ? `${c.parentTitle} › ` : ""}${c.title.replace(/^(?:Web|Research):\s*/, "")} — ${new URL(askCitationHref(c), window.location.origin).href}`);
     return [turn.question, "", answer, ...(sources.length ? ["", "Sources", ...sources] : [])].join("\n");
   }
   async function copyAnswer(turn: Turn, i: number) {

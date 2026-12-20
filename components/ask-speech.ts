@@ -7,6 +7,8 @@
 export function speakable(text: string): string {
   return text
     .replace(/\[(\d+(?:\s*,\s*\d+)*)\]/g, "")
+    // Removing a citation mark must not leave a space before the punctuation that followed it.
+    .replace(/[ \t]+([,.;:!?])/g, "$1")
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
     .replace(/^#{1,6}\s*/gm, "")
     .replace(/^\s*[-*•]\s+/gm, "")
