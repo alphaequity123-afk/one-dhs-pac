@@ -62,10 +62,17 @@ export function presignGet(config: BucketConfig, key: string, expiresSeconds = 3
 
 const KEY = /^[a-z0-9-]+\/v\d+\/(video\.mp4|audio\.mp3|poster\.png|captions\.vtt|transcript\.txt|chapters\.json)$/;
 
+/**
+ * The retired One DSD walkthrough video (docs/RETIRED-AVATAR-VIDEOS.md) shows the program owner's name on its
+ * title card and slides, so its video, poster, captions, transcript and chapters are no longer served (owner
+ * rule, 2026-12-20). Its audio-only recording stays available.
+ */
+const RETIRED = /^program-walkthrough-dsd\/v\d+\/(?!audio\.mp3$)/;
+
 /** Only course media files of the known shapes may be requested. */
 export function mediaKey(segments: string[]): string | null {
   const key = segments.join("/");
-  return KEY.test(key) ? key : null;
+  return KEY.test(key) && !RETIRED.test(key) ? key : null;
 }
 
 export const TEXT_TYPES: Record<string, string> = {
