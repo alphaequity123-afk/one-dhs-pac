@@ -9,14 +9,68 @@ export function shouldSearchWeb(question: string, options: { attachment?: boolea
  return true;
 }
 
+const ASKS_TO_VERIFY = /\b(?:verif(?:y|ied|ication)|confirm(?:ed)? (?:with|from|against)|double[- ]check|fact[- ]check|look(?:ing)? (?:it |this |that )?up|search (?:the )?(?:web|internet|online)|up[- ]to[- ]date|(?:official|outside|external|primary|current|reliable) sources?|cite (?:a |an |the |your )?sources?)\b/i;
+const ASKS_FOR_CURRENT = /\b(?:latest|current(?:ly)?|most recent|as of (?:today|now|this year)|this year|right now|today)\b/i;
+/** A law, court decision or program named by its title, or a figure an agency sets each year. */
+const NAMED_LAW_OR_PROGRAM = /\b(?:[A-Z][\w'’.-]*(?: (?:of|for|and|the|with|in|on|[A-Z][\w'’.-]*))* (?:Act|Amendments?|Plan|Program|Rule|Decision|Waiver|Order|Statutes?|Code|Guidelines?|Standards?)|Olmstead|Title [IVX]+|Section \d+|\d+ (?:U\.?S\.?C\.?|C\.?F\.?R\.?)|Minn(?:esota|\.) (?:Stat(?:utes?|\.)|Rules?))\b/;
+const NAMED_FIGURE = /\b(?:poverty (?:guidelines?|level|line)|minimum wage|mileage rate|income (?:limits?|guidelines?|standards?)|asset limits?|benefit amounts?|cost[- ]of[- ]living adjustment|payment (?:rates?|standards?)|reimbursement rates?|FPL|FPG|COLA)\b/i;
+
+/** The person asked, in so many words, for the answer to be checked against an outside source. */
+export function asksToVerify(question: string): boolean {
+ return ASKS_TO_VERIFY.test(question);
+}
+
+/**
+ * The question depends on an outside fact: the person asked for it to be verified or looked up, asked for what is
+ * current or latest, or named a law, a program or a figure that only its publisher can state. When the first web
+ * search finds nothing for such a question it is tried once more, in different words.
+ */
+export function asksForOutsideCheck(question: string): boolean {
+ return ASKS_TO_VERIFY.test(question) || ASKS_FOR_CURRENT.test(question) || NAMED_LAW_OR_PROGRAM.test(question) || NAMED_FIGURE.test(question);
+}
+
+/**
+ * The same question put to the web search a second time, in different words: the request to verify is taken out
+ * (the search treats it as an instruction to itself), and the search is pointed at whoever sets or publishes the fact.
+ * Nothing is added that the person did not write.
+ */
+export function reformulatedWebQuestion(question: string): string {
+ const [asked, ...notes] = question.split(/\n\n(?=\(The person is reading a page titled )/);
+ const core = asked
+  .replace(/\b(?:please |can you |could you |kindly )?(?:verify|confirm|double[- ]check|fact[- ]check)(?: (?:this|that|it))?(?: (?:with|from|against|using) (?:a |an |the )?(?:current |official |outside |external |primary |reliable )*sources?)?[.!?]?/gi, " ")
+  .replace(/\b(?:please |can you |could you )?(?:look (?:it|this|that) up|search (?:the )?(?:web|internet|online)(?: for (?:it|this|that))?)[.!?]?/gi, " ")
+  .replace(/\s+([.,;:!?])/g, "$1").replace(/\s+/g, " ").trim() || asked.trim();
+ return `${core}\n\nSearch again with different words. Find the page of the agency, court, legislature or organization that sets or publishes this, and report exactly what that page states, with the year or effective date it gives.${notes.length ? `\n\n${notes.join("\n\n")}` : ""}`;
+}
+
 /**
  * Published research (OpenAlex) is searched only when the person is asking what studies show.
  * EXPLICIT wording names research itself. IMPLIED wording asks about evidence or whether a practice works,
  * which a policy or procedure question can also use ("what evidence do I need to submit"), so it does not count there.
  */
-const EXPLICIT_RESEARCH = /\b(?:peer[- ]reviewed|meta[- ]?analys[ei]s|systematic reviews?|literature review|(?:research|academic|scientific|scholarly) (?:literature|evidence|findings?|studies|papers?|articles?)|scholarly|empirical(?:ly)?|(?:evidence|research)[- ]based|randomi[sz]ed|(?:published|recent|current|existing|any|cite|citing|find|show me|is there|are there|what|which)\s+(?:\w+\s+){0,2}?(?:research|studies)|(?:does|do|did|has|have) (?:the |any )?(?:research|studies|science)|research (?:says?|shows?|suggests?|finds?|found|indicates?|supports?|on|about|into|behind|for)|stud(?:y|ies) (?:says?|shows?|suggests?|finds?|found|indicates?|supports?|on|about|of)|(?:backed|supported|informed) by (?:research|studies|science))\b/i;
+const EXPLICIT_RESEARCH = new RegExp("\\b(?:" + [
+ "peer[- ]reviewed", "meta[- ]?analys[ei]s", "systematic reviews?", "literature review",
+ "(?:research|academic|scientific|scholarly) (?:literature|evidence|findings?|studies|papers?|articles?)",
+ "scholarly", "empirical(?:ly)?", "(?:evidence|research)[- ](?:based|backed|informed|supported)", "randomi[sz]ed",
+ "(?:published|recent|current|existing|any|cite|citing|find|show me|is there|are there|what|which)\\s+(?:\\w+\\s+){0,2}?(?:research|studies)",
+ "(?:does|do|did|has|have) (?:the |any )?(?:research|studies|science)",
+ "research (?:says?|shows?|suggests?|finds?|found|indicates?|supports?|tells?|on|about|into|behind|for)",
+ "stud(?:y|ies) (?:says?|shows?|suggests?|finds?|found|indicates?|supports?|on|about|of)",
+ "(?:backed|supported|informed) by (?:research|studies|science)",
+ // Natural phrasings added 2026-12-20: "according to research", "researchers have found", "what does the literature say", "has this been studied".
+ "according to (?:the |recent |current |published |some |most )?(?:research|studies|science|literature|researchers)",
+ "researchers (?:have |has )?(?:say|said|found|shown|show|suggest|suggested|learned|concluded|conclude)",
+ "(?:the )?(?:science|literature) (?:says?|shows?|suggests?|finds?|found|indicates?|supports?|behind)",
+ "(?:been|being) (?:studied|researched)",
+ "known from (?:the )?(?:research|studies|literature)",
+].join("|") + ")\\b", "i");
 const IMPLIED_RESEARCH = /\b(?:evidence (?:base|for|that|on|behind|about|supports?|suggests?|shows?|says?)|(?:is there|any|scientific|strong(?:er)?|good|best|what) evidence|how effective|effectiveness|efficacy|what works|proven to|(?:does|do|is|are) (?:\w+\s+){1,6}?(?:work|help|improve|reduce|increase|effective))\b/i;
 const POLICY_OR_PROCEDURE = /\b(?:polic(?:y|ies)|procedures?|require[sd]?|requirements?|eligib\w*|deadlines?|statutes?|rules?|laws?|legal\w*|regulat\w*|bulletins?|forms?|approv\w*|appeals?|benefits?|waivers?|licens\w*|contracts?|submit|apply|allowed|effective (?:date|on|in|from|as of|january|february|march|april|may|june|july|august|september|october|november|december))\b/i;
+
+/** The person asked for research or studies in so many words, rather than asking whether something works. */
+export function asksForResearch(question: string): boolean {
+ return EXPLICIT_RESEARCH.test(question);
+}
 
 export function shouldSearchResearch(question: string, options: { attachment?: boolean; pagePath?: string } = {}): boolean {
  if (options.attachment) return false;

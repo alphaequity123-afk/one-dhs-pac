@@ -157,7 +157,7 @@ describe("OpenAlex search", () => {
     await searchResearch("psychological safety teams", { fetch: (async () => json({ results: [work(1)] })) as never, env, sleep });
     expect(log).toHaveBeenCalledTimes(1);
     const line = String(log.mock.calls[0][0]);
-    expect(JSON.parse(line)).toMatchObject({ event: "ask_research_search", outcome: "ok", status: 200, found: 1 });
+    expect(JSON.parse(line)).toMatchObject({ event: "ask_research_search", outcome: "ok", status: "ok", http_status: 200, found: 1 });
     expect(line).not.toMatch(/psychological|safety|teams/);
   });
 });

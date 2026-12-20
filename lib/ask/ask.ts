@@ -16,6 +16,7 @@ import { sql } from "@/lib/db";
 import { logGuards, observeGuard, skipGuard } from "./guards";
 import { MODELS, aiConfigured, respond, respondStream } from "./openai";
 import { searchWeb, webQuestion, type WebFinding } from "./web-search";
+import { recordSearchStatus, researchUnavailableNote, searchStatusOf, webUnavailableGuidance, type Searched } from "./search-status";
 import { researchEnabled, searchResearch, type ResearchWork } from "./openalex";
 import { graphContext, relatedFor, retrieve, type RelatedResource, type RetrievedPassage } from "./retrieve";
 import { COMPETENCIES, JOB_FAMILIES } from "@/lib/workforce/matrix";
@@ -163,9 +164,12 @@ export async function ask(question: string, history: Array<{ question: string; a
   timings.research_sources = research.length;
   timings.web_ms = Date.now() - webStarted;
   timings.web_sources = web.length;
+  // How each outside search went (found, nothing found, not reachable, out of time…), for the timings and for the answer.
+  const webStatus = searchStatusOf(web, aiConfigured() && wantsWeb), researchStatus = searchStatusOf(research, Boolean(researchTopic));
+  recordSearchStatus(timings, { web: webStatus, research: researchStatus, webRetried: (web as Searched<WebFinding>).retried });
   console.info(JSON.stringify({ event: "ask_web", web_ms: timings.web_ms, web_sources: web.length }));
-  const webGuidance = web.length ? WEB_GUIDANCE : wantsWeb ? "\nExternal research did not provide usable sources within the response window. Do not claim that current facts were verified. If the question needs current verification, say briefly what remains unverified and identify an appropriate official source to check." : "";
-  const researchGuidance = research.length ? RESEARCH_GUIDANCE : researchTopic ? RESEARCH_UNAVAILABLE_GUIDANCE : "";
+  const webGuidance = web.length ? WEB_GUIDANCE : wantsWeb ? webUnavailableGuidance(webStatus, question) : "";
+  const researchGuidance = research.length ? RESEARCH_GUIDANCE : researchTopic ? RESEARCH_UNAVAILABLE_GUIDANCE + researchUnavailableNote(researchStatus, question) : "";
   // A person who asks always gets an answer in words. With nothing in the library, on the web or in published research, the answer comes from general knowledge.
   if (!passages.length && !policy && !web.length && !research.length) {
     t = Date.now();
