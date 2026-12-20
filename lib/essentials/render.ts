@@ -1,3 +1,4 @@
+import { application } from "./application.ts";
 import {
   hubs,
   navigation,
@@ -298,7 +299,7 @@ export function render(view: View, options: Options = {}) {
  <main tabindex="-1" id="main">${view === "home" ? `<section class="program-hero" aria-label="People, Access and Culture">
  <img class="team-photo" src="/images/home/people-access-culture-hero-team-4k.jpg" width="3840" height="2560" fetchpriority="high" alt="Nine colleagues of different ages and backgrounds smile together around a conference table.">
  <div class="program-title"><h1>${esc(hub.title)}</h1>
- <p class="tagline">A place to learn, plan and act.</p>
+ <p class="tagline">A place to learn, practice and act.</p>
  <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
  <a class="primary" href="${href(target)}">${icon("grid")}${cta}</a></div>
  </section>` : `<div class="banner"><div class="wrap hero">
@@ -306,7 +307,7 @@ export function render(view: View, options: Options = {}) {
  <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${icon(view === "inside" ? "idea" : view === "library" ? "search" : view === "work" ? "brief" : view === "learn" ? "book" : "grid")}${cta}</a></div>
  <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
  </div></div>`}
- <div class="wrap content">${guidedVideo(view, href(paths.communities))}${news}${catalog}${fiveValues}${roles}${library}${view === "practice" ? practice() : ""}${cards}${tasks}
+ <div class="wrap content">${guidedVideo(view, href(paths.communities))}${news}${view === "communities" ? application(view, false, href, esc) : ""}${catalog}${fiveValues}${roles}${library}${view === "practice" ? application(view, false, href, esc) + practice() : ""}${cards}${tasks}${view !== "practice" && view !== "communities" ? application(view, false, href, esc) : ""}
  <section class="ask-panel" aria-labelledby="prompt-title">
  <div><h2 id="prompt-title">Ask about this page</h2><p>“${esc(questions[view])}”</p>
  <p class="note">Edit this question or write your own before sending.</p></div>

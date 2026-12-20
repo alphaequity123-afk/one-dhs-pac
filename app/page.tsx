@@ -53,7 +53,7 @@ export default function HomePage() {
         {heroImage}
         <div className="pac-fullhero-title">
           <h1 id="home-title">People, Access and Culture</h1>
-          <p className="home-tagline">A place to learn, plan and act.</p>
+          <p className="home-tagline">A place to learn, practice and act.</p>
         </div>
       </div>
       <div className="pac-fullhero-lead">
