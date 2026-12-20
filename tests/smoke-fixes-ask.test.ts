@@ -65,7 +65,10 @@ describe("Ask: long questions and corrected errors", () => {
 
 describe("Ask: stopping an answer in progress", () => {
   it("offers a named, keyboard-reachable Stop button in place of Send while an answer is being written", () => {
-    expect(form).toMatch(/\{busy\s*\?\s*<button className="ask-icon ask-send ask-stop" type="button" onClick=\{stopAnswer\} aria-label="Stop this answer" title="Stop">/);
+    expect(form).toMatch(/\{busy\s*\?\s*<button key="stop" className="ask-icon ask-send ask-stop" type="button" onClick=\{stopAnswer\} aria-label="Stop this answer" title="Stop">/);
+  });
+  it("keeps Stop and Send as separate buttons, so stopping cannot send the question again", () => {
+    expect(form).toMatch(/: <button key="send" className="ask-icon ask-send" type="submit"/);
   });
   it("cancels the request the person started", () => {
     expect(body("stopAnswer")).toContain("stoppedByPerson.current = true;");

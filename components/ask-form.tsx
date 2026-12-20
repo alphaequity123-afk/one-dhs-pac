@@ -268,9 +268,11 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
           {fileButton}
           {canDictate ? <button type="button" className={dictating ? "ask-icon ask-read" : "ask-icon"} aria-pressed={dictating} onClick={toggleDictation} disabled={busy}
             aria-label={dictating ? "Stop dictation" : "Dictate"} title={dictating ? "Stop" : "Dictate"}>{dictating ? stopIcon : mic}</button> : null}
+          {/* Stop and Send are separate elements (distinct keys). If one button changed type in place, stopping
+              would turn the pressed button into Send before the press finished and send the question again. */}
           {busy
-            ? <button className="ask-icon ask-send ask-stop" type="button" onClick={stopAnswer} aria-label="Stop this answer" title="Stop">{stopIcon}</button>
-            : <button className="ask-icon ask-send" type="submit" disabled={!ready} aria-disabled={!ready} aria-label="Send" title="Send">{send}</button>}
+            ? <button key="stop" className="ask-icon ask-send ask-stop" type="button" onClick={stopAnswer} aria-label="Stop this answer" title="Stop">{stopIcon}</button>
+            : <button key="send" className="ask-icon ask-send" type="submit" disabled={!ready} aria-disabled={!ready} aria-label="Send" title="Send">{send}</button>}
         </span>
       </div>
       {note ? <p id="ask-note" className="ask-note ask-composer-note">{note}</p> : null}
