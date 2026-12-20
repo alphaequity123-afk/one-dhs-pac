@@ -50,3 +50,20 @@ describe("Library: including program and policy references", () => {
     expect(await render({})).toContain('<a href="/library?scope=all">Include program and policy references</a>');
   });
 });
+
+describe("Library: a collection that does not exist", () => {
+  it("says the collection could not be found instead of silently showing the Library home", async () => {
+    const html = await render({ collection: "does-not-exist" });
+    expect(html).toContain("That collection could not be found. It may have been renamed, or it may hold only program and policy references, which are not included right now. You can choose a collection on this page or search the Library.");
+    expect(html).toContain("Browse collections");
+    expect(html).toContain('<a href="/library?collection=does-not-exist&amp;scope=all">Include program and policy references</a>');
+  });
+  it("does not blame the excluded references once they are included", async () => {
+    const html = await render({ collection: "does-not-exist", scope: "all" });
+    expect(html).toContain("That collection could not be found. It may have been renamed. You can choose");
+  });
+  it("shows no such note for a collection that exists or when none was asked for", async () => {
+    expect(await render({ collection: "minnesota-communities" })).not.toContain("could not be found");
+    expect(await render({})).not.toContain("could not be found");
+  });
+});
