@@ -19,14 +19,9 @@ export const views = Object.keys(paths) as View[];
 export const viewOf = (path: string) =>
   views.find((key) => paths[key] === path);
 export const navigation: [View, string][] = [
-  ["home", "Home"],
-  ["work", "Your work"],
-  ["areas", "Across DHS"],
-  ["learn", "Learn"],
-  ["leadership", "Leadership"],
-  ["workplace", "Workplace"],
-  ["communities", "Communities"],
-  ["topics", "Topics A–Z"],
+  ["home", "Home"], ["learn", "Learn"], ["practice", "Practice"], ["work", "Act"],
+  ["areas", "Across DHS"], ["leadership", "Leadership"], ["workplace", "Workplace"],
+  ["communities", "Communities"], ["topics", "Topics A–Z"],
 ];
 export const recordings = [
   ["Watch the step-by-step demonstrations", "/user-guide#demonstrations-title"],

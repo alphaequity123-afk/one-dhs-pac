@@ -1,0 +1,2 @@
+for(const panel of document.querySelectorAll(".guided-clip"))panel.addEventListener("toggle",()=>{if(!panel.open)panel.querySelector("video")?.pause()})
+document.addEventListener("play",event=>{for(const el of document.querySelectorAll("audio,video"))if(el!==event.target)el.pause()},true)
