@@ -28,6 +28,9 @@ describe("approved Part 2 release", () => {
     expect(transcript).toContain("Here are two questions to use in practice.");
     expect(transcript).toContain("Pause here if you would like more time before the response.");
     expect(transcript).not.toContain("<h4>Questions to ask</h4>");
-    expect(html).toContain("/media/assertive-communication/v3/video.mp4");
+    // The course page no longer carries the video player (owner direction, December 13, 2026,
+    // docs/COURSE-BRIEF-HANDOFF.md); the approved release stays the source of the spoken transcript.
+    expect(html).not.toContain("<video");
+    expect(manifest.parts[1].video).toBe("/media/assertive-communication/v3/video.mp4");
   });
 });
