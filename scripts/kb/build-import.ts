@@ -25,7 +25,7 @@ import { createInterface } from "node:readline";
 import { slugify, normalizeWhitespace, stripInternalIds } from "../../lib/kb/text.ts";
 import { gunzipSync } from "node:zlib";
 import { ADDED_COURSES, partTranscript, type AddedCourse } from "../../lib/kb/added-courses.ts";
-import { readableImportBody } from "../../lib/kb/import-text.ts";
+import { readableImportBody, withoutTrailingSearchKeywords } from "../../lib/kb/import-text.ts";
 import { createHash } from "node:crypto";
 import { applyEditorialRevisions, type EditorialRevision } from "../../lib/kb/editorial.ts";
 import { applySourceRevisions, type SourceRevision } from "../../lib/kb/source-editorial.ts";
@@ -271,7 +271,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   // The reviewed Workplace changes are checked against the text they were written for. Tests need that
   // text as it stood before the changes, so it is kept beside the finished file (also not committed).
   if(!args.get("out"))writeFileSync(`${root}data/kb/resources.before-workplace-review.jsonl`,beforeWorkplaceReview.map(r=>JSON.stringify(r)).join("\n")+"\n");
-  const finalized=applyWorkplaceLessonAudit(applyWorkplaceEditorial(normalizeReviewedFollowupBodies(normalizeReviewedSurveyRoleBodies(beforeWorkplaceReview))));
+  const reviewed=applyWorkplaceLessonAudit(applyWorkplaceEditorial(normalizeReviewedFollowupBodies(normalizeReviewedSurveyRoleBodies(beforeWorkplaceReview))));
+  // Last step, after every reviewed change has been checked against the text it was written for: the export
+  // ended staff-written records with their search keywords. Those never reach a reader.
+  const keywordTags = new Map(docs.filter(doc => doc.origin === "staff" && doc.tags?.length).map(doc => [doc.id, doc.tags!]));
+  const finalized = reviewed.map(resource => keywordTags.has(resource.legacy_id) ? { ...resource, body: withoutTrailingSearchKeywords(resource.body, keywordTags.get(resource.legacy_id)) } : resource);
   finalized.push(waterReflectionResource());
   writeFileSync(outPath, finalized.map(r => JSON.stringify(r)).join("\n") + "\n");
   const count = (pred: (r: ImportResource) => boolean) => finalized.filter(pred).length;
