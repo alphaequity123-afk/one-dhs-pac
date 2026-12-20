@@ -120,7 +120,9 @@ export function LessonPlayer({ storageKey, topics, note, finish }: { storageKey:
     </details>
     <section className="pi-topic" aria-labelledby={`${storageKey}-topic`}>
       <h2 id={`${storageKey}-topic`} ref={heading} tabIndex={-1}>{all[at]}</h2>
-      {topic ? <TopicBody topic={topic} storeKey={`${storageKey}:answer:${at}`} /> : <>
+      {/* Keyed by position: each topic gets its own fresh answer state. Without the key, two question topics in a
+          row shared one mounted question, so the previous choice and its feedback carried onto the next. */}
+      {topic ? <TopicBody key={at} topic={topic} storeKey={`${storageKey}:answer:${at}`} /> : <>
         <p>{finish.text}</p>
         {finish.next ? <p><a className="pi-start" href={finish.next.href}>{finish.next.label}</a></p> : null}
       </>}
