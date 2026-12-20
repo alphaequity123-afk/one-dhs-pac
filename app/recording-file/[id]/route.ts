@@ -5,6 +5,7 @@ import { zoneIdentityToken } from "@/lib/zone-identity";
 import {
   chunkSize,
   playbackRange,
+  recordingOrigin,
   recordings,
 } from "@/lib/media/protected-recordings";
 
@@ -20,7 +21,7 @@ async function zonePart(
   end: number,
   signal: AbortSignal,
 ) {
-  const origin = process.env.DHS_DSD_ZONE_ORIGIN!;
+  const origin = recordingOrigin()!;
   const headers = new Headers({
     Range: `bytes=${start}-${end}`,
     "x-one-dsd-front-door": "1",
@@ -55,7 +56,7 @@ async function zonePart(
 export async function GET(request: Request, { params }: Context) {
   const { id } = await params;
   const item = recordings.find((r) => r.id === id);
-  if (!item || (item.id !== "policy" && !process.env.DHS_DSD_ZONE_ORIGIN))
+  if (!item || (item.id !== "policy" && !recordingOrigin()))
     return new Response(null, { status: 404 });
   const headers = new Headers({
     "Content-Type": item.type,

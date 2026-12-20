@@ -33,9 +33,11 @@ export async function proxy(request: NextRequest) {
   if (restored.length) headers.set("cookie", [headers.get("cookie"), ...restored].filter(Boolean).join("; "));
   // The hosted site rejects large fixed-length media responses. Keep the
   // same addresses while serving bounded seeks and streaming full downloads.
+  // This applies on both applications and does not depend on any setting: a recording over the
+  // limit is never passed through whole (smoke report 2026-12-20, bugs 1 and 2).
   if (request.method === "GET" || request.method === "HEAD") {
     const item = recordings.find(r => r.path === request.nextUrl.pathname);
-    if (item && (item.id === "policy" || process.env.DHS_DSD_ZONE_ORIGIN)) {
+    if (item) {
       const next = request.nextUrl.clone();
       next.pathname = "/recording-file/" + item.id;
       return NextResponse.rewrite(next, { request: { headers } });

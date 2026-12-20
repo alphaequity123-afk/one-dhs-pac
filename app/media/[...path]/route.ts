@@ -3,6 +3,21 @@ import { bucketConfig, mediaKey, presignGet, TEXT_TYPES } from "@/lib/media/buck
 
 export const dynamic = "force-dynamic";
 
+// Browsers often request the remainder of a recording ("bytes=0-"). Google Cloud Run cannot send more than
+// 32 MiB in one response, and several course videos are larger, so every recording is answered in parts of at
+// most 8 MiB. The player reads Content-Range and asks for the following part as playback advances or the
+// viewer seeks.
+const MEDIA_PART_BYTES = 8 * 1024 * 1024;
+
+function boundedRange(range: string): string {
+  const match = /^bytes=(\d+)-(\d*)$/i.exec(range);
+  if (!match) return range;
+  const start = Number(match[1]);
+  const end = match[2] ? Number(match[2]) : Infinity;
+  if (!Number.isSafeInteger(start) || start + MEDIA_PART_BYTES > Number.MAX_SAFE_INTEGER || end < start) return range;
+  return `bytes=${start}-${Math.min(end, start + MEDIA_PART_BYTES - 1)}`;
+}
+
 // GET /media/<course>/v<N>/<file>: large files redirect to a short-lived presigned bucket URL (the browser streams
 // and seeks from the bucket); captions, transcripts and chapters are returned from this origin.
 export async function GET(request: Request, ctx: { params: Promise<{ path: string[] }> }) {
@@ -19,12 +34,22 @@ export async function GET(request: Request, ctx: { params: Promise<{ path: strin
       const token: { access_token: string } = await metadata.json();
       const headers: Record<string, string> = { Authorization: `Bearer ${token.access_token}` };
       const range = request.headers.get("range");
-      if (range) headers.Range = range;
+      const recording = /\/(video\.mp4|audio\.mp3)$/.test(key);
+      if (range) headers.Range = recording ? boundedRange(range) : range;
       const url = `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(googleBucket)}/o/${encodeURIComponent(key)}?alt=media`;
-      const upstream = await fetch(url, { headers, cache: "no-store" });
-      if (!upstream.ok) return new NextResponse("Media is temporarily unavailable.", { status: upstream.status === 404 ? 404 : 502 });
+      const upstream = await fetch(url, { method: request.method, headers, cache: "no-store", signal: request.signal });
+      if (!upstream.ok) {
+        await upstream.body?.cancel();
+        if (upstream.status === 416) {
+          const outside = upstream.headers.get("content-range");
+          return new NextResponse(null, { status: 416, headers: outside ? { "Content-Range": outside } : undefined });
+        }
+        return new NextResponse("Media is temporarily unavailable.", { status: upstream.status === 404 ? 404 : 502 });
+      }
       const responseHeaders = new Headers({ "Cache-Control": "private, max-age=300" });
       for (const name of ["content-type", "content-length", "content-range", "accept-ranges", "etag", "last-modified"]) {
+        // A whole-file GET must stream on Cloud Run, including downloads.
+        if (recording && request.method === "GET" && upstream.status === 200 && name === "content-length") continue;
         const value = upstream.headers.get(name);
         if (value) responseHeaders.set(name, value);
       }

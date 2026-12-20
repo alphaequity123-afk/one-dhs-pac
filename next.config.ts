@@ -11,7 +11,12 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // One codebase, two applications: PAC_UNIT (dhs or dsd) is fixed when the application is built, and passed to the
   // browser so interactive components use the same application's wording as the server.
-  env: { NEXT_PUBLIC_PAC_UNIT: process.env.PAC_UNIT?.trim().toLowerCase() === "dsd" ? "dsd" : "dhs" },
+  env: {
+    NEXT_PUBLIC_PAC_UNIT: process.env.PAC_UNIT?.trim().toLowerCase() === "dsd" ? "dsd" : "dhs",
+    // The origin the fallback rewrite below is built with, so the recording route can fetch the large equity
+    // videos in parts even when the running service was not given DHS_DSD_ZONE_ORIGIN (lib/media/protected-recordings.ts).
+    PAC_BUILD_ZONE_ORIGIN: process.env.DHS_DSD_ZONE_ORIGIN ?? "",
+  },
   images: { qualities: [75, 90] },
   // The Word, Excel, PowerPoint and PDF exporters load from node_modules at run time instead of being bundled.
   serverExternalPackages: ["docx", "exceljs", "pptxgenjs", "jszip", "pdfkit", "pdfjs-dist"],
