@@ -12,7 +12,7 @@ export const AREAS = [
   { id: "dsd", title: "Disability Services Division", kind: "division", parent: "adsa", about: "Disability waivers and services, person-centered practice, informed choice, lead agency partnership." },
   { id: "health-care", title: "Health Care Administration", kind: "administration", parent: null, about: "Medical Assistance (Medicaid) and MinnesotaCare: eligibility operations, eligibility and access, research and quality, integrity and accountability, State Medical Review Team." },
   { id: "behavioral-health", title: "Behavioral Health Administration", kind: "administration", parent: null, about: "Mental health and substance use disorder services, mobile crisis, community behavioral health." },
-  { id: "hhss", title: "Homelessness, Housing and Support Services Administration", kind: "administration", parent: null, about: "Homelessness services, housing supports, Housing Stabilization and related support services." },
+  { id: "hhss", title: "Homelessness, Housing and Support Services Administration", kind: "administration", parent: null, about: "Homelessness services, Housing Support and income assistance." },
   { id: "oig", title: "Office of Inspector General", kind: "administration", parent: null, about: "Licensing, background studies, investigations and program integrity." },
   { id: "employee-culture", title: "Employee Culture", kind: "office", parent: null, about: "Human resources, workforce development, training, belonging and workplace culture." },
   { id: "equity-inclusion", title: "Equity and Inclusion", kind: "office", parent: null, about: "The DHS Equity Policy, the Equity Analysis Toolkit, equity committees, CLAS." },
