@@ -784,6 +784,13 @@
       "checkedOn": "2026-11-26",
       "evidence": "https://www.willmarlakesarea.com/eat-drink/?_dining_type=international-cuisine&_type=dining",
       "basis": "Restores original query separator corrupted by research-note punctuation cleanup; verified HTTP 200."
+    },
+    {
+      "from": "https://archive.mpr.org/stories/2007/07/09/new-cambodian-buddhist-temple-opens-hampton",
+      "to": "https://www.mprnews.org/story/2007/07/08/temple",
+      "checkedOn": "2026-12-20",
+      "evidence": "https://www.mprnews.org/story/2007/07/08/temple",
+      "basis": "Same publisher and story. The archive address answers 404; the MPR News page answers 200 with the headline \"Cambodian Buddhist temple opens in Hampton\", dated July 8, 2007."
     }
   ],
   "unavailable": [
@@ -795,9 +802,11 @@
     "https://acl.gov/COVID-19",
     "https://blogs.uoregon.edu/iecollaborativelaos/?p=922",
     "https://kscmn.org/seniors-better-connected",
+    "https://mankato.mnsu.edu/university-life/diversity-equity-inclusion/dish-events/old-town-mankato-day-of-the-dead/",
     "https://nflibrary.ca/eg/opac/record/249032",
     "https://www.eeoc.gov/federal/directives/md715.cfm",
     "https://www.kscmn.org/35th-anniversary",
+    "https://www.mnstatefair.org/schedule/hmong-mn-day-at-dan-patch-park/",
     "https://www.rctc.edu/program/hs/highlights"
   ],
   "ownerRetirements": [
@@ -830,6 +839,18 @@
       "url": "https://acl.gov/COVID-19",
       "date": "2026-11-26",
       "reason": "Owner explicitly requested removal after the automated checker received HTTP 403. This is an access restriction, not a finding that the publication is obsolete."
+    }
+  ],
+  "notFound": [
+    {
+      "url": "https://www.mnstatefair.org/schedule/hmong-mn-day-at-dan-patch-park/",
+      "date": "2026-12-20",
+      "reason": "The Minnesota State Fair page answers 404. No current page for the same listing was found on the publisher's site, so the link is removed and the source stays named in the text."
+    },
+    {
+      "url": "https://mankato.mnsu.edu/university-life/diversity-equity-inclusion/dish-events/old-town-mankato-day-of-the-dead/",
+      "date": "2026-12-20",
+      "reason": "The Minnesota State University, Mankato listing answers 404. No current page for the same listing was found on the publisher's site, so the link is removed and the source stays named in the text."
     }
   ]
 }

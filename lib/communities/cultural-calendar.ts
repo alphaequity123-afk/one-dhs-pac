@@ -1,6 +1,7 @@
 import "server-only";
 import data from "@/data/calendar/cultural-calendar.json";
 import { NATIVE_DEFERENCE_COMMUNITY_IDS, publishedCommunities } from "@/lib/communities/briefs";
+import { repairedSourceUrl } from "@/lib/kb/external-link-repairs";
 
 export type CalendarDate = { year: number; date: string | null; endDate: string | null; confirmed: boolean };
 export type CalendarEntry = {
@@ -17,11 +18,19 @@ export type CalendarEntry = {
   howCelebrated: string;
   events: Array<{ name: string; place: string; href: string | null; dates: string }>;
   workplaceNote: string | null;
-  sources: Array<{ title: string; href: string }>;
+  /** A source whose address no longer answers keeps its name and has no link. */
+  sources: Array<{ title: string; href: string | null }>;
 };
 
 export const CALENDAR_TITLES = data.titles as Record<string, string>;
-const ENTRIES = data.entries as CalendarEntry[];
+/** Reviewed link repairs apply here once, so the page, the day view and every other reader of an entry agree. */
+const ENTRIES = (data.entries as CalendarEntry[]).map(entry => ({
+  ...entry,
+  events: entry.events.map(event => ({ ...event, href: repairedSourceUrl(event.href) })),
+  sources: entry.sources.map(source => ({ ...source, href: repairedSourceUrl(source.href) })),
+}));
+/** Every entry as published in the data file, with reviewed link repairs applied. For checks; pages use publishedCalendar. */
+export const CALENDAR_ENTRIES: readonly CalendarEntry[] = ENTRIES;
 
 /**
  * The full culture calendar, moved from the original One DSD app on 2026-12-07. An entry lists only communities whose

@@ -35,7 +35,7 @@ function Entry({ entry, date, open }: { entry: CalendarEntry; date?: CalendarDat
       {entry.workplaceNote ? <p><strong>At work.</strong> {entry.workplaceNote}</p> : null}
       {entry.events.length ? <><p><strong>Events in Minnesota</strong></p><ul>{entry.events.map((event, index) => <li key={index}>{event.href ? <a href={event.href}>{event.name}</a> : event.name}{event.place ? `, ${event.place}` : ""}{event.dates ? `. ${event.dates}` : ""}</li>)}</ul></> : null}
       <p>Communities: {entry.communities.map((id, index) => <span key={id}>{index ? ", " : ""}<Link href={`/minnesota-communities/${id}`}>{CALENDAR_TITLES[id] ?? id}</Link></span>)}</p>
-      {entry.sources.length ? <p className="meta">Sources: {entry.sources.map((source, index) => <span key={index}>{index ? "; " : ""}<a href={source.href}>{plain(source.title)}</a></span>)}</p> : null}
+      {entry.sources.length ? <p className="meta">Sources: {entry.sources.map((source, index) => <span key={index}>{index ? "; " : ""}{source.href ? <a href={source.href}>{plain(source.title)}</a> : plain(source.title)}</span>)}</p> : null}
     </div>
   </details>;
 }
