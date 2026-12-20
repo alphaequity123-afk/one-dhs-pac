@@ -51,10 +51,10 @@ export const ONBOARDING_BY_UNIT: Record<UnitKey, UnitOnboardingConfig> = {
     tourStep: {
       number: 2,
       time: "4 minutes",
-      title: "Take the guided tour of One DSD",
+      title: "Read the tour of One DSD",
       summary:
-        "Watch or read the ten short chapters introducing each part of the site—Your work, Practice, Minnesota Communities, Research, Leadership, and Ask—so you know where to turn when a real question comes up.",
-      actionLabel: "Open Take the tour",
+        "Read the ten short chapters introducing each part of the site—Your work, Practice, Minnesota Communities, Research, Leadership, and Ask—so you know where to turn when a real question comes up.",
+      actionLabel: "Open the tour",
       actionHref: "/walkthrough",
     },
     roleLinks: [
@@ -93,7 +93,7 @@ export const ONBOARDING_BY_UNIT: Record<UnitKey, UnitOnboardingConfig> = {
     ],
     handoutHighlights: [
       { area: "Start with the introduction", whenToUse: "Understand why this program exists and how it supports DSD's mission.", path: "/program-introduction" },
-      { area: "Take the tour", whenToUse: "Get a four-minute walkthrough of every section and tool.", path: "/walkthrough" },
+      { area: "Read the tour", whenToUse: "Get a short introduction to every section and tool.", path: "/walkthrough" },
       { area: "Your work", whenToUse: "Find learning and guidance matched to your job family.", path: "/work" },
       { area: "Practice together", whenToUse: "Print or download team sheets for meetings, welcoming newcomers, and fair decisions.", path: "/one-dsd/workplace/practice-together" },
       { area: "Ask", whenToUse: "Work through a plain-language policy, community, or workplace question (no names or case details).", path: "/ask" },
@@ -173,7 +173,7 @@ export function newEmployeeSteps(unit: UnitKey): OnboardingStep[] {
       time: "5 minutes",
       title: "Start with why equity lives in our work",
       summary:
-        "Listen to or read the program introduction. It explains what this program is, who it is for, and how equity connects directly to fair, effective public service—with no sign-in and no tracking.",
+        "Read the program introduction. It explains what this program is, who it is for, and how equity connects directly to fair, effective public service—with no sign-in and no tracking.",
       actionLabel: "Open Program introduction",
       actionHref: "/program-introduction",
     },

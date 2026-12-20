@@ -194,7 +194,7 @@ export function render(view: View, options: Options = {}) {
             ["Find learning for my role", paths.work],
             ["Ask a question", "/ask"],
             ["Start a new role", "/onboarding"],
-            ["Watch the introduction", "/program-introduction"],
+            ["Read the introduction", "/program-introduction"],
             ["Find a planning tool", "/learn/tools"],
             ["Prepare for a conversation", "/culture-navigator"],
             ["Check the DHS Culture Calendar", "/calendar"],
