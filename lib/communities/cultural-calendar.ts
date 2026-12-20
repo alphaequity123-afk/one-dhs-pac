@@ -2,6 +2,7 @@ import "server-only";
 import data from "@/data/calendar/cultural-calendar.json";
 import { NATIVE_DEFERENCE_COMMUNITY_IDS, publishedCommunities } from "@/lib/communities/briefs";
 import { repairedSourceUrl } from "@/lib/kb/external-link-repairs";
+import { foldIcsLine } from "@/lib/ics";
 
 export type CalendarDate = { year: number; date: string | null; endDate: string | null; confirmed: boolean };
 export type CalendarEntry = {
@@ -55,20 +56,18 @@ function nextDay(value: string) {
 function icsText(value: string) {
   return value.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 }
-function fold(line: string) {
-  const parts: string[] = [];
-  for (let rest = line; rest.length; rest = rest.slice(70)) parts.push(rest.slice(0, 70));
-  return parts.join("\r\n ");
-}
+/** The years the calendar page offers. The calendar file holds the same years, so it never carries an event the site does not show. */
+export const CALENDAR_YEARS: readonly number[] = [2026, 2027, 2028];
 
 /** Confirmed dates only: an expected date should not land on someone's calendar as fact. */
 export function calendarIcs(entries: CalendarEntry[], stamp: string, calendarName = "Culture Calendar"): string {
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//People, Access and Culture//Culture Calendar//EN", "CALSCALE:GREGORIAN", fold(`X-WR-CALNAME:${icsText(calendarName)}`)];
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//People, Access and Culture//Culture Calendar//EN", "CALSCALE:GREGORIAN", `X-WR-CALNAME:${icsText(calendarName)}`];
   for (const entry of entries) for (const date of entry.dates) {
-    if (!date.confirmed || !date.date) continue;
+    if (!date.confirmed || !date.date || !CALENDAR_YEARS.includes(date.year)) continue;
     lines.push("BEGIN:VEVENT", `UID:${entry.id}-${date.year}@people-access-culture`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${dateLine(date.date)}`,
-      `DTEND;VALUE=DATE:${dateLine(nextDay(date.endDate ?? date.date))}`, fold(`SUMMARY:${icsText(entry.name)}`), fold(`DESCRIPTION:${icsText(entry.capsule)}`), "END:VEVENT");
+      `DTEND;VALUE=DATE:${dateLine(nextDay(date.endDate ?? date.date))}`, `SUMMARY:${icsText(entry.name)}`, `DESCRIPTION:${icsText(entry.capsule)}`, "END:VEVENT");
   }
   lines.push("END:VCALENDAR");
-  return `${lines.join("\r\n")}\r\n`;
+  // Every line is folded, the identifier lines included: some are longer than 75 octets.
+  return `${lines.map(line => foldIcsLine(line)).join("\r\n")}\r\n`;
 }
