@@ -11,6 +11,7 @@ subsystems, and retrieval is one of them.
 | Subsystem | What it does |
 |---|---|
 | Hybrid search | Keyword and vector search over published passages, fused by reciprocal rank inside Postgres (`search_passages`), 40 candidates down to 8 |
+| Canonical sources | A register of the program's canonical sources (`lib/ask/canonical-sources.ts`). A source the question names is read by slug and placed first; search results are ordered by salience in application code (`lib/ask/canonical-evidence.ts`). Added 2026-12-20 |
 | Ask Live | The page tells Ask what is on screen — address, title, the passage in view, main text. No pixels, nothing stored, nothing sent until a question is asked |
 | Spoken Ask | A live voice conversation through Google's live voice model, held open by an out-of-process relay, with a fixed set of approved voices |
 | Attachments | In-memory readers for Word, PowerPoint, Excel, PDF, CSV, TSV, text, Markdown, RTF, HTML and JSON — including a hand-written reader for pre-2007 OLE compound files |
