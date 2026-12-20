@@ -8,6 +8,11 @@ html body:not(#ask-x) .ask-composer { margin: 0 !important; padding: 10px 10px 8
 html body:not(#ask-x) .ask-composer:focus-within { border-color: var(--r-navy) !important; box-shadow: 0 0 0 3px rgba(0, 56, 101, .12) !important; }
 html body:not(#ask-x) .ask-composer textarea { display: block; width: 100%; min-height: 2.6rem; max-height: 10rem; resize: none; border: 0 !important; outline: none; padding: 4px 0 !important; background: transparent !important; box-shadow: none !important; box-sizing: border-box; }
 html body:not(#ask-x) .ask-composer textarea:focus-visible { outline: none !important; }
+/* The question box has no outline of its own, so the whole rounded box carries the keyboard focus indicator:
+   a solid 3px navy ring (#003865 on the page background, well above 3:1), separated from the box by a 2px gap.
+   The site theme sets the box's border and shadow with stronger rules, so the indicator is an outline, which
+   also survives forced-colors mode. Unfocused, the box looks exactly as before. */
+html body:not(#ask-x):not(#ask-y):not(#ask-z) main .ask-composer:has(textarea:focus-visible) { outline: 3px solid var(--r-navy, #003865) !important; outline-offset: 2px !important; }
 html body:not(#ask-x) .ask-composer-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; min-height: 36px; }
 html body:not(#ask-x) .ask-icons { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
 html body:not(#ask-x) .ask-chat button {
