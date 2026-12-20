@@ -49,6 +49,20 @@ describe("one voice for each area", () => {
     expect(route).toContain("kelly-live-voice");
   });
 
+  it("asks each voice service whose voice it is, and refuses a service that names another", () => {
+    const route = read("app/api/ask/speak/route.ts");
+    // One hosting site had LIVE_VOICE_URL pointed at John's service while the route called it Kelly's.
+    expect(route).not.toContain("process.env.LIVE_VOICE_URL");
+    expect(route).toContain("process.env.KELLY_VOICE_URL");
+    expect(route).toContain('new URL("health", VOICE_URL)');
+    expect(route).toContain("if (speaks && speaks !== voice.voice)");
+    expect(route).toContain("ask_speak_wrong_voice");
+    expect(route).toContain("ask_speak_voice_unconfirmed");
+    const check = route.indexOf("if (speaks && speaks !== voice.voice)"), send = route.indexOf("let reply = await fetch(VOICE_URL,");
+    expect(check).toBeGreaterThan(0);
+    expect(check).toBeLessThan(send);
+  });
+
   it("reads the cultural briefs only from the owner's recordings", () => {
     const brief = read("components/brief-introduction.tsx");
     expect(brief).toContain("/equity-toolkit-additions/audio/");

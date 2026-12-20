@@ -11,10 +11,36 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
+// Each voice has its own address. LIVE_VOICE_URL is not read: on one hosting site it was pointed at John's service
+// while this route called it Kelly's, so every "Kelly" reading was spoken by John (measured 2026-12-20).
 const VOICE_URLS = {
-  kelly: () => process.env.LIVE_VOICE_URL || "https://alphaequity123-afk--one-dsd-kelly-live-voice-kellyvoice-web.modal.run/speech",
+  kelly: () => process.env.KELLY_VOICE_URL || "https://alphaequity123-afk--one-dsd-kelly-live-voice-kellyvoice-web.modal.run/speech",
   john: () => process.env.JOHN_VOICE_URL || "https://alphaequity123-afk--one-dsd-john-live-voice-johnvoice-web.us-east.modal.run/speech",
 } as const;
+
+/**
+ * Asks the voice service whose voice it speaks in (its /health reply names it) before any text is read.
+ * A service that names another voice is refused, so a wrong address can never put one voice in another's place.
+ * A service that cannot say is used and logged, so the gap is visible to whoever maintains the service.
+ */
+const confirmed = new Map<string, { voice: string | null; until: number }>();
+async function serviceVoice(VOICE_URL: string, headers: Record<string, string>): Promise<string | null> {
+  const known = confirmed.get(VOICE_URL);
+  if (known && known.until > Date.now()) return known.voice;
+  let voice: string | null = null;
+  try {
+    let reply = await fetch(new URL("health", VOICE_URL), { headers, redirect: "manual", signal: AbortSignal.timeout(8000) });
+    for (let hops = 0; reply.status === 303 && hops < 4; hops++) {
+      const next = reply.headers.get("location"); if (!next) break;
+      reply = await fetch(new URL(next, VOICE_URL), { headers, redirect: "manual", signal: AbortSignal.timeout(8000) });
+    }
+    const body = reply.ok ? await reply.json().catch(() => null) as { voice?: unknown } | null : null;
+    voice = typeof body?.voice === "string" ? body.voice.trim().toLowerCase() : null;
+  } catch { voice = null; }
+  // A named voice is trusted for half an hour; "could not say" is asked again soon.
+  confirmed.set(VOICE_URL, { voice, until: Date.now() + (voice ? 30 : 2) * 60_000 });
+  return voice;
+}
 const identities = new Map<string, { token: string; expires: number }>();
 
 async function identityHeader(VOICE_URL: string): Promise<Record<string, string>> {
@@ -57,6 +83,12 @@ export async function POST(request: NextRequest) {
   if (!text) return NextResponse.json({ error: "text required" }, { status: 400 });
   try {
     const headers = await identityHeader(VOICE_URL);
+    const speaks = await serviceVoice(VOICE_URL, headers);
+    if (speaks && speaks !== voice.voice) {
+      console.error(JSON.stringify({ event: "ask_speak_wrong_voice", asked: voice.voice, service_speaks: speaks }));
+      return NextResponse.json({ error: "voice unavailable" }, { status: 502 });
+    }
+    if (!speaks) console.warn(JSON.stringify({ event: "ask_speak_voice_unconfirmed", asked: voice.voice }));
     let reply = await fetch(VOICE_URL, { method: "POST", headers: { ...headers, "content-type": "application/json" }, body: JSON.stringify({ text }), redirect: "manual", signal: request.signal });
     // The voice service answers a cold start with a redirect to wait on.
     for (let hops = 0; reply.status === 303 && hops < 4; hops++) {
