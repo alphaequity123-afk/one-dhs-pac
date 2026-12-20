@@ -205,6 +205,10 @@ label { font-weight: 600; display: block; margin: .9rem 0 .3rem; }
 .transcript h3 { margin-top: 1.2rem; }
 .source-list { max-width: 46rem; padding-left: 1.2rem; font-size: .95rem; }
 .source-list li { margin-bottom: .5rem; }
+/* A source is often listed by its full web address, which has no spaces to break at. Let it wrap inside the
+   panel on a narrow screen, so nothing is cut off and focusing the link cannot shift the panel sideways. */
+.source-list, .source-list li { min-width: 0; }
+.source-list :is(li, a, p) { overflow-wrap: anywhere; }
 
 /* Illustrated lessons: the established recurring guides, with white teaching surfaces. */
 .guided-lesson { background: #fff; margin-top: 2rem; }
