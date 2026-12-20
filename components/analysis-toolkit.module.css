@@ -28,7 +28,8 @@
 .note {color:#3e5361;font-size:.95rem}.error {color:#8b1720;font-weight:600}
 .status {min-height:1.5rem}
 .callout {border-left:5px solid var(--r-navy);background:#f2f6fa;padding:.75rem 1rem;margin:1rem 0}
-.scroll {overflow-x:auto;max-width:100%;margin:1rem 0}
+/* position:relative keeps the visually hidden column heading inside the scrolling box; without it the heading widens the page. */
+.scroll {overflow-x:auto;max-width:100%;margin:1rem 0;position:relative}
 .kit table {border-collapse:collapse;width:100%;font-size:.95rem}
 .kit th,.kit td {border-bottom:1px solid #c0cbd0;padding:.55rem;text-align:left;vertical-align:top}
 .kit thead th {background:#eff4f5}

@@ -128,7 +128,7 @@ describe("working tools keep the person's place and entries", () => {
   it("analysis toolkit: a wide table scrolls inside its own box", () => {
     const css = source("components/analysis-toolkit.module.css");
     expect(css).toMatch(/\.fieldset \{[^}]*min-width:0/);
-    expect(css).toMatch(/\.scroll \{[^}]*overflow-x:auto/);
+    expect(css).toMatch(/\.scroll \{[^}]*overflow-x:auto[^}]*position:relative/);
   });
   it("Practice Companion: focus follows Mark done and Reopen, and one message shows at a time", () => {
     const companion = source("components/manual-companion.tsx");
