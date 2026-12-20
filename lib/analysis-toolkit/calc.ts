@@ -3,11 +3,17 @@ import { wilson } from '@/lib/manual-companion/analysis';
 
 export type Row = Record<string, string>;
 
+/** Rows that have an entry in the named column, each with its number as shown on screen (blank rows keep their place). */
+function numbered(rows: Row[], column: string): Array<{ r: Row; n: number }> {
+  return rows.map((r, i) => ({ r, n: i + 1 })).filter(({ r }) => (r[column] || '').trim());
+}
+
 /** Parse an optional number. Blank stays unknown (null). Throws a readable message for bad input. */
 export function num(value: string | undefined, label = 'this value', opts: { min?: number; max?: number; integer?: boolean } = {}): number | null {
   const s = (value ?? '').trim().replaceAll(',', '');
   if (!s) return null;
-  const n = Number(s);
+  // Plain decimal numbers only: Number() would also read "0x10" as 16 and "1e3" as 1000.
+  const n = /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;
   const min = opts.min ?? 0, max = opts.max ?? 1e12;
   if (!Number.isFinite(n) || n < min || n > max || (opts.integer && !Number.isSafeInteger(n))) {
     throw new Error(`Check ${label}: use ${opts.integer ? 'a whole number' : 'a number'} from ${min.toLocaleString()} to ${max.toLocaleString()}.`);
@@ -22,8 +28,8 @@ export { money, pct };
 export type NeedResult = { need: string; gap: string; gapShare: number | null; priority: number | null; note: string };
 /** Gap between current and desired; priority = gap share (0–1, capped) × severity (1–5) × 20, giving 0–100. */
 export function needsPriority(rows: Row[]): NeedResult[] {
-  return rows.filter(r => (r.need || '').trim()).map((r, i) => {
-    const label = `row ${i + 1}`;
+  return numbered(rows, 'need').map(({ r, n }) => {
+    const label = `row ${n}`;
     const cur = num(r.current, `current level in ${label}`, { min: -1e12 });
     const des = num(r.desired, `desired level in ${label}`, { min: -1e12 });
     const sev = num(r.severity, `severity in ${label}`, { min: 1, max: 5, integer: true });
@@ -49,10 +55,10 @@ export function costBenefit(rows: Row[], ratePercent: string): CbaResult[] {
   if (r === null) throw new Error('Add a discount rate. Use the rate your budget or finance office specifies.');
   return (['low', 'mid', 'high'] as Scenario[]).map(s => {
     let pc = 0, pb = 0, missing = 0;
-    rows.filter(x => (x.item || '').trim()).forEach((x, i) => {
-      const year = num(x.year, `year in row ${i + 1}`, { max: 50, integer: true });
-      if (x.kind !== 'Cost' && x.kind !== 'Benefit') throw new Error(`Choose Cost or Benefit in row ${i + 1}.`);
-      const v = num(x[s], `${s} estimate in row ${i + 1}`);
+    numbered(rows, 'item').forEach(({ r: x, n }) => {
+      const year = num(x.year, `year in row ${n}`, { max: 50, integer: true });
+      if (x.kind !== 'Cost' && x.kind !== 'Benefit') throw new Error(`Choose Cost or Benefit in row ${n}.`);
+      const v = num(x[s], `${s} estimate in row ${n}`);
       if (v === null || year === null) { missing++; return; }
       const p = presentValue(v, year, r / 100);
       if (x.kind === 'Benefit') pb += p; else pc += p;
@@ -65,7 +71,7 @@ export function costBenefit(rows: Row[], ratePercent: string): CbaResult[] {
 export type CeaResult = { option: string; cost: number | null; outcomes: number | null; perOutcome: string; incremental: string; dominated: boolean };
 /** Cost per outcome for each option and the incremental cost per added outcome versus the first (comparison) option. */
 export function costEffectiveness(rows: Row[]): CeaResult[] {
-  const list = rows.filter(r => (r.option || '').trim()).map((r, i) => ({ option: r.option, cost: num(r.cost, `cost in row ${i + 1}`), outcomes: num(r.outcomes, `outcomes in row ${i + 1}`) }));
+  const list = numbered(rows, 'option').map(({ r, n }) => ({ option: r.option, cost: num(r.cost, `cost in row ${n}`), outcomes: num(r.outcomes, `outcomes in row ${n}`) }));
   const base = list[0];
   return list.map((o, i) => {
     const perOutcome = o.cost !== null && o.outcomes ? money(o.cost / o.outcomes) + ' per outcome' : o.outcomes === 0 ? 'No outcomes recorded' : 'Add cost and outcomes';
@@ -92,11 +98,11 @@ export function quadrant(influence: number, interest: number): Quadrant {
   return hi && ii ? 'Partner closely' : hi ? 'Keep satisfied' : ii ? 'Keep informed and involved' : 'Monitor and keep the door open';
 }
 export function stakeholders(rows: Row[]) {
-  return rows.filter(r => (r.name || '').trim()).map((r, i) => {
-    const inf = num(r.influence, `influence in row ${i + 1}`, { min: 1, max: 5, integer: true });
-    const int = num(r.interest, `interest in row ${i + 1}`, { min: 1, max: 5, integer: true });
+  return numbered(rows, 'name').map(({ r, n }) => {
+    const inf = num(r.influence, `influence in row ${n}`, { min: 1, max: 5, integer: true });
+    const int = num(r.interest, `interest in row ${n}`, { min: 1, max: 5, integer: true });
     const affected = r.affected === 'Yes';
-    return { n: i + 1, name: r.name, influence: inf, interest: int, affected, quadrant: inf !== null && int !== null ? quadrant(inf, int) : null,
+    return { n, name: r.name, influence: inf, interest: int, affected, quadrant: inf !== null && int !== null ? quadrant(inf, int) : null,
       flag: affected && inf !== null && inf < 3 ? 'Directly affected with little formal influence. Plan how their voice shapes the decision, not only how they are informed.' : '' };
   });
 }
@@ -104,7 +110,7 @@ export function stakeholders(rows: Row[]) {
 // ---------------- Benchmarking ----------------
 export function benchmark(rows: Row[], benchmarkValue: string, higherIsBetter: boolean) {
   const b = num(benchmarkValue, 'the benchmark', { min: -1e12 });
-  const list = rows.filter(r => (r.unit || '').trim()).map((r, i) => ({ unit: r.unit, period: r.period || '', value: num(r.value, `value in row ${i + 1}`, { min: -1e12 }) }));
+  const list = numbered(rows, 'unit').map(({ r, n }) => ({ unit: r.unit, period: r.period || '', value: num(r.value, `value in row ${n}`, { min: -1e12 }) }));
   const ranked = [...list].filter(x => x.value !== null).sort((a, z) => higherIsBetter ? z.value! - a.value! : a.value! - z.value!);
   return list.map(x => ({ ...x,
     rank: x.value === null ? null : ranked.findIndex(r => r.value === x.value) + 1,

@@ -4,6 +4,7 @@
  * application only as a calendar file the person chooses to download and open.
  */
 import { currentUnit } from '../unit';
+import { foldIcsLine } from '../ics';
 
 export type FollowUp = { id: string; page: string; area: string; question: string; finding: string; owner: string; status: 'Open' | 'Ready to discuss' | 'Follow-up needed' | 'Closed'; note: string; due?: string };
 
@@ -78,13 +79,6 @@ export function dueSummary(items: readonly FollowUp[], today: string) {
 }
 
 const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
-/** Fold a content line at 75 characters, as the calendar format requires. */
-function fold(line: string) {
-  const out: string[] = []; let rest = line;
-  while (rest.length > 75) { out.push(rest.slice(0, 75)); rest = ' ' + rest.slice(75); }
-  out.push(rest); return out.join('\r\n');
-}
-
 /**
  * An iCalendar file with one all-day event per open follow-up that has a due date, each with a
  * reminder the day before. Opening it adds the dates to the person's own calendar.
@@ -99,5 +93,5 @@ export function calendarFile(items: readonly FollowUp[], stamp = new Date()) {
       `SUMMARY:${esc(summary)}`, ...(description ? [`DESCRIPTION:${esc(description)}`] : []), 'TRANSP:TRANSPARENT',
       'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(summary)}`, 'TRIGGER:-P1D', 'END:VALARM', 'END:VEVENT'];
   });
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//${currentUnit().short}//Practice Companion//EN`, 'CALSCALE:GREGORIAN', ...events, 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//${currentUnit().short}//Practice Companion//EN`, 'CALSCALE:GREGORIAN', ...events, 'END:VCALENDAR'].map(line => foldIcsLine(line)).join('\r\n') + '\r\n';
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { currentUnit } from "@/lib/unit";
-import { CALENDAR_TITLES, publishedCalendar, type CalendarDate, type CalendarEntry } from "@/lib/communities/cultural-calendar";
+import { CALENDAR_TITLES, CALENDAR_YEARS, publishedCalendar, type CalendarDate, type CalendarEntry } from "@/lib/communities/cultural-calendar";
 import { calendarMonthHref, CALENDAR_ICS_PATH, dateCovers, dateStateKind, dateStateText, entryAnchor, validDay } from "@/lib/communities/calendar-grid";
 import "@/components/equity-toolkit/equity-toolkit.css";
 
@@ -10,7 +10,7 @@ export function generateMetadata() { return { title: `${calendarTitle()} (Minnes
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const KINDS: Record<string, string> = { religious: "Religious", "community festival": "Community festival", national: "National", cultural: "Cultural", remembrance: "Remembrance", heritage: "Heritage" };
-const YEARS = [2026, 2027, 2028];
+const YEARS = CALENDAR_YEARS;
 
 function formatDate(value: string) {
   return new Date(`${value}T12:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "long", day: "numeric", year: "numeric" });
