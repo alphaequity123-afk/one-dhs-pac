@@ -2,18 +2,23 @@ import { NextResponse, type NextRequest } from "next/server";
 import { chooseVoice } from "@/lib/ask/voices";
 
 /**
- * Speaks an Ask answer in the approved Kelly voice (owner, 2026-11-30). The text goes to the program's own voice
- * service, which accepts only this app's Google service identity; the audio streams straight back to the page.
+ * Reads text aloud in the voice the page names: John for Ask, Kelly for every other read-aloud (owner, 2026-12-20;
+ * lib/voice-areas.ts). The text goes to that voice's own service; the audio streams straight back to the page.
+ * A voice that cannot be reached is an error the page reports. Another voice never stands in.
  * Nothing is stored. Same-origin only, with a short per-visitor limit.
  */
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
-const VOICE_URL = process.env.LIVE_VOICE_URL || "https://alphaequity123-afk--one-dsd-kelly-live-voice-kellyvoice-web.modal.run/speech";
-let identity: { token: string; expires: number } | null = null;
+const VOICE_URLS = {
+  kelly: () => process.env.LIVE_VOICE_URL || "https://alphaequity123-afk--one-dsd-kelly-live-voice-kellyvoice-web.modal.run/speech",
+  john: () => process.env.JOHN_VOICE_URL || "https://alphaequity123-afk--one-dsd-john-live-voice-johnvoice-web.us-east.modal.run/speech",
+} as const;
+const identities = new Map<string, { token: string; expires: number }>();
 
-async function identityHeader(): Promise<Record<string, string>> {
+async function identityHeader(VOICE_URL: string): Promise<Record<string, string>> {
+  let identity = identities.get(VOICE_URL) ?? null;
   if (process.env.LIVE_VOICE_KEY && process.env.LIVE_VOICE_SECRET) return { "Modal-Key": process.env.LIVE_VOICE_KEY, "Modal-Secret": process.env.LIVE_VOICE_SECRET };
   if (!identity || identity.expires < Date.now()) {
     const audience = new URL(VOICE_URL).origin;
@@ -21,6 +26,7 @@ async function identityHeader(): Promise<Record<string, string>> {
       { headers: { "Metadata-Flavor": "Google" }, signal: AbortSignal.timeout(5000) });
     if (!reply.ok) throw new Error("service identity unavailable");
     identity = { token: (await reply.text()).trim(), expires: Date.now() + 45 * 60_000 };
+    identities.set(VOICE_URL, identity);
   }
   return { Authorization: `Bearer ${identity.token}` };
 }
@@ -43,21 +49,21 @@ export async function POST(request: NextRequest) {
   if (!sameOrigin(request)) return new NextResponse(null, { status: 403 });
   if (!allowed(request)) return NextResponse.json({ error: "busy" }, { status: 429 });
   const body = await request.json().catch(() => null) as { text?: unknown; voice?: unknown } | null;
-  // This route's voice service reads only in Kelly's voice. Any other voice is refused plainly rather than read as
-  // Kelly; John and Geffen are read by /api/ask/read-aloud (owner, 2026-12-04).
-  const voice = chooseVoice(body?.voice, ["kelly"]);
+  // Kelly and John each have their own voice service. Any other voice is refused plainly, never read by one of them.
+  const voice = chooseVoice(body?.voice, ["kelly", "john"]);
   if (!voice.ok) return NextResponse.json({ error: voice.error }, { status: 400 });
+  const VOICE_URL = VOICE_URLS[voice.voice as "kelly" | "john"]();
   const text = typeof body?.text === "string" ? body.text.replace(/[\u0000-\u0008\u000b-\u001f]/g, " ").trim().slice(0, 10_000) : "";
   if (!text) return NextResponse.json({ error: "text required" }, { status: 400 });
   try {
-    const headers = await identityHeader();
+    const headers = await identityHeader(VOICE_URL);
     let reply = await fetch(VOICE_URL, { method: "POST", headers: { ...headers, "content-type": "application/json" }, body: JSON.stringify({ text }), redirect: "manual", signal: request.signal });
     // The voice service answers a cold start with a redirect to wait on.
     for (let hops = 0; reply.status === 303 && hops < 4; hops++) {
       const next = reply.headers.get("location"); if (!next) break;
       reply = await fetch(new URL(next, VOICE_URL), { headers, redirect: "manual", signal: request.signal });
     }
-    if (!reply.ok || !reply.body) { console.error("ask speak: voice service", reply.status); return NextResponse.json({ error: "voice unavailable" }, { status: 502 }); }
+    if (!reply.ok || !reply.body) { console.error("ask speak: voice service", voice.voice, reply.status); return NextResponse.json({ error: "voice unavailable" }, { status: 502 }); }
     return new Response(reply.body, { headers: { "content-type": "text/event-stream", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
   } catch (error) {
     if (request.signal.aborted) return new NextResponse(null, { status: 499 });
