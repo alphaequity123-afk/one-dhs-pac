@@ -115,18 +115,24 @@ describe("course player and page", () => {
     expect(markup.match(/aria-current="true"/g)).toHaveLength(1);
     expect(markup).toContain("Part 2: Assertiveness across cultures");
   });
-  it("shows the video right under the title when ready, and no media block before", () => {
+  // Owner direction, December 13, 2026 (docs/COURSE-BRIEF-HANDOFF.md): e-learning courses leave the video format.
+  // The course page teaches from its sections and keeps the spoken transcript readable; the media files stay in place.
+  it("teaches the course without a video player and keeps each part readable, with or without ready media", () => {
     const ready = html(createElement(AddedCourseView, { course, part: null, manifest: readyManifest() }));
-    const h1 = ready.indexOf("</h1>"), video = ready.indexOf("<video"), keyPoints = ready.indexOf("Key points");
-    expect(h1).toBeGreaterThan(0);
-    expect(video).toBeGreaterThan(h1);
-    expect(ready.slice(h1 + 5, video)).not.toMatch(/<p|<h2|<ul/);
-    expect(video).toBeLessThan(keyPoints);
     const pending = html(createElement(AddedCourseView, { course, part: null, manifest: notReady }));
-    expect(pending).not.toContain("<video");
-    expect(pending).not.toContain("<audio");
-    expect(pending).toContain("Transcript of part 1");
-    expect(pending).toContain("Sources");
+    for (const markup of [ready, pending]) {
+      expect(markup).not.toContain("<video");
+      expect(markup).not.toContain("<audio");
+      const h1 = markup.indexOf("</h1>"), keyPoints = markup.indexOf("Key points");
+      expect(h1).toBeGreaterThan(0);
+      expect(keyPoints).toBeGreaterThan(h1);
+      for (const p of course.parts) expect(markup).toContain(`Read part ${p.number}`);
+      expect(markup).toContain("Sources");
+    }
+    // Ready media still supplies the transcript as spoken; without it the written sections are shown.
+    expect(ready).toContain("Here are two questions to use in practice.");
+    expect(pending).not.toContain("Here are two questions to use in practice.");
+    expect(pending).toContain("<h4>Questions to ask</h4>");
   });
   it("uses plain text labels without icons or production terminology", () => {
     for (const markup of [html(createElement(CoursePlayer, { parts })), html(createElement(AddedCourseView, { course, part: course.parts[1], manifest: readyManifest() }))]) {
