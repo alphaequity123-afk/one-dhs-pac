@@ -32,6 +32,7 @@ html body:not(#ask-x) .ask-chat .ask-send:hover { background: #0b4a80 !important
 html body:not(#ask-x) .ask-attached { display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px 2px 10px; border-radius: 8px; background: #f4f7fa; color: #1f2d3d; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 html body:not(#ask-x) .ask-chat .ask-remove { min-height: 24px !important; padding: 0 6px !important; border: 0 !important; background: transparent !important; }
 html body:not(#ask-x) .ask-composer .error { margin: 6px 0 0; }
+html body:not(#ask-x) .ask-composer .ask-composer-note { margin: 6px 0 0; font-size: .9375rem; }
 html body:not(#ask-x) .ask-chat-log { margin-top: 18px; }
 html body:not(#ask-x) .ask-turn { padding: 0 0 20px; margin: 0 0 20px; border-bottom: 1px solid #e6ebf0; }
 html body:not(#ask-x) .ask-turn:last-child { border-bottom: 0; }

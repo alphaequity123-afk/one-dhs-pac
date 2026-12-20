@@ -18,6 +18,9 @@ type Turn = { question: string; answer: string; citations: Citation[]; outcome: 
 const visibleWhileWriting = (text: string) => text.split(/^[ \t]*[*_#]*[ \t]*Questions to explore next/im)[0];
 
 const PENDING = "ask-pending-question";
+/** The longest question Ask accepts. The server applies the same limit. */
+const MAX_QUESTION = 2000;
+const SHORTENED = "Your question was shortened to 2,000 characters, the most Ask can take. Check how it ends before you send it.";
 
 export function AskForm({ reviewBeforeSend = false, compact = false, initialQuestion = "", returnTarget, leadershipModule, learningTopic, screenContext }: { screenContext?: { path: string; title: string; text: string }; reviewBeforeSend?: boolean; compact?: boolean; initialQuestion?: string; leadershipModule?: string; learningTopic?: string; returnTarget?: { kind: "practice" | "resource" | "community"; id: string; href: string } }) {
   const [question, setQuestion] = useState(initialQuestion);
@@ -27,6 +30,17 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   useEffect(() => { setReady(true); }, []);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
+  // A plain note under the question box, such as when a long question was shortened. It is shown on the page and
+  // also sent to the status region, so it is read aloud once without moving focus.
+  const [note, setNote] = useState("");
+  const tell = (text: string) => { setNote(text); setStatus(text); };
+  /** Text typed, pasted or dictated into the box. Nothing beyond the limit is dropped without saying so, and an earlier error clears once the person edits. */
+  function takeQuestion(text: string) {
+    setError("");
+    if (text.length > MAX_QUESTION) { setQuestion(text.slice(0, MAX_QUESTION)); tell(SHORTENED); return; }
+    setQuestion(text);
+    if (note === SHORTENED && text.length < MAX_QUESTION) tell("");
+  }
   // Ask (owner, 2026-12-01): the person can speak and see their words typed into the box, then send them; each
   // written answer can be read aloud in John's approved voice (owner, 2026-12-02; Kelly remains deployed as the fallback). There is no live voice conversation.
   const [canDictate, setCanDictate] = useState(false);
@@ -48,8 +62,8 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     if (dictating) { listener.current?.pause(); setDictating(false); return; }
     setError("");
     const before = question.trim();
-    const join = (text: string) => (before ? `${before} ${text}` : text).slice(0, 2000);
-    listener.current = new Listener(text => setQuestion(join(text)), text => { setQuestion(join(text)); setDictating(false); }, message => { setError(message); setDictating(false); }, 4000);
+    const join = (text: string) => before ? `${before} ${text}` : text;
+    listener.current = new Listener(text => takeQuestion(join(text)), text => { takeQuestion(join(text)); setDictating(false); }, message => { setError(message); setDictating(false); }, 4000);
     listener.current.start();
     setDictating(true);
   }
@@ -108,7 +122,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     if (busy) return;
     if (!q) { setError("Type or say your question first."); form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); return; }
     keepFocusInAsk();
-    setBusy(true); setError(""); setStatus(file && !attachment ? "Reading your attachment…" : "Thinking…");
+    setBusy(true); setError(""); setNote(""); setStatus(file && !attachment ? "Reading your attachment…" : "Thinking…");
     listener.current?.pause(); setDictating(false); speaker.current?.stop(); setReading(null);
     const earlier = turns;
     const controller = new AbortController();
@@ -210,6 +224,8 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
 
 
   const last = turns.length - 1;
+  // The count appears only as the question nears the limit, so it does not distract from ordinary questions.
+  const nearLimit = question.length >= MAX_QUESTION - 200;
   const mic = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>;
   const stopIcon = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="1.5" /></svg>;
   const speakerIcon = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.5 5.5a9 9 0 0 1 0 13" /></svg>;
@@ -217,8 +233,8 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   return <div data-ask-panel className="ask-chat">
     <form ref={form} onSubmit={submit} className="ask-composer">
       <label htmlFor="ask-question" className="ask-sr">Ask anything</label>
-      <textarea id="ask-question" value={question} onChange={e => setQuestion(e.target.value)} maxLength={2000} rows={2}
-        aria-describedby={error ? "ask-error" : undefined} aria-invalid={error && !question.trim() ? true : undefined}
+      <textarea id="ask-question" value={question} onChange={e => takeQuestion(e.target.value)} rows={2}
+        aria-describedby={[error ? "ask-error" : "", note ? "ask-note" : "", nearLimit ? "ask-count" : ""].filter(Boolean).join(" ") || undefined} aria-invalid={error && !question.trim() ? true : undefined}
         placeholder={dictating ? "Listening…" : compact ? "Ask about this page. Leave out names and case details." : "Ask anything. Leave out names and case details."}
         onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
       <div className="ask-composer-row">
@@ -231,6 +247,8 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
           <button className="ask-icon ask-send" type="submit" disabled={!ready || busy} aria-disabled={!ready || busy} aria-label="Send" title="Send">{send}</button>
         </span>
       </div>
+      {note ? <p id="ask-note" className="ask-note ask-composer-note">{note}</p> : null}
+      {nearLimit ? <p id="ask-count" className="ask-note ask-composer-note">{question.length.toLocaleString("en-US")} of 2,000 characters</p> : null}
       {error ? <p id="ask-error" className="error" role="alert">{error}</p> : null}
     </form>
     {turns.length ? <div className="ask-chat-log" role="log" aria-label="Conversation" aria-busy={busy}>
