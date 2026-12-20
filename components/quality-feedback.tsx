@@ -3,6 +3,8 @@ import { useId, useState } from "react";
 import { usePathname } from "next/navigation";
 import { FEEDBACK_CATEGORIES, feedbackTarget, type FeedbackCategory } from "@/lib/quality/model";
 
+const FAILED='Feedback could not be sent. Please try again.';
+
 export function QualityFeedback() {
   const path=usePathname();return <FeedbackForm key={path} path={path}/>;
 }
@@ -14,9 +16,13 @@ function FeedbackForm({path}:{path:string}) {
     event.preventDefault();if(busy || sentPath===path)return;setBusy(true);setStatus('Sending feedback…');
     try {
       const response=await fetch('/api/quality/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({context,target,category})});
-      if(!response.ok){const data=await response.json();throw new Error(data.error??'Feedback could not be sent.');}
+      if(!response.ok){
+        // An error page that is not JSON (from a proxy, for example) must not surface as a parser message.
+        const data=await response.json().catch(()=>null) as {error?:unknown}|null;
+        setStatus(typeof data?.error==='string'&&data.error.trim()?data.error:FAILED);return;
+      }
       setSentPath(path);setStatus('Thank you. Your feedback will help prioritize improvements.');
-    }catch(error){setStatus(error instanceof Error?error.message:'Feedback could not be sent. Please try again.');}
+    }catch{setStatus(FAILED);}
     finally{setBusy(false);}
   }
   return <aside className="shell" aria-label="Improve this application" style={{paddingTop:0,paddingBottom:'1.5rem'}}>
