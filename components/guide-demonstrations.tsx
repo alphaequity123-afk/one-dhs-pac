@@ -1,6 +1,7 @@
 import Link from "next/link";
 import demonstrations from "@/data/guide-demonstrations.json";
 import { FullTutorial } from "@/components/full-tutorial";
+import { MediaFailure } from "@/components/media-failure";
 import { currentUnit } from "@/lib/unit";
 
 export function GuideDemonstrations() {
@@ -13,11 +14,11 @@ export function GuideDemonstrations() {
     {demonstrations.map(d => <article key={d.id} id={`demo-${d.id}`} style={{ marginBlock: "2.5rem", scrollMarginTop: "1rem" }}>
       <h3>{d.title}</h3>
       <p>{d.description}</p>
-      <video controls playsInline preload="none" width={1600} height={1100} poster={`/guide-videos/${d.id}.upscaled-4k.webp`} style={{ width: "100%", height: "auto", background: "#003865" }} aria-label={`${d.title}: narrated screen demonstration`}>
+      <MediaFailure message="This recording could not be loaded. Follow the written steps below, or try again."><video controls playsInline preload="none" width={1600} height={1100} poster={`/guide-videos/${d.id}.upscaled-4k.webp`} style={{ width: "100%", height: "auto", background: "#003865" }} aria-label={`${d.title}: narrated screen demonstration`}>
         <source src={`/guide-videos/${d.id}.mp4`} type="video/mp4" />
         <track kind="captions" srcLang="en" label="English" src={`/guide-videos/${d.id}.vtt`} />
         Your browser cannot play this video. Use the written steps below.
-      </video>
+      </video></MediaFailure>
       <details><summary>Follow the written steps for {d.title}</summary><ol>{d.steps.map((step,i) => <li key={i}>{step.replace(/^\d+\.\s*/, "")}</li>)}</ol></details>
       <p><Link href={d.href} aria-label={`Try ${d.title} in the application`}>Try this in the application</Link> · <a href={`/guide-videos/${d.id}.txt`} download aria-label={`Download the written steps for ${d.title}`}>Download the steps</a> · <a href={`/guide-videos/${d.id}.vtt`} download aria-label={`Download English captions for ${d.title}`}>Download captions</a></p>
     </article>)}
