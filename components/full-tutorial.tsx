@@ -46,7 +46,7 @@ export function FullTutorial({ appName = "One DHS" }: { appName?: string }) {
           {/* Accessibility (WCAG 2.4.6): every chapter uses the same step names, so the chapter is named for
               screen readers. Nothing visible changes. */}
           <h5>{scene.title}<span className="sr-only">{`: ${chapter.title}`}</span></h5>
-          <button className="tool" type="button" onClick={() => void playFrom(scene.start, `${scene.chapter}: ${scene.title}`)} aria-label={`Play ${scene.chapter}: ${scene.title}, starts at ${spokenTime(scene.start)}`}>Play this step ({formatTime(scene.start)})</button>
+          <button className="tool" type="button" onClick={() => void playFrom(scene.start, `${scene.chapter}: ${scene.title}`)} aria-label={`Watch this step (${formatTime(scene.start)}): ${scene.chapter}, ${scene.title}, starts at ${spokenTime(scene.start)}`}>Watch this step ({formatTime(scene.start)})</button>
           <ul>{scene.bullets.map(point => <li key={point}>{point}</li>)}</ul>
           <p>{scene.narration.replaceAll("One DHS", appName)}</p>
           {scene.practice_seconds ? <p><strong>Time to reflect.</strong> The recording allows {scene.practice_seconds} seconds here. Pause it if you need more time, or continue with this written version at your own pace.</p> : null}
