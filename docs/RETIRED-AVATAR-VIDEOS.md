@@ -64,7 +64,7 @@ Frames from each of these were looked at on December 20, 2026. None shows the ow
 |---|---|---|
 | `public/brief-video/*.mp4` (12 per application) | Compact pages ("Guided examples") | Slides of cards and example forms with captions; no person |
 | `public/guide-videos/*.mp4` (13 demonstrations, `one-dhs-workflows.mp4`, `one-dsd-workflows.mp4`) | How to use One DHS (`/user-guide`) | Screen recordings and slides with the approved learning-guide figures |
-| `public/videos/introduction/lesson.mp4` | Not shown on any page (`components/introduction-video.tsx` is not used) | The approved colleague figures (Kelly, John and others) |
+| `docs/retired-media/kelly-introduction/lesson.mp4` (was `public/videos/introduction/`) | Retired on 2026-12-20 and no longer served; see that folder's README | The approved colleague figures (Kelly, John and others) |
 | `public/videos/people-access-culture-hero*.mp4` | `components/hero-motion.tsx` | The team photograph in motion |
 | `/media/assertive-communication/v1` and `v3`, `/media/cultural-humility/v3` and `v4`, `/media/psychological-safety/v3` and `v4` | Training courses (`/trainings/...`) | Slides with the approved colleague figures |
 | `/media/cultural-humility-intro-*/v1`, `/media/psychological-safety-intro-*/v1` (22 role introductions) | Training simulations | One approved colleague figure per job family |

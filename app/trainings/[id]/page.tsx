@@ -5,7 +5,7 @@ import { cookies } from "next/headers";
 import { BranchingSimulation } from "@/components/branching-simulation";
 import { CoursePlayer } from "@/components/course-player";
 import { mediaFor, readyParts } from "@/lib/media/manifest";
-import { introductionFor } from "@/lib/media/training-introductions";
+import { introductionFor, introductionUnpublished } from "@/lib/media/training-introductions";
 import { TrainingCheck } from "@/components/training-check";
 import { trainingById, versionFor } from "@/lib/trainings/catalog";
 import { JOB_FAMILIES } from "@/lib/workforce/matrix";
@@ -74,7 +74,7 @@ export default async function TrainingPage({ params, searchParams }: { params: P
       <h2>{versionTitle(sim.version)}</h2>
       <CoursePlayer key={`${t.id}-${sim.version}`} parts={[{ ...introduction.part, title: "About this version" }]} />
       <p>{sim.intro}</p>
-    </section> : <section className="scene slide version-intro" aria-label="About this version">
+    </section> : introductionUnpublished(t.id, sim.version) ? null : <section className="scene slide version-intro" aria-label="About this version">
       <div className="slide-text"><p className="slide-label">{versionTitle(sim.version)}</p><p>{sim.intro}</p></div>
       <Image className="slide-figure" loading="eager" src={`/images/learning-guides/${sim.intro_by}.upscaled-4k.webp`} alt="" width={941} height={1672} sizes="(max-width: 700px) 90px, 160px" />
     </section>}

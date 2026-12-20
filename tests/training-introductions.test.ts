@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkIntroductionReleases, introductionFor, type IntroductionRelease } from "../lib/media/training-introductions";
+import { checkIntroductionReleases, introductionFor, introductionUnpublished, type IntroductionRelease } from "../lib/media/training-introductions";
 
 const trainings = [{ id: "cultural-humility", simulations: [{ version: "supervisors", intro: "I review the evidence with you.", intro_by: "C7" }] }];
 const base = "/media/cultural-humility-intro-supervisors/v1/";
@@ -39,9 +39,15 @@ describe("recorded role introductions", () => {
       expect(() => checkIntroductionReleases(trainings, [row])).toThrow();
     }
   });
-  it("hides unfinished media and rejects it as a release", () => {
+  // A part that is not ready is never shown. Owner decision 2026-12-20: a complete release can be unpublished that
+  // way (its version then shows no role introduction at all); it is still checked in full so it can return unchanged.
+  it("hides an unpublished release and still checks it in full", () => {
     const row = fixture(); row.part.ready = false;
     expect(introductionFor(row.course, row.version, row.script, row.figure, [row])).toBeUndefined();
+    expect(introductionUnpublished(row.course, row.version, [row])).toBe(true);
+    expect(introductionUnpublished(row.course, row.version, [fixture()])).toBe(false);
+    expect(() => checkIntroductionReleases(trainings, [row])).not.toThrow();
+    row.part.chapters = [{ title: "About this version", start: 4 }];
     expect(() => checkIntroductionReleases(trainings, [row])).toThrow("complete single clip");
   });
 });
