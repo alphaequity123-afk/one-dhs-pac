@@ -5,6 +5,7 @@ import { proxy } from "../proxy";
 import { AREAS } from "../lib/workforce/areas";
 import { render } from "../lib/essentials/render";
 import { paths, views } from "../lib/essentials/content";
+import { situations } from "../lib/essentials/application";
 import { WORKPLACE_PRACTICES } from "../lib/workplace-practice/practices";
 import { JOB_FAMILIES } from "../lib/workforce/matrix";
 import topics from "../data/discovery/topics.json";
@@ -36,8 +37,15 @@ describe("One DHS Essentials", () => {
           choice.feedback.slice(0, 24).split(/["'&<>]/)[0],
         );
     }
+    // The page also carries the Practice a decision situations added on December 20, 2026
+    // (lib/essentials/application.ts), each with its own responses.
+    for (const situation of situations(false)) {
+      expect(practice).toContain('id="pac-try-' + situation.id + '"');
+      expect(practice).toContain('name="response-' + situation.id + '"');
+    }
     expect(practice.match(/class="choice"/g)).toHaveLength(
-      WORKPLACE_PRACTICES.flatMap((p) => p.choices).length,
+      WORKPLACE_PRACTICES.flatMap((p) => p.choices).length +
+        situations(false).flatMap((s) => s.choices).length,
     );
   });
   it("renders actual updates safely and keeps unpublished sections out of the page", () => {
@@ -178,7 +186,8 @@ describe("One DHS Essentials", () => {
 
 it("keeps the full landing image, circular utilities and credit on the compact pages", () => {
   expect(render("home")).toContain("/images/home/people-access-culture-hero-team-4k.jpg");
-  expect(render("home")).toContain("A place to learn, plan and act.");
+  expect(render("home")).toContain("A place to learn, practice and act.");
+  expect(render("home")).not.toContain("A place to learn, plan and act.");
   for (const view of views) {
     const page = render(view);
     expect(page).toContain('class="tool ask-link"');
