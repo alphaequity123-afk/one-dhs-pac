@@ -14,7 +14,11 @@ html body:not(#ask-x) .ask-composer textarea:focus-visible { outline: none !impo
    also survives forced-colors mode. Unfocused, the box looks exactly as before. */
 html body:not(#ask-x):not(#ask-y):not(#ask-z) main .ask-composer:has(textarea:focus-visible) { outline: 3px solid var(--r-navy, #003865) !important; outline-offset: 2px !important; }
 html body:not(#ask-x) .ask-composer-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; min-height: 36px; }
-html body:not(#ask-x) .ask-icons { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+/* The control row (owner, 2026-12-20): add a file on the left, with the attached file beside it; microphone and
+   Send on the right. Send is the one filled button. */
+html body:not(#ask-x) .ask-start { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; }
+html body:not(#ask-x) .ask-icons { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; flex: none; }
+html body:not(#ask-x) .ask-listening { color: #1f2d3d; font-size: .9375rem; font-weight: 600; white-space: nowrap; margin-right: 4px; }
 html body:not(#ask-x) .ask-chat button {
   display: inline-flex !important; align-items: center !important; justify-content: center; gap: 6px; min-height: 32px !important; height: auto !important;
   padding: 3px 11px !important; border-radius: 8px !important; border: 1px solid #c5cfda !important; background: #fff !important; color: #1f2d3d !important;
@@ -27,9 +31,18 @@ html body:not(#ask-x) .ask-chat .ask-icon { width: 36px !important; height: 36px
 html body:not(#ask-x) .ask-chat .ask-icon:hover { background: #eef3f8 !important; border-color: transparent !important; }
 html body:not(#ask-x) .ask-chat .ask-read[aria-pressed="true"] { background: var(--r-navy) !important; color: #fff !important; }
 html body:not(#ask-x) .ask-chat .ask-read[aria-pressed="true"]:hover { background: #002a4c !important; }
-html body:not(#ask-x) .ask-chat .ask-send { background: var(--r-navy) !important; color: #fff !important; }
-html body:not(#ask-x) .ask-chat .ask-send:hover { background: #0b4a80 !important; }
-html body:not(#ask-x) .ask-attached { display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px 2px 10px; border-radius: 8px; background: #f4f7fa; color: #1f2d3d; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body:not(#ask-x) .ask-chat .ask-attach { flex: none; border-color: #8696a7 !important; }
+html body:not(#ask-x) .ask-chat .ask-attach:hover { border-color: #5b6b7c !important; }
+/* Send and Stop share one place and one look: program navy with a white glyph. Send carries the theme-plain class
+   so the site-wide rule for submit buttons leaves this colour alone. */
+html body:not(#ask-x) .ask-chat .ask-send { background: var(--r-navy) !important; border-color: var(--r-navy) !important; color: #fff !important; }
+html body:not(#ask-x) .ask-chat .ask-send:hover { background: #0b4a80 !important; border-color: #0b4a80 !important; }
+/* Send before the page is ready: a solid grey-blue rather than a faded navy, so the white arrow stays legible
+   (4.7:1) and the button reads as unavailable, not broken. */
+html body:not(#ask-x) .ask-chat .ask-send:disabled, html body:not(#ask-x) .ask-chat .ask-send[aria-disabled="true"] { opacity: 1; background: #66758a !important; border-color: #66758a !important; }
+html body:not(#ask-x) .ask-attached { display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px 2px 10px; border-radius: 8px; background: #f4f7fa; color: #1f2d3d; min-width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; }
+html body:not(#ask-x) .ask-attached > svg { flex: none; }
+html body:not(#ask-x) .ask-attached-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 html body:not(#ask-x) .ask-chat .ask-remove { min-height: 24px !important; padding: 0 6px !important; border: 0 !important; background: transparent !important; }
 html body:not(#ask-x) .ask-composer .error { margin: 6px 0 0; }
 html body:not(#ask-x) .ask-composer .ask-composer-note { margin: 6px 0 0; font-size: .9375rem; }
