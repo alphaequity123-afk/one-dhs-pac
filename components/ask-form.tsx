@@ -116,6 +116,17 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus();
   }
 
+  // The request for the answer being written, so the person can stop it.
+  const request = useRef<AbortController | null>(null);
+  const stoppedByPerson = useRef(false);
+  /** Stops the answer in progress. Whatever was already written stays on the page, marked as stopped. */
+  function stopAnswer() {
+    if (!request.current) return;
+    stoppedByPerson.current = true;
+    request.current.abort();
+    keepFocusInAsk();
+  }
+
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     const q = question.trim();
@@ -126,6 +137,8 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     listener.current?.pause(); setDictating(false); speaker.current?.stop(); setReading(null);
     const earlier = turns;
     const controller = new AbortController();
+    request.current = controller; stoppedByPerson.current = false;
+    let written = "";
     const timeout = setTimeout(() => controller.abort(), 310_000);
     let currentAttachment = attachment;
     // The answer is shown as it is written; the finished answer, with its checked sources, replaces it at the end.
@@ -145,14 +158,14 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
       }
       const screen = screenContext ?? captureScreen();
       const response = await fetch("/api/ask", { method: "POST", signal: controller.signal, headers: { "content-type": "application/json", accept: "application/x-ndjson" },
-        body: JSON.stringify({ question: q, history: earlier.slice(-3).map(t => ({ question: t.question, answer: t.answer })), ...(material ? { attachment: material } : {}), ...(leadershipModule ? { leadershipModule } : {}), ...(learningTopic ? { learningTopic } : {}), ...(screen ? { screen } : {}) }) });
+        body: JSON.stringify({ question: q, history: earlier.filter(t => t.outcome !== "stopped").slice(-3).map(t => ({ question: t.question, answer: t.answer })), ...(material ? { attachment: material } : {}), ...(leadershipModule ? { leadershipModule } : {}), ...(learningTopic ? { learningTopic } : {}), ...(screen ? { screen } : {}) }) });
       if (!response.ok || !response.body) {
         const data = await response.json().catch(() => ({}));
         throw new Error(data.error || "An answer could not be completed. Please try again.");
       }
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
-      let pending = "", written = "", finished = false;
+      let pending = "", finished = false;
       const handle = (line: string) => {
         if (!line.trim()) return;
         const event = JSON.parse(line);
@@ -172,9 +185,19 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
       if (!finished) throw new Error("An answer could not be completed. Please try again.");
       setQuestion("");
       setStatus("Answer ready.");
-    } catch (e) { speaker.current?.stop(); setTurns(earlier); setStatus(""); setError(controller.signal.aborted ? "The answer took too long to complete. Your question is still here so you can try again." : e instanceof Error ? e.message : "An answer could not be completed. Please try again."); }
+    } catch (e) {
+      speaker.current?.stop();
+      if (stoppedByPerson.current) {
+        // Stopping is the person's choice, not a failure: keep what was written, and keep their question in the box.
+        const partial = visibleWhileWriting(written).trim();
+        if (partial) { show(partial, [], "stopped"); tell("Stopped. The part already written is shown, and your question is still in the box."); }
+        else { setTurns(earlier); tell("Stopped. Your question is still in the box."); }
+        return;
+      }
+      setTurns(earlier); setStatus(""); setError(controller.signal.aborted ? "The answer took too long to complete. Your question is still here so you can try again." : e instanceof Error ? e.message : "An answer could not be completed. Please try again.");
+    }
     finally {
-      clearTimeout(timeout); setBusy(false);
+      clearTimeout(timeout); request.current = null; setBusy(false);
     }
   }
 
@@ -244,7 +267,9 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
           {fileButton}
           {canDictate ? <button type="button" className={dictating ? "ask-icon ask-read" : "ask-icon"} aria-pressed={dictating} onClick={toggleDictation} disabled={busy}
             aria-label={dictating ? "Stop dictation" : "Dictate"} title={dictating ? "Stop" : "Dictate"}>{dictating ? stopIcon : mic}</button> : null}
-          <button className="ask-icon ask-send" type="submit" disabled={!ready || busy} aria-disabled={!ready || busy} aria-label="Send" title="Send">{send}</button>
+          {busy
+            ? <button className="ask-icon ask-send ask-stop" type="button" onClick={stopAnswer} aria-label="Stop this answer" title="Stop">{stopIcon}</button>
+            : <button className="ask-icon ask-send" type="submit" disabled={!ready} aria-disabled={!ready} aria-label="Send" title="Send">{send}</button>}
         </span>
       </div>
       {note ? <p id="ask-note" className="ask-note ask-composer-note">{note}</p> : null}
@@ -260,11 +285,12 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
           <div className="ask-reply">
             {turn.answer ? <AnswerText text={turn.answer} turn={i} /> : <p className="ask-thinking">{status || "Thinking…"}</p>}
             {turn.attachmentNote ? <p className="ask-note">{turn.attachmentNote}</p> : null}
+            {turn.outcome === "stopped" ? <p className="ask-note">You stopped this answer before it was finished, so it has no sources.</p> : null}
             {turn.outcome !== "writing" && !writing ? <div className="ask-tools">
               <button type="button" className="ask-icon ask-read" aria-pressed={reading === i} aria-label={reading === i ? "Stop reading aloud" : "Read aloud"} title={reading === i ? "Stop" : "Read aloud"} onClick={() => readAloud(turn, i)}>{reading === i ? stopIcon : speakerIcon}</button>
               <button type="button" onClick={() => void copyAnswer(turn, i)}>Copy</button>
               <button type="button" onClick={() => void shareAnswer(turn, i)}>Share</button>
-              {returnTarget && i === last ? <button type="button" onClick={() => bringFeedback(turn)}>Use in my work</button> : null}
+              {returnTarget && i === last && turn.outcome !== "stopped" ? <button type="button" onClick={() => bringFeedback(turn)}>Use in my work</button> : null}
               <span role="status" aria-live="polite">{actionNote?.turn === i ? actionNote.text : ""}</span>
             </div> : null}
             {turn.followUps?.length && i === last && !busy ? <div className="ask-next" role="group" aria-label="Next questions">{turn.followUps.map((f, k) =>
