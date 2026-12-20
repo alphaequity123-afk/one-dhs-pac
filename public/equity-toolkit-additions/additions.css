@@ -1,5 +1,5 @@
 /* Additions to the Equity Analysis Toolkit player that belong to this application: the spoken introduction and the
-   short fictional story on each cultural brief. The player's own stylesheet is unchanged. */
+   short fictional story on each cultural brief, and the layout for the worded labels that replaced the player's icons. */
 .introduction{margin:28px 0 8px;padding:22px 26px;border:1px solid #c9dcea;border-left:5px solid var(--green,#78be21);border-radius:10px;background:#f4f9fd;max-width:860px}
 .introduction h2{margin:0 0 6px;font-size:clamp(20px,1.6vw,24px)}
 .introduction p{margin:0 0 12px}
@@ -9,3 +9,20 @@
 .story{margin:14px 0 6px}
 .story p{margin:0 0 12px;max-width:62ch}
 .story audio{display:block;width:100%;margin:0 0 12px}
+
+/* No icons (owner rule, 2026-12-20). scripts/toolkit/import-player.mjs removes each icon from the player and leaves
+   words in its place; the rules below keep those words tidy and every control at least 44px tall. */
+/* "Done" in place of the check mark on a finished lesson. The first column has one width so lesson titles line up. */
+.lessonlink{grid-template-columns:3.5rem 1fr auto}
+.sidebar .lessonlink{grid-template-columns:3.4rem 1fr}
+.circle{justify-self:start}
+.done .circle,.sidebar .done .circle{width:auto;padding:0 9px;border-radius:99px;font-size:13px;font-weight:700}
+/* "Completed" in place of the check mark on a finished brief's tile. */
+.finished{width:auto;height:auto;padding:4px 11px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.35}
+/* "Find a community" above the search box, in place of the magnifier inside it. */
+.search span{display:block;margin-bottom:6px;font-size:15px;font-weight:650;color:var(--ink,#0a304f)}
+.search input{padding-left:18px}
+/* "View full-size image" on a brief's photograph, in place of the corner arrows. */
+.openphoto span{width:auto;height:auto;min-height:44px;padding:0 16px;border-radius:6px;font-size:15px;font-weight:650;line-height:1.2}
+/* The lesson list button, the recording controls and the briefs sort list meet the 44px touch target. */
+#menu,.playcontrols>*,.libtools select{min-height:44px}
