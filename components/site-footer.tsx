@@ -66,6 +66,5 @@ export function SiteFooter({ unit, name, description }: { unit: "dhs" | "dsd"; n
       <nav aria-label="Explore"><h2>Explore</h2><ul>{links.explore.map(l => <li key={l.href}>{l.label === "Practice" || l.label === "Act" || l.label === "Learn" ? <a href={l.href}>{l.label}</a> : <Link href={l.href}>{l.label}</Link>}</li>)}</ul></nav>
       <nav aria-label="Help and program information"><h2>Help and information</h2><ul>{links.help.map(l => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul></nav>
     </div>
-    <div className="pac-footer-base"><p>Gary Banks, Equity and Inclusion Operations Consultant</p></div>
   </footer>;
 }

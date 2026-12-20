@@ -23,7 +23,7 @@ try{
     assertManualCompanionReplay(existing,r);ids.set(r.slug,existing?.id||randomUUID());
    }
    await tx`insert into collections(id,title) values('manual-practice-companion','Disability Services Practice Companion') on conflict do nothing`;
-   await tx`insert into blocks(id,name,kind,owner,sort) values(${block},'Disability Services Practice Companion','reference','Gary Banks',76) on conflict do nothing`;
+   await tx`insert into blocks(id,name,kind,owner,sort) values(${block},'Disability Services Practice Companion','reference','Program owner',76) on conflict do nothing`;
    for(const r of rows){
     const id=ids.get(r.slug)!;
     await tx`insert into resources(id,slug,legacy_id,legacy_href,kind,title,summary,body,collection_id,tier,audience,source_name,source_url,status,published_at,block_id,topic_id,competency_id,skill,priority,alignment,sequence,all_job_families,origin_unit)

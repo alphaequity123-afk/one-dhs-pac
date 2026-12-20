@@ -20,7 +20,7 @@ the owner may repurpose the recordings as audio-only introductions. Nothing has 
 | Recording | Media storage key `one-dsd-welcome/v1/video.mp4`, served at `/media/one-dsd-welcome/v1/video.mp4` (`app/media/[...path]/route.ts`; Google bucket named by `GOOGLE_DSD_WELCOME_BUCKET` or `GOOGLE_MEDIA_BUCKET`). The file is not in this repository. |
 | Captions | `public/captions/one-dsd-welcome.vtt` (One DSD branch) |
 | Transcript | `data/one-dsd-welcome-transcript.json` (One DSD branch) |
-| Title card | `public/images/home/one-dsd-walkthrough-title.png` (One DSD branch), shown for two seconds before the video |
+| Title card | `docs/retired-media/program-walkthrough-dsd/title-card.png` (One DSD branch; moved out of `public/` on 2026-12-20 because it prints the owner's name), shown for two seconds before the video. The upscaled poster that the image map once used is kept beside it as `poster.upscaled-4k.webp`. The video, poster, captions, transcript and chapters under `/media/program-walkthrough-dsd/` are no longer served (`lib/media/bucket.ts`); the audio stays available |
 | Was used on | One DSD Home (`/?full=1`, `components/dsd-welcome-video.tsx`) and the compact One DSD Home (`/`, `lib/essentials/render.ts`), with a "Transcript" control; listed in the compact pages' "Watch and listen" menu |
 | Now | Both Home pages show the approved team photograph, as One DHS Home does. The transcript is not shown on a page; it is kept in the file above. |
 

@@ -253,8 +253,8 @@ it("keeps the full landing image, round header controls and credit on the compac
     expect(page).toContain('class="tool" data-open="search"');
     expect(page).toContain('aria-controls="program-menu"');
     expect(page).toContain('<dialog id="program-menu"');
-    expect(page).toContain("Gary Banks, Equity and Inclusion Operations Consultant");
-    expect(page).not.toContain("Property of Gary Banks");
+    // Owner rule (2026-12-20): the program owner's name is on no page.
+    expect(page).not.toMatch(/Gary|Banks|Equity and Inclusion Operations Consultant/);
   }
 });
 

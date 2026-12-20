@@ -34,9 +34,9 @@ try{
   const locked=await tx<Row[]>`select id,slug,kind,title,summary,body,status,parent_id from resources where slug=any(${slugs}) for update`;
   if(locked.length!==before.length||locked.some(r=>{const old=bySlug.get(r.slug);return !old||changed(old,r)||old.status!==r.status||old.kind!==r.kind||old.parent_id!==r.parent_id;}))throw Error('Owner content changed; retry after review.');
   for(const r of updates){const old=bySlug.get(r.slug)!;
-   await tx`insert into resource_revisions(resource_id,title,summary,body,changed_by,note) values(${r.id},${old.title},${old.summary},${old.body},'Gary Banks via authorized resource audit','Original lesson retained before reviewed clarity and repeated-guidance corrections.')`;
+   await tx`insert into resource_revisions(resource_id,title,summary,body,changed_by,note) values(${r.id},${old.title},${old.summary},${old.body},'Program owner via authorized resource audit','Original lesson retained before reviewed clarity and repeated-guidance corrections.')`;
    await tx`update resources set title=${r.title},summary=${r.summary},body=${r.body},updated_at=now() where id=${r.id}`;
-   await tx`insert into resource_events(resource_id,action,actor,note) values(${r.id},'edited','Gary Banks via authorized resource audit','Exact reviewed lesson corrections; sources and assessment content retained.')`;
+   await tx`insert into resource_events(resource_id,action,actor,note) values(${r.id},'edited','Program owner via authorized resource audit','Exact reviewed lesson corrections; sources and assessment content retained.')`;
    // Commit current keyword passages with the reading; only unchanged vectors survive.
    await refreshPassageText(tx,r.id);
   }

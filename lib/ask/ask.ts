@@ -14,6 +14,7 @@ import { completeAvailabilityUpdate, expectsAvailabilityUpdate } from "./availab
 import { developmentContext, DEVELOPMENT_ASK_GUIDANCE } from "../leadership/development/graph";
 import { sql } from "@/lib/db";
 import { logGuards, observeGuard, skipGuard } from "./guards";
+import { withoutOwnerName } from "@/lib/owner-name";
 import { MODELS, aiConfigured, respond, respondStream } from "./openai";
 import { searchWeb, webQuestion, type WebFinding } from "./web-search";
 import { researchEnabled, searchResearch, type ResearchWork } from "./openalex";
@@ -265,12 +266,14 @@ export async function ask(question: string, history: Array<{ question: string; a
   if (grounded.dropped) console.info(JSON.stringify({ event: "ask_dropped_unsupported", clauses: grounded.dropped }));
   const checked = checkCitations(grounded.text, complete.evidence);
   observeGuard("citations", grounded.text, checked.text, timings);
+  // Owner rule (2026-12-20): Ask never says the program owner's name or the retired "digital" + "twin" term.
+  const unnamed = observeGuard("owner_name", checked.text, withoutOwnerName(checked.text), timings);
   logGuards(timings);
-  if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: checked.text });
+  if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: unnamed });
   timings.uncited_sentences = checked.uncitedSentences;
   timings.invalid_refs = checked.invalidRefs;
   timings.unsupported_dropped = grounded.dropped;
-  const answered = await finish(question, { answer: checked.text, citations: checked.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: suggestedQuestions(split.followUps) }, started, passages, family);
+  const answered = await finish(question, { answer: unnamed, citations: checked.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: suggestedQuestions(split.followUps) }, started, passages, family);
   return answered;
 }
 
@@ -305,6 +308,9 @@ async function finish(question: string, result: AskResult, started: number, retr
   ]).catch(error => { console.error("related resources skipped", error); return []; });
   result.timings.related_ms = Date.now() - t;
   result.timings.total_ms = Date.now() - started;
+  // Every path, the library fallbacks included, leaves without the program owner's name (owner rule, 2026-12-20).
+  result.answer = withoutOwnerName(result.answer);
+  result.followUps = result.followUps.map(followUp => withoutOwnerName(followUp));
   // Nothing about the question or the answer is stored (owner decision 2026-11-16).
   return result;
 }
