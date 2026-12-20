@@ -41,3 +41,15 @@ describe("Feedback form when the reply is not readable", () => {
     expect(feedback).toContain("setStatus(typeof data?.error==='string'&&data.error.trim()?data.error:FAILED);return;");
   });
 });
+
+describe("No icons outside the Ask box (owner, 2026-12-20)", () => {
+  it("uses the browser's own disclosure marker on Approaches and Impact", () => {
+    const css = read("app/approaches-and-impact/approaches-impact.css");
+    expect(css).not.toContain("details-marker");
+    expect(css).not.toMatch(/summary::after\{content:"[+–]"/);
+  });
+  it("has no arrow glyphs on step buttons and links", () => {
+    expect(read("components/black-minnesotans.tsx")).not.toMatch(/[←→]/);
+    expect(read("components/culture-navigator.tsx")).not.toMatch(/[←→]/);
+  });
+});

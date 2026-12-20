@@ -121,9 +121,12 @@
         ? " (" + saved.size + ")"
         : "";
     for (const pin of all("[data-save]")) {
-      pin.setAttribute("aria-pressed", String(saved.has(pin.dataset.save)));
-      pin.title =
-        (saved.has(pin.dataset.save) ? "Remove " : "Save ") + pin.dataset.label;
+      const kept = saved.has(pin.dataset.save);
+      pin.setAttribute("aria-pressed", String(kept));
+      // The button says what it is in words. Its name starts with the same word, then names the resource.
+      pin.textContent = kept ? "Saved" : "Save";
+      pin.setAttribute("aria-label", (kept ? "Saved " : "Save ") + pin.dataset.label);
+      pin.title = (kept ? "Remove " : "Save ") + pin.dataset.label;
     }
     byId("saved-empty").hidden = saved.size > 0;
     const list = byId("saved-list");
@@ -139,7 +142,7 @@
       button.setAttribute("aria-label", "Remove " + a.textContent);
       button.addEventListener("click", () => {
         toggle(id);
-        (list.querySelector("button") || one("#saved .round")).focus();
+        (list.querySelector("button") || one("#saved .dialog-head button")).focus();
       });
       row.append(a, button);
       list.append(row);

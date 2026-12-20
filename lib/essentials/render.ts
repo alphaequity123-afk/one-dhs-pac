@@ -23,23 +23,6 @@ import { JOB_FAMILIES } from "../workforce/matrix.ts";
 import { feedbackTarget, FEEDBACK_CATEGORIES } from "../quality/model.ts";
 import topics from "../../data/discovery/topics.json" with { type: "json" };
 
-const iconPaths = {
-  play: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM10 8l6 4-6 4Z",
-  search: "M17 17l5 5 M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0Z",
-  saved: "M5 4q0-2 2-2h10q2 0 2 2v18l-7-5-7 5Z",
-  idea: "M9 18h6M10 21h4M9 15c0-2-4-3-4-7a7 7 0 0 1 14 0c0 4-4 5-4 7Z",
-  ask: "M20 16a9 9 0 1 0-16 0l-1 5 5-1a10 10 0 0 0 12-4ZM8 10h.2m3.8 0h.2m3.8 0h.2",
-  close: "m6 6 12 12M6 18 18 6",
-  book: "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
-
-  brief: "M3 7h18v14H3ZM8 7V3h8v4M3 12q9 4 18 0M12 12v3",
-
-  plus: "M12 4v16M4 12h16",
-  grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
-};
-type Icon = keyof typeof iconPaths;
-const icon = (name: Icon) =>
-  `<svg aria-hidden="true" viewBox="0 0 24 24" class="icon ${name}" width="22" height="22"><path d="${iconPaths[name]}"/></svg>`;
 const esc = (value: string) =>
   value
     .replaceAll("&", "&amp;")
@@ -77,7 +60,7 @@ const practice =
   () => `<section id="situations" class="section"><h2>Choose a situation</h2>
  <div class="practice-list">${WORKPLACE_PRACTICES.map(
    (p) => `<details id="${p.id}" name="practice">
- <summary>${esc(p.subject)}${icon("plus")}</summary>
+ <summary>${esc(p.subject)}</summary>
  <div class="case"><p>${esc(p.situation)}</p><h3>What would you do?</h3>
  ${p.choices.map((c) => `<details class="choice" name="choice-${p.id}"><summary>${esc(c.text)}</summary><p>${esc(c.feedback)}</p></details>`).join("")}
  <h3>Questions to try</h3><ul>${p.questions.map((q) => `<li>${esc(q)}</li>`).join("")}</ul>
@@ -112,7 +95,7 @@ export function render(view: View, options: Options = {}) {
   const link = (label: string, url: string) =>
     `<a href="${href(url)}">${esc(label)}</a>`;
   const dialog = (id: string, title: string, body: string) =>
-    `<dialog id="${id}" aria-labelledby="${id}-title"><div class="dialog-head"><h2 id="${id}-title">${esc(title)}</h2><form method="dialog"><button class="round" aria-label="Close">${icon("close")}</button></form></div>${body}</dialog>`;
+    `<dialog id="${id}" aria-labelledby="${id}-title"><div class="dialog-head"><h2 id="${id}-title">${esc(title)}</h2><form method="dialog"><button class="text-button">Close</button></form></div>${body}</dialog>`;
   const { happening, showHappening, showHeard } = insideDsdSections(
     updates,
     options.cards,
@@ -163,7 +146,7 @@ export function render(view: View, options: Options = {}) {
   ]);
   const fiveValues =
     view === "start"
-      ? `<section class="section" id="values"><h2>Five values to guide the work</h2><div class="practice-list">${values.map(([value, meaning, example]) => `<details><summary>${esc(value)}${icon("plus")}</summary><div class="case"><p>${esc(meaning)}</p><p>${esc(example)}</p></div></details>`).join("")}</div></section>`
+      ? `<section class="section" id="values"><h2>Five values to guide the work</h2><div class="practice-list">${values.map(([value, meaning, example]) => `<details><summary>${esc(value)}</summary><div class="case"><p>${esc(meaning)}</p><p>${esc(example)}</p></div></details>`).join("")}</div></section>`
       : "";
   const entries =
     view === "areas"
@@ -226,12 +209,12 @@ export function render(view: View, options: Options = {}) {
       : "";
   const cards = hub.cards.length
     ? `<section class="section" aria-labelledby="group">
- <div class="section-heading"><h2 id="group">${hub.group}</h2><button type="button" data-open="saved" class="saved-link">${icon("saved")} Saved<span id="saved-count"></span></button></div>
+ <div class="section-heading"><h2 id="group">${hub.group}</h2><button type="button" data-open="saved" class="saved-link">Saved<span id="saved-count"></span></button></div>
  <div class="tiles">${hub.cards
    .map(
      ([title, description, url, image]) => `<article class="tile">
  <img alt="" src="/essentials/${image}-small.avif" srcset="${tileSet(image)}" sizes="(max-width: 39rem) 92vw, (max-width: 66rem) 46vw, 23vw" loading="lazy" decoding="async" width="400" height="216">
- <button class="pin round" aria-pressed="false" data-save="${href(url)}" data-label="${esc(title)}" aria-label="Save ${esc(title)}">${icon("saved")}</button>
+ <button class="pin text-button" aria-pressed="false" data-save="${href(url)}" data-label="${esc(title)}" aria-label="Save ${esc(title)}">Save</button>
  <div class="tile-body"><h3><a href="${href(url)}">${esc(title)}</a></h3><p>${esc(description)}</p></div></article>`,
    )
    .join("")}</div></section>`
@@ -272,7 +255,7 @@ export function render(view: View, options: Options = {}) {
   const saved = dialog(
     "saved",
     "Saved resources",
-    '<p class="note">Your choices stay in this browser.</p><p id="saved-empty">Select the bookmark on a resource to find it here.</p><ul class="results" id="saved-list"></ul><p role="status"></p>',
+    '<p class="note">Your choices stay in this browser.</p><p id="saved-empty">Select Save on a resource to find it here.</p><ul class="results" id="saved-list"></ul><p role="status"></p>',
   );
   const [cta, target] = hub.action;
   const subnav =
@@ -291,7 +274,7 @@ export function render(view: View, options: Options = {}) {
  <header class="mast"><div class="wrap top"><a href="${href("/")}" class="brand" aria-label="One DHS People, Access and Culture home">
  <img src="/essentials/logo.webp" srcset="/essentials/logo.webp 1x, /essentials/logo-2x.webp 2x, /essentials/logo-3x.webp 3x" width="340" height="72" alt="Minnesota Department of Human Services">
  <span><b>One DHS</b>People, Access and Culture</span></a>
- <div class="tools"><a class="find media-link" href="${href("/audio-library")}" data-open="recordings" aria-label="Watch and listen" aria-haspopup="dialog">${icon("play")}<span>Watch and listen</span></a>
+ <div class="tools"><a class="find media-link" href="${href("/audio-library")}" data-open="recordings" aria-haspopup="dialog">Watch and listen</a>
  <a class="tool ask-link" href="${href("/ask")}">Ask</a>
  <a class="tool" data-open="search" href="${href(paths.library)}" aria-label="Search One DHS" aria-haspopup="dialog">Search</a>
  ${owner ? link("Manage", "/manage") : ""}<button type="button" class="tool" data-open="program-menu" aria-haspopup="dialog" aria-controls="program-menu">Menu</button></div></div>
@@ -302,17 +285,17 @@ export function render(view: View, options: Options = {}) {
  <div class="program-title"><h1>${esc(hub.title)}</h1>
  <p class="tagline">A place to learn, practice and act.</p>
  <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
- <a class="primary" href="${href(target)}">${icon("grid")}${cta}</a></div>
+ <a class="primary" href="${href(target)}">${cta}</a></div>
  </section>` : `<div class="banner"><div class="wrap hero">
  <div class="intro"><div class="eyebrow">${subnav}</div><h1>${esc(hub.title)}</h1>
- <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${icon(view === "inside" ? "idea" : view === "library" ? "search" : view === "work" ? "brief" : view === "learn" ? "book" : "grid")}${cta}</a></div>
+ <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${cta}</a></div>
  <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
  </div></div>`}
  <div class="wrap content">${guidedVideo(view, href(paths.communities))}${news}${view === "communities" ? application(view, false, href, esc) : ""}${catalog}${fiveValues}${roles}${library}${view === "practice" ? application(view, false, href, esc) + practice() : ""}${cards}${tasks}${briefGoals(view, false, href, esc)}${view !== "practice" && view !== "communities" ? application(view, false, href, esc) : ""}
  <section class="ask-panel" aria-labelledby="prompt-title">
  <div><h2 id="prompt-title">Ask about this page</h2><p>“${esc(questions[view])}”</p>
  <p class="note">Edit this question or write your own before sending.</p></div>
- <a class="primary" href="${href("/ask?draft=" + encodeURIComponent(questions[view]))}">${icon("ask")}Review in Ask</a>
+ <a class="primary" href="${href("/ask?draft=" + encodeURIComponent(questions[view]))}">Review in Ask</a>
  </section></div>
  </main>
  <footer><div class="wrap"><div class="footer-row"><strong>One DHS <span>People, Access and Culture</span></strong>

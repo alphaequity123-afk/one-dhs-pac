@@ -33,7 +33,7 @@ export function BlackMinnesotans() {
         </button>)}</div>
     </> : <>
       <div className={styles.row}>
-        <button type="button" onClick={() => go(-1)}>← All topics</button>
+        <button type="button" onClick={() => go(-1)}>All topics</button>
         {stages.map((label,i) => <button type="button" key={label} aria-current={stage === i ? "step" : undefined} onClick={() => go(index,i)}>{label}</button>)}
       </div>
       <article className={styles.reading}>
@@ -69,7 +69,7 @@ export function BlackMinnesotans() {
       </article>
       <div className={styles.row}>
         {stage > 0 && <button type="button" onClick={() => go(index,stage-1)}>Back</button>}
-        {stage < 3 ? <button type="button" onClick={() => go(index,stage+1)}>Continue to {stages[stage+1].toLowerCase()} →</button>
+        {stage < 3 ? <button type="button" onClick={() => go(index,stage+1)}>Continue to {stages[stage+1].toLowerCase()}</button>
           : <button type="button" onClick={() => go(-1)}>Explore all topics</button>}
       </div>
     </>}

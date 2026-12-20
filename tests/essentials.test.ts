@@ -184,7 +184,36 @@ describe("One DHS Essentials", () => {
   });
 });
 
-it("keeps the full landing image, circular utilities and credit on the compact pages", () => {
+it("labels every control on the compact pages in words, with no icons (owner, 2026-12-20)", () => {
+  for (const view of views) {
+    const page = render(view, { communities, available: true });
+    expect(page).not.toContain("<svg");
+    expect(page).not.toMatch(/class="[^"]*\bicon\b/);
+    expect(page).not.toMatch(/[\u00d7\u2190-\u21ff\u2300-\u23ff\u25a0-\u27bf]/);
+    // Dialogs close with a button that says Close.
+    expect(page).toContain('<form method="dialog"><button class="text-button">Close</button></form>');
+    expect(page).toContain('aria-haspopup="dialog">Watch and listen</a>');
+    expect(page).toMatch(/<a class="primary" href="[^"]+">Review in Ask<\/a>/);
+    // Each call to action is its words alone.
+    expect(page).toMatch(/<a class="primary" href="[^"]+"(?: data-open="idea" aria-haspopup="dialog")?>[A-Z][^<]+<\/a>/);
+  }
+  const learn = render("learn");
+  expect(learn).toContain('class="saved-link">Saved<span id="saved-count"></span></button>');
+  expect(learn).toMatch(/<button class="pin text-button" aria-pressed="false" data-save="[^"]+" data-label="Learn by role" aria-label="Save Learn by role">Save<\/button>/);
+  expect(learn).toContain("Select Save on a resource to find it here.");
+  // Situations and values open with the browser's own disclosure marker.
+  expect(render("practice")).toMatch(/<details id="[^"]+" name="practice">\s*<summary>[^<]+<\/summary>/);
+  expect(render("start")).toContain("<summary>Dignity</summary>");
+  const css = readFileSync(new URL("../public/essentials/style.css", import.meta.url), "utf8");
+  expect(css).not.toMatch(/\.icon\b/);
+  expect(css).not.toMatch(/\.round\b/);
+  expect(css).not.toMatch(/summary[^{]*\{[^}]*list-style:\s*none/);
+  const script = readFileSync(new URL("../public/essentials/app.js", import.meta.url), "utf8");
+  expect(script).toContain('pin.textContent = kept ? "Saved" : "Save";');
+  expect(script).toContain('pin.setAttribute("aria-label", (kept ? "Saved " : "Save ") + pin.dataset.label);');
+});
+
+it("keeps the full landing image, round header controls and credit on the compact pages", () => {
   expect(render("home")).toContain("/images/home/people-access-culture-hero-team-4k.jpg");
   expect(render("home")).toContain("A place to learn, practice and act.");
   expect(render("home")).not.toContain("A place to learn, plan and act.");
