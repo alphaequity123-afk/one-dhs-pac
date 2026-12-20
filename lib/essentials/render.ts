@@ -1,3 +1,4 @@
+import { briefGoals } from "./brief-goals.ts";
 import { application } from "./application.ts";
 import {
   hubs,
@@ -307,7 +308,7 @@ export function render(view: View, options: Options = {}) {
  <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${icon(view === "inside" ? "idea" : view === "library" ? "search" : view === "work" ? "brief" : view === "learn" ? "book" : "grid")}${cta}</a></div>
  <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
  </div></div>`}
- <div class="wrap content">${news}${view === "communities" ? application(view, false, href, esc) : ""}${catalog}${fiveValues}${roles}${library}${view === "practice" ? application(view, false, href, esc) + practice() : ""}${cards}${tasks}${view !== "practice" && view !== "communities" ? application(view, false, href, esc) : ""}
+ <div class="wrap content">${news}${view === "communities" ? application(view, false, href, esc) : ""}${catalog}${fiveValues}${roles}${library}${view === "practice" ? application(view, false, href, esc) + practice() : ""}${cards}${tasks}${briefGoals(view, false, href, esc)}${view !== "practice" && view !== "communities" ? application(view, false, href, esc) : ""}
  <section class="ask-panel" aria-labelledby="prompt-title">
  <div><h2 id="prompt-title">Ask about this page</h2><p>“${esc(questions[view])}”</p>
  <p class="note">Edit this question or write your own before sending.</p></div>
