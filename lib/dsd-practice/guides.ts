@@ -25,4 +25,18 @@ export function guideFor(text: string): PracticeGuide | undefined {
   if(/anti racism|racism|intercultural|cultural humility|acceptance in|adaptation in/.test(normalized)) return guides.find(g=>g.id==="intercultural");
   return guides.map(guide => ({ guide, score: guide.terms.reduce((n, term) => n + (normalized.includes(term.replace(/-/g, " ")) ? term.split(" ").length : 0), 0) })).filter(item => item.score > 0).sort((a, b) => b.score - a.score)[0]?.guide;
 }
+/** Terms too general to bring a practice guide into Ask evidence by themselves: a question that names a community brief is answered by that brief. */
+const NOT_EVIDENCE_TERMS = new Set(["community brief"]);
+/**
+ * The guide that fits a question, for Ask evidence and library search. Stricter than guideFor, which suggests a link
+ * beside a page: a term counts only at the start of a word, so "data" does not match "update" and "culture" does not
+ * match "agriculture".
+ */
+export function guideForQuestion(text: string): PracticeGuide | undefined {
+  const normalized = text.toLowerCase().replace(/[-_]/g, " ");
+  if (/national council on disabilit|disability law center|\bncd\b|\bmdlc\b/.test(normalized)) return guides.find(g => g.id === "rights");
+  if (/\banti racism|\bracism|\bintercultural|\bcultural humility|\bacceptance in\b|\badaptation in\b/.test(normalized)) return guides.find(g => g.id === "intercultural");
+  const has = (term: string) => new RegExp(`\\b${term.replace(/-/g, " ").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(normalized);
+  return guides.map(guide => ({ guide, score: guide.terms.reduce((n, term) => n + (!NOT_EVIDENCE_TERMS.has(term) && has(term) ? term.split(" ").length : 0), 0) })).filter(item => item.score > 0).sort((a, b) => b.score - a.score)[0]?.guide;
+}
 export function matchingGuides(query: string) { const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean); return guides.filter(g => words.every(w => `${g.title} ${g.summary} ${g.roles} ${g.terms.join(" ")} ${g.sources.map(id=>sources[id].title).join(" ")}`.toLowerCase().includes(w))); }
