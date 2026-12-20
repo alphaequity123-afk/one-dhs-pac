@@ -65,6 +65,12 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   </nav> : null;
 
   const landing = !query && !selected;
+  // Changing what is included keeps the person where they are: the same collection and the same search. The page
+  // number is left out because the number of pages differs between the two views. A collection that was asked for
+  // but not shown is kept too, because it may hold only reference material.
+  const keptCollection = selected?.id ?? (/^[a-z0-9][a-z0-9-]{0,99}$/i.test(collection) ? collection : "");
+  const scopeQuery = new URLSearchParams({ ...(keptCollection ? {collection:keptCollection} : {}), ...(query ? {q:query} : {}), ...(!includeReferences ? {scope:"all"} : {}) }).toString();
+  const scopeHref = scopeQuery ? `/library?${scopeQuery}` : "/library";
   const groups = groupLibraryCollections(collections);
   return <div className={`shell${landing ? " library-landing" : ""}`}>
     <p className="crumbs"><Link href="/library">Library</Link>{selected ? ` › ${selected.title}` : ""}</p>
@@ -72,7 +78,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
     <p className="reading">Read around the question you are considering. These resources offer different kinds of support—from practice examples to policy and research. Check each source’s purpose and scope as you decide what it means for the people affected.</p></>}
     {landing ? <p><Link href="/audio-library">Explore the Audio library</Link> for conversations and course recordings.</p> : null}
     {selected?.id === "leadership-learning" && !query ? <p><Link href="/learn/leadership">Open the leadership development program</Link> to explore the areas of practice, or <Link href="/learn/leadership/courses">choose a leadership course</Link> to try a workplace or service decision.</p> : null}
-    <p className="library-scope">{includeReferences ? "Showing learning and published reference material." : "Showing staff learning and practice. Ask can also draw on published program references."} <Link href={`/library?${new URLSearchParams({ ...(query ? {q:query} : {}), ...(!includeReferences ? {scope:"all"} : {}) })}`}>{includeReferences ? "Show staff learning and practice" : "Include program and policy references"}</Link></p>
+    <p className="library-scope">{includeReferences ? "Showing learning and published reference material." : "Showing staff learning and practice. Ask can also draw on published program references."} <Link href={scopeHref}>{includeReferences ? "Show staff learning and practice" : "Include program and policy references"}</Link></p>
     <form action="/library" role="search" className={landing ? "library-search" : undefined} style={{ maxWidth: "40rem" }}>
       {landing ? <><h2>Search the Library</h2><p id="library-search-help">Search for a question, a subject or a resource you want to return to.</p></> : null}
       {includeReferences ? <input type="hidden" name="scope" value="all" /> : null}
