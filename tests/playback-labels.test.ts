@@ -13,9 +13,8 @@ describe("Playback labels", () => {
   });
   it("says Listen for audio", () => {
     expect(read("components/leadership-read-aloud.tsx")).toContain("<p>Listen to the core teaching. The text below is the same teaching.</p>");
-    const lesson = read("app/learn/racism-and-antiracism/[id]/page.tsx");
-    expect(lesson).toContain("<h3>Listen to {voice.character}’s perspective</h3>");
-    expect(lesson).toContain("aria-label={`Listen to ${voice.character}`}");
+    // The lessons' few-second colleague clips are gone (owner, 2026-12-20); their words are text. See tests/short-clips.test.tsx.
+    expect(read("app/learn/racism-and-antiracism/[id]/page.tsx")).not.toMatch(/<audio\b/);
     expect(read("app/learn/racism-and-antiracism/page.tsx")).toContain(">Listen to the eight colleagues consider a workplace decision</Link>");
   });
   it("leaves no Hear or Play label on these players", () => {
