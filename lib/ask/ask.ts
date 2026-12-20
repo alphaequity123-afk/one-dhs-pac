@@ -1,5 +1,6 @@
 import { REASONING_GUIDANCE } from "./reasoning-guidance";
-import { researchQuery, shouldSearchResearch, shouldSearchWeb } from "./search-policy";
+import { asksForCurrentOrOutside, researchQuery, shouldSearchResearch, shouldSearchWeb } from "./search-policy";
+import { bounded, failureOutcome, recordStage, webWaitMs } from "./stage-bounds";
 import { responseShape, retrievalQuestion } from "./response-shape";
 import { understandingIntoActionAnswer } from "./understanding-into-action";
 import "server-only";
@@ -40,7 +41,9 @@ const EVIDENCE_COUNT = 8;
 const RERANK_POOL = 30;
 
 /** What the page is told while the answer is written: words as they arrive, and a restart if an attempt is abandoned. */
-export type AskProgress = { type: "text"; delta: string } | { type: "restart" };
+export type AskProgress = { type: "text"; delta: string } | { type: "restart" } | { type: "stage"; stage: AskStageName };
+/** Where the answer is while the person waits: reading the library, waiting on outside sources, or writing. */
+export type AskStageName = "library" | "sources" | "writing";
 
 /** Time allowed for re-ordering the passages before writing begins. Zero skips it, which keeps the answer fast. */
 const rerankBudgetMs = () => Math.max(0, Number(process.env.ASK_RERANK_BUDGET_MS ?? 0) || 0);
@@ -153,25 +156,39 @@ export async function ask(question: string, history: Array<{ question: string; a
   ].filter(Boolean).join("\n");
 
   let t = Date.now();
+  onProgress?.({ type: "stage", stage: "library" });
   // A search problem must not stop the answer: with nothing found, the question is answered from general knowledge.
   const passages: RetrievedPassage[] = await retrieve(searchQuestion, { limit: 40, family, area }).then(found => {
     Object.assign(timings, found.timings);
     return filterPolicyPassages(found.passages, policy);
-  }, error => { console.error("search failed; answering without the library", error); return []; });
+  }, error => {
+    // The database stops a library search that runs past its limit (lib/db-interactive.ts); either way it is recorded.
+    recordStage(timings, "search", failureOutcome(error), Date.now() - t, error);
+    return [];
+  });
   mark("search_ms", t);
-  const [web, research] = await Promise.all([
-    Promise.race([webPending, new Promise<WebFinding[]>(resolve => setTimeout(() => resolve([]), Math.max(0, WEB_WAIT_MS() - (Date.now() - webStarted))))]),
-    Promise.race([researchPending, new Promise<ResearchWork[]>(resolve => setTimeout(() => resolve([]), Math.max(0, RESEARCH_WAIT_MS() - (Date.now() - webStarted))))]),
+  // The web gets its full time when the person asked for current or outside information or the library found little.
+  const webWait = webWaitMs({ configuredMs: WEB_WAIT_MS(), requested: wantsWeb && aiConfigured(), explicit: asksForCurrentOrOutside(question), libraryPassages: passages.length + (policy ? EVIDENCE_COUNT : 0), enoughPassages: EVIDENCE_COUNT });
+  const researchWait = researchTopic ? RESEARCH_WAIT_MS() : 0;
+  if (Math.max(webWait, researchWait) > Date.now() - webStarted) onProgress?.({ type: "stage", stage: "sources" });
+  const [webResult, researchResult] = await Promise.all([
+    bounded(webPending, webWait - (Date.now() - webStarted), [] as WebFinding[]),
+    bounded(researchPending, researchWait - (Date.now() - webStarted), [] as ResearchWork[]),
   ]);
+  const web = webResult.value, research = researchResult.value;
   timings.research_sources = research.length;
   timings.web_ms = Date.now() - webStarted;
+  timings.web_wait_ms = webWait;
   timings.web_sources = web.length;
+  if (webWait > 0) recordStage(timings, "web", webResult.outcome, timings.web_ms);
+  if (researchWait > 0) recordStage(timings, "research", researchResult.outcome, timings.web_ms);
   console.info(JSON.stringify({ event: "ask_web", web_ms: timings.web_ms, web_sources: web.length }));
   const webGuidance = web.length ? WEB_GUIDANCE : wantsWeb ? "\nExternal research did not provide usable sources within the response window. Do not claim that current facts were verified. If the question needs current verification, say briefly what remains unverified and identify an appropriate official source to check." : "";
   const researchGuidance = research.length ? RESEARCH_GUIDANCE : researchTopic ? RESEARCH_UNAVAILABLE_GUIDANCE : "";
   // A person who asks always gets an answer in words. With nothing in the library, on the web or in published research, the answer comes from general knowledge.
   if (!passages.length && !policy && !web.length && !research.length) {
     t = Date.now();
+    onProgress?.({ type: "stage", stage: "writing" });
     const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + leadershipGuidance + webGuidance + researchGuidance + "\n" + shape.guidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress, shape.detailed));
     general.answer = applyCaseFacts(general.answer);
     if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: general.answer });
@@ -221,9 +238,10 @@ export async function ask(question: string, history: Array<{ question: string; a
 
   // The graph around the evidence, so the answer can reason across job families and areas. Bounded so it never slows the answer.
   t = Date.now();
-  const nodes = await Promise.race([graphContext(chosen.map(p => p.resourceId), family), new Promise<[]>(resolve => setTimeout(() => resolve([]), 600))])
-    .catch(error => { console.error("graph context skipped", error); return []; });
+  const graph = await bounded(graphContext(chosen.map(p => p.resourceId), family), 600, []);
+  const nodes = graph.value;
   mark("graph_ms", t);
+  recordStage(timings, "graph", graph.outcome, timings.graph_ms, graph.error);
   const context = {
     family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null,
     area: area ? areaTitle(area) : null,
@@ -235,6 +253,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   const libraryEvidence: EvidencePassage[] = withPolicyEvidence(chosen.map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl })), policy);
   const evidence: EvidencePassage[] = [...libraryEvidence, ...webPassages(web, libraryEvidence.length + 1), ...researchPassages(research, libraryEvidence.length + web.length + 1)];
   t = Date.now();
+  onProgress?.({ type: "stage", stage: "writing" });
   let draft: string;
   try { draft = await write(ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + leadershipGuidance + webGuidance + researchGuidance + "\n" + shape.guidance, answerInput(question, evidence, answerHistory, context) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress, shape.detailed); }
   catch (error) {
@@ -299,11 +318,10 @@ async function finish(question: string, result: AskResult, started: number, retr
   const cited = new Set(result.citations.map(c => c.slug));
   const sources = retrieved.filter(p => cited.has(p.slug)).map(p => p.resourceId);
   const t = Date.now();
-  result.related = await Promise.race([
-    relatedFor(sources, family, [...cited]),
-    new Promise<RelatedResource[]>(resolve => setTimeout(() => resolve([]), 800)),
-  ]).catch(error => { console.error("related resources skipped", error); return []; });
+  const related = await bounded(relatedFor(sources, family, [...cited]), 800, [] as RelatedResource[]);
+  result.related = related.value;
   result.timings.related_ms = Date.now() - t;
+  recordStage(result.timings, "related", related.outcome, result.timings.related_ms, related.error);
   result.timings.total_ms = Date.now() - started;
   // Nothing about the question or the answer is stored (owner decision 2026-11-16).
   return result;

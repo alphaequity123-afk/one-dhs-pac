@@ -1,16 +1,45 @@
 import { NextResponse } from "next/server";
 import { databaseConfigured } from "@/lib/db";
+import { withInteractiveDb } from "@/lib/db-interactive";
 import { retrieve } from "@/lib/ask/retrieve";
-/** Complete-corpus suggestions use keyword search without paid per-keystroke calls. */
-export async function GET(request: Request) {
- const q = new URL(request.url).searchParams.get("q")?.trim().slice(0, 300) ?? "";
- if (q.length < 2) return NextResponse.json({ results: [] });
- if (!databaseConfigured()) return NextResponse.json({ error: "Search is temporarily unavailable. Please try again." }, { status: 503 });
- try {
+import { bounded } from "@/lib/ask/stage-bounds";
+
+type Result = { id: string; title: string; href: string; excerpt: string };
+
+/** How long a person waits for suggestions before being told to try again. The database stops the statement itself a little later (lib/db-interactive.ts). */
+const SEARCH_WAIT_MS = 4000;
+/**
+ * The same words return the same published results for everyone: the search uses no cookie, role or sign-in.
+ * So a result is kept for one minute, keyed on the words alone, and nothing about who asked is kept at all.
+ */
+const KEEP_MS = 60_000;
+const KEEP_ENTRIES = 200;
+const kept = new Map<string, { at: number; results: Result[] }>();
+
+async function search(q: string): Promise<Result[]> {
   let { passages } = await retrieve(q, { limit: 40, semantic: false, keywordMode: "all" });
   if (!passages.length) ({ passages } = await retrieve(q, { limit: 40, semantic: false }));
   const seen = new Set<string>();
   const rows = passages.filter(r => !seen.has(r.resourceId) && seen.add(r.resourceId)).slice(0, 8);
-  return NextResponse.json({ results: rows.map(r => ({ id: r.slug, title: r.parentTitle ? `${r.parentTitle}: ${r.title}` : r.title, href: `/r/${r.slug}`, excerpt: r.content.slice(0, 240) })) }, { headers: { "cache-control": "private, no-store" } });
- } catch { return NextResponse.json({ error: "Search could not finish. Please try again." }, { status: 503 }); }
+  return rows.map(r => ({ id: r.slug, title: r.parentTitle ? `${r.parentTitle}: ${r.title}` : r.title, href: `/r/${r.slug}`, excerpt: r.content.slice(0, 240) }));
+}
+
+/** Complete-corpus suggestions use keyword search without paid per-keystroke calls. */
+export async function GET(request: Request) {
+  const q = new URL(request.url).searchParams.get("q")?.trim().slice(0, 300) ?? "";
+  if (q.length < 2) return NextResponse.json({ results: [] });
+  if (!databaseConfigured()) return NextResponse.json({ error: "Search is temporarily unavailable. Please try again." }, { status: 503 });
+  const key = q.toLowerCase().replace(/\s+/g, " ");
+  const headers = { "cache-control": "private, max-age=60" };
+  const hit = kept.get(key);
+  if (hit && Date.now() - hit.at < KEEP_MS) return NextResponse.json({ results: hit.results }, { headers });
+  const started = Date.now();
+  const found = await bounded(withInteractiveDb(() => search(q)), SEARCH_WAIT_MS, [] as Result[]);
+  if (found.outcome !== "ok") {
+    console.warn(JSON.stringify({ event: "search_skipped", outcome: found.outcome, ms: Date.now() - started }));
+    return NextResponse.json({ error: found.outcome === "timeout" ? "Search is taking longer than usual. Please try again in a moment, or browse the Library." : "Search could not finish. Please try again." }, { status: 503, headers: { "cache-control": "no-store" } });
+  }
+  if (kept.size >= KEEP_ENTRIES) for (const [old, entry] of kept) { if (kept.size < KEEP_ENTRIES / 2 && Date.now() - entry.at < KEEP_MS) break; kept.delete(old); }
+  kept.set(key, { at: Date.now(), results: found.value });
+  return NextResponse.json({ results: found.value }, { headers });
 }
