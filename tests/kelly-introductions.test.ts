@@ -2,9 +2,10 @@
  * Owner decision, December 20, 2026: "for right now, I don't want Kelly as an independent … still image and talk …
  * that to me is like bloat because we don't have to reintroduce the program two and three times over."
  *
- * The Kelly-led program introduction video is retired (docs/retired-media/kelly-introduction/) and Kelly's three
- * still-image role introductions are unpublished. Kelly stays a character in scenarios, lessons and podcasts, and
- * the other nineteen role introductions are unchanged.
+ * The Kelly-led program introduction video is retired (docs/retired-media/kelly-introduction/). Then, the same day:
+ * "we're going to remove all … still images, and I'll go and put them in another pass another time": every training
+ * role introduction is unpublished and no portrait card stands in for one. Characters stay in scenarios, lessons,
+ * podcasts and briefs.
  */
 import { describe, expect, it, vi } from "vitest";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -15,7 +16,7 @@ vi.mock("server-only", () => ({}));
 vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
 vi.mock("next/navigation", () => ({ notFound: () => { throw new Error("NOT FOUND"); }, redirect: (url: string) => { throw new Error("REDIRECT " + url); }, usePathname: () => "/", useRouter: () => ({ push: () => {}, replace: () => {} }), useSearchParams: () => new URLSearchParams() }));
 
-import { INTRODUCTION_RELEASES } from "@/lib/media/training-introductions";
+import { INTRODUCTION_RELEASES, introductionUnpublished } from "@/lib/media/training-introductions";
 
 const UNPUBLISHED = [["cultural-humility", "policy-program"], ["psychological-safety", "finance-contracts"], ["psychological-safety", "managers"]] as const;
 
@@ -43,28 +44,29 @@ describe("the retired Kelly program introduction", () => {
   });
 });
 
-describe("Kelly's still-image role introductions", () => {
-  it("are the three unpublished releases; the other nineteen stay published", () => {
-    const unpublished = INTRODUCTION_RELEASES.filter(r => !r.part.ready).map(r => [r.course, r.version, r.figure]);
-    expect(unpublished).toEqual(UNPUBLISHED.map(([course, version]) => [course, version, "C3"]));
-    const published = INTRODUCTION_RELEASES.filter(r => r.part.ready);
-    expect(published).toHaveLength(19);
-    expect(published.some(r => r.figure === "C3")).toBe(false);
+describe("training role introductions", () => {
+  // Owner, 2026-12-20: "we're going to remove all … still images, and I'll go and put them in another pass."
+  it("are all unpublished, with their data kept for the later pass", () => {
+    expect(INTRODUCTION_RELEASES).toHaveLength(22);
+    expect(INTRODUCTION_RELEASES.filter(r => r.part.ready)).toEqual([]);
+    for (const r of INTRODUCTION_RELEASES) expect(introductionUnpublished(r.course, r.version)).toBe(true);
   });
 
-  it.each(UNPUBLISHED)("show no role introduction on %s for %s, and the training is otherwise intact", async (course, version) => {
+  it("show on no version of any training, as a recording or as a portrait card, and the training is otherwise intact", async () => {
     const { default: TrainingPage } = await import("@/app/trainings/[id]/page");
-    const html = renderToStaticMarkup(await TrainingPage({ params: Promise.resolve({ id: course }), searchParams: Promise.resolve({ version }) }));
-    expect(html).not.toContain('aria-label="About this version"');
-    expect(html).not.toContain("version-intro");
-    expect(html).not.toMatch(/intro-(?:policy-program|finance-contracts|managers)\/v\d+/);
-    expect(html).toContain("What you will practice");
-    expect(html).toContain("Your action plan");
-  });
-
-  it("leaves another role's introduction in place", async () => {
-    const { default: TrainingPage } = await import("@/app/trainings/[id]/page");
-    const html = renderToStaticMarkup(await TrainingPage({ params: Promise.resolve({ id: "cultural-humility" }), searchParams: Promise.resolve({ version: "supervisors" }) }));
-    expect(html).toContain('aria-label="About this version"');
+    const { TRAININGS } = await import("@/lib/trainings/catalog.generated");
+    let rendered = 0;
+    for (const t of TRAININGS) for (const s of t.simulations) {
+      const html = renderToStaticMarkup(await TrainingPage({ params: Promise.resolve({ id: t.id }), searchParams: Promise.resolve({ version: s.version }) }));
+      const where = `${t.id}?version=${s.version}`;
+      expect(html, where).not.toContain('aria-label="About this version"');
+      expect(html, where).not.toContain("version-intro");
+      expect(html, where).not.toMatch(/-intro-[a-z-]+\/v\d+\//);
+      expect(html, where).toContain("What you will practice");
+      expect(html, where).toContain("Your action plan");
+      rendered++;
+    }
+    expect(rendered).toBeGreaterThanOrEqual(22);
+    for (const [course, version] of UNPUBLISHED) expect(TRAININGS.find(t => t.id === course)?.simulations.some(s => s.version === version)).toBe(true);
   });
 });
