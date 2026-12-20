@@ -156,7 +156,8 @@ describe("pages moved from the original One DSD app (zone retirement phase 1)", 
   it("lists only pages of this application in the site map", () => {
     for (const unit of ["dhs", "dsd"] as const) for (const group of siteMapGroups(unit)) for (const [, href] of group.links) {
       const path = href.split("?")[0];
-      expect(existsSync(`app${path === "/" ? "" : path}/page.tsx`), `${unit} ${href}`).toBe(true);
+      // A page, or a route handler that serves a complete document at that address (the Equity Analysis Toolkit).
+      expect(["page.tsx", "route.ts"].some(file => existsSync(`app${path === "/" ? "" : path}/${file}`)), `${unit} ${href}`).toBe(true);
     }
     expect(siteMapGroups("dhs").flatMap(group => group.links).some(([, href]) => href === "/program-foundation")).toBe(false);
   });
