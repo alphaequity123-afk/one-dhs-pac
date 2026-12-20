@@ -157,7 +157,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     <ResourceSources references={resourceReferences(resource)} />
     {community ? <BriefPractice slug={resource.parent_slug?.startsWith("community-") ? resource.parent_slug : resource.slug} title={resource.title} />
       : resource.kind === "course" || resource.kind === "lesson"
-        ? <InPractice key={resource.slug} subject={resource.title} context={resource.parent_title ?? resource.slug} objective={resource.summary} />
+        ? <InPractice key={resource.slug} subject={resource.title} context={resource.parent_title ?? resource.slug} objective={resource.summary} objectiveShown={!intro.rest} />
         : null}
     {children.length ? <>
       <h2>{resource.kind === "course" ? "Lessons" : "In this resource"}</h2>
