@@ -280,5 +280,7 @@ function introduction(b){
 }
 function story(b){
  const text=(window.BRIEF_STORIES||{})[b.slug];
- return text?`<div class="story">${text.map(para).join('')}</div>`:'';
+ if(!text)return '';
+ const voiced=(window.BRIEF_STORY_AUDIO||[]).includes(b.slug);
+ return `<div class="story">${voiced?`<audio controls preload="none" aria-label="Listen: ${esc(b.name)}'s story" src="/equity-toolkit-additions/audio/story-${esc(b.slug)}.mp3"></audio>`:''}${text.map(para).join('')}</div>`;
 }

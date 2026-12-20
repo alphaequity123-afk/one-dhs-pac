@@ -4,8 +4,8 @@ import { currentUnit } from "@/lib/unit";
 
 // The owner's DHS Equity Analysis Toolkit player (course, cultural briefs and the six-step analysis tool) replaced the
 // earlier interactive toolkit here on 2026-12-20. It is imported as written by scripts/toolkit/import-player.mjs and
-// served as a complete document on each origin, without an iframe or an external runtime. The earlier toolkit stays
-// at /learn/equity-toolkit/previous, and the companion pages under this address are unchanged.
+// served as a complete document on each origin, without an iframe or an external runtime. The earlier toolkit was removed
+// at the owner's direction; the companion pages under this address are unchanged.
 export const dynamic = "force-dynamic";
 
 const PRIVATE_BADGE = /<span class="private">[\s\S]*?<\/span>/;
