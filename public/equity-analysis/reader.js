@@ -5,8 +5,10 @@
   // worksheet, note, selection, field value or the surrounding page text.
   const html = s => String(s).replace(/[&<>"']/g, c =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  window.kellyControls = (text, label = 'Read aloud with Kelly', src = '') => {
-    if (typeof text !== 'string' || !text.trim()) return '';
+  // Owner, 2026-12-21: no narration in the community briefs or stories. Kelly reads only the e-learning trainings,
+  // so these controls are never drawn here.
+  window.kellyControls = (text, label = 'Read aloud', src = '') => {
+    return '';
     return `<span class="kelly-reader row" role="group" aria-label="${html(label)}">
       <button type="button" class="flat" data-kelly-text="${html(text)}" data-kelly-src="${html(src || '')}">${html(label)}</button>
       <button type="button" class="flat" data-kelly-stop hidden>Stop</button>

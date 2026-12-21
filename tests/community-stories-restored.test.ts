@@ -17,6 +17,14 @@ describe("community stories", () => {
     for (const id of Object.keys(cases)) expect(existsSync(`public/equity-analysis/people/${id}.webp`) || existsSync(`public/equity-analysis/people/${id}-md.webp`), id).toBe(true);
   });
 
+  it("carry no Kelly narration (owner, 2026-12-21: Kelly reads only the e-learning trainings)", () => {
+    const reader = readFileSync("public/equity-analysis/reader.js", "utf8");
+    expect(reader).toMatch(/window\.kellyControls = \(text, label = 'Read aloud', src = ''\) => \{\s*return '';/);
+    const purpose = readFileSync("public/equity-analysis/purpose.js", "utf8");
+    expect(purpose).not.toContain('id="listen-case" class="flat">Listen to Kelly read the introduction</button>');
+    expect(readFileSync("public/equity-analysis/listen.js", "utf8")).toMatch(/function readSection\([^)]*\)\{\n return;/);
+  });
+
   it("open from a brief's address on One DSD", () => {
     const page = readFileSync("app/minnesota-communities/[id]/page.tsx", "utf8");
     expect(page).toContain('redirect("/learn/community-stories#brief/" + id)');

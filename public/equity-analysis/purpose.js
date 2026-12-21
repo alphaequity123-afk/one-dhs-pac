@@ -261,7 +261,7 @@ function impactPage(p){
  <div class="eyebrow">${String(p.num).padStart(2,'0')} / 17 · ${esc(p.name)}</div><h1>${esc(p.decision)}</h1>
  <div class="scenario"><p class="lead">${esc(p.story)}</p></div>
  <div class="row spread"><small>This story is fictional. You can read, listen or reflect without answering.</small>
- <button type="button" id="listen-case" class="flat">Listen to Kelly read the introduction</button></div><small id="voice-state" role="status"></small>
+ </div>
  <p class="gentle-guide">Start with the first question or choose the one that speaks to your work.</p><div class="levelbar" role="group" aria-label="Practice level">${caseLevels.map(([name,h],i)=>`<button data-level="${i}" aria-pressed="${i===m.level}"><span>${i+1} · ${name}</span><strong>${h}</strong></button>`).join('')}</div>
  <div id="level-body"></div>
  <section class="case-note launch"><h2>Want to try the six steps?</h2><p>This optional worksheet uses the same case. Each step offers an example. Use fictional details. Only what you write goes into your answers.</p>
@@ -324,9 +324,10 @@ function stopListening(){
   active.load();
  }
  const btn=$('#listen-case');
- if(btn){btn.textContent='Listen to Kelly read the introduction';$('#voice-state').textContent=''}
+ if(btn){btn.textContent='';$('#voice-state').textContent=''}
 }
 function bindKelly(id){
+ return; // Owner, 2026-12-21: no narration here.
  const btn=$('#listen-case'),status=$('#voice-state');
  const src='/equity-analysis/media/cases/'+id+'.mp3';
  btn.textContent='Listen to Kelly read the introduction';
@@ -483,7 +484,7 @@ function exploreMore(id,title,body){
 function renewalBar(i){
  return `<div class="path-control"><details class="itinerary"><summary><span>Part ${i+1} of 3 · ${journey[i][0]}</span><span class="jump-label">See all parts</span></summary>
  <nav aria-label="Three parts of the renewal story">${journey.map(([level,q,help],j)=>`<a href="${renewalLink(j)}" ${i===j?'aria-current="step"':''}><small>${j+1} · ${level}</small><b>${q}</b><span>${help}</span></a>`).join('')}</nav></details>
- <button type="button" id="listen-case" class="flat">Listen to Kelly read the introduction</button></div><small id="voice-state" role="status"></small>`
+ </div>`
 }
 function renewalRoleContent(i){
  const r=renewalRoles[i][renewal.role];
