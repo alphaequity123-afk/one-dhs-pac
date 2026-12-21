@@ -192,3 +192,33 @@ export function lookalikeCommunityFilter(question: string): ((row: { slug: strin
 }
 
 export { matchCanonicalSources };
+
+/**
+ * The passages the writer reads, when re-ranking is off: the leading passages, with any pinned passage further down the
+ * list (the HCBS guidance for a policy change, the record an acronym names, the application's own facts) swapped in for
+ * the last ordinary search results, so what was supplied on purpose always reaches the answer. Pure, so it is tested.
+ */
+export function withPinnedPassages<T extends { pinned?: boolean; canonicalSource?: string }>(passages: T[], count: number, pool = passages.length): T[] {
+  let chosen = passages.slice(0, count);
+  for (const pinned of passages.slice(count, pool).filter(p => p.pinned)) {
+    let last = -1;
+    for (let i = chosen.length - 1; i >= 0; i -= 1) if (!chosen[i].pinned && !chosen[i].canonicalSource) { last = i; break; }
+    if (last < 0) break;
+    chosen = [...chosen.slice(0, last), ...chosen.slice(last + 1), pinned];
+  }
+  return chosen;
+}
+
+/** A change to an approved waiver: an amendment, a renewal, a new waiver or a change in how its rates are set. */
+const WAIVER_CHANGE = /\b(?:amend\w*|renew\w*|1915\s?\(?c\)?|new waivers?|waiver plans?|rates?|rate[- ]setting|methods? and standards)\b/i;
+
+/**
+ * Told to the writer when the HCBS equity-questions guidance is given for a waiver change, so the answer routes the
+ * person to the application's HCBS tools and names the federal public comment process (measured 2026-12-21: asked
+ * how to use the Toolkit on a waiver amendment lowering service limits, Ask gave general Toolkit steps and never
+ * mentioned public comment).
+ */
+export function waiverChangeGuidance(question: string, passages: ReadonlyArray<{ slug: string }>): string {
+  if (!WAIVER_CHANGE.test(question) || !passages.some(p => p.slug === "hcbs-equity-questions")) return "";
+  return "\nThis is a change to a home and community-based services waiver. Use the passage on equity questions for HCBS policy changes: point the person to the HCBS policy and program tools it names for this kind of change, and say that a substantive waiver amendment or renewal goes through the federal public input process, with a public comment period completed at least 30 days before the change takes effect or goes to CMS, and its own consultation with federally recognized Tribes (42 CFR 441.304(f)); for a change in how rates are set, the public notice the same rules call for (42 CFR 441.304(e)). Present it as part of doing the change well: a chance to hear from the people it affects in time to change the draft.";
+}
