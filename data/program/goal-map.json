@@ -894,6 +894,34 @@
       ],
       "basis": "stated",
       "evidence": "COMPARISON.md: Act is goal 1's front door; routing.json decision kinds contracts-grants and provider-rates (goal 5)"
+    },
+    {
+      "path": "/learn/hiring-and-belonging",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "page",
+      "goals": [
+        "equity-goal-3"
+      ],
+      "basis": "stated",
+      "evidence": "Hiring, welcome and belonging: the way in for Hiring and Retention",
+      "exact": true
+    },
+    {
+      "path": "/work/contracts-and-grants",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "page",
+      "goals": [
+        "equity-goal-5"
+      ],
+      "basis": "stated",
+      "evidence": "Contracts and grants: the way in for Contracts and Procurement",
+      "exact": true
     }
   ],
   "sections": [

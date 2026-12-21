@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { WhereThisFits } from "@/components/where-this-fits";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
@@ -87,6 +88,7 @@ export default async function TrainingPage({ params, searchParams }: { params: P
       <ul>{t.action_plan.map(a => <li key={a}>{a}</li>)}</ul>
       <p>{t.closing.narration}</p>
     </section>
+    <WhereThisFits place={t.id === "psychological-safety" ? "psychological-safety" : "course-end"} />
 
     <section className="reading">
       <h2>Sources</h2>

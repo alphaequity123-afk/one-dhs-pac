@@ -4,6 +4,7 @@ import { startDecision } from "./start-decision.ts";
 import { posterUrl, resizedSet } from "../poster-image.ts";
 import { picksThisWeek } from "./featured.ts";
 import { goalsBand, goalsLine } from "./goals-band.ts";
+import { fitText, whereThisFits } from "../program/where-this-fits.ts";
 
 /** The approved landing picture. A phone is sent a copy sized for its screen; the full 3840 pixels stay available to large screens. */
 const TEAM_PHOTO = "/images/home/people-access-culture-hero-team-4k.jpg";
@@ -118,7 +119,7 @@ export function render(view: View, options: Options = {}) {
       : dialog(
           "idea",
           "Share an idea",
-          `<form id="idea-form" autocomplete="off" data-enabled="${available}">
+          `<form id="idea-form" autocomplete="off" data-enabled="${available}" data-where-this-fits="${esc(fitText(whereThisFits("shared-win")))}">
  <label for="inside-idea">Your idea</label>
  <p class="note" id="privacy">Sharing is optional. Leave out names, contact information and identifying, client, case, health or personnel details. The site owner reviews ideas. Network and hosting logs may exist, so anonymity cannot be guaranteed.</p>
  <textarea id="inside-idea" autofocus rows="5" minlength="10" maxlength="3000" required aria-describedby="privacy count" placeholder="What would make our work better?"></textarea>
@@ -206,6 +207,10 @@ export function render(view: View, options: Options = {}) {
   const programs = hub.programs?.length
     ? `<section class="section" id="programs"><h2>Program areas</h2><ul class="rows">${rows(hub.programs)}</ul></section>`
     : "";
+  // "More ways in" (blueprint move 4): front doors that gather existing resources, listed under the cards.
+  const waysIn = hub.waysIn?.length
+    ? `<section class="section" id="ways-in"><h2>More ways in</h2><ul class="rows">${rows(hub.waysIn)}</ul></section>`
+    : "";
   const roles =
     view === "work"
       ? `<section class="section" id="roles"><h2>Choose a role</h2><ul class="rows">${rows(JOB_FAMILIES.map((f) => [f.title, "/work?family=" + f.id]))}</ul></section>`
@@ -244,7 +249,7 @@ export function render(view: View, options: Options = {}) {
  <button class="pin text-button" aria-pressed="false" data-save="${href(url)}" data-label="${esc(title)}" aria-label="Save ${esc(title)}">Save</button>
  <div class="tile-body"><h3><a href="${href(url)}">${esc(title)}</a></h3><p>${esc(description)}</p></div></article>`,
    )
-   .join("")}</div></section>`
+   .join("")}</div></section>${waysIn}`
     : "";
   const menu = dialog(
     "program-menu",
