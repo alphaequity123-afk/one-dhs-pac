@@ -17,6 +17,17 @@ export const IntroductionReleaseSchema = z.object({
 export type IntroductionRelease = z.infer<typeof IntroductionReleaseSchema>;
 export const INTRODUCTION_RELEASES = IntroductionReleaseSchema.array().parse(introductions.entries);
 
+/**
+ * A release whose part is not ready is unpublished on purpose: its version shows no role introduction at all.
+ * Owner decision, 2026-12-20: every role introduction (a figure's still portrait speaking over the version's
+ * introduction) is unpublished until a later pass reworks them; the data and media stay in place and the
+ * trainings are unchanged. Training pages no longer show a portrait card in place of a missing recording.
+ */
+export function introductionUnpublished(course: string, version: string, releases = INTRODUCTION_RELEASES) {
+  const release = releases.find(row => row.course === course && row.version === version);
+  return Boolean(release && !release.part.ready);
+}
+
 /** Hide a recording if the selected role's spoken text or assigned figure has changed. */
 export function introductionFor(course: string, version: string, script: string, figure: string, releases = INTRODUCTION_RELEASES) {
   const release = releases.find(row => row.course === course && row.version === version);
@@ -32,7 +43,8 @@ export function checkIntroductionReleases(trainings: Array<{ id: string; simulat
     seen.add(key);
     const sim = trainings.find(t => t.id === row.course)?.simulations.find(s => s.version === row.version);
     if (!sim || sim.intro !== row.script || sim.intro_by !== row.figure) throw Error(`Introduction recording does not match its reviewed role: ${key}`);
-    if (!row.part.ready || row.part.part !== 1 || row.part.chapters.length !== 1 || row.part.chapters[0].start !== 0)
+    // An unpublished release (part not ready) is still checked in full, so it can be published again unchanged.
+    if (row.part.part !== 1 || row.part.chapters.length !== 1 || row.part.chapters[0].start !== 0)
       throw Error(`Introduction recording is not a complete single clip: ${key}`);
     const files = ["video.mp4", "audio.mp3", "captions.vtt", "transcript.txt", "poster.png", "chapters.json"];
     if (new Set(row.files.map(f => f.name)).size !== 6 || files.some(name => !row.files.some(f => f.name === name)))

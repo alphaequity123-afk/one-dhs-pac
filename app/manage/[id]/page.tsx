@@ -6,6 +6,7 @@ import { dependents, getResourceById, outcomeAreas, recentEvents } from "@/lib/k
 import { kindLabel } from "@/lib/labels";
 import { Unavailable } from "@/components/unavailable";
 import { saveEdit, setStatus } from "../actions";
+import { withoutOwnerName } from "@/lib/owner-name";
 
 export const metadata = { title: "Edit resource" };
 export const dynamic = "force-dynamic";
@@ -67,6 +68,6 @@ export default async function ManageResourcePage({ params, searchParams }: { par
     </form>
 
     <h2>History</h2>
-    {events.length ? <ul className="list">{events.map((e, i) => <li key={i}>{e.created_at.toISOString().slice(0, 16).replace("T", " ")} · {e.action}{e.actor ? ` by ${e.actor}` : ""}{e.note ? `: ${e.note}` : ""}</li>)}</ul> : <p className="meta">No edits have been recorded since this resource was added.</p>}
+    {events.length ? <ul className="list">{events.map((e, i) => <li key={i}>{e.created_at.toISOString().slice(0, 16).replace("T", " ")} · {e.action}{e.actor ? ` by ${withoutOwnerName(e.actor, { midSentence: true })}` : ""}{e.note ? `: ${withoutOwnerName(e.note)}` : ""}</li>)}</ul> : <p className="meta">No edits have been recorded since this resource was added.</p>}
   </div>;
 }

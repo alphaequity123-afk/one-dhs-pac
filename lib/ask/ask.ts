@@ -16,6 +16,7 @@ import { completeAvailabilityUpdate, expectsAvailabilityUpdate } from "./availab
 import { developmentContext, DEVELOPMENT_ASK_GUIDANCE } from "../leadership/development/graph";
 import { sql } from "@/lib/db";
 import { logGuards, observeGuard, skipGuard } from "./guards";
+import { withoutOwnerName } from "@/lib/owner-name";
 import { MODELS, aiConfigured, respond, respondStream } from "./openai";
 import { searchWeb, webQuestion, type WebFinding } from "./web-search";
 import { recordSearchStatus, researchUnavailableNote, searchStatusOf, webUnavailableGuidance, type Searched } from "./search-status";
@@ -296,9 +297,12 @@ export async function ask(question: string, history: Array<{ question: string; a
   if (grounded.dropped) console.info(JSON.stringify({ event: "ask_dropped_unsupported", clauses: grounded.dropped }));
   const cited = checkCitations(grounded.text, complete.evidence);
   observeGuard("citations", grounded.text, cited.text, timings);
+  // Owner rule (2026-12-20): Ask never says the program owner's name or the retired "digital" + "twin" term.
+  const unnamed = observeGuard("owner_name", cited.text, withoutOwnerName(cited.text), timings);
+  // Tribal matters keep their deference to the responsible offices, checked on the answer as it will be shown.
   const checked = tribal
-    ? { ...cited, text: observeGuard("tribal_deference", cited.text, keepTribalDeference(cited.text), timings) }
-    : (skipGuard("tribal_deference", timings), cited);
+    ? { ...cited, text: observeGuard("tribal_deference", unnamed, keepTribalDeference(unnamed), timings) }
+    : (skipGuard("tribal_deference", timings), { ...cited, text: unnamed });
   logGuards(timings);
   if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: checked.text });
   timings.uncited_sentences = checked.uncitedSentences;
@@ -338,6 +342,9 @@ async function finish(question: string, result: AskResult, started: number, retr
   result.timings.related_ms = Date.now() - t;
   recordStage(result.timings, "related", related.outcome, result.timings.related_ms, related.error);
   result.timings.total_ms = Date.now() - started;
+  // Every path, the library fallbacks included, leaves without the program owner's name (owner rule, 2026-12-20).
+  result.answer = withoutOwnerName(result.answer);
+  result.followUps = result.followUps.map(followUp => withoutOwnerName(followUp));
   // Nothing about the question or the answer is stored (owner decision 2026-11-16).
   return result;
 }

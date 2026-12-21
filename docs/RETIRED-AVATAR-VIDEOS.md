@@ -20,7 +20,7 @@ the owner may repurpose the recordings as audio-only introductions. Nothing has 
 | Recording | Media storage key `one-dsd-welcome/v1/video.mp4`, served at `/media/one-dsd-welcome/v1/video.mp4` (`app/media/[...path]/route.ts`; Google bucket named by `GOOGLE_DSD_WELCOME_BUCKET` or `GOOGLE_MEDIA_BUCKET`). The file is not in this repository. |
 | Captions | `public/captions/one-dsd-welcome.vtt` (One DSD branch) |
 | Transcript | `data/one-dsd-welcome-transcript.json` (One DSD branch) |
-| Title card | `public/images/home/one-dsd-walkthrough-title.png` (One DSD branch), shown for two seconds before the video |
+| Title card | `docs/retired-media/program-walkthrough-dsd/title-card.png` (One DSD branch; moved out of `public/` on 2026-12-20 because it prints the owner's name), shown for two seconds before the video. The upscaled poster that the image map once used is kept beside it as `poster.upscaled-4k.webp`. The video, poster, captions, transcript and chapters under `/media/program-walkthrough-dsd/` are no longer served (`lib/media/bucket.ts`); the audio stays available |
 | Was used on | One DSD Home (`/?full=1`, `components/dsd-welcome-video.tsx`) and the compact One DSD Home (`/`, `lib/essentials/render.ts`), with a "Transcript" control; listed in the compact pages' "Watch and listen" menu |
 | Now | Both Home pages show the approved team photograph, as One DHS Home does. The transcript is not shown on a page; it is kept in the file above. |
 
@@ -64,7 +64,7 @@ Frames from each of these were looked at on December 20, 2026. None shows the ow
 |---|---|---|
 | `public/brief-video/*.mp4` (12 per application) | Compact pages ("Guided examples") | Slides of cards and example forms with captions; no person |
 | `public/guide-videos/*.mp4` (13 demonstrations, `one-dhs-workflows.mp4`, `one-dsd-workflows.mp4`) | How to use One DHS (`/user-guide`) | Screen recordings and slides with the approved learning-guide figures |
-| `public/videos/introduction/lesson.mp4` | Not shown on any page (`components/introduction-video.tsx` is not used) | The approved colleague figures (Kelly, John and others) |
+| `docs/retired-media/kelly-introduction/lesson.mp4` (was `public/videos/introduction/`) | Retired on 2026-12-20 and no longer served; see that folder's README | The approved colleague figures (Kelly, John and others) |
 | `public/videos/people-access-culture-hero*.mp4` | `components/hero-motion.tsx` | The team photograph in motion |
 | `/media/assertive-communication/v1` and `v3`, `/media/cultural-humility/v3` and `v4`, `/media/psychological-safety/v3` and `v4` | Training courses (`/trainings/...`) | Slides with the approved colleague figures |
 | `/media/cultural-humility-intro-*/v1`, `/media/psychological-safety-intro-*/v1` (22 role introductions) | Training simulations | One approved colleague figure per job family |

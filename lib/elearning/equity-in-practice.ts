@@ -2,9 +2,9 @@ import type { Course, Module, Topic } from "./types.ts";
 import goals from "../../data/equity-toolkit/equity-goals.json" with { type: "json" };
 
 /**
- * One DSD · Equity in Practice, an e-learning course built from Gary Banks's master blueprint
+ * One DSD · Equity in Practice, an e-learning course built from the program owner's master blueprint
  * (December 15, 2026): one foundation module and six modules, one for each Aging and Disability
- * Services Administration (ADSA) goal. The narration is Gary's own script, adapted from slides to
+ * Services Administration (ADSA) goal. The narration is the program owner's own script, adapted from slides to
  * the web. Statements about the DHS Equity Policy follow the current policy document (version 2.0,
  * effective Aug. 4, 2023). ADSA goal wording comes from data/equity-toolkit/equity-goals.json.
  */
@@ -183,7 +183,7 @@ const foundation: Module = {
           items: [
             "Sit down with your supervisor to pick your unit’s three priority goals for the Three-Goal Work Plan.",
             "Complete the matching goal modules in this course.",
-            "For questions or coaching, contact Gary Banks at gary.banks@state.mn.us or the DSD equity team.",
+            "For questions or coaching, contact the DSD equity team.",
           ],
         },
       ],

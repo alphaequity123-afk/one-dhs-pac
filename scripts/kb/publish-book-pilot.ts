@@ -22,7 +22,7 @@ try {
       if (existing && (existing.id !== r.id || existing.title !== r.tool.title || existing.summary !== r.tool.purpose || existing.body !== r.body || existing.status !== 'published')) throw new Error(`Review existing owner content before publishing ${r.slug}.`);
     }
     await tx`insert into collections(id,title) values('staff-library','Staff Library') on conflict do nothing`;
-    await tx`insert into blocks(id,name,kind,owner,sort) values(${block},'Books into everyday practice','reference','Gary Banks',75) on conflict do nothing`;
+    await tx`insert into blocks(id,name,kind,owner,sort) values(${block},'Books into everyday practice','reference','Program owner',75) on conflict do nothing`;
     for (const r of rows) {
       await tx`insert into resources(id,slug,legacy_href,kind,title,summary,body,collection_id,tier,audience,source_name,status,published_at,block_id,topic_id,competency_id,skill,priority,alignment,sequence,all_job_families,origin_unit)
         values(${r.id}::uuid,${r.slug},${`/one-dsd/workplace/explore#${r.tool.id}`},'reflection',${r.tool.title},${r.tool.purpose},${r.body},'staff-library','intermediate',${['all-staff']},'One DSD original program reflection; available book summaries, not verified full books','published',now(),${block},${r.tool.topic_ids[0]},'inclusion-humility',${r.tool.topic_ids.join('; ')},'important','practice',${rows.indexOf(r)+1},true,'dsd') on conflict(slug) do nothing`;
