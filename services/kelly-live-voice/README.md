@@ -44,8 +44,8 @@ Response `200`: `{ "text": "..." }` (empty text for audio under 0.1 s). Errors: 
 
 ### `GET /health`
 
-`{ "voice": "kelly", "ready": true, "speech": true, "transcribe": true }`. `ready` is `false` while the models load
-and warm up (about a minute after start); requests made before then get `503`.
+`{ "voice": "kelly", "ready": true, "speech": true, "transcribe": true }`. `ready` is `false` (with status `503`)
+while the models load and warm up (about a minute after start); requests made before then get `503`.
 
 ## Requests at the same time
 

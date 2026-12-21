@@ -234,8 +234,9 @@ def error(status: int, message: str) -> JSONResponse:
 async def health():
     engine_alive = bool(S.engine and S.engine.poll() is None)
     ready = S.ready_speech and S.ready_listen and engine_alive
+    # 503 until both models are warm, so a platform health check only sends traffic to a ready voice.
     return JSONResponse({"voice": "kelly", "ready": ready, "speech": S.ready_speech and engine_alive, "transcribe": S.ready_listen},
-                        headers={"Cache-Control": "no-store"})
+                        status_code=200 if ready else 503, headers={"Cache-Control": "no-store"})
 
 
 @app.post("/speech")
