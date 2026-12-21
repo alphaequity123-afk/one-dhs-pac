@@ -2,7 +2,7 @@
 const excludedPages = [
   "/ask", "/embedded-tools", "/journal", "/personal-settings", "/work-packets", "/practice-tracks", "/document-review",
   "/manage", "/login", "/owner", "/api", "/equity-review/structural", "/practice/analysis-toolkit",
-  "/practice/manual-companion", "/one-dsd/workplace/project-practice/policy-tools",
+  "/practice/manual-companion", "/one-dsd/workplace/project-practice/policy-tools", "/my-work",
 ];
 
 /** Elements whose text never goes to Ask as page context: personal content, Ask itself and anything typed. */

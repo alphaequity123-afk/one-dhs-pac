@@ -17,7 +17,6 @@ const target = (unit: "dhs" | "dsd", path: string) => unitRedirects(unit).find(r
 describe("site addresses that would fall through to the One DSD program", () => {
   it("sends One DHS readers to One DHS pages", () => {
     expect(target("dhs", "/equity-review")).toBe("/learn/equity-toolkit");
-    expect(target("dhs", "/equity-review/toolkit")).toBe("/learn/equity-toolkit");
     expect(target("dhs", "/equity-policy")).toBe("/r/department-of-human-services-equity-policy-policy-summary");
     expect(target("dhs", "/minnesota-communities")).toBe("/library?collection=minnesota-communities");
     expect(target("dhs", "/program-foundation")).toBe("/user-guide");

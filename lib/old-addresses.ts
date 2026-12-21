@@ -56,13 +56,11 @@ export function oneDsdConsolidation(unit: UnitId): Redirect[] {
     { source: "/collections", destination: home.collections, permanent: false },
     { source: "/courses", destination: home.courses, permanent: false },
     // My work is a duplicate of Your work. Its two plan tools are not duplicates: course pages and the program
-    // charter link to them, so they stay with the original application (smoke report 2026-12-20, bug 8). On One DHS
-    // the reflection notebook, decision records and "Move your work" also stay until step 11: people kept drafts in
-    // them in this browser, and the journal does not offer those drafts yet.
+    // charter link to them (smoke report 2026-12-20, bug 8), so they are this application's own pages since step 11
+    // (app/my-work/plan, app/my-work/action-plan). Everything else opens Your work on both sites; drafts people kept
+    // on the original reflection and decision-record pages are offered to the journal (lib/legacy-notes.ts).
     { source: "/my-work", destination: "/work", permanent: false },
-    unit === "dsd"
-      ? { source: "/my-work/:path((?!plan(?:/|$)|action-plan(?:/|$)).*)", destination: "/work", permanent: false }
-      : { source: "/my-work/explore", destination: "/work", permanent: false },
+    { source: "/my-work/:path((?!plan(?:/|$)|action-plan(?:/|$)).*)", destination: "/work", permanent: false },
   ];
 }
 

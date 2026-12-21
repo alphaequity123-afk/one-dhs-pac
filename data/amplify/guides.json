@@ -1,0 +1,111 @@
+{
+  "nav": [
+    { "label": "Amplify Equity", "href": "/one-dsd/amplify" },
+    { "label": "Ideas for gathering", "href": "/one-dsd/amplify/gatherings" },
+    { "label": "Mentoring and peers", "href": "/one-dsd/amplify/mentoring" },
+    { "label": "Well-being", "href": "/one-dsd/amplify/well-being" },
+    { "label": "Ideas into practice", "href": "/one-dsd/amplify/ideas" },
+    { "label": "For co-leads", "href": "/one-dsd/amplify/co-leads" },
+    { "label": "Make it your own", "href": "/one-dsd/amplify/materials" }
+  ],
+  "companionsTitle": "Useful companions",
+  "companions": [
+    { "label": "Open the Amplify space", "href": "https://teams.live.com/l/community/FAAzQ3B2126KM9zcQ" },
+    { "label": "Facilitation and learning together", "href": "/learn?theme=facilitation" },
+    { "label": "Workplace culture and well-being", "href": "/learn?theme=culture" },
+    { "label": "Intercultural practice", "href": "/learn?theme=intercultural" },
+    { "label": "Ask a question", "href": "/ask" },
+    { "label": "Find support", "href": "/support" }
+  ],
+  "pages": [
+    {
+      "id": "ideas",
+      "metaTitle": "Ideas into practice | Amplify Equity",
+      "title": "Ideas into practice",
+      "intro": "Bring an observation about something that could work better, even when the cause or solution is not yet clear. Contributing a perspective does not make you responsible for implementing a change.",
+      "sections": [
+        { "title": "Start with what you notice", "body": "A clearer handoff, a more accessible meeting, a development opportunity, or a simpler message can all be useful starting points. Describe the work and its effects. Different experiences can help us understand the same situation more fully." },
+        { "title": "Give the idea some shape", "body": "The brief below helps you describe what matters, who could benefit, and what you would like considered. You can leave possible solutions open. Keep names and private personnel or case details out of the draft." },
+        { "title": "Choose a conversation", "body": "You can bring your brief to the Amplify co-leads, the One DSD Team, or the Equity and Inclusion Operations Consultant. Agree on what may be shared and where the question belongs." },
+        { "title": "What a useful response looks like", "body": ["An acknowledgment that the idea reached the right person or team.", "A clear explanation of what is being considered and any information that would help.", "A response explaining the decision, including when a change is not possible.", "An agreed next step, if there is one, with updates brought back to the people involved."] },
+        { "title": "Participation stays yours", "body": "You can contribute an observation, help explore options, or choose to stay involved. Raising an idea does not make you responsible for its implementation. A perspective does not need a majority vote to deserve consideration." },
+        { "title": "Learning from a change", "body": "If a change is agreed, examine what became easier, for whom, and what remains difficult. Different experiences may point to further adjustments rather than a single conclusion that the change worked. Share updates only with the people and wording agreed for that purpose." }
+      ],
+      "example": {
+        "after": 5,
+        "title": "An unfinished observation becomes a brief",
+        "intro": "A confusing service handoff can be enough to start a conversation. This practice brief leaves room for the people responsible to examine it.",
+        "columns": ["Brief field", "Practice example"],
+        "rows": [
+          ["What are you noticing?", "“A notice points to one contact, while the staff handoff instructions point to another. We do not yet know which instruction needs to change.”"],
+          ["Who could benefit, and what difference could it make?", "“People asking about the notice and the staff receiving questions could have a clearer next step.”"],
+          ["What would you like considered?", "“Could the service owner compare the two instructions with the people who use them and consider a clearer first contact and fallback?”"]
+        ],
+        "prompt": "Before sharing, agree the wording and recipient, what must stay private, and how a response will return. You can raise the question without taking on the change yourself."
+      },
+      "tool": "idea"
+    },
+    {
+      "id": "co-leads",
+      "metaTitle": "For co-leads",
+      "title": "For co-leads",
+      "intro": "Prepare the topic, access arrangements, and ways people can contribute, with room for participants to shape the conversation. Your role is to support the discussion and connect questions with appropriate help; you do not need to be the expert on every subject.",
+      "sections": [
+        { "title": "Share the lead", "body": "One or two co-leads organize the group with staff input. Share preparation, invite help, and make stepping back possible. The connection with the One DSD Team supports communication; it does not make co-leads responsible for solving every issue." },
+        { "title": "Before a gathering", "body": ["Choose a topic with participants rather than preparing a full lesson.", "Share the time, joining details, and an optional opening question.", "Consider access needs and offer more than one way to contribute.", "Agree who will welcome people and help the conversation stay respectful."] },
+        { "title": "Make room", "body": "Invite different perspectives without requiring personal disclosure. Allow people to listen, pass, or step away. No one is expected to speak for an entire community. Questions and disagreement can belong alongside care for one another." },
+        { "title": "When a conversation becomes difficult", "body": "Pause if people are being targeted or the conversation needs care. Name the specific concern without judging a person’s character. Give people room to clarify or repair. Seek additional support when needed; hosting does not make you an investigator." },
+        { "title": "Different perspectives", "body": "Use a framework as one way to examine a practice, and leave room to question its usefulness. Ask what evidence supports an interpretation, what it may overlook, and what another explanation could add. Agreement with a particular framework is not a condition of participation." },
+        { "title": "Carry forward by agreement", "body": "Ask whether participants want a question shared beyond the gathering. Agree on the wording and destination. Share only what is needed, without identifiable personal stories. A concern does not have to affect a majority to deserve attention." },
+        { "title": "Close the loop", "body": "Bring back an update when a question has been carried forward, including when a response is still pending. The appropriate person or group takes responsibility for any further work. Raising a concern does not make a participant responsible for resolving it." },
+        { "title": "Care with information", "body": "Do not promise absolute confidentiality or anonymity. In a small gathering, details can identify someone even when names are removed. Avoid recording or transcribing gatherings as a routine practice. Explain any relevant limits before sensitive discussion. Keep identifiable workplace concerns and personal assessment results out of shared materials." },
+        { "title": "Keep the group worthwhile", "body": "Occasionally ask what people want more of, what feels unnecessary, and what would make participation easier. Change the format when it no longer fits. Attendance and agreement are not measures of someone’s commitment to equity." },
+        { "title": "Support without dependence", "body": "Use the application’s resources and colleagues’ expertise. Invite the Equity and Inclusion Operations Consultant when a particular question needs that support. Routine planning and hosting remain with the co-leads." }
+      ],
+      "example": {
+        "after": 3,
+        "title": "Pause a claim and make room for repair",
+        "intro": "A co-lead can bring the conversation back to a specific event without deciding someone’s motives or investigating a workplace concern.",
+        "dialogue": [
+          ["Participant", "“People from that office never listen.”"],
+          ["Co-lead", "“Let’s pause. What happened in this exchange? We can examine the interaction without deciding what everyone in an office is like.”"],
+          ["Participant", "“We sent a question and did not know whether anyone had received it.”"],
+          ["Co-lead", "“Would it help to explore how a response comes back? We can also consider whether a different support conversation is needed. What, if anything, do we agree to carry forward?”"]
+        ],
+        "prompt": "A useful cue: pause, name the specific concern, invite clarification, and agree what may be shared. Leave room to pass or seek support privately."
+      }
+    },
+    {
+      "id": "well-being",
+      "metaTitle": "Room to recharge | Amplify Equity",
+      "title": "Room to recharge",
+      "intro": "Explore both the support people find helpful and the conditions that shape the working day. Connection, rest, clear priorities, and workable routines can be considered together without turning well-being into another assignment.",
+      "sections": [
+        { "title": "A little room in the day", "body": "Enjoy a quiet moment, a shared interest, or a conversation that has nothing to do with the next task. Choose what works for you. Rest and enjoyment do not need a work product to justify them." },
+        { "title": "What helps work feel manageable?", "body": ["Clear priorities and a shared understanding of what can wait.", "Meetings with a purpose and more than one way to contribute.", "Helpful handoffs and information that is easy to find.", "Room to ask questions, seek support, and take available breaks.", "Recognition for the everyday work that helps others succeed."] },
+        { "title": "Notice the conditions, too", "body": "A pause can help in the moment, while a recurring difficulty may call for a change in how work is arranged. Describe the process or burden and how it affects colleagues, then consider whether an idea should be carried forward. An individual coping strategy does not resolve every organizational concern." },
+        { "title": "Different ways to take part", "body": "A seated activity, a quiet alternative, a remote connection, or a written contribution can make a gathering work for more people. No one needs to explain a health condition or personal circumstance to choose an option." },
+        { "title": "A question for colleagues", "body": "What is something we could make clearer, simpler, or more considerate in our everyday work? Start with a small example and leave room for different experiences." },
+        { "title": "Support when you want it", "body": "Use the application's support routes when a question needs individual attention. A gathering can offer connection; personal health or workplace concerns may call for a different conversation." }
+      ],
+      "example": {
+        "after": 2,
+        "title": "A pause and a working condition",
+        "intro": "In this practice day, a short break may help someone recharge. Clearer work arrangements address a different part of the experience.",
+        "columns": ["What makes the day harder", "A change to discuss"],
+        "rows": [
+          ["Several requests all arrive as the top priority.", "Agree which piece of work comes first and what can wait."],
+          ["A handoff arrives without its question or next step.", "Include the question, the relevant context, and who will confirm the next step."],
+          ["Time set aside for focused work repeatedly disappears.", "Discuss what protected time is practical and how urgent exceptions will be handled."]
+        ],
+        "prompt": "A quiet pause, conversation, or another break remains a personal choice. A recurring work condition can be discussed without sharing health information."
+      },
+      "explore": [
+        { "label": "Workplace culture and well-being resources", "href": "/learn?theme=culture" },
+        { "label": "Explore a change that could help", "href": "/one-dsd/amplify/ideas" },
+        { "label": "The Surgeon General's workplace well-being framework", "href": "https://www.hhs.gov/surgeongeneral/reports-and-publications/workplace-well-being/index.html" },
+        { "label": "NIOSH: working conditions and well-being", "href": "https://www.cdc.gov/niosh/twh/php/hierarchy/" }
+      ]
+    }
+  ]
+}
