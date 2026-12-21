@@ -8,6 +8,7 @@ import { AnswerText } from "./answer-text";
 import "./ask-chat.css";
 import { KellySpeaker, Listener } from "./ask-speech";
 import { captureScreen } from "@/lib/ask/screen-context";
+import { stageMessage } from "@/lib/ask/stage-messages";
 import { MAX_ASK_FEEDBACK_SOURCES, ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
 
 type Citation = { n: number; slug: string; title: string; parentTitle: string | null; excerpt: string; sourceUrl: string | null; openAccessUrl?: string | null };
@@ -170,6 +171,8 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
         const event = JSON.parse(line);
         if (event.type === "text") { written += event.delta; show(visibleWhileWriting(written)); }
         else if (event.type === "restart") { written = ""; show(""); }
+        // The server says where the answer is; the same status line that said "Thinking…" says it in plain words.
+        else if (event.type === "stage") { const message = stageMessage(event.stage); if (message) setStatus(message); }
         else if (event.type === "done") { finished = true; show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : [], event.navigation); }
         else if (event.type === "error") throw new Error(event.error || "An answer could not be completed. Please try again.");
       };

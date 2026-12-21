@@ -1,5 +1,9 @@
 import { briefGoals } from "./brief-goals.ts";
 import { application } from "./application.ts";
+import { posterUrl, resizedSet } from "../poster-image.ts";
+
+/** The approved landing picture. A phone is sent a copy sized for its screen; the full 3840 pixels stay available to large screens. */
+const TEAM_PHOTO = "/images/home/people-access-culture-hero-team-4k.jpg";
 import {
   hubs,
   navigation,
@@ -281,7 +285,7 @@ export function render(view: View, options: Options = {}) {
   <nav aria-label="Main navigation"><div class="wrap nav">${navigation.map(([key, label]) => `<a href="${href(paths[key])}"${key === view ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</div></nav></header>
  ${options.pathways ? `<aside hidden class="wrap return" id="trail" aria-label="Return to learning pathway" data-paths="${esc(JSON.stringify(Object.fromEntries(options.pathways.map((p) => [p.id, p.title]))))}" data-families="${JOB_FAMILIES.map((j) => j.id).join(",")}"><a href="/learn">Return to learning pathway</a></aside>` : ""}
  <main tabindex="-1" id="main">${view === "home" ? `<section class="program-hero" aria-label="People, Access and Culture">
- <img class="team-photo" src="/images/home/people-access-culture-hero-team-4k.jpg" width="3840" height="2560" fetchpriority="high" alt="Nine colleagues of different ages and backgrounds smile together around a conference table.">
+ <img class="team-photo" ${portable ? `src="${TEAM_PHOTO}"` : `src="${esc(posterUrl(TEAM_PHOTO))}" srcset="${esc(resizedSet(TEAM_PHOTO))}" sizes="(max-width: 820px) 100vw, 60vw"`} width="3840" height="2560" fetchpriority="high" alt="Nine colleagues of different ages and backgrounds smile together around a conference table.">
  <div class="program-title"><h1>${esc(hub.title)}</h1>
  <p class="tagline">A place to learn, practice and act.</p>
  <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>

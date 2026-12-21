@@ -4,6 +4,13 @@ import { retiredAreaSlugs } from "./lib/leadership/areas";
 import { unitRedirects } from "./lib/unit-redirects";
 import { unitId } from "./lib/unit";
 import image4k from "./lib/image-4k-map.json";
+import { staticCacheHeaders } from "./lib/static-cache";
+import { execSync } from "node:child_process";
+
+/** The commit this build was made from, when the build has a git checkout. Cloud Run and Railway name the build themselves (lib/build-id.ts). */
+function buildCommit(): string {
+  try { return execSync("git rev-parse --short=12 HEAD", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch { return ""; }
+}
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -16,6 +23,8 @@ const nextConfig: NextConfig = {
     // The origin the fallback rewrite below is built with, so the recording route can fetch the large equity
     // videos in parts even when the running service was not given DHS_DSD_ZONE_ORIGIN (lib/media/protected-recordings.ts).
     PAC_BUILD_ZONE_ORIGIN: process.env.DHS_DSD_ZONE_ORIGIN ?? "",
+    // The commit this build was made from, reported in Ask timings and /api/health (lib/build-id.ts).
+    PAC_BUILD_SHA: process.env.PAC_BUILD_SHA || buildCommit(),
   },
   images: { qualities: [75, 90] },
   // The Word, Excel, PowerPoint and PDF exporters load from node_modules at run time instead of being bundled.
@@ -31,6 +40,10 @@ const nextConfig: NextConfig = {
       .filter(([source]) => !source.startsWith("/images/learning-guides/"))
       .map(([source, destination]) => ({ source, destination }));
     return { ...zone, beforeFiles: [...images, ...zone.beforeFiles] };
+  },
+  // Files in public/ may be kept by the browser for a while instead of being re-checked on every page (lib/static-cache.ts).
+  async headers() {
+    return staticCacheHeaders();
   },
   // Earlier addresses for the leadership courses and areas of practice keep working.
   async redirects() {
