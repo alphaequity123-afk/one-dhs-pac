@@ -23,6 +23,10 @@ const courseTitles: Record<string, string> = {
   "cv-decisions-and-services": "Cultural Values in Decisions, Services, and Team Practice",
 };
 
+// Guidance shorter than this is shown as text, without a player: a few seconds
+// of audio is not worth an extra click (owner, 2026-12-20).
+const SHORT_RECORDING_SECONDS = 30;
+
 export default function AudioLibraryPage() {
   return <div className="shell" style={{ maxWidth: "70rem", paddingBottom: "3rem" }}>
     <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> › Audio library</nav>
@@ -51,11 +55,11 @@ export default function AudioLibraryPage() {
       </article>)}</div>
     </section>
     <section aria-labelledby="guided-listening"><h2 id="guided-listening">Guided listening</h2>
-      <p>Listen to introductions and guidance from the self-directed learning collection.</p>
+      <p>Listen to introductions and read short guidance from the self-directed learning collection.</p>
       <div className="cards">{[f23, f24, a21, a22].map(course => <article className="card" key={course.id}>
         <h3>{course.title}</h3>
         {"src" in course && course.src ? <><MediaFailure><audio controls preload="none" src={course.src} aria-label={`${course.title}: introduction`}>Your browser cannot play this recording.</audio></MediaFailure><details><summary>Read the introduction</summary>{course.turns.map((turn, i) => <p key={i}>{turn.text}</p>)}</details></> : null}
-        {course.guidance.map(item => <div key={item.id}>{item.title.trim().toLowerCase() === course.title.trim().toLowerCase() ? null : <h4>{item.title}</h4>}<MediaFailure><audio controls preload="none" src={item.src} aria-label={item.title}>Your browser cannot play this recording.</audio></MediaFailure><details><summary>Read the transcript</summary><p style={{ whiteSpace: "pre-line" }}>{item.text}</p></details></div>)}
+        {course.guidance.map(item => <div key={item.id} style={{ marginTop: "1.25rem" }}>{item.title.trim().toLowerCase() === course.title.trim().toLowerCase() ? null : <h4>{item.title}</h4>}{item.durationSeconds < SHORT_RECORDING_SECONDS ? <p style={{ whiteSpace: "pre-line" }}>{item.text}</p> : <><MediaFailure><audio controls preload="none" src={item.src} aria-label={item.title}>Your browser cannot play this recording.</audio></MediaFailure><details><summary>Read the transcript</summary><p style={{ whiteSpace: "pre-line" }}>{item.text}</p></details></>}</div>)}
       </article>)}</div>
     </section>
     <section aria-labelledby="course-audio"><h2 id="course-audio">Listen within a course</h2>

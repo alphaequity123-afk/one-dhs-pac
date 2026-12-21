@@ -1,4 +1,3 @@
-for(const panel of document.querySelectorAll(".guided-clip"))panel.addEventListener("toggle",()=>{if(!panel.open)panel.querySelector("video")?.pause()})
 document.addEventListener("play",event=>{for(const el of document.querySelectorAll("audio,video"))if(el!==event.target)el.pause()},true)// A recording that cannot be loaded says so under its player; the transcript is beside it.
 document.addEventListener("error",event=>{const el=event.target;if(!(el instanceof HTMLMediaElement))return;let note=el.nextElementSibling;if(!note||!note.classList.contains("media-failure")){note=document.createElement("p");note.className="media-failure";note.setAttribute("role","status");el.after(note)}setTimeout(()=>{note.textContent="This recording could not be loaded. Read its transcript, or try again."},50)},true)
 document.addEventListener("loadeddata",event=>{const note=event.target.nextElementSibling;if(note&&note.classList.contains("media-failure"))note.textContent=""},true)
