@@ -24,6 +24,9 @@ import { kindLabel, tierLabel } from "@/lib/labels";
 import { Unavailable } from "@/components/unavailable";
 import { MediaFailure } from "@/components/media-failure";
 import { CoursePodcast } from "@/components/course-podcast";
+import { LessonPractice } from "@/components/lesson-practice";
+import { LessonVideo } from "@/components/lesson-video";
+import { lessonVideo } from "@/lib/rise/videos";
 import { findAddedCourse } from "@/lib/kb/added-courses";
 import { AddedCourseView } from "@/components/added-course";
 import { ResourceReading } from "@/components/resource-reading";
@@ -114,6 +117,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const wholeSummaries = riseLessons.map(lesson => ({ ...lesson, title: withoutRetiredLabels(lesson.title), summary: wholeSentences(withoutRetiredLabels(lesson.summary).replace(/^\s*[-*•]\s+/, "")) }));
   const riseCourse = resource.kind === "course" ? riseCourseData(riseFile, resource, wholeSummaries, sequenceQuery) : null;
   const riseLesson = resource.kind === "lesson" ? riseLessonData(riseFile, resource, wholeSummaries, sequenceQuery) : null;
+  const video = resource.kind === "lesson" ? lessonVideo(resource.legacy_href) : null;
   const hero = resourceImage(resource.legacy_href);
   const intro = splitLead(resource.summary);
   // Long readings open in a Brief made of their own sentences, with Working (very long readings) and Full a click away.
@@ -184,7 +188,9 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     {resource.slug === 'stay-and-exit-interviews--practice-conversation' ? <figure><figcaption>Listen to the practice opening</figcaption><MediaFailure message="This recording could not be loaded. Its words are on this page."><audio controls preload="none" src="/audio/learning-examples/stay-opening.wav?v=1ba79dbcfc0c" aria-label="The practice opening">Your browser cannot play this recording.</audio></MediaFailure></figure> : null}
     {resource.legacy_id?.startsWith('manual-companion:') ? <p><Link href={`/practice/manual-companion?section=manual&page=${encodeURIComponent(resource.legacy_id.slice('manual-companion:'.length))}`}>Open this job aid in the Practice Companion</Link></p> : null}
     <ResourceSources references={resourceReferences(resource)} />
+    {resource.kind === "lesson" && video ? <LessonVideo video={video} title={resource.title} /> : null}
     {riseLesson ? <RiseLessonView key={resource.slug} course={riseLesson.nav} lessonId={riseLesson.lessonId} blocks={riseLesson.blocks} sources={riseLesson.sources} links={sourceLinks} format={riseLesson.format} /> : null}
+    {resource.kind === "lesson" ? <LessonPractice legacyHref={resource.legacy_href} /> : null}
     {community ? <BriefPractice slug={resource.parent_slug?.startsWith("community-") ? resource.parent_slug : resource.slug} title={resource.title} />
       : resource.kind === "course" || resource.kind === "lesson"
         ? <InPractice key={resource.slug} subject={resource.title} context={resource.parent_title ?? resource.slug} objective={resource.summary} objectiveShown={!intro.rest} />

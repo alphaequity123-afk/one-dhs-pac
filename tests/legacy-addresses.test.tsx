@@ -10,7 +10,7 @@ vi.mock("@/lib/db", () => ({
 }));
 import { chooseRecord, legacyDestination, legacyPlan, movedHref, searchWords, TRIBAL_REFERRAL_COURSES, type LegacyRecord } from "@/lib/legacy-addresses";
 import { legacyRedirect } from "@/lib/legacy-redirect";
-import { COURSES_NOT_YET_IMPORTED, ORIGINAL_APPLICATION_GROUPS, suppliedByOriginal } from "@/lib/dsd-zone";
+import { ORIGINAL_APPLICATION_GROUPS, suppliedByOriginal } from "@/lib/dsd-zone";
 import { addedPolicyResources, policyBody, type OutreachPolicy } from "@/lib/kb/added-policies";
 import { MovedNote, movedKind } from "@/components/moved-note";
 import { CoursePodcast, coursePodcastSlugs } from "@/components/course-podcast";
@@ -121,16 +121,6 @@ describe("what each old address opens", () => {
     expect(resolve("/source-reading/unknown")).toBe("/library?moved=reading");
     expect(resolve("/source-reading")).toBe("/library?moved=reading");
     for (const entry of Object.values(sourceReadings) as Array<{ title: string; href?: string }>) if (entry.href) expect(entry.href).toMatch(/^https:\/\//);
-  });
-
-  it("sends the other forms of a course the original still supplies to its /courses address, and answers that address itself only without the original", () => {
-    for (const id of COURSES_NOT_YET_IMPORTED) {
-      expect(resolve(`/c/${id}`)).toBe(`/courses/${id}`);
-      expect(resolve(`/share/courses/${id}/lesson-2`)).toBe(`/courses/${id}/lesson-2`);
-      expect(resolve(`/library/course-${id}`)).toBe(`/courses/${id}`);
-      // Reached only when the build has no original application to send it to (lib/dsd-zone.ts sends it first).
-      expect(resolve(`/courses/${id}`)).toMatch(/^\/learn\?browse=all.*moved=course$/);
-    }
   });
 
   it("is not used for any other address", () => {
@@ -257,19 +247,15 @@ describe.runIf(existsSync(resourcesFile))("every old address the 2027 pages link
     expect(readings).toHaveLength(304);
     expect(policies).toHaveLength(282);
     expect(library.length).toBeGreaterThanOrEqual(28);
-    // A course the original application still supplies (lib/dsd-zone.ts) is answered there, before these routes; the
-    // rebuilt toolkit course opens the toolkit player.
-    const elsewhere = (href: string) => COURSES_NOT_YET_IMPORTED.includes(href.split("/")[2]) || href.split("/")[2] === "dhs-equity-analysis-toolkit";
-    expect(courses.filter(r => elsewhere(r.legacy_href!)).map(r => r.slug).sort()).toEqual(["dc-s3-equity-vs-equality", "dhs-equity-analysis-toolkit"]);
+    // The rebuilt toolkit course opens the toolkit player.
+    const elsewhere = (href: string) => href.split("/")[2] === "dhs-equity-analysis-toolkit";
     const wrong = [...courses, ...lessons, ...readings, ...policies, ...library].filter(r => !elsewhere(r.legacy_href!) && resolve(r.legacy_href!, records) !== `/r/${encodeURIComponent(r.slug)}`)
       .map(r => `${r.legacy_href} -> ${resolve(r.legacy_href!, records)} (expected /r/${r.slug})`);
     expect(wrong).toEqual([]);
   });
 
   it.each(Object.keys(groups) as Array<keyof typeof groups>)("each %s address opens its library record", group => {
-    // Courses the original application still supplies are sent to it before these routes (lib/dsd-zone.ts).
-    const kept = (address: string) => /^\/(?:courses|c)\//.test(address) && COURSES_NOT_YET_IMPORTED.includes(address.split("/")[2]);
-    const missing = groups[group].filter(address => !RETIRED.has(address) && !kept(address)).flatMap(address => {
+    const missing = groups[group].filter(address => !RETIRED.has(address)).flatMap(address => {
       const destination = resolve(address, records);
       return destination?.startsWith("/r/") || destination === "/learn/tribal-referral" || destination === "/learn/equity-toolkit" || destination?.startsWith("/learning/self-directed/") ? [] : [`${address} -> ${destination}`];
     });
@@ -358,5 +344,67 @@ describe("what the reader sees", () => {
           "/minnesota-communities", "/learn/readings/practice/service-notice", "/learn/readings/pathways", "/program/implementation", "/videos/practice/north-crossing.mp4", "/api/downloads/page"].includes(href), href).toBe(true);
       }
     }
+  });
+});
+
+describe.runIf(existsSync(resourcesFile) && existsSync("data/rise/_videos.json"))("courses added from the original application (step 4)", () => {
+  const records = publishedRecords();
+  const added = imported().filter(r => r.legacy_id.startsWith("added-pack:"));
+
+  it("imports the 56 courses the export lacked or held in an earlier version, with their 246 lessons", () => {
+    expect(added.filter(r => r.kind === "course")).toHaveLength(56);
+    expect(added.filter(r => r.kind === "lesson")).toHaveLength(246);
+    for (const id of ["ls-01-authoritarian", "ls-16-inclusive", "cn-what-a-navigator-does", "cw-workload-burnout", "bf-07-when-to-stop-and-route-it", "cpn-06-awareness-to-action", "gc-mhra-public-services", "wsc-01-what-this-framework-is", "dc-s3-equity-vs-equality"]) {
+      expect(resolve(`/courses/${id}`, records), id).toMatch(/^\/r\//);
+    }
+    // The rebuilt Equity vs. equality replaces the earlier one and keeps its lesson addresses' slugs.
+    expect(imported().filter(r => r.legacy_href.startsWith("/courses/dc-s3-equity-vs-equality/") && r.status === "published")).toHaveLength(7);
+    expect(resolve("/courses/dc-s3-equity-vs-equality/dc-s3-equity-vs-equality-1", records)).toBe("/r/dc-s3-equity-vs-equality--describe-equality-and-equity-without-making-them-o");
+  });
+
+  it("opens every added lesson in the course layout of December 20", () => {
+    const ids = [...new Set(added.filter(r => r.kind === "course").map(r => r.legacy_href.slice("/courses/".length)))];
+    for (const id of ids) {
+      const file = JSON.parse(readFileSync(`data/rise/${id}.json`, "utf8")) as { lessons: Array<{ slug: string; bodySha256: string | null; reason?: string }> };
+      expect(file.lessons.filter(lesson => !lesson.bodySha256).map(lesson => `${lesson.slug}: ${lesson.reason}`), id).toEqual([]);
+    }
+  });
+
+  it("keeps each lesson's discussion video at its address, with captions and the conversation", () => {
+    const videos = JSON.parse(readFileSync("data/rise/_videos.json", "utf8")) as Record<string, { src: string; captions: string; transcript: string[] }>;
+    expect(Object.keys(videos)).toHaveLength(87);
+    for (const [key, video] of Object.entries(videos)) {
+      expect(video.src, key).toMatch(/^\/learning-media\/rise\/.+\.mp4$/);
+      expect(video.captions, key).toMatch(/\.vtt$/);
+      expect(video.transcript.length, key).toBeGreaterThan(0);
+      expect(records.some(r => r.legacy_href === `/courses/${key}`), key).toBe(true);
+    }
+  });
+});
+
+describe("practice material from the original lesson player", () => {
+  const entries = (JSON.parse(readFileSync("data/legacy/lesson-practice.json", "utf8")) as { lessons: Array<{ courseId: string; lessonId: string; blocks: unknown[] }> }).lessons;
+  it("carries the 44 lessons' examples, conversations and timelines, each to a lesson this application publishes", () => {
+    expect(entries).toHaveLength(44);
+    if (existsSync(resourcesFile)) {
+      const hrefs = new Set(publishedRecords().map(r => r.legacy_href));
+      for (const entry of entries) expect(hrefs.has(`/courses/${entry.courseId}/${entry.lessonId}`), `${entry.courseId}/${entry.lessonId}`).toBe(true);
+    }
+  });
+  it("plays the 12 practice recordings from their own addresses, which this application serves from storage", async () => {
+    const text = readFileSync("data/legacy/lesson-practice.json", "utf8");
+    const recordings = [...new Set([...text.matchAll(/"src": "(\/audio\/learning-examples\/[^"]+)"/g)].map(m => m[1]))];
+    expect(recordings).toHaveLength(12);
+    const { originalFileKey } = await import("@/lib/media/original-files");
+    for (const src of recordings) expect(originalFileKey(src.split("?")[0]), src).toBeTruthy();
+    expect(text).not.toMatch(/\bKelly\b|\bJohn\b|\bpilot\b|fictional|checked on|digital twin/i);
+  });
+  it("renders a practice section on its lesson and nothing on other lessons", async () => {
+    const { LessonPractice } = await import("@/components/lesson-practice");
+    for (const entry of entries) {
+      const markup = renderToStaticMarkup(LessonPractice({ legacyHref: `/courses/${entry.courseId}/${entry.lessonId}` })!);
+      expect(markup).toMatch(/<h2 id="practice-/);
+    }
+    expect(LessonPractice({ legacyHref: "/courses/conflict-at-work/no-such-lesson" })).toBeNull();
   });
 });

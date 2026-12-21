@@ -32,6 +32,8 @@ export const MOVED_FOLDERS = [
   // to the original application.
   "/library/equity-review-tools/",
   "/library/one-dsd-planning/",
+  // Step 4: the practice recordings the original lesson player played beside some lessons (components/lesson-practice.tsx).
+  "/audio/learning-examples/",
 ] as const;
 /** Course picture folders: /images/course-61/, /images/course-rec/ and so on. */
 export const COURSE_IMAGE_FOLDER = /^\/images\/course-[a-z0-9-]+\//;

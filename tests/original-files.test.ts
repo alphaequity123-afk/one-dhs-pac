@@ -66,7 +66,8 @@ describe("addresses that moved from the original application", () => {
     }
     const served = inventory.files.filter(([address]) => originalFileKey("/" + address));
     // Step 3, step 4 and step 10 addresses answered from the bucket today; the rest wait for their own steps.
-    expect(served.length).toBe(6638);
+    expect(served.length).toBe(6663);
+    expect(served.filter(([a]) => a.startsWith("audio/learning-examples/")).length).toBe(25);
     expect(served.filter(([a]) => a.startsWith("library/")).length).toBe(42);
     expect(served.filter(([a]) => a.startsWith("learning/self-directed/")).length).toBe(4898);
   });

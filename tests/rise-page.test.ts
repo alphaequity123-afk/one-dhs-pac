@@ -61,8 +61,11 @@ describe("prepared Rise files against the import", () => {
   const summary = JSON.parse(readFileSync("data/rise/_summary.json", "utf8")) as { lessons: number; riseLessons: number; readingLessons: number };
 
   it("covers every catalog lesson and says which keep the reading view", () => {
-    expect(summary.lessons).toBe(3838);
-    expect(summary.riseLessons + summary.readingLessons).toBe(3838);
+    // 3,838 exported lessons, less the 6 of the earlier Equity vs. equality, plus the 246 lessons of the 56 courses added
+    // from the original application (one-codebase step 4), every one of which opens in the Rise view.
+    expect(summary.lessons).toBe(3838 - 6 + 246);
+    expect(summary.riseLessons + summary.readingLessons).toBe(summary.lessons);
+    expect(summary.readingLessons).toBe(849);
     expect(summary.riseLessons).toBeGreaterThan(2000);
   });
 
