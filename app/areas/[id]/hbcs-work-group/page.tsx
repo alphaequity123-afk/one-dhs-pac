@@ -33,16 +33,16 @@ const TASKS: Task[] = [
   },
   {
     id: "case-management",
-    title: "Support the waiver case management working group",
+    title: "Support a case management working group",
     when: "The group compares county, Tribal, managed care and contracted models and needs a fair, documented process.",
     resources: [
       { label: "Plan a legislatively required working group", href: "/equity-review/working-group-plan" },
-      { label: "Waiver case management working group and rate evaluation", href: "/community-outreach/policies/waiver-case-management-working-group-2026" },
+      { label: "Case management working group and rate evaluation", href: "/community-outreach/policies/waiver-case-management-working-group-2026" },
       { label: "Delivery model, accountability and shared-voice mapper (HCBS analysis tools)", href: TOOLS },
       { label: "Waiver case management", href: "/community-outreach/policies/waiver-case-management" },
       { label: "Requirements crosswalk", href: "/practice/requirements" },
     ],
-    ask: "What does the waiver case management working group have to examine, and when is its report due?",
+    ask: "What does the case management working group in the 2026 law have to examine, and when is its report due?",
   },
   {
     id: "rates",

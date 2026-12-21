@@ -81,7 +81,7 @@
    "id": "q6",
    "title": "Recommended: Tool 6 — Delivery Model, Accountability & Shared-Voice Mapper",
    "toolKey": "accountability",
-   "why": "Purpose-built for the Laws 2026 ch. 121 art. 9 sec. 53 Waiver Case Management Advisory Working Group and cross-division ADSA initiatives, this tool compares county, Tribal, MCO and contracted arrangements on equal footing, clarifies grievance ownership and documents consensus, reservations and differing views transparently.",
+   "why": "Purpose-built for the case management working group under Laws 2026 ch. 121 art. 9 sec. 53 and cross-division ADSA initiatives, this tool compares county, Tribal, MCO and contracted arrangements on equal footing, clarifies grievance ownership and documents consensus, reservations and differing views transparently.",
    "pairing": "Pair with 'Keep a concern connected to someone who can respond' (/one-dsd/workplace/project-practice) and CBSM Case Management guidance.",
    "label": "Working groups and cross-model handoffs",
    "situation": "Multiple divisions, lead agencies, MCOs or contractors touch this service, and roles or views differ.",
@@ -663,7 +663,7 @@
    "subtitle": "Test whether local lead agencies, Tribal Nations, providers, IT systems and DSD technical assistance teams have realistic capacity, lead time and clarity before rolling out a change.",
    "frameworkBadge": "NIRN Hexagon Readiness Tool + Minn. Stat. § 10.65 Tribal Relations + Olmstead Fit",
    "scenarioTitle": "Illustrative HCBS scenario: Pacing concurrent 2027 guidance across counties, Tribal Nations and rural providers",
-   "scenarioText": "Between January and September 2027, county and Tribal lead agencies are simultaneously managing January 1 service-unit limits, ongoing MnCHOICES assessment updates, OBRA Level II unbilled evaluative responsibilities, limited-duration guardianship expirations, Case Management Working Group data requests and the final push to move remaining PCA participants into CFSS by September 30, 2027. A DSD team preparing a new manual update uses a 15-minute readiness check to pace deadlines, honor government-to-government Tribal consultation and pre-stage Resource Center FAQs before launch day.",
+   "scenarioText": "Between January and September 2027, county and Tribal lead agencies are simultaneously managing January 1 service-unit limits, ongoing MnCHOICES assessment updates, OBRA Level II unbilled evaluative responsibilities, limited-duration guardianship expirations, case management working group data requests and the final push to move remaining PCA participants into CFSS by September 30, 2027. A DSD team preparing a new manual update uses a 15-minute readiness check to pace deadlines, honor government-to-government Tribal consultation and pre-stage Resource Center FAQs before launch day.",
    "steps": [
     "Check Need & Fit with Olmstead / Person-Centered Values: Does this rollout solve a verified problem in a way that supports community living across both metro and Greater Minnesota?",
     "Check Tribal Sovereignty & Consultation (Minn. Stat. § 10.65): Does this affect any of the 11 Tribal Nations as lead agencies, 638 facilities or Tribal citizens—and have we engaged DHS Tribal Relations early rather than treating Tribes like counties?",
@@ -805,7 +805,7 @@
    "subtitle": "Map clear responsibilities across state, county, Tribal, MCO and contracted partners, protect accessible grievance routes and document lived-experience and working-group views fairly.",
    "frameworkBadge": "Laws 2026 ch. 121 art. 9 sec. 53 + CBSM Case Management + Shared-Voice Governance",
    "scenarioTitle": "Illustrative HCBS scenario: Comparing waiver case management delivery models and transfer accountability for the September 1, 2027 report",
-   "scenarioText": "Under Laws 2026, chapter 121, article 9, section 53, the Waiver Case Management Advisory Working Group (spanning disability waivers, Elderly Waiver, AC and ECS, with >=30% non-metro membership across 9 categories) must evaluate quality, caseloads, vacancies, cultural responsiveness, training, grievances and transfers across county, Tribal, MCO and contracted arrangements before September 1, 2027. Members hold deeply felt, differing experiences—and silence in a large hybrid meeting does not equal consensus.",
+   "scenarioText": "Under Laws 2026, chapter 121, article 9, section 53, a case management working group (spanning disability waivers, Elderly Waiver, AC and ECS, with >=30% non-metro membership across 9 categories) must evaluate quality, caseloads, vacancies, cultural responsiveness, training, grievances and transfers across county, Tribal, MCO and contracted arrangements before September 1, 2027. Members hold deeply felt, differing experiences—and silence in a large hybrid meeting does not equal consensus.",
    "steps": [
     "Compare delivery models using the same core person-centered functions (timely assignment, informed choice, support-plan quality, cultural responsiveness, follow-through)—without assuming any model is automatically superior or slated for elimination.",
     "Map who owns each handoff when a person moves counties, switches health plans, changes case managers or raises a service concern: Sending Role → Receiving Role → Confirmation Owner.",
@@ -890,7 +890,7 @@
      "voice": "Early framing + accessible 7-day advance materials",
      "consensus": "Support, reservations & opposing views logged"
     },
-    "scope_duty": "Waiver Case Management Advisory Working Group — Duty 2 (Oversight & Grievances) and Duty 6 (Transfers & Continuity) across BI, CAC, CADI, DD, EW, AC and ECS.",
+    "scope_duty": "Case management working group — Duty 2 (Oversight & Grievances) and Duty 6 (Transfers & Continuity) across BI, CAC, CADI, DD, EW, AC and ECS.",
     "role_map": "Currently, sending lead agencies document file transmission, but participants changing counties, health plans (MCO) or contracted case-management agencies often lack a confirmed 'warm welcome' date from the receiving case manager. Contracted oversight standards also vary county by county.",
     "grievance_path": "Participants frequently confuse formal NOA Medicaid appeals with everyday case-management responsiveness concerns (e.g., unreturned calls or stalled support-plan updates). Propose a plain-language 1-page 'Who Helps With What' guide offering online, written, interpreter and phone options ahead of the Dec 31, 2027 CMS Access Rule grievance benchmark.",
     "lived_voice": "Provide accessible materials 7 calendar days before meetings, offer written/asynchronous reaction options alongside spoken discussion, ensure >=30% Greater Minnesota participation, and track median days to CM assignment plus % of transfers without a service authorization gap.",
@@ -911,7 +911,7 @@
     {
      "title": "Minnesota Laws 2026, Chapter 121, Article 9, Sections 53 & 54",
      "url": "https://www.revisor.mn.gov/laws/2026/0/Session+Law/chapter/121/",
-     "note": "Enacted charge for the Waiver Case Management Advisory Working Group (report due Sept 1, 2027) and companion reimbursement evaluation."
+     "note": "Enacted charge for the case management working group (report due Sept 1, 2027) and companion reimbursement evaluation."
     },
     {
      "title": "CBSM: Waiver, AC and ECS Case Management (Minnesota DHS)",
@@ -946,7 +946,7 @@
   "statute": {
    "audience": "leadagency",
    "constraints": "Effective Jan 1, 2027 (or federal CMS approval); 245D licensing moratorium active through Dec 31, 2027; 87 counties & 11 Tribal Nations implement locally.",
-   "text": "Effective January 1, 2027, or upon federal approval, whichever is later, billable unit maximums are established under Minnesota Laws 2026, chapter 121, article 9: for chore services, a maximum of 24 fifteen-minute units per week per recipient; for homemaker cleaning and home management, a maximum of 16 hours combined per week; for day support services, a maximum of eight hours per day; for in-home respite, a maximum of 30 consecutive days per occurrence; and for waiver transportation, a maximum of 28 one-way trips per week per participant. Customized living monthly service rate limits must equal the monthly service rate limits determined under section 256S.202, subdivisions 1 and 2, multiplied by 126.36 percent. In addition, the full support plan must be shared with all enrolled providers responsible for providing waiver, AC or ECS funded services, and partial plans may not be sent. Separately, section 53 directs the commissioner to convene a Waiver Case Management Advisory Working Group across nine categories, with at least 30 percent of members living or working outside the seven-county metro area, to report recommendations on quality, workforce sustainability, oversight, cultural responsiveness and transfer continuity by September 1, 2027.",
+   "text": "Effective January 1, 2027, or upon federal approval, whichever is later, billable unit maximums are established under Minnesota Laws 2026, chapter 121, article 9: for chore services, a maximum of 24 fifteen-minute units per week per recipient; for homemaker cleaning and home management, a maximum of 16 hours combined per week; for day support services, a maximum of eight hours per day; for in-home respite, a maximum of 30 consecutive days per occurrence; and for waiver transportation, a maximum of 28 one-way trips per week per participant. Customized living monthly service rate limits must equal the monthly service rate limits determined under section 256S.202, subdivisions 1 and 2, multiplied by 126.36 percent. In addition, the full support plan must be shared with all enrolled providers responsible for providing waiver, AC or ECS funded services, and partial plans may not be sent. Separately, section 53 directs the commissioner to convene a case management working group across nine categories, with at least 30 percent of members living or working outside the seven-county metro area, to report recommendations on quality, workforce sustainability, oversight, cultural responsiveness and transfer continuity by September 1, 2027.",
    "human": "Pair the CBSM manual update with a proactive 60-day pre-implementation authorization report for county and Tribal case managers so participants currently above 28 weekly rides or 16 homemaker hours receive a person-centered support-plan review—coordinating state-plan NEMT and CFSS options—rather than an abrupt cut-off notice."
   },
   "jargon": {
