@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ProgramIntroduction } from "@/components/program-introduction";
 import { currentUnit } from "@/lib/unit";
+import short from "@/data/program-introduction-short.json";
 import "./program-introduction.css";
 
 export const metadata = {
@@ -22,6 +23,18 @@ export default function ProgramIntroductionPage() {
       <p className="lead">What {unit.name} is, who it is for, and what it gives the people who use it.</p>
       <p>Read it end to end for the whole picture, or take the one segment you came for. Nothing here asks you to sign in or sign up.</p>
     </header>
+    {/* The short version, about two minutes, read by Kelly: the landing page's "Start with the introduction" opens here
+        (owner, 2026-12-21). Kelly reads everything outside Ask and the cultural briefs (lib/voice-areas.ts). */}
+    <section className="introduction-short" id="short-version" aria-labelledby="short-version-title">
+      <h2 id="short-version-title">The short version, about {Math.max(1, Math.round(short.seconds / 60))} minutes</h2>
+      <p>What this program is for, what you will find here, and where to start. Read aloud by Kelly; the words are below.</p>
+      <audio controls preload="none" src={short.audio} aria-label="Listen: the short version of the introduction" />
+      <details>
+        <summary>Read the short version</summary>
+        {short.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+      </details>
+      <p className="introduction-short-next">The full introduction follows, in twelve short parts.</p>
+    </section>
     {unit.id === "dsd" ? (
       <section className="introduction-note" aria-labelledby="dsd-equity-practice">
         <h2 id="dsd-equity-practice">Equity in practice</h2>
