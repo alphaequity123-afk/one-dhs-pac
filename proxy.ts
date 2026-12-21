@@ -4,6 +4,7 @@ import { recordings } from "./lib/media/protected-recordings";
 import { viewOf } from "./lib/essentials/content";
 import { unitId } from "@/lib/unit";
 import { zoneIdentityToken } from "./lib/zone-identity";
+import { contentSecurityPolicyReportOnly } from "./lib/security-headers";
 
 /**
  * Marks every request that passes through this front door. Pages this app does not own are fetched from the
@@ -11,6 +12,14 @@ import { zoneIdentityToken } from "./lib/zone-identity";
  * people who open its old address directly to this site without breaking the pages it still supplies.
  */
 export async function proxy(request: NextRequest) {
+  const response = await route(request);
+  // The site-wide security policy, report-only: it stops nothing (lib/security-headers.ts). Set here rather than in
+  // next.config.ts because the media bucket it allows is configured on the running service, not at build time.
+  response.headers.set("Content-Security-Policy-Report-Only", contentSecurityPolicyReportOnly());
+  return response;
+}
+
+async function route(request: NextRequest) {
   // One DSD's own address (PAC_FORWARD_ORIGIN): page visits on any other address move to the same page there.
   const forward = forwardDestination({
     method: request.method,
