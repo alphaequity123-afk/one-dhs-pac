@@ -79,6 +79,6 @@ export function CollaborationPage({ filters }: { filters: CollaborationFilters }
       })}
     </section>
     <details><summary>Keep exploring</summary><p><Link prefetch={false} href="/learn?browse=all#catalog">Browse all learning and resources</Link><Link prefetch={false} href="/library?theme=workforce">Find resources for team and workplace practice</Link></p></details>
-    <details><summary>About participation and training credit</summary><p>Learning here is voluntary. Choose what supports your work and return when it is useful.</p><p>This program does not offer training credits. Optional learning here supports DHS responsibilities under the Equity Policy, including applicable equity-analysis requirements and assigned agency training.</p></details>
+    <details><summary>About participation and training credit</summary><p>Learning here is voluntary. Choose what supports your work and return when it is useful.</p><p>This program does not offer training credits. Optional learning here supports DHS responsibilities under the Equity Policy, including applicable equity-analysis requirements and assigned agency training. DHS asks staff to complete assigned training through the agency&apos;s designated process.</p></details>
   </div>;
 }

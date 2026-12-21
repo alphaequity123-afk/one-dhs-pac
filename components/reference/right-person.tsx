@@ -12,7 +12,7 @@ const LEGACY_AREAS: Record<string, string | undefined> = {
   advancement_or_leadership_pathway: "leadership_systems_change",
 };
 
-/** Choose a role, an area and a timing; see where to begin and the roles or offices most likely to decide. */
+/** Choose a role, an area and a timing; see where to begin and the roles or offices most likely to decide. Both sites ask whether the work is within DSD, as the original did (One DHS houses DSD as its example). */
 export function RightPerson({ dsdView }: { dsdView: boolean }) {
   const copy = RIGHT_PERSON.copy;
   const [role, setRole] = useState("");
