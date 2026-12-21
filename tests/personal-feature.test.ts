@@ -43,9 +43,21 @@ describe("the personal welcome and journal", () => {
 
   it("remind people to leave out private details wherever they type, and say plainly how to keep a copy", () => {
     expect(source["components/journal.tsx"]).toContain("Leave out client, case, health and personnel details.");
-    expect(source["components/journal.tsx"]).toContain("Your journal lives only in this browser on this device. Clearing the browser or moving to another device leaves it behind. Download a copy whenever you want to keep one.");
-    expect(source["components/journal.tsx"]).toContain("If it’s lost, no one can open the journal, including us.");
-    expect(source["components/personal-settings.tsx"]).toContain("Clearing the browser or changing devices leaves them behind, so download a copy whenever you want to keep one.");
+    expect(source["components/journal.tsx"]).toContain("Your journal lives only in this browser on this device. Clearing the browser removes it, and it doesn’t follow you to another device. Download a copy whenever you want to keep one.");
+    expect(source["components/journal.tsx"]).toContain("Your entries live only in this browser on this device.");
+    expect(source["components/personal-settings.tsx"]).toContain("Clearing the browser removes them, and they don’t follow you to another device, so download a copy whenever you want to keep one.");
+    // The honest limit, said plainly where people choose how the device is used.
+    expect(source["components/personal-settings.tsx"]).toContain("It opens for whoever uses this browser on this device, which is why a shared device keeps no journal.");
+  });
+
+  it("ask for nothing before the journal opens: no passphrase, no sign-in, no lock", () => {
+    for (const file of ["components/journal.tsx", "components/personal-settings.tsx", "public/profile.js", "components/personal-welcome.tsx"]) {
+      const words = source[file].replace(/^\s*(?:\/\/|\*|\/\*).*$/gm, "");
+      expect(words, file).not.toMatch(/passphrase|password|\bunlock|\blocked\b|\block journal|sign in to open|quiet minutes/i);
+    }
+    expect(source["components/journal.tsx"]).not.toMatch(/type="password"|LOCK_AFTER|pagehide/);
+    expect(source["lib/private-notebook.ts"]).not.toMatch(/PBKDF2|deriveKey|iterations/);
+    expect(source["lib/private-notebook.ts"]).toMatch(/generateKey\(\{ name: "AES-GCM", length: 256 \}, false, \["encrypt", "decrypt"\]\)/);
   });
 
   it("keep the first-visit card inline, dismissible with Not now or Escape, and never focused on arrival", () => {

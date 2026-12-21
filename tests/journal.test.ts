@@ -95,6 +95,12 @@ describe("downloading the journal is done in the browser", () => {
     expect(String.fromCharCode(zip[0], zip[1])).toBe("PK");
     expect(fetch).not.toHaveBeenCalled();
   });
+  it("gives a copy to bring back that holds the entries only, never the journal's key or sealed record", async () => {
+    const copy = JSON.parse(await (await journalFile("dsd", data, "json")).blob.text());
+    expect(Object.keys(copy).sort()).toEqual(["entries", "kind", "unit"]);
+    expect(copy.entries).toEqual(data.entries);
+    expect(JSON.stringify(copy)).not.toMatch(/ciphertext|"iv"|"key"|salt|passphrase/i);
+  });
 });
 
 describe("earlier, unprotected practice notes", () => {
