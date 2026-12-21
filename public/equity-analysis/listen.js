@@ -1,7 +1,8 @@
 'use strict';
 // Read only authored material. Personal workspaces use the fixed prompt data
 // directly. The rendered report, editable fields and saved review names stay local.
-function readSection(el,label='Read this section with Kelly',after=false){
+function readSection(el,label='Read this section',after=false){
+ return; // Owner, 2026-12-21: no narration here; Kelly reads only the e-learning trainings.
  if(!el)return;
  const old=el.querySelector(':scope > .reader-block');
  if(old)old.remove();
@@ -16,6 +17,7 @@ function readSection(el,label='Read this section with Kelly',after=false){
  else el.insertAdjacentHTML('afterbegin',control);
 }
 function addReadAloud(hash){
+ return; // Owner, 2026-12-21: no narration here.
  if(hash.startsWith('#brief/'))return;
  if(hash.startsWith('#review/')){
   const n=Number(hash.split('/').at(-1)),r=current();
