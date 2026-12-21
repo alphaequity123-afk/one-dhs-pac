@@ -330,7 +330,7 @@ export function render(view: View, options: Options = {}) {
  <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
  <a class="primary" href="${href(target)}">${cta}</a>
  <p class="intro-link"><a href="${href("/program-introduction")}">New here? <strong>Start with the introduction</strong></a></p>
- <p class="trust-line">There’s no sign-in, and nothing here tracks who you are or reports to your supervisor. Your notes stay in your own browser.</p></div>
+</div>
  </section>${portable ? "" : '<div id="personal-welcome" data-private></div>'}` : `<div class="banner"><div class="wrap hero">
  <div class="intro"><div class="eyebrow">${subnav}</div><h1>${esc(hub.title)}</h1>
  <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${cta}</a>${goalsLine(view, "dsd", href, esc)}</div>

@@ -68,3 +68,11 @@ describe("landing cards, one per section", () => {
     expect(html).toContain("More things you can do");
   });
 });
+
+// Owner, 2026-12-21: the landing page talks about the program, not about sign-in or tracking.
+describe("the landing page's welcome", () => {
+  it("does not lead with a sign-in or tracking reassurance", async () => {
+    const { readFileSync } = await import("node:fs");
+    expect(readFileSync("lib/essentials/render.ts", "utf8")).not.toMatch(/trust-line|nothing here tracks who you are or reports to your supervisor/);
+  });
+});
