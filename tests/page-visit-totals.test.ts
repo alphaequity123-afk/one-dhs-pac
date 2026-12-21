@@ -38,12 +38,11 @@ describe("page visit totals", () => {
     expect(route).not.toMatch(/insert into|user-agent|cookie/i);
   });
 
-  it("tells staff exactly this, and no longer promises that nothing is counted", () => {
+  // Owner, 2026-12-21: the introduction talks about the program, not about privacy, so it makes no promise either way.
+  it("makes no promise in the introduction that nothing is counted", () => {
     const intro = readFileSync("data/program-introduction.json", "utf8");
     expect(intro).not.toContain("not as an anonymous total");
-    expect(intro).toContain("monthly totals for the page and never for a person");
     const short = readFileSync("data/program-introduction-short.json", "utf8");
-    expect(short).toContain("we count visits to each page as totals, never who made them");
     expect(short).not.toContain("no record of what you read.");
   });
 });

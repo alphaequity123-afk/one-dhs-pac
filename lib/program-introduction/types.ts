@@ -1,5 +1,5 @@
 /**
- * The program introduction: the Program Requirements Document, written to be spoken, as twelve
+ * The program introduction: the Program Requirements Document, written to be spoken, as eleven
  * segments. The written version and the recording come from this one file, so what a person reads
  * is what they hear.
  *
