@@ -358,12 +358,12 @@ describe.runIf(existsSync(resourcesFile) && existsSync("data/rise/_videos.json")
       expect(resolve(`/courses/${id}`, records), id).toMatch(/^\/r\//);
     }
     // The rebuilt Equity vs. equality replaces the earlier one and keeps its lesson addresses' slugs.
-    expect(imported().filter(r => r.legacy_href.startsWith("/courses/dc-s3-equity-vs-equality/") && r.status === "published")).toHaveLength(7);
+    expect(imported().filter(r => r.legacy_href?.startsWith("/courses/dc-s3-equity-vs-equality/") && r.status === "published")).toHaveLength(7);
     expect(resolve("/courses/dc-s3-equity-vs-equality/dc-s3-equity-vs-equality-1", records)).toBe("/r/dc-s3-equity-vs-equality--describe-equality-and-equity-without-making-them-o");
   });
 
   it("opens every added lesson in the course layout of December 20", () => {
-    const ids = [...new Set(added.filter(r => r.kind === "course").map(r => r.legacy_href.slice("/courses/".length)))];
+    const ids = [...new Set(added.filter(r => r.kind === "course").map(r => r.legacy_href!.slice("/courses/".length)))];
     for (const id of ids) {
       const file = JSON.parse(readFileSync(`data/rise/${id}.json`, "utf8")) as { lessons: Array<{ slug: string; bodySha256: string | null; reason?: string }> };
       expect(file.lessons.filter(lesson => !lesson.bodySha256).map(lesson => `${lesson.slug}: ${lesson.reason}`), id).toEqual([]);
