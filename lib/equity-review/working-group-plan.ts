@@ -1,17 +1,16 @@
-// A reusable plan for a legislatively required working group, with the Waiver
-// Case Management Advisory Working Group (2026 to 2027) as the worked example.
-// The charge comes from the statute, read on 2026-11-05. The workplan, topic
+// A reusable plan for a legislatively required working group, with a case
+// management working group (2026 to 2027) as the worked example. Owner rule: the
+// group is never named by its formal name on this site, and the page carries no
+// date of when its sources were checked. The charge comes from the statute. The workplan, topic
 // method, recommendation record and checkpoints are practice written for this site
 // informed by a Department of Human Services planning draft (November 2026).
 // Proposed dates and assignments are planning choices for confirmation, not
 // statutory requirements.
 
-export const WORKING_GROUP_PLAN_CHECKED = "2026-11-05";
-
 export const LAW = {
   title: "2026 Session Law, chapter 121, article 9, sections 53 and 54",
   url: "https://www.revisor.mn.gov/laws/2026/0/Session+Law/Chapter/121/",
-  section53: "Section 53: Waiver Case Management Advisory Working Group. Effective July 1, 2026.",
+  section53: "Section 53: a case management working group. Effective July 1, 2026.",
   section54: "Section 54: direction to the commissioner to evaluate case management reimbursement rates and lead agency duties, develop an updated payment methodology, consider the working group's recommendations, and report by December 15, 2028. Effective July 1, 2027.",
 };
 
