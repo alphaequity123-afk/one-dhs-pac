@@ -60,6 +60,30 @@ export function presignGet(config: BucketConfig, key: string, expiresSeconds = 3
   return url.toString();
 }
 
+/**
+ * SigV4 header-signed request (Authorization header), for the copy and verification script, which must send its own
+ * Content-Type and metadata with a PUT and read an object's headers with HEAD. Every header passed in `headers` is
+ * signed; the payload is sent unsigned, as presignGet does.
+ */
+export function signedRequest(config: BucketConfig, method: "GET" | "HEAD" | "PUT", key: string,
+  headers: Record<string, string> = {}, now = new Date()): { url: string; headers: Record<string, string> } {
+  const url = objectUrl(config, key);
+  const stamp = now.toISOString().replace(/[:-]|\.\d{3}/g, "");
+  const day = stamp.slice(0, 8);
+  const scope = `${day}/${config.region}/s3/aws4_request`;
+  const all: Record<string, string> = { host: url.host, "x-amz-content-sha256": "UNSIGNED-PAYLOAD", "x-amz-date": stamp };
+  for (const [name, value] of Object.entries(headers)) all[name.toLowerCase()] = value.trim();
+  const names = Object.keys(all).sort();
+  const signed = names.join(";");
+  const canonical = [method, url.pathname, "", names.map(n => `${n}:${all[n]}\n`).join(""), signed, "UNSIGNED-PAYLOAD"].join("\n");
+  const signingKey = hmac(hmac(hmac(hmac(`AWS4${config.secretAccessKey}`, day), config.region), "s3"), "aws4_request");
+  const signature = createHmac("sha256", signingKey).update(["AWS4-HMAC-SHA256", stamp, scope, sha256(canonical)].join("\n")).digest("hex");
+  const sent: Record<string, string> = {};
+  for (const name of names) if (name !== "host") sent[name] = all[name];
+  sent.authorization = `AWS4-HMAC-SHA256 Credential=${config.accessKeyId}/${scope}, SignedHeaders=${signed}, Signature=${signature}`;
+  return { url: url.toString(), headers: sent };
+}
+
 const KEY = /^[a-z0-9-]+\/v\d+\/(video\.mp4|audio\.mp3|poster\.png|captions\.vtt|transcript\.txt|chapters\.json)$/;
 
 /**

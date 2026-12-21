@@ -1,7 +1,7 @@
 /**
- * Equity videos recorded for the original One DSD app. The files are still served by that app (its public /videos
- * folder, reached through the fallback in lib/dsd-zone.ts); they are not yet in this application's media bucket.
- * Before the fallback is switched off they must be copied to the bucket and these paths changed to /media/<key>/v<N>/...
+ * Equity videos recorded for the original One DSD app. They keep the addresses that app gave them; this application
+ * answers those addresses from its own media bucket, where the files were copied (lib/media/original-files.ts).
+ * The two long videos are served in parts by app/recording-file/[id]/route.ts.
  */
 export type EquityVideo = { title: string; runtime: string; src: string; poster: string; captions: string; transcript: string };
 
