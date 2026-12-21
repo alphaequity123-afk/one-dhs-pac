@@ -9,8 +9,9 @@ ruling refines a point, the ruling is noted beside it.
 
 1. **No sign-in** to read, learn or use the tools.
 2. **Learning is your own.** No record of who visits, what they read, which lessons they take or how they answer.
-   Learning activity is never counted, stored or shown, not even as anonymous totals, and never turned into evidence
-   of compliance. (Branching scenarios keep the path only on the open page.)
+   Nothing about a person's learning is counted, stored or shown, and nothing is turned into evidence of compliance.
+   Pages, not people, are counted: monthly visit totals for each page, with no name, address, device or search word,
+   and no count under ten shown (owner decision, 2026-12-21, reversing the earlier "not even as anonymous totals"). (Branching scenarios keep the path only on the open page.)
 3. **Your work stays with you.** Saved resources, practice plans, your place in a course, your job family and area
    choices stay on your own computer. The program keeps no copy.
 4. **Private information stays out.** Every tool that accepts typed text reminds you to leave out client, case,

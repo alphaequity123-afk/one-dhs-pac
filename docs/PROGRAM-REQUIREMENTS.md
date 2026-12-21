@@ -270,8 +270,9 @@ People learn openly only when the learning is their own.
 
 - **No sign-in.** Anyone can read, learn and use the tools without an account.
 - **Learning is private.** No record of who visited, what they read, which lesson they took, what they
-  asked or how they answered. Never counted, never shown as a total, never evidence for compliance or
-  a performance review.
+  asked or how they answered, and never evidence for compliance or a performance review. Pages, not people, are
+  counted: monthly visit totals per page, no count under ten shown (owner decision, 2026-12-21, reversing the
+  ruling of 2026-12-09 that nothing be counted even as anonymous totals).
 - **Nothing about a question or an answer is stored.** Decided 2026-11-16 and reaffirmed 2026-12-09.
   An answer cache was built, reviewed and removed unbuilt for this reason: serving a repeat answer
   means keeping the question, and the questions people ask here are the sensitive part. Every asking is
