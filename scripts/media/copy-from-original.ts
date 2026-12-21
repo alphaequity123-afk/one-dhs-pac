@@ -175,5 +175,6 @@ const saved = await fetch(signed.url, { method: "PUT", headers: { ...signed.head
 const { problems: _p, copyProblems: _c, ...brief } = summary;
 console.log("ORIGINAL_COPY_REPORT " + JSON.stringify({ ...brief, report: saved?.ok ? reportKey : "not saved" }));
 console.log(failing.length ? `ORIGINAL_COPY_DONE with ${failingAddresses.size} failing addresses` : "ORIGINAL_COPY_DONE all verified");
-if (process.env.COPY_AFTER === "sleep") await new Promise(() => undefined);
 process.exitCode = failing.length ? 1 : 0;
+// Stay up without work, so the run is easy to inspect; the service is deleted when the copy is checked.
+if (process.env.COPY_AFTER === "sleep") setInterval(() => undefined, 1 << 30);
