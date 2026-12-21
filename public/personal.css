@@ -1,0 +1,232 @@
+/*
+ * The personal welcome on both home pages: the full page and the compact page, which loads this file directly.
+ * Program palette and type: navy text, the fine green edge and soft satin surface the calm theme uses,
+ * the green action color, and the page's own typeface (Google Sans Flex). No icons, no decoration;
+ * one gentle fade, and none at all when reduced motion is preferred.
+ */
+.personal-welcome {
+  --pw-navy: #003865;
+  --pw-ink: #183247;
+  --pw-muted: #4c6274;
+  --pw-edge: #b5c9a6;
+  --pw-action: #386716;
+  --pw-action-hover: #2d5412;
+  --pw-wash: #f5f9f1;
+  --pw-field: #6b7f8f;
+  --pw-underline: #4b8617;
+  --pw-sheen: 0 1px 0 rgba(255, 255, 255, .95) inset, 0 1px 2px rgba(11, 42, 74, .06), 0 10px 24px -14px rgba(11, 42, 74, .22);
+  color: var(--pw-ink);
+  font: inherit;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+/* The compact pages keep their own established action blue and sky tint, so one page never mixes two. */
+body[data-view] .personal-welcome {
+  --pw-edge: #c9dbe7;
+  --pw-action: #005ea5;
+  --pw-action-hover: #003865;
+  --pw-wash: #ebf5fb;
+  --pw-underline: #005ea5;
+}
+.personal-welcome:not(:empty) {
+  box-sizing: border-box;
+  width: min(100% - 40px, 1000px);
+  margin: 36px auto 12px;
+}
+.personal-welcome *, .personal-welcome *::before, .personal-welcome *::after { box-sizing: border-box; }
+.personal-welcome :is(h2, p, fieldset, legend) { margin: 0; }
+
+/* First visit: one calm card beside the page, never over it. */
+.personal-welcome .pw-card {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr);
+  gap: 20px 48px;
+  padding: 32px 36px 28px;
+  background: #fff;
+  border: 1px solid var(--pw-edge);
+  border-radius: 12px;
+  box-shadow: var(--pw-sheen);
+}
+.personal-welcome .pw-title {
+  color: var(--pw-navy);
+  font-size: clamp(1.5rem, 2.4vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: 0;
+  margin-bottom: 10px;
+}
+.personal-welcome .pw-lead { color: var(--pw-muted); font-size: 1rem; font-weight: 400; max-width: 32ch; }
+.personal-welcome .pw-intro { align-self: start; padding-top: 2px; }
+.personal-welcome .pw-form { display: grid; gap: 20px; }
+
+.personal-welcome .pw-device { border: 0; padding: 0; min-width: 0; }
+.personal-welcome .pw-device legend,
+.personal-welcome .pw-field > label {
+  display: block;
+  padding: 0;
+  margin-bottom: 10px;
+  color: var(--pw-navy);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.personal-welcome .pw-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.personal-welcome .pw-option {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-height: 44px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #c9d6df;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.personal-welcome .pw-option:hover { border-color: var(--pw-action); }
+.personal-welcome .pw-option:has(input:checked) { border-color: var(--pw-action); background: var(--pw-wash); box-shadow: inset 0 0 0 1px var(--pw-action); }
+.personal-welcome .pw-option input { flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--pw-action); }
+.personal-welcome .pw-option-text { display: grid; gap: 2px; }
+.personal-welcome .pw-option-title { color: var(--pw-navy); font-weight: 600; }
+.personal-welcome .pw-option-detail { color: var(--pw-muted); font-size: 1rem; font-weight: 400; line-height: 1.45; }
+
+.personal-welcome .pw-field input {
+  display: block;
+  width: min(100%, 24rem);
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--pw-field);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--pw-ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.personal-welcome .pw-hint { margin-top: 8px; color: var(--pw-muted); font-size: 1rem; font-weight: 400; }
+
+.personal-welcome .pw-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.personal-welcome .pw-primary {
+  min-height: 48px;
+  padding: 10px 28px;
+  border: 1px solid var(--pw-action);
+  border-radius: 999px;
+  background: var(--pw-action);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(11, 42, 74, .12);
+}
+.personal-welcome .pw-primary:hover { background: var(--pw-action-hover); border-color: var(--pw-action-hover); }
+.personal-welcome .pw-quiet {
+  min-height: 44px;
+  padding: 8px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--pw-navy);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--pw-underline);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.personal-welcome .pw-status:empty { display: none; }
+.personal-welcome .pw-status { color: var(--pw-ink); font-weight: 600; }
+
+/* After a choice: one quiet sentence in place of the card. */
+.personal-welcome .pw-note {
+  padding: 14px 0;
+  color: var(--pw-muted);
+  font-size: 1rem;
+}
+
+/* Return visits on a personal device: a greeting, where they left off, one suggestion. */
+.personal-welcome .pw-greeting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  align-items: center;
+  gap: 20px 40px;
+  padding: 4px 0 8px;
+}
+.personal-welcome .pw-hello {
+  color: var(--pw-navy);
+  font-size: var(--r-h2, clamp(1.5rem, 2.4vw, 1.75rem));
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.personal-welcome .pw-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 10px; font-size: 1rem; }
+.personal-welcome :is(.pw-links, .pw-idea) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--pw-navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--pw-underline);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .2em;
+}
+.personal-welcome .pw-next { display: grid; gap: 6px; }
+.personal-welcome .pw-resume {
+  display: grid;
+  gap: 4px;
+  padding: 16px 20px;
+  border: 1px solid var(--pw-edge);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--pw-sheen);
+  color: var(--pw-navy);
+  text-decoration: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.personal-welcome .pw-resume:hover { border-color: var(--pw-action); box-shadow: 0 1px 0 rgba(255, 255, 255, .95) inset, 0 12px 28px -16px rgba(11, 42, 74, .3); }
+.personal-welcome .pw-resume-label { color: var(--pw-muted); font-size: 1rem; }
+.personal-welcome .pw-resume-title {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-decoration-color: var(--pw-underline);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .2em;
+}
+.personal-welcome .pw-idea { padding-inline: 4px; color: var(--pw-muted); font-size: 1rem; }
+.personal-welcome .pw-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+.personal-welcome :focus-visible { outline: 3px solid var(--pw-navy); outline-offset: 3px; }
+.personal-welcome .pw-option:has(input:focus-visible) { outline: 3px solid var(--pw-navy); outline-offset: 3px; }
+.personal-welcome .pw-option input:focus-visible { outline: none; }
+.personal-welcome [tabindex="-1"]:focus { outline: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .personal-welcome > * { animation: pw-fade .45s ease-out both; }
+}
+@keyframes pw-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .personal-welcome * { transition: none !important; }
+}
+
+@media (max-width: 52rem) {
+  .personal-welcome .pw-card { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; gap: 12px; }
+  .personal-welcome .pw-form { margin-top: 8px; }
+  .personal-welcome .pw-greeting { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 34rem) {
+  .personal-welcome .pw-options { grid-template-columns: minmax(0, 1fr); }
+  .personal-welcome .pw-primary { flex: 1 1 auto; }
+}
+
+@media (forced-colors: active) {
+  .personal-welcome :is(.pw-card, .pw-option, .pw-resume, .pw-field input) { border: 1px solid CanvasText; box-shadow: none; }
+  .personal-welcome .pw-option:has(input:checked) { border: 3px solid Highlight; }
+  .personal-welcome .pw-primary { border: 2px solid ButtonText; forced-color-adjust: auto; }
+  .personal-welcome :focus-visible, .personal-welcome .pw-option:has(input:focus-visible) { outline: 3px solid Highlight; }
+}
+@media print {
+  .personal-welcome { display: none !important; }
+}

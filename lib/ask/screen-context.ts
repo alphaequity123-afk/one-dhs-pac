@@ -4,10 +4,12 @@
  * Only the site's own content is read; form fields, buttons, closed sections and the Ask panel are left out.
  * Nothing here is stored beyond the open page, and nothing is sent until the person asks a question.
  */
+import { PRIVATE_SCREEN, publicScreenPath, publicScreenText } from "./screen-policy";
+
 export type ScreenContext = { path: string; title: string; focus?: string; text?: string };
 
 const clean = (value: string | null | undefined, max: number) => (value ?? "").replace(/\s+/g, " ").trim().slice(0, max);
-const ASK_PANEL = "#dsd-ask-panel, [data-ask-panel], .ask-panel";
+const ASK_PANEL = `#dsd-ask-panel, [data-ask-panel], .ask-panel, ${PRIVATE_SCREEN}`;
 
 /** The page's own content, without the Ask panel, the site menus, form fields, buttons or hidden parts. */
 function readable(root: Element): string {
@@ -55,7 +57,7 @@ function headingBefore(element: Element, main: Element): string {
   const headings = Array.from(main.querySelectorAll("h1, h2, h3, h4"));
   let found = "";
   for (const heading of headings) {
-    if (heading === element || heading.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING) found = heading.textContent ?? "";
+    if (heading === element || heading.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING) found = heading.closest(ASK_PANEL) ? found : readable(heading);
     else break;
   }
   return clean(found, 200);
@@ -106,17 +108,18 @@ if (typeof window !== "undefined") {
 
 function currentScreen(): ScreenContext | undefined {
   const path = window.location.pathname;
-  if (onAskPage(path)) return undefined;
+  if (onAskPage(path) || !publicScreenPath(path)) return undefined;
   const main = mainArea();
   if (!main) return undefined;
   const live = askPanelOpen() ? "" : inView(main);
   const focus = live || (remembered?.path === path ? remembered.focus : "");
-  return {
+  const screen = {
     path: path.slice(0, 300),
     title: clean(document.title, 300),
     focus: focus || undefined,
     text: clean(readable(main), 24000) || undefined,
   };
+  return publicScreenText(screen.title, screen.focus, screen.text) ? screen : undefined;
 }
 
 export function captureScreen(): ScreenContext | undefined {
@@ -125,7 +128,7 @@ export function captureScreen(): ScreenContext | undefined {
   if (onAskPage(window.location.pathname)) {
     try {
       const kept = JSON.parse(window.sessionStorage.getItem(LAST_SCREEN) ?? "null") as { at: number; screen: ScreenContext } | null;
-      if (kept && Date.now() - kept.at < LAST_SCREEN_MINUTES * 60_000 && kept.screen?.path?.startsWith("/")) return kept.screen;
+      if (kept && Date.now() - kept.at < LAST_SCREEN_MINUTES * 60_000 && publicScreenPath(kept.screen?.path)) return kept.screen;
     } catch { /* storage is optional */ }
     return undefined;
   }
