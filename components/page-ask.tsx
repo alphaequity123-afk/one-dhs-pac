@@ -20,7 +20,8 @@ export function PageAsk() {
   useEffect(() => {
     const main = own.current?.closest("main");
     const panels = Array.from(main?.querySelectorAll("[data-ask-panel]") ?? []).filter(panel => !own.current?.contains(panel));
-    setAnother(panels.length > 0);
+    // A "page not found" page has nothing to ask about (app/not-found.tsx marks itself).
+    setAnother(panels.length > 0 || Boolean(main?.querySelector("[data-not-found]")));
   }, [path]);
   if (path === "/" || WITHOUT_PAGE_ASK.test(path) || another) return null;
   return <section ref={own} id="page-ask" className="shell page-ask" data-ask-panel aria-labelledby="page-ask-title">

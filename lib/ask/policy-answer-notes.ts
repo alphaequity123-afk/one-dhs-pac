@@ -52,7 +52,10 @@ export function completePolicyAnswer(
   answer: string,
   evidence: EvidencePassage[],
   topics: readonly string[],
+  options: { appendMissing?: boolean } = {},
 ): { answer: string; evidence: EvidencePassage[] } {
+  // While the answer is still being written, a note that would be added at its end waits for the end (lib/ask/checked-stream.ts).
+  const appendMissing = options.appendMissing ?? true;
   const policy = evidence.find(p => p.passageId === null && p.sourceUrl?.startsWith(DHS_EQUITY_POLICY_URL + "#page="));
   if (!policy || !answer.trim()) return { answer, evidence };
   const completeEvidence = [...evidence];
@@ -93,14 +96,14 @@ export function completePolicyAnswer(
     });
     const statement = implementationStatement(text);
     if (!statement) {
-      text = text.trimEnd() + "\n\n" + responsibilities.content + " [" + numberFor(responsibilities) + "]";
+      if (appendMissing) text = text.trimEnd() + "\n\n" + responsibilities.content + " [" + numberFor(responsibilities) + "]";
     } else if (!/\[\d+\]/.test(statement[0])) {
       // Cite the partnership where the learner reads it when the sentence has no citation of its own (from One DSD).
       const end = statement.index! + statement[0].length;
       text = text.slice(0, end).trimEnd() + " [" + numberFor(responsibilities) + "]" + text.slice(end);
     }
   }
-  if (topics.includes("training") && !/\b(?:annual (?:staff )?(?:commitment|acknowledg\w*)|(?:electronic|signed) agreement to use (?:the )?(?:Equity Analysis )?Toolkit)\b/i.test(text)) {
+  if (appendMissing && topics.includes("training") && !/\b(?:annual (?:staff )?(?:commitment|acknowledg\w*)|(?:electronic|signed) agreement to use (?:the )?(?:Equity Analysis )?Toolkit)\b/i.test(text)) {
     text = text.trimEnd() + "\n\n" + acknowledgement.content + " [" + numberFor(acknowledgement) + "]";
   }
   return { answer: text, evidence: completeEvidence.length === evidence.length ? evidence : completeEvidence };

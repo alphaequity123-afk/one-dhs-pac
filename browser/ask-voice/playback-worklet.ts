@@ -1,4 +1,5 @@
 /* Spoken Ask: plays queued 24 kHz speech; "clear" empties the queue at once when the person interrupts. */
+interface PlaybackProcessor { queue: Float32Array[]; playing: boolean; }
 class PlaybackProcessor extends AudioWorkletProcessor {
   constructor() {
     super();
@@ -9,8 +10,8 @@ class PlaybackProcessor extends AudioWorkletProcessor {
       else if (event.data instanceof Float32Array) this.queue.push(event.data);
     };
   }
-  report(playing) { if (playing !== this.playing) { this.playing = playing; this.port.postMessage(playing ? "playing" : "idle"); } }
-  process(inputs, outputs) {
+  report(playing: boolean) { if (playing !== this.playing) { this.playing = playing; this.port.postMessage(playing ? "playing" : "idle"); } }
+  process(inputs: Float32Array[][], outputs: Float32Array[][]) {
     const channel = outputs[0][0];
     let i = 0;
     while (i < channel.length && this.queue.length) {

@@ -1,11 +1,11 @@
 (() => {
   "use strict";
-  const one = (selector) => document.querySelector(selector);
-  const all = (selector) => [...document.querySelectorAll(selector)];
-  const byId = (id) => document.getElementById(id);
-  const listen = (id, type, handle) => byId(id)?.addEventListener(type, handle);
-  let timer;
-  function announce(message) {
+  const one = <T extends Element = HTMLElement>(selector: string) => document.querySelector(selector) as T;
+  const all = <T extends Element = HTMLElement>(selector: string) => [...document.querySelectorAll<T>(selector)];
+  const byId = <K extends string>(id: K) => document.getElementById(id) as CompactPageElement<K>;
+  const listen = <E extends keyof HTMLElementEventMap>(id: string, type: E, handle: (event: HTMLElementEventMap[E]) => void) => byId(id)?.addEventListener(type, handle);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  function announce(message: string) {
     const toast = byId("toast");
     toast.textContent = message;
     clearTimeout(timer);
@@ -13,16 +13,16 @@
       toast.textContent = "";
     }, 2600);
   }
-  const normalize = (text) =>
+  const normalize = (text: string) =>
     text
       .toLocaleLowerCase()
       .normalize("NFKD")
       .replace(/[\u0300-\u036f]/g, "");
   // Every word must match; when nothing matches every word, the entries that match the most words are shown, so a
   // natural search such as "feedback across cultures" still finds something (usability check, 2026-12-21).
-  function filter(list, query, limit, count) {
+  function filter(list: string, query: string, limit: number, count: string) {
     const words = normalize(query.trim()).split(/\s+/).filter(Boolean);
-    const items = [...byId(list).children];
+    const items = [...byId(list).children as HTMLCollectionOf<HTMLElement>];
     const scores = items.map((li) => {
       const haystack = normalize(li.textContent + " " + li.dataset.key);
       return words.filter((word) => haystack.includes(word)).length;
@@ -52,16 +52,16 @@
     const more = byId("more-search");
     more.href = term
       ? more.dataset.library + "?q=" + encodeURIComponent(term)
-      : more.dataset.library;
+      : more.dataset.library!;
   }
   // Enter searches the full Library for what was typed, unless what was typed is exactly the name of a page in the
   // list ("Culture Calendar"): then Enter opens that page (usability re-measure, 2026-12-21).
-  const words = (text) => normalize(text).replace(/[^a-z0-9]+/g, " ").trim();
-  function exactPage(term) {
+  const words = (text: string) => normalize(text).replace(/[^a-z0-9]+/g, " ").trim();
+  function exactPage(term: string) {
     const typed = words(term);
-    const row = [...byId("results").children].find(
+    const row = [...byId("results").children as HTMLCollectionOf<HTMLElement>].find(
       (li) =>
-        words(li.textContent) === typed ||
+        words(li.textContent!) === typed ||
         (li.dataset.exact || "").split("|").includes(typed),
     );
     return row && row.querySelector("a");
@@ -75,19 +75,19 @@
   });
   listen("find", "input", search);
   listen("filter", "input", (event) =>
-    filter("entries", event.target.value, Infinity, "matches"),
+    filter("entries", (event.target as HTMLInputElement).value, Infinity, "matches"),
   );
-  function open(id) {
+  function open(id: string) {
     if (id === "search") search();
     if (id === "saved") drawSaved();
-    byId(id).showModal();
+    (byId(id) as HTMLDialogElement).showModal();
   }
   for (const el of all("[data-open]"))
     el.addEventListener("click", (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
         return;
       event.preventDefault();
-      open(el.dataset.open);
+      open(el.dataset.open!);
     });
   document.addEventListener("keydown", (event) => {
     if (
@@ -96,13 +96,13 @@
       !event.ctrlKey &&
       !event.metaKey &&
       !one("dialog[open]") &&
-      !event.target.matches("input,textarea,select,[contenteditable]")
+      !(event.target as Element).matches("input,textarea,select,[contenteditable]")
     ) {
       event.preventDefault();
       open("search");
     }
   });
-  for (const dialog of all("dialog"))
+  for (const dialog of all<HTMLDialogElement>("dialog"))
     dialog.addEventListener("click", (e) => {
       if (e.target !== dialog) return;
       const rect = dialog.getBoundingClientRect();
@@ -116,25 +116,25 @@
     });
   // Store only explicit bookmarks. Validate against the rendered directory, never stored HTML.
   const known = new Map(
-    all("#results a").map((a) => [a.getAttribute("href"), a.textContent]),
+    all("#results a").map((a): [string | null, string | null] => [a.getAttribute("href"), a.textContent]),
   );
   const key = "dhs-essentials-saved-v1";
-  let saved = new Set();
+  let saved = new Set<string | null>();
   // Until this browser's choice is known, and on a shared device, saved resources last only for this page.
   let shared = true;
   function restore() {
     saved = new Set();
     if (shared) { drawSaved(); return; }
     try {
-      const ids = JSON.parse(localStorage.getItem(key) || "[]");
+      const ids: unknown = JSON.parse(localStorage.getItem(key) || "[]");
       if (Array.isArray(ids))
-        saved = new Set(ids.filter((id) => known.has(id)));
+        saved = new Set(ids.filter((id): id is string | null => known.has(id)));
     } catch {
       /* storage may be blocked */
     }
     drawSaved();
   }
-  function toggle(url) {
+  function toggle(url: string | null) {
     if (!known.has(url)) return;
     if (saved.has(url)) saved.delete(url);
     else saved.add(url);
@@ -158,7 +158,7 @@
         ? " (" + saved.size + ")"
         : "";
     for (const pin of all("[data-save]")) {
-      const kept = saved.has(pin.dataset.save);
+      const kept = saved.has(pin.dataset.save!);
       pin.setAttribute("aria-pressed", String(kept));
       // The button says what it is in words. Its name starts with the same word, then names the resource.
       pin.textContent = kept ? "Saved" : "Save";
@@ -171,22 +171,22 @@
     for (const id of saved) {
       const row = document.createElement("li");
       const a = document.createElement("a");
-      a.href = id;
-      a.textContent = known.get(id);
+      a.href = id!;
+      a.textContent = known.get(id)!;
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = "Remove";
       button.setAttribute("aria-label", "Remove " + a.textContent);
       button.addEventListener("click", () => {
         toggle(id);
-        (list.querySelector("button") || one("#saved .dialog-head button")).focus();
+        (list.querySelector("button") || one<HTMLElement>("#saved .dialog-head button")).focus();
       });
       row.append(a, button);
       list.append(row);
     }
   }
   for (const pin of all("[data-save]"))
-    pin.addEventListener("click", () => toggle(pin.dataset.save));
+    pin.addEventListener("click", () => toggle(pin.dataset.save!));
   restore();
   // The personal welcome and where a person left off: this browser only, never sent anywhere.
   const unit = document.body.dataset.program === "dhs" ? "dhs" : "dsd";
@@ -220,18 +220,18 @@
       const trailKey = "one-dhs-learning-trail-v1";
       if (document.body.dataset.view === "learn")
         sessionStorage.removeItem(trailKey);
-      const current = JSON.parse(sessionStorage.getItem(trailKey) || "null");
-      const titles = JSON.parse(trail.dataset.paths);
+      const current: { path?: unknown; family?: unknown } | null = JSON.parse(sessionStorage.getItem(trailKey) || "null");
+      const titles: Record<string, string> = JSON.parse(trail.dataset.paths!);
       if (
         typeof current?.path === "string" &&
         Object.hasOwn(titles, current.path)
       ) {
         const params = new URLSearchParams({ task: current.path });
-        if (trail.dataset.families.split(",").includes(current.family))
-          params.set("family", current.family);
-        trail.firstElementChild.textContent =
+        if (trail.dataset.families!.split(",").includes(current.family as string))
+          params.set("family", current.family as string);
+        trail.firstElementChild!.textContent =
           "Back to learning pathway · " + titles[current.path];
-        trail.firstElementChild.href = "/learn?" + params;
+        (trail.firstElementChild as HTMLAnchorElement).href = "/learn?" + params;
         trail.hidden = false;
       }
     } catch {
@@ -263,11 +263,11 @@
         "Your idea is selected. Copy it and paste it in the live form.";
     }
   });
-  async function send(form, endpoint, data) {
-    const status = form.querySelector("[role=status]");
+  async function send(form: HTMLFormElement, endpoint: string, data: { idea?: string; context?: string; target?: string; category?: FormDataEntryValue | null }) {
+    const status = form.querySelector("[role=status]")!;
     if (form.getAttribute("aria-busy") === "true") return;
     form.setAttribute("aria-busy", "true");
-    const button = form.querySelector(".primary");
+    const button = form.querySelector<HTMLButtonElement>(".primary")!;
     button.disabled = true;
     if (form.id === "idea-form") idea.readOnly = true;
     status.textContent = "Sending…";
@@ -278,7 +278,7 @@
         body: JSON.stringify(data),
         signal: AbortSignal.timeout(20000),
       });
-      const json = await response.json();
+      const json: { saved?: unknown; error?: string } = await response.json();
       if (!response.ok || (data.idea && json.saved !== true)) {
         status.textContent = json.error || "Could not send. Please try again.";
         return;
@@ -290,7 +290,7 @@
         const fits = form.dataset.whereThisFits;
         status.textContent = "Thank you. Your idea was received for review." + (fits ? " Where this fits: " + fits : "");
       } else {
-        form.querySelector("fieldset").disabled = true;
+        form.querySelector("fieldset")!.disabled = true;
         status.textContent = "Thank you for your feedback.";
       }
     } catch {
@@ -304,17 +304,17 @@
   }
   listen("idea-form", "submit", (event) => {
     event.preventDefault();
-    if (event.target.dataset.enabled !== "true") return;
+    if ((event.target as HTMLFormElement).dataset.enabled !== "true") return;
     ideaCount();
     if (idea.reportValidity())
-      send(event.target, "/api/inside-dsd/ideas", { idea: idea.value.trim() });
+      send(event.target as HTMLFormElement, "/api/inside-dsd/ideas", { idea: idea.value.trim() });
   });
   listen("feedback-form", "submit", (event) => {
     event.preventDefault();
-    send(event.target, "/api/quality/feedback", {
+    send(event.target as HTMLFormElement, "/api/quality/feedback", {
       context: "page",
       target: document.body.dataset.path,
-      category: new FormData(event.target).get("category"),
+      category: new FormData(event.target as HTMLFormElement).get("category"),
     });
   });
   function reveal() {
@@ -338,7 +338,7 @@
       return;
     }
     if (section?.matches(".practice-list > details")) {
-      section.open = true;
+      (section as HTMLDetailsElement).open = true;
       section.scrollIntoView();
     }
   }
@@ -355,11 +355,11 @@
   "use strict";
   const PRIVATE = /^\/(ask|embedded-tools|journal|personal-settings|manage|login|owner|api)(\/|$)/;
   const IDENTIFIER = /\b\d{3}-\d{2}-\d{4}\b|\b(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b|[\w.+-]+@[\w-]+\.[\w.]+/;
-  const clean = (text, max) => (text || "").replace(/\s+/g, " ").trim().slice(0, max);
+  const clean = (text: string | null | undefined, max: number) => (text || "").replace(/\s+/g, " ").trim().slice(0, max);
   function pageText() {
     const main = document.querySelector("main#main") || document.querySelector("main");
     if (!main) return "";
-    const copy = main.cloneNode(true);
+    const copy = main.cloneNode(true) as Element;
     copy.querySelectorAll("input, textarea, select, button, script, style, noscript, [hidden], [aria-hidden='true'], nav, dialog, .ask-panel, [data-ask-panel], [data-private], .personal-welcome")
       .forEach((node) => node.remove());
     copy.querySelectorAll("details:not([open]) > :not(summary)").forEach((node) => node.remove());
@@ -378,11 +378,11 @@
       /* storage is optional */
     }
   }
-  function leadsToAsk(target) {
+  function leadsToAsk(target: EventTarget | null) {
     const link = target instanceof Element ? target.closest("a[href]") : null;
     if (!link) return false;
     try {
-      return /^\/(ask|embedded-tools\/ask)(\/|$)/.test(new URL(link.getAttribute("href"), location.href).pathname);
+      return /^\/(ask|embedded-tools\/ask)(\/|$)/.test(new URL(link.getAttribute("href")!, location.href).pathname);
     } catch {
       return false;
     }
