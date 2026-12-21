@@ -30,10 +30,11 @@ export const ORIGINAL_APPLICATION_GROUPS: ReadonlyArray<{ step: number; group: s
   { step: 4, group: "Old course, lesson, reading, library, resource, policy, share, podcast and search addresses", prefixes: ["/courses", "/c", "/ci", "/learn/readings", "/library", "/resources", "/community-outreach/policies", "/share", "/podcasts", "/source-reading", "/search"] },
   { step: 5, group: "One DHS follows One DSD (on One DSD most of these already forward)", prefixes: ["/leading", "/learn/leadership-styles", "/learn/sources", "/operationalizing-equity", "/explore", "/practice-guides", "/minnesota-agencies", "/administrations", "/collections", "/one-dsd/leadership", "/one-dsd/planning", "/one-dsd/programs", "/one-dsd/scenarios", "/one-dsd/plan", "/one-dsd/evidence"] },
   { step: 6, group: "Small reference pages", prefixes: ["/understanding-dhs", "/approaches-to-equity", "/equity-framework", "/equity-policy", "/program", "/data/equity-baseline", "/employee-resource-groups", "/team-kits", "/learn/tribal-referral", "/support/right-person", "/support/directory", "/support/share-result", "/support/request", "/support/track"] },
-  { step: 7, group: "Learn hub pages, learning paths and growth areas", prefixes: ["/learn/collections", "/learn/paths", "/learn/cultural-intelligence", "/learn/emotions-and-values", "/learn/diversity", "/learn/collaboration", "/learn/community-connections", "/learn/core-15", "/learn/engagement-resources", "/paths", "/growth", "/domains", "/areas/work"] },
+  // The CLAS and intercultural hubs (/learn/clas, /learn/intercultural) are step 7's; their lessons, job aids and the
+  // CLAS collection moved at step 9 and answer from this application first.
+  { step: 7, group: "Learn hub pages, learning paths and growth areas", prefixes: ["/learn/collections", "/learn/paths", "/learn/cultural-intelligence", "/learn/emotions-and-values", "/learn/diversity", "/learn/collaboration", "/learn/community-connections", "/learn/core-15", "/learn/engagement-resources", "/learn/clas", "/learn/intercultural", "/paths", "/growth", "/domains", "/areas/work"] },
   // Also covers /community-outreach/policies (step 4) until this line goes.
   { step: 8, group: "Community outreach", prefixes: ["/community-outreach"] },
-  { step: 9, group: "CLAS and intercultural lessons", prefixes: ["/learn/clas", "/learn/intercultural"] },
   // The recordings themselves are under /learning, in the last line.
   { step: 10, group: "Self-directed player", prefixes: ["/learn/self-directed", "/learning/self-directed"] },
   // /practice/clas, /practice/requirements and three Amplify pages are sent first (beforeFiles, below) and also go at step 11.
