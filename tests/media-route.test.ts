@@ -11,6 +11,13 @@ function configure() {
 const get = (path: string[]) => GET(new Request("http://test.local/media/" + path.join("/")), { params: Promise.resolve({ path }) });
 
 describe("course media route", () => {
+  it("refuses the retired One DSD welcome video's files, keeping only an audio-only recording", async () => {
+    const fetcher = vi.fn();
+    vi.stubGlobal("fetch", fetcher);
+    for (const file of ["video.mp4", "poster.png", "captions.vtt", "transcript.txt", "chapters.json"])
+      expect((await get(["one-dsd-welcome", "v1", file])).status, file).toBe(404);
+    expect(fetcher).not.toHaveBeenCalled();
+  });
   // Several course videos are over Cloud Run's 32 MiB response limit (smoke report 2026-12-20).
   it.each([["assertive-communication", "v3", "video.mp4"], ["cultural-humility", "v4", "audio.mp3"]])("answers an open-ended range on any Google-stored recording with one bounded part (%s/%s/%s)", async (...path) => {
     vi.stubEnv("GOOGLE_MEDIA_BUCKET", "course-media");
