@@ -74,6 +74,7 @@ Estimated effort: **about 40 to 60 working days of work** if the owner tools are
 | 2026-12-21 | 1(c) | The 2027 application sends the standard security headers on every page and file (`lib/security-headers.ts`). A site-wide content security policy is still to do, report-only first. `robots.txt` is still supplied by the original application. | `curl -I` on both Railway 2027 sites; Ask, hub, course, journal and toolkit pages re-checked after the change. |
 | 2026-12-21 | 1(a) | The address checklist (`scripts/one-codebase/address-checklist.mjs`). The original application marks its responses `X-Served-By: original` (its PR 271), so the checklist counts what it still supplies. | Baseline 2026-12-21 03:20 UTC, 1,986 addresses per site. One DSD: 1,948 answer, 38 not found, 0 server errors, 0 off site; **1,442 still answered by the original application**, 528 by the 2027 application. One DHS: 1,944 answer, 42 not found, 0 server errors, 0 off site; **1,480 by the original**, 489 by 2027. Most of the not-found entries are fragments of addresses in the code (`/media`, `/r`, `/g`), not links a reader can press; they are to be sorted in step 12. |
 | 2026-12-21 | 2 | Blocked: the 2027 services do not hold John's voice credentials, and Railway shows the original service's values to this session by name only. John's voice works today through the original application's read-aloud route (verified 2026-12-20). | |
+| 2026-12-21 | 2 | Replaced by the owner's decision of 2026-12-21: John is taken off Ask and Kelly is Ask's voice. Ask's voice no longer depends on the original application: the 2027 application serves Talk with Ask (browser listening, `/api/ask/transcribe-live`, `/api/ask/kelly-live`, the program's own Kelly voice service per `docs/KELLY-LIVE-VOICE.md`) and Ask's read-aloud through the same route. The `/api/ask/read-aloud` special case in `proxy.ts` and John's second try in `components/ask-speech.ts` are removed. The 2027 pages no longer call `/api/ask/read-aloud`, `/api/ask/voice*` or `/api/ask/transcribe`. | Unit tests with the voice service stood in by `scripts/kelly-live-voice-mock.mjs`; browser check in Chrome with a fake microphone (`scripts/e2e/ask-live.mjs`). On the sites: after `KELLY_LIVE_VOICE_URL` is set on each service. |
 
 ## How this was checked
 
@@ -324,8 +325,9 @@ At least four hosted services are built from repo A and use the fallback (`dsd.p
 ### Step 2. Ask's voice without the original application (S)
 
 - **Moves:** nothing; removes a dependency. Delete the second try in `components/ask-speech.ts:102` and the read-aloud special case in `proxy.ts:79-93`; make sure each service has `JOHN_VOICE_URL`, `KELLY_VOICE_URL` and its voice credentials.
+- **Changed 2026-12-21 (owner):** John is taken off Ask; Kelly is Ask's voice, live and for read-aloud, through the program's own voice service (`KELLY_LIVE_VOICE_URL`, `docs/KELLY-LIVE-VOICE.md`). The two code paths above are deleted; `JOHN_VOICE_URL` is no longer needed for Ask.
 - **Removed from the fallback:** `/api/ask/read-aloud`, `/api/ask/voice*`, `/api/ask/transcribe`, `/api/ask/export`, `/dsd-api/ask`.
-- **Verify:** on both sites, listen to an Ask answer (John) and a training read-aloud (Kelly); switch a voice address to a wrong value on a test service and confirm the reader is told, with no substitute voice.
+- **Verify:** on both sites, listen to an Ask answer and hold a Talk with Ask conversation (Kelly), and a training read-aloud (Kelly); switch a voice address to a wrong value on a test service and confirm the reader is told, with no substitute voice.
 - **Rollback:** restore the two code paths.
 
 ### Step 3. Media the 2027 pages already use (M)

@@ -6,7 +6,9 @@ import { askCitationHref, isEquityPolicyCitation, isResearchCitation, isWebCitat
 import { useEffect, useRef, useState } from "react";
 import { AnswerText } from "./answer-text";
 import "./ask-chat.css";
-import { KellySpeaker, Listener } from "./ask-speech";
+import { Listener } from "./ask-speech";
+import { AskSpeaker } from "./kelly-live-player";
+import { AskLive } from "./ask-live";
 import { captureScreen } from "@/lib/ask/screen-context";
 import { stageMessage } from "@/lib/ask/stage-messages";
 import { MAX_ASK_FEEDBACK_SOURCES, ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
@@ -43,10 +45,11 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     if (note === SHORTENED && text.length < MAX_QUESTION) tell("");
   }
   // Ask (owner, 2026-12-01): the person can speak and see their words typed into the box, then send them; each
-  // written answer can be read aloud in John's approved voice (owner, 2026-12-20: John is the voice of Ask; no other voice stands in for him). There is no live voice conversation.
+  // written answer can be read aloud in Kelly's voice, and Talk with Ask holds a live spoken conversation (owner, 2026-12-21:
+  // Kelly is Ask's voice; no other voice stands in for her).
   const [dictating, setDictating] = useState(false);
   const [reading, setReading] = useState<number | null>(null);
-  const speaker = useRef<KellySpeaker | null>(null);
+  const speaker = useRef<AskSpeaker | null>(null);
   const listener = useRef<Listener | null>(null);
   // The Ask page exists to take a question, so the cursor starts in the box. Only there:
   // the compact Ask that sits at the foot of every other page must not steal focus from
@@ -68,9 +71,9 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     setDictating(listener.current.listening);
   }
   function readAloud(turn: Turn, i: number) {
-    if (!speaker.current) speaker.current = new KellySpeaker(on => { if (!on) setReading(null); }, () => { setReading(null); setActionNote({ turn: i, text: "This answer couldn't be read aloud right now. The written answer is here." }); }, "ask", () => setActionNote(null));
+    if (!speaker.current) speaker.current = new AskSpeaker(on => { if (!on) setReading(null); }, () => { setReading(null); setActionNote({ turn: i, text: "Kelly’s voice couldn’t read this answer just now. The written answer is here." }); }, "ask", () => setActionNote(null));
     if (reading === i) { speaker.current.stop(); setReading(null); setActionNote(null); return; }
-    speaker.current.unlock(); setActionNote({ turn: i, text: "Preparing John’s voice… The written answer is ready to read." });
+    speaker.current.unlock(); setActionNote({ turn: i, text: "Preparing Kelly’s voice… The written answer is ready to read." });
     void speaker.current.speak(turn.answer);
     setReading(i);
   }
@@ -284,6 +287,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
       {nearLimit ? <p id="ask-count" className="ask-note ask-composer-note">{question.length.toLocaleString("en-US")} of 2,000 characters</p> : null}
       {error ? <p id="ask-error" className="error" role="alert">{error}</p> : null}
     </form>
+    <AskLive screenContext={screenContext} leadershipModule={leadershipModule} learningTopic={learningTopic} />
     {turns.length ? <div className="ask-chat-log" role="log" aria-label="Conversation" aria-busy={busy}>
       {turns.map((_, n) => {
         const i = turns.length - 1 - n, turn = turns[i];

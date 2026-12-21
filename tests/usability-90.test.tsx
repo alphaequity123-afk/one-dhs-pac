@@ -111,8 +111,8 @@ describe("Ask reads an answer aloud only through a voice that can be reached", (
     expect(await voiceReachable("kelly", broken as never)).toBe(true);
     const speaker = read("components/ask-speech.ts");
     expect(speaker).toContain('await voiceReachable(this.voice) ? await fetch("/api/ask/speak", request) : new Response(null, { status: 503 })');
-    // John's second route is still John, asked by name; Kelly has none, so no other voice reads her text.
-    expect(speaker).toContain('if (this.voice === "john" && !reply.ok');
+    // No second route: the original application's read-aloud is no longer used (owner, 2026-12-21), so no other voice reads the text.
+    expect(speaker).not.toContain("/api/ask/read-aloud");
   });
 });
 

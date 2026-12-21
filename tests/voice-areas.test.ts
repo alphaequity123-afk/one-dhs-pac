@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { VOICE_BY_AREA } from "@/lib/voice-areas";
 
-/** Owner rule, 2026-12-20: John answers Ask, the owner reads the cultural briefs, Kelly reads everything else. */
+/** Owner rules, 2026-12-20 and 2026-12-21: Kelly is Ask's voice (John is taken off Ask), the owner reads the cultural briefs, Kelly reads the trainings. */
 const read = (path: string) => readFileSync(path, "utf8");
 function sources(dir: string, found: string[] = []): string[] {
   for (const name of readdirSync(dir)) {
@@ -15,7 +15,7 @@ function sources(dir: string, found: string[] = []): string[] {
 
 describe("one voice for each area", () => {
   it("keeps the owner's table", () => {
-    expect(VOICE_BY_AREA).toEqual({ ask: "john", briefs: "owner", general: "kelly" });
+    expect(VOICE_BY_AREA).toEqual({ ask: "kelly", briefs: "owner", general: "kelly" });
   });
 
   it("lets a page name only an area, never a voice", () => {
@@ -30,19 +30,22 @@ describe("one voice for each area", () => {
     }
   });
 
-  it("gives Ask to John and other read-aloud to Kelly", () => {
-    expect(read("components/ask-form.tsx")).toMatch(/new KellySpeaker\(.*"ask"/);
+  it("gives Ask to Kelly, live and for read-aloud, through the program's own live voice service", () => {
+    const form = read("components/ask-form.tsx");
+    expect(form).toMatch(/new AskSpeaker\(.*"ask"/);
+    expect(form).not.toMatch(/John/);
+    expect(read("components/kelly-live-player.ts")).toContain('export const KELLY_LIVE_ROUTE = "/api/ask/kelly-live";');
+    expect(read("components/ask-live.tsx")).not.toMatch(/John|\/api\/ask\/speak|\/api\/ask\/read-aloud/);
     expect(read("components/leadership-read-aloud.tsx")).toMatch(/new KellySpeaker\([\s\S]*?"general"/);
-    const relay = read("live-relay.cjs");
-    expect(relay).toContain("john-live-voice");
-    expect(relay).not.toContain("process.env.LIVE_VOICE_URL");
+    expect(read("live-relay.cjs")).not.toContain("process.env.LIVE_VOICE_URL");
   });
 
   it("never answers in another voice when one cannot be reached", () => {
     const speaker = read("components/ask-speech.ts");
-    // Only John has a second route, and it is asked for John by name.
-    expect(speaker.match(/fetch\("\/api\/ask\/read-aloud"/g)).toHaveLength(1);
-    expect(speaker).toContain('if (this.voice === "john" && !reply.ok');
+    // No second route: the original application's read-aloud (John) is no longer used (owner, 2026-12-21).
+    expect(speaker).not.toContain("/api/ask/read-aloud");
+    expect(read("proxy.ts")).not.toContain("/api/ask/read-aloud");
+    expect(read("app/api/ask/kelly-live/route.ts")).toContain("return refuse(503, VOICE_UNAVAILABLE)");
     const route = read("app/api/ask/speak/route.ts");
     expect(route).toContain('chooseVoice(body?.voice, ["kelly", "john"])');
     expect(route).toContain("john-live-voice");
