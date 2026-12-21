@@ -71,7 +71,12 @@ type Hub = {
   cards: Card[];
   /** Program areas with their own front door, listed by name under the cards. */
   programs?: [title: string, href: string][];
+  /** "More ways in": front doors that gather existing resources for one kind of work (lib/program/ways-in.ts). */
+  waysIn?: [title: string, href: string][];
 };
+// Blueprint move 4, December 21, 2026: front doors for hiring and retention, and for contracts and procurement.
+const hiringWay: [string, string] = ["Hiring, welcome and belonging", "/learn/hiring-and-belonging"];
+const contractsWay: [string, string] = ["Contracts and grants", "/work/contracts-and-grants"];
 const amplify: Card = [
   "Amplify Equity",
   "Explore employee engagement through gatherings, mentoring and Inside DSD.",
@@ -236,6 +241,7 @@ export const hubs: Record<View, Hub> = {
     ],
     // Owner, 2026-12-21: the division's home and community-based services unit is an anchor unit of the program.
     programs: [["Home and community-based services: waivers, Waiver Reimagine and person-centered planning", "/hcbs"]],
+    waysIn: [contractsWay, hiringWay],
   },
   learn: {
     title: "Learn",
@@ -297,6 +303,7 @@ export const hubs: Record<View, Hub> = {
         "meeting",
       ],
     ],
+    waysIn: [hiringWay, contractsWay],
   },
   workplace: {
     title: "Your workplace",
@@ -321,6 +328,7 @@ export const hubs: Record<View, Hub> = {
         "listen",
       ],
     ],
+    waysIn: [hiringWay],
   },
   amplify: {
     title: "Amplify Equity",

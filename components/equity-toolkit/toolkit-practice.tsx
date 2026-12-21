@@ -1,5 +1,6 @@
 "use client";
 import { useId, useRef, useState } from "react";
+import { WhereThisFits } from "@/components/where-this-fits";
 import { PRACTICE_CHOICES, PRACTICE_STAGES, PRACTICE_WORDING, WORK_ROLES, roleContext } from "@/lib/equity-toolkit/practice";
 
 const text = (key: string) => { const value = PRACTICE_WORDING[key]; return typeof value === "string" ? value : ""; };
@@ -51,6 +52,7 @@ export function ToolkitPractice() {
         <button type="button" disabled={stageIndex === 0} onClick={() => changeStage(stageIndex - 1)}>{text("previousLabel")}</button>
         <button type="button" disabled={stageIndex === PRACTICE_STAGES.length - 1} onClick={() => changeStage(stageIndex + 1)}>{text("nextLabel")}</button>
       </div>
+      {stageIndex === PRACTICE_STAGES.length - 1 ? <WhereThisFits place="toolkit-practice" /> : null}
     </section>
 
     <details className="toolkit-supporting">

@@ -287,7 +287,9 @@
       if (data.idea) {
         form.reset();
         byId("count").textContent = "10 to 3,000 characters";
-        status.textContent = "Thank you. Your idea was received for review.";
+        // "Where this fits" (lib/program/where-this-fits.ts): one fixed sentence, written into the form by the page.
+        const fits = form.dataset.whereThisFits;
+        status.textContent = "Thank you. Your idea was received for review." + (fits ? " Where this fits: " + fits : "");
       } else {
         form.querySelector("fieldset").disabled = true;
         status.textContent = "Thank you for your feedback.";

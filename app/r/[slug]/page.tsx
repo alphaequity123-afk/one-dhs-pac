@@ -1,6 +1,7 @@
 import { BlackMinnesotans } from "@/components/black-minnesotans";
 import { InPractice } from "@/components/in-practice";
 import { BriefPractice } from "@/components/brief-practice";
+import { WhereThisFits } from "@/components/where-this-fits";
 import AgreementSlips from "@/components/agreement-slips";
 import NewcomerConversations from "@/components/newcomer-conversations";
 import { currentUnit } from "@/lib/unit";
@@ -158,6 +159,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
         <summary>Downloads and other tools</summary>
         {downloads}{ownerLink}{pills}{practice}{applied}
       </details>
+      <WhereThisFits place="community-brief" />
     </div>;
   }
   return <div className="shell">
@@ -194,5 +196,6 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     </details> : <div className="reading resource-body" style={{ marginTop: "1.25rem" }}>{depthReading ?? <ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} />}</div> : null}
     {practice}
     {applied}
+    {community ? <WhereThisFits place="community-brief" /> : null}
   </div>;
 }
