@@ -27,6 +27,7 @@ import { COMPETENCIES, JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { areaTitle } from "@/lib/workforce/areas";
 import functionalContexts from "@/data/workforce/functional-context.json";
 import { occupationalContext, workFunctionSignals } from "./occupational-context";
+import { routingContext, routingSignalApplies } from "./routing-context";
 import { ANSWER_INSTRUCTIONS, GENERAL_ANSWER_INSTRUCTIONS, RERANK_INSTRUCTIONS, RESEARCH_GUIDANCE, RESEARCH_UNAVAILABLE_GUIDANCE, researchPassages, answerFromPassages, answerInput, connectionsBlock, applyRerank, checkCitations, dropUnsupportedSpecifics, parseRerank, rerankInput, splitFollowUps, type Citation, type EvidencePassage } from "./compose";
 
 export type AskResult = {
@@ -155,6 +156,8 @@ export async function ask(question: string, history: Array<{ question: string; a
     : history;
   // Tribal matters: the answer defers to the responsible offices, as the Tribal Nations guidance does.
   const tribal = tribalDeferenceApplies(searchQuestion);
+  // A tentative starting point in the Toolkit, only for questions that name a program or a kind of decision.
+  const routing = () => routingSignalApplies({ question: searchQuestion }) ? routingContext({ question: searchQuestion, screenPath: options.screen?.path, family, area }) : "";
   const curriculum = developmentContext(searchQuestion, options.leadershipModule, options.learningTopic);
   const leadershipGuidance = [
     policyPracticeGuidance(policyContext),
@@ -206,7 +209,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   if (!passages.length && !policy && !web.length && !research.length) {
     t = Date.now();
     onProgress?.({ type: "stage", stage: "writing" });
-    const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + leadershipGuidance + webGuidance + researchGuidance + "\n" + shape.guidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress, shape.detailed));
+    const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + leadershipGuidance + webGuidance + researchGuidance + "\n" + shape.guidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion), routing: routing() }) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress, shape.detailed));
     general.answer = applyCaseFacts(general.answer);
     if (tribal) general.answer = keepTribalDeference(general.answer);
     if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: general.answer });
@@ -269,6 +272,7 @@ export async function ask(question: string, history: Array<{ question: string; a
     functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null,
     occupationalContext: occupationalContext(searchQuestion),
     functionSignals: workFunctionSignals(searchQuestion),
+    routing: routing(),
     connections: connectionsBlock(nodes, { family: id => JOB_FAMILIES.find(f => f.id === id)?.title ?? id, competency: id => COMPETENCIES.find(c => c.id === id)?.title ?? id, area: areaTitle }),
   };
   const libraryEvidence: EvidencePassage[] = withPolicyEvidence(chosen.map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl })), policy);

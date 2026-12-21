@@ -1,0 +1,4065 @@
+{
+  "title": "Routing staff to a starting point in the Equity Analysis Toolkit",
+  "version": "2026-12-21.1",
+  "authority": "Companion routing on this site, built from the owner's DSD DEIA Ecosystem Process Map and implementation guide, the toolkit player's six stages and the application's job families. It suggests where to start; it is not a DHS policy requirement and does not decide which review a decision legally needs. The DHS Equity Policy, equity directors and the people responsible for a decision decide that.",
+  "goalLinksBasis": "adsaGoals and ecosystemGoals on each decision kind are this map's suggestions (basis: inferred). The owner's documents do not assign decision kinds to goals.",
+  "toolkit": {
+    "entry": "/learn/equity-toolkit",
+    "preparation": {
+      "title": "Preparation: the team and what it can't see",
+      "href": "/learn/equity-toolkit#lesson-3",
+      "note": "Before any step: who is on the team and whose perspective is missing (Process Map best practices; player preparation questions)."
+    },
+    "steps": [
+      {
+        "n": 1,
+        "stage": "full-stage-1",
+        "title": "Set desired results and outcomes",
+        "processMapTitle": "Set Your Goal",
+        "analysisHref": "/learn/equity-toolkit#analysis-1",
+        "lessonHref": "/learn/equity-toolkit#lesson-4",
+        "everydayLessonHref": "/learn/equity-toolkit/curriculum/01"
+      },
+      {
+        "n": 2,
+        "stage": "full-stage-2",
+        "title": "Data",
+        "processMapTitle": "Look at the Data",
+        "analysisHref": "/learn/equity-toolkit#analysis-2",
+        "lessonHref": "/learn/equity-toolkit#lesson-5",
+        "everydayLessonHref": "/learn/equity-toolkit/curriculum/04"
+      },
+      {
+        "n": 3,
+        "stage": "full-stage-3",
+        "title": "Engaging Communities",
+        "processMapTitle": "Talk to the People Affected",
+        "analysisHref": "/learn/equity-toolkit#analysis-3",
+        "lessonHref": "/learn/equity-toolkit#lesson-6",
+        "everydayLessonHref": "/learn/equity-toolkit/curriculum/04",
+        "alsoHref": "/learn/equity-toolkit#briefs"
+      },
+      {
+        "n": 4,
+        "stage": "full-stage-4",
+        "title": "Benefits/Burdens",
+        "processMapTitle": "Weigh Who Benefits and Who Is Burdened",
+        "analysisHref": "/learn/equity-toolkit#analysis-4",
+        "lessonHref": "/learn/equity-toolkit#lesson-7",
+        "everydayLessonHref": "/learn/equity-toolkit/curriculum/05"
+      },
+      {
+        "n": 5,
+        "stage": "full-stage-5",
+        "title": "Implementation",
+        "processMapTitle": "Make an Action Plan",
+        "analysisHref": "/learn/equity-toolkit#analysis-5",
+        "lessonHref": "/learn/equity-toolkit#lesson-9",
+        "everydayLessonHref": "/learn/equity-toolkit/curriculum/07"
+      },
+      {
+        "n": 6,
+        "stage": "full-stage-6",
+        "title": "Accountability, Communication, and Evaluation of Results",
+        "processMapTitle": "Track Whether It Worked",
+        "analysisHref": "/learn/equity-toolkit#analysis-6",
+        "lessonHref": "/learn/equity-toolkit#lesson-12",
+        "everydayLessonHref": "/learn/equity-toolkit/curriculum/08"
+      }
+    ],
+    "tracks": [
+      {
+        "id": "full",
+        "title": "Full equity analysis",
+        "when": [
+          "A new policy",
+          "A major budget decision",
+          "A program not reviewed in three or more years (the implementation guide says more than two years since a prior analysis)",
+          "Anything with significant impact on DHS employees or the people served",
+          "When the DHS Equity Policy or leadership requires it"
+        ],
+        "source": "DSD DEIA Ecosystem Process Map; implementation guide Part 6.2 and Appendix D",
+        "href": "/learn/equity-toolkit#analysis-1"
+      },
+      {
+        "id": "scan",
+        "title": "Equity scan",
+        "when": [
+          "Re-reviewing work that already had a full analysis put into practice, with no major changes since",
+          "A shortened timeline makes a full analysis impossible (document why)"
+        ],
+        "source": "DSD DEIA Ecosystem Process Map",
+        "href": "/learn/equity-toolkit#analysis-1",
+        "note": "The player's analysis tool has a full/scan switch; today it is set by the person on the page, not by the link."
+      },
+      {
+        "id": "pause",
+        "title": "Equity pause (about 10 minutes)",
+        "when": [
+          "An everyday decision inside one's own role: a message, a meeting, a single case"
+        ],
+        "questions": [
+          "Who will this affect?",
+          "What do I know about them?",
+          "What do I not know?",
+          "Who can I ask?",
+          "What could go wrong?"
+        ],
+        "source": "DSD DEIA Ecosystem Process Map",
+        "href": "/learn/equity-toolkit/curriculum/02",
+        "note": "No pause form exists in the player; the everyday-decisions lesson on choosing the depth of review is the closest existing page."
+      }
+    ],
+    "briefs": "/learn/equity-toolkit#briefs"
+  },
+  "decisionKinds": [
+    {
+      "id": "service-design",
+      "title": "Designing or changing a program, service or policy",
+      "examples": [
+        "A new waiver service definition",
+        "A Community-Based Services Manual policy section",
+        "Waiver Reimagine design choices"
+      ],
+      "startStep": 1,
+      "thenSteps": [
+        2,
+        3,
+        4
+      ],
+      "defaultTrack": "full",
+      "why": "A design change is the case the six steps were built for: name the community result and the organizational outcome before choosing an option (the Process Map's Step 1 example is a new waiver enrollment process).",
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-community"
+      ],
+      "resources": [
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement",
+        "dsd-practice-rights",
+        "dhs-equity-analysis-toolkit--what-we-actually-mean"
+      ]
+    },
+    {
+      "id": "eligibility",
+      "title": "Eligibility rules, assessments and timelines",
+      "examples": [
+        "Verification requirements at renewal",
+        "Level-of-care assessment questions",
+        "Waiting list or allocation priorities"
+      ],
+      "startStep": 2,
+      "thenSteps": [
+        3,
+        4
+      ],
+      "defaultTrack": "full",
+      "why": "Access decisions show their effects in who is approved, delayed or closed. Start by breaking the data down by race, disability, language and location, and record what is missing.",
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ],
+      "resources": [
+        "questions-about-the-steps-time-and-effort-a-process-requires",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data"
+      ]
+    },
+    {
+      "id": "notices",
+      "title": "Notices, letters, forms and public information",
+      "examples": [
+        "A notice of action",
+        "A renewal letter",
+        "An outreach flyer or web page"
+      ],
+      "startStep": 3,
+      "thenSteps": [
+        4
+      ],
+      "defaultTrack": "scan",
+      "why": "Whether a notice works is decided by the people who read it. Start by testing it with them (language, format, literacy, disability) and use the CLAS checklist; then weigh who is left out.",
+      "adsaGoals": [
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ],
+      "resources": [
+        "checklist-for-changing-a-form-notice-or-letter",
+        "language-access-checklist",
+        "plain-language-and-accessible-documents-checklist",
+        "dsd-practice-communication"
+      ]
+    },
+    {
+      "id": "provider-rates",
+      "title": "Provider requirements, standards and rates",
+      "examples": [
+        "Licensing or certification standards",
+        "Disability Waiver Rate System changes",
+        "Provider enrollment and revalidation rules"
+      ],
+      "startStep": 4,
+      "thenSteps": [
+        2,
+        5
+      ],
+      "defaultTrack": "full",
+      "why": "Provider rules shift costs. Start with who benefits and who carries the burden, including small and culturally specific providers and the people they serve.",
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ],
+      "resources": [
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dsd-practice-funding",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement"
+      ]
+    },
+    {
+      "id": "contracts-grants",
+      "title": "Contracts, grants and requests for proposals",
+      "examples": [
+        "An RFP timeline and scoring criteria",
+        "Grant eligibility rules",
+        "Contract language on access and translation"
+      ],
+      "startStep": 4,
+      "thenSteps": [
+        3,
+        5
+      ],
+      "defaultTrack": "scan",
+      "why": "Staff told the division that short RFP timelines favor large organizations. Start by weighing who can realistically apply and who is shut out, then plan technical help.",
+      "adsaGoals": [
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community",
+        "eco-centering-equity-minnesotans"
+      ],
+      "resources": [
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "dc-l26-equity-in-grants-and-contracting",
+        "dsd-practice-funding"
+      ]
+    },
+    {
+      "id": "engagement",
+      "title": "Engagement, outreach and Tribal consultation",
+      "examples": [
+        "Planning a listening session",
+        "Deciding whether a change needs Tribal consultation",
+        "Paying community members for their time"
+      ],
+      "startStep": 3,
+      "thenSteps": [
+        6
+      ],
+      "defaultTrack": "scan",
+      "why": "Step 3 is where the people most affected shape the decision while options are open. Tribal consultation is government-to-government work: involve the office responsible for Tribal relations first.",
+      "adsaGoals": [
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ],
+      "resources": [
+        "dsd-practice-outreach",
+        "ipe-15-stakeholder-partnership",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+        "community-tribal-nations"
+      ]
+    },
+    {
+      "id": "data-evaluation",
+      "title": "Data, measures and reports",
+      "examples": [
+        "Choosing measures for a dashboard",
+        "Reading a disparity",
+        "Writing a quarterly report"
+      ],
+      "startStep": 2,
+      "thenSteps": [
+        6
+      ],
+      "defaultTrack": "scan",
+      "why": "Start where the evidence is: disaggregate, keep small groups and missing categories visible, and pair numbers with people's experience.",
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ],
+      "resources": [
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data",
+        "dc-l44-centering-people-with-disabilities-in-decision-m--use-experience-and-other-evidence-without-overstat"
+      ]
+    },
+    {
+      "id": "workforce",
+      "title": "Hiring, job descriptions and staff development",
+      "examples": [
+        "A job requirement",
+        "An interview panel",
+        "Who gets development opportunities"
+      ],
+      "startStep": 4,
+      "thenSteps": [
+        2
+      ],
+      "defaultTrack": "scan",
+      "why": "Ask whether a requirement or practice measures an essential skill or keeps people out; then check who applies, advances and stays.",
+      "adsaGoals": [
+        "equity-goal-3",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-dhs"
+      ],
+      "resources": [
+        "inclusive-hiring-lifecycle-eight-stages-from-role-design-to-outcomes",
+        "dsd-practice-accessible-hiring",
+        "team-climate-action-plan-template",
+        "mentoring-sponsorship-and-reverse-mentoring-three-different-things"
+      ]
+    },
+    {
+      "id": "technology",
+      "title": "Technology, portals and digital forms",
+      "examples": [
+        "Moving a request from phone to an online form",
+        "A new portal for waiver participants",
+        "Electronic visit verification apps"
+      ],
+      "startStep": 4,
+      "thenSteps": [
+        3,
+        5
+      ],
+      "defaultTrack": "full",
+      "why": "The Toolkit course follows exactly this kind of change. Start with who can and cannot use the new channel, and keep a way to finish without it.",
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ],
+      "resources": [
+        "ipe-16-digital-equity-technology--sign-ins-privacy-and-the-words-on-the-screen",
+        "di-inclusive-policy-procurement-technology",
+        "dc-s61-why-digital-accessibility-matters"
+      ]
+    },
+    {
+      "id": "individual-planning",
+      "title": "Work with one person: assessment, support planning and informed choice",
+      "examples": [
+        "A support plan meeting",
+        "Discussing risk with a person",
+        "Explaining a service change to one family"
+      ],
+      "startStep": null,
+      "thenSteps": [
+        2
+      ],
+      "defaultTrack": "pause",
+      "why": "The Toolkit analyzes policies, programs, practices and budgets, not one person's case. Use the equity pause and person-centered practice; if the same barrier shows up for many people, carry it to Step 2 with the people responsible for the policy.",
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ],
+      "resources": [
+        "manual-companion-protocol",
+        "dsd-practice-person-centered",
+        "community-based-services-manual-guide-to-encouraging-informed-choice-and-discuss",
+        "dc-s29-culturally-responsive-person-centered-planning"
+      ]
+    },
+    {
+      "id": "oversight",
+      "title": "Oversight, investigations, audits and reviews",
+      "examples": [
+        "Targeting criteria for a provider review",
+        "A payment withhold",
+        "Lead agency review findings"
+      ],
+      "startStep": 4,
+      "thenSteps": [
+        2,
+        6
+      ],
+      "defaultTrack": "scan",
+      "why": "Oversight can cause two kinds of harm: the fraud it stops and the careless enforcement that cuts off services. Weigh both, then check the data behind the targeting.",
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ],
+      "resources": [
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "pi-equitable-oversight-design--due-process-notice-appeal-rights-and-continuity-of",
+        "ipe-32-complaints-incident-learning"
+      ]
+    },
+    {
+      "id": "budget-legislative",
+      "title": "Budget, legislative proposals, fiscal notes and rules",
+      "examples": [
+        "A budget change item",
+        "A legislative proposal",
+        "A proposed rule"
+      ],
+      "startStep": 1,
+      "thenSteps": [
+        3,
+        4
+      ],
+      "defaultTrack": "full",
+      "why": "Major budget decisions and new policies call for a full analysis. Set the intended result first, and start Tribal consultation and community input before the proposal is final.",
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-equity-dhs"
+      ],
+      "resources": [
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dc-l25-equity-in-legislative-proposals-and-fiscal-notes--separate-the-proposal-equity-inquiry-and-fiscal-es",
+        "department-of-human-services-equity-policy-policy-summary"
+      ]
+    },
+    {
+      "id": "implementation",
+      "title": "Carrying out an approved change",
+      "examples": [
+        "Moving people from PCA to CFSS",
+        "Rolling out new waiver rules to lead agencies",
+        "Training staff on a new process"
+      ],
+      "startStep": 5,
+      "thenSteps": [
+        6
+      ],
+      "defaultTrack": "scan",
+      "why": "The decision is made; the equity work now is a funded, staffed plan with accessible communication and a way to catch people who fall through.",
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ],
+      "resources": [
+        "equity-implementation-work-plan",
+        "dc-l29-equity-in-transitions-and-implementation-timelin--coordinate-dependencies-without-promising-an-excep",
+        "dc-t83-partnering-with-counties-and-lead-agencies"
+      ]
+    },
+    {
+      "id": "review-results",
+      "title": "Reviewing whether a change worked",
+      "examples": [
+        "A program not reviewed in three years",
+        "A follow-up after a policy change",
+        "An annual equity report"
+      ],
+      "startStep": 6,
+      "thenSteps": [
+        2
+      ],
+      "defaultTrack": "scan",
+      "why": "Step 6 is follow-up: report results, keep the community relationship going and course-correct. A program not reviewed in three or more years needs a full analysis instead.",
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-continuous-learning",
+        "eco-centering-community"
+      ],
+      "resources": [
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+        "dsd-practice-data",
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies"
+      ]
+    }
+  ],
+  "families": {
+    "executive": {
+      "primary": [
+        "budget-legislative",
+        "review-results",
+        "service-design"
+      ],
+      "secondary": [
+        "implementation",
+        "engagement",
+        "workforce"
+      ],
+      "note": "Executives approve rather than draft: ask what evidence of impact is required before approving, and who was consulted.",
+      "leadResource": "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies"
+    },
+    "managers": {
+      "primary": [
+        "service-design",
+        "implementation",
+        "workforce",
+        "budget-legislative"
+      ],
+      "secondary": [
+        "review-results",
+        "contracts-grants",
+        "data-evaluation",
+        "engagement"
+      ],
+      "note": "Managers own the analysis for their programs and assign who does each step.",
+      "leadResource": "equity-implementation-work-plan"
+    },
+    "supervisors": {
+      "primary": [
+        "workforce",
+        "implementation",
+        "individual-planning"
+      ],
+      "secondary": [
+        "notices",
+        "engagement"
+      ],
+      "note": "Supervisors shape the daily practice where most person-level decisions happen.",
+      "leadResource": "dsd-practice-leadership"
+    },
+    "policy-program": {
+      "primary": [
+        "service-design",
+        "provider-rates",
+        "notices",
+        "engagement"
+      ],
+      "secondary": [
+        "implementation",
+        "eligibility",
+        "budget-legislative",
+        "review-results",
+        "data-evaluation"
+      ],
+      "note": "The Process Map's role table gives Program Administrators the job to \"Conduct equity analyses for their programs, develop unit-level work plans, contribute subject matter expertise.\"",
+      "leadResource": "operational-equity-review-canvas-eight-steps-for-any-decision"
+    },
+    "licensing-integrity": {
+      "primary": [
+        "oversight",
+        "provider-rates"
+      ],
+      "secondary": [
+        "notices",
+        "data-evaluation"
+      ],
+      "note": "Separate missing information from a finding; due process and continuity of services are part of the analysis.",
+      "leadResource": "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement"
+    },
+    "eligibility-public": {
+      "primary": [
+        "individual-planning",
+        "notices",
+        "eligibility"
+      ],
+      "secondary": [
+        "engagement"
+      ],
+      "note": "Do not decide for the person; verify program-specific eligibility and options (functional-context.json).",
+      "leadResource": "language-access-checklist"
+    },
+    "data-research": {
+      "primary": [
+        "data-evaluation",
+        "review-results"
+      ],
+      "secondary": [
+        "eligibility",
+        "oversight",
+        "budget-legislative"
+      ],
+      "note": "Avoid assuming a dataset, method or causal effect; respect Tribal data sovereignty.",
+      "leadResource": "dc-l34-disaggregated-data-why-averages-hide-inequity"
+    },
+    "finance-contracts": {
+      "primary": [
+        "contracts-grants",
+        "budget-legislative",
+        "provider-rates"
+      ],
+      "secondary": [
+        "data-evaluation",
+        "implementation"
+      ],
+      "note": "Confirm fiscal, procurement and grant rules and decision authority before changing a requirement.",
+      "leadResource": "equity-in-contracts-grants-and-procurement-where-the-questions-belong"
+    },
+    "enterprise-services": {
+      "primary": [
+        "notices",
+        "workforce",
+        "engagement"
+      ],
+      "secondary": [
+        "budget-legislative",
+        "oversight",
+        "technology"
+      ],
+      "note": "Legal, appeals, HR, communications, equity and training differ; pick the decision kind that matches the function.",
+      "leadResource": "plain-language-and-accessible-documents-checklist"
+    },
+    "admin-support": {
+      "primary": [
+        "notices",
+        "individual-planning"
+      ],
+      "secondary": [
+        "engagement",
+        "technology"
+      ],
+      "note": "Language access is deep for this family (owner decision 2026-11-15).",
+      "leadResource": "language-access-checklist"
+    },
+    "technology-partners": {
+      "primary": [
+        "technology",
+        "implementation"
+      ],
+      "secondary": [
+        "notices",
+        "data-evaluation"
+      ],
+      "note": "Technical recommendations do not carry program, policy or deployment authority.",
+      "leadResource": "dc-s61-why-digital-accessibility-matters"
+    }
+  },
+  "resolve": {
+    "inputs": [
+      "family (cookie job-family, optional)",
+      "area (cookie work-area, optional)",
+      "program id from programs-services.json (optional)",
+      "decisionKind id (required)"
+    ],
+    "steps": [
+      "Find the cell for family and decisionKind; with no family, use the decision kind's own startStep, defaultTrack and resources.",
+      "Track: use the cell's track, but move to full when the person says the decision is a new policy, a major budget decision, a program not reviewed in three or more years, or required by the Equity Policy or leadership.",
+      "Start: the cell's start link (the analysis tool step) and lesson link; show the preparation link above it when track is full.",
+      "Resources: the program's resources first (when a program is chosen), then the cell's resources; drop duplicates; show at most five; order the rest by the family's depth (lib/workforce/matrix.ts).",
+      "Show the ADSA goal and ecosystem goal titles as context only, never as a requirement."
+    ],
+    "default": {
+      "family": null,
+      "decisionKind": "service-design"
+    }
+  },
+  "cells": [
+    {
+      "family": "executive",
+      "decisionKind": "service-design",
+      "relevance": "primary",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies",
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement",
+        "dsd-practice-rights"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "executive",
+      "decisionKind": "eligibility",
+      "relevance": "occasional",
+      "startStep": 2,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies",
+        "questions-about-the-steps-time-and-effort-a-process-requires",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "executive",
+      "decisionKind": "notices",
+      "relevance": "occasional",
+      "startStep": 3,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies",
+        "checklist-for-changing-a-form-notice-or-letter",
+        "language-access-checklist",
+        "plain-language-and-accessible-documents-checklist"
+      ],
+      "adsaGoals": [
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "executive",
+      "decisionKind": "provider-rates",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dsd-practice-funding",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "executive",
+      "decisionKind": "contracts-grants",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies",
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "dc-l26-equity-in-grants-and-contracting",
+        "dsd-practice-funding"
+      ],
+      "adsaGoals": [
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community",
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "executive",
+      "decisionKind": "engagement",
+      "relevance": "secondary",
+      "startStep": 3,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies",
+        "dsd-practice-outreach",
+        "ipe-15-stakeholder-partnership",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why"
+      ],
+      "adsaGoals": [
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "executive",
+      "decisionKind": "data-evaluation",
+      "relevance": "occasional",
+      "startStep": 2,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data",
+        "dc-l44-centering-people-with-disabilities-in-decision-m--use-experience-and-other-evidence-without-overstat"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "executive",
+      "decisionKind": "workforce",
+      "relevance": "secondary",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies",
+        "inclusive-hiring-lifecycle-eight-stages-from-role-design-to-outcomes",
+        "dsd-practice-accessible-hiring",
+        "team-climate-action-plan-template"
+      ],
+      "adsaGoals": [
+        "equity-goal-3",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "executive",
+      "decisionKind": "technology",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies",
+        "ipe-16-digital-equity-technology--sign-ins-privacy-and-the-words-on-the-screen",
+        "di-inclusive-policy-procurement-technology",
+        "dc-s61-why-digital-accessibility-matters"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "executive",
+      "decisionKind": "individual-planning",
+      "relevance": "occasional",
+      "startStep": null,
+      "track": "pause",
+      "start": "/learn/equity-toolkit/curriculum/02",
+      "lesson": "/learn/equity-toolkit/curriculum/01",
+      "resources": [
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies",
+        "manual-companion-protocol",
+        "dsd-practice-person-centered",
+        "community-based-services-manual-guide-to-encouraging-informed-choice-and-discuss"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "executive",
+      "decisionKind": "oversight",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies",
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "pi-equitable-oversight-design--due-process-notice-appeal-rights-and-continuity-of",
+        "ipe-32-complaints-incident-learning"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "executive",
+      "decisionKind": "budget-legislative",
+      "relevance": "primary",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dc-l25-equity-in-legislative-proposals-and-fiscal-notes--separate-the-proposal-equity-inquiry-and-fiscal-es",
+        "department-of-human-services-equity-policy-policy-summary"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "executive",
+      "decisionKind": "implementation",
+      "relevance": "secondary",
+      "startStep": 5,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-5",
+      "lesson": "/learn/equity-toolkit#lesson-9",
+      "resources": [
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies",
+        "equity-implementation-work-plan",
+        "dc-l29-equity-in-transitions-and-implementation-timelin--coordinate-dependencies-without-promising-an-excep",
+        "dc-t83-partnering-with-counties-and-lead-agencies"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "executive",
+      "decisionKind": "review-results",
+      "relevance": "primary",
+      "startStep": 6,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-6",
+      "lesson": "/learn/equity-toolkit#lesson-12",
+      "resources": [
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+        "dsd-practice-data"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-continuous-learning",
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "managers",
+      "decisionKind": "service-design",
+      "relevance": "primary",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "equity-implementation-work-plan",
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement",
+        "dsd-practice-rights"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "managers",
+      "decisionKind": "eligibility",
+      "relevance": "occasional",
+      "startStep": 2,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "equity-implementation-work-plan",
+        "questions-about-the-steps-time-and-effort-a-process-requires",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "managers",
+      "decisionKind": "notices",
+      "relevance": "occasional",
+      "startStep": 3,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "equity-implementation-work-plan",
+        "checklist-for-changing-a-form-notice-or-letter",
+        "language-access-checklist",
+        "plain-language-and-accessible-documents-checklist"
+      ],
+      "adsaGoals": [
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "managers",
+      "decisionKind": "provider-rates",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "equity-implementation-work-plan",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dsd-practice-funding",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "managers",
+      "decisionKind": "contracts-grants",
+      "relevance": "secondary",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "equity-implementation-work-plan",
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "dc-l26-equity-in-grants-and-contracting",
+        "dsd-practice-funding"
+      ],
+      "adsaGoals": [
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community",
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "managers",
+      "decisionKind": "engagement",
+      "relevance": "secondary",
+      "startStep": 3,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "equity-implementation-work-plan",
+        "dsd-practice-outreach",
+        "ipe-15-stakeholder-partnership",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why"
+      ],
+      "adsaGoals": [
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "managers",
+      "decisionKind": "data-evaluation",
+      "relevance": "secondary",
+      "startStep": 2,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "equity-implementation-work-plan",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data",
+        "dc-l44-centering-people-with-disabilities-in-decision-m--use-experience-and-other-evidence-without-overstat"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "managers",
+      "decisionKind": "workforce",
+      "relevance": "primary",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "equity-implementation-work-plan",
+        "inclusive-hiring-lifecycle-eight-stages-from-role-design-to-outcomes",
+        "dsd-practice-accessible-hiring",
+        "team-climate-action-plan-template"
+      ],
+      "adsaGoals": [
+        "equity-goal-3",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "managers",
+      "decisionKind": "technology",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "equity-implementation-work-plan",
+        "ipe-16-digital-equity-technology--sign-ins-privacy-and-the-words-on-the-screen",
+        "di-inclusive-policy-procurement-technology",
+        "dc-s61-why-digital-accessibility-matters"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "managers",
+      "decisionKind": "individual-planning",
+      "relevance": "occasional",
+      "startStep": null,
+      "track": "pause",
+      "start": "/learn/equity-toolkit/curriculum/02",
+      "lesson": "/learn/equity-toolkit/curriculum/01",
+      "resources": [
+        "equity-implementation-work-plan",
+        "manual-companion-protocol",
+        "dsd-practice-person-centered",
+        "community-based-services-manual-guide-to-encouraging-informed-choice-and-discuss"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "managers",
+      "decisionKind": "oversight",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "equity-implementation-work-plan",
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "pi-equitable-oversight-design--due-process-notice-appeal-rights-and-continuity-of",
+        "ipe-32-complaints-incident-learning"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "managers",
+      "decisionKind": "budget-legislative",
+      "relevance": "primary",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "equity-implementation-work-plan",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dc-l25-equity-in-legislative-proposals-and-fiscal-notes--separate-the-proposal-equity-inquiry-and-fiscal-es",
+        "department-of-human-services-equity-policy-policy-summary"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "managers",
+      "decisionKind": "implementation",
+      "relevance": "primary",
+      "startStep": 5,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-5",
+      "lesson": "/learn/equity-toolkit#lesson-9",
+      "resources": [
+        "equity-implementation-work-plan",
+        "dc-l29-equity-in-transitions-and-implementation-timelin--coordinate-dependencies-without-promising-an-excep",
+        "dc-t83-partnering-with-counties-and-lead-agencies"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "managers",
+      "decisionKind": "review-results",
+      "relevance": "secondary",
+      "startStep": 6,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-6",
+      "lesson": "/learn/equity-toolkit#lesson-12",
+      "resources": [
+        "equity-implementation-work-plan",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+        "dsd-practice-data",
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-continuous-learning",
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "supervisors",
+      "decisionKind": "service-design",
+      "relevance": "occasional",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "dsd-practice-leadership",
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement",
+        "dsd-practice-rights"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "supervisors",
+      "decisionKind": "eligibility",
+      "relevance": "occasional",
+      "startStep": 2,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "dsd-practice-leadership",
+        "questions-about-the-steps-time-and-effort-a-process-requires",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "supervisors",
+      "decisionKind": "notices",
+      "relevance": "secondary",
+      "startStep": 3,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "dsd-practice-leadership",
+        "checklist-for-changing-a-form-notice-or-letter",
+        "language-access-checklist",
+        "plain-language-and-accessible-documents-checklist"
+      ],
+      "adsaGoals": [
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "supervisors",
+      "decisionKind": "provider-rates",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "dsd-practice-leadership",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dsd-practice-funding",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "supervisors",
+      "decisionKind": "contracts-grants",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "dsd-practice-leadership",
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "dc-l26-equity-in-grants-and-contracting",
+        "dsd-practice-funding"
+      ],
+      "adsaGoals": [
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community",
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "supervisors",
+      "decisionKind": "engagement",
+      "relevance": "secondary",
+      "startStep": 3,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "dsd-practice-leadership",
+        "dsd-practice-outreach",
+        "ipe-15-stakeholder-partnership",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why"
+      ],
+      "adsaGoals": [
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "supervisors",
+      "decisionKind": "data-evaluation",
+      "relevance": "occasional",
+      "startStep": 2,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "dsd-practice-leadership",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data",
+        "dc-l44-centering-people-with-disabilities-in-decision-m--use-experience-and-other-evidence-without-overstat"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "supervisors",
+      "decisionKind": "workforce",
+      "relevance": "primary",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "dsd-practice-leadership",
+        "inclusive-hiring-lifecycle-eight-stages-from-role-design-to-outcomes",
+        "dsd-practice-accessible-hiring",
+        "team-climate-action-plan-template"
+      ],
+      "adsaGoals": [
+        "equity-goal-3",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "supervisors",
+      "decisionKind": "technology",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "dsd-practice-leadership",
+        "ipe-16-digital-equity-technology--sign-ins-privacy-and-the-words-on-the-screen",
+        "di-inclusive-policy-procurement-technology",
+        "dc-s61-why-digital-accessibility-matters"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "supervisors",
+      "decisionKind": "individual-planning",
+      "relevance": "primary",
+      "startStep": null,
+      "track": "pause",
+      "start": "/learn/equity-toolkit/curriculum/02",
+      "lesson": "/learn/equity-toolkit/curriculum/01",
+      "resources": [
+        "dsd-practice-leadership",
+        "manual-companion-protocol",
+        "dsd-practice-person-centered",
+        "community-based-services-manual-guide-to-encouraging-informed-choice-and-discuss"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ],
+      "note": "Supervisors of case work use the pause with staff and carry repeated barriers to the program's owner."
+    },
+    {
+      "family": "supervisors",
+      "decisionKind": "oversight",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "dsd-practice-leadership",
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "pi-equitable-oversight-design--due-process-notice-appeal-rights-and-continuity-of",
+        "ipe-32-complaints-incident-learning"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "supervisors",
+      "decisionKind": "budget-legislative",
+      "relevance": "occasional",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "dsd-practice-leadership",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dc-l25-equity-in-legislative-proposals-and-fiscal-notes--separate-the-proposal-equity-inquiry-and-fiscal-es",
+        "department-of-human-services-equity-policy-policy-summary"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "supervisors",
+      "decisionKind": "implementation",
+      "relevance": "primary",
+      "startStep": 5,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-5",
+      "lesson": "/learn/equity-toolkit#lesson-9",
+      "resources": [
+        "dsd-practice-leadership",
+        "equity-implementation-work-plan",
+        "dc-l29-equity-in-transitions-and-implementation-timelin--coordinate-dependencies-without-promising-an-excep",
+        "dc-t83-partnering-with-counties-and-lead-agencies"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "supervisors",
+      "decisionKind": "review-results",
+      "relevance": "occasional",
+      "startStep": 6,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-6",
+      "lesson": "/learn/equity-toolkit#lesson-12",
+      "resources": [
+        "dsd-practice-leadership",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+        "dsd-practice-data",
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-continuous-learning",
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "policy-program",
+      "decisionKind": "service-design",
+      "relevance": "primary",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement",
+        "dsd-practice-rights",
+        "dhs-equity-analysis-toolkit--what-we-actually-mean"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "policy-program",
+      "decisionKind": "eligibility",
+      "relevance": "secondary",
+      "startStep": 2,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "questions-about-the-steps-time-and-effort-a-process-requires",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "policy-program",
+      "decisionKind": "notices",
+      "relevance": "primary",
+      "startStep": 3,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "checklist-for-changing-a-form-notice-or-letter",
+        "language-access-checklist",
+        "plain-language-and-accessible-documents-checklist"
+      ],
+      "adsaGoals": [
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "policy-program",
+      "decisionKind": "provider-rates",
+      "relevance": "primary",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dsd-practice-funding",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "policy-program",
+      "decisionKind": "contracts-grants",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "dc-l26-equity-in-grants-and-contracting",
+        "dsd-practice-funding"
+      ],
+      "adsaGoals": [
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community",
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "policy-program",
+      "decisionKind": "engagement",
+      "relevance": "primary",
+      "startStep": 3,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "dsd-practice-outreach",
+        "ipe-15-stakeholder-partnership",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why"
+      ],
+      "adsaGoals": [
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "policy-program",
+      "decisionKind": "data-evaluation",
+      "relevance": "secondary",
+      "startStep": 2,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data",
+        "dc-l44-centering-people-with-disabilities-in-decision-m--use-experience-and-other-evidence-without-overstat"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "policy-program",
+      "decisionKind": "workforce",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "inclusive-hiring-lifecycle-eight-stages-from-role-design-to-outcomes",
+        "dsd-practice-accessible-hiring",
+        "team-climate-action-plan-template"
+      ],
+      "adsaGoals": [
+        "equity-goal-3",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "policy-program",
+      "decisionKind": "technology",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "ipe-16-digital-equity-technology--sign-ins-privacy-and-the-words-on-the-screen",
+        "di-inclusive-policy-procurement-technology",
+        "dc-s61-why-digital-accessibility-matters"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "policy-program",
+      "decisionKind": "individual-planning",
+      "relevance": "occasional",
+      "startStep": null,
+      "track": "pause",
+      "start": "/learn/equity-toolkit/curriculum/02",
+      "lesson": "/learn/equity-toolkit/curriculum/01",
+      "resources": [
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "manual-companion-protocol",
+        "dsd-practice-person-centered",
+        "community-based-services-manual-guide-to-encouraging-informed-choice-and-discuss"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "policy-program",
+      "decisionKind": "oversight",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "pi-equitable-oversight-design--due-process-notice-appeal-rights-and-continuity-of",
+        "ipe-32-complaints-incident-learning"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "policy-program",
+      "decisionKind": "budget-legislative",
+      "relevance": "secondary",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dc-l25-equity-in-legislative-proposals-and-fiscal-notes--separate-the-proposal-equity-inquiry-and-fiscal-es",
+        "department-of-human-services-equity-policy-policy-summary"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "policy-program",
+      "decisionKind": "implementation",
+      "relevance": "secondary",
+      "startStep": 5,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-5",
+      "lesson": "/learn/equity-toolkit#lesson-9",
+      "resources": [
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "equity-implementation-work-plan",
+        "dc-l29-equity-in-transitions-and-implementation-timelin--coordinate-dependencies-without-promising-an-excep",
+        "dc-t83-partnering-with-counties-and-lead-agencies"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "policy-program",
+      "decisionKind": "review-results",
+      "relevance": "secondary",
+      "startStep": 6,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-6",
+      "lesson": "/learn/equity-toolkit#lesson-12",
+      "resources": [
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+        "dsd-practice-data",
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-continuous-learning",
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "licensing-integrity",
+      "decisionKind": "service-design",
+      "relevance": "occasional",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement",
+        "dsd-practice-rights"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "licensing-integrity",
+      "decisionKind": "eligibility",
+      "relevance": "occasional",
+      "startStep": 2,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "questions-about-the-steps-time-and-effort-a-process-requires",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "licensing-integrity",
+      "decisionKind": "notices",
+      "relevance": "secondary",
+      "startStep": 3,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "checklist-for-changing-a-form-notice-or-letter",
+        "language-access-checklist",
+        "plain-language-and-accessible-documents-checklist"
+      ],
+      "adsaGoals": [
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "licensing-integrity",
+      "decisionKind": "provider-rates",
+      "relevance": "primary",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dsd-practice-funding",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "licensing-integrity",
+      "decisionKind": "contracts-grants",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "dc-l26-equity-in-grants-and-contracting",
+        "dsd-practice-funding"
+      ],
+      "adsaGoals": [
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community",
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "licensing-integrity",
+      "decisionKind": "engagement",
+      "relevance": "occasional",
+      "startStep": 3,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "dsd-practice-outreach",
+        "ipe-15-stakeholder-partnership",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why"
+      ],
+      "adsaGoals": [
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "licensing-integrity",
+      "decisionKind": "data-evaluation",
+      "relevance": "secondary",
+      "startStep": 2,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data",
+        "dc-l44-centering-people-with-disabilities-in-decision-m--use-experience-and-other-evidence-without-overstat"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "licensing-integrity",
+      "decisionKind": "workforce",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "inclusive-hiring-lifecycle-eight-stages-from-role-design-to-outcomes",
+        "dsd-practice-accessible-hiring",
+        "team-climate-action-plan-template"
+      ],
+      "adsaGoals": [
+        "equity-goal-3",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "licensing-integrity",
+      "decisionKind": "technology",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "ipe-16-digital-equity-technology--sign-ins-privacy-and-the-words-on-the-screen",
+        "di-inclusive-policy-procurement-technology",
+        "dc-s61-why-digital-accessibility-matters"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "licensing-integrity",
+      "decisionKind": "individual-planning",
+      "relevance": "occasional",
+      "startStep": null,
+      "track": "pause",
+      "start": "/learn/equity-toolkit/curriculum/02",
+      "lesson": "/learn/equity-toolkit/curriculum/01",
+      "resources": [
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "manual-companion-protocol",
+        "dsd-practice-person-centered",
+        "community-based-services-manual-guide-to-encouraging-informed-choice-and-discuss"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "licensing-integrity",
+      "decisionKind": "oversight",
+      "relevance": "primary",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "pi-equitable-oversight-design--due-process-notice-appeal-rights-and-continuity-of",
+        "ipe-32-complaints-incident-learning"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "licensing-integrity",
+      "decisionKind": "budget-legislative",
+      "relevance": "occasional",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dc-l25-equity-in-legislative-proposals-and-fiscal-notes--separate-the-proposal-equity-inquiry-and-fiscal-es",
+        "department-of-human-services-equity-policy-policy-summary"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "licensing-integrity",
+      "decisionKind": "implementation",
+      "relevance": "occasional",
+      "startStep": 5,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-5",
+      "lesson": "/learn/equity-toolkit#lesson-9",
+      "resources": [
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "equity-implementation-work-plan",
+        "dc-l29-equity-in-transitions-and-implementation-timelin--coordinate-dependencies-without-promising-an-excep",
+        "dc-t83-partnering-with-counties-and-lead-agencies"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "licensing-integrity",
+      "decisionKind": "review-results",
+      "relevance": "occasional",
+      "startStep": 6,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-6",
+      "lesson": "/learn/equity-toolkit#lesson-12",
+      "resources": [
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+        "dsd-practice-data",
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-continuous-learning",
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "eligibility-public",
+      "decisionKind": "service-design",
+      "relevance": "occasional",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "language-access-checklist",
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement",
+        "dsd-practice-rights"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "eligibility-public",
+      "decisionKind": "eligibility",
+      "relevance": "primary",
+      "startStep": 2,
+      "track": "pause",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "language-access-checklist",
+        "questions-about-the-steps-time-and-effort-a-process-requires",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ],
+      "note": "Front-line staff apply eligibility rules; use the pause for the case in front of you and report patterns to policy staff, who start the full analysis at Step 2."
+    },
+    {
+      "family": "eligibility-public",
+      "decisionKind": "notices",
+      "relevance": "primary",
+      "startStep": 3,
+      "track": "pause",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "language-access-checklist",
+        "checklist-for-changing-a-form-notice-or-letter",
+        "plain-language-and-accessible-documents-checklist",
+        "dsd-practice-communication"
+      ],
+      "adsaGoals": [
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ],
+      "note": "Flag a notice that people cannot use; changing it is the program owner's decision."
+    },
+    {
+      "family": "eligibility-public",
+      "decisionKind": "provider-rates",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "language-access-checklist",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dsd-practice-funding",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "eligibility-public",
+      "decisionKind": "contracts-grants",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "language-access-checklist",
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "dc-l26-equity-in-grants-and-contracting",
+        "dsd-practice-funding"
+      ],
+      "adsaGoals": [
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community",
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "eligibility-public",
+      "decisionKind": "engagement",
+      "relevance": "secondary",
+      "startStep": 3,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "language-access-checklist",
+        "dsd-practice-outreach",
+        "ipe-15-stakeholder-partnership",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why"
+      ],
+      "adsaGoals": [
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "eligibility-public",
+      "decisionKind": "data-evaluation",
+      "relevance": "occasional",
+      "startStep": 2,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "language-access-checklist",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data",
+        "dc-l44-centering-people-with-disabilities-in-decision-m--use-experience-and-other-evidence-without-overstat"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "eligibility-public",
+      "decisionKind": "workforce",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "language-access-checklist",
+        "inclusive-hiring-lifecycle-eight-stages-from-role-design-to-outcomes",
+        "dsd-practice-accessible-hiring",
+        "team-climate-action-plan-template"
+      ],
+      "adsaGoals": [
+        "equity-goal-3",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "eligibility-public",
+      "decisionKind": "technology",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "language-access-checklist",
+        "ipe-16-digital-equity-technology--sign-ins-privacy-and-the-words-on-the-screen",
+        "di-inclusive-policy-procurement-technology",
+        "dc-s61-why-digital-accessibility-matters"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "eligibility-public",
+      "decisionKind": "individual-planning",
+      "relevance": "primary",
+      "startStep": null,
+      "track": "pause",
+      "start": "/learn/equity-toolkit/curriculum/02",
+      "lesson": "/learn/equity-toolkit/curriculum/01",
+      "resources": [
+        "language-access-checklist",
+        "manual-companion-protocol",
+        "dsd-practice-person-centered",
+        "community-based-services-manual-guide-to-encouraging-informed-choice-and-discuss"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "eligibility-public",
+      "decisionKind": "oversight",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "language-access-checklist",
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "pi-equitable-oversight-design--due-process-notice-appeal-rights-and-continuity-of",
+        "ipe-32-complaints-incident-learning"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "eligibility-public",
+      "decisionKind": "budget-legislative",
+      "relevance": "occasional",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "language-access-checklist",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dc-l25-equity-in-legislative-proposals-and-fiscal-notes--separate-the-proposal-equity-inquiry-and-fiscal-es",
+        "department-of-human-services-equity-policy-policy-summary"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "eligibility-public",
+      "decisionKind": "implementation",
+      "relevance": "occasional",
+      "startStep": 5,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-5",
+      "lesson": "/learn/equity-toolkit#lesson-9",
+      "resources": [
+        "language-access-checklist",
+        "equity-implementation-work-plan",
+        "dc-l29-equity-in-transitions-and-implementation-timelin--coordinate-dependencies-without-promising-an-excep",
+        "dc-t83-partnering-with-counties-and-lead-agencies"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "eligibility-public",
+      "decisionKind": "review-results",
+      "relevance": "occasional",
+      "startStep": 6,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-6",
+      "lesson": "/learn/equity-toolkit#lesson-12",
+      "resources": [
+        "language-access-checklist",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+        "dsd-practice-data",
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-continuous-learning",
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "data-research",
+      "decisionKind": "service-design",
+      "relevance": "occasional",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement",
+        "dsd-practice-rights"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "data-research",
+      "decisionKind": "eligibility",
+      "relevance": "secondary",
+      "startStep": 2,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "questions-about-the-steps-time-and-effort-a-process-requires",
+        "dsd-practice-data"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "data-research",
+      "decisionKind": "notices",
+      "relevance": "occasional",
+      "startStep": 3,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "checklist-for-changing-a-form-notice-or-letter",
+        "language-access-checklist",
+        "plain-language-and-accessible-documents-checklist"
+      ],
+      "adsaGoals": [
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "data-research",
+      "decisionKind": "provider-rates",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dsd-practice-funding",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "data-research",
+      "decisionKind": "contracts-grants",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "dc-l26-equity-in-grants-and-contracting",
+        "dsd-practice-funding"
+      ],
+      "adsaGoals": [
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community",
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "data-research",
+      "decisionKind": "engagement",
+      "relevance": "occasional",
+      "startStep": 3,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-outreach",
+        "ipe-15-stakeholder-partnership",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why"
+      ],
+      "adsaGoals": [
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "data-research",
+      "decisionKind": "data-evaluation",
+      "relevance": "primary",
+      "startStep": 2,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data",
+        "dc-l44-centering-people-with-disabilities-in-decision-m--use-experience-and-other-evidence-without-overstat"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "data-research",
+      "decisionKind": "workforce",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "inclusive-hiring-lifecycle-eight-stages-from-role-design-to-outcomes",
+        "dsd-practice-accessible-hiring",
+        "team-climate-action-plan-template"
+      ],
+      "adsaGoals": [
+        "equity-goal-3",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "data-research",
+      "decisionKind": "technology",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "ipe-16-digital-equity-technology--sign-ins-privacy-and-the-words-on-the-screen",
+        "di-inclusive-policy-procurement-technology",
+        "dc-s61-why-digital-accessibility-matters"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "data-research",
+      "decisionKind": "individual-planning",
+      "relevance": "occasional",
+      "startStep": null,
+      "track": "pause",
+      "start": "/learn/equity-toolkit/curriculum/02",
+      "lesson": "/learn/equity-toolkit/curriculum/01",
+      "resources": [
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "manual-companion-protocol",
+        "dsd-practice-person-centered",
+        "community-based-services-manual-guide-to-encouraging-informed-choice-and-discuss"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "data-research",
+      "decisionKind": "oversight",
+      "relevance": "secondary",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "pi-equitable-oversight-design--due-process-notice-appeal-rights-and-continuity-of",
+        "ipe-32-complaints-incident-learning"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "data-research",
+      "decisionKind": "budget-legislative",
+      "relevance": "secondary",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dc-l25-equity-in-legislative-proposals-and-fiscal-notes--separate-the-proposal-equity-inquiry-and-fiscal-es",
+        "department-of-human-services-equity-policy-policy-summary"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "data-research",
+      "decisionKind": "implementation",
+      "relevance": "occasional",
+      "startStep": 5,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-5",
+      "lesson": "/learn/equity-toolkit#lesson-9",
+      "resources": [
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "equity-implementation-work-plan",
+        "dc-l29-equity-in-transitions-and-implementation-timelin--coordinate-dependencies-without-promising-an-excep",
+        "dc-t83-partnering-with-counties-and-lead-agencies"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "data-research",
+      "decisionKind": "review-results",
+      "relevance": "primary",
+      "startStep": 2,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+        "dsd-practice-data",
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-continuous-learning",
+        "eco-centering-community"
+      ],
+      "note": "Analysts usually enter a review through the evidence; Step 6 is the program owner's plan."
+    },
+    {
+      "family": "finance-contracts",
+      "decisionKind": "service-design",
+      "relevance": "occasional",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement",
+        "dsd-practice-rights"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "finance-contracts",
+      "decisionKind": "eligibility",
+      "relevance": "occasional",
+      "startStep": 2,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "questions-about-the-steps-time-and-effort-a-process-requires",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "finance-contracts",
+      "decisionKind": "notices",
+      "relevance": "occasional",
+      "startStep": 3,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "checklist-for-changing-a-form-notice-or-letter",
+        "language-access-checklist",
+        "plain-language-and-accessible-documents-checklist"
+      ],
+      "adsaGoals": [
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "finance-contracts",
+      "decisionKind": "provider-rates",
+      "relevance": "primary",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dsd-practice-funding",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "finance-contracts",
+      "decisionKind": "contracts-grants",
+      "relevance": "primary",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "dc-l26-equity-in-grants-and-contracting",
+        "dsd-practice-funding"
+      ],
+      "adsaGoals": [
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community",
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "finance-contracts",
+      "decisionKind": "engagement",
+      "relevance": "occasional",
+      "startStep": 3,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "dsd-practice-outreach",
+        "ipe-15-stakeholder-partnership",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why"
+      ],
+      "adsaGoals": [
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "finance-contracts",
+      "decisionKind": "data-evaluation",
+      "relevance": "secondary",
+      "startStep": 2,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data",
+        "dc-l44-centering-people-with-disabilities-in-decision-m--use-experience-and-other-evidence-without-overstat"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "finance-contracts",
+      "decisionKind": "workforce",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "inclusive-hiring-lifecycle-eight-stages-from-role-design-to-outcomes",
+        "dsd-practice-accessible-hiring",
+        "team-climate-action-plan-template"
+      ],
+      "adsaGoals": [
+        "equity-goal-3",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "finance-contracts",
+      "decisionKind": "technology",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "ipe-16-digital-equity-technology--sign-ins-privacy-and-the-words-on-the-screen",
+        "di-inclusive-policy-procurement-technology",
+        "dc-s61-why-digital-accessibility-matters"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "finance-contracts",
+      "decisionKind": "individual-planning",
+      "relevance": "occasional",
+      "startStep": null,
+      "track": "pause",
+      "start": "/learn/equity-toolkit/curriculum/02",
+      "lesson": "/learn/equity-toolkit/curriculum/01",
+      "resources": [
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "manual-companion-protocol",
+        "dsd-practice-person-centered",
+        "community-based-services-manual-guide-to-encouraging-informed-choice-and-discuss"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "finance-contracts",
+      "decisionKind": "oversight",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "pi-equitable-oversight-design--due-process-notice-appeal-rights-and-continuity-of",
+        "ipe-32-complaints-incident-learning"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "finance-contracts",
+      "decisionKind": "budget-legislative",
+      "relevance": "primary",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dc-l25-equity-in-legislative-proposals-and-fiscal-notes--separate-the-proposal-equity-inquiry-and-fiscal-es",
+        "department-of-human-services-equity-policy-policy-summary"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "finance-contracts",
+      "decisionKind": "implementation",
+      "relevance": "secondary",
+      "startStep": 5,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-5",
+      "lesson": "/learn/equity-toolkit#lesson-9",
+      "resources": [
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "equity-implementation-work-plan",
+        "dc-l29-equity-in-transitions-and-implementation-timelin--coordinate-dependencies-without-promising-an-excep",
+        "dc-t83-partnering-with-counties-and-lead-agencies"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "finance-contracts",
+      "decisionKind": "review-results",
+      "relevance": "occasional",
+      "startStep": 6,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-6",
+      "lesson": "/learn/equity-toolkit#lesson-12",
+      "resources": [
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+        "dsd-practice-data",
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-continuous-learning",
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "enterprise-services",
+      "decisionKind": "service-design",
+      "relevance": "occasional",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "plain-language-and-accessible-documents-checklist",
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement",
+        "dsd-practice-rights"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "enterprise-services",
+      "decisionKind": "eligibility",
+      "relevance": "occasional",
+      "startStep": 2,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "plain-language-and-accessible-documents-checklist",
+        "questions-about-the-steps-time-and-effort-a-process-requires",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "enterprise-services",
+      "decisionKind": "notices",
+      "relevance": "primary",
+      "startStep": 3,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "plain-language-and-accessible-documents-checklist",
+        "checklist-for-changing-a-form-notice-or-letter",
+        "language-access-checklist",
+        "dsd-practice-communication"
+      ],
+      "adsaGoals": [
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "enterprise-services",
+      "decisionKind": "provider-rates",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "plain-language-and-accessible-documents-checklist",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dsd-practice-funding",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "enterprise-services",
+      "decisionKind": "contracts-grants",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "plain-language-and-accessible-documents-checklist",
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "dc-l26-equity-in-grants-and-contracting",
+        "dsd-practice-funding"
+      ],
+      "adsaGoals": [
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community",
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "enterprise-services",
+      "decisionKind": "engagement",
+      "relevance": "primary",
+      "startStep": 3,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "plain-language-and-accessible-documents-checklist",
+        "dsd-practice-outreach",
+        "ipe-15-stakeholder-partnership",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why"
+      ],
+      "adsaGoals": [
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "enterprise-services",
+      "decisionKind": "data-evaluation",
+      "relevance": "occasional",
+      "startStep": 2,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "plain-language-and-accessible-documents-checklist",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data",
+        "dc-l44-centering-people-with-disabilities-in-decision-m--use-experience-and-other-evidence-without-overstat"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "enterprise-services",
+      "decisionKind": "workforce",
+      "relevance": "primary",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "plain-language-and-accessible-documents-checklist",
+        "inclusive-hiring-lifecycle-eight-stages-from-role-design-to-outcomes",
+        "dsd-practice-accessible-hiring",
+        "team-climate-action-plan-template"
+      ],
+      "adsaGoals": [
+        "equity-goal-3",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "enterprise-services",
+      "decisionKind": "technology",
+      "relevance": "secondary",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "plain-language-and-accessible-documents-checklist",
+        "ipe-16-digital-equity-technology--sign-ins-privacy-and-the-words-on-the-screen",
+        "di-inclusive-policy-procurement-technology",
+        "dc-s61-why-digital-accessibility-matters"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "enterprise-services",
+      "decisionKind": "individual-planning",
+      "relevance": "occasional",
+      "startStep": null,
+      "track": "pause",
+      "start": "/learn/equity-toolkit/curriculum/02",
+      "lesson": "/learn/equity-toolkit/curriculum/01",
+      "resources": [
+        "plain-language-and-accessible-documents-checklist",
+        "manual-companion-protocol",
+        "dsd-practice-person-centered",
+        "community-based-services-manual-guide-to-encouraging-informed-choice-and-discuss"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "enterprise-services",
+      "decisionKind": "oversight",
+      "relevance": "secondary",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "plain-language-and-accessible-documents-checklist",
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "pi-equitable-oversight-design--due-process-notice-appeal-rights-and-continuity-of",
+        "ipe-32-complaints-incident-learning"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "enterprise-services",
+      "decisionKind": "budget-legislative",
+      "relevance": "secondary",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "plain-language-and-accessible-documents-checklist",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dc-l25-equity-in-legislative-proposals-and-fiscal-notes--separate-the-proposal-equity-inquiry-and-fiscal-es",
+        "department-of-human-services-equity-policy-policy-summary"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "enterprise-services",
+      "decisionKind": "implementation",
+      "relevance": "occasional",
+      "startStep": 5,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-5",
+      "lesson": "/learn/equity-toolkit#lesson-9",
+      "resources": [
+        "plain-language-and-accessible-documents-checklist",
+        "equity-implementation-work-plan",
+        "dc-l29-equity-in-transitions-and-implementation-timelin--coordinate-dependencies-without-promising-an-excep",
+        "dc-t83-partnering-with-counties-and-lead-agencies"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "enterprise-services",
+      "decisionKind": "review-results",
+      "relevance": "occasional",
+      "startStep": 6,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-6",
+      "lesson": "/learn/equity-toolkit#lesson-12",
+      "resources": [
+        "plain-language-and-accessible-documents-checklist",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+        "dsd-practice-data",
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-continuous-learning",
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "admin-support",
+      "decisionKind": "service-design",
+      "relevance": "occasional",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "language-access-checklist",
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement",
+        "dsd-practice-rights"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "admin-support",
+      "decisionKind": "eligibility",
+      "relevance": "occasional",
+      "startStep": 2,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "language-access-checklist",
+        "questions-about-the-steps-time-and-effort-a-process-requires",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "admin-support",
+      "decisionKind": "notices",
+      "relevance": "primary",
+      "startStep": 3,
+      "track": "pause",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "language-access-checklist",
+        "checklist-for-changing-a-form-notice-or-letter",
+        "plain-language-and-accessible-documents-checklist",
+        "dsd-practice-communication"
+      ],
+      "adsaGoals": [
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "admin-support",
+      "decisionKind": "provider-rates",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "language-access-checklist",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dsd-practice-funding",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "admin-support",
+      "decisionKind": "contracts-grants",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "language-access-checklist",
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "dc-l26-equity-in-grants-and-contracting",
+        "dsd-practice-funding"
+      ],
+      "adsaGoals": [
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community",
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "admin-support",
+      "decisionKind": "engagement",
+      "relevance": "secondary",
+      "startStep": 3,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "language-access-checklist",
+        "dsd-practice-outreach",
+        "ipe-15-stakeholder-partnership",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why"
+      ],
+      "adsaGoals": [
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "admin-support",
+      "decisionKind": "data-evaluation",
+      "relevance": "occasional",
+      "startStep": 2,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "language-access-checklist",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data",
+        "dc-l44-centering-people-with-disabilities-in-decision-m--use-experience-and-other-evidence-without-overstat"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "admin-support",
+      "decisionKind": "workforce",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "language-access-checklist",
+        "inclusive-hiring-lifecycle-eight-stages-from-role-design-to-outcomes",
+        "dsd-practice-accessible-hiring",
+        "team-climate-action-plan-template"
+      ],
+      "adsaGoals": [
+        "equity-goal-3",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "admin-support",
+      "decisionKind": "technology",
+      "relevance": "secondary",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "language-access-checklist",
+        "ipe-16-digital-equity-technology--sign-ins-privacy-and-the-words-on-the-screen",
+        "di-inclusive-policy-procurement-technology",
+        "dc-s61-why-digital-accessibility-matters"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "admin-support",
+      "decisionKind": "individual-planning",
+      "relevance": "primary",
+      "startStep": null,
+      "track": "pause",
+      "start": "/learn/equity-toolkit/curriculum/02",
+      "lesson": "/learn/equity-toolkit/curriculum/01",
+      "resources": [
+        "language-access-checklist",
+        "manual-companion-protocol",
+        "dsd-practice-person-centered",
+        "community-based-services-manual-guide-to-encouraging-informed-choice-and-discuss"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ],
+      "note": "Scheduling interpreters, answering calls and routing requests: use the pause and the language access checklist."
+    },
+    {
+      "family": "admin-support",
+      "decisionKind": "oversight",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "language-access-checklist",
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "pi-equitable-oversight-design--due-process-notice-appeal-rights-and-continuity-of",
+        "ipe-32-complaints-incident-learning"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "admin-support",
+      "decisionKind": "budget-legislative",
+      "relevance": "occasional",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "language-access-checklist",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dc-l25-equity-in-legislative-proposals-and-fiscal-notes--separate-the-proposal-equity-inquiry-and-fiscal-es",
+        "department-of-human-services-equity-policy-policy-summary"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "admin-support",
+      "decisionKind": "implementation",
+      "relevance": "occasional",
+      "startStep": 5,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-5",
+      "lesson": "/learn/equity-toolkit#lesson-9",
+      "resources": [
+        "language-access-checklist",
+        "equity-implementation-work-plan",
+        "dc-l29-equity-in-transitions-and-implementation-timelin--coordinate-dependencies-without-promising-an-excep",
+        "dc-t83-partnering-with-counties-and-lead-agencies"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "admin-support",
+      "decisionKind": "review-results",
+      "relevance": "occasional",
+      "startStep": 6,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-6",
+      "lesson": "/learn/equity-toolkit#lesson-12",
+      "resources": [
+        "language-access-checklist",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+        "dsd-practice-data",
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-continuous-learning",
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "technology-partners",
+      "decisionKind": "service-design",
+      "relevance": "occasional",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "dc-s61-why-digital-accessibility-matters",
+        "operational-equity-review-canvas-eight-steps-for-any-decision",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement",
+        "dsd-practice-rights"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "technology-partners",
+      "decisionKind": "eligibility",
+      "relevance": "occasional",
+      "startStep": 2,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "dc-s61-why-digital-accessibility-matters",
+        "questions-about-the-steps-time-and-effort-a-process-requires",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "technology-partners",
+      "decisionKind": "notices",
+      "relevance": "secondary",
+      "startStep": 3,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "dc-s61-why-digital-accessibility-matters",
+        "checklist-for-changing-a-form-notice-or-letter",
+        "language-access-checklist",
+        "plain-language-and-accessible-documents-checklist"
+      ],
+      "adsaGoals": [
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "technology-partners",
+      "decisionKind": "provider-rates",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "dc-s61-why-digital-accessibility-matters",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dsd-practice-funding",
+        "equity-impact-questions-for-policy-budget-technology-and-procurement"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "technology-partners",
+      "decisionKind": "contracts-grants",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "dc-s61-why-digital-accessibility-matters",
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "dc-l26-equity-in-grants-and-contracting",
+        "dsd-practice-funding"
+      ],
+      "adsaGoals": [
+        "equity-goal-5"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community",
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "technology-partners",
+      "decisionKind": "engagement",
+      "relevance": "occasional",
+      "startStep": 3,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-3",
+      "lesson": "/learn/equity-toolkit#lesson-6",
+      "resources": [
+        "dc-s61-why-digital-accessibility-matters",
+        "dsd-practice-outreach",
+        "ipe-15-stakeholder-partnership",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why"
+      ],
+      "adsaGoals": [
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-community"
+      ]
+    },
+    {
+      "family": "technology-partners",
+      "decisionKind": "data-evaluation",
+      "relevance": "secondary",
+      "startStep": 2,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-2",
+      "lesson": "/learn/equity-toolkit#lesson-5",
+      "resources": [
+        "dc-s61-why-digital-accessibility-matters",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data",
+        "dc-l44-centering-people-with-disabilities-in-decision-m--use-experience-and-other-evidence-without-overstat"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "technology-partners",
+      "decisionKind": "workforce",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "dc-s61-why-digital-accessibility-matters",
+        "inclusive-hiring-lifecycle-eight-stages-from-role-design-to-outcomes",
+        "dsd-practice-accessible-hiring",
+        "team-climate-action-plan-template"
+      ],
+      "adsaGoals": [
+        "equity-goal-3",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "technology-partners",
+      "decisionKind": "technology",
+      "relevance": "primary",
+      "startStep": 4,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "dc-s61-why-digital-accessibility-matters",
+        "ipe-16-digital-equity-technology--sign-ins-privacy-and-the-words-on-the-screen",
+        "di-inclusive-policy-procurement-technology"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "technology-partners",
+      "decisionKind": "individual-planning",
+      "relevance": "occasional",
+      "startStep": null,
+      "track": "pause",
+      "start": "/learn/equity-toolkit/curriculum/02",
+      "lesson": "/learn/equity-toolkit/curriculum/01",
+      "resources": [
+        "dc-s61-why-digital-accessibility-matters",
+        "manual-companion-protocol",
+        "dsd-practice-person-centered",
+        "community-based-services-manual-guide-to-encouraging-informed-choice-and-discuss"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-6"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "technology-partners",
+      "decisionKind": "oversight",
+      "relevance": "occasional",
+      "startStep": 4,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-4",
+      "lesson": "/learn/equity-toolkit#lesson-7",
+      "resources": [
+        "dc-s61-why-digital-accessibility-matters",
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "pi-equitable-oversight-design--due-process-notice-appeal-rights-and-continuity-of",
+        "ipe-32-complaints-incident-learning"
+      ],
+      "adsaGoals": [
+        "equity-goal-1"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans"
+      ]
+    },
+    {
+      "family": "technology-partners",
+      "decisionKind": "budget-legislative",
+      "relevance": "occasional",
+      "startStep": 1,
+      "track": "full",
+      "start": "/learn/equity-toolkit#analysis-1",
+      "lesson": "/learn/equity-toolkit#lesson-4",
+      "resources": [
+        "dc-s61-why-digital-accessibility-matters",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "dc-l25-equity-in-legislative-proposals-and-fiscal-notes--separate-the-proposal-equity-inquiry-and-fiscal-es",
+        "department-of-human-services-equity-policy-policy-summary"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-2"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-centering-equity-dhs"
+      ]
+    },
+    {
+      "family": "technology-partners",
+      "decisionKind": "implementation",
+      "relevance": "primary",
+      "startStep": 5,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-5",
+      "lesson": "/learn/equity-toolkit#lesson-9",
+      "resources": [
+        "dc-s61-why-digital-accessibility-matters",
+        "equity-implementation-work-plan",
+        "dc-l29-equity-in-transitions-and-implementation-timelin--coordinate-dependencies-without-promising-an-excep",
+        "dc-t83-partnering-with-counties-and-lead-agencies"
+      ],
+      "adsaGoals": [
+        "equity-goal-6",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-centering-equity-minnesotans",
+        "eco-continuous-learning"
+      ]
+    },
+    {
+      "family": "technology-partners",
+      "decisionKind": "review-results",
+      "relevance": "occasional",
+      "startStep": 6,
+      "track": "scan",
+      "start": "/learn/equity-toolkit#analysis-6",
+      "lesson": "/learn/equity-toolkit#lesson-12",
+      "resources": [
+        "dc-s61-why-digital-accessibility-matters",
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+        "dsd-practice-data",
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies"
+      ],
+      "adsaGoals": [
+        "equity-goal-1",
+        "equity-goal-4"
+      ],
+      "ecosystemGoals": [
+        "eco-continuous-learning",
+        "eco-centering-community"
+      ]
+    }
+  ]
+}

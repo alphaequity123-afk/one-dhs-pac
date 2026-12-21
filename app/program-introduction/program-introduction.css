@@ -25,3 +25,7 @@
 .introduction-short details { margin-top: .4rem; }
 .introduction-short summary { cursor: pointer; font-weight: 600; }
 .introduction-short-next { margin: .8rem 0 0; color: #405a73; }
+
+/* "Where this program sits": the equity chain, outside the narrated segments. */
+.introduction-chain summary { cursor: pointer; font-weight: 700; padding-block: .4rem; }
+.introduction-chain .equity-chain { display: grid; gap: .5rem; padding-left: 1.5rem; }
