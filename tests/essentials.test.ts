@@ -157,7 +157,10 @@ describe("One DSD Essentials", () => {
       for (const [, set] of html.matchAll(/srcset="([^"]+)"/g))
         for (const entry of set.split(",")) {
           const [asset] = entry.trim().split(/\s+/);
-          expect(existsSync("public" + asset)).toBe(true);
+          // A picture offered through the image resizer names its source file; that file must exist, at a width the resizer accepts.
+          const resized = /^\/_next\/image\?url=([^&]+)&amp;w=(\d+)&amp;q=75$/.exec(asset);
+          if (resized) expect([640, 750, 828, 1080, 1200, 1920, 2048, 3840]).toContain(Number(resized[2]));
+          expect(existsSync("public" + (resized ? decodeURIComponent(resized[1]) : asset))).toBe(true);
         }
       for (const [, set] of html.matchAll(/srcset="(\/essentials\/[^"]+\.avif[^"]*)"/g))
         expect(set).toMatch(/ 3840w$/);
@@ -231,7 +234,7 @@ it("labels every control on the compact pages in words, with no icons (owner, 20
   expect(render("start")).toContain("<summary>Dignity</summary>");
   // Home shows the approved team photograph; the welcome video is retired (owner, 2026-12-20).
   const home = render("home");
-  expect(home).toContain('<img class="team-photo" src="/images/home/people-access-culture-hero-team-4k.jpg"');
+  expect(home).toContain('<img class="team-photo" src="/_next/image?url=%2Fimages%2Fhome%2Fpeople-access-culture-hero-team-4k.jpg&amp;w=1200&amp;q=75"');
   expect(home).not.toMatch(/one-dsd-welcome|This is an avatar|close-video|data-open="transcript"/);
   expect(home).toContain('<a href="/program-introduction">Read the introduction</a>');
   const css = readFileSync(new URL("../public/essentials/style.css", import.meta.url), "utf8");
@@ -244,7 +247,14 @@ it("labels every control on the compact pages in words, with no icons (owner, 20
 });
 
 it("keeps the full landing image, round header controls and credit on the compact pages", () => {
-  expect(render("home")).toContain("/images/home/people-access-culture-hero-team-4k.jpg");
+  // The landing image is the same approved picture. A phone is sent a copy sized for its screen; large screens get the full size.
+  const home = render("home");
+  expect(home).toContain('class="team-photo" src="/_next/image?url=%2Fimages%2Fhome%2Fpeople-access-culture-hero-team-4k.jpg&amp;w=1200&amp;q=75"');
+  expect(home).toContain("people-access-culture-hero-team-4k.jpg&amp;w=640&amp;q=75 640w");
+  expect(home).toContain("people-access-culture-hero-team-4k.jpg&amp;w=3840&amp;q=75 3840w");
+  expect(home).toContain('sizes="(max-width: 820px) 100vw, 60vw" width="3840" height="2560" fetchpriority="high"');
+  expect(home).not.toContain('src="/images/home/people-access-culture-hero-team-4k.jpg"');
+  expect(render("home", { portable: true })).toContain('class="team-photo" src="/images/home/people-access-culture-hero-team-4k.jpg"');
   expect(render("home")).toContain("A place to learn, practice and act.");
   expect(render("home")).not.toContain("A place to learn, plan and act.");
   for (const view of views) {
