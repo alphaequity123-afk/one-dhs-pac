@@ -1,0 +1,7 @@
+{
+  "extends": "../tsconfig.base.json",
+  // app.ts loads the shared preference module at its public address; profile.d.ts declares what it uses.
+  "compilerOptions": { "paths": { "/profile.js": ["./profile.d.ts"] } },
+  // Page scripts: TypeScript's DOM libraries, as prepared by scripts/browser/build.mjs (prepareDomLibrary).
+  "include": ["*.ts", "../../node_modules/.cache/browser-ts/lib.dom.d.ts", "../../node_modules/.cache/browser-ts/lib.dom.iterable.d.ts"]
+}

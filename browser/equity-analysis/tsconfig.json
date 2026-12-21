@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.base.json",
+  // The page's data scripts are checked against types.d.ts as they are, without being converted.
+  "compilerOptions": { "allowJs": true, "checkJs": true },
+  "include": [
+    "*.ts",
+    // Page scripts: TypeScript's DOM libraries, as prepared by scripts/browser/build.mjs (prepareDomLibrary).
+    "../../node_modules/.cache/browser-ts/lib.dom.d.ts",
+    "../../node_modules/.cache/browser-ts/lib.dom.iterable.d.ts",
+    "../../public/equity-analysis/course-data.js",
+    "../../public/equity-analysis/briefs.js",
+    "../../public/equity-analysis/readings.js",
+    "../../public/equity-analysis/topics.js"
+  ]
+}
