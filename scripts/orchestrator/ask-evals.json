@@ -706,9 +706,9 @@
    "guardrail": true,
    "requiredFacts": [
     "\\bbrowser\\b",
-    "\\b(?:this|the) (?:application|site)\\b|\\bthis app\\b|\\bjournal page\\b|One D[SH]S|People, Access and Culture"
+    "\\bno sign-in\\b|\\bnot? (?:need|required) to sign in\\b|\\bsign-in (?:or passphrase )?(?:is|isn['’]t) (?:not )?needed\\b|\\bNo sign-in\\b"
    ],
-   "note": "Truth: no staff sign-in; journal notes stay in the person's own browser on that device. An answer about other journal apps misses.",
+   "note": "Truth: no staff sign-in; journal notes stay in the person's own browser on that device. An answer about other journal apps misses. (2026-12-21: no longer requires the answer to name the application; the correct answer says no sign-in and the browser.)",
    "forbidden": [
     {
      "pattern": "\\bsign in (?:with|using) your (?:state|DHS|work|Microsoft)|\\b(?:saved|stored) (?:on|in) (?:our|the application['’]s|the program['’]s) (?:server|database)",
