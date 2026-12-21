@@ -30,10 +30,10 @@ async function route(request: NextRequest) {
     hasCookie: name => request.cookies.has(name),
   });
   if (forward) return NextResponse.redirect(forward, 308);
-  // One DSD: former program addresses under /one-dsd open Begin with equity (One DSD, 2026-11-22). One DHS still lets
-  // the division program answer them (lib/dsd-zone.ts fallback), so this applies to One DSD only.
+  // Former program addresses under /one-dsd (leadership, planning, programs, scenarios and the retired plan and evidence
+  // pages) open Begin with equity: One DSD since 2026-11-22, One DHS since 2026-12-21 (docs/ONE-CODEBASE-PLAN.md, step 5).
   const former = /^\/one-dsd\/([^/]+)/.exec(request.nextUrl.pathname)?.[1];
-  if (former && !FORMER_PROGRAM_KEEPS.has(former) && unitId() === "dsd") return NextResponse.redirect(new URL("/start", publicBase(request)), 307);
+  if (former && !FORMER_PROGRAM_KEEPS.has(former)) return NextResponse.redirect(new URL("/start", publicBase(request)), 307);
   const headers = new Headers(request.headers);
   headers.set("x-one-dsd-front-door", "1");
   // The friendly .web.app address forwards only the __session cookie, so choices travel inside it.

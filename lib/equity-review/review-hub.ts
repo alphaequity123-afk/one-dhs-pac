@@ -80,7 +80,8 @@ export const REVIEW_GUIDANCE = {
   links: [
     { label: "Research and policy analysis", note: "Consultant sign-in required", href: "/consultant/analysis" },
     { label: "DHS equity policy", href: "/equity-policy" },
-    { label: "Planning and reviewing progress", href: "/one-dsd/planning" },
+    // The original linked its One DSD planning page, which now opens Begin with equity (proxy.ts, plan step 5).
+    { label: "Begin with equity", href: "/start" },
     { label: "Support and guidance", href: "/support/right-person" },
   ],
 } as const;

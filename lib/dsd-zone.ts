@@ -17,8 +17,9 @@
  *   application answers today that the remaining lines would no longer send it.
  *
  * Steps 1 and 3 have no line: step 1 is this list, and the media step 3 moves answers from this application first
- * once moved, whatever the list says. The last line (media and files shared by every original page) goes at the
- * switch-off, step 14.
+ * once moved, whatever the list says. Steps 5 and 12 removed theirs on 2026-12-21: their addresses are redirects of this
+ * application (lib/old-addresses.ts and the /one-dsd rule in proxy.ts). The last line (media and files shared by every
+ * original page) goes at the switch-off, step 14.
  *
  * Two server-to-server calls reach the original application directly through DHS_DSD_ZONE_ORIGIN, not through this
  * list, and keep working whatever it holds: the community brief download (lib/downloads/community-brief.ts, its
@@ -28,7 +29,6 @@
 export const ORIGINAL_APPLICATION_GROUPS: ReadonlyArray<{ step: number; group: string; prefixes: readonly string[] }> = [
   { step: 2, group: "Ask's voice", prefixes: ["/api/ask/read-aloud", "/api/ask/voice", "/api/ask/transcribe", "/api/ask/export"] },
   { step: 4, group: "Old course, lesson, reading, library, resource, policy, share, podcast and search addresses", prefixes: ["/courses", "/c", "/ci", "/learn/readings", "/library", "/resources", "/community-outreach/policies", "/share", "/podcasts", "/source-reading", "/search"] },
-  { step: 5, group: "One DHS follows One DSD (on One DSD most of these already forward)", prefixes: ["/leading", "/learn/leadership-styles", "/learn/sources", "/operationalizing-equity", "/explore", "/practice-guides", "/minnesota-agencies", "/administrations", "/collections", "/one-dsd/leadership", "/one-dsd/planning", "/one-dsd/programs", "/one-dsd/scenarios", "/one-dsd/plan", "/one-dsd/evidence"] },
   { step: 6, group: "Small reference pages", prefixes: ["/understanding-dhs", "/approaches-to-equity", "/equity-framework", "/equity-policy", "/program", "/data/equity-baseline", "/employee-resource-groups", "/team-kits", "/learn/tribal-referral", "/support/right-person", "/support/directory", "/support/share-result", "/support/request", "/support/track"] },
   { step: 7, group: "Learn hub pages, learning paths and growth areas", prefixes: ["/learn/collections", "/learn/paths", "/learn/cultural-intelligence", "/learn/emotions-and-values", "/learn/diversity", "/learn/collaboration", "/learn/community-connections", "/learn/core-15", "/learn/engagement-resources", "/paths", "/growth", "/domains", "/areas/work"] },
   // Also covers /community-outreach/policies (step 4) until this line goes.
@@ -36,11 +36,10 @@ export const ORIGINAL_APPLICATION_GROUPS: ReadonlyArray<{ step: number; group: s
   { step: 9, group: "CLAS and intercultural lessons", prefixes: ["/learn/clas", "/learn/intercultural"] },
   // The recordings themselves are under /learning, in the last line.
   { step: 10, group: "Self-directed player", prefixes: ["/learn/self-directed", "/learning/self-directed"] },
-  { step: 12, group: "Old bookmarks the original application forwards", prefixes: ["/blueprint", "/communities", "/contribute", "/guided-start", "/journeys", "/learn/introduction", "/learn/foundation", "/learn/systems", "/learn/application", "/learn/foundations", "/learn/intercultural-practice", "/learn/leadership-continuity", "/learn/orientation", "/learn/systems-practice", "/my-view", "/one-dsd-team", "/orientation", "/professional-support", "/program-foundation/legacy-resources", "/toolkit-studio"] },
-  { step: 13, group: "Owner, team and contributor tools, and internal handlers", prefixes: ["/consultant", "/api/consultant", "/api/contribute", "/api/owner", "/api/page-edits", "/api/page-text", "/api/media", "/api/course-media", "/equity-workspace", "/api/equity-workspace", "/team-space", "/api/team-space", "/one-dsd/team", "/api/one-dsd", "/embedded-tools", "/api/leaders", "/api/offline", "/api/cron", "/api/connected", "/api/equity-analysis", "/api/program", "/api/intake", "/api/sp-clone-request", "/ask/study", "/home"] },
+  { step: 13, group: "Owner, team and contributor tools, and internal handlers", prefixes: ["/consultant", "/one-dsd-team", "/api/consultant", "/api/contribute", "/api/owner", "/api/page-edits", "/api/page-text", "/api/media", "/api/course-media", "/equity-workspace", "/api/equity-workspace", "/team-space", "/api/team-space", "/one-dsd/team", "/api/one-dsd", "/embedded-tools", "/api/leaders", "/api/offline", "/api/cron", "/api/connected", "/api/equity-analysis", "/api/program", "/api/intake", "/api/sp-clone-request", "/ask/study", "/home"] },
   // /api/tutor (the switched-off guided-practice helper) and /api/practice (an anonymous count, switched off) are
-  // called by original pages that other steps still have to move (leadership styles, CLAS lessons, the equity
-  // baseline); they came here from step 11 when its planning tools moved.
+  // called by original pages that other steps still have to move (CLAS lessons, the equity baseline); they came
+  // here from step 11 when its planning tools moved.
   { step: 14, group: "Media, downloads, page files and handlers every remaining original page uses", prefixes: ["/api/tutor", "/api/practice", "/images", "/videos", "/audio", "/learning", "/learning-media", "/learning-pilots", "/legacy-one-dhs-media", "/documents", "/fonts", "/pdfjs", "/data/ltss", "/toolkit-work", "/api/downloads", "/api/learn", "/audio-player.html", "/internal-standalone.css", "/program-chrome.css", "/source-link-map.json", "/standalone-shell.css", "/standalone-shell.js", "/favicon.ico"] },
 ];
 

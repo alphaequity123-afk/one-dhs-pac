@@ -22,7 +22,11 @@ describe("My work addresses on One DSD", () => {
       expect(await destination("dhs", path), path).toBeUndefined();
     }
   });
-  it("opens Your work on One DHS too, for the hub and the original's other My work pages (plan step 11)", async () => {
-    for (const path of ["/my-work", "/my-work/reflections", "/my-work/decision-records", "/my-work/explore", "/my-work/transfer"]) expect(await destination("dhs", path), path).toBe("/work");
+});
+
+/** One-codebase plan, steps 5 and 11: One DHS follows One DSD; drafts kept in the original tools go to the journal. */
+describe("My work addresses on One DHS", () => {
+  it("opens Your work for the hub, the course finder and the tools whose drafts the journal now offers", async () => {
+    for (const path of ["/my-work", "/my-work/explore", "/my-work/reflections", "/my-work/decision-records", "/my-work/transfer"]) expect(await destination("dhs", path), path).toBe("/work");
   });
 });
