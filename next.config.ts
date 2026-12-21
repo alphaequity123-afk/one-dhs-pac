@@ -3,6 +3,8 @@ import { dsdZoneRewrites } from "./lib/dsd-zone";
 import { retiredAreaSlugs } from "./lib/leadership/areas";
 import { unitRedirects } from "./lib/unit-redirects";
 import { unitId } from "./lib/unit";
+import { collaborationRedirects } from "./lib/learning/collaboration";
+import { referencePageRedirects } from "./lib/reference-pages/redirects";
 import image4k from "./lib/image-4k-map.json";
 import { staticCacheHeaders } from "./lib/static-cache";
 import { securityHeaders } from "./lib/security-headers";
@@ -52,6 +54,10 @@ const nextConfig: NextConfig = {
       // Addresses each site sends to its own page (lib/unit-redirects.ts): on One DHS, pages that would otherwise
       // fall through to the One DSD program.
       ...unitRedirects(unitId(process.env.PAC_UNIT)),
+      // Reference pages whose text the catalog already holds open their /r/ record (docs/ONE-CODEBASE-PLAN.md, step 6).
+      ...referencePageRedirects(),
+      // Each choice on Teams and Cross-Collaboration is a page built ahead of time (lib/learning/collaboration.ts).
+      ...collaborationRedirects(),
       // Lesson addresses from before the toolkit course was rebuilt open the course.
       { source: "/courses/dhs-equity-analysis-toolkit/:lesson(ea-[a-z-]+)", destination: "/courses/dhs-equity-analysis-toolkit", permanent: false },
       // Collections open in the Library (owner 2026-11-29: no page-not-found).
