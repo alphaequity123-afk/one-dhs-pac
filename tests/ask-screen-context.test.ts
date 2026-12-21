@@ -25,3 +25,19 @@ describe("Ask Live: what is on the person's screen", () => {
     expect(parsed.pageText.length).toBe(24000);
   });
 });
+
+// Ported from the December 2026 private-work change: personal pages never become Ask context,
+// in written answers (the Ask route drops the screen) or in spoken ones (live setup ignores it).
+describe("Ask Live: personal pages are never page context", async () => {
+  const { liveSetup } = await import("../lib/ask/live-setup");
+  const { publicScreenPath } = await import("../lib/ask/screen-policy");
+  const spoken = (path: string) => liveSetup({ family: null, area: null }, "test-project", false, { ...screen, path }).setup.systemInstruction.parts[0].text;
+  it("keeps the journal, privacy settings and Ask out, including from old or altered clients", () => {
+    expect(spoken(screen.path)).toContain(screen.text);
+    for (const path of ["/journal", "/journal/x", "/personal-settings", "/JOURNAL", "/journa%6C", "/ask", "//example.org/", "/learn?draft=private", "/x/../journal", "/manage"]) {
+      expect(publicScreenPath(path)).toBe(false);
+      expect(spoken(path)).not.toContain(screen.text);
+    }
+    expect(publicScreenPath("/learn/leadership")).toBe(true);
+  });
+});

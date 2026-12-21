@@ -272,8 +272,8 @@ export function render(view: View, options: Options = {}) {
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
  <title>${esc(hub.title)} · One DHS People, Access and Culture</title>
  <meta name="description" content="${esc(hub.lead)}"><link rel="canonical" href="${original + (view === "communities" ? "/library?collection=minnesota-communities" : path)}">
- <link rel="stylesheet" href="/essentials/style.css"><script src="/essentials/app.js" defer></script><link rel="stylesheet" href="/essentials/guides.css"><script defer src="/essentials/guides.js"></script></head>
- <body data-view="${view}" data-path="${path}">
+ <link rel="stylesheet" href="/essentials/style.css"><link rel="stylesheet" href="/personal.css"><script src="/essentials/app.js" defer></script><link rel="stylesheet" href="/essentials/guides.css"><script defer src="/essentials/guides.js"></script></head>
+ <body data-program="dhs" data-view="${view}" data-path="${path}">
  <a class="skip" href="#main">Skip to main content</a>
  <header class="mast"><div class="wrap top"><a href="${href("/")}" class="brand" aria-label="One DHS People, Access and Culture home">
  <img src="/essentials/logo.webp" srcset="/essentials/logo.webp 1x, /essentials/logo-2x.webp 2x, /essentials/logo-3x.webp 3x" width="340" height="72" alt="Minnesota Department of Human Services">
@@ -290,7 +290,7 @@ export function render(view: View, options: Options = {}) {
  <p class="tagline">A place to learn, practice and act.</p>
  <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
  <a class="primary" href="${href(target)}">${cta}</a></div>
- </section>` : `<div class="banner"><div class="wrap hero">
+ </section>${portable ? "" : '<div id="personal-welcome" data-private></div>'}` : `<div class="banner"><div class="wrap hero">
  <div class="intro"><div class="eyebrow">${subnav}</div><h1>${esc(hub.title)}</h1>
  <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${cta}</a></div>
  <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
@@ -303,7 +303,7 @@ export function render(view: View, options: Options = {}) {
  </section></div>
  </main>
  <footer><div class="wrap"><div class="footer-row"><strong>One DHS <span>People, Access and Culture</span></strong>
- ${link("Support", "/support")}${link("Accessibility", "/accessibility")}<a href="${full}">Full page</a>
+ ${link("Support", "/support")}${link("Accessibility", "/accessibility")}${link("Your name and privacy", "/personal-settings")}<a href="${full}">Full page</a>
  ${feedback ? '<button data-open="feedback-dialog">Page feedback</button>' : ""}
  <details><summary>All resources</summary><ul>${rows(reference)}</ul></details></div></div></footer>
  ${menu}${search}${media}${idea}${feedback}${saved}<div id="toast" class="toast" role="status"></div>

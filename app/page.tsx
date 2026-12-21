@@ -7,6 +7,7 @@ import { getStyle, styleHref } from "@/lib/leadership/styles";
 import { EQUITY_ZONES } from "@/lib/leadership/styles/equity";
 import { LandingActions } from "@/components/landing-actions";
 import { finderTasks } from "@/lib/task-finder";
+import { PersonalWelcome } from "@/components/personal-welcome";
 
 export const dynamic = "force-dynamic";
 
@@ -60,6 +61,7 @@ export default function HomePage() {
         <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
       </div>
     </section>
+    <PersonalWelcome unit={unit.id} />
     <LandingActions tasks={finderTasks(unit)} />
     <div className="pilot-wrap">
       <div className="home-first"><ul className="home-doors">

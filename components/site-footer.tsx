@@ -28,6 +28,7 @@ const LINKS: Record<"dhs" | "dsd", { explore: FooterLink[]; help: FooterLink[] }
       { href: "/support", label: "Support" },
       { href: "/about", label: "About" },
       { href: "/site-map", label: "Site map" },
+      { href: "/personal-settings", label: "Your name and privacy" },
     ],
   },
   dsd: {
@@ -54,6 +55,7 @@ const LINKS: Record<"dhs" | "dsd", { explore: FooterLink[]; help: FooterLink[] }
       { href: "/about", label: "About" },
       { href: "/program-foundation", label: "Program charter" },
       { href: "/site-map", label: "Site map" },
+      { href: "/personal-settings", label: "Your name and privacy" },
     ],
   },
 };
