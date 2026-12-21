@@ -1,6 +1,6 @@
 {
   "format": "original-files-v1",
-  "about": "Every file the original One DSD application served at the addresses this application now answers from its media bucket (lib/media/original-files.ts). Each entry: address without the leading slash, bytes, sha256 of the file in the original release; for an address the original answered with another file (its 4K picture upgrade and the replaced cover list), two more values give the bytes and sha256 actually served. Built from the original repository (config/railway-release-assets.json, config/reviewed-public-assets, config/standalone-public-overrides, tracked public files, lib/content/image-4k-paths.json) on 2026-12-21, less the 89 old player data addresses that redirect (data/media/self-directed-redirects.json), plus four player data files the original serves that no list names.",
+  "about": "Every file the original One DSD application served at the addresses this application now answers from its media bucket (lib/media/original-files.ts). Each entry: address without the leading slash, bytes, sha256 of the file in the original release; for an address the original answered with another file (its 4K picture upgrade and the replaced cover list), two more values give the bytes and sha256 actually served. Built from the original repository (config/railway-release-assets.json, config/reviewed-public-assets, config/standalone-public-overrides, tracked public files, lib/content/image-4k-paths.json) on 2026-12-21, less the 89 old player data addresses that redirect (data/media/self-directed-redirects.json).",
   "files": [
     ["audio-player.html",2869,"bfc35353ff94e0f0ba953d7d08b5c1f4ced220aaf2eff65e3d479305f5f7e297"],
     ["audio/ONE-DSD-AUDIO-BROWSER.html",4189,"3f914a4d31c3495bd188a7bbc57f084322c7cb4954c8c748559349f30f70f568"],
@@ -7979,7 +7979,6 @@
     ["learning/self-directed/data/F09-5b2a42bdcf09.json",42422,"5b2a42bdcf0934921823c1792bc7ea9543530a3cca8fe99e84915839385212b7"],
     ["learning/self-directed/data/F10-d1631760f072.json",41034,"d1631760f072ddc08f9f42ed6235032f52d4b53366650f1d4b4d05d029417d95"],
     ["learning/self-directed/data/F11-7ef7b5ad16a1.json",36094,"7ef7b5ad16a1a90faa5432446e28c08d971d851c09e3a7ea25103810001132bf"],
-    ["learning/self-directed/data/F11-7ef7b5ad16a1.json",36094,"7ef7b5ad16a1a90faa5432446e28c08d971d851c09e3a7ea25103810001132bf"],
     ["learning/self-directed/data/F12-79d87f7a2fa2.json",42005,"79d87f7a2fa285a090d27475b17681cd27241432b54d16c8016d509b2bd12ec2"],
     ["learning/self-directed/data/F13-16605716f458.json",41160,"16605716f4587eba3cde57f9881d8b1d851c6dbf568d2a8cd65943d56988783d"],
     ["learning/self-directed/data/F14-307e66a5d15f.json",41831,"307e66a5d15fe3c553da2d326a989662259cd7db28c8509f09d9a4f6e5339978"],
@@ -7990,7 +7989,6 @@
     ["learning/self-directed/data/F19-84d40b18a663.json",43168,"84d40b18a663d5cec77abedb2c11493d7c49c5f9463d8ff9992eeb7aa2d2f9b0"],
     ["learning/self-directed/data/F20-a5151267dde3.json",43437,"a5151267dde3b643769110c4790a4325db8ab9b89ff6e8e546b1b6948be26d39"],
     ["learning/self-directed/data/F21-3645121b8f85.json",43655,"3645121b8f855ba5b57638afac7ac58b5848e1d50532b5b72958dc004cd48d50"],
-    ["learning/self-directed/data/F22-e944a60d251f.json",36118,"e944a60d251f6b9a92e4e0bba2839687e302f42c28798755e1b5a50f3f0666df"],
     ["learning/self-directed/data/F22-e944a60d251f.json",36118,"e944a60d251f6b9a92e4e0bba2839687e302f42c28798755e1b5a50f3f0666df"],
     ["learning/self-directed/data/F23-81391dcc53db.json",44369,"81391dcc53dbf574e21d691c0b0b047bdb3b8887e15c933d216dad1088fc5ccf"],
     ["learning/self-directed/data/F23-e430e9909e05.json",36773,"33ddc9621f054b3a938a0866b13b7eb8ea98390f243d0db95adb04b413a32c45"],
@@ -8019,8 +8017,6 @@
     ["learning/self-directed/data/I21-04910c1fca9a.json",42710,"04910c1fca9ad084c317cd2d056925d017930ebd9d0b086815f526f4c3e33d33"],
     ["learning/self-directed/data/I22-a76a3091d3dc.json",43224,"a76a3091d3dcbde3edaeca4a1350da614ed46cb5ed3a80fe8acab305e34ad253"],
     ["learning/self-directed/data/I23-59a3ca52f05d.json",35980,"59a3ca52f05d9115b2c5131132f5c6461e8287ed7319acf94ac4a72755fcd819"],
-    ["learning/self-directed/data/I23-59a3ca52f05d.json",35980,"59a3ca52f05d9115b2c5131132f5c6461e8287ed7319acf94ac4a72755fcd819"],
-    ["learning/self-directed/data/I24-c73641a44588.json",37075,"c73641a44588c4c1e71fe3fb1e51e7a0bbb6221cb9b6882c204c6f207a3e4fc7"],
     ["learning/self-directed/data/I24-c73641a44588.json",37075,"c73641a44588c4c1e71fe3fb1e51e7a0bbb6221cb9b6882c204c6f207a3e4fc7"],
     ["learning/self-directed/data/reading-links.json",43863,"f564d49e76e7a0ff4762083f68a9fc270426385159ee7c3c001ad1983a0cb61d"],
     ["learning/self-directed/index.html",131671,"41e5079f514ec658f41c0ea3a95fd320c385ab813fe5d9bb347bc87fb4001e52"],
