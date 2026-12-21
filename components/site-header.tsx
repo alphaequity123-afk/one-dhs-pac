@@ -45,7 +45,7 @@ export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, A
   return <><header ref={header} className="site-header" data-unit={short === "One DSD" ? "dsd" : "dhs"}>
     <a className="skip" href="#main">Skip to main content</a>
     <div className="shell brand-row">
-      <HubLink href="/" className="brand" aria-label={`${name} home`}>
+      <HubLink href="/" className="brand">
         <Image className="agency-logo" src="/images/dhs-logo.png" width={319} height={68} alt="Minnesota Department of Human Services" priority />
         <span className="brand-name"><strong>{short}</strong><span>People, Access and Culture</span></span>
       </HubLink>
