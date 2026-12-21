@@ -55,6 +55,21 @@ await check("Library", "Index health", async () => {
   return `${index.published_resources} resources, ${index.passages} passages, build ${String(body.build).slice(0, 8)}`;
 });
 
+// 1b. The live site runs the newest release (added 2026-12-21, after two deploys failed without anyone being told).
+// The release branch's newest commit is read from GitHub; a commit younger than 45 minutes may still be deploying.
+const branch = value("branch");
+if (branch) await check("Release", `Live site runs the newest ${branch}`, async () => {
+  const live = String((await (await get("/api/health/index")).json()).build ?? "");
+  const headers = { "user-agent": "one-pac-program-health", accept: "application/vnd.github+json", ...(process.env.GH_TOKEN ? { authorization: `Bearer ${process.env.GH_TOKEN}` } : {}) };
+  const head = await (await fetch(`https://api.github.com/repos/alphaequity123-afk/one-dhs-pac/commits/${encodeURIComponent(branch)}`, { headers, signal: AbortSignal.timeout(30_000) })).json();
+  const sha = String(head.sha ?? "");
+  if (!sha) throw new Error(`could not read ${branch} from GitHub`);
+  if (live === sha) return `build ${sha.slice(0, 8)}`;
+  const age = (Date.now() - Date.parse(head.commit?.committer?.date ?? "")) / 60_000;
+  if (age < 45) return `newest commit ${sha.slice(0, 8)} is ${Math.round(age)} minutes old and may still be deploying; live is ${live.slice(0, 8)}`;
+  throw new Error(`live site runs ${live.slice(0, 8)}, but ${branch} is at ${sha.slice(0, 8)} (${Math.round(age)} minutes old): the latest deploy probably failed — check Railway`);
+});
+
 // 2. Key pages.
 const unit = (await (await get("/api/health/index")).json().catch(() => ({}))).unit ?? "dsd";
 const communities = unit === "dhs" ? "/community-briefs" : "/minnesota-communities";
