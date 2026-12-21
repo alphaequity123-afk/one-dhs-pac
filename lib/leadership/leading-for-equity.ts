@@ -12,9 +12,6 @@ import { styleHref } from "@/lib/leadership/styles";
  */
 export const LEADING_FOR_EQUITY_HREF = "/learn/leadership/leading-for-equity";
 
-export const LEADING_FOR_EQUITY_PRIVACY =
-  "There’s no sign-in, and nothing here tracks who you are or reports to anyone. The application doesn’t keep the choices you make in an exercise, and any notes you write stay in your own browser. It counts only how often each page is opened in a month, never who opened it.";
-
 export type LeadingLink = { title: string; href: string; kind: "In the moment" | "Module" | "Course" | "Tool"; text: string };
 export type LeadingSection = { id: string; title: string; intro: string; links: LeadingLink[] };
 
