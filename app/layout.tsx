@@ -14,6 +14,7 @@ import { currentUnit } from "@/lib/unit";
 import { QualityFeedback } from "@/components/quality-feedback";
 import { LinkHints } from "@/components/link-hints";
 import { PageAsk } from "@/components/page-ask";
+import { VisitCount } from "@/components/visit-count";
 import { PageCopy } from "@/components/save-this-page";
 import { BrowserPrivacy, PlaceKeeper } from "@/components/personal-welcome";
 
@@ -26,7 +27,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const owner = await currentOwner().catch(() => undefined);
   const unit = currentUnit();
   return <html lang="en">
-    <body data-program={unit.id}><BrowserPrivacy unit={unit.id}><PlaceKeeper unit={unit.id} />
+    <body data-program={unit.id}><BrowserPrivacy unit={unit.id}><PlaceKeeper unit={unit.id} /><VisitCount />
       <SiteHeader owner={owner} short={unit.short} name={unit.name} />
       <main id="main" tabIndex={-1}><p className="print-only print-brand">{unit.name}</p>{children}<PageCopy /><PageAsk /></main>
       <QualityFeedback />
