@@ -16,15 +16,13 @@ describe("My work addresses on One DSD", () => {
   it("opens Your work for the duplicate hub and its other old addresses", async () => {
     for (const path of ["/my-work", "/my-work/saved", "/my-work/planner", "/my-work/a/b"]) expect(await destination("dsd", path), path).toBe("/work");
   });
-  it("leaves the practice plan and the action plan with the pages that supply them, as on One DHS", async () => {
+  it("leaves the practice plan and the action plan with the pages that supply them, on both sites", async () => {
     for (const path of ["/my-work/plan", "/my-work/action-plan", "/my-work/plan/print"]) {
       expect(await destination("dsd", path), path).toBeUndefined();
       expect(await destination("dhs", path), path).toBeUndefined();
     }
-    // One DHS keeps its My work hub and the four personal tools (plan step 11 moved them into this application).
-    for (const path of ["/my-work", "/my-work/reflections", "/my-work/decision-records"]) expect(await destination("dhs", path), path).toBeUndefined();
   });
-  it("opens Your work on One DHS for the original's two pages that were not moved", async () => {
-    for (const path of ["/my-work/explore", "/my-work/transfer"]) expect(await destination("dhs", path), path).toBe("/work");
+  it("opens Your work on One DHS too, for the hub and the original's other My work pages (plan step 11)", async () => {
+    for (const path of ["/my-work", "/my-work/reflections", "/my-work/decision-records", "/my-work/explore", "/my-work/transfer"]) expect(await destination("dhs", path), path).toBe("/work");
   });
 });

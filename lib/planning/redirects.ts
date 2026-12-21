@@ -12,16 +12,14 @@ type Redirect = { source: string; destination: string; permanent: boolean };
  *   until now). The original's page there was the document-analysis workspace, which stays switched off (owner
  *   decision, plan question 4).
  * - /equity-review/data opened the consultant's data page; it still does (plan step 13 decides that page).
- * - One DHS: the original's "Learning for your work" and "Move your work" pages open Your work, as every other
- *   former My work address already does on One DSD (next.config.ts). Plans and notes stay in the same browser, so
- *   there is nothing to move.
+ *
+ * My work's other addresses open Your work on both sites (next.config.ts, rule C).
  */
-export function planningRedirects(unit: UnitId): Redirect[] {
+export function planningRedirects(_unit: UnitId): Redirect[] {
   return [
     { source: "/equity-review/general", destination: REVIEW_TOOL_FILES.general, permanent: false },
     { source: "/equity-review/hcbs", destination: REVIEW_TOOL_FILES.hcbs, permanent: false },
     { source: "/equity-review/toolkit", destination: "/learn/equity-toolkit", permanent: false },
     { source: "/equity-review/data", destination: "/consultant/data", permanent: false },
-    ...(unit === "dhs" ? ["/my-work/explore", "/my-work/transfer"].map(source => ({ source, destination: "/work", permanent: false })) : []),
   ];
 }
