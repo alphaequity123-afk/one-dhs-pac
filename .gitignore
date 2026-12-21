@@ -10,3 +10,9 @@ public/media/
 public/audio/dhs-equity-policy-and-toolkit.mp3
 data/workforce/work/
 output/
+# Compiled from browser/ by scripts/browser/build.mjs (npm prebuild, predev and the tests). Edit the TypeScript there.
+public/ask-voice/capture-worklet.js
+public/ask-voice/playback-worklet.js
+public/equity-toolkit-player/app.js
+public/essentials/app.js
+public/essentials/guides.js

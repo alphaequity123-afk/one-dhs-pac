@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.base.json",
+  // AudioWorklet modules: no DOM in this scope; audioworklet.d.ts declares what they use.
+  "include": ["*.ts"]
+}

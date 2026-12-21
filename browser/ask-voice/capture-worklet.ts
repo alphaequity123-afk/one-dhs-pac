@@ -1,4 +1,5 @@
 /* Spoken Ask: microphone audio resampled to 16 kHz, 16-bit PCM, sent about every 100 ms. */
+interface CaptureProcessor { ratio: number; position: number; out: Int16Array; length: number; }
 class CaptureProcessor extends AudioWorkletProcessor {
   constructor() {
     super();
@@ -7,7 +8,7 @@ class CaptureProcessor extends AudioWorkletProcessor {
     this.out = new Int16Array(1600);
     this.length = 0;
   }
-  process(inputs) {
+  process(inputs: Float32Array[][]) {
     const channel = inputs[0] && inputs[0][0];
     if (channel) {
       while (this.position < channel.length) {
