@@ -329,3 +329,10 @@ main :is(a, button, .button, .chip-button, .choice, [aria-pressed="true"], [aria
 
 /* Program tagline (owner, 2026-11-28): quiet in the footer, larger under the program name. */
 .pac-footer-brand p.pac-footer-tagline{color:#fff;font-weight:600}
+
+/* Spoken introduction at the top of a community brief. */
+.brief-introduction { max-width: 46rem; margin: 1.2rem 0; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 8px; }
+.brief-introduction h2 { margin: 0 0 .3rem; font-size: 1.15rem; }
+.brief-introduction p { margin: 0 0 .7rem; }
+.brief-introduction audio { width: 100%; }
+.brief-introduction .transcript p { margin: .7rem 0 0; }

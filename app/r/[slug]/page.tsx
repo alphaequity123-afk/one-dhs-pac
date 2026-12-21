@@ -29,6 +29,7 @@ import { LearningContext } from "@/components/learning-context";
 import { resourceAskHref } from "@/lib/learning/ask-links";
 import { AppliedLearning } from "@/components/applied-learning";
 import { PracticeMoment } from "@/components/practice-moment";
+import { BriefIntroduction } from "@/components/brief-introduction";
 import { COMMUNITY_PRACTICE_SKILL, practiceForSlug } from "@/lib/community-practice/practices";
 import { ResourceDownloads } from "@/components/resource-downloads";
 import { directorySummary, readableBody, sentenceCase, wholeSentences } from "@/lib/downloads/resource";
@@ -113,6 +114,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     return <div className="shell">
       <p className="crumbs"><Link href="/library?collection=minnesota-communities">Minnesota Communities</Link></p>
       <h1>{resource.title}</h1>
+      <BriefIntroduction slug={resource.slug} title={resource.title} />
       {learningContext}
       <BlackMinnesotans />
       <details className="transcript">
@@ -147,6 +149,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     {resource.slug === "dc-t23-writing-a-team-agreement" && <AgreementSlips unit={currentUnit().id} />}
     {resource.slug === "dc-t14-welcoming-new-team-members" && <NewcomerConversations unit={currentUnit().id} />}
     {resource.parent_slug === "dc-t14-welcoming-new-team-members" && <p><Link href={`/r/dc-t14-welcoming-new-team-members${sequenceQuery}#newcomer-conversations`}>Use the newcomer conversations guide</Link></p>}
+    {community && !resource.parent_slug ? <BriefIntroduction slug={resource.slug} title={resource.title} /> : null}
     {engagementContext}
     {learningContext}
     {pills}

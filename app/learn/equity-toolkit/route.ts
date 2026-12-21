@@ -2,27 +2,27 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { currentUnit } from "@/lib/unit";
 
-// Like the Essentials hubs, this is a complete document. Serve the same interactive
-// toolkit on each origin without an iframe, cross-site storage or an external runtime.
+// The owner's DHS Equity Analysis Toolkit player (course, cultural briefs and the six-step analysis tool) replaced the
+// earlier interactive toolkit here on 2026-12-20. It is imported as written by scripts/toolkit/import-player.mjs and
+// served as a complete document on each origin, without an iframe or an external runtime. The earlier toolkit was removed
+// at the owner's direction; the companion pages under this address are unchanged.
 export const dynamic = "force-dynamic";
+
+const PRIVATE_BADGE = /<span class="private">[\s\S]*?<\/span>/;
 
 export async function GET() {
   const unit = currentUnit();
-  const template = await readFile(join(process.cwd(), "public/equity-analysis/index.html"), "utf8");
+  const template = await readFile(join(process.cwd(), "public/equity-toolkit-player/index.html"), "utf8");
   const html = template
-    .replace('data-site="standalone"', `data-site="${unit.id}"`)
-    .replace('class="pac-brand" href="#home"', `class="pac-brand" href="/" aria-label="${unit.name} home"`)
-    .replace("<b>Equity Analysis Toolkit</b>", `<b>${unit.short}</b>`)
-    .replace("<!-- app-links -->", '<a class="pac-work" href="/work" aria-label="Your work">Work</a><a class="pac-learn" href="/learn">Learn</a>')
-    .replace("<!-- app-resources -->", '<a href="/learn/equity-toolkit/resources">Resources</a>')
-    .replace("Public practice toolkit", `${unit.short} · Equity Analysis Toolkit`)
-    .replace('<a href="#evidence">Sources</a>', '<a href="#evidence">Sources</a><a href="/learn">Learn</a><a href="/one-dsd/workplace/practice">Practice</a><a href="/work">Act</a>');
+    .replace(PRIVATE_BADGE, `<a class="private" href="/learn" aria-label="Back to ${unit.short} Learn">${unit.short} · Learn</a>`)
+    .replace('<meta name="robots" content="noindex,nofollow">', "");
   return new Response(html, {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "no-cache",
       "Referrer-Policy": "no-referrer",
-      "Content-Security-Policy": "default-src 'self'; script-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'",
+      // The player attaches its controls with inline handlers, so scripts on this page may run inline.
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'",
     },
   });
 }

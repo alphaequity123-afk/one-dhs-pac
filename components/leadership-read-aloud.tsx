@@ -3,10 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { KellySpeaker } from "@/components/ask-speech";
 
 /**
- * Reads the core teaching aloud in John's voice (owner, 2026-12-02). This used to use the browser's own speech,
- * which reads in whatever robotic voice the phone or computer has. John is one of the program's approved voices and
- * is asked for by name through the program's voice route. If he cannot be reached the page says so; it never falls
- * back to the device voice. The buttons are the ones the page always had.
+ * Reads the core teaching aloud in Kelly's voice (owner, 2026-12-20: Kelly reads trainings and every read-aloud
+ * outside Ask and the cultural briefs; see lib/voice-areas.ts). She is asked for by name through the program's
+ * voice route. If she cannot be reached the page says so; it never falls back to another voice or the device voice. The buttons are the ones the page always had.
  */
 type Reading = "Stopped" | "Starting" | "Reading" | "Paused" | "Unavailable";
 
@@ -18,7 +17,7 @@ export function LeadershipReadAloud({ text }: { text: string }) {
     speaker.current = new KellySpeaker(
       speaking => setState(was => (speaking ? "Starting" : was === "Unavailable" ? was : "Stopped")),
       () => setState("Unavailable"),
-      "john",
+      "general",
       () => setState(was => (was === "Starting" ? "Reading" : was)),
     );
     return () => { speaker.current?.stop(); speaker.current = null; };
