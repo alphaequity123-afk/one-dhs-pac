@@ -1,0 +1,447 @@
+{
+ "about": "Community briefs and further learning the live intercultural curriculum pages listed on 2026-12-21, in their order.",
+ "communities": [
+  {
+   "id": "african-american",
+   "title": "African American Minnesota",
+   "href": "/minnesota-communities/african-american",
+   "prompt": "Examine a housing-support criterion and ask what evidence it serves, who may face unnecessary burdens and which alternatives need review.",
+   "lesson": 5,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "latino",
+   "title": "Latino Minnesota",
+   "href": "/minnesota-communities/latino",
+   "prompt": "A translated notice is offered in one language. Ask each participant which language or communication format actually works, including any requested interpreter support.",
+   "lesson": 3,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "hmong",
+   "title": "Hmong Minnesota",
+   "href": "/minnesota-communities/hmong",
+   "prompt": "A person wants supporters at a meeting. Ask whom they want present, how they want to participate and which communication support they prefer.",
+   "lesson": 4,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "somali",
+   "title": "Somali Minnesota",
+   "href": "/minnesota-communities/somali",
+   "prompt": "Review an interpreter request and a name field. What language and name arrangement does the person ask for, and can the form record it accurately?",
+   "lesson": 3,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "karen",
+   "title": "Karen Minnesota",
+   "href": "/minnesota-communities/karen",
+   "prompt": "A referral lists a country but not a requested language. Ask the person what language and communication support they want before arranging interpretation.",
+   "lesson": 3,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "oromo",
+   "title": "Oromo Minnesota",
+   "href": "/minnesota-communities/oromo",
+   "prompt": "A language request is unclear in an appointment workflow. Confirm the person’s stated language preference and arrange appropriate support instead of substituting a country label.",
+   "lesson": 3,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "vietnamese",
+   "title": "Vietnamese Minnesota",
+   "href": "/minnesota-communities/vietnamese",
+   "prompt": "Review an interpreter request and name field. Ask the person how their name should be recorded and what communication support they prefer.",
+   "lesson": 3,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "khmer",
+   "title": "Cambodian Minnesota",
+   "href": "/minnesota-communities/khmer",
+   "prompt": "Before a planning conversation, ask the person what communication and participation arrangements work, including whom they want involved.",
+   "lesson": 4,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "lao",
+   "title": "Lao Minnesota",
+   "href": "/minnesota-communities/lao",
+   "prompt": "Review a communication request for clarity and check the person’s stated language and format before selecting an interpreter or translated material.",
+   "lesson": 3,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "arabic-speaking",
+   "title": "Arabic-speaking Minnesota",
+   "href": "/minnesota-communities/arabic-speaking",
+   "prompt": "Before scheduling or interpreting, ask each person about communication, language and availability rather than inferring religion or observance from a language.",
+   "lesson": 3,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "american",
+   "title": "American culture",
+   "href": "/minnesota-communities/american",
+   "prompt": "Identify a familiar definition of fairness in a form or meeting. Which rule serves the purpose, and what else would make participation usable?",
+   "lesson": 1,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "minnesota",
+   "title": "Minnesota culture",
+   "href": "/minnesota-communities/minnesota",
+   "prompt": "Examine whether a familiar meeting practice treats silence as agreement. What would make the decision process clearer to each participant?",
+   "lesson": 1,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "european-american",
+   "title": "European American Minnesota",
+   "href": "/minnesota-communities/european-american",
+   "prompt": "Identify an office practice that seems neutral to you. What does it reward, and what other usable ways to contribute might meet the same purpose?",
+   "lesson": 1,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "tribal-nations",
+   "title": "11 Tribal Nations",
+   "href": "/minnesota-communities/tribal-nations",
+   "prompt": "For a proposed action with possible Tribal implications, follow the standing deference and contact the person or area responsible for Tribal relations; distinguish consultation from a general listening event.",
+   "lesson": 6,
+   "standingTribalDeference": true
+  },
+  {
+   "id": "alaska-native",
+   "title": "Alaska Native people in Minnesota",
+   "href": "/minnesota-communities/alaska-native",
+   "prompt": "For substantive questions concerning Native people or communities, follow the existing standing deference and seek guidance from the people or areas responsible rather than inferring a Nation’s position.",
+   "lesson": 6,
+   "standingTribalDeference": true
+  },
+  {
+   "id": "amharic",
+   "title": "Amharic-speaking Minnesota",
+   "href": "/minnesota-communities/amharic",
+   "prompt": "Review whether a language-choice field accurately records the person’s own request, without treating a language as proof of nationality or identity.",
+   "lesson": 3,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "bosnian",
+   "title": "Bosnian Minnesota",
+   "href": "/minnesota-communities/bosnian",
+   "prompt": "Separate a historical account in the reading from the information you actually need for a current invitation. Ask about access without asking the person to recount trauma.",
+   "lesson": 2,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "burmese",
+   "title": "Burmese Minnesota",
+   "href": "/minnesota-communities/burmese",
+   "prompt": "A country label appears in a referral. Confirm the individual’s requested language and interpreter arrangement instead of selecting one from the label.",
+   "lesson": 3,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "chinese",
+   "title": "Chinese Minnesota",
+   "href": "/minnesota-communities/chinese",
+   "prompt": "A form offers only a broad language label. Ask which requested spoken, written or signed language and format work, then follow the appropriate support process.",
+   "lesson": 3,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "colombian",
+   "title": "Colombian Minnesota",
+   "href": "/minnesota-communities/colombian",
+   "prompt": "An outreach invitation names a broad population but no feedback process. Ask partners how they prefer to contribute and explain how responses will be used.",
+   "lesson": 6,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "cuban",
+   "title": "Cuban Minnesota",
+   "href": "/minnesota-communities/cuban",
+   "prompt": "Read a historical context statement, then write one question about the person’s present access needs that does not infer their migration history.",
+   "lesson": 2,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "deaf-deafblind-hard-of-hearing",
+   "title": "Deaf, DeafBlind, and hard of hearing Minnesotans",
+   "href": "/minnesota-communities/deaf-deafblind-hard-of-hearing",
+   "prompt": "A projected caption screen is not usable for one participant. Ask what communication and access arrangements work and confirm that materials are usable too.",
+   "lesson": 3,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "ecuadorian",
+   "title": "Ecuadorian Minnesota",
+   "href": "/minnesota-communities/ecuadorian",
+   "prompt": "Check whether a notice offers a way to request the preferred language or format; do not infer those preferences from national origin.",
+   "lesson": 3,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "ethiopian",
+   "title": "Ethiopian Minnesota",
+   "href": "/minnesota-communities/ethiopian",
+   "prompt": "An intake form substitutes a nationality for language. Ask the individual which language and communication support they actually want.",
+   "lesson": 3,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "filipino",
+   "title": "Filipino Minnesota",
+   "href": "/minnesota-communities/filipino",
+   "prompt": "Check whether a meeting invitation lets the person choose supporters, communication arrangements and time to respond, rather than assuming family roles.",
+   "lesson": 4,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "french",
+   "title": "French-speaking Minnesota",
+   "href": "/minnesota-communities/french",
+   "prompt": "A language appears across many places. How would you ask about the person’s actual language and format needs without assuming where they come from?",
+   "lesson": 2,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "guatemalan",
+   "title": "Guatemalan Minnesota",
+   "href": "/minnesota-communities/guatemalan",
+   "prompt": "A Spanish notice is available. Ask whether the person wants that language or a different language or format, then arrange support through the proper process.",
+   "lesson": 3,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "indian",
+   "title": "Indian (Asian Indian) Minnesota",
+   "href": "/minnesota-communities/indian",
+   "prompt": "A broad identity label appears on a form. Ask the individual for the language and communication format needed for this task rather than inferring them.",
+   "lesson": 3,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "japanese",
+   "title": "Japanese Minnesota",
+   "href": "/minnesota-communities/japanese",
+   "prompt": "Consider how your own preference for a fast verbal response shapes a meeting. Offer time or a written route and ask what works for the participant.",
+   "lesson": 1,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "kenyan",
+   "title": "Kenyan Minnesota",
+   "href": "/minnesota-communities/kenyan",
+   "prompt": "An engagement team wants feedback on a proposed notice. Define the open decision, make participation usable and explain how comments will be considered.",
+   "lesson": 6,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "korean",
+   "title": "Korean Minnesota",
+   "href": "/minnesota-communities/korean",
+   "prompt": "A person brings a supporter to a service conversation. Speak to the person directly and ask what role they want that supporter to have.",
+   "lesson": 4,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "lebanese",
+   "title": "Lebanese Minnesota",
+   "href": "/minnesota-communities/lebanese",
+   "prompt": "Separate language, national origin and religion in an outreach form. Ask only questions needed for access and do not infer one from another.",
+   "lesson": 2,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "liberian",
+   "title": "Liberian Minnesota",
+   "href": "/minnesota-communities/liberian",
+   "prompt": "Before inviting community input, explain the purpose, usable participation options, any compensation process and how the team will report back.",
+   "lesson": 6,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "mexican",
+   "title": "Mexican Minnesota",
+   "href": "/minnesota-communities/mexican",
+   "prompt": "Review whether a form can record a person’s name as they provide it. Ask how they would like to be addressed instead of assuming a naming pattern.",
+   "lesson": 4,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "native-american",
+   "title": "Native American Minnesotans",
+   "href": "/minnesota-communities/native-american",
+   "prompt": "Follow the standing deference for substantive questions and contact the people or areas responsible; a community reading does not replace a Nation’s own authority or consultation.",
+   "lesson": 6,
+   "standingTribalDeference": true
+  },
+  {
+   "id": "nigerian",
+   "title": "Nigerian Minnesota",
+   "href": "/minnesota-communities/nigerian",
+   "prompt": "Check whether a notice allows the person to request the specific language or communication format they prefer rather than assigning one from a broad label.",
+   "lesson": 3,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "puerto-rican",
+   "title": "Puerto Rican Minnesota",
+   "href": "/minnesota-communities/puerto-rican",
+   "prompt": "Examine whether an outreach process offers accessible information and response options without making assumptions about a person’s language or background.",
+   "lesson": 5,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "rural",
+   "title": "Rural and Greater Minnesota",
+   "href": "/minnesota-communities/rural",
+   "prompt": "An online meeting has low attendance. Examine scheduling, access to technology and other participation options before drawing conclusions about interest.",
+   "lesson": 5,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "russian-speaking",
+   "title": "Russian-speaking Minnesota",
+   "href": "/minnesota-communities/russian-speaking",
+   "prompt": "A form equates a language request with nationality. Remove that inference and ask only the information needed to provide the requested support.",
+   "lesson": 3,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "salvadoran",
+   "title": "Salvadoran Minnesota",
+   "href": "/minnesota-communities/salvadoran",
+   "prompt": "Plan an invitation with a clear purpose, open decision and accessible response route; explain what participants can influence and how you will follow up.",
+   "lesson": 6,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "thai",
+   "title": "Thai Minnesota",
+   "href": "/minnesota-communities/thai",
+   "prompt": "A participant would like a supporter present. Ask how they want to communicate and make decisions, and clarify any actual authority requirements.",
+   "lesson": 4,
+   "standingTribalDeference": false
+  },
+  {
+   "id": "ukrainian",
+   "title": "Ukrainian Minnesota",
+   "href": "/minnesota-communities/ukrainian",
+   "prompt": "A reading gives historical context. Prepare an access question for today without assuming when, why or whether the person migrated.",
+   "lesson": 2,
+   "standingTribalDeference": false
+  }
+ ],
+ "resources": {
+  "01": [
+   {
+    "title": "Cultural Values: Understanding Your Own Lens",
+    "href": "/courses/cv-understanding-your-lens",
+    "note": "Explore your own values and practice asking about preferences rather than assigning them."
+   },
+   {
+    "title": "Intercultural Practice in Public Disability Services",
+    "href": "/courses/ipe-01-intercultural-practice",
+    "note": "Explore assumptions, authority and their effects in public work."
+   },
+   {
+    "title": "National Center for Cultural Competence: Understanding Culture",
+    "href": "https://nccc.georgetown.edu/curricula/awareness/C9.html",
+    "note": "Supports attention to multiple, changing aspects of culture and caution against stereotyping."
+   }
+  ],
+  "02": [
+   {
+    "title": "Minnesota Communities",
+    "href": "/minnesota-communities",
+    "note": "Explore a brief for context and questions, and check the sources and dates."
+   },
+   {
+    "title": "Using Community Briefs Well: Questions, Not Descriptions",
+    "href": "/courses/gc-using-community-briefs",
+    "note": "Practice using context to ask questions and improve access, oversight and partnership."
+   },
+   {
+    "title": "Minnesota DHS: Tribal and Urban Indian Relations",
+    "href": "https://mn.gov/dhs/partners-and-providers/program-overviews/tribal-and-urban-indian-relations/",
+    "note": "DHS information on its Tribal and Urban Indian Relations work and guidance; preserve the program's standing deference and confirm the person or area responsible for the situation."
+   }
+  ],
+  "03": [
+   {
+    "title": "National CLAS Standards",
+    "href": "https://thinkculturalhealth.hhs.gov/clas/standards",
+    "note": "Standards 5 through 8 address language assistance, notice, competent assistance, and understandable materials in health and health care."
+   },
+   {
+    "title": "ADA Requirements: Effective Communication",
+    "href": "/source-reading/229c48a437e8a56b030c",
+    "note": "Department of Justice guidance explains effective communication and the context and person's usual methods; check applicability and current agency procedures."
+   },
+   {
+    "title": "Access checks before a meeting, outreach, or session",
+    "href": "/library/ja-access-checks",
+    "note": "Use practical questions to identify and address access barriers."
+   }
+  ],
+  "04": [
+   {
+    "title": "Access checks before a meeting, outreach, or session",
+    "href": "/library/ja-access-checks",
+    "note": "Consider whether information and participation routes can be used."
+   }
+  ],
+  "05": [
+   {
+    "title": "Equity Analysis Toolkit",
+    "href": "/learn/equity-toolkit",
+    "note": "Organize the decision, evidence, alternatives and responsible review."
+   },
+   {
+    "title": "Community engagement: from input to action",
+    "href": "/learn/community-connections",
+    "note": "Plan how people affected may contribute."
+   },
+   {
+    "title": "Access checks before a meeting, outreach, or session",
+    "href": "/library/ja-access-checks",
+    "note": "Examine usable formats and participation routes."
+   }
+  ],
+  "06": [
+   {
+    "title": "Community engagement: from input to action",
+    "href": "/learn/community-connections",
+    "note": "Plan purpose, influence and follow-through."
+   },
+   {
+    "title": "Minnesota Communities",
+    "href": "/minnesota-communities",
+    "note": "Use context to prepare questions and follow the standing Tribal deference."
+   }
+  ],
+  "07": [
+   {
+    "title": "Equity Analysis Toolkit",
+    "href": "/learn/equity-toolkit",
+    "note": "Connect evidence, alternatives and review to a decision."
+   },
+   {
+    "title": "Community engagement: from input to action",
+    "href": "/learn/community-connections",
+    "note": "Plan meaningful participation and return communication."
+   },
+   {
+    "title": "Intercultural learning in everyday work",
+    "href": "/learn/intercultural",
+    "note": "Continue practicing curiosity, adaptation and follow-through."
+   }
+  ]
+ }
+}
