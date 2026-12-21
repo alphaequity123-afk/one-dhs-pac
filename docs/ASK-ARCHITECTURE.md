@@ -18,7 +18,9 @@ subsystems, and retrieval is one of them.
 | Web search | Run in parallel with the library, each finding tied to the page it came from; one second try in different words when a question that depends on an outside fact finds nothing; a status that says why a search came back empty |
 | Published research | OpenAlex, topic words only, never the question, with a daily budget and a short in-memory cache |
 | Policy reasoning | Eight modules governing scope, attribution, ownership, outreach, availability and occupational context |
-| Verification | Citation checking, and removal of any figure no source supplies |
+| Application pages as sources | The six ADSA goals page and the team discussion kits, built from the data those pages render, placed first and cited by their page when the question names them (`lib/ask/site-pages.ts`). Added 2026-12-21 |
+| Verification | Citation checking, and removal of any figure no source supplies. Sources with the same title and address share one number |
+| Streaming | The answer reaches the page a sentence at a time; each completed sentence passes the same checks as the finished answer first, and the page starts over if a later check changes earlier words (`lib/ask/checked-stream.ts`). The conversation is not a live region: the status line announces each step and "Answer ready". A question that names the program's own source does not wait for the web unless it asks for current or outside information. Added 2026-12-21 |
 | Provider abstraction | The same calls to OpenAI or to Vertex |
 | Response shaping | Length follows the task; a spoken answer is shaped to be heard |
 
