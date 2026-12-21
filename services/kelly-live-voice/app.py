@@ -48,7 +48,20 @@ SPEECH_SLOTS = int(os.environ.get("KELLY_SPEECH_SLOTS", "2"))
 SPEECH_QUEUE = int(os.environ.get("KELLY_SPEECH_QUEUE", "24"))
 LISTEN_SLOTS = int(os.environ.get("KELLY_LISTEN_SLOTS", "2"))
 LISTEN_QUEUE = int(os.environ.get("KELLY_LISTEN_QUEUE", "24"))
-THREADS = int(os.environ.get("KELLY_THREADS", str(os.cpu_count() or 4)))
+def usable_cpus() -> int:
+    """CPUs this container may use: the CPU quota of its cgroup when there is one (hosting platforms limit containers
+    with a quota, while os.cpu_count() reports every core of the host), else the CPUs it is allowed to run on."""
+    n = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else (os.cpu_count() or 4)
+    try:
+        quota, period = Path("/sys/fs/cgroup/cpu.max").read_text().split()[:2]
+        if quota != "max":
+            n = min(n, max(1, int(int(quota) / int(period))))
+    except (OSError, ValueError):
+        pass
+    return n
+
+
+THREADS = int(os.environ.get("KELLY_THREADS", str(usable_cpus())))
 ASR_THREADS = int(os.environ.get("KELLY_ASR_THREADS", "2"))
 KELLY_LOUDNESS = float(os.environ.get("KELLY_LOUDNESS_LUFS", "-25.7"))
 KELLY_RATE = float(os.environ.get("KELLY_SPEAKING_RATE", "15.6"))
@@ -152,7 +165,10 @@ def start_engine() -> subprocess.Popen:
     # Each decoder lane gets its share of the cores: ggml worker threads spin while they wait, so lanes that together
     # ask for more threads than there are cores slow every stream down.
     env.setdefault("ZAC_THREADS", str(max(1, THREADS // max(1, SPEECH_SLOTS))))
-    log.info("starting speech engine: %s", " ".join(args))
+    # OpenBLAS (the decoders' matrix products) would otherwise start one thread per host core, not per usable CPU.
+    env.setdefault("OPENBLAS_NUM_THREADS", env["ZAC_THREADS"])
+    env.setdefault("OMP_NUM_THREADS", env["ZAC_THREADS"])
+    log.info("starting speech engine on %d CPUs (decoder threads %s): %s", THREADS, env["ZAC_THREADS"], " ".join(args))
     return subprocess.Popen(args, env=env, stdin=subprocess.DEVNULL)
 
 
