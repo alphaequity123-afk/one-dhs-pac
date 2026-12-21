@@ -12,6 +12,18 @@ const SOURCES: { pattern: RegExp; store: "local" | "session"; title: (match: Reg
   { pattern: /^dsd-organizational-culture-workbook-v1$/, store: "session", title: () => "Examining a workplace practice" },
   { pattern: /^pac-three-goal-plan:(?:dsd|dhs)$/, store: "local", title: () => "Three-goal plan draft" },
   { pattern: /^one-dsd-structural-review-draft$/, store: "local", title: () => "Structural review draft" },
+  // Kept by the original application's planning tools (plan step 11). Plans, action plans, decision records and
+  // reflections also open in the rebuilt tools under /my-work, which read the same keys.
+  { pattern: /^one-dsd-practice-plans-v1$/, store: "local", title: () => "Practice plans" },
+  { pattern: /^one-dsd-action-plans-v1$/, store: "local", title: () => "Action plans" },
+  { pattern: /^one-dsd-decision-records-v1$/, store: "local", title: () => "Decision records" },
+  { pattern: /^one-dsd-reflections-v1$/, store: "local", title: () => "Reflection notebook" },
+  // The original's equity review toolkit and "Analyze a document", whose analysis service stays switched off: the
+  // material and question a person chose to keep. Its earlier equity analysis draft (the toolkit practice workspace,
+  // not moved in phase 1) too.
+  { pattern: /^one-dhs-equity-toolkit-analysis-v1$/, store: "local", title: () => "Equity review: toolkit analysis" },
+  { pattern: /^one-dsd-analyze-document-v1$/, store: "local", title: () => "Analyze a document: kept work" },
+  { pattern: /^pac_equity_analysis_draft_v1$/, store: "local", title: () => "Equity analysis draft" },
 ];
 
 const words = (id: string) => id.replace(/-/g, " ").replace(/^./, c => c.toUpperCase());

@@ -8,6 +8,7 @@ import { staticCacheHeaders } from "./lib/static-cache";
 import { securityHeaders } from "./lib/security-headers";
 import { originalFileRewrites } from "./lib/media/original-files";
 import { selfDirectedRedirects } from "./lib/media/self-directed";
+import { planningRedirects } from "./lib/planning/redirects";
 import { execSync } from "node:child_process";
 
 /** The commit this build was made from, when the build has a git checkout. Cloud Run and Railway name the build themselves (lib/build-id.ts). */
@@ -59,6 +60,8 @@ const nextConfig: NextConfig = {
       // Addresses each site sends to its own page (lib/unit-redirects.ts): on One DHS, pages that would otherwise
       // fall through to the One DSD program.
       ...unitRedirects(unitId(process.env.PAC_UNIT)),
+      // Former forwarding addresses of the planning tools moved at plan step 11 (lib/planning/redirects.ts).
+      ...planningRedirects(unitId(process.env.PAC_UNIT)),
       // Lesson addresses from before the toolkit course was rebuilt open the course.
       { source: "/courses/dhs-equity-analysis-toolkit/:lesson(ea-[a-z-]+)", destination: "/courses/dhs-equity-analysis-toolkit", permanent: false },
       // Collections open in the Library (owner 2026-11-29: no page-not-found).
@@ -89,8 +92,8 @@ const nextConfig: NextConfig = {
       ]) : []),
       // C: My work is a duplicate of Your work, so the hub and its other old addresses open Your work. Its two
       // plan tools are not duplicates: course pages ("Use it in a practice plan", "Turn this lesson into an action
-      // plan") and the program charter still link to them, so they stay with the original app as on One DHS
-      // (smoke report 2026-12-20, bug 8).
+      // plan") and the program charter still link to them (smoke report 2026-12-20, bug 8). Since plan step 11 they
+      // are this application's own pages (app/my-work/plan, app/my-work/action-plan) on both sites.
       ...(process.env.PAC_UNIT === "dsd" ? [
         { source: "/my-work", destination: "/work", permanent: false },
         { source: "/my-work/:path((?!plan(?:/|$)|action-plan(?:/|$)).*)", destination: "/work", permanent: false },
