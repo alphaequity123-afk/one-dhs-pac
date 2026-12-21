@@ -132,3 +132,11 @@ Owner decision, December 21, 2026, reversing the rulings of November 15 and Dece
 - never kept beyond 24 months.
 
 Personal pages (the journal, personal settings) are not counted. Automated browsers are not counted. The report is for the owner only (`/manage/quality`). Every statement to staff about privacy must match this exactly. Nothing about a question or an answer is stored, which is unchanged.
+
+## Owner rule: the program stands on its own, with no IT connection
+
+Owner direction, December 21, 2026, for both applications, stated many times.
+
+- **There is no IT integration.** The applications have no connection to any DHS, DSD or state IT, enterprise, case management or records system, and none is planned. They need nothing from IT to run. They are self-sustaining on their own.
+- **Do not raise it.** Do not bring up IT integration, IT approval, IT review, enterprise-system risk or "check with IT" as a caveat, caution or open question in conversation with the owner, in documents, on pages or in Ask answers. Do not present the program's independence as a risk.
+- **Only if asked directly,** say it plainly in one line: the applications stand on their own and touch no enterprise or IT system.
