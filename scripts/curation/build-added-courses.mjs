@@ -25,7 +25,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { joinReading, lessonReading } from './course-reading.mjs';
 import { lessonToRise } from '../../lib/rise/from-pack.ts';
-import { blockStrings } from '../../lib/rise/text.ts';
+import { blockStrings, mapBlockStrings } from '../../lib/rise/text.ts';
 import { courseFormat } from '../../lib/rise/classify.ts';
 
 const args = process.argv.slice(2), value = name => { const at = args.indexOf(`--${name}`); if (at < 0) throw new Error(`Supply --${name}.`); return args[at + 1]; };
@@ -101,28 +101,33 @@ function packCourseReading(pack) {
   return out.join('\n\n');
 }
 
+const require = createRequire(import.meta.url);
+const jiti = createJiti(import.meta.url, { alias: { '@': root, 'server-only': fileURLToPath(new URL('./empty-module.mjs', import.meta.url)), zod: require.resolve('zod') } });
+/** The page applies the reviewed source-link repairs (lib/kb/external-link-repairs.ts) to what it shows; they are
+ * applied here first, so the lesson's reading, its blocks and the page all say the same. */
+const { repairSourceLinks, repairedSourceUrl } = await jiti.import(fileURLToPath(new URL('../../lib/kb/external-link-repairs.ts', import.meta.url)));
+const repairedSources = sources => sources.map(s => ({ ...s, href: s.href ? repairedSourceUrl(s.href) ?? '' : s.href }));
+const repairedBlocks = blocks => blocks.map(block => mapBlockStrings(block, repairSourceLinks));
 const packs = new Map(inventory.surfaces.map(surface => [surface.values.pack.course.id, surface.values.pack]));
 const courses = [];
 for (const id of PACK_COURSES) {
   const pack = packs.get(id);
   if (!pack) throw new Error(`No course pack for ${id}`);
   const c = pack.course;
-  const lessons = c.lessons.map(lesson => { const rise = lessonToRise(lesson); const body = lessonReading(lesson, pack);
-    return { id: lesson.id, title: rise.title, summary: rise.summary, minutes: rise.minutes, body, readingSha256: sha(body), blocks: rise.blocks }; });
+  const lessons = c.lessons.map(lesson => { const rise = lessonToRise(lesson); const body = repairSourceLinks(lessonReading(lesson, pack));
+    return { id: lesson.id, title: rise.title, summary: rise.summary, minutes: rise.minutes, body, readingSha256: sha(body), blocks: repairedBlocks(rise.blocks) }; });
   courses.push({ courseId: c.id, source: 'pack', title: c.title, eyebrow: c.seriesLabel ?? '', summary: c.subtitle, body: packCourseReading(pack), scope: c.scope,
-    hero: { src: c.coverImage, alt: c.coverAlt }, sources: pack.sources ?? [], format: courseFormat(lessons.map(l => l.blocks)), lessons });
+    hero: { src: c.coverImage, alt: c.coverAlt }, sources: repairedSources(pack.sources ?? []), format: courseFormat(lessons.map(l => l.blocks)), lessons });
 }
-const require = createRequire(import.meta.url);
-const jiti = createJiti(import.meta.url, { alias: { '@': root, 'server-only': fileURLToPath(new URL('./empty-module.mjs', import.meta.url)), zod: require.resolve('zod') } });
 const { riseVideos } = await jiti.import(`${root}/lib/content/courses/rise/videos.ts`);
 const videos = {};
 for (const file of RISE_COURSES) {
   const module = await jiti.import(`${root}/lib/content/courses/rise/${file}.ts`);
   const c = Object.values(module).find(v => v && typeof v === 'object' && Array.isArray(v.sections));
   if (!c) throw new Error(`No Rise course in ${file}`);
-  const sources = c.sources ?? [];
+  const sources = repairedSources(c.sources ?? []);
   const lessons = c.sections.flatMap(section => section.lessons.map(lesson => {
-    const blocks = lesson.blocks.flatMap(riseBlockToCatalog);
+    const blocks = repairedBlocks(lesson.blocks.flatMap(riseBlockToCatalog));
     const body = riseReading(blocks, sources);
     const video = lesson.video ?? riseVideos[lesson.id];
     if (video) videos[`${c.id}/${lesson.id}`] = { src: video.src, captions: video.captions, poster: video.poster, seconds: video.seconds, transcript: video.transcript };
