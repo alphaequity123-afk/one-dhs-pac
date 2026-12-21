@@ -6,6 +6,8 @@ import { unitId } from "./lib/unit";
 import image4k from "./lib/image-4k-map.json";
 import { staticCacheHeaders } from "./lib/static-cache";
 import { securityHeaders } from "./lib/security-headers";
+import { originalFileRewrites } from "./lib/media/original-files";
+import { selfDirectedRedirects } from "./lib/media/self-directed";
 import { execSync } from "node:child_process";
 
 /** The commit this build was made from, when the build has a git checkout. Cloud Run and Railway name the build themselves (lib/build-id.ts). */
@@ -40,7 +42,9 @@ const nextConfig: NextConfig = {
     const images = Object.entries(image4k)
       .filter(([source]) => !source.startsWith("/images/learning-guides/"))
       .map(([source, destination]) => ({ source, destination }));
-    return { ...zone, beforeFiles: [...images, ...zone.beforeFiles] };
+    // Files the original application served, now answered from this application's media bucket at the same addresses
+    // (lib/media/original-files.ts). After files, so anything in public/ still answers first; before the fallback.
+    return { ...zone, beforeFiles: [...images, ...zone.beforeFiles], afterFiles: [...originalFileRewrites(), ...zone.afterFiles] };
   },
   // Files in public/ may be kept by the browser for a while instead of being re-checked on every page (lib/static-cache.ts).
   async headers() {
@@ -49,6 +53,8 @@ const nextConfig: NextConfig = {
   // Earlier addresses for the leadership courses and areas of practice keep working.
   async redirects() {
     return [
+      // The self-directed player's earlier data files open their replacements, as the original application did.
+      ...selfDirectedRedirects(),
       // Addresses each site sends to its own page (lib/unit-redirects.ts): on One DHS, pages that would otherwise
       // fall through to the One DSD program.
       ...unitRedirects(unitId(process.env.PAC_UNIT)),
