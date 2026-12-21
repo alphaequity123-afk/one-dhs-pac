@@ -83,7 +83,7 @@ function renderBlock(b,i,n){
  case 'tabs':case 'process':{const list=b.items||b.steps;return title+intro+`<div class="switch"><div class="tabs">${list.map((x,j)=>`<button data-tab="${j}" aria-pressed="${!j}">${esc(x.label||'Step '+(j+1))}</button>`).join('')}</div>${list.map((x,j)=>`<section data-panel="${j}" ${j?'hidden':''}>${x.title?'<h3>'+esc(x.title)+'</h3>':''}${para(x.body)}</section>`).join('')}</div>`}
  case 'flashcards':return title+intro+`<div class="flash">${b.cards.map(x=>`<button aria-pressed="false" class="flashcard"><span>${esc(x.front)}</span><span hidden>${esc(x.back)}</span><small>Turn card</small></button>`).join('')}</div>`;
  case 'twoColumn':return `<div class="duo">${b.columns.map(x=>`<div><h3>${esc(x.heading)}</h3>${para(x.text)}</div>`).join('')}</div>`;
- case 'scenario':return `<div class="eyebrow">Team scenario</div>${title}${para(b.setup)}${(b.lines||[]).map((x,j)=>{const idx=l.clips.findIndex(y=>y.id==='line-'+i+'-'+j);return `<div class="dialogue"><img src="/equity-toolkit-player/images/C${x.cast}.webp" alt="" loading="lazy"><div><strong>${esc(x.role)}</strong>${para(x.text)}${idx>=0?`<button class="flat listen-line" data-clip="${idx}">Listen to ${esc(x.role.toLowerCase())}</button>`:''}</div></div>`}).join('')}${optionPanel(b.question,b.options,o=>o.feedback,o=>o.best)}`;
+ case 'scenario':return `<div class="eyebrow">Team scenario</div>${title}${para(b.setup)}${(b.lines||[]).map((x,j)=>{const idx=l.clips.findIndex(y=>y.id==='line-'+i+'-'+j);return `<div class="dialogue"><img src="/equity-toolkit-player/images/C${x.cast}.webp" alt="" loading="lazy"><div><strong>${esc(x.role)}</strong>${para(x.text)}</div></div>`}).join('')}${optionPanel(b.question,b.options,o=>o.feedback,o=>o.best)}`;
  case 'check':return `<div class="eyebrow">Check your understanding</div>`+optionPanel(b.question,b.options,o=>o.correct?b.right:b.wrong,o=>o.correct);
  case 'sorting':return title+intro+b.items.map(x=>`<label class="sort-row"><span>${esc(x.text)}</span><select class="sort" data-answer="${x.category}"><option value="">Choose a category</option>${b.categories.map((c,j)=>`<option value="${j}">${esc(c)}</option>`).join('')}</select><small aria-live="polite"></small></label>`).join('')+`<div class="sort-done" role="status" hidden>${esc(b.done)}</div>`;
  case 'quote':return `<blockquote>${esc(b.text)}<footer>${esc(b.who)}</footer></blockquote>`;
@@ -268,7 +268,7 @@ route();
 function introduction(b){
  const item=(window.INTRODUCTIONS||{})[b.slug];if(!item)return '';
  const minutes=Math.max(1,Math.round(item.seconds/60));
- return `<section class="introduction" aria-labelledby="introduction-title"><h2 id="introduction-title">An introduction from Gary Banks</h2>
+ return `<section class="introduction" aria-labelledby="introduction-title"><h2 id="introduction-title">An introduction to this brief</h2>
  <p id="introduction-help">Listen to a short introduction to this brief, about ${minutes===1?'1 minute':minutes+' minutes'}. The words are below.</p>
  <audio controls preload="none" aria-label="Listen: an introduction to ${esc(b.title)}" aria-describedby="introduction-help" src="/equity-toolkit-additions/audio/${esc(b.slug)}.mp3"></audio>
  <details><summary>Read the introduction</summary>${item.transcript.map(para).join('')}</details></section>`;

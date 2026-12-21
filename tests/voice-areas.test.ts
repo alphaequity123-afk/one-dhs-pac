@@ -15,7 +15,7 @@ function sources(dir: string, found: string[] = []): string[] {
 
 describe("one voice for each area", () => {
   it("keeps the owner's table", () => {
-    expect(VOICE_BY_AREA).toEqual({ ask: "john", briefs: "gary", general: "kelly" });
+    expect(VOICE_BY_AREA).toEqual({ ask: "john", briefs: "owner", general: "kelly" });
   });
 
   it("lets a page name only an area, never a voice", () => {

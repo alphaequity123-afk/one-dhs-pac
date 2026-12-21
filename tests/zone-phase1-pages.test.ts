@@ -124,7 +124,11 @@ describe("pages moved from the original One DSD app (zone retirement phase 1)", 
     expect(app).toContain('<label class="search"><span>Find a community</span><input type="search" id="filter" aria-label="Find a community"');
     expect(app).toContain('aria-label="View full-size image" title="View full-size image">');
     expect(app).toContain("<span>View full-size image</span></button>");
-    expect(app).toContain('data-clip="${idx}">Listen to ');
+    // Short scenario-line recordings were dropped (owner, 2026-12-20); the words and speaker stay on the page.
+    expect(app).not.toContain("listen-line");
+    expect(readFileSync("public/equity-toolkit-player/course-data.js", "utf8")).not.toContain('"id":"line-');
+    expect(app).toContain("An introduction to this brief");
+    expect(app).not.toMatch(/Gary|Banks/);
     const style = file("style.css");
     expect(style).toContain('summary:after{content:"Show"');
     expect(style).toContain('details[open]>summary:after{content:"Hide"}');
