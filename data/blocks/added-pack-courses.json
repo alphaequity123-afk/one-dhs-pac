@@ -1,0 +1,1221 @@
+{
+ "id": "added-pack-courses",
+ "name": "Courses the original application published after the export",
+ "kind": "courses",
+ "version": 1,
+ "owner": "Program owner",
+ "review_date": null,
+ "sort": 75,
+ "items": [
+  {
+   "id": "ls-01-authoritarian",
+   "legacy_id": "added-pack:ls-01-authoritarian",
+   "kind": "course",
+   "title": "Authoritarian leadership and equity",
+   "level": "intermediate",
+   "topic": "leading-equity-commitment-modeling-and-accountability",
+   "competency": "leading-others",
+   "skill": "leadership styles and equity",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 1,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "ls-02-laissez-faire",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "ls-02-laissez-faire",
+   "legacy_id": "added-pack:ls-02-laissez-faire",
+   "kind": "course",
+   "title": "Laissez-faire leadership and equity",
+   "level": "intermediate",
+   "topic": "leading-equity-commitment-modeling-and-accountability",
+   "competency": "leading-others",
+   "skill": "leadership styles and equity",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 2,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "ls-03-directive",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "ls-03-directive",
+   "legacy_id": "added-pack:ls-03-directive",
+   "kind": "course",
+   "title": "Directive leadership and equity",
+   "level": "intermediate",
+   "topic": "leading-equity-commitment-modeling-and-accountability",
+   "competency": "leading-others",
+   "skill": "leadership styles and equity",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 3,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "ls-04-transactional",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "ls-04-transactional",
+   "legacy_id": "added-pack:ls-04-transactional",
+   "kind": "course",
+   "title": "Transactional leadership and equity",
+   "level": "intermediate",
+   "topic": "leading-equity-commitment-modeling-and-accountability",
+   "competency": "leading-others",
+   "skill": "leadership styles and equity",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 4,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "ls-05-procedural",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "ls-05-procedural",
+   "legacy_id": "added-pack:ls-05-procedural",
+   "kind": "course",
+   "title": "Procedural leadership and equity",
+   "level": "intermediate",
+   "topic": "leading-equity-commitment-modeling-and-accountability",
+   "competency": "leading-others",
+   "skill": "leadership styles and equity",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 5,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "ls-06-charismatic",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "ls-06-charismatic",
+   "legacy_id": "added-pack:ls-06-charismatic",
+   "kind": "course",
+   "title": "Charismatic leadership and equity",
+   "level": "intermediate",
+   "topic": "leading-equity-commitment-modeling-and-accountability",
+   "competency": "leading-others",
+   "skill": "leadership styles and equity",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 6,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "ls-07-participative",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "ls-07-participative",
+   "legacy_id": "added-pack:ls-07-participative",
+   "kind": "course",
+   "title": "Participative leadership and equity",
+   "level": "intermediate",
+   "topic": "leading-equity-commitment-modeling-and-accountability",
+   "competency": "leading-others",
+   "skill": "leadership styles and equity",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 7,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "ls-08-transformational",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "ls-08-transformational",
+   "legacy_id": "added-pack:ls-08-transformational",
+   "kind": "course",
+   "title": "Transformational leadership and equity",
+   "level": "intermediate",
+   "topic": "leading-equity-commitment-modeling-and-accountability",
+   "competency": "leading-others",
+   "skill": "leadership styles and equity",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 8,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "ls-09-adaptive-situational",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "ls-09-adaptive-situational",
+   "legacy_id": "added-pack:ls-09-adaptive-situational",
+   "kind": "course",
+   "title": "Adaptive and situational leadership and equity",
+   "level": "intermediate",
+   "topic": "leading-equity-commitment-modeling-and-accountability",
+   "competency": "leading-others",
+   "skill": "leadership styles and equity",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 9,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "ls-10-empowering",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "ls-10-empowering",
+   "legacy_id": "added-pack:ls-10-empowering",
+   "kind": "course",
+   "title": "Empowering leadership and equity",
+   "level": "intermediate",
+   "topic": "leading-equity-commitment-modeling-and-accountability",
+   "competency": "leading-others",
+   "skill": "leadership styles and equity",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 10,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "ls-11-shared",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "ls-11-shared",
+   "legacy_id": "added-pack:ls-11-shared",
+   "kind": "course",
+   "title": "Shared leadership and equity",
+   "level": "intermediate",
+   "topic": "leading-equity-commitment-modeling-and-accountability",
+   "competency": "leading-others",
+   "skill": "leadership styles and equity",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 11,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "ls-12-servant",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "ls-12-servant",
+   "legacy_id": "added-pack:ls-12-servant",
+   "kind": "course",
+   "title": "Servant leadership and equity",
+   "level": "intermediate",
+   "topic": "leading-equity-commitment-modeling-and-accountability",
+   "competency": "leading-others",
+   "skill": "leadership styles and equity",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 12,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "ls-13-coaching",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "ls-13-coaching",
+   "legacy_id": "added-pack:ls-13-coaching",
+   "kind": "course",
+   "title": "Coaching leadership and equity",
+   "level": "intermediate",
+   "topic": "leading-equity-commitment-modeling-and-accountability",
+   "competency": "leading-others",
+   "skill": "leadership styles and equity",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 13,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "ls-14-ethical",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "ls-14-ethical",
+   "legacy_id": "added-pack:ls-14-ethical",
+   "kind": "course",
+   "title": "Ethical leadership and equity",
+   "level": "intermediate",
+   "topic": "leading-equity-commitment-modeling-and-accountability",
+   "competency": "leading-others",
+   "skill": "leadership styles and equity",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 14,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "ls-15-transformative",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "ls-15-transformative",
+   "legacy_id": "added-pack:ls-15-transformative",
+   "kind": "course",
+   "title": "Transformative leadership and equity",
+   "level": "intermediate",
+   "topic": "leading-equity-commitment-modeling-and-accountability",
+   "competency": "leading-others",
+   "skill": "leadership styles and equity",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 15,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "ls-16-inclusive",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "ls-16-inclusive",
+   "legacy_id": "added-pack:ls-16-inclusive",
+   "kind": "course",
+   "title": "Inclusive leadership and equity",
+   "level": "intermediate",
+   "topic": "leading-equity-commitment-modeling-and-accountability",
+   "competency": "leading-others",
+   "skill": "leadership styles and equity",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 16,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "di-leadership-case-for-inclusion",
+     "kind": "related",
+     "note": "Related course on the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cn-building-a-navigator-role",
+   "legacy_id": "added-pack:cn-building-a-navigator-role",
+   "kind": "course",
+   "title": "Building a Cultural Navigator Role",
+   "level": "intermediate",
+   "topic": "culture-and-disability-together",
+   "competency": "leading-with-deai",
+   "skill": "cultural navigation",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 17,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "cn-culture-in-informed-choice",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "cn-culture-in-informed-choice",
+   "legacy_id": "added-pack:cn-culture-in-informed-choice",
+   "kind": "course",
+   "title": "Culture in Informed Choice",
+   "level": "intermediate",
+   "topic": "culture-and-disability-together",
+   "competency": "leading-with-deai",
+   "skill": "cultural navigation",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 18,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "cn-navigating-disability-services-with-a-family",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "cn-navigating-disability-services-with-a-family",
+   "legacy_id": "added-pack:cn-navigating-disability-services-with-a-family",
+   "kind": "course",
+   "title": "Navigating Disability Services with a Family",
+   "level": "intermediate",
+   "topic": "culture-and-disability-together",
+   "competency": "leading-with-deai",
+   "skill": "cultural navigation",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 19,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "cn-navigators-and-system-change",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "cn-navigators-and-system-change",
+   "legacy_id": "added-pack:cn-navigators-and-system-change",
+   "kind": "course",
+   "title": "Navigators and System Change",
+   "level": "intermediate",
+   "topic": "culture-and-disability-together",
+   "competency": "leading-with-deai",
+   "skill": "cultural navigation",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 20,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "cn-sustaining-the-navigator",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "cn-sustaining-the-navigator",
+   "legacy_id": "added-pack:cn-sustaining-the-navigator",
+   "kind": "course",
+   "title": "Sustaining the Navigator",
+   "level": "intermediate",
+   "topic": "culture-and-disability-together",
+   "competency": "leading-with-deai",
+   "skill": "cultural navigation",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 21,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "cn-what-a-navigator-does",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "cn-what-a-navigator-does",
+   "legacy_id": "added-pack:cn-what-a-navigator-does",
+   "kind": "course",
+   "title": "What a Cultural Navigator Does",
+   "level": "intermediate",
+   "topic": "culture-and-disability-together",
+   "competency": "leading-with-deai",
+   "skill": "cultural navigation",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 22,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "cn-working-alongside-a-navigator",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "cn-working-alongside-a-navigator",
+   "legacy_id": "added-pack:cn-working-alongside-a-navigator",
+   "kind": "course",
+   "title": "Working Alongside a Cultural Navigator",
+   "level": "intermediate",
+   "topic": "culture-and-disability-together",
+   "competency": "leading-with-deai",
+   "skill": "cultural navigation",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 23,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-i51-cross-cultural-views-of-disability",
+     "kind": "related",
+     "note": "Related course on the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cw-everyday-norms",
+   "legacy_id": "added-pack:cw-everyday-norms",
+   "kind": "course",
+   "title": "Culture: How Everyday Norms Shape the Work",
+   "level": "foundational",
+   "topic": "wellbeing-and-sustainable-workloads",
+   "competency": "leading-self",
+   "skill": "sustainable work and well-being",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 24,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "cw-learning-organization",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "cw-learning-organization",
+   "legacy_id": "added-pack:cw-learning-organization",
+   "kind": "course",
+   "title": "Building a Learning Organization",
+   "level": "foundational",
+   "topic": "wellbeing-and-sustainable-workloads",
+   "competency": "leading-self",
+   "skill": "sustainable work and well-being",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 25,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "cw-pace-pressure-decisions",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "cw-pace-pressure-decisions",
+   "legacy_id": "added-pack:cw-pace-pressure-decisions",
+   "kind": "course",
+   "title": "Pace, Pressure and Decision Quality",
+   "level": "foundational",
+   "topic": "wellbeing-and-sustainable-workloads",
+   "competency": "leading-self",
+   "skill": "sustainable work and well-being",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 26,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "cw-sustainable-pace",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "cw-sustainable-pace",
+   "legacy_id": "added-pack:cw-sustainable-pace",
+   "kind": "course",
+   "title": "Well-Being at Work: Sustainable Pace and Meaningful Work",
+   "level": "foundational",
+   "topic": "wellbeing-and-sustainable-workloads",
+   "competency": "leading-self",
+   "skill": "sustainable work and well-being",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 27,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "cw-trauma-informed-teams",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "cw-trauma-informed-teams",
+   "legacy_id": "added-pack:cw-trauma-informed-teams",
+   "kind": "course",
+   "title": "Trauma-Informed Practice for Teams and Leaders",
+   "level": "foundational",
+   "topic": "wellbeing-and-sustainable-workloads",
+   "competency": "leading-self",
+   "skill": "sustainable work and well-being",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 28,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "cw-workload-burnout",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "cw-workload-burnout",
+   "legacy_id": "added-pack:cw-workload-burnout",
+   "kind": "course",
+   "title": "Workload, Burnout and Team Practices That Help",
+   "level": "foundational",
+   "topic": "wellbeing-and-sustainable-workloads",
+   "competency": "leading-self",
+   "skill": "sustainable work and well-being",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 29,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-l92-preventing-burnout-and-moral-distress",
+     "kind": "related",
+     "note": "Related course on the same topic."
+    }
+   ]
+  },
+  {
+   "id": "bf-01-most-things-can-be-worked-out",
+   "legacy_id": "added-pack:bf-01-most-things-can-be-worked-out",
+   "kind": "course",
+   "title": "Most things can be worked out",
+   "level": "foundational",
+   "topic": "everyday-team-communication",
+   "competency": "leading-self",
+   "skill": "working through conflict",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 30,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "bf-02-the-first-conversation",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "bf-02-the-first-conversation",
+   "legacy_id": "added-pack:bf-02-the-first-conversation",
+   "kind": "course",
+   "title": "The first conversation",
+   "level": "foundational",
+   "topic": "everyday-team-communication",
+   "competency": "leading-self",
+   "skill": "working through conflict",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 31,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "bf-03-say-what-happened",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "bf-03-say-what-happened",
+   "legacy_id": "added-pack:bf-03-say-what-happened",
+   "kind": "course",
+   "title": "Say what happened",
+   "level": "foundational",
+   "topic": "everyday-team-communication",
+   "competency": "leading-self",
+   "skill": "working through conflict",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 32,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "bf-04-name-the-conflict-not-the-person",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "bf-04-name-the-conflict-not-the-person",
+   "legacy_id": "added-pack:bf-04-name-the-conflict-not-the-person",
+   "kind": "course",
+   "title": "Name the conflict, not the person",
+   "level": "foundational",
+   "topic": "everyday-team-communication",
+   "competency": "leading-self",
+   "skill": "working through conflict",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 33,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "bf-05-conflict-across-difference",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "bf-05-conflict-across-difference",
+   "legacy_id": "added-pack:bf-05-conflict-across-difference",
+   "kind": "course",
+   "title": "Conflict across difference",
+   "level": "foundational",
+   "topic": "everyday-team-communication",
+   "competency": "leading-self",
+   "skill": "working through conflict",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 34,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "bf-06-asking-for-help",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "bf-06-asking-for-help",
+   "legacy_id": "added-pack:bf-06-asking-for-help",
+   "kind": "course",
+   "title": "Asking for help before it is formal",
+   "level": "foundational",
+   "topic": "everyday-team-communication",
+   "competency": "leading-self",
+   "skill": "working through conflict",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 35,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "bf-07-when-to-stop-and-route-it",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "bf-07-when-to-stop-and-route-it",
+   "legacy_id": "added-pack:bf-07-when-to-stop-and-route-it",
+   "kind": "course",
+   "title": "When to stop and route it",
+   "level": "foundational",
+   "topic": "everyday-team-communication",
+   "competency": "leading-self",
+   "skill": "working through conflict",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 36,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "assertive-communication",
+     "kind": "related",
+     "note": "Related course on the same topic."
+    }
+   ]
+  },
+  {
+   "id": "cpn-01-understanding-organizational-culture",
+   "legacy_id": "added-pack:cpn-01-understanding-organizational-culture",
+   "kind": "course",
+   "title": "Understanding Organizational Culture",
+   "level": "intermediate",
+   "topic": "what-an-inclusive-team-culture-is",
+   "competency": "leading-with-deai",
+   "skill": "organizational culture and belonging",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 37,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "cpn-02-how-culture-shapes-systems",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "cpn-02-how-culture-shapes-systems",
+   "legacy_id": "added-pack:cpn-02-how-culture-shapes-systems",
+   "kind": "course",
+   "title": "How Culture Shapes Systems",
+   "level": "intermediate",
+   "topic": "what-an-inclusive-team-culture-is",
+   "competency": "leading-with-deai",
+   "skill": "organizational culture and belonging",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 38,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "cpn-03-okun-framework-reflective-tool",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "cpn-03-okun-framework-reflective-tool",
+   "legacy_id": "added-pack:cpn-03-okun-framework-reflective-tool",
+   "kind": "course",
+   "title": "Tema Okun's Framework as a Reflective Tool",
+   "level": "intermediate",
+   "topic": "what-an-inclusive-team-culture-is",
+   "competency": "leading-with-deai",
+   "skill": "organizational culture and belonging",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 39,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "cpn-04-accessibility-disability-justice-culture",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "cpn-04-accessibility-disability-justice-culture",
+   "legacy_id": "added-pack:cpn-04-accessibility-disability-justice-culture",
+   "kind": "course",
+   "title": "Accessibility, Disability Justice, and Organizational Culture",
+   "level": "intermediate",
+   "topic": "what-an-inclusive-team-culture-is",
+   "competency": "leading-with-deai",
+   "skill": "organizational culture and belonging",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 40,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "cpn-05-building-cultures-of-belonging",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "cpn-05-building-cultures-of-belonging",
+   "legacy_id": "added-pack:cpn-05-building-cultures-of-belonging",
+   "kind": "course",
+   "title": "Building Cultures of Belonging",
+   "level": "intermediate",
+   "topic": "what-an-inclusive-team-culture-is",
+   "competency": "leading-with-deai",
+   "skill": "organizational culture and belonging",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 41,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "cpn-06-awareness-to-action",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "cpn-06-awareness-to-action",
+   "legacy_id": "added-pack:cpn-06-awareness-to-action",
+   "kind": "course",
+   "title": "Moving From Awareness to Action",
+   "level": "intermediate",
+   "topic": "what-an-inclusive-team-culture-is",
+   "competency": "leading-with-deai",
+   "skill": "organizational culture and belonging",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 42,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "ipe-31-inclusive-workforce-culture",
+     "kind": "related",
+     "note": "Related course on the same topic."
+    }
+   ]
+  },
+  {
+   "id": "gc-accessibility-barrier-remediation",
+   "legacy_id": "added-pack:gc-accessibility-barrier-remediation",
+   "kind": "course",
+   "title": "When an Accessibility Barrier Is Reported: Triage, Remediation and Equally Effective Access",
+   "level": "intermediate",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "applying policy and law",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 43,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-accessibility-program-governance",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "gc-accessibility-program-governance",
+   "legacy_id": "added-pack:gc-accessibility-program-governance",
+   "kind": "course",
+   "title": "Running an Accessibility Program: Standards, Exceptions and Accountability",
+   "level": "intermediate",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "applying policy and law",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 44,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-affirmative-action-workforce-goals",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "gc-affirmative-action-workforce-goals",
+   "legacy_id": "added-pack:gc-affirmative-action-workforce-goals",
+   "kind": "course",
+   "title": "Affirmative Action Plans and Workforce Goals in Minnesota State Government",
+   "level": "intermediate",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "applying policy and law",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 45,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-civil-rights-federally-funded-programs",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "gc-civil-rights-federally-funded-programs",
+   "legacy_id": "added-pack:gc-civil-rights-federally-funded-programs",
+   "kind": "course",
+   "title": "Civil Rights in Federally Funded Programs: Title VI, Section 504 and Section 1557",
+   "level": "intermediate",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "applying policy and law",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 46,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-classification-pay-equity",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "gc-classification-pay-equity",
+   "legacy_id": "added-pack:gc-classification-pay-equity",
+   "kind": "course",
+   "title": "Classification, Pay and Unrecognized Work",
+   "level": "intermediate",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "applying policy and law",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 47,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-disability-employment-goals",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "gc-disability-employment-goals",
+   "legacy_id": "added-pack:gc-disability-employment-goals",
+   "kind": "course",
+   "title": "Employing and Keeping People With Disabilities in State Service",
+   "level": "intermediate",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "applying policy and law",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 48,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-guardianship-supported-decisions",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "gc-guardianship-supported-decisions",
+   "legacy_id": "added-pack:gc-guardianship-supported-decisions",
+   "kind": "course",
+   "title": "Guardianship, Supported Decision-Making and Less Restrictive Alternatives",
+   "level": "intermediate",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "applying policy and law",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 49,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-integration-mandate-practice",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "gc-integration-mandate-practice",
+   "legacy_id": "added-pack:gc-integration-mandate-practice",
+   "kind": "course",
+   "title": "The Integration Mandate in Practice: Olmstead and the HCBS Settings Rule",
+   "level": "intermediate",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "applying policy and law",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 50,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-mhra-public-services",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "gc-mhra-public-services",
+   "legacy_id": "added-pack:gc-mhra-public-services",
+   "kind": "course",
+   "title": "The Minnesota Human Rights Act in Public Services and Program Design",
+   "level": "intermediate",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "applying policy and law",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 51,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-role-design-qualifications",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "gc-role-design-qualifications",
+   "legacy_id": "added-pack:gc-role-design-qualifications",
+   "kind": "course",
+   "title": "Role Design and Minimum Qualifications That Measure the Job",
+   "level": "intermediate",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "applying policy and law",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 52,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-workforce-change-equity",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "gc-workforce-change-equity",
+   "legacy_id": "added-pack:gc-workforce-change-equity",
+   "kind": "course",
+   "title": "Reorganizations, Reassignments and Layoffs With an Equity Lens",
+   "level": "intermediate",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "applying policy and law",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 53,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "gc-workforce-data-life-cycle",
+     "kind": "next_step",
+     "note": "Next in this series."
+    }
+   ]
+  },
+  {
+   "id": "gc-workforce-data-life-cycle",
+   "legacy_id": "added-pack:gc-workforce-data-life-cycle",
+   "kind": "course",
+   "title": "Reading Workforce Data Across the Employee Life Cycle",
+   "level": "intermediate",
+   "topic": "equity-lens-and-equity-analysis-of-policy",
+   "competency": "job-knowledge",
+   "skill": "applying policy and law",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 54,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "ipe-12-policy-writing-equity-lens",
+     "kind": "related",
+     "note": "Related course on the same topic."
+    }
+   ]
+  },
+  {
+   "id": "wsc-01-what-this-framework-is",
+   "legacy_id": "added-pack:wsc-01-what-this-framework-is",
+   "kind": "course",
+   "title": "What this framework is, and what it is not",
+   "level": "foundational",
+   "topic": "program-purpose-the-dhs-equity-policy-and-executive-order-23-12",
+   "competency": "leading-with-deai",
+   "skill": "the program's framework",
+   "priority": "enrichment",
+   "alignment": "aligns",
+   "sequence": 55,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s1-deia-at-dsd-what-it-means-and-why-it-matters",
+     "kind": "related",
+     "note": "Related course on the same topic."
+    }
+   ]
+  }
+ ]
+}
