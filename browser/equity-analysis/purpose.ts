@@ -1,6 +1,6 @@
 'use strict';
 // The policy areas and the earlier cross-cutting cases share a review model.
-const moreCases=paths.slice();
+const moreCases=paths.slice() as PracticeCase[];
 const groupNames=['Policy, resources and direction','Projects, people and internal operations','Partnerships, services and daily work'];
 const connections=[
  ['policy','procedures','engagement'],['policy','budgets','delivery'],['leadership','strategy','modernization'],
@@ -13,20 +13,20 @@ const connections=[
 const relatedTerms=['policy|policies|rule|rules|revise a policy|new policy|policy revision|regulation','bill|legislative|legislation|statute|legislature|fiscal note','budget|budgets|budgeting|budget proposal|spending|cuts|appropriation|allocation|funding cut','strategic plan|strategic planning|goals|long range|strategy','area leadership|administration leadership|across divisions|executive|administration|area decision','division|divisional|division director|division leadership|divisional leadership|manager|supervisor','pilot|special project|special projects|project|projects|launch|rollout','training|workshop|workshops|learning|professional development|orientation|course','procedure|process|administrative policy|procedure manual|internal policy|administrative procedures|division policies|procedures manual|handoff|workflow','committee|equity committee|equity council','IT|information technology|modernization|portal|IT funding|software|digital|system upgrade','recruitment|hiring|hire|recruit|onboarding|retention|interview|promotion','community|engagement|partner|outreach|listening session|partnership','procurement|rfp|rfps|requests for proposals|requests for proposal|request for proposals|contract|contracts|contracting|vendor|purchasing|bid|invitation to bid','business impact|outage|continuity|recovery|disaster|contingency|restoration|downtime','service|services|service delivery|intake|eligibility|appointment|enrollment','routine|daily|other|everyday|additional opportunities|case note|meeting'].map(s=>s.toLowerCase().split('|'));
 for(const [i,p] of impacts.entries()){
  const [related,...also]=connections[i];
- const old=moreCases.find(c=>c.id===related);
+ const old=moreCases.find(c=>c.id===related)!;
  Object.assign(p,{num:i+1,group:Math.floor(i/6),also,related,area:({strategy:"Service delivery","area-leadership":"Service delivery","division-leadership":"Workforce",projects:"Service delivery",training:"Workforce",recovery:"Service delivery",everyday:"Policy or notice"})[p.id]||old.area,title:p.decision,policy:p.name,keywords:[...new Set([...relatedTerms[i],...p.terms.map(k=>k.toLowerCase())])]});
 }
 paths.unshift(...impacts);
 const policyLink='https://mn.gov/dhs/assets/equity-policy_tcm1053-646921.pdf';
-const pub=(name,url)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>`;
-const byPath=k=>paths.find(x=>x.id===k);
-const pathHref=x=>'#practice-'+x.id;
-const otherLink=p=>`<a href="${pathHref(p)}">${esc(p.name)}</a>`;
-const groupOptions=(label,items,id)=>`<optgroup label="${esc(label)}">${items.map(p=>`<option value="${p.id}" ${p.id===id?'selected':''}>${esc(p.name)}</option>`).join('')}</optgroup>`;
+const pub=(name: string,url: string)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>`;
+const byPath=(k: string | undefined)=>paths.find(x=>x.id===k);
+const pathHref=(x: PathEntry)=>'#practice-'+x.id;
+const otherLink=(p: PathEntry)=>`<a href="${pathHref(p)}">${esc(p.name)}</a>`;
+const groupOptions=(label: string,items: PathEntry[],id: string)=>`<optgroup label="${esc(label)}">${items.map(p=>`<option value="${p.id}" ${p.id===id?'selected':''}>${esc(p.name)}</option>`).join('')}</optgroup>`;
 const choicesFor=(id='',skip='')=>groupNames.map((name,i)=>groupOptions(name,impacts.filter(p=>p.group===i&&p.id!==skip),id)).join('');
-const pickList=id=>'<option value="">Choose an area of work</option>'+choicesFor(id)+groupOptions('More practice situations',moreCases,id);
-const cleaned=s=>' '+s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' ';
-function rankAreas(phrase){
+const pickList=(id: string)=>'<option value="">Choose an area of work</option>'+choicesFor(id)+groupOptions('More practice situations',moreCases,id);
+const cleaned=(s: string)=>' '+s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' ';
+function rankAreas(phrase: string){
  const q=cleaned(phrase);
  if(q.trim().length<2)return [];
  return impacts.map(p=>{
@@ -38,9 +38,9 @@ function rankAreas(phrase){
   return {p,score}
  }).filter(s=>s.score>0).sort((a,b)=>b.score-a.score).map(s=>s.p)
 }
-function suggest(value){
+function suggest(value: string){
  const first=rankAreas(value)[0];if(first)return first;
- const ranked=moreCases.map(p=>[p,p.terms.split('|').reduce((n,t)=>n+(new RegExp('\\b(?:'+t+')','i').test(value)?(t.length>6?3:2):0),0)]).sort((a,b)=>b[1]-a[1]);
+ const ranked=moreCases.map((p): [PracticeCase, number]=>[p,p.terms.split('|').reduce((n,t)=>n+(new RegExp('\\b(?:'+t+')','i').test(value)?(t.length>6?3:2):0),0)]).sort((a,b)=>b[1]-a[1]);
  return ranked[0][1]?ranked[0][0]:null;
 }
 const introHTML=()=>pacBanner('group','Equity in everyday decisions','Equity Analysis Toolkit',
@@ -58,14 +58,14 @@ const introHTML=()=>pacBanner('group','Equity in everyday decisions','Equity Ana
  <small id="privacy">Use fictional details only. Anyone using this browser profile can see saved work.</small>
  <div id="recommend" aria-live="polite"></div></section>`;
 function startFinder(){
- const input=$('#idea'),sel=$('#family');let manual=false;
+ const input=$<HTMLInputElement>('#idea'),sel=$<HTMLSelectElement>('#family');let manual=false;
  const draw=()=>{
   const guess=suggest(input.value),filled=!!input.value.trim();
   if(!manual)sel.value=guess?.id||'';
   const p=byPath(sel.value),reco=$('#recommend');
   $('#start button').textContent=p&&!filled?'Try this case':'Start review';
   if(!p&&filled){reco.innerHTML='<div class="recommendation"><div><h3>What could still change?</h3><p>No clear match. Choose an area or start a general review. Identify who can change the decision and who has to live with it.</p></div><a href="#practice-everyday">Try an everyday example</a></div>';return}
-  if(!p){reco.innerHTML=`<div class="quick"><strong>Try a decision</strong>${['budgets','employment','modernization','delivery'].map(id=>otherLink(byPath(id))).join('')}</div>`;return}
+  if(!p){reco.innerHTML=`<div class="quick"><strong>Try a decision</strong>${['budgets','employment','modernization','delivery'].map(id=>otherLink(byPath(id)!)).join('')}</div>`;return}
   const other=rankAreas(input.value).filter(x=>x!==p).slice(0,3);
   reco.innerHTML=`<div class="recommendation"><div><span class="eyebrow">${manual?'Selected area':'Suggested area'} · ${esc(p.name)}</span>
   <h3>${esc(p.decision)}</h3><p>${esc(p.ask)}</p>
@@ -73,7 +73,7 @@ function startFinder(){
   <a href="${pathHref(p)}">Open example</a></div>`;
  };
  draw();$('#jump').onclick=()=>{input.focus({preventScroll:true});$('.finder').scrollIntoView({block:'start'})};
- $('#recommend').onclick=e=>{const id=e.target.closest('[data-switch]')?.dataset.switch;if(id){manual=true;sel.value=id;draw();sel.focus()}};
+ $('#recommend').onclick=e=>{const id=(e.target as Element).closest<HTMLElement>('[data-switch]')?.dataset.switch;if(id){manual=true;sel.value=id;draw();sel.focus()}};
  input.oninput=()=>{input.setCustomValidity('');state.idea=input.value;persist();draw()};
  sel.onchange=()=>{input.setCustomValidity('');manual=!!sel.value;draw()};
  $('#start').onsubmit=e=>{e.preventDefault();const p=byPath(sel.value);if(!input.value.trim()&&p){location.hash=pathHref(p);return}
@@ -92,16 +92,16 @@ function areasPage(){
  <label>Show<select id="group"><option value="all">All work areas</option>${groupNames.map((g,i)=>`<option value="${i}">${g}</option>`).join('')}<option value="more">More practice situations</option></select></label></div>
  <div class="row spread"><small id="matches" role="status"></small><button class="flat" id="reset-list">Show all</button></div>
  <div id="pathlist"></div><div class="row foot"><a href="#policy">What DHS requires</a><a href="#evidence">Research and sources</a><a href="#guide-0">The six steps</a>${returnLink()}</div></div>`);
- const filter=$('#match'),sel=$('#group');sel.value=areaFilter;
+ const filter=$<HTMLInputElement>('#match'),sel=$<HTMLSelectElement>('#group');sel.value=areaFilter;
  function draw(){
   const q=cleaned(filter.value).trim(),rank=rankAreas(q);
   const shown=paths.filter(p=>{
    if(areaFilter!=='all'&&(areaFilter==='more'?p.num:String(p.group)!==areaFilter))return false;
    if(!q)return true;
    const hay=cleaned([p.name,p.num?p.keywords.join(' '):p.terms,p.policy,p.decision].join(' '));
-   return rank.includes(p)||(q.length<=2?hay.includes(' '+q+' '):q.split(' ').every(w=>hay.includes(w)));
+   return rank.includes(p as Impact)||(q.length<=2?hay.includes(' '+q+' '):q.split(' ').every(w=>hay.includes(w)));
   });
-  const rows=items=>items.map(p=>`<a class="taskline" href="${pathHref(p)}"><span class="case-number">${p.num?String(p.num).padStart(2,'0'):''}</span><span><strong>${esc(p.name)}</strong><span>${esc(p.decision)}</span></span></a>`).join('');
+  const rows=(items: PathEntry[])=>items.map(p=>`<a class="taskline" href="${pathHref(p)}"><span class="case-number">${p.num?String(p.num).padStart(2,'0'):''}</span><span><strong>${esc(p.name)}</strong><span>${esc(p.decision)}</span></span></a>`).join('');
   const count=shown.filter(p=>p.num).length,more=shown.filter(p=>!p.num);
   $('#matches').textContent=count+' of 17 work areas · '+more.length+' additional cases';
   $('#pathlist').innerHTML=shown.length?groupNames.map((g,i)=>{const items=shown.filter(p=>p.group===i);return items.length?`<section class="taskgroup"><h2>${g}</h2>${rows(items)}</section>`:''}).join('')+(more.length?`<details class="additional" ${q||!count?'open':''}><summary>More practice situations (${more.length})</summary>${rows(more)}</details>`:''):'<p>No matches. Try a shorter phrase or choose Show all.</p>';
@@ -150,7 +150,7 @@ function policyPage(){
  <div class="row foot">${link('#areas','Explore work examples')}<a href="#guide-0">How the six steps work</a>${returnLink()}</div></article>`)
 }
 
-function whySteps(p){
+function whySteps(p?: PathEntry | null){
  return [
  ['Who sets the rules?',p?'Identify what is fixed and what you can change in '+p.policy.toLowerCase()+'. '+p.people:'Invite people who experience the decision, including those who have been excluded. Name which parts they can change.'],
  ['What should get better?',p?.ask||'Distinguish an agency target from a change someone can experience. Whose definition of success will guide you?'],
@@ -163,7 +163,7 @@ function whySteps(p){
  ]
 }
 
-function practicePage(p){
+function practicePage(p: PracticeCase){
  const trainer=state.reviews.filter(r=>r.path===p.id&&r.sample===4);
  setView(p.name,`<article class="wrap narrow story"><div class="row spread"><a href="#areas">All work examples</a>${returnLink()}</div>
  <div class="eyebrow">Self-guided simulation · ${p.name}</div><h1>${p.title}</h1>
@@ -178,18 +178,18 @@ function practicePage(p){
  <div class="row foot"><a href="#policy">Why DHS requires this</a><a href="#briefs">Prepare with cultural briefs</a>${returnLink()}</div></article>`);
  $('#use-example').onclick=()=>add(p.decision,4,0,p.id);
  const where=$('#moments');
- function round(n,first){
+ function round(n: number,first?: string){
   const choices=n?[['c',p.c],['d',p.d]]:[['a',p.a],['b',p.b]];
   if((paths.indexOf(p)+n)%2)choices.reverse();
   const section=document.createElement('section');section.className='turn';
   section.innerHTML=`<span class="eyebrow">Decision ${n+1} of 2</span>${n?'<p>'+p.turn+'</p>':''}<h2 tabindex="-1">${n?'What would you do now?':'What would you try first?'}</h2>${choices.map(([k,t])=>`<button class="option" aria-pressed="false" data-pick="${k}">${t}</button>`).join('')}<div class="result" role="status"></div>`;
   where.append(section);if(n)$('h2',section).focus();
   section.onclick=e=>{
-   const el=e.target.closest('[data-pick]');if(!el)return;
+   const el=(e.target as Element).closest<HTMLElement>('[data-pick]');if(!el)return;
    while(section.nextElementSibling)section.nextElementSibling.remove();
    for(const b of $$('[data-pick]',section))b.setAttribute('aria-pressed',String(b===el));
    const result=$('.result',section);
-   result.innerHTML=`<h3 tabindex="-1">What follows</h3><p>${p['f'+el.dataset.pick]}</p>${n?`<p><strong>Your two decisions</strong> · ${first==='a'?(el.dataset.pick==='c'?'Both choices left an access question open. Revisit the first decision with the following question in mind.':'Your second choice addressed a new barrier. Return to the first one before moving ahead.'):(el.dataset.pick==='c'?'You questioned the initial practice. Check whether the later choice preserves the access you intended.':'You tested the original assumption and responded to a second barrier. Now look for evidence that the changes worked.')}</p><p>${p.ask}</p><p><strong>Check the result</strong> · ${p.measure}</p><button class="flat" id="replay">Try again</button>`:'<button class="primary" id="next-turn">See what happens next</button>'}`;
+   result.innerHTML=`<h3 tabindex="-1">What follows</h3><p>${p['f'+el.dataset.pick as 'fa' | 'fb' | 'fc' | 'fd']}</p>${n?`<p><strong>Your two decisions</strong> · ${first==='a'?(el.dataset.pick==='c'?'Both choices left an access question open. Revisit the first decision with the following question in mind.':'Your second choice addressed a new barrier. Return to the first one before moving ahead.'):(el.dataset.pick==='c'?'You questioned the initial practice. Check whether the later choice preserves the access you intended.':'You tested the original assumption and responded to a second barrier. Now look for evidence that the changes worked.')}</p><p>${p.ask}</p><p><strong>Check the result</strong> · ${p.measure}</p><button class="flat" id="replay">Try again</button>`:'<button class="primary" id="next-turn">See what happens next</button>'}`;
    $('h3',result).focus();
    $('button',result).onclick=n?()=>{where.innerHTML='';round(0);$('h2',where).focus()}:()=>{$('#next-turn').remove();round(1,el.dataset.pick)};
   }
@@ -197,7 +197,7 @@ function practicePage(p){
 }
 
 'use strict';
-const stepsFor=p=>[
+const stepsFor=(p: Impact)=>[
  ['Who can still change the decision?',p.people],
  ['What should people experience?',p.ask],
  ['What can the records tell us?',p.data],
@@ -226,12 +226,12 @@ const handoffs=[
  'Follow a request to the point where a person gets the service they chose. Where might the record show an earlier finish?',
  'Which words in a note or email might lead the next person to act on an assumption? Check how the person could correct it.'
 ];
-function otherPerspective(p){return handoffs[p.num-1]}
+function otherPerspective(p: Impact){return handoffs[p.num-1]}
 const backCase=()=>sessionCase?`<a href="${pathHref(sessionCase)}">Return to ${esc(sessionCase.name)}</a>`:'';
-const caseLinkFor=(p,n)=>`<a href="#lesson-${n}">Lesson ${n} · ${esc(L[n-1].title)}</a>`;
-const evidenceFor=p=>`<p>${esc(p.evidence)}</p><p class="smallcite">${pub(p.source,p.url)}</p>`;
+const caseLinkFor=(p: Impact,n: number)=>`<a href="#lesson-${n}">Lesson ${n} · ${esc(L[n-1].title)}</a>`;
+const evidenceFor=(p: Impact)=>`<p>${esc(p.evidence)}</p><p class="smallcite">${pub(p.source,p.url)}</p>`;
 const policyNote=()=>`<p class="muted">The cases and numbers are fictional. The linked research explains the issue. Check current DHS guidance before acting on an actual decision.</p>`;
-function frame(p,n,r){
+function frame(p: PathEntry | null | undefined,n: number,r?: Review){
  if(r?.trace)return traceHint(n);
  const [h,t]=p?.num?stepsFor(p)[n]:whySteps(p)[n];
  const extra=byPath(r?.second);
@@ -241,22 +241,22 @@ function frame(p,n,r){
  ${extra?.num?`<div class="second"><b>Also consider ${esc(extra.name)}</b>${para(otherPerspective(extra))}<a href="${pathHref(extra)}">Open the second case</a></div>`:''}
  <div class="row">${p?`<a href="${pathHref(p)}">Review the case</a>`:'<a href="#areas">Find an example</a>'}<a href="#policy">Policy and purpose</a></div></aside>`
 }
-const caseMemory=new Map();
-let sessionCase=null;
+const caseMemory=new Map<string, CaseMemory>();
+let sessionCase: Impact | null=null;
 const caseLevels=[['Foundational','What might we miss?'],['Intermediate','How could we respond?'],['Advanced','Did the change help?']];
 const roleNames={staff:'Staff',ally:'Ally',leader:'Leader'};
-function showRole(p,m){
+function showRole(p: Impact,m: CaseMemory){
  const role=m.role;
  return `<section class="role-practice"><h3>What could you do here?</h3>
  <p>Try the role closest to your work, or see how a colleague could help. Anyone can act as an ally.</p>
  <div role="group" class="row role-pills" aria-label="Choose a role">${Object.entries(roleNames).map(([id,label])=>`<button data-role="${id}" aria-pressed="${id===role}">${label}</button>`).join('')}</div>
  <div class="role-answer" aria-live="polite">${para(levelRole(p,m))}</div></section>`
 }
-function impactPage(p){
+function impactPage(p: Impact){
  const trainer=state.reviews.filter(r=>r.path===p.id&&r.sample===4&&!r.trace);
  sessionCase=p;
  if(!caseMemory.has(p.id))caseMemory.set(p.id,{level:0,role:'staff',answers:['','']});
- const m=caseMemory.get(p.id);
+ const m=caseMemory.get(p.id)!;
  setView(p.name,`<article class="wrap narrow story impact"><div class="row spread"><a href="#areas">Back to work areas</a>${returnLink()}</div>
  <div class="eyebrow">${String(p.num).padStart(2,'0')} / 17 · ${esc(p.name)}</div><h1>${esc(p.decision)}</h1>
  <div class="scenario"><p class="lead">${esc(p.story)}</p></div>
@@ -270,18 +270,18 @@ function impactPage(p){
  ${stepsFor(p).slice(0,7).map(([h,t],i)=>`<h3>${i?'Step '+i+' · '+titles[i]:'Preparation'}</h3><strong>${esc(h)}</strong>${para(t)}${caseLinkFor(p,i?C.mapping[i-1]:3)}`).join('')}</details>
  <details class="case-research"><summary>What supports this example?</summary>${evidenceFor(p)}${policyNote()}${pub('DHS Equity Policy, page 2',policyLink+'#page=2')} · <a href="#evidence">Research and sources</a></details>
  <h2>Where else does this decision matter?</h2>
- ${p.also.map(id=>{const t=byPath(id);return `<p>${otherLink(t)}<br>${esc(otherPerspective(t))}</p>`}).join('')}
- <div class="row foot"><a href="${pathHref(byPath(p.related))}">More practice · ${esc(byPath(p.related).title)}</a><a href="#areas">All work areas</a></div></article>`);
+ ${p.also.map(id=>{const t=byPath(id) as Impact;return `<p>${otherLink(t)}<br>${esc(otherPerspective(t))}</p>`}).join('')}
+ <div class="row foot"><a href="${pathHref(byPath(p.related)!)}">More practice · ${esc(byPath(p.related)!.title)}</a><a href="#areas">All work areas</a></div></article>`);
  const levelBody=$('#level-body');
- function branching(n){
+ function branching(n: number){
   const k=m.answers[n];
-  let keys=n?['c','d']:['a','b'];if((p.num+n)%2)keys.reverse();
+  let keys: ('a' | 'b' | 'c' | 'd')[]=n?['c','d']:['a','b'];if((p.num+n)%2)keys.reverse();
   return `<div class="turn"><span class="eyebrow">${n?'The situation changes':'Your first decision'}</span>
   ${n?para(p.turn):''}<h2 tabindex="-1">${n?'How would you adjust?':'Which approach would you try?'}</h2>
   ${keys.map(v=>`<button class="option" data-pick="${v}" aria-pressed="${v===k}">${esc(p[v])}</button>`).join('')}
-  <div class="result" role="status">${k?`<h3 tabindex="-1">Something to consider</h3>${para(p['f'+k])}`:''}</div></div>`
+  <div class="result" role="status">${k?`<h3 tabindex="-1">Something to consider</h3>${para(p['f'+k as 'fa' | 'fb' | 'fc' | 'fd'])}`:''}</div></div>`
  }
- function draw(focus){
+ function draw(focus?: string){
   stopListening();
   const i=m.level;
   for(const el of $$('[data-level]'))el.setAttribute('aria-pressed',String(Number(el.dataset.level)===i));
@@ -292,16 +292,16 @@ function impactPage(p){
   <div class="outcome"><span class="eyebrow">Fictional report to participants</span>${para(p.report)}</div>
   <p>Before accepting the result, ask who was counted, whose experience is missing and what else could explain the change.</p>
   ${testClaim(p,m)}<details><summary>Compare your reasoning</summary><h3>Evidence to seek</h3>${para(p.data)}<h3>When to act again</h3>${para(p.measure)}<h3>Responsibility for the change</h3>${para(p.owner)}</details>
-  <h3>Trace a second impact</h3>${para(otherPerspective(byPath(p.also[0])))}<p>Record who will resolve that issue, how people will get the results and how they can correct your account.</p>
+  <h3>Trace a second impact</h3>${para(otherPerspective(byPath(p.also[0]) as Impact))}<p>Record who will resolve that issue, how people will get the results and how they can correct your account.</p>
   <a href="#trace">Explore the story · Can faster service widen a gap?</a></section>`;
-  levelBody.innerHTML=(i===0?branching(0)+detail:i===1?(m.answers[0]?`<p><b>Your first choice</b> · ${esc(p[m.answers[0]])}</p>`:'')+branching(1)+cues:advanced)+showRole(p,m)+
+  levelBody.innerHTML=(i===0?branching(0)+detail:i===1?(m.answers[0]?`<p><b>Your first choice</b> · ${esc(p[m.answers[0] as 'a' | 'b'])}</p>`:'')+branching(1)+cues:advanced)+showRole(p,m)+
    `<div class="row level-next">${i?`<button class="flat" data-go="${i-1}">Back to ${caseLevels[i-1][0]}</button>`:''}${i<2?`<button class="primary" data-go="${i+1}">${i?'Did the change help?':'How could we respond?'}</button>`:'<button class="flat" data-retry>Try the case again</button>'}</div>`;
   readSection(levelBody, 'Listen to this practice level');
   if(focus){const el=focus==='pick'?$('.result h3',levelBody):$('h2',levelBody);el.focus({preventScroll:true});(focus==='pick'?el:$('.levelbar')).scrollIntoView({block:'start'})}
  }
- $('.levelbar').onclick=e=>{const t=e.target.closest('[data-level]');if(t){m.level=Number(t.dataset.level);draw()}};
+ $('.levelbar').onclick=e=>{const t=(e.target as Element).closest<HTMLElement>('[data-level]');if(t){m.level=Number(t.dataset.level);draw()}};
  levelBody.onclick=e=>{
-  const t=e.target.closest('button');if(!t)return;
+  const t=(e.target as Element).closest('button');if(!t)return;
   if(t.dataset.pick){if(!m.level&&m.answers[0]!==t.dataset.pick)m.answers[1]='';m.answers[m.level]=t.dataset.pick;draw('pick')}
   if(t.dataset.go){m.level=Number(t.dataset.go);draw('go')}
   if(t.dataset.role){stopListening();m.role=t.dataset.role;for(const el of $$('[data-role]'))el.setAttribute('aria-pressed',String(el===t));$('.role-answer').innerHTML=para(levelRole(p,m));readSection(levelBody,'Listen to this practice level')}
@@ -314,7 +314,7 @@ function impactPage(p){
 }
 // One DSD Kelly recordings of the published case introductions. The browser only
 // requests fixed, reviewed audio assets. No selections or worksheet notes leave the page.
-let spoken=null;
+let spoken: HTMLAudioElement | null=null;
 function stopListening(){
  const active=spoken;
  spoken=null;
@@ -326,7 +326,7 @@ function stopListening(){
  const btn=$('#listen-case');
  if(btn){btn.textContent='';$('#voice-state').textContent=''}
 }
-function bindKelly(id){
+function bindKelly(id: string){
  return; // Owner, 2026-12-21: no narration here.
  const btn=$('#listen-case'),status=$('#voice-state');
  const src='/equity-analysis/media/cases/'+id+'.mp3';
@@ -378,7 +378,7 @@ const references=[
  ['Institute for Healthcare Improvement · Testing changes','https://www.ihi.org/library/model-for-improvement/testing-changes','Start small, listen to people who experience the change and try it under different conditions before expanding.'],
  ['J-PAL · Medicaid renewal outreach in Wisconsin','https://www.povertyactionlab.org/evaluation/impact-outreach-and-assistance-navigators-medicaid-renewals-united-states','This randomized study of recorded outreach gives us another possible explanation to investigate. Our example of scheduled conversations is fictional.']
 ];
-const refLink=i=>pub(references[i][0],references[i][1]);
+const refLink=(i: number)=>pub(references[i][0],references[i][1]);
 const goBack=()=>`<div class="row spread"><a href="#areas">Back to work areas</a>${backCase()}${returnLink()}</div>`;
 function researchPage(){
  setView('Research and sources',`<article class="wrap narrow story evidence">${goBack()}
@@ -471,32 +471,32 @@ const renewalRoles = [
 
 'use strict';
 // Selections here live only on the open page. The existing review and its six steps are separate.
-const renewal={role:'staff',trial:'',repair:'',decide:'',seen:false,open:new Set()};
+const renewal={role:'staff',trial:'',repair:'',decide:'',seen:false,open:new Set<string>()};
 const journey=[
  ['Foundational','Who might the average leave out?','Look at who finished on time.'],
  ['Intermediate','What would make help easier to get?','Listen to what people asked for.'],
  ['Advanced','Did the change help?','Weigh the results before expanding.']
 ];
-const renewalLink=i=>i?'#trace-'+(i+1):'#trace';
-function exploreMore(id,title,body){
+const renewalLink=(i: number)=>i?'#trace-'+(i+1):'#trace';
+function exploreMore(id: string,title: string,body: string){
  return `<details class="deeper" data-layer="${id}" ${renewal.open.has(id)?'open':''}><summary>${title}</summary><div>${body}</div></details>`
 }
-function renewalBar(i){
+function renewalBar(i: number){
  return `<div class="path-control"><details class="itinerary"><summary><span>Part ${i+1} of 3 · ${journey[i][0]}</span><span class="jump-label">See all parts</span></summary>
  <nav aria-label="Three parts of the renewal story">${journey.map(([level,q,help],j)=>`<a href="${renewalLink(j)}" ${i===j?'aria-current="step"':''}><small>${j+1} · ${level}</small><b>${q}</b><span>${help}</span></a>`).join('')}</nav></details>
  </div>`
 }
-function renewalRoleContent(i){
- const r=renewalRoles[i][renewal.role];
+function renewalRoleContent(i: number){
+ const r=renewalRoles[i][renewal.role as Role];
  return `<p>${esc(r.action)}</p><blockquote>“${esc(r.say)}”</blockquote><p><strong>One thing to check</strong><br>${esc(r.check)}</p>`
 }
-function practiceRole(i){
+function practiceRole(i: number){
  return `<section class="role-practice"><h2>${['Where could you help?','What could you change?','How would you follow through?'][i]}</h2>
  <p>Choose a role to see what you might say and do. Anyone can be an ally.</p>
  <div role="group" class="row role-pills" aria-label="Explore a role">${Object.entries(roleNames).map(([id,label])=>`<button data-role="${id}" aria-pressed="${id===renewal.role}">${label}</button>`).join('')}</div>
  <div class="role-answer" aria-live="polite" aria-atomic="true">${renewalRoleContent(i)}</div></section>`
 }
-const renewalOptions={
+const renewalOptions: Record<RenewalQuestion, Record<string, [string, string]>>={
  trial:{
   yes:['I’d expand and keep an eye on late renewals.','More people finished on time. That’s worth celebrating. Before extending the change, take a look at what happened to the people who counted on a call.'],
   ask:['I’d like to know who was able to finish on time.','That question makes room for someone who tried to get help and never reached us. Let’s include everyone who was due to renew.']
@@ -512,7 +512,7 @@ const renewalOptions={
   pause:['Pause the new approach while we investigate.','A pause may be warranted if people face immediate harm. Who would lose a way to renew that works for them? Agree on a reliable alternative before any interruption.']
  }
 };
-function renewalChoice(group,label){
+function renewalChoice(group: RenewalQuestion,label: string){
  const chosen=renewal[group], options=renewalOptions[group];
  return `<section class="turn" aria-labelledby="question-${group}"><h2 id="question-${group}">${label}</h2><div id="${group}">
  ${Object.entries(options).map(([key,[text]])=>`<button class="option" data-${group}="${key}" aria-pressed="${key===chosen}">${text}</button>`).join('')}</div>
@@ -556,7 +556,7 @@ function acrossTeams(){
  ['procurement','Check whether the agreement counts an attempted call or a conversation that answered someone’s question. Who follows up when a call goes unanswered?'],
  ['delivery','Agree on a time and format. Ask whether the person has what they need to finish and who should follow up.'],
  ['recovery','If scheduling fails, offer an accessible backup. Keep the original request time and flag approaching deadlines for someone authorized to review them.']
- ].map(([id,copy])=>`<p>${otherLink(byPath(id))}<br>${copy}</p>`).join('')}`)
+ ].map(([id,copy])=>`<p>${otherLink(byPath(id)!)}<br>${copy}</p>`).join('')}`)
 }
 function renewalAdapt(){
  return `<h1>${journey[1][1]}</h1>
@@ -629,18 +629,18 @@ function tracePage(i=0){
  };
  if(!i)$('#just-read').onclick=()=>{stopListening();reveal();$('#split h2').focus()};
  if(i===2)$('#trace-start').onclick=()=>add('Should we expand online renewal before restoring reliable callbacks?',0,0,'delivery','budgets',true);
- for(const el of $$('details[data-layer]',page))el.ontoggle=()=>{if(el.open)renewal.open.add(el.dataset.layer);else renewal.open.delete(el.dataset.layer)};
+ for(const el of $$<HTMLDetailsElement>('details[data-layer]',page))el.ontoggle=()=>{if(el.open)renewal.open.add(el.dataset.layer!);else renewal.open.delete(el.dataset.layer!)};
  for(const el of $$('details summary',page))el.addEventListener('click',stopListening);
- $('.itinerary a[aria-current]').onclick=e=>{e.preventDefault();$('.itinerary').open=false;$('.itinerary summary').focus()};
+ $('.itinerary a[aria-current]').onclick=e=>{e.preventDefault();$<HTMLDetailsElement>('.itinerary').open=false;$('.itinerary summary').focus()};
  page.addEventListener('click',e=>{
-  const t=e.target.closest('button');if(!t)return;
+  const t=(e.target as Element).closest('button');if(!t)return;
   const role=t.dataset.role;
   if(role){
    stopListening();renewal.role=role;
    for(const el of $$('[data-role]',page))el.setAttribute('aria-pressed',String(el===t));
    $('.role-answer',page).innerHTML=renewalRoleContent(i)
   }
-  for(const key of ['trial','repair','decide'])if(t.dataset[key]){
+  for(const key of ['trial','repair','decide'] as const)if(t.dataset[key]){
    stopListening();renewal[key]=t.dataset[key];
    for(const el of $$('[data-'+key+']',page))el.setAttribute('aria-pressed',String(el===t));
    const answer=$('#'+key+'-answer');answer.textContent=renewalOptions[key][renewal[key]][1];
@@ -662,22 +662,22 @@ const traceGuidance=[
  ['When would you reopen the decision?','Compare timely renewals within each route against the earlier period. Check the gap, ask people about unmet requests and set a date to report back.'],
  ['What can the team say?','In this example, completion with help rose to 160 of 200 after the trial. The gap narrowed from 40 to 10 points. People who could not request help may be missing.']
 ];
-function traceHint(i){
+function traceHint(i: number){
  const [h,t]=traceGuidance[i];return `<aside class="purpose-tip"><span class="eyebrow">Fictional review · Service delivery and budgets</span><strong>${h}</strong>${para(t)}<a href="#trace">Return to the renewal example</a></aside>`
 }
-function lessonConnection(n){
+function lessonConnection(n: number){
  const r=current(),p=byPath(r?.path);
  const samples=['everyday','legislation','committee','strategy','projects','engagement','budgets','procurement','procedures','policy-design','modernization','recovery','area-leadership','training'];
- const example=p?.num?p:byPath(samples[n-1]),step=[0,0,0,1,2,3,4,4,5,0,5,6,7,7][n-1];
+ const example=p?.num?p:byPath(samples[n-1]) as Impact,step=[0,0,0,1,2,3,4,4,5,0,5,6,7,7][n-1];
  const [h,t]=r?.trace?traceGuidance[step]:stepsFor(example)[step];
  return `<section class="lesson-connection"><span class="eyebrow">${r?.trace?'Renewals across teams':esc(example.name)} · Fictional practice</span>
  <h2>${esc(h)}</h2>${para(t)}<div class="row"><a href="${r?.trace?'#trace':pathHref(example)}">Apply this lesson</a>
- ${p?.num?`<a href="${reviewURL(r,step)}">Use in your review</a>`:'<a href="#areas">Choose another work area</a>'}</div></section>`;
+ ${p?.num?`<a href="${reviewURL(r!,step)}">Use in your review</a>`:'<a href="#areas">Choose another work area</a>'}</div></section>`;
 }
 function briefConnection(){
  const r=current(),p=byPath(r?.path);
  return `<aside class="lesson-connection"><h3>Before you apply this brief</h3><p>What assumption about your own process did the reading bring to light? Ask the person what works for them. Do not copy a general description of a community into a person’s record.</p>
- ${p?.num&&!r.trace?`<p>For your practice decision, adapt this invitation to the options you can offer.</p><blockquote>“${esc(p.voice)}”</blockquote>`:''}
+ ${p?.num&&!r!.trace?`<p>For your practice decision, adapt this invitation to the options you can offer.</p><blockquote>“${esc(p.voice)}”</blockquote>`:''}
  <div class="row">${r?`<a href="${reviewURL(r,3)}">Review how to engage people</a>`:'<a href="#areas">Choose an example</a>'}${backCase()}</div></aside>`;
 }
 
@@ -702,16 +702,16 @@ const claims=[
  ['Nineteen people confirmed a match, three needed corrections and eight had yet to respond.',true,'The 22 replies account for the 19 matches and three corrections. It would be misleading to report 19 of 22 as the rate for everyone invited.','whether the corrections were made and a different response option reached the others'],
  ['The samples show fewer mistaken refusals on the team we checked.',true,'The counts fell from nine to two for the same number of handoffs. Check the remaining errors and another team before attributing the improvement to the form.','whether earlier labels still affect decisions after the note is corrected']
 ];
-function testClaim(p,m){
+function testClaim(p: Impact,m: CaseMemory){
  const [claim,right,reason]=claims[p.num-1];
  const options=[['yes','The figures support it'],['no','It goes beyond the figures']];
  return `<section class="claim"><h3>Does the evidence support this conclusion?</h3><p>“${esc(claim)}”</p>
  <div class="row">${options.map(([k,t])=>`<button data-claim="${k}" aria-pressed="${m.claim===k}">${t}</button>`).join('')}</div>
  <div class="reason" role="status">${m.claim?`<p><strong>${(m.claim==='yes')===right?'Your reading fits the evidence.':'Look again at what was measured.'}</strong> ${esc(reason)}</p>`:''}</div></section>`;
 }
-function levelRole(p,m){
+function levelRole(p: Impact,m: CaseMemory){
  const role=m.role,check=claims[p.num-1][3];
- if(m.level===0)return {staff:'Identify what the record actually says. '+p.staff,ally:'Ask whose perspective the first account leaves out. '+p.ally,leader:'Clarify what the team has authority to change. '+p.leader}[role];
- if(m.level===1)return {staff:'Try the invitation above in your own words. Ask what you understood correctly and what needs changing. '+p.staff,ally:p.ally+' Offer to do the follow-up work. Agree on what you can share before you pass along someone else’s concern.',leader:p.leader+' Say which choice remains open and when you will explain your decision.'}[role];
- return {staff:'Use approved records to check '+check+'. Separate what you observed from what you still need to confirm.',ally:'Ask whose experience is missing from the report. Offer to check '+check+' without naming individuals. Help partners correct the summary.',leader:'Assign someone to verify '+check+'. '+p.measure+' Explain the decision to the people who raised the concern.'}[role];
+ if(m.level===0)return {staff:'Identify what the record actually says. '+p.staff,ally:'Ask whose perspective the first account leaves out. '+p.ally,leader:'Clarify what the team has authority to change. '+p.leader}[role as Role];
+ if(m.level===1)return {staff:'Try the invitation above in your own words. Ask what you understood correctly and what needs changing. '+p.staff,ally:p.ally+' Offer to do the follow-up work. Agree on what you can share before you pass along someone else’s concern.',leader:p.leader+' Say which choice remains open and when you will explain your decision.'}[role as Role];
+ return {staff:'Use approved records to check '+check+'. Separate what you observed from what you still need to confirm.',ally:'Ask whose experience is missing from the report. Offer to check '+check+' without naming individuals. Help partners correct the summary.',leader:'Assign someone to verify '+check+'. '+p.measure+' Explain the decision to the people who raised the concern.'}[role as Role];
 }

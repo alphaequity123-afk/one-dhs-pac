@@ -1,21 +1,21 @@
 'use strict';
-const C=window.COURSE,L=C.lessons,B=window.BRIEFS,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const C=window.COURSE,L=C.lessons,B=window.BRIEFS,$=<E extends Element = HTMLElement>(s: string,r: ParentNode=document)=>r.querySelector(s) as E,$$=<E extends Element = HTMLElement>(s: string,r: ParentNode=document)=>Array.from(r.querySelectorAll<E>(s));
 const site="",key="dhs-toolkit-player-v1";
-const fresh=()=>({lesson:1,clip:{},positions:{},completed:{},answers:{},mode:'full',brief:{},speed:1});
-let state=fresh(),saveOK=true,activeLesson=0,activeClip=0,audio=null,filter='',listScroll=0;
-try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{saveOK=false}
+const fresh=(): PlayerState=>({lesson:1,clip:{},positions:{},completed:{},answers:{},mode:'full',brief:{},speed:1});
+let state=fresh(),saveOK=true,activeLesson=0,activeClip=0,audio: HTMLAudioElement | null=null,filter='',listScroll=0;
+try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}') as Partial<PlayerState>)}catch{saveOK=false}
 function persist(){try{localStorage.setItem(key,JSON.stringify(state))}catch{saveOK=false}}
-const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
-const fmt=t=>Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
-const lessonURL=n=>'#lesson-'+n,analysisURL=n=>'#analysis-'+n;
-const clipKey=(l,c)=>l.id+':'+c.id;
+const esc=(v: unknown)=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x as '&'|'<'|'>'|'"'|"'"]));
+const fmt=(t: number)=>Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
+const lessonURL=(n: number)=>'#lesson-'+n,analysisURL=(n: number)=>'#analysis-'+n;
+const clipKey=(l: Lesson,c: Clip)=>l.id+':'+c.id;
 const checked=()=>L.filter(l=>state.completed[l.id]).length;
 const resume=()=>`<a class="primary" href="#lesson-${state.lesson}">${state.started||Object.keys(state.clip).length?'Resume course':'Start course'}</a>`;
 const heroAlt='A woman leads a meeting at the head of a conference table. The whiteboard reads “Nothing about us without us.”';
 const hero=()=>`<img class="hero" src="/equity-toolkit-player/images/cover.webp" alt="${heroAlt}" width="3840" height="1748" fetchpriority="high">`;
-const routes={'/learn/equity-toolkit':'#overview','/equity-review/toolkit':'#analysis-1','/minnesota-communities':'#briefs'};
-const external=(label,href)=>routes[href]?`<a href="${routes[href]}">${esc(label)}</a>`:`<a href="${esc(href.startsWith('/')?site+href:href)}" target="_blank" rel="noopener noreferrer">${esc(label)}${href.startsWith("/")?" (optional · One DSD)":""}</a>`;
-function setView(title,content){document.title=title+' | DHS Equity Analysis Toolkit';$('#view').innerHTML=content}
+const routes: Record<string, string>={'/learn/equity-toolkit':'#overview','/equity-review/toolkit':'#analysis-1','/minnesota-communities':'#briefs'};
+const external=(label: string,href: string)=>routes[href]?`<a href="${routes[href]}">${esc(label)}</a>`:`<a href="${esc(href.startsWith('/')?site+href:href)}" target="_blank" rel="noopener noreferrer">${esc(label)}${href.startsWith("/")?" (optional · One DSD)":""}</a>`;
+function setView(title: string,content: string){document.title=title+' | DHS Equity Analysis Toolkit';$('#view').innerHTML=content}
 function progress(){
  const count=checked(),pct=Math.round(count*100/L.length);
  return `<div class="progressline"><span>${count} of ${L.length} lessons complete</span><strong>${pct}%</strong></div><progress aria-label="Course progress" value="${count}" max="${L.length}"></progress>`;
@@ -35,7 +35,7 @@ function overview(){
  $('#show-lessons').onclick=()=>{$('#outline').focus();$('#outline').scrollIntoView()};
  $('#reset').onclick=()=>{if(confirm('Clear your lesson progress, recording positions, guide notes and analysis responses from this browser?')){state=fresh();persist();overview()}}
 }
-function player(l){
+function player(l: Lesson){
  return `<section class="player" aria-label="Audio and transcript"><div class="listen">
  <label for="clips" class="eyebrow">Listen</label><select id="clips">${l.clips.map((c,i)=>`<option value="${i}">${esc(c.title)}</option>`).join('')}</select>
  <div id="audio-role" class="muted"></div><audio controls preload="metadata" id="recording" aria-label="Recording"></audio>
@@ -45,13 +45,13 @@ function player(l){
 }
 function storeAudio(){if(audio&&activeLesson&&audio.readyState&&Number.isFinite(audio.currentTime)){const l=L[activeLesson-1];state.positions[clipKey(l,l.clips[activeClip])]=audio.ended?0:audio.currentTime;persist()}}
 function stopAudio(){if(!audio)return;storeAudio();const old=audio;audio=null;old.pause();old.removeAttribute('src');old.load()}
-function clip(index,autoplay=false){
+function clip(index: number,autoplay=false){
  stopAudio();let l=L[activeLesson-1],c=l.clips[index];activeClip=index;state.clip[l.id]=index;persist();
- const a=$('#recording').cloneNode(false);$('#recording').replaceWith(a);audio=a;
+ const a=$<HTMLAudioElement>('#recording').cloneNode(false) as HTMLAudioElement;$('#recording').replaceWith(a);audio=a;
  const saved=state.positions[clipKey(l,c)]||0;
  $('#transcript-text').textContent=c.transcript;$('#transcript-text').scrollTop=0;
  $('#audio-role').textContent=`${c.role} · Recording ${index+1} of ${l.clips.length}`;
- $('#clips').value=index;$('#speed').value=state.speed;
+ $<HTMLSelectElement>('#clips').value=index as unknown as string;$<HTMLSelectElement>('#speed').value=state.speed as unknown as string;
  const btn=$('#resume-audio'),status=$('#saved-position');
  function update(){if(a!==audio)return;btn.textContent=a.ended?'Replay':!a.paused?'Pause':a.currentTime>0?'Resume '+fmt(a.currentTime):'Play';status.textContent=a.ended?'Recording finished':(a.currentTime>0&&saveOK?'Position saved at '+fmt(a.currentTime):'Duration '+fmt(a.duration))}
  a.onloadedmetadata=()=>{if(a!==audio)return;if(saved>0&&saved<a.duration-.2)a.currentTime=saved;a.playbackRate=state.speed;update()};
@@ -63,15 +63,15 @@ function clip(index,autoplay=false){
  btn.onclick=()=>a.paused?start():a.pause();
  $('#back15').onclick=()=>a.currentTime=Math.max(0,a.currentTime-15);
  $('#forward15').onclick=()=>{if(Number.isFinite(a.duration))a.currentTime=Math.min(a.duration,a.currentTime+15)};
- $('#speed').onchange=e=>{state.speed=Number(e.target.value);a.playbackRate=state.speed;persist()};
- $('#clips').onchange=e=>clip(+e.target.value);
+ $('#speed').onchange=e=>{state.speed=Number((e.target as HTMLSelectElement).value);a.playbackRate=state.speed;persist()};
+ $('#clips').onchange=e=>clip(+(e.target as HTMLSelectElement).value);
  if(autoplay)start()
 }
-const para=t=>`<p>${esc(t)}</p>`;
-function optionPanel(question,options,feedback,correct){
+const para=(t: string)=>`<p>${esc(t)}</p>`;
+function optionPanel<O extends Choice>(question: string,options: O[],feedback: (o: O)=>string | undefined,correct: (o: O)=>boolean | undefined){
  return `<section class="quiz"><h3>${esc(question)}</h3>${options.map(o=>`<button class="option" data-feedback="${esc(feedback(o))}" data-good="${correct(o)?1:0}" aria-pressed="false">${esc(o.text)}</button>`).join('')}<div class="feedback" role="status" hidden></div></section>`
 }
-function renderBlock(b,i,n){
+function renderBlock(b: Block,i: number,n: number){
  const h=esc(b.heading||b.title||''),l=L[n-1],title=h?`<h2>${h}</h2>`:'',intro=b.intro?para(b.intro):'';
  switch(b.kind){
  case 'text':return title+b.paragraphs.map(para).join('');
@@ -94,7 +94,7 @@ function renderBlock(b,i,n){
  default:return ''
  }}
 
-function lesson(n){
+function lesson(n: number){
  activeLesson=n;state.started=true;state.lesson=n;persist();
  const l=L[n-1],index=Math.min(l.clips.length-1,Math.max(0,Number(state.clip[l.id])||0)),isDone=()=>Boolean(state.completed[l.id]);
  const blocks=l.blocks.map((b,i)=>`<section class="learning-block ${b.kind}" tabindex="-1">${renderBlock(b,i,n)}</section>`).join('');
@@ -110,15 +110,15 @@ function lesson(n){
  }
  labels();clip(index);
  const shell=$('.shell'),side=$('.sidebar'),menu=$('#menu');
- function open(open){shell.classList.toggle('closed',!open);menu.setAttribute('aria-expanded',open);if(open){const a=$('[aria-current]',side),scroller=matchMedia('(max-width: 960px)').matches?side:$('#lesson-nav');if(a)scroller.scrollTop=Math.max(0,scroller.scrollTop+a.getBoundingClientRect().top-scroller.getBoundingClientRect().top-scroller.clientHeight/2)}}
+ function open(open: boolean){shell.classList.toggle('closed',!open);menu.setAttribute('aria-expanded',open);if(open){const a=$('[aria-current]',side),scroller=matchMedia('(max-width: 960px)').matches?side:$('#lesson-nav');if(a)scroller.scrollTop=Math.max(0,scroller.scrollTop+a.getBoundingClientRect().top-scroller.getBoundingClientRect().top-scroller.clientHeight/2)}}
  open(!matchMedia('(max-width: 960px)').matches);
  menu.onclick=()=>open(shell.classList.contains('closed'));
  $('#mark-done').onclick=()=>{state.completed[l.id]=!isDone();persist();$('#prog').innerHTML=progress();$('#lesson-nav').innerHTML=lessonList();labels()};
  $('#complete-next').onclick=()=>{state.completed[l.id]=true;persist();location.hash=n<L.length?lessonURL(n+1):'#overview'};
 }
-function analysis(n){
+function analysis(n: number){
  const inst=state.mode==='scan'?C.scan:C.full,stage=inst.stages[n-1],linked=C.mapping[n-1],l=L[linked-1];
- const questions=qs=>qs.map(q=>`<label class="question">${esc(q.prompt)}${q.help?`<small>${esc(q.help)}</small>`:''}<textarea rows="3" data-question="${esc(q.id)}" placeholder="Enter your practice response">${esc(state.answers[q.id]||'')}</textarea></label>`).join('');
+ const questions=(qs: Question[])=>qs.map(q=>`<label class="question">${esc(q.prompt)}${q.help?`<small>${esc(q.help)}</small>`:''}<textarea rows="3" data-question="${esc(q.id)}" placeholder="Enter your practice response">${esc(state.answers[q.id]||'')}</textarea></label>`).join('');
  setView('Six-step equity analysis',`<div class="wrap analysis">
  <div class="mast"><div><div class="eyebrow">Practice worksheet</div><h1>Six-step equity analysis</h1></div>
  <label>Worksheet type<select id="mode"><option value="full">Full analysis</option><option value="scan">Adapted scan</option></select></label></div>
@@ -131,12 +131,12 @@ function analysis(n){
  <p class="muted" id="worksheet-status" role="status">${saveOK?'Responses saved in this browser only.':'Browser storage unavailable. Responses stay in this session.'}</p>
  <div class="row foot">${n>1?`<a href="#analysis-${n-1}">Previous step</a>`:'<span></span>'}${n<6?`<a class="primary" href="#analysis-${n+1}">Next step</a>`:'<a href="#lesson-14" class="primary">Knowledge check</a>'}</div>
  <p class="muted">${esc(inst.authorityNote)}</p></section></div></div>`);
- $('#mode').value=state.mode;
- $('#mode').onchange=e=>{state.mode=e.target.value;persist();analysis(n);$('#mode').focus()};
- $('.worksheet').oninput=e=>{if(e.target.matches('[data-question]')){state.answers[e.target.dataset.question]=e.target.value;persist();$('#worksheet-status').textContent=saveOK?'Response saved in this browser.':'Storage unavailable. Response kept for this session.'}}
+ $<HTMLSelectElement>('#mode').value=state.mode;
+ $('#mode').onchange=e=>{state.mode=(e.target as HTMLSelectElement).value;persist();analysis(n);$('#mode').focus()};
+ $('.worksheet').oninput=e=>{if((e.target as HTMLTextAreaElement).matches('[data-question]')){state.answers[(e.target as HTMLTextAreaElement).dataset.question!]=(e.target as HTMLTextAreaElement).value;persist();$('#worksheet-status').textContent=saveOK?'Response saved in this browser.':'Storage unavailable. Response kept for this session.'}}
 }
-const briefURL=b=>'#brief/'+b.slug;
-const pic=(b,size='')=>'/equity-toolkit-player/people/'+b.slug+size+'.webp';
+const briefURL=(b: Brief)=>'#brief/'+b.slug;
+const pic=(b: Brief,size='')=>'/equity-toolkit-player/people/'+b.slug+size+'.webp';
 function directory(){
  setView('Cultural briefs',`<div class="wrap library">
  <div class="mast"><div><div class="eyebrow">Minnesota communities</div><h1>Cultural briefs</h1></div>
@@ -145,8 +145,8 @@ function directory(){
  <section aria-label="Community briefs" id="tiles" class="tiles"></section>
  <p class="muted">For Tribal relations and consultation, we defer to the Office of Indian Affairs and the responsible Department of Human Services offices.</p>
  <div class="row foot"><a href="#analysis-3">Step 3 · Engaging communities</a><a href="#lesson-6">Open lesson 6</a></div></div>`);
- const field=$('#filter'),sort=$('#sort');sort.value=state.sort||'az';
- const norm=t=>t.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const field=$<HTMLInputElement>('#filter'),sort=$<HTMLSelectElement>('#sort');sort.value=state.sort||'az';
+ const norm=(t: string)=>t.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
  function draw(){
  filter=field.value;const query=norm(filter);
  const list=B.filter(b=>norm([b.title,b.name,b.slug].join(' ')).includes(query)||norm(b.title).replaceAll(' ','').includes(query.replaceAll(' ','')));
@@ -159,13 +159,13 @@ function directory(){
  field.oninput=draw;sort.onchange=()=>{state.sort=sort.value;persist();draw()};draw();
  $('#tiles').onclick=()=>{listScroll=window.scrollY};
 }
-function readingText(body){
+function readingText(body: string){
  return body.split(/\n\n+/).map(part=>{
  const str=esc(part).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a rel="noopener noreferrer" target="_blank" href="$2">$1</a>').replace(/\n/g,'<br>');
  return /^#{1,5}\s/.test(str)?'<h4>'+str.replace(/^#{1,5}\s/,'')+'</h4>':'<p>'+str+'</p>'
  }).join('')
 }
-function brief(b){
+function brief(b: Brief){
  const i=B.indexOf(b),data=state.brief[b.slug]??={stage:0,notes:{}},steps=['Learn','Practice','Act','Reflect'];
  data.time=Date.now();persist();
  const sections=window.READINGS[b.slug],href=site+'/minnesota-communities/'+b.slug;
@@ -184,14 +184,14 @@ function brief(b){
  <p>${external('Additional sources on One DSD (optional)',href)}</p>
  <a href="#lesson-6">Lesson 6 · Engaging communities</a></aside>
  </div><nav class="foot row" aria-label="More briefs">${i?`<a href="${briefURL(B[i-1])}">Previous brief</a>`:'<a href="#briefs">All cultural briefs</a>'}${i<B.length-1?`<a href="${briefURL(B[i+1])}">Next brief</a>`:'<a href="#briefs">All cultural briefs</a>'}</nav></div>`);
- $('#read').onclick=()=>{const first=$('#chapters details');if(first)first.open=true;(first||$('#chapters')).scrollIntoView();(first?.querySelector('summary')||$('#chapters a')).focus({preventScroll:true})};
- $('.openphoto').onclick=()=>{const d=$('#photo');$('img',d).src=pic(b);$('img',d).alt=b.alt;d.showModal()};
+ $('#read').onclick=()=>{const first=$<HTMLDetailsElement>('#chapters details');if(first)first.open=true;(first||$('#chapters')).scrollIntoView();(first?.querySelector('summary')||$<HTMLElement>('#chapters a')).focus({preventScroll:true})};
+ $('.openphoto').onclick=()=>{const d=$<HTMLDialogElement>('#photo');$<HTMLImageElement>('img',d).src=pic(b);$<HTMLImageElement>('img',d).alt=b.alt;d.showModal()};
  const plan=['What will you do?','Who will take the lead?','When will you check back, and what will tell you it helped?'];
- const field=(label,k)=>`<label class="question">${esc(label)}<textarea data-note="${k}" rows="2">${esc(data.notes[k]||'')}</textarea></label>`;
+ const field=(label: string,k: number)=>`<label class="question">${esc(label)}<textarea data-note="${k}" rows="2">${esc(data.notes[k]||'')}</textarea></label>`;
  const prompts=b.questions;
- function activity(j,focus){
+ function activity(j: number,focus: boolean){
  data.stage=j;persist();
- for(const btn of $$('[data-stage]'))btn.setAttribute('aria-pressed',+btn.dataset.stage===j);
+ for(const btn of $$('[data-stage]'))btn.setAttribute('aria-pressed',+btn.dataset.stage! ===j);
  const choices=[b.action,b.alternative];if((i+Math.floor(i/3))%2===0)choices.reverse();
  const content=[
  `<h3>Explore the conversation</h3>${b.gated?para(sections[0].body):`<p>Use the brief to prepare questions. Give ${esc(b.name)} room to describe their own experience.</p>`}<ul>${prompts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`,
@@ -206,8 +206,8 @@ function brief(b){
  const file=new Blob([[b.title,b.name+' · Fictional example',b.words,...prompts,b.action,b.reason,...plan.map((x,k)=>x+'\n'+(data.notes[k]||'')),'Reflection\n'+(data.notes[3]||''),href].join('\n\n')],{type:'text/plain;charset=utf-8'});
  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=b.slug+'-field-guide.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
  }
- $('.guide').oninput=e=>{if(e.target.matches('[data-note]')){data.notes[e.target.dataset.note]=e.target.value;persist()}};
- $('.guide-steps').onclick=e=>{const btn=e.target.closest('[data-stage]');if(btn)activity(+btn.dataset.stage,true)};
+ $('.guide').oninput=e=>{if((e.target as HTMLTextAreaElement).matches('[data-note]')){data.notes[(e.target as HTMLTextAreaElement).dataset.note!]=(e.target as HTMLTextAreaElement).value;persist()}};
+ $('.guide-steps').onclick=e=>{const btn=(e.target as Element).closest<HTMLElement>('[data-stage]');if(btn)activity(+btn.dataset.stage!,true)};
  activity(data.stage||0,false);
 }
 
@@ -216,35 +216,35 @@ function pilot(){
  return `<section class="pilot"><h2>Explore the brief</h2>${topics.map(t=>`<details><summary>${esc(t.name)}</summary><h3>${esc(t.title)}</h3>${para(t.intro)}${t.reading.map(([h,p])=>`<h4>${esc(h)}</h4>${para(p)}`).join('')}<h4>${esc(t.scene)}</h4>${para(t.situation)}${optionPanel(t.question,t.answers.map(([text,feedback],i)=>({text,feedback,best:t.best===i})),o=>o.feedback,o=>o.best)}<h4>Act</h4>${para(t.team)+para(t.service)}<h4>Reflect</h4>${para(t.reflection)+para(t.followup)}<h4>Sources</h4>${t.references.map(idx=>`<p>${external(sources[idx][0],sources[idx][2])}</p>`).join('')}</details>`).join('')}<details><summary>Denise’s conversation guide</summary>${guide.map(([label,txt])=>`<h4>${esc(label)}</h4>${para(txt)}`).join('')}</details></section>`
 }
 
-document.querySelector('.skip').onclick=e=>{e.preventDefault();$('#main').focus();$('#main').scrollIntoView()};
+document.querySelector<HTMLElement>('.skip')!.onclick=e=>{e.preventDefault();$('#main').focus();$('#main').scrollIntoView()};
 $('#view').addEventListener('click',e=>{
- const btn=e.target.closest('button');if(!btn)return;
+ const btn=(e.target as Element).closest('button');if(!btn)return;
  if(btn.matches('[data-feedback]')){
- const q=btn.closest('.quiz'),f=$('.feedback',q);
+ const q=btn.closest('.quiz')!,f=$('.feedback',q);
  for(const el of $$('.option',q))el.setAttribute('aria-pressed',el===btn);
  f.hidden=false;f.classList.toggle('good',btn.dataset.good==='1');
- f.innerHTML=`<strong>${btn.dataset.good==='1'?'Why this works':'Consider another choice'}</strong>${para(btn.dataset.feedback)}`;
+ f.innerHTML=`<strong>${btn.dataset.good==='1'?'Why this works':'Consider another choice'}</strong>${para(btn.dataset.feedback!)}`;
  }else if(btn.matches('[data-tab]')){
- const group=btn.closest('.switch');
+ const group=btn.closest('.switch')!;
  for(const el of $$('[data-tab]',group))el.setAttribute('aria-pressed',btn===el);
  for(const el of $$('[data-panel]',group))el.hidden=el.dataset.panel!==btn.dataset.tab;
  }else if(btn.matches('.flashcard')){
  const value=btn.getAttribute('aria-pressed')==='true';btn.setAttribute('aria-pressed',!value);
  const [front,back]=$$('span',btn);front.hidden=!value;back.hidden=value;$('small',btn).textContent=value?'Turn card':'Show front'
  }else if(btn.matches('[data-clip]')){
- clip(+btn.dataset.clip,true);$('.player').scrollIntoView({block:'center'});$('#resume-audio').focus({preventScroll:true})
- }else if(btn.matches('.keepgoing')){let next=btn.closest('section').nextElementSibling;next?.focus();next?.scrollIntoView({block:'start'})}
+ clip(+btn.dataset.clip!,true);$('.player').scrollIntoView({block:'center'});$('#resume-audio').focus({preventScroll:true})
+ }else if(btn.matches('.keepgoing')){let next=btn.closest('section')!.nextElementSibling as HTMLElement | null;next?.focus();next?.scrollIntoView({block:'start'})}
 });
 $('#view').addEventListener('change',e=>{
- const t=e.target;if(t.matches('.sort')){
- t.nextElementSibling.textContent=t.value===t.dataset.answer?'Correct':t.value?'Try again':'';
- const parent=t.closest('.learning-block');$('.sort-done',parent).hidden=!$$('.sort',parent).every(x=>x.value===x.dataset.answer)
+ const t=e.target as HTMLSelectElement;if(t.matches('.sort')){
+ t.nextElementSibling!.textContent=t.value===t.dataset.answer?'Correct':t.value?'Try again':'';
+ const parent=t.closest('.learning-block')!;$('.sort-done',parent).hidden=!$$<HTMLSelectElement>('.sort',parent).every(x=>x.value===x.dataset.answer)
  }});
 let previous='';
 function route(){
  if(location.hash==='#main'){history.replaceState(null,'',previous||'#overview');$('#main').focus();return}
  stopAudio();activeLesson=0;
- if($('#photo').open)$('#photo').close();
+ if($<HTMLDialogElement>('#photo').open)$<HTMLDialogElement>('#photo').close();
  const hash=location.hash,match=hash.match(/^#(lesson|analysis)-(\d+)$/);
  const b=B.find(x=>briefURL(x)===hash);
  const category=b||hash==='#briefs'?'briefs':match?.[1]==='analysis'?'tool':'course';
@@ -257,7 +257,7 @@ function route(){
  $('#main').focus({preventScroll:true});
  const returning=hash==='#briefs'&&previous.startsWith('#brief/');
  window.scrollTo({top:returning?listScroll:0,behavior:'instant'});
- if(returning&&listScroll)$$('.tile').find(x=>x.hash===previous)?.focus({preventScroll:true});
+ if(returning&&listScroll)$$<HTMLAnchorElement>('.tile').find(x=>x.hash===previous)?.focus({preventScroll:true});
  previous=hash
 }
 if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -265,7 +265,7 @@ window.addEventListener('hashchange',route);window.addEventListener('pagehide',s
 document.addEventListener('visibilitychange',()=>{if(document.hidden)storeAudio()});
 route();
 
-function introduction(b){
+function introduction(b: Brief){
  const item=(window.INTRODUCTIONS||{})[b.slug];if(!item)return '';
  const minutes=Math.max(1,Math.round(item.seconds/60));
  return `<section class="introduction" aria-labelledby="introduction-title"><h2 id="introduction-title">An introduction to this brief</h2>
@@ -273,7 +273,7 @@ function introduction(b){
  <audio controls preload="none" aria-label="Listen: an introduction to ${esc(b.title)}" aria-describedby="introduction-help" src="/equity-toolkit-additions/audio/${esc(b.slug)}.mp3"></audio>
  <details><summary>Read the introduction</summary>${item.transcript.map(para).join('')}</details></section>`;
 }
-function story(b){
+function story(b: Brief){
  const text=(window.BRIEF_STORIES||{})[b.slug];
  if(!text)return '';
  const voiced=(window.BRIEF_STORY_AUDIO||[]).includes(b.slug);

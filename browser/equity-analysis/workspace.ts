@@ -1,33 +1,33 @@
 
 'use strict';
 const current=()=>state.reviews.find(r=>r.id===state.current);
-const reviewURL=(r,n=r.step)=>`#review/${r.id}/${n}`;
-const returnLink=()=>current()?`<a class="backlink" href="${reviewURL(current())}">Return to review</a>`:'';
-const join=xs=>xs.join('');
-const link=(href,text)=>`<a class="primary" href="${esc(href)}">${esc(text)}</a>`;
-const format=d=>new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric'}).format(d);
-const fmtDay=d=>format(new Date(d+'T12:00:00'));
-function feedback(s,bad=false){
+const reviewURL=(r: Review,n=r.step)=>`#review/${r.id}/${n}`;
+const returnLink=()=>current()?`<a class="backlink" href="${reviewURL(current()!)}">Return to review</a>`:'';
+const join=(xs: string[])=>xs.join('');
+const link=(href: string,text: string)=>`<a class="primary" href="${esc(href)}">${esc(text)}</a>`;
+const format=(d: number | Date)=>new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric'}).format(d);
+const fmtDay=(d: string)=>format(new Date(d+'T12:00:00'));
+function feedback(s: string,bad=false){
  const box=$('#notice');box.textContent=s;box.classList.toggle('error',bad);box.hidden=false;box.focus({preventScroll:true});box.scrollIntoView({block:'nearest'});
 }
-function confirmAction(title,text,button,fn){
- const d=$('#modal');$('#modalHeading').textContent=title;$('#detail').textContent=text;$('#confirm').textContent=button;d.returnValue='';
+function confirmAction(title: string,text: string,button: string,fn: ()=>void){
+ const d=$<HTMLDialogElement>('#modal');$('#modalHeading').textContent=title;$('#detail').textContent=text;$('#confirm').textContent=button;d.returnValue='';
  d.onclose=()=>{if(d.returnValue==='ok')fn()};d.showModal()
 }
-function download(blob,name){
+function download(blob: Blob,name: string){
  try{
   const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
   feedback('Download requested. Check your downloads for '+name+' before closing this tab. If the browser blocked it, allow downloads and retry.');
  }catch{feedback('Download failed. Keep this tab open. Use Print for a decision brief or copy the backup text in Help.',true)}
 }
 function backup(){download(new Blob([JSON.stringify(state)],{type:'application/json'}),'equity-workspace-'+day()+'.json')}
-function add(title,sample=0,step=0,path,second="",trace=false){
+function add(title: string,sample=0,step=0,path?: string,second="",trace=false){
  const lane=byPath(path)||(!sample?suggest(title):null);
- const r={id:crypto.randomUUID(),title:title.trim(),mode:sample&&sample<4?'scan':'full',sample:trace?4:sample,second,trace,path:lane?.id||'',context:lane?.area||(sample?examples[sample-1][0]:'Service delivery'),step,updated:Date.now(),answers:{},checked:false,outcome:''};
+ const r: Review={id:crypto.randomUUID(),title:title.trim(),mode:sample&&sample<4?'scan':'full',sample:trace?4:sample,second,trace,path:lane?.id||'',context:lane?.area||(sample?examples[sample-1][0]:'Service delivery'),step,updated:Date.now(),answers:{},checked:false,outcome:''};
  if(!sample)state.idea='';
  state.reviews.unshift(r);state.current=r.id;persist();location.hash=reviewURL(r)
 }
-function reviewRows(rs){
+function reviewRows(rs: Review[]){
  return join(rs.map(r=>`<a class="reviewline" href="${reviewURL(r)}"><span class="grow"><strong>${esc(r.title)}</strong><small>${r.sample?'Practice · ':''}${r.mode==='full'?'Full analysis':'Adapted scan'} · ${titles[r.step]} · ${format(r.updated)}</small></span><span class="badge ${due(r)?'late':''}">${status(r)}</span></a>`))
 }
 const ordered=()=>[...state.reviews].sort((a,b)=>Number(!!due(b))-Number(!!due(a))||b.updated-a.updated);
@@ -42,7 +42,7 @@ function home(){
  ${pacRelated()}</div>`);
  startFinder();
 }
-function example(n){
+function example(n: number){
  const [cat,name,pic,q,options,risk,signal]=examples[n-1];
  setView(name,`<div class="wrap narrow"><a href="#home">Home</a><div class="eyebrow">Fictional practice · ${cat}</div><h1>${name}</h1><img class="banner" alt="" src="/equity-analysis/images/l${pic}.webp"><h2>${q}</h2>
  ${optionPanel('Which next step would give your team better evidence?',(n===2?['Test alternatives with people affected while the choice is open.','Decide now and ask for feedback after launch.']:['Decide now and ask for feedback after launch.','Test alternatives with people affected while the choice is open.']).map(text=>({text})),o=>o.text.startsWith('Test')?options:'Once the choice is fixed, people have less influence. '+risk,o=>o.text.startsWith('Test'))}
@@ -59,34 +59,34 @@ function reviews(){
  ${state.reviews.length?reviewRows(ordered()):'<div class="hint">No reviews saved here yet. Start a decision on Home or restore a backup.</div>'}
  <div class="row foot"><button data-backup>Download backup</button><a href="#help">Restore a backup</a></div></div>`)
 }
-function guidePage(n){
+function guidePage(n: number){
  setView('How the six steps work',`<div class="wrap narrow"><a href="#home">Home</a><h1>How the six steps work</h1><p>Start while a decision can still change. Every DHS employee must apply the toolkit. For decisions with lasting effects going to leadership for approval, a formal analysis is required. Check the current DHS guide on InfoLink for the correct process. The adapted scan on this site is for practice only. <a href="#policy">Read the policy context</a>.</p>
  ${join(guide.map(([h,p,t],i)=>`<details ${n===i?'open':''}><summary>${i?'Step '+i+' · ':''}${titles[i]}</summary><h3>${h}</h3>${para(p)}${para(t)}<div class="row"><a href="#lesson-${i?C.mapping[i-1]:3}">Related lesson</a><a href="#analysis-${i}">Work on this step</a></div></details>`))}
  <h2>Prepare a decision brief</h2><p>Use the brief to check gaps, present a recommendation and agree on a review date. Record what happened after the decision and whether to revise it.</p>${returnLink()}</div>`)
 }
-function choose(n){
+function choose(n: number){
  const r=current();
  if(r){location.replace(reviewURL(r,n));return}
  setView('Choose a review',`<div class="wrap narrow"><h1>${titles[n]}</h1><p>Choose an existing review or start one with a decision. You can return directly to this step.</p>${join(state.reviews.map(r=>`<p><a href="${reviewURL(r,n)}">${esc(r.title)}</a></p>`))}
  <form id="new"><label for="title">What decision are you working on?</label><input id="title" maxlength="240" required placeholder="Practice details only"><button class="primary">Start at ${n?'step '+n:'preparation'}</button></form></div>`);
- $('#new').onsubmit=e=>{e.preventDefault();const f=$('#title');if(f.value.trim())add(f.value,0,n);else feedback('Enter a decision first.',true)}
+ $('#new').onsubmit=e=>{e.preventDefault();const f=$<HTMLInputElement>('#title');if(f.value.trim())add(f.value,0,n);else feedback('Enter a decision first.',true)}
 }
-const field=(r,[id,label,type,help])=>`<label class="question">${esc(label)}${help?`<small>${esc(help)}</small>`:''}${type==='date'?`<input type="date" data-field="${id}" min="0001-01-01" max="9999-12-31" value="${esc(r.answers[id])}">`:`<textarea rows="${id==='owner'?1:3}" data-field="${id}" maxlength="5000">${esc(r.answers[id])}</textarea>`}</label>`;
-function nav(r,n){
+const field=(r: Review,[id,label,type,help]: Prompt)=>`<label class="question">${esc(label)}${help?`<small>${esc(help)}</small>`:''}${type==='date'?`<input type="date" data-field="${id}" min="0001-01-01" max="9999-12-31" value="${esc(r.answers[id])}">`:`<textarea rows="${id==='owner'?1:3}" data-field="${id}" maxlength="5000">${esc(r.answers[id])}</textarea>`}</label>`;
+function nav(r: Review,n: number){
  return join(titles.map((s,i)=>`<a ${i===n?'aria-current="step"':''} href="${reviewURL(r,i)}">${i>0&&i<7?i+'. ':''}${s}${gaps(r,i).length?'':'<small>Answered</small>'}</a>`))
 }
-function summary(r){
+function summary(r: Review){
  const a=r.answers;
- return `<article class="report"><h2>${esc(r.title)}</h2><p>${r.sample?'Fictional practice · ':''}${esc(byPath(r.path)?.name||r.context)}${r.second?" · "+esc(byPath(r.second).name):""} · ${esc(C[r.mode].title)} · ${status(r)}</p><p>${missing(r).length} unanswered prompts. Responses require human review. This brief does not authorize a change.</p>
+ return `<article class="report"><h2>${esc(r.title)}</h2><p>${r.sample?'Fictional practice · ':''}${esc(byPath(r.path)?.name||r.context)}${r.second?" · "+esc(byPath(r.second)!.name):""} · ${esc(C[r.mode].title)} · ${status(r)}</p><p>${missing(r).length} unanswered prompts. Responses require human review. This brief does not authorize a change.</p>
  ${join([7,0,1,2,3,4,5,6].map(i=>`<h3>${i===7?'Recommendation':titles[i]}</h3>${join(questions(r,i).map(([k,t])=>`<div><strong>${esc(t)}</strong><p>${esc(a[k]?.trim()||'Unanswered')}</p></div>`))}`))}
  <h3>Follow-up · ${r.checked?'Recorded':'Open'}</h3>${para(r.outcome)}${para(a.follow||'No observations recorded.')}${a.reportback?.trim()?`<h3>Message to people affected</h3>${para(a.reportback)}`:""}<small>${esc(C[r.mode].authorityNote)}</small></article>`
 }
-function checkPanel(r){
+function checkPanel(r: Review){
  const m=missing(r);
  return `<h3>${m.length?m.length+' unanswered prompts':'All prompts have entries'}</h3><p>${m.length?'Return to any section below. You can still export an incomplete draft.':'Check the evidence, authority and community input with your team. This check only counts filled fields.'}</p>
  <div class="row">${join(titles.map((t,i)=>gaps(r,i).length?`<a href="${reviewURL(r,i)}" data-gap="${i}">${t} (${gaps(r,i).length})</a>`:''))}</div>`
 }
-function reportTools(r){
+function reportTools(r: Review){
  return `<div id="checks" class="hint">${checkPanel(r)}</div><h3>Follow-up</h3>
  <p id="when">${r.answers.date?'Review '+fmtDay(r.answers.date)+(due(r)?' · Due now':''):'Add a review date in Accountability.'}</p>
  <label>After reviewing results<select id="outcome"><option value="">Choose an action</option>${join(['Keep','Revise','Pause'].map(s=>`<option ${r.outcome===s?'selected':''}>${s}</option>`))}</select></label>
@@ -97,7 +97,7 @@ function reportTools(r){
  <div class="row foot"><button class="primary" id="print">Print or save PDF</button><button id="text">Download text</button></div><p class="muted">The brief includes only the active worksheet and follow-up. A workspace backup includes both worksheets and all other reviews.</p>
  <div id="summary">${summary(r)}</div>`
 }
-function focusText(r){
+function focusText(r: Review){
  if(r.trace)return '<p>Use the renewal example to connect staffing, spending and service access. Compare the two routes before recommending a change.</p>';
  const chosen=byPath(r.path);
  if(chosen?.num)return `<h3>${esc(chosen.name)}</h3>${para(chosen.norm)}<a href="#equity">Explore culture, bias and power</a>`;
@@ -105,7 +105,7 @@ function focusText(r){
  const example=r.sample&&r.sample<4?examples[r.sample-1]:null;
  return `<h3>${h}</h3><p>${p}</p>${example?`<p><strong>Practice clue</strong> · ${example[r.step===4?4:r.step===6?6:5]}</p>`:''}`
 }
-function review(r,n){
+function review(r: Review,n: number){
  state.current=r.id;r.step=n;persist();
  const inst=C[r.mode],desc=n===0?inst.preparationIntro:n===7?'Record your recommendation and check what still needs work.':inst.stages[n-1].description;
  const lesson=[3,...C.mapping,13][n],g=guide[n];
@@ -131,24 +131,24 @@ function review(r,n){
  <div class="row spread"><small data-save></small><button class="flat danger" id="delete">Delete review</button></div></section></div></div>`);
  function refresh(){
   let total=titles.reduce((s,_,i)=>s+questions(r,i).length,0),done=total-missing(r).length;
-  $('#count').textContent=done+' / '+total;$('#meter').max=total;$('#meter').value=done;$('.steps').innerHTML=nav(r,n);
+  $('#count').textContent=done+' / '+total;$<HTMLProgressElement>('#meter').max=total;$<HTMLProgressElement>('#meter').value=done;$('.steps').innerHTML=nav(r,n);
   if(n===7){$('#checks').innerHTML=checkPanel(r);$('#summary').innerHTML=summary(r);$('#record').textContent=r.checked?'Reopen follow-up':'Record follow-up';$('#when').textContent=r.answers.date?'Review '+fmtDay(r.answers.date)+(due(r)?' · Due now':''):'Add a review date in Accountability.'}
   indicator()
  }
  function change(){r.updated=Date.now();const reopen=r.checked;r.checked=false;persist();refresh();if(reopen)feedback('The review changed. Follow-up is open again.')}
  refresh();
  if(!n){
-  $('#mode').value=r.mode;
-  $('#mode').onchange=e=>{r.mode=e.target.value;change();review(r,0);$('#mode').focus()};
-  $('#path').onchange=e=>{const p=byPath(e.target.value);r.trace=false;r.path=p?.id||'';if(r.second===r.path)r.second='';if(p)r.context=p.area;if(r.sample===4&&p?.decision!==r.title)r.sample=0;change();review(r,0);$('#path').focus()};
-  $('#second').onchange=e=>{r.second=e.target.value;if(r.trace&&r.second!=='budgets'){r.trace=false;r.sample=0}change();review(r,0);$('#second').focus()};
-  $('#context').value=r.context;$('#context').onchange=e=>{r.context=e.target.value;if(byPath(r.path)?.area!==r.context){r.path='';$('#path').value='';if(r.sample===4)r.sample=0;$('.purpose-tip').outerHTML=frame(null,0,r)}$('#focus').innerHTML=focusText(r);change()};
-  $('#edit').oninput=()=>{const text=$('#edit').value.trim();if(text&&text!==r.title){r.title=text;$('h1').textContent=text;change()}$('#edit').setCustomValidity(text?'':'A decision is required. The previous title is still saved.')};
-  $('#edit').onblur=()=>{if(!$('#edit').value.trim()){$('#edit').value=r.title;$('#edit').setCustomValidity('');feedback('A decision is required. The previous title was kept.',true)}};
-  $('#rename').onsubmit=e=>{e.preventDefault();const t=$('#edit').value.trim();if(!t){feedback('Decision cannot be empty.',true);return}if(t!==r.title){r.title=t;$('h1').textContent=t;change()}feedback('Review title updated in this workspace.')}
+  $<HTMLSelectElement>('#mode').value=r.mode;
+  $('#mode').onchange=e=>{r.mode=(e.target as HTMLSelectElement).value as Mode;change();review(r,0);$('#mode').focus()};
+  $('#path').onchange=e=>{const p=byPath((e.target as HTMLSelectElement).value);r.trace=false;r.path=p?.id||'';if(r.second===r.path)r.second='';if(p)r.context=p.area;if(r.sample===4&&p?.decision!==r.title)r.sample=0;change();review(r,0);$('#path').focus()};
+  $('#second').onchange=e=>{r.second=(e.target as HTMLSelectElement).value;if(r.trace&&r.second!=='budgets'){r.trace=false;r.sample=0}change();review(r,0);$('#second').focus()};
+  $<HTMLSelectElement>('#context').value=r.context;$('#context').onchange=e=>{r.context=(e.target as HTMLSelectElement).value;if(byPath(r.path)?.area!==r.context){r.path='';$<HTMLSelectElement>('#path').value='';if(r.sample===4)r.sample=0;$('.purpose-tip').outerHTML=frame(null,0,r)}$('#focus').innerHTML=focusText(r);change()};
+  $<HTMLInputElement>('#edit').oninput=()=>{const text=$<HTMLInputElement>('#edit').value.trim();if(text&&text!==r.title){r.title=text;$('h1').textContent=text;change()}$<HTMLInputElement>('#edit').setCustomValidity(text?'':'A decision is required. The previous title is still saved.')};
+  $<HTMLInputElement>('#edit').onblur=()=>{if(!$<HTMLInputElement>('#edit').value.trim()){$<HTMLInputElement>('#edit').value=r.title;$<HTMLInputElement>('#edit').setCustomValidity('');feedback('A decision is required. The previous title was kept.',true)}};
+  $('#rename').onsubmit=e=>{e.preventDefault();const t=$<HTMLInputElement>('#edit').value.trim();if(!t){feedback('Decision cannot be empty.',true);return}if(t!==r.title){r.title=t;$('h1').textContent=t;change()}feedback('Review title updated in this workspace.')}
  }
  $('.sheet').oninput=e=>{
-  const t=e.target,k=t.dataset.field;if(!k)return;
+  const t=e.target as HTMLInputElement,k=t.dataset.field;if(!k)return;
   if(k==='date'&&t.value&&!dateValid(t.value)){t.value='';feedback('Enter a valid date with a four-digit year.',true)}
   r.answers[k]=t.value;change()
  };
@@ -158,7 +158,7 @@ function review(r,n){
   location.hash='#reviews'
  });
  if(n===7){
-  $('#outcome').onchange=e=>{r.outcome=e.target.value;change()};
+  $('#outcome').onchange=e=>{r.outcome=(e.target as HTMLSelectElement).value;change()};
   $('#record').onclick=()=>{
    if(!r.checked&&(missing(r).length||!r.outcome||!r.answers.follow?.trim())){feedback('Answer the remaining prompts, select an action and enter your observations first.',true);return}
    r.checked=!r.checked;r.updated=Date.now();persist();refresh();feedback((r.checked?'Follow-up recorded':'Follow-up reopened')+(saveOK?' in this browser.':' for this tab only.'))
@@ -180,7 +180,7 @@ function help(){
  <h2>Storage recovery</h2><p>If saved data cannot open, download the stored copy first. To start fresh, clear this workspace. This also clears learning progress and notes. A file that failed validation will need repair before it can be restored.</p>
  <div class="row"><button id="stored">Download stored copy</button><button class="danger" id="clearall">Clear workspace</button></div>
  <div class="row foot"><a href="#guide-0">How the six steps work</a><a href="#policy">DHS policy and purpose</a>${returnLink()}</div></div>`);
- $('#manual').ontoggle=()=>{if($('#manual')?.open)$('#raw').value=JSON.stringify(state)};
+ $('#manual').ontoggle=()=>{if($<HTMLDetailsElement>('#manual')?.open)$<HTMLTextAreaElement>('#raw').value=JSON.stringify(state)};
  $('#retry').onclick=()=>{if(persist())feedback('Saved and verified in this browser.');else feedback('Save unavailable. Back up the open workspace before reloading.',true)};
  $('#stored').onclick=()=>{try{const s=localStorage.getItem(key);if(s===null)return feedback('No stored copy found.',true);download(new Blob([s]),'stored-workspace.json')}catch{feedback('Browser storage is blocked. Download the open workspace instead.',true)}};
  $('#clearall').onclick=()=>confirmAction('Clear the entire workspace?','This removes all local reviews, answers, course progress and notes in this workspace. Back up first.','Clear all',()=>{
@@ -189,7 +189,7 @@ function help(){
   }catch{feedback('Could not clear local storage. Open work has been kept.',true)}
  });
  $('#import').onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;const origin=e.target;
+  const f=(e.target as HTMLInputElement).files![0];if(!f)return;const origin=e.target as HTMLInputElement;
   try{
    if(f.size>16000000){feedback('This file exceeds the 16 MB backup limit. Nothing was replaced.',true);return}
    const incoming=parse(await f.text());
@@ -206,7 +206,7 @@ function help(){
 function route(){
  if(pacLegacySection(location.hash))return;
  stopListening();stopAudio();activeLesson=0;
- for(const d of $$('dialog[open]'))d.close();
+ for(const d of $$<HTMLDialogElement>('dialog[open]'))d.close();
  const h=location.hash||'#home',m=h.match(/^#(lesson|example|analysis|guide)-(\d+)$/),r=h.match(/^#review\/([0-9a-f-]{36})\/([0-7])$/),b=B.find(x=>briefURL(x)===h);
  let area='home';
  const rec=r&&state.reviews.find(x=>x.id===r[1]),i=Number(m?.[2]);
@@ -218,7 +218,7 @@ function route(){
  else if(['#trace','#trace-2','#trace-3'].includes(h)){area='areas';tracePage(h==='#trace'?0:h==='#trace-2'?1:2)}
  else if(h==='#equity'){area='areas';equityPage()}
  else if(h==='#evidence'){area='areas';researchPage()}
- else if(h.startsWith('#practice-')&&byPath(h.slice(10))){area='areas';const p=byPath(h.slice(10));p.num?impactPage(p):practicePage(p)}
+ else if(h.startsWith('#practice-')&&byPath(h.slice(10))){area='areas';const p=byPath(h.slice(10))!;p.num?impactPage(p):practicePage(p as PracticeCase)}
  else if(h==='#overview'){area='course';overview()}
  else if(h==='#briefs'||b){area='briefs';b?brief(b):directory()}
  else if(rec){area='reviews';review(rec,Number(r[2]))}
@@ -228,15 +228,15 @@ function route(){
  else if(m?.[1]==='example'&&i>0&&i<=3)example(i);
  else setView('Unavailable',`<div class="wrap narrow"><h1>Page or review unavailable</h1><p>Check the link. Reviews are stored in the browser where they were created.</p><div class="row"><a href="#reviews">My reviews</a><a href="#help">Restore a backup</a><a href="#home">Home</a></div></div>`);
  for(const el of $$('.top [id$="-tab"]')){if(el.id===area+'-tab')el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
- for(const t of $$('[data-note]'))t.maxLength=5000;
+ for(const t of $$<HTMLTextAreaElement>('[data-note]'))t.maxLength=5000;
  if($('#privacy')&&!saveOK)$('#privacy').textContent='Use practice details only. Saving unavailable.';
  addReadAloud(h);$('#notice').hidden=true;indicator();$('#main').focus({preventScroll:true});window.scrollTo(0,h==='#briefs'?listScroll:0);
 }
 $('#view').insertAdjacentHTML('beforebegin','<div hidden role="status" tabindex="-1" id="notice"></div>');
 document.addEventListener('click',e=>{
- const el=e.target.closest('[data-backup],[data-gap],a[href^="#"]');if(!el)return;
+ const el=(e.target as Element).closest<HTMLElement>('[data-backup],[data-gap],a[href^="#"]');if(!el)return;
  if(el.hasAttribute('data-backup'))backup();
- if(el.dataset.gap==='7'){$$('[data-field]').find(t=>!t.value.trim())?.focus()}
+ if(el.dataset.gap==='7'){$$<HTMLInputElement>('[data-field]').find(t=>!t.value.trim())?.focus()}
 });
 addEventListener('hashchange',route);
 addEventListener('pagehide',storeAudio);

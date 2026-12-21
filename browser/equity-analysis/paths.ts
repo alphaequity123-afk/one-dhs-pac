@@ -1,6 +1,6 @@
 'use strict';
 // Each decision includes a second choice made after the consequence of the first.
-const paths=[
+const paths: PathEntry[]=[
 {
 id:'contracts',name:'Budgets, grants and contracts',area:'Budget or contract',policy:'Budgets, procurement, requests for proposals and contracting',pic:9,
 terms:'contract|request for proposal|rfp|rfi|vendor|solicitat|bids|procure|bidder|bidding|budget|grant|purchas|supplier|fiscal|funding|reimburs|bid |scoring|invoice|spending|payment',
@@ -968,4 +968,4 @@ const impacts=[
   "url": "https://link.springer.com/article/10.1007/s11606-017-4289-2",
   "evidence": "In a randomized study, medical trainees who read stigmatizing descriptions of a fictional patient expressed more negative attitudes than those who read a neutral account."
  }
-];
+] satisfies ImpactSource[] as Impact[];

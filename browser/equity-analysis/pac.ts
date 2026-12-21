@@ -1,7 +1,7 @@
 'use strict';
 // The standalone and both application routes use a single, local set of screens.
-const pacApp = { dsd: 'One DSD', dhs: 'One DHS' }[document.body.dataset.site];
-function pacBanner(photo, label, heading, description, actions) {
+const pacApp: string | undefined = { dsd: 'One DSD', dhs: 'One DHS' }[document.body.dataset.site as 'dsd' | 'dhs'];
+function pacBanner(photo: string, label: string, heading: string, description: string, actions: string) {
   return `<section class="pac-hero" aria-labelledby="pac-title">
     <div class="pac-width pac-columns">
       <div class="pac-intro">
@@ -28,15 +28,15 @@ function pacRelated() {
       <a href="${resourcePage}">Guides, podcast and downloads</a>
     </div></section>`;
 }
-function pacLegacySection(hash) {
+function pacLegacySection(hash: string) {
   if (!pacApp || !['#analysis-in-practice', '#supporting-tools', '#toolkit-podcast', '#toolkit-context', '#toolkit-downloads'].includes(hash)) return false;
   location.replace(resourcePage + hash);
   return true;
 }
 document.addEventListener('click', event => {
-  const button = event.target.closest('button[data-focus]');
+  const button = (event.target as Element).closest<HTMLElement>('button[data-focus]');
   if (!button) return;
-  const field = document.getElementById(button.dataset.focus);
+  const field = document.getElementById(button.dataset.focus!);
   field?.focus({preventScroll: true});
   field?.scrollIntoView({block:'center'});
 });

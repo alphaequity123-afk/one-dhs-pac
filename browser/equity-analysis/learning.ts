@@ -1,16 +1,16 @@
 'use strict';
-const C=window.COURSE,L=C.lessons,B=window.BRIEFS,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
-let activeLesson=0,activeClip=0,audio=null,filter='',listScroll=0;
-const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
-const fmt=t=>Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
-const lessonURL=n=>'#lesson-'+n,analysisURL=n=>'#analysis-'+n;
-const clipKey=(l,c)=>l.id+':'+c.id;
+const C=window.COURSE,L=C.lessons,B=window.BRIEFS,$=<E extends Element = HTMLElement>(s: string,r: ParentNode=document)=>r.querySelector(s) as E,$$=<E extends Element = HTMLElement>(s: string,r: ParentNode=document)=>Array.from(r.querySelectorAll<E>(s));
+let activeLesson=0,activeClip=0,audio: HTMLAudioElement | null=null,filter='',listScroll=0;
+const esc=(v: unknown)=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x as '&'|'<'|'>'|'"'|"'"]));
+const fmt=(t: number)=>Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
+const lessonURL=(n: number)=>'#lesson-'+n,analysisURL=(n: number)=>'#analysis-'+n;
+const clipKey=(l: Lesson,c: Clip)=>l.id+':'+c.id;
 const checked=()=>L.filter(l=>state.completed[l.id]).length;
 const resume=()=>`<a class="primary" href="#lesson-${state.lesson}">${state.started||Object.keys(state.clip).length?'Resume course':'Start course'}</a>`;
 const hero=()=>'<img class="hero" src="/equity-analysis/learn-1776.avif" alt="" width="1776" height="1184">';
-const routes={'#guide-0':'#guide-0','/learn/equity-toolkit':'#overview','/equity-review/toolkit':'#analysis-1','/minnesota-communities':'#briefs','/practice/requirements':'#guide-0','/minnesota-communities/prepare':'#guide-3','/minnesota-communities/assumptions':'#guide-2','/program/implementation':'#guide-5','/program/model':'#guide-1'};
-const external=(label,href)=>routes[href]?('<a href="'+routes[href]+'">'+esc(label)+'</a>'):(/^https:\/\//.test(href)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(href)+'">'+esc(label)+'</a>':esc(label));
-function setView(title,content){document.title=(title==='Home'?'Equity Analysis Toolkit':title+' | Equity Analysis Toolkit')+(pacApp?' · '+pacApp:'');$('#view').innerHTML=content}
+const routes: Record<string, string>={'#guide-0':'#guide-0','/learn/equity-toolkit':'#overview','/equity-review/toolkit':'#analysis-1','/minnesota-communities':'#briefs','/practice/requirements':'#guide-0','/minnesota-communities/prepare':'#guide-3','/minnesota-communities/assumptions':'#guide-2','/program/implementation':'#guide-5','/program/model':'#guide-1'};
+const external=(label: string,href: string)=>routes[href]?('<a href="'+routes[href]+'">'+esc(label)+'</a>'):(/^https:\/\//.test(href)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(href)+'">'+esc(label)+'</a>':esc(label));
+function setView(title: string,content: string){document.title=(title==='Home'?'Equity Analysis Toolkit':title+' | Equity Analysis Toolkit')+(pacApp?' · '+pacApp:'');$('#view').innerHTML=content}
 function progress(){
  const count=checked(),pct=Math.round(count*100/L.length);
  return `<div class="progressline"><span>${count} of ${L.length} lessons complete</span><strong>${pct}%</strong></div><progress aria-label="Course progress" value="${count}" max="${L.length}"></progress>`;
@@ -30,7 +30,7 @@ function overview(){
  $('#show-lessons').onclick=()=>{$('#outline').focus();$('#outline').scrollIntoView()};
 
 }
-function player(l){
+function player(l: Lesson){
  return `<section class="player" aria-label="Audio and transcript"><div class="listen">
  <h2 class="eyebrow">Lesson narration</h2><audio hidden preload="metadata" id="recording" aria-label="Recording"></audio>
  <label class="sound-line">Position<input id="position" type="range" min="0" step="1" value="0" max="0" disabled></label>
@@ -42,14 +42,14 @@ function player(l){
 }
 function storeAudio(){if(audio&&activeLesson&&!audio.error&&audio.readyState&&Number.isFinite(audio.currentTime)){const l=L[activeLesson-1];const k=clipKey(l,l.clips[activeClip]);const pos=audio.ended?0:audio.currentTime;if(Math.abs((state.positions[k]||0)-pos)>.95||audio.paused||audio.ended){state.positions[k]=pos;persist()}}}
 function stopAudio(){if(!audio)return;storeAudio();const old=audio;audio=null;old.pause();old.removeAttribute('src');old.load()}
-function clip(index,autoplay=false){
+function clip(index: number,autoplay=false){
  stopAudio();let l=L[activeLesson-1],c=l.clips[index];activeClip=index;state.clip[l.id]=index;persist();
- const a=$('#recording').cloneNode(false);$('#recording').replaceWith(a);audio=a;
+ const a=$<HTMLAudioElement>('#recording').cloneNode(false) as HTMLAudioElement;$('#recording').replaceWith(a);audio=a;
  const saved=state.positions[clipKey(l,c)]||0;
  $('#transcript-text').textContent=c.transcript;$('#transcript-text').scrollTop=0;
- $('#speed').value=state.speed;
- const btn=$('#resume-audio'),status=$('#saved-position');
- const seek=$('#position'),volume=$('#volume');
+ $<HTMLSelectElement>('#speed').value=state.speed as unknown as string;
+ const btn=$<HTMLButtonElement>('#resume-audio'),status=$('#saved-position');
+ const seek=$<HTMLInputElement>('#position'),volume=$<HTMLInputElement>('#volume');
  seek.oninput=()=>{if(Number.isFinite(a.duration))a.currentTime=Math.min(a.duration,Number(seek.value))};
  volume.oninput=()=>{a.volume=Number(volume.value)};
  a.volume=Number(volume.value);
@@ -79,15 +79,15 @@ function clip(index,autoplay=false){
  btn.onclick=()=>a.paused?start():a.pause();
  $('#back15').onclick=()=>a.currentTime=Math.max(0,a.currentTime-15);
  $('#forward15').onclick=()=>{if(Number.isFinite(a.duration))a.currentTime=Math.min(a.duration,a.currentTime+15)};
- $('#speed').onchange=e=>{state.speed=Number(e.target.value);a.playbackRate=state.speed;persist()};
+ $('#speed').onchange=e=>{state.speed=Number((e.target as HTMLSelectElement).value);a.playbackRate=state.speed;persist()};
 
  if(autoplay)start()
 }
-const para=t=>`<p>${esc(t)}</p>`;
-function optionPanel(question,options,feedback,correct){
+const para=(t: string)=>`<p>${esc(t)}</p>`;
+function optionPanel<O extends { text: string }>(question: string,options: O[],feedback: (o: O)=>string | undefined,correct: (o: O)=>boolean | undefined){
  return `<section class="quiz"><h3>${esc(question)}</h3>${options.map(o=>`<button class="option" data-feedback="${esc(feedback(o))}" data-good="${correct(o)?1:0}" aria-pressed="false">${esc(o.text)}</button>`).join('')}<div class="feedback" role="status" hidden></div></section>`
 }
-function renderBlock(b,i,n){
+function renderBlock(b: Block,i: number,n: number){
  const h=esc(b.heading||b.title||''),l=L[n-1],title=h?`<h2>${h}</h2>`:'',intro=b.intro?para(b.intro):'';
  switch(b.kind){
  case 'text':return title+b.paragraphs.map(para).join('');
@@ -113,16 +113,16 @@ function renderBlock(b,i,n){
 function score(){
  const quiz=$$('.reading .quiz');let good=0,answered=0;
  quiz.forEach((q,i)=>{
- const selected=$$('.option',q)[state.quiz[i]];
+ const selected=$$('.option',q)[state.quiz[i]] as HTMLElement | undefined;
  if(!selected)return;
  answered++;if(selected.dataset.good==='1')good++;
  const f=$('.feedback',q);selected.setAttribute('aria-pressed','true');f.hidden=false;f.classList.toggle('good',selected.dataset.good==='1');
- f.innerHTML='<strong>'+(selected.dataset.good==='1'?'Why this works':'Consider another choice')+'</strong>'+para(selected.dataset.feedback)
+ f.innerHTML='<strong>'+(selected.dataset.good==='1'?'Why this works':'Consider another choice')+'</strong>'+para(selected.dataset.feedback!)
  });
  $('#score').textContent=answered+' of 6 answered · '+good+' correct. Try any question again.';
  return answered===6;
 }
-function lesson(n){
+function lesson(n: number){
  activeLesson=n;state.started=true;state.lesson=n;persist();
  const l=L[n-1],index=Math.min(l.clips.length-1,Math.max(0,Number(state.clip[l.id])||0)),isDone=()=>Boolean(state.completed[l.id]);
  const blocks=l.blocks.map((b,i)=>`<section class="learning-block ${b.kind}" tabindex="-1">${renderBlock(b,i,n)}</section>`).join('');
@@ -141,14 +141,14 @@ function lesson(n){
  if(n===14)score();
  function allow(){if(n!==14||score())return true;feedback('Answer all six questions before marking the knowledge check complete.',true);return false}
  const shell=$('.shell'),side=$('.sidebar'),menu=$('#menu');
- function open(open){shell.classList.toggle('closed',!open);menu.setAttribute('aria-expanded',open);if(open){const a=$('[aria-current]',side),scroller=matchMedia('(max-width: 960px)').matches?side:$('#lesson-nav');if(a)scroller.scrollTop=Math.max(0,scroller.scrollTop+a.getBoundingClientRect().top-scroller.getBoundingClientRect().top-scroller.clientHeight/2)}}
+ function open(open: boolean){shell.classList.toggle('closed',!open);menu.setAttribute('aria-expanded',open);if(open){const a=$('[aria-current]',side),scroller=matchMedia('(max-width: 960px)').matches?side:$('#lesson-nav');if(a)scroller.scrollTop=Math.max(0,scroller.scrollTop+a.getBoundingClientRect().top-scroller.getBoundingClientRect().top-scroller.clientHeight/2)}}
  open(!matchMedia('(max-width: 960px)').matches);
  menu.onclick=()=>open(shell.classList.contains('closed'));
  $('#mark-done').onclick=()=>{if(!isDone()&&!allow())return;state.completed[l.id]=!isDone();persist();$('#prog').innerHTML=progress();$('#lesson-nav').innerHTML=lessonList();labels()};
  $('#complete-next').onclick=()=>{if(!allow())return;state.completed[l.id]=true;persist();location.hash=n<L.length?lessonURL(n+1):'#overview'};
 }
-const briefURL=b=>'#brief/'+b.slug;
-const pic=(b,size='')=>'/equity-analysis/people/'+b.slug+size+'.webp';
+const briefURL=(b: Brief)=>'#brief/'+b.slug;
+const pic=(b: Brief,size='')=>'/equity-analysis/people/'+b.slug+size+'.webp';
 function directory(){
  setView('Cultural briefs',pacBanner('community','Minnesota communities','Cultural briefs',
    'Start with one person’s story. Try three decisions, then explore community history and apply what you learned to your work.',
@@ -161,8 +161,8 @@ function directory(){
  <section aria-label="Community briefs" id="tiles" class="tiles"></section>
  <p class="muted">For Tribal relations and consultation, we defer to the Office of Indian Affairs and the responsible Department of Human Services offices.</p>
  <div class="row foot"><a href="#analysis-3">Step 3 · Engaging communities</a><a href="#lesson-6">Open lesson 6</a></div></div>`);
- const field=$('#filter'),sort=$('#sort');sort.value=state.sort||'az';
- const norm=t=>t.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const field=$<HTMLInputElement>('#filter'),sort=$<HTMLSelectElement>('#sort');sort.value=state.sort||'az';
+ const norm=(t: string)=>t.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
  function draw(){
  filter=field.value;const query=norm(filter);
  const list=B.filter(b=>norm([b.title,b.slug,storyFor(b).name,storyFor(b).title].join(' ')).includes(query)||norm(b.title).replaceAll(' ','').includes(query.replaceAll(' ','')));
@@ -175,14 +175,14 @@ function directory(){
  field.oninput=draw;sort.onchange=()=>{state.sort=sort.value;persist();draw()};draw();
  $('#tiles').onclick=()=>{listScroll=window.scrollY};
 }
-function readingText(body){
+function readingText(body: string){
  return body.split(/\n\n+/).map(part=>{
  const str=esc(part).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a rel="noopener noreferrer" target="_blank" href="$2">$1</a>').replace(/\n/g,'<br>');
  return /^#{1,5}\s/.test(str)?'<h4>'+str.replace(/^#{1,5}\s/,'')+'</h4>':'<p>'+str+'</p>'
  }).join('')
 }
-function brief(b){
- const i=B.indexOf(b),x=storyFor(b),data=b.gated?{stage:0,notes:{}}:(state.brief[b.slug]??={stage:0,notes:{}}),steps=['Learn','Practice','Act','Reflect'];
+function brief(b: Brief){
+ const i=B.indexOf(b),x=storyFor(b),data: BriefProgress=b.gated?{stage:0,notes:{}}:(state.brief[b.slug]??={stage:0,notes:{}}),steps=['Learn','Practice','Act','Reflect'];
  data.time=Date.now();persist();
  const sections=window.READINGS[b.slug];
  setView(b.title,storyIntro(b)+`<div class="wrap brief">
@@ -200,11 +200,11 @@ function brief(b){
  </div><nav class="foot row" aria-label="More briefs">${i?`<a href="${briefURL(B[i-1])}">Previous brief</a>`:'<a href="#briefs">All cultural briefs</a>'}${i<B.length-1?`<a href="${briefURL(B[i+1])}">Next brief</a>`:'<a href="#briefs">All cultural briefs</a>'}</nav></div>`);
  bindStory(b);
  const plan=['What will you do?','Who will take the lead?','When will you check back, and what will tell you it helped?'];
- const field=(label,k)=>`<label class="question">${esc(label)}<textarea maxlength="5000" data-note="${k}" rows="2">${esc(data.notes[k]||'')}</textarea></label>`;
+ const field=(label: string,k: number)=>`<label class="question">${esc(label)}<textarea maxlength="5000" data-note="${k}" rows="2">${esc(data.notes[k]||'')}</textarea></label>`;
  const prompts=b.questions;
- function activity(j,focus){
+ function activity(j: number,focus: boolean){
  data.stage=j;persist();
- for(const btn of $$('[data-stage]'))btn.setAttribute('aria-pressed',+btn.dataset.stage===j);
+ for(const btn of $$('[data-stage]'))btn.setAttribute('aria-pressed',+btn.dataset.stage! ===j);
  const choices=[b.action,b.alternative];if((i+Math.floor(i/3))%2===0)choices.reverse();
  const content=[
  `<h3>Explore the conversation</h3>${b.gated?para(sections[0].body)+kellyControls(sections[0].body,'Listen to consultation guidance'):`<p>Use the brief to prepare questions. Give the person room to describe their own experience.</p>`}<ul>${prompts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`,
@@ -221,8 +221,8 @@ function brief(b){
  download(file,b.slug+'-field-guide.txt')};
 
  }
- $('.guide').oninput=e=>{if(e.target.matches('[data-note]')){data.notes[e.target.dataset.note]=e.target.value;persist()}};
- $('.guide-steps').onclick=e=>{const btn=e.target.closest('[data-stage]');if(btn)activity(+btn.dataset.stage,true)};
+ $('.guide').oninput=e=>{if((e.target as HTMLTextAreaElement).matches('[data-note]')){data.notes[(e.target as HTMLTextAreaElement).dataset.note!]=(e.target as HTMLTextAreaElement).value;persist()}};
+ $('.guide-steps').onclick=e=>{const btn=(e.target as Element).closest<HTMLElement>('[data-stage]');if(btn)activity(+btn.dataset.stage!,true)};
  activity(data.stage||0,false);
 }
 
@@ -231,27 +231,27 @@ function pilot(){
  return `<section class="pilot"><h2>Explore the brief</h2>${topics.map(t=>`<details><summary>${esc(t.name)}</summary><h3>${esc(t.title)}</h3>${kellyControls([t.title,t.intro,...t.reading.flat(),t.scene,t.situation,t.question,...t.answers.map(row=>row[0]),t.team,t.service,t.reflection,t.followup].join(' '),'Listen to this topic')}${para(t.intro)}${t.reading.map(([h,p])=>`<h4>${esc(h)}</h4>${para(p)}`).join('')}<h4>${esc(t.scene)}</h4>${para(t.situation)}${optionPanel(t.question,t.answers.map(([text,feedback],i)=>({text,feedback,best:t.best===i})),o=>o.feedback,o=>o.best)}<h4>Act</h4>${para(t.team)+para(t.service)}<h4>Reflect</h4>${para(t.reflection)+para(t.followup)}<h4>Sources</h4>${t.references.map(idx=>`<p>${external(sources[idx][0],sources[idx][2])}</p>`).join('')}</details>`).join('')}<details><summary>Conversation guide</summary>${kellyControls(guide.flat().join('. '),'Listen to the guide')}${guide.map(([label,txt])=>`<h4>${esc(label)}</h4>${para(txt)}`).join('')}</details></section>`
 }
 
-document.querySelector('.skip').onclick=e=>{e.preventDefault();$('#main').focus();$('#main').scrollIntoView()};
+document.querySelector<HTMLElement>('.skip')!.onclick=e=>{e.preventDefault();$('#main').focus();$('#main').scrollIntoView()};
 $('#view').addEventListener('click',e=>{
- const btn=e.target.closest('button');if(!btn)return;
+ const btn=(e.target as Element).closest('button');if(!btn)return;
  if(btn.matches('[data-feedback]')){
- const q=btn.closest('.quiz'),f=$('.feedback',q);
+ const q=btn.closest<HTMLElement>('.quiz')!,f=$('.feedback',q);
  for(const el of $$('.option',q))el.setAttribute('aria-pressed',el===btn);
  f.hidden=false;f.classList.toggle('good',btn.dataset.good==='1');
- f.innerHTML=`<strong>${btn.dataset.good==='1'?'Why this works':'Consider another choice'}</strong>${para(btn.dataset.feedback)}`;
+ f.innerHTML=`<strong>${btn.dataset.good==='1'?'Why this works':'Consider another choice'}</strong>${para(btn.dataset.feedback!)}`;
  if(btn.dataset.feedback)f.insertAdjacentHTML('beforeend',kellyControls(btn.dataset.feedback,'Listen to feedback'));
  if(activeLesson===14){state.quiz[$$('.reading .quiz').indexOf(q)]=$$('.option',q).indexOf(btn);persist();score()}
  }else if(btn.matches('[data-tab]')){
- const group=btn.closest('.switch');
+ const group=btn.closest('.switch')!;
  for(const el of $$('[data-tab]',group))el.setAttribute('aria-pressed',btn===el);
  for(const el of $$('[data-panel]',group))el.hidden=el.dataset.panel!==btn.dataset.tab;
  }else if(btn.matches('.flashcard')){
  const value=btn.getAttribute('aria-pressed')==='true';btn.setAttribute('aria-pressed',!value);
  const [front,back]=$$('span',btn);front.hidden=!value;back.hidden=value;$('small',btn).textContent=value?'Turn card':'Show front'
- }else if(btn.matches('.keepgoing')){let next=btn.closest('.learning-block').nextElementSibling;next?.focus();next?.scrollIntoView({block:'start'})}
+ }else if(btn.matches('.keepgoing')){let next=btn.closest('.learning-block')!.nextElementSibling as HTMLElement | null;next?.focus();next?.scrollIntoView({block:'start'})}
 });
 $('#view').addEventListener('change',e=>{
- const t=e.target;if(t.matches('.sort')){
- t.nextElementSibling.textContent=t.value===t.dataset.answer?'Correct':t.value?'Try again':'';
- const parent=t.closest('.learning-block');$('.sort-done',parent).hidden=!$$('.sort',parent).every(x=>x.value===x.dataset.answer)
+ const t=e.target as HTMLSelectElement;if(t.matches('.sort')){
+ t.nextElementSibling!.textContent=t.value===t.dataset.answer?'Correct':t.value?'Try again':'';
+ const parent=t.closest('.learning-block')!;$('.sort-done',parent).hidden=!$$<HTMLSelectElement>('.sort',parent).every(x=>x.value===x.dataset.answer)
  }});
