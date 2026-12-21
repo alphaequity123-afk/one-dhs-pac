@@ -277,6 +277,12 @@ export const hubs: Record<View, Hub> = {
     ],
     group: "Support your team",
     cards: [
+      [
+        "Leading for equity",
+        "Pushback, blind spots and repair, for anyone who leads.",
+        "/learn/leadership/leading-for-equity",
+        "listen",
+      ],
       discussion,
       [
         "Leadership courses",
@@ -290,7 +296,6 @@ export const hubs: Record<View, Hub> = {
         "/learn/leadership/development",
         "meeting",
       ],
-      practice,
     ],
   },
   workplace: {
