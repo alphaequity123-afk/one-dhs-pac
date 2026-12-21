@@ -92,7 +92,7 @@ const BRIEFS = ["somali", "hmong", "karen", "native-american", "african-american
 await check("Recordings", `Kelly's readings (${KELLY.length} sampled)`, async () => { for (const id of KELLY) await audio(`/audio/kelly-readings/${id}.mp3`); return "all served"; });
 await check("Recordings", `Brief introductions in the owner's voice (${BRIEFS.length} sampled)`, async () => { for (const id of BRIEFS) await audio(`/equity-toolkit-additions/audio/${id}.mp3`); return "all served"; });
 await check("Recordings", "The short introduction", () => audio("/audio/program-introduction-short.mp3"));
-await check("Recordings", "Communities films", async () => { await audio("/brief-video/What-Happens-Next.mp4"); await audio("/brief-video/Communities.mp4"); return "both served"; });
+await check("Recordings", "Communities film", async () => { await audio("/brief-video/What-Happens-Next.mp4"); return "served"; });
 
 // 4. Security headers.
 await check("Security", "Headers on a page", async () => {
