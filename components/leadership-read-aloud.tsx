@@ -81,6 +81,6 @@ export function LeadershipReadAloud({ text, recording }: { text: string; recordi
       <button type="button" disabled={state !== "Reading" && state !== "Paused"} onClick={pauseOrResume}>{state === "Paused" ? "Resume" : "Pause"}</button>
       <button type="button" onClick={stop}>Stop</button>
     </div>
-    <p role="status" className="development-voice-status">{state === "Unavailable" ? "Reading unavailable. The full text is below." : state}</p>
+    <p role="status" className="development-voice-status" data-state={state}>{state === "Unavailable" ? "Reading unavailable. The full text is below." : state}</p>
   </div>;
 }
