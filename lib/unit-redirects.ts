@@ -12,8 +12,9 @@ export const DHS_EQUITY_TOOLKIT = "/r/dhs-equity-analysis-toolkit";
  *
  * Phase 1 of retiring the original app (2026-12-07) moved the Equity Analysis Toolkit pages, the full culture calendar,
  * About and Site map into this application for both sites, so their redirects were removed. What remains is either
- * still served by the original app (/equity-review, /equity-review/toolkit, /equity-policy) or a One DSD page whose
- * One DHS counterpart is genuinely another page (/minnesota-communities, /program-foundation).
+ * still served by the original app (/equity-review, /equity-review/toolkit) or a One DSD page whose One DHS
+ * counterpart is genuinely another page (/minnesota-communities, /program-foundation). /equity-policy has had a page
+ * in this application since step 6 (2026-12-21); One DHS keeps opening the department's policy summary, as before.
  */
 const DHS_ONLY: Array<[string, string]> = [
   ["/equity-review", "/learn/equity-toolkit"],
