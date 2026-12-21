@@ -11,6 +11,7 @@ import { familyFromCookieHeader } from "@/lib/workforce/family";
 import { areaFromCookieHeader } from "@/lib/workforce/areas";
 import { moduleById } from "@/lib/leadership/development/modules";
 import { publicScreenPath } from "@/lib/ask/screen-policy";
+import { logFailure } from "@/lib/ask/log-safe";
 
 export const maxDuration = 300;
 
@@ -74,7 +75,7 @@ export async function POST(request: Request) {
           const result = await withInteractiveDb(() => ask(parsed.data.question, parsed.data.history, (event: AskProgress) => send(event), { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen, spoken: parsed.data.spoken }));
           send({ type: "done", ...links, answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: { ...result.timings, build: buildId() } });
         } catch (error) {
-          console.error("ask failed", error);
+          logFailure("ask_failed", error, parsed.data.question);
           send({ type: "error", error: "An answer could not be completed. Please try again." });
         } finally { open = false; try { controller.close(); } catch { /* already closed */ } }
       },
@@ -86,7 +87,7 @@ export async function POST(request: Request) {
     const result = await withInteractiveDb(() => ask(parsed.data.question, parsed.data.history, undefined, { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen, spoken: parsed.data.spoken }));
     return NextResponse.json({ ...links, answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: { ...result.timings, build: buildId() } });
   } catch (error) {
-    console.error("ask failed", error);
+    logFailure("ask_failed", error, parsed.data.question);
     return NextResponse.json({ error: "An answer could not be completed. Please try again." }, { status: 502 });
   }
 }
