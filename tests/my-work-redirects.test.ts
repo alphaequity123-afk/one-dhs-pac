@@ -16,11 +16,22 @@ describe("My work addresses on One DSD", () => {
   it("opens Your work for the duplicate hub and its other old addresses", async () => {
     for (const path of ["/my-work", "/my-work/saved", "/my-work/planner", "/my-work/a/b"]) expect(await destination("dsd", path), path).toBe("/work");
   });
-  it("leaves the practice plan and the action plan with the pages that supply them, as on One DHS", async () => {
+  it("leaves the practice plan and the action plan with the pages that supply them, on both sites", async () => {
     for (const path of ["/my-work/plan", "/my-work/action-plan", "/my-work/plan/print"]) {
       expect(await destination("dsd", path), path).toBeUndefined();
       expect(await destination("dhs", path), path).toBeUndefined();
     }
-    expect(await destination("dhs", "/my-work")).toBeUndefined();
+  });
+});
+
+/** One-codebase plan, step 5: One DHS follows One DSD, except where people kept drafts in this browser (step 11). */
+describe("My work addresses on One DHS", () => {
+  it("opens Your work for the duplicate hub and its course finder", async () => {
+    for (const path of ["/my-work", "/my-work/explore"]) expect(await destination("dhs", path), path).toBe("/work");
+  });
+  it("leaves the tools that hold a person's drafts with the pages that supply them until step 11", async () => {
+    for (const path of ["/my-work/reflections", "/my-work/decision-records", "/my-work/transfer"]) {
+      expect(await destination("dhs", path), path).toBeUndefined();
+    }
   });
 });
