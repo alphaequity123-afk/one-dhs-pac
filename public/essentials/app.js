@@ -394,3 +394,15 @@
   window.addEventListener("pointerdown", (event) => { if (leadsToAsk(event.target)) keep(); }, { capture: true, passive: true });
   window.addEventListener("keydown", (event) => { if ((event.key === "Enter" || event.key === " ") && leadsToAsk(event.target)) keep(); }, { capture: true });
 })();
+
+/* Page visit totals (owner decision, 2026-12-21): adds one to this page's monthly total. Only the page address is
+   sent; nothing about the person. Automated browsers (our own checks) are not counted. */
+(() => {
+  "use strict";
+  if (navigator.webdriver) return;
+  try {
+    fetch("/api/visits", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ target: location.pathname }), keepalive: true }).catch(() => {});
+  } catch {
+    /* counting is optional */
+  }
+})();

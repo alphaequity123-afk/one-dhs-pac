@@ -107,3 +107,13 @@ Owner direction, December 21, 2026, for both applications.
 - **One DSD goes live for real within two weeks of December 21, 2026.**
 - **One DHS: a superstructure offered, never imposed.** Other administrations, equity directors and equity professionals may channel their equity work through it if they choose. Wording on One DHS invites; it does not require, assign or presume adoption.
 - The rules above still hold: do not name the case management workgroup, and do not call the home and community-based services focus a pilot.
+
+## Page visit totals
+
+Owner decision, December 21, 2026, reversing the rulings of November 15 and December 9: the program counts how often each page is opened, so the owner and the One DSD Team can see which resources staff use. The counts are:
+- monthly totals for a page, never for a person;
+- free of names, accounts, IP addresses, cookies, device identifiers, search words, visit times, progress, questions and answers;
+- never shown under ten;
+- never kept beyond 24 months.
+
+Personal pages (the journal, personal settings) are not counted. Automated browsers are not counted. The report is for the owner only (`/manage/quality`). Every statement to staff about privacy must match this exactly. Nothing about a question or an answer is stored, which is unchanged.
