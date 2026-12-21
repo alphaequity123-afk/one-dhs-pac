@@ -8,7 +8,6 @@
  * This file only reads an address and chooses among records; lib/legacy-redirect.ts asks the database and answers.
  */
 import sourceReadings from "../data/legacy/source-readings.json" with { type: "json" };
-import { COURSES_NOT_YET_IMPORTED } from "./dsd-zone.ts";
 
 /** Where a reader lands when an old address has no record: Learn for courses and lessons, the Library otherwise. */
 export type MovedKind = "course" | "reading" | "resource" | "policy" | "podcast";
@@ -77,18 +76,11 @@ export function movedHref(kind: MovedKind, id = ""): string {
 const record = (candidates: string[], missing: string): LegacyPlan => ({ kind: "record", candidates, missing });
 const fixed = (href: string): LegacyPlan => ({ kind: "fixed", href });
 
-const NOT_YET_IMPORTED: ReadonlySet<string> = new Set(COURSES_NOT_YET_IMPORTED);
-
-/**
- * A course or lesson address: the lesson's record, then its course's record, then Learn. `alias` is true for the
- * other old forms of a course address (/c/, /share/courses/, /library/course-), which open /courses/<id> for a course
- * the original application still supplies (lib/dsd-zone.ts sends that address to it).
- */
-function course(id: string | undefined, lesson?: string, alias = false): LegacyPlan {
+/** A course or lesson address: the lesson's record, then its course's record, then Learn. */
+function course(id: string | undefined, lesson?: string): LegacyPlan {
   if (!id || !ID.test(id)) return fixed(movedHref("course"));
   if (TRIBAL_REFERRAL_COURSES.has(id)) return fixed("/learn/tribal-referral");
   if (Object.hasOwn(COURSE_PAGES, id)) return fixed(COURSE_PAGES[id]);
-  if (NOT_YET_IMPORTED.has(id)) return fixed(alias ? `/courses/${id}${lesson && ID.test(lesson) ? `/${lesson}` : ""}` : movedHref("course", id));
   if (RETIRED_WORKSHOPS.has(id)) return record([WORKSHOP_REPLACEMENT], movedHref("course"));
   const selfDirected = /^self-directed-([FIA](?:0[1-9]|1[0-9]|2[0-4]))$/.exec(id);
   if (selfDirected) return fixed(`/learning/self-directed/index.html?course=${selfDirected[1]}`);
@@ -102,7 +94,7 @@ function library(id: string | undefined): LegacyPlan {
   if (!id || !ID.test(id)) return fixed(movedHref("resource"));
   const selfDirected = /^self-directed-([FIA](?:0[1-9]|1[0-9]|2[0-4]))$/.exec(id);
   if (selfDirected) return fixed(`/learning/self-directed/index.html?course=${selfDirected[1]}`);
-  if (id.startsWith("course-")) return course(id.slice("course-".length), undefined, true);
+  if (id.startsWith("course-")) return course(id.slice("course-".length));
   if (RETIRED_WORKSHOPS.has(id)) return record([WORKSHOP_REPLACEMENT], movedHref("course"));
   if (RETIRED_REFERENCES.has(id)) return fixed(LOGIC_MODEL);
   return record([`/library/${id}`, `/resources/${id}`], movedHref("resource", id));
@@ -130,16 +122,16 @@ export function legacyPlan(pathname: string, query: URLSearchParams = new URLSea
     case "courses":
     case "c":
       // The course index was the list of every course; Learn holds that list now.
-      return a ? course(a, b, head === "c") : fixed("/learn?browse=all");
+      return a ? course(a, b) : fixed("/learn?browse=all");
     case "ci":
       // The original's short form of a cultural intelligence course address.
-      return a && ID.test(a) ? course(`cultural-intelligence-${a}`, b, true) : fixed(movedHref("course"));
+      return a && ID.test(a) ? course(`cultural-intelligence-${a}`, b) : fixed(movedHref("course"));
     case "library":
     case "resources":
       if (!a) return fixed("/library");
       return parts.length === 2 ? library(a) : fixed(movedHref("resource"));
     case "share":
-      if (a === "courses") return course(b, c, true);
+      if (a === "courses") return course(b, c);
       if (a === "library") return library(b);
       if (a === "equity-toolkit") return fixed(b === "practice" ? "/learn/equity-toolkit/practice" : "/learn/equity-toolkit");
       return fixed(movedHref("resource"));

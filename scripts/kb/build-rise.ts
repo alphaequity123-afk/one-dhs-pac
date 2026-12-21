@@ -27,6 +27,7 @@ import { withoutGates, DEFAULT_LABELS } from "../../lib/rise/from-pack.ts";
 import type { RiseBlock, RiseSource } from "../../lib/rise/types.ts";
 import type { CourseFormat } from "../../lib/rise/classify.ts";
 import type { RiseCourseFile } from "../../lib/rise/page.ts";
+import type { AddedPackCourse } from "../../lib/kb/added-pack-courses.ts";
 
 export type SnapshotLesson = { id: string; legacyId: string; href: string; title: string; summary: string; minutes: number; sourceSha256: string; readingSha256: string; blocks: RiseBlock[] };
 export type SnapshotCourse = { courseId: string; href: string; title: string; description: string; scope: string; hero: { src: string; alt: string }; sources: RiseSource[]; lessons: SnapshotLesson[] };
@@ -89,8 +90,19 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   mkdirSync(out, { recursive: true });
   if (!existsSync(snapshotPath)) { console.log(JSON.stringify({ riseCourses: 0, note: "no lesson snapshot" })); process.exit(0); }
   const snapshot = JSON.parse(gunzipSync(readFileSync(snapshotPath)).toString("utf8")) as { courses: SnapshotCourse[] };
+  // Courses added after the export, or rebuilt since (one-codebase step 4): their lessons come from the added
+  // snapshot, which replaces any earlier version of the same course.
+  const addedPath = `${root}data/kb/source/added-pack-courses.json.gz`;
+  const added = existsSync(addedPath) ? JSON.parse(gunzipSync(readFileSync(addedPath)).toString("utf8")) as { courses: AddedPackCourse[]; videos: Record<string, unknown> } : { courses: [], videos: {} };
+  const addedIds = new Set(added.courses.map(course => course.courseId));
+  snapshot.courses = [...snapshot.courses.filter(course => !addedIds.has(course.courseId)), ...added.courses.map(course => ({
+    courseId: course.courseId, href: `/courses/${course.courseId}`, title: course.title, description: course.summary, scope: course.scope, hero: course.hero, sources: course.sources,
+    lessons: course.lessons.map(lesson => ({ id: lesson.id, legacyId: `added-pack:${course.courseId}/${lesson.id}`, href: `/courses/${course.courseId}/${lesson.id}`, title: lesson.title,
+      summary: lesson.summary, minutes: lesson.minutes, sourceSha256: "", readingSha256: lesson.readingSha256, blocks: lesson.blocks })),
+  }))];
+  writeFileSync(`${out}/_videos.json`, JSON.stringify(added.videos));
   const classification = JSON.parse(readFileSync(`${root}data/kb/source/course-format-classification.json`, "utf8")) as { courses: Array<{ courseId: string; format: CourseFormat }> };
-  const formats = new Map(classification.courses.map(course => [course.courseId, course.format]));
+  const formats = new Map<string, CourseFormat>([...classification.courses.map(course => [course.courseId, course.format] as const), ...added.courses.map(course => [course.courseId, course.format] as const)]);
   const rows = new Map<string, ImportedRow>();
   for (const line of readFileSync(`${root}data/kb/resources.jsonl`, "utf8").split("\n")) {
     if (!line) continue;

@@ -1,14 +1,13 @@
 import { describe, expect, it } from "vitest";
 // @ts-expect-error Next.js ships its compiled path matcher without types; it is the matcher the rewrites use.
 import { match } from "next/dist/compiled/path-to-regexp";
-import { COURSES_NOT_YET_IMPORTED, dsdZoneRewrites, ORIGINAL_APPLICATION_GROUPS, originalApplicationPrefixes, suppliedByOriginal } from "../lib/dsd-zone";
+import { dsdZoneRewrites, ORIGINAL_APPLICATION_GROUPS, originalApplicationPrefixes, suppliedByOriginal } from "../lib/dsd-zone";
 
 describe("division zone routing", () => {
   it("keeps agency routes ahead of the legacy program", () => {
     const rules = dsdZoneRewrites("https://division.example");
     expect(rules.afterFiles).toEqual([]);
-    expect(rules.beforeFiles.map(r => r.source).slice(0, 9)).toEqual(['/one-dsd/amplify/ideas', '/one-dsd/amplify/co-leads', '/one-dsd/amplify/well-being', '/dsd-static/:path*', '/dsd-api/ask', '/practice/clas', '/practice/clas/:path*', '/practice/requirements', '/practice/requirements/:path*']);
-    expect(rules.beforeFiles).toHaveLength(11);
+    expect(rules.beforeFiles.map(r => r.source)).toEqual(['/one-dsd/amplify/ideas', '/one-dsd/amplify/co-leads', '/one-dsd/amplify/well-being', '/dsd-static/:path*', '/dsd-api/ask', '/practice/clas', '/practice/clas/:path*', '/practice/requirements', '/practice/requirements/:path*']);
   });
   it("remains inactive until the division service is configured", () => {
     expect(dsdZoneRewrites()).toEqual({ beforeFiles: [], afterFiles: [], fallback: [] });
@@ -80,31 +79,5 @@ describe("the per-group fallback list", () => {
     for (const group of ORIGINAL_APPLICATION_GROUPS) {
       for (const path of answeredToday[group.step] ?? []) expect(sent(path), `${path} (step ${group.step})`).toBe(true);
     }
-  });
-});
-
-/** One-codebase plan, step 4: old course addresses are answered by this application, except courses it does not hold yet. */
-describe("courses the original application still supplies", () => {
-  const rules = dsdZoneRewrites("https://division.example");
-  const sentFirst = (path: string) => rules.beforeFiles.map(rule => ({ rule, hit: (match as (source: string) => (path: string) => { params: Record<string, string> } | false)(rule.source)(path) })).find(entry => entry.hit);
-
-  it("sends each of the 56 courses, and its lessons, to the original application before this application's routes", () => {
-    expect(COURSES_NOT_YET_IMPORTED).toHaveLength(56);
-    expect(new Set(COURSES_NOT_YET_IMPORTED).size).toBe(56);
-    for (const id of COURSES_NOT_YET_IMPORTED) {
-      expect(sentFirst(`/courses/${id}`)?.hit, id).toBeTruthy();
-      expect(sentFirst(`/courses/${id}/lesson-1`)?.hit, id).toBeTruthy();
-    }
-    const lesson = sentFirst("/courses/ls-02-laissez-faire/intro")!;
-    expect(lesson.rule.destination).toBe("https://division.example/courses/:course/:path*");
-  });
-
-  it("leaves every other course address, and look-alike addresses, to this application", () => {
-    for (const path of ["/courses/conflict-at-work", "/courses/ls-02", "/courses/ls-02-laissez-faire-x", "/courses/xls-01-authoritarian", "/courses", "/c/ls-01-authoritarian"]) {
-      expect(sentFirst(path), path).toBeUndefined();
-    }
-    expect(suppliedByOriginal("/courses/conflict-at-work")).toBe(false);
-    expect(suppliedByOriginal("/library/tool-idi")).toBe(false);
-    expect(suppliedByOriginal("/learn/readings/reading-001")).toBe(false);
   });
 });

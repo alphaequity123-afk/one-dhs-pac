@@ -41,41 +41,6 @@ export const ORIGINAL_APPLICATION_GROUPS: ReadonlyArray<{ step: number; group: s
   { step: 14, group: "Media, downloads and page files every remaining original page uses", prefixes: ["/images", "/videos", "/audio", "/learning", "/learning-media", "/learning-pilots", "/legacy-one-dhs-media", "/documents", "/fonts", "/pdfjs", "/data/ltss", "/toolkit-work", "/api/downloads", "/api/learn", "/audio-player.html", "/internal-standalone.css", "/program-chrome.css", "/source-link-map.json", "/standalone-shell.css", "/standalone-shell.js", "/favicon.ico"] },
 ];
 
-/**
- * Courses the original application publishes that this application does not hold yet: they were written after the
- * export the library was built from (data/kb/source/one-dsd-export.jsonl.gz). Step 4 sends every other old course
- * address to the course's library record (lib/legacy-addresses.ts); these 56 stay with the original application, sent
- * first (`beforeFiles`, below) so the step 4 routes do not answer them, until they are imported. The leadership
- * style pages link to the sixteen style courses (lib/leadership/styles/equity.ts). Checked on the live site on
- * 2026-12-21: each answers with its course page.
- */
-export const COURSES_NOT_YET_IMPORTED: readonly string[] = [
-  // Leadership styles and equity, one video course per style.
-  "ls-01-authoritarian", "ls-02-laissez-faire", "ls-03-directive", "ls-04-transactional", "ls-05-procedural", "ls-06-charismatic",
-  "ls-07-participative", "ls-08-transformational", "ls-09-adaptive-situational", "ls-10-empowering", "ls-11-shared", "ls-12-servant",
-  "ls-13-coaching", "ls-14-ethical", "ls-15-transformative", "ls-16-inclusive",
-  // Cultural navigation.
-  "cn-building-a-navigator-role", "cn-culture-in-informed-choice", "cn-navigating-disability-services-with-a-family", "cn-navigators-and-system-change",
-  "cn-sustaining-the-navigator", "cn-what-a-navigator-does", "cn-working-alongside-a-navigator",
-  // Culture and well-being at work.
-  "cw-everyday-norms", "cw-learning-organization", "cw-pace-pressure-decisions", "cw-sustainable-pace", "cw-trauma-informed-teams", "cw-workload-burnout",
-  // Working through conflict.
-  "bf-01-most-things-can-be-worked-out", "bf-02-the-first-conversation", "bf-03-say-what-happened", "bf-04-name-the-conflict-not-the-person",
-  "bf-05-conflict-across-difference", "bf-06-asking-for-help", "bf-07-when-to-stop-and-route-it",
-  // Culture, power and belonging in the organization.
-  "cpn-01-understanding-organizational-culture", "cpn-02-how-culture-shapes-systems", "cpn-03-okun-framework-reflective-tool",
-  "cpn-04-accessibility-disability-justice-culture", "cpn-05-building-cultures-of-belonging", "cpn-06-awareness-to-action",
-  // Policy and law in practice.
-  "gc-accessibility-barrier-remediation", "gc-accessibility-program-governance", "gc-affirmative-action-workforce-goals",
-  "gc-civil-rights-federally-funded-programs", "gc-classification-pay-equity", "gc-disability-employment-goals", "gc-guardianship-supported-decisions",
-  "gc-integration-mandate-practice", "gc-mhra-public-services", "gc-role-design-qualifications", "gc-workforce-change-equity", "gc-workforce-data-life-cycle",
-  // The framework introduction.
-  "wsc-01-what-this-framework-is",
-  // Rebuilt in the original application after the export (every lesson's wording differs; wording check of
-  // 2026-12-21): this application holds the earlier version, so the old address keeps the current one.
-  "dc-s3-equity-vs-equality",
-];
-
 /** Every prefix still sent to the original application, without repeats. */
 export function originalApplicationPrefixes(): string[] {
   return [...new Set(ORIGINAL_APPLICATION_GROUPS.flatMap(group => group.prefixes))];
@@ -103,9 +68,6 @@ export function dsdZoneRewrites(origin?: string) {
       // The Equity Analysis Toolkit links to these two planning tools, which the original app supplies; this app's own
       // /practice/[id] route would otherwise answer them with page not found (site health check 2026-11-22).
       ...['clas', 'requirements'].flatMap(id => [{ source: `/practice/${id}`, destination: `${base}/practice/${id}` }, { source: `/practice/${id}/:path*`, destination: `${base}/practice/${id}/:path*` }]),
-      // Courses this application does not hold yet (above); every other old course address is answered here (step 4).
-      { source: `/courses/:course(${COURSES_NOT_YET_IMPORTED.join('|')})`, destination: `${base}/courses/:course` },
-      { source: `/courses/:course(${COURSES_NOT_YET_IMPORTED.join('|')})/:path*`, destination: `${base}/courses/:course/:path*` },
     ],
     afterFiles: [],
     // `/x/:path*` matches `/x` itself and everything under it.
