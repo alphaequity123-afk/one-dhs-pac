@@ -27,8 +27,10 @@ describe("featured this week", () => {
     expect(html).toContain("Featured this week");
     expect(html).toContain('<h2 id="communities-title">Minnesota Communities</h2>');
     expect(html).toContain("Explore Communities");
-    expect(html).toContain("Watch: What happens next? (1:13)");
-    expect(html).toContain('src="/brief-video/Communities.mp4#t=0.1"');
+    // The Friday afternoon film stays visible and playable on the landing page (owner, 2026-12-21), not folded away.
+    const film = html.indexOf('src="/brief-video/Communities.mp4#t=0.1"');
+    expect(film).toBeGreaterThan(0);
+    expect(html.slice(html.indexOf('class="pac-guidance home-communities"'), film)).not.toContain("<details");
     // All twelve tasks are still there: six in view and six one press away.
     for (const task of ["Plan a community meeting", "Find research and evidence", "Culture Calendar", "Start a new role"]) expect(html).toContain(task);
     expect(html).toContain("More things you can do");
