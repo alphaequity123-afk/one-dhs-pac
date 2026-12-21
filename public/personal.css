@@ -230,3 +230,19 @@ body[data-view] .personal-welcome {
 @media print {
   .personal-welcome { display: none !important; }
 }
+
+/* First visit: one quiet line; the full card opens only when chosen (owner, 2026-12-21: a calmer landing page). */
+.personal-welcome .pw-invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 28px;
+  padding: 16px 22px;
+  background: #fff;
+  border: 1px solid var(--pw-edge);
+  border-radius: 12px;
+}
+.personal-welcome .pw-invite-text { color: var(--pw-muted); font-size: 1rem; max-width: 60ch; }
+.personal-welcome .pw-invite-text strong { color: var(--pw-navy); font-weight: 600; }
+.personal-welcome .pw-invite .pw-actions { margin: 0; }

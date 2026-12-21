@@ -1,6 +1,7 @@
 import { briefGoals } from "./brief-goals.ts";
 import { application } from "./application.ts";
 import { posterUrl, resizedSet } from "../poster-image.ts";
+import { featuredThisWeek } from "./featured.ts";
 
 /** The approved landing picture. A phone is sent a 1200-pixel copy through the image resizer; larger screens choose a larger one. */
 const TEAM_PHOTO = "/images/home/people-access-culture-hero-team-4k.jpg";
@@ -173,6 +174,17 @@ export function render(view: View, options: Options = {}) {
           `<li data-key="${esc(extra || "")}">${link(title, url)}</li>`,
       )
       .join("");
+  // Six tasks in view and the rest one press away (owner, 2026-12-21: a calmer landing page, nothing removed).
+  const taskRows = (render: typeof rows, data: readonly (readonly string[])[]) =>
+    `<ul class="rows">${render(data.slice(0, 6))}</ul>` +
+    (data.length > 6 ? `<details class="more-rows"><summary>More things you can do</summary><ul class="rows">${render(data.slice(6))}</ul></details>` : "");
+  // Featured this week: one card, one action, changed weekly (lib/essentials/featured.ts).
+  const featuredCard = (offline: boolean | undefined) => {
+    const item = featuredThisWeek("dsd");
+    const picture = offline ? `src="${esc(item.image)}"` : `src="${esc(posterUrl(item.image))}" srcset="${esc(resizedSet(item.image))}" sizes="(max-width: 820px) 100vw, 45vw"`;
+    return `<section class="featured wrap" aria-labelledby="featured-title"><img ${picture} width="3840" height="2560" loading="lazy" alt="${esc(item.alt)}">
+ <div class="featured-text"><p class="featured-kicker">Featured this week · ${esc(item.kicker)}</p><h2 id="featured-title">${esc(item.title)}</h2><p>${esc(item.text)}</p><a class="primary" href="${href(item.href)}">${esc(item.action)}</a></div></section>`;
+  };
   const catalog = directory
     ? `<section class="section" id="directory">
  <h2>${view === "areas" ? "Administrations, offices and divisions" : view === "topics" ? "Topics A–Z" : "Community briefs"}</h2>
@@ -187,8 +199,7 @@ export function render(view: View, options: Options = {}) {
       : "";
   const tasks =
     view === "home"
-      ? `<section class="section" id="tasks"><h2>What are you working on?</h2><ul class="rows">${rows(
-          [
+      ? `<section class="section" id="tasks"><h2>What are you working on?</h2>${taskRows(rows, [
             ["Plan a community meeting", "/minnesota-communities/prepare"],
             ["Write a notice", "/practice/plain-language"],
             ["Support my team", paths.leadership],
@@ -202,7 +213,7 @@ export function render(view: View, options: Options = {}) {
             ["Check the Culture Calendar", "/calendar"],
             ["Find research and evidence", "/research-and-evidence"],
           ],
-        )}</ul></section>`
+        )}</section>`
       : "";
   const library =
     view === "library"
@@ -289,12 +300,12 @@ export function render(view: View, options: Options = {}) {
  <p class="tagline">A place to learn, practice and act.</p>
  <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
  <a class="primary" href="${href(target)}">${cta}</a></div>
- </section>${portable ? "" : '<div id="personal-welcome" data-private></div>'}` : `<div class="banner"><div class="wrap hero">
+ </section>${portable ? "" : '<div id="personal-welcome" data-private></div>'}${featuredCard(portable)}` : `<div class="banner"><div class="wrap hero">
  <div class="intro"><div class="eyebrow">${subnav}</div><h1>${esc(hub.title)}</h1>
  <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${cta}</a></div>
  <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
  </div></div>`}
- <div class="wrap content">${guidedVideo(view, href(paths.communities))}${news}${view === "communities" ? application(view, true, href, esc) : ""}${catalog}${fiveValues}${roles}${library}${view === "practice" ? application(view, true, href, esc) + practice() : ""}${cards}${tasks}${briefGoals(view, true, href, esc)}${view !== "practice" && view !== "communities" ? application(view, true, href, esc) : ""}
+ <div class="wrap content">${guidedVideo(view, href(paths.communities), portable)}${news}${view === "communities" ? application(view, true, href, esc) : ""}${catalog}${fiveValues}${roles}${library}${view === "practice" ? application(view, true, href, esc) + practice() : ""}${cards}${tasks}${briefGoals(view, true, href, esc)}${view !== "practice" && view !== "communities" ? application(view, true, href, esc) : ""}
  <section class="ask-panel" aria-labelledby="prompt-title">
  <div><h2 id="prompt-title">Ask about this page</h2><p>“${esc(questions[view])}”</p>
  <p class="note">Edit this question or write your own before sending.</p></div>
@@ -323,13 +334,29 @@ const guides: Partial<Record<View | "decision" | "assessment",string>> = {
   "assessment": "<div class=\"guided-example\"><p class=\"guided-title\">Who would you like involved?</p><p>Two people who share a history may want very different things from us. A brief can give us a better question. The person we’re talking with is the one who can answer it. For instance, “Would you like anyone else involved?” And if the answer is yes, “How would you like them to be involved?” Someone might want a sister there for the conversation. Someone else might prefer to talk things over privately and call us back.</p><p class=\"prompt\">Before inviting anyone into the assessment, ask the person how they would like that conversation to happen.</p></div>",
   "decision": "<div class=\"guided-example\"><p class=\"guided-title\">Did the person decline, or could they not confirm?</p><p>Can we tell the difference between a scheduling conflict and a decision to decline a service? That’s a question a program team can investigate.</p><p class=\"prompt\">The caller chose Tuesday. What should the next colleague see if the Confirm button never worked?</p></div>"
 };
-function guidedVideo(view: View, communities: string) {
+/**
+ * Each hub's guided example (a short film or a written scenario) opens from one titled line rather than filling the
+ * page (owner, 2026-12-21: calm pages with nothing removed). On the landing page, Minnesota Communities stays in view
+ * with its picture and its way in; the film opens in place.
+ */
+const COMMUNITIES_PHOTO = "/images/home/communities.upscaled-4k.webp";
+function guidedLabel(guide: string): string {
+  const film = /<strong>([^<]+)<\/strong> · ([0-9:]+)/.exec(guide);
+  if (film) return `Watch: ${film[1]} (${film[2]})`;
+  const example = /class="guided-title">([^<]+)</.exec(guide);
+  return example ? `A short example: ${example[1]}` : "A short example";
+}
+function guidedVideo(view: View, communities: string, portable?: boolean) {
   const guide = guides[view];
   if (!guide) return "";
   let after = "";
-  if (view === "home") after = '<a class="primary" href="' + communities + '">Explore Communities</a>';
   if (view === "practice") after = guides.decision || "";
   if (view === "learn") after = '<h3>MnCHOICES assessment</h3>' + guides.assessment;
-  return '<section class="pac-guidance" aria-label="Guided examples">' +
-    (view === "home" ? '<h2>Minnesota Communities</h2>' : '') + guide + after + '</section>';
+  const example = `<details class="guided-open"><summary>${guidedLabel(guide)}</summary>${guide}${after}</details>`;
+  if (view !== "home") return '<section class="pac-guidance" aria-label="Guided examples">' + example + '</section>';
+  const picture = portable ? `src="${COMMUNITIES_PHOTO}"` : `src="${esc(posterUrl(COMMUNITIES_PHOTO))}" srcset="${esc(resizedSet(COMMUNITIES_PHOTO))}" sizes="(max-width: 820px) 100vw, 40vw"`;
+  return `<section class="pac-guidance home-communities" aria-labelledby="communities-title">
+ <div class="communities-row"><img ${picture} width="3840" height="2560" loading="lazy" alt="Neighbors of many ages and backgrounds share a potluck meal in a community hall.">
+ <div><h2 id="communities-title">Minnesota Communities</h2><p>Briefs on the communities Minnesotans come from: their histories, strengths and the questions worth asking before you plan, write or meet.</p><a class="primary" href="${communities}">Explore Communities</a>
+ ${example}</div></div></section>`;
 }
