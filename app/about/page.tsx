@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { currentUnit } from "@/lib/unit";
+import { SixGoalsLine } from "@/components/six-goals-line";
 
 export function generateMetadata() { return { title: `About ${currentUnit().short}` }; }
 
@@ -26,6 +27,7 @@ export default function AboutPage() {
       ? <p className="reading">One DSD People, Access and Culture supports the Disability Services Division within the Aging and Disability Services Administration at Minnesota DHS. The DHS Equity Policy and ADSA’s implementation goals support the division’s equity work without replacing its judgment. One DHS People, Access and Culture serves the whole department.</p>
       : <p className="reading">This site serves the whole department. A companion site serves the Disability Services Division. The two share their learning and tools; examples from the division are labeled as such here.</p>}
     {dsd ? <p><Link href="/program-foundation">Read the charter</Link> · <Link href="/understanding-into-action">Understanding into Action</Link></p> : <p><Link href="/start">Begin with equity</Link> · <Link href="/understanding-into-action">Understanding into Action</Link></p>}
+    <SixGoalsLine className="reading" />
 
     <h2 id="participation-title">You should know what happens before you take part</h2>
     <h3>Voluntary learning and practice</h3>

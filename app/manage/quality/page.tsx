@@ -9,6 +9,7 @@ import { SMALLEST_SHOWN } from "@/lib/quality/tallies";
 import { ensurePageCountTables } from "@/lib/quality/page-count-tables";
 import { flushVisits } from "@/lib/quality/visit-buffer";
 import { withoutOwnerName } from "@/lib/owner-name";
+import { tagTitle, totalsByGoal } from "@/lib/program/goal-map";
 
 export const dynamic='force-dynamic';
 export const maxDuration=300;
@@ -34,10 +35,14 @@ export default async function QualityPage({searchParams}:{searchParams:Promise<{
   // Page visit totals (owner decision, 2026-12-21). Pending counts are written first so the report is current.
   await flushVisits().catch(()=>0);
   const countsReady=await Promise.resolve().then(()=>ensurePageCountTables(db)).then(()=>true,()=>false);
-  const [monthly,pages]=countsReady?await Promise.all([
+  const [monthly,pages,everyPage]=countsReady?await Promise.all([
     db<Array<{unit:string;month:string;visits:number}>>`select unit,to_char(month,'YYYY-MM') as month,sum(visits)::int as visits from page_visits where month>=(date_trunc('month',current_date)-interval '11 months')::date group by 1,2 order by 2 desc,1`,
     db<Array<{unit:string;target:string;this_month:number;last_month:number}>>`select unit,target,coalesce(sum(visits) filter(where month=date_trunc('month',current_date)::date),0)::int as this_month,coalesce(sum(visits) filter(where month=(date_trunc('month',current_date)-interval '1 month')::date),0)::int as last_month from page_visits where month>=(date_trunc('month',current_date)-interval '1 month')::date group by 1,2 having sum(visits)>=${SMALLEST_SHOWN} order by 3 desc,4 desc limit 40`,
-  ]).catch(()=>[[],[]] as const):[[],[]];
+    // Every page's total for the "By goal" rollup. Only goal totals are shown, never a page, and any total under 10 is hidden.
+    db<Array<{unit:string;target:string;this_month:number;last_month:number}>>`select unit,target,coalesce(sum(visits) filter(where month=date_trunc('month',current_date)::date),0)::int as this_month,coalesce(sum(visits) filter(where month=(date_trunc('month',current_date)-interval '1 month')::date),0)::int as last_month from page_visits where month>=(date_trunc('month',current_date)-interval '1 month')::date group by 1,2`,
+  ]).catch(()=>[[],[],[]] as const):[[],[],[]];
+  const helpful=await db<Array<{unit:string;context:string;target:string;category:string;submissions:number}>>`select unit,context,target,category,sum(submissions)::int as submissions from quality_feedback where day>=current_date-30 and category='helpful' group by 1,2,3,4`.catch(()=>[]);
+  const byGoal=totalsByGoal(everyPage,helpful);
   const shown=(n:number)=>n>=SMALLEST_SHOWN?n.toLocaleString('en-US'):'Fewer than 10';
   const enabled=settings[0]?.enabled===true;
   return <div className="shell">
@@ -86,6 +91,10 @@ export default async function QualityPage({searchParams}:{searchParams:Promise<{
       {!monthly.length?<p>No page visits have been counted yet.</p>:<div style={{overflowX:'auto'}}><table className="grid-table"><caption>Page visits in each application by month</caption><thead><tr><th scope="col">Month</th><th scope="col">Application</th><th scope="col">Visits</th></tr></thead><tbody>{monthly.map((row,i)=><tr key={i}><td>{row.month}</td><td>{row.unit==='dsd'?'One DSD':'One DHS'}</td><td>{shown(row.visits)}</td></tr>)}</tbody></table></div>}
       <h3>Most visited pages</h3>
       {!pages.length?<p>No page has reached 10 visits yet this month or last month.</p>:<div style={{overflowX:'auto'}}><table className="grid-table"><caption>Pages with the most visits this month and last month</caption><thead><tr><th scope="col">Application and page</th><th scope="col">This month</th><th scope="col">Last month</th></tr></thead><tbody>{pages.map((row,i)=><tr key={i}><td>{row.unit.toUpperCase()} · <a href={row.target}>{row.target}</a></td><td>{shown(row.this_month)}</td><td>{shown(row.last_month)}</td></tr>)}</tbody></table></div>}
+    </section>
+    <section aria-labelledby="by-goal"><h2 id="by-goal">By goal</h2>
+      <p>Page visits and helpful feedback grouped by the six goals, using the program’s goal map (data/program/goal-map.json). This is for you only: staff never see goal labels on content. The same rules apply as for page visits: totals for pages, never people, and any total under 10 is shown as “Fewer than 10”. A page tied to more than one goal counts toward each, so the rows do not add up to the overall total. These totals show what the application offers and how it is used, not whether a goal has been met.</p>
+      <div style={{overflowX:'auto'}}><table className="grid-table"><caption>Page visits and helpful feedback by goal</caption><thead><tr><th scope="col">Goal</th><th scope="col">Visits this month</th><th scope="col">Visits last month</th><th scope="col">“Helped me take a useful next step”, last 30 days</th></tr></thead><tbody>{byGoal.map(row=><tr key={row.tag}><td>{row.tag==='unmapped'?'Pages not yet in the goal map':tagTitle(row.tag)}</td><td>{shown(row.thisMonth)}</td><td>{shown(row.lastMonth)}</td><td>{shown(row.helpful)}</td></tr>)}</tbody></table></div>
     </section>
     <section aria-labelledby="quality-evaluations"><h2 id="quality-evaluations">Candidate Ask evaluations</h2>
       <p>Compare a candidate with the current application on synthetic questions across all eleven job families. Automated structure and response-time checks need a separate review of factual support, usefulness, cultural responsiveness, access and honest participation claims.</p>
