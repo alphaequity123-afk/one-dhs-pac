@@ -1,0 +1,33 @@
+/* Three Amplify Equity pages moved from the original One DSD application (plan step 11). */
+.page { padding-bottom: 3rem; }
+.page header { margin: 1rem 0 1.25rem; max-width: 46rem; }
+.page header p { font-size: 1.15rem; line-height: 1.6; }
+.nav { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; padding: .8rem 0; border-block: 1px solid #c9d2da; margin: 1rem 0 1.25rem; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.nav a[aria-current="page"] { font-weight: 700; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2.5rem; margin-top: 1.5rem; }
+.sections { min-width: 0; max-width: 46rem; }
+.sections section { margin: 0 0 2rem; }
+.sections h2 { margin: 0 0 .6rem; }
+.sections p, .sections li { line-height: 1.7; }
+.sections ul { padding-left: 1.25rem; }
+.sections li { margin: .35rem 0; }
+.example { border: 1px solid #c9d2da; border-radius: 10px; padding: 1.1rem 1.2rem; margin: 1rem 0 2rem; background: #f7f9fb; }
+.example figcaption h3 { margin: .2rem 0 .4rem; }
+.example table { margin: .8rem 0; }
+.dialogue { list-style: none; padding: 0; margin: .8rem 0; display: grid; gap: .6rem; }
+.dialogue li { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: .6rem; }
+.prompt { margin: .6rem 0 0; color: #3e4a57; }
+.sidebar { align-self: start; border-left: 3px solid #c9d2da; padding-left: 1.2rem; }
+.sidebar h2 { font-size: 1.2rem; margin: 0 0 .8rem; }
+.sidebar ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.tool { background: #eef3f8; border-radius: 12px; padding: 1.25rem 1.4rem; margin: 2rem 0; }
+.tool h2 { margin-top: 0; }
+.draft { background: #fff; border: 1px solid #c9d2da; border-radius: 10px; padding: 1rem 1.2rem; margin-top: 1.2rem; }
+.draft pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.6; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
+.actions .button { min-height: 44px; }
+.explore { border-top: 1px solid #c9d2da; padding-top: 1.2rem; }
+@media (max-width: 860px) { .layout { grid-template-columns: 1fr; } .sidebar { border-left: 0; padding-left: 0; border-top: 1px solid #c9d2da; padding-top: 1rem; } }
+@media (max-width: 520px) { .dialogue li { grid-template-columns: 1fr; gap: .1rem; } .actions { flex-direction: column; align-items: stretch; } }
+.caption { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

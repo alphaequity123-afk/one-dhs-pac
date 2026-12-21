@@ -43,7 +43,7 @@ export function clearTab() {
   } catch { /* Storage may be disabled. */ }
 }
 // Unprotected drafts and progress that tools keep in this browser. Removed only when a person confirms shared use.
-const DEVICE_KEYS = /^(?:pac-three-goal-plan:|one-dsd-structural-review-draft|elearning:|one-dsd-equity-everyday-learning-progress-v1|dsd-essentials-(?:preview-)?saved-v)/;
+const DEVICE_KEYS = /^(?:pac-three-goal-plan:|one-dsd-structural-review-draft|elearning:|one-dsd-equity-everyday-learning-progress-v1|dsd-essentials-(?:preview-)?saved-v|one-dsd-(?:practice-plans|action-plans|decision-records|reflections|clas-planning-draft|requirements-crosswalk-draft)-v1$)/;
 export function deviceDrafts() {
   try { return Object.keys(localStorage).filter(k => DEVICE_KEYS.test(k)); } catch { return []; }
 }
