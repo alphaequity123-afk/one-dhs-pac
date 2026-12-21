@@ -54,12 +54,24 @@
       ? more.dataset.library + "?q=" + encodeURIComponent(term)
       : more.dataset.library;
   }
-  // Enter searches the full Library for what was typed.
+  // Enter searches the full Library for what was typed, unless what was typed is exactly the name of a page in the
+  // list ("Culture Calendar"): then Enter opens that page (usability re-measure, 2026-12-21).
+  const words = (text) => normalize(text).replace(/[^a-z0-9]+/g, " ").trim();
+  function exactPage(term) {
+    const typed = words(term);
+    const row = [...byId("results").children].find(
+      (li) =>
+        words(li.textContent) === typed ||
+        (li.dataset.exact || "").split("|").includes(typed),
+    );
+    return row && row.querySelector("a");
+  }
   listen("find", "keydown", (event) => {
     if (event.key !== "Enter" || event.isComposing || !byId("find").value.trim()) return;
     event.preventDefault();
     search();
-    location.assign(byId("more-search").href);
+    const page = exactPage(byId("find").value);
+    location.assign(page ? page.href : byId("more-search").href);
   });
   listen("find", "input", search);
   listen("filter", "input", (event) =>

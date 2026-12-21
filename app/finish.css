@@ -87,3 +87,22 @@ html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8
 .media-failure { margin: .4rem 0 0; color: #7a1f1f; font-weight: 600; }
 .media-failure:empty { margin: 0; }
 .media-failure a { font-weight: 600; }
+
+/* Phone tap targets (WCAG 2.5.8; usability re-measure, 2026-12-21). On a narrow screen, footer and breadcrumb links
+   and other links that stand on their own get a hit area at least 24 pixels tall through padding, and radio buttons
+   and checkboxes grow to 24 pixels. The type size and the look of the page stay as they were. */
+@media (max-width: 48rem) {
+  html body .pac-footer ul { gap: .35rem; }
+  html body .pac-footer li > a,
+  html body main :is(.crumbs, nav[aria-label="Breadcrumb"]) a,
+  html body main .resource-ask a {
+    display: inline-block;
+    box-sizing: border-box;
+    min-height: 24px;
+    padding-block: 2px;
+  }
+  html body input[type="radio"]:not(.rise *),
+  html body input[type="checkbox"]:not(.rise *) { width: 1.5rem; height: 1.5rem; }
+  html body input[type="radio"]:not(.rise *)::before { width: .75rem; height: .75rem; }
+  html body input[type="checkbox"]:not(.rise *)::before { width: .85rem; height: .85rem; }
+}
