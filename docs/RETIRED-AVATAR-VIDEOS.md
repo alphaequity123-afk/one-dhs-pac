@@ -17,7 +17,7 @@ the owner may repurpose the recordings as audio-only introductions. Nothing has 
 |---|---|
 | Shows | The avatar seated at a conference table, speaking to camera, for the whole recording. The page labelled it "This is an avatar". |
 | Duration | 7 minutes 33 seconds (453.4 seconds), 167,057,391 bytes |
-| Recording | Media storage key `one-dsd-welcome/v1/video.mp4`, served at `/media/one-dsd-welcome/v1/video.mp4` (`app/media/[...path]/route.ts`; Google bucket named by `GOOGLE_DSD_WELCOME_BUCKET` or `GOOGLE_MEDIA_BUCKET`). The file is not in this repository. |
+| Recording | Media storage key `one-dsd-welcome/v1/video.mp4` (Google bucket named by `GOOGLE_DSD_WELCOME_BUCKET` or `GOOGLE_MEDIA_BUCKET`). The file is not in this repository. `/media/one-dsd-welcome/v1/` no longer serves the video, poster, captions, transcript or chapters (`lib/media/bucket.ts`); an audio-only `audio.mp3`, if one is exported there, may be served, because the transcript does not say the owner's name. |
 | Captions | `public/captions/one-dsd-welcome.vtt` (One DSD branch) |
 | Transcript | `data/one-dsd-welcome-transcript.json` (One DSD branch) |
 | Title card | `docs/retired-media/program-walkthrough-dsd/title-card.png` (One DSD branch; moved out of `public/` on 2026-12-20 because it prints the owner's name), shown for two seconds before the video. The upscaled poster that the image map once used is kept beside it as `poster.upscaled-4k.webp`. The video, poster, captions, transcript and chapters under `/media/program-walkthrough-dsd/` are no longer served (`lib/media/bucket.ts`); the audio stays available |

@@ -11,14 +11,15 @@ function configure() {
 const get = (path: string[]) => GET(new Request("http://test.local/media/" + path.join("/")), { params: Promise.resolve({ path }) });
 
 describe("course media route", () => {
-  const welcome = ["one-dsd-welcome", "v1", "video.mp4"];
+  // A long course recording stands in for any large video; the retired welcome video itself is refused (below).
+  const welcome = ["assertive-communication", "v3", "video.mp4"];
   function googleVideo(response: Response) {
-    vi.stubEnv("GOOGLE_DSD_WELCOME_BUCKET", "welcome-only");
+    vi.stubEnv("GOOGLE_MEDIA_BUCKET", "course-media");
     const fetcher = vi.fn().mockResolvedValueOnce(Response.json({ access_token: "test-token" })).mockResolvedValueOnce(response);
     vi.stubGlobal("fetch", fetcher);
     return fetcher;
   }
-  it.each(["bytes=8388608-", "bytes=8388608-2725313030"])("bounds a long welcome-video range (%s) and follows client cancellation", async range => {
+  it.each(["bytes=8388608-", "bytes=8388608-2725313030"])("bounds a long video range (%s) and follows client cancellation", async range => {
     const fetcher = googleVideo(new Response("part", { status: 206, headers: { "Content-Range": "bytes 8388608-16777215/2725313031" } }));
     const request = new Request("https://example.org/media/" + welcome.join("/"), { headers: { Range: range } });
     const response = await GET(request, { params: Promise.resolve({ path: welcome }) });
@@ -26,7 +27,7 @@ describe("course media route", () => {
     expect(fetcher.mock.calls[1][1].signal).toBe(request.signal);
     expect(response.headers.get("Content-Range")).toBe("bytes 8388608-16777215/2725313031");
   });
-  it("streams a full Google welcome-video download without a fixed response length", async () => {
+  it("streams a full Google video download without a fixed response length", async () => {
     googleVideo(new Response("movie", { headers: { "Content-Length": "5", "Content-Type": "video/mp4" } }));
     const response = await get(welcome);
     expect(response.status).toBe(200);
@@ -39,15 +40,17 @@ describe("course media route", () => {
     expect(response.status).toBe(416);
     expect(response.headers.get("content-range")).toBe("bytes */2725313031");
   });
-  it("uses the dedicated Google bucket for the welcome video and preserves seeking", async () => {
+  it("refuses the retired welcome video and keeps any audio-only welcome in its dedicated Google bucket", async () => {
     vi.stubEnv("GOOGLE_DSD_WELCOME_BUCKET", "welcome-only");
     const fetcher = vi.fn().mockResolvedValueOnce(Response.json({ access_token: "test-token" }))
       .mockResolvedValueOnce(new Response("clip", { status: 206, headers: { "content-range": "bytes 0-3/100" } }));
     vi.stubGlobal("fetch", fetcher);
-    const path = ["one-dsd-welcome", "v1", "video.mp4"];
-    const response = await GET(new Request("http://test.local/media/one-dsd-welcome/v1/video.mp4", { headers: { Range: "bytes=0-3" } }), { params: Promise.resolve({ path }) });
+    for (const file of ["video.mp4", "poster.png", "captions.vtt", "transcript.txt", "chapters.json"])
+      expect((await get(["one-dsd-welcome", "v1", file])).status, file).toBe(404);
+    expect(fetcher).not.toHaveBeenCalled();
+    const path = ["one-dsd-welcome", "v1", "audio.mp3"];
+    const response = await GET(new Request("http://test.local/media/one-dsd-welcome/v1/audio.mp3", { headers: { Range: "bytes=0-3" } }), { params: Promise.resolve({ path }) });
     expect(response.status).toBe(206);
-    expect(response.headers.get("content-range")).toBe("bytes 0-3/100");
     expect(fetcher.mock.calls[1][0]).toContain("/b/welcome-only/");
     expect(fetcher.mock.calls[1][1].headers.Range).toBe("bytes=0-3");
   });
