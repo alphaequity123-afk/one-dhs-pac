@@ -1,4 +1,6 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { currentUnit } from "@/lib/unit";
+import cases from "@/components/brief-cases.json";
 import ResourcePage, { generateMetadata as resourceMetadata } from "@/app/r/[slug]/page";
 import { communityId } from "@/lib/communities/briefs";
 import { communityResourceSlug } from "@/lib/communities/brief-address";
@@ -20,5 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function CommunityBriefPage({ params }: { params: Promise<{ id: string }> }) {
   const id = communityId((await params).id);
   if (!id) notFound();
+  // Owner, 2026-12-21: on One DSD a brief opens its community story, with the photographs and Kelly's read-aloud.
+  if (currentUnit().id === "dsd" && Object.hasOwn(cases, id)) redirect("/learn/community-stories#brief/" + id);
   return ResourcePage({ params: Promise.resolve({ slug: communityResourceSlug(id) }) });
 }
