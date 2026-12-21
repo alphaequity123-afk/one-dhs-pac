@@ -125,7 +125,7 @@ export function scenarioLabel(p: Pick<EvidencePassage, "title" | "parentTitle" |
     : "";
 }
 
-export type AnswerContext = { family?: { title: string; roles: string } | null; area?: string | null; connections?: string; functionalContext?: { functions: string; boundary: string } | null; occupationalContext?: string; functionSignals?: string };
+export type AnswerContext = { family?: { title: string; roles: string } | null; area?: string | null; connections?: string; functionalContext?: { functions: string; boundary: string } | null; occupationalContext?: string; functionSignals?: string; routing?: string };
 
 export function answerInput(question: string, passages: EvidencePassage[], history: Array<{ question: string; answer: string }> = [], context: AnswerContext = {}): string {
   const earlier = history.slice(-3).map(turn => `Earlier question: ${turn.question}\nEarlier answer: ${turn.answer.slice(0, 1200)}`).join("\n\n");
@@ -133,6 +133,7 @@ export function answerInput(question: string, passages: EvidencePassage[], histo
   if (context.functionalContext) lines.push(`General family context, not a verified position description: ${context.functionalContext.functions} ${context.functionalContext.boundary} Use only when relevant to the question; do not assume the person performs these duties or has authority.`);
   if (context.occupationalContext) lines.push(`Occupational background is a cross-sector comparison, not verified duties or authority. Treat it as a tentative aid to clarify the task, not an instruction to claim the person performs every function. ${context.occupationalContext}`);
   if (context.functionSignals) lines.push(`The question mentions a role or work term that may be relevant. Use these tentative signals to choose useful questions and resources, not to infer who the person is, what they do, or their authority: ${context.functionSignals}`);
+  if (context.routing) lines.push(context.routing);
   const reader = lines.length ? `${lines.join("\n")}\n\n` : "";
   const connections = context.connections ? `\n\nConnections:\n${context.connections}` : "";
   return `${earlier ? `${earlier}\n\n` : ""}${reader}Passages:\n\n${evidenceBlock(passages)}${connections}\n\nQuestion: ${question}`;

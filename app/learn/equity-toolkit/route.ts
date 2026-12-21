@@ -33,13 +33,27 @@ const toAsk=t=>{const a=t instanceof Element?t.closest("a[href]"):null;if(!a)ret
 addEventListener("pointerdown",e=>{if(toAsk(e.target))keep()},{capture:true,passive:true});
 addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&toAsk(e.target))keep()},{capture:true});})();</script>`;
 
-export async function GET() {
+/**
+ * "Find your starting point" (docs/MAPPING.md): a link from the player to Start from a decision on Your work, added
+ * the same way as Ask. A starting point there opens the analysis tool with ?track=full or ?track=scan; the few lines
+ * below set the player's own saved worksheet type before the player starts, so it opens in that mode. The person can
+ * still switch it. Only the two known values are accepted, and nothing from the address is written into the page.
+ */
+const START_LINK = '<a href="/work#start-decision">Find your starting point</a>';
+const TRACKS = new Set(["full", "scan"]);
+const PLAYER_SCRIPT = '<script src="/equity-toolkit-player/app.js"></script>';
+const trackScript = (track: "full" | "scan") => `<script>try{const k="dhs-toolkit-player-v1",s=JSON.parse(localStorage.getItem(k)||"{}");s.mode="${track}";localStorage.setItem(k,JSON.stringify(s))}catch{}</script>`;
+
+export async function GET(request?: Request) {
   const unit = currentUnit();
+  const asked = request ? new URL(request.url).searchParams.get("track") : null;
+  const track = asked && TRACKS.has(asked) ? asked as "full" | "scan" : null;
   const template = await readFile(join(process.cwd(), "public/equity-toolkit-player/index.html"), "utf8");
   const html = template
     .replace(PRIVATE_BADGE, `<a class="private" href="/learn" aria-label="Back to ${unit.short} Learn">${unit.short} · Learn</a>`)
     .replace('<meta name="robots" content="noindex,nofollow">', "")
-    .replace(NAV_END, NAV_END.replace("</nav>", '<a href="/ask">Ask</a></nav>'))
+    .replace(NAV_END, NAV_END.replace("</nav>", `<a href="/ask">Ask</a>${START_LINK}</nav>`))
+    .replace(PLAYER_SCRIPT, track ? trackScript(track) + PLAYER_SCRIPT : PLAYER_SCRIPT)
     .replace("</body>", `${ASK_HANDOFF}</body>`);
   return new Response(html, {
     headers: {

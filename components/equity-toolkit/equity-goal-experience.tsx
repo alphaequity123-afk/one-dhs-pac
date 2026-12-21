@@ -12,6 +12,8 @@ export type EquityGoalExperienceProps = {
   unit: "dhs" | "dsd";
   /** The application's full name, used on downloaded plans. */
   siteName: string;
+  /** One quiet line per goal id: the DHS ecosystem outcomes it connects to, labelled as a suggested connection. */
+  connections?: Record<string, string>;
 };
 
 type FieldKey = "implementation" | "decision" | "barrier" | "perspectives" | "action" | "owner" | "support" | "review" | "evidence";
@@ -40,7 +42,7 @@ export function EquityGoalExperience(props: EquityGoalExperienceProps) {
   return <GoalPlan key={storage.mode} {...props} storage={storage} />;
 }
 
-function GoalPlan({ resourceLinks = [], unit, siteName, storage }: EquityGoalExperienceProps & { storage: WorkspaceStorage }) {
+function GoalPlan({ resourceLinks = [], unit, siteName, connections = {}, storage }: EquityGoalExperienceProps & { storage: WorkspaceStorage }) {
   const [filter, setFilter] = React.useState("");
   const [selected, setSelected] = React.useState<number[]>([]);
   const [drafts, setDrafts] = React.useState<Record<number, Draft>>({});
@@ -169,6 +171,7 @@ function GoalPlan({ resourceLinks = [], unit, siteName, storage }: EquityGoalExp
         <p style={{ margin: "0 0 6px", color: goalAccents[goal.number - 1], fontWeight: 700 }}>Goal {goal.number}</p>
         <h3 style={heading}>{goal.title}</h3>
         <p style={{ ...paragraph, marginBottom: 14 }}>{goal.summary}</p>
+        {connections[goal.id] ? <p style={{ ...paragraph, marginTop: 0, color: "#475569", fontSize: "0.95rem" }} data-goal-connection={goal.id}>{connections[goal.id]}</p> : null}
         {/* Pushed to the foot of the card, so "Explore this goal" lines up across a row. */}
         <details style={{ marginTop: "auto", padding: "4px 12px", borderRadius: 6, background: "#f1f5f8" }}>
           <summary style={{ cursor: "pointer", padding: "8px 0", fontWeight: 700 }}>Explore this goal</summary>

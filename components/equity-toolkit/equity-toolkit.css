@@ -32,3 +32,11 @@
 .practice-links li { margin: .5rem 0; }
 .practice-links li span { display: block; color: #455c68; font-size: .95rem; }
 @media print { .equity-video, .toolkit-steps, .toolkit-pager { display: none; } }
+
+/* The equity chain and "Where these goals sit" (components/equity-toolkit/ecosystem-chain.tsx). */
+.where-goals-sit { margin-block: 24px; padding: 16px 20px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f7fafc; }
+.where-goals-sit summary { cursor: pointer; font-weight: 700; padding-block: 8px; }
+.where-goals-sit details { margin-block: 12px; padding-left: 12px; border-left: 3px solid #cbd5e1; }
+.equity-chain { display: grid; gap: 10px; padding-left: 28px; max-width: 75ch; }
+.equity-chain li::marker { font-weight: 700; }
+.ecosystem-goal h4 { margin: 16px 0 4px; }
