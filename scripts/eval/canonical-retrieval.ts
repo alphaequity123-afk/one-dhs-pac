@@ -25,7 +25,9 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-type Case = { id: string; source: string; form: string; question: string; expect: string[]; maxRank: number; title: string; ask?: boolean };
+type Case = { id: string; source: string; form: string; question: string; expect: string[]; maxRank: number; title: string; ask?: boolean;
+  /** Resources that must not be among the results: readings about a different community with a similar name. */
+  absent?: string[] };
 type SearchReceipt = { id: string; source: string; form: string; question: string; status: number; returned: string[]; expected: string[]; rank: number; maxRank: number; pass: boolean; ms: number; error?: string;
   probe?: { published: Record<string, number>; titleSearchRank: number; titleSearchReturned: string[] } };
 type AskReceipt = { id: string; question: string; status: number; cited: string[]; expected: string[]; pass: boolean; ms: number; error?: string };
@@ -71,6 +73,8 @@ for (const entry of cases) {
   const rank = rankOf(entry.expect, found.returned);
   const receipt: SearchReceipt = { id: entry.id, source: entry.source, form: entry.form, question: entry.question, status: found.status, returned: found.returned, expected: entry.expect, rank, maxRank: entry.maxRank,
     pass: rank >= 0 && rank <= entry.maxRank, ms: Math.round(performance.now() - t), ...(found.error ? { error: found.error } : {}) };
+  const unwanted = (entry.absent ?? []).filter(not => found.returned.some(slug => matches(not, slug)));
+  if (unwanted.length) { receipt.pass = false; receipt.error = `returned a reading about another community: ${unwanted.join(", ")}`; }
   if (!receipt.pass && flag("probe-missing")) {
     const slugs = entry.expect.filter(want => !want.endsWith("*") && !want.startsWith("site-"));
     const status: Record<string, number> = {};
