@@ -1,0 +1,62 @@
+# The program's daily health run (owner, 2026-12-21). Read-only checks of the live sites; the results are written to
+# the open "Program health" issue, and a failed run comments there and fails, so GitHub notifies the owner.
+name: Program health
+
+on:
+  schedule:
+    - cron: "37 11 * * *"   # every day, 5:37 a.m. in Minnesota (winter)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: program-health
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/orchestrator
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check One DSD
+        id: dsd
+        continue-on-error: true
+        run: node scripts/orchestrator/program-health.mjs --base https://dsd.peopleaccessculture.com --out report-dsd.md
+      - name: Check One DHS 2027
+        id: dhs
+        continue-on-error: true
+        run: node scripts/orchestrator/program-health.mjs --base https://one-dhs-2027-production.up.railway.app --out report-dhs.md
+      - name: Write the results to the Program health issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DSD: ${{ steps.dsd.outcome }}
+          DHS: ${{ steps.dhs.outcome }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "# Program health"
+            echo
+            echo "Checked $(date -u '+%Y-%m-%d %H:%M UTC'). [This run]($RUN)."
+            echo
+            cat report-dsd.md 2>/dev/null || echo "One DSD: the check did not run."
+            echo
+            cat report-dhs.md 2>/dev/null || echo "One DHS: the check did not run."
+          } > body.md
+          number=$(gh issue list --state open --search "Program health in:title" --json number,title --jq '[.[] | select(.title == "Program health")][0].number')
+          if [ -z "$number" ]; then
+            number=$(gh issue create --title "Program health" --body-file body.md | sed 's#.*/##')
+          else
+            gh issue edit "$number" --body-file body.md
+          fi
+          if [ "$DSD" != "success" ] || [ "$DHS" != "success" ]; then
+            gh issue comment "$number" --body "A check failed on $(date -u '+%Y-%m-%d'). Details: $RUN"
+            exit 1
+          fi
