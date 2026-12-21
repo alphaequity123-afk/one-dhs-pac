@@ -29,11 +29,15 @@ jobs:
       - name: Check One DSD
         id: dsd
         continue-on-error: true
-        run: node scripts/orchestrator/program-health.mjs --base https://dsd.peopleaccessculture.com --out report-dsd.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/orchestrator/program-health.mjs --base https://dsd.peopleaccessculture.com --branch release/one-dsd-2027 --out report-dsd.md
       - name: Check One DHS 2027
         id: dhs
         continue-on-error: true
-        run: node scripts/orchestrator/program-health.mjs --base https://one-dhs-2027-production.up.railway.app --out report-dhs.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/orchestrator/program-health.mjs --base https://one-dhs-2027-production.up.railway.app --branch release/one-dhs-2027 --out report-dhs.md
       - name: Write the results to the Program health issue
         env:
           GH_TOKEN: ${{ github.token }}
