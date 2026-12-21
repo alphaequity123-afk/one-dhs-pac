@@ -33,11 +33,11 @@ export default async function QualityPage({searchParams}:{searchParams:Promise<{
   ]);
   // Page visit totals (owner decision, 2026-12-21). Pending counts are written first so the report is current.
   await flushVisits().catch(()=>0);
-  const countsReady=await ensurePageCountTables(db).then(()=>true,()=>false);
+  const countsReady=await Promise.resolve().then(()=>ensurePageCountTables(db)).then(()=>true,()=>false);
   const [monthly,pages]=countsReady?await Promise.all([
     db<Array<{unit:string;month:string;visits:number}>>`select unit,to_char(month,'YYYY-MM') as month,sum(visits)::int as visits from page_visits where month>=(date_trunc('month',current_date)-interval '11 months')::date group by 1,2 order by 2 desc,1`,
     db<Array<{unit:string;target:string;this_month:number;last_month:number}>>`select unit,target,coalesce(sum(visits) filter(where month=date_trunc('month',current_date)::date),0)::int as this_month,coalesce(sum(visits) filter(where month=(date_trunc('month',current_date)-interval '1 month')::date),0)::int as last_month from page_visits where month>=(date_trunc('month',current_date)-interval '1 month')::date group by 1,2 having sum(visits)>=${SMALLEST_SHOWN} order by 3 desc,4 desc limit 40`,
-  ]):[[],[]];
+  ]).catch(()=>[[],[]] as const):[[],[]];
   const shown=(n:number)=>n>=SMALLEST_SHOWN?n.toLocaleString('en-US'):'Fewer than 10';
   const enabled=settings[0]?.enabled===true;
   return <div className="shell">
