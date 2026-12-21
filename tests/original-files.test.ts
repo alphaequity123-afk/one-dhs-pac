@@ -42,7 +42,7 @@ describe("addresses that moved from the original application", () => {
       .toBe("original/learning/self-directed/courses/One DSD - F01 - Intercultural Competence.pptx");
     expect(originalFileKey("/standalone-shell.js")).toBe("original/standalone-shell.js");
     for (const address of ["/toolkit-work/", "/toolkit-work", "/images/course-61/", "/images/community-collection/a.jpg",
-      "/learning/clas-curriculum/a.mp4", "/learning/geffen-read-aloud/courses/self-directed-A21.json", "/images/dhs-logo.png",
+      "/learning/course-media/a.mp4", "/learning/geffen-read-aloud/courses/self-directed-A21.json", "/images/dhs-logo.png",
       "/toolkit-work/../secret", "/toolkit-work/./a", "/toolkit-work//a", "/toolkit-work/a\\b", "/learning/self-directed/a\u0000b", "toolkit-work/a"])
       expect(originalFileKey(address), address).toBeNull();
   });
@@ -56,7 +56,7 @@ describe("addresses that moved from the original application", () => {
   });
 
   it("lists every copied file once, with a size and fingerprint", () => {
-    expect(inventory.files.length).toBe(8271);
+    expect(inventory.files.length).toBe(8351);
     expect(listed.size).toBe(inventory.files.length);
     for (const [address, bytes, sha256, servedBytes, servedSha256] of inventory.files) {
       expect(address.startsWith("/")).toBe(false);
@@ -65,8 +65,9 @@ describe("addresses that moved from the original application", () => {
       if (servedBytes !== undefined) expect(servedSha256).toMatch(/^[0-9a-f]{64}$/);
     }
     const served = inventory.files.filter(([address]) => originalFileKey("/" + address));
-    // Step 3, step 4 and step 10 addresses answered from the bucket today; the rest wait for their own steps.
-    expect(served.length).toBe(6663);
+    // Steps 3, 4, 9 and 10 addresses answered from the bucket today; the rest wait for their own steps.
+    expect(served.length).toBe(6795);
+    expect(served.filter(([a]) => /^learning\/(clas|intercultural)-curriculum\//.test(a)).length).toBe(132);
     expect(served.filter(([a]) => a.startsWith("audio/learning-examples/")).length).toBe(25);
     expect(served.filter(([a]) => a.startsWith("library/")).length).toBe(42);
     expect(served.filter(([a]) => a.startsWith("learning/self-directed/")).length).toBe(4898);

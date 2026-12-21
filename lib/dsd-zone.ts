@@ -29,10 +29,11 @@
 export const ORIGINAL_APPLICATION_GROUPS: ReadonlyArray<{ step: number; group: string; prefixes: readonly string[] }> = [
   { step: 2, group: "Ask's voice", prefixes: ["/api/ask/read-aloud", "/api/ask/voice", "/api/ask/transcribe", "/api/ask/export"] },
   { step: 6, group: "Small reference pages", prefixes: ["/understanding-dhs", "/approaches-to-equity", "/equity-framework", "/equity-policy", "/program", "/data/equity-baseline", "/employee-resource-groups", "/team-kits", "/learn/tribal-referral", "/support/right-person", "/support/directory", "/support/share-result", "/support/request", "/support/track"] },
-  { step: 7, group: "Learn hub pages, learning paths and growth areas", prefixes: ["/learn/collections", "/learn/paths", "/learn/cultural-intelligence", "/learn/emotions-and-values", "/learn/diversity", "/learn/collaboration", "/learn/community-connections", "/learn/core-15", "/learn/engagement-resources", "/paths", "/growth", "/domains", "/areas/work"] },
+  // /learn/clas and /learn/intercultural (the hubs, step 7) stay on this line with it; their lessons, job aids and the
+  // CLAS collection moved at step 9 and answer from this application first.
+  { step: 7, group: "Learn hub pages, learning paths and growth areas", prefixes: ["/learn/collections", "/learn/paths", "/learn/cultural-intelligence", "/learn/emotions-and-values", "/learn/diversity", "/learn/collaboration", "/learn/community-connections", "/learn/core-15", "/learn/engagement-resources", "/learn/clas", "/learn/intercultural", "/paths", "/growth", "/domains", "/areas/work"] },
   // /community-outreach/policies/<id> is answered by this application (step 4) before this line is consulted.
   { step: 8, group: "Community outreach", prefixes: ["/community-outreach"] },
-  { step: 9, group: "CLAS and intercultural lessons", prefixes: ["/learn/clas", "/learn/intercultural"] },
   // The recordings themselves are under /learning, in the last line.
   { step: 10, group: "Self-directed player", prefixes: ["/learn/self-directed", "/learning/self-directed"] },
   { step: 13, group: "Owner, team and contributor tools, and internal handlers", prefixes: ["/consultant", "/one-dsd-team", "/api/consultant", "/api/contribute", "/api/owner", "/api/page-edits", "/api/page-text", "/api/media", "/api/course-media", "/equity-workspace", "/api/equity-workspace", "/team-space", "/api/team-space", "/one-dsd/team", "/api/one-dsd", "/embedded-tools", "/api/leaders", "/api/offline", "/api/cron", "/api/connected", "/api/equity-analysis", "/api/program", "/api/intake", "/api/sp-clone-request", "/ask/study", "/home"] },
