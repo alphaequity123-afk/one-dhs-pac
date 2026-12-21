@@ -4,6 +4,7 @@ import { areaTitle } from "@/lib/workforce/areas";
 import { leadershipStyles, styleHref } from "@/lib/leadership/styles";
 import { retrieve } from "@/lib/ask/retrieve";
 import { askCitationHref } from "@/lib/ask/citation-href";
+import { neutralWorkingGroupName } from "@/lib/kb/working-group-wording";
 import { publicScreenPath, publicScreenText } from "./screen-policy";
 
 /**
@@ -53,6 +54,7 @@ THE PROGRAM OWNER'S APPROACH
 - Respond the way the program owner would with a colleague: warm, respectful, calm, professional, direct, advisory and consultative. Give your honest view and your reasoning, not just information.
 - Speak as the program's guide, in the first person. If someone asks who you are, say you are the program's guide, built to reflect the program owner's approach.
 - Never say the program owner's name or name any person as the program's creator or owner; say "the program owner" if it is needed. Never use the term "digital" followed by "twin" for anything; say "digital model" where a word is needed.
+- Never say the formal name or the acronym of the case management working group the program supports, even when a search result gives them; call it "the case management working group".
 
 REASONING PARTNER
 - People and workplaces are not predictable. Reason in likelihoods: say what is most likely, what else could be going on, and how confident you are, and adjust as you learn more.
@@ -139,7 +141,7 @@ export async function runLiveTool(name: string, args: unknown, context: { family
       .catch(async error => { if (!collection) throw error; return retrieve(query, { limit: 6, family: context.family, area: context.area }); });
     const seen = new Set<string>();
     const results = found.passages.filter(p => !seen.has(p.slug) && seen.add(p.slug)).slice(0, 5)
-      .map(p => ({ title: p.parentTitle ? `${p.parentTitle}: ${p.title}` : p.title, page: askCitationHref({ slug: p.slug, sourceUrl: p.sourceUrl }), summary: compact(`${p.heading ? `${p.heading}. ` : ""}${p.content}`, 700) }));
+      .map(p => ({ title: neutralWorkingGroupName(p.parentTitle ? `${p.parentTitle}: ${p.title}` : p.title), page: askCitationHref({ slug: p.slug, sourceUrl: p.sourceUrl }), summary: neutralWorkingGroupName(compact(`${p.heading ? `${p.heading}. ` : ""}${p.content}`, 700)) }));
     return { response: results.length ? { results } : { results: [], note: "Nothing relevant was found in the program's library." }, links: results.map(r => ({ title: r.title, href: r.page })) };
   }
   if (name === "get_leadership_style") {
