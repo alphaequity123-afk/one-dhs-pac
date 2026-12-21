@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { dsdZoneRewrites } from "./lib/dsd-zone";
 import { retiredAreaSlugs } from "./lib/leadership/areas";
 import { unitRedirects } from "./lib/unit-redirects";
+import { oldBookmarks, oneDsdConsolidation } from "./lib/old-addresses";
 import { unitId } from "./lib/unit";
 import { collaborationRedirects } from "./lib/learning/collaboration";
 import { referencePageRedirects } from "./lib/reference-pages/redirects";
@@ -77,36 +78,11 @@ const nextConfig: NextConfig = {
       { source: "/learn/leadership/leading-others/:path*", destination: "/learn/leadership/courses/:path*", permanent: true },
       // Owner decision 2026-11-26: the former course opens its practical reflection replacement.
       ...["/learn/water-we-swim-in", "/learn/water-we-swim-in/:path*"].map(source => ({ source, destination: "/one-dsd/workplace/water-we-swim-in", permanent: false })),
-      // Owner decision 2026-11-22, consolidation: one place for each kind of thing; old addresses open that place.
-      ...(process.env.PAC_UNIT === "dsd" ? ([
-        ["/leading", "/learn/leadership"],                            // B: one leadership home
-        ["/learn/leadership-styles", "/learn/leadership"],
-        ["/learn/sources", "/library"],                               // E: Library holds readings and sources
-        ["/operationalizing-equity", "/learn"],                       // F: set aside
-        ["/explore", "/learn"],
-        ["/practice-guides", "/learn"],
-        ["/minnesota-agencies", "/library"],
-        ["/administrations", "/library"],
-        ["/communities", "/minnesota-communities"],                  // one Communities page
-      ] as const).flatMap(([from, to]) => [
-        { source: from, destination: to, permanent: false },
-        { source: `${from}/:path*`, destination: to, permanent: false },
-      ]) : []),
-      // C: My work is a duplicate of Your work, so the hub and its other old addresses open Your work. Its two
-      // plan tools are not duplicates: course pages ("Use it in a practice plan", "Turn this lesson into an action
-      // plan") and the program charter still link to them, so they stay with the original app as on One DHS
-      // (smoke report 2026-12-20, bug 8).
-      ...(process.env.PAC_UNIT === "dsd" ? [
-        { source: "/my-work", destination: "/work", permanent: false },
-        { source: "/my-work/:path((?!plan(?:/|$)|action-plan(?:/|$)).*)", destination: "/work", permanent: false },
-      ] : []),
-      // A: Learn is the one home for courses. Only the hub pages move; each course, path and collection page stays.
-      ...(process.env.PAC_UNIT === "dsd" ? [
-        { source: "/learn/paths", destination: "/learn#find-courses", permanent: false },
-        { source: "/learn/collections", destination: "/learn#find-courses", permanent: false },
-        { source: "/collections", destination: "/learn#find-courses", permanent: false },
-        { source: "/courses", destination: "/learn?browse=all", permanent: false },
-      ] : []),
+      // Owner decision 2026-11-22, consolidation: one place for each kind of thing; old addresses open that place. One
+      // DHS follows since 2026-12-21 (docs/ONE-CODEBASE-PLAN.md, step 5; lib/old-addresses.ts).
+      ...oneDsdConsolidation(unitId(process.env.PAC_UNIT)),
+      // Old bookmarks the original application used to forward (step 12; lib/old-addresses.ts).
+      ...oldBookmarks(unitId(process.env.PAC_UNIT)),
       ...retiredAreaSlugs().map(([id, slug]) => ({ source: `/learn/leadership/practice/${id}`, destination: `/learn/leadership/practice/${slug}`, permanent: true })),
     ];
   },
