@@ -35,7 +35,7 @@ app += `
 function introduction(b){
  const item=(window.INTRODUCTIONS||{})[b.slug];if(!item)return '';
  const minutes=Math.max(1,Math.round(item.seconds/60));
- return \`<section class="introduction" aria-labelledby="introduction-title"><h2 id="introduction-title">An introduction from Gary Banks</h2>
+ return \`<section class="introduction" aria-labelledby="introduction-title"><h2 id="introduction-title">An introduction to this brief</h2>
  <p id="introduction-help">Listen to a short introduction to this brief, about \${minutes===1?'1 minute':minutes+' minutes'}. The words are below.</p>
  <audio controls preload="none" aria-label="Listen: an introduction to \${esc(b.title)}" aria-describedby="introduction-help" src="/equity-toolkit-additions/audio/\${esc(b.slug)}.mp3"></audio>
  <details><summary>Read the introduction</summary>\${item.transcript.map(para).join('')}</details></section>\`;
@@ -78,6 +78,10 @@ app = swap(app, '<label class="search">${searchIcon}<input type="search" id="fil
 // Icon 9: the corner arrows on a brief's photograph. The button already carries the name "View full-size image";
 // the same words are now shown on it.
 app = swap(app, '<span>${expand}</span></button></div>', '<span>View full-size image</span></button></div>', 1);
+// Short clips (owner, 2026-12-20: "little brief few second" recordings ask people to click for little value).
+// Each scenario line's words and speaker are already on the page, so the "Listen to <role>" button is dropped, and
+// the line recordings leave the lesson's recording list below. The files stay in media/.
+app = swap(app, '${idx>=0?`<button class="flat listen-line" data-clip="${idx}">Listen to ${esc(x.role.toLowerCase())}</button>`:\'\'}', "", 1);
 writeFileSync(join(target, "app.js"), app);
 
 // Icons 10 to 12 are in the player's stylesheet.
@@ -93,6 +97,20 @@ style = swap(style, ".search svg{position:absolute;left:17px;top:calc(50% - 11px
 writeFileSync(join(target, "style.css"), style);
 let course = readFileSync(join(source, "course-data.js"), "utf8");
 course = course.replaceAll('"media/', `"${base}media/`);
+{
+  const prefix = "window.COURSE = ";
+  if (!course.startsWith(prefix)) throw new Error("The player's course data no longer starts as expected.");
+  const data = JSON.parse(course.slice(prefix.length).trim().replace(/;\s*$/, ""));
+  let dropped = 0;
+  for (const lesson of data.lessons) {
+    const kept = lesson.clips.filter(clip => !String(clip.id).startsWith("line-"));
+    dropped += lesson.clips.length - kept.length;
+    if (!kept.length) throw new Error(`Lesson ${lesson.id} would have no recording left.`);
+    lesson.clips = kept;
+  }
+  if (dropped !== 30) throw new Error(`Expected 30 scenario line recordings, found ${dropped}. The player changed; review this script.`);
+  course = prefix + JSON.stringify(data) + ";\n";
+}
 writeFileSync(join(target, "course-data.js"), course);
 
 let page = readFileSync(join(source, "index.html"), "utf8");
