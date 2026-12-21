@@ -300,7 +300,9 @@ export function render(view: View, options: Options = {}) {
  <div class="program-title"><h1>${esc(hub.title)}</h1>
  <p class="tagline">A place to learn, practice and act.</p>
  <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
- <a class="primary" href="${href(target)}">${cta}</a></div>
+ <a class="primary" href="${href(target)}">${cta}</a>
+ <p class="intro-link"><a href="${href("/program-introduction")}">New here? <strong>Start with the introduction</strong></a></p></div>
+ <a class="briefs-circle" href="${href(paths.communities)}#welcome">Meet the briefs</a>
  </section>${portable ? "" : '<div id="personal-welcome" data-private></div>'}${featuredCard(portable)}` : `<div class="banner"><div class="wrap hero">
  <div class="intro"><div class="eyebrow">${subnav}</div><h1>${esc(hub.title)}</h1>
  <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${cta}</a></div>
@@ -337,8 +339,8 @@ const guides: Partial<Record<View | "decision" | "assessment",string>> = {
 };
 /**
  * Each hub's guided example (a short film or a written scenario) opens from one titled line rather than filling the
- * page (owner, 2026-12-21: calm pages with nothing removed). On the landing page, Minnesota Communities stays in view
- * with its picture and its way in; the film opens in place.
+ * page (owner, 2026-12-21: calm pages with nothing removed). The landing page has none: its round "Meet the briefs"
+ * button leads to the Communities page, which opens with its welcome film in view.
  */
 function guidedLabel(guide: string): string {
   const film = /<strong>([^<]+)<\/strong> · ([0-9:]+)/.exec(guide);
@@ -353,9 +355,9 @@ function guidedVideo(view: View, communities: string, portable?: boolean) {
   if (view === "practice") after = guides.decision || "";
   if (view === "learn") after = '<h3>MnCHOICES assessment</h3>' + guides.assessment;
   const example = `<details class="guided-open"><summary>${guidedLabel(guide)}</summary>${guide}${after}</details>`;
-  if (view !== "home") return '<section class="pac-guidance" aria-label="Guided examples">' + example + '</section>';
-  // Owner, 2026-12-21: the "What happens next?" film (Friday afternoon) stays visible and playable on the landing page.
-  return `<section class="pac-guidance home-communities" aria-labelledby="communities-title">
- <div class="communities-row"><div class="communities-film">${guide}</div>
- <div><h2 id="communities-title">Minnesota Communities</h2><p>Briefs on the communities Minnesotans come from: their histories, strengths and the questions worth asking before you plan, write or meet.</p><a class="primary" href="${communities}">Explore Communities</a></div></div></section>`;
+  // Owner, 2026-12-21: the landing page's round "Meet the briefs" button opens this page at its welcome film, in the
+  // program owner's voice, with the briefs below. The landing page's short film is kept here, one press away.
+  if (view === "communities") return `<section class="pac-guidance" id="welcome" aria-labelledby="welcome-title"><h2 id="welcome-title">Welcome to Minnesota Communities</h2>${guide}${after}<details class="guided-open"><summary>${guidedLabel(guides.home ?? "")}: the short version</summary>${guides.home ?? ""}</details></section>`;
+  if (view === "home") return "";
+  return '<section class="pac-guidance" aria-label="Guided examples">' + example + '</section>';
 }

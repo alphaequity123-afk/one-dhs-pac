@@ -21,16 +21,23 @@ describe("featured this week", () => {
     }
   });
 
+  it("opens Minnesota Communities at its welcome film, with the landing page's short film one press away", () => {
+    const html = render("communities" as never, { available: true, owner: false, updates: [], communities: [], pathways: [] } as never);
+    expect(html).toContain('id="welcome"');
+    expect(html).toContain("Welcome to Minnesota Communities");
+    const welcome = html.slice(html.indexOf('id="welcome"'));
+    expect(welcome.indexOf("/brief-video/What-Happens-Next.mp4")).toBeLessThan(welcome.indexOf("<details"));
+    expect(welcome).toContain("/brief-video/Communities.mp4");
+  });
+
   it("puts one card on the landing page and folds what was already there without removing it", () => {
     const html = render("home" as never, { available: true, owner: false, updates: [], communities: [], pathways: [] } as never);
     expect(html.match(/class="featured wrap"/g)).toHaveLength(1);
     expect(html).toContain("Featured this week");
-    expect(html).toContain('<h2 id="communities-title">Minnesota Communities</h2>');
-    expect(html).toContain("Explore Communities");
-    // The Friday afternoon film stays visible and playable on the landing page (owner, 2026-12-21), not folded away.
-    const film = html.indexOf('src="/brief-video/Communities.mp4#t=0.1"');
-    expect(film).toBeGreaterThan(0);
-    expect(html.slice(html.indexOf('class="pac-guidance home-communities"'), film)).not.toContain("<details");
+    // Two doors (owner, 2026-12-21): the introduction, and a round button that opens the briefs at their welcome film.
+    expect(html).toContain('href="/program-introduction">New here? <strong>Start with the introduction</strong></a>');
+    expect(html).toMatch(/<a class="briefs-circle" href="[^"]+#welcome">Meet the briefs<\/a>/);
+    expect(html).not.toContain("home-communities");
     // All twelve tasks are still there: six in view and six one press away.
     for (const task of ["Plan a community meeting", "Find research and evidence", "Culture Calendar", "Start a new role"]) expect(html).toContain(task);
     expect(html).toContain("More things you can do");
