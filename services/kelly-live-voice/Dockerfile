@@ -82,7 +82,7 @@ COPY --from=engine /opt/zonos3/libggml*.so* /opt/zonos3/
 COPY --from=weights /models/zonos /models/zonos
 COPY --from=weights /models/asr /models/asr
 COPY --from=kelly /models/kelly /models/kelly
-COPY app.py README.md ./
+COPY app.py serve.py README.md ./
 COPY voice ./voice
 ENV LD_LIBRARY_PATH=/opt/zonos3 KELLY_MODELS_DIR=/models KELLY_ENGINE_BIN=/opt/zonos3/zonos3-server \
     PORT=8080 PYTHONUNBUFFERED=1
@@ -91,5 +91,5 @@ EXPOSE 8080
 # Ready once both models are loaded and warmed (about a minute); /health says "ready": true from then on.
 HEALTHCHECK --interval=15s --timeout=5s --start-period=180s --retries=3 \
   CMD python -c "import json,urllib.request,os,sys; r=json.load(urllib.request.urlopen(f'http://127.0.0.1:{os.environ.get(\"PORT\",\"8080\")}/health')); sys.exit(0 if r.get('ready') else 1)"
-# "::" listens on IPv6 and IPv4 alike (Railway's private network is IPv6).
-CMD ["sh", "-c", "exec uvicorn app:app --host :: --port ${PORT} --workers 1 --timeout-keep-alive 30"]
+# One dual-stack socket on $PORT: IPv6 (Railway's private network) and IPv4 alike.
+CMD ["python", "serve.py"]
