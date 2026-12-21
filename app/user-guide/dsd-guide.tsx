@@ -9,23 +9,28 @@ import { currentUnit } from "@/lib/unit";
  */
 const DOORWAYS = [
   { need: "I have a question about my work", where: "Ask", href: "/ask", what: "Describe the situation in your own words. You'll get an answer with its sources, and a few good questions to explore next." },
+  { need: "I have a decision in front of me", where: "Act", href: "/work", what: "Start from the decision or choose your role, and find a practical first step and a way to check whether it helped." },
   { need: "I want to learn something new", where: "Learn", href: "/learn", what: "Search for a course, or explore by task, by role or by topic. Courses, learning paths and series are all in one place." },
-  { need: "I'm preparing a decision, plan or document", where: "Disability services in practice", href: "/practice/disability", what: "Work through a realistic situation, compare your approach with feedback and draft your next step. The Equity Analysis Toolkit helps with a full review." },
-  { need: "I lead or supervise people", where: "Leadership", href: "/learn/leadership", what: "Explore sixteen leadership styles, where each one tends to sit in advancing equity, and what to try next." },
-  { need: "I'm working with a community", where: "Communities", href: "/minnesota-communities", what: "Prepare with community briefs and profiles, then ask about people's own preferences. A brief never speaks for an individual." },
-  { need: "I need a source or a reading", where: "Library", href: "/library", what: "Find guidance, readings, tools and downloads in Word, Excel, PowerPoint and PDF." },
+  { need: "I lead a team, a meeting or a project", where: "Leadership", href: "/learn/leadership", what: "Explore sixteen leadership styles, open a 20-minute team discussion kit, or turn to Leading for equity for the harder moments." },
+  { need: "I want to try a situation before it's real", where: "Practice", href: "/one-dsd/workplace/practice", what: "Choose a realistic situation, decide what you would do, and see what follows." },
+  { need: "I'm preparing to work with a community", where: "Communities", href: "/minnesota-communities", what: "Read a community brief to understand the community and prepare better questions. The person you're talking with is the one who answers them." },
+  { need: "I want to help my team work well together", where: "Workplace", href: "/one-dsd/workplace", what: "Making it easier to speak up, team learning, and everyday practice for any member of a team." },
+  { need: "I want to share a win or find a mentor", where: "Amplify Equity", href: "/one-dsd/amplify", what: "Read and share wins from across the division, join a gathering, find a mentor, and see the Culture Calendar." },
+  { need: "I want to see what we're working toward", where: "The six goals", href: "/learn/equity-toolkit/goals", what: "The six equity goals of the Aging and Disability Services Administration, with the pages that support each one." },
   { need: "I'm new to equity work", where: "Begin with equity", href: "/start", what: "Start with five shared values and what they look like in everyday DSD work." },
 ];
 
 const MAP = [
-  { title: "Home", href: "/", what: "Three ways in, the featured leadership styles and what's coming up this month." },
-  { title: "Your work", href: "/work", what: "Learning and resources for your responsibilities, with room to explore other roles." },
-  { title: "Begin with equity", href: "/start", what: "The shared values behind the program and one change you can make in your own work." },
-  { title: "Learn", href: "/learn", what: "Every course, learning path and series, with search and three ways to explore." },
-  { title: "Leadership", href: "/learn/leadership", what: "The sixteen leadership styles, leadership courses, simulations and areas of practice." },
-  { title: "Library", href: "/library", what: "Guidance, readings and tools, ready to read online or download." },
-  { title: "Communities", href: "/minnesota-communities", what: "Minnesota community briefs and profiles, community outreach and the Culture Calendar." },
-  { title: "Ask and Search", href: "/ask", what: "In the blue banner on every page. Ask for guidance on your work, or search everything at once." },
+  { title: "Home", href: "/", what: "One card for each part of the program, with a new pick every Monday; the six goals we're working toward together; and shortcuts that start from a task." },
+  { title: "Learn", href: "/learn", what: "Every course, learning path and series, with search and ways to explore by task, role or topic." },
+  { title: "Practice", href: "/one-dsd/workplace/practice", what: "Realistic situations about services, partnerships and the workplace, plus practice guides for disability services." },
+  { title: "Act", href: "/work", what: "Start from a decision or your role. Plain-language practice, contracts and grants, hiring and belonging, and the division's program areas." },
+  { title: "Across DHS", href: "/across-dhs", what: "A directory of DHS administrations, offices and divisions, with what each one does." },
+  { title: "Leadership", href: "/learn/leadership", what: "The sixteen leadership styles, team discussion kits, simulations, and Leading for equity." },
+  { title: "Workplace", href: "/one-dsd/workplace", what: "Speaking up, team learning, everyday practice and Amplify Equity." },
+  { title: "Communities", href: "/minnesota-communities", what: "42 community briefs with stories and photographs, a short film on using a brief at work, and Prepare for a conversation." },
+  { title: "Topics A–Z", href: "/topics", what: "Find any topic by name, with its readings, tools and courses." },
+  { title: "Watch and listen, Ask and Search", href: "/audio-library", what: "At the top of every page. Recordings and podcasts, answers with their sources, and a search of everything at once." },
   { title: "At the bottom of every page", href: "/site-map", what: "The site map, the Audio library, the Culture Calendar, Support and more." },
 ];
 
@@ -66,7 +71,7 @@ export function DsdGuide() {
       <p className="eyebrow">Welcome</p>
       <h1>How to use {unit.short}</h1>
       <p className="guide-lede">{unit.name} brings together learning, practical guidance and trusted sources for the work of the Disability Services Division. Here&apos;s how to find your way around, and how to get the most from it.</p>
-      <p><strong>New here?</strong> <Link href="/walkthrough">Read the tour</Link>: what each part of One DSD People, Access and Culture offers, and where to start.</p>
+      <p><strong>New here?</strong> Start with <Link href="/program-introduction">the introduction</Link>, a two-minute overview you can read or listen to, or <Link href="/walkthrough">read the tour</Link> of what each part offers.</p>
     </header>
 
     <section aria-labelledby="doorways-title" className="guide-section">
@@ -92,7 +97,7 @@ export function DsdGuide() {
       <div className="guide-tips">
         <ul>
           <li><strong>Describe the situation.</strong> Say what&apos;s happening and what you&apos;re trying to decide or do. Mentioning your role or team helps Ask fit the answer to your work.</li>
-          <li><strong>Leave out private details.</strong> Ask doesn&apos;t need names, case details or health information to help you.</li>
+          <li><strong>Keep it general.</strong> Ask works best with the situation, not names or case details.</li>
           <li><strong>Check the sources.</strong> Each answer lists the resources it draws on, so you can read further and confirm what applies to your decision.</li>
           <li><strong>Go deeper.</strong> Under each answer, <em>You might also ask</em> suggests questions a thoughtful colleague might raise next. Choose one to continue the conversation.</li>
           <li><strong>Keep or pass it on.</strong> Use <em>Copy answer</em> to keep the answer and its sources, or <em>Share</em> to send it to a colleague.</li>
