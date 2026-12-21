@@ -16,7 +16,7 @@ export const metadata = {
 export default function ProgramIntroductionPage() {
   const unit = currentUnit();
   return <div className="shell introduction-page">
-    <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / An introduction to the program</nav>
+    <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> › An introduction to the program</nav>
     <header>
       <h1>An introduction to the program</h1>
       <p className="lead">What {unit.name} is, who it is for, and what it gives the people who use it.</p>

@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export default async function ExploreWorkplacePractice() {
   const {cards,unavailable}=await practiceCards(pilot.pilots, pilotSlug, pilotBody);
   return <div className="shell workplace-explore">
-    <nav aria-label="Breadcrumb"><Link href="/one-dsd/workplace">One DSD Workplace</Link> / Explore a practice</nav>
+    <nav aria-label="Breadcrumb"><Link href="/one-dsd/workplace">One DSD Workplace</Link> › Explore a practice</nav>
     <p className="kicker">Books into everyday practice</p>
     <h1>A useful pause in the work you do</h1>
     <p><Link href="/one-dsd/workplace/project-practice">Working through a project decision? Explore practical tools and follow-through.</Link></p>

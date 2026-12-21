@@ -1,0 +1,18 @@
+import type { UnitId } from "../lib/unit";
+export type Preference = { mode: "new" | "personal" | "shared" | "skip" | "blocked"; name: string; automatic: boolean; tips: boolean };
+export type Place = { href: string; title: string };
+export const NAME_LIMIT: number;
+export function program(): UnitId;
+export function cleanName(value: unknown): string;
+export function profile(unit?: UnitId): Preference;
+export function isShared(unit?: UnitId): boolean;
+export function clearTab(): void;
+export function deviceDrafts(): string[];
+export function clearDeviceDrafts(): void;
+export function onProfileChange(update: () => void, unit?: UnitId): () => void;
+export function setProfile(unit: UnitId | undefined, next: Partial<Preference>): boolean;
+export function placeFrom(path: unknown, title: unknown): Place | null;
+export function readPlace(unit?: UnitId): Place | null;
+export function rememberPlace(unit: UnitId | undefined, path: string, title: string): boolean;
+export function suggestionFor(place: Place | null): [string, string, string] | null;
+export function welcome(root: HTMLElement, unit?: UnitId): () => void;

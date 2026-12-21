@@ -17,6 +17,8 @@ function protect(text: string): string {
     .replace(/https?:\/\/[^\s)\]]*[^\s)\].,;:!?]/g, match => match.replace(/[.!?]/g, character => character === "." ? PROTECTED : character === "!" ? "\u0001" : "\u0002"))
     .replace(/\b[\w-]+(?:\.[\w-]+)+\.(?:com|org|net|gov|edu|us|io)\b/gi, match => match.replace(/\./g, PROTECTED))
     .replace(ABBREVIATIONS, match => match.replace(/\./g, PROTECTED))
+    // initials written without spaces: "J.K. Sports", "N.W. Fourth St."
+    .replace(/(^|[\s(])((?:[A-Z]\.){2,})/g, (_match, before: string, initials: string) => before + initials.replace(/\./g, PROTECTED))
     // single-letter initials and street directions: "W. Lake Dr.", "J. K. Sports"
     .replace(/(^|[\s(])([A-Z])\.(?=\s+[A-Z0-9])/g, `$1$2${PROTECTED}`)
     .replace(/(\d)\.(\d)/g, `$1${PROTECTED}$2`);

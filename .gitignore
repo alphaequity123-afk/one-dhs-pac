@@ -4,6 +4,7 @@ node_modules
 !.env.example
 *.tsbuildinfo
 data/kb/*.jsonl
+data/rise/
 __pycache__/
 public/media/
 public/audio/dhs-equity-policy-and-toolkit.mp3

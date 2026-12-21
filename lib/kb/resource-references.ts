@@ -39,7 +39,7 @@ export function resourceReferences(resource: ReferenceInput, citations: string[]
     // Unlinked reflection questions, introductory prose and navigation are not citations.
     if (/^(what|how|why|would|could|should|can|which|do|does)\b.*\?$/i.test(line)) continue;
     const referenceLine = /https?:\/\/|\]\(\/r\/[a-z0-9-]+\)/i.test(line);
-    if (group && line && (referenceLine || group === "Reference supplied in the resource" || group === "Further reading")) add(line.replace(/^[-*â€¢]\s+|^\d+[.)]\s+/, ""), group);
+    if (group && line && (referenceLine || group === "Reference supplied in the resource" || group === "Further reading")) add(line.replace(/^[-*•]\s+|^\d+[.)]\s+/, ""), group);
   }
   return references;
 }

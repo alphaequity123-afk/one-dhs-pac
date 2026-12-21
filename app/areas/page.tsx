@@ -1,4 +1,5 @@
 import { PageBand } from "@/components/page-band";
+import { resourceCount } from "@/lib/kb/list-labels";
 import Link from "next/link";
 import { currentUnit } from "@/lib/unit";
 import { redirect } from "next/navigation";
@@ -28,7 +29,7 @@ export default async function AreasPage() {
         <h3><Link href={`/areas/${a.id}`}>{a.title}</Link></h3>
         <p>{a.about}</p>
         {AREAS.filter(c => c.parent === a.id).map(c => <p key={c.id} className="meta"><Link href={`/areas/${c.id}`}>{c.title}</Link></p>)}
-        <p className="meta">{counts.get(a.id) ?? 0} resources</p>
+        {resourceCount(counts.get(a.id)) ? <p className="meta">{resourceCount(counts.get(a.id))}</p> : null}
       </li>)}</ul>
     </section>)}
   </div>;

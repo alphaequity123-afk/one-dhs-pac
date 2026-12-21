@@ -392,7 +392,7 @@ export const hubs: Record<View, Hub> = {
     ],
   },
   communities: {
-    title: "Minnesota communities",
+    title: "Minnesota Communities",
     section: "People and place",
     image: "community",
     lead: "Meet Minnesotans through their histories, traditions and contributions. Let people tell you what matters to them.",

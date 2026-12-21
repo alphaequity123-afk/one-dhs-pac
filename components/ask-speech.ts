@@ -1,12 +1,16 @@
 /**
  * Spoken Ask in the single conversation window (owner, 2026-11-30): the person talks, pauses, and the answer is
- * written and then read aloud in the approved Kelly voice. Turn-taking: the microphone pauses while Kelly speaks.
+ * written and then read aloud. Turn-taking: the microphone pauses while the answer is spoken.
+ * The voice follows the area being read (lib/voice-areas.ts): John for Ask, Kelly for every other read-aloud.
  */
+import { VOICE_BY_AREA, type LiveVoiceArea } from "@/lib/voice-areas";
 
 /** Text fit for speaking: no citation marks, markdown or link syntax. */
 export function speakable(text: string): string {
   return text
     .replace(/\[(\d+(?:\s*,\s*\d+)*)\]/g, "")
+    // Removing a citation mark must not leave a space before the punctuation that followed it.
+    .replace(/[ \t]+([,.;:!?])/g, "$1")
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
     .replace(/^#{1,6}\s*/gm, "")
     .replace(/^\s*[-*•]\s+/gm, "")
@@ -25,7 +29,7 @@ export function readySentences(text: string): { ready: string; rest: string } {
 }
 
 /**
- * Kelly reads a whole answer as one continuous recording. The voice service makes the audio in pieces; playback
+ * Reads a whole answer as one continuous recording. The voice service makes the audio in pieces; playback
  * waits until enough is ready that the rest will arrive before it is needed, so there are no pauses mid-answer.
  */
 export class KellySpeaker {
@@ -34,8 +38,9 @@ export class KellySpeaker {
   private abort: AbortController | null = null;
   private epoch = 0;
   private speaking = false;
-  /** `voice` names another approved voice for the reading: "john" reads the leadership teaching (owner, 2026-12-02). */
-  constructor(private onState: (speaking: boolean) => void, private onError: () => void, private voice?: "john", private onStart?: () => void) {}
+  private voice: "john" | "kelly";
+  /** `area` says what is being read; the voice comes from the owner's table and cannot be chosen here. */
+  constructor(private onState: (speaking: boolean) => void, private onError: () => void, area: LiveVoiceArea, private onStart?: () => void) { this.voice = VOICE_BY_AREA[area]; }
 
   /** Call from a click or key press so the browser allows sound. */
   unlock() { if (!this.context) this.context = new AudioContext(); void this.context.resume(); }
@@ -57,7 +62,7 @@ export class KellySpeaker {
   async speak(text: string) {
     const clean = speakable(text);
     this.stop();
-    if (!clean) return;
+    if (!clean) { this.onError(); return; }
     const epoch = this.epoch;
     if (!this.context) this.context = new AudioContext();
     const context = this.context;
@@ -88,12 +93,13 @@ export class KellySpeaker {
       for (const audio of ready.splice(0)) schedule(audio);
     };
     try {
-      const request = { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(this.voice ? { text: clean, voice: this.voice } : { text: clean }), signal: control.signal };
-      // A named voice is asked for only from the voice route that knows it by name, so it is never answered in another voice.
-      let reply = await fetch(this.voice ? "/api/ask/read-aloud" : "/api/ask/speak", request);
-      // Where this app has no voice key of its own (the Railway sites), the division program's voice route, reached
-      // through the same site, reads the answer in the same Kelly voice with the key it already holds.
-      if (!this.voice && !reply.ok && epoch === this.epoch && !control.signal.aborted) reply = await fetch("/api/ask/read-aloud", request);
+      const request = { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: clean, voice: this.voice }), signal: control.signal };
+      // The voice is always named, and both routes refuse a voice they cannot produce, so a reading is never
+      // answered in another voice.
+      let reply = await fetch("/api/ask/speak", request);
+      // John can also be reached through the division program's voice route, which knows him by name. Kelly has no
+      // second route: that program's unnamed voice is not confirmed to be hers.
+      if (this.voice === "john" && !reply.ok && epoch === this.epoch && !control.signal.aborted) reply = await fetch("/api/ask/read-aloud", request);
       if (!reply.ok || !reply.body) throw new Error(`voice ${reply.status}`);
       const reader = reply.body.getReader(), decoder = new TextDecoder();
       let buffer = "";
@@ -118,6 +124,7 @@ export class KellySpeaker {
           if (playing) schedule(audio); else { ready.push(audio); maybeStart(); }
         }
       }
+      if (!received || context.state === "suspended") throw new Error("No playable audio");
       finished = true;
       maybeStart();
       if (!this.sources.size) this.set(false);

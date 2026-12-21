@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { stableShuffle } from "@/lib/trainings/order";
 import { generationEndpoint } from "@/lib/culture-navigation/cors";
+import { CREATE_MESSAGES, CREATE_TIME_LIMIT_MS, ServerMessage, createFailureMessage, type CreateEnd } from "@/lib/culture-navigation/create-request";
 import { AskForm } from "./ask-form";
 import { LAYERS, REASONING, SKILLS, THEMES, parseLayer, practicePlan, reachedContext, situationsFor } from "@/lib/culture-navigation";
 import type { Layer, Reasoning, Situation, Theme } from "@/lib/culture-navigation";
@@ -25,7 +26,7 @@ function ReportSituation({ focus }: { focus: string }) {
       const response = await fetch("/api/quality/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ context: "page", target: `/culture-navigator/generated/${focus}`, category }) });
       if (!response.ok) { const data = await response.json().catch(() => ({})); throw new Error(data.error ?? "The report could not be sent."); }
       setSent(true); setStatus("Thank you. Your report helps staff review how generated situations are working.");
-    } catch (error) { setStatus(error instanceof Error ? error.message : "The report could not be sent. Please try again."); }
+    } catch (error) { setStatus(error instanceof TypeError ? "The report did not reach the program. Check your connection and try again." : error instanceof Error ? error.message : "The report could not be sent. Please try again."); }
     finally { setBusy(false); }
   }
   return <details className="culture-report"><summary>Report a problem with this situation</summary>
@@ -59,6 +60,12 @@ export function CultureNavigator({ unit, families }: { unit: "dsd" | "dhs"; fami
   const [creating, setCreating] = useState<"idle" | "busy" | "unavailable">("idle");
   const [createStatus, setCreateStatus] = useState(""); const [createError, setCreateError] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
+  // The open request, and why it ended if the person stopped it or the time limit passed.
+  const request = useRef<AbortController | null>(null); const ended = useRef<CreateEnd | null>(null);
+  const createButton = useRef<HTMLButtonElement>(null); const refocusCreate = useRef(false);
+  useEffect(() => () => request.current?.abort(), []);
+  useEffect(() => { if (creating === "idle" && refocusCreate.current) { refocusCreate.current = false; createButton.current?.focus(); } }, [creating]);
+  function stopCreating() { ended.current = "stopped"; refocusCreate.current = true; request.current?.abort(); }
   const prepare = useRef<HTMLHeadingElement>(null);
   const focusNext = useRef<"step" | "prepare" | null>(null);
   const all = generated ? [generated, ...authored] : authored;
@@ -85,18 +92,25 @@ export function CultureNavigator({ unit, families }: { unit: "dsd" | "dhs"; fami
   }
   async function create() {
     if (creating !== "idle") return;
-    setCreating("busy"); setCreateError(""); setCreateStatus("Writing a new situation and checking it against the program's sources. This can take a minute or two.");
+    setCreating("busy"); setCreateError(""); setCreateStatus("Writing a new situation and checking it against the program's sources. This can take a minute or two. You can stop at any time.");
+    const controller = new AbortController(); request.current = controller; ended.current = null;
+    const limit = setTimeout(() => { ended.current = "timeout"; controller.abort(); }, CREATE_TIME_LIMIT_MS);
     try {
       const endpoint = generationEndpoint(window.location.origin, unit);
-      const response = await fetch(endpoint, { method: "POST", credentials: endpoint.startsWith("https://") ? "omit" : "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ layer, ...(family ? { family } : {}), ...(skill ? { skill } : theme !== "all" ? { theme } : {}) }) });
-      const data = await response.json().catch(() => ({}));
+      const response = await fetch(endpoint, { method: "POST", signal: controller.signal, credentials: endpoint.startsWith("https://") ? "omit" : "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ layer, ...(family ? { family } : {}), ...(skill ? { skill } : theme !== "all" ? { theme } : {}) }) });
+      const data = await response.json().catch(error => { if (controller.signal.aborted) throw error; return {}; });
       if (response.status === 503) { setCreating("unavailable"); setCreateStatus(data.error ?? "New practice situations are not available right now. The situations already listed are ready to use."); return; }
-      if (!response.ok) throw new Error(data.error ?? "A new situation could not be created. Please try again, or use one of the situations already listed.");
+      if (!response.ok) throw new ServerMessage(typeof data.error === "string" ? data.error : CREATE_MESSAGES.failed);
       if (data.situation) { setGenerated(data.situation as Situation); setTheme("all"); choose(data.situation.id); setCreateStatus(`A new situation is ready: ${data.situation.title}. It is selected below.`); focusNext.current = "prepare"; }
       else if (data.fallback) { setTheme("all"); choose(data.fallback.id); setCreateStatus(`${data.message ?? "A new situation could not be prepared."} Selected: ${data.fallback.title}.`); focusNext.current = "prepare"; }
-      else throw new Error("A new situation could not be created. Please try again, or use one of the situations already listed.");
+      else throw new ServerMessage(CREATE_MESSAGES.failed);
       setCreating("idle");
-    } catch (error) { setCreating("idle"); setCreateStatus(""); setCreateError(error instanceof Error ? error.message : "A new situation could not be created. Please try again."); }
+    } catch (error) {
+      setCreating("idle");
+      // Stopping is the person's own choice, so it is reported as a status, not as an error.
+      if (ended.current === "stopped") { setCreateError(""); setCreateStatus(CREATE_MESSAGES.stopped); }
+      else { setCreateStatus(""); setCreateError(createFailureMessage(error, ended.current)); }
+    } finally { clearTimeout(limit); if (request.current === controller) request.current = null; }
   }
   const stepLabel = phase === "interpret" ? "Your first reading" : phase === "moment" ? `Moment ${index + 1} of ${situation.moments.length}` : phase === "variation" ? "A different person or condition" : "Reflection";
   const generatedNote = situation.generated ? <div className="notice culture-generated"><p><strong>Generated fictional practice — not reviewed by a person.</strong> It was written on request from the program&apos;s own sources and passed automatic checks. Use your judgment, and report anything that reads as inaccurate or unfair.</p><ReportSituation focus={skill || situation.theme || "situation"} /></div> : null;
@@ -116,11 +130,12 @@ export function CultureNavigator({ unit, families }: { unit: "dsd" | "dhs"; fami
       </div>
       <p>{LAYERS.find(l => l.id === layer)?.scope}</p>
       <p className="meta">Your role guides the questions; it does not establish formal authority or assess your intercultural orientation.</p>
-      <p className="culture-continue"><a href="#culture-prepare">Continue to the selected situation <span aria-hidden="true">→</span></a></p>
+      <p className="culture-continue"><a href="#culture-prepare">Continue to the selected situation</a></p>
       <div className="culture-create"><h3 id="culture-create">Create a new practice situation</h3>
         <p>Want something closer to your own work? A new fictional situation can be written for your responsibility and work area, drawing only on this program&apos;s community briefs, courses and policy summaries. It is checked automatically before you see it, and it is not reviewed by a person.</p>
         <label>Skill to practice<select value={skill} disabled={creating === "busy"} onChange={e => setSkill(e.target.value)}><option value="">{theme === "all" ? "Any skill" : `Any skill in ${THEMES.find(t => t.id === theme)?.title}`}</option>{THEMES.map(t => <optgroup key={t.id} label={t.title}>{SKILLS.filter(s => s.theme === t.id).map(s => <option key={s.id} value={s.id}>{s.title}</option>)}</optgroup>)}</select></label>
-        <button type="button" className="button secondary" onClick={create} disabled={creating !== "idle"} aria-describedby="culture-create-status">{creating === "busy" ? "Creating…" : "Create a situation"}</button>
+        <button type="button" ref={createButton} className="button secondary" onClick={create} disabled={creating !== "idle"} aria-describedby="culture-create-status">{creating === "busy" ? "Creating…" : "Create a situation"}</button>
+        {creating === "busy" ? <>{" "}<button type="button" className="button secondary" onClick={stopCreating}>Stop</button></> : null}
         <p id="culture-create-status" role="status" aria-live="polite">{createStatus}</p>
         {createError ? <p role="alert" className="error">{createError}</p> : null}
         <p className="meta">Only your responsibility, work area and chosen skill are sent. The new situation stays on this page and is not saved to an account.</p>

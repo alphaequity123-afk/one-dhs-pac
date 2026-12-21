@@ -1,0 +1,89 @@
+/*
+ * Finishing pass, December 20, 2026. Small corrections to spacing, alignment and contrast found in the visual
+ * audit of both sites. Nothing here changes the approved look: navy and green, the header, the photographs.
+ * This file loads last. The long selector prefix outweighs the older rules it corrects, which use the same device.
+ */
+
+/* Home: the task strip sits on the same centred column as the cards below it (it was pinned to the left edge). */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) .od .landing-actions {
+  width: auto !important; max-width: 1000px !important; margin-inline: auto !important; padding-inline: 0 !important;
+}
+@media (max-width: 1040px) {
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) .od .landing-actions { margin-inline: 20px !important; }
+}
+
+/* Page content no longer starts hard against the header's green line. A page that opens with a banner keeps the
+   banner as it is; a first breadcrumb, eyebrow or heading gives up its own top margin so every page starts the
+   same distance down. */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main > .shell:not(.page-ask):not(:has(.pac-band)),
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main > :not(.shell, .od) > .shell:first-child:not(:has(.pac-band)) { padding-top: 28px !important; }
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main > .shell:not(.page-ask):not(:has(.pac-band)) > :first-child:is(.crumbs, nav, h1, p, header),
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main > :not(.shell, .od) > .shell:first-child:not(:has(.pac-band)) > :first-child:is(.crumbs, nav, h1, p, header),
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main > .shell:not(.page-ask):not(:has(.pac-band)) > :first-child:is(article, div, section, header) > :first-child:is(.crumbs, nav, h1, p, header),
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main > .shell:not(.page-ask):not(:has(.pac-band)) > :first-child:is(article, div, section) > :first-child:is(article, div, section, header) > :first-child:is(.crumbs, nav, h1, p) { margin-top: 0 !important; }
+/* A breadcrumb above a banner keeps a little air on both sides. */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main .shell:has(> .pac-band) > .crumbs:first-child { margin-block: 14px 12px !important; }
+
+/* Header: the Menu button never repeats a navigation row that is already showing.
+   One DHS: from 601px the whole navigation row is visible, so the Menu button is not shown.
+   One DSD: from 851px the row shows seven pages and Menu lists only the pages the row lacks, on the same left edge;
+   below 851px the row would lose pages, so it is hidden and Menu carries the whole list. */
+@media screen and (min-width: 601px) {
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header:not([data-unit="dsd"]) .utilities .menu-button { display: none !important; }
+}
+@media screen and (min-width: 851px) {
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header[data-unit="dsd"] .nav li.in-quick-row { display: none !important; }
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header[data-unit="dsd"] .nav ul { max-width: var(--r-site) !important; margin-inline: auto !important; padding-inline: 24px !important; gap: 0 16px !important; box-sizing: border-box !important; }
+}
+@media screen and (max-width: 850px) {
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header[data-unit="dsd"] .dsd-quick-nav { display: none !important; }
+}
+
+/* Field outlines that can be seen: at least 3:1 against the page (WCAG 1.4.11). The focus ring is unchanged. */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) .ask-composer,
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main :is(input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):not([type="file"]):not([type="hidden"]), select, textarea):not(.rise *):not(.ask-composer *):not(:focus-visible) { border-color: #6b7f8f !important; }
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) .ask-composer:focus-within { border-color: var(--r-navy) !important; }
+
+/* Footer and welcome page: the "property of" line starts on the same left edge as the footer columns, and its
+   bar on the welcome page reaches both edges. A general paragraph width limit had narrowed both. */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) .pac-footer-base p { max-width: var(--r-site) !important; width: 100% !important; margin-inline: auto !important; padding-inline: 24px !important; box-sizing: border-box !important; }
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) .pac-welcome-owner { max-width: none !important; }
+
+/* "Ask about this page": the panel is as wide as the page column above it (it was 24px wider on each side), and
+   it keeps a clear space above so it never looks attached to the last line of the page. Same on both sites. */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main > .shell.page-ask { width: auto !important; max-width: calc(var(--r-site) - 48px) !important; margin: 48px auto 32px !important; padding-inline: 24px !important; }
+@media (max-width: 1180px) {
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main > .shell.page-ask { margin-inline: var(--shell-pad, 24px) !important; padding-inline: 16px !important; }
+}
+
+/* "Find a community": the label sits above one row that holds the field and its Search button. */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main .learning-search:has(> .learning-search-row) { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: .5rem !important; }
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main .learning-search-row { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: .75rem !important; flex: none !important; margin: 0 !important; }
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main .learning-search-row > input { flex: 1 1 14rem !important; min-width: 0 !important; width: auto !important; }
+
+/* Course and training players. Chapters sit beside the video only when the player is wide enough for both;
+   in a narrow column they go under it at full width. On a phone the presenter figure sits above the slide text
+   so the text can use the whole width. */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main .player-block { container-type: inline-size; }
+@container (max-width: 760px) {
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main .player-block .player { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (max-width: 600px) {
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main .slide { grid-template-columns: minmax(0, 1fr) !important; }
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main .slide .slide-figure { order: -1 !important; position: static !important; width: 80px !important; }
+}
+
+/* Leadership courses: the white slab behind the introduction and filters stopped above the course cards. */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main .lo-collection { background: transparent !important; }
+
+/* Lists that had lost their markers read as loose lines. These plain lists keep a bullet. */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main :is(.shell > ul:not([class]):not([role]), ul.reading, ul.plain-list) { list-style: disc !important; padding-left: 1.25rem !important; }
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main :is(.shell > ul:not([class]):not([role]), ul.reading, ul.plain-list) > li { display: list-item !important; }
+
+/* Home, "Coming up and keep learning": each card is as tall as its own rows (the shorter card was stretched). */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) .od .home-row { align-items: start !important; }
+
+/* A recording that cannot be loaded says so under its player (components/media-failure.tsx). */
+.media-failure { margin: .4rem 0 0; color: #7a1f1f; font-weight: 600; }
+.media-failure:empty { margin: 0; }
+.media-failure a { font-weight: 600; }

@@ -1,0 +1,176 @@
+/* Rise-style course pages (owner direction 2026-12-20) in the program's own look: navy and green, square surfaces,
+   words instead of icons. Class names .rise-b, .rise-band and .rise-side are read by Ask's page reader
+   (lib/ask/screen-context.ts); keep them. */
+.rise{--rz-navy:var(--r-navy,#003865);--rz-blue:var(--r-blue,#005a8b);--rz-green:var(--r-green,#78be20);--rz-green-text:var(--r-green-text,#436e12);--rz-ink:var(--r-ink,#183247);--rz-muted:var(--r-muted,#52697b);--rz-line:#c9d6df;--rz-band:#f2f6f8;color:var(--rz-ink)}
+.rise *,.rise *::before,.rise *::after{border-radius:0!important}
+.rise p{margin:0 0 1em}
+.rise .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rise :focus-visible{outline:3px solid var(--rz-blue);outline-offset:2px}
+.rise [tabindex="-1"]:focus{outline:3px solid var(--rz-blue);outline-offset:4px}
+.rise-meta{color:var(--rz-muted);font-size:.9375rem;margin:0 0 .4em}
+.rise-label{display:block;font-size:.8125rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--rz-muted);margin:0 0 .4em}
+html body main .rise .rise-pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1.5rem;border:2px solid var(--rz-navy);background:var(--rz-navy);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:none}
+html body main .rise .rise-pill:hover{background:var(--rz-blue);border-color:var(--rz-blue);color:#fff}
+html body main .rise .rise-pill[aria-disabled="true"]{background:#fff;color:var(--rz-muted);border-color:#8b9ca9;cursor:default}
+html body main .rise .rise-pill--plain{background:#fff;color:var(--rz-navy)}
+html body main .rise .rise-pill--plain:hover{background:var(--rz-band);color:var(--rz-navy);border-color:var(--rz-navy)}
+
+/* Course cover */
+.rise-cover{border-top:4px solid var(--rz-green);background:#fff;margin:1.5rem 0 2rem;padding-top:1.25rem;max-width:52rem}
+.rise-cover-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem 2rem;margin-bottom:1rem}
+html body main .rise.rise-cover h2{margin:0 0 .3em}
+.rise-progress{font-weight:700;margin:0}
+.rise-cover-action{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;margin:0}
+.rise-private{margin-top:1rem}
+html body main .rise .rise-lessons{list-style:none!important;margin:0!important;padding:0!important;border-top:1px solid var(--rz-line)}
+html body main .rise .rise-lessons li{display:block!important;margin:0;padding:0;border-bottom:1px solid var(--rz-line)}
+html body main .rise .rise-lessons li::before,html body main .rise .rise-lessons li::marker{content:none}
+html body main .rise .rise-lessons a{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;min-height:44px;padding:.7rem .75rem;color:var(--rz-ink);text-decoration:none;font-weight:600;line-height:1.4;border-left:4px solid transparent}
+html body main .rise .rise-lessons a:hover{background:var(--rz-band);text-decoration:underline}
+html body main .rise .rise-lessons a[aria-current="page"]{background:#e8f1f6;border-left-color:var(--rz-navy);color:var(--rz-navy)}
+.rise-lessons-n{font-variant-numeric:tabular-nums;color:var(--rz-muted);font-weight:400}
+.rise-state{flex:0 0 auto;font-size:.8125rem;font-weight:700;color:var(--rz-muted);white-space:nowrap}
+.rise-state[data-state="done"]{color:var(--rz-green-text)}
+.rise-state[data-state="started"]{color:var(--rz-navy)}
+
+/* Lesson: lesson list beside one reading column */
+.rise-shell{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:2.5rem;align-items:start;margin:1.5rem 0 2.5rem}
+.rise-side{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;background:#fafbfc;border:1px solid var(--rz-line);border-top:4px solid var(--rz-green);padding:1rem 0 .5rem}
+.rise-side-course{font-weight:700;font-size:1.05rem;line-height:1.3;margin:0 1rem .5rem!important}
+html body main .rise .rise-side-course a{color:var(--rz-navy);text-decoration:none}
+html body main .rise .rise-side-course a:hover{text-decoration:underline}
+.rise-side-prog{font-size:.875rem;font-weight:700;margin:0 1rem .4rem!important;color:var(--rz-ink)}
+.rise-side-bar{height:4px;background:#cdd7e2;margin:0 1rem .75rem}
+.rise-side-bar i{display:block;height:100%;background:var(--rz-navy)}
+.rise-side-list>summary{cursor:pointer;font-weight:700;color:var(--rz-navy);padding:.6rem 1rem;min-height:44px;box-sizing:border-box}
+html body main .rise .rise-side .rise-lessons a{font-size:.9375rem;padding:.6rem .9rem .6rem .75rem;flex-direction:column;gap:.15rem}
+.rise-main{min-width:0}
+.rise-col{max-width:46rem;margin:0 auto}
+.rise-count{max-width:46rem;margin:0 auto 1rem!important;color:var(--rz-muted);font-size:.9375rem;font-style:italic}
+.rise-part{scroll-margin-top:1rem}
+.rise-b{padding:1.25rem 0;margin:0;scroll-margin-top:1rem}
+html body main .rise .rise-b h2{font-size:1.5rem;line-height:1.25;margin:0 0 .5em;color:var(--rz-navy);scroll-margin-top:1rem}
+html body main .rise .rise-b h3{font-size:1.1875rem;line-height:1.3;margin:1em 0 .4em;color:var(--rz-navy)}
+html body main .rise .rise-b h4{font-size:1.0625rem;margin:1em 0 .3em;color:var(--rz-navy)}
+html body main .rise .rise-b :is(ul,ol){margin:0 0 1em;padding-left:1.4em}
+html body main .rise .rise-b ul{list-style:disc}
+html body main .rise .rise-b ol{list-style:decimal}
+html body main .rise .rise-b li{display:list-item;margin:0 0 .4em}
+.rise-b a{text-decoration:underline;text-underline-offset:.18em;overflow-wrap:anywhere}
+.rise-line{display:block}
+.rise-line+.rise-line{margin-top:.5em}
+.rise-caption{color:var(--rz-muted);font-size:.9375rem;border-left:4px solid var(--rz-line);padding-left:.9rem}
+.rise-statement{border-left:4px solid var(--rz-green);padding:.25rem 0 .25rem 1.25rem}
+html body main .rise .rise-statement p{font-size:1.3rem;line-height:1.5;font-weight:400;margin:0;color:var(--rz-ink)}
+.rise-quote{margin:0;border-top:1px solid var(--rz-line);border-bottom:1px solid var(--rz-line);padding:1.5rem 1rem}
+.rise-quote p{font-style:italic;font-size:1.125rem}
+.rise-quote footer{color:var(--rz-muted);font-size:.9375rem}
+html body main .rise .rise-b ol.rise-num{list-style:decimal;padding-left:1.6em}
+html body main .rise .rise-b ol.rise-num li::marker{font-weight:700;color:var(--rz-navy)}
+.rise-card{background:#fff;border:1px solid var(--rz-line);border-top:3px solid var(--rz-green)}
+.rise-band{background:var(--rz-band);padding:2rem 1.25rem;margin:1.25rem 0}
+.rise-open{border-top:1px solid var(--rz-line);padding-top:.75rem;margin-top:.75rem}
+html body main .rise .rise-timeline{list-style:none;padding:0;border-left:3px solid var(--rz-line)}
+html body main .rise .rise-timeline li{display:block;padding:0 0 .5rem 1.1rem}
+.rise-when span{font-weight:700;color:var(--rz-green-text);margin-right:.5rem}
+.rise-pairs,.rise-fields{margin:0}
+.rise-pairs>div,.rise-fields>div{border-top:1px solid var(--rz-line);padding:.75rem 0}
+.rise-pairs dt,.rise-fields dt{font-weight:700;color:var(--rz-navy)}
+.rise-pairs dd,.rise-fields dd{margin:.3rem 0 0}
+.rise-artifact{padding:1.5rem}
+.rise-cat{color:var(--rz-muted);font-size:.9375rem}
+.rise-q{font-size:1.125rem;font-weight:700;line-height:1.45;color:var(--rz-ink);margin:0 0 .75em}
+html body main .rise ol.rise-options{list-style:decimal;padding-left:1.6em}
+.rise-sources{border-top:1px solid var(--rz-line);margin-top:1.5rem}
+.rise-sources li p{color:var(--rz-muted);margin:.2em 0 .6em}
+
+/* Accordion: the browser's own disclosure and marker */
+.rise-acc details+details{border-top:1px solid var(--rz-line)}
+.rise-acc summary{cursor:pointer;padding:.9rem 1.25rem;font-weight:700;color:var(--rz-navy);min-height:44px;box-sizing:border-box}
+.rise-acc summary:hover{background:var(--rz-band)}
+.rise-acc-body{padding:0 1.25rem .75rem 2.25rem}
+
+/* Tabs */
+.rise-tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--rz-line)}
+html body main .rise .rise-tabs button{flex:1 1 8rem;min-height:44px;background:#fff;border:0;border-right:1px solid var(--rz-line);border-bottom:4px solid transparent;padding:.7rem .75rem;font:inherit;font-weight:700;color:var(--rz-ink);cursor:pointer;box-shadow:none}
+html body main .rise .rise-tabs button:hover{background:var(--rz-band)}
+html body main .rise .rise-tabs button[aria-selected="true"]{color:var(--rz-navy);border-bottom-color:var(--rz-navy);background:#e8f1f6}
+.rise-tabpanel{padding:1.25rem 1.5rem .5rem}
+
+/* Flashcards */
+html body main .rise ul.rise-flash{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:1rem 0 0;padding:0}
+html body main .rise ul.rise-flash>li.rise-fc{display:flex;flex-direction:column;margin:0;background:#fff;border:1px solid var(--rz-line);border-top:3px solid var(--rz-green);min-height:11rem}
+.rise-fc-front{flex:1;display:flex;flex-direction:column;justify-content:center;padding:1.25rem;font-size:1.1875rem;font-weight:700;line-height:1.35;color:var(--rz-navy);text-align:center}
+.rise-fc-back{padding:1rem 1.25rem 0;border-top:1px solid var(--rz-line);line-height:1.6}
+.rise-fc:not(.is-turned) .rise-fc-back{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;border:0}
+html body main .rise .rise-fc-turn{min-height:44px;width:100%;border:0;border-top:1px solid var(--rz-line);background:var(--rz-band);color:var(--rz-navy);font:inherit;font-weight:700;cursor:pointer;box-shadow:none}
+html body main .rise .rise-fc-turn:hover{background:#e8f1f6}
+html body main .rise .rise-fc-turn[aria-pressed="true"]{background:var(--rz-navy);color:#fff}
+
+/* Check, sorting, scenario */
+.rise-kc,.rise-scen{padding:1.75rem}
+.rise-kc fieldset{border:0;margin:0;padding:0;min-width:0}
+.rise-kc legend{padding:0}
+.rise-choice{display:flex;gap:.85rem;align-items:flex-start;min-height:44px;box-sizing:border-box;padding:.7rem .25rem;border-top:1px solid var(--rz-line);cursor:pointer;line-height:1.5;color:var(--rz-ink)!important;font-weight:400}
+.rise-choice input{flex:0 0 auto;width:1.25rem;height:1.25rem;margin:.15rem 0 0;accent-color:var(--rz-navy)}
+.rise-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}
+.rise-fb>div{margin-top:1.25rem;border-left:4px solid var(--rz-navy);padding:.25rem 0 .25rem 1rem}
+.rise-fb>div.is-match{border-left-color:var(--rz-green)}
+.rise-fb-h{font-weight:700;color:var(--rz-navy);margin:0 0 .4em!important}
+.rise-sort-card{padding:1.25rem 1.5rem;font-weight:700;font-size:1.0625rem;line-height:1.5;margin:0 0 1.25rem}
+.rise-sort-done{padding:1.5rem}
+.rise-bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.75rem}
+html body main .rise .rise-bin{min-height:56px;border:2px solid var(--rz-navy);background:#fff;padding:.6rem .9rem;font:inherit;font-weight:700;color:var(--rz-navy);cursor:pointer;box-shadow:none}
+html body main .rise .rise-bin:hover{background:#e8f1f6}
+.rise-sort-msg{min-height:1.7em;margin:1rem 0 0!important;font-weight:600}
+.rise-opts{display:grid;gap:.6rem}
+html body main .rise .rise-opts button{display:block;width:100%;min-height:44px;text-align:left;background:#fff;border:1px solid #8b9ca9;border-left:4px solid #8b9ca9;padding:.75rem 1rem;font:inherit;font-weight:600;line-height:1.45;color:var(--rz-ink);cursor:pointer;box-shadow:none}
+html body main .rise .rise-opts button:hover{border-color:var(--rz-navy);background:var(--rz-band)}
+html body main .rise .rise-opts button[aria-pressed="true"]{border-color:var(--rz-navy);border-left-color:var(--rz-navy);background:#e8f1f6;color:var(--rz-navy)}
+
+/* Continue gate and the end of the lesson */
+.rise-continue{max-width:46rem;margin:1rem auto 2rem;text-align:center}
+html body main .rise .rise-continue button{width:100%;min-height:54px;background:var(--rz-navy);color:#fff;border:2px solid var(--rz-navy);font:inherit;font-weight:700;letter-spacing:.04em;cursor:pointer;box-shadow:none}
+html body main .rise .rise-continue button:hover{background:var(--rz-blue);border-color:var(--rz-blue)}
+.rise-end-mark{height:1px}
+.rise-done{max-width:46rem;margin:1rem auto 0!important;font-weight:700;color:var(--rz-green-text);min-height:1.6em}
+.rise-next{max-width:46rem;margin:.5rem auto 0;background:var(--rz-band);border-top:4px solid var(--rz-green);padding:1rem 1.25rem 1.25rem}
+.rise-next-count{font-style:italic;color:var(--rz-muted);margin:0 0 .75rem!important}
+.rise-next-links{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+html body main .rise .rise-next a{display:block;min-height:44px;padding:.75rem 1rem;background:#fff;border:1px solid var(--rz-line);color:var(--rz-navy);font-weight:700;line-height:1.35;text-decoration:none}
+html body main .rise .rise-next a:hover{border-color:var(--rz-navy);text-decoration:underline}
+html body main .rise .rise-next a.rise-fwd{border-color:var(--rz-navy);border-left:4px solid var(--rz-navy)}
+
+@media (max-width:900px){
+  .rise-shell{display:block}
+  .rise-side{position:static;max-height:none;overflow:visible;margin-bottom:1.5rem}
+  html body main .rise ul.rise-flash,.rise-next-links{grid-template-columns:minmax(0,1fr)}
+  .rise-kc,.rise-scen{padding:1.25rem}
+  .rise-band{padding:1.5rem 1rem;margin-inline:-.5rem}
+  .rise-tabpanel{padding:1rem 1rem .25rem}
+}
+@media (pointer:coarse){
+  html body main .rise .rise-lessons a,.rise-acc summary,.rise-side-list>summary,html body main .rise .rise-next a{min-height:48px}
+  .rise-b a{padding-block:.15em}
+}
+@media (forced-colors:active){
+  .rise :focus-visible,.rise [tabindex="-1"]:focus{outline-color:Highlight}
+  .rise-side-bar{border:1px solid CanvasText;background:Canvas}
+  .rise-side-bar i{background:Highlight;forced-color-adjust:none}
+  html body main .rise .rise-tabs button[aria-selected="true"],html body main .rise .rise-opts button[aria-pressed="true"],html body main .rise .rise-fc-turn[aria-pressed="true"],html body main .rise .rise-lessons a[aria-current="page"]{border-color:Highlight;outline:2px solid Highlight;outline-offset:-4px}
+  .rise-card,.rise-band,.rise-next,.rise-side{border:1px solid CanvasText}
+}
+@media (prefers-reduced-motion:reduce){.rise *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Print: the whole lesson, every part open, each activity written out in full. */
+@media print{
+  .rise-side,.rise-continue,.rise-screen,.rise-next,.rise-done{display:none!important}
+  .rise-shell{display:block!important}
+  .rise-closed,.rise-print{display:block!important;content-visibility:visible!important}
+  .rise-band{background:none;padding:0}
+  .rise-card{border:0}
+}
+.rise-lessons-sum{margin:0 .75rem .7rem calc(.75rem + 4px)!important;color:var(--rz-muted);font-size:.9375rem;max-width:44rem}
+/* A closed part: not shown, or (where the browser supports it) closed but findable, which keeps a box that must take no room.
+   The written copy of an activity is for print only. */
+.rise-closed:not([hidden]),.rise-print{display:none}
+.rise [hidden="until-found"]{padding:0!important;margin:0!important;border:0!important;min-height:0!important}

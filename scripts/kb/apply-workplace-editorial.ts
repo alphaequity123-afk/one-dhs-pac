@@ -46,9 +46,9 @@ try {
       if (locked.length!==original.length || locked.some(row=>{const before=bySlug.get(row.slug);return !before||changed(row,before)||row.status!==before.status||row.parent_slug!==before.parent_slug||row.kind!==before.kind;})) throw new Error("A reviewed resource changed; no updates applied.");
       for (const row of updates) {
         const before=bySlug.get(row.slug)!;
-        await tx`insert into resource_revisions(resource_id,title,summary,body,changed_by,note) values(${row.id},${before.title},${before.summary},${before.body},'Gary Banks via authorized implementation','Snapshot before reviewed Workplace clarity and transcript consolidation.')`;
+        await tx`insert into resource_revisions(resource_id,title,summary,body,changed_by,note) values(${row.id},${before.title},${before.summary},${before.body},'Program owner via authorized implementation','Snapshot before reviewed Workplace clarity and transcript consolidation.')`;
         await tx`update resources set title=${row.title},summary=${row.summary},body=${row.body},updated_at=now() where id=${row.id}`;
-        await tx`insert into resource_events(resource_id,action,actor,note) values(${row.id},'edited','Gary Banks via authorized implementation','Applied exact reviewed Workplace editorial fields; original source retained in revisions.')`;
+        await tx`insert into resource_events(resource_id,action,actor,note) values(${row.id},'edited','Program owner via authorized implementation','Applied exact reviewed Workplace editorial fields; original source retained in revisions.')`;
         await refreshPassageText(tx,row.id);
       }
     });
@@ -67,11 +67,11 @@ try {
         if(row.status!=='published')throw new Error('Fragment publication changed; archival aborted.');
         const [dependent]=await tx<Array<{count:number}>>`select count(*)::int as count from resources where parent_id=${row.id} and status='published'`;
         if(dependent.count)throw new Error('Fragment has published children; review required.');
-        await tx`insert into resource_revisions(resource_id,title,summary,body,changed_by,note) values(${row.id},${row.title},${row.summary},${row.body},'Gary Banks via authorized implementation','Original fragment retained before consolidation into complete practice reading.')`;
+        await tx`insert into resource_revisions(resource_id,title,summary,body,changed_by,note) values(${row.id},${row.title},${row.summary},${row.body},'Program owner via authorized implementation','Original fragment retained before consolidation into complete practice reading.')`;
         await tx`insert into resource_links(from_id,to_id,kind) select ${complete.id}::uuid,to_id,kind from resource_links where from_id=${row.id} and to_id<>${complete.id} on conflict do nothing`;
         await tx`insert into resource_links(from_id,to_id,kind) select from_id,${complete.id}::uuid,kind from resource_links where to_id=${row.id} and from_id<>${complete.id} on conflict do nothing`;
         await tx`update resources set status='archived',archived_at=now(),updated_at=now() where id=${row.id}`;
-        await tx`insert into resource_events(resource_id,action,actor,note) values(${row.id},'archived','Gary Banks via authorized implementation',${'Complete original practice reading: /r/'+complete.slug})`;
+        await tx`insert into resource_events(resource_id,action,actor,note) values(${row.id},'archived','Program owner via authorized implementation',${'Complete original practice reading: /r/'+complete.slug})`;
       }
     });
     console.log(JSON.stringify({applied:true,archivalDeferred:process.argv.includes("--defer-archive"),...summary}));

@@ -73,7 +73,7 @@ Some zone pages can no longer be reached at all, because a shared dynamic route 
 Unit differences that change what reaches the zone:
 
 - One DSD: `proxy.ts` sends every `/one-dsd/<section>` address except `workplace`, `team` and `amplify` to `/start`. So on One DSD the 55 links to `/one-dsd/scenarios/*` and `/one-dsd/programs/*` open Start, not the zone. On One DHS they still open zone pages with One DSD branding.
-- One DSD: `next.config.ts` redirects `/learn/leadership-styles*`, `/learn/paths`, `/learn/collections`, `/my-work*`, `/operationalizing-equity`, `/leading*`, `/explore*` and others to shared pages. On One DHS the same addresses fall through to the zone.
+- One DSD: `next.config.ts` redirects `/learn/leadership-styles*`, `/learn/paths`, `/learn/collections`, `/my-work` (but not its two plan tools, `/my-work/plan` and `/my-work/action-plan`), `/operationalizing-equity`, `/leading*`, `/explore*` and others to shared pages. On One DHS the same addresses fall through to the zone.
 - One DHS: `lib/unit-redirects.ts` sends `/equity-review`, `/equity-review/toolkit`, `/equity-policy` and the Phase 1 addresses to One DHS pages. On One DSD they reach the zone.
 
 The counts in this plan include unit-specific redirects as zone links and mark them, because on the other unit those links do reach the zone. They are 18 occurrences in total, plus the 55 `/one-dsd/` links above.

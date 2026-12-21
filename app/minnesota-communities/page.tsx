@@ -29,7 +29,7 @@ export default async function CommunitiesPage({ searchParams }: { searchParams: 
     <p className="notice"><strong>Privacy:</strong> These briefs can help you prepare for work with Minnesota communities, but they do not describe any one person. Please leave case details and personal identifiers out of your notes.</p>
     <form method="get" role="search" className="learning-search">
       <label htmlFor="community-query">Find a community</label>
-      <div><input id="community-query" type="search" name="q" defaultValue={query} /> <button type="submit" className="button">Search</button> {normalized ? <Link href="/minnesota-communities">Clear search</Link> : null}</div>
+      <div className="learning-search-row"><input id="community-query" type="search" name="q" defaultValue={query} /> <button type="submit" className="button">Search</button> {normalized ? <Link href="/minnesota-communities">Clear search</Link> : null}</div>
     </form>
     <p role="status">{normalized ? `${matching.length} matching ${matching.length === 1 ? "brief" : "briefs"}` : `${entries.length} community and place briefs`}</p>
     {normalized ? list(matching) : <>

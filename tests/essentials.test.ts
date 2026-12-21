@@ -4,7 +4,8 @@ import { NextRequest } from "next/server";
 import { proxy } from "../proxy";
 import { AREAS } from "../lib/workforce/areas";
 import { render } from "../lib/essentials/render";
-import { paths, views } from "../lib/essentials/content";
+import { navigation, paths, views } from "../lib/essentials/content";
+import { situations } from "../lib/essentials/application";
 import { WORKPLACE_PRACTICES } from "../lib/workplace-practice/practices";
 import { JOB_FAMILIES } from "../lib/workforce/matrix";
 import topics from "../data/discovery/topics.json";
@@ -36,8 +37,15 @@ describe("One DHS Essentials", () => {
           choice.feedback.slice(0, 24).split(/["'&<>]/)[0],
         );
     }
+    // The page also carries the Practice a decision situations added on December 20, 2026
+    // (lib/essentials/application.ts), each with its own responses.
+    for (const situation of situations(false)) {
+      expect(practice).toContain('id="pac-try-' + situation.id + '"');
+      expect(practice).toContain('name="response-' + situation.id + '"');
+    }
     expect(practice.match(/class="choice"/g)).toHaveLength(
-      WORKPLACE_PRACTICES.flatMap((p) => p.choices).length,
+      WORKPLACE_PRACTICES.flatMap((p) => p.choices).length +
+        situations(false).flatMap((s) => s.choices).length,
     );
   });
   it("renders actual updates safely and keeps unpublished sections out of the page", () => {
@@ -86,6 +94,8 @@ describe("One DHS Essentials", () => {
         "/user-guide#demonstrations-title",
       ])
         expect(page).toContain(`href="${path}"`);
+      // The avatar videos are retired (owner, 2026-12-20): the menu no longer offers them.
+      expect(page).not.toMatch(/welcome video|video tour/i);
     }
   });
   it("keeps all pages directly accessible and assets local", () => {
@@ -110,7 +120,10 @@ describe("One DHS Essentials", () => {
       for (const [, set] of html.matchAll(/srcset="([^"]+)"/g))
         for (const entry of set.split(",")) {
           const [asset] = entry.trim().split(/\s+/);
-          expect(existsSync("public" + asset)).toBe(true);
+          // A picture offered through the image resizer names its source file; that file must exist, at a width the resizer accepts.
+          const resized = /^\/_next\/image\?url=([^&]+)&amp;w=(\d+)&amp;q=75$/.exec(asset);
+          if (resized) expect([640, 750, 828, 1080, 1200, 1920, 2048, 3840]).toContain(Number(resized[2]));
+          expect(existsSync("public" + (resized ? decodeURIComponent(resized[1]) : asset))).toBe(true);
         }
       for (const [, set] of html.matchAll(/srcset="(\/essentials\/[^"]+\.avif[^"]*)"/g))
         expect(set).toMatch(/ 3840w$/);
@@ -176,16 +189,68 @@ describe("One DHS Essentials", () => {
   });
 });
 
-it("keeps the full landing image, circular utilities and credit on the compact pages", () => {
-  expect(render("home")).toContain("/images/home/people-access-culture-hero-team-4k.jpg");
-  expect(render("home")).toContain("A place to learn, plan and act.");
+it("labels every control on the compact pages in words, with no icons (owner, 2026-12-20)", () => {
+  for (const view of views) {
+    const page = render(view, { communities, available: true });
+    expect(page).not.toContain("<svg");
+    expect(page).not.toMatch(/class="[^"]*\bicon\b/);
+    expect(page).not.toMatch(/[\u00d7\u2190-\u21ff\u2300-\u23ff\u25a0-\u27bf]/);
+    // Dialogs close with a button that says Close.
+    expect(page).toContain('<form method="dialog"><button class="text-button">Close</button></form>');
+    expect(page).toContain('aria-haspopup="dialog">Watch and listen</a>');
+    expect(page).toMatch(/<a class="primary" href="[^"]+">Review in Ask<\/a>/);
+    // Each call to action is its words alone.
+    expect(page).toMatch(/<a class="primary" href="[^"]+"(?: data-open="idea" aria-haspopup="dialog")?>[A-Z][^<]+<\/a>/);
+  }
+  const learn = render("learn");
+  expect(learn).toContain('class="saved-link">Saved<span id="saved-count"></span></button>');
+  expect(learn).toMatch(/<button class="pin text-button" aria-pressed="false" data-save="[^"]+" data-label="Learn by role" aria-label="Save Learn by role">Save<\/button>/);
+  expect(learn).toContain("Select Save on a resource to find it here.");
+  // Situations and values open with the browser's own disclosure marker.
+  expect(render("practice")).toMatch(/<details id="[^"]+" name="practice">\s*<summary>[^<]+<\/summary>/);
+  expect(render("start")).toContain("<summary>Dignity</summary>");
+  // Home shows the approved team photograph; the welcome video is retired (owner, 2026-12-20).
+  const home = render("home");
+  expect(home).toContain('<img class="team-photo" src="/_next/image?url=%2Fimages%2Fhome%2Fpeople-access-culture-hero-team-4k.jpg&amp;w=1200&amp;q=75"');
+  expect(home).not.toMatch(/one-dsd-welcome|This is an avatar|close-video|data-open="transcript"/);
+  expect(home).toContain('<a href="/program-introduction">Read the introduction</a>');
+  const css = readFileSync(new URL("../public/essentials/style.css", import.meta.url), "utf8");
+  expect(css).not.toMatch(/\.icon\b/);
+  expect(css).not.toMatch(/\.round\b/);
+  expect(css).not.toMatch(/summary[^{]*\{[^}]*list-style:\s*none/);
+  const script = readFileSync(new URL("../public/essentials/app.js", import.meta.url), "utf8");
+  expect(script).toContain('pin.textContent = kept ? "Saved" : "Save";');
+  expect(script).toContain('pin.setAttribute("aria-label", (kept ? "Saved " : "Save ") + pin.dataset.label);');
+});
+
+it("keeps the full landing image, round header controls and credit on the compact pages", () => {
+  // The landing image is the same approved picture. A phone is sent a copy sized for its screen; large screens get the full size.
+  const home = render("home");
+  expect(home).toContain('class="team-photo" src="/_next/image?url=%2Fimages%2Fhome%2Fpeople-access-culture-hero-team-4k.jpg&amp;w=1200&amp;q=75"');
+  expect(home).toContain("people-access-culture-hero-team-4k.jpg&amp;w=640&amp;q=75 640w");
+  expect(home).toContain("people-access-culture-hero-team-4k.jpg&amp;w=3840&amp;q=75 3840w");
+  expect(home).toContain('sizes="(max-width: 820px) 100vw, 60vw" width="3840" height="2560" fetchpriority="high"');
+  expect(home).not.toContain('src="/images/home/people-access-culture-hero-team-4k.jpg"');
+  expect(render("home", { portable: true })).toContain('class="team-photo" src="/images/home/people-access-culture-hero-team-4k.jpg"');
+  expect(render("home")).toContain("A place to learn, practice and act.");
+  expect(render("home")).not.toContain("A place to learn, plan and act.");
   for (const view of views) {
     const page = render(view);
     expect(page).toContain('class="tool ask-link"');
     expect(page).toContain('class="tool" data-open="search"');
     expect(page).toContain('aria-controls="program-menu"');
     expect(page).toContain('<dialog id="program-menu"');
-    expect(page).toContain("Gary Banks, Equity and Inclusion Operations Consultant");
-    expect(page).not.toContain("Property of Gary Banks");
+    // Owner rule (2026-12-20): the program owner's name is on no page.
+    expect(page).not.toMatch(/Gary|Banks|Equity and Inclusion Operations Consultant/);
   }
+});
+
+it("lays the nine navigation links out in even rows on narrow screens (finish pass, 2026-12-20)", () => {
+  expect(navigation).toHaveLength(9);
+  const css = readFileSync(new URL("../public/essentials/style.css", import.meta.url), "utf8");
+  // Phones: three by three. The earlier placement of the last two links left "Communities" alone on a fourth row.
+  expect(css).toContain("grid-template-columns: 0.88fr 1fr 1.22fr;");
+  expect(css).not.toMatch(/\.nav a:nth-last-child/);
+  // Small tablets: five and four.
+  expect(css).toContain("grid-template-columns: repeat(5, minmax(0, 1fr));");
 });

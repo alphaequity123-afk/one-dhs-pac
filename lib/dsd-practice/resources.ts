@@ -1,6 +1,6 @@
 import { currentUnit } from "../unit";
 import type { ResourceRow } from "../kb/resources";
-import { guides, guideFor } from "./guides";
+import { guides, guideForQuestion } from "./guides";
 import { sources } from "./sources";
 /** The disability practice guides are part of both applications' catalogs (owner, 2026-12-05: full catalog). */
 export function practiceResource(slug:string): ResourceRow | undefined {
@@ -11,7 +11,7 @@ export function practiceResource(slug:string): ResourceRow | undefined {
 }
 export function practiceEvidence(question:string) {
   if(currentUnit().id !== "dsd")return [];
-  const g=guideFor(question); if(!g)return [];
+  const g=guideForQuestion(question); if(!g)return [];
   const resource=practiceResource(`dsd-practice-${g.id}`)!;
   return [{passageId:-(guides.indexOf(g)+1),resourceId:resource.id,slug:resource.slug,title:g.title,kind:"guide",tier:null,collection:null,parentTitle:null,sourceUrl:null,heading:"One DSD learning application; verify procedural details with linked authorities",content:resource.body,score:1,keywordRank:1,semanticRank:null}];
 }

@@ -14,7 +14,7 @@ export function siteMapGroups(unit: UnitId): Group[] {
     { title: "Leadership", links: [[dsd ? "One DSD Leadership" : "One DHS Leadership", "/learn/leadership"], ["Leadership courses", "/learn/leadership/courses"], ["Simulations", "/learn/leadership/practice"], ["Areas of practice", "/learn/leadership/areas"], ["About this section", "/learn/leadership/about"]] },
     { title: "Library and topics", links: [["Library", "/library"], ["Topics A–Z", "/topics"], ["Glossary", "/glossary"], ...(dsd ? [] : [["Across DHS", "/areas"]] as Array<[string, string]>)] },
     { title: "Communities", links: [
-      dsd ? ["Minnesota Communities", "/minnesota-communities"] : ["Minnesota communities", "/library?collection=minnesota-communities"],
+      dsd ? ["Minnesota Communities", "/minnesota-communities"] : ["Minnesota Communities", "/library?collection=minnesota-communities"],
       ["Prepare for a conversation", "/minnesota-communities/prepare"], ["Check your assumptions", "/minnesota-communities/assumptions"],
       [currentUnit(unit).calendar, "/calendar"], [dsd ? "One DSD Culture Calendar by month" : "DHS Culture Calendar by month", "/minnesota-communities/calendar"],
     ] },

@@ -27,7 +27,7 @@ export const RESEARCH_SECTIONS: { name: string; about: string }[] = [
   { name: "Laws and policies", about: "Statutes, rules, orders and plain-language policy summaries." },
   { name: "Government guidance and reports", about: "Guidance, evaluations and reports from public agencies." },
   { name: "Guides and toolkits", about: "Technical standards, practitioner guides and university resources." },
-  { name: "Minnesota communities", about: "Background briefs to prepare for working with communities." },
+  { name: "Minnesota Communities", about: "Background briefs to prepare for working with communities." },
   { name: "Books and reading summaries", about: "Summaries of books. Useful for ideas; not research evidence." },
 ];
 

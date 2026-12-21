@@ -41,11 +41,11 @@ try {
         await tx`set local lock_timeout='5s'`;await tx`set local statement_timeout='60s'`;
         const locked=await tx<Row[]>`select id,slug,legacy_id,legacy_href,title,summary,body,kind,status,parent_id from resources where legacy_id=any(${legacyIds}::text[]) for update`;
         if(locked.length!==rows.length||locked.some(r=>{const old=byLegacy.get(r.legacy_id);return !old||r.body!==old.body||r.title!==old.title||r.summary!==old.summary||r.status!==old.status||r.parent_id!==old.parent_id;}))throw new Error('A resource changed while embeddings were prepared. No archival was applied.');
-        await tx`insert into resource_revisions ${tx(locked.map(r=>({resource_id:r.id,title:r.title,summary:r.summary,body:r.body,changed_by:'Gary Banks via authorized implementation',note:'Snapshot before owner-approved noise consolidation and archival.'})),'resource_id','title','summary','body','changed_by','note')}`;
+        await tx`insert into resource_revisions ${tx(locked.map(r=>({resource_id:r.id,title:r.title,summary:r.summary,body:r.body,changed_by:'Program owner via authorized implementation',note:'Snapshot before owner-approved noise consolidation and archival.'})),'resource_id','title','summary','body','changed_by','note')}`;
         let vectorIndex=0;
         for(const plan of plans){const id=plan.canonical.id;const ids=plan.members.map(r=>r.id);
           await tx`update resources set title=${plan.group.title},summary=${plan.group.summary},body=${plan.body},updated_at=now() where id=${id}`;
-          await tx`insert into resource_events(resource_id,action,actor,note) values(${id},'edited','Gary Banks via authorized implementation','Consolidated complete source fragments in their original order; recordings and unique wording preserved.')`;
+          await tx`insert into resource_events(resource_id,action,actor,note) values(${id},'edited','Program owner via authorized implementation','Consolidated complete source fragments in their original order; recordings and unique wording preserved.')`;
           await tx`delete from passages where resource_id=${id}`;
           for(const p of plan.passages)await tx`insert into passages(resource_id,ordinal,heading,content,content_hash,token_estimate,embedding) values(${id},${p.ordinal},${p.heading},${p.content},${p.contentHash},${p.tokenEstimate},${JSON.stringify(vectors[vectorIndex++])}::vector)`;
           await tx`insert into resource_links(from_id,to_id,kind) select ${id}::uuid,to_id,kind from resource_links where from_id=any(${ids}::uuid[]) and not(to_id=any(${ids}::uuid[])) on conflict do nothing`;
@@ -55,10 +55,10 @@ try {
           await tx`insert into resource_areas(resource_id,area_id) select ${id}::uuid,area_id from resource_areas where resource_id=any(${ids}::uuid[]) on conflict do nothing`;
           for(const row of plan.members.slice(plan.group.archiveCanonical?0:1)){
             await tx`update resources set status='archived',archived_at=now(),updated_at=now() where id=${row.id}`;
-            await tx`insert into resource_events(resource_id,action,actor,note) values(${row.id},'archived','Gary Banks via authorized implementation',${`${plan.group.archiveCanonical?'Archived superseded course packaging; complete source retained. Replacement':'Archived surplus transcript fragment; original text retained. Complete transcript'}: /r/${plan.group.replacementSlug||plan.group.canonicalSlug}.`})`;
+            await tx`insert into resource_events(resource_id,action,actor,note) values(${row.id},'archived','Program owner via authorized implementation',${`${plan.group.archiveCanonical?'Archived superseded course packaging; complete source retained. Replacement':'Archived surplus transcript fragment; original text retained. Complete transcript'}: /r/${plan.group.replacementSlug||plan.group.canonicalSlug}.`})`;
           }
         }
-        await tx`insert into quality_decisions(action,actor,note,evidence) values('noise_archival_applied','Gary Banks via authorized implementation','Owner authorized judgment-based archival. Complete canonical readings and embeddings prepared before archival; original records and revisions retained.',${tx.json(summary)})`;
+        await tx`insert into quality_decisions(action,actor,note,evidence) values('noise_archival_applied','Program owner via authorized implementation','Owner authorized judgment-based archival. Complete canonical readings and embeddings prepared before archival; original records and revisions retained.',${tx.json(summary)})`;
       });
       console.log(JSON.stringify({applied:true,...summary,embeddedPassages:vectors.length}));
     }

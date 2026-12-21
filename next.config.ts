@@ -4,6 +4,13 @@ import { retiredAreaSlugs } from "./lib/leadership/areas";
 import { unitRedirects } from "./lib/unit-redirects";
 import { unitId } from "./lib/unit";
 import image4k from "./lib/image-4k-map.json";
+import { staticCacheHeaders } from "./lib/static-cache";
+import { execSync } from "node:child_process";
+
+/** The commit this build was made from, when the build has a git checkout. Cloud Run and Railway name the build themselves (lib/build-id.ts). */
+function buildCommit(): string {
+  try { return execSync("git rev-parse --short=12 HEAD", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch { return ""; }
+}
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -11,7 +18,14 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // One codebase, two applications: PAC_UNIT (dhs or dsd) is fixed when the application is built, and passed to the
   // browser so interactive components use the same application's wording as the server.
-  env: { NEXT_PUBLIC_PAC_UNIT: process.env.PAC_UNIT?.trim().toLowerCase() === "dsd" ? "dsd" : "dhs" },
+  env: {
+    NEXT_PUBLIC_PAC_UNIT: process.env.PAC_UNIT?.trim().toLowerCase() === "dsd" ? "dsd" : "dhs",
+    // The origin the fallback rewrite below is built with, so the recording route can fetch the large equity
+    // videos in parts even when the running service was not given DHS_DSD_ZONE_ORIGIN (lib/media/protected-recordings.ts).
+    PAC_BUILD_ZONE_ORIGIN: process.env.DHS_DSD_ZONE_ORIGIN ?? "",
+    // The commit this build was made from, reported in Ask timings and /api/health (lib/build-id.ts).
+    PAC_BUILD_SHA: process.env.PAC_BUILD_SHA || buildCommit(),
+  },
   images: { qualities: [75, 90] },
   // The Word, Excel, PowerPoint and PDF exporters load from node_modules at run time instead of being bundled.
   serverExternalPackages: ["docx", "exceljs", "pptxgenjs", "jszip", "pdfkit", "pdfjs-dist"],
@@ -26,6 +40,10 @@ const nextConfig: NextConfig = {
       .filter(([source]) => !source.startsWith("/images/learning-guides/"))
       .map(([source, destination]) => ({ source, destination }));
     return { ...zone, beforeFiles: [...images, ...zone.beforeFiles] };
+  },
+  // Files in public/ may be kept by the browser for a while instead of being re-checked on every page (lib/static-cache.ts).
+  async headers() {
+    return staticCacheHeaders();
   },
   // Earlier addresses for the leadership courses and areas of practice keep working.
   async redirects() {
@@ -48,7 +66,6 @@ const nextConfig: NextConfig = {
       ...["/learn/water-we-swim-in", "/learn/water-we-swim-in/:path*"].map(source => ({ source, destination: "/one-dsd/workplace/water-we-swim-in", permanent: false })),
       // Owner decision 2026-11-22, consolidation: one place for each kind of thing; old addresses open that place.
       ...(process.env.PAC_UNIT === "dsd" ? ([
-        ["/my-work", "/work"],                                        // C: duplicate of Your work
         ["/leading", "/learn/leadership"],                            // B: one leadership home
         ["/learn/leadership-styles", "/learn/leadership"],
         ["/learn/sources", "/library"],                               // E: Library holds readings and sources
@@ -62,6 +79,14 @@ const nextConfig: NextConfig = {
         { source: from, destination: to, permanent: false },
         { source: `${from}/:path*`, destination: to, permanent: false },
       ]) : []),
+      // C: My work is a duplicate of Your work, so the hub and its other old addresses open Your work. Its two
+      // plan tools are not duplicates: course pages ("Use it in a practice plan", "Turn this lesson into an action
+      // plan") and the program charter still link to them, so they stay with the original app as on One DHS
+      // (smoke report 2026-12-20, bug 8).
+      ...(process.env.PAC_UNIT === "dsd" ? [
+        { source: "/my-work", destination: "/work", permanent: false },
+        { source: "/my-work/:path((?!plan(?:/|$)|action-plan(?:/|$)).*)", destination: "/work", permanent: false },
+      ] : []),
       // A: Learn is the one home for courses. Only the hub pages move; each course, path and collection page stays.
       ...(process.env.PAC_UNIT === "dsd" ? [
         { source: "/learn/paths", destination: "/learn#find-courses", permanent: false },

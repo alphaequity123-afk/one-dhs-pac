@@ -83,7 +83,7 @@ for (const b of BLOCKS) {
     });
   }
   if (!items.length) continue;
-  const manifest: Manifest = { id: b.id, name: b.name, kind: "reference", version: 1, owner: "Gary Banks", review_date: null, sort: sort++, items };
+  const manifest: Manifest = { id: b.id, name: b.name, kind: "reference", version: 1, owner: "Program owner", review_date: null, sort: sort++, items };
   writeFileSync(dir + b.id + ".json", JSON.stringify(manifest, null, 1));
   written.push({ id: b.id, items: items.length });
 }

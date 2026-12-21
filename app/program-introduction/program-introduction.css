@@ -6,8 +6,6 @@
 .introduction-note { background: #eef2f6; border-left: 4px solid var(--r-navy); border-radius: 8px; padding: .9rem 1.2rem; margin-block: 1rem; }
 
 .introduction-contents { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .35rem .9rem; padding-left: 1.25rem; }
-.introduction-chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .5rem; padding-left: 1.25rem; }
-.introduction-chapters .tool { text-align: left; width: 100%; }
 
 .introduction-segment { background: #eef2f6; border-left: 4px solid var(--r-navy); border-radius: 8px; padding: 1.1rem 1.4rem; margin-block: 1.1rem; }
 .introduction-segment h2 { color: var(--r-navy); margin-top: 0; display: flex; align-items: baseline; gap: .6rem; }

@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import type { ReactElement } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
@@ -75,8 +75,11 @@ describe("pages moved from the original One DSD app (zone retirement phase 1)", 
     const dhs = await html(Hub());
     expect(hubTitle.title).toBe("Equity Analysis Toolkit resources");
     const agency = await (await toolkit()).text();
-    expect(agency).toContain('data-site="dhs"');
-    expect(agency).toContain("<b>One DHS</b>");
+    // The owner's toolkit player replaced the earlier interactive toolkit here on 2026-12-20.
+    expect(agency).toContain('src="/equity-toolkit-player/app.js"');
+    expect(agency).toContain("One DHS · Learn");
+    expect(agency).not.toContain(">Private<");
+    expect(existsSync("public/equity-analysis")).toBe(false);
     expect(dhs).toContain("Department of Human Services Equity Policy");
     expect(dhs).toContain('href="/practice/analysis-toolkit"');
     expect(dhs).not.toContain('href="/practice/clas"');
@@ -85,10 +88,59 @@ describe("pages moved from the original One DSD app (zone retirement phase 1)", 
     const dsd = await html(Hub());
     expect(hubTitle.title).toBe("Equity Analysis Toolkit resources");
     const division = await (await toolkit()).text();
-    expect(division).toContain('data-site="dsd"');
-    expect(division).toContain("<b>One DSD</b>");
+    expect(division).toContain('src="/equity-toolkit-player/app.js"');
+    expect(division).toContain("One DSD · Learn");
+    expect(division).toContain('src="/equity-toolkit-additions/introductions.js"');
     expect(dsd).toContain('href="/equity-review/toolkit"');
     expect(dsd).toContain('href="/practice/clas"');
+  });
+
+  it("serves the toolkit player without icons, with words on each control", async () => {
+    // Owner rule, 2026-12-20: no icons in either application (the Ask question box controls are the one exception).
+    const file = (name: string) => readFileSync(`public/equity-toolkit-player/${name}`, "utf8");
+    const pictograph = /[\u2190-\u21ff\u2300-\u23ff\u25a0-\u27bf\u2900-\u297f\u2b00-\u2bff\u{1f000}-\u{1faff}]/u;
+    for (const unit of ["dhs", "dsd"] as const) {
+      as(unit);
+      const served = await (await toolkit()).text();
+      expect(served, unit).not.toContain("<svg");
+      expect(served, unit).not.toMatch(pictograph);
+    }
+    for (const name of ["index.html", "app.js", "style.css", "course-data.js", "briefs.js", "readings.js", "topics.js"]) {
+      expect(file(name), name).not.toContain("<svg");
+      expect(file(name), name).not.toMatch(pictograph);
+    }
+    for (const name of ["additions.css", "introductions.js"]) {
+      const addition = readFileSync(`public/equity-toolkit-additions/${name}`, "utf8");
+      expect(addition, name).not.toMatch(/<svg|background-image|mask/);
+      expect(addition, name).not.toMatch(pictograph);
+    }
+    const app = file("app.js");
+    for (const removed of ["icon(", "${tick}", "${play}", "${expand}", "${searchIcon}"]) expect(app, removed).not.toContain(removed);
+    // The words that stand where the icons were.
+    expect(app).toContain('aria-expanded="true">Lessons</button>');
+    expect(app).toContain("?'Done':i+1}</span>");
+    expect(app).toContain("isDone()?'Completed · Undo':'Mark lesson complete'");
+    expect(app).toContain('<span class="finished">Completed</span>');
+    expect(app).toContain('<label class="search"><span>Find a community</span><input type="search" id="filter" aria-label="Find a community"');
+    expect(app).toContain('aria-label="View full-size image" title="View full-size image">');
+    expect(app).toContain("<span>View full-size image</span></button>");
+    // Short scenario-line recordings were dropped (owner, 2026-12-20); the words and speaker stay on the page.
+    expect(app).not.toContain("listen-line");
+    expect(readFileSync("public/equity-toolkit-player/course-data.js", "utf8")).not.toContain('"id":"line-');
+    expect(app).toContain("An introduction to this brief");
+    expect(app).not.toMatch(/Gary|Banks/);
+    const style = file("style.css");
+    expect(style).toContain('summary:after{content:"Show"');
+    expect(style).toContain('details[open]>summary:after{content:"Hide"}');
+    expect(style).not.toContain("zoom-in");
+    expect(file("index.html")).toContain('<span class="private">Private</span>');
+    // The import script carries every icon step and stops when a step no longer applies, so a later import keeps the rule.
+    const script = readFileSync("scripts/toolkit/import-player.mjs", "utf8");
+    for (let step = 1; step <= 13; step++) expect(script, `icon step ${step}`).toMatch(new RegExp(`// Icons? ${step}[ :(]`));
+    expect(script).toContain("Icons 10 to 12");
+    expect(script).toContain("if (count(text, find) !== expected) throw new Error");
+    expect(script).toContain("still contains ${mark}");
+    expect(script).toContain("which may be used as an icon");
   });
 
   it("presents the six goals as ADSA's on One DHS and keeps the work plan anchor on both", async () => {
@@ -156,7 +208,8 @@ describe("pages moved from the original One DSD app (zone retirement phase 1)", 
   it("lists only pages of this application in the site map", () => {
     for (const unit of ["dhs", "dsd"] as const) for (const group of siteMapGroups(unit)) for (const [, href] of group.links) {
       const path = href.split("?")[0];
-      expect(existsSync(`app${path === "/" ? "" : path}/page.tsx`), `${unit} ${href}`).toBe(true);
+      // A page, or a route handler that serves a complete document at that address (the toolkit player at /learn/equity-toolkit).
+      expect(["page.tsx", "route.ts"].some(file => existsSync(`app${path === "/" ? "" : path}/${file}`)), `${unit} ${href}`).toBe(true);
     }
     expect(siteMapGroups("dhs").flatMap(group => group.links).some(([, href]) => href === "/program-foundation")).toBe(false);
   });

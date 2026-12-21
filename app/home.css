@@ -93,7 +93,7 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 .od .home-title{padding-block:28px 22px}
 .od .home-title h1{margin:0 0 6px;font-family:inherit;font-size:clamp(2rem,4.4vw,3rem);font-weight:600;line-height:1.1;letter-spacing:-.02em;color:var(--od-navy)}
 .od .home-title p{color:var(--od-muted);font-size:1.12rem;max-width:62ch}
-/* Keep the pilotâ€™s full-width crop for both the photo and video. */
+/* Keep the pilot’s full-width crop for both the photo and video. */
 .od .home-hero-image{display:block;width:100%;max-width:none;height:auto;aspect-ratio:3840/1748;object-fit:cover;object-position:center;margin:0 auto}
 .home-hero-motion { position: relative; margin-inline: auto; }
 .home-hero-frame { position: relative; }
@@ -136,8 +136,7 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 .home-equity-bar h3 { margin: 0 0 4px; font-size: 1.3rem; font-weight: 600; letter-spacing: -.01em; color:var(--r-navy); }
 .home-equity-scale { position: relative; display: flex; justify-content: space-between; gap: 12px; padding-top: 22px; margin: 14px 0 18px; font-weight: 600; font-size: .78rem; letter-spacing: .02em; color: #4a5a6b; }
 .home-equity-scale::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 8px; border-radius: 999px; background: linear-gradient(90deg, #c9603f 0%, #e3a93b 34%, #78BE21 68%, #3f7a0e 100%); box-shadow: inset 0 1px 1px rgba(0,0,0,.12); }
-.home-equity-scale span:first-child::before { content: "\2190  "; }
-.home-equity-scale span:last-child::after { content: "  \2192"; }
+/* No arrows: the two labels name the ends of the scale in words. */
 .home-equity-bar ol { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
 @media (min-width: 760px) { .home-equity-bar ol { grid-template-columns: repeat(4, 1fr); } }
 

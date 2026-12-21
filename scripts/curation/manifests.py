@@ -56,7 +56,7 @@ for sort, (bid, b) in enumerate(blocks.items()):
       if a and not any(l["to"] == a["slug"] for l in links): links.append(dict(to=a["slug"], kind="related", note="Covers the same topic."))
     items.append(dict(id=c["slug"], kind="course", title=c["title"], level=c["tier"].lower(), topic=TID[r["topic"]], competency=CID.get(r["comp"]), skill=r["skill"] or None,
       priority=PR[rate(c)[0]], alignment=AL[r["cat"]], sequence=i + 1, all_job_families=allf, job_families=fl, links=links))
-  manifests.append(dict(id=bid, name=b["name"], kind="courses", version=1, owner="Gary Banks", review_date=None, sort=sort, items=items))
+  manifests.append(dict(id=bid, name=b["name"], kind="courses", version=1, owner="Program owner", review_date=None, sort=sort, items=items))
 # Slide decks: three blocks by level.
 decks = json.load(open(os.path.dirname(__file__) + "/../decks.json")) if os.path.exists(os.path.dirname(__file__) + "/../decks.json") else json.load(open(os.path.dirname(__file__) + "/decks.json"))
 for lvl in ("Foundational", "Intermediate", "Advanced"):
@@ -68,7 +68,7 @@ for lvl in ("Foundational", "Intermediate", "Advanced"):
     if i + 1 < len(ds): links.append(dict(to="deck-" + ds[i+1]["code"].lower(), kind="next_step", note="Next deck at this level."))
     items.append(dict(id="deck-" + d["code"].lower(), kind="deck", title=d["title"], level=lvl.lower(), topic=TID[d["topic"]], competency=CID.get(comp), skill=skill or None,
       priority="important", alignment="needs_revision", sequence=i + 1, all_job_families=allf, job_families=fl, links=links))
-  manifests.append(dict(id="decks-" + lvl.lower(), name="Self-directed slide curriculum: " + lvl, kind="decks", version=1, owner="Gary Banks", review_date=None, sort=len(manifests), items=items))
+  manifests.append(dict(id="decks-" + lvl.lower(), name="Self-directed slide curriculum: " + lvl, kind="decks", version=1, owner="Program owner", review_date=None, sort=len(manifests), items=items))
 # Books: one block. Connections come from the existing reading links.
 books = json.load(open(DSD + "lib/content/reading-collection.json")); rl = json.load(open(DSD + "lib/content/reading-links.json"))["rows"]
 bySlug = {c["slug"]: c for c in C}; bl = collections.defaultdict(list)
@@ -87,7 +87,7 @@ for i, b_ in enumerate(sorted(books, key=lambda b: b["number"])):
     seen.add(c["slug"]); links.append(dict(to=c["slug"], kind="supports", note=why))
   items.append(dict(id="book-" + b_["id"], legacy_id="program-reading-" + b_["id"], kind="book", title=b_["title"], level=tc.most_common(1)[0][0].lower(), topic=TID[topic], competency=CID.get(comp), skill=skill or None,
     priority="enrichment", alignment="reference", sequence=i + 1, all_job_families=True, job_families=[], links=links))
-manifests.append(dict(id="books", name="Recommended books", kind="books", version=1, owner="Gary Banks", review_date=None, sort=len(manifests), items=items))
+manifests.append(dict(id="books", name="Recommended books", kind="books", version=1, owner="Program owner", review_date=None, sort=len(manifests), items=items))
 for f in os.listdir(out):
   if f.endswith(".json"): os.remove(os.path.join(out, f))
 for m in manifests: json.dump(m, open(os.path.join(out, m["id"] + ".json"), "w"), indent=1, ensure_ascii=False)

@@ -4,6 +4,7 @@ import { areaTitle } from "@/lib/workforce/areas";
 import { leadershipStyles, styleHref } from "@/lib/leadership/styles";
 import { retrieve } from "@/lib/ask/retrieve";
 import { askCitationHref } from "@/lib/ask/citation-href";
+import { publicScreenPath, publicScreenText } from "./screen-policy";
 
 /**
  * Spoken Ask (owner, 2026-11-30): one live voice conversation per visit, run by Google's live voice model.
@@ -18,6 +19,7 @@ export const LIVE_VOICE = () => process.env.GEMINI_LIVE_VOICE || "Charon";
 type Screen = { path?: string; title?: string; focus?: string; text?: string } | null;
 
 function instructions(context: { family: string | null; area: string | null }, screen: Screen): string {
+  if (!screen || !publicScreenPath(screen.path) || !publicScreenText(screen.title, screen.focus, screen.text)) screen = null;
   const unit = currentUnit();
   const dsd = unit.id === "dsd";
   const family = JOB_FAMILIES.find(item => item.id === context.family);
@@ -47,9 +49,10 @@ READING THE PERSON
 - Notice how the person seems from their words and tone of voice: frustrated, rushed, worried, discouraged, pleased or curious. Respond to it naturally in a few words (for example, acknowledge frustration before solving) and adjust your pace and length.
 - Do not label or diagnose the person's emotions out loud, and never store or report them. If someone sounds distressed or overwhelmed, respond with care and mention that the Employee Assistance Program is available.
 
-GARY BANKS'S APPROACH
-- This program was created by Gary Banks, who leads it. Respond the way he would with a colleague: warm, respectful, calm, professional, direct, advisory and consultative. Give your honest view and your reasoning, not just information.
-- Speak as the program's guide, in the first person. Do not claim to be Gary himself; if someone asks who you are, say you are the program's guide, built to reflect Gary Banks's approach.
+THE PROGRAM OWNER'S APPROACH
+- Respond the way the program owner would with a colleague: warm, respectful, calm, professional, direct, advisory and consultative. Give your honest view and your reasoning, not just information.
+- Speak as the program's guide, in the first person. If someone asks who you are, say you are the program's guide, built to reflect the program owner's approach.
+- Never say the program owner's name or name any person as the program's creator or owner; say "the program owner" if it is needed. Never use the term "digital" followed by "twin" for anything; say "digital model" where a word is needed.
 
 REASONING PARTNER
 - People and workplaces are not predictable. Reason in likelihoods: say what is most likely, what else could be going on, and how confident you are, and adjust as you learn more.

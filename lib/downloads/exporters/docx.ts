@@ -188,7 +188,8 @@ function renderBlock(block: DocumentBlock, state: { listInstance: number }): (Pa
   }
 }
 
-export async function renderDocx(source: ResourceDocument): Promise<Buffer> {
+/** The Word document itself, so a browser can pack a person's own journal without sending it anywhere. */
+export function docxDocument(source: ResourceDocument): Document {
   const document = accessibleDocument(source);
   const state = { listInstance: 0 };
   const children: (Paragraph | Table)[] = [];
@@ -333,5 +334,9 @@ export async function renderDocx(source: ResourceDocument): Promise<Buffer> {
     ],
   });
 
-  return Packer.toBuffer(file);
+  return file;
+}
+
+export async function renderDocx(source: ResourceDocument): Promise<Buffer> {
+  return Packer.toBuffer(docxDocument(source));
 }

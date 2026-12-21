@@ -5,9 +5,13 @@ import { ask, type AskProgress } from "@/lib/ask/ask";
 import { currentUnit } from "@/lib/unit";
 import { policyNavigation } from "@/lib/ask/policy-navigation";
 import { databaseConfigured } from "@/lib/db";
+import { withInteractiveDb } from "@/lib/db-interactive";
+import { buildId } from "@/lib/build-id";
 import { familyFromCookieHeader } from "@/lib/workforce/family";
 import { areaFromCookieHeader } from "@/lib/workforce/areas";
 import { moduleById } from "@/lib/leadership/development/modules";
+import { publicScreenPath } from "@/lib/ask/screen-policy";
+import { logFailure } from "@/lib/ask/log-safe";
 
 export const maxDuration = 300;
 
@@ -22,7 +26,9 @@ const Body = z.object({
   /** Asked by voice: the answer is written to be heard (owner, 2026-11-30). */
   spoken: z.boolean().optional(),
   history: z.array(z.object({ question: z.string().max(2000), answer: z.string().max(12000) })).max(3).default([]),
-  screen: z.object({ path: z.string().regex(/^\/\S{0,299}$/), title: z.string().max(300), focus: z.string().max(1500).optional(), text: z.string().max(24000).optional() }).strict().optional(),
+  screen: z.object({ path: z.string().regex(/^\/\S{0,299}$/), title: z.string().max(300), focus: z.string().max(1500).optional(), text: z.string().max(24000).optional() }).strict().optional()
+    // A screen from a personal page (the journal, settings, Ask itself) is dropped, never answered from.
+    .transform(screen => screen && publicScreenPath(screen.path) ? screen : undefined),
   attachment: z.object({ title: z.string().min(1).max(300), text: z.string().trim().min(1).max(MAX_ATTACHMENT_CHARACTERS), note: z.string().max(2000).optional() }).optional(),
 });
 
@@ -65,10 +71,11 @@ export async function POST(request: Request) {
         let open = true;
         const send = (line: unknown) => { if (open) { try { controller.enqueue(encoder.encode(JSON.stringify(line) + "\n")); } catch { open = false; } } };
         try {
-          const result = await ask(parsed.data.question, parsed.data.history, (event: AskProgress) => send(event), { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen, spoken: parsed.data.spoken });
-          send({ type: "done", ...links, answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings });
+          // Every database statement of this answer has a time limit (lib/db-interactive.ts).
+          const result = await withInteractiveDb(() => ask(parsed.data.question, parsed.data.history, (event: AskProgress) => send(event), { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen, spoken: parsed.data.spoken }));
+          send({ type: "done", ...links, answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: { ...result.timings, build: buildId() } });
         } catch (error) {
-          console.error("ask failed", error);
+          logFailure("ask_failed", error, parsed.data.question);
           send({ type: "error", error: "An answer could not be completed. Please try again." });
         } finally { open = false; try { controller.close(); } catch { /* already closed */ } }
       },
@@ -77,10 +84,10 @@ export async function POST(request: Request) {
   }
 
   try {
-    const result = await ask(parsed.data.question, parsed.data.history, undefined, { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen, spoken: parsed.data.spoken });
-    return NextResponse.json({ ...links, answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: result.timings });
+    const result = await withInteractiveDb(() => ask(parsed.data.question, parsed.data.history, undefined, { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen, spoken: parsed.data.spoken }));
+    return NextResponse.json({ ...links, answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: { ...result.timings, build: buildId() } });
   } catch (error) {
-    console.error("ask failed", error);
+    logFailure("ask_failed", error, parsed.data.question);
     return NextResponse.json({ error: "An answer could not be completed. Please try again." }, { status: 502 });
   }
 }

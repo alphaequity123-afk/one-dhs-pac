@@ -1,4 +1,5 @@
 import { rolePrompts } from "@/lib/workforce/brief-goals";
+import { resourceCount } from "@/lib/kb/list-labels";
 import { PageBand } from "@/components/page-band";
 import Link from "next/link";
 import { byUnit, currentUnit } from "@/lib/unit";
@@ -71,7 +72,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       <h2 id="work-resources-title">Guidance and resources by competency</h2>
       <p>Open a subject to explore selected resources relevant to this role.</p>
       {byCompetency.map(c => <details className="work-competency" key={c.id} id={`c-${c.id}`}>
-        <summary>{c.title}<span className="meta">{c.items.length} resources</span></summary>
+        <summary>{c.title}<span className="meta">{resourceCount(c.items.length)}</span></summary>
         <p className="meta">{c.definition}</p>
         <ul className="list">{c.items.map(r => <li key={r.slug}>
           <Link href={`/r/${r.slug}`}><strong>{r.title}</strong></Link>

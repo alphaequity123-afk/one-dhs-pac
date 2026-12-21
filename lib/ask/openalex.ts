@@ -1,6 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { isSafeResearchQuery } from "./search-policy";
+import { failureCode, failureStatus, searched, type Searched, type SearchStatus } from "./search-status";
 
 /**
  * Published research for Ask, from OpenAlex (https://openalex.org), an open index of scholarly work.
@@ -8,6 +9,8 @@ import { isSafeResearchQuery } from "./search-policy";
  * Only a few topic words are sent, never the question itself. Nothing is stored beyond a short-lived cache in memory.
  * ASK_RESEARCH=off turns it off. See docs/ASK-RESEARCH-SOURCES.md for the limits this is written to.
  */
+/** The studies found, with how the search went (`status`), so "no studies matched" can be told from "OpenAlex could not be reached". */
+export type ResearchResult = Searched<ResearchWork>;
 export type ResearchWork = { id: string; title: string; authors: string[]; year: number | null; source: string | null; type: string | null; doi: string | null; url: string; openAccessUrl: string | null; citedBy: number; abstract: string };
 
 type Env = Record<string, string | undefined>;
@@ -96,19 +99,27 @@ function spend(now: number, env: Env): boolean {
   return true;
 }
 
+/** What each outcome in the log means for the person asking. */
+const STATUS: Record<string, SearchStatus> = {
+  ok: "ok", cached: "ok", none: "no_results", disabled: "disabled", unsafe_query: "filtered", over_budget: "limit_reached", allowance_spent: "limit_reached",
+  timeout: "timeout", not_reachable: "not_reachable", refused: "error", invalid_payload: "error", failed: "error",
+};
+
 /**
  * Never throws and never waits past its time limit: when OpenAlex is slow, down, over its allowance or sends
- * something unexpected, the result is no research and Ask answers without it. The log line carries no question text.
+ * something unexpected, the result is no research and Ask answers without it. The result says which of those it
+ * was (`status`), and so does the one log line, which carries no question text.
  */
-export async function searchResearch(query: string, deps: ResearchDeps = {}): Promise<ResearchWork[]> {
+export async function searchResearch(query: string, deps: ResearchDeps = {}): Promise<ResearchResult> {
   const env = deps.env ?? process.env, now = deps.now ?? Date.now, send = deps.fetch ?? fetch;
   const sleep = deps.sleep ?? ((ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms)));
   const started = now(), deadline = started + (deps.timeoutMs ?? 6000);
-  const done = (outcome: string, works: ResearchWork[] = [], status?: number) => {
-    console.info(JSON.stringify({ event: "ask_research_search", outcome, ...(status ? { status } : {}), ms: now() - started, found: works.length, used_today: state.used }));
-    return works;
+  const done = (outcome: string, works: ResearchWork[] = [], httpStatus?: number, reason?: string) => {
+    const status: SearchStatus = (outcome === "ok" || outcome === "cached") && !works.length ? "no_results" : STATUS[outcome] ?? "error";
+    console.info(JSON.stringify({ event: "ask_research_search", outcome, status, ...(httpStatus ? { http_status: httpStatus } : {}), ...(reason ? { reason } : {}), ms: now() - started, found: works.length, used_today: state.used }));
+    return searched(works, status);
   };
-  if (!researchEnabled(env)) return [];
+  if (!researchEnabled(env)) return done("disabled");
   // The same guard that builds the query is applied again here, so nothing else can reach the request.
   if (!isSafeResearchQuery(query)) return done("unsafe_query");
   const cached = state.cache.get(query);
@@ -145,6 +156,9 @@ export async function searchResearch(query: string, deps: ResearchDeps = {}): Pr
     }
     return done("refused", [], status);
   } catch (error) {
-    return done(error instanceof Error && /abort|timeout/i.test(`${error.name} ${error.message}`) ? "timeout" : "failed", [], status || undefined);
+    // A request that never got an answer is a network problem or a timeout, not "no studies found". The reason is an
+    // error code such as ENOTFOUND or ETIMEDOUT, never the query.
+    const why = failureStatus(error);
+    return done(why === "timeout" ? "timeout" : why === "not_reachable" ? "not_reachable" : "failed", [], status || undefined, failureCode(error));
   }
 }

@@ -5,6 +5,7 @@ import { sql, databaseConfigured } from "@/lib/db";
 import { Unavailable } from "@/components/unavailable";
 import { decideFinding, importEvaluation, recordOwnerReview, reviewEvaluation, runChecks, setAutomation } from "./actions";
 import { FEEDBACK_CATEGORIES } from "@/lib/quality/model";
+import { withoutOwnerName } from "@/lib/owner-name";
 
 export const dynamic='force-dynamic';
 export const maxDuration=300;
@@ -31,7 +32,7 @@ export default async function QualityPage({searchParams}:{searchParams:Promise<{
   return <div className="shell">
     <p className="crumbs"><Link href="/manage">Manage resources</Link> › Quality and improvement</p>
     <h1>Quality and improvement</h1>
-    <p>Review evidence from both applications, choose useful improvements, and record what changed. Gary Banks owns content maintenance and the quarterly review.</p>
+    <p>Review evidence from both applications, choose useful improvements, and record what changed. The program owner maintains content and leads the quarterly review.</p>
     {params.message?<p role="status">{params.message.slice(0,500)}</p>:null}
     <section aria-labelledby="quality-checks"><h2 id="quality-checks">Automatic checks</h2>
       <p>{enabled?'Enabled':'Paused'}. Checks inspect catalog health, possible overlap and a small batch of publisher sources. They prepare findings without changing published content. These checks make no paid service calls.</p>
@@ -80,6 +81,6 @@ export default async function QualityPage({searchParams}:{searchParams:Promise<{
       <ul>{reviews.map(row=><li key={row.id}>{row.scope}: completed {date(row.completed_at)}; next review due {String(row.next_review_due).slice(0,10)}. {row.note}</li>)}</ul>
     </section>
     <details><summary>Recent inspection runs</summary><ul>{runs.map(row=><li key={row.id}>{date(row.started_at)}: {row.status}<pre style={{whiteSpace:'pre-wrap'}}>{JSON.stringify(row.summary,null,2)}</pre></li>)}</ul></details>
-    <details><summary>Recent owner decisions</summary><ul>{history.map((row,i)=><li key={i}>{date(row.created_at)} · {row.actor}: {row.action}. {row.note}</li>)}</ul></details>
+    <details><summary>Recent owner decisions</summary><ul>{history.map((row,i)=><li key={i}>{date(row.created_at)} · {withoutOwnerName(row.actor)}: {row.action}. {withoutOwnerName(row.note??"")}</li>)}</ul></details>
   </div>;
 }

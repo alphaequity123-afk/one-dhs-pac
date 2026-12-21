@@ -26,7 +26,7 @@ export function FullTutorial({ appName = "One DHS" }: { appName?: string }) {
     <h3>Using {appName} in your work: three guided scenarios</h3>
     <p>Follow a supervisor, an analyst, and a public-service employee through three fictional work situations. Each demonstration includes short steps, a chance to practice and feedback to compare with your response.</p>
     <h4>After this tutorial, you can:</h4>
-    <ul><li>Frame a focused work question in Ask.</li><li>Review the answer, sources and important limits.</li><li>Find a relevant job family, pathway and guided practice.</li><li>Refine working notes and check the next step before applying it.</li></ul>
+    <ul className="plain-list"><li>Frame a focused work question in Ask.</li><li>Review the answer, sources and important limits.</li><li>Find a relevant job family, pathway and guided practice.</li><li>Refine working notes and check the next step before applying it.</li></ul>
     <p id="tutorial-player-help">Start when you are ready. Use the video controls to pause, adjust volume, hide or show the captions under the video, or view fullscreen. The complete written tutorial below includes every teaching point and practice prompt; you can work through it at your own pace.</p>
     <video ref={player} onLoadedMetadata={() => { if (player.current && pendingSeek.current !== null) { player.current.currentTime = pendingSeek.current; pendingSeek.current = null; } }} controls playsInline preload="none" width={1600} height={900} poster={`${file}.upscaled-4k.webp`} style={{ width: "100%", height: "auto", background: "#003865" }} aria-label={`Using ${appName} in your work: complete narrated tutorial`} aria-describedby="tutorial-player-help" onError={() => setMessage("The video could not be loaded. You can read the complete tutorial below or try loading the page again.")}>
       <source src={`${file}.mp4`} type="video/mp4" />
@@ -46,7 +46,7 @@ export function FullTutorial({ appName = "One DHS" }: { appName?: string }) {
           {/* Accessibility (WCAG 2.4.6): every chapter uses the same step names, so the chapter is named for
               screen readers. Nothing visible changes. */}
           <h5>{scene.title}<span className="sr-only">{`: ${chapter.title}`}</span></h5>
-          <button className="tool" type="button" onClick={() => void playFrom(scene.start, `${scene.chapter}: ${scene.title}`)} aria-label={`Play ${scene.chapter}: ${scene.title}, starts at ${spokenTime(scene.start)}`}>Play this step ({formatTime(scene.start)})</button>
+          <button className="tool" type="button" onClick={() => void playFrom(scene.start, `${scene.chapter}: ${scene.title}`)} aria-label={`Watch this step (${formatTime(scene.start)}): ${scene.chapter}, ${scene.title}, starts at ${spokenTime(scene.start)}`}>Watch this step ({formatTime(scene.start)})</button>
           <ul>{scene.bullets.map(point => <li key={point}>{point}</li>)}</ul>
           <p>{scene.narration.replaceAll("One DHS", appName)}</p>
           {scene.practice_seconds ? <p><strong>Time to reflect.</strong> The recording allows {scene.practice_seconds} seconds here. Pause it if you need more time, or continue with this written version at your own pace.</p> : null}

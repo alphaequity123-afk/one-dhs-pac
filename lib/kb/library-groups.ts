@@ -15,12 +15,12 @@ export const COLLECTION_DESCRIPTIONS: Record<string, string> = {
   "curricula-water-we-swim-in-self-directed": "Courses built on real service and workplace situations, at three levels.",
   "staff-library": "Find practical guidance for meetings, communication, access and everyday workplace decisions.",
   "disability-services-policies": "Explore policies and guidance that shape disability services.",
-  "equity-policy-and-framework": "Review the policy and framework that guide the programâ€™s equity work.",
+  "equity-policy-and-framework": "Review the policy and framework that guide the program’s equity work.",
   "equity-data": "Explore data resources to inform questions about equity and access.",
   "minnesota-communities": "Learn about Minnesota communities, their histories, perspectives and experiences.",
   "community-organizations": "Browse organization profiles to learn about community services and areas of work.",
   "community-outreach": "Explore organizations connected with DSD and their work with people with disabilities.",
-  "program-foundation": "Understand the programâ€™s purpose, approach and supporting materials.",
+  "program-foundation": "Understand the program’s purpose, approach and supporting materials.",
   "cultural-calendar": "Explore cultural observances and dates with context for learning and planning.",
   "reading-collection": "Browse books and reading summaries that offer perspectives on culture, identity and equity.",
 };
@@ -43,5 +43,7 @@ export function groupLibraryCollections<T extends { id: string }>(collections: T
 /** Display names that replace a stored collection title. */
 export const COLLECTION_TITLES: Record<string, string> = {
   "curricula-water-we-swim-in-self-directed": "Practice for the Moments That Matter",
+  // One name for the page and its collection everywhere a person sees it.
+  "minnesota-communities": "Minnesota Communities",
 };
 export function collectionTitle(id: string, title: string) { return COLLECTION_TITLES[id] ?? title; }

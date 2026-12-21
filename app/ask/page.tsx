@@ -30,7 +30,11 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
   const practice = practicePath && Object.hasOwn(PRACTICE_ASK_QUESTIONS, practicePath) ? practicePath : undefined;
   const legacyPrefixes: Record<string, string> = { resource: "/resources", reading: "/source-reading", podcast: "/podcasts" };
   const legacyResource = legacyKind && Object.hasOwn(legacyPrefixes, legacyKind) && legacyId && /^[a-z0-9][a-z0-9-]{0,199}$/i.test(legacyId) ? { kind: legacyKind, id: legacyId, href: `${legacyPrefixes[legacyKind]}/${legacyId}` } : undefined;
-  const selectedResource = resourceSlug && databaseConfigured() ? await getPublishedResource(resourceSlug).catch(error => { console.error("ask: starting resource could not be loaded", error instanceof Error ? error.message : error); return undefined; }) : undefined;
+  // "Looked up and not there" is kept apart from "could not be checked": only the first removes the way back.
+  const resourceLookup = resourceSlug && databaseConfigured() ? await getPublishedResource(resourceSlug).then(found => ({ found }), error => { console.error("ask: starting resource could not be loaded", error instanceof Error ? error.message : error); return undefined; }) : undefined;
+  const selectedResource = resourceLookup?.found;
+  const resourceMissing = Boolean(resourceLookup && !resourceLookup.found);
+  const returnSlug = resourceMissing ? undefined : resourceSlug;
   const resourceTitle = selectedResource?.title.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 180);
   const communityName = communitySlug?.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
   const suggested = resourceTitle ? byUnit({ dhs: `How can I apply the guidance in ${resourceTitle} to my work?`, dsd: `How can I apply the guidance in ${resourceTitle} to Disability Services Division work, with a concrete example and clear distinctions between requirements and suggestions?` })
@@ -42,7 +46,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
   const resourceContext = new URLSearchParams({ ...(path ? { path: path.id } : {}), ...(family ? { family: family.id } : {}) }).toString();
   const returnTarget = racismLesson ? { kind: "practice" as const, id: `racism-practice:${racismLesson.id}`, href: `${lessonHref(racismLesson.id)}#practice` } : learningTopic === "organizational-culture-dsd" ? { kind: "practice" as const, id: "dsd-organizational-culture", href: "/learn/leadership/development/organizational-culture-dsd#work-tool" } : leadership ? { kind: "practice" as const, id: `leadership:${leadership.id}`, href: `${moduleHref(leadership.id)}#work-tool` } : practice ? { kind: "practice" as const, id: practice, href: `${practiceReturn}${practiceContext ? `?${practiceContext}` : ""}` }
     : legacyResource ? { kind: "resource" as const, id: `${legacyResource.kind}:${legacyResource.id}`, href: legacyResource.href }
-    : resourceSlug ? { kind: "resource" as const, id: resourceSlug, href: `/r/${resourceSlug}${resourceContext ? `?${resourceContext}` : ""}` }
+    : returnSlug ? { kind: "resource" as const, id: returnSlug, href: `/r/${returnSlug}${resourceContext ? `?${resourceContext}` : ""}` }
     : communitySlug ? { kind: "community" as const, id: `${communitySlug}${communitySection ? `:${communitySection}` : ""}`, href: `/minnesota-communities/${communitySlug}${communitySection ? `/${communitySection}` : ""}` } : undefined;
   return <div className="shell ask-page">
     <h1>Ask</h1>
@@ -52,7 +56,8 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
     {practice ? <p><Link href={`${practiceReturn}${practiceContext ? `?${practiceContext}` : ""}`}>Return to practice</Link></p> : null}
     {communitySlug ? <p><Link href={`/minnesota-communities/${communitySlug}${communitySection ? `/${communitySection}` : ""}`}>Return to community brief</Link></p> : null}
     {legacyResource ? <p><Link href={legacyResource.href}>Return to resource</Link></p> : null}
-    {resourceSlug ? <p><Link href={`/r/${resourceSlug}${resourceContext ? `?${resourceContext}` : ""}`}>Return to resource</Link></p> : null}
+    {returnSlug ? <p><Link href={`/r/${returnSlug}${resourceContext ? `?${resourceContext}` : ""}`}>Return to resource</Link></p> : null}
+    {resourceMissing ? <p>The resource this link refers to could not be found. You can still ask your question here, or <Link href="/library">look for the resource in the Library</Link>.</p> : null}
     {path ? <p><Link href={learningHref({ task: path.id, family: family?.id })}>Return to {path.title}</Link></p> : null}
     {learningTopic ? <p>Learning context: <Link href={racismLesson ? lessonHref(racismLesson.id) : learningTopic === "tone-policing" ? "/learn/leadership/development/tone-policing" : learningTopic === "community-intersectionality" ? "/learn/leadership/development/community-intersectionality" : learningTopic === "organizational-culture-dsd" ? "/learn/leadership/development/organizational-culture-dsd" : "/learn/leadership/development/communication"}>Return to {racismLesson ? racismLesson.title : learningTopic === "tone-policing" ? "tone policing" : learningTopic === "community-intersectionality" ? "intersectionality, community and disability" : learningTopic === "organizational-culture-dsd" ? "workplace norms" : "intercultural communication"}</Link></p> : null}
     {q && !draft ? <AutoAsk /> : null}
