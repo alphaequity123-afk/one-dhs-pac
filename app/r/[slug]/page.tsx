@@ -14,7 +14,10 @@ import { deepCourse } from "@/lib/leadership/deep";
 import { developmentResourceHref } from "@/lib/kb/development-resources";
 import { leadershipCourseHref } from "@/lib/kb/leadership-resources";
 import { databaseConfigured } from "@/lib/db";
-import { getPublishedResource, publishedChildren, publishedChildrenWithText } from "@/lib/kb/resources";
+import { getPublishedResource, publishedChildren, publishedChildrenWithHash, publishedChildrenWithText } from "@/lib/kb/resources";
+import { riseCourseFile } from "@/lib/rise/store";
+import { riseCourseData, riseLessonData } from "@/lib/rise/page";
+import { RiseCourseOverview, RiseLessonView } from "@/components/rise/rise-course";
 import { currentOwner } from "@/lib/auth";
 import { kindLabel, tierLabel } from "@/lib/labels";
 import { Unavailable } from "@/components/unavailable";
@@ -91,6 +94,15 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const added = findAddedCourse(resource.slug);
   if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{engagementContext}{learningContext}{pills}{downloads}{ownerLink}</>} references={resourceReferences(resource, added.course.sources)} after={<>{practice}{applied}</>} />;
   const sourceLinks = await publishedSourceLinks(resource.body);
+  // Catalog courses read as Rise-style lessons (owner direction 2026-12-20) while the published text is the text the
+  // lesson blocks were checked against; an edited lesson, or one without blocks, keeps the reading view below.
+  const riseFile = !community && (resource.kind === "course" || resource.kind === "lesson") ? riseCourseFile(resource.legacy_href) : null;
+  const riseParent = resource.kind === "lesson" ? resource.parent_id : resource.id;
+  // If the lesson list cannot be read, the page stays in the reading view rather than failing.
+  const riseLessons = riseFile && riseParent ? await publishedChildrenWithHash(riseParent).catch(() => []) : [];
+  const wholeSummaries = riseLessons.map(lesson => ({ ...lesson, title: withoutRetiredLabels(lesson.title), summary: wholeSentences(withoutRetiredLabels(lesson.summary).replace(/^\s*[-*•]\s+/, "")) }));
+  const riseCourse = resource.kind === "course" ? riseCourseData(riseFile, resource, wholeSummaries, sequenceQuery) : null;
+  const riseLesson = resource.kind === "lesson" ? riseLessonData(riseFile, resource, wholeSummaries, sequenceQuery) : null;
   const hero = resourceImage(resource.legacy_href);
   const intro = splitLead(resource.summary);
   // Long readings open in a Brief made of their own sentences, with Working (very long readings) and Full a click away.
@@ -158,15 +170,16 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     {resource.slug === 'stay-and-exit-interviews--practice-conversation' ? <p><Link href="/courses/stay-and-exit-interviews/se-how">Open the interactive lesson and listen to the practice example</Link></p> : null}
     {resource.legacy_id?.startsWith('manual-companion:') ? <p><Link href={`/practice/manual-companion?section=manual&page=${encodeURIComponent(resource.legacy_id.slice('manual-companion:'.length))}`}>Open this job aid in the Practice Companion</Link></p> : null}
     <ResourceSources references={resourceReferences(resource)} />
+    {riseLesson ? <RiseLessonView key={resource.slug} course={riseLesson.nav} lessonId={riseLesson.lessonId} blocks={riseLesson.blocks} sources={riseLesson.sources} links={sourceLinks} format={riseLesson.format} /> : null}
     {community ? <BriefPractice slug={resource.parent_slug?.startsWith("community-") ? resource.parent_slug : resource.slug} title={resource.title} />
       : resource.kind === "course" || resource.kind === "lesson"
         ? <InPractice key={resource.slug} subject={resource.title} context={resource.parent_title ?? resource.slug} objective={resource.summary} objectiveShown={!intro.rest} />
         : null}
-    {children.length ? <>
+    {riseCourse ? <RiseCourseOverview course={riseCourse} /> : children.length ? <>
       <h2>{resource.kind === "course" ? "Lessons" : "In this resource"}</h2>
       <ol className="list" style={{ listStyle: "decimal", paddingLeft: "2.75rem" }}>{children.map(child => <li key={child.slug}><Link href={`/r/${child.slug}${sequenceQuery}`}><strong>{sentenceCase(child.title)}</strong></Link><p>{wholeSentences(child.summary.replace(/^\s*[-*•]\s+/, ""))}</p>{child.kind === "lesson" && child.legacy_href && /^\/courses\/[^/]+\/[^/]+/.test(child.legacy_href) ? <p><Link href={child.legacy_href}>Open the interactive lesson</Link></p> : null}</li>)}</ol>
     </> : null}
-    {paragraphs.length && resource.body.trim() !== resource.summary.trim() ? children.length ? <details className="transcript resource-context" open={Boolean(depthReading)}>
+    {riseLesson ? null : paragraphs.length && resource.body.trim() !== resource.summary.trim() ? children.length ? <details className="transcript resource-context" open={Boolean(depthReading)}>
       <summary>{resource.kind === "course" ? "Read the course overview and context" : "Read the full resource and context"}</summary>
       {/* A reading with a Brief opens on it here too, so the short version is in view under the list of parts. */}
       <div className="reading resource-body">{depthReading ?? <ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} />}</div>
