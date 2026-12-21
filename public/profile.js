@@ -139,8 +139,9 @@ function el(tag, attrs = {}, ...children) {
 }
 
 /**
- * The welcome on a home page. First visit: a quiet card that asks whose device this is and, optionally,
- * what to call the person. It never takes focus, never covers the page, and closes with Not now or Escape.
+ * The welcome on a home page. First visit: one quiet line offering a greeting by name (owner, 2026-12-21: a calmer
+ * landing page). Choosing it opens the card that asks whose device this is and, optionally, what to call the
+ * person. Neither takes focus on arrival, covers the page or stays after Not now or Escape.
  * On a personal device afterwards: a greeting, where they left off and one suggestion. Otherwise nothing.
  */
 export function welcome(root, unit) {
@@ -163,6 +164,22 @@ export function welcome(root, unit) {
 
   function firstVisit() {
     const id = "pw-" + Math.random().toString(36).slice(2, 8);
+    const open = el("button", { type: "button", className: "pw-primary" }, "Set up a greeting");
+    const skip = el("button", { type: "button", className: "pw-quiet" }, "Not now");
+    const invite = el("section", { className: "pw-invite", "aria-labelledby": id + "-invite" },
+      el("p", { id: id + "-invite", className: "pw-invite-text" }, el("strong", {}, "Welcome. "), "On a device that’s yours, we can greet you by name. It stays in this browser."),
+      el("div", { className: "pw-actions" }, open, skip));
+    root.append(invite);
+    skip.addEventListener("click", () => { if (setProfile(unit, { mode: "skip" })) draw(true); });
+    invite.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      event.preventDefault();
+      if (setProfile(unit, { mode: "skip" })) draw(true);
+    });
+    open.addEventListener("click", () => { invite.remove(); fullCard(id); root.querySelector("input[name=device]")?.focus(); });
+  }
+
+  function fullCard(id) {
     const status = el("p", { className: "pw-status", role: "status" });
     const name = el("input", { id: id + "-name", name: "name", type: "text", maxlength: String(NAME_LIMIT), autocomplete: "off", spellcheck: "false", dir: "auto", "aria-describedby": id + "-hint" });
     const option = (value, title, detail, checked) => el("label", { className: "pw-option" },

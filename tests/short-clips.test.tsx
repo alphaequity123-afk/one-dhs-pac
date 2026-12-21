@@ -83,7 +83,9 @@ describe("Short clips are shown as words, not players", () => {
     for (const [view, sentence] of examples) {
       const main = render(view).split("</main>")[0];
       expect(main, view).toContain(sentence);
-      expect(main.slice(main.indexOf(sentence) - 400, main.indexOf(sentence)), view).not.toContain("<details");
+      // Owner, 2026-12-21 (calm pages, nothing removed): each example opens from one line that names it.
+      const before = main.slice(Math.max(0, main.indexOf(sentence) - 600), main.indexOf(sentence));
+      expect(before, view).toMatch(/<details class="guided-open"><summary>(A short example|Watch): [^<]+<\/summary>/);
     }
   });
 
