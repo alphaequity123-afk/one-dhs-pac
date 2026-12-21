@@ -84,8 +84,10 @@ describe("moved reference and hub pages", () => {
     }
   });
 
-  it("leave /program/reflection and the CLAS and intercultural lessons with the original application", () => {
-    for (const path of ["/program/reflection", "/learn/clas/curriculum", "/learn/clas/curriculum/03", "/learn/clas/collection", "/learn/intercultural/curriculum/02", "/equity-policy/analysis"]) expect(appRoute(path), path).toBeNull();
+  it("leave /program/reflection and /equity-policy/analysis with the original application", () => {
+    for (const path of ["/program/reflection", "/equity-policy/analysis"]) expect(appRoute(path), path).toBeNull();
+    // The CLAS and intercultural lessons moved at step 9 (tests/clas-intercultural-lessons.test.tsx).
+    for (const path of ["/learn/clas/curriculum", "/learn/clas/curriculum/03", "/learn/clas/collection", "/learn/intercultural/curriculum/02"]) expect(appRoute(path), path).not.toBeNull();
   });
 
   it("keep every item each original hub listed", () => {
