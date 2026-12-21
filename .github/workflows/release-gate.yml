@@ -36,6 +36,8 @@ jobs:
         run: npm ci
       - name: Prepare the knowledge base (as the Railway build does)
         run: npm run kb:build
+      - name: Assemble recordings the build assembles (npm prebuild)
+        run: npm run prebuild
       - name: Type check
         run: npx tsc --noEmit -p .
       - name: Full test suite
