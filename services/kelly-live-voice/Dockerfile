@@ -91,4 +91,5 @@ EXPOSE 8080
 # Ready once both models are loaded and warmed (about a minute); /health says "ready": true from then on.
 HEALTHCHECK --interval=15s --timeout=5s --start-period=180s --retries=3 \
   CMD python -c "import json,urllib.request,os,sys; r=json.load(urllib.request.urlopen(f'http://127.0.0.1:{os.environ.get(\"PORT\",\"8080\")}/health')); sys.exit(0 if r.get('ready') else 1)"
-CMD ["sh", "-c", "exec uvicorn app:app --host 0.0.0.0 --port ${PORT} --workers 1 --timeout-keep-alive 30"]
+# "::" listens on IPv6 and IPv4 alike (Railway's private network is IPv6).
+CMD ["sh", "-c", "exec uvicorn app:app --host :: --port ${PORT} --workers 1 --timeout-keep-alive 30"]
