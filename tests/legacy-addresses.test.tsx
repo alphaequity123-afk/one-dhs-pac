@@ -370,6 +370,11 @@ describe.runIf(existsSync(resourcesFile) && existsSync("data/rise/_videos.json")
     }
   });
 
+  it("stores each lesson as the page shows it, so the reviewed source-link repairs leave it in the course layout", async () => {
+    const { repairSourceLinks } = await import("@/lib/kb/external-link-repairs");
+    expect(added.filter(r => r.kind === "lesson" && repairSourceLinks(r.body) !== r.body).map(r => r.slug)).toEqual([]);
+  });
+
   it("keeps each lesson's discussion video at its address, with captions and the conversation", () => {
     const videos = JSON.parse(readFileSync("data/rise/_videos.json", "utf8")) as Record<string, { src: string; captions: string; transcript: string[] }>;
     expect(Object.keys(videos)).toHaveLength(87);
