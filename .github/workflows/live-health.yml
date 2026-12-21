@@ -1,0 +1,131 @@
+# The nightly live health check (owner, 2026-12-21: pressure-test both live sites every night and flag breakage).
+# Read-only and gentle: a few requests at a time, two Ask questions a site. For each site it checks the library
+# index, crawls up to 400 pages and the files they link to, opens 15 key pages in Chromium on a desktop and an iPhone
+# screen, measures time to first byte (and a burst of 10), and asks Ask two fixed questions.
+#
+# Scheduled workflows run only from the repository's default branch (main), so this file lives on main. The checker
+# itself (scripts/live-health/check.ts) lives with each application, so each site is checked by the code on its own
+# release branch: release/one-dsd-2027 for One DSD and release/one-dhs-2027 for One DHS.
+#
+# Results: the job summary of each run, and the raw results as a run artifact (kept 14 days). When a site fails,
+# the issue "Live health check failed: <site>" is opened, or updated if it is already open; it closes itself when a
+# later run passes.
+name: Live health
+
+on:
+  schedule:
+    - cron: "17 8 * * *"   # every night, 2:17 a.m. in Minnesota (winter; 3:17 a.m. in summer)
+  workflow_dispatch:
+    inputs:
+      site:
+        description: "Which site to check"
+        type: choice
+        options: [both, dsd, dhs]
+        default: both
+      ask:
+        description: "Ask questions a site (2, or 0 to skip Ask)"
+        type: choice
+        options: ["2", "0"]
+        default: "2"
+      scripts_ref:
+        description: "Take the checker from this branch instead of the site's release branch (for trying a change)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read   # to check out the checker from the release branch
+  issues: write    # to open, update and close the "Live health check failed" issue
+
+concurrency:
+  group: live-health
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ${{ fromJSON((inputs.site == 'dsd' && '["dsd"]') || (inputs.site == 'dhs' && '["dhs"]') || '["dsd","dhs"]') }}
+    env:
+      SITE_BASE: ${{ matrix.site == 'dsd' && 'https://dsd.peopleaccessculture.com' || 'https://dhs.peopleaccessculture.com' }}
+      SITE_ALSO: ${{ matrix.site == 'dhs' && '--also https://one-dhs-2027-production.up.railway.app' || '' }}
+      SITE_NAME: ${{ matrix.site == 'dsd' && 'One DSD' || 'One DHS' }}
+      SCRIPTS_REF: ${{ inputs.scripts_ref || format('release/one-{0}-2027', matrix.site) }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SCRIPTS_REF }}
+          sparse-checkout: |
+            scripts/live-health
+            scripts/smoke
+            evals/ask
+      - name: Confirm the checker is on ${{ env.SCRIPTS_REF }}
+        id: ready
+        run: |
+          if [ ! -f scripts/live-health/check.ts ]; then
+            echo "The live health checker is not on $SCRIPTS_REF yet, so $SITE_NAME was not checked." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --no-save --no-package-lock --no-audit --no-fund playwright@1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Check ${{ env.SITE_NAME }}
+        id: check
+        continue-on-error: true
+        env:
+          PLAYWRIGHT_DIR: ${{ runner.temp }}/pw
+        run: node scripts/live-health/check.ts --base "$SITE_BASE" $SITE_ALSO --ask "${{ inputs.ask || '2' }}" --out live-health --run-url "$RUN_URL"
+      - name: Write the job summary
+        if: always() && steps.ready.outcome == 'success'
+        run: cat live-health/summary.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "The check stopped before it could write a summary. See the log of the Check step." >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the raw results
+        if: always() && steps.ready.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-health-${{ matrix.site }}
+          path: live-health/
+          retention-days: 14
+          if-no-files-found: ignore
+      # One issue a site: opened on the first failure, updated (not duplicated) while it keeps failing, closed when
+      # a run passes. Only this workflow's own token is used.
+      - name: Open, update or close the issue
+        if: always() && !cancelled() && steps.ready.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ steps.check.outcome }}
+        run: |
+          host="${SITE_BASE#https://}"
+          export TITLE="Live health check failed: $host"
+          numbers=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --paginate --jq '.[] | select(.pull_request == null and .title == env.TITLE) | .number')
+          number="${numbers%%$'\n'*}"
+          today=$(date -u '+%Y-%m-%d')
+          if [ "$OUTCOME" = "success" ]; then
+            if [ -n "$number" ]; then
+              gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body "Passed on $today, so this issue is closed. [The passing run]($RUN_URL)."
+              gh issue close "$number" --repo "$GITHUB_REPOSITORY"
+            fi
+            exit 0
+          fi
+          {
+            if [ -f live-health/summary.md ]; then cat live-health/summary.md; else
+              echo "## ❌ Live health check: $host"; echo; echo "The check stopped before it could write a summary. [This run]($RUN_URL)."; fi
+            echo
+            echo "_This issue is kept up to date by the nightly live health check (.github/workflows/live-health.yml) and closes itself when a later check passes. The raw results are attached to the run._"
+          } > issue.md
+          problems=$(grep -m1 -oE '[0-9]+ problems? found' live-health/summary.md 2>/dev/null || echo "the check did not finish")
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --body-file issue.md
+            gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body "Still failing on $today: $problems. [This run]($RUN_URL)."
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file issue.md
+          fi
+      - name: Fail the run when the site failed
+        if: steps.check.outcome != 'success'
+        run: exit 1
