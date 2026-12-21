@@ -182,10 +182,15 @@ describe("Find the right person", () => {
       expect(decision.destinations.flatMap(d => d.links.map(link => `/support/directory/${link.id}`))).toEqual(row.links);
     }
   });
-  it("on One DHS never asks about DSD work", () => {
-    const decision = routeSupport({ role: "staff_member", area: RIGHT_PERSON.areas[0].id, urgency: "exploratory", eligibility: "self_attested_dsd", dsdView: false })!;
-    expect(decision.dsd).toBe(false);
-    expect(decision.heading).toBe(RIGHT_PERSON.copy.oneDhsDecisionLabel);
+  it("asks whether the work is within DSD on both sites, as the original did", () => {
+    expect(readFileSync(join(ROOT, "app/support/right-person/page.tsx"), "utf8")).toContain("<RightPerson dsdView />");
+    const outside = routeSupport({ role: "staff_member", area: RIGHT_PERSON.areas[0].id, urgency: "exploratory", eligibility: "not_dsd", dsdView: true })!;
+    expect(outside.heading).toBe(RIGHT_PERSON.copy.oneDhsDecisionLabel);
+  });
+  it("keeps the facts about training DHS asks of all staff, said invitingly", () => {
+    for (const id of ["start-here", "policy-data-decisions"]) expect(plainText(docs.get(`/learn/collections/${id}`)!.blocks)).toContain("Asked of all DHS staff");
+    for (const page of ["/learn/diversity", "/learn/emotions-and-values", "/learn/intercultural"]) expect(plainText(docs.get(page)!.blocks)).toContain("DHS asks staff to complete assigned training");
+    expect(readFileSync(join(ROOT, "components/reference/collaboration-page.tsx"), "utf8")).toContain("DHS asks staff to complete assigned training");
   });
   it("links only to directory entries that exist", () => {
     for (const source of RIGHT_PERSON.sources) expect(appRoute(`/support/directory/${source.id}`), source.id).not.toBeNull();
