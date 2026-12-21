@@ -5,3 +5,5 @@ node_modules
 data/kb/resources.jsonl
 output
 *.tsbuildinfo
+# Separate services (their own images and Dockerfiles) are not part of the web application's image.
+services
