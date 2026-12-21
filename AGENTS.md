@@ -91,6 +91,21 @@ Two wording rules:
 
 Calm, not sterile. Pages should start light and deepen as people explore. They must still offer enough ways in for more than 2,000 DHS staff, and about 200 in DSD, across many professions; job families are one of those ways in.
 
+## Ask's voice: the fallback
+
+Owner decision, December 21, 2026: John remains the Ask voice. If John's voice ever cannot be restored, Kelly becomes the Ask voice, since she is already part of the program. This is a change to `VOICE_BY_AREA` in `lib/voice-areas.ts`, made only when the owner confirms it; until then, a voice that cannot be reached is reported to the reader and never silently replaced. Ask's words are never read in the program owner's voice.
+
+## Voluntary, inviting, honest: how the applications speak
+
+Owner direction, December 21, 2026, for both applications.
+
+- **Strictly voluntary.** The applications serve staff who are curious, or who want a better way to do their work with an equity-centered mindset. Never describe use as required, assigned, tracked or assessed, and never set completion targets.
+- **A growth space, not a layer of work.** Learning, teamwork, intercultural understanding and celebration (Amplify Equity, the Culture Calendar, shared wins) sit beside the practical tools.
+- **The foundation, said invitingly.** The DHS Equity Policy, the Equity Analysis Toolkit and the equity ecosystem matter most. Express and support them in encouraging language, not compliance language: mention requirements diplomatically, as context or suggestions ("the policy asks us to…", "a starting point many teams use…"), never as commands, threats or checklists. Where something truly is required by law, say so plainly and factually, without a scolding tone.
+- **Honest and direct.** Be welcoming and encouraging while saying clearly what we are doing and why, including what is hard or not yet working.
+- **Community briefs do two things.** They are learning material about Minnesota's communities, and a framework that helps staff form better questions to bring to their decisions and to the people they serve: learn, find a question worth asking, bring it to a decision.
+- **Staff and leaders both belong.** The landing page shows one card for each section, with Leadership and celebration in the top row. Spaces for leaders are named by purpose ("Leading for equity"), open to anyone who leads, and never locked.
+
 ## The anchor units, and how the program is offered
 
 Owner direction, December 21, 2026, for both applications.

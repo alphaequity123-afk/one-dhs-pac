@@ -346,8 +346,8 @@ const guides: Partial<Record<View | "decision" | "assessment",string>> = {
 };
 /**
  * Each hub's guided example (a short film or a written scenario) opens from one titled line rather than filling the
- * page (owner, 2026-12-21: calm pages with nothing removed). The landing page has none: its round "Meet the briefs"
- * button leads to the Communities page, which opens with its welcome film in view.
+ * page (owner, 2026-12-21: calm pages with nothing removed). The landing page has none: its Communities card leads to
+ * the Communities page, which opens with its welcome film in view.
  */
 function guidedLabel(guide: string): string {
   const film = /<strong>([^<]+)<\/strong> · ([0-9:]+)/.exec(guide);
@@ -362,7 +362,7 @@ function guidedVideo(view: View, communities: string, portable?: boolean) {
   if (view === "practice") after = guides.decision || "";
   if (view === "learn") after = '<h3>MnCHOICES assessment</h3>' + guides.assessment;
   const example = `<details class="guided-open"><summary>${guidedLabel(guide)}</summary>${guide}${after}</details>`;
-  // Owner, 2026-12-21: the landing page's round "Meet the briefs" button opens this page at its welcome film, in the
+  // Owner, 2026-12-21: the landing page's Communities card opens this page at its welcome film, in the
   // program owner's voice, with the briefs below. The landing page's short film is kept here, one press away.
   if (view === "communities") return `<section class="pac-guidance" id="welcome" aria-labelledby="welcome-title"><h2 id="welcome-title">Welcome to Minnesota Communities</h2>${guide}${after}<details class="guided-open"><summary>${guidedLabel(guides.home ?? "")}: the short version</summary>${guides.home ?? ""}</details></section>`;
   if (view === "home") return "";
