@@ -54,7 +54,7 @@ export function IdeaBrief() {
       <p className="meta">Your draft stays on this page until you copy it, download it or keep it in your journal. Leave out private case or personnel details.</p>
       <button type="submit" className="button">Create my brief</button>
     </form>
-    {draft ? <div className={styles.draft}>
+    {draft ? <div className={styles.draft} data-private="">
       <h3>Your draft</h3>
       <pre>{draft}</pre>
       <div className={styles.actions}>

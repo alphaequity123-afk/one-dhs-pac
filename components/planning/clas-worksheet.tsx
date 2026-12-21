@@ -42,7 +42,7 @@ function Worksheet({ storage }: { storage: WorkspaceStorage }) {
     clear(); setFallback(false);
   }
 
-  return <section className={styles.tool} aria-labelledby="clas-notes-title">
+  return <section className={styles.tool} aria-labelledby="clas-notes-title" data-private="">
     <h2 id="clas-notes-title">Prepare your working notes</h2>
     <p id="clas-privacy" className="notice">Download, copy or keep in your journal what you want to keep. Use general service information and responsible roles; leave out names, health, case, personnel and confidential records.</p>
     <div className={styles.controls}>

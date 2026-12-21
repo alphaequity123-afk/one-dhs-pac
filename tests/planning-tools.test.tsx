@@ -261,3 +261,12 @@ describe("the worksheets", () => {
     expect(ideaBrief("A", "B", "")).toContain("I would welcome help exploring possible approaches.");
   });
 });
+
+describe("Ask and a person's own writing on these pages", () => {
+  it("never reads the personal tools, and leaves the worksheets' entries out of page context", async () => {
+    const { publicScreenPath } = await import("@/lib/ask/screen-policy");
+    for (const path of ["/my-work", "/my-work/plan", "/my-work/action-plan", "/my-work/reflections", "/my-work/decision-records"]) expect(publicScreenPath(path), path).toBe(false);
+    expect(publicScreenPath("/practice/clas")).toBe(true);
+    for (const page of [ClasPage(), RequirementsPage()]) expect(html(page)).toContain('data-private=""');
+  });
+});
