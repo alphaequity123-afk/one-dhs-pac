@@ -219,28 +219,65 @@ export function applyRerank<T extends { passageId: number }>(candidates: T[], sc
  */
 export function checkCitations(answer: string, passages: EvidencePassage[]): { text: string; citations: Citation[]; uncitedSentences: number; invalidRefs: number } {
   const byN = new Map(passages.map(p => [p.n, p]));
-  const order = new Map<number, number>();
+  // Several passages of one resource are one source to the reader (measured 2026-12-21: "What is the Equity
+  // Analysis Toolkit?" listed the same toolkit four times). Each source gets one number, in order of first use.
+  const order = new Map<string, number>();
+  const first = new Map<string, EvidencePassage>();
   let invalidRefs = 0;
   // Grouped references such as [3, 7] or [2; 6] are checked one number at a time and written as [1][2],
   // so every number is renumbered, unknown ones are dropped, and each one becomes its own source link.
   // Remove model-invented module annotations, retaining only numeric evidence references for validation.
   const cleaned = answer.replace(/\[(\d+(?:\s*[,;]\s*\d+)*)(?:\s*[,;]\s*module(?:\s*:\s*|\s+)[^\]\r\n]+)\]/gi, "[$1]").replace(/\[module(?:\s*:\s*|\s+)[^\]\r\n]+\]/gi, "");
-  const text = cleaned.replace(/\[(\d+(?:\s*[,;]\s*\d+)*)\]/g, (_, raw: string) => raw.split(/[,;]/).map(part => {
+  const text = collapseRepeatedMarkers(cleaned.replace(/\[(\d+(?:\s*[,;]\s*\d+)*)\]/g, (_, raw: string) => [...new Set(raw.split(/[,;]/).map(part => {
     const n = Number(part.trim());
-    if (!byN.has(n)) { invalidRefs++; return ""; }
-    if (!order.has(n)) order.set(n, order.size + 1);
-    return `[${order.get(n)}]`;
-  }).join("")).replace(/[ \t]+([.,;:])/g, "$1").trim();
-  const citations = [...order].map(([n, renumbered]) => {
-    const p = byN.get(n)!;
+    const passage = byN.get(n);
+    if (!passage) { invalidRefs++; return ""; }
+    const key = sourceKey(passage);
+    if (!order.has(key)) { order.set(key, order.size + 1); first.set(key, passage); }
+    return `[${order.get(key)}]`;
+  }))].join(""))).replace(/[ \t]+([.,;:])/g, "$1").trim();
+  const citations = [...order].map(([key, renumbered]) => {
+    const p = first.get(key)!;
     return { n: renumbered, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, excerpt: excerpt(p.content), sourceUrl: p.sourceUrl, ...(p.openAccessUrl ? { openAccessUrl: p.openAccessUrl } : {}) };
   });
-  const uncitedSentences = text.split(/(?<=[.!?])\s+/).filter(s => s.length > 60 && !/\[\d+\]/.test(s) && !/\b(could not|did not|cannot|can.t) find|not (covered|found|available|addressed)|(do|does|did)(n.t| not) (say|cover|address|explain|mention)/i.test(s)).length;
+  // A citation written after the full stop ("… first. [1]") belongs to the sentence before it.
+  const uncitedSentences = text.split(/(?<=[.!?](?:[ \t]*\[\d+\])*)\s+(?=[^\s[])/).filter(s => s.length > 60 && !/\[\d+\]/.test(s) && !/\b(could not|did not|cannot|can.t) find|not (covered|found|available|addressed)|(do|does|did)(n.t| not) (say|cover|address|explain|mention)/i.test(s)).length;
   return { text, citations, uncitedSentences, invalidRefs };
 }
 
+/**
+ * What makes two sources the same for a reader: the same title, under the same parent, opening the same address.
+ * The policy's pages keep their own numbers, because each opens a different page of the document.
+ */
+export function sourceKey(source: { slug: string; title: string; parentTitle: string | null; sourceUrl: string | null }): string {
+  return [source.title.trim().toLowerCase(), (source.parentTitle ?? "").trim().toLowerCase(), source.sourceUrl ?? `slug:${source.slug}`].join("\u0000");
+}
+
+/** "[1][1]" or "[1] [1]" says the same thing once. */
+function collapseRepeatedMarkers(text: string): string {
+  return text.replace(/\[(\d+)\](?:[ \t]*\[\1\])+/g, "[$1]");
+}
+
+/**
+ * The same merge for an answer whose sources were chosen without checkCitations (the library and policy fallbacks):
+ * repeated sources become one, and the markers in the text are renumbered to match. Idempotent.
+ */
+export function mergeSameSources<C extends { n: number; slug: string; title: string; parentTitle: string | null; sourceUrl: string | null }>(answer: string, citations: C[]): { answer: string; citations: C[] } {
+  const order = new Map<string, number>();
+  const kept: C[] = [];
+  const renumber = new Map<number, number>();
+  for (const citation of [...citations].sort((a, b) => a.n - b.n)) {
+    const key = sourceKey(citation);
+    if (!order.has(key)) { order.set(key, order.size + 1); kept.push({ ...citation, n: order.size }); }
+    renumber.set(citation.n, order.get(key)!);
+  }
+  if (kept.length === citations.length && citations.every((c, i) => c.n === i + 1)) return { answer, citations };
+  const text = collapseRepeatedMarkers(answer.replace(/\[(\d+)\]/g, (marker, raw: string) => renumber.has(Number(raw)) ? `[${renumber.get(Number(raw))}]` : marker));
+  return { answer: text, citations: kept };
+}
+
 /** Owner decision 2026-11-22: Ask suggests helpful next questions. They are taken out of the answer text and shown as choices. */
-const FOLLOW_UP_HEADING = /^[ \t]*[*_#]*[ \t]*Questions to explore next[ \t]*:?[ \t]*[*_]*[ \t]*$/im;
+export const FOLLOW_UP_HEADING = /^[ \t]*[*_#]*[ \t]*Questions to explore next[ \t]*:?[ \t]*[*_]*[ \t]*$/im;
 export function splitFollowUps(text: string): { answer: string; followUps: string[] } {
   const match = FOLLOW_UP_HEADING.exec(text);
   if (!match) return { answer: text.trim(), followUps: [] };
@@ -280,17 +317,25 @@ function numbersIn(text: string): Set<string> {
   return found;
 }
 
+/** The figures each source states, read once per answer: an answer is checked again as each sentence is written. */
+export type PreparedSpecifics = { byN: Map<number, Set<string>>; own: string[]; everywhere: Set<string> };
+export function prepareSpecifics(passages: EvidencePassage[], context = ""): PreparedSpecifics {
+  const byN = new Map(passages.map(p => [p.n, numbersIn(`${p.title} ${p.heading ?? ""} ${p.content}`)]));
+  // What the person gave or is reading (the page, an attachment) supports what the answer says about it.
+  const own = [...numbersIn(context)];
+  return { byN, own, everywhere: new Set([...byN.values()].flatMap(set => [...set]).concat(own)) };
+}
+
 /**
  * A date, dollar amount or percentage stays in the answer only when a source the writer was given states it:
  * one cited in the same sentence, or, for a sentence with no citation, any of them; the page the person is reading
  * or a file they attached counts for every sentence. A clause that states one no
  * source gives is taken out, so a figure from memory never reaches the person (owner, 2026-12-01).
  */
-export function dropUnsupportedSpecifics(answer: string, passages: EvidencePassage[], context = ""): { text: string; dropped: number } {
-  const byN = new Map(passages.map(p => [p.n, numbersIn(`${p.title} ${p.heading ?? ""} ${p.content}`)]));
-  // What the person gave or is reading (the page, an attachment) supports what the answer says about it.
-  const own = [...numbersIn(context)];
-  const everywhere = new Set([...byN.values()].flatMap(set => [...set]).concat(own));
+export function dropUnsupportedSpecifics(answer: string, passages: EvidencePassage[], context = "", prepared?: () => PreparedSpecifics): { text: string; dropped: number } {
+  // An answer that states no date, amount or percentage has nothing to check.
+  if (!specificsIn(answer).size) return { text: answer, dropped: 0 };
+  const { byN, own, everywhere } = prepared ? prepared() : prepareSpecifics(passages, context);
   let dropped = 0;
   const text = answer.split("\n").map(line => line.split(/(?<=[.!?](?:\[\d+\])*)\s+(?=\S)/).map(sentence => {
     const cited = [...sentence.matchAll(/\[(\d+)\]/g)].map(m => Number(m[1])).filter(n => byN.has(n));
