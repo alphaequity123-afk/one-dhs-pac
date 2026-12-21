@@ -72,6 +72,39 @@ function sameOrigin(request: NextRequest) {
   try { return new URL(origin).host === (request.headers.get("x-forwarded-host") ?? request.headers.get("host")); } catch { return false; }
 }
 
+/**
+ * Whether a voice's own service can be reached right now (usability re-measure, 2026-12-21). Ask checks this before it
+ * reads an answer aloud, so an answer never starts with a request that fails. It always answers 200 with
+ * `{ available }`; it reads no text and plays nothing. A service that names another voice counts as not available.
+ * The answer is kept for a few minutes, so the voice service is asked at most that often.
+ */
+const reachable = new Map<string, { available: boolean; until: number }>();
+export async function GET(request: NextRequest) {
+  if (!sameOrigin(request)) return new NextResponse(null, { status: 403 });
+  if (!allowed(request)) return NextResponse.json({ error: "busy" }, { status: 429 });
+  const voice = chooseVoice(new URL(request.url).searchParams.get("voice"), ["kelly", "john"]);
+  if (!voice.ok) return NextResponse.json({ error: voice.error }, { status: 400 });
+  const VOICE_URL = VOICE_URLS[voice.voice as "kelly" | "john"]();
+  const noStore = { "cache-control": "no-store" };
+  const known = reachable.get(VOICE_URL);
+  if (known && known.until > Date.now()) return NextResponse.json({ voice: voice.voice, available: known.available }, { headers: noStore });
+  let available = false;
+  try {
+    const headers = await identityHeader(VOICE_URL);
+    let reply = await fetch(new URL("health", VOICE_URL), { headers, redirect: "manual", signal: AbortSignal.timeout(8000) });
+    for (let hops = 0; reply.status === 303 && hops < 4; hops++) {
+      const next = reply.headers.get("location"); if (!next) break;
+      reply = await fetch(new URL(next, VOICE_URL), { headers, redirect: "manual", signal: AbortSignal.timeout(8000) });
+    }
+    const body = reply.ok ? await reply.json().catch(() => null) as { voice?: unknown } | null : null;
+    const speaks = typeof body?.voice === "string" ? body.voice.trim().toLowerCase() : null;
+    available = reply.ok && (!speaks || speaks === voice.voice);
+  } catch { available = false; }
+  reachable.set(VOICE_URL, { available, until: Date.now() + (available ? 5 : 2) * 60_000 });
+  if (!available) console.warn(JSON.stringify({ event: "ask_speak_voice_unreachable", voice: voice.voice }));
+  return NextResponse.json({ voice: voice.voice, available }, { headers: noStore });
+}
+
 export async function POST(request: NextRequest) {
   if (!sameOrigin(request)) return new NextResponse(null, { status: 403 });
   if (!allowed(request)) return NextResponse.json({ error: "busy" }, { status: 429 });

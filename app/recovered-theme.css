@@ -1096,10 +1096,12 @@ html body main :is(input:not([type="radio"]):not([type="checkbox"]):not([type="r
 html body main :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea):not(.rise *):hover {
   border-color: #9fb3c4;
 }
-html body main :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea):not(.rise *):focus-visible {
+/* The focus rule names the same fields as the rule above, so it carries the same weight and wins when a field has
+   keyboard focus. It keeps the site's focus outline (set with the form fields above), which "outline: none" here once removed, leaving the
+   course search box and filters with no visible focus (usability re-measure, 2026-12-21). */
+html body main :is(input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):not([type="file"]), select, textarea):not(.rise *):focus-visible {
   border-color: var(--r-action);
   box-shadow: 0 1px 2px rgba(11, 42, 74, .06) inset, 0 0 0 3px rgba(56, 103, 22, .14);
-  outline: none;
 }
 
 /* ---- Touch targets --------------------------------------------------

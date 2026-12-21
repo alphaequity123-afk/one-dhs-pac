@@ -39,7 +39,7 @@ const course = (unit: Unit): Pick =>
         href: "/learn/equity-in-practice/course",
       }
     : {
-        title: "The Equity Analysis Toolkit",
+        title: "Equity Analysis Toolkit: the e-learning course",
         short:
           "An e-learning course on using evidence and people’s experiences in decisions.",
         href: "/courses/dhs-equity-analysis-toolkit",
