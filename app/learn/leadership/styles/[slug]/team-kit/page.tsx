@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { WhereThisFits } from "@/components/where-this-fits";
 import { notFound } from "next/navigation";
 import { getStyle, leadershipStyles, styleHref } from "@/lib/leadership/styles";
 import { discussionKitMoment, nextMeeting } from "@/lib/leadership/discussion-kits";
@@ -123,5 +124,6 @@ export default async function TeamKit({ params }: { params: Promise<{ slug: stri
         <li>If an interpreter or captioning is in the room, slow the pace and share this page beforehand.</li>
       </ul>
     </section>
+    <WhereThisFits place="team-kit" />
   </div>;
 }

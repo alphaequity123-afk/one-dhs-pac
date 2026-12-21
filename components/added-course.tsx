@@ -2,6 +2,7 @@ import { InPractice } from "@/components/in-practice";
 import { resourceReferences, type ResourceReference } from "@/lib/kb/resource-references";
 import { ResourceSources } from "@/components/resource-sources";
 import Link from "next/link";
+import { WhereThisFits } from "@/components/where-this-fits";
 import type { ReactNode } from "react";
 import type { AddedCourse, AddedPart } from "@/lib/kb/added-courses";
 import { mediaFor, readyParts, type MediaManifest } from "@/lib/media/manifest";
@@ -55,6 +56,7 @@ export function AddedCourseView({ course, part, title, summary, header, after, r
       </details>
     </section>)}
     {after}
+    {!part || part.number === course.parts.at(-1)?.number ? <WhereThisFits place="course-end" /> : null}
     {part
       ? <p>{course.parts.filter(p => p.slug !== part.slug).map(p => <span key={p.slug}><Link href={`/r/${p.slug}`}>Part {p.number}. {p.title}</Link>. </span>)}<Link href={`/r/${course.slug}#sources`}>Sources</Link> are on the course page.</p>
       : null}
