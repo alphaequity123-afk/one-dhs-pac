@@ -11,7 +11,6 @@ import { IN_THE_MOMENT } from "@/lib/leadership/in-the-moment";
 import {
   LEADING_FOR_EQUITY_HREF,
   LEADING_FOR_EQUITY_MORE,
-  LEADING_FOR_EQUITY_PRIVACY,
   LEADING_FOR_EQUITY_SECTIONS,
 } from "@/lib/leadership/leading-for-equity";
 import { getStyle } from "@/lib/leadership/styles";
@@ -56,12 +55,9 @@ describe("Leading for equity page", () => {
     ]));
   });
 
-  it("says plainly, near the top, what is and is not kept", () => {
-    expect(LEADING_FOR_EQUITY_PRIVACY).toMatch(/^There’s no sign-in, and nothing here tracks who you are or reports to anyone\./);
-    expect(LEADING_FOR_EQUITY_PRIVACY).toMatch(/doesn’t keep the choices you make in an exercise/);
-    expect(LEADING_FOR_EQUITY_PRIVACY).toMatch(/never who opened it/);
-    expect(html).toContain(LEADING_FOR_EQUITY_PRIVACY);
-    expect(html.indexOf(LEADING_FOR_EQUITY_PRIVACY)).toBeLessThan(html.indexOf('id="push-back"'));
+  // Owner, 2026-12-21: the page talks about leading, not about sign-in or tracking.
+  it("does not lead with a sign-in or tracking reassurance", () => {
+    expect(html).not.toMatch(/no sign-in|nothing here tracks|never who opened it/);
   });
 
   it("describes the Venn diagram in words", () => {
