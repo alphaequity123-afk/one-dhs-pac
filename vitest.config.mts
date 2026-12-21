@@ -5,6 +5,8 @@ export default defineConfig({
   test: {
     // .tsx too: the component tests render on the server with the app's own React, so they need no browser.
     include: ["tests/**/*.test.{ts,tsx,mjs}"],
+    // The served browser scripts are compiled from browser/ (scripts/browser/build.mjs) before any test reads them.
+    globalSetup: ["scripts/browser/vitest-setup.mjs"],
     // Editorial integrity checks replay the complete 65 MiB source corpus.
     // Bound worker memory and allow those checks to finish on build machines.
     maxWorkers: 2,
