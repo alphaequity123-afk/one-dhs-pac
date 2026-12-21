@@ -11,6 +11,7 @@ import { staticCacheHeaders } from "./lib/static-cache";
 import { securityHeaders } from "./lib/security-headers";
 import { originalFileRewrites } from "./lib/media/original-files";
 import { selfDirectedRedirects } from "./lib/media/self-directed";
+import { planningRedirects } from "./lib/planning/redirects";
 import { execSync } from "node:child_process";
 
 /** The commit this build was made from, when the build has a git checkout. Cloud Run and Railway name the build themselves (lib/build-id.ts). */
@@ -61,6 +62,8 @@ const nextConfig: NextConfig = {
       // Addresses each site sends to its own page (lib/unit-redirects.ts): on One DHS, pages that would otherwise
       // fall through to the One DSD program.
       ...unitRedirects(unitId(process.env.PAC_UNIT)),
+      // Former forwarding addresses of the planning tools moved at plan step 11 (lib/planning/redirects.ts).
+      ...planningRedirects(unitId(process.env.PAC_UNIT)),
       // Reference pages whose text the catalog already holds open their /r/ record (docs/ONE-CODEBASE-PLAN.md, step 6).
       ...referencePageRedirects(),
       // Each choice on Teams and Cross-Collaboration is a page built ahead of time (lib/learning/collaboration.ts).
