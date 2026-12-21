@@ -1,5 +1,4 @@
 import { namedPracticeEvidence } from "../workplace/named-practice-evidence";
-import { discoverySearchText } from "../discovery/catalog";
 import { namedReflectionEvidence } from '../workplace/reflection-retrieval';
 import { repairSourceLinks, repairedSourceUrl } from "../kb/external-link-repairs";
 import { currentUnit } from "@/lib/unit";
@@ -9,10 +8,11 @@ import { practiceEvidence } from "../dsd-practice/resources";
 import { workplaceEvidence } from "../workplace/evidence";
 import { revisedEvidence } from "../dsd-practice/resource-revisions";
 import { sql } from "@/lib/db";
-import { keywordQuery } from "@/lib/kb/text";
+import { searchKeywordQuery, acronymRecords } from "@/lib/search/acronyms";
+import { hcbsEvidence } from "@/lib/hcbs/evidence";
 import { embed, aiConfigured } from "./openai";
 import { logFailure } from "./log-safe";
-import { applySalience, canonicalTerms, fetchCanonicalRows, lookalikeCommunityFilter, matchCanonicalSources, orderCanonical, slugsToFetch } from "./canonical-evidence";
+import { applySalience, canonicalTerms, fetchCanonicalRows, lookalikeCommunityFilter, matchCanonicalSources, orderCanonical, preferredPassages, slugsToFetch } from "./canonical-evidence";
 
 export type RetrievedPassage = {
   passageId: number;
@@ -31,6 +31,8 @@ export type RetrievedPassage = {
   semanticRank: number | null;
   /** Set on passages read directly from a canonical source the question names or concerns (lib/ask/canonical-sources.ts). */
   canonicalSource?: string;
+  /** Kept through Ask's re-ranking, like a canonical source: the program record an acronym names, or HCBS policy-change guidance. */
+  pinned?: boolean;
 };
 
 export type RetrieveOptions = { semantic?: boolean; keywordMode?: "all" | "any"; limit?: number; tiers?: string[]; collections?: string[]; family?: string | null; area?: string | null };
@@ -60,13 +62,18 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
   const unfiltered = !options.collections?.length && !options.tiers?.length;
   const matches = unfiltered ? matchCanonicalSources(question) : [];
   const canonicalRows = fetchCanonicalRows(db, slugsToFetch(matches), canonicalTerms(question, matches)).catch(error => { logFailure("ask_canonical_read_failed", error, question); return []; });
+  // A program acronym ("CADI", "CDCS", "PCA") brings that program's own policy summary forward, read by its slug
+  // (data/search/acronyms.json), so a lesson that only mentions the acronym does not stand in for it.
+  const named = new Set(slugsToFetch(matches));
+  const preferredSlugs = unfiltered ? acronymRecords(question).filter(slug => !named.has(slug)) : [];
+  const preferredRows = preferredSlugs.length ? fetchCanonicalRows(db, preferredSlugs, canonicalTerms(question, matches)).catch(error => { logFailure("ask_acronym_read_failed", error, question); return []; }) : Promise.resolve([]);
   const rows = await db<Array<{
     passage_id: string; resource_id: string; score: number; keyword_rank: string | null; semantic_rank: string | null;
     slug: string; title: string; kind: string; tier: string | null; collection_id: string | null; parent_title: string | null; source_url: string | null; heading: string; content: string; primary_home: string | null; topic_tags: string[] | null; provenance_type: string | null;
   }>>`
     select s.passage_id, s.resource_id, s.score, s.keyword_rank, s.semantic_rank,
            r.slug, r.title, r.kind, r.tier, r.collection_id, parent.title as parent_title, r.source_url, p.heading, p.content, classification.primary_home, classification.topic_tags, classification.provenance_type
-    from search_passages(${options.keywordMode === "all" ? keywordQuery(discoverySearchText(question)).replaceAll(" | ", " & ") : keywordQuery(discoverySearchText(question))}, ${vectorLiteral(vector)}::vector, ${options.limit ?? 40},
+    from search_passages(${searchKeywordQuery(question, options.keywordMode === "all" ? "all" : "any")}, ${vectorLiteral(vector)}::vector, ${options.limit ?? 40},
                          ${options.tiers ?? null}::resource_tier[], ${options.collections ?? null}::text[], ${options.family ?? null}::text, null::text[], ${options.area ?? null}::text) s
     join passages p on p.id = s.passage_id
     join resources r on r.id = s.resource_id
@@ -83,6 +90,9 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
   const canonical = orderCanonical(await canonicalRows, matches, question).map(revisedEvidence);
   // Program guidance built in the application is included when the question calls for it. It leads the search
   // results as before, and follows a canonical source the question names or concerns.
+  // HCBS guidance comes first among them, then the program record an acronym names, then the other program guides.
+  const hcbs: RetrievedPassage[] = unfiltered ? hcbsEvidence(question) : [];
+  const preferred = preferredPassages(await preferredRows, preferredSlugs, canonicalTerms(question, matches)).map(revisedEvidence);
   const local: RetrievedPassage[] = unfiltered ? [...workplaceEvidence(question), ...practiceEvidence(question)] : [];
   // A question about American Indian people is not answered from readings about Indian American people, or the reverse.
   const rightCommunity = lookalikeCommunityFilter(question);
@@ -92,7 +102,7 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
     canonical: [...new Set(canonical.map(passage => passage.canonicalSource!))],
     timings: { embedding_ms: embeddingMs, retrieval_db_ms: Math.round(performance.now() - databaseStarted) },
     // The same passage can arrive from the direct read and from search; the first, canonical, copy is kept.
-    passages: [...canonical, ...local, ...ranked].filter((hit, index, all) => all.findIndex(other => other.slug === hit.slug && (other.content === hit.content || (other.passageId > 0 && other.passageId === hit.passageId))) === index).slice(0, options.limit ?? 40),
+    passages: [...canonical, ...hcbs, ...preferred, ...local, ...ranked].filter((hit, index, all) => all.findIndex(other => other.slug === hit.slug && (other.content === hit.content || (other.passageId > 0 && other.passageId === hit.passageId))) === index).slice(0, options.limit ?? 40),
   };
 }
 

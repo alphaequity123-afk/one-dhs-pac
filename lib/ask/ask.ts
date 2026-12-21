@@ -259,7 +259,8 @@ export async function ask(question: string, history: Array<{ question: string; a
       const pool = passages.slice(0, RERANK_POOL);
       const scores = parseRerank(await respond({ model: MODELS.rerank(), instructions: RERANK_INSTRUCTIONS, input: rerankInput(question, pool.map(p => ({ id: p.passageId, title: p.parentTitle ? `${p.parentTitle} › ${p.title}` : p.title, content: p.content }))), json: true, timeoutMs: budget }));
       // Re-ordering never drops a canonical source the question names: those passages keep their place at the front.
-      const pinned = passages.filter(p => p.canonicalSource).slice(0, EVIDENCE_COUNT);
+      // Nor the program record an acronym names, or the HCBS guidance for a policy change (lib/ask/retrieve.ts).
+      const pinned = passages.filter(p => p.canonicalSource || p.pinned).slice(0, EVIDENCE_COUNT);
       const ranked = applyRerank(pool, scores, EVIDENCE_COUNT);
       chosen = ranked.length || pinned.length ? [...pinned, ...ranked.filter(p => !pinned.includes(p))].slice(0, EVIDENCE_COUNT) : [];
       if (!chosen.length) chosen = passages.slice(0, 3);

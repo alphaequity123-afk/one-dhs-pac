@@ -1,0 +1,27 @@
+{
+  "about": "Acronyms people type when they look for home and community-based services (HCBS) material. Search and Ask read the acronym or its full name, and place the program's own policy summary (records) ahead of passages that only mention it. Short acronyms that are also everyday words (matchCase) count only when typed in capitals or written just before 'waiver'. Every record is a published library slug; tests/search-acronyms.test.ts checks each one.",
+  "terms": [
+    { "acronym": "HCBS", "expansion": "Home and Community-Based Services", "records": ["minnesota-statutes-section-256b-4905-home-and-community-based-services-policy-st"] },
+    { "acronym": "LTSS", "expansion": "Long-Term Services and Supports", "records": ["community-based-services-manual-support-planning-for-long-term-services-and-supp"] },
+    { "acronym": "CBSM", "expansion": "Community-Based Services Manual", "records": ["community-based-services-manual-policy-summary"] },
+    { "acronym": "MnCHOICES", "records": ["community-based-services-manual-mnchoices-policy-summary"] },
+    { "acronym": "CADI", "expansion": "Community Access for Disability Inclusion", "records": ["community-access-for-disability-inclusion-waiver-policy-summary"] },
+    { "acronym": "DD", "expansion": "Developmental Disabilities", "matchCase": true, "records": ["developmental-disabilities-waiver-policy-summary"] },
+    { "acronym": "BI", "expansion": "Brain Injury", "matchCase": true, "records": ["community-based-services-manual-brain-injury-waiver-policy-summary"] },
+    { "acronym": "CAC", "expansion": "Community Alternative Care", "records": ["community-alternative-care-waiver-policy-summary"] },
+    { "acronym": "EW", "expansion": "Elderly Waiver", "matchCase": true, "records": ["elderly-waiver-policy-summary"] },
+    { "acronym": "AC", "expansion": "Alternative Care", "matchCase": true, "records": ["community-based-services-manual-alternative-care-program-policy-summary"] },
+    { "acronym": "ECS", "expansion": "Essential Community Supports", "records": ["community-based-services-manual-essential-community-supports-policy-summary"] },
+    { "acronym": "CDCS", "expansion": "Consumer Directed Community Supports", "records": ["consumer-directed-community-supports-policy-summary"] },
+    { "acronym": "CFSS", "expansion": "Community First Services and Supports", "records": ["community-first-services-and-supports-policy-manual-policy-summary"] },
+    { "acronym": "PCA", "expansion": "Personal Care Assistance", "records": ["community-first-services-and-supports-and-personal-care-assistance-policy-summar", "minnesota-statutes-section-256b-0659-personal-care-assistance-program-policy-sum"] },
+    { "acronym": "DWRS", "expansion": "Disability Waiver Rate System", "records": ["disability-waiver-rate-system-minnesota-statutes-256b-4914-policy-summary"] },
+    { "acronym": "WMS", "expansion": "Waiver Management System", "records": ["disability-specific-financial-management-waiver-allocations-for-lead-agencies-po"] },
+    { "acronym": "LTCC", "expansion": "Long-Term Care Consultation", "records": ["community-based-services-manual-long-term-care-consultation-policy-summary"] },
+    { "acronym": "CSSP", "expansion": "Coordinated Service and Support Plan", "records": [] },
+    { "acronym": "LAR", "expansion": "Lead Agency Review", "matchCase": true, "records": ["home-and-community-based-services-lead-agency-review-frequently-asked-questions"] },
+    { "acronym": "ICS", "expansion": "Integrated Community Supports", "matchCase": true, "records": ["community-based-services-manual-integrated-community-supports-policy-summary"] },
+    { "acronym": "ICLS", "expansion": "Individual Community Living Supports", "records": ["community-based-services-manual-individual-community-living-supports-policy-summ"] },
+    { "acronym": "CRS", "expansion": "Community Residential Services", "records": ["community-residential-services-policy-summary"] }
+  ]
+}

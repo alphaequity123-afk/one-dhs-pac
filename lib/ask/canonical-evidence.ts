@@ -125,6 +125,22 @@ function passageFrom(row: CanonicalRow, sourceId: string, position: number): Ret
   };
 }
 
+/**
+ * One opening passage from each program record an acronym names, in the map's order: the passage that shares the
+ * most words with the question, else the record's first. Pinned so Ask's re-ranking keeps it. Pure, so it is tested.
+ */
+export function preferredPassages(rows: CanonicalRow[], slugs: string[], terms: string[]): RetrievedPassage[] {
+  return slugs.flatMap((slug, place) => {
+    const own = rows.filter(row => row.slug === slug && !Number(row.child) && (row.content ?? "").trim());
+    if (!own.length) return [];
+    const score = (row: CanonicalRow) => { const text = `${row.heading} ${row.content}`.toLowerCase(); return terms.reduce((n, term) => n + (text.includes(term) ? 1 : 0), 0); };
+    const best = [...own].sort((a, b) => score(b) - score(a) || a.ordinal - b.ordinal)[0];
+    return [{ passageId: best.passage_id === null ? -(8300 + place) : Number(best.passage_id), resourceId: best.resource_id, slug: best.slug, title: best.title, kind: best.kind, tier: best.tier,
+      collection: best.collection_id, parentTitle: best.parent_title, sourceUrl: repairedSourceUrl(best.source_url), heading: best.heading, content: repairSourceLinks(best.content ?? ""),
+      score: 1, keywordRank: null, semanticRank: null, pinned: true }];
+  });
+}
+
 const RESULT_WINDOW = 8;
 const titleKey = (value: string) => ` ${value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
 

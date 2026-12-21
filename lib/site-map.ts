@@ -18,7 +18,7 @@ export function siteMapGroups(unit: UnitId): Group[] {
       ["Prepare for a conversation", "/minnesota-communities/prepare"], ["Check your assumptions", "/minnesota-communities/assumptions"],
       [currentUnit(unit).calendar, "/calendar"], [dsd ? "One DSD Culture Calendar by month" : "DHS Culture Calendar by month", "/minnesota-communities/calendar"],
     ] },
-    { title: "Prepare and review a piece of work", links: [["Analysis toolkit", "/practice/analysis-toolkit"], ["Structural equity analysis", "/equity-review/structural"], ["Plan a legislatively required working group", "/equity-review/working-group-plan"], [dsd ? "ADSA goals planner" : "ADSA’s six equity goals", "/learn/equity-toolkit/goals"], ["Equity analysis for policy review", "/learn/equity-toolkit/policy-review"]] },
+    { title: "Prepare and review a piece of work", links: [["Home and community-based services", "/hcbs"], ["Equity questions for a waiver or HCBS policy change", "/hcbs/equity-questions"], ["Waiver Reimagine explained", "/hcbs/waiver-reimagine"], ["Analysis toolkit", "/practice/analysis-toolkit"], ["Structural equity analysis", "/equity-review/structural"], ["Plan a legislatively required working group", "/equity-review/working-group-plan"], [dsd ? "ADSA goals planner" : "ADSA’s six equity goals", "/learn/equity-toolkit/goals"], ["Equity analysis for policy review", "/learn/equity-toolkit/policy-review"]] },
     { title: "Help and information", links: [["Support", "/support"], ["Ask a question", "/ask"], ["About", "/about"], ...(dsd ? [["Program charter", "/program-foundation"]] as Array<[string, string]> : [])] },
   ];
 }
