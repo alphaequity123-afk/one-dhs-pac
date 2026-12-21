@@ -222,6 +222,7 @@ html .pac-footer a:hover, html .pac-footer a:focus-visible { text-decoration-col
   html .site-header .brand-row { min-height: 0; padding-block: 14px; }
   html .brand .agency-logo { width: 160px; }
   html .brand strong { font-size: 1.375rem; }
+  html { --shell-pad: 16px; }
   html .shell, html .site-header .shell, html .nav ul { padding-inline: 16px; }
   html h2 { margin-top: 2.25rem; }
   html main .card { padding: 1.15rem 1.15rem 1.2rem; }
@@ -491,7 +492,8 @@ html body:not(:has([class*="rise-"])) main .discovery-alphabet a:not(.dsd-home *
 /* ---------- Design B: photo header, white page, raised cards (owner, 2026-11-29) ---------- */
 html body main:has(.pac-band) { background: #fff; }
 html body main .pac-band { display: grid; grid-template-columns: 1.05fr .95fr; margin: 0 calc(50% - 50vw) 32px; background: #003865; border-bottom: 6px solid #78BE21; border-radius: 0 !important; }
-html body main .pac-band-text { align-self: center; padding: 48px 40px 48px max(24px, calc((100vw - 1040px) / 2)); }
+/* The banner text starts on the same left edge as the page column (.shell: 1180px wide, 24px inside). */
+html body main .pac-band-text { align-self: center; padding: 48px 40px 48px max(var(--shell-pad, 24px), calc((100vw - var(--r-site)) / 2 + var(--shell-pad, 24px))); }
 html body main .pac-band h1 { color: #fff; margin: 0 0 14px; font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 1.15; font-weight: 650; max-width: 18ch; }
 html body main .pac-band p { color: #e3eef8; margin: 0; font-size: 1.15rem; line-height: 1.5; max-width: 40ch; }
 html body main .pac-band.pac-band--text-only { grid-template-columns: minmax(0, 1fr); }
@@ -500,7 +502,7 @@ html body main .pac-more { margin: 0 0 28px; max-width: 70ch; }
 html body main .pac-more summary { cursor: pointer; font-weight: 650; color: #003865; }
 @media (max-width: 800px) {
   html body main .pac-band { grid-template-columns: minmax(0, 1fr); }
-  html body main .pac-band-text { padding: 28px 20px; }
+  html body main .pac-band-text { padding: 28px var(--shell-pad, 16px); }
   html body main .pac-band-picture { order: -1; min-height: 0; max-height: 200px; }
 }
 
@@ -684,7 +686,7 @@ html body header.site-header .nav.is-open { display: block !important; }
 
 
 /* Keep page introductions and next steps visible on desktop. */
-@media (min-width:650px){html body main:has(.pac-band-picture) .pac-band{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;margin-bottom:12px!important}html body main:has(.pac-band-picture) .pac-band-text{padding:16px 20px!important}html body main:has(.pac-band-picture) .pac-band-picture{width:100%!important;height:auto!important;min-height:0!important;max-height:190px!important;object-fit:contain!important;align-self:center!important}html body main:has(.pac-band-picture) .pac-band h1{font-size:clamp(1.5rem,2.6vw,2rem)!important;line-height:1.1!important;margin-bottom:8px!important}html body main:has(.pac-band-picture) .pac-band p{font-size:1rem!important;line-height:1.35!important}}
+@media (min-width:650px){html body main:has(.pac-band-picture) .pac-band{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;margin-bottom:12px!important}html body main:has(.pac-band-picture) .pac-band{padding-inline-end:max(var(--shell-pad, 24px), calc((100vw - var(--r-site)) / 2 + var(--shell-pad, 24px)))!important;column-gap:24px!important}html body main:has(.pac-band-picture) .pac-band-text{padding:20px 0 20px max(var(--shell-pad, 24px), calc((100vw - var(--r-site)) / 2 + var(--shell-pad, 24px)))!important}html body main:has(.pac-band-picture) .pac-band-picture{width:min(100%,390px)!important;height:auto!important;aspect-ratio:3 / 2!important;min-height:0!important;max-height:260px!important;object-fit:cover!important;align-self:center!important;justify-self:end!important;margin-block:16px!important;order:0!important}html body main:has(.pac-band-picture) .pac-band h1{font-size:clamp(1.5rem,2.6vw,2rem)!important;line-height:1.1!important;margin-bottom:8px!important}html body main:has(.pac-band-picture) .pac-band p{font-size:1rem!important;line-height:1.35!important}}
 
 /* Course landing pages: remove stacked opening whitespace while keeping full images and readable type.
    Scope by stable CSS-module prefixes so this also covers exported Cloud Run HTML.
@@ -1092,7 +1094,8 @@ html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *):disabled
    into rather than a box drawn on the page. */
 html body main :is(input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):not([type="file"]), select, textarea):not(.rise *) {
   background: #fff;
-  border: 1px solid var(--sheen-line);
+  /* #6b7f8f on white is 4.1:1, so the edge of a field can be seen (3:1 is the least a control's outline may have). */
+  border: 1px solid #6b7f8f;
   border-radius: 8px;
   padding: .55rem .7rem;
   box-shadow: 0 1px 2px rgba(11, 42, 74, .06) inset, 0 1px 0 rgba(255, 255, 255, .9);

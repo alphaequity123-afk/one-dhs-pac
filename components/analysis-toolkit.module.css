@@ -19,7 +19,8 @@
 .field {display:flex;flex-direction:column;gap:.35rem;min-width:0;margin:.6rem 0}
 .field input,.field textarea,.field select,.kit td input,.kit td select {width:100%;max-width:100%;padding:.55rem;border:1px solid #73858f;border-radius:.3rem;background:#fff;color:#203547;font:inherit;box-sizing:border-box}
 .field textarea {min-height:6.5rem;resize:vertical}
-.fieldset {border:1px solid #b7c5ca;border-radius:.55rem;padding:1rem;margin:1rem 0}
+/* A fieldset is as wide as its content unless told otherwise; min-width:0 lets a wide table scroll inside its own box. */
+.fieldset {border:1px solid #b7c5ca;border-radius:.55rem;padding:1rem;margin:1rem 0;min-width:0;max-width:100%}
 .fieldset legend {font-weight:700;padding:0 .4rem}
 .checkrow,.ratingrow {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem;border-bottom:1px solid #dde4e6;padding:.5rem 0}
 .check {display:flex;gap:.6rem;align-items:flex-start;min-height:44px}.check input {width:1.25rem;height:1.25rem;flex-shrink:0;margin-top:.2rem}
@@ -27,10 +28,13 @@
 .note {color:#3e5361;font-size:.95rem}.error {color:#8b1720;font-weight:600}
 .status {min-height:1.5rem}
 .callout {border-left:5px solid var(--r-navy);background:#f2f6fa;padding:.75rem 1rem;margin:1rem 0}
-.scroll {overflow-x:auto;max-width:100%;margin:1rem 0}
+/* position:relative keeps the visually hidden column heading inside the scrolling box; without it the heading widens the page. */
+.scroll {overflow-x:auto;max-width:100%;margin:1rem 0;position:relative}
 .kit table {border-collapse:collapse;width:100%;font-size:.95rem}
 .kit th,.kit td {border-bottom:1px solid #c0cbd0;padding:.55rem;text-align:left;vertical-align:top}
 .kit thead th {background:#eff4f5}
+.scroll thead th {overflow-wrap:normal;word-break:normal;white-space:nowrap}
+.scroll td input,.scroll td select {min-width:8.5rem}
 .logic td {min-width:9rem}.logic ul {padding-left:1.1rem;margin:0}
 .output {white-space:pre-wrap;max-height:30rem;overflow:auto;padding:1rem;border:1px solid #b7c5ca;line-height:1.6}
 .figure {margin:1rem 0;max-width:40rem}.figure svg {width:100%;height:auto;display:block}
@@ -42,3 +46,7 @@
 .sr,.kit input.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media print {.nav,.actions,.back,.card button {display:none}.kit {max-width:none;padding:0}.panel {break-inside:avoid}.output {max-height:none;overflow:visible}}
 @media (forced-colors:active){.kit button[aria-pressed=true]{border:3px solid ButtonText}}
+/* Finish: cards in a row share one height, and "Open a saved workspace" has the same shape as the buttons beside it. */
+.grid:has(> .card) {align-items:stretch}
+.actions {align-items:center}
+.actions .filebtn {border-radius:999px;padding-inline:1.25rem;font-weight:600;margin:0}

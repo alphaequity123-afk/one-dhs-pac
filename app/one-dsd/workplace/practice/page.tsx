@@ -5,7 +5,7 @@ import { WORKPLACE_PRACTICE_SKILL, WORKPLACE_PRACTICES, workplacePracticeFor } f
 export const metadata = { title: "Equity in everyday workplace practice" };
 export default function EverydayWorkplace() {
   return <div className="shell workplace-page">
-    <nav aria-label="Breadcrumb"><Link href="/one-dsd/workplace">One DSD Workplace</Link> / Everyday practice</nav>
+    <nav aria-label="Breadcrumb"><Link href="/one-dsd/workplace">One DSD Workplace</Link> › Everyday practice</nav>
     <h1>Bring an equity-centered mindset to the work in front of you</h1>
     <p className="reading">Start with a situation you are facing. You do not need to wait for a course or a consultant to examine an assumption, ask a useful question or propose a more usable approach. Keep the responsibilities and decisions that belong to others clear.</p>
     <p className="reading">A shared purpose does not mean everyone experiences a practice in the same way. Notice the difference, seek its meaning with the people affected, adapt where appropriate, and learn from what happens. These are work supports, not a test of a person's cultural orientation.</p>

@@ -1,13 +1,22 @@
 "use client";
+import { useWorkspaceStorage, type WorkspaceStorage } from "@/components/use-workspace-storage";
 
 import { useEffect, useRef, useState } from "react";
 import { STRUCTURAL_GUIDANCE, STRUCTURAL_STEPS, type StructuralField, type StructuralStepId } from "@/lib/structural-review/content";
 import { freshStructuralDraft, isStructuralCalendarDate, parseStructuralDraft, structuralChecks, structuralProgress, structuralRouteWarning, STRUCTURAL_DRAFT_MAX_BYTES, STRUCTURAL_FIELD_MAX_LENGTH, STRUCTURAL_TABLE_MAX_ROWS, type StructuralDraft, type StructuralValue } from "@/lib/structural-review/draft";
 import { structuralRecordText, structuralReportHtml } from "@/lib/structural-review/report";
+import { currentUnit } from "@/lib/unit";
 import styles from "./structural-review-workspace.module.css";
 
 export const STRUCTURAL_DRAFT_KEY = "one-dsd-structural-review-draft";
 export const STRUCTURAL_IMPORT_LIMIT = STRUCTURAL_DRAFT_MAX_BYTES;
+/** Download names carry the name of the application the person is using ("One-DHS-Structural-Review.docx"). */
+export function structuralFileName(kind: "report-html" | "report-word" | "working-copy" | "notes", unitShort = currentUnit().short) {
+  const unit = unitShort.replace(/\s+/g, "-");
+  if (kind === "notes") return `${unit.toLowerCase()}-structural-review-notes.txt`;
+  if (kind === "working-copy") return `${unit}-Structural-Review-Working-Copy.json`;
+  return `${unit}-Structural-Review.${kind === "report-word" ? "docx" : "html"}`;
+}
 const SUMMARY = STRUCTURAL_STEPS.length;
 
 function text(value: StructuralValue | undefined) { return typeof value === "string" ? value : ""; }
@@ -20,6 +29,11 @@ function download(blob: Blob, name: string) {
 }
 
 export function StructuralReviewWorkspace() {
+  const storage = useWorkspaceStorage("local");
+  return <Review key={storage.mode} storage={storage} />;
+}
+
+function Review({ storage }: { storage: WorkspaceStorage }) {
   const [draft, setDraft] = useState<StructuralDraft>(() => freshStructuralDraft());
   const [current, setCurrent] = useState(0);
   const [keep, setKeep] = useState(false);
@@ -42,7 +56,7 @@ export function StructuralReviewWorkspace() {
     void Promise.resolve().then(() => {
       if (cancelled) return;
       try {
-        const saved = localStorage.getItem(STRUCTURAL_DRAFT_KEY);
+        const saved = storage.getItem(STRUCTURAL_DRAFT_KEY);
         if (saved) {
           const envelope = JSON.parse(saved) as { keep?: unknown; draft?: unknown; counted?: unknown };
           if (envelope.keep !== true) throw new Error("Unrecognized saved copy");
@@ -57,22 +71,22 @@ export function StructuralReviewWorkspace() {
       setReady(true);
     });
     return () => { cancelled = true; };
-  }, []);
+  }, [storage]);
 
   useEffect(() => {
-    if (!ready || !keep) return;
+    if (storage.shared || !ready || !keep) return;
     const version = generation.current;
     const timer = setTimeout(() => {
       if (!savingAllowed.current || version !== generation.current) return;
       try {
-        localStorage.setItem(STRUCTURAL_DRAFT_KEY, savedEnvelope());
+        storage.setItem(STRUCTURAL_DRAFT_KEY, savedEnvelope());
         setNotice("Draft saved on this device.");
       } catch {
         setError("This device could not save your draft. Your work is still open. Download a working copy to keep it.");
       }
     }, 250);
     return () => clearTimeout(timer);
-  }, [draft, keep, ready]);
+  }, [draft, keep, ready, storage]);
 
   useEffect(() => {
     if (pendingFocus.current) { pendingFocus.current = false; heading.current?.focus(); }
@@ -90,7 +104,7 @@ export function StructuralReviewWorkspace() {
   function countFinishedReview() {
     if (counted.current) return;
     counted.current = true;
-    if (savingAllowed.current) { try { localStorage.setItem(STRUCTURAL_DRAFT_KEY, savedEnvelope()); } catch { /* The draft save effect reports storage problems. */ } }
+    if (savingAllowed.current) { try { storage.setItem(STRUCTURAL_DRAFT_KEY, savedEnvelope()); } catch { /* The draft save effect reports storage problems. */ } }
   }
   function update(id: StructuralStepId, key: string, value: StructuralValue) {
     const inputTexts = typeof value === "string" ? [value] : value.flatMap(item => typeof item === "string" ? [item] : Object.values(item));
@@ -117,7 +131,7 @@ export function StructuralReviewWorkspace() {
   function setSaving(enabled: boolean) {
     generation.current++; savingAllowed.current = enabled; setKeep(enabled); setError("");
     if (!enabled) {
-      try { localStorage.removeItem(STRUCTURAL_DRAFT_KEY); setNotice("Draft saving is off. Download a working copy if you want to keep this work."); }
+      try { storage.removeItem(STRUCTURAL_DRAFT_KEY); setNotice("Draft saving is off. Download a working copy if you want to keep this work."); }
       catch { setError("This device could not remove the saved draft. Your open work is unchanged. Clear this site's saved data through your browser if needed."); }
     }
   }
@@ -136,10 +150,12 @@ export function StructuralReviewWorkspace() {
     }
   }
   function startOver() {
-    if (!window.confirm("Start a new structural review? This will clear the current answers and the draft saved by this tool on this device. Download a working copy first if you want to keep them.")) return;
+    if (!window.confirm(storage.shared
+      ? "Start a new structural review? This clears your answers on this page. Download a working copy first if you want to keep them."
+      : "Start a new structural review? This will clear the current answers and the draft saved by this tool on this device. Download a working copy first if you want to keep them.")) return;
     generation.current++; importSequence.current++; savingAllowed.current = false; setKeep(false);
     replace(freshStructuralDraft()); resetCount(); go(0); setError("");
-    try { localStorage.removeItem(STRUCTURAL_DRAFT_KEY); setNotice("A new review is open. Draft saving is off."); }
+    try { storage.removeItem(STRUCTURAL_DRAFT_KEY); setNotice("A new review is open. Draft saving is off."); }
     catch { setError("A new review is open, but this device could not remove the older saved draft. Clear this site's saved data through your browser if needed."); }
   }
   async function exportReport(format: "html" | "word" | "copy" | "share" | "notes") {
@@ -147,19 +163,19 @@ export function StructuralReviewWorkspace() {
     try {
       const snapshot = parseStructuralDraft(draftNow.current);
       if (format === "notes") {
-        download(new Blob([structuralRecordText(snapshot)], { type: "text/plain;charset=utf-8" }), "one-dsd-structural-review-notes.txt");
-        setNotice("Analysis notes download requested. You can upload this file in the Consultant Workspace.");
+        download(new Blob([structuralRecordText(snapshot)], { type: "text/plain;charset=utf-8" }), structuralFileName("notes"));
+        setNotice("Analysis notes download requested. Check your downloads.");
       } else if (format === "word") {
         const { structuralWordBlob } = await import("@/lib/structural-review/word-report");
-        download(await structuralWordBlob(snapshot), "One-DSD-Structural-Review.docx");
+        download(await structuralWordBlob(snapshot), structuralFileName("report-word"));
         countFinishedReview();
         setNotice("Word report download requested. Check your downloads.");
       } else if (format === "copy") {
-        download(new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" }), "One-DSD-Structural-Review-Working-Copy.json");
+        download(new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" }), structuralFileName("working-copy"));
         setNotice("Working copy download requested. Keep it to reopen and continue editing.");
       } else {
         const report = new Blob([structuralReportHtml(snapshot)], { type: "text/html" });
-        const file = new File([report], "One-DSD-Structural-Review.html", { type: "text/html" });
+        const file = new File([report], structuralFileName("report-html"), { type: "text/html" });
         if (format === "share" && navigator.canShare?.({ files: [file] }) && navigator.share) {
           try { await navigator.share({ files: [file], title: "Structural equity review" }); countFinishedReview(); setNotice("Report shared through your chosen application."); return; }
           catch (failure) { if (failure instanceof DOMException && failure.name === "AbortError") { setNotice("Sharing cancelled. Your work is unchanged."); return; } }
@@ -194,10 +210,12 @@ export function StructuralReviewWorkspace() {
 
   return <div className={styles.workspace}>
     <section className={styles.controls} aria-label="Keep and share your review">
-      <label className={styles.consent}><input type="checkbox" checked={keep} disabled={!ready} onChange={event => setSaving(event.target.checked)} />Keep a draft on this device</label>
-      <p className={styles.help}>If you keep a draft, anyone using this browser profile may be able to open it. This tool does not send your answers for analysis. Downloaded reports contain your entries, and Share report can pass a report to an application you choose. Check each copy before sharing.</p>
+      {!storage.shared && <label className={styles.consent}><input type="checkbox" checked={keep} disabled={!ready} onChange={event => setSaving(event.target.checked)} />Keep a draft on this device</label>}
+      <p className={styles.help}>{storage.shared
+        ? "If you’d like to return to this review, download a working copy before you leave."
+        : "If you keep a draft, anyone using this browser profile may be able to open it."} This tool does not send your answers for analysis. Downloaded reports contain your entries, and Share report can pass a report to an application you choose. Check each copy before sharing.</p>
       <div className={styles.actions}><label className={styles.fileLabel}>Open a working copy<input type="file" accept=".json,application/json" onChange={event => { const file = event.target.files?.[0]; if (file) void importCopy(file); event.target.value = ""; }} /></label><button disabled={busy} onClick={() => void exportReport("copy")}>Download working copy</button><button onClick={startOver}>Start over</button></div>
-      <p role="status" className={styles.status}>{notice || "Your work is open. Draft saving is off until you choose it."}</p>{error && <p role="alert" className={styles.error}>{error}</p>}
+      <p role="status" className={styles.status}>{notice || (storage.shared ? "Your answers won’t be saved in this browser." : "Your work is open. Draft saving is off until you choose it.")}</p>{error && <p role="alert" className={styles.error}>{error}</p>}
     </section>
     <div className={styles.layout}>
       <nav className={styles.navigation} aria-label="Structural review steps"><p className={styles.progress}>{completed} of 8 steps answered · {started} started</p><p className={styles.help}>Progress shows answers entered, not the strength or approval of your analysis.</p><ol>{STRUCTURAL_STEPS.map((item, index) => { const state = structuralProgress(draft, item.id); return <li key={item.id}><button aria-current={current === index ? "step" : undefined} onClick={() => go(index)}><span>{index + 1}. {item.title}</span>{" "}<small>{state === "done" ? "Answered" : state === "part" ? "Started" : "Not started"}</small></button></li>; })}<li><button aria-current={current === SUMMARY ? "step" : undefined} onClick={() => go(SUMMARY)}>Review and share</button></li></ol></nav>

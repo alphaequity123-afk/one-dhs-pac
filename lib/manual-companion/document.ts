@@ -10,5 +10,5 @@ export function manualDocument(id:string):ResourceDocument|null {
  {heading:'Check your understanding',blocks:(page.check??[]).flatMap(([q,a])=>[paragraph(q),paragraph(a)])},
  {heading:'Related training',blocks:[paragraph(manualCatalog.trainingNote),bullets((page.courses??[]).map(code=>{const c=manualCatalog.courses.find(c=>c[0]===code);return c?`${c[1]} (${code})`:code;}))]}],
  sources:[{title:`CBSM: ${page.title}`,href:page.sourceUrl},{title:'DSD online training catalog',href:manualCatalog.trainingSourceUrl}],
- attribution:'One DSD / One DHS Practice Companion. Original practice guidance maintained by Gary Banks; official sources are credited separately.'};
+ attribution:'One DSD / One DHS Practice Companion. Original practice guidance maintained by the program owner; official sources are credited separately.'};
 }

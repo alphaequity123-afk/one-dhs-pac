@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import introductionData from "../data/program-introduction.json" with { type: "json" };
 import { isPlayable, narrationWords, type ProgramIntroduction } from "../lib/program-introduction/types.ts";
 
@@ -16,7 +16,9 @@ describe("the program introduction", () => {
       expect(s.links.length, `segment ${s.number} has no links`).toBeGreaterThan(0);
       for (const link of s.links) {
         expect(link.href.startsWith("/"), `${link.href} is not a site path`).toBe(true);
-        expect(existsSync(`app${link.href}/page.tsx`), `${link.href} has no page`).toBe(true);
+        // A page, or a route handler that serves a complete document at that address, as the
+        // Equity Analysis Toolkit has done since December 18, 2026 (app/learn/equity-toolkit/route.ts).
+        expect(["page.tsx", "route.ts"].some(file => existsSync(`app${link.href}/${file}`)), `${link.href} has no page`).toBe(true);
       }
     }
   });
@@ -64,5 +66,14 @@ describe("the program introduction", () => {
   it("has no recording yet, so the page shows the written version", () => {
     expect(introduction.media).toBeNull();
     expect(isPlayable(introduction)).toBe(false);
+  });
+
+  // Owner, 2026-12-20: no avatar video. The page is the written introduction and promises no recording.
+  it("is a page to read, with no video player", () => {
+    expect(existsSync("components/program-introduction-player.tsx")).toBe(false);
+    const component = readFileSync("components/program-introduction.tsx", "utf8");
+    expect(component).not.toMatch(/<video|ProgramIntroductionPlayer|narrated version/);
+    expect(component).toContain("This is the written introduction, and it is complete.");
+    expect(readFileSync("app/program-introduction/page.tsx", "utf8")).not.toMatch(/Join Gary Banks|<video/);
   });
 });

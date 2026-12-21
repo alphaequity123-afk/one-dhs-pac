@@ -74,10 +74,9 @@ export default async function TrainingPage({ params, searchParams }: { params: P
       <h2>{versionTitle(sim.version)}</h2>
       <CoursePlayer key={`${t.id}-${sim.version}`} parts={[{ ...introduction.part, title: "About this version" }]} />
       <p>{sim.intro}</p>
-    </section> : <section className="scene slide version-intro" aria-label="About this version">
-      <div className="slide-text"><p className="slide-label">{versionTitle(sim.version)}</p><p>{sim.intro}</p></div>
-      <Image className="slide-figure" loading="eager" src={`/images/learning-guides/${sim.intro_by}.upscaled-4k.webp`} alt="" width={941} height={1672} sizes="(max-width: 700px) 90px, 160px" />
-    </section>}
+    </section> : null}
+    {/* Owner decision, 2026-12-20: no still-portrait role introduction and no text card in its place; every role
+        introduction is unpublished until it is reworked (data/media/training-introductions.json). */}
     <ul className="cast-strip" aria-label="People in this scenario">{sim.cast.map(c => <li key={c.role}>
       <Image src={`/images/learning-guides/${c.portrait}.upscaled-4k.webp`} loading="eager" alt="" width={941} height={1672} sizes="64px" /><span>{c.label}</span>
     </li>)}</ul>

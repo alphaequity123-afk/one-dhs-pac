@@ -1,21 +1,21 @@
 import { NextResponse } from "next/server";
 import { bucketConfig, mediaKey, presignGet, TEXT_TYPES } from "@/lib/media/bucket";
-import { createReadStream, statSync } from "node:fs";
-import { Readable } from "node:stream";
 
 export const dynamic = "force-dynamic";
 
-// Browsers often request the remainder of the 8K video. They use Content-Range
-// to request the following part as playback advances or the viewer seeks.
-const WELCOME_VIDEO_PART_BYTES = 8 * 1024 * 1024;
+// Browsers often request the remainder of a recording ("bytes=0-"). Google Cloud Run cannot send more than
+// 32 MiB in one response, and several course videos are larger, so every recording is answered in parts of at
+// most 8 MiB. The player reads Content-Range and asks for the following part as playback advances or the
+// viewer seeks.
+const MEDIA_PART_BYTES = 8 * 1024 * 1024;
 
-function welcomeVideoRange(range: string): string {
+function boundedRange(range: string): string {
   const match = /^bytes=(\d+)-(\d*)$/i.exec(range);
   if (!match) return range;
   const start = Number(match[1]);
   const end = match[2] ? Number(match[2]) : Infinity;
-  if (!Number.isSafeInteger(start) || start + WELCOME_VIDEO_PART_BYTES > Number.MAX_SAFE_INTEGER || end < start) return range;
-  return `bytes=${start}-${Math.min(end, start + WELCOME_VIDEO_PART_BYTES - 1)}`;
+  if (!Number.isSafeInteger(start) || start + MEDIA_PART_BYTES > Number.MAX_SAFE_INTEGER || end < start) return range;
+  return `bytes=${start}-${Math.min(end, start + MEDIA_PART_BYTES - 1)}`;
 }
 
 // GET /media/<course>/v<N>/<file>: large files redirect to a short-lived presigned bucket URL (the browser streams
@@ -24,18 +24,8 @@ export async function GET(request: Request, ctx: { params: Promise<{ path: strin
   const { path } = await ctx.params;
   const key = mediaKey(path);
   if (!key) return new NextResponse("Not found", { status: 404 });
-  if (process.env.NODE_ENV === "development" && key === "one-dsd-welcome/v1/video.mp4" && process.env.LOCAL_DSD_WELCOME_VIDEO) {
-    const file = process.env.LOCAL_DSD_WELCOME_VIDEO;
-    const size = statSync(file).size;
-    const match = /^bytes=(\d+)-(\d*)$/.exec(request.headers.get("range") ?? "");
-    const start = match ? Number(match[1]) : 0;
-    const end = match?.[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
-    if (start >= size || end < start) return new NextResponse(null, { status: 416, headers: { "Content-Range": `bytes */${size}` } });
-    const headers = new Headers({ "Content-Type": "video/mp4", "Accept-Ranges": "bytes", "Content-Length": String(end - start + 1) });
-    if (match) headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
-    return new NextResponse(Readable.toWeb(createReadStream(file, { start, end })) as ReadableStream, { status: match ? 206 : 200, headers });
-  }
-  const googleBucket = key === "one-dsd-welcome/v1/video.mp4"
+  // The retired welcome video itself is refused by mediaKey(); anything kept from it (an audio-only recording) is in its own bucket.
+  const googleBucket = key.startsWith("one-dsd-welcome/")
     ? process.env.GOOGLE_DSD_WELCOME_BUCKET || process.env.GOOGLE_MEDIA_BUCKET
     : process.env.GOOGLE_MEDIA_BUCKET;
   if (googleBucket) {
@@ -47,8 +37,8 @@ export async function GET(request: Request, ctx: { params: Promise<{ path: strin
       const token: { access_token: string } = await metadata.json();
       const headers: Record<string, string> = { Authorization: `Bearer ${token.access_token}` };
       const range = request.headers.get("range");
-      const welcomeVideo = key === "one-dsd-welcome/v1/video.mp4";
-      if (range) headers.Range = welcomeVideo ? welcomeVideoRange(range) : range;
+      const recording = /\/(video\.mp4|audio\.mp3)$/.test(key);
+      if (range) headers.Range = recording ? boundedRange(range) : range;
       const url = `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(googleBucket)}/o/${encodeURIComponent(key)}?alt=media`;
       const upstream = await fetch(url, { method: request.method, headers, cache: "no-store", signal: request.signal });
       if (!upstream.ok) {
@@ -62,7 +52,7 @@ export async function GET(request: Request, ctx: { params: Promise<{ path: strin
       const responseHeaders = new Headers({ "Cache-Control": "private, max-age=300" });
       for (const name of ["content-type", "content-length", "content-range", "accept-ranges", "etag", "last-modified"]) {
         // A whole-file GET must stream on Cloud Run, including downloads.
-        if (welcomeVideo && request.method === "GET" && upstream.status === 200 && name === "content-length") continue;
+        if (recording && request.method === "GET" && upstream.status === 200 && name === "content-length") continue;
         const value = upstream.headers.get(name);
         if (value) responseHeaders.set(name, value);
       }

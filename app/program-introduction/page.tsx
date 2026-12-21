@@ -16,7 +16,7 @@ export const metadata = {
 export default function ProgramIntroductionPage() {
   const unit = currentUnit();
   return <div className="shell introduction-page">
-    <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / An introduction to the program</nav>
+    <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> › An introduction to the program</nav>
     <header>
       <h1>An introduction to the program</h1>
       <p className="lead">What {unit.name} is, who it is for, and what it gives the people who use it.</p>
@@ -25,8 +25,8 @@ export default function ProgramIntroductionPage() {
     {unit.id === "dsd" ? (
       <section className="introduction-note" aria-labelledby="dsd-equity-practice">
         <h2 id="dsd-equity-practice">Equity in practice</h2>
-        <p>A team reports that 90% finished online. Who is missing from that count? Join Gary Banks for a short introduction, examine the evidence and practice using the DHS Equity Analysis Toolkit.</p>
-        <p><a href="/dsd-equity-practice.html?v=386f42c">Start the practice case</a> · About 20 minutes · Fictional data</p>
+        <p>A team reports that 90% finished online. Who is missing from that count? Examine the evidence and practice using the DHS Equity Analysis Toolkit.</p>
+        <p><a href="/dsd-equity-practice.html?v=20261220">Start the practice case</a> · About 20 minutes · Fictional data</p>
       </section>
     ) : null}
     <ProgramIntroduction />

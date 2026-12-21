@@ -22,3 +22,20 @@ export function readableImportBody(source: string, extraIds: string[] = []): str
   text = text.replace(/URLPLACEHOLDER(\d+)END/g, (_match, index: string) => urls[Number(index)]);
   return normalizeWhitespace(text);
 }
+
+/**
+ * The legacy export ended a staff-written record's text with its search keywords (the record's tags, joined by
+ * spaces) and, for a community brief, its language names. Those are search metadata, not prose, so a reader
+ * must never see them. Only a run that sits at the very end of the text and matches the record's own tags is
+ * removed; a short tail of plain words after it (the language names) goes with it.
+ */
+export function withoutTrailingSearchKeywords(text: string, tags: readonly string[] = []): string {
+  const keywords = tags.map(tag => tag.trim()).filter(Boolean).join(" ");
+  if (tags.length < 2 || !keywords) return text;
+  const trimmed = text.trimEnd();
+  const at = trimmed.lastIndexOf(keywords);
+  if (at < 1 || !/\s/.test(trimmed[at - 1])) return text;
+  const tail = trimmed.slice(at + keywords.length);
+  if (tail.length > 80 || !/^(?:\s+[\p{L}][\p{L}'’-]*)*$/u.test(tail)) return text;
+  return trimmed.slice(0, at).trimEnd();
+}

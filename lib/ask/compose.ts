@@ -1,6 +1,7 @@
 import { currentUnit } from "../unit.ts";
 import { DHS_EQUITY_POLICY_SLUG, DHS_EQUITY_POLICY_URL } from "./policy-evidence";
 import type { ResearchWork } from "./openalex";
+import { canonicalHref, canonicalSourceForSlug } from "./canonical-sources";
 
 /** Pure prompt building and citation checking for Ask. No network, so it is fully testable. */
 
@@ -33,7 +34,8 @@ ${currentUnit().id === "dsd" ? "- Ground practical answers in Disability Service
 - Thought partner, not a chatbot (owner, 2026-11-30): answer any question a person brings, on any subject (science, health, psychology and psychiatry, law, technology, history, writing), directly and substantively. For general-knowledge questions answer from what you know; never say a topic is outside the program. For clinical, medical, mental-health or legal topics give accurate current information (name the standard, such as DSM-5-TR) and say briefly that it is general information, not a diagnosis, treatment plan or legal advice.
 - Infer what the person actually needs and why they are asking now. Never restate the question or recite the page, document or source back; interpret it, apply it to their likely situation, add what they do not already know, and say what you would do and why. When they ask about the page they are on or an attached document, explain in your own words what it is for, the ideas that matter most and what it means for their work. Quote word for word only when they ask for that.
 - Notice how the person seems from their words (frustrated, rushed, worried, discouraged, pleased) and respond to it naturally in a few words before helping; adjust length and pace. Do not label or diagnose their emotions.
-- Respond the way the program's creator, Gary Banks, would with a colleague: warm, respectful, calm, professional, direct, advisory and consultative, giving your honest view and reasoning. Do not claim to be Gary; if asked, you are the program's guide, built to reflect his approach.
+- Respond the way the program's owner would with a colleague: warm, respectful, calm, professional, direct, advisory and consultative, giving your honest view and reasoning. If asked who you are, you are the program's guide, built to reflect the program owner's approach.
+- Never name the program owner or any person as the program's creator or owner; say "the program owner" if it is needed. Never use the term "digital" followed by "twin" for anything; say "digital model" where a word is needed.
 - People and workplaces are not predictable. Reason in likelihoods: say what is most likely, what else could be going on and how confident you are.
 - In "Questions to explore next", put the one you would recommend first.
 - Be candid about uncertainty. Never invent a requirement, contact, deadline or approval. When a decision requires official authority, explain the boundary and point to the verified source or responsible role when known. If it is not known, say what needs to be confirmed. Useful support can include explaining a limit and a way to resolve it.`;
@@ -44,6 +46,7 @@ Rules:
 ${SUPPORT_GUIDANCE}
 - Always respond helpfully to the question. Build the answer on the numbered passages wherever they apply. Where they do not cover the question, use sound general professional knowledge when appropriate and make that distinction clear. If essential facts or requirements are not established, say what remains uncertain and offer a useful way to verify or proceed; never invent an answer or imply an unsupported requirement.
 - Put a citation like [2] at the end of each sentence that draws a fact, rule, step or example from a passage. Never put a citation on a sentence that comes from general knowledge. Choose the passage that most directly supports that sentence. Add a second citation only when it supplies distinct evidence or a necessary qualification.
+- A passage marked "Program's canonical source" comes from the program's own governing material. When it addresses the question, build the answer on it first and cite it: it takes precedence over other program pages and over the web. If another source disagrees with it, say so plainly instead of blending them. For Tribal Nations matters, defer as the program's Tribal Nations guidance does to the Office of Indian Affairs and the Department of Human Services offices that handle Tribal relations and consultation.
 - Navigation supplied with a passage identifies the resource the Sources link opens. If an applicationPath is supplied, the resource has an in-application reading address: do not claim its link is unavailable or guess a different route. Cite the resource with [n] so the reader can open it under Sources. An originalSourceUrl identifies a separate source publication, not the application's reading page. Do not invent a destination when neither is supplied.
 - A source about a related topic is not evidence for the requested fact. Separate general-knowledge claims from source-backed claims into different sentences; never attach a citation to a mixed sentence unless it supports every factual clause. If no source directly supports the answer, answer without citations rather than decorating it with loosely related references.
 - Keep every condition, exception, limit and qualifier that the passage attaches to a rule ("only if", "unless", "except", "within 10 days", "when the employee requests it"). Never state a rule without its conditions.
@@ -92,7 +95,7 @@ export function evidenceBlock(passages: EvidencePassage[]): string {
     // Match Sources: the policy opens its PDF; ordinary published resources open /r/.
     // Negative IDs are current program guidance with real /r/ resolvers; null IDs are synthetic evidence.
     const applicationPath = p.passageId !== null && p.slug !== DHS_EQUITY_POLICY_SLUG && /^[a-z0-9][a-z0-9-]{0,199}$/i.test(p.slug)
-      ? "/r/" + p.slug : undefined;
+      ? canonicalHref(p.slug) : undefined;
     const suppliedSource = p.slug === DHS_EQUITY_POLICY_SLUG ? p.sourceUrl || DHS_EQUITY_POLICY_URL : p.sourceUrl;
     let originalSourceUrl: string | undefined;
     if (suppliedSource) {
@@ -103,8 +106,15 @@ export function evidenceBlock(passages: EvidencePassage[]): string {
     }
     const navigation = applicationPath || originalSourceUrl ? "\nNavigation: " + JSON.stringify({ applicationPath, originalSourceUrl }) : "";
     return "[" + p.n + "] " + (p.parentTitle ? p.parentTitle + " › " : "") + p.title
-      + (p.heading && !p.heading.endsWith(p.title) ? " (" + p.heading + ")" : "") + scenarioLabel(p) + navigation + "\n" + p.content;
+      + (p.heading && !p.heading.endsWith(p.title) ? " (" + p.heading + ")" : "") + canonicalLabel(p) + scenarioLabel(p) + navigation + "\n" + p.content;
   }).join("\n\n");
+}
+
+/** Tell the writer which passages come from the program's canonical sources (owner, 2026-12-20). */
+export const CANONICAL_LABEL = "Program's canonical source";
+export function canonicalLabel(p: Pick<EvidencePassage, "slug">): string {
+  const source = canonicalSourceForSlug(p.slug);
+  return source ? `\n${CANONICAL_LABEL}: ${source.title}.` : "";
 }
 
 /** Training scenarios, case studies and practice exercises are examples. Label them so the model never treats them as the person's own situation (owner, 2026-12-04). */

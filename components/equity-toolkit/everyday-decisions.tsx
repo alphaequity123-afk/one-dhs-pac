@@ -1,10 +1,12 @@
 'use client';
+import { useWorkspaceStorage, type WorkspaceStorage } from "@/components/use-workspace-storage";
 import Link from "next/link";
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import data from '@/data/equity-toolkit/everyday-decisions.json';
 import { hasReadyMedia, validCompleted, workbookText, type Curriculum, type Resource } from '@/lib/equity-toolkit/everyday-decisions';
 import './everyday-decisions.css';
+import { MediaFailure } from '@/components/media-failure';
 import { sentenceGroups } from "@/lib/equity-toolkit/paragraphs";
 
 const curriculum = data as unknown as Curriculum;
@@ -30,7 +32,12 @@ function ResourceList({ resources }: { resources: Resource[] }) {
 /**
  * Moved from the original One DSD app on 2026-12-07. Lesson videos are still served by that app (/learning/...).
  * `downloads` is the page's "Download or share" panel; it follows the lesson video so the video sits right under the title. */
-export default function EquityDecisionsCurriculum({ lessonId, downloads }: { lessonId?: string; downloads?: ReactNode }) {
+export default function EquityDecisionsCurriculum(props: { lessonId?: string; downloads?: ReactNode }) {
+  const storage = useWorkspaceStorage("local");
+  return <CurriculumPage key={storage.mode} {...props} storage={storage} />;
+}
+
+function CurriculumPage({ lessonId, downloads, storage }: { lessonId?: string; downloads?: ReactNode; storage: WorkspaceStorage }) {
   const [completed, setCompleted] = useState<string[]>([]);
   const [answer, setAnswer] = useState<number | null>(null);
   const [notes, setNotes] = useState('');
@@ -43,19 +50,19 @@ export default function EquityDecisionsCurriculum({ lessonId, downloads }: { les
     try {
       // Progress is browser-only and must be restored after server hydration.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setCompleted(validCompleted(JSON.parse(localStorage.getItem(progressKey) || '[]'), curriculum.modules));
+      setCompleted(validCompleted(JSON.parse(storage.getItem(progressKey) || '[]'), curriculum.modules));
     } catch {
       setStorageMessage('Progress cannot be remembered in this browser. You can still use every lesson.');
     }
-  }, []);
+  }, [storage]);
 
   function complete() {
     if (!lesson) return;
     const next = [...new Set([...completed, lesson.id])];
     setCompleted(next);
     try {
-      localStorage.setItem(progressKey, JSON.stringify(next));
-      setStorageMessage('Marked complete on this browser.');
+      storage.setItem(progressKey, JSON.stringify(next));
+      setStorageMessage(storage.shared ? 'Marked complete for this visit. Your progress won’t be saved when you leave.' : 'Marked complete on this browser.');
     } catch {
       setStorageMessage('Marked complete for this visit. This browser could not remember your progress.');
     }
@@ -85,7 +92,7 @@ export default function EquityDecisionsCurriculum({ lessonId, downloads }: { les
         <a href={`${base}/${module.id}`}><span>Part {Number(module.id)}</span><h2>{module.title}</h2></a>
         <p>{module.deliverable}</p>
         {hasReadyMedia(module) && <p>Video: about {Math.ceil(module.durationSeconds! / 60)} minutes, plus time for your own practice.</p>}
-        {completed.includes(module.id) && <p>Marked complete on this browser.</p>}
+        {completed.includes(module.id) && <p>{storage.shared ? "Marked complete for this visit." : "Marked complete on this browser."}</p>}
       </li>)}</ol>
       <section><h2>Use this learning with the tools</h2>
         <p>Start with the decision and use the resources that fit your work. Check current requirements and carry open questions to the person or area responsible.</p>
@@ -95,11 +102,11 @@ export default function EquityDecisionsCurriculum({ lessonId, downloads }: { les
       <p>Part {index + 1} of {curriculum.modules.length}{hasReadyMedia(lesson) ? ` · Video: about ${Math.ceil(lesson.durationSeconds! / 60)} minutes` : ''}</p>
       {hasReadyMedia(lesson) && <div className="media-panel"><section aria-labelledby="watch">
         <h2 id="watch">Watch and work through the lesson</h2>
-        <video ref={video} onPlay={event => document.querySelectorAll<HTMLMediaElement>('audio,video').forEach(other => { if (other !== event.currentTarget) other.pause(); })} controls preload="metadata" playsInline poster={lesson.poster} aria-label={lesson.title}>
+        <MediaFailure><video ref={video} onPlay={event => document.querySelectorAll<HTMLMediaElement>('audio,video').forEach(other => { if (other !== event.currentTarget) other.pause(); })} controls preload="metadata" playsInline poster={lesson.poster} aria-label={lesson.title}>
           <source src={lesson.video} type="video/mp4"/>
           <track kind="captions" src={lesson.captions} srcLang="en" label="English" default/>
           Your browser cannot play this video. The full transcript is below.
-        </video>
+        </video></MediaFailure>
         <a href={lesson.video}>Open the video</a> · <a href={lesson.captions}>Download captions</a>
         <details><summary>Go to a chapter</summary><ol>{lesson.chapters!.map(chapter => <li key={chapter.title}>
           <button type="button" onClick={() => { if (video.current) { video.current.currentTime = chapter.start; video.current.focus(); } }}>{chapter.title}</button>

@@ -1,4 +1,5 @@
 import { PageBand } from "@/components/page-band";
+import { descriptionBeyondTitle, resourceCount } from "@/lib/kb/list-labels";
 import { byUnit } from "@/lib/unit";
 import { RESOURCE_HOMES } from "@/lib/kb/organization";
 import Link from "next/link";
@@ -65,14 +66,21 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   </nav> : null;
 
   const landing = !query && !selected;
+  // Changing what is included keeps the person where they are: the same collection and the same search. The page
+  // number is left out because the number of pages differs between the two views. A collection that was asked for
+  // but not shown is kept too, because it may hold only reference material.
+  const keptCollection = selected?.id ?? (/^[a-z0-9][a-z0-9-]{0,99}$/i.test(collection) ? collection : "");
+  const scopeQuery = new URLSearchParams({ ...(keptCollection ? {collection:keptCollection} : {}), ...(query ? {q:query} : {}), ...(!includeReferences ? {scope:"all"} : {}) }).toString();
+  const scopeHref = scopeQuery ? `/library?${scopeQuery}` : "/library";
   const groups = groupLibraryCollections(collections);
   return <div className={`shell${landing ? " library-landing" : ""}`}>
     <p className="crumbs"><Link href="/library">Library</Link>{selected ? ` › ${selected.title}` : ""}</p>
     {landing ? <PageBand title={"Library"} lead="Find a source that helps you decide what to do next." image="/images/home/research.jpg"><p className="reading">{byUnit({ dhs: "Find guidance, courses and supporting resources by topic, program or task. You can also browse a collection to explore related material. Each source provides context to help you decide how the guidance applies to your work.", dsd: "When a question deserves a closer look, a useful source can help you understand the options and decide what to do next. Explore disability rights, person-centered practice, employment, culture and access, with guidance for the decisions DSD staff and leaders share." })}</p></PageBand> : <><h1>{selected ? selected.title : "Library"}</h1>
     <p className="reading">Read around the question you are considering. These resources offer different kinds of support—from practice examples to policy and research. Check each source’s purpose and scope as you decide what it means for the people affected.</p></>}
+    {collection && !selected ? <p className="notice">That collection could not be found. It may have been renamed{includeReferences ? "" : ", or it may hold only program and policy references, which are not included right now"}. {query ? "This search covers all collections." : "You can choose a collection on this page or search the Library."}</p> : null}
     {landing ? <p><Link href="/audio-library">Explore the Audio library</Link> for conversations and course recordings.</p> : null}
     {selected?.id === "leadership-learning" && !query ? <p><Link href="/learn/leadership">Open the leadership development program</Link> to explore the areas of practice, or <Link href="/learn/leadership/courses">choose a leadership course</Link> to try a workplace or service decision.</p> : null}
-    <p className="library-scope">{includeReferences ? "Showing learning and published reference material." : "Showing staff learning and practice. Ask can also draw on published program references."} <Link href={`/library?${new URLSearchParams({ ...(query ? {q:query} : {}), ...(!includeReferences ? {scope:"all"} : {}) })}`}>{includeReferences ? "Show staff learning and practice" : "Include program and policy references"}</Link></p>
+    <p className="library-scope">{includeReferences ? "Showing learning and published reference material." : "Showing staff learning and practice. Ask can also draw on published program references."} <Link href={scopeHref}>{includeReferences ? "Show staff learning and practice" : "Include program and policy references"}</Link></p>
     <form action="/library" role="search" className={landing ? "library-search" : undefined} style={{ maxWidth: "40rem" }}>
       {landing ? <><h2>Search the Library</h2><p id="library-search-help">Search for a question, a subject or a resource you want to return to.</p></> : null}
       {includeReferences ? <input type="hidden" name="scope" value="all" /> : null}
@@ -83,14 +91,14 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
     {selected ? <p className="library-scope">Searching within: <strong>{selected.title}</strong>. <Link href={query ? `/library?q=${encodeURIComponent(query)}` : "/library"} prefetch={false}>Search all resources</Link></p> : null}
     {query && (!selected || selected.id === "leadership-learning") ? <LeadershipSearchResults query={query} /> : null}
     {query ? <>
-      <h2>{results.length ? `Top matching resources for “${query}”` : `No additional catalog results for “${query}”`}</h2>
+      <h2>{results.length ? `Top matching resources for “${query}”` : `No Library resources matched “${query}”`}</h2>
       {results.length ? <p className="meta">Showing {results.length} top {results.length === 1 ? "match" : "matches"}, up to 20 resources. This is a ranked selection; browse a collection to explore its full list.</p> : null}
-      {!results.length ? <p className="reading">Try a value, a work task, or a broader topic. If you selected a collection, <Link href={`/library?q=${encodeURIComponent(query)}`}>search across all collections</Link> to include related material.</p> : null}
-      <ul className="list">{results.map(hit => <li key={hit.passageId}>
+      {!results.length ? <p className="reading">Check the spelling, or try a broader topic, a work task or a program name. {selected ? <><Link href={`/library?q=${encodeURIComponent(query)}`}>Search across all collections</Link> to include related material. </> : null}If you have a question in mind, <Link href={`/ask?${new URLSearchParams({ draft: query })}`}>bring it to Ask</Link>.</p> : null}
+      {results.length ? <ul className="list">{results.map(hit => <li key={hit.passageId}>
         <Link href={`/r/${hit.slug}`}><strong>{hit.parentTitle ? `${hit.parentTitle} › ` : ""}{hit.title}</strong></Link>
         <div><span className="pill">{kindLabel(hit.kind)}</span>{hit.tier ? <span className={`pill ${hit.tier}`}>{tierLabel(hit.tier)}</span> : null}</div>
         <p>{hit.content.slice(0, 280)}…</p>
-      </li>)}</ul>
+      </li>)}</ul> : null}
     </> : selected ? <section id="collection-results" className="library-results" aria-labelledby="collection-results-title">
       <h2 id="collection-results-title">Resources in this collection</h2>
       <p className="meta">{listing.length ? `Showing ${offset + 1}–${offset + listing.length} of ${selected.count.toLocaleString("en-US")} resources` : "No resources are available on this page. Return to the collection’s first page."}</p>
@@ -98,7 +106,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       <ul className="list">{listing.map(item => <li key={item.id}>
         <Link href={`/r/${item.slug}`}><strong>{item.title}</strong></Link>
         <div><span className="pill">{kindLabel(item.kind)}</span>{item.tier ? <span className={`pill ${item.tier}`}>{tierLabel(item.tier)}</span> : null}</div>
-        <p>{item.summary.slice(0, 240)}</p>
+        {descriptionBeyondTitle(item.title, item.summary) ? <p>{item.summary.slice(0, 240)}</p> : null}
       </li>)}</ul>
       {pagination}
     </section> : <>
@@ -109,7 +117,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
         <ul className="cards">{group.collections.map(c => <li className="card library-collection" key={c.id}>
           <h4><Link href={`/library?${new URLSearchParams({collection:c.id,...(includeReferences ? {scope:"all"} : {})})}`}>{c.title}</Link></h4>
           {COLLECTION_DESCRIPTIONS[c.id] ? <p>{COLLECTION_DESCRIPTIONS[c.id]}</p> : null}
-          <p className="meta">{c.count.toLocaleString("en-US")} resources</p>
+          {resourceCount(c.count) ? <p className="meta">{resourceCount(c.count)}</p> : null}
         </li>)}</ul>
       </section>)}
       <section className="library-learn" aria-labelledby="library-learn-title">

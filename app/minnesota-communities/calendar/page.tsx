@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { currentUnit } from "@/lib/unit";
-import { CALENDAR_TITLES, publishedCalendar, type CalendarDate, type CalendarEntry } from "@/lib/communities/cultural-calendar";
+import { CALENDAR_TITLES, CALENDAR_YEARS, publishedCalendar, type CalendarDate, type CalendarEntry } from "@/lib/communities/cultural-calendar";
 import { calendarMonthHref, CALENDAR_ICS_PATH, dateCovers, dateStateKind, dateStateText, entryAnchor, validDay } from "@/lib/communities/calendar-grid";
 import "@/components/equity-toolkit/equity-toolkit.css";
 
@@ -10,7 +10,7 @@ export function generateMetadata() { return { title: `${calendarTitle()} (Minnes
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const KINDS: Record<string, string> = { religious: "Religious", "community festival": "Community festival", national: "National", cultural: "Cultural", remembrance: "Remembrance", heritage: "Heritage" };
-const YEARS = [2026, 2027, 2028];
+const YEARS = CALENDAR_YEARS;
 
 function formatDate(value: string) {
   return new Date(`${value}T12:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "long", day: "numeric", year: "numeric" });
@@ -35,7 +35,7 @@ function Entry({ entry, date, open }: { entry: CalendarEntry; date?: CalendarDat
       {entry.workplaceNote ? <p><strong>At work.</strong> {entry.workplaceNote}</p> : null}
       {entry.events.length ? <><p><strong>Events in Minnesota</strong></p><ul>{entry.events.map((event, index) => <li key={index}>{event.href ? <a href={event.href}>{event.name}</a> : event.name}{event.place ? `, ${event.place}` : ""}{event.dates ? `. ${event.dates}` : ""}</li>)}</ul></> : null}
       <p>Communities: {entry.communities.map((id, index) => <span key={id}>{index ? ", " : ""}<Link href={`/minnesota-communities/${id}`}>{CALENDAR_TITLES[id] ?? id}</Link></span>)}</p>
-      {entry.sources.length ? <p className="meta">Sources: {entry.sources.map((source, index) => <span key={index}>{index ? "; " : ""}<a href={source.href}>{plain(source.title)}</a></span>)}</p> : null}
+      {entry.sources.length ? <p className="meta">Sources: {entry.sources.map((source, index) => <span key={index}>{index ? "; " : ""}{source.href ? <a href={source.href}>{plain(source.title)}</a> : plain(source.title)}</span>)}</p> : null}
     </div>
   </details>;
 }

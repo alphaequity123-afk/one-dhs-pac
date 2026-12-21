@@ -39,10 +39,8 @@
 .aei .floor h3{margin-top:0}
 .aei .note{font-size:15.5px;color:var(--muted)}
 .aei details.approach{background:var(--card);border:1px solid var(--line);border-radius:20px;margin:0 0 12px}
-.aei details.approach>summary{list-style:none;cursor:pointer;padding:18px 56px 18px 22px;position:relative}
-.aei details.approach>summary::-webkit-details-marker{display:none}
-.aei details.approach>summary::after{content:"+";position:absolute;right:22px;top:16px;font-size:24px;color:var(--blue);line-height:1}
-.aei details.approach[open]>summary::after{content:"–"}
+/* The browser's own disclosure marker shows whether an approach is open (owner, 2026-12-20: no icon glyphs). */
+.aei details.approach>summary{cursor:pointer;padding:18px 22px;position:relative}
 .aei details.approach>summary h3{display:inline;margin:0;font-size:20px}
 .aei details.approach>summary .strength{display:block;font-size:15.5px;color:var(--muted);margin-top:4px;line-height:1.45}
 .aei details.approach>summary:hover h3{color:var(--blue)}

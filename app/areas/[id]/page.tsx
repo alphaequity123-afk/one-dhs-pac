@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { resourceCount } from "@/lib/kb/list-labels";
 import { currentUnit } from "@/lib/unit";
 import { redirect } from "next/navigation";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -49,7 +50,7 @@ export default async function AreaPage({ params, searchParams }: {
     {children.length ? <p className="meta">Includes {children.map((c, i) => <span key={c.id}>{i ? ", " : ""}<Link href={`/areas/${c.id}`}>{c.title}</Link></span>)}</p> : null}
     {ordered.length ? <><h2>Collections</h2>
       <ul className="cards">{ordered.map(c => <li className="card" key={c.id}>
-        <h3><Link href={`/library?collection=${c.id}`}>{c.title}</Link></h3><p>{line(c.id) ?? `${c.count} resources`}</p>
+        <h3><Link href={`/library?collection=${c.id}`}>{c.title}</Link></h3>{line(c.id) ?? resourceCount(c.count) ? <p>{line(c.id) ?? resourceCount(c.count)}</p> : null}
       </li>)}</ul></> : null}
     {door?.tools.length ? <><h2>Tools</h2>
       <ul className="cards">{door.tools.map(([label, href, text]) => <li className="card" key={href}>

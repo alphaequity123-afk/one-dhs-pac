@@ -164,6 +164,10 @@ and makes no paid call, so filling vectors is always a separate, authorized act.
 at step 4 has already applied its migrations and loaded its catalog**; the steps before the failure
 happened.
 
+`GET /api/health/index` (no sign-in, counts only) reports whether every published resource has passages and
+every passage has a vector, the newest applied migration and the build that is answering; see
+`docs/PERFORMANCE.md`, which also records the December 20, 2026 measurements and what was changed.
+
 `npm run build` runs a media check, the Next build, and a post-build step. Both units must build:
 `PAC_UNIT=dhs npm run build` and `PAC_UNIT=dsd npm run build`.
 

@@ -33,10 +33,10 @@ export default function EquityToolkitResources() {
     { href: "/learn/equity-toolkit/policy-review", title: "Equity analysis for policy review", text: "Read the policy review presentation here or download a copy for a team discussion." },
   ];
   return <div className="shell">
-    <p className="crumbs"><Link href="/learn">Learn</Link> / <a href="/learn/equity-toolkit">Equity Analysis Toolkit</a> / Resources</p>
+    <p className="crumbs"><Link href="/learn">Learn</Link> › <a href="/learn/equity-toolkit">Equity Analysis Toolkit</a> › Resources</p>
     <p className="eyebrow">{dsd ? "Learning and resources" : "Department of Human Services Equity Policy"}</p>
     <h1>Toolkit resources</h1>
-    <p className="reading">Use a worked example, a guide or a download alongside your review. <a href="/learn/equity-toolkit#home">Return to the interactive toolkit</a></p>
+    <p className="reading">Use a worked example, a guide or a download alongside your review. <a href="/learn/equity-toolkit#overview">Return to the interactive toolkit</a></p>
     {dsd ? null : <p className="reading">The DHS Equity Policy asks every staff member to apply the Equity Analysis Toolkit to their work. These pages help you learn and practice it; equity professionals can help you work through a real decision.</p>}
     <nav className="toolkit-starts" aria-label="Start with the toolkit">
       {starts.map(start => <div key={start.href}><Link href={start.href}>{start.title}</Link><p>{start.text}</p></div>)}

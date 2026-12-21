@@ -205,6 +205,10 @@ label { font-weight: 600; display: block; margin: .9rem 0 .3rem; }
 .transcript h3 { margin-top: 1.2rem; }
 .source-list { max-width: 46rem; padding-left: 1.2rem; font-size: .95rem; }
 .source-list li { margin-bottom: .5rem; }
+/* A source is often listed by its full web address, which has no spaces to break at. Let it wrap inside the
+   panel on a narrow screen, so nothing is cut off and focusing the link cannot shift the panel sideways. */
+.source-list, .source-list li { min-width: 0; }
+.source-list :is(li, a, p) { overflow-wrap: anywhere; }
 
 /* Illustrated lessons: the established recurring guides, with white teaching surfaces. */
 .guided-lesson { background: #fff; margin-top: 2rem; }
@@ -325,3 +329,10 @@ main :is(a, button, .button, .chip-button, .choice, [aria-pressed="true"], [aria
 
 /* Program tagline (owner, 2026-11-28): quiet in the footer, larger under the program name. */
 .pac-footer-brand p.pac-footer-tagline{color:#fff;font-weight:600}
+
+/* Spoken introduction at the top of a community brief. */
+.brief-introduction { max-width: 46rem; margin: 1.2rem 0; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 8px; }
+.brief-introduction h2 { margin: 0 0 .3rem; font-size: 1.15rem; }
+.brief-introduction p { margin: 0 0 .7rem; }
+.brief-introduction audio { width: 100%; }
+.brief-introduction .transcript p { margin: .7rem 0 0; }

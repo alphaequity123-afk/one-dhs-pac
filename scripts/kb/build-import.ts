@@ -7,7 +7,7 @@ import { waterReflectionResource } from '../../lib/workplace/water-reflection.ts
 import { groupDocumentParts } from "../../lib/kb/document-parts.ts";
 import { applyNoiseConsolidations } from "../../lib/kb/noise-consolidation.ts";
 /**
- * Build the import set for the new knowledge base from the One DSD export, the classification and Gary's decisions.
+ * Build the import set for the new knowledge base from the One DSD export, the classification and the program owner's decisions.
  *
  *   node scripts/kb/build-import.ts [--decisions data/kb/decisions.json] [--out data/kb/resources.jsonl]
  *
@@ -25,7 +25,9 @@ import { createInterface } from "node:readline";
 import { slugify, normalizeWhitespace, stripInternalIds } from "../../lib/kb/text.ts";
 import { gunzipSync } from "node:zlib";
 import { ADDED_COURSES, partTranscript, type AddedCourse } from "../../lib/kb/added-courses.ts";
-import { readableImportBody } from "../../lib/kb/import-text.ts";
+import { readableImportBody, withoutTrailingSearchKeywords } from "../../lib/kb/import-text.ts";
+import { repairMojibake } from "../../lib/kb/mojibake.ts";
+import { withoutOwnerName } from "../../lib/owner-name.ts";
 import { createHash } from "node:crypto";
 import { applyEditorialRevisions, type EditorialRevision } from "../../lib/kb/editorial.ts";
 import { applySourceRevisions, type SourceRevision } from "../../lib/kb/source-editorial.ts";
@@ -259,7 +261,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   // Owner rule: whoever holds a responsibility is "the person or area responsible", never an office.
   // Recorded material keeps its exact words, so it still matches its audio.
   const spoken = new Set<string>(recordedBindings.map((binding: { legacyId: string }) => binding.legacyId));
-  const resources = process.argv.includes("--without-editorial") ? repaired : repaired.map(resource => spoken.has(resource.legacy_id) || resource.legacy_id.startsWith("added:") || resource.legacy_id.startsWith("training:") || resource.legacy_id.startsWith("leadership:") ? resource
+  // A few export records were saved with wrongly decoded punctuation (three stray characters for an apostrophe).
+  // Readers get the intended characters; the recorded-material bindings below are kept for the corrected text.
+  const decoded = repaired.map(resource => ({ ...resource, title: repairMojibake(resource.title), summary: repairMojibake(resource.summary), body: repairMojibake(resource.body) }));
+  const resources = process.argv.includes("--without-editorial") ? decoded : decoded.map(resource => spoken.has(resource.legacy_id) || resource.legacy_id.startsWith("added:") || resource.legacy_id.startsWith("training:") || resource.legacy_id.startsWith("leadership:") ? resource
     : { ...resource, title: responsibleWording(resource.title), summary: withoutSystemNotices(responsibleWording(resource.summary)), body: withoutSystemNotices(responsibleWording(resource.body)) })
     // Owner rule: no MMB leader-competency labels in visible text; recorded material keeps its exact words.
     .map(resource => spoken.has(resource.legacy_id) ? resource
@@ -271,14 +276,24 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   // The reviewed Workplace changes are checked against the text they were written for. Tests need that
   // text as it stood before the changes, so it is kept beside the finished file (also not committed).
   if(!args.get("out"))writeFileSync(`${root}data/kb/resources.before-workplace-review.jsonl`,beforeWorkplaceReview.map(r=>JSON.stringify(r)).join("\n")+"\n");
-  const finalized=applyWorkplaceLessonAudit(applyWorkplaceEditorial(normalizeReviewedFollowupBodies(normalizeReviewedSurveyRoleBodies(beforeWorkplaceReview))));
-  finalized.push(waterReflectionResource());
+  const reviewed=applyWorkplaceLessonAudit(applyWorkplaceEditorial(normalizeReviewedFollowupBodies(normalizeReviewedSurveyRoleBodies(beforeWorkplaceReview))));
+  // Last step, after every reviewed change has been checked against the text it was written for: the export
+  // ended staff-written records with their search keywords. Those never reach a reader.
+  const keywordTags = new Map(docs.filter(doc => doc.origin === "staff" && doc.tags?.length).map(doc => [doc.id, doc.tags!]));
+  const keywordless = reviewed.map(resource => keywordTags.has(resource.legacy_id) ? { ...resource, body: withoutTrailingSearchKeywords(resource.body, keywordTags.get(resource.legacy_id)) } : resource);
+  keywordless.push(waterReflectionResource());
+  // Owner rule (2026-12-20): the program owner's name and the retired "digital" + "twin" term reach no reader and
+  // not Ask, in any field. Applied last, to every resource, recorded ones included; a protected recorded text
+  // that this ever changes must have its binding in data/editorial/protected-recorded-resources.json updated.
+  const finalized = keywordless.map(resource => ({ ...resource, title: withoutOwnerName(resource.title), summary: withoutOwnerName(resource.summary), body: withoutOwnerName(resource.body),
+    source_name: resource.source_name && withoutOwnerName(resource.source_name, { midSentence: true }) }));
+  const unnamed = finalized.filter((resource, i) => JSON.stringify(resource) !== JSON.stringify(keywordless[i])).length;
   writeFileSync(outPath, finalized.map(r => JSON.stringify(r)).join("\n") + "\n");
   const count = (pred: (r: ImportResource) => boolean) => finalized.filter(pred).length;
   console.log(JSON.stringify({
     resources: finalized.length, published: count(r => r.status === "published"), archived:count(r=>r.status==='archived'), unpublished_folds: count(r => r.status === "unpublished"),
     courses: count(r => r.kind === "course"), lessons: count(r => r.kind === "lesson"), culture_profiles: count(r => r.kind === "culture_profile"),
     community_briefs: count(r => r.kind === "community_brief"), community_children: count(r => r.kind.startsWith("community_") && r.kind !== "community_brief"),
-    skipped, decisions: existsSync(decisionsPath) ? decisionsPath : "none yet (approved strategy applied)",
+    owner_name_removed: unnamed, skipped, decisions: existsSync(decisionsPath) ? decisionsPath : "none yet (approved strategy applied)",
   }, null, 2));
 }

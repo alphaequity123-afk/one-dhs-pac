@@ -22,6 +22,12 @@ export function AnalysisToolkit({ initialStage, initialTool, organization = 'One
   const [ws, setWs] = useState<ToolkitWorkspace>(emptyToolkit);
   const [status, setStatus] = useState(''), [error, setError] = useState('');
   const heading = useRef<HTMLHeadingElement>(null), moved = useRef(false), fileId = useId();
+  // A saved workspace waits here until the person agrees to replace entries already in this tab.
+  const [pending, setPending] = useState<ToolkitWorkspace | null>(null);
+  const confirmRef = useRef<HTMLParagraphElement>(null), fileRef = useRef<HTMLInputElement>(null);
+  useEffect(() => { if (pending) confirmRef.current?.focus(); }, [pending]);
+  const hasEntries = Object.values(ws.fields).some(Boolean) || Object.values(ws.rows).some(r => r.length);
+  const settle = (next: ToolkitWorkspace | null) => { if (next) { setWs(next); say('Saved workspace opened.'); } else say('Your current entries were kept. The saved workspace was not opened.'); setPending(null); fileRef.current?.focus(); };
   useEffect(() => { if (moved.current) { heading.current?.focus(); moved.current = false; } }, [toolId, stage]);
   useEffect(() => { if (!Object.keys(ws.fields).length && !Object.keys(ws.rows).length) return; const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); }; window.addEventListener('beforeunload', warn); return () => window.removeEventListener('beforeunload', warn); }, [ws]);
   const tool = TOOLS.find(t => t.id === toolId);
@@ -49,7 +55,7 @@ export function AnalysisToolkit({ initialStage, initialTool, organization = 'One
         <button onClick={() => open(t.id)} aria-label={`Open ${t.name}`}>Open</button></article>)}</div>
     </section>}
 
-    {tool && <ToolView tool={tool} ws={ws} setField={setField} setRows={setRows} headingRef={heading} back={() => pickStage(tool.stage)} say={say} fail={setError} />}
+    {tool && <ToolView tool={tool} ws={ws} setField={setField} setRows={setRows} headingRef={heading} back={() => pickStage(tool.stage)} say={say} fail={message => { setStatus(''); setError(message); }} />}
 
     <section className={styles.panel} aria-labelledby="ws-h">
       <h2 id="ws-h">Your workspace</h2>
@@ -57,9 +63,13 @@ export function AnalysisToolkit({ initialStage, initialTool, organization = 'One
       <div className={styles.actions}>
         <button onClick={() => { download('analysis-toolkit-workspace.json', JSON.stringify(ws, null, 2), 'application/json'); say('Workspace downloaded.'); }}>Download private workspace (JSON)</button>
         <label className={styles.filebtn} htmlFor={fileId}>Open a saved workspace</label>
-        <input id={fileId} className={styles.sr} type="file" accept="application/json,.json" onChange={async e => { const f = e.target.files?.[0]; if (!f) return; try { setWs(importToolkit(await f.text())); say('Saved workspace opened.'); } catch (err) { setError(err instanceof Error ? err.message : 'That file could not be opened.'); } e.target.value = ''; }} />
+        <input id={fileId} ref={fileRef} className={styles.sr} type="file" accept="application/json,.json" onChange={async e => { const f = e.target.files?.[0]; if (!f) return; try { const next = importToolkit(await f.text()); setStatus(''); setError(''); if (hasEntries) setPending(next); else { setWs(next); say('Saved workspace opened.'); } } catch (err) { setStatus(''); setError(err instanceof Error ? err.message : 'That file could not be opened.'); } e.target.value = ''; }} />
         <button onClick={() => { download('analysis-toolkit-notes.md', fullReport(ws), 'text/markdown'); say('Notes for every tool you used were downloaded.'); }}>Download all notes (Markdown)</button>
       </div>
+      {pending && <div className={styles.callout} role="group" aria-label="Open the saved workspace">
+        <p ref={confirmRef} tabIndex={-1}>The file is ready to open. It will replace the entries in this open tab. Download your current workspace first if you want to keep them.</p>
+        <div className={styles.actions}><button onClick={() => settle(pending)}>Replace with this workspace</button><button onClick={() => settle(null)}>Keep current work</button></div>
+      </div>}
     </section>
   </div>;
 }
@@ -112,6 +122,14 @@ function ToolView({ tool, ws, setField, setRows, headingRef, back, say, fail }: 
 
 function PartView({ part, toolId, get, set, rows, setRows }: { part: Part; toolId: string; get: (k: string, f?: string) => string; set: (k: string, v: string) => void; rows: Row[]; setRows: (r: Row[]) => void }) {
   const id = useId();
+  // Removing a row removes the button that had focus. Focus moves to the row that took its place, or to "Add a row".
+  const box = useRef<HTMLFieldSetElement>(null), afterRemove = useRef<number | null>(null);
+  useEffect(() => {
+    if (afterRemove.current === null) return;
+    const buttons = box.current?.querySelectorAll<HTMLButtonElement>('button[data-remove]') ?? [];
+    const next = buttons[Math.min(afterRemove.current, buttons.length - 1)] ?? box.current?.querySelector<HTMLButtonElement>('button[data-add]');
+    afterRemove.current = null; next?.focus();
+  }, [rows.length]);
   if (part.type === 'text') return <div className={styles.field}><label htmlFor={id}>{part.label}</label>{part.hint && <span className={styles.note} id={id + 'h'}>{part.hint}</span>}
     {part.multiline ? <textarea id={id} aria-describedby={part.hint ? id + 'h' : undefined} maxLength={toolId === 'map' ? 100000 : 20000} value={get(part.key)} onChange={e => set(part.key, e.target.value)} /> : <input id={id} aria-describedby={part.hint ? id + 'h' : undefined} inputMode={part.numeric ? 'decimal' : undefined} maxLength={2000} value={get(part.key, part.key === 'threshold' ? '6' : '')} onChange={e => set(part.key, e.target.value)} />}</div>;
   if (part.type === 'select') return <div className={styles.field}><label htmlFor={id}>{part.label}</label><select id={id} value={get(part.key, part.options[0])} onChange={e => set(part.key, e.target.value)}>{part.options.map(o => <option key={o}>{o}</option>)}</select></div>;
@@ -124,14 +142,15 @@ function PartView({ part, toolId, get, set, rows, setRows }: { part: Part; toolI
     <div className={styles.field}><label htmlFor={`${id}-r${i}`}>Rating</label><select id={`${id}-r${i}`} value={get(`${part.key}.${i}`)} onChange={e => set(`${part.key}.${i}`, e.target.value)}><option value="">Not rated</option>{part.options.map(o => <option key={o}>{o}</option>)}</select></div>
     <div className={styles.field}><label htmlFor={`${id}-n${i}`}>Notes</label><input id={`${id}-n${i}`} maxLength={2000} value={get(`${part.key}.${i}.note`)} onChange={e => set(`${part.key}.${i}.note`, e.target.value)} /></div></div>)}</fieldset>;
   // rows
+  const remove = (i: number) => { afterRemove.current = i; setRows(rows.filter((_, j) => j !== i)); };
   const add = () => setRows([...rows, Object.fromEntries(part.columns.map(c => [c.key, c.type === 'select' && c.options ? (c.key === 'severity' || c.key === 'influence' || c.key === 'interest' ? '' : c.options[0]) : '']))]);
-  return <fieldset className={styles.fieldset}><legend>{part.label}</legend>{part.hint && <p className={styles.note}>{part.hint}</p>}
+  return <fieldset className={styles.fieldset} ref={box}><legend>{part.label}</legend>{part.hint && <p className={styles.note}>{part.hint}</p>}
     {rows.length ? <div className={styles.scroll} tabIndex={0} role="region" aria-label={part.label}><table><thead><tr><th scope="col">#</th>{part.columns.map(c => <th scope="col" key={c.key}>{c.label}</th>)}<th scope="col"><span className={styles.sr}>Remove</span></th></tr></thead>
       <tbody>{rows.map((r, i) => <tr key={i}><th scope="row">{i + 1}</th>{part.columns.map(c => <td key={c.key}>{c.type === 'select'
         ? <select aria-label={`${c.label}, row ${i + 1}`} value={r[c.key] ?? ''} onChange={e => setRows(rows.map((x, j) => j === i ? { ...x, [c.key]: e.target.value } : x))}>{(['severity', 'influence', 'interest'].includes(c.key)) && <option value="">—</option>}{c.options!.map(o => <option key={o}>{o}</option>)}</select>
         : <input aria-label={`${c.label}, row ${i + 1}`} inputMode={c.type === 'number' ? 'decimal' : undefined} maxLength={2000} value={r[c.key] ?? ''} onChange={e => setRows(rows.map((x, j) => j === i ? { ...x, [c.key]: e.target.value } : x))} />}</td>)}
-        <td><button onClick={() => setRows(rows.filter((_, j) => j !== i))} aria-label={`Remove row ${i + 1}`}>Remove</button></td></tr>)}</tbody></table></div> : <p className={styles.note}>No rows yet.</p>}
-    <button onClick={add} disabled={rows.length >= 200}>Add a row</button></fieldset>;
+        <td><button data-remove onClick={() => remove(i)} aria-label={`Remove row ${i + 1}`}>Remove</button></td></tr>)}</tbody></table></div> : <p className={styles.note}>No rows yet.</p>}
+    <button data-add onClick={add} disabled={rows.length >= 200}>Add a row</button></fieldset>;
 }
 
 function ReaimInputs({ get, set }: { get: (k: string, f?: string) => string; set: (k: string, v: string) => void }) {

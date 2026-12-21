@@ -74,7 +74,7 @@ export default function DeepCoursePage({ c }: { c: DeepCourse }) {
       <div className="lo-reading">
         <section>
           <h2>What you will be able to do</h2>
-          <ul>
+          <ul className="plain-list">
             {c.outcomes.map((o, i) => (
               <li key={i}>{o}</li>
             ))}

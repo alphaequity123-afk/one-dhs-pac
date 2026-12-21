@@ -23,3 +23,22 @@ describe("reviewed external source repairs", () => {
     expect(original.body).toContain("search.q="); expect(repaired.title).toBe(original.title);
   });
 });
+
+describe("Culture Calendar source links", () => {
+  it("serves the publisher's current address or the source name without a link, never a dead address", async () => {
+    const { vi } = await import("vitest");
+    vi.doMock("server-only", () => ({}));
+    vi.doMock("@/lib/communities/briefs", () => ({ NATIVE_DEFERENCE_COMMUNITY_IDS: [], publishedCommunities: async () => [] }));
+    const { CALENDAR_ENTRIES } = await import("../lib/communities/cultural-calendar");
+    const links = CALENDAR_ENTRIES.flatMap(entry => [...entry.sources, ...entry.events.map(event => ({ title: event.name, href: event.href }))]);
+    const hrefs = links.map(link => link.href).filter(Boolean).join("\n");
+    for (const dead of ["archive.mpr.org/stories/2007/07/09/new-cambodian-buddhist-temple-opens-hampton", "mnstatefair.org/schedule/hmong-mn-day-at-dan-patch-park", "dish-events/old-town-mankato-day-of-the-dead", "nass.usda.gov/Publications/Todays_Reports/reports/tuky0925.pdf"]) expect(hrefs).not.toContain(dead);
+    expect(hrefs).toContain("https://www.mprnews.org/story/2007/07/08/temple");
+    expect(hrefs).toContain("https://esmis.nal.usda.gov/sites/default/release-files/0g354f23n/m326p196b/cj82n825c/tuky0925.pdf");
+    // The entries and the names of their sources stay; only the address that no longer answers is gone.
+    expect(links.filter(link => link.title === "Hmong MN Day at Dan Patch Park, Minnesota State Fair").map(link => link.href)).toEqual([null]);
+    expect(links.filter(link => /Minnesota State (University, )?Mankato/.test(link.title) && link.href === null).length).toBeGreaterThanOrEqual(2);
+    expect(links.filter(link => link.title === "Old Town Mankato Day of the Dead").map(link => link.href)).toEqual([null]);
+    for (const entry of policy.redirects) expect(hrefs).not.toContain(`${entry.from}\n`);
+  });
+});

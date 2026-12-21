@@ -1,0 +1,157 @@
+import type postgres from "postgres";
+import { words } from "../kb/text";
+import { repairSourceLinks, repairedSourceUrl } from "../kb/external-link-repairs";
+import { CANONICAL_SOURCES, UNDERSTANDING_INTO_ACTION_SLUG, canonicalSourceForSlug, isCanonicalParentSlug, matchCanonicalSources, type CanonicalMatch } from "./canonical-sources";
+import { UNDERSTANDING_INTO_ACTION_SUMMARY } from "./understanding-into-action";
+import type { RetrievedPassage } from "./retrieve";
+
+/**
+ * Canonical sources come first (owner, December 20, 2026).
+ *
+ * When a question names a canonical source, or concerns a community that has a brief, that resource is read
+ * directly by its address in the library instead of being left to similarity search, and its passages are placed
+ * ahead of everything else. Its own child pages may follow it and never replace it.
+ */
+
+/** Passages placed first when the question names the source, and when it only concerns the community. */
+export const NAMED_PASSAGES = 6;
+export const TOPIC_PASSAGES = 3;
+
+/**
+ * One bounded read. Each named resource is found by its unique slug and gives its opening passages, plus any of its
+ * passages that share a word with the question. Its child pages, found through the parent index, give only passages
+ * that share a word with the question, best first, so a brief with many pages stays a small read. A published
+ * resource with no indexed passages still returns one row built from its own summary and text, so a canonical
+ * source can be found even where indexing is incomplete.
+ * $1 is the slugs joined by commas (a slug never contains a comma). $2 is the question's words as a text-search
+ * query, or an empty string.
+ */
+export const CANONICAL_PASSAGES_SQL = `
+  with wanted as (
+    select t.slug, t.ord from unnest(string_to_array($1, ',')) with ordinality as t(slug, ord)
+  ), q as (
+    select to_tsquery('english', nullif($2, '')) as query
+  ), own as (
+    select r.id, w.ord from resources r join wanted w on w.slug = r.slug where r.status::text = 'published'
+  ), found as (
+    select r.id as resource_id, 0 as child, o.ord, p.id as passage_id, coalesce(p.ordinal, 0) as ordinal, coalesce(p.heading, '') as heading,
+           coalesce(p.content, concat_ws(E'\\n\\n', nullif(r.summary, ''), nullif(left(r.body, 1600), ''))) as content,
+           coalesce(ts_rank_cd(p.fts, q.query), 0) as rank
+    from own o join resources r on r.id = o.id cross join q
+    left join passages p on p.resource_id = r.id and (p.ordinal < 8 or p.fts @@ q.query)
+    union all
+    (select c.id, 1, o.ord, p.id, p.ordinal, p.heading, p.content, ts_rank_cd(p.fts, q.query)
+     from own o join resources c on c.parent_id = o.id and c.status::text = 'published' cross join q
+     join passages p on p.resource_id = c.id and p.fts @@ q.query
+     order by ts_rank_cd(p.fts, q.query) desc, c.position, p.ordinal
+     limit 16)
+  ), kept as (
+    select f.*, row_number() over (partition by f.resource_id order by f.rank desc, f.ordinal) as place from found f
+  )
+  select k.resource_id, r.slug, r.title, r.kind, r.tier::text as tier, r.collection_id, r.source_url, parent.title as parent_title,
+         k.child, k.ord, k.passage_id, k.ordinal, k.heading, k.content
+  from kept k
+  join resources r on r.id = k.resource_id
+  left join resources parent on parent.id = r.parent_id
+  where k.place <= 10 and (r.parent_id is null or parent.status::text = 'published')
+  order by k.child, k.ord, k.rank desc, k.ordinal
+  limit 64`;
+
+export type CanonicalRow = {
+  resource_id: string; slug: string; title: string; kind: string; tier: string | null; collection_id: string | null; source_url: string | null;
+  parent_title: string | null; child: number; ord: number | string; passage_id: string | number | null; ordinal: number; heading: string; content: string | null;
+};
+
+const FRAMEWORK_SOURCE = CANONICAL_SOURCES.find(source => source.id === "understanding-into-action")!;
+
+/** The application's own description of its framework, as a passage Ask can cite. Nothing is read from the database. */
+export function frameworkPassage(): RetrievedPassage {
+  return { passageId: -7001, resourceId: "00000000-ca00-4000-8000-000000000001", slug: UNDERSTANDING_INTO_ACTION_SLUG, title: FRAMEWORK_SOURCE.title, kind: "guide", tier: null, collection: null, parentTitle: null,
+    sourceUrl: null, heading: "The application's own framework", content: UNDERSTANDING_INTO_ACTION_SUMMARY, score: 1, keywordRank: 1, semanticRank: null, canonicalSource: FRAMEWORK_SOURCE.id };
+}
+
+/** Slugs to read for these matches. Sources that another module supplies before search runs are not read again. */
+export function slugsToFetch(matches: CanonicalMatch[]): string[] {
+  return matches.filter(match => match.source.evidence === "by-slug" || match.source.evidence === "policy-evidence").flatMap(match => match.source.slugs);
+}
+
+const GENERIC = new Set(["brief", "briefs", "community", "communities", "say", "says", "summarize", "summary", "cover", "covers", "describe", "describes", "minnesota", "minnesotans", "guidance", "family", "families"]);
+
+/** The question's own words, without the names of the sources it mentions: what to look for inside those sources. */
+export function canonicalTerms(question: string, matches: CanonicalMatch[]): string[] {
+  const named = new Set(matches.flatMap(match => match.source.aliases.flatMap(alias => words(alias))));
+  return [...new Set(words(question))].filter(word => /^[a-z0-9]+$/.test(word) && !named.has(word) && !GENERIC.has(word)).slice(0, 16);
+}
+
+export async function fetchCanonicalRows(db: postgres.Sql, slugs: string[], terms: string[] = []): Promise<CanonicalRow[]> {
+  const safe = slugs.filter(slug => /^[a-z0-9][a-z0-9-]{0,199}$/.test(slug)).slice(0, 40);
+  if (!safe.length) return [];
+  return db.unsafe<CanonicalRow[]>(CANONICAL_PASSAGES_SQL, [safe.join(","), terms.filter(term => /^[a-z0-9]+$/.test(term)).join(" | ")]);
+}
+
+
+/**
+ * Choose and order the passages of each matched source: the source's own resource first, then the passages of the
+ * source and its child pages that share the most words with the question. Pure, so it is tested without a database.
+ */
+export function orderCanonical(rows: CanonicalRow[], matches: CanonicalMatch[], question: string): RetrievedPassage[] {
+  const routed = matches.filter(match => match.source.evidence !== "named-reflection" && match.source.evidence !== "named-practice");
+  if (!routed.length) return [];
+  const budget = routed.some(match => match.strength === "named") ? NAMED_PASSAGES : TOPIC_PASSAGES;
+  const each = Math.max(2, Math.floor(budget / routed.length));
+  const terms = canonicalTerms(question, matches);
+  const out: RetrievedPassage[] = [];
+  for (const match of routed) {
+    if (match.source.evidence === "site-page") { out.push(frameworkPassage()); continue; }
+    const family = rows.filter(row => canonicalSourceForSlug(row.slug)?.id === match.source.id && (row.content ?? "").trim())
+      .map((row, index) => {
+        const text = `${row.heading} ${row.title} ${row.content}`.toLowerCase();
+        return { row, index, own: isCanonicalParentSlug(row.slug), score: terms.reduce((n, term) => n + (text.includes(term) ? 1 : 0), 0) };
+      });
+    const best = (a: typeof family[number], b: typeof family[number]) => b.score - a.score || Number(b.own) - Number(a.own) || a.index - b.index;
+    const first = family.filter(item => item.own).sort(best)[0];
+    const rest = family.filter(item => item !== first).sort(best);
+    for (const item of [...(first ? [first] : []), ...rest].slice(0, each)) out.push(passageFrom(item.row, match.source.id, out.length));
+  }
+  return out;
+}
+
+function passageFrom(row: CanonicalRow, sourceId: string, position: number): RetrievedPassage {
+  return {
+    // A resource read from its own text has no passage row: it gets a negative id, like other program evidence.
+    passageId: row.passage_id === null ? -(7100 + position) : Number(row.passage_id), resourceId: row.resource_id, slug: row.slug, title: row.title, kind: row.kind, tier: row.tier,
+    collection: row.collection_id, parentTitle: row.parent_title, sourceUrl: repairedSourceUrl(row.source_url), heading: row.heading, content: repairSourceLinks(row.content ?? ""),
+    score: 1, keywordRank: null, semanticRank: null, canonicalSource: sourceId,
+  };
+}
+
+const RESULT_WINDOW = 8;
+const titleKey = (value: string) => ` ${value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
+
+/**
+ * Order search results by salience, after the database has ranked them.
+ * 1. A resource the question names by its title is not outranked by its own child pages.
+ * 2. With no canonical source already placed first, a canonical resource among the leading results moves ahead of
+ *    the other resources shown with it. Nothing is added and nothing outside the leading results moves.
+ */
+export function applySalience<T extends { slug: string; resourceId: string; title: string; parentTitle: string | null }>(rows: T[], question: string, canonicalPlaced: boolean): T[] {
+  let ordered = [...rows];
+  const asked = titleKey(question);
+  const parents = new Set(ordered.filter(row => row.parentTitle && row.slug.includes("--") && asked.includes(titleKey(row.parentTitle))).map(row => row.slug.split("--")[0]));
+  for (const parent of parents) {
+    const own = ordered.findIndex(row => row.slug === parent);
+    const child = ordered.findIndex(row => row.slug.startsWith(`${parent}--`));
+    if (own > child && child >= 0) ordered = [...ordered.slice(0, child), ordered[own], ...ordered.slice(child, own), ...ordered.slice(own + 1)];
+  }
+  if (canonicalPlaced) return ordered;
+  const seen = new Set<string>();
+  let end = ordered.length;
+  for (let i = 0; i < ordered.length; i += 1) {
+    if (!seen.has(ordered[i].resourceId) && seen.size === RESULT_WINDOW) { end = i; break; }
+    seen.add(ordered[i].resourceId);
+  }
+  const leading = ordered.slice(0, end);
+  return [...leading.filter(row => canonicalSourceForSlug(row.slug)), ...leading.filter(row => !canonicalSourceForSlug(row.slug)), ...ordered.slice(end)];
+}
+
+export { matchCanonicalSources };

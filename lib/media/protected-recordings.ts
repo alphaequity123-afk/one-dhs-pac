@@ -6,7 +6,7 @@ export const recordings = [
     id: "policy",
     path: "/audio/dhs-equity-policy-and-toolkit.mp3",
     type: "audio/mpeg",
-    size: 33693741,
+    size: 33546285,
   },
   {
     id: "outcome-map",
@@ -22,6 +22,15 @@ export const recordings = [
   },
 ] as const;
 export const chunkSize = 8 * 1024 * 1024;
+
+/**
+ * Where the two equity videos are fetched from: the running service's setting or, when the service was started
+ * without it, the origin its fallback rewrite was built with (next.config.ts passes that through as
+ * PAC_BUILD_ZONE_ORIGIN). Without either, this application has no way to supply them at all.
+ */
+export function recordingOrigin(env: NodeJS.ProcessEnv = process.env): string | undefined {
+  return env.DHS_DSD_ZONE_ORIGIN || process.env.PAC_BUILD_ZONE_ORIGIN || undefined;
+}
 
 // The player asks for the next range as needed. Downloads without Range get
 // the entire original stream, with no fixed Content-Length.

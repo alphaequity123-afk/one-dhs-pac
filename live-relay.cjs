@@ -26,10 +26,11 @@ let active = 0;
 // The program's own voice (owner, 2026-11-30): the guide's words are spoken only through the hosted Qwen voice.
 // Google's voice is never played. Without the voice settings, or if the voice fails, answers stay in writing;
 // it never switches to another voice.
-const KELLY_VOICE_URL = "https://alphaequity123-afk--one-dsd-kelly-live-voice-kellyvoice-web.modal.run/speech";
-// The Kelly voice accepts only this app's own Google service identity, so no shared keys are stored.
+// Spoken Ask is answered by John (owner, 2026-12-20; lib/voice-areas.ts). LIVE_VOICE_URL is Kelly's address for
+// read-aloud elsewhere, so it is deliberately not read here.
+const JOHN_VOICE_URL = "https://alphaequity123-afk--one-dsd-john-live-voice-johnvoice-web.us-east.modal.run/speech";
 function ownVoice() {
-  const url = process.env.LIVE_VOICE_URL || KELLY_VOICE_URL;
+  const url = process.env.JOHN_VOICE_URL || JOHN_VOICE_URL;
   const key = process.env.LIVE_VOICE_KEY, secret = process.env.LIVE_VOICE_SECRET;
   if (key && secret) return { url, headers: async () => ({ "Modal-Key": key, "Modal-Secret": secret }) };
   const audience = new URL(url).origin;

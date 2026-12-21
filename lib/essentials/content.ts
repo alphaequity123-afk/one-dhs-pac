@@ -25,8 +25,6 @@ export const navigation: [View, string][] = [
   ["communities", "Communities"], ["topics", "Topics A–Z"],
 ];
 export const recordings = [
-  ["One DSD welcome video and transcript", "/?full=1"],
-  ["Take the One DSD video tour", "/walkthrough"],
   ["Audio library and podcasts", "/audio-library"],
   ["Assertive communication", "/trainings/assertive-communication"],
   ["Cultural humility", "/trainings/cultural-humility"],
@@ -44,7 +42,7 @@ export const agencyDirectory = "https://dhs.peopleaccessculture.com/areas";
 export const reference = [
   ["Begin with equity", paths.start],
   ["Tools for your work", "/learn/tools"],
-  ["Take the One DSD video tour", "/walkthrough"],
+  ["Read the One DSD tour", "/walkthrough"],
   ["Understanding into Action", "/understanding-into-action"],
   ["Equity-centered practice", "/equity-centered-practice"],
   ["Equity Analysis Toolkit", "/learn/equity-toolkit"],
@@ -388,7 +386,7 @@ export const hubs: Record<View, Hub> = {
     ],
   },
   communities: {
-    title: "Minnesota communities",
+    title: "Minnesota Communities",
     section: "People and place",
     image: "community",
     lead: "Meet Minnesotans through their histories, traditions and contributions. Let people tell you what matters to them.",

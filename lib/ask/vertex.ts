@@ -179,18 +179,46 @@ export async function vertexRespondStream(options: { model: string; instructions
 }
 
 /** One Google Search grounded reply (Ask's web search on Google Cloud). The search runs on Google's side. */
-export type GroundedReply = { text: string; chunks: Array<{ uri: string; title: string }>; supports: Array<{ start: number; end: number; text: string; chunks: number[] }> };
+export type GroundedReply = {
+  text: string;
+  /** The pages Google Search returned. `domain` is the publisher's site as Google names it. */
+  chunks: Array<{ uri: string; title: string; domain: string }>;
+  /** Passages of the reply and the pages behind each. `start` and `end` count characters of `text`. */
+  supports: Array<{ start: number; end: number; text: string; chunks: number[] }>;
+  /** How many searches Google ran for this reply. Zero means the model answered without searching. */
+  queries: number;
+};
+
+/**
+ * Google gives each supported passage as a position inside one part of the reply, counted in bytes of UTF-8
+ * (Segment.partIndex, startIndex, endIndex). JavaScript counts characters, so a reply holding a curly quote,
+ * a dash or an accented letter would put every later passage in the wrong place. This turns a byte position in
+ * one part into a character position in the joined text.
+ */
+export function groundedPositions(parts: string[], segment: { partIndex?: number; startIndex?: number; endIndex?: number }): { start: number; end: number } {
+  const index = Math.min(Math.max(0, segment.partIndex ?? 0), Math.max(0, parts.length - 1));
+  const before = parts.slice(0, index).reduce((sum, part) => sum + part.length, 0);
+  const bytes = Buffer.from(parts[index] ?? "", "utf8");
+  const chars = (at: number) => bytes.subarray(0, Math.min(Math.max(0, at), bytes.length)).toString("utf8").length;
+  const start = chars(segment.startIndex ?? 0), end = chars(segment.endIndex ?? 0);
+  return { start: before + start, end: before + Math.max(start, end) };
+}
+
 export async function vertexGroundedSearch(options: { model: string; instructions: string; input: string; timeoutMs: number }): Promise<GroundedReply> {
   const request = { ...body({ instructions: options.instructions, input: options.input, maxOutputTokens: 900 }), tools: [{ googleSearch: {} }] };
   const response = await call(modelUrl(options.model, "generateContent", textLocation()), request, options.timeoutMs);
   const reply = await response.json() as Reply & { candidates?: Array<{ groundingMetadata?: {
-    groundingChunks?: Array<{ web?: { uri?: string; title?: string } }>;
-    groundingSupports?: Array<{ segment?: { startIndex?: number; endIndex?: number; text?: string }; groundingChunkIndices?: number[] }>;
+    webSearchQueries?: string[];
+    groundingChunks?: Array<{ web?: { uri?: string; title?: string; domain?: string } }>;
+    groundingSupports?: Array<{ segment?: { partIndex?: number; startIndex?: number; endIndex?: number; text?: string }; groundingChunkIndices?: number[] }>;
   } }> };
   const meta = reply.candidates?.[0]?.groundingMetadata;
+  // The same parts, in the same order, that make up the text: positions are counted inside these.
+  const parts = (reply.candidates?.[0]?.content?.parts ?? []).filter(part => !part.thought).map(part => part.text ?? "");
   return {
-    text: replyText(reply),
-    chunks: (meta?.groundingChunks ?? []).map(chunk => ({ uri: chunk.web?.uri ?? "", title: chunk.web?.title ?? "" })),
-    supports: (meta?.groundingSupports ?? []).map(s => ({ start: s.segment?.startIndex ?? 0, end: s.segment?.endIndex ?? 0, text: s.segment?.text ?? "", chunks: s.groundingChunkIndices ?? [] })),
+    text: parts.join(""),
+    chunks: (meta?.groundingChunks ?? []).map(chunk => ({ uri: chunk.web?.uri ?? "", title: chunk.web?.title ?? "", domain: chunk.web?.domain ?? "" })),
+    supports: (meta?.groundingSupports ?? []).map(s => ({ ...groundedPositions(parts, s.segment ?? {}), text: s.segment?.text ?? "", chunks: s.groundingChunkIndices ?? [] })),
+    queries: meta?.webSearchQueries?.length ?? 0,
   };
 }

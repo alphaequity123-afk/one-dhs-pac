@@ -1,8 +1,10 @@
 import { REASONING_GUIDANCE } from "./reasoning-guidance";
-import { researchQuery, shouldSearchResearch, shouldSearchWeb } from "./search-policy";
+import { asksForCurrentOrOutside, researchQuery, shouldSearchResearch, shouldSearchWeb } from "./search-policy";
+import { bounded, failureOutcome, recordStage, webWaitMs } from "./stage-bounds";
 import { responseShape, retrievalQuestion } from "./response-shape";
 import { understandingIntoActionAnswer } from "./understanding-into-action";
 import "server-only";
+import { TRIBAL_DEFERENCE_GUIDANCE, keepTribalDeference, tribalDeferenceApplies } from "./tribal-deference";
 import { groundOwnership, ownershipGuidance, ownershipRequest } from "./requested-ownership";
 import { answerFailedNotice } from "./answer-failed";
 import { coachingScope, keepStatedScope, scopeGuidance } from "./coaching-scope";
@@ -14,8 +16,11 @@ import { completeAvailabilityUpdate, expectsAvailabilityUpdate } from "./availab
 import { developmentContext, DEVELOPMENT_ASK_GUIDANCE } from "../leadership/development/graph";
 import { sql } from "@/lib/db";
 import { logGuards, observeGuard, skipGuard } from "./guards";
+import { withoutOwnerName } from "@/lib/owner-name";
+import { logFailure } from "./log-safe";
 import { MODELS, aiConfigured, respond, respondStream } from "./openai";
 import { searchWeb, webQuestion, type WebFinding } from "./web-search";
+import { recordSearchStatus, researchUnavailableNote, searchStatusOf, webUnavailableGuidance, type Searched } from "./search-status";
 import { researchEnabled, searchResearch, type ResearchWork } from "./openalex";
 import { graphContext, relatedFor, retrieve, type RelatedResource, type RetrievedPassage } from "./retrieve";
 import { COMPETENCIES, JOB_FAMILIES } from "@/lib/workforce/matrix";
@@ -40,7 +45,9 @@ const EVIDENCE_COUNT = 8;
 const RERANK_POOL = 30;
 
 /** What the page is told while the answer is written: words as they arrive, and a restart if an attempt is abandoned. */
-export type AskProgress = { type: "text"; delta: string } | { type: "restart" };
+export type AskProgress = { type: "text"; delta: string } | { type: "restart" } | { type: "stage"; stage: AskStageName };
+/** Where the answer is while the person waits: reading the library, waiting on outside sources, or writing. */
+export type AskStageName = "library" | "sources" | "writing";
 
 /** Time allowed for re-ordering the passages before writing begins. Zero skips it, which keeps the answer fast. */
 const rerankBudgetMs = () => Math.max(0, Number(process.env.ASK_RERANK_BUDGET_MS ?? 0) || 0);
@@ -70,7 +77,7 @@ export function webPassages(findings: WebFinding[], first: number): EvidencePass
   return findings.map((finding, i) => {
     let host = "";
     try { host = new URL(finding.url).hostname.replace(/^www\./, ""); } catch { /* checked when found */ }
-    return { n: first + i, passageId: null, slug: `web-${i + 1}`, title: `Web: ${finding.title}`, parentTitle: host && host !== finding.title.trim().toLowerCase().replace(/^www\./, "") ? host : null, heading: "", content: finding.text, sourceUrl: finding.url };
+    return { n: first + i, passageId: null, slug: `web-${i + 1}`, title: `Web: ${finding.title}`, parentTitle: host && host !== "vertexaisearch.cloud.google.com" && host !== finding.title.trim().toLowerCase().replace(/^www\./, "") ? host : null, heading: "", content: finding.text, sourceUrl: finding.url };
   });
 }
 
@@ -139,6 +146,8 @@ export async function ask(question: string, history: Array<{ question: string; a
   const answerHistory = requester || policy?.sourceUrl === DHS_EQUITY_POLICY_URL + "#page=5"
     ? history.map(turn => ({ question: turn.question, answer: "" }))
     : history;
+  // Tribal matters: the answer defers to the responsible offices, as the Tribal Nations guidance does.
+  const tribal = tribalDeferenceApplies(searchQuestion);
   const curriculum = developmentContext(searchQuestion, options.leadershipModule, options.learningTopic);
   const leadershipGuidance = [
     policyPracticeGuidance(policyContext),
@@ -149,31 +158,50 @@ export async function ask(question: string, history: Array<{ question: string; a
     outreach ? "For this disability-outreach task, use the linked One DSD disability outreach guide. The DHS Equity Policy applies across DHS." : "",
     outreach === "division" ? "Keep the answer and suggested questions with the DSD decision described. Identify the division staff who can act. The formal procedure comes from the agency policy." : "",
     outreach === "adoption" ? "Revisit who can authorize adoption in the new administration, its scope and the common policy conditions that apply." : "",
+    tribal ? TRIBAL_DEFERENCE_GUIDANCE : "",
     updateDue ? "Agree a reliable time for the employee to update the person on availability, including if the arrangement cannot yet be confirmed. Give a negotiable example, such as asking whether an update by 4 p.m. would work if the employee can meet that time. Use the person’s actual timing if provided. No call or appointment is guaranteed." : "",
   ].filter(Boolean).join("\n");
 
   let t = Date.now();
+  onProgress?.({ type: "stage", stage: "library" });
   // A search problem must not stop the answer: with nothing found, the question is answered from general knowledge.
   const passages: RetrievedPassage[] = await retrieve(searchQuestion, { limit: 40, family, area }).then(found => {
     Object.assign(timings, found.timings);
     return filterPolicyPassages(found.passages, policy);
-  }, error => { console.error("search failed; answering without the library", error); return []; });
+  }, error => {
+    // The database stops a library search that runs past its limit (lib/db-interactive.ts); either way it is recorded.
+    recordStage(timings, "search", failureOutcome(error), Date.now() - t, error);
+    return [];
+  });
   mark("search_ms", t);
-  const [web, research] = await Promise.all([
-    Promise.race([webPending, new Promise<WebFinding[]>(resolve => setTimeout(() => resolve([]), Math.max(0, WEB_WAIT_MS() - (Date.now() - webStarted))))]),
-    Promise.race([researchPending, new Promise<ResearchWork[]>(resolve => setTimeout(() => resolve([]), Math.max(0, RESEARCH_WAIT_MS() - (Date.now() - webStarted))))]),
+  // The web gets its full time when the person asked for current or outside information or the library found little.
+  const webWait = webWaitMs({ configuredMs: WEB_WAIT_MS(), requested: wantsWeb && aiConfigured(), explicit: asksForCurrentOrOutside(question), libraryPassages: passages.length + (policy ? EVIDENCE_COUNT : 0), enoughPassages: EVIDENCE_COUNT });
+  const researchWait = researchTopic ? RESEARCH_WAIT_MS() : 0;
+  if (Math.max(webWait, researchWait) > Date.now() - webStarted) onProgress?.({ type: "stage", stage: "sources" });
+  const [webResult, researchResult] = await Promise.all([
+    bounded(webPending, webWait - (Date.now() - webStarted), [] as WebFinding[]),
+    bounded(researchPending, researchWait - (Date.now() - webStarted), [] as ResearchWork[]),
   ]);
+  const web = webResult.value, research = researchResult.value;
   timings.research_sources = research.length;
   timings.web_ms = Date.now() - webStarted;
+  timings.web_wait_ms = webWait;
   timings.web_sources = web.length;
+  // How each outside search went (found, nothing found, not reachable, out of time…), for the timings and for the answer.
+  const webStatus = searchStatusOf(web, aiConfigured() && wantsWeb), researchStatus = searchStatusOf(research, Boolean(researchTopic));
+  recordSearchStatus(timings, { web: webStatus, research: researchStatus, webRetried: (web as Searched<WebFinding>).retried });
+  if (webWait > 0) recordStage(timings, "web", webResult.outcome, timings.web_ms);
+  if (researchWait > 0) recordStage(timings, "research", researchResult.outcome, timings.web_ms);
   console.info(JSON.stringify({ event: "ask_web", web_ms: timings.web_ms, web_sources: web.length }));
-  const webGuidance = web.length ? WEB_GUIDANCE : wantsWeb ? "\nExternal research did not provide usable sources within the response window. Do not claim that current facts were verified. If the question needs current verification, say briefly what remains unverified and identify an appropriate official source to check." : "";
-  const researchGuidance = research.length ? RESEARCH_GUIDANCE : researchTopic ? RESEARCH_UNAVAILABLE_GUIDANCE : "";
+  const webGuidance = web.length ? WEB_GUIDANCE : wantsWeb ? webUnavailableGuidance(webStatus, question) : "";
+  const researchGuidance = research.length ? RESEARCH_GUIDANCE : researchTopic ? RESEARCH_UNAVAILABLE_GUIDANCE + researchUnavailableNote(researchStatus, question) : "";
   // A person who asks always gets an answer in words. With nothing in the library, on the web or in published research, the answer comes from general knowledge.
   if (!passages.length && !policy && !web.length && !research.length) {
     t = Date.now();
+    onProgress?.({ type: "stage", stage: "writing" });
     const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + leadershipGuidance + webGuidance + researchGuidance + "\n" + shape.guidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion) }) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress, shape.detailed));
     general.answer = applyCaseFacts(general.answer);
+    if (tribal) general.answer = keepTribalDeference(general.answer);
     if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: general.answer });
     mark("answer_ms", t);
     return finish(question, { answer: general.answer, citations: [], outcome: "answered", timings, retrieved: 0, related: [], followUps: suggestedQuestions(general.followUps) }, started, [], family);
@@ -213,17 +241,21 @@ export async function ask(question: string, history: Array<{ question: string; a
     try {
       const pool = passages.slice(0, RERANK_POOL);
       const scores = parseRerank(await respond({ model: MODELS.rerank(), instructions: RERANK_INSTRUCTIONS, input: rerankInput(question, pool.map(p => ({ id: p.passageId, title: p.parentTitle ? `${p.parentTitle} › ${p.title}` : p.title, content: p.content }))), json: true, timeoutMs: budget }));
-      chosen = applyRerank(pool, scores, EVIDENCE_COUNT);
+      // Re-ordering never drops a canonical source the question names: those passages keep their place at the front.
+      const pinned = passages.filter(p => p.canonicalSource).slice(0, EVIDENCE_COUNT);
+      const ranked = applyRerank(pool, scores, EVIDENCE_COUNT);
+      chosen = ranked.length || pinned.length ? [...pinned, ...ranked.filter(p => !pinned.includes(p))].slice(0, EVIDENCE_COUNT) : [];
       if (!chosen.length) chosen = passages.slice(0, 3);
-    } catch (error) { console.error("rerank skipped; using search order", error instanceof Error ? error.message : error); }
+    } catch (error) { logFailure("ask_rerank_skipped", error, question); }
   }
   mark("rerank_ms", t);
 
   // The graph around the evidence, so the answer can reason across job families and areas. Bounded so it never slows the answer.
   t = Date.now();
-  const nodes = await Promise.race([graphContext(chosen.map(p => p.resourceId), family), new Promise<[]>(resolve => setTimeout(() => resolve([]), 600))])
-    .catch(error => { console.error("graph context skipped", error); return []; });
+  const graph = await bounded(graphContext(chosen.map(p => p.resourceId), family), 600, []);
+  const nodes = graph.value;
   mark("graph_ms", t);
+  recordStage(timings, "graph", graph.outcome, timings.graph_ms, graph.error);
   const context = {
     family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null,
     area: area ? areaTitle(area) : null,
@@ -235,13 +267,14 @@ export async function ask(question: string, history: Array<{ question: string; a
   const libraryEvidence: EvidencePassage[] = withPolicyEvidence(chosen.map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl })), policy);
   const evidence: EvidencePassage[] = [...libraryEvidence, ...webPassages(web, libraryEvidence.length + 1), ...researchPassages(research, libraryEvidence.length + web.length + 1)];
   t = Date.now();
+  onProgress?.({ type: "stage", stage: "writing" });
   let draft: string;
   try { draft = await write(ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + leadershipGuidance + webGuidance + researchGuidance + "\n" + shape.guidance, answerInput(question, evidence, answerHistory, context) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress, shape.detailed); }
   catch (error) {
     // Writing failed after every attempt: give what the library itself says, and say plainly that this happened,
     // so the quoted passages are never mistaken for a written answer (owner, 2026-12-04).
     if (options.attachment) throw error;
-    console.error("answer writing failed; answering from the library text", error);
+    logFailure("ask_answer_writing_failed", error, question);
     mark("answer_ms", t);
     const library = fromPolicyOrLibrary(chosen);
     if (!library.text) throw error;
@@ -262,9 +295,16 @@ export async function ask(question: string, history: Array<{ question: string; a
   // A date, amount or percentage that no source given to the writer states is taken out before the answer is final.
   const grounded = dropUnsupportedSpecifics(complete.answer, complete.evidence, curriculum + attachment + screen);
   observeGuard("unsupported_specifics", complete.answer, grounded.text, timings);
-  if (grounded.dropped) console.info(JSON.stringify({ event: "ask_dropped_unsupported", clauses: grounded.dropped }));
-  const checked = checkCitations(grounded.text, complete.evidence);
-  observeGuard("citations", grounded.text, checked.text, timings);
+  // A count only: the clauses themselves are answer text and are never logged.
+  if (grounded.dropped) console.info(JSON.stringify({ event: "ask_dropped_unsupported", clauses: Number(grounded.dropped) }));
+  const cited = checkCitations(grounded.text, complete.evidence);
+  observeGuard("citations", grounded.text, cited.text, timings);
+  // Owner rule (2026-12-20): Ask never says the program owner's name or the retired "digital" + "twin" term.
+  const unnamed = observeGuard("owner_name", cited.text, withoutOwnerName(cited.text), timings);
+  // Tribal matters keep their deference to the responsible offices, checked on the answer as it will be shown.
+  const checked = tribal
+    ? { ...cited, text: observeGuard("tribal_deference", unnamed, keepTribalDeference(unnamed), timings) }
+    : (skipGuard("tribal_deference", timings), { ...cited, text: unnamed });
   logGuards(timings);
   if (verifyBeforeDisplay) onProgress?.({ type: "text", delta: checked.text });
   timings.uncited_sentences = checked.uncitedSentences;
@@ -299,12 +339,14 @@ async function finish(question: string, result: AskResult, started: number, retr
   const cited = new Set(result.citations.map(c => c.slug));
   const sources = retrieved.filter(p => cited.has(p.slug)).map(p => p.resourceId);
   const t = Date.now();
-  result.related = await Promise.race([
-    relatedFor(sources, family, [...cited]),
-    new Promise<RelatedResource[]>(resolve => setTimeout(() => resolve([]), 800)),
-  ]).catch(error => { console.error("related resources skipped", error); return []; });
+  const related = await bounded(relatedFor(sources, family, [...cited]), 800, [] as RelatedResource[]);
+  result.related = related.value;
   result.timings.related_ms = Date.now() - t;
+  recordStage(result.timings, "related", related.outcome, result.timings.related_ms, related.error);
   result.timings.total_ms = Date.now() - started;
+  // Every path, the library fallbacks included, leaves without the program owner's name (owner rule, 2026-12-20).
+  result.answer = withoutOwnerName(result.answer);
+  result.followUps = result.followUps.map(followUp => withoutOwnerName(followUp));
   // Nothing about the question or the answer is stored (owner decision 2026-11-16).
   return result;
 }

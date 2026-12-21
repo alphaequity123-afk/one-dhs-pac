@@ -66,9 +66,10 @@ appeared to differ by about 509 lines and `vertex.ts` by about 392. Ignoring Win
 | The reasoning guidance never presents a scenario's details as the person's own situation | `lib/ask/reasoning-guidance.ts` |
 | Voices: Kelly, John and Geffen are accepted; any other voice gets a clear 400 error instead of silently reading as Kelly | `lib/ask/voices.ts`, used by `/api/ask/speak` |
 
-The hosted `/api/ask/speak` reads only in Kelly's voice; John and Geffen are read through `/api/ask/read-aloud`, which
-the division program provides on the hosted sites. Hosted `speak` therefore accepts Kelly and gives a clear 400 error
-that names Kelly as the choice for any other voice. The local edition's own speech routes, which talk to the speech
+Since December 20, 2026 the voice follows the area (`lib/voice-areas.ts`): John for Ask, Kelly for every other
+read-aloud, the owner's recordings for the cultural briefs. The hosted `/api/ask/speak` reads in Kelly's or John's
+voice, each from its own voice service, and gives a clear 400 error for any other voice. John can also be reached
+through `/api/ask/read-aloud`, which the division program provides. The local edition's own speech routes, which talk to the speech
 server on port 8942, and its local Qwen provider and `warm-prompt` route, are **not** in this code. They stay in the
 local edition only, as you asked.
 

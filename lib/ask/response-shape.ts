@@ -1,7 +1,11 @@
+import { namesBriefDocument } from "./canonical-sources";
 /** Length follows the task and the person's explicit request, never their job family. */
 export function responseShape(question: string) {
   const detailed = /\b(?:detailed|in[- ]depth|comprehensive|thorough|step.by.step|full (?:plan|analysis)|more detail)\b/i.test(question);
-  const brief = /\b(?:brief(?:ly)?|short answer|one sentence|two sentences|in a sentence|quick answer|concise)\b/i.test(question);
+  // "The Hmong community brief" names a document. It is not a request for a short answer.
+  const brief = (namesBriefDocument(question)
+    ? /\b(?:briefly|brief (?:answer|summary|overview|explanation|description|reply|response)|short answer|one sentence|two sentences|in a sentence|quick answer|concise)\b/i
+    : /\b(?:brief(?:ly)?|short answer|one sentence|two sentences|in a sentence|quick answer|concise)\b/i).test(question);
   return {
     detailed: detailed && !brief,
     guidance: brief
