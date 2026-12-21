@@ -27,7 +27,9 @@ async function request(question: string, history: { question: string; answer: st
   if (!stream) return response.json();
   const events = (await response.text()).trim().split("\n").map(line => JSON.parse(line));
   expect(events.at(-1).type).toBe("done");
-  return { ...events.at(-1), streamedAnswer: events.filter(event => event.type === "text").map(event => event.delta).join("") };
+  // What the reader is left with: the words after the last "start over", as the Ask box shows them.
+  const restart = events.findLastIndex(event => event.type === "restart");
+  return { ...events.at(-1), streamedAnswer: events.slice(restart + 1).filter(event => event.type === "text").map(event => event.delta).join("") };
 }
 
 beforeEach(() => {

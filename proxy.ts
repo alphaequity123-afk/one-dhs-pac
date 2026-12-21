@@ -55,9 +55,15 @@ async function route(request: NextRequest) {
   // Compact visitor pages have no hydration bundle. Leave query-based workflows,
   // owner tools, and the agency app untouched. ?full=1 always opens the long page.
   const compact = process.env.PAC_ESSENTIALS !== "off" && unitId() === "dsd" && (request.method === "GET" || request.method === "HEAD")
-    && !request.nextUrl.search && !request.headers.has("rsc")
+    && !request.nextUrl.search
     ? viewOf(request.nextUrl.pathname) : undefined;
   if (compact) {
+    // The in-app router asks for a page's data when a link to it comes into view (a prefetch) and when it is
+    // followed. A compact page has no such data. Answering with the page's HTML left each prefetch open, unread, for
+    // as long as the page stayed open (measured 2026-12-21: /ask on One DSD never went quiet, waiting on /start,
+    // /learn/leadership and /one-dsd/workplace). An empty reply ends the request at once; a followed link then
+    // opens the compact page as a whole page, as it did before.
+    if (!pageRequest(request.headers)) return new NextResponse(null, { status: 204, headers: { "cache-control": "no-store" } });
     const next = request.nextUrl.clone();
     next.pathname = "/essentials/" + compact;
     return NextResponse.rewrite(next, { request: { headers } });
@@ -113,3 +119,15 @@ function publicBase(request: NextRequest) {
 }
 
 export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"] };
+
+/**
+ * A browser asking for a page to show, rather than the in-app router asking for a page's data. Next.js takes its own
+ * router headers ("rsc", "next-router-prefetch") off the request before this file sees it, so the browser's fetch
+ * metadata ("sec-fetch-dest") and the router's "next-url" header tell the two apart. A client that sends no fetch
+ * metadata (a monitoring check, an older browser opening a page) is treated as asking for the page.
+ */
+function pageRequest(headers: Headers): boolean {
+  if (headers.has("rsc") || headers.has("next-router-prefetch") || headers.has("next-url")) return false;
+  const destination = headers.get("sec-fetch-dest");
+  return !destination || destination === "document";
+}
