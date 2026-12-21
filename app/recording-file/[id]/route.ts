@@ -2,6 +2,8 @@ import { createReadStream } from "node:fs";
 import { join } from "node:path";
 import { Readable } from "node:stream";
 import { zoneIdentityToken } from "@/lib/zone-identity";
+import { bucketConfig, signedRequest } from "@/lib/media/bucket";
+import { ORIGINAL_PREFIX } from "@/lib/media/original-files";
 import {
   chunkSize,
   playbackRange,
@@ -12,8 +14,9 @@ import {
 export const dynamic = "force-dynamic";
 type Context = { params: Promise<{ id: string }> };
 
-// Only these fixed source paths may use the division service. No visitor URLs,
-// cookies, authorization headers or query parameters are forwarded to it.
+// One part of a recording, from this application's media bucket when it is configured (the files were copied there
+// from the original application, lib/media/original-files.ts), otherwise from the division service. Only these fixed
+// source paths are requested. No visitor URLs, cookies, authorization headers or query parameters are forwarded.
 async function zonePart(
   path: string,
   size: number,
@@ -21,23 +24,42 @@ async function zonePart(
   end: number,
   signal: AbortSignal,
 ) {
-  const origin = recordingOrigin()!;
-  const headers = new Headers({
-    Range: `bytes=${start}-${end}`,
-    "x-one-dsd-front-door": "1",
-  });
-  if (process.env.ZONE_AUTH === "google") {
-    headers.set(
-      "x-serverless-authorization",
-      "Bearer " + (await zoneIdentityToken(origin)),
-    );
+  const config = bucketConfig();
+  let res: Response | null = null;
+  if (config) {
+    const signed = signedRequest(config, "GET", ORIGINAL_PREFIX + path.slice(1));
+    res = await fetch(signed.url, {
+      headers: { ...signed.headers, Range: `bytes=${start}-${end}` },
+      redirect: "error",
+      cache: "no-store",
+      signal,
+    });
+    // Not in the bucket: the original application still supplies it while it runs.
+    if ((res.status === 404 || res.status === 403) && recordingOrigin()) {
+      await res.body?.cancel();
+      console.error("recording_bucket_miss", { path, status: res.status });
+      res = null;
+    }
   }
-  const res = await fetch(new URL(path, origin), {
-    headers,
-    redirect: "error",
-    cache: "no-store",
-    signal,
-  });
+  if (!res) {
+    const origin = recordingOrigin()!;
+    const headers = new Headers({
+      Range: `bytes=${start}-${end}`,
+      "x-one-dsd-front-door": "1",
+    });
+    if (process.env.ZONE_AUTH === "google") {
+      headers.set(
+        "x-serverless-authorization",
+        "Bearer " + (await zoneIdentityToken(origin)),
+      );
+    }
+    res = await fetch(new URL(path, origin), {
+      headers,
+      redirect: "error",
+      cache: "no-store",
+      signal,
+    });
+  }
   const expected = `bytes ${start}-${end}/${size}`;
   if (
     res.status !== 206 ||
@@ -56,7 +78,7 @@ async function zonePart(
 export async function GET(request: Request, { params }: Context) {
   const { id } = await params;
   const item = recordings.find((r) => r.id === id);
-  if (!item || (item.id !== "policy" && !recordingOrigin()))
+  if (!item || (item.id !== "policy" && !bucketConfig() && !recordingOrigin()))
     return new Response(null, { status: 404 });
   const headers = new Headers({
     "Content-Type": item.type,
