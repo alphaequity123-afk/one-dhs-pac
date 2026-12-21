@@ -5,6 +5,10 @@ import { posterUrl, resizedSet } from "../poster-image.ts";
 import { picksThisWeek } from "./featured.ts";
 import { goalsBand, goalsLine } from "./goals-band.ts";
 import { fitText, whereThisFits } from "../program/where-this-fits.ts";
+import { quickEntries } from "../search/best-bets.ts";
+
+/** The unit this build of the header Search serves. */
+const UNIT = "dhs";
 
 /** The approved landing picture. A phone is sent a copy sized for its screen; the full 3840 pixels stay available to large screens. */
 const TEAM_PHOTO = "/images/home/people-access-culture-hero-team-4k.jpg";
@@ -279,10 +283,18 @@ export function render(view: View, options: Options = {}) {
   const unique = Array.from(
     new Map(resources.map(([title, url]) => [url, [title, url]])).values(),
   );
+  // Best bets come first (data/search/best-bets.json): "CADI" or "waiver" finds the HCBS pages, "community briefs"
+  // finds Minnesota Communities, and Enter on a page's exact name ("Culture Calendar") opens that page.
+  const bets = quickEntries(UNIT);
+  const betUrls = new Set(bets.map((b) => b.href));
+  const quickRows =
+    bets
+      .map((b) => `<li data-key="${esc(b.key)}" data-exact="${esc(b.exact.join("|"))}">${link(b.title, b.href)}</li>`)
+      .join("") + rows(unique.filter(([, url]) => !betUrls.has(url)));
   const search = dialog(
     "search",
     "Search One DHS",
-    `<label for="find">Find a topic, resource or tool</label><input type="search" id="find" autofocus aria-describedby="hint" placeholder="Try meetings or equity"><p class="note" id="hint">${privateText}</p><p role="status" id="result-count"></p><ul class="results" id="results">${rows(unique)}</ul><a href="${href(paths.library)}" id="more-search" data-library="${portable ? original : ""}/library">Search the full Library</a>`,
+    `<label for="find">Find a topic, resource or tool</label><input type="search" id="find" autofocus aria-describedby="hint" placeholder="Try meetings or equity"><p class="note" id="hint">${privateText}</p><p role="status" id="result-count"></p><ul class="results" id="results">${quickRows}</ul><a href="${href(paths.library)}" id="more-search" data-library="${portable ? original : ""}/library">Search the full Library</a>`,
   );
   const saved = dialog(
     "saved",

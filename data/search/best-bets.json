@@ -1,0 +1,53 @@
+{
+  "about": "Pages of this site that a search should offer first for words people commonly type (usability re-measure, 2026-12-21). The header Search, the Library and /api/search all read this list through lib/search/best-bets.ts. A page is offered when the search contains one of its terms as whole words, or, for pages marked acronyms, any program acronym in data/search/acronyms.json. Pages in the same group are offered together, the closest match first. Each title is the page's own heading, so a result opens the page it names. tests/search-best-bets.test.ts checks every entry.",
+  "bets": [
+    {
+      "group": "hcbs",
+      "title": "Home and community-based services",
+      "href": "/hcbs",
+      "description": "Disability waivers, Waiver Reimagine and person-centered planning: start from what you are working on.",
+      "acronyms": true,
+      "terms": ["hcbs", "home and community based services", "home and community based service", "home and community services", "waiver", "waivers", "disability waiver", "disability waivers", "person centered planning", "informed choice"]
+    },
+    {
+      "group": "hcbs",
+      "title": "Waiver Reimagine: what is changing, and what to watch for",
+      "href": "/hcbs/waiver-reimagine",
+      "description": "What Waiver Reimagine changes, and the equity questions to watch for as it rolls out.",
+      "acronyms": true,
+      "terms": ["waiver reimagine", "reimagine", "waiver redesign"]
+    },
+    {
+      "group": "hcbs",
+      "title": "Equity questions for a waiver or HCBS policy change",
+      "href": "/hcbs/equity-questions",
+      "description": "A four-step set of questions to bring to a waiver or HCBS policy change, ending in a short note to share.",
+      "acronyms": true,
+      "terms": ["hcbs equity", "waiver equity", "waiver policy", "hcbs policy", "policy change"]
+    },
+    {
+      "group": "communities",
+      "title": "Minnesota Communities",
+      "href": "/minnesota-communities",
+      "hrefDhs": "/community-briefs",
+      "description": "The community briefs: learn about Minnesota's communities, and find a better question to bring to your work.",
+      "terms": ["community briefs", "community brief", "cultural briefs", "cultural brief", "briefs", "minnesota communities"]
+    },
+    {
+      "group": "leadership-styles",
+      "title": "Find your leadership style",
+      "href": "/learn/leadership?full=1#find-a-style",
+      "description": "Sixteen ways of leading, and how each one shapes the people you lead.",
+      "terms": ["leadership style", "leadership styles", "style finder", "styles of leadership", "leading style", "leadership type", "leadership types"]
+    },
+    {
+      "group": "calendar",
+      "title": "Culture Calendar",
+      "titleDhs": "DHS Culture Calendar",
+      "href": "/calendar",
+      "description": "Cultural observances and celebrations of the people we work with and serve.",
+      "exact": ["culture calendar", "dhs culture calendar", "cultural calendar", "calendar"],
+      "terms": ["culture calendar", "cultural calendar", "observances", "observance calendar"]
+    }
+  ]
+}
