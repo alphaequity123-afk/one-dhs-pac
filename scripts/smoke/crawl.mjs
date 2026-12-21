@@ -10,15 +10,13 @@
  *   node scripts/smoke/crawl.mjs <base-url> <out.json> [--max 700]
  */
 import { writeFileSync } from "node:fs";
+import { FAMILY_CAP, SKIP, START_PATHS } from "./crawl-scope.mjs";
 
 const [base, out] = process.argv.slice(2);
 const max = Number(process.argv[process.argv.indexOf("--max") + 1]) || 700;
 if (!base || !out) { console.error("usage: crawl.mjs <base-url> <out.json>"); process.exit(2); }
 const origin = new URL(base).origin;
 
-/** Long families of similar pages are sampled so the crawl finishes; every family still gets checked. */
-const FAMILY_CAP = [[/^\/r\//, 60], [/^\/learn\/leadership\/styles\//, 20], [/^\/minnesota-communities\/[^/]+$/, 45], [/^\/courses\//, 30], [/^\/learning\//, 20], [/^\/library\?/, 10], [/^\/learn\?/, 12], [/^\/calendar#/, 0], [/^\/practice\/disability\//, 20], [/^\/learn\/leadership\/courses\//, 15], [/^\/areas\//, 25], [/^\/community-outreach\//, 30]];
-const SKIP = [/^\/api\//, /^\/_next\//, /^\/manage/, /^\/consultant/, /^\/owner/, /\/sign-?in/, /^\/login/, /^\/logout/];
 const ERROR_TEXT = [/\bUnavailable\b/, /This page could not be found/i, /Application error/i, /Something went wrong/i, /could not be (?:loaded|completed|opened)/i, /Internal Server Error/i, /\bundefined\b(?! behavior)/, /\bNaN\b/, /\[object Object\]/];
 const SYSTEM_LANGUAGE = [/\bknowledge base\b/i, /\bthis is (?:an )?optional\b/i, /\bnothing (?:is|will be) (?:saved|stored|recorded)\b/i, /\bvoluntary participation\b/i, /\bno scores?\b/i, /\bsubmit(?:ted)? to the system\b/i];
 
@@ -68,7 +66,7 @@ async function visit(key) {
   for (const m of html.matchAll(/\ssrcset="([^"]+)"/g)) { const first = m[1].split(",")[0].trim().split(" ")[0]; if (first) enqueue(first.replace(/&amp;/g, "&"), key); }
 }
 
-for (const start of ["/", "/site-map", "/learn", "/library", "/learn/leadership", "/work", "/ask", "/calendar", "/user-guide", "/audio-library", "/areas", "/start", "/minnesota-communities", "/practice/disability", "/learn?browse=all", "/library?q=access", "/learn?view=task", "/learn?view=role", "/learn?view=topic"]) enqueue(start, "start");
+for (const start of START_PATHS) enqueue(start, "start");
 let active = 0;
 await new Promise(resolve => {
   const pump = () => {
