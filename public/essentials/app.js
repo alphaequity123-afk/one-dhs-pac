@@ -97,7 +97,11 @@
     ["https://dsd.peopleaccessculture.com/start", "/start.html"],
   ]);
   let saved = new Set();
+  // Until this browser's choice is known, and on a shared device, saved resources last only for this page.
+  let shared = true;
   function restore() {
+    saved = new Set();
+    if (shared) { drawSaved(); return; }
     try {
       const current = localStorage.getItem(key);
       const migrating = preview && current === null;
@@ -119,7 +123,8 @@
       ? "Resource saved"
       : "Removed from saved resources";
     try {
-      localStorage.setItem(key, JSON.stringify([...saved]));
+      if (shared) message += ". This change lasts only while you’re on this page";
+      else localStorage.setItem(key, JSON.stringify([...saved]));
     } catch {
       message +=
         ". Browser storage is unavailable. Changes last only on this page.";
@@ -164,6 +169,27 @@
   for (const pin of all("[data-save]"))
     pin.addEventListener("click", () => toggle(pin.dataset.save));
   restore();
+  // The personal welcome and where a person left off: this browser only, never sent anywhere.
+  const unit = document.body.dataset.program === "dhs" ? "dhs" : "dsd";
+  if (!document.body.hasAttribute("data-preview"))
+    import("/profile.js").then((profile) => {
+      shared = profile.isShared(unit);
+      restore();
+      profile.onProfileChange(() => {
+        shared = profile.isShared(unit);
+        restore();
+      }, unit);
+      const greeting = byId("personal-welcome");
+      if (greeting) profile.welcome(greeting, unit);
+      profile.rememberPlace(unit, location.pathname, document.title);
+    }).catch(() => {
+      shared = false;
+      restore();
+    });
+  else {
+    shared = false;
+    restore();
+  }
   window.addEventListener("pageshow", restore);
   window.addEventListener("storage", (event) => {
     if (event.key === key) restore();

@@ -1,6 +1,11 @@
 "use client";
-import { useEffect, useId, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
 import type { Feedback, Topic } from "@/lib/elearning/types";
+import { useWorkspaceStorage, workspaceStorage, type WorkspaceStorage } from "@/components/use-workspace-storage";
+
+const fallback = workspaceStorage("local", true);
+// Where this lesson keeps answers: the browser on a personal device, this page's memory on a shared one.
+const LessonStorage = createContext<WorkspaceStorage | null>(null);
 
 const LinkList = ({ links }: { links?: { label: string; href: string; note?: string }[] }) =>
   links?.length ? <ul>{links.map(l => <li key={l.href + l.label}><a href={l.href}>{l.label}</a>{l.note ? <> — {l.note}</> : null}</li>)}</ul> : null;
@@ -32,12 +37,13 @@ function Tabs({ topic }: { topic: Extract<Topic, { kind: "tabs" }> }) {
 }
 
 function Check({ legend, options, correctId, right, wrong, storeKey }: { legend: string; options: { id: string; text: string }[]; correctId: string; right: Feedback; wrong: Feedback; storeKey: string }) {
+  const storage = useContext(LessonStorage) ?? fallback;
   const [choice, setChoice] = useState<string | null>(null);
   const [checked, setChecked] = useState<string | null>(null);
   const name = useId();
-  useEffect(() => { try { const v = localStorage.getItem(storeKey); if (v) { setChoice(v); setChecked(v); } } catch { /* storage unavailable */ } }, [storeKey]);
-  const submit = () => { setChecked(choice); try { if (choice) localStorage.setItem(storeKey, choice); } catch { /* storage unavailable */ } };
-  const retry = () => { setChoice(null); setChecked(null); try { localStorage.removeItem(storeKey); } catch { /* storage unavailable */ } };
+  useEffect(() => { try { const v = storage.getItem(storeKey); if (v) { setChoice(v); setChecked(v); } } catch { /* storage unavailable */ } }, [storage, storeKey]);
+  const submit = () => { setChecked(choice); try { if (choice) storage.setItem(storeKey, choice); } catch { /* storage unavailable */ } };
+  const retry = () => { setChoice(null); setChecked(null); try { storage.removeItem(storeKey); } catch { /* storage unavailable */ } };
   return <fieldset className="pi-check">
     <legend>{legend}</legend>
     {options.map(o => {
@@ -94,7 +100,14 @@ function TopicBody({ topic, storeKey }: { topic: Topic; storeKey: string }) {
 }
 
 /** One topic at a time, with the lesson's topic list, Previous and Next, and progress kept in this browser. */
-export function LessonPlayer({ storageKey, topics, note, finish }: { storageKey: string; topics: Topic[]; note?: string; finish: { text: string; next?: { label: string; href: string } } }) {
+type LessonProps = { storageKey: string; topics: Topic[]; note?: string; finish: { text: string; next?: { label: string; href: string } } };
+
+export function LessonPlayer(props: LessonProps) {
+  const storage = useWorkspaceStorage("local");
+  return <Lesson key={storage.mode} {...props} storage={storage} />;
+}
+
+function Lesson({ storageKey, topics, note, finish, storage }: LessonProps & { storage: WorkspaceStorage }) {
   const all = [...topics.map(t => t.title), "Finish this lesson"];
   const [at, setAt] = useState(0);
   const [done, setDone] = useState(false);
@@ -102,16 +115,19 @@ export function LessonPlayer({ storageKey, topics, note, finish }: { storageKey:
   const heading = useRef<HTMLHeadingElement>(null);
   const list = useRef<HTMLDetailsElement>(null);
   const moved = useRef(false);
-  useEffect(() => { try { setDone(localStorage.getItem(storageKey + ":complete") === "1"); const s = Number(localStorage.getItem(storageKey + ":at")); if (s > 0 && s < all.length) setAt(s); } catch { /* storage unavailable */ } }, [storageKey, all.length]);
-  useEffect(() => { try { localStorage.setItem(storageKey + ":at", String(at)); } catch { /* storage unavailable */ } if (moved.current) heading.current?.focus(); moved.current = true; }, [at, storageKey]);
+  useEffect(() => { try { setDone(storage.getItem(storageKey + ":complete") === "1"); const s = Number(storage.getItem(storageKey + ":at")); if (s > 0 && s < all.length) setAt(s); } catch { /* storage unavailable */ } }, [storage, storageKey, all.length]);
+  useEffect(() => { try { storage.setItem(storageKey + ":at", String(at)); } catch { /* storage unavailable */ } if (moved.current) heading.current?.focus(); moved.current = true; }, [storage, at, storageKey]);
   const go = (i: number) => setAt(Math.max(0, Math.min(all.length - 1, i)));
-  const mark = (v: boolean) => { setDone(v); try { if (v) localStorage.setItem(storageKey + ":complete", "1"); else localStorage.removeItem(storageKey + ":complete"); } catch { /* storage unavailable */ } };
+  const mark = (v: boolean) => { setDone(v); try { if (v) storage.setItem(storageKey + ":complete", "1"); else storage.removeItem(storageKey + ":complete"); } catch { /* storage unavailable */ } };
   const reset = () => {
-    try { Object.keys(localStorage).filter(k => k.startsWith(storageKey)).forEach(k => localStorage.removeItem(k)); } catch { /* storage unavailable */ }
+    try {
+      storage.removeItem(storageKey + ":complete"); storage.removeItem(storageKey + ":at");
+      topics.forEach((_, index) => storage.removeItem(`${storageKey}:answer:${index}`));
+    } catch { /* storage unavailable */ }
     setDone(false); setAt(0); setResetCount(c => c + 1);
   };
   const topic = topics[at];
-  return <div key={resetCount}>
+  return <LessonStorage.Provider value={storage}><div key={resetCount}>
     <details className="pi-details" ref={list}>
       <summary>In this lesson</summary>
       <nav aria-label="In this lesson"><ol className="pi-topic-list">{all.map((t, i) => <li key={t}>
@@ -132,8 +148,10 @@ export function LessonPlayer({ storageKey, topics, note, finish }: { storageKey:
       <span>{at + 1} of {all.length}</span>
       <button type="button" className="pi-btn" disabled={at === all.length - 1} onClick={() => go(at + 1)}>Next</button>
     </nav>
-    {note ? <p className="pi-note" role="note">{note}</p> : null}
+    {storage.shared || note ? <p className="pi-note" role="note">{storage.shared
+      ? "You can revisit your answers while this lesson is open. Your answers and progress won’t be kept when you leave."
+      : note}</p> : null}
     <label className="pi-complete"><input type="checkbox" checked={done} onChange={e => mark(e.target.checked)} /> Mark this lesson complete</label>
     <button type="button" className="pi-btn" onClick={reset}>Reset this lesson</button>
-  </div>;
+  </div></LessonStorage.Provider>;
 }
