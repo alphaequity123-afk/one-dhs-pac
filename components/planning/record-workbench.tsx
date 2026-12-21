@@ -94,7 +94,7 @@ function Workbench({ storage, kind, prefillFrom }: { storage: WorkspaceStorage; 
 
   if (!ready) return <p className="meta" role="status">Opening your saved work…</p>;
 
-  return <div className={styles.tool}>
+  return <div className={styles.tool} data-private="">
     <div className={styles.actions}>
       <button type="button" className="button" onClick={startNew}>Start a new {label}</button>
       {book.records.length > 1 ? <select aria-label={`Choose a saved ${label}`} className={styles.picker} value={activeId ?? ""} onChange={event => setActiveId(event.target.value)}>{book.records.map(record => <option key={record.id} value={record.id}>{record.title}</option>)}</select> : null}

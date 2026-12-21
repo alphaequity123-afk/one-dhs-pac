@@ -61,7 +61,7 @@ function Worksheet({ storage }: { storage: WorkspaceStorage }) {
     clear(); setFallback(null); setPending(null);
   }
 
-  return <section className={styles.tool} aria-labelledby="requirements-working-title">
+  return <section className={styles.tool} aria-labelledby="requirements-working-title" data-private="">
     <h2 id="requirements-working-title">Connect each requirement with its evidence</h2>
     <p id="requirements-privacy" className="notice">Save an editable working file to continue on another day or in another browser. Use general descriptions, roles and references; keep confidential case, health and personnel information in approved systems.</p>
     <div className={styles.controls}>

@@ -153,7 +153,7 @@ function Planner({ storage }: { storage: WorkspaceStorage }) {
     }
   }
 
-  return <div className={styles.tool}>
+  return <div className={styles.tool} data-private="">
     <p className="notice">Plans are working drafts {storage.shared ? "that stay on this page on a shared device" : "saved on this device. Anyone using this device may be able to open them"}. Use role descriptions and general work information; leave out names and private client, case, health, or personnel information.</p>
     <div role="status" aria-live="polite"><p className={styles.status}>{current.status}</p>{current.problem && !(deleteId && current.problem === "unavailable") ? <button type="button" className="button secondary" onClick={retry}>{current.problem === "conflict" ? "Keep my changes as separate copies" : current.problem === "unreadable" ? "Check saved plans again" : "Retry saving"}</button> : null}</div>
     <div className={styles.actions}>
