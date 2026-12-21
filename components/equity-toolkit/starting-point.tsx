@@ -3,6 +3,8 @@ import { JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { programsByArea } from "@/lib/workforce/programs";
 import { DECISION_KINDS, DECISION_LABELS, PAUSE_QUESTIONS, TRACK_TEXT, firstDecisionFor, parseDecisionKind, resolveStart, startHref } from "@/lib/equity-toolkit/routing";
 import { START_DECISION_COPY as COPY } from "@/lib/equity-toolkit/start-decision-copy";
+import { FIT_PLACES, isFitGoal } from "@/lib/program/where-this-fits";
+import { WhereThisFits } from "@/components/where-this-fits";
 
 export type StartingPointProps = {
   /** Query parameters, read on the server: the form works without JavaScript and the result is a shareable link. */
@@ -88,6 +90,7 @@ export function StartingPoint({ decision, family, program, full = false, firstAr
       </details> : null}
       <p className="meta start-decision-serves">{COPY.serves} ADSA {result.adsaGoals.length > 1 ? "goals" : "goal"} {result.adsaGoals.map(g => g.title).join(" and ")}; DHS equity ecosystem {result.ecosystemGoals.length > 1 ? "outcomes" : "outcome"} {result.ecosystemGoals.map(g => g.title).join(" and ")} ({COPY.suggested}). <Link href="/learn/equity-toolkit/goals">{COPY.whereGoalsSit}</Link></p>
       <p className="meta"><Link href={startHref({ decisionKind: result.decisionKind.id, family: result.family?.id, program: result.program?.id, full })}>{COPY.share}</Link></p>
-    </article> : null}</div>
+    </article> : null}
+    {result ? <WhereThisFits goal={result.adsaGoals.map(g => g.id).find(isFitGoal) ?? FIT_PLACES["start-decision"].goal} /> : null}</div>
   </section>;
 }

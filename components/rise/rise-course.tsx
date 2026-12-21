@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
+import { WhereThisFits } from "@/components/where-this-fits";
 import Link from "next/link";
 import "./rise.css";
 import type { RiseBlock, RiseSource } from "@/lib/rise/types";
@@ -148,6 +149,7 @@ export function RiseLessonView({ course, lessonId, blocks, sources = [], links, 
         <RiseSources sources={sources} />
         <div ref={end} className="rise-end-mark" />
         <p className="rise-done" role="status">{done ? "Lesson done. Your place is kept in this browser only." : ""}</p>
+        {next ? null : <WhereThisFits place="course-end" />}
         <nav className="rise-next" aria-label="Previous and next lesson">
           <p className="rise-next-count">Lesson {index + 1} of {course.lessons.length}</p>
           <div className="rise-next-links">

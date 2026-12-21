@@ -1,0 +1,23 @@
+.page { padding-bottom: 3rem; }
+.welcome { max-width: 54rem; margin: 1.25rem 0 1rem; }
+.authority { max-width: 46rem; color: #405a73; font-size: .95rem; border-left: 3px solid var(--line, #d6d6d2); padding-left: .8rem; }
+.contents ul { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none; padding: 0; margin: .5rem 0 1.5rem; }
+.contents a { font-weight: 700; }
+.ways { display: grid; gap: 2rem; max-width: 60rem; }
+@media (min-width: 66rem) { .ways { grid-template-columns: 1fr 1fr; align-items: start; } }
+.way h2 { margin: .1rem 0 .4rem; }
+.audience { margin: 0; font-size: .85rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: #405a73; }
+.groups { display: grid; gap: .6rem; margin-top: .75rem; }
+.group { border: 1px solid var(--line, #d6d6d2); border-left: 4px solid var(--green, #2f7d55); border-radius: 8px; background: #fff; }
+.group > summary { cursor: pointer; padding: .8rem 1rem; font-weight: 700; min-height: 44px; }
+.group > summary:focus-visible { outline-offset: -3px; }
+.groupBody { padding: 0 1rem .9rem; }
+.groupBody > p { margin: 0 0 .6rem; color: #353532; }
+.links { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+.links li { display: grid; gap: .1rem; }
+.kind { font-size: .8rem; font-weight: 700; color: #405a73; }
+.note { color: #353532; font-size: .95rem; }
+@media print {
+  .group { break-inside: avoid; }
+  .group:not([open]) > :not(summary) { display: block; }
+}

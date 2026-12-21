@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { WhereThisFits } from "@/components/where-this-fits";
 import { repairedSourceUrl } from "@/lib/kb/external-link-repairs";
 import { currentUnit } from "@/lib/unit";
 import { upcomingObservances, observanceDate } from "@/lib/calendar";
@@ -35,6 +36,7 @@ export default async function Calendar() {
       {entry.communities.filter(id => !communities.some(community => community.id === id)).map(id => <p key={id}>{id.replace(/-/g, " ").replace(/\b\w/g, letter => letter.toUpperCase())} community</p>)}
       {entry.sources.map(source => { const href=repairedSourceUrl(source.href); return <p key={source.href}>{href?<a href={href}>{source.title}</a>:source.title}</p>; })}
     </li>)}</ul>
+    {upcoming.length ? <WhereThisFits place="calendar" /> : null}
     <p><Link href="/library?collection=cultural-calendar">Explore the full collection of observance readings</Link></p>
   </div>;
 }

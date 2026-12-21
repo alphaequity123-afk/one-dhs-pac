@@ -1,4 +1,5 @@
 "use client";
+import { WhereThisFits } from "@/components/where-this-fits";
 import { useMemo, useState } from "react";
 import { HARD_WORDS, type RewriteItem } from "@/lib/practice/plain-language";
 
@@ -53,7 +54,7 @@ export function PlainLanguageRewrite({ items }: { items: RewriteItem[] }) {
       <h3>What changed</h3>
       <ul>{item.changes.map(c => <li key={c}>{c}</li>)}</ul>
       <p className="rewrite-note">Yours doesn&apos;t need to match. Ask yourself: would the reader know what to do, by when, and where to get help?</p>
-      {index < items.length - 1 ? <p><button type="button" className="button secondary" onClick={() => setIndex(index + 1)}>Next sentence</button></p> : <p className="rewrite-note">That&apos;s all {items.length}. Bring the same questions to the next notice you write.</p>}
+      {index < items.length - 1 ? <p><button type="button" className="button secondary" onClick={() => setIndex(index + 1)}>Next sentence</button></p> : <><p className="rewrite-note">That&apos;s all {items.length}. Bring the same questions to the next notice you write.</p><WhereThisFits place="plain-language" /></>}
     </section> : null}</div>
   </div>;
 }
