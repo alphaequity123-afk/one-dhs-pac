@@ -90,3 +90,16 @@ Two wording rules:
 - Never call this focus a pilot.
 
 Calm, not sterile. Pages should start light and deepen as people explore. They must still offer enough ways in for more than 2,000 DHS staff, and about 200 in DSD, across many professions; job families are one of those ways in.
+
+## The anchor units, and how the program is offered
+
+Owner direction, December 21, 2026, for both applications.
+
+- **It is a program.** It is called an application so people are not intimidated. Write for staff as "the application"; plan and build it as a program.
+- **One DSD: two anchor units.** They are the organizational spine of the program in the division, where it is tested and grounded:
+  1. the division's home and community-based services unit (disability waivers, Waiver Reimagine, person-centered planning; the owner is embedded there);
+  2. the One DSD Team, the division's equity and engagement team.
+- **Amplify Equity** is the program's cross-collaboration and engagement part.
+- **One DSD goes live for real within two weeks of December 21, 2026.**
+- **One DHS: a superstructure offered, never imposed.** Other administrations, equity directors and equity professionals may channel their equity work through it if they choose. Wording on One DHS invites; it does not require, assign or presume adoption.
+- The rules above still hold: do not name the case management workgroup, and do not call the home and community-based services focus a pilot.
