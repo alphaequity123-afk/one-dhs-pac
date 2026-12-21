@@ -17,13 +17,13 @@ export function ProgramIntroduction() {
     <ul>
       <li>Why the program exists, and the one question everything in it is judged by.</li>
       <li>Who it is for — including the two groups who never open it.</li>
-      <li>What it holds, what it gives you on an ordinary day, and what it keeps private.</li>
+      <li>What it holds, and what it gives you on an ordinary day.</li>
     </ul>
-    <p id="introduction-help">Twelve short segments, about {approxMinutes} minutes read end to end. Every segment is written out below with links to the pages it names. Read it in order for the whole picture, or take the one segment you came for.</p>
+    <p id="introduction-help">Eleven short segments, about {approxMinutes} minutes read end to end. Every segment is written out below with links to the pages it names. Read it in order for the whole picture, or take the one segment you came for.</p>
 
     <p className="introduction-note">This is the written introduction, and it is complete.</p>
 
-    <nav aria-label="Introduction segments"><h2>The twelve segments</h2><ol className="introduction-contents">
+    <nav aria-label="Introduction segments"><h2>The eleven segments</h2><ol className="introduction-contents">
       {segments.map(s => <li key={s.number}><a href={`#segment-${s.number}`}>{s.title}</a></li>)}
     </ol></nav>
 
