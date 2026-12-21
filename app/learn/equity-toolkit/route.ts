@@ -9,13 +9,38 @@ import { currentUnit } from "@/lib/unit";
 export const dynamic = "force-dynamic";
 
 const PRIVATE_BADGE = /<span class="private">[\s\S]*?<\/span>/;
+const NAV_END = '<a id="tool-tab" href="#analysis-1">Analysis tool</a></nav>';
+
+/**
+ * Ask on the player (owner, 2026-12-21: Ask is on every page and reads the page the person is on). Ask is added to
+ * the player's own navigation when it is served, so the imported player files stay as the owner wrote them. Pressing
+ * it keeps what the player is showing for the Ask page, the way the program's other pages do
+ * (lib/ask/screen-context.ts): this tab only, read for 20 minutes, without buttons, fields or anything typed. The
+ * analysis tool's own steps are a person's work, so they are never kept, as on the program's other work pages.
+ */
+const ASK_HANDOFF = `<script>(()=>{"use strict";
+const ID=/\\b\\d{3}-\\d{2}-\\d{4}\\b|\\b(?:\\+?1[ .-]?)?\\(?\\d{3}\\)?[ .-]\\d{3}[ .-]\\d{4}\\b|[\\w.+-]+@[\\w-]+\\.[\\w.]+/;
+const clean=(t,m)=>(t||"").replace(/\\s+/g," ").trim().slice(0,m);
+function keep(){if(/^#analysis/.test(location.hash))return;const view=document.getElementById("view");if(!view)return;
+const copy=view.cloneNode(true);copy.querySelectorAll("input,textarea,select,button,script,style,audio,video,[hidden],[aria-hidden='true'],dialog").forEach(n=>n.remove());
+copy.querySelectorAll("details:not([open]) > :not(summary)").forEach(n=>n.remove());
+copy.querySelectorAll("p,li,h1,h2,h3,h4,h5,h6,div,section,article,figure,figcaption,summary,td,th,br,dt,dd,a").forEach(n=>n.after(" "));
+const heading=clean(view.querySelector("h1,h2")?.textContent,200);
+const screen={path:location.pathname.slice(0,300),title:clean(heading&&!document.title.includes(heading)?heading+" · "+document.title:document.title,300),text:clean(copy.textContent,24000)||undefined};
+if(ID.test(screen.title+"\\n"+(screen.text||"")))return;
+try{sessionStorage.setItem("ask-last-screen",JSON.stringify({at:Date.now(),screen}))}catch{}}
+const toAsk=t=>{const a=t instanceof Element?t.closest("a[href]"):null;if(!a)return false;try{return /^\\/ask(\\/|$)/.test(new URL(a.getAttribute("href"),location.href).pathname)}catch{return false}};
+addEventListener("pointerdown",e=>{if(toAsk(e.target))keep()},{capture:true,passive:true});
+addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&toAsk(e.target))keep()},{capture:true});})();</script>`;
 
 export async function GET() {
   const unit = currentUnit();
   const template = await readFile(join(process.cwd(), "public/equity-toolkit-player/index.html"), "utf8");
   const html = template
     .replace(PRIVATE_BADGE, `<a class="private" href="/learn" aria-label="Back to ${unit.short} Learn">${unit.short} · Learn</a>`)
-    .replace('<meta name="robots" content="noindex,nofollow">', "");
+    .replace('<meta name="robots" content="noindex,nofollow">', "")
+    .replace(NAV_END, NAV_END.replace("</nav>", '<a href="/ask">Ask</a></nav>'))
+    .replace("</body>", `${ASK_HANDOFF}</body>`);
   return new Response(html, {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
