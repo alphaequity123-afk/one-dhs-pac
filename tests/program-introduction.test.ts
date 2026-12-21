@@ -7,8 +7,8 @@ const introduction = introductionData as ProgramIntroduction;
 const segments = introduction.segments;
 
 describe("the program introduction", () => {
-  it("is twelve segments, numbered in order", () => {
-    expect(segments.map(s => s.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  it("is eleven segments, numbered in order", () => {
+    expect(segments.map(s => s.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
   });
 
   it("names a page that exists for every link", () => {
@@ -43,12 +43,13 @@ describe("the program introduction", () => {
     expect(spoken).toMatch(/will this help someone serve the next person better/);
   });
 
-  // Mission, the people served, privacy and a real ask all have to be in it.
+  // Mission, the people served and a real ask all have to be in it (owner, 2026-12-21: the introduction talks
+  // about the program, not about what it keeps private).
   it("states the mission, names the people served, and asks for something", () => {
     const spoken = segments.map(s => s.narration).join(" ");
     expect(spoken).toMatch(/that is the mission/i);
     expect(spoken).toMatch(/Minnesotans with disabilities and their families/);
-    expect(spoken).toMatch(/Nothing about a question or an answer is stored/);
+    expect(spoken).not.toMatch(/Nothing about a question or an answer is stored|What this protects|own voices/);
     expect(segments.at(-1)?.narration).toMatch(/what I am actually asking of you/);
     expect(segments.at(-1)?.narration).toMatch(/use it once this week/i);
   });
