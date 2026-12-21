@@ -1,0 +1,385 @@
+{
+ "copy": {
+  "formKicker": "Tell us about the work",
+  "formTitle": "What kind of help do you need?",
+  "formIntro": "Choose the options that describe your work. This guide identifies possible next steps; it does not send a consultation request.",
+  "roleLabel": "Your role in this work",
+  "rolePlaceholder": "Choose a role",
+  "taskLabel": "Area of work",
+  "taskPlaceholder": "Choose an area",
+  "timingLabel": "Timing",
+  "timingPlaceholder": "Choose when you need to act",
+  "dsdQuestion": "Is the work within DSD?",
+  "oneDhsRouteNote": "This points you to the person or office responsible for the work.",
+  "submitLabel": "Show who can help",
+  "resultKicker": "Who can help",
+  "emptyResultTitle": "Who can help will appear here",
+  "emptyResultBody": "Answer the three questions and you will see a place to start on your own, plus the roles or offices most likely to hold the authority you need.",
+  "beginLead": "Begin with the work.",
+  "areaLinkLabel": "Review this area",
+  "libraryLinkLabel": "Find material",
+  "destinationsTitle": "People and offices to consider",
+  "directoryNote": "Confirm the current contact through the DHS staff directory, intranet or your supervisor before sharing information about a particular matter.",
+  "selectedAreaLabel": "Selected area",
+  "oneDhsDecisionLabel": "Connect with the right person",
+  "oneDhsDecisionBody": "Use the suggested resources to prepare your question, then contact the person or office with responsibility for the decision.",
+  "dsdDecisionLabel": "Find support for DSD work",
+  "dsdDecisionBody": "Start with the people and offices below for help with this work.",
+  "roleError": "Choose the role closest to your work.",
+  "taskError": "Choose the area closest to your task.",
+  "timingError": "Choose when you need to act."
+ },
+ "roles": [
+  {
+   "id": "staff_member",
+   "label": "Staff member"
+  },
+  {
+   "id": "supervisor_or_manager",
+   "label": "Supervisor or manager"
+  },
+  {
+   "id": "policy_program_or_service_professional",
+   "label": "Policy, program, or service professional"
+  },
+  {
+   "id": "workforce_or_human_resources_professional",
+   "label": "Workforce or Human Resources professional"
+  },
+  {
+   "id": "community_engagement_professional",
+   "label": "Community engagement professional"
+  },
+  {
+   "id": "accessibility_or_language_access_professional",
+   "label": "Accessibility or language access professional"
+  },
+  {
+   "id": "data_research_or_quality_professional",
+   "label": "Data, research, or quality professional"
+  },
+  {
+   "id": "fiscal_procurement_or_contracts_professional",
+   "label": "Fiscal, procurement, or contracts professional"
+  },
+  {
+   "id": "communications_professional",
+   "label": "Communications professional"
+  },
+  {
+   "id": "equity_director_or_specialist",
+   "label": "Equity Director or Equity Specialist"
+  },
+  {
+   "id": "another_role",
+   "label": "Another role"
+  }
+ ],
+ "areas": [
+  {
+   "id": "workforce_equity",
+   "label": "Workforce equity",
+   "destinations": [
+    "supervisor_or_manager",
+    "human_resources",
+    "administration_equity_director",
+    "equity_specialist"
+   ]
+  },
+  {
+   "id": "policy_program_service_design",
+   "label": "Policy, program, and service design",
+   "destinations": [
+    "policy_or_program_owner",
+    "supervisor_or_manager",
+    "administration_equity_director",
+    "equity_specialist"
+   ]
+  },
+  {
+   "id": "community_engagement_co_design",
+   "label": "Community engagement and shared design",
+   "destinations": [
+    "community_engagement_lead",
+    "office_of_indian_policy_or_tribal_liaison",
+    "administration_equity_director",
+    "equity_specialist",
+    "supervisor_or_manager"
+   ]
+  },
+  {
+   "id": "accessibility_language_access",
+   "label": "Accessibility and language access",
+   "destinations": [
+    "accessibility_or_language_access_lead",
+    "human_resources",
+    "civil_rights_channel",
+    "supervisor_or_manager",
+    "administration_equity_director",
+    "equity_specialist"
+   ]
+  },
+  {
+   "id": "culture_trust_repair",
+   "label": "Culture, trust, and repair",
+   "destinations": [
+    "supervisor_or_manager",
+    "administration_equity_director",
+    "equity_specialist",
+    "civil_rights_channel"
+   ]
+  },
+  {
+   "id": "leadership_systems_change",
+   "label": "Leadership and systems change",
+   "destinations": [
+    "supervisor_or_manager",
+    "administration_equity_director",
+    "equity_specialist",
+    "policy_or_program_owner"
+   ]
+  },
+  {
+   "id": "data_research_quality_measurement",
+   "label": "Data, research, quality, and measurement",
+   "destinations": [
+    "data_or_quality_lead",
+    "policy_or_program_owner",
+    "administration_equity_director",
+    "equity_specialist",
+    "supervisor_or_manager"
+   ]
+  },
+  {
+   "id": "fiscal_grants_procurement_contracts",
+   "label": "Fiscal, grants, procurement, and contracts",
+   "destinations": [
+    "procurement_or_contract_office",
+    "policy_or_program_owner",
+    "administration_equity_director",
+    "equity_specialist",
+    "supervisor_or_manager"
+   ]
+  },
+  {
+   "id": "communications_public_information",
+   "label": "Communications and public information",
+   "destinations": [
+    "communications_or_public_information_office",
+    "accessibility_or_language_access_lead",
+    "administration_equity_director",
+    "equity_specialist",
+    "supervisor_or_manager"
+   ]
+  }
+ ],
+ "urgencies": [
+  {
+   "id": "exploratory",
+   "label": "I’m planning ahead",
+   "guidance": "You have room to review sources, involve people early, and shape the work before decisions harden."
+  },
+  {
+   "id": "within_2_weeks",
+   "label": "I need support within two weeks",
+   "guidance": "Begin with the next decision and identify who needs to be involved before the two-week point."
+  },
+  {
+   "id": "hard_deadline",
+   "label": "I have a firm deadline",
+   "guidance": "Name the deadline and the decision that must be made, and leave time for responsible review."
+  },
+  {
+   "id": "live_urgent",
+   "label": "The work is already in use and needs prompt attention",
+   "guidance": "Focus first on the immediate effect, who may be affected, and the responsible person who can act."
+  }
+ ],
+ "eligibility": [
+  {
+   "id": "not_checked",
+   "label": "I’m not sure whether this work is within One DSD",
+   "description": "Find the right person now, or confirm which division owns the work."
+  },
+  {
+   "id": "self_attested_dsd",
+   "label": "This work is within the Disability Services Division",
+   "description": "See the people and offices responsible for this DSD work."
+  },
+  {
+   "id": "not_dsd",
+   "label": "This work is outside the Disability Services Division",
+   "description": "You will see the person or area responsible for your area."
+  }
+ ],
+ "rolePreference": {
+  "staff_member": "supervisor_or_manager",
+  "supervisor_or_manager": "administration_equity_director",
+  "policy_program_or_service_professional": "policy_or_program_owner",
+  "workforce_or_human_resources_professional": "human_resources",
+  "community_engagement_professional": "community_engagement_lead",
+  "accessibility_or_language_access_professional": "accessibility_or_language_access_lead",
+  "data_research_or_quality_professional": "data_or_quality_lead",
+  "fiscal_procurement_or_contracts_professional": "procurement_or_contract_office",
+  "communications_professional": "communications_or_public_information_office",
+  "another_role": "supervisor_or_manager"
+ },
+ "destinations": [
+  {
+   "id": "supervisor_or_manager",
+   "label": "Your supervisor or manager",
+   "description": "Start here when the next step depends on your team, role, workload, or decision authority.",
+   "sources": [],
+   "fallback": "Use your usual team contact. For accommodation or a workplace concern, the formal processes below are also available."
+  },
+  {
+   "id": "administration_equity_director",
+   "label": "Your administration Equity Director",
+   "description": "Contact the Equity Director responsible for the administration where the work sits.",
+   "sources": [
+    "agency-offices"
+   ],
+   "fallback": "Find the office for the administration where your work sits, then confirm the assigned equity contact."
+  },
+  {
+   "id": "equity_specialist",
+   "label": "An Equity Specialist supporting your area",
+   "description": "Ask for practical equity support connected to the program, service, or decision.",
+   "sources": [],
+   "fallback": "Your administration's equity office can help identify the specialist supporting your work."
+  },
+  {
+   "id": "policy_or_program_owner",
+   "label": "The responsible policy or program owner",
+   "description": "Use the person or team with authority for the policy, program, service, or implementation decision.",
+   "sources": [
+    "agency-offices"
+   ],
+   "fallback": "Confirm who owns the particular policy or decision within your program."
+  },
+  {
+   "id": "human_resources",
+   "label": "Human Resources",
+   "description": "Use the responsible Human Resources contact for workforce processes and official employment guidance.",
+   "sources": [
+    "employee-accommodation",
+    "recruitment",
+    "agency-offices"
+   ],
+   "fallback": "For other employment matters, use your assigned HR contact."
+  },
+  {
+   "id": "accessibility_or_language_access_lead",
+   "label": "The responsible accessibility or language access lead",
+   "description": "Use the lead or office responsible for access requirements, interpretation, translation, or accessible formats.",
+   "sources": [
+    "employee-accommodation",
+    "public-accessibility",
+    "language-blocks"
+   ],
+   "fallback": "Choose the guidance that matches your need; accommodation, accessible public materials and language assistance are handled differently."
+  },
+  {
+   "id": "procurement_or_contract_office",
+   "label": "The responsible procurement or contract office",
+   "description": "Use the office with authority for grant, procurement, contract, or fiscal requirements.",
+   "sources": [
+    "contracting"
+   ],
+   "fallback": "Start with your assigned contract coordinator or procurement contact."
+  },
+  {
+   "id": "data_or_quality_lead",
+   "label": "The responsible data or quality lead",
+   "description": "Use the lead who can confirm data definitions, protections, quality, and appropriate interpretation.",
+   "sources": [
+    "agency-offices"
+   ],
+   "fallback": "Confirm the steward or quality lead responsible for the data you plan to use."
+  },
+  {
+   "id": "community_engagement_lead",
+   "label": "The responsible community engagement lead",
+   "description": "Use the lead or office responsible for community relationships, participation, and follow-through.",
+   "sources": [
+    "agency-offices"
+   ],
+   "fallback": "Your program's engagement lead can help identify the relationships and participation process relevant to your work."
+  },
+  {
+   "id": "civil_rights_channel",
+   "label": "The appropriate civil-rights channel",
+   "description": "Use the formal channel for a complaint, investigation, discrimination concern, or protected process.",
+   "sources": [
+    "workplace-concern",
+    "service-civil-rights"
+   ],
+   "fallback": "Choose the employee-workplace or public-service process that fits the matter."
+  },
+  {
+   "id": "office_of_indian_policy_or_tribal_liaison",
+   "label": "The Office of Indian Policy or the responsible Tribal liaison",
+   "description": "Use the separate government-to-government or Tribal relations process when it applies.",
+   "sources": [
+    "tribal-relations"
+   ],
+   "fallback": "Confirm the appropriate liaison and consultation process for the Nation and issue involved."
+  },
+  {
+   "id": "communications_or_public_information_office",
+   "label": "The responsible communications or public information office",
+   "description": "Use the office responsible for the message, its release, the channel, and the public response.",
+   "sources": [
+    "agency-offices"
+   ],
+   "fallback": "Confirm your program's communications contact for the intended message and audience."
+  }
+ ],
+ "sources": [
+  {
+   "id": "employee-accommodation",
+   "label": "Employee and applicant accommodation guidance",
+   "limitation": "Use your current HR or ADA contact for forms and arrangements."
+  },
+  {
+   "id": "workplace-concern",
+   "label": "Workplace discrimination, harassment and retaliation guidance",
+   "limitation": "A conversation with your supervisor or this program is not required before you use a formal process. Confirm current internal forms with the responsible office."
+  },
+  {
+   "id": "service-civil-rights",
+   "label": "Civil rights in human services",
+   "limitation": "For an employee workplace concern, use the separate workplace guidance."
+  },
+  {
+   "id": "public-accessibility",
+   "label": "Accessible public materials guidance",
+   "limitation": "Your division maintains its own accessible-format response arrangements."
+  },
+  {
+   "id": "language-blocks",
+   "label": "Language-assistance notices for public documents",
+   "limitation": "Interpreter booking and translation arrangements depend on your program."
+  },
+  {
+   "id": "tribal-relations",
+   "label": "Tribal and Urban Indian Relations",
+   "limitation": "Government-to-government consultation follows the applicable Tribal and agency processes."
+  },
+  {
+   "id": "contracting",
+   "label": "DHS contract approval guidance",
+   "limitation": "Your assigned coordinator and contract-specific instructions remain the starting point for the work."
+  },
+  {
+   "id": "agency-offices",
+   "label": "DHS agency office directory",
+   "limitation": "The directory helps identify offices; your team's assigned contact may differ."
+  },
+  {
+   "id": "recruitment",
+   "label": "DHS careers and recruitment contacts",
+   "limitation": "For leave, payroll and other current-employee matters, use your assigned HR contact."
+  }
+ ]
+}
