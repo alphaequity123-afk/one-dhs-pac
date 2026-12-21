@@ -3,6 +3,20 @@
 Owner, December 21, 2026: One DSD goes live within two weeks. On that date `dsd.peopleaccessculture.com` still served
 the older build from Google Cloud Run; everything verified on December 20–21 runs on the Railway service `one-dsd-2027`.
 
+## Done: live since December 21, 2026, 04:52 UTC
+
+- The TXT record was added, then the CNAME was changed to `q8fr0hv3.up.railway.app` (Cloud DNS zone `peopleaccessculture-com`, project `project-a2308cbb-5248-45d0-9aa`). A backup of the zone from before the change was taken first. Railway verified the domain and issued its certificate within a minute.
+- The original application had to list the address as a front door before it would serve John's read-aloud: `PAC_FRONT_DOOR_ORIGINS` on its Railway service now includes `https://dsd.peopleaccessculture.com`.
+- Checked on the public address after the switch:
+  - health is `complete`, and every key page answers;
+  - the landing page's two doors, the Communities welcome film and Kelly's short introduction all work;
+  - search works;
+  - Listen plays Kelly's recordings;
+  - a brief introduction in the owner's voice plays;
+  - Ask's read-aloud is John's voice (0.991 match).
+- The one-time Google sign-ins used for the change were revoked afterwards.
+- The Cloud Run services were left untouched, so the rollback below still works.
+
 ## Prepared (December 21, 2026)
 
 The address is attached to the Railway service `one-dsd-2027` (project `one-dhs-pac`). Railway waits for two DNS records.
