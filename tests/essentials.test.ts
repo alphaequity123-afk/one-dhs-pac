@@ -26,13 +26,14 @@ describe("One DSD Essentials", () => {
       const visible = home.split("</main>")[0];
       expect(visible).toContain("<h1>People, Access and Culture</h1>");
       expect(visible).toContain('href="/" aria-current="page">Home');
-      expect(visible).not.toMatch(/Inside DSD|Amplify Equity|Share an idea/);
+      // Owner, 2026-12-21: celebration belongs on the landing page too, so Amplify Equity has a card in the top row.
+      expect(visible).toContain('<p class="tile-section">Amplify Equity</p>');
       expect(visible).toContain("Find help by task");
-      expect(visible.indexOf("Explore One DSD")).toBeLessThan(
+      expect(visible.indexOf("What’s here for you")).toBeLessThan(
         visible.indexOf("What are you working on?"),
       );
-      expect([...visible.matchAll(/<h3><a [^>]+>([^<]+)<\/a>/g)].map(m => m[1]))
-        .toEqual(["Your work", "Across DHS", "Learn", "Begin with equity"]);
+      expect([...visible.matchAll(/<p class="tile-section">([^<]+)<\/p>/g)].map(m => m[1]))
+        .toEqual(["Leadership", "Amplify Equity", "Communities", "Act", "Learn", "Workplace", "Practice", "Begin with equity"]);
       for (const view of views) {
         const page = render(view, { portable });
         expect(page).toContain('href="/" class="brand"');
