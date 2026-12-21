@@ -213,3 +213,33 @@
   .equity-scale span { white-space: normal; max-width: 46%; line-height: 1.25; }
   .equity-scale span:last-child { text-align: right; }
 }
+
+/* Leading for equity (2026-12-21): a shared core for everyone and, overlapping it, an open space for the harder parts
+   of leading. The Venn's leading circle has a dashed edge: nothing is locked. Text carries the meaning; the figure has a caption. */
+.lfe .crumbs { margin-top: 0; }
+.lfe-welcome { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.25rem); align-items: center; margin: 1.4rem 0 1.2rem; }
+.lfe-welcome-text h2 { font-size: 1.3rem; margin: 0 0 .5rem; }
+.lfe-welcome-text p { font-size: 1.05rem; line-height: 1.6; margin: .5rem 0; max-width: 42rem; }
+.lfe-privacy { background: #eef3f8; border-left: 4px solid #78BE21; border-radius: 0 8px 8px 0; padding: .7rem 1rem; font-size: 1rem !important; }
+.lfe-venn { margin: 0; }
+.lfe-venn svg { display: block; width: 100%; height: auto; max-width: 36rem; margin-inline: auto; }
+.lfe-venn text { font: 400 19px/1 system-ui, sans-serif; fill: #1f2a36; }
+.lfe-venn .lfe-venn-title { font-weight: 600; font-size: 23px; fill: #0b3b66; }
+.lfe-venn-core { fill: #e8f1fa; stroke: #1c6db5; stroke-width: 2.5; }
+.lfe-venn-lead { fill: rgba(120, 190, 33, .2); stroke: #3f7a0e; stroke-width: 2.5; stroke-dasharray: 9 7; }
+.lfe-venn figcaption { font-size: .95rem; color: #3f4850; text-align: center; margin-top: .4rem; line-height: 1.45; }
+.lfe-contents ul { list-style: none; padding: 0; margin: 0 0 1.2rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.lfe-contents a { display: inline-block; min-height: 44px; box-sizing: border-box; padding: .6rem .95rem; border-radius: 999px; background: #f3f6fa; color: #0b3b66; font-weight: 600; text-decoration: none; }
+.lfe-contents a:hover, .lfe-contents a:focus-visible { background: #e2ebf4; text-decoration: underline; }
+.lfe-sections .leadership-card { border-radius: 12px; border-top-width: 4px; }
+.lfe-sections .leadership-card h2 { font-size: 1.2rem; margin: 0 0 .2rem; }
+.lfe .lfe-links { list-style: none; padding: 0; margin: .6rem 0 0; }
+.lfe .lfe-links li { margin: 0; padding: .65rem 0; border-top: 1px solid #e3e8ee; }
+.lfe .lfe-links a { font-weight: 600; }
+.lfe .lfe-links p { margin: .2rem 0 0; font-size: .97rem; color: #2b3540; }
+.lfe-kind { display: block; font-size: .8rem; font-weight: 600; letter-spacing: .02em; color: #55606e; margin-bottom: .1rem; }
+@media (max-width: 760px) { .lfe-welcome { grid-template-columns: 1fr; } }
+
+/* The invitation to Leading for equity on the Leadership page. */
+.leadership-card.lfe-invite { border-top-color: #78BE21; background: linear-gradient(180deg, #f0f8e6 0, #fff 4rem); border-radius: 12px; margin-bottom: 1rem; }
+.lfe-invite .primary-link { display: inline-block; font-weight: 600; }

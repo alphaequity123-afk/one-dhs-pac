@@ -11,7 +11,7 @@ export function siteMapGroups(unit: UnitId): Group[] {
   return [
     { title: "Start", links: [["Home", "/"], ["Your work", "/work"], ["Begin with equity", "/start"], ["How to use this site", "/user-guide"]] },
     { title: "Learn", links: [["Learn", "/learn"], ["Tools for your work", "/learn/tools"], ["Equity Analysis Toolkit", "/learn/equity-toolkit"], ["Equity in everyday decisions", "/learn/equity-toolkit/curriculum"], ["People, Access and Culture in Practice", "/learn/equity-in-practice"], ["Disability services in practice", "/practice/disability"], ["Audio library", "/audio-library"]] },
-    { title: "Leadership", links: [[dsd ? "One DSD Leadership" : "One DHS Leadership", "/learn/leadership"], ["Leadership courses", "/learn/leadership/courses"], ["Simulations", "/learn/leadership/practice"], ["Areas of practice", "/learn/leadership/areas"], ["About this section", "/learn/leadership/about"]] },
+    { title: "Leadership", links: [[dsd ? "One DSD Leadership" : "One DHS Leadership", "/learn/leadership"], ["Leading for equity", "/learn/leadership/leading-for-equity"], ["Leadership courses", "/learn/leadership/courses"], ["Simulations", "/learn/leadership/practice"], ["Areas of practice", "/learn/leadership/areas"], ["About this section", "/learn/leadership/about"]] },
     { title: "Library and topics", links: [["Library", "/library"], ["Topics A–Z", "/topics"], ["Glossary", "/glossary"], ...(dsd ? [] : [["Across DHS", "/areas"]] as Array<[string, string]>)] },
     { title: "Communities", links: [
       dsd ? ["Minnesota Communities", "/minnesota-communities"] : ["Minnesota Communities", "/library?collection=minnesota-communities"],

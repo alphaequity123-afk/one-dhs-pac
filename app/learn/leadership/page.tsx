@@ -5,12 +5,14 @@ import { EQUITY_ZONES, styleCourseHref } from "@/lib/leadership/styles/equity";
 import { currentUnit } from "@/lib/unit";
 import { StyleFinder } from "@/components/style-finder";
 import { leadershipStyles as allStyles } from "@/lib/leadership/styles";
+import { LEADING_FOR_EQUITY_HREF } from "@/lib/leadership/leading-for-equity";
 
 export function generateMetadata() {
   return { title: `${currentUnit().short} Leadership` };
 }
 
 const MORE = [
+  { title: "Leading for equity", href: LEADING_FOR_EQUITY_HREF },
   { title: "Inclusive leadership development sequence", href: "/learn/leadership/development" },
   { title: "Leadership courses", href: "/learn/leadership/courses" },
   { title: "Simulations", href: "/learn/leadership/practice" },
@@ -25,6 +27,11 @@ export default function LeadershipHome() {
   return <div className="leadership-focus">
     <PageBand title={section} lead="See how leadership shapes the people you lead, and what to try next." image="/images/home/featured-leadership-v2.4k.webp"><p>The ways leaders use authority, share decisions and develop people, and how each one shapes the people you lead. Start with one you recognize in yourself, or <a href="#find-a-style">find a style to explore</a>.</p></PageBand>
 
+    <section className="leadership-card lfe-invite" aria-labelledby="leading-for-equity-title">
+      <h2 id="leading-for-equity-title">Leading for equity</h2>
+      <p>For the harder parts of leading: when people push back, when the data is uncomfortable, your own blind spots, repairing trust and leading other leaders. Open to anyone who leads, with or without the title.</p>
+      <Link className="primary-link" href={LEADING_FOR_EQUITY_HREF}>Explore Leading for equity</Link>
+    </section>
     <section className="leadership-card"><h2>Understanding into Action</h2><p>Model listening, make room for different perspectives, remove barriers, and follow through.</p><Link href="/understanding-into-action">Explore the seven principles</Link></section>
     <section className="leadership-card"><h2>Find a tool for your work</h2><p>Choose a practical tool for a decision, conversation, service barrier or change you want to examine.</p><Link href="/learn/tools">Explore tools for staff and leaders</Link></section>
     <section className="leadership-card" aria-labelledby="development-sequence-title">
