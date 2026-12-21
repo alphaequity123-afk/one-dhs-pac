@@ -1,7 +1,7 @@
 import type postgres from "postgres";
 import { words } from "../kb/text";
 import { repairSourceLinks, repairedSourceUrl } from "../kb/external-link-repairs";
-import { CANONICAL_SOURCES, UNDERSTANDING_INTO_ACTION_SLUG, canonicalSourceForSlug, isCanonicalParentSlug, matchCanonicalSources, type CanonicalMatch } from "./canonical-sources";
+import { CANONICAL_SOURCES, TRIBAL_NATIONS_SLUG, UNDERSTANDING_INTO_ACTION_SLUG, canonicalSourceForSlug, isCanonicalParentSlug, matchCanonicalSources, type CanonicalMatch } from "./canonical-sources";
 import { UNDERSTANDING_INTO_ACTION_SUMMARY } from "./understanding-into-action";
 import type { RetrievedPassage } from "./retrieve";
 
@@ -152,6 +152,27 @@ export function applySalience<T extends { slug: string; resourceId: string; titl
   }
   const leading = ordered.slice(0, end);
   return [...leading.filter(row => canonicalSourceForSlug(row.slug)), ...leading.filter(row => !canonicalSourceForSlug(row.slug)), ...ordered.slice(end)];
+}
+
+/**
+ * Two communities whose names share the same two words: American Indian (Native American) people, and Indian
+ * American (Asian Indian) people. Search by words and by meaning both confuse them, so a question about one was
+ * answered with a reading about the other (measured 2026-12-20: "American Indian communities in Minnesota" cited a
+ * history of Minnesota's Indian American community). When the question names one and not the other, readings that
+ * are plainly about the other are left out. A question that names both, or neither, is not filtered.
+ */
+const NATIVE_SOURCES = new Set(["community-native-american", "community-alaska-native", TRIBAL_NATIONS_SLUG]);
+const ABOUT_PEOPLE_FROM_INDIA = /\b(?:indian[- ]americans?|asian[- ]indians?|south[- ]asians?|southern[- ]asia|india)\b/i;
+const ABOUT_NATIVE_PEOPLE = /\b(?:american[- ]indians?|native[- ]americans?|alaska[n]?[- ]natives?|tribal[- ]nations?)\b/i;
+const INDIA_SLUGS = /^(?:community-indian|cultural-intelligence-indian|cq-southern-asia)(?:--|$)/;
+
+export function lookalikeCommunityFilter(question: string): ((row: { slug: string; title: string }) => boolean) | null {
+  const named = new Set(matchCanonicalSources(question, 6).map(match => match.source.id));
+  const native = [...named].some(id => NATIVE_SOURCES.has(id));
+  const india = named.has("community-indian");
+  if (native === india) return null;
+  if (native) return row => !INDIA_SLUGS.test(row.slug) && !ABOUT_PEOPLE_FROM_INDIA.test(`${row.title} ${row.slug.replace(/-/g, " ")}`);
+  return row => !NATIVE_SOURCES.has(row.slug.split("--")[0]) && !ABOUT_NATIVE_PEOPLE.test(`${row.title} ${row.slug.replace(/-/g, " ")}`);
 }
 
 export { matchCanonicalSources };
