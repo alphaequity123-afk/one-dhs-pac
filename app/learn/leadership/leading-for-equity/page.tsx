@@ -2,7 +2,6 @@ import Link from "next/link";
 import { PageBand } from "@/components/page-band";
 import {
   LEADING_FOR_EQUITY_MORE,
-  LEADING_FOR_EQUITY_PRIVACY,
   LEADING_FOR_EQUITY_SECTIONS,
 } from "@/lib/leadership/leading-for-equity";
 
@@ -27,7 +26,6 @@ export default function LeadingForEquity() {
         <h2 id="lfe-who-title">If it fits, it’s for you</h2>
         <p>Most of what this application offers is shared by everyone. This space gathers the parts of leading that are harder to be candid about: when people push back, when the data is uncomfortable, what you may not be seeing, and how to repair trust when something goes wrong.</p>
         <p>It’s for anyone who leads a team, a meeting, a project or other leaders, with or without the title. Leadership can begin before a formal role. Nothing here is locked, and you don’t need a key. These are invitations, not assignments or assessments: come whenever it helps, take what’s useful and leave the rest.</p>
-        <p className="lfe-privacy">{LEADING_FOR_EQUITY_PRIVACY}</p>
       </div>
       <figure className="lfe-venn">
         <svg viewBox="0 0 640 360" role="img" aria-labelledby="lfe-venn-caption" focusable="false">
