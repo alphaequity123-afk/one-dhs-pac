@@ -18,20 +18,33 @@
       .toLocaleLowerCase()
       .normalize("NFKD")
       .replace(/[\u0300-\u036f]/g, "");
+  // Every word must match; when nothing matches every word, the entries that match the most words are shown, so a
+  // natural search such as "feedback across cultures" still finds something (usability check, 2026-12-21).
   function filter(list, query, limit, count) {
-    const words = normalize(query.trim()).split(/\s+/);
-    let matches = 0;
-    for (const li of byId(list).children) {
+    const words = normalize(query.trim()).split(/\s+/).filter(Boolean);
+    const items = [...byId(list).children];
+    const scores = items.map((li) => {
       const haystack = normalize(li.textContent + " " + li.dataset.key);
-      const found = words.every((word) => haystack.includes(word));
+      return words.filter((word) => haystack.includes(word)).length;
+    });
+    const best = words.length ? Math.max(0, ...scores) : 0;
+    const needed = words.length === 0 ? 0 : best === words.length ? words.length : best;
+    let matches = 0;
+    items.forEach((li, index) => {
+      const found = words.length === 0 || (needed > 0 && scores[index] >= needed);
       li.hidden = !found || ++matches > limit;
-    }
-    byId(count).textContent =
+    });
+    if (words.length === 0) matches = items.length;
+    const summary =
       matches === 0
-        ? "No matches. Try a shorter word."
-        : (matches > limit ? "Showing " + limit + " of " : "") +
+        ? list === "results"
+          ? "No quick matches. Press Enter to search the full Library."
+          : "No matches. Try a different word."
+        : (needed < words.length ? "Closest matches: " : "") +
+          (matches > limit ? "showing " + limit + " of " : "") +
           matches +
           (matches === 1 ? " result" : " results");
+    byId(count).textContent = summary.charAt(0).toUpperCase() + summary.slice(1);
   }
   function search() {
     const term = byId("find").value.trim();
@@ -41,6 +54,13 @@
       ? more.dataset.library + "?q=" + encodeURIComponent(term)
       : more.dataset.library;
   }
+  // Enter searches the full Library for what was typed.
+  listen("find", "keydown", (event) => {
+    if (event.key !== "Enter" || event.isComposing || !byId("find").value.trim()) return;
+    event.preventDefault();
+    search();
+    location.assign(byId("more-search").href);
+  });
   listen("find", "input", search);
   listen("filter", "input", (event) =>
     filter("entries", event.target.value, Infinity, "matches"),
