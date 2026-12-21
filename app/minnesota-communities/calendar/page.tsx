@@ -30,9 +30,9 @@ function Entry({ entry, date, open }: { entry: CalendarEntry; date?: CalendarDat
       <p>{entry.capsule}</p>
       {entry.alsoKnownAs.length ? <p>Also known as: {entry.alsoKnownAs.join("; ")}</p> : null}
       {entry.dateRule ? <p><strong>How the date is set.</strong> {entry.dateRule}</p> : null}
-      {entry.whatItMarks ? <p><strong>What it marks.</strong> {entry.whatItMarks}</p> : null}
-      {entry.howCelebrated ? <p><strong>In Minnesota.</strong> {entry.howCelebrated}</p> : null}
-      {entry.workplaceNote ? <p><strong>At work.</strong> {entry.workplaceNote}</p> : null}
+      {entry.whatItMarks ? <p>{entry.whatItMarks}</p> : null}
+      {entry.howCelebrated ? <p>{entry.howCelebrated}</p> : null}
+      {entry.workplaceNote ? <p>{entry.workplaceNote}</p> : null}
       {entry.events.length ? <><p><strong>Events in Minnesota</strong></p><ul>{entry.events.map((event, index) => <li key={index}>{event.href ? <a href={event.href}>{event.name}</a> : event.name}{event.place ? `, ${event.place}` : ""}{event.dates ? `. ${event.dates}` : ""}</li>)}</ul></> : null}
       <p>Communities: {entry.communities.map((id, index) => <span key={id}>{index ? ", " : ""}<Link href={`/minnesota-communities/${id}`}>{CALENDAR_TITLES[id] ?? id}</Link></span>)}</p>
       {entry.sources.length ? <p className="meta">Sources: {entry.sources.map((source, index) => <span key={index}>{index ? "; " : ""}<a href={source.href}>{plain(source.title)}</a></span>)}</p> : null}
@@ -68,7 +68,7 @@ export default async function CultureCalendarPage({ searchParams }: { searchPara
   return <div className="shell">
     <p className="crumbs">{dsd ? <Link href="/minnesota-communities">Minnesota Communities</Link> : <Link href="/calendar">{unit.calendar}</Link>} › Full calendar</p>
     <h1>{calendarTitle()}</h1>
-    <p className="reading">Observances, festivals and remembrances across Minnesota’s communities, for planning meetings, deadlines and outreach with care.</p>
+    <p className="reading">As you plan a meeting or set a deadline, check which observances, festivals or remembrances may matter to the people involved.</p>
     <p className="reading">A date on this calendar does not tell you whether a particular person observes it. Ask people what they need, and check any date that matters with the organizer or community.</p>
     <form method="get" className="pickers">
       <label>Year <select name="year" defaultValue={year}>{YEARS.map(value => <option key={value} value={value}>{value}</option>)}</select></label>{" "}

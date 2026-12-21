@@ -1,4 +1,5 @@
 "use client";
+import { useCourseHeading } from "@/components/course-flow";
 import { useEffect, useId, useRef, useState } from "react";
 import type { Step } from "@/lib/leadership/deep";
 
@@ -15,6 +16,7 @@ export default function Simulation({
   debrief: string;
 }) {
   const id = useId();
+  const remember = useCourseHeading(5, id, "Practice the case");
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
   const [path, setPath] = useState<Taken[]>([]);
@@ -45,9 +47,8 @@ export default function Simulation({
   }
 
   return (
-    <section className="leadership-section lo-practice lo-sim" aria-labelledby={id}>
-      <h2 id={id}>Work through the case</h2>
-      <p className="lo-fine">A fictional situation in DHS work</p>
+    <section className="leadership-section lo-practice lo-sim" aria-labelledby={id} onFocus={remember}>
+      <h2 id={id}>Try a fictional case from DHS work</h2>
       <p>{setup}</p>
       {path.length > 0 && (
         <ol className="lo-sim-path" aria-label="Your decisions so far">
@@ -84,7 +85,7 @@ export default function Simulation({
           </fieldset>
           {shown === null ? (
             <button className="button" type="submit" disabled={!ready}>
-              See what follows
+              See what might happen
             </button>
           ) : (
             <div
@@ -108,7 +109,7 @@ export default function Simulation({
           <h3>Looking back at the case</h3>
           <p>{debrief}</p>
           <button className="button" type="button" onClick={restart}>
-            Try a different path
+            Try another approach
           </button>
         </div>
       )}

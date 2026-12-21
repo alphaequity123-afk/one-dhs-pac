@@ -15,6 +15,7 @@ describe("Learn journeys (dsd)", () => {
   beforeEach(() => { vi.stubEnv("PAC_UNIT", "dsd"); });
   it("gives people direct starting points without the old matrix", async () => {
     const html = await render();
+    expect(html).toContain('href="/culture-navigator#resistance-to-equity-work"');
     expect(html).toContain("Learning that supports choice and belonging");
     expect(html).toContain('href="/learn?view=role"');
     expect(html).toContain('href="/learn?view=task"');

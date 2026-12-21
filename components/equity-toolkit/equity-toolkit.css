@@ -32,3 +32,62 @@
 .practice-links li { margin: .5rem 0; }
 .practice-links li span { display: block; color: #455c68; font-size: .95rem; }
 @media print { .equity-video, .toolkit-steps, .toolkit-pager { display: none; } }
+
+/* Keep the course, companion exercise and analysis workspace distinct. */
+.toolkit-doors > a { display:grid; align-content:start; gap:.45rem; background:var(--r-soft); color:var(--r-ink); text-decoration:none; padding:1rem 1.15rem; border-radius:12px; border-top:4px solid var(--r-navy); font-weight:400; }
+.toolkit-doors strong { color:var(--r-navy); font-size:1.14rem; }
+.toolkit-doors > a:is(:hover,:focus-visible) { background:var(--r-softblue); border-color:var(--r-green-text); }
+.toolkit-doors > a:is(:hover,:focus-visible) strong { text-decoration:underline; }
+.toolkit-fold > summary { display:list-item; cursor:pointer; color:var(--r-navy); padding:.5rem 0; font-weight:650; scroll-margin-top:7rem; }
+.toolkit-fold > summary:hover { text-decoration:underline; }
+.toolkit-controls { display:flex; align-items:baseline; flex-wrap:wrap; column-gap:1.5rem; margin-bottom:.8rem; }
+.toolkit-controls > * { min-width:0; max-width:100%; }
+.toolkit-controls select { font:inherit; color:inherit; padding:.4rem; max-width:100%; min-height:44px; border:1px solid var(--r-field); border-radius:.5rem; }
+#toolkit-practice { max-width:48rem; }
+#toolkit-practice .toolkit-stage { padding:clamp(.8rem,3vw,1.5rem); background:white; border-top:4px solid var(--r-green); }
+#toolkit-practice .toolkit-stage h3 { scroll-margin-top:7rem; margin-top:0; }
+#toolkit-practice .toolkit-choice button { color:var(--r-ink); background:var(--r-soft); }
+#toolkit-practice .toolkit-choice button:is(:hover,[aria-pressed=true]) { color:var(--r-navy); border-color:var(--r-navy); background:var(--r-softblue); }
+#toolkit-practice .toolkit-pager { flex-wrap:wrap; }
+#toolkit-practice .toolkit-pager button:last-child { background:var(--r-navy); color:white; }
+#toolkit-practice .toolkit-fold button { cursor:pointer; min-height:44px; text-decoration:underline; }
+#toolkit-practice .toolkit-choice button { border-radius:.75rem !important; box-shadow:none !important; font-weight:400; }
+#toolkit-practice .toolkit-choice button[aria-pressed=true] { box-shadow:inset 4px 0 var(--r-navy) !important; border-color:var(--r-navy) !important; font-weight:650; }
+#main .toolkit-doors > a strong { display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; }
+#main .toolkit-doors > a strong span { flex:none; }
+#main .toolkit-doors > a {
+  background:var(--sheen-face, white);
+  border-radius:.45rem;
+  box-shadow:0 2px 5px rgb(0 56 101 / 8%);
+}
+#main .toolkit-doors > a strong {
+  text-decoration:underline;
+  text-decoration-color:var(--r-green-text, #386716);
+  text-underline-offset:.2em;
+}
+#main .toolkit-doors > a:is(:hover,:focus-visible) { background:var(--r-softblue, #e8f1f6); }
+#main .toolkit-doors > a:focus-visible { outline:3px solid var(--r-navy, #003865); outline-offset:4px; }
+#main .toolkit-shortcuts p { margin:.55rem 0; }
+#main .toolkit-guide-entry {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.45rem .9rem;
+  margin:1rem 0;
+}
+#main .toolkit-guide-entry span { flex:1 1 21rem; }
+#main .toolkit-guide-entry a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:.55rem 1rem;
+  border-radius:.65rem;
+  background:var(--r-navy, #003865);
+  color:white;
+  font-weight:650;
+  text-underline-offset:.18em;
+}
+#main .toolkit-guide-entry a:is(:hover,:focus-visible) { text-decoration-thickness:2px; }
+#main .toolkit-guide-entry a:focus-visible { outline:3px solid var(--r-navy, #003865); outline-offset:3px; }
+@media (min-width:54rem) { #main .toolkit-doors { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:53.99rem) { #main .toolkit-doors { grid-template-columns:1fr; gap:.75rem; } }

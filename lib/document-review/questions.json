@@ -1,0 +1,138 @@
+{
+  "policy": [
+    {
+      "id": "affected-1",
+      "prompt": "What is the change, and who uses or is subject to the policy, process or service it changes?"
+    },
+    {
+      "id": "affected-2",
+      "prompt": "Who is excluded by the change, or by the eligibility rules, steps or timelines it sets?"
+    },
+    {
+      "id": "affected-3",
+      "prompt": "Does the document show how people differ within the communities it affects, by race, ethnicity, language, disability, age, county or income?"
+    },
+    {
+      "id": "evidence-1",
+      "prompt": "What data does the document use to describe the current situation, and is each figure dated and traced to a source?"
+    },
+    {
+      "id": "evidence-2",
+      "prompt": "Whose experience informed the change, and how was it gathered?"
+    },
+    {
+      "id": "evidence-3",
+      "prompt": "What does the document say about causes of the differences it describes, and what does it leave unexplained?"
+    },
+    {
+      "id": "alternatives-1",
+      "prompt": "Which options were compared before this change was chosen, including leaving things as they are?"
+    },
+    {
+      "id": "alternatives-2",
+      "prompt": "For each option, who gains and who carries a new burden, such as more steps, more documents, more travel or more waiting?"
+    },
+    {
+      "id": "alternatives-3",
+      "prompt": "What unintended effects does the document anticipate, and how would the change be adjusted if they occur?"
+    },
+    {
+      "id": "access-1",
+      "prompt": "Is the change written in plain language that the affected people can act on, and does it say what a person must do and by when?"
+    },
+    {
+      "id": "access-2",
+      "prompt": "What does the document plan for interpretation, translation, alternative formats and effective communication for people with disabilities?"
+    },
+    {
+      "id": "access-3",
+      "prompt": "Where and when will people encounter the change, and does that match how they already reach the service, such as a county office, a provider, a case manager or a website?"
+    },
+    {
+      "id": "decision-1",
+      "prompt": "Who makes the final decision on this change, and under what authority?"
+    },
+    {
+      "id": "decision-2",
+      "prompt": "Who is responsible for carrying out each part of the change, and what resources are assigned?"
+    },
+    {
+      "id": "decision-3",
+      "prompt": "When will the change be reviewed, what will be measured, and who will see the results?"
+    },
+    {
+      "id": "decision-4",
+      "prompt": "How will affected people and the organizations that took part hear what changed, what did not, and why?"
+    }
+  ],
+  "program": [
+    {
+      "id": "purpose-1",
+      "prompt": "What does the document say the program or service is for, and what results does it intend for the people who use it?"
+    },
+    {
+      "id": "purpose-2",
+      "prompt": "Who is the program meant to serve, and how does the document describe them by disability, age, race, ethnicity, language and county?"
+    },
+    {
+      "id": "service-access-1",
+      "prompt": "Who receives the service, by race, ethnicity, language, disability and county, according to the document?"
+    },
+    {
+      "id": "service-access-2",
+      "prompt": "How does the share of people receiving the service compare with each group's share of the county or state population?"
+    },
+    {
+      "id": "service-access-3",
+      "prompt": "What steps stand between a person and the service: eligibility, assessment, waiting lists, referral, enrollment or provider availability?"
+    },
+    {
+      "id": "service-access-4",
+      "prompt": "Where does the document explain differences in access, and where does it only describe them?"
+    },
+    {
+      "id": "choice-1",
+      "prompt": "How do people choose services, settings and providers, and what information do they get in their language and format to make that choice?"
+    },
+    {
+      "id": "choice-2",
+      "prompt": "Does the planning process start from what the person wants, and does the document show how plans change when a person's situation changes?"
+    },
+    {
+      "id": "choice-3",
+      "prompt": "What happens when a person disagrees with an assessment, a plan or a decision, and how do they find help?"
+    },
+    {
+      "id": "capacity-1",
+      "prompt": "Which providers deliver the service, and does the document show where they are and whether they are taking new people?"
+    },
+    {
+      "id": "capacity-2",
+      "prompt": "What does the document say about workforce vacancies, turnover, pay and the languages and cultural backgrounds of staff?"
+    },
+    {
+      "id": "capacity-3",
+      "prompt": "Which culturally specific, Tribal or rural providers are part of the service, and what supports their participation?"
+    },
+    {
+      "id": "arrangements-1",
+      "prompt": "Which lead agencies, counties, Tribal Nations or managed care organizations deliver or oversee the service, and how do their arrangements differ?"
+    },
+    {
+      "id": "arrangements-2",
+      "prompt": "How does a person get referred into the service and moved between agencies, and who is responsible at each handoff?"
+    },
+    {
+      "id": "measures-1",
+      "prompt": "What measures does the document use for access, quality and participant experience, and are they broken down by race, ethnicity, language, disability and county?"
+    },
+    {
+      "id": "measures-2",
+      "prompt": "Who sees the results, how often, and what happens when a measure shows a difference between groups?"
+    },
+    {
+      "id": "measures-3",
+      "prompt": "What data is missing or not comparable, and does the document say how that limits its conclusions?"
+    }
+  ]
+}

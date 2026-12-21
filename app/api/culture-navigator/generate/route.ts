@@ -30,7 +30,8 @@ const Body = z.object({
 
 const headers = { "cache-control": "private, no-store, max-age=0" };
 const json = (body: unknown, status = 200) => NextResponse.json(body, { status, headers });
-const UNAVAILABLE = "New practice situations are not available right now. The situations already listed are ready to use.";
+const UNAVAILABLE = "New situations are not available right now. You can still practice with any situation on the list.";
+const CHOOSE_SKILL = "Choose a skill from the list and try again.";
 
 function sameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
@@ -71,20 +72,22 @@ export function OPTIONS(request: Request): Response {
 }
 export async function POST(request: Request) { return addCors(await generate(request),request.headers.get("origin")); }
 async function generate(request: Request) {
-  if (!sameOrigin(request)) return json({ error: "Create a practice situation from the Culture Navigator page." }, 403);
+  if (!sameOrigin(request)) return json({ error: "Open Culture Navigator to create a practice situation." }, 403);
   if (!generationEnabled() || !databaseConfigured() || !aiConfigured()) return json({ available: false, error: UNAVAILABLE }, 503);
   const length = Number(request.headers.get("content-length") ?? 0);
-  if (length > 2048) return json({ error: "Choose a focus from the list and try again." }, 413);
+  if (length > 2048) return json({ error: CHOOSE_SKILL }, 413);
   let raw: unknown; let bodyText: string;
-  try { const body = await readBoundedBody(request, 2048); if (body === null) return json({ error: "Choose a focus from the list and try again." }, 413); bodyText = body; raw = JSON.parse(bodyText); } catch { return json({ error: "Choose a focus from the list and try again." }, 400); }
+  try { const body = await readBoundedBody(request, 2048); if (body === null) return json({ error: CHOOSE_SKILL }, 413); bodyText = body; raw = JSON.parse(bodyText); } catch { return json({ error: CHOOSE_SKILL }, 400); }
   const parsed = Body.safeParse(raw);
-  if (!parsed.success) return json({ error: "Choose a focus from the list and try again." }, 400);
+  if (!parsed.success) return json({ error: CHOOSE_SKILL }, 400);
 
   const admission = admit(request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() ?? "unknown");
   if (!admission.ok) {
     return admission.reason === "daily"
       ? json({ available: false, error: UNAVAILABLE }, 503)
-      : json({ error: admission.reason === "busy" ? "Other situations are being written right now. Please try again in a moment." : "Several situations were created in a short time. Please wait a few minutes, or use one of the situations already listed." }, 429);
+      : json({ error: admission.reason === "busy"
+        ? "Try again in a moment, or choose a situation from the list."
+        : "You can choose a situation now or wait a few minutes and try again." }, 429);
   }
   try {
     const family = parseFamily(parsed.data.family);
@@ -99,9 +102,9 @@ async function generate(request: Request) {
       log: event => console.info(`culture-navigator ${JSON.stringify(event)}`),
     });
     if (result.ok) return json({ situation: result.situation, score: result.score });
-    return json({ fallback: result.fallback, message: "A new situation could not be prepared to the standard this page keeps. The closest situation already listed is ready instead." });
+    return json({ fallback: result.fallback, message: "A new situation could not be prepared." });
   } catch (error) {
     console.error("culture navigator generation failed", error instanceof Error ? error.message : error);
-    return json({ error: "A new situation could not be created. Please try again, or use one of the situations already listed." }, 502);
+    return json({ error: "A new situation could not be created. Try again or choose a situation from the list." }, 502);
   } finally { admission.release(); }
 }

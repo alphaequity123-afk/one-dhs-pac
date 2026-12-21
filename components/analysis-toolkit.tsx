@@ -33,9 +33,8 @@ export function AnalysisToolkit({ initialStage, initialTool, organization = 'One
 
   return <div className={styles.kit}>
     <header>
-      <p className={styles.note}>{organization} · Practice Companion</p>
       <h1 ref={!tool ? heading : undefined} tabIndex={-1}>Analysis toolkit</h1>
-      <p>Twenty-one policy, program and data tools, arranged by the stage of the work where they help most. Each one keeps your notes together and produces a summary you can download and share. Use aggregate information only, never a person’s records.</p>
+      <p>Where are you in your decision? Choose a stage to find a tool for comparing options, looking at evidence or planning a follow-up. You can download a summary of your work in {organization}. Use aggregate information only. Leave out individual records.</p>
       <p><Link href="/practice/manual-companion?section=policy">Return to policy planning in the Practice Companion</Link> · <Link href={equityToolkitHref()}>Equity Analysis Toolkit</Link></p>
     </header>
     {!tool && <WaiverServiceExample onChoose={open} />}
@@ -45,7 +44,7 @@ export function AnalysisToolkit({ initialStage, initialTool, organization = 'One
     {!tool && <section aria-labelledby="stage-h">
       <h2 id="stage-h">{STAGES[stage]}</h2>
       <div className={styles.grid}>{TOOLS.filter(t => t.stage === stage).map(t => <article className={styles.card} key={t.id}>
-        <p className={styles.tag}>{t.family} tool</p><h3>{t.name}</h3><p>{t.purpose}</p><p className={styles.note}><strong>Use it:</strong> {t.when}</p>
+        <h3>{t.name}</h3><p>{t.purpose}</p><p className={styles.note}>{t.when}</p>
         <button onClick={() => open(t.id)} aria-label={`Open ${t.name}`}>Open</button></article>)}</div>
     </section>}
 
@@ -53,11 +52,11 @@ export function AnalysisToolkit({ initialStage, initialTool, organization = 'One
 
     <section className={styles.panel} aria-labelledby="ws-h">
       <h2 id="ws-h">Your workspace</h2>
-      <p className={styles.note}>Entries stay in this open tab until you download them. This toolkit does not upload or save your entries automatically. The JSON workspace contains all original entries, including counts hidden in results; keep it in approved storage. Markdown summaries omit raw equity group counts but still need review before sharing.</p>
+      <p className={styles.note}>Your entries stay in this tab. To keep your work, download the JSON file and store it in an approved location. It includes all your entries, even counts hidden in the results. Markdown summaries leave out raw equity group counts. Please review them before sharing.</p>
       <div className={styles.actions}>
         <button onClick={() => { download('analysis-toolkit-workspace.json', JSON.stringify(ws, null, 2), 'application/json'); say('Workspace downloaded.'); }}>Download private workspace (JSON)</button>
         <label className={styles.filebtn} htmlFor={fileId}>Open a saved workspace</label>
-        <input id={fileId} className={styles.sr} type="file" accept="application/json,.json" onChange={async e => { const f = e.target.files?.[0]; if (!f) return; try { setWs(importToolkit(await f.text())); say('Saved workspace opened.'); } catch (err) { setError(err instanceof Error ? err.message : 'That file could not be opened.'); } e.target.value = ''; }} />
+        <input id={fileId} className={styles.sr} type="file" accept="application/json,.json" onChange={async e => { const f = e.target.files?.[0]; if (!f) return; try { setWs(importToolkit(await f.text())); say('Saved workspace opened.'); } catch (err) { setError(err instanceof Error ? err.message : 'That file didn’t open. Try the JSON file you downloaded from this toolkit.'); } e.target.value = ''; }} />
         <button onClick={() => { download('analysis-toolkit-notes.md', fullReport(ws), 'text/markdown'); say('Notes for every tool you used were downloaded.'); }}>Download all notes (Markdown)</button>
       </div>
     </section>
@@ -72,16 +71,15 @@ function ToolView({ tool, ws, setField, setRows, headingRef, back, say, fail }: 
   const guide = FIELD_GUIDES[tool.id];
   return <section className={styles.tool} aria-labelledby="tool-h">
     <button className={styles.back} onClick={back}>Back to {STAGES[tool.stage]}</button>
-    <p className={styles.tag}>{STAGES[tool.stage]} · {tool.family} tool</p>
     <h2 id="tool-h" ref={headingRef} tabIndex={-1}>{tool.name}</h2>
     <p>{tool.purpose}</p>
     {guide && <div className={styles.callout}>
-      <h3>Start here</h3><p><strong>Example:</strong> {guide.example}</p>
+      <h3>How this might look at work</h3><p> {guide.example}</p>
       <ol>{guide.steps.map(step => <li key={step}>{step}</li>)}</ol>
       <p className={styles.note}>{guide.caution}</p>
       <p><a href={guide.source.url}>{guide.source.title}</a></p>
     </div>}
-    <details><summary>When to use it and how it works</summary><p><strong>Use it:</strong> {tool.when}</p><p><strong>Method:</strong> {tool.basis}</p>{tool.id === 'equityia' && <p><Link href={equityToolkitHref()}>Open the Equity Analysis Toolkit</Link></p>}</details>
+    <details><summary>When to use it and how it works</summary><p>{tool.when}</p><p>{tool.basis}</p>{tool.id === 'equityia' && <p><Link href={equityToolkitHref()}>Open the Equity Analysis Toolkit</Link></p>}</details>
 
     {tool.calc === 'equity' && <p className={styles.note}>Start with the same outcome and time period for every group. Enter people reaching the outcome and the total in each group. Review differences with the people affected; a ratio is not proof of a cause. The display threshold is not an approved disclosure rule.</p>}
     {tool.calc === 'kpi' && <p className={styles.note}>Enter the starting value, target and latest value. Add the reporting period, target due date and next review. The result describes movement only; discuss whether the pace is sufficient with the measure owner.</p>}

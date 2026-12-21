@@ -3,7 +3,18 @@
 The Culture Navigator (`/culture-navigator`) is the program's one practice engine. A person picks a situation, a
 responsibility (staff, supervisors, management) and, if useful, a work area; says what they think is happening;
 moves through two or three moments; sees the same moment with a different person or condition; then reflects and
-downloads a practice plan. Ask is available at every step and receives only what the person has reached.
+downloads a practice plan. Where Ask is offered, it receives only what the person has reached.
+
+## Resistance to equity work
+
+Learn links to `/culture-navigator#resistance-to-equity-work`. The two perspectives sit together under All situations
+and Priorities and process. One DSD uses the booking example and One DHS uses the notice. Each perspective has its
+own decisions, consequences and follow-up. A person can explore either perspective regardless of their job.
+
+For situations with `equityPath`, keep choices and notes in memory. Omit Ask and generation from these exercises.
+The full text uses the same authored data and native disclosures so it works without JavaScript.
+Skipped moments occupy a place in the sequence (-1) and have no answer in the local download. Reasoning codes
+are for editorial validation. The reader sees the practical advice in the context of the conversation.
 
 The six situations first written for a separate simulator are folded in here (owner, 2026-12-04). There is no
 separate simulator route.
@@ -15,21 +26,25 @@ Types are in `lib/culture-navigation/model.ts`; everything public is importable 
 | Field | Purpose |
 |---|---|
 | `id`, `title`, `summary`, `lenses` | Identity and the ideas the situation explores. |
-| `theme`, `setting` | Grouping for the situation filter (`people`, `team`, `community`, `organization`) and a short setting label. |
+| `theme`, `setting` | Grouping for the situation filter (`people`, `team`, `community`, `organization`) and a short description for editors. |
 | `dsd`, `dhs` | The scene-setting line for each application. Both are required and each says the scene is fictional. |
 | `units` | Limits a situation to one application when its work only fits there. Absent means both. |
 | `role` | Distinct text for each of the three responsibilities: what that person can do, and what is not theirs to decide. |
 | `interpret` | The interpret-first step: an observation, a question, and three or four readings. Exactly one has `open: true` (hold the question open and find out). Every reading gets coaching. Nothing is scored. |
 | `moments` | Two or three, in order. Each has an observation, a question and two to four options with `text`, `outcome`, `coaching` and `reasoning`. |
-| `reasoning` | The kind of reasoning in the coaching: `deductive` (follows from something stated in the scene or a source), `inductive` (a pattern; probable), `abductive` (one explanation among several). Shown as a plain-language label. Inductive and abductive coaching is always worded as a possibility to check by asking. |
+| `reasoning` | The kind of reasoning in the coaching: `deductive` (follows from something stated in the scene or a source), `inductive` (a pattern; probable), `abductive` (one explanation among several). Internal metadata for review. Express the reasoning in the advice itself. Inductive and abductive coaching is always worded as a possibility to check by asking. |
 | `basis` | Optional, on a deductive option: the source the step rests on (`title`, `href`). |
 | `variation` | The same moment with a different person or condition, shown after the last moment and before reflection. |
-| `briefs` | Optional community briefs (`title`, `/r/<slug>`, `note`). Shown as "Prepare with the community briefs": a brief helps prepare questions and never predicts what a person believes, needs or prefers. Used only where the scene involves people or communities outside the agency. |
+| `briefs` | Optional community briefs (`title`, `/r/<slug>`, `note`). Invite people to use briefs to prepare questions and ask each person about their preferences. Used only where the scene involves people or communities outside the agency. |
 | `reflect`, `resources` | A closing question and related pages. |
-| `generated` | Set by the generator. The page labels the situation "Generated fictional practice — not reviewed by a person". |
+| `generated` | Set by the generator. The page and practice plan explain that automated checks ran and no person has reviewed the example yet. |
 
-`reachedContext` builds what Ask is told; `practicePlan` builds the download. Both include the first reading and the
-reasoning labels, and neither includes future moments or unchosen outcomes.
+Use a colleague’s voice throughout. Ask concrete questions, show how a response might affect
+someone and offer language the reader could try. Leave the reasoning codes and setting tags in the data.
+
+`reachedContext` builds the preview for Ask. Include the selected reading, responses and outcomes so far.
+Keep private notes and coaching out of the preview. The local download from `practicePlan` includes the
+person’s notes, unit-specific example, selected responses, advice and sources. Omit unchosen outcomes in both.
 
 ## Adding an authored situation
 
@@ -44,7 +59,7 @@ reasoning labels, and neither includes future moments or unchosen outcomes.
 
 ## Generated situations
 
-"Create a new practice situation" posts fixed choices (responsibility, work area, theme or skill; no free text) to
+"Create an example" posts fixed choices (responsibility, work area, theme or skill; no free text) to
 `POST /api/culture-navigator/generate`. The route:
 
 1. Refuses requests from other sites, and answers "not available" (503) when the library database or the model is

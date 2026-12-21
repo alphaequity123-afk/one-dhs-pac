@@ -11,7 +11,7 @@
  * Nothing here is scored and nothing is stored. The program evaluates responses, never people.
  */
 
-/** What a move does. The reader sees this only after choosing, so the label never gives the answer away. */
+/** Editorial categories for checking the range of choices. The reader sees the guidance itself. */
 export type PracticeMove =
   | "acts on the generalization"
   | "acts on the assumption"

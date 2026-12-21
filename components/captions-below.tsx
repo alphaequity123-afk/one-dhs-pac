@@ -8,8 +8,10 @@ import { useEffect, useState, type RefObject } from "react";
  * "hidden", which keeps its timing events) and the panel follows it. Turning captions off hides the panel;
  * choosing captions in the browser's own player menu is folded back into this panel so they never show twice.
  */
-export function CaptionsBelow({ media, label }: { media: RefObject<HTMLVideoElement | null>; label: string }) {
-  const [on, setOn] = useState(true);
+export function CaptionsBelow({ media, label, openCaptions = false }: { media: RefObject<HTMLVideoElement | null>; label: string; openCaptions?: boolean }) {
+  // On films with built-in captions, offer a second, resizable line only on request.
+  const [on, setOn] = useState(!openCaptions);
+  const action = (on ? "Hide" : "Show") + (openCaptions ? " larger captions below" : " captions");
   const [speaker, setSpeaker] = useState("");
   const [text, setText] = useState("");
 
@@ -62,11 +64,11 @@ export function CaptionsBelow({ media, label }: { media: RefObject<HTMLVideoElem
       <button
         type="button"
         aria-pressed={on}
-        aria-label={`${on ? "Hide" : "Show"} captions for ${label}`}
+        aria-label={`${action} for ${label}`}
         onClick={() => setOn(value => !value)}
         style={{ marginTop: "6px", minHeight: "44px", padding: "6px 14px", borderRadius: "6px", border: "1px solid #6b7c8c", background: "#fff", color: "#16212c", fontSize: "1rem", cursor: "pointer" }}
       >
-        {on ? "Hide captions" : "Show captions"}
+        {action}
       </button>
     </div>
   );

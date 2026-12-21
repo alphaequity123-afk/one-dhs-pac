@@ -48,7 +48,8 @@ export function LinkHints() {
   useEffect(() => {
     let timer = 0;
     const rescan = () => { window.clearTimeout(timer); timer = window.setTimeout(scan, 120); };
-    scan();
+    // Let the page's links hydrate before adding their descriptions to the DOM.
+    rescan();
     const observer = new MutationObserver(rescan);
     const main = document.querySelector("main");
     if (main) observer.observe(main, { childList: true, subtree: true });

@@ -11,12 +11,12 @@ export const metadata = { title: "Edit resource" };
 export const dynamic = "force-dynamic";
 
 const DONE: Record<string, string> = {
-  edit: "Saved. Published resources use the updated wording in search and Ask.",
-  "edit-pending": "Your changes are saved and available in search. Ask can find the revised text by its wording; searches for related ideas may not reflect the update yet.",
-  publish: "Published. It is now in search and Ask.",
-  unpublish: "Unpublished. This resource is no longer available in search or Ask.",
-  archive: "Archived. This resource is no longer available in search or Ask. You can restore it when needed.",
-  restore: "Restored as unpublished. Publish it when it is ready.",
+  edit: "Your changes are saved. Search and Ask use the new wording for published resources.",
+  "edit-pending": "Your changes are saved. Ask can find the new wording now. It may take a little longer for related searches to pick it up.",
+  publish: "The resource is published and available in search and Ask.",
+  unpublish: "The resource is unpublished. It no longer appears in search or Ask.",
+  archive: "The resource is archived and no longer appears in search or Ask. You can restore it at any time.",
+  restore: "The resource is restored. You can publish it when it’s ready.",
 };
 
 function StatusButton({ id, action, label, kind = "secondary" }: { id: string; action: string; label: string; kind?: string }) {

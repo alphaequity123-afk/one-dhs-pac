@@ -27,9 +27,8 @@ export function StyleFinder({ styles }: { styles: StyleLink[] }) {
   }, [answers]);
 
   return <section id="find-a-style" className="finder" aria-labelledby={`${base}-title`}>
-    <p className="eyebrow">Find a style to explore</p>
     <h2 id={`${base}-title`}>Which styles do you reach for?</h2>
-    <p className="finder-intro">Answer as you usually act, not as you think you should. Your answers point to styles worth reading about.</p>
+    <p className="finder-intro">Think of a recent conversation with your team. Choose what sounds most like you and see which styles might be useful to explore.</p>
     <ol className="finder-questions">{FINDER_QUESTIONS.map(q => <li key={q.id}>
       <fieldset>
         <legend>{q.prompt}</legend>
@@ -50,7 +49,7 @@ export function StyleFinder({ styles }: { styles: StyleLink[] }) {
         <h3>A style to stretch toward</h3>
         <ul className="finder-cards finder-stretch"><li><Link href={bySlug.get(result.stretch)!.href}><strong>{bySlug.get(result.stretch)!.name}</strong><span>{bySlug.get(result.stretch)!.summary}</span></Link></li></ul>
       </> : null}
-      <p className="finder-note">Strong leaders move between styles on purpose. On each style page, try the situation in &ldquo;In the moment&rdquo; to see how that style plays out.</p>
+      <p className="finder-note">Different situations call for different approaches. Try “In the moment” on a style page and consider how your team might respond.</p>
       <p><button type="button" className="button secondary" onClick={() => { setAnswers({}); setShown(false); }}>Start again</button></p>
     </div> : null}</div>
   </section>;

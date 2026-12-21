@@ -59,9 +59,9 @@ export function SiteFooter({ unit, name, description }: { unit: "dhs" | "dsd"; n
   return <footer className="pac-footer">
     <div className="pac-footer-inner">
       <div className="pac-footer-brand"><strong>{name}</strong><p className="pac-footer-tagline">A place to learn, plan and act.</p><p>{description}</p></div>
-      <nav aria-label="Explore"><h2>Explore</h2><ul>{links.explore.map(l => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul></nav>
-      <nav aria-label="Help and program information"><h2>Help and information</h2><ul>{links.help.map(l => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul></nav>
+      <nav aria-label="Explore"><details><summary>Explore {unit === "dsd" ? "One DSD" : "One DHS"}</summary><ul>{links.explore.map(l => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul></details></nav>
+      <nav aria-label="Help and program information"><details><summary>Help and information</summary><ul><li><Link href="/welcome">Welcome</Link></li><li><Link href="/compare">Compare One DHS and One DSD</Link></li>{links.help.map(l => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul></details></nav>
     </div>
-    <div className="pac-footer-base"><p>Property of Gary Banks</p></div>
+    <div className="pac-footer-base"><p>Gary Banks, Equity and Inclusion Operations Consultant</p></div>
   </footer>;
 }

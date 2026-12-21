@@ -35,7 +35,7 @@ export function ProgramIntroductionPlayer() {
       style={{ width: "100%", height: "auto", background: "#003865" }}
       aria-label="An introduction to People, Access and Culture" aria-describedby="introduction-help"
       onLoadedMetadata={() => { if (player.current && pendingSeek.current !== null) { player.current.currentTime = pendingSeek.current; pendingSeek.current = null; } }}
-      onError={() => setMessage("The video could not be loaded. You can read the written introduction below or try loading the page again.")}>
+      onError={() => setMessage("The video didn’t load. You can read the introduction below or reload the page to try again.")}>
       <source src={`${media}/video.mp4`} type="video/mp4" />
       <track kind="captions" srcLang="en" label="English" src={`${media}/captions.vtt`} default />
       Your browser cannot play this video. Read the written introduction below.

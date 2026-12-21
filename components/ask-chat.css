@@ -39,7 +39,6 @@ html body:not(#ask-x) .ask-tools [role="status"] { color: #4a5a6b; }
 html body:not(#ask-x) .ask-next { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 12px 0 0; }
 html body:not(#ask-x) .ask-next button { text-align: left !important; justify-content: flex-start !important; max-width: 100%; white-space: normal; }
 html body:not(#ask-x) .ask-next .ask-recommended { border-color: var(--r-navy) !important; background: #eef3f9 !important; }
-html body:not(#ask-x) .ask-badge { font-weight: 600; color: var(--r-navy); margin-right: 6px; white-space: nowrap; }
 html body:not(#ask-x) .ask-links { margin: 10px 0 0; padding-left: 1.2rem; }
 html body:not(#ask-x) .ask-sources { margin: 8px 0 0; }
 html body:not(#ask-x) .ask-sources summary { cursor: pointer; color: var(--r-navy); }

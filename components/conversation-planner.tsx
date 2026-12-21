@@ -16,9 +16,9 @@ export function ConversationPlanner() {
   const planText = useMemo(() => {
     if (!purpose) return "";
     return [
-      `Conversation plan: ${purpose.label}${communityName ? ` (${communityName})` : ""}`,
+      `${purpose.label}${communityName ? ` (${communityName})` : ""}`,
       "",
-      "Preparation is not consultation or co-design. Confirm an open decision, owner, staff time, accessible arrangements, compensation where applicable and follow-through before inviting participation.",
+      "A plan alone doesn’t mean people have been consulted or helped design the options. Before you invite anyone, check what can still change, who can act, and what time, access support and compensation you can offer. Agree on how you’ll follow up.",
       "Before",
       ...purpose.before.map(x => `- ${x}`),
       ...(communityName ? [`- Read the brief and profile for ${communityName} to prepare thoughtful questions.`] : []),
@@ -27,7 +27,7 @@ export function ConversationPlanner() {
       ...purpose.questions.map(x => `- ${x}`),
       "",
       "Access and language",
-      "- Ask each person what they need; don't guess.",
+      "- Ask each person what would help them participate.",
       ...accessLines.map(a => `- ${a.line}`),
       "",
       "Keep in mind",
@@ -45,8 +45,7 @@ export function ConversationPlanner() {
 
   return <div className="planner">
     <section className="planner-step" aria-labelledby="step-1">
-      <p className="eyebrow">Step 1</p>
-      <h2 id="step-1">What is the conversation for?</h2>
+      <h2 id="step-1">What would you like to accomplish together?</h2>
       <div className="planner-options" role="radiogroup" aria-labelledby="step-1">
         {PURPOSES.map(p => <label key={p.id} className={`planner-option${purposeId === p.id ? " is-chosen" : ""}`}>
           <input type="radio" name="purpose" value={p.id} checked={purposeId === p.id} onChange={() => setPurposeId(p.id)} />
@@ -56,19 +55,17 @@ export function ConversationPlanner() {
     </section>
 
     <section className="planner-step" aria-labelledby="step-2">
-      <p className="eyebrow">Step 2</p>
       <h2 id="step-2">Which community are you preparing to meet?</h2>
-      <p className="planner-help">Optional. Choosing one adds its brief to your plan.</p>
+      <p className="planner-help">If you have a community in mind, you can add its brief to your plan.</p>
       <select value={community} onChange={e => setCommunity(e.target.value)} aria-labelledby="step-2">
-        <option value="">Not one community, or not sure</option>
+        <option value="">Several communities or still deciding</option>
         {COMMUNITIES.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
       </select>
     </section>
 
     <section className="planner-step" aria-labelledby="step-3">
-      <p className="eyebrow">Step 3</p>
-      <h2 id="step-3">What access and language arrangements might be needed?</h2>
-      <p className="planner-help">Choose any that apply. You can always ask people directly, too.</p>
+      <h2 id="step-3">What could make it easier for people to take part?</h2>
+      <p className="planner-help">Choose any arrangements you’d like to discuss. Ask people what would work for them.</p>
       <div className="planner-checks">{ACCESS.map(a => <label key={a.id} className={`planner-check${access.includes(a.id) ? " is-chosen" : ""}`}>
         <input type="checkbox" checked={access.includes(a.id)} onChange={e => setAccess(list => e.target.checked ? [...list, a.id] : list.filter(x => x !== a.id))} />
         <span>{a.label}</span>
@@ -76,13 +73,12 @@ export function ConversationPlanner() {
     </section>
 
     <section className="planner-plan" aria-labelledby="plan-title" aria-live="polite">
-      <p className="eyebrow">Your plan</p>
       <h2 id="plan-title">{purpose ? purpose.label : "Your conversation plan"}</h2>
-      {!purpose ? <p className="planner-help">Choose what the conversation is for, and your plan appears here.</p> : <>
+      {!purpose ? <p className="planner-help">Choose a purpose above to start your plan.</p> : <>
         <div className="planner-grid">
           <div><h3>Before</h3><ul>{purpose.before.map(x => <li key={x}>{x}</li>)}{communityName ? <li>Read the <Link href={`/minnesota-communities/${community}`}>{communityName}</Link> brief and its <Link href={`/minnesota-communities/${community}/profile`}>community profile</Link> to prepare thoughtful questions.</li> : null}</ul></div>
           <div><h3>Questions to ask</h3><ul>{purpose.questions.map(x => <li key={x}>{x}</li>)}</ul></div>
-          <div><h3>Access and language</h3><ul><li>Ask each person what they need; don&apos;t guess.</li>{accessLines.map(a => <li key={a.id}>{a.line}</li>)}</ul></div>
+          <div><h3>Access and language</h3><ul><li>Ask each person what would help them participate.</li>{accessLines.map(a => <li key={a.id}>{a.line}</li>)}</ul></div>
           <div><h3>Afterward</h3><ul>{purpose.after.map(x => <li key={x}>{x}</li>)}</ul></div>
         </div>
         <div className="planner-reminders"><h3>Keep in mind</h3><ul>{REMINDERS.map(x => <li key={x}>{x}</li>)}</ul></div>

@@ -34,6 +34,9 @@ export function forwardDestination(request: ForwardRequest, origin = forwardOrig
   if (request.header("sec-fetch-dest") !== "document" || request.header("sec-fetch-mode") !== "navigate") return undefined;
   if (request.header("sec-purpose") || request.header("purpose") === "prefetch" || request.header("next-router-prefetch")) return undefined;
   const path = request.pathname;
+  // The interactive toolkit and its companions are delivered by this release.
+  // Keep reloads and review hashes on the origin that owns their browser storage.
+  if (/^\/learn\/equity-toolkit(?:\/resources)?\/?$/.test(path)) return undefined;
   if (path.startsWith("/api/") || path.startsWith("/_next/") || path.startsWith("/media/") || FILE.test(path)) return undefined;
   if (SIGNED_IN_COOKIES.some(request.hasCookie)) return undefined;
   return origin + path + request.search;

@@ -115,18 +115,16 @@ describe("course player and page", () => {
     expect(markup.match(/aria-current="true"/g)).toHaveLength(1);
     expect(markup).toContain("Part 2: Assertiveness across cultures");
   });
-  it("shows the video right under the title when ready, and no media block before", () => {
+  it("keeps the interactive lesson and readings available regardless of recording status", () => {
     const ready = html(createElement(AddedCourseView, { course, part: null, manifest: readyManifest() }));
-    const h1 = ready.indexOf("</h1>"), video = ready.indexOf("<video"), keyPoints = ready.indexOf("Key points");
-    expect(h1).toBeGreaterThan(0);
-    expect(video).toBeGreaterThan(h1);
-    expect(ready.slice(h1 + 5, video)).not.toMatch(/<p|<h2|<ul/);
-    expect(video).toBeLessThan(keyPoints);
     const pending = html(createElement(AddedCourseView, { course, part: null, manifest: notReady }));
-    expect(pending).not.toContain("<video");
-    expect(pending).not.toContain("<audio");
-    expect(pending).toContain("Transcript of part 1");
-    expect(pending).toContain("Sources");
+    for (const page of [ready, pending]) {
+      expect(page).not.toMatch(/<(video|audio)\b/);
+      expect(page).toMatch(/<h1>.*In practice.*Continue to practice.*Key points/s);
+      expect(page).toContain("Read part 1");
+      expect(page).toContain(course.parts[0].key_points[0]);
+      expect(page).toContain("Sources");
+    }
   });
   it("uses plain text labels without icons or production terminology", () => {
     for (const markup of [html(createElement(CoursePlayer, { parts })), html(createElement(AddedCourseView, { course, part: course.parts[1], manifest: readyManifest() }))]) {

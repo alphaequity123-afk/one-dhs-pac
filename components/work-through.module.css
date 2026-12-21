@@ -1,0 +1,140 @@
+.page {
+  padding-block-end: 2rem;
+  overflow-wrap: anywhere;
+}
+
+.page h1 {
+  max-inline-size: 35ch;
+  text-wrap: balance;
+}
+
+.switcher {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .6rem 1.5rem;
+  max-inline-size: 48rem;
+}
+
+.guide {
+  max-inline-size: 48rem;
+  margin-block-start: 1.25rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--sheen-face, #fff);
+  border: 1px solid #b5c9a6;
+  border-radius: 8px;
+  box-shadow: var(--r-shadow);
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 600;
+  font-size: var(--r-small);
+  color: var(--r-navy);
+}
+
+.track {
+  display: flex;
+  flex: 1;
+  gap: .35rem;
+}
+
+.track span {
+  flex: 1;
+  border-block-start: .3rem solid var(--r-line);
+  border-radius: .15rem;
+}
+
+.track .filled {
+  border-color: var(--r-action);
+}
+
+.guide h2 {
+  margin: 1.2rem 0 .75rem;
+  scroll-margin-block-start: 5rem;
+  text-wrap: balance;
+}
+
+.guide p {
+  margin-block: .9rem 0;
+}
+
+.guide blockquote {
+  margin: 1rem 0;
+  padding: .9rem 1.1rem;
+  border-inline-start: 4px solid var(--r-action);
+  background: var(--r-softblue);
+  color: var(--r-navy);
+  font-size: 1.15rem;
+}
+
+.hint summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.hint p {
+  margin: 0 0 .9rem;
+}
+
+.options {
+  display: grid;
+  gap: .65rem;
+  margin-block-start: 1rem;
+}
+
+.options label {
+  display: flex;
+  gap: .8rem;
+  align-items: flex-start;
+  margin: 0;
+  padding: .8rem 1rem;
+  border: 1px solid var(--r-field);
+  border-radius: 8px;
+  background: #fff;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.options input {
+  margin-block-start: .25rem;
+}
+
+.options label:is(:hover, :has(:checked)) {
+  border-color: var(--r-action);
+  background: #f2f7ec;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .8rem;
+  margin-block-start: 1.5rem;
+}
+
+.controls > * {
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+.guide h2:focus,
+.hint summary:focus-visible,
+.options label:has(:focus-visible),
+.controls > :focus-visible {
+  outline: 3px solid var(--r-blue);
+  outline-offset: 3px;
+}
+
+.hint summary:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (forced-colors: active) {
+  .guide :focus-visible, .guide h2:focus, .options label:has(:focus-visible) {
+    outline-color: Highlight;
+  }
+}

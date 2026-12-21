@@ -7,11 +7,11 @@ export function appliedLearningQuestion(title: string, draft: AppliedLearningDra
   if (!task || !action) return null;
   const name = title.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 160);
   return [
-    `Help me review how I might apply the resource "${name}" to my work.`,
-    `My task or decision: ${task}`,
-    ...(draft.perspectives.trim() ? [`Perspectives or access needs to consider: ${draft.perspectives.trim()}`] : []),
-    `My proposed next step: ${action}`,
-    "What is promising, what assumptions or missing perspectives should I check, and how could I strengthen this approach? Distinguish the resource's guidance from suggestions and requirements that need confirmation.",
+    `Help me think about using "${name}" in my work.`,
+    `Here’s what I’m working on. ${task}`,
+    ...(draft.perspectives.trim() ? [`I’d like to keep these perspectives or access needs in mind. ${draft.perspectives.trim()}`] : []),
+    `Here’s what I’d like to try. ${action}`,
+    "What seems promising? Whose perspective could I be missing? What would you suggest I change? Distinguish the resource's guidance from suggestions and requirements that need confirmation.",
   ].join("\n\n");
 }
 

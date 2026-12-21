@@ -34,8 +34,8 @@ export function AppliedLearning({ title, slug, path, family }: { title: string; 
   }, [slug]);
   function review() {
     const question = appliedLearningQuestion(title, { task, perspectives, action });
-    if (!question) { setError("Add your task and the next step you want to consider."); return; }
-    if (question.length > 2000) { setError("Shorten your notes before opening Ask."); return; }
+    if (!question) { setError("Include what you’re working on and one step you’d like to try."); return; }
+    if (question.length > 2000) { setError("Your notes are a little long for Ask. Keep the parts you most want feedback on."); return; }
     try {
       sessionStorage.setItem(restoreKey, JSON.stringify({ task, perspectives, action }));
       sessionStorage.setItem(ASK_REVIEW_DRAFT_KEY, question);
@@ -48,16 +48,16 @@ export function AppliedLearning({ title, slug, path, family }: { title: string; 
   return <section className="card" style={{ marginBlock: "1.5rem" }}>
     <button type="button" className="button secondary" aria-expanded={expanded} aria-controls={`${id}-content`} onClick={() => setExpanded(value => !value)}>Try this in your work</button>
     <div id={`${id}-content`} hidden={!expanded}>
-    <p>{byUnit({ dhs: "Consider a task or decision, then review your approach with Ask.", dsd: "Choose a disability-services task: explain an option, revise guidance, remove an access barrier or improve a workplace decision. Describe who needs to contribute and the next step you want to examine." })}</p>
+    <p>{byUnit({ dhs: "Is there a decision coming up where this would help? You can think it through here and review your idea with Ask.", dsd: "You might be explaining a service option, changing a form or making a decision with your team. What would you like to try?" })}</p>
     {feedback ? <section aria-label="Feedback from Ask"><h3>Feedback from Ask</h3><AskFeedbackContent feedback={feedback} /></section> : null}
     <div style={{ display: "grid", gap: ".65rem", maxWidth: "45rem" }}>
-      <label htmlFor={`${id}-task`}>Your task or decision</label>
+      <label htmlFor={`${id}-task`}>What are you working on?</label>
       <textarea id={`${id}-task`} rows={3} maxLength={450} value={task} onChange={event => setTask(event.target.value)} />
-      <label htmlFor={`${id}-perspectives`}>Perspectives or access needs to consider (optional)</label>
+      <label htmlFor={`${id}-perspectives`}>Whose perspective or access needs would you like to consider? (Optional)</label>
       <textarea id={`${id}-perspectives`} rows={3} maxLength={450} value={perspectives} onChange={event => setPerspectives(event.target.value)} />
       <label htmlFor={`${id}-action`}>What would you do next?</label>
       <textarea id={`${id}-action`} rows={3} maxLength={450} value={action} onChange={event => setAction(event.target.value)} />
-      <p className="meta">Your notes stay in this browser tab when you open Ask. Leave out names, case details and other confidential information.</p>
+      <p className="meta">You can review your notes in Ask before sending them. They stay in this tab until then. Please leave out names, case details and other confidential information.</p>
       {error ? <p role="alert">{error}</p> : null}
       <div><button className="button secondary" type="button" onClick={review}>Review with Ask</button></div>
     </div>

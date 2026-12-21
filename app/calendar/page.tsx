@@ -16,7 +16,7 @@ export default async function Calendar() {
   return <div className="shell">
     <p className="crumbs"><Link href="/">{unit.short}</Link> › Culture Calendar</p>
     <h1>{unit.calendar}</h1>
-    <p className="reading">Explore upcoming observances across Minnesota communities. Follow each source for current details; dates and ways of observing can differ among communities and individuals.</p>
+    <p className="reading">Planning a meeting or event? Follow the links to check dates and details. People may observe the same occasion in different ways.</p>
     {currentUnit().id === "dsd" ? <>
     <p className="reading">For DSD teams, an observance can open a conversation about disability, culture and belonging. Ask people how they want to participate; avoid making anyone represent a whole group. Make activities accessible and connect learning to a change in everyday work.</p>
     <p><Link href="/practice/disability/intercultural">Examine an assumption</Link> · <Link href="/practice/disability/communication">Plan an accessible meeting</Link></p>

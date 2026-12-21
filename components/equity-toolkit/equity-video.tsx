@@ -11,7 +11,7 @@ export function EquityVideo({ video }: { video: Video }) {
   }
   return <div className="equity-video">
     <video controls playsInline preload="metadata" poster={video.poster} aria-label={`${video.title} video with captions`} onPlay={playOne}
-      onError={() => setError("The video could not be loaded. Read its transcript or try loading the page again.")}>
+      onError={() => setError("The video didn’t load. You can read the transcript or reload the page to try again.")}>
       <source src={video.src} type="video/mp4" />
       <track kind="captions" src={video.captions} srcLang="en" label="English" />
     </video>

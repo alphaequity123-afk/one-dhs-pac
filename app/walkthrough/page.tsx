@@ -4,16 +4,19 @@ import { ProgramWalkthrough } from "@/components/program-walkthrough";
 import { unitId } from "@/lib/unit";
 import "./walkthrough.css";
 
-export const metadata = { title: "Take the tour", description: "A four-minute guided tour of One DSD People, Access and Culture, in ten short chapters." };
+export const metadata = {
+  title: "Take the One DSD tour",
+  description: "Join Gary Banks and Kelly for a short tour of One DSD. Find learning, prepare for a community conversation, connect with colleagues or explore a work question.",
+};
 
-/** The tour is One DSD's for now (owner, 2026-12-07); One DHS gets its own edition later. */
 export default function WalkthroughPage() {
   if (unitId() !== "dsd") notFound();
   return <div className="shell walkthrough-page">
     <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / Take the tour</nav>
-    <header><h1>Take the tour</h1>
-      <p className="lead">A four-minute tour of One DSD People, Access and Culture, in ten short chapters.</p>
-      <p>Gary Banks introduces each part of the site and one tool to try in it. Watch it all, jump to the chapter you need, or read it below.</p></header>
+    <header>
+      <h1>Take the One DSD tour</h1>
+      <p className="lead">Pull up a chair with Gary Banks and Kelly. One DSD is an optional resource for everyone in the Disability Services Division. Start wherever you like.</p>
+    </header>
     <ProgramWalkthrough />
   </div>;
 }

@@ -25,13 +25,13 @@ export function LeadershipSearchResults({ query }: { query: string }) {
 
   return <section className="leadership-discovery" aria-label={`${currentUnit().short} Leadership`}>
     <h2>{`${currentUnit().short} Leadership`}</h2>
-    <p><Link href="/learn/leadership">Explore leadership development</Link> through articles, decisions and practice at your own pace.</p>
+    <p><Link href="/learn/leadership">Explore leadership development</Link> through readings and decisions you can practice.</p>
     {(programMatch || courseMatches.length > 0) && <p><Link href={root}>Browse the leadership courses</Link></p>}
-    {courseMatches.length > 0 && <><h3>Matching self-directed courses</h3>
+    {courseMatches.length > 0 && <><h3>Leadership courses</h3>
       <ul className="list">{courseMatches.slice(0,6).map(c=><li key={c.id}><Link href={courseHref(c.id)}>{c.title}</Link></li>)}</ul>
       {courseMatches.length > 6 && <details><summary>Show {courseMatches.length - 6} more matching courses</summary><ul className="list">{courseMatches.slice(6).map(c=><li key={c.id}><Link href={courseHref(c.id)}>{c.title}</Link></li>)}</ul></details>}
     </>}
-    {matches.length > 0 && <><h3>Matching leadership articles</h3>
+    {matches.length > 0 && <><h3>Leadership articles</h3>
       <ul className="list">{matches.slice(0, 6).map(page => <li key={page.id}><Link href={pageHref(page.id)}>{readingTitle(page)}</Link></li>)}</ul>
       {matches.length > 6 && <details><summary>Show {matches.length - 6} more matching articles</summary>
         <ul className="list">{matches.slice(6).map(page => <li key={page.id}><Link href={pageHref(page.id)}>{readingTitle(page)}</Link></li>)}</ul>

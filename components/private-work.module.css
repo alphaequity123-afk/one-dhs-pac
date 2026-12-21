@@ -1,0 +1,21 @@
+.area {
+  margin-block: 1rem;
+  color: #233e53;
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.area summary { color: #004f82; font-weight: 600; cursor: pointer; }
+.area details, .area form { max-width: 42rem; }
+.area label { display: block; margin-bottom: .85rem; }
+.area input[type=password] {
+  display: block;
+  padding: .55rem;
+  border: 1px solid #56708a;
+  border-radius: .35rem;
+  font: inherit;
+  width: min(100%, 26rem);
+  box-sizing: border-box;
+}
+.area [role=status]:not(:empty) { display: block; margin-top: .6rem; font-weight: 600; }
+.area :focus-visible { outline: 3px solid #003865; outline-offset: 3px; }

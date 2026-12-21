@@ -9,7 +9,7 @@ export type VoiceChoice = { ok: true; voice: ApprovedVoice } | { ok: false; erro
 
 /** Reads the `voice` field of a request body. Missing means Kelly; anything else must be an approved voice name. */
 export function chooseVoice(requested: unknown, available: readonly ApprovedVoice[] = APPROVED_VOICES): VoiceChoice {
-  if (requested === undefined || requested === null || requested === "") return available.includes("kelly") ? { ok: true, voice: "kelly" } : { ok: false, error: "A voice must be chosen." };
+  if (requested === undefined || requested === null || requested === "") return available.includes("kelly") ? { ok: true, voice: "kelly" } : { ok: false, error: "Choose a voice to hear the answer." };
   const name = typeof requested === "string" ? requested.trim().toLowerCase() : "";
   const label = (v: string) => v.charAt(0).toUpperCase() + v.slice(1);
   const list = available.map(label).join(", ").replace(/, ([^,]*)$/, " or $1");

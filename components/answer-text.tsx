@@ -11,9 +11,17 @@ function inline(text: string, turn: number): ReactNode[] {
   });
 }
 
-/** Render a small, inert formatting subset; no generated HTML or inline source links. */
-export function AnswerText({ text, turn }: { text: string; turn: number }) {
-  return <>{withoutInlineCitations(text).split(/\n{2,}/).filter(Boolean).map((block, index) => {
+/** Only a matching catalog citation may supply the target and title for a resource shortcut. */
+export function AnswerText({ text, turn, resources = [] }: {
+  text: string; turn: number; resources?: { href: string; title: string }[];
+}) {
+  const answer = withoutInlineCitations(text);
+  const requested = answer.match(/^\[[^\]\n]+\]\((\/r\/[a-z0-9-]+)\)\.?$/)?.[1];
+  const verified = requested && resources.find(resource => resource.href === requested);
+  if (verified) return <p>Open <a href={verified.href}>{verified.title}</a></p>;
+  // Keep other generated links inert. Source destinations are shown separately.
+  const readable = answer.replace(/\[([^\]\n]+)\]\(\/r\/[a-z0-9-]+\)/g, "$1");
+  return <>{readable.split(/\n{2,}/).filter(Boolean).map((block, index) => {
     const heading = block.match(/^#{1,3}\s+([^\n]+)$/) ?? block.match(/^\*\*([^*\n]+:)\*\*$/);
     if (heading) return <h3 key={index}>{inline(heading[1], turn)}</h3>;
     const lines = block.split("\n").filter(line => line.trim());

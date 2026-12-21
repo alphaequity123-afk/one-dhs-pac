@@ -20,7 +20,6 @@ export function InTheMoment({ moment, kitHref }: { moment: Moment; kitHref?: str
   }
 
   return <section id="moment" aria-labelledby="moment-title" className="moment">
-    <p className="eyebrow">Try it</p>
     <h2 id="moment-title">In the moment</h2>
     <div className="moment-situation"><p>{moment.situation}</p></div>
     <fieldset className="moment-choices">

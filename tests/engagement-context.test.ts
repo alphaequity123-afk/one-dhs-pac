@@ -9,15 +9,19 @@ describe("Community participation context", () => {
     const beforeDetails = html.split("<details>")[0];
     expect(beforeDetails).toContain("confirm the people, time and support available");
     expect(beforeDetails).toContain("do not establish that engagement has taken place");
-    expect(html).toContain("<summary>Community participation and available capacity</summary>");
+    expect(html).toContain("<summary>What could people still influence?</summary>");
     expect(html).toContain("Consultation requires actual input on an open decision");
     expect(html).toContain("meaningful influence");
     expect(html).toContain("cannot replace input from people affected");
   });
   it("preserves the existing full context for other placements", () => {
     const html = renderToStaticMarkup(createElement(EngagementContext));
-    expect(html).toContain("Community engagement capacity is limited");
-    expect(html).toContain("responsible owner, time, accessible arrangements and follow-through");
+    expect(html).toContain("Time and funding for engagement can be limited");
+    expect(html).toContain("who can act on what you hear");
+    expect(html).toContain("what access support you can offer");
+    expect(html).toContain("Agree on how you’ll follow up");
+    expect(html).toContain("while the decision is open");
+    expect(html).toContain("real influence on the outcome");
     expect(html).not.toContain("<details>");
   });
 });

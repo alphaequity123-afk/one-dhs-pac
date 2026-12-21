@@ -42,12 +42,12 @@ describe("save this page", () => {
       <main id="main"><div class="shell reading"><h1>Equity-centered practice</h1><p>This framework guides the work.</p><ol><li><strong>Connect the work.</strong> Consider people.</li><li><strong>Notice barriers.</strong> Separate observation.</li></ol><h2>Foundations</h2><p>The <a href="https://www.oecd.org/x">OECD guidelines</a> inform this.</p></div>
       <p class="shell page-copy"><span>Save this page:</span><a href="/api/downloads/page?path=/x&format=pdf">PDF</a></p>
       <section id="page-ask" class="shell page-ask" data-ask-panel><h2>Ask about this page</h2><textarea></textarea></section></main>
-      <aside aria-label="Improve this application"><details><summary>Help improve this page</summary></details></aside><footer class="pac-footer"><p>Property of Gary Banks</p></footer></body></html>`;
+      <aside aria-label="Improve this application"><details><summary>Help improve this page</summary></details></aside><footer class="pac-footer"><p>Gary Banks, Equity and Inclusion Operations Consultant</p></footer></body></html>`;
     const doc = pageDocument(html, "https://example.org/equity-centered-practice", "One DHS People, Access and Culture")!;
     const text = JSON.stringify(doc);
     expect(doc.title).toBe("Equity-centered practice");
     expect(doc.subtitle).toBe("This framework guides the work.");
-    for (const chrome of ["Skip to main content", "Learn", "Ask about this page", "Help improve", "Property of Gary Banks", "Save this page"]) expect(text).not.toContain(chrome);
+    for (const chrome of ["Skip to main content", "Learn", "Ask about this page", "Help improve", "Gary Banks, Equity and Inclusion Operations Consultant", "Save this page"]) expect(text).not.toContain(chrome);
     expect(doc.sections[0].blocks[0]).toMatchObject({ kind: "list", ordered: true });
     expect(doc.sections[1].heading).toBe("Foundations");
     expect(text).toContain('"href":"https://www.oecd.org/x"');

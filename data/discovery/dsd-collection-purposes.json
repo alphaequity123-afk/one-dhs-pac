@@ -1,0 +1,59 @@
+[
+  {
+    "id": "learning",
+    "title": "Take a course",
+    "collections": [
+      "courses",
+      "interactive-training",
+      "curricula-clas-and-other-lessons",
+      "curricula-water-we-swim-in-self-directed",
+      "cultural-intelligence"
+    ]
+  },
+  {
+    "id": "leadership",
+    "title": "Lead a team",
+    "collections": [
+      "leading-others",
+      "leadership-learning",
+      "inclusive-leadership-practice"
+    ]
+  },
+  {
+    "id": "tools",
+    "title": "Apply guidance at work",
+    "collections": [
+      "staff-library",
+      "manual-practice-companion",
+      "one-dsd-workplace"
+    ]
+  },
+  {
+    "id": "policy",
+    "title": "Check policy and program guidance",
+    "collections": [
+      "disability-services-policies",
+      "equity-policy-and-framework",
+      "program-foundation"
+    ]
+  },
+  {
+    "id": "communities",
+    "title": "Learn about or connect with a community",
+    "collections": [
+      "minnesota-communities",
+      "community-organizations",
+      "community-outreach",
+      "cultural-calendar"
+    ]
+  },
+  {
+    "id": "reference",
+    "title": "Read and examine evidence",
+    "collections": [
+      "reading-collection",
+      "research-evidence",
+      "equity-data"
+    ]
+  }
+]
