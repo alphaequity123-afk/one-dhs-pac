@@ -11,6 +11,7 @@ import { revisedEvidence } from "../dsd-practice/resource-revisions";
 import { sql } from "@/lib/db";
 import { keywordQuery } from "@/lib/kb/text";
 import { embed, aiConfigured } from "./openai";
+import { logFailure } from "./log-safe";
 import { applySalience, canonicalTerms, fetchCanonicalRows, matchCanonicalSources, orderCanonical, slugsToFetch } from "./canonical-evidence";
 
 export type RetrievedPassage = {
@@ -50,7 +51,7 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
   const embeddingStarted = performance.now();
   let vector: number[] | null = null;
   if (options.semantic !== false && aiConfigured()) {
-    try { [vector] = await embed([question], "query"); } catch (error) { console.error("question embedding failed; keyword search only", error); }
+    try { [vector] = await embed([question], "query"); } catch (error) { logFailure("ask_embedding_failed", error, question); }
   }
   const embeddingMs = Math.round(performance.now() - embeddingStarted);
   const databaseStarted = performance.now();
@@ -58,7 +59,7 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
   // at the same time as the search, so finding it never depends on how similar its wording is to the question.
   const unfiltered = !options.collections?.length && !options.tiers?.length;
   const matches = unfiltered ? matchCanonicalSources(question) : [];
-  const canonicalRows = fetchCanonicalRows(db, slugsToFetch(matches), canonicalTerms(question, matches)).catch(error => { console.error("canonical source read failed; using search results only", error); return []; });
+  const canonicalRows = fetchCanonicalRows(db, slugsToFetch(matches), canonicalTerms(question, matches)).catch(error => { logFailure("ask_canonical_read_failed", error, question); return []; });
   const rows = await db<Array<{
     passage_id: string; resource_id: string; score: number; keyword_rank: string | null; semantic_rank: string | null;
     slug: string; title: string; kind: string; tier: string | null; collection_id: string | null; parent_title: string | null; source_url: string | null; heading: string; content: string; primary_home: string | null; topic_tags: string[] | null; provenance_type: string | null;

@@ -17,6 +17,7 @@ import { developmentContext, DEVELOPMENT_ASK_GUIDANCE } from "../leadership/deve
 import { sql } from "@/lib/db";
 import { logGuards, observeGuard, skipGuard } from "./guards";
 import { withoutOwnerName } from "@/lib/owner-name";
+import { logFailure } from "./log-safe";
 import { MODELS, aiConfigured, respond, respondStream } from "./openai";
 import { searchWeb, webQuestion, type WebFinding } from "./web-search";
 import { recordSearchStatus, researchUnavailableNote, searchStatusOf, webUnavailableGuidance, type Searched } from "./search-status";
@@ -245,7 +246,7 @@ export async function ask(question: string, history: Array<{ question: string; a
       const ranked = applyRerank(pool, scores, EVIDENCE_COUNT);
       chosen = ranked.length || pinned.length ? [...pinned, ...ranked.filter(p => !pinned.includes(p))].slice(0, EVIDENCE_COUNT) : [];
       if (!chosen.length) chosen = passages.slice(0, 3);
-    } catch (error) { console.error("rerank skipped; using search order", error instanceof Error ? error.message : error); }
+    } catch (error) { logFailure("ask_rerank_skipped", error, question); }
   }
   mark("rerank_ms", t);
 
@@ -273,7 +274,7 @@ export async function ask(question: string, history: Array<{ question: string; a
     // Writing failed after every attempt: give what the library itself says, and say plainly that this happened,
     // so the quoted passages are never mistaken for a written answer (owner, 2026-12-04).
     if (options.attachment) throw error;
-    console.error("answer writing failed; answering from the library text", error);
+    logFailure("ask_answer_writing_failed", error, question);
     mark("answer_ms", t);
     const library = fromPolicyOrLibrary(chosen);
     if (!library.text) throw error;
@@ -294,7 +295,8 @@ export async function ask(question: string, history: Array<{ question: string; a
   // A date, amount or percentage that no source given to the writer states is taken out before the answer is final.
   const grounded = dropUnsupportedSpecifics(complete.answer, complete.evidence, curriculum + attachment + screen);
   observeGuard("unsupported_specifics", complete.answer, grounded.text, timings);
-  if (grounded.dropped) console.info(JSON.stringify({ event: "ask_dropped_unsupported", clauses: grounded.dropped }));
+  // A count only: the clauses themselves are answer text and are never logged.
+  if (grounded.dropped) console.info(JSON.stringify({ event: "ask_dropped_unsupported", clauses: Number(grounded.dropped) }));
   const cited = checkCitations(grounded.text, complete.evidence);
   observeGuard("citations", grounded.text, cited.text, timings);
   // Owner rule (2026-12-20): Ask never says the program owner's name or the retired "digital" + "twin" term.
