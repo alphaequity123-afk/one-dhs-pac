@@ -65,7 +65,10 @@ describe("the personal welcome and journal", () => {
     expect(welcome).toContain('"Not now"');
     expect(welcome).toContain('event.key !== "Escape"');
     expect(welcome).not.toMatch(/showModal|role:\s*"dialog"|aria-modal/);
-    expect(welcome).toMatch(/function firstVisit\(\) \{(?:(?!\.focus\().)*?root\.append\(card\)/s);
+    // First visit shows one quiet line, appended without taking focus; the full card opens only when chosen.
+    expect(welcome).toMatch(/function firstVisit\(\) \{(?:(?!\.focus\().)*?root\.append\(invite\)/s);
+    expect(welcome).toMatch(/function fullCard\(id\) \{(?:(?!\.focus\().)*?root\.append\(card\)/s);
+    expect(welcome).toContain('"Set up a greeting"');
   });
 
   it("leave Ask about this page off the journal and the privacy settings", () => {

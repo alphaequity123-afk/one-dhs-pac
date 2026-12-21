@@ -62,3 +62,31 @@ Ask is a live assistant for the one person using it. It works the way a live ass
 Ask may act for the person inside the application: search the library, open a reading or a tool, start a practice, prepare something to download, and help the person share a resource. The program's tools are interactive, and what a person makes with them can be downloaded and shared. Wherever a resource can be shared, any staff member may share it with other staff, and a shared link is public: it opens for the person who receives it without signing in. A person's private journal and name are never part of what is shared.
 
 The guardrail: Ask, acting for any reader, has read, download and share access only. It cannot alter, edit, add to or delete anything in the application: no page, lesson, reading, brief, recording, setting or record that another person would see. Do not give the Ask model a tool that writes to shared content, and do not let a reader's request reach an owner or editing route. Operational records that no reader sees (rate limits, spending counters, error logs without the question text) are not edits. Owner and editing tools stay behind their own sign-in and are never reachable through Ask.
+
+## A permanent program, grounded in the equity chain and in home and community-based services
+
+Owner direction, December 21, 2026, for both applications.
+
+**Permanence.** This is a comprehensive, infrastructural program meant to sustain itself over time, not a one-time project. Build for maintenance and continuity: verification that runs on its own, documentation of where everything lives, and improvement in small, checked steps.
+
+**The equity chain.** The program follows one line of authority, from the agency down to the division:
+1. the DHS Equity Policy;
+2. the DHS Equity Analysis Toolkit;
+3. the National CLAS Standards;
+4. the DHS equity ecosystem goals;
+5. the Aging and Disability Services Administration's six implementation goals (Eliminate Disparities, Community Engagement, Hiring and Retention, Learning and Development, Contracts and Procurement, Communication and Accessibility);
+6. the Disability Services Division.
+
+These are major initiatives within the program, not the whole of it. The owner's sources for the ecosystem layer are his "DHS Equity Ecosystem" deck and "DSD DEIA Ecosystem Process Map". Read them before building that layer; do not infer it.
+
+**Business and program logic.** Learning and tools are mapped to the people who use them (eleven job families, the DHS areas) and to the programs and services they work in, so that a staff member can be routed to the right part of the Equity Analysis Toolkit for the decision in front of them. The program's logic model is at `/program/model`.
+
+**Home and community-based services in the Disability Services Division.** The program owner is embedded in the division's home and community-based services work, and the application must be especially well grounded there:
+- disability waivers, Waiver Reimagine, person-centered planning and informed choice, and the policies, program design and service delivery around them;
+- useful to the staff who do that work, and to any program or policy that needs the owner's expertise.
+
+Two wording rules:
+- Never name the case management workgroup the owner works with; its needs are served implicitly.
+- Never call this focus a pilot.
+
+Calm, not sterile. Pages should start light and deepen as people explore. They must still offer enough ways in for more than 2,000 DHS staff, and about 200 in DSD, across many professions; job families are one of those ways in.
