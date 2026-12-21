@@ -167,12 +167,17 @@ describe("community outreach pages", () => {
     expect((page.match(/Open in the library/g) ?? []).length).toBeGreaterThanOrEqual(39);
   });
 
-  it("the HCBS Work Group page links answer from this application or name a policy summary still to be imported", async () => {
+  it("the HCBS Work Group page opens library records directly; only policy summaries not yet imported keep their old address", async () => {
     vi.stubEnv("PAC_UNIT", "dsd");
     const markup = await html(HbcsWorkGroup({ params: Promise.resolve({ id: "dsd" }) }));
     const outreach = internalLinks(markup).filter(link => link.startsWith("/community-outreach/"));
     const notImported = getPolicies().filter(p => !policyHref(p.id).startsWith("/r/")).map(p => `/community-outreach/policies/${p.id}`);
     for (const link of outreach) expect(appAnswers(link.split(/[?#]/)[0]) || notImported.includes(link), link).toBe(true);
+    expect(internalLinks(markup).filter(link => link.startsWith("/courses/"))).toEqual([]);
+    if (existsSync(resourcesFile)) {
+      const slugs = new Set(records().filter(r => r.status === "published").map(r => r.slug));
+      for (const link of internalLinks(markup).filter(l => l.startsWith("/r/"))) expect(slugs.has(link.slice(3).split(/[?#]/)[0]), link).toBe(true);
+    }
     expect(namesWorkingGroup(markup.replace(/<[^>]+>/g, " "))).toBe(false);
   });
 });
