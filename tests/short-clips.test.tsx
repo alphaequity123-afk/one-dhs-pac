@@ -63,7 +63,9 @@ describe("Short clips are shown as words, not players", () => {
 
   it("compact pages show the short guided examples as text, and keep the longer films", () => {
     const shortFilms = ["agenda", "booking", "notice", "Contracts", "handoff", "Meetings", "choices", "evidence", "involvement"];
-    const longFilms = ["Communities", "Friday", "Service-hours", "What-Happens-Next"];
+    const longFilms = ["Friday", "Service-hours", "What-Happens-Next"];
+    // Owner, 2026-12-21: the 1:13 lead-in film (Communities.mp4, "What happens next?") is removed everywhere.
+    expect(views.map(view => render(view)).join("\n")).not.toContain("/brief-video/Communities.mp4");
     const all = views.map(view => render(view)).join("\n");
     for (const film of shortFilms) expect(all, film).not.toContain(`/brief-video/${film}.mp4`);
     for (const film of longFilms) expect(all, film).toContain(`/brief-video/${film}.mp4`);
