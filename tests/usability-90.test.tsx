@@ -52,8 +52,8 @@ describe("community briefs", () => {
     const html = renderToStaticMarkup(createElement(BriefPractice, { slug: "community-somali", title: "Somali Minnesotans" }));
     expect(html).toContain('<h2 id="brief-questions-title">Questions to bring to your work</h2>');
     expect(html.indexOf("Questions to bring to your work")).toBeLessThan(html.indexOf("Meet "));
-    expect(html).toContain("find a question worth asking, then bring it to a decision");
-    expect(html).toContain('href="/work#start-decision"');
+    // Owner, 2026-12-21: the heading only, no lead-in paragraph.
+    expect(html).not.toContain("find a question worth asking");
     expect(html).not.toMatch(/\b(must|required|mandatory)\b/i);
     expect(renderToStaticMarkup(createElement(BriefPractice, { slug: "unlisted", title: "Other" }))).toBe("");
   });
