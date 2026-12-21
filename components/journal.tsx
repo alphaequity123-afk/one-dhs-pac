@@ -4,8 +4,8 @@ import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 
 import { useRouter } from "next/navigation";
 import { isShared, onProfileChange } from "@/public/profile.js";
 import {
-  blankNotebook, createNotebook, unlockNotebook, notebookExists, notebookStorageKey, notebookSupported, removeNotebook, makeEntry,
-  readJournalCopy, ENTRY_KINDS, MAX_ENTRIES, MAX_ENTRY_TEXT, MAX_ENTRY_TITLE, MIN_NOTEBOOK_PASSPHRASE, NotebookError,
+  blankNotebook, openNotebook, notebookStorageKey, notebookSupported, removeNotebook, makeEntry,
+  readJournalCopy, ENTRY_KINDS, MAX_ENTRIES, MAX_ENTRY_TEXT, MAX_ENTRY_TITLE, NotebookError,
   type EntryKind, type JournalEntry, type Notebook, type NotebookData,
 } from "@/lib/private-notebook";
 import { JOURNAL_FORMATS, journalFile, saveFile, type JournalFormat } from "@/lib/journal-export";
@@ -14,13 +14,13 @@ import { findLegacyNotes, removeLegacyNotes, type LegacyNote } from "@/lib/legac
 import type { UnitId } from "@/lib/unit";
 import styles from "./personal.module.css";
 
-type Mode = "loading" | "shared" | "temporary" | "create" | "locked" | "open";
-const LOCK_AFTER = 10 * 60_000;
+// "legacy": an older test journal from the passphrase version. "damaged": a journal that can't be read. Neither is changed.
+type Mode = "loading" | "shared" | "temporary" | "legacy" | "damaged" | "open";
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 const PRIVATE_NOTE = "Leave out client, case, health and personnel details.";
 const PAGE_FORMATS = [["docx", "Word"], ["pdf", "PDF"], ["html", "Web page"], ["txt", "Plain text"]] as const;
 
-/** The private journal: create, unlock, write, keep a copy, think it through with Ask, lock. */
+/** The private journal: it simply opens on a personal device. Write, keep a copy, think it through with Ask. */
 export function Journal({ unit }: { unit: UnitId }) {
   const router = useRouter();
   const uid = useId();
@@ -36,58 +36,65 @@ export function Journal({ unit }: { unit: UnitId }) {
   const [text, setText] = useState("");
   const [removing, setRemoving] = useState<string | null>(null);
   const [formats, setFormats] = useState<string | null>(null);
+  const [offerLegacy, setOfferLegacy] = useState(true);
+  const [dropLegacy, setDropLegacy] = useState(false);
   const book = useRef<Notebook | null>(null);
   const current = useRef(data);
   const generation = useRef(0);
   const revision = useRef(0);
-  const unsaved = useRef({ title: "", text: "", kind: "journal" as EntryKind, editing: null as string | null });
-  unsaved.current = { title, text, kind, editing };
   const heading = useRef<HTMLHeadingElement>(null);
   const composer = useRef<HTMLTextAreaElement>(null);
 
-  const lock = useCallback((why = "") => {
+  // On a shared device, put away everything on the page: nothing personal stays in view or in memory.
+  const close = useCallback(() => {
     generation.current++;
     book.current = null;
     current.current = blankNotebook();
     setData(current.current);
     setBusy(false);
     setEditing(null); setTitle(""); setText(""); setKind("journal");
-    setMode(isShared(unit) ? "shared" : notebookSupported() ? "locked" : "temporary");
-    setMessage(why);
-  }, [unit]);
+    setArrival(null);
+    setMode("shared");
+    setMessage("");
+  }, []);
+
+  // Open the journal, or make a new one the first time. There is nothing to unlock.
+  const check = useCallback(async () => {
+    generation.current++;
+    book.current = null;
+    if (isShared(unit)) { close(); return; }
+    if (!notebookSupported()) { setMode("temporary"); return; }
+    const epoch = generation.current;
+    try {
+      const opened = await openNotebook(unit);
+      if (epoch !== generation.current || isShared(unit)) return;
+      book.current = opened;
+      current.current = opened.data;
+      setData(opened.data);
+      setLegacy(findLegacyNotes());
+      setMode("open");
+    } catch (error) {
+      if (epoch !== generation.current) return;
+      const code = error instanceof NotebookError ? error.code : "";
+      setMode(code === "legacy" ? "legacy" : code === "invalid" ? "damaged" : "temporary");
+    }
+  }, [close, unit]);
 
   useEffect(() => {
-    let disposed = false;
-    async function check() {
-      generation.current++;
-      book.current = null;
-      if (isShared(unit)) { setMode("shared"); return; }
-      if (!notebookSupported()) { setMode("temporary"); return; }
-      const epoch = generation.current;
-      try {
-        const exists = await notebookExists(unit);
-        if (disposed || epoch !== generation.current) return;
-        setLegacy(findLegacyNotes());
-        setMode(exists ? "locked" : "create");
-      } catch { if (!disposed && epoch === generation.current) setMode("temporary"); }
-    }
+    // Another tab changed or removed the journal: read it again, so this page never writes over newer entries.
     function changed(e: StorageEvent) { if (!e.key || e.key === notebookStorageKey(unit)) void check(); }
-    function hide() { if (book.current) lock(); }
     const handoff = takeJournalHandoff();
     if (handoff && !isShared(unit)) setArrival(handoff);
     void check();
-    const stop = onProfileChange(() => { if (isShared(unit)) { setArrival(null); lock(); } void check(); }, unit);
-    window.addEventListener("pagehide", hide);
+    const stop = onProfileChange(() => void check(), unit);
     window.addEventListener("storage", changed);
     return () => {
-      disposed = true;
       generation.current++;
       book.current = null;
       stop();
-      window.removeEventListener("pagehide", hide);
       window.removeEventListener("storage", changed);
     };
-  }, [lock, unit]);
+  }, [check, unit]);
 
   const update = useCallback((next: NotebookData, success: string) => {
     const open = book.current;
@@ -106,52 +113,18 @@ export function Journal({ unit }: { unit: UnitId }) {
     });
   }, [unit]);
 
-  // Lock after ten quiet minutes. Writing in progress is kept in the journal first, so nothing is lost.
-  useEffect(() => {
-    if (mode !== "open") return;
-    let timer: number;
-    const reset = () => { window.clearTimeout(timer); timer = window.setTimeout(async () => {
-      const draft = unsaved.current;
-      if (draft.text.trim() && !draft.editing && current.current.entries.length < MAX_ENTRIES) {
-        await update({ ...current.current, entries: [makeEntry({ kind: draft.kind, title: draft.title || "Unfinished entry", text: draft.text }), ...current.current.entries] }, "");
-      }
-      lock("Your journal locked after 10 quiet minutes. Anything you were writing was kept as an entry.");
-    }, LOCK_AFTER); };
-    reset();
-    const events = ["keydown", "pointerdown", "input", "wheel"];
-    events.forEach(e => window.addEventListener(e, reset, { passive: true }));
-    return () => { window.clearTimeout(timer); events.forEach(e => window.removeEventListener(e, reset)); };
-  }, [mode, lock, update]);
-
-  async function enter(passphrase: string, move: { copy: boolean; remove: boolean }) {
-    if (busy || isShared(unit) || (mode !== "create" && mode !== "locked")) return;
-    const epoch = generation.current;
+  async function copyLegacy() {
+    if (busy || !legacy.length) return;
+    const room = MAX_ENTRIES - current.current.entries.length;
+    if (room <= 0) { setMessage(`Your journal holds ${MAX_ENTRIES} entries. Remove some to make room first.`); return; }
+    // Only an explicit choice copies earlier, unprotected notes in, and only a second one removes the originals.
+    const carried = legacy.slice(0, room);
     setBusy(true);
-    setMessage(mode === "create" ? "Setting up your journal…" : "Opening your journal…");
-    try {
-      // Only an explicit choice copies earlier, unprotected notes in.
-      const carried = mode === "create" && move.copy ? legacy : [];
-      const start: NotebookData = { entries: carried.slice(0, MAX_ENTRIES).map(note => makeEntry({ kind: "draft", title: note.title, text: note.text })), advised: false };
-      const opened = mode === "create" ? await createNotebook(unit, passphrase, start) : await unlockNotebook(unit, passphrase);
-      if (generation.current !== epoch || isShared(unit)) return;
-      if (carried.length && move.remove) removeLegacyNotes(carried);
-      book.current = opened;
-      current.current = opened.data;
-      setData(opened.data);
-      setMode("open");
-      setLegacy(findLegacyNotes());
-      setMessage(carried.length ? `Your journal is ready, with ${carried.length === 1 ? "one earlier note" : `${carried.length} earlier notes`} copied in.` : mode === "create" ? "Your journal is ready." : "");
-      requestAnimationFrame(() => heading.current?.focus());
-    } catch (error) {
-      if (epoch !== generation.current) return;
-      const code = error instanceof NotebookError ? error.code : "";
-      if (code === "exists") setMode("locked");
-      setMessage(code === "unlock" ? "That passphrase didn’t open your journal. Check it and try again." :
-        code === "passphrase" ? `Please use at least ${MIN_NOTEBOOK_PASSPHRASE} characters. A few unrelated words work well.` :
-        code === "exists" ? "There’s already a journal in this browser. Use its passphrase to open it." :
-        code === "invalid" ? "Your journal in this browser couldn’t be read. It hasn’t been changed. If you have a downloaded copy, you can start a new journal and bring that copy in." :
-        "We couldn’t open your journal just now. Nothing has been changed or removed. Try again in a moment.");
-    } finally { if (generation.current === epoch) setBusy(false); }
+    const ok = await update({ ...current.current, entries: [...carried.map(note => makeEntry({ kind: "draft", title: note.title, text: note.text })), ...current.current.entries] },
+      `${carried.length === 1 ? "One earlier note was" : `${carried.length} earlier notes were`} copied into your journal.`);
+    setBusy(false);
+    if (ok && dropLegacy) removeLegacyNotes(carried);
+    if (ok) setLegacy(findLegacyNotes());
   }
 
   async function saveEntry(event: FormEvent) {
@@ -205,10 +178,17 @@ export function Journal({ unit }: { unit: UnitId }) {
     } catch { setMessage("That file isn’t a journal copy from this site, so nothing was added."); }
   }
 
-  async function forget() {
-    if (!window.confirm("Remove your journal from this browser? This can’t be undone, and no one can recover it. Download a copy first if you want to keep anything.")) return;
-    try { await removeNotebook(unit); lock(""); setMode("create"); setMessage("Your journal was removed from this browser. You can start a new one whenever you like."); }
-    catch { setMessage("The journal couldn’t be removed just now. Nothing has changed."); }
+  async function forget(older = false) {
+    if (!window.confirm(older ? "Remove the older test journal from this browser? This can’t be undone."
+      : "Remove your journal from this browser? This can’t be undone, and no one can recover it. Download a copy first if you want to keep anything.")) return;
+    try {
+      await removeNotebook(unit);
+      setEditing(null); setTitle(""); setText(""); setKind("journal");
+      await check();
+      setMessage(!book.current ? "The journal was removed from this browser." : older ? "The older journal was removed. Your journal is ready."
+        : "Your journal was removed from this browser. A new, empty one is ready whenever you want it.");
+      requestAnimationFrame(() => heading.current?.focus());
+    } catch { setMessage("The journal couldn’t be removed just now. Nothing has changed."); }
   }
 
   function think(entry: JournalEntry) {
@@ -221,7 +201,7 @@ export function Journal({ unit }: { unit: UnitId }) {
   const status = <p className={styles.status} role="status">{message}</p>;
   const intro = <header className={styles.head}>
     <h1 ref={heading} tabIndex={-1}>Your journal</h1>
-    <p className={styles.lead}>A private place for reflections, notes and practice drafts. It stays in this browser, encrypted, and opens only with a passphrase you choose.</p>
+    <p className={styles.lead}>A private place for reflections, notes and practice drafts. What you write is kept in this browser on this device, encrypted, and isn’t sent anywhere.</p>
   </header>;
 
   if (mode === "loading") return <div className={styles.page} data-private="">{intro}<p className={styles.quiet}>Opening…</p></div>;
@@ -238,25 +218,23 @@ export function Journal({ unit }: { unit: UnitId }) {
     <ScratchPad unit={unit} />
   </div>;
 
-  if (mode === "create" || mode === "locked") return <div className={styles.page} data-private="">
+  if (mode === "legacy" || mode === "damaged") return <div className={styles.page} data-private="">
     {intro}
-    {arrival ? <p className={styles.notice}>Your notes from “{arrival.from.title}” are waiting. {mode === "create" ? "Set up your journal" : "Open your journal"} to keep them.</p> : null}
-    <Unlock creating={mode === "create"} busy={busy} legacy={mode === "create" ? legacy : []} onEnter={enter} onMessage={setMessage} />
-    {mode === "locked" ? <details className={styles.forgot}>
-      <summary>Forgot your passphrase?</summary>
-      <p>No one can open the journal without it, including us. You can remove this journal and start a new one. If you downloaded a copy earlier, you can bring it into the new journal.</p>
-      <button type="button" className={styles.danger} onClick={() => void forget()}>Remove this journal and start again</button>
-    </details> : null}
+    <section className={styles.panel} aria-labelledby={`${uid}-older`}>
+      <h2 id={`${uid}-older`}>{mode === "legacy" ? "An older test journal" : "Your journal couldn’t be read"}</h2>
+      <p>{mode === "legacy"
+        ? "This browser has a journal from an earlier test version of this page, which this version can’t open."
+        : "The journal in this browser couldn’t be read, and it hasn’t been changed. You can remove it and start again, then bring back any copy you downloaded."}</p>
+      <div className={styles.actions}>
+        <button type="button" className={styles.danger} onClick={() => void forget(mode === "legacy")}>{mode === "legacy" ? "Remove it and start my journal" : "Remove it and start again"}</button>
+      </div>
+    </section>
     {status}
   </div>;
 
   const entries = data.entries;
   return <div className={styles.page} data-private="">
     {intro}
-    <div className={styles.bar}>
-      <p className={styles.quiet}>Your journal locks when you leave this page or after 10 quiet minutes.</p>
-      <button type="button" className={styles.secondary} onClick={() => lock("Your journal is locked.")}>Lock journal</button>
-    </div>
     {status}
     {arrival ? <section className={styles.arrival} aria-labelledby={`${uid}-arrival`}>
       <h2 id={`${uid}-arrival`}>Notes from your practice</h2>
@@ -269,12 +247,22 @@ export function Journal({ unit }: { unit: UnitId }) {
     </section> : null}
     {entries.length > 0 && !data.advised ? <aside className={styles.advice} aria-labelledby={`${uid}-advice`}>
       <h2 id={`${uid}-advice`}>Keeping a copy</h2>
-      <p>Your journal lives only in this browser on this device. Clearing the browser or moving to another device leaves it behind. Download a copy whenever you want to keep one.</p>
+      <p>Your journal lives only in this browser on this device. Clearing the browser removes it, and it doesn’t follow you to another device. Download a copy whenever you want to keep one.</p>
       <div className={styles.actions}>
         <button type="button" className={styles.primary} onClick={() => void download("docx")}>Download a Word copy</button>
         <button type="button" className={styles.secondary} onClick={() => void update({ ...current.current, advised: true }, "")}>Got it</button>
       </div>
     </aside> : null}
+    {/* Offered while the journal is still empty, as it was when a journal was first set up, so it never nags. */}
+    {legacy.length && offerLegacy && !entries.length ? <section className={styles.advice} aria-labelledby={`${uid}-legacy`}>
+      <h2 id={`${uid}-legacy`}>Earlier notes in this browser</h2>
+      <p>We found {legacy.length === 1 ? "one earlier note" : `${legacy.length} earlier notes`} that practice tools kept here without protection: {legacy.map(note => note.title).join("; ")}. You can copy them into your journal. Only choose this if they’re yours.</p>
+      <label className={styles.check}><input type="checkbox" checked={dropLegacy} onChange={e => setDropLegacy(e.target.checked)} /> Then remove the unprotected originals from this browser</label>
+      <div className={styles.actions}>
+        <button type="button" className={styles.primary} disabled={busy} onClick={() => void copyLegacy()}>Copy them into my journal</button>
+        <button type="button" className={styles.secondary} onClick={() => setOfferLegacy(false)}>Not now</button>
+      </div>
+    </section> : null}
 
     <form className={styles.compose} onSubmit={saveEntry} aria-labelledby={`${uid}-compose`}>
       <h2 id={`${uid}-compose`}>{editing ? "Edit entry" : "New entry"}</h2>
@@ -327,7 +315,7 @@ export function Journal({ unit }: { unit: UnitId }) {
 
     <section className={styles.keep} aria-labelledby={`${uid}-keep`}>
       <h2 id={`${uid}-keep`}>Keep a copy</h2>
-      <p>Download everything as a Word document, a web page or plain text whenever you want a copy that doesn’t depend on this browser. Copies are made here, in your browser.</p>
+      <p>Your entries live only in this browser on this device. Download everything as a Word document, a web page or plain text whenever you want a copy that doesn’t depend on this browser. Copies are made here, in your browser.</p>
       <div className={styles.actions} role="group" aria-label="Download everything">{JOURNAL_FORMATS.map(f => <button key={f.id} type="button" className={f.id === "docx" ? styles.primary : styles.secondary} disabled={!entries.length} onClick={() => void download(f.id)}>{f.id === "json" ? f.label : `${f.label}`}</button>)}</div>
       <p className={styles.hint}>The copy to bring back later is a plain file you can add to a journal on this or another browser. Anyone who opens it can read it.</p>
       <label className={styles.file} htmlFor={`${uid}-import`}>Bring back a copy you downloaded</label>
@@ -340,56 +328,6 @@ export function Journal({ unit }: { unit: UnitId }) {
       <button type="button" className={styles.danger} onClick={() => void forget()}>Remove my journal</button>
     </details>
   </div>;
-}
-
-function Unlock({ creating, busy, legacy, onEnter, onMessage }: {
-  creating: boolean; busy: boolean; legacy: LegacyNote[];
-  onEnter: (passphrase: string, move: { copy: boolean; remove: boolean }) => void; onMessage: (text: string) => void;
-}) {
-  const uid = useId();
-  const first = useRef<HTMLInputElement>(null);
-  const again = useRef<HTMLInputElement>(null);
-  const [copy, setCopy] = useState(false);
-  const [drop, setDrop] = useState(false);
-  function submit(event: FormEvent) {
-    event.preventDefault();
-    const phrase = first.current?.value ?? "";
-    if (creating && Array.from(phrase).length < MIN_NOTEBOOK_PASSPHRASE) {
-      onMessage(`Please use at least ${MIN_NOTEBOOK_PASSPHRASE} characters. A few unrelated words work well.`);
-      first.current?.focus();
-      return;
-    }
-    if (creating && phrase !== again.current?.value) {
-      onMessage("The two passphrases are different. Please check them and try again.");
-      again.current?.focus();
-      return;
-    }
-    if (first.current) first.current.value = "";
-    if (again.current) again.current.value = "";
-    onEnter(phrase, { copy, remove: copy && drop });
-  }
-  return <form className={styles.unlock} onSubmit={submit} autoComplete="off" aria-labelledby={`${uid}-title`}>
-    <h2 id={`${uid}-title`}>{creating ? "Set up your journal" : "Open your journal"}</h2>
-    {creating ? <>
-      <p>Choose a passphrase of at least {MIN_NOTEBOOK_PASSPHRASE} characters. A few unrelated words work well.</p>
-      <p>Keep it somewhere safe. If it’s lost, no one can open the journal, including us. Downloading a copy now and then is the surest way to keep your work.</p>
-    </> : <p>Enter the passphrase you chose for this journal.</p>}
-    <label htmlFor={`${uid}-phrase`}>{creating ? "Passphrase" : "Your passphrase"}</label>
-    <input id={`${uid}-phrase`} type="password" ref={first} required autoComplete={creating ? "new-password" : "current-password"} />
-    {creating ? <>
-      <label htmlFor={`${uid}-again`}>Repeat the passphrase</label>
-      <input id={`${uid}-again`} type="password" ref={again} required autoComplete="new-password" />
-    </> : null}
-    {creating && legacy.length ? <fieldset className={styles.legacy}>
-      <legend>Earlier notes in this browser</legend>
-      <p>We found {legacy.length === 1 ? "one earlier note" : `${legacy.length} earlier notes`} that practice tools kept here without protection: {legacy.map(note => note.title).join("; ")}.</p>
-      <label><input type="checkbox" checked={copy} onChange={e => { setCopy(e.target.checked); if (!e.target.checked) setDrop(false); }} /> Copy them into my journal. Only choose this if they’re yours.</label>
-      <label><input type="checkbox" checked={drop} disabled={!copy} onChange={e => setDrop(e.target.checked)} /> Then remove the unprotected originals from this browser</label>
-    </fieldset> : null}
-    <div className={styles.actions}>
-      <button type="submit" className={styles.primary} disabled={busy}>{busy ? (creating ? "Setting up…" : "Opening…") : creating ? "Set up my journal" : "Open my journal"}</button>
-    </div>
-  </form>;
 }
 
 /** A page of writing that lives only in memory: for shared devices and browsers that keep nothing. */

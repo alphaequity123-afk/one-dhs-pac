@@ -66,7 +66,7 @@ export function PersonalSettings({ unit }: { unit: UnitId }) {
   function forget() {
     const ok = setProfile(unit, { mode: "skip" });
     setName("");
-    setMessage(ok ? "Your name and place were cleared from this browser. Your journal, if you have one, stays here, locked." : "This browser isn’t keeping preferences right now.");
+    setMessage(ok ? "Your name and place were cleared from this browser. Your journal, if you have one, stays here." : "This browser isn’t keeping preferences right now.");
   }
 
   const place = item.mode === "personal" ? readPlace(unit) : null;
@@ -101,7 +101,7 @@ export function PersonalSettings({ unit }: { unit: UnitId }) {
 
     {confirming ? <section className={styles.arrival} aria-labelledby={`${uid}-confirm`}>
       <h2 id={`${uid}-confirm`}>Switch to shared use?</h2>
-      <p>Your name and where you left off will be cleared, along with practice notes in this tab. Your journal stays here, locked, and won’t open while the device is set to shared.</p>
+      <p>Your name and where you left off will be cleared, along with practice notes in this tab. Your journal stays in this browser, encrypted, and won’t open while the device is set to shared.</p>
       {drafts.length ? <p>Some tools also kept drafts or progress in this browser without protection ({drafts.length === 1 ? "one item" : `${drafts.length} items`}, such as a goal plan, a structural review or lesson answers). You can clear them too. Download anything you want to keep first.</p> : null}
       <div className={styles.actions}>
         {drafts.length ? <button type="button" className={styles.primary} onClick={() => shareNow(true)}>Switch and clear those drafts</button> : null}
@@ -114,11 +114,11 @@ export function PersonalSettings({ unit }: { unit: UnitId }) {
       <h2 id={`${uid}-stays`}>What stays in this browser</h2>
       <ul className={styles.facts}>
         <li>{item.mode === "personal" ? (item.name ? `Your name, ${item.name}, and ` : "Your choice of a personal device and ") + (place ? `the last page you opened, ${place.title}.` : "the last page you open, if you choose.") : "Nothing personal right now."}</li>
-        <li>Your journal, encrypted with your passphrase.</li>
+        <li>Your journal, encrypted. It opens for whoever uses this browser on this device, which is why a shared device keeps no journal.</li>
         <li>Nothing is sent to a server, and there’s no account to sign in to.</li>
         <li>Ask reads only the public page you’re on. It never reads your name or your journal. An entry goes to Ask only when you place it there and press Send.</li>
       </ul>
-      <p>Your entries live only in this browser on this device. Clearing the browser or changing devices leaves them behind, so download a copy whenever you want to keep one.</p>
+      <p>Your entries live only in this browser on this device. Clearing the browser removes them, and they don’t follow you to another device, so download a copy whenever you want to keep one.</p>
       <p><a className={styles.cta} href="/journal">Open your journal to download a copy</a></p>
     </section>
 
