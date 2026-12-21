@@ -991,3 +991,8 @@ fieldset label {
  .mast .tools {position:static;gap:.5rem;max-width:100%}
  .mast .tool {width:3.5rem;height:3.5rem;font-size:.875rem}
 }
+/* Start from a decision on Your work (lib/essentials/start-decision.ts). */
+.start-decision select {display:block;width:100%;max-width:40rem;min-height:2.75rem;font:inherit;color:inherit;background:#fff;border:1px solid #688196;border-radius:.55rem;padding:.6rem}
+.start-decision details {margin:1rem 0}
+.start-decision fieldset label {display:flex;gap:.6rem;align-items:flex-start;max-width:60ch}
+.start-decision input[type="checkbox"] {width:1.25rem;height:1.25rem;margin-top:.2rem;flex:none}

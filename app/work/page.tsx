@@ -13,18 +13,24 @@ import { COMPETENCIES, JOB_FAMILIES, MATRIX } from "@/lib/workforce/matrix";
 import { LearningPathways } from "@/components/learning-pathways";
 import { FAMILY_COOKIE, parseFamily } from "@/lib/workforce/family";
 import { crossFamilyResources, familyResources } from "@/lib/workforce/resources";
+import { StartingPoint } from "@/components/equity-toolkit/starting-point";
 
 export const metadata = { title: "Your work" };
 export const dynamic = "force-dynamic";
 
 /** Resources for a job family, by competency, the ones deepest for that family first. Nothing is hidden. */
-export default async function WorkPage({ searchParams }: { searchParams: Promise<{ family?: string | string[] }> }) {
-  if (!databaseConfigured()) return <Unavailable what="Your work" />;
-  const [{ family: asked }, jar] = await Promise.all([searchParams, cookies()]);
-  const family = parseFamily(typeof asked === "string" ? asked : undefined) ?? parseFamily(jar.get(FAMILY_COOKIE)?.value);
-  const info = JOB_FAMILIES.find(f => f.id === family);
+type WorkQuery = { family?: string | string[]; decision?: string | string[]; program?: string | string[]; full?: string | string[] };
+const one = (value: string | string[] | undefined) => typeof value === "string" ? value : undefined;
+
+export default async function WorkPage({ searchParams }: { searchParams: Promise<WorkQuery> }) {
+  const [query, jar] = await Promise.all([searchParams, cookies()]);
+  const family = parseFamily(one(query.family)) ?? parseFamily(jar.get(FAMILY_COOKIE)?.value);
   const area = parseArea(jar.get(AREA_COOKIE)?.value);
   const equityFocus = currentUnit().id === "dsd";
+  // "Start from a decision" reads static routing data, so it is offered even when the database is not (docs/MAPPING.md).
+  const startingPoint = <StartingPoint decision={one(query.decision)} family={family} program={one(query.program)} full={one(query.full) === "1"} firstAreas={equityFocus ? ["dsd", "adsa"] : area ? [area] : []} />;
+  if (!databaseConfigured()) return <><Unavailable what="Your work" /><div className="shell work-page">{startingPoint}</div></>;
+  const info = JOB_FAMILIES.find(f => f.id === family);
   const areaInfo = AREAS.find(a => a.id === area);
   const [resources, across] = family ? await Promise.all([familyResources(family), crossFamilyResources(family)]) : [[], []];
   const byCompetency = COMPETENCIES.map(c => ({ ...c, items: resources.filter(r => r.competency_id === c.id) })).filter(c => c.items.length)
@@ -49,6 +55,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       <p><Link href="/learn?view=role#roles">Find a role by job title or responsibility</Link></p>
       {areaInfo && !equityFocus ? <p>Resources for your area: <Link href={`/areas/${areaInfo.id}`}>{areaInfo.title}</Link></p> : null}
     </section>
+    {startingPoint}
     {!info ? <section aria-labelledby="work-start-title">
       <h2 id="work-start-title">Starting points for all staff</h2>
       <p>You can explore any of these without selecting a role.</p>
@@ -62,7 +69,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       <section className="work-context" aria-labelledby="work-context-title">
         <h2 id="work-context-title">Resources for {info.title.toLowerCase()}</h2>
         <p className="meta">{info.typical_roles}</p>
-        <p className="reading">{rolePrompts[info.id].question} <a href={`/work#decision-${rolePrompts[info.id].area}`}>Try a decision for your role</a> · <a href="/work#brief-goals">Explore all work areas</a></p>
+        <p className="reading">{rolePrompts[info.id].question} <a href="#start-decision">Try a decision for your role</a> · <a href="/work#brief-goals">Explore all work areas</a></p>
         {["policy-program", "licensing-integrity", "data-research", "finance-contracts", "managers", "supervisors"].includes(info.id) ? <p>For waiver, rate and program changes, start with the <Link href="/one-dsd/workplace/project-practice/policy-tools">HCBS policy and program tools</Link> or the <Link href="/practice/analysis-toolkit">analysis toolkit</Link>.</p> : null}
         <a href="#job-family">Change role or choose All staff</a>
       </section>
