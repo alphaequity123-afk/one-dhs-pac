@@ -3,6 +3,7 @@ import { application } from "./application.ts";
 import { startDecision } from "./start-decision.ts";
 import { posterUrl, resizedSet } from "../poster-image.ts";
 import { picksThisWeek } from "./featured.ts";
+import { goalsBand, goalsLine } from "./goals-band.ts";
 
 /** The approved landing picture. A phone is sent a 1200-pixel copy through the image resizer; larger screens choose a larger one. */
 const TEAM_PHOTO = "/images/home/people-access-culture-hero-team-4k.jpg";
@@ -315,10 +316,10 @@ export function render(view: View, options: Options = {}) {
  <p class="trust-line">There’s no sign-in, and nothing here tracks who you are or reports to your supervisor. Your notes stay in your own browser.</p></div>
  </section>${portable ? "" : '<div id="personal-welcome" data-private></div>'}` : `<div class="banner"><div class="wrap hero">
  <div class="intro"><div class="eyebrow">${subnav}</div><h1>${esc(hub.title)}</h1>
- <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${cta}</a></div>
+ <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${cta}</a>${goalsLine(view, "dsd", href, esc)}</div>
  <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
  </div></div>`}
- <div class="wrap content">${guidedVideo(view, href(paths.communities), portable)}${news}${view === "communities" ? application(view, true, href, esc) : ""}${catalog}${fiveValues}${programs}${roles}${startDecision(view, esc, (portable ? original : "") + "/work")}${library}${view === "practice" ? application(view, true, href, esc) + practice() : ""}${cards}${tasks}${briefGoals(view, true, href, esc)}${view !== "practice" && view !== "communities" ? application(view, true, href, esc) : ""}
+ <div class="wrap content">${guidedVideo(view, href(paths.communities), portable)}${news}${view === "communities" ? application(view, true, href, esc) : ""}${catalog}${fiveValues}${programs}${roles}${startDecision(view, esc, (portable ? original : "") + "/work")}${library}${view === "practice" ? application(view, true, href, esc) + practice() : ""}${cards}${view === "home" ? goalsBand("dsd", href, esc) : ""}${tasks}${briefGoals(view, true, href, esc)}${view !== "practice" && view !== "communities" ? application(view, true, href, esc) : ""}
  <section class="ask-panel" aria-labelledby="prompt-title">
  <div><h2 id="prompt-title">Ask about this page</h2><p>“${esc(questions[view])}”</p>
  <p class="note">Edit this question or write your own before sending.</p></div>

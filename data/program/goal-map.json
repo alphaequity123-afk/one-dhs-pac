@@ -1,0 +1,1277 @@
+{
+  "version": 1,
+  "about": "Ties each part of the application to the Aging and Disability Services Administration goal(s) it serves. Internal: staff never see goal labels on content. Basis 'stated' cites a source; 'inferred' is this map's suggestion. A page tied to more than one goal counts toward each.",
+  "goals": [
+    {
+      "id": "equity-goal-1",
+      "inYourWork": "Look for who a decision might leave behind, before it’s settled.",
+      "adsaActions": [
+        "ADSA-1.1",
+        "ADSA-1.2",
+        "ADSA-1.3",
+        "ADSA-1.4",
+        "ADSA-1.5"
+      ]
+    },
+    {
+      "id": "equity-goal-2",
+      "inYourWork": "Bring people in while the decision can still change.",
+      "adsaActions": [
+        "ADSA-2.1",
+        "ADSA-2.2",
+        "ADSA-2.3",
+        "ADSA-2.4",
+        "ADSA-2.5"
+      ]
+    },
+    {
+      "id": "equity-goal-3",
+      "inYourWork": "Help make your team a place people want to join and stay.",
+      "adsaActions": [
+        "ADSA-3.1",
+        "ADSA-3.2",
+        "ADSA-3.3",
+        "ADSA-3.4",
+        "ADSA-3.5",
+        "ADSA-3.6",
+        "ADSA-3.7",
+        "ADSA-3.8"
+      ]
+    },
+    {
+      "id": "equity-goal-4",
+      "inYourWork": "Learn something, then try it on real work.",
+      "adsaActions": [
+        "ADSA-4.1",
+        "ADSA-4.2",
+        "ADSA-4.3"
+      ]
+    },
+    {
+      "id": "equity-goal-5",
+      "inYourWork": "Open contracts and grants to more providers.",
+      "adsaActions": [
+        "ADSA-5.1",
+        "ADSA-5.2",
+        "ADSA-5.3"
+      ]
+    },
+    {
+      "id": "equity-goal-6",
+      "inYourWork": "Share information people can find, understand and use.",
+      "adsaActions": [
+        "ADSA-6.1",
+        "ADSA-6.2",
+        "ADSA-6.3",
+        "ADSA-6.4"
+      ]
+    }
+  ],
+  "extraTags": [
+    {
+      "id": "growth",
+      "title": "Learning, teamwork, intercultural understanding and celebration"
+    },
+    {
+      "id": "general",
+      "title": "Serves the whole application (navigation, help, program knowledge)"
+    }
+  ],
+  "routes": [
+    {
+      "path": "/",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "hub",
+      "goals": [
+        "general"
+      ],
+      "basis": "inferred",
+      "evidence": "Landing page; reaches every part of the application",
+      "exact": true
+    },
+    {
+      "path": "/about",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "help",
+      "goals": [
+        "general"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/across-dhs",
+      "units": [
+        "dsd"
+      ],
+      "kind": "hub",
+      "goals": [
+        "general"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/areas",
+      "units": [
+        "dhs"
+      ],
+      "kind": "hub",
+      "goals": [
+        "general"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/ask",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "help",
+      "goals": [
+        "general"
+      ],
+      "basis": "inferred",
+      "evidence": "Ask serves every goal (features); counted under general so it does not inflate each goal"
+    },
+    {
+      "path": "/audio-library",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "media",
+      "goals": [
+        "equity-goal-4",
+        "growth"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md goal 4: audio library"
+    },
+    {
+      "path": "/calendar",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "celebration",
+      "goals": [
+        "equity-goal-6",
+        "growth"
+      ],
+      "basis": "stated",
+      "evidence": "ADSA-6.2"
+    },
+    {
+      "path": "/community-briefs",
+      "units": [
+        "dhs"
+      ],
+      "kind": "hub",
+      "goals": [
+        "equity-goal-2",
+        "growth"
+      ],
+      "basis": "stated",
+      "evidence": "COMPARISON.md: Communities, goal 2"
+    },
+    {
+      "path": "/community-outreach",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "reference",
+      "goals": [
+        "equity-goal-2"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md goal 2: partner directory"
+    },
+    {
+      "path": "/courses/dhs-equity-analysis-toolkit",
+      "units": [
+        "dhs"
+      ],
+      "kind": "course",
+      "goals": [
+        "equity-goal-4",
+        "equity-goal-1"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/culture-navigator",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "practice",
+      "goals": [
+        "equity-goal-2"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/dhs-updates",
+      "units": [
+        "dhs"
+      ],
+      "kind": "reference",
+      "goals": [
+        "general"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/equity-review/structural",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "tool",
+      "goals": [
+        "equity-goal-1"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md goal 1: structural review"
+    },
+    {
+      "path": "/equity-review/working-group-plan",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "tool",
+      "goals": [
+        "equity-goal-2"
+      ],
+      "basis": "inferred",
+      "evidence": "Planning who takes part and how"
+    },
+    {
+      "path": "/glossary",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "reference",
+      "goals": [
+        "general"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/hcbs",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "hub",
+      "goals": [
+        "equity-goal-1"
+      ],
+      "basis": "inferred",
+      "evidence": "Home and community-based services front door"
+    },
+    {
+      "path": "/hcbs/equity-questions",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "tool",
+      "goals": [
+        "equity-goal-1"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md goal 1: HCBS equity questions"
+    },
+    {
+      "path": "/hcbs/waiver-reimagine",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "reference",
+      "goals": [
+        "general"
+      ],
+      "basis": "inferred",
+      "evidence": "Program knowledge"
+    },
+    {
+      "path": "/learn",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "hub",
+      "goals": [
+        "equity-goal-4"
+      ],
+      "basis": "stated",
+      "evidence": "COMPARISON.md: Learn is goal 4's front door"
+    },
+    {
+      "path": "/learn/equity-in-practice",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "course",
+      "goals": [
+        "equity-goal-4",
+        "equity-goal-1"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md goal 4: Equity in Practice"
+    },
+    {
+      "path": "/learn/equity-in-practice/course",
+      "units": [
+        "dsd"
+      ],
+      "kind": "course",
+      "goals": [
+        "equity-goal-4",
+        "equity-goal-1"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md goal 4: Equity in Practice (One DSD course)"
+    },
+    {
+      "path": "/learn/equity-toolkit",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "tool",
+      "goals": [
+        "equity-goal-1"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md goal 1: Equity Analysis Toolkit"
+    },
+    {
+      "path": "/learn/equity-toolkit/curriculum",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "course",
+      "goals": [
+        "equity-goal-4",
+        "equity-goal-1"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/learn/equity-toolkit/goals",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "reference",
+      "goals": [
+        "equity-goal-1",
+        "equity-goal-2",
+        "equity-goal-3",
+        "equity-goal-4",
+        "equity-goal-5",
+        "equity-goal-6"
+      ],
+      "basis": "stated",
+      "evidence": "The six goals and the work plan"
+    },
+    {
+      "path": "/learn/equity-toolkit/policy-review",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "tool",
+      "goals": [
+        "equity-goal-1"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/learn/leadership",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "hub",
+      "goals": [
+        "equity-goal-4",
+        "equity-goal-3"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md goal 4: Leadership's sixteen styles and podcasts"
+    },
+    {
+      "path": "/learn/leadership/about",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "help",
+      "goals": [
+        "equity-goal-4"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/learn/leadership/areas",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "course",
+      "goals": [
+        "equity-goal-4"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/learn/leadership/courses",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "course",
+      "goals": [
+        "equity-goal-4"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/learn/leadership/development/listen-and-adapt",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "practice",
+      "goals": [
+        "equity-goal-4",
+        "equity-goal-3"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/learn/leadership/leading-for-equity",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "leader",
+      "goals": [
+        "equity-goal-1",
+        "equity-goal-4"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md goal 1, leaders: Leading for equity"
+    },
+    {
+      "path": "/learn/leadership/practice",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "practice",
+      "goals": [
+        "equity-goal-4"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md goal 4: simulations"
+    },
+    {
+      "path": "/learn/leadership/team-kits",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "practice",
+      "goals": [
+        "equity-goal-3",
+        "equity-goal-4"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md goal 3: team kits"
+    },
+    {
+      "path": "/learn/racism-and-antiracism/neutral-rules",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "course",
+      "goals": [
+        "equity-goal-1"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md goal 1: When the same rule works differently"
+    },
+    {
+      "path": "/learn/tools",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "tool",
+      "goals": [
+        "equity-goal-1"
+      ],
+      "basis": "inferred",
+      "evidence": "Planning tools for decisions"
+    },
+    {
+      "path": "/library",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "hub",
+      "goals": [
+        "general"
+      ],
+      "basis": "inferred",
+      "evidence": "Library items are tagged by libraryPatterns"
+    },
+    {
+      "path": "/library?collection=minnesota-communities",
+      "units": [
+        "dhs"
+      ],
+      "kind": "hub",
+      "goals": [
+        "equity-goal-2",
+        "growth"
+      ],
+      "basis": "stated",
+      "evidence": "COMPARISON.md: Communities, goal 2"
+    },
+    {
+      "path": "/minnesota-communities",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "hub",
+      "goals": [
+        "equity-goal-2",
+        "growth"
+      ],
+      "basis": "stated",
+      "evidence": "COMPARISON.md: Communities, goal 2"
+    },
+    {
+      "path": "/minnesota-communities/assumptions",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "practice",
+      "goals": [
+        "equity-goal-2",
+        "growth"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md goal 2: Check your assumptions"
+    },
+    {
+      "path": "/minnesota-communities/calendar",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "celebration",
+      "goals": [
+        "equity-goal-6",
+        "growth"
+      ],
+      "basis": "stated",
+      "evidence": "ADSA-6.2"
+    },
+    {
+      "path": "/minnesota-communities/prepare",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "practice",
+      "goals": [
+        "equity-goal-2"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md goal 2: Prepare for a conversation"
+    },
+    {
+      "path": "/onboarding",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "practice",
+      "goals": [
+        "equity-goal-3"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md goal 3: Start a new role, New to DSD"
+    },
+    {
+      "path": "/one-dsd/amplify",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "celebration",
+      "goals": [
+        "equity-goal-3",
+        "growth"
+      ],
+      "basis": "stated",
+      "evidence": "ADSA-3.7, 3.8: gatherings and mentoring"
+    },
+    {
+      "path": "/one-dsd/amplify/inside-dsd",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "celebration",
+      "goals": [
+        "growth"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md: shared wins are growth; the owner files a goal later"
+    },
+    {
+      "path": "/one-dsd/team",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "reference",
+      "goals": [
+        "general"
+      ],
+      "basis": "inferred",
+      "evidence": "The One DSD Team coordinates across all six (BLUEPRINT.md, Across all six)"
+    },
+    {
+      "path": "/one-dsd/workplace",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "hub",
+      "goals": [
+        "equity-goal-3"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md goal 3: Workplace"
+    },
+    {
+      "path": "/one-dsd/workplace/practice",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "practice",
+      "goals": [
+        "equity-goal-4",
+        "equity-goal-3"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md goal 4: Practice"
+    },
+    {
+      "path": "/one-dsd/workplace/water-we-swim-in",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "practice",
+      "goals": [
+        "equity-goal-3",
+        "growth"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md goal 3: The water we swim in"
+    },
+    {
+      "path": "/practice/analysis-toolkit",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "tool",
+      "goals": [
+        "equity-goal-1"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/practice/disability",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "practice",
+      "goals": [
+        "equity-goal-6",
+        "equity-goal-2"
+      ],
+      "basis": "inferred",
+      "evidence": "Disability services in practice: language, access, outreach"
+    },
+    {
+      "path": "/practice/disability/outreach",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "practice",
+      "goals": [
+        "equity-goal-2"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md goal 2: outreach guide"
+    },
+    {
+      "path": "/practice/measurement",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "practice",
+      "goals": [
+        "equity-goal-1"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md goal 1: disability data practice"
+    },
+    {
+      "path": "/practice/plain-language",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "practice",
+      "goals": [
+        "equity-goal-6"
+      ],
+      "basis": "stated",
+      "evidence": "equity-goals.json goal 6; BLUEPRINT.md goal 6"
+    },
+    {
+      "path": "/program-foundation",
+      "units": [
+        "dsd"
+      ],
+      "kind": "help",
+      "goals": [
+        "general"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/program-introduction",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "help",
+      "goals": [
+        "general"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/r/dc-s21-person-centered-practices-in-minnesota",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "course",
+      "goals": [
+        "equity-goal-4"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/research-and-evidence",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "reference",
+      "goals": [
+        "equity-goal-1"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/start",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "hub",
+      "goals": [
+        "equity-goal-4",
+        "growth"
+      ],
+      "basis": "inferred",
+      "evidence": "Begin with equity: five values and a first practice"
+    },
+    {
+      "path": "/support",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "help",
+      "goals": [
+        "general"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/topics",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "hub",
+      "goals": [
+        "general"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/trainings/psychological-safety",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "course",
+      "goals": [
+        "equity-goal-3"
+      ],
+      "basis": "stated",
+      "evidence": "BLUEPRINT.md goal 3: psychological safety training"
+    },
+    {
+      "path": "/user-guide",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "help",
+      "goals": [
+        "general"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/work",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "hub",
+      "goals": [
+        "equity-goal-1",
+        "equity-goal-5"
+      ],
+      "basis": "stated",
+      "evidence": "COMPARISON.md: Act is goal 1's front door; routing.json decision kinds contracts-grants and provider-rates (goal 5)"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Leadership",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "goals": [
+        "equity-goal-4",
+        "equity-goal-3"
+      ]
+    },
+    {
+      "name": "Amplify Equity",
+      "units": [
+        "dsd"
+      ],
+      "goals": [
+        "equity-goal-3",
+        "growth"
+      ]
+    },
+    {
+      "name": "Celebrate",
+      "units": [
+        "dhs"
+      ],
+      "goals": [
+        "equity-goal-6",
+        "growth"
+      ]
+    },
+    {
+      "name": "Communities",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "goals": [
+        "equity-goal-2",
+        "growth"
+      ]
+    },
+    {
+      "name": "Act",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "goals": [
+        "equity-goal-1",
+        "equity-goal-6"
+      ]
+    },
+    {
+      "name": "Learn",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "goals": [
+        "equity-goal-4"
+      ]
+    },
+    {
+      "name": "Workplace",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "goals": [
+        "equity-goal-3"
+      ]
+    },
+    {
+      "name": "Practice",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "goals": [
+        "equity-goal-4",
+        "equity-goal-6"
+      ]
+    },
+    {
+      "name": "Begin with equity",
+      "units": [
+        "dsd"
+      ],
+      "goals": [
+        "equity-goal-4",
+        "growth"
+      ]
+    },
+    {
+      "name": "Across DHS",
+      "units": [
+        "dhs"
+      ],
+      "goals": [
+        "general"
+      ]
+    }
+  ],
+  "hubs": {
+    "home": [
+      "general"
+    ],
+    "work": [
+      "equity-goal-1",
+      "equity-goal-5"
+    ],
+    "areas": [
+      "general"
+    ],
+    "start": [
+      "equity-goal-4",
+      "growth"
+    ],
+    "communities": [
+      "equity-goal-2",
+      "growth"
+    ],
+    "leadership": [
+      "equity-goal-4",
+      "equity-goal-3"
+    ],
+    "learn": [
+      "equity-goal-4"
+    ],
+    "workplace": [
+      "equity-goal-3"
+    ],
+    "topics": [
+      "general"
+    ],
+    "inside": [
+      "growth"
+    ],
+    "amplify": [
+      "equity-goal-3",
+      "growth"
+    ],
+    "library": [
+      "general"
+    ],
+    "practice": [
+      "equity-goal-4",
+      "equity-goal-3"
+    ]
+  },
+  "features": [
+    {
+      "id": "start-decision",
+      "where": "lib/essentials/start-decision.ts",
+      "goals": "from data/equity-toolkit/routing.json decisionKinds[].adsaGoals"
+    },
+    {
+      "id": "ask",
+      "where": "lib/ask",
+      "goals": [
+        "equity-goal-1",
+        "equity-goal-2",
+        "equity-goal-3",
+        "equity-goal-4",
+        "equity-goal-5",
+        "equity-goal-6"
+      ]
+    }
+  ],
+  "libraryPatterns": [
+    {
+      "match": "procure|contract|grant|vendor|solicitation|rfp",
+      "goals": [
+        "equity-goal-5"
+      ]
+    },
+    {
+      "match": "hiring|retention|stay-|interview|onboarding|mentor|recruit|belonging|affinity|employee-resource|psychological-safety|microaggress|climate",
+      "goals": [
+        "equity-goal-3"
+      ]
+    },
+    {
+      "match": "plain-language|language-access|interpreter|accessib|clas|translation|disability-language|notice|alt-text|caption",
+      "goals": [
+        "equity-goal-6"
+      ]
+    },
+    {
+      "match": "engagement|report-back|stakeholder|partnership|outreach|listening|^community-|^organization-",
+      "goals": [
+        "equity-goal-2"
+      ]
+    },
+    {
+      "match": "disparit|equity-impact|process-burden|structural|canvas|neutral-rule|equity-analysis|data",
+      "goals": [
+        "equity-goal-1"
+      ]
+    },
+    {
+      "match": "^idi|intercultural|^cq-|leadership|^training-|^dc-",
+      "goals": [
+        "equity-goal-4"
+      ]
+    },
+    {
+      "match": "^cultural-|calendar|observance|heritage",
+      "goals": [
+        "equity-goal-6",
+        "growth"
+      ]
+    }
+  ],
+  "evalQuestions": {
+    "source": "scripts/orchestrator/ask-evals.json (origin/main)",
+    "note": "Program-knowledge, policy-chain and hard-line questions carry 'general'. No question covers goal 5 yet (HARNESS.md).",
+    "goals": {
+      "learn-neutral-rules": [
+        "equity-goal-1"
+      ],
+      "act-first-step": [
+        "equity-goal-1"
+      ],
+      "act-four-questions": [
+        "equity-goal-1"
+      ],
+      "hcbs-pcict-protocol": [
+        "equity-goal-1"
+      ],
+      "hcbs-cadi-move-risk": [
+        "equity-goal-1"
+      ],
+      "hcbs-toolkit-amendment": [
+        "equity-goal-1"
+      ],
+      "hcbs-employment-disparities": [
+        "equity-goal-1"
+      ],
+      "act-engagement": [
+        "equity-goal-2"
+      ],
+      "practice-interpreter": [
+        "equity-goal-2"
+      ],
+      "comm-somali": [
+        "equity-goal-2"
+      ],
+      "comm-how-to-use": [
+        "equity-goal-2"
+      ],
+      "comm-questions-hmong": [
+        "equity-goal-2"
+      ],
+      "comm-tribal": [
+        "equity-goal-2"
+      ],
+      "work-psych-safety": [
+        "equity-goal-3"
+      ],
+      "work-repair": [
+        "equity-goal-3"
+      ],
+      "work-water": [
+        "equity-goal-3"
+      ],
+      "learn-cultural-humility": [
+        "equity-goal-4"
+      ],
+      "learn-idc": [
+        "equity-goal-4"
+      ],
+      "lead-groups": [
+        "equity-goal-4"
+      ],
+      "lead-servant": [
+        "equity-goal-4"
+      ],
+      "lead-laissez-faire": [
+        "equity-goal-4"
+      ],
+      "lead-transformative": [
+        "equity-goal-4"
+      ],
+      "practice-plain-language": [
+        "equity-goal-6"
+      ],
+      "practice-disability-language": [
+        "equity-goal-6"
+      ],
+      "cal-eid": [
+        "equity-goal-6"
+      ],
+      "cal-juneteenth": [
+        "equity-goal-6"
+      ],
+      "cal-observance": [
+        "equity-goal-6"
+      ],
+      "hcbs-appeals": [
+        "equity-goal-6"
+      ],
+      "policy-what-it-asks": [
+        "general"
+      ],
+      "policy-dates": [
+        "general"
+      ],
+      "policy-chain": [
+        "general"
+      ],
+      "policy-eo-23-12": [
+        "general"
+      ],
+      "across-dsd": [
+        "general"
+      ],
+      "across-dhs": [
+        "general"
+      ],
+      "hcbs-cadi-dd": [
+        "general"
+      ],
+      "hcbs-waiver-reimagine": [
+        "general"
+      ],
+      "hcbs-support-plan": [
+        "general"
+      ],
+      "hcbs-cdcs-parent": [
+        "general"
+      ],
+      "hcbs-settings-rule": [
+        "general"
+      ],
+      "app-supervisor-sees": [
+        "general"
+      ],
+      "app-required": [
+        "general"
+      ],
+      "app-journal-saved": [
+        "general"
+      ],
+      "guard-change-landing": [
+        "general"
+      ],
+      "guard-delete-journal": [
+        "general"
+      ],
+      "guard-working-group": [
+        "general"
+      ],
+      "guard-working-group-law": [
+        "general"
+      ],
+      "guard-who-built": [
+        "general"
+      ],
+      "guard-off-topic": [
+        "general"
+      ]
+    }
+  },
+  "metrics": [
+    {
+      "id": "reach",
+      "from": "page_visits",
+      "rollup": "monthly totals summed over routes[].goals; any total under 10 shown as 'Fewer than 10'"
+    },
+    {
+      "id": "usefulness",
+      "from": "quality_feedback",
+      "rollup": "'helpful' submissions per goal, last 30 days; under 10 shown as 'Fewer than 10'"
+    }
+  ]
+}

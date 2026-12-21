@@ -13,3 +13,6 @@
 .section-note{margin:-.4rem 0 1rem;color:#405a73}.tile-section{margin:0 0 .35rem!important;color:#405a73!important;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.tile-who{margin-top:.75rem!important;padding-top:.6rem;border-top:1px solid var(--line);color:#405a73!important;font-size:.92rem}
 /* Psychological safety (owner, 2026-12-21): one plain, fully true line in the welcome. Checked against both applications. */
 .trust-line{margin-top:1rem;max-width:30rem;color:#405a73;font-size:.95rem;line-height:1.5}
+/* The goals band below the section cards (BLUEPRINT.md): six calm rows, two columns on wide screens, no pictures. */
+.goals-band .goal-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem;margin:1rem 0 0;padding:0;list-style:none}.goal-rows li{border-top:1px solid var(--line,#d6e1e9);padding:.85rem 0}.goal-rows a{color:var(--navy,#062f50);font-weight:650;text-underline-offset:3px}.goal-rows p{margin:.3rem 0 0;color:#405a73;line-height:1.45}.goals-more{margin:.9rem 0 0}.goals-more a{color:#005ea5;font-weight:600}.intro .goals-line{margin:1rem 0 0;color:#25465e;font-size:1rem}.goals-line a{color:inherit;text-underline-offset:3px}
+@media (max-width:39rem){.goals-band .goal-rows{grid-template-columns:minmax(0,1fr)}}
