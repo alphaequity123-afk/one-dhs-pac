@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ProgramIntroduction } from "@/components/program-introduction";
 import { currentUnit } from "@/lib/unit";
 import short from "@/data/program-introduction-short.json";
+import { MediaFailure } from "@/components/media-failure";
 import "./program-introduction.css";
 
 export const metadata = {
@@ -28,7 +29,7 @@ export default function ProgramIntroductionPage() {
     <section className="introduction-short" id="short-version" aria-labelledby="short-version-title">
       <h2 id="short-version-title">The short version, about {Math.max(1, Math.round(short.seconds / 60))} minutes</h2>
       <p>What this program is for, what you will find here, and where to start. Read aloud by Kelly; the words are below.</p>
-      <audio controls preload="none" src={short.audio} aria-label="Listen: the short version of the introduction" />
+      <MediaFailure message="This recording could not be loaded. Read the short version below, or try again."><audio controls preload="none" src={short.audio} aria-label="Listen: the short version of the introduction" /></MediaFailure>
       <details>
         <summary>Read the short version</summary>
         {short.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
