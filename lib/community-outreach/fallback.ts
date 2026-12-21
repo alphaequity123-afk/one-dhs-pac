@@ -20,5 +20,5 @@ export const FALLBACK_ADDRESSES: ReadonlySet<string> = new Set([
 /** True when the address (without query or fragment) is answered by the original application. */
 export function servedByFallback(href: string): boolean {
   const path = href.split(/[?#]/)[0];
-  return FALLBACK_ADDRESSES.has(path) || /^\/community-outreach\/policies\/[^/]+$/.test(path);
+  return FALLBACK_ADDRESSES.has(path);
 }

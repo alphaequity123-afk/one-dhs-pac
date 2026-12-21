@@ -68,6 +68,9 @@ const nextConfig: NextConfig = {
       ...collaborationRedirects(),
       // Lesson addresses from before the toolkit course was rebuilt open the course.
       { source: "/courses/dhs-equity-analysis-toolkit/:lesson(ea-[a-z-]+)", destination: "/courses/dhs-equity-analysis-toolkit", permanent: false },
+      // The retired three-year plan's documents open the program's logic model, as the original application did
+      // (one-codebase step 4: /library is no longer sent to it; its other planning documents are served as files).
+      { source: "/library/one-dsd-planning/One_DSD_Three_Year_Implementation_Plan.:ext(html|docx|pdf|txt)", destination: "/program/model", permanent: false },
       // Collections open in the Library (owner 2026-11-29: no page-not-found).
       { source: "/collections/:id", destination: "/library?collection=:id", permanent: false },
       // Reviewed course introductions use current catalog wording; original interactive lessons remain available.

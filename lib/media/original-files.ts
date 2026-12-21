@@ -15,7 +15,8 @@ export const ORIGINAL_ROUTE = "/original-files";
 
 /**
  * Step 3: media the 2027 pages already show. Step 10: the self-directed course player, its audio discussions and the
- * four shared files its pages load from the site root. Each entry is a folder (ends in "/") or one exact file.
+ * four shared files its pages load from the site root. Step 4: the tool pages and documents under /library. Each entry
+ * is a folder (ends in "/") or one exact file.
  */
 export const MOVED_FOLDERS = [
   "/images/covers/",
@@ -27,6 +28,10 @@ export const MOVED_FOLDERS = [
   "/toolkit-work/",
   "/learning/self-directed/",
   "/learning/audio-discussions/",
+  // Step 4: the two folders of tool pages and documents the original served under /library, which is no longer sent
+  // to the original application.
+  "/library/equity-review-tools/",
+  "/library/one-dsd-planning/",
 ] as const;
 /** Course picture folders: /images/course-61/, /images/course-rec/ and so on. */
 export const COURSE_IMAGE_FOLDER = /^\/images\/course-[a-z0-9-]+\//;
