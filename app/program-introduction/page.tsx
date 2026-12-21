@@ -4,6 +4,7 @@ import { currentUnit } from "@/lib/unit";
 import short from "@/data/program-introduction-short.json";
 import { MediaFailure } from "@/components/media-failure";
 import { EquityChain } from "@/components/equity-toolkit/ecosystem-chain";
+import { SixGoalsLine } from "@/components/six-goals-line";
 import "./program-introduction.css";
 
 export const metadata = {
@@ -44,6 +45,8 @@ export default function ProgramIntroductionPage() {
       <EquityChain />
       <p><Link href="/learn/equity-toolkit/goals">Explore the six goals and where they sit</Link></p>
     </details>
+    {/* One plain line in view, outside the narrated segments and the closed note above (BLUEPRINT.md, move 3). */}
+    <SixGoalsLine className="introduction-goals-line" />
     {unit.id === "dsd" ? (
       <section className="introduction-note" aria-labelledby="dsd-equity-practice">
         <h2 id="dsd-equity-practice">Equity in practice</h2>

@@ -29,3 +29,4 @@
 /* "Where this program sits": the equity chain, outside the narrated segments. */
 .introduction-chain summary { cursor: pointer; font-weight: 700; padding-block: .4rem; }
 .introduction-chain .equity-chain { display: grid; gap: .5rem; padding-left: 1.5rem; }
+.introduction-goals-line{margin:1rem 0 1.5rem}
