@@ -996,3 +996,28 @@ fieldset label {
 .start-decision details {margin:1rem 0}
 .start-decision fieldset label {display:flex;gap:.6rem;align-items:flex-start;max-width:60ch}
 .start-decision input[type="checkbox"] {width:1.25rem;height:1.25rem;margin-top:.2rem;flex:none}
+/* Phone tap targets (WCAG 2.5.8; usability re-measure, 2026-12-21). On a narrow screen, text links that stand on
+   their own (card and goal titles, the introduction link, the footer) get a hit area at least 24 pixels tall through padding,
+   and checkboxes grow to 24 pixels. The type size and the look of the page stay as they were. */
+@media (max-width: 39rem) {
+  .intro-link a,
+  .tile h3 a,
+  .goal-rows a,
+  .goals-more a,
+  .footer-row > a,
+  footer li a {
+    display: inline-block;
+    min-height: 1.5rem;
+    padding-block: 0.15rem;
+  }
+  .footer-row > button,
+  footer summary {
+    min-height: 1.5rem;
+    padding-block: 0.15rem;
+  }
+  .start-decision input[type="checkbox"] {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0;
+  }
+}

@@ -1,6 +1,7 @@
 import { PageBand } from "@/components/page-band";
 import { descriptionBeyondTitle, resourceCount } from "@/lib/kb/list-labels";
 import { byUnit } from "@/lib/unit";
+import { bestBets } from "@/lib/search/best-bets";
 import { RESOURCE_HOMES } from "@/lib/kb/organization";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -89,6 +90,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       <div className="ask-box"><input id="library-q" type="search" name="q" defaultValue={query ?? ""} placeholder={landing ? byUnit<string | undefined>({ dhs: undefined, dsd: "Try Connect 700, employment, access or person-centered practice" }) : undefined} aria-describedby={landing ? "library-search-help" : undefined} /><button className="button" type="submit">Search</button></div>
     </form>
     {selected ? <p className="library-scope">Searching within: <strong>{selected.title}</strong>. <Link href={query ? `/library?q=${encodeURIComponent(query)}` : "/library"} prefetch={false}>Search all resources</Link></p> : null}
+    {query && !selected ? <SiteBestBets query={query} /> : null}
     {query && (!selected || selected.id === "leadership-learning") ? <LeadershipSearchResults query={query} /> : null}
     {query ? <>
       <h2>{results.length ? `Top matching resources for “${query}”` : `No Library resources matched “${query}”`}</h2>
@@ -127,4 +129,18 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       </section>
     </>}
   </div>;
+}
+
+/**
+ * Pages of this site that answer the search directly, above the Library's resources (data/search/best-bets.json):
+ * "CADI" or "waiver" offers the home and community-based services pages, "community briefs" offers Minnesota
+ * Communities, "leadership styles" the style finder, and "Culture Calendar" the calendar (usability re-measure, 2026-12-21).
+ */
+function SiteBestBets({ query }: { query: string }) {
+  const bets = bestBets(query, byUnit<"dsd" | "dhs">({ dsd: "dsd", dhs: "dhs" }));
+  if (!bets.length) return null;
+  return <section className="library-best-bets" aria-labelledby="library-best-bets-title">
+    <h2 id="library-best-bets-title">Pages on this site</h2>
+    <ul className="list">{bets.map(bet => <li key={bet.href}><a href={bet.href}><strong>{bet.title}</strong></a><p>{bet.description}</p></li>)}</ul>
+  </section>;
 }

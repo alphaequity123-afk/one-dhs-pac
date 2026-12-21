@@ -4,6 +4,8 @@ import { withInteractiveDb } from "@/lib/db-interactive";
 import { retrieve } from "@/lib/ask/retrieve";
 import { canonicalHref } from "@/lib/ask/canonical-sources";
 import { bounded } from "@/lib/ask/stage-bounds";
+import { bestBets } from "@/lib/search/best-bets";
+import { byUnit } from "@/lib/unit";
 
 type Result = { id: string; title: string; href: string; excerpt: string };
 
@@ -28,15 +30,21 @@ async function search(q: string): Promise<Result[]> {
   return rows.map(r => ({ id: r.slug, title: r.parentTitle ? `${r.parentTitle}: ${r.title}` : r.title, href: canonicalHref(r.slug), excerpt: r.content.slice(0, 240) }));
 }
 
-/** Complete-corpus suggestions use keyword search without paid per-keystroke calls. */
+/**
+ * Complete-corpus suggestions use keyword search without paid per-keystroke calls. A program acronym ("CADI") also
+ * finds its full name and places that program's own record first (lib/search/acronyms.ts, through retrieve). `pages`
+ * lists this site's own pages that answer the search directly, such as the HCBS pages for "waiver"
+ * (data/search/best-bets.json); they are kept apart from `results` so the ranked library list is unchanged.
+ */
 export async function GET(request: Request) {
   const q = new URL(request.url).searchParams.get("q")?.trim().slice(0, 300) ?? "";
   if (q.length < 2) return NextResponse.json({ results: [] });
+  const pages = bestBets(q, byUnit<"dsd" | "dhs">({ dsd: "dsd", dhs: "dhs" }));
   if (!databaseConfigured()) return NextResponse.json({ error: "Search is temporarily unavailable. Please try again." }, { status: 503 });
   const key = q.toLowerCase().replace(/\s+/g, " ");
   const headers = { "cache-control": "private, max-age=60" };
   const hit = kept.get(key);
-  if (hit && Date.now() - hit.at < KEEP_MS) return NextResponse.json({ results: hit.results }, { headers });
+  if (hit && Date.now() - hit.at < KEEP_MS) return NextResponse.json({ results: hit.results, pages }, { headers });
   const started = Date.now();
   const found = await bounded(withInteractiveDb(() => search(q)), SEARCH_WAIT_MS, [] as Result[]);
   if (found.outcome !== "ok") {
@@ -45,5 +53,5 @@ export async function GET(request: Request) {
   }
   if (kept.size >= KEEP_ENTRIES) for (const [old, entry] of kept) { if (kept.size < KEEP_ENTRIES / 2 && Date.now() - entry.at < KEEP_MS) break; kept.delete(old); }
   kept.set(key, { at: Date.now(), results: found.value });
-  return NextResponse.json({ results: found.value }, { headers });
+  return NextResponse.json({ results: found.value, pages }, { headers });
 }
