@@ -1,12 +1,12 @@
 'use strict';
-const storyFor = b => window.DSD_STORIES[b.slug];
-const storyAudio = b => window.DSD_RECORDINGS?.[b.slug] || '';
-const storyText = x => [x.scene,'“'+x.words+'”',x.turn].join(' ');
-const storyPhoto = b => b.slug==='african-american'?'/equity-analysis/denise-jo.webp':pic(b,'-md');
+const storyFor = (b: Brief) => window.DSD_STORIES[b.slug];
+const storyAudio = (b: Brief) => window.DSD_RECORDINGS?.[b.slug] || '';
+const storyText = (x: Story) => [x.scene,'“'+x.words+'”',x.turn].join(' ');
+const storyPhoto = (b: Brief) => b.slug==='african-american'?'/equity-analysis/denise-jo.webp':pic(b,'-md');
 const deniseLead='Denise wants to record her neighbors’ stories. The only ride she’s offered leaves before her neighbors can hear their recordings. What would you write in her file?';
-const storyAlt = b => b.slug==='african-american'?'Denise and her aunt Jo sharing a laugh on the front steps.':b.alt;
-const asWords = text => text.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/https?:\/\/\S+/g,'').replace(/[#*_]/g,'').replace(/\s+/g,' ').trim();
-function storyRounds(b,x) {
+const storyAlt = (b: Brief) => b.slug==='african-american'?'Denise and her aunt Jo sharing a laugh on the front steps.':b.alt;
+const asWords = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/https?:\/\/\S+/g,'').replace(/[#*_]/g,'').replace(/\s+/g,' ').trim();
+function storyRounds(b: Brief,x: Story): Round[] {
  if(b.slug==='african-american')return [
   ['Listen for the goal','The pickup is at 6:30 p.m. Playback ends at seven. What would you ask first?',[
     ['“Would you like Aunt Jo to handle the ride?”','Denise asked Jo to introduce neighbors. Ask Denise what she needs from the ride before suggesting a different role for Jo.'],
@@ -23,10 +23,10 @@ function storyRounds(b,x) {
  ];
  const who=x.name;
  const next=b.gated?'Who should confirm the next step?':'Which question would you bring to the conversation?';
- const second=b.gated?[
+ const second: Round[2]=b.gated?[
   [b.questions[0],b.reason,true],['Could a single invitation take care of both responsibilities?',b.reason+' Confirm the appropriate process with the responsible offices.']
  ]:[[b.questions[0],b.questions[1],true],['Could we just use the plan from the last visit?',b.reason+' Give '+who+' room to describe what would work now.']];
- const rounds=[
+ const rounds: Round[]=[
   ['Listen for the goal','What would you do first?',[[b.action,b.reason,true],[b.alternative,b.reason+' '+b.action]]],
   ['Check your understanding',next,second],
   ['Follow through','What evidence would tell you whether your response helped?',[[x.check,'This checks the part of the process that matters here. '+x.lens,true],[b.gated?'Count everyone who attended the meeting.':'Count the number of times staff opened the request.','A count by itself cannot tell you what happened next. '+x.check]]]
@@ -35,11 +35,11 @@ function storyRounds(b,x) {
  return rounds;
 }
 
-function bindStory(b) {
+function bindStory(b: Brief) {
  const x=storyFor(b), rounds=storyRounds(b,x), box=$('#story-choice');
  let currentRound=0;
- const answers=[];
- function show(j,focus=false){
+ const answers: number[]=[];
+ function show(j: number,focus=false){
   currentRound=j;
   const [heading,question,choices]=rounds[j];
   box.innerHTML=`<div class="eyebrow">Decision ${j+1} of ${rounds.length}</div>
@@ -50,7 +50,7 @@ function bindStory(b) {
   if(answers[j]!==undefined)showAnswer(answers[j]);
   if(focus)$('h3',box).focus();
  }
- function showAnswer(idx) {
+ function showAnswer(idx: number) {
   const [,,choices]=rounds[currentRound],answer=choices[idx];
   const feedback=$('.feedback',box);
   $$('[data-feedback]',box).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===idx)));
@@ -58,9 +58,9 @@ function bindStory(b) {
   feedback.innerHTML='<strong>'+(answer[2]?'Why this works':'Consider another choice')+'</strong>'+para(answer[1])+kellyControls(answer[1],'Listen to feedback');
   $('[data-next-turn]',box).hidden=false;
  }
- function go(target){const el=$(target);el.focus({preventScroll:true});el.scrollIntoView({block:'start'});}
+ function go(target: string){const el=$(target);el.focus({preventScroll:true});el.scrollIntoView({block:'start'});}
  box.onclick=e=>{
-  const btn=e.target.closest('button');if(!btn||btn.closest('.kelly-reader'))return;
+  const btn=(e.target as Element).closest('button');if(!btn||btn.closest('.kelly-reader'))return;
   stopKelly();
   if(btn.hasAttribute('data-feedback')){
    e.stopPropagation();
@@ -74,15 +74,15 @@ function bindStory(b) {
  for(const btn of $$('[data-story-focus]'))btn.onclick=()=>{stopKelly();go('#'+btn.dataset.storyFocus)};
  const photo=$('.story-photo');
  photo.onclick=()=>{
-  const dialog=$('#photo'),image=$('img',dialog);
+  const dialog=$<HTMLDialogElement>('#photo'),image=$<HTMLImageElement>('img',dialog);
   dialog.classList.toggle('portrait-jo',b.slug==='african-american');
   image.src=b.slug==='african-american'||b.gated?storyPhoto(b):pic(b);
   image.alt=storyAlt(b);dialog.showModal();
  };
 }
 
-function storyIntro(b) {
- const x=storyFor(b),p=byPath(x.area),denise=b.slug==='african-american';
+function storyIntro(b: Brief) {
+ const x=storyFor(b),p=byPath(x.area)!,denise=b.slug==='african-american';
  const lead=denise?deniseLead:('“'+x.words+'”');
  return `<div class="story-front">
   <button type="button" class="story-photo openphoto${denise?' with-jo':''}" aria-label="View full image">

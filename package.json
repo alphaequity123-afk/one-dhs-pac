@@ -7,12 +7,12 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "predev": "node scripts/media/assemble-equity-audio.mjs",
+    "predev": "node scripts/media/assemble-equity-audio.mjs && node scripts/browser/build.mjs",
     "dev": "next dev --port 8920",
-    "prebuild": "node scripts/media/assemble-equity-audio.mjs",
+    "prebuild": "node scripts/media/assemble-equity-audio.mjs && node scripts/browser/build.mjs",
     "build": "npm run media:check && next build && node scripts/postbuild.mjs",
     "start": "node .next/standalone/server.js",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && node scripts/browser/build.mjs --typecheck",
     "pretest": "npm run kb:build",
     "test": "vitest run",
     "kb:build": "node scripts/trainings/knowledge-manifest.ts && node scripts/leadership/development-manifest.ts && node scripts/kb/build-import.ts && node scripts/kb/build-rise.ts",
@@ -51,6 +51,7 @@
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.7",
     "tailwindcss": "4.3.3",
+    "ts-blank-space": "0.10.1",
     "typescript": "5.9.3",
     "vite": "^8.3.5",
     "vitest": "5.0.5"

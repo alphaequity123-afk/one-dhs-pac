@@ -3,8 +3,8 @@
 
   // Only the caller's fixed, published copy is narrated. Never inspect a
   // worksheet, note, selection, field value or the surrounding page text.
-  const html = s => String(s).replace(/[&<>"']/g, c =>
-    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const html = (s: unknown) => String(s).replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c as '&' | '<' | '>' | '"' | "'"]);
   // Owner, 2026-12-21: no narration in the community briefs or stories. Kelly reads only the e-learning trainings,
   // so these controls are never drawn here.
   window.kellyControls = (text, label = 'Read aloud', src = '') => {
@@ -17,7 +17,7 @@
   };
 
   // Keep requests short while preserving names and sentence boundaries.
-  function* parts(text) {
+  function* parts(text: string) {
     let copy = text.replace(/\s+/g, ' ').trim();
     while (copy.length > 600) {
       const head = copy.slice(0, 601);
@@ -30,8 +30,8 @@
     if (copy) yield copy;
   }
 
-  let current;
-  function finish(job, message = '') {
+  let current: Narration | null | undefined;
+  function finish(job: Narration | null | undefined, message = '') {
     if (!job || current !== job) return;
     current = null;
     job.controller.abort();
@@ -46,8 +46,8 @@
 
   // A per-request inactivity timeout allows a slow first response. Cancelling
   // the reader also closes an in-progress stream immediately.
-  async function* clips(job, text) {
-    let timer;
+  async function* clips(job: Narration, text: string) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const touch = () => {
       clearTimeout(timer);
       timer = setTimeout(() => job.controller.abort(), 180000);
@@ -70,10 +70,10 @@
         clearTimeout(timer);
         pending += decoder.decode(value, { stream: !done });
         const lines = pending.split(/\r?\n/);
-        pending = done ? '' : lines.pop();
+        pending = done ? '' : lines.pop()!;
         for (const line of lines) {
           if (!line.startsWith('data:')) continue;
-          const event = JSON.parse(line.slice(5));
+          const event: { error?: unknown; audio?: string; verified?: unknown; sequence?: unknown; done?: unknown } = JSON.parse(line.slice(5));
           if (event.error) throw Error('Kelly narration failed');
           if (event.audio) {
             if (event.verified !== true || event.sequence !== count || !event.audio.startsWith('UklG')) {
@@ -96,7 +96,7 @@
     }
   }
 
-  async function* buffers(job) {
+  async function* buffers(job: Narration) {
     const { kellyText, kellySrc } = job.button.dataset;
     if (kellySrc) {
       try {
@@ -104,39 +104,39 @@
         if (url.origin !== location.origin || !url.pathname.endsWith('.mp3')) throw Error('Invalid recording');
         const response = await fetch(url, { signal: job.controller.signal, redirect: 'error' });
         if (!response.ok) throw Error('Missing recording');
-        yield await job.context.decodeAudioData(await response.arrayBuffer());
+        yield await job.context!.decodeAudioData(await response.arrayBuffer());
         return;
       } catch (error) {
         if (job.controller.signal.aborted) throw error;
         // If an approved MP3 is missing, only the same Kelly voice can replace it.
       }
     }
-    for (const part of parts(kellyText)) {
+    for (const part of parts(kellyText!)) {
       for await (const bytes of clips(job, part)) {
         if (current !== job) return;
-        yield await job.context.decodeAudioData(bytes);
+        yield await job.context!.decodeAudioData(bytes);
       }
     }
   }
 
-  function failure(job) {
+  function failure(job: Narration) {
     finish(job, 'Kelly’s narration is unavailable. Try again or read the text here.');
   }
 
-  function status(job) {
+  function status(job: Narration) {
     if (current !== job) return;
     job.button.textContent = job.paused ? 'Resume narration' : 'Pause narration';
     const message = job.paused ? 'Paused' : job.playing ? 'Playing Kelly’s narration' : 'Loading Kelly’s narration…';
     if (job.status.textContent !== message) job.status.textContent = message;
   }
 
-  async function start(button, group) {
+  async function start(button: HTMLButtonElement, group: HTMLElement) {
     window.stopKelly();
     if (typeof stopListening === 'function') stopListening();
-    document.querySelector('#recording')?.pause();
-    const job = current = {
-      button, label: button.textContent, status: group.querySelector('[role="status"]'),
-      stop: group.querySelector('[data-kelly-stop]'), controller: new AbortController(),
+    document.querySelector<HTMLAudioElement>('#recording')?.pause();
+    const job: Narration = current = {
+      button, label: button.textContent, status: group.querySelector<HTMLElement>('[role="status"]')!,
+      stop: group.querySelector<HTMLButtonElement>('[data-kelly-stop]')!, controller: new AbortController(),
       observer: new MutationObserver(() => {
         if (!group.isConnected) finish(job);
       })
@@ -156,11 +156,11 @@
         const source = context.createBufferSource();
         source.buffer = buffer;
         source.connect(context.destination);
-        queued.push(new Promise(resolve => {
+        queued.push(new Promise<Event | void>(resolve => {
           source.onended = () => {
             source.disconnect();
             job.controller.signal.removeEventListener('abort', resolve);
-            job.playing--;
+            job.playing!--;
             status(job);
             resolve();
           };
@@ -183,10 +183,10 @@
   }
 
   document.addEventListener('click', event => {
-    const button = event.target.closest('button');
+    const button = (event.target as Element).closest('button');
     if (!button) return;
     if (button.matches('#listen-case, #resume-audio, #retry-audio')) window.stopKelly();
-    const group = button.closest('.kelly-reader');
+    const group = button.closest<HTMLElement>('.kelly-reader');
     if (!group) return;
     const job = current;
     if (button.hasAttribute('data-kelly-stop')) {
@@ -202,7 +202,7 @@
     }
   }, true);
   document.addEventListener('play', event => {
-    if (event.target.id === 'recording') window.stopKelly();
+    if ((event.target as Element).id === 'recording') window.stopKelly();
   }, true);
   addEventListener('hashchange', window.stopKelly);
   addEventListener('pagehide', window.stopKelly);

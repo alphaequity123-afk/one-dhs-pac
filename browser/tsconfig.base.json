@@ -1,0 +1,17 @@
+{
+  // Shared settings for the browser scripts (see scripts/browser/build.mjs). Each area's tsconfig.json adds the
+  // libraries its scope has: the DOM for page scripts, nothing more for the AudioWorklet modules.
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ESNext"],
+    "types": [],
+    "strict": true,
+    "noEmit": true,
+    // Only types that can be blanked out, so the served script is the source without its types.
+    "erasableSyntaxOnly": true,
+    "skipLibCheck": true,
+    "noFallthroughCasesInSwitch": true
+  }
+}
