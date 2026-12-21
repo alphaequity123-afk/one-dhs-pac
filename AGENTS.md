@@ -52,3 +52,13 @@ is not covered by this directive.
 ## One voice for each area
 
 Owner rule, December 20, 2026, for both applications. John answers Ask: written answers read aloud and spoken conversation. The program owner reads the cultural briefs, from the owner's own approved recordings only. Kelly reads trainings and every other read-aloud. `lib/voice-areas.ts` holds this table; a read-aloud control names its area and never a voice. When a voice cannot be reached, tell the reader and keep the written text available. Never substitute another voice, a generated voice or the device voice. Existing recordings with an approved cast (two-voice podcasts and scenario roles) keep that cast. This supersedes earlier notes that name Kelly as the Ask voice, John as the leadership read-aloud voice, or GEFen as the read-aloud voice for new work.
+
+## What Ask is, and what it may never do
+
+Owner rule, December 21, 2026, for both applications.
+
+Ask is a live assistant for the one person using it. It works the way a live assistant on a screen does: it knows the page the person is on, the person can ask about what is on that page, and Ask answers by reasoning from it (explaining, applying, comparing, noticing what is missing), not by reciting the page back. What a person asks and what Ask answers belong to that person. Nothing from one person's Ask is shown to anyone else unless that person shares it.
+
+Ask may act for the person inside the application: search the library, open a reading or a tool, start a practice, prepare something to download, and help the person share a resource. The program's tools are interactive, and what a person makes with them can be downloaded and shared. Wherever a resource can be shared, any staff member may share it with other staff, and a shared link is public: it opens for the person who receives it without signing in. A person's private journal and name are never part of what is shared.
+
+The guardrail: Ask, acting for any reader, has read, download and share access only. It cannot alter, edit, add to or delete anything in the application: no page, lesson, reading, brief, recording, setting or record that another person would see. Do not give the Ask model a tool that writes to shared content, and do not let a reader's request reach an owner or editing route. Operational records that no reader sees (rate limits, spending counters, error logs without the question text) are not edits. Owner and editing tools stay behind their own sign-in and are never reachable through Ask.
