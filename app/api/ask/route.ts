@@ -12,6 +12,7 @@ import { areaFromCookieHeader } from "@/lib/workforce/areas";
 import { moduleById } from "@/lib/leadership/development/modules";
 import { publicScreenPath } from "@/lib/ask/screen-policy";
 import { logFailure } from "@/lib/ask/log-safe";
+import { askAllowed, visitorKey } from "@/lib/ask/visitor-limit";
 
 export const maxDuration = 300;
 
@@ -55,6 +56,10 @@ async function readBody(request: Request): Promise<unknown> {
 
 export async function POST(request: Request) {
   if (!databaseConfigured()) return NextResponse.json({ error: "Ask is temporarily unavailable. Please try again later or browse the Library." }, { status: 503 });
+  if (!askAllowed(visitorKey(name => request.headers.get(name)))) {
+    console.warn(JSON.stringify({ event: "ask_limit_reached" }));
+    return NextResponse.json({ error: "Many questions arrived in a short time. Please wait a few minutes and ask again." }, { status: 429, headers: { "retry-after": "120" } });
+  }
   const parsed = Body.safeParse(await readBody(request));
   if (!parsed.success) return NextResponse.json({ error: "Enter a question of 2 to 2,000 characters." }, { status: 400 });
   const navigation = policyNavigation(parsed.data.question, parsed.data.history.at(-1)?.question, currentUnit().id);
