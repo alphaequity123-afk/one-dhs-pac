@@ -21,6 +21,10 @@ describe("My work addresses on One DSD", () => {
       expect(await destination("dsd", path), path).toBeUndefined();
       expect(await destination("dhs", path), path).toBeUndefined();
     }
-    expect(await destination("dhs", "/my-work")).toBeUndefined();
+    // One DHS keeps its My work hub and the four personal tools (plan step 11 moved them into this application).
+    for (const path of ["/my-work", "/my-work/reflections", "/my-work/decision-records"]) expect(await destination("dhs", path), path).toBeUndefined();
+  });
+  it("opens Your work on One DHS for the original's two pages that were not moved", async () => {
+    for (const path of ["/my-work/explore", "/my-work/transfer"]) expect(await destination("dhs", path), path).toBe("/work");
   });
 });
