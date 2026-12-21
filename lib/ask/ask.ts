@@ -35,7 +35,7 @@ import { areaTitle } from "@/lib/workforce/areas";
 import functionalContexts from "@/data/workforce/functional-context.json";
 import { occupationalContext, workFunctionSignals } from "./occupational-context";
 import { routingContext, routingSignalApplies } from "./routing-context";
-import { ANSWER_INSTRUCTIONS, GENERAL_ANSWER_INSTRUCTIONS, RERANK_INSTRUCTIONS, RESEARCH_GUIDANCE, RESEARCH_UNAVAILABLE_GUIDANCE, researchPassages, answerFromPassages, answerInput, connectionsBlock, applyRerank, checkCitations, dropUnsupportedSpecifics, mergeSameSources, parseRerank, rerankInput, splitFollowUps, type Citation, type EvidencePassage } from "./compose";
+import { ANSWER_INSTRUCTIONS, GENERAL_ANSWER_INSTRUCTIONS, RERANK_INSTRUCTIONS, RESEARCH_GUIDANCE, RESEARCH_UNAVAILABLE_GUIDANCE, researchPassages, answerFromPassages, answerInput, connectionsBlock, applyRerank, checkCitations, dropUnsupportedSpecifics, mergeSameSources, parseRerank, prepareSpecifics, rerankInput, splitFollowUps, type Citation, type EvidencePassage, type PreparedSpecifics } from "./compose";
 
 export type AskResult = {
   answer: string;
@@ -316,6 +316,9 @@ export async function ask(question: string, history: Array<{ question: string; a
   const evidenceGuidance = (aboutApplication ? APPLICATION_GUIDANCE : "") + (chosen.some(p => sitePages.includes(p)) ? SITE_PAGE_GUIDANCE : "") + waiverChangeGuidance(question, chosen);
   // The checks every answer passes before a reader sees it. `final` is false while the answer is still being
   // written: then nothing is recorded and nothing that belongs at the end of the answer is added yet.
+  // The figures the sources state are read once, however many times the answer is checked while it is written.
+  let figures: { evidence: EvidencePassage[]; value: PreparedSpecifics } | undefined;
+  const figuresIn = (sources: EvidencePassage[]) => () => (figures?.evidence === sources ? figures : (figures = { evidence: sources, value: prepareSpecifics(sources, curriculum + attachment + screen) })).value;
   const check = (answerText: string, final: boolean) => {
     const watch = (name: string, before: string, after: string) => final ? observeGuard(name, before, after, timings) : after;
     const skip = (name: string) => { if (final) skipGuard(name, timings); };
@@ -325,7 +328,7 @@ export async function ask(question: string, history: Array<{ question: string; a
     const complete = completePolicyAnswer(attributed, evidence, topics, { appendMissing: final });
     watch("policy_notes", attributed, complete.answer);
     // A date, amount or percentage that no source given to the writer states is taken out before the answer is shown.
-    const grounded = dropUnsupportedSpecifics(complete.answer, complete.evidence, curriculum + attachment + screen);
+    const grounded = dropUnsupportedSpecifics(complete.answer, complete.evidence, curriculum + attachment + screen, figuresIn(complete.evidence));
     watch("unsupported_specifics", complete.answer, grounded.text);
     const cited = checkCitations(grounded.text, complete.evidence);
     watch("citations", grounded.text, cited.text);

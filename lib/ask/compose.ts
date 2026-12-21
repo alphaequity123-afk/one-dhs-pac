@@ -317,17 +317,25 @@ function numbersIn(text: string): Set<string> {
   return found;
 }
 
+/** The figures each source states, read once per answer: an answer is checked again as each sentence is written. */
+export type PreparedSpecifics = { byN: Map<number, Set<string>>; own: string[]; everywhere: Set<string> };
+export function prepareSpecifics(passages: EvidencePassage[], context = ""): PreparedSpecifics {
+  const byN = new Map(passages.map(p => [p.n, numbersIn(`${p.title} ${p.heading ?? ""} ${p.content}`)]));
+  // What the person gave or is reading (the page, an attachment) supports what the answer says about it.
+  const own = [...numbersIn(context)];
+  return { byN, own, everywhere: new Set([...byN.values()].flatMap(set => [...set]).concat(own)) };
+}
+
 /**
  * A date, dollar amount or percentage stays in the answer only when a source the writer was given states it:
  * one cited in the same sentence, or, for a sentence with no citation, any of them; the page the person is reading
  * or a file they attached counts for every sentence. A clause that states one no
  * source gives is taken out, so a figure from memory never reaches the person (owner, 2026-12-01).
  */
-export function dropUnsupportedSpecifics(answer: string, passages: EvidencePassage[], context = ""): { text: string; dropped: number } {
-  const byN = new Map(passages.map(p => [p.n, numbersIn(`${p.title} ${p.heading ?? ""} ${p.content}`)]));
-  // What the person gave or is reading (the page, an attachment) supports what the answer says about it.
-  const own = [...numbersIn(context)];
-  const everywhere = new Set([...byN.values()].flatMap(set => [...set]).concat(own));
+export function dropUnsupportedSpecifics(answer: string, passages: EvidencePassage[], context = "", prepared?: () => PreparedSpecifics): { text: string; dropped: number } {
+  // An answer that states no date, amount or percentage has nothing to check.
+  if (!specificsIn(answer).size) return { text: answer, dropped: 0 };
+  const { byN, own, everywhere } = prepared ? prepared() : prepareSpecifics(passages, context);
   let dropped = 0;
   const text = answer.split("\n").map(line => line.split(/(?<=[.!?](?:\[\d+\])*)\s+(?=\S)/).map(sentence => {
     const cited = [...sentence.matchAll(/\[(\d+)\]/g)].map(m => Number(m[1])).filter(n => byN.has(n));
