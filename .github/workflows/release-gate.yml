@@ -1,0 +1,46 @@
+# The release gate (owner, 2026-12-21: "we have those workflows built in for the agentic activity… and be able to
+# test that"). Every change proposed to a release branch, by a person or by an agent, runs the same steps Railway
+# runs to build the site (see Dockerfile), plus the type check and the full test suite. A change is merged only
+# when this passes, so a broken change never reaches staff and a failed deploy is caught before it happens.
+name: Release gate
+
+on:
+  pull_request:
+    branches: [release/one-dsd-2027, release/one-dhs-2027]
+  push:
+    branches: [release/one-dsd-2027, release/one-dhs-2027]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Which application the change is for, from the branch it targets.
+      PAC_UNIT: ${{ contains(github.base_ref || github.ref_name, 'one-dsd') && 'dsd' || 'dhs' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Prepare the knowledge base (as the Railway build does)
+        run: npm run kb:build
+      - name: Type check
+        run: npx tsc --noEmit -p .
+      - name: Full test suite
+        run: npx vitest run
+      - name: Build
+        run: npm run build
+      - name: Release inventory and runtime staging (as the Railway build does)
+        run: node scripts/essentials/runtime.mjs
