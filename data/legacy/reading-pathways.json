@@ -1,0 +1,2020 @@
+{
+ "about": "The reading guide of the original application (lib/content/reading-pathways.ts and reading-collection.json there), moved unchanged for /learn/readings/pathways (one-codebase step 4). Course and reading links point at their library records; tests/legacy-addresses.test.ts checks them against the import file.",
+ "sections": [
+  {
+   "number": 1,
+   "name": "Foundations of equity practice",
+   "readings": [
+    {
+     "id": "reading-001",
+     "title": "So You Want to Talk About Race",
+     "authors": "Ijeoma Oluo",
+     "slug": "so-you-want-to-talk-about-race"
+    },
+    {
+     "id": "reading-002",
+     "title": "How to Be an Antiracist",
+     "authors": "Ibram X. Kendi",
+     "slug": "how-to-be-an-antiracist"
+    },
+    {
+     "id": "reading-003",
+     "title": "White Fragility: Why It's So Hard for White People to Talk About Racism",
+     "authors": "Robin DiAngelo",
+     "slug": "white-fragility-why-it-s-so-hard-for-white-people-to-talk-about-racism"
+    },
+    {
+     "id": "reading-004",
+     "title": "Why Are All the Black Kids Sitting Together in the Cafeteria?: And Other Conversations About Race",
+     "authors": "Beverly Daniel Tatum",
+     "slug": "why-are-all-the-black-kids-sitting-together-in-the-cafeteria-and-other-conversat"
+    },
+    {
+     "id": "reading-005",
+     "title": "Me and White Supremacy: Combat Racism, Change the World, and Become a Good Ancestor",
+     "authors": "Layla F. Saad",
+     "slug": "me-and-white-supremacy-combat-racism-change-the-world-and-become-a-good-ancestor"
+    },
+    {
+     "id": "reading-006",
+     "title": "Blindspot: Hidden Biases of Good People",
+     "authors": "Mahzarin R. Banaji and Anthony G. Greenwald",
+     "slug": "blindspot-hidden-biases-of-good-people"
+    },
+    {
+     "id": "reading-007",
+     "title": "Biased: Uncovering the Hidden Prejudice That Shapes What We See, Think, and Do",
+     "authors": "Jennifer L. Eberhardt",
+     "slug": "biased-uncovering-the-hidden-prejudice-that-shapes-what-we-see-think-and-do"
+    },
+    {
+     "id": "reading-008",
+     "title": "Everyday Bias: Identifying and Navigating Unconscious Judgments in Our Daily Lives",
+     "authors": "Howard J. Ross",
+     "slug": "everyday-bias-identifying-and-navigating-unconscious-judgments-in-our-daily-live"
+    },
+    {
+     "id": "reading-009",
+     "title": "Whistling Vivaldi: And Other Clues to How Stereotypes Affect Us",
+     "authors": "Claude M. Steele",
+     "slug": "whistling-vivaldi-and-other-clues-to-how-stereotypes-affect-us"
+    },
+    {
+     "id": "reading-010",
+     "title": "Privilege, Power, and Difference",
+     "authors": "Allan G. Johnson",
+     "slug": "privilege-power-and-difference"
+    },
+    {
+     "id": "reading-011",
+     "title": "Is Everyone Really Equal?: An Introduction to Key Concepts in Social Justice Education",
+     "authors": "Özlem Sensoy and Robin DiAngelo",
+     "slug": "is-everyone-really-equal-an-introduction-to-key-concepts-in-social-justice-educa"
+    },
+    {
+     "id": "reading-012",
+     "title": "Readings for Diversity and Social Justice",
+     "authors": "Maurianne Adams and others (editors)",
+     "slug": "readings-for-diversity-and-social-justice"
+    },
+    {
+     "id": "reading-013",
+     "title": "Teaching for Diversity and Social Justice",
+     "authors": "Maurianne Adams, Lee Anne Bell, and Pat Griffin (editors)",
+     "slug": "teaching-for-diversity-and-social-justice"
+    },
+    {
+     "id": "reading-014",
+     "title": "The Person You Mean to Be: How Good People Fight Bias",
+     "authors": "Dolly Chugh",
+     "slug": "the-person-you-mean-to-be-how-good-people-fight-bias"
+    },
+    {
+     "id": "reading-015",
+     "title": "Subtle Acts of Exclusion: How to Understand, Identify, and Stop Microaggressions",
+     "authors": "Tiffany Jana and Michael Baran",
+     "slug": "subtle-acts-of-exclusion-how-to-understand-identify-and-stop-microaggressions"
+    },
+    {
+     "id": "reading-016",
+     "title": "Overcoming Bias: Building Authentic Relationships across Differences",
+     "authors": "Tiffany Jana and Matthew Freeman",
+     "slug": "overcoming-bias-building-authentic-relationships-across-differences"
+    },
+    {
+     "id": "reading-017",
+     "title": "Microaggressions in Everyday Life: Race, Gender, and Sexual Orientation",
+     "authors": "Derald Wing Sue",
+     "slug": "microaggressions-in-everyday-life-race-gender-and-sexual-orientation"
+    },
+    {
+     "id": "reading-018",
+     "title": "Race Talk and the Conspiracy of Silence: Understanding and Facilitating Difficult Dialogues on Race",
+     "authors": "Derald Wing Sue",
+     "slug": "race-talk-and-the-conspiracy-of-silence-understanding-and-facilitating-difficult"
+    },
+    {
+     "id": "reading-019",
+     "title": "Mismatch: How Inclusion Shapes Design",
+     "authors": "Kat Holmes",
+     "slug": "mismatch-how-inclusion-shapes-design"
+    },
+    {
+     "id": "reading-020",
+     "title": "The Sum of Us: What Racism Costs Everyone and How We Can Prosper Together",
+     "authors": "Heather McGhee",
+     "slug": "the-sum-of-us-what-racism-costs-everyone-and-how-we-can-prosper-together"
+    },
+    {
+     "id": "reading-021",
+     "title": "Waking Up White: And Finding Myself in the Story of Race",
+     "authors": "Debby Irving",
+     "slug": "waking-up-white-and-finding-myself-in-the-story-of-race"
+    },
+    {
+     "id": "reading-022",
+     "title": "Witnessing Whiteness: First Steps Toward an Antiracist Practice and Culture",
+     "authors": "Shelly Tochluk",
+     "slug": "witnessing-whiteness-first-steps-toward-an-antiracist-practice-and-culture"
+    },
+    {
+     "id": "reading-023",
+     "title": "Uprooting Racism: How White People Can Work for Racial Justice",
+     "authors": "Paul Kivel",
+     "slug": "uprooting-racism-how-white-people-can-work-for-racial-justice"
+    },
+    {
+     "id": "reading-024",
+     "title": "Intersectionality",
+     "authors": "Patricia Hill Collins and Sirma Bilge",
+     "slug": "intersectionality"
+    },
+    {
+     "id": "reading-025",
+     "title": "On Intersectionality: Essential Writings",
+     "authors": "Kimberlé Crenshaw",
+     "slug": "on-intersectionality-essential-writings"
+    },
+    {
+     "id": "reading-026",
+     "title": "Critical Race Theory: An Introduction",
+     "authors": "Richard Delgado and Jean Stefancic",
+     "slug": "critical-race-theory-an-introduction"
+    },
+    {
+     "id": "reading-027",
+     "title": "Racism without Racists: Color-Blind Racism and the Persistence of Racial Inequality in the United States",
+     "authors": "Eduardo Bonilla-Silva",
+     "slug": "racism-without-racists-color-blind-racism-and-the-persistence-of-racial-inequali"
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "name": "Workplace inclusion and leadership",
+   "readings": [
+    {
+     "id": "reading-028",
+     "title": "Inclusion on Purpose: An Intersectional Approach to Creating a Culture of Belonging at Work",
+     "authors": "Ruchika Tulshyan",
+     "slug": "inclusion-on-purpose-an-intersectional-approach-to-creating-a-culture-of-belongi"
+    },
+    {
+     "id": "reading-029",
+     "title": "Inclusify: The Power of Uniqueness and Belonging to Build Innovative Teams",
+     "authors": "Stefanie K. Johnson",
+     "slug": "inclusify-the-power-of-uniqueness-and-belonging-to-build-innovative-teams"
+    },
+    {
+     "id": "reading-030",
+     "title": "The Inclusion Dividend: Why Investing in Diversity & Inclusion Pays Off",
+     "authors": "Mark Kaplan and Mason Donovan",
+     "slug": "the-inclusion-dividend-why-investing-in-diversity-inclusion-pays-off"
+    },
+    {
+     "id": "reading-031",
+     "title": "The Diversity Bonus: How Great Teams Pay Off in the Knowledge Economy",
+     "authors": "Scott E. Page",
+     "slug": "the-diversity-bonus-how-great-teams-pay-off-in-the-knowledge-economy"
+    },
+    {
+     "id": "reading-032",
+     "title": "The Difference: How the Power of Diversity Creates Better Groups, Firms, Schools, and Societies",
+     "authors": "Scott E. Page",
+     "slug": "the-difference-how-the-power-of-diversity-creates-better-groups-firms-schools-an"
+    },
+    {
+     "id": "reading-033",
+     "title": "Building an Inclusive Organization: Leveraging the Power of a Diverse Workforce",
+     "authors": "Stephen Frost and Raafi-Karim Alidina",
+     "slug": "building-an-inclusive-organization-leveraging-the-power-of-a-diverse-workforce"
+    },
+    {
+     "id": "reading-034",
+     "title": "Inclusive Talent Management: How Business Can Thrive in an Age of Diversity",
+     "authors": "Stephen Frost and Danny Kalman",
+     "slug": "inclusive-talent-management-how-business-can-thrive-in-an-age-of-diversity"
+    },
+    {
+     "id": "reading-035",
+     "title": "The Inclusion Imperative: How Real Inclusion Creates Better Business and Builds Better Societies",
+     "authors": "Stephen Frost",
+     "slug": "the-inclusion-imperative-how-real-inclusion-creates-better-business-and-builds-b"
+    },
+    {
+     "id": "reading-036",
+     "title": "We Can't Talk about That at Work!: How to Talk about Race, Religion, Politics, and Other Polarizing Topics",
+     "authors": "Mary-Frances Winters",
+     "slug": "we-can-t-talk-about-that-at-work-how-to-talk-about-race-religion-politics-and-ot"
+    },
+    {
+     "id": "reading-037",
+     "title": "Inclusive Conversations: Fostering Equity, Empathy, and Belonging across Differences",
+     "authors": "Mary-Frances Winters",
+     "slug": "inclusive-conversations-fostering-equity-empathy-and-belonging-across-difference"
+    },
+    {
+     "id": "reading-038",
+     "title": "Black Fatigue: How Racism Erodes the Mind, Body, and Spirit",
+     "authors": "Mary-Frances Winters",
+     "slug": "black-fatigue-how-racism-erodes-the-mind-body-and-spirit"
+    },
+    {
+     "id": "reading-039",
+     "title": "Leading Global Diversity, Equity, and Inclusion: A Guide for Systemic Change in Multinational Organizations",
+     "authors": "Rohini Anand",
+     "slug": "leading-global-diversity-equity-and-inclusion-a-guide-for-systemic-change-in-mul"
+    },
+    {
+     "id": "reading-040",
+     "title": "Belonging at Work: Everyday Actions You Can Take to Cultivate an Inclusive Organization",
+     "authors": "Rhodes Perry",
+     "slug": "belonging-at-work-everyday-actions-you-can-take-to-cultivate-an-inclusive-organi"
+    },
+    {
+     "id": "reading-041",
+     "title": "Covering: The Hidden Assault on Our Civil Rights",
+     "authors": "Kenji Yoshino",
+     "slug": "covering-the-hidden-assault-on-our-civil-rights"
+    },
+    {
+     "id": "reading-042",
+     "title": "Say the Right Thing: How to Talk about Identity, Diversity, and Justice",
+     "authors": "Kenji Yoshino and David Glasgow",
+     "slug": "say-the-right-thing-how-to-talk-about-identity-diversity-and-justice"
+    },
+    {
+     "id": "reading-043",
+     "title": "The Fearless Organization: Creating Psychological Safety in the Workplace for Learning, Innovation, and Growth",
+     "authors": "Amy C. Edmondson",
+     "slug": "the-fearless-organization-creating-psychological-safety-in-the-workplace-for-lea"
+    },
+    {
+     "id": "reading-044",
+     "title": "Right Kind of Wrong: The Science of Failing Well",
+     "authors": "Amy C. Edmondson",
+     "slug": "right-kind-of-wrong-the-science-of-failing-well"
+    },
+    {
+     "id": "reading-045",
+     "title": "The Memo: What Women of Color Need to Know to Secure a Seat at the Table",
+     "authors": "Minda Harts",
+     "slug": "the-memo-what-women-of-color-need-to-know-to-secure-a-seat-at-the-table"
+    },
+    {
+     "id": "reading-046",
+     "title": "Right Within: How to Heal from Racial Trauma in the Workplace",
+     "authors": "Minda Harts",
+     "slug": "right-within-how-to-heal-from-racial-trauma-in-the-workplace"
+    },
+    {
+     "id": "reading-047",
+     "title": "Belonging: The Science of Creating Connection and Bridging Divides",
+     "authors": "Geoffrey L. Cohen",
+     "slug": "belonging-the-science-of-creating-connection-and-bridging-divides"
+    },
+    {
+     "id": "reading-048",
+     "title": "Demanding More: Why Diversity and Inclusion Don't Happen and What You Can Do About It",
+     "authors": "Sheree Atcheson",
+     "slug": "demanding-more-why-diversity-and-inclusion-don-t-happen-and-what-you-can-do-abou"
+    },
+    {
+     "id": "reading-049",
+     "title": "Reconstructing Inclusion: Making DEI Accessible, Actionable, and Sustainable",
+     "authors": "Amri B. Johnson",
+     "slug": "reconstructing-inclusion-making-dei-accessible-actionable-and-sustainable"
+    },
+    {
+     "id": "reading-050",
+     "title": "The Loudest Duck: Moving Beyond Diversity While Embracing Differences to Achieve Success at Work",
+     "authors": "Laura A. Liswood",
+     "slug": "the-loudest-duck-moving-beyond-diversity-while-embracing-differences-to-achieve"
+    },
+    {
+     "id": "reading-051",
+     "title": "Erasing Institutional Bias: How to Create Systemic Change for Organizational Inclusion",
+     "authors": "Tiffany Jana and Ashley Diaz Mejias",
+     "slug": "erasing-institutional-bias-how-to-create-systemic-change-for-organizational-incl"
+    },
+    {
+     "id": "reading-052",
+     "title": "Mindful of Race: Transforming Racism from the Inside Out",
+     "authors": "Ruth King",
+     "slug": "mindful-of-race-transforming-racism-from-the-inside-out"
+    },
+    {
+     "id": "reading-053",
+     "title": "Diversity Beyond Lip Service: A Coaching Guide for Challenging Bias",
+     "authors": "La'Wana Harris",
+     "slug": "diversity-beyond-lip-service-a-coaching-guide-for-challenging-bias"
+    },
+    {
+     "id": "reading-299",
+     "title": "Leading Across Boundaries: Creating Collaborative Agencies in a Networked World",
+     "authors": "Russell M. Linden",
+     "slug": "leading-across-boundaries-creating-collaborative-agencies-in-a-networked-world"
+    },
+    {
+     "id": "reading-300",
+     "title": "The Silo Effect: The Peril of Expertise and the Promise of Breaking Down Barriers",
+     "authors": "Gillian Tett",
+     "slug": "the-silo-effect-the-peril-of-expertise-and-the-promise-of-breaking-down-barriers"
+    },
+    {
+     "id": "reading-301",
+     "title": "Leading Teams: Setting the Stage for Great Performances",
+     "authors": "J. Richard Hackman",
+     "slug": "leading-teams-setting-the-stage-for-great-performances"
+    },
+    {
+     "id": "reading-302",
+     "title": "All You Have to Do Is Ask: How to Master the Most Important Skill for Success",
+     "authors": "Wayne Baker",
+     "slug": "all-you-have-to-do-is-ask-how-to-master-the-most-important-skill-for-success"
+    },
+    {
+     "id": "reading-303",
+     "title": "Remote Work Revolution: Succeeding from Anywhere",
+     "authors": "Tsedal Neeley",
+     "slug": "remote-work-revolution-succeeding-from-anywhere"
+    },
+    {
+     "id": "reading-304",
+     "title": "Out of Office: The Big Problem and Bigger Promise of Working from Home",
+     "authors": "Charlie Warzel and Anne Helen Petersen",
+     "slug": "out-of-office-the-big-problem-and-bigger-promise-of-working-from-home"
+    },
+    {
+     "id": "reading-305",
+     "title": "Power to the Public: The Promise of Public Interest Technology",
+     "authors": "Tara Dawson McGuinness and Hana Schank",
+     "slug": "power-to-the-public-the-promise-of-public-interest-technology"
+    },
+    {
+     "id": "reading-306",
+     "title": "Leadership on the Line: Staying Alive Through the Dangers of Leading",
+     "authors": "Ronald A. Heifetz and Marty Linsky",
+     "slug": "leadership-on-the-line-staying-alive-through-the-dangers-of-leading"
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "name": "Equity strategy, systems change and measurement",
+   "readings": [
+    {
+     "id": "reading-055",
+     "title": "What Works: Gender Equality by Design",
+     "authors": "Iris Bohnet",
+     "slug": "what-works-gender-equality-by-design"
+    },
+    {
+     "id": "reading-056",
+     "title": "Make Work Fair: Data-Driven Design for Real Results",
+     "authors": "Iris Bohnet and Siri Chilazi",
+     "slug": "make-work-fair-data-driven-design-for-real-results"
+    },
+    {
+     "id": "reading-057",
+     "title": "Getting to Diversity: What Works and What Doesn't",
+     "authors": "Frank Dobbin and Alexandra Kalev",
+     "slug": "getting-to-diversity-what-works-and-what-doesn-t"
+    },
+    {
+     "id": "reading-058",
+     "title": "Measuring Diversity Results",
+     "authors": "Edward E. Hubbard",
+     "slug": "measuring-diversity-results"
+    },
+    {
+     "id": "reading-059",
+     "title": "The Diversity Scorecard: Evaluating the Impact of Diversity on Organizational Performance",
+     "authors": "Edward E. Hubbard",
+     "slug": "the-diversity-scorecard-evaluating-the-impact-of-diversity-on-organizational-per"
+    },
+    {
+     "id": "reading-060",
+     "title": "Diversity, Inc.: The Failed Promise of a Billion-Dollar Business",
+     "authors": "Pamela Newkirk",
+     "slug": "diversity-inc-the-failed-promise-of-a-billion-dollar-business"
+    },
+    {
+     "id": "reading-061",
+     "title": "Data Feminism",
+     "authors": "Catherine D'Ignazio and Lauren F. Klein",
+     "slug": "data-feminism"
+    },
+    {
+     "id": "reading-062",
+     "title": "Weapons of Math Destruction: How Big Data Increases Inequality and Threatens Democracy",
+     "authors": "Cathy O'Neil",
+     "slug": "weapons-of-math-destruction-how-big-data-increases-inequality-and-threatens-demo"
+    },
+    {
+     "id": "reading-063",
+     "title": "Algorithms of Oppression: How Search Engines Reinforce Racism",
+     "authors": "Safiya Umoja Noble",
+     "slug": "algorithms-of-oppression-how-search-engines-reinforce-racism"
+    },
+    {
+     "id": "reading-064",
+     "title": "Race After Technology: Abolitionist Tools for the New Jim Code",
+     "authors": "Ruha Benjamin",
+     "slug": "race-after-technology-abolitionist-tools-for-the-new-jim-code"
+    },
+    {
+     "id": "reading-065",
+     "title": "Automating Inequality: How High-Tech Tools Profile, Police, and Punish the Poor",
+     "authors": "Virginia Eubanks",
+     "slug": "automating-inequality-how-high-tech-tools-profile-police-and-punish-the-poor"
+    },
+    {
+     "id": "reading-066",
+     "title": "Design Justice: Community-Led Practices to Build the Worlds We Need",
+     "authors": "Sasha Costanza-Chock",
+     "slug": "design-justice-community-led-practices-to-build-the-worlds-we-need"
+    },
+    {
+     "id": "reading-067",
+     "title": "Invisible Women: Exposing Data Bias in a World Designed for Men",
+     "authors": "Caroline Criado Perez",
+     "slug": "invisible-women-exposing-data-bias-in-a-world-designed-for-men"
+    },
+    {
+     "id": "reading-069",
+     "title": "Thinking in Systems: A Primer",
+     "authors": "Donella H. Meadows (edited by Diana Wright)",
+     "slug": "thinking-in-systems-a-primer"
+    },
+    {
+     "id": "reading-070",
+     "title": "Systems Thinking for Social Change: A Practical Guide to Solving Complex Problems, Avoiding Unintended Consequences, and Achieving Lasting Results",
+     "authors": "David Peter Stroh",
+     "slug": "systems-thinking-for-social-change-a-practical-guide-to-solving-complex-problems"
+    },
+    {
+     "id": "reading-071",
+     "title": "Emergent Strategy: Shaping Change, Changing Worlds",
+     "authors": "adrienne maree brown",
+     "slug": "emergent-strategy-shaping-change-changing-worlds"
+    },
+    {
+     "id": "reading-072",
+     "title": "Belonging without Othering: How We Save Ourselves and the World",
+     "authors": "john a. powell and Stephen Menendian",
+     "slug": "belonging-without-othering-how-we-save-ourselves-and-the-world"
+    },
+    {
+     "id": "reading-073",
+     "title": "Racing to Justice: Transforming Our Conceptions of Self and Other to Build an Inclusive Society",
+     "authors": "john a. powell",
+     "slug": "racing-to-justice-transforming-our-conceptions-of-self-and-other-to-build-an-inc"
+    },
+    {
+     "id": "reading-074",
+     "title": "Decolonizing Wealth: Indigenous Wisdom to Heal Divides and Restore Balance",
+     "authors": "Edgar Villanueva",
+     "slug": "decolonizing-wealth-indigenous-wisdom-to-heal-divides-and-restore-balance"
+    },
+    {
+     "id": "reading-075",
+     "title": "The Art of Gathering: How We Meet and Why It Matters",
+     "authors": "Priya Parker",
+     "slug": "the-art-of-gathering-how-we-meet-and-why-it-matters"
+    },
+    {
+     "id": "reading-076",
+     "title": "Courageous Conversations About Race: A Field Guide for Achieving Equity in Schools",
+     "authors": "Glenn E. Singleton and Curtis Linton",
+     "slug": "courageous-conversations-about-race-a-field-guide-for-achieving-equity-in-school"
+    },
+    {
+     "id": "reading-077",
+     "title": "The Color of Law: A Forgotten History of How Our Government Segregated America",
+     "authors": "Richard Rothstein",
+     "slug": "the-color-of-law-a-forgotten-history-of-how-our-government-segregated-america"
+    },
+    {
+     "id": "reading-078",
+     "title": "When Affirmative Action Was White: An Untold History of Racial Inequality in Twentieth-Century America",
+     "authors": "Ira Katznelson",
+     "slug": "when-affirmative-action-was-white-an-untold-history-of-racial-inequality-in-twen"
+    },
+    {
+     "id": "reading-079",
+     "title": "The Color of Money: Black Banks and the Racial Wealth Gap",
+     "authors": "Mehrsa Baradaran",
+     "slug": "the-color-of-money-black-banks-and-the-racial-wealth-gap"
+    },
+    {
+     "id": "reading-080",
+     "title": "Caste: The Origins of Our Discontents",
+     "authors": "Isabel Wilkerson",
+     "slug": "caste-the-origins-of-our-discontents"
+    },
+    {
+     "id": "reading-081",
+     "title": "The New Jim Crow: Mass Incarceration in the Age of Colorblindness",
+     "authors": "Michelle Alexander",
+     "slug": "the-new-jim-crow-mass-incarceration-in-the-age-of-colorblindness"
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "name": "Disability, accessibility and disability justice",
+   "readings": [
+    {
+     "id": "reading-082",
+     "title": "Disability Visibility: First-Person Stories from the Twenty-First Century",
+     "authors": "Alice Wong (editor)",
+     "slug": "disability-visibility-first-person-stories-from-the-twenty-first-century"
+    },
+    {
+     "id": "reading-083",
+     "title": "Year of the Tiger: An Activist's Life",
+     "authors": "Alice Wong",
+     "slug": "year-of-the-tiger-an-activist-s-life"
+    },
+    {
+     "id": "reading-084",
+     "title": "Being Heumann: An Unrepentant Memoir of a Disability Rights Activist",
+     "authors": "Judith Heumann with Kristen Joiner",
+     "slug": "being-heumann-an-unrepentant-memoir-of-a-disability-rights-activist"
+    },
+    {
+     "id": "reading-085",
+     "title": "Care Work: Dreaming Disability Justice",
+     "authors": "Leah Lakshmi Piepzna-Samarasinha",
+     "slug": "care-work-dreaming-disability-justice"
+    },
+    {
+     "id": "reading-086",
+     "title": "The Future Is Disabled: Prophecies, Love Notes and Mourning Songs",
+     "authors": "Leah Lakshmi Piepzna-Samarasinha",
+     "slug": "the-future-is-disabled-prophecies-love-notes-and-mourning-songs"
+    },
+    {
+     "id": "reading-087",
+     "title": "Skin, Tooth, and Bone: The Basis of Movement Is Our People, a Disability Justice Primer",
+     "authors": "Sins Invalid",
+     "slug": "skin-tooth-and-bone-the-basis-of-movement-is-our-people-a-disability-justice-pri"
+    },
+    {
+     "id": "reading-088",
+     "title": "Demystifying Disability: What to Know, What to Say, and How to Be an Ally",
+     "authors": "Emily Ladau",
+     "slug": "demystifying-disability-what-to-know-what-to-say-and-how-to-be-an-ally"
+    },
+    {
+     "id": "reading-089",
+     "title": "A Disability History of the United States",
+     "authors": "Kim E. Nielsen",
+     "slug": "a-disability-history-of-the-united-states"
+    },
+    {
+     "id": "reading-090",
+     "title": "No Pity: People with Disabilities Forging a New Civil Rights Movement",
+     "authors": "Joseph P. Shapiro",
+     "slug": "no-pity-people-with-disabilities-forging-a-new-civil-rights-movement"
+    },
+    {
+     "id": "reading-091",
+     "title": "Enforcing Normalcy: Disability, Deafness, and the Body",
+     "authors": "Lennard J. Davis",
+     "slug": "enforcing-normalcy-disability-deafness-and-the-body"
+    },
+    {
+     "id": "reading-092",
+     "title": "The Disability Studies Reader",
+     "authors": "Lennard J. Davis (editor)",
+     "slug": "the-disability-studies-reader"
+    },
+    {
+     "id": "reading-093",
+     "title": "Feminist, Queer, Crip",
+     "authors": "Alison Kafer",
+     "slug": "feminist-queer-crip"
+    },
+    {
+     "id": "reading-094",
+     "title": "Extraordinary Bodies: Figuring Physical Disability in American Culture and Literature",
+     "authors": "Rosemarie Garland-Thomson",
+     "slug": "extraordinary-bodies-figuring-physical-disability-in-american-culture-and-litera"
+    },
+    {
+     "id": "reading-095",
+     "title": "Crip Theory: Cultural Signs of Queerness and Disability",
+     "authors": "Robert McRuer",
+     "slug": "crip-theory-cultural-signs-of-queerness-and-disability"
+    },
+    {
+     "id": "reading-096",
+     "title": "Haben: The Deafblind Woman Who Conquered Harvard Law",
+     "authors": "Haben Girma",
+     "slug": "haben-the-deafblind-woman-who-conquered-harvard-law"
+    },
+    {
+     "id": "reading-097",
+     "title": "Exile and Pride: Disability, Queerness, and Liberation",
+     "authors": "Eli Clare",
+     "slug": "exile-and-pride-disability-queerness-and-liberation"
+    },
+    {
+     "id": "reading-098",
+     "title": "Brilliant Imperfection: Grappling with Cure",
+     "authors": "Eli Clare",
+     "slug": "brilliant-imperfection-grappling-with-cure"
+    },
+    {
+     "id": "reading-099",
+     "title": "NeuroTribes: The Legacy of Autism and the Future of Neurodiversity",
+     "authors": "Steve Silberman",
+     "slug": "neurotribes-the-legacy-of-autism-and-the-future-of-neurodiversity"
+    },
+    {
+     "id": "reading-100",
+     "title": "Unmasking Autism: Discovering the New Faces of Neurodiversity",
+     "authors": "Devon Price",
+     "slug": "unmasking-autism-discovering-the-new-faces-of-neurodiversity"
+    },
+    {
+     "id": "reading-101",
+     "title": "Uniquely Human: A Different Way of Seeing Autism",
+     "authors": "Barry M. Prizant (with Tom Fields-Meyer)",
+     "slug": "uniquely-human-a-different-way-of-seeing-autism"
+    },
+    {
+     "id": "reading-102",
+     "title": "Neurodiversity at Work: Drive Innovation, Performance and Productivity with a Neurodiverse Workforce",
+     "authors": "Theo Smith and Amanda Kirby",
+     "slug": "neurodiversity-at-work-drive-innovation-performance-and-productivity-with-a-neur"
+    },
+    {
+     "id": "reading-103",
+     "title": "Sitting Pretty: The View from My Ordinary Resilient Disabled Body",
+     "authors": "Rebekah Taussig",
+     "slug": "sitting-pretty-the-view-from-my-ordinary-resilient-disabled-body"
+    },
+    {
+     "id": "reading-104",
+     "title": "The Pretty One: On Life, Pop Culture, Disability, and Other Reasons to Fall in Love with Me",
+     "authors": "Keah Brown",
+     "slug": "the-pretty-one-on-life-pop-culture-disability-and-other-reasons-to-fall-in-love"
+    },
+    {
+     "id": "reading-105",
+     "title": "Accessibility for Everyone",
+     "authors": "Laura Kalbag",
+     "slug": "accessibility-for-everyone"
+    },
+    {
+     "id": "reading-106",
+     "title": "A Web for Everyone: Designing Accessible User Experiences",
+     "authors": "Sarah Horton and Whitney Quesenbery",
+     "slug": "a-web-for-everyone-designing-accessible-user-experiences"
+    },
+    {
+     "id": "reading-107",
+     "title": "Inclusive Design for a Digital World: Designing with Accessibility in Mind",
+     "authors": "Regine M. Gilbert",
+     "slug": "inclusive-design-for-a-digital-world-designing-with-accessibility-in-mind"
+    },
+    {
+     "id": "reading-108",
+     "title": "Universal Design for Learning: Theory and Practice",
+     "authors": "Anne Meyer, David H. Rose, and David Gordon",
+     "slug": "universal-design-for-learning-theory-and-practice"
+    },
+    {
+     "id": "reading-109",
+     "title": "Reach Everyone, Teach Everyone: Universal Design for Learning in Higher Education",
+     "authors": "Thomas J. Tobin and Kirsten T. Behling",
+     "slug": "reach-everyone-teach-everyone-universal-design-for-learning-in-higher-education"
+    },
+    {
+     "id": "reading-110",
+     "title": "Academic Ableism: Disability and Higher Education",
+     "authors": "Jay Timothy Dolmage",
+     "slug": "academic-ableism-disability-and-higher-education"
+    },
+    {
+     "id": "reading-111",
+     "title": "Disability Rights and Wrongs",
+     "authors": "Tom Shakespeare",
+     "slug": "disability-rights-and-wrongs"
+    },
+    {
+     "id": "reading-112",
+     "title": "Nothing About Us Without Us: Disability Oppression and Empowerment",
+     "authors": "James I. Charlton",
+     "slug": "nothing-about-us-without-us-disability-oppression-and-empowerment"
+    },
+    {
+     "id": "reading-113",
+     "title": "Make Them Go Away: Clint Eastwood, Christopher Reeve and the Case Against Disability Rights",
+     "authors": "Mary Johnson",
+     "slug": "make-them-go-away-clint-eastwood-christopher-reeve-and-the-case-against-disabili"
+    },
+    {
+     "id": "reading-114",
+     "title": "The Minority Body: A Theory of Disability",
+     "authors": "Elizabeth Barnes",
+     "slug": "the-minority-body-a-theory-of-disability"
+    },
+    {
+     "id": "reading-115",
+     "title": "Disabled Upon Arrival: Eugenics, Immigration, and the Construction of Race and Disability",
+     "authors": "Jay Timothy Dolmage",
+     "slug": "disabled-upon-arrival-eugenics-immigration-and-the-construction-of-race-and-disa"
+    },
+    {
+     "id": "reading-116",
+     "title": "Ableism: The Causes and Consequences of Disability Prejudice",
+     "authors": "Michelle R. Nario-Redmond",
+     "slug": "ableism-the-causes-and-consequences-of-disability-prejudice"
+    },
+    {
+     "id": "reading-117",
+     "title": "Mad at School: Rhetorics of Mental Disability and Academic Life",
+     "authors": "Margaret Price",
+     "slug": "mad-at-school-rhetorics-of-mental-disability-and-academic-life"
+    },
+    {
+     "id": "reading-118",
+     "title": "Black Disability Politics",
+     "authors": "Sami Schalk",
+     "slug": "black-disability-politics"
+    },
+    {
+     "id": "reading-119",
+     "title": "Deaf in America: Voices from a Culture",
+     "authors": "Carol Padden and Tom Humphries",
+     "slug": "deaf-in-america-voices-from-a-culture"
+    },
+    {
+     "id": "reading-275",
+     "title": "Inventing the Feeble Mind: A History of Intellectual Disability in the United States",
+     "authors": "James W. Trent",
+     "slug": "inventing-the-feeble-mind-a-history-of-intellectual-disability-in-the-united-sta"
+    },
+    {
+     "id": "reading-276",
+     "title": "Decarcerating Disability: Deinstitutionalization and Prison Abolition",
+     "authors": "Liat Ben-Moshe",
+     "slug": "decarcerating-disability-deinstitutionalization-and-prison-abolition"
+    },
+    {
+     "id": "reading-277",
+     "title": "Disability Servitude: From Peonage to Poverty",
+     "authors": "Ruthie-Marie Beckwith",
+     "slug": "disability-servitude-from-peonage-to-poverty"
+    },
+    {
+     "id": "reading-278",
+     "title": "The Boys in the Bunkhouse: Servitude and Salvation in the Heartland",
+     "authors": "Dan Barry",
+     "slug": "the-boys-in-the-bunkhouse-servitude-and-salvation-in-the-heartland"
+    },
+    {
+     "id": "reading-279",
+     "title": "Beyond Behaviors: Using Brain Science and Compassion to Understand and Solve Children's Behavioral Challenges",
+     "authors": "Mona Delahooke",
+     "slug": "beyond-behaviors-using-brain-science-and-compassion-to-understand-and-solve-chil"
+    },
+    {
+     "id": "reading-280",
+     "title": "Lost at School: Why Our Kids with Behavioral Challenges Are Falling Through the Cracks and How We Can Help Them",
+     "authors": "Ross W. Greene",
+     "slug": "lost-at-school-why-our-kids-with-behavioral-challenges-are-falling-through-the-c"
+    },
+    {
+     "id": "reading-281",
+     "title": "Supported Decision-Making: Theory, Research, and Practice to Enhance Self-Determination and Quality of Life",
+     "authors": "Karrie A. Shogren, Michael L. Wehmeyer, Jonathan Martinis, and Peter Blanck",
+     "slug": "supported-decision-making-theory-research-and-practice-to-enhance-self-determina"
+    },
+    {
+     "id": "reading-282",
+     "title": "Beyond Guardianship: Toward Alternatives That Promote Greater Self-Determination for People with Disabilities",
+     "authors": "National Council on Disability",
+     "slug": "beyond-guardianship-toward-alternatives-that-promote-greater-self-determination"
+    },
+    {
+     "id": "reading-283",
+     "title": "A Little Book About Person Centered Planning",
+     "authors": "John O'Brien (editor) and Connie Lyle O'Brien (editor)",
+     "slug": "a-little-book-about-person-centered-planning"
+    },
+    {
+     "id": "reading-284",
+     "title": "Person-Centred Teams: A Practical Guide to Delivering Personalisation Through Effective Team-Work",
+     "authors": "Helen Sanderson and Mary Beth Lepkowsky",
+     "slug": "person-centred-teams-a-practical-guide-to-delivering-personalisation-through-eff"
+    },
+    {
+     "id": "reading-285",
+     "title": "Over My Head: A Doctor's Own Story of Head Injury from the Inside Looking Out",
+     "authors": "Claudia L. Osborn",
+     "slug": "over-my-head-a-doctor-s-own-story-of-head-injury-from-the-inside-looking-out"
+    },
+    {
+     "id": "reading-286",
+     "title": "Where Is the Mango Princess? A Journey Back from Brain Injury",
+     "authors": "Cathy Crimmins",
+     "slug": "where-is-the-mango-princess-a-journey-back-from-brain-injury"
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "name": "Cultural intelligence and intercultural competence",
+   "readings": [
+    {
+     "id": "reading-120",
+     "title": "Cultural Intelligence: Surviving and Thriving in the Global Village",
+     "authors": "David C. Thomas and Kerr Inkson",
+     "slug": "cultural-intelligence-surviving-and-thriving-in-the-global-village"
+    },
+    {
+     "id": "reading-121",
+     "title": "The Cultural Intelligence Difference: Master the One Skill You Can't Do Without in Today's Global Economy",
+     "authors": "David Livermore",
+     "slug": "the-cultural-intelligence-difference-master-the-one-skill-you-can-t-do-without-i"
+    },
+    {
+     "id": "reading-122",
+     "title": "The Culture Map: Breaking Through the Invisible Boundaries of Global Business",
+     "authors": "Erin Meyer",
+     "slug": "the-culture-map-breaking-through-the-invisible-boundaries-of-global-business"
+    },
+    {
+     "id": "reading-123",
+     "title": "Cultures and Organizations: Software of the Mind",
+     "authors": "Geert Hofstede (later editions with Gert Jan Hofstede and Michael Minkov)",
+     "slug": "cultures-and-organizations-software-of-the-mind"
+    },
+    {
+     "id": "reading-124",
+     "title": "Riding the Waves of Culture: Understanding Cultural Diversity in Business",
+     "authors": "Fons Trompenaars (later editions with Charles Hampden-Turner)",
+     "slug": "riding-the-waves-of-culture-understanding-cultural-diversity-in-business"
+    },
+    {
+     "id": "reading-125",
+     "title": "Beyond Culture",
+     "authors": "Edward T. Hall",
+     "slug": "beyond-culture"
+    },
+    {
+     "id": "reading-126",
+     "title": "Basic Concepts of Intercultural Communication: Selected Readings",
+     "authors": "Milton J. Bennett (editor)",
+     "slug": "basic-concepts-of-intercultural-communication-selected-readings"
+    },
+    {
+     "id": "reading-127",
+     "title": "Building Cultural Competence: Innovative Activities and Models",
+     "authors": "Kate Berardo and Darla K. Deardorff (editors)",
+     "slug": "building-cultural-competence-innovative-activities-and-models"
+    },
+    {
+     "id": "reading-128",
+     "title": "Intercultural Communication: A Reader",
+     "authors": "Larry A. Samovar and Richard E. Porter (editors; later editions with Edwin R. McDaniel and Carolyn S. Roy)",
+     "slug": "intercultural-communication-a-reader"
+    },
+    {
+     "id": "reading-129",
+     "title": "Communicating Across Cultures",
+     "authors": "Stella Ting-Toomey (second edition with Tenzin Dorjee)",
+     "slug": "communicating-across-cultures"
+    },
+    {
+     "id": "reading-130",
+     "title": "Managing Intercultural Conflict Effectively",
+     "authors": "Stella Ting-Toomey and John G. Oetzel",
+     "slug": "managing-intercultural-conflict-effectively"
+    },
+    {
+     "id": "reading-131",
+     "title": "Culturally Responsive Teaching and the Brain: Promoting Authentic Engagement and Rigor Among Culturally and Linguistically Diverse Students",
+     "authors": "Zaretta Hammond",
+     "slug": "culturally-responsive-teaching-and-the-brain-promoting-authentic-engagement-and"
+    },
+    {
+     "id": "reading-132",
+     "title": "Cultural Humility: Engaging Diverse Identities in Therapy",
+     "authors": "Joshua N. Hook, Don Davis, Jesse Owen, and Cirleen DeBlaere",
+     "slug": "cultural-humility-engaging-diverse-identities-in-therapy"
+    },
+    {
+     "id": "reading-133",
+     "title": "The Spirit Catches You and You Fall Down: A Hmong Child, Her American Doctors, and the Collision of Two Cultures",
+     "authors": "Anne Fadiman",
+     "slug": "the-spirit-catches-you-and-you-fall-down-a-hmong-child-her-american-doctors-and"
+    },
+    {
+     "id": "reading-134",
+     "title": "The Geography of Thought: How Asians and Westerners Think Differently... and Why",
+     "authors": "Richard E. Nisbett",
+     "slug": "the-geography-of-thought-how-asians-and-westerners-think-differently-and-why"
+    },
+    {
+     "id": "reading-135",
+     "title": "Rule Makers, Rule Breakers: How Tight and Loose Cultures Wire Our World",
+     "authors": "Michele Gelfand",
+     "slug": "rule-makers-rule-breakers-how-tight-and-loose-cultures-wire-our-world"
+    },
+    {
+     "id": "reading-136",
+     "title": "American Cultural Patterns: A Cross-Cultural Perspective",
+     "authors": "Edward C. Stewart (revised edition with Milton J. Bennett)",
+     "slug": "american-cultural-patterns-a-cross-cultural-perspective"
+    },
+    {
+     "id": "reading-137",
+     "title": "Cross-Cultural Dialogues: 74 Brief Encounters with Cultural Difference",
+     "authors": "Craig Storti",
+     "slug": "cross-cultural-dialogues-74-brief-encounters-with-cultural-difference"
+    },
+    {
+     "id": "reading-138",
+     "title": "The Art of Crossing Cultures",
+     "authors": "Craig Storti",
+     "slug": "the-art-of-crossing-cultures"
+    },
+    {
+     "id": "reading-201",
+     "title": "Habits of the Heart: Individualism and Commitment in American Life",
+     "authors": "Robert N. Bellah, Richard Madsen, William M. Sullivan, Ann Swidler, and Steven M. Tipton",
+     "slug": "habits-of-the-heart-individualism-and-commitment-in-american-life"
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "name": "Race, ethnicity and history",
+   "readings": [
+    {
+     "id": "reading-139",
+     "title": "The Warmth of Other Suns: The Epic Story of America's Great Migration",
+     "authors": "Isabel Wilkerson",
+     "slug": "the-warmth-of-other-suns-the-epic-story-of-america-s-great-migration"
+    },
+    {
+     "id": "reading-140",
+     "title": "Between the World and Me",
+     "authors": "Ta-Nehisi Coates",
+     "slug": "between-the-world-and-me"
+    },
+    {
+     "id": "reading-141",
+     "title": "Stamped from the Beginning: The Definitive History of Racist Ideas in America",
+     "authors": "Ibram X. Kendi",
+     "slug": "stamped-from-the-beginning-the-definitive-history-of-racist-ideas-in-america"
+    },
+    {
+     "id": "reading-142",
+     "title": "The 1619 Project: A New Origin Story",
+     "authors": "Nikole Hannah-Jones, Caitlin Roper, Ilena Silverman, and Jake Silverstein (eds.), with The New York Times Magazine",
+     "slug": "the-1619-project-a-new-origin-story"
+    },
+    {
+     "id": "reading-143",
+     "title": "Four Hundred Souls: A Community History of African America, 1619–2019",
+     "authors": "Ibram X. Kendi and Keisha N. Blain (eds.)",
+     "slug": "four-hundred-souls-a-community-history-of-african-america-1619-2019"
+    },
+    {
+     "id": "reading-144",
+     "title": "A Different Mirror: A History of Multicultural America",
+     "authors": "Ronald Takaki",
+     "slug": "a-different-mirror-a-history-of-multicultural-america"
+    },
+    {
+     "id": "reading-145",
+     "title": "An Indigenous Peoples' History of the United States",
+     "authors": "Roxanne Dunbar-Ortiz",
+     "slug": "an-indigenous-peoples-history-of-the-united-states"
+    },
+    {
+     "id": "reading-146",
+     "title": "The Making of Asian America: A History",
+     "authors": "Erika Lee",
+     "slug": "the-making-of-asian-america-a-history"
+    },
+    {
+     "id": "reading-147",
+     "title": "Minor Feelings: An Asian American Reckoning",
+     "authors": "Cathy Park Hong",
+     "slug": "minor-feelings-an-asian-american-reckoning"
+    },
+    {
+     "id": "reading-148",
+     "title": "Harvest of Empire: A History of Latinos in America",
+     "authors": "Juan González",
+     "slug": "harvest-of-empire-a-history-of-latinos-in-america"
+    },
+    {
+     "id": "reading-149",
+     "title": "Latinx: The New Force in American Politics and Culture",
+     "authors": "Ed Morales",
+     "slug": "latinx-the-new-force-in-american-politics-and-culture"
+    },
+    {
+     "id": "reading-150",
+     "title": "My Grandmother's Hands: Racialized Trauma and the Pathway to Mending Our Hearts and Bodies",
+     "authors": "Resmaa Menakem",
+     "slug": "my-grandmother-s-hands-racialized-trauma-and-the-pathway-to-mending-our-hearts-a"
+    },
+    {
+     "id": "reading-151",
+     "title": "Just Mercy: A Story of Justice and Redemption",
+     "authors": "Bryan Stevenson",
+     "slug": "just-mercy-a-story-of-justice-and-redemption"
+    },
+    {
+     "id": "reading-152",
+     "title": "The Fire Next Time",
+     "authors": "James Baldwin",
+     "slug": "the-fire-next-time"
+    },
+    {
+     "id": "reading-153",
+     "title": "Sister Outsider: Essays and Speeches",
+     "authors": "Audre Lorde",
+     "slug": "sister-outsider-essays-and-speeches"
+    },
+    {
+     "id": "reading-154",
+     "title": "Black Feminist Thought: Knowledge, Consciousness, and the Politics of Empowerment",
+     "authors": "Patricia Hill Collins",
+     "slug": "black-feminist-thought-knowledge-consciousness-and-the-politics-of-empowerment"
+    },
+    {
+     "id": "reading-155",
+     "title": "Braiding Sweetgrass: Indigenous Wisdom, Scientific Knowledge, and the Teachings of Plants",
+     "authors": "Robin Wall Kimmerer",
+     "slug": "braiding-sweetgrass-indigenous-wisdom-scientific-knowledge-and-the-teachings-of"
+    },
+    {
+     "id": "reading-156",
+     "title": "Everything You Wanted to Know About Indians But Were Afraid to Ask",
+     "authors": "Anton Treuer",
+     "slug": "everything-you-wanted-to-know-about-indians-but-were-afraid-to-ask"
+    },
+    {
+     "id": "reading-157",
+     "title": "Ojibwe in Minnesota",
+     "authors": "Anton Treuer",
+     "slug": "ojibwe-in-minnesota"
+    },
+    {
+     "id": "reading-158",
+     "title": "Mni Sota Makoce: The Land of the Dakota",
+     "authors": "Gwen Westerman and Bruce White",
+     "slug": "mni-sota-makoce-the-land-of-the-dakota"
+    },
+    {
+     "id": "reading-159",
+     "title": "The Latehomecomer: A Hmong Family Memoir",
+     "authors": "Kao Kalia Yang",
+     "slug": "the-latehomecomer-a-hmong-family-memoir"
+    },
+    {
+     "id": "reading-160",
+     "title": "A Good Time for the Truth: Race in Minnesota",
+     "authors": "Sun Yung Shin (editor)",
+     "slug": "a-good-time-for-the-truth-race-in-minnesota"
+    },
+    {
+     "id": "reading-161",
+     "title": "Medical Apartheid: The Dark History of Medical Experimentation on Black Americans from Colonial Times to the Present",
+     "authors": "Harriet A. Washington",
+     "slug": "medical-apartheid-the-dark-history-of-medical-experimentation-on-black-americans"
+    },
+    {
+     "id": "reading-162",
+     "title": "The Immortal Life of Henrietta Lacks",
+     "authors": "Rebecca Skloot",
+     "slug": "the-immortal-life-of-henrietta-lacks"
+    },
+    {
+     "id": "reading-163",
+     "title": "Weathering: The Extraordinary Stress of Ordinary Life in an Unjust Society",
+     "authors": "Arline T. Geronimus",
+     "slug": "weathering-the-extraordinary-stress-of-ordinary-life-in-an-unjust-society"
+    },
+    {
+     "id": "reading-202",
+     "title": "North Country: The Making of Minnesota",
+     "authors": "Mary Lethert Wingerd",
+     "slug": "north-country-the-making-of-minnesota"
+    },
+    {
+     "id": "reading-203",
+     "title": "Somalis in Minnesota",
+     "authors": "Ahmed Ismail Yusuf",
+     "slug": "somalis-in-minnesota"
+    },
+    {
+     "id": "reading-204",
+     "title": "Elusive Jannah: The Somali Diaspora and a Borderless Muslim Identity",
+     "authors": "Cawo M. Abdi",
+     "slug": "elusive-jannah-the-somali-diaspora-and-a-borderless-muslim-identity"
+    },
+    {
+     "id": "reading-205",
+     "title": "Hmong in Minnesota",
+     "authors": "Chia Youyee Vang",
+     "slug": "hmong-in-minnesota"
+    },
+    {
+     "id": "reading-206",
+     "title": "From Missionaries to Main Street: The Story of One Sgaw Karen Family in the United States",
+     "authors": "Daniel Gilhooly",
+     "slug": "from-missionaries-to-main-street-the-story-of-one-sgaw-karen-family-in-the-unite"
+    },
+    {
+     "id": "reading-207",
+     "title": "Little Daughter: A Memoir of Survival in Burma and the West",
+     "authors": "Zoya Phan and Damien Lewis",
+     "slug": "little-daughter-a-memoir-of-survival-in-burma-and-the-west"
+    },
+    {
+     "id": "reading-208",
+     "title": "African Americans in Minnesota",
+     "authors": "David Vassar Taylor",
+     "slug": "african-americans-in-minnesota"
+    },
+    {
+     "id": "reading-209",
+     "title": "Beloved Child: A Dakota Way of Life",
+     "authors": "Diane Wilson",
+     "slug": "beloved-child-a-dakota-way-of-life"
+    },
+    {
+     "id": "reading-210",
+     "title": "Fifty Miles from Tomorrow: A Memoir of Alaska and the Real People",
+     "authors": "William L. Iġġiaġruk Hensley",
+     "slug": "fifty-miles-from-tomorrow-a-memoir-of-alaska-and-the-real-people"
+    },
+    {
+     "id": "reading-211",
+     "title": "Blonde Indian: An Alaska Native Memoir",
+     "authors": "Ernestine Hayes",
+     "slug": "blonde-indian-an-alaska-native-memoir"
+    },
+    {
+     "id": "reading-212",
+     "title": "They Chose Minnesota: A Survey of the State's Ethnic Groups",
+     "authors": "June Drenning Holmquist (editor)",
+     "slug": "they-chose-minnesota-a-survey-of-the-state-s-ethnic-groups"
+    },
+    {
+     "id": "reading-213",
+     "title": "The Heart Can Be Filled Anywhere on Earth: Minneota, Minnesota",
+     "authors": "Bill Holm",
+     "slug": "the-heart-can-be-filled-anywhere-on-earth-minneota-minnesota"
+    },
+    {
+     "id": "reading-214",
+     "title": "Small-Town America: Finding Community, Shaping the Future",
+     "authors": "Robert Wuthnow",
+     "slug": "small-town-america-finding-community-shaping-the-future"
+    },
+    {
+     "id": "reading-215",
+     "title": "Grass Roots: The Universe of Home",
+     "authors": "Paul Gruchow",
+     "slug": "grass-roots-the-universe-of-home"
+    },
+    {
+     "id": "reading-216",
+     "title": "Secondhand Time: The Last of the Soviets",
+     "authors": "Svetlana Alexievich and Bela Shayevich (translator)",
+     "slug": "secondhand-time-the-last-of-the-soviets"
+    },
+    {
+     "id": "reading-217",
+     "title": "A Backpack, a Bear, and Eight Crates of Vodka: A Memoir",
+     "authors": "Lev Golinkin",
+     "slug": "a-backpack-a-bear-and-eight-crates-of-vodka-a-memoir"
+    },
+    {
+     "id": "reading-218",
+     "title": "How Does It Feel to Be a Problem?: Being Young and Arab in America",
+     "authors": "Moustafa Bayoumi",
+     "slug": "how-does-it-feel-to-be-a-problem-being-young-and-arab-in-america"
+    },
+    {
+     "id": "reading-219",
+     "title": "A Border Passage: From Cairo to America, A Woman's Journey",
+     "authors": "Leila Ahmed",
+     "slug": "a-border-passage-from-cairo-to-america-a-woman-s-journey"
+    },
+    {
+     "id": "reading-220",
+     "title": "The Oromo of Ethiopia: A History, 1570–1860",
+     "authors": "Mohammed Hassen",
+     "slug": "the-oromo-of-ethiopia-a-history-1570-1860"
+    },
+    {
+     "id": "reading-221",
+     "title": "Being and Becoming Oromo: Historical and Anthropological Enquiries",
+     "authors": "P. T. W. Baxter, Jan Hultin, and Alessandro Triulzi",
+     "slug": "being-and-becoming-oromo-historical-and-anthropological-enquiries"
+    },
+    {
+     "id": "reading-222",
+     "title": "Bosnia: A Short History",
+     "authors": "Noel Malcolm",
+     "slug": "bosnia-a-short-history"
+    },
+    {
+     "id": "reading-223",
+     "title": "The Book of My Lives",
+     "authors": "Aleksandar Hemon",
+     "slug": "the-book-of-my-lives"
+    },
+    {
+     "id": "reading-224",
+     "title": "Beneath the Lion's Gaze",
+     "authors": "Maaza Mengiste",
+     "slug": "beneath-the-lion-s-gaze"
+    },
+    {
+     "id": "reading-225",
+     "title": "The Beautiful Things That Heaven Bears",
+     "authors": "Dinaw Mengestu",
+     "slug": "the-beautiful-things-that-heaven-bears"
+    },
+    {
+     "id": "reading-226",
+     "title": "Brother, I'm Dying",
+     "authors": "Edwidge Danticat",
+     "slug": "brother-i-m-dying"
+    },
+    {
+     "id": "reading-227",
+     "title": "The Lights of Pointe-Noire",
+     "authors": "Alain Mabanckou",
+     "slug": "the-lights-of-pointe-noire"
+    },
+    {
+     "id": "reading-228",
+     "title": "The River of Lost Footsteps: Histories of Burma",
+     "authors": "Thant Myint-U",
+     "slug": "the-river-of-lost-footsteps-histories-of-burma"
+    },
+    {
+     "id": "reading-229",
+     "title": "Golden Parasol: A Daughter's Memoir of Burma",
+     "authors": "Wendy Law-Yone",
+     "slug": "golden-parasol-a-daughter-s-memoir-of-burma"
+    },
+    {
+     "id": "reading-230",
+     "title": "Survivors: Cambodian Refugees in the United States",
+     "authors": "Sucheng Chan",
+     "slug": "survivors-cambodian-refugees-in-the-united-states"
+    },
+    {
+     "id": "reading-231",
+     "title": "Lucky Child: A Daughter of Cambodia Reunites with the Sister She Left Behind",
+     "authors": "Loung Ung",
+     "slug": "lucky-child-a-daughter-of-cambodia-reunites-with-the-sister-she-left-behind"
+    },
+    {
+     "id": "reading-232",
+     "title": "Chinese in Minnesota",
+     "authors": "Sherri Gebert Fuller",
+     "slug": "chinese-in-minnesota"
+    },
+    {
+     "id": "reading-233",
+     "title": "The Woman Warrior: Memoirs of a Girlhood Among Ghosts",
+     "authors": "Maxine Hong Kingston",
+     "slug": "the-woman-warrior-memoirs-of-a-girlhood-among-ghosts"
+    },
+    {
+     "id": "reading-234",
+     "title": "The Making of Modern Colombia: A Nation in Spite of Itself",
+     "authors": "David Bushnell",
+     "slug": "the-making-of-modern-colombia-a-nation-in-spite-of-itself"
+    },
+    {
+     "id": "reading-235",
+     "title": "The Man Who Could Move Clouds: A Memoir",
+     "authors": "Ingrid Rojas Contreras",
+     "slug": "the-man-who-could-move-clouds-a-memoir"
+    },
+    {
+     "id": "reading-236",
+     "title": "Cuba: An American History",
+     "authors": "Ada Ferrer",
+     "slug": "cuba-an-american-history"
+    },
+    {
+     "id": "reading-237",
+     "title": "The Prince of Los Cocuyos: A Miami Childhood",
+     "authors": "Richard Blanco",
+     "slug": "the-prince-of-los-cocuyos-a-miami-childhood"
+    },
+    {
+     "id": "reading-238",
+     "title": "From Cuenca to Queens: An Anthropological Story of Transnational Migration",
+     "authors": "Ann Miles",
+     "slug": "from-cuenca-to-queens-an-anthropological-story-of-transnational-migration"
+    },
+    {
+     "id": "reading-239",
+     "title": "The Undocumented Americans",
+     "authors": "Karla Cornejo Villavicencio",
+     "slug": "the-undocumented-americans"
+    },
+    {
+     "id": "reading-240",
+     "title": "A History of Modern Ethiopia, 1855–1991",
+     "authors": "Bahru Zewde",
+     "slug": "a-history-of-modern-ethiopia-1855-1991"
+    },
+    {
+     "id": "reading-241",
+     "title": "Held at a Distance: My Rediscovery of Ethiopia",
+     "authors": "Rebecca G. Haile",
+     "slug": "held-at-a-distance-my-rediscovery-of-ethiopia"
+    },
+    {
+     "id": "reading-242",
+     "title": "Empire of Care: Nursing and Migration in Filipino American History",
+     "authors": "Catherine Ceniza Choy",
+     "slug": "empire-of-care-nursing-and-migration-in-filipino-american-history"
+    },
+    {
+     "id": "reading-243",
+     "title": "Dear America: Notes of an Undocumented Citizen",
+     "authors": "Jose Antonio Vargas",
+     "slug": "dear-america-notes-of-an-undocumented-citizen"
+    },
+    {
+     "id": "reading-244",
+     "title": "Silence on the Mountain: Stories of Terror, Betrayal, and Forgetting in Guatemala",
+     "authors": "Daniel Wilkinson",
+     "slug": "silence-on-the-mountain-stories-of-terror-betrayal-and-forgetting-in-guatemala"
+    },
+    {
+     "id": "reading-245",
+     "title": "Voices from Exile: Violence and Survival in Modern Maya History",
+     "authors": "Victor Montejo",
+     "slug": "voices-from-exile-violence-and-survival-in-modern-maya-history"
+    },
+    {
+     "id": "reading-246",
+     "title": "From Seven Rivers to Ten Thousand Lakes: Minnesota's Indian American Community",
+     "authors": "Preeti Mathur",
+     "slug": "from-seven-rivers-to-ten-thousand-lakes-minnesota-s-indian-american-community"
+    },
+    {
+     "id": "reading-247",
+     "title": "Good Talk: A Memoir in Conversations",
+     "authors": "Mira Jacob",
+     "slug": "good-talk-a-memoir-in-conversations"
+    },
+    {
+     "id": "reading-248",
+     "title": "Enmity and Empathy: Japanese Americans in Minnesota during World War II",
+     "authors": "Ka F. Wong",
+     "slug": "enmity-and-empathy-japanese-americans-in-minnesota-during-world-war-ii"
+    },
+    {
+     "id": "reading-249",
+     "title": "They Called Us Enemy",
+     "authors": "George Takei, Justin Eisinger, Steven Scott, and Harmony Becker",
+     "slug": "they-called-us-enemy"
+    },
+    {
+     "id": "reading-250",
+     "title": "Unbowed: A Memoir",
+     "authors": "Wangari Maathai",
+     "slug": "unbowed-a-memoir"
+    },
+    {
+     "id": "reading-251",
+     "title": "One Day I Will Write About This Place: A Memoir",
+     "authors": "Binyavanga Wainaina",
+     "slug": "one-day-i-will-write-about-this-place-a-memoir"
+    },
+    {
+     "id": "reading-252",
+     "title": "Koreans in Minnesota",
+     "authors": "Sooh-Rhee Ryu",
+     "slug": "koreans-in-minnesota"
+    },
+    {
+     "id": "reading-253",
+     "title": "The Language of Blood: A Memoir",
+     "authors": "Jane Jeong Trenka",
+     "slug": "the-language-of-blood-a-memoir"
+    },
+    {
+     "id": "reading-254",
+     "title": "A History of Laos",
+     "authors": "Martin Stuart-Fox",
+     "slug": "a-history-of-laos"
+    },
+    {
+     "id": "reading-255",
+     "title": "How to Pronounce Knife: Stories",
+     "authors": "Souvankham Thammavongsa",
+     "slug": "how-to-pronounce-knife-stories"
+    },
+    {
+     "id": "reading-256",
+     "title": "Inventing Home: Emigration, Gender, and the Middle Class in Lebanon, 1870-1920",
+     "authors": "Akram Fouad Khater",
+     "slug": "inventing-home-emigration-gender-and-the-middle-class-in-lebanon-1870-1920"
+    },
+    {
+     "id": "reading-257",
+     "title": "House of Stone: A Memoir of Home, Family, and a Lost Middle East",
+     "authors": "Anthony Shadid",
+     "slug": "house-of-stone-a-memoir-of-home-family-and-a-lost-middle-east"
+    },
+    {
+     "id": "reading-258",
+     "title": "The House at Sugar Beach: In Search of a Lost African Childhood",
+     "authors": "Helene Cooper",
+     "slug": "the-house-at-sugar-beach-in-search-of-a-lost-african-childhood"
+    },
+    {
+     "id": "reading-259",
+     "title": "The Dragons, the Giant, the Women: A Memoir",
+     "authors": "Wayétu Moore",
+     "slug": "the-dragons-the-giant-the-women-a-memoir"
+    },
+    {
+     "id": "reading-260",
+     "title": "Mexicans in Minnesota",
+     "authors": "Dionicio Nodín Valdés",
+     "slug": "mexicans-in-minnesota"
+    },
+    {
+     "id": "reading-261",
+     "title": "The Distance Between Us: A Memoir",
+     "authors": "Reyna Grande",
+     "slug": "the-distance-between-us-a-memoir"
+    },
+    {
+     "id": "reading-262",
+     "title": "A History of Nigeria",
+     "authors": "Toyin Falola and Matthew M. Heaton",
+     "slug": "a-history-of-nigeria"
+    },
+    {
+     "id": "reading-263",
+     "title": "Americanah",
+     "authors": "Chimamanda Ngozi Adichie",
+     "slug": "americanah"
+    },
+    {
+     "id": "reading-264",
+     "title": "Puerto Rico: The Trials of the Oldest Colony in the World",
+     "authors": "José Trías Monge",
+     "slug": "puerto-rico-the-trials-of-the-oldest-colony-in-the-world"
+    },
+    {
+     "id": "reading-265",
+     "title": "When I Was Puerto Rican",
+     "authors": "Esmeralda Santiago",
+     "slug": "when-i-was-puerto-rican"
+    },
+    {
+     "id": "reading-266",
+     "title": "Unforgetting: A Memoir of Family, Migration, Gangs, and Revolution in the Americas",
+     "authors": "Roberto Lovato",
+     "slug": "unforgetting-a-memoir-of-family-migration-gangs-and-revolution-in-the-americas"
+    },
+    {
+     "id": "reading-267",
+     "title": "Solito: A Memoir",
+     "authors": "Javier Zamora",
+     "slug": "solito-a-memoir"
+    },
+    {
+     "id": "reading-268",
+     "title": "Thailand: A Short History",
+     "authors": "David K. Wyatt",
+     "slug": "thailand-a-short-history"
+    },
+    {
+     "id": "reading-269",
+     "title": "Sightseeing: Stories",
+     "authors": "Rattawut Lapcharoensap",
+     "slug": "sightseeing-stories"
+    },
+    {
+     "id": "reading-270",
+     "title": "The Gates of Europe: A History of Ukraine",
+     "authors": "Serhii Plokhy",
+     "slug": "the-gates-of-europe-a-history-of-ukraine"
+    },
+    {
+     "id": "reading-271",
+     "title": "The Rooster House: My Ukrainian Family Story",
+     "authors": "Victoria Belim",
+     "slug": "the-rooster-house-my-ukrainian-family-story"
+    },
+    {
+     "id": "reading-272",
+     "title": "The Best We Could Do: An Illustrated Memoir",
+     "authors": "Thi Bui",
+     "slug": "the-best-we-could-do-an-illustrated-memoir"
+    },
+    {
+     "id": "reading-273",
+     "title": "Sông I Sing",
+     "authors": "Bao Phi",
+     "slug": "song-i-sing"
+    },
+    {
+     "id": "reading-274",
+     "title": "Holding Our World Together: Ojibwe Women and the Survival of Community",
+     "authors": "Brenda J. Child",
+     "slug": "holding-our-world-together-ojibwe-women-and-the-survival-of-community"
+    },
+    {
+     "id": "reading-291",
+     "title": "Games without Rules: The Often-Interrupted History of Afghanistan",
+     "authors": "Tamim Ansary",
+     "slug": "games-without-rules-the-often-interrupted-history-of-afghanistan"
+    },
+    {
+     "id": "reading-292",
+     "title": "The Story of My Life: An Afghan Girl on the Other Side of the Sky",
+     "authors": "Farah Ahmedi and Tamim Ansary",
+     "slug": "the-story-of-my-life-an-afghan-girl-on-the-other-side-of-the-sky"
+    },
+    {
+     "id": "reading-293",
+     "title": "Freedom in Exile: The Autobiography of the Dalai Lama",
+     "authors": "Dalai Lama XIV (Tenzin Gyatso)",
+     "slug": "freedom-in-exile-the-autobiography-of-the-dalai-lama"
+    },
+    {
+     "id": "reading-294",
+     "title": "Coming Home to Tibet: A Memoir of Love, Loss, and Belonging",
+     "authors": "Tsering Wangmo Dhompa",
+     "slug": "coming-home-to-tibet-a-memoir-of-love-loss-and-belonging"
+    },
+    {
+     "id": "reading-295",
+     "title": "The Eritrean Struggle for Independence: Domination, Resistance, Nationalism, 1941-1993",
+     "authors": "Ruth Iyob",
+     "slug": "the-eritrean-struggle-for-independence-domination-resistance-nationalism-1941-19"
+    },
+    {
+     "id": "reading-296",
+     "title": "Nation as Network: Diaspora, Cyberspace, and Citizenship",
+     "authors": "Victoria Bernal",
+     "slug": "nation-as-network-diaspora-cyberspace-and-citizenship"
+    },
+    {
+     "id": "reading-297",
+     "title": "Sudan: Race, Religion, and Violence",
+     "authors": "Jok Madut Jok",
+     "slug": "sudan-race-religion-and-violence"
+    },
+    {
+     "id": "reading-298",
+     "title": "They Poured Fire on Us from the Sky: The True Story of Three Lost Boys from Sudan",
+     "authors": "Alephonsion Deng, Benson Deng, Benjamin Ajak, and Judy A. Bernstein",
+     "slug": "they-poured-fire-on-us-from-the-sky-the-true-story-of-three-lost-boys-from-sudan"
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "name": "Gender, LGBTQ+ and intersectional identity",
+   "readings": [
+    {
+     "id": "reading-164",
+     "title": "Feminism Is for Everybody: Passionate Politics",
+     "authors": "bell hooks",
+     "slug": "feminism-is-for-everybody-passionate-politics"
+    },
+    {
+     "id": "reading-165",
+     "title": "Hood Feminism: Notes from the Women That a Movement Forgot",
+     "authors": "Mikki Kendall",
+     "slug": "hood-feminism-notes-from-the-women-that-a-movement-forgot"
+    },
+    {
+     "id": "reading-166",
+     "title": "We Should All Be Feminists",
+     "authors": "Chimamanda Ngozi Adichie",
+     "slug": "we-should-all-be-feminists"
+    },
+    {
+     "id": "reading-167",
+     "title": "Redefining Realness: My Path to Womanhood, Identity, Love & So Much More",
+     "authors": "Janet Mock",
+     "slug": "redefining-realness-my-path-to-womanhood-identity-love-so-much-more"
+    },
+    {
+     "id": "reading-168",
+     "title": "Beyond the Gender Binary",
+     "authors": "Alok Vaid-Menon",
+     "slug": "beyond-the-gender-binary"
+    },
+    {
+     "id": "reading-169",
+     "title": "The Queer Advantage: Conversations with LGBTQ+ Leaders on the Power of Identity",
+     "authors": "Andrew Gelwicks",
+     "slug": "the-queer-advantage-conversations-with-lgbtq-leaders-on-the-power-of-identity"
+    },
+    {
+     "id": "reading-170",
+     "title": "A Queer History of the United States",
+     "authors": "Michael Bronski",
+     "slug": "a-queer-history-of-the-united-states"
+    },
+    {
+     "id": "reading-171",
+     "title": "Transgender History",
+     "authors": "Susan Stryker",
+     "slug": "transgender-history"
+    },
+    {
+     "id": "reading-172",
+     "title": "This Bridge Called My Back: Writings by Radical Women of Color",
+     "authors": "Cherríe Moraga and Gloria Anzaldúa (editors)",
+     "slug": "this-bridge-called-my-back-writings-by-radical-women-of-color"
+    },
+    {
+     "id": "reading-173",
+     "title": "Borderlands/La Frontera: The New Mestiza",
+     "authors": "Gloria Anzaldúa",
+     "slug": "borderlands-la-frontera-the-new-mestiza"
+    },
+    {
+     "id": "reading-174",
+     "title": "Pedagogy of the Oppressed",
+     "authors": "Paulo Freire",
+     "slug": "pedagogy-of-the-oppressed"
+    },
+    {
+     "id": "reading-175",
+     "title": "Teaching to Transgress: Education as the Practice of Freedom",
+     "authors": "bell hooks",
+     "slug": "teaching-to-transgress-education-as-the-practice-of-freedom"
+    }
+   ]
+  },
+  {
+   "number": 8,
+   "name": "Allyship, dialogue and personal growth",
+   "readings": [
+    {
+     "id": "reading-176",
+     "title": "Inclusion Revolution: The Essential Guide to Dismantling Racial Inequity in the Workplace",
+     "authors": "Daisy Auger-Domínguez",
+     "slug": "inclusion-revolution-the-essential-guide-to-dismantling-racial-inequity-in-the-w"
+    },
+    {
+     "id": "reading-177",
+     "title": "Becoming an Ally: Breaking the Cycle of Oppression",
+     "authors": "Anne Bishop",
+     "slug": "becoming-an-ally-breaking-the-cycle-of-oppression"
+    },
+    {
+     "id": "reading-178",
+     "title": "Better Allies: Everyday Actions to Create Inclusive, Engaging Workplaces",
+     "authors": "Karen Catlin",
+     "slug": "better-allies-everyday-actions-to-create-inclusive-engaging-workplaces"
+    },
+    {
+     "id": "reading-179",
+     "title": "Do the Work!: An Antiracist Activity Book",
+     "authors": "W. Kamau Bell and Kate Schatz",
+     "slug": "do-the-work-an-antiracist-activity-book"
+    },
+    {
+     "id": "reading-180",
+     "title": "How We Fight White Supremacy: A Field Guide to Black Resistance",
+     "authors": "Akiba Solomon and Kenrya Rankin (editors)",
+     "slug": "how-we-fight-white-supremacy-a-field-guide-to-black-resistance"
+    },
+    {
+     "id": "reading-181",
+     "title": "Crucial Conversations: Tools for Talking When Stakes Are High",
+     "authors": "Kerry Patterson, Joseph Grenny, Ron McMillan, and Al Switzler",
+     "slug": "crucial-conversations-tools-for-talking-when-stakes-are-high"
+    },
+    {
+     "id": "reading-182",
+     "title": "Difficult Conversations: How to Discuss What Matters Most",
+     "authors": "Douglas Stone, Bruce Patton, and Sheila Heen",
+     "slug": "difficult-conversations-how-to-discuss-what-matters-most"
+    },
+    {
+     "id": "reading-183",
+     "title": "I Never Thought of It That Way: How to Have Fearlessly Curious Conversations in Dangerously Divided Times",
+     "authors": "Mónica Guzmán",
+     "slug": "i-never-thought-of-it-that-way-how-to-have-fearlessly-curious-conversations-in-d"
+    },
+    {
+     "id": "reading-184",
+     "title": "Conflicted: How Productive Disagreements Lead to Better Outcomes",
+     "authors": "Ian Leslie",
+     "slug": "conflicted-how-productive-disagreements-lead-to-better-outcomes"
+    },
+    {
+     "id": "reading-185",
+     "title": "Trauma Stewardship: An Everyday Guide to Caring for Self While Caring for Others",
+     "authors": "Laura van Dernoot Lipsky with Connie Burk",
+     "slug": "trauma-stewardship-an-everyday-guide-to-caring-for-self-while-caring-for-others"
+    }
+   ]
+  },
+  {
+   "number": 9,
+   "name": "Public sector, health and human services equity",
+   "readings": [
+    {
+     "id": "reading-186",
+     "title": "Social Equity and Public Administration: Origins, Developments, and Applications",
+     "authors": "H. George Frederickson",
+     "slug": "social-equity-and-public-administration-origins-developments-and-applications"
+    },
+    {
+     "id": "reading-187",
+     "title": "Justice for All: Promoting Social Equity in Public Administration",
+     "authors": "Norman J. Johnson and James H. Svara (editors)",
+     "slug": "justice-for-all-promoting-social-equity-in-public-administration"
+    },
+    {
+     "id": "reading-188",
+     "title": "Achieving Social Equity: From Problems to Solutions",
+     "authors": "Mary E. Guy and Sean A. McCandless (editors)",
+     "slug": "achieving-social-equity-from-problems-to-solutions"
+    },
+    {
+     "id": "reading-189",
+     "title": "Diversity and Public Administration: Theory, Issues, and Perspectives",
+     "authors": "Mitchell F. Rice (editor)",
+     "slug": "diversity-and-public-administration-theory-issues-and-perspectives"
+    },
+    {
+     "id": "reading-190",
+     "title": "The Health Gap: The Challenge of an Unequal World",
+     "authors": "Michael Marmot",
+     "slug": "the-health-gap-the-challenge-of-an-unequal-world"
+    },
+    {
+     "id": "reading-191",
+     "title": "The Death Gap: How Inequality Kills",
+     "authors": "David A. Ansell",
+     "slug": "the-death-gap-how-inequality-kills"
+    },
+    {
+     "id": "reading-192",
+     "title": "Under the Skin: The Hidden Toll of Racism on American Lives and on the Health of Our Nation",
+     "authors": "Linda Villarosa",
+     "slug": "under-the-skin-the-hidden-toll-of-racism-on-american-lives-and-on-the-health-of"
+    },
+    {
+     "id": "reading-193",
+     "title": "Dying of Whiteness: How the Politics of Racial Resentment Is Killing America's Heartland",
+     "authors": "Jonathan M. Metzl",
+     "slug": "dying-of-whiteness-how-the-politics-of-racial-resentment-is-killing-america-s-he"
+    },
+    {
+     "id": "reading-194",
+     "title": "Evicted: Poverty and Profit in the American City",
+     "authors": "Matthew Desmond",
+     "slug": "evicted-poverty-and-profit-in-the-american-city"
+    },
+    {
+     "id": "reading-195",
+     "title": "Poverty, by America",
+     "authors": "Matthew Desmond",
+     "slug": "poverty-by-america"
+    },
+    {
+     "id": "reading-196",
+     "title": "Administrative Burden: Policymaking by Other Means",
+     "authors": "Pamela Herd and Donald P. Moynihan",
+     "slug": "administrative-burden-policymaking-by-other-means"
+    },
+    {
+     "id": "reading-197",
+     "title": "Street-Level Bureaucracy: Dilemmas of the Individual in Public Services",
+     "authors": "Michael Lipsky",
+     "slug": "street-level-bureaucracy-dilemmas-of-the-individual-in-public-services"
+    },
+    {
+     "id": "reading-198",
+     "title": "Recoding America: Why Government Is Failing in the Digital Age and How We Can Do Better",
+     "authors": "Jennifer Pahlka",
+     "slug": "recoding-america-why-government-is-failing-in-the-digital-age-and-how-we-can-do"
+    },
+    {
+     "id": "reading-199",
+     "title": "Cultural Diversity in Health and Illness",
+     "authors": "Rachel E. Spector",
+     "slug": "cultural-diversity-in-health-and-illness"
+    },
+    {
+     "id": "reading-200",
+     "title": "Culturally Competent Practice: A Framework for Growth and Action",
+     "authors": "Doman Lum",
+     "slug": "culturally-competent-practice-a-framework-for-growth-and-action"
+    },
+    {
+     "id": "reading-287",
+     "title": "Writing for Busy Readers: Communicate More Effectively in the Real World",
+     "authors": "Todd Rogers and Jessica Lasky-Fink",
+     "slug": "writing-for-busy-readers-communicate-more-effectively-in-the-real-world"
+    },
+    {
+     "id": "reading-288",
+     "title": "Letting Go of the Words: Writing Web Content that Works",
+     "authors": "Janice (Ginny) Redish",
+     "slug": "letting-go-of-the-words-writing-web-content-that-works"
+    },
+    {
+     "id": "reading-289",
+     "title": "Found in Translation: How Language Shapes Our Lives and Transforms the World",
+     "authors": "Nataly Kelly and Jost Zetzsche",
+     "slug": "found-in-translation-how-language-shapes-our-lives-and-transforms-the-world"
+    },
+    {
+     "id": "reading-290",
+     "title": "Translating Childhoods: Immigrant Youth, Language, and Culture",
+     "authors": "Marjorie Faulstich Orellana",
+     "slug": "translating-childhoods-immigrant-youth-language-and-culture"
+    }
+   ]
+  }
+ ],
+ "pathways": [
+  {
+   "section": 1,
+   "title": "Understand a pattern before choosing a response",
+   "question": "What makes an inequity more than an isolated incident?",
+   "tryIt": "Choose a practice situation. Separate what happened, possible explanations and what you would need to learn. Compare two authors’ explanations without assuming they use the same definitions.",
+   "check": "Can you distinguish an observation from an interpretation? What evidence or perspective could change your explanation?",
+   "course": {
+    "title": "Anti-Racism as Ordinary Work",
+    "slug": "anti-racism-resource"
+   },
+   "tool": {
+    "title": "Explore the Equity Analysis Toolkit",
+    "href": "/learn/equity-toolkit/practice"
+   }
+  },
+  {
+   "section": 2,
+   "title": "Make everyday work more inclusive",
+   "question": "Who has access to opportunities, support and influence on your team?",
+   "tryIt": "Choose one routine, such as sharing development opportunities. Read two different perspectives, then describe a change that makes the opportunity clearer and more accessible. Include how people could raise a concern.",
+   "check": "Would the change help people who are less connected to informal networks? How would you find out without asking someone to represent a whole group?",
+   "course": {
+    "title": "Career Mentorship and Sponsorship",
+    "slug": "career-mentorship-and-sponsorship"
+   },
+   "tool": {
+    "title": "Find support for your next step",
+    "href": "/support"
+   }
+  },
+  {
+   "section": 3,
+   "title": "Connect a change with the result you want",
+   "question": "How will you know whether a change helps?",
+   "tryIt": "Choose a practice improvement. Describe the intended outcome, the reason you think the change will help and an alternative explanation. Use a reading to challenge one assumption, then decide what evidence to seek.",
+   "check": "Does your measure show a change in people’s experience, or only the amount of activity? Who could be missing from the information?",
+   "course": {
+    "title": "From Good Intentions to Better Outcomes",
+    "slug": "outcomes-not-intentions"
+   },
+   "tool": {
+    "title": "Plan how to learn from results",
+    "href": "/practice/measurement"
+   }
+  },
+  {
+   "section": 4,
+   "title": "Begin with autonomy and access",
+   "question": "Where do routines or environments restrict a person’s choices?",
+   "tryIt": "Use a practice service experience. Identify a barrier and a choice the person should be able to make. Compare a first-person account with a design or policy perspective, then plan how people affected would shape the response.",
+   "check": "Have you separated the person’s preferences from your assumptions? Does the response expand meaningful choice rather than simply make administration easier?",
+   "course": {
+    "title": "Disability and Language Access Together",
+    "slug": "disability-and-language"
+   },
+   "tool": {
+    "title": "Plan accessible and responsive communication",
+    "href": "/practice/clas"
+   }
+  },
+  {
+   "section": 5,
+   "title": "Ask before assuming",
+   "question": "How can you understand another person’s preferences without relying on a cultural stereotype?",
+   "tryIt": "Compare two readings about culture or communication. Write an open question for a practice interaction and identify one assumption you need to set aside. Consider language access and how the person can correct your understanding.",
+   "check": "Could your question be answered in more than one way? Are you treating a broad cultural pattern as a prediction about an individual?",
+   "course": {
+    "title": "Cultural Humility in Everyday Practice",
+    "slug": "cultural-humility-vs-checklist"
+   },
+   "tool": {
+    "title": "Use the communication and access guidance",
+    "href": "/practice/clas"
+   }
+  },
+  {
+   "section": 6,
+   "title": "Connect history with the present carefully",
+   "question": "What history might help explain a current experience or institutional practice?",
+   "tryIt": "Choose a reading about history or lived experience. Identify a specific connection to a question in your work, then distinguish the author’s account, your interpretation and what needs further evidence. Compare another account before drawing conclusions.",
+   "check": "Have you avoided treating one memoir as everyone’s experience? What local evidence and community perspectives would strengthen or challenge the connection?",
+   "course": {
+    "title": "Racial Equity in Minnesota Human Services",
+    "slug": "how-it-shows-up-in-minnesota-human-services"
+   },
+   "tool": {
+    "title": "Explore Minnesota communities",
+    "href": "/minnesota-communities"
+   }
+  },
+  {
+   "section": 7,
+   "title": "Notice overlapping barriers",
+   "question": "Whose experience is overlooked when a service assumes everyone has the same family, identity or circumstances?",
+   "tryIt": "Use a practice form, meeting or service interaction. Identify an assumption about gender, family or identity. Compare readings and propose a way to ask only what is necessary while respecting the person’s choices and privacy.",
+   "check": "Does the change reduce an avoidable barrier without asking people to disclose more than needed? Whose perspective would help you evaluate it?",
+   "course": {
+    "title": "LGBTQ+ Inclusion in Disability Services",
+    "slug": "lgbtq-inclusion-in-disability-services"
+   },
+   "tool": {
+    "title": "Consider the change with the Equity Analysis Toolkit",
+    "href": "/learn/equity-toolkit/practice"
+   }
+  },
+  {
+   "section": 8,
+   "title": "Turn reflection into a useful conversation",
+   "question": "How can you respond to a concern with curiosity and accountability?",
+   "tryIt": "Choose a practice concern raised by a colleague. Compare two approaches from the readings. Practice acknowledging the concern, asking an open question and naming a follow-up action without requiring the colleague to teach you everything.",
+   "check": "Does your response make room for disagreement? Have you promised something you can actually follow through on?",
+   "course": {
+    "title": "Conflict at Work: Resolving Disagreements and Getting Support",
+    "slug": "conflict-at-work"
+   },
+   "tool": {
+    "title": "Find the appropriate support",
+    "href": "/support"
+   }
+  },
+  {
+   "section": 9,
+   "title": "Follow a policy into someone’s experience",
+   "question": "What does a person actually have to do to receive a service?",
+   "tryIt": "Trace a practice service request. Identify learning, time, documentation and emotional demands. Use different readings to compare possible improvements, and check the relevant policy before recommending a change.",
+   "check": "Have you distinguished an official requirement from a local habit? Who could be excluded by the proposed alternative, and how would you learn whether it helped?",
+   "course": {
+    "title": "DHS Equity Analysis Toolkit",
+    "slug": "dhs-equity-analysis-toolkit"
+   },
+   "tool": {
+    "title": "Try the service-notice example",
+    "href": "/learn/readings/practice/service-notice"
+   }
+  }
+ ]
+}

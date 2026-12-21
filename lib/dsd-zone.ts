@@ -28,12 +28,11 @@
  */
 export const ORIGINAL_APPLICATION_GROUPS: ReadonlyArray<{ step: number; group: string; prefixes: readonly string[] }> = [
   { step: 2, group: "Ask's voice", prefixes: ["/api/ask/read-aloud", "/api/ask/voice", "/api/ask/transcribe", "/api/ask/export"] },
-  { step: 4, group: "Old course, lesson, reading, library, resource, policy, share, podcast and search addresses", prefixes: ["/courses", "/c", "/ci", "/learn/readings", "/library", "/resources", "/community-outreach/policies", "/share", "/podcasts", "/source-reading", "/search"] },
   { step: 6, group: "Small reference pages", prefixes: ["/understanding-dhs", "/approaches-to-equity", "/equity-framework", "/equity-policy", "/program", "/data/equity-baseline", "/employee-resource-groups", "/team-kits", "/learn/tribal-referral", "/support/right-person", "/support/directory", "/support/share-result", "/support/request", "/support/track"] },
   // /learn/clas and /learn/intercultural (the hubs, step 7) stay on this line with it; their lessons, job aids and the
   // CLAS collection moved at step 9 and answer from this application first.
   { step: 7, group: "Learn hub pages, learning paths and growth areas", prefixes: ["/learn/collections", "/learn/paths", "/learn/cultural-intelligence", "/learn/emotions-and-values", "/learn/diversity", "/learn/collaboration", "/learn/community-connections", "/learn/core-15", "/learn/engagement-resources", "/learn/clas", "/learn/intercultural", "/paths", "/growth", "/domains", "/areas/work"] },
-  // Also covers /community-outreach/policies (step 4) until this line goes.
+  // /community-outreach/policies/<id> is answered by this application (step 4) before this line is consulted.
   { step: 8, group: "Community outreach", prefixes: ["/community-outreach"] },
   // The recordings themselves are under /learning, in the last line.
   { step: 10, group: "Self-directed player", prefixes: ["/learn/self-directed", "/learning/self-directed"] },

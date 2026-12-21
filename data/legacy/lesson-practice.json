@@ -1,0 +1,2463 @@
+{
+ "about": "Practice examples, conversations and timelines the original application's lesson player showed beside these lessons (its components/multimedia, main at 82db8e3f), wording as written. Shown on the lesson's /r/ page by components/lesson-practice.tsx (one-codebase step 4). Recordings keep their addresses.",
+ "lessons": [
+  {
+   "courseId": "mobility-acting-promotion",
+   "lessonId": "mo-acting",
+   "kicker": "Practice working example",
+   "title": "Follow an acting opportunity beyond the hallway",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "In this practice example, an acting assignment is mentioned to one colleague between meetings. The team examines the channel before making the offer."
+    },
+    {
+     "kind": "steps",
+     "ordered": true,
+     "items": [
+      {
+       "title": "Who heard?",
+       "text": "Only the colleague in the hallway knows the assignment exists.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "The channel has already narrowed access. Record who could learn about the opportunity through this route."
+       }
+      },
+      {
+       "title": "Check the permitted route",
+       "text": "The responsible hiring or labor contact confirms the process for this assignment.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Use a documented notice where permitted. If the applicable process limits posting, record the actual limit; do not invent a universal posting requirement."
+       }
+      },
+      {
+       "title": "Make the offer workable",
+       "text": "Confirm the duties, classification, pay, time and coverage of existing work.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Ask how the experience will be recognized later. Coverage is assigned work, not something another colleague silently absorbs."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "Where would someone outside the usual conversation learn about this assignment?"
+    },
+    {
+     "kind": "p",
+     "text": "Draft a notice-and-support note naming the channel, process contact, workload coverage and recognition."
+    }
+   ]
+  },
+  {
+   "courseId": "facilitators-guide-equity-inclusion-curriculum",
+   "lessonId": "fg-access",
+   "kicker": "Practice working example",
+   "title": "Test the session from both sides of the connection",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "A practice hybrid workshop has a room microphone and a remote connection. Compare what each participant can actually use before the discussion starts."
+    },
+    {
+     "kind": "steps",
+     "ordered": false,
+     "items": [
+      {
+       "title": "In the room",
+       "text": "Materials are readable, paths are clear, and the microphone carries every contribution.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "Test a voice from the far side of the room. A facilitator's working microphone does not establish that participants can hear one another."
+       }
+      },
+      {
+       "title": "Joining remotely",
+       "text": "Shared materials, captions and a way to contribute are available together.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "Join through the participant link to test them. A room-only screen or discussion can leave remote colleagues outside the decision."
+       }
+      },
+      {
+       "title": "When access fails",
+       "text": "Pause the discussion, explain the next step, and restore a usable way to participate.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "A later summary cannot give back the opportunity to shape a decision already made. Keep that decision open while resolving the failure."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "A remote colleague sees captions but cannot hear questions from the room. What must happen before the group decides?"
+    },
+    {
+     "kind": "p",
+     "text": "Record one test from each perspective and who will pause the session if it fails."
+    }
+   ]
+  },
+  {
+   "courseId": "equity-inclusion-leadership-and-systems",
+   "lessonId": "ei-measure",
+   "kicker": "Practice working example",
+   "title": "Read a process dashboard without grading colleagues",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "This practice monthly review contains three process indicators. Each number describes work records, not employees or their beliefs."
+    },
+    {
+     "kind": "steps",
+     "ordered": true,
+     "items": [
+      {
+       "title": "Analysis before approval: 6 of 8 packets",
+       "text": "Six packets included an equity analysis before the decision. Two did not.",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "The denominator is eight approval packets in the example month. This measures timing and presence; examine the analysis itself before claiming quality or benefit."
+       }
+      },
+      {
+       "title": "Second channel used: 12 of 30 requests",
+       "text": "Twelve requests used the phone option; eighteen used the portal.",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "Use is not proof of access. Ask whether people completed their intended task, including people who could not reach either channel."
+       }
+      },
+      {
+       "title": "Requested-language completion: unavailable",
+       "text": "The example records do not connect requested language with completion.",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "Unavailable is not zero. Identify whether an appropriate source could answer the question; do not guess from names or appearance."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "Which indicator can show that a process exists, and which evidence would you still need to judge whether it works?"
+    },
+    {
+     "kind": "p",
+     "text": "Write one indicator with its denominator, period, evidence limit and next question in the lesson notes."
+    }
+   ]
+  },
+  {
+   "courseId": "from-noticing-to-shifting",
+   "lessonId": "sh-meeting",
+   "kicker": "Practice working example",
+   "title": "Compare two invitations to the same decision",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "These practice invitations concern a draft service form. The revision changes the conditions for participation."
+    },
+    {
+     "kind": "steps",
+     "ordered": false,
+     "items": [
+      {
+       "title": "The first invitation",
+       "text": "Join tomorrow at noon. Register in the portal. We will show the form during the meeting and approve it at the end.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "The invitation assumes portal access, availability at noon and enough time to read while discussing. It offers no way to request communication support or contribute beforehand."
+       }
+      },
+      {
+       "title": "A revision to confirm",
+       "text": "We are reviewing the draft form before approval. The draft is attached in a usable format. You may join through the meeting link or phone, send comments beforehand, and contact the organizer about access arrangements.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "Add the actual date, contacts, working connection details and confirmed arrangements before sending. Choose timing that leaves enough preparation time; a second channel must really work."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "What does the second invitation allow a participant to influence that the first makes harder?"
+    },
+    {
+     "kind": "p",
+     "text": "Draft one invitation line that names the open decision and a usable way to contribute."
+    }
+   ]
+  },
+  {
+   "courseId": "the-record",
+   "lessonId": "rec-how-we-know",
+   "kicker": "Practice working example",
+   "title": "Match the claim to the method",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "These three practice study cards examine different evidence. Compare the observation with the conclusion it can support."
+    },
+    {
+     "kind": "steps",
+     "ordered": false,
+     "items": [
+      {
+       "title": "Randomized audit",
+       "text": "Otherwise matched practice applications are randomly assigned different signals; the study compares responses.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "A well-designed audit can test the effect of the manipulated signal in the studied setting. It does not establish every cause across other places, times or stages."
+       }
+      },
+      {
+       "title": "Administrative records",
+       "text": "A service dataset shows longer recorded waits for one group.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "The difference matters, but the records alone may not identify the mechanism. Check definitions, missing records, process steps and other evidence."
+       }
+      },
+      {
+       "title": "Attitude survey",
+       "text": "Respondents describe what they believe about service fairness.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "These are reported views among respondents. They do not directly measure whether an evening portal submission succeeds or how nonrespondents experienced it."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "A packet says a survey proves the portal is accessible. Which observation is missing?"
+    },
+    {
+     "kind": "p",
+     "text": "Write a narrower supported claim and a second source that could help answer the practical question."
+    }
+   ]
+  },
+  {
+   "courseId": "dhs-equity-analysis-toolkit",
+   "lessonId": "ea-eight-step-loop",
+   "kicker": "Practice working example",
+   "title": "Carry the visit-request example through the decision",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "This practice continuation applies the lesson's toolkit discussion to an online visit request. Use the original toolkit for its complete method and applicable requirements."
+    },
+    {
+     "kind": "steps",
+     "ordered": true,
+     "items": [
+      {
+       "title": "Benefits, burdens and a change",
+       "text": "The portal offers flexible submission but assumes a usable connection. A staffed phone route is proposed.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Describe who raised the barrier and what the phone route changes. A promise to monitor does not itself create the route."
+       }
+      },
+      {
+       "title": "Impact statement",
+       "text": "The proposal would let people submit the same request by phone during confirmed staffed hours.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Keep the statement specific to this proposal. Do not claim access improved before the route exists and people have used it."
+       }
+      },
+      {
+       "title": "Accountability and alignment",
+       "text": "Identify who can authorize the arrangement, who will respond to feedback, and when it will be reviewed.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Check the proposal with relevant equity and policy contacts. A role on this example is not a real person's agreement."
+       }
+      },
+      {
+       "title": "Resources and sustainability",
+       "text": "Staffing and funding are not yet confirmed in this example.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Record the route as proposed. Resolve capacity, hours, language support and evidence collection before presenting it as available."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "What must change in the packet when the phone route has no confirmed staffing?"
+    },
+    {
+     "kind": "p",
+     "text": "Draft a specific impact statement with an explicit unresolved resource and the next decision needed."
+    }
+   ]
+  },
+  {
+   "courseId": "family-and-natural-support-systems",
+   "lessonId": "fn-circle-respite-loop",
+   "kicker": "Practice working example",
+   "title": "Draw the circle around the person's choices",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "In this example, a person chooses whom to involve in planning travel to a weekly activity. Each offer has a boundary."
+    },
+    {
+     "kind": "steps",
+     "ordered": false,
+     "items": [
+      {
+       "title": "The person's goal",
+       "text": "I want to go to the activity on Sundays and Wednesdays. I want my sister in this planning conversation.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "The person names both the goal and the participant. A relationship does not automatically grant permission to involve someone."
+       }
+      },
+      {
+       "title": "The sister's offer",
+       "text": "I can offer a ride on Sundays this month. I cannot cover Wednesday evenings.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "Record the offer as stated. Do not convert a Sunday offer into an expectation of ongoing unpaid availability."
+       }
+      },
+      {
+       "title": "The open part of the plan",
+       "text": "Wednesday transport and a backup for Sunday still need agreement.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "Keep the gap visible. Discuss options with the person and relevant support contact, then agree how and when to revisit the plan."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "Which part of this circle would become an unagreed assignment if the plan simply said 'family provides transport'?"
+    },
+    {
+     "kind": "p",
+     "text": "Record the goal, each agreed offer, the uncovered need and a review point in the lesson notes."
+    }
+   ]
+  },
+  {
+   "courseId": "lgbtq-inclusion-in-disability-services",
+   "lessonId": "lg-name-and-privacy-loop",
+   "kicker": "Practice working example",
+   "title": "Follow a stated preference through the daily record",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "In this practice example, Alex asks staff to use Alex in daily contact and asks them not to announce a private conversation to the household."
+    },
+    {
+     "kind": "steps",
+     "ordered": true,
+     "items": [
+      {
+       "title": "Confirm the request",
+       "text": "Ask Alex which name to use in this contact and what information may be shared with whom.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Do not infer preferences from appearance or make one conversation a blanket consent. Explain any relevant limits through the appropriate process."
+       }
+      },
+      {
+       "title": "Correct the usable record",
+       "text": "Use the relevant record process so the daily contact list reflects the confirmed name.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Distinguish a daily display from records with separate requirements. Confirm the right process rather than silently changing unrelated records."
+       }
+      },
+      {
+       "title": "Share only what the work needs",
+       "text": "Give the next staff member the confirmed contact preference without broadcasting the private account.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Check authority and need before sharing. A household relationship does not by itself answer who should receive private information."
+       }
+      },
+      {
+       "title": "Check at a transition",
+       "text": "When a new staff member joins, confirm that the contact preference still works for Alex.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "A change in staff is a reason to check the handoff, not to require Alex to retell a personal history."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "What is the difference between correcting a daily name field and sending a household-wide announcement?"
+    },
+    {
+     "kind": "p",
+     "text": "Draft a minimal handoff containing the confirmed preference, relevant record and review trigger."
+    }
+   ]
+  },
+  {
+   "courseId": "employment-first-and-economic-inclusion",
+   "lessonId": "ef-first-option-loop",
+   "kicker": "Practice working example",
+   "title": "Keep the person's employment choice visible",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "In this example, a person wants to explore paid work and is worried about benefits. The question opens a planning conversation; it does not settle their eligibility or choice."
+    },
+    {
+     "kind": "steps",
+     "ordered": true,
+     "items": [
+      {
+       "title": "Explore the interest",
+       "text": "Ask what work the person wants to try and what they would like to learn about it.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Arrange a relevant real-world exploration where appropriate. Do not interpret a benefits concern as a refusal to work."
+       }
+      },
+      {
+       "title": "Bring the benefits question to qualified support",
+       "text": "Help identify the appropriate benefits-planning contact and prepare the person's questions.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Do not promise a financial result. The person's circumstances need qualified, current advice."
+       }
+      },
+      {
+       "title": "Choose the next phase",
+       "text": "Discuss where the work belongs in Engage, Plan, Find or Keep, using the lesson's framework.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "The phase follows the person's situation. It is not an automatic assignment based on disability or service history."
+       }
+      },
+      {
+       "title": "Record and return",
+       "text": "Record the person's choice, agreed support and a point to review what they learned.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "A referral is an action, not proof that an appointment happened or the person's concern was resolved."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "What would you record if the person wants more benefits information before choosing a next employment step?"
+    },
+    {
+     "kind": "p",
+     "text": "Write the person's question, appropriate support, agreed next action and review point."
+    }
+   ]
+  },
+  {
+   "courseId": "change-management-bringing-people-along",
+   "lessonId": "c61-along-loop",
+   "kicker": "Practice working example",
+   "title": "Follow a counter change from draft to repair",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "In this example, a team is changing how visitors request a callback. This timeline keeps input connected to a decision and a response."
+    },
+    {
+     "kind": "steps",
+     "ordered": true,
+     "items": [
+      {
+       "title": "While the draft is open",
+       "text": "Explain what would start and stop, then ask staff and affected people what the proposal misses.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Name what can still change. Inviting input after implementation is a different kind of conversation."
+       }
+      },
+      {
+       "title": "Before the public announcement",
+       "text": "Prepare the staff who will explain and use the new process.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Test the actual instructions and fallback. An announcement should not be the first time the counter team encounters the procedure."
+       }
+      },
+      {
+       "title": "When a failure is reported",
+       "text": "A caller says the new callback window does not work with their shift.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Treat this as evidence to investigate. Check whether another window or channel can work instead of assuming resistance to change."
+       }
+      },
+      {
+       "title": "After the repair",
+       "text": "Explain what changed, what remains unresolved and how to report another problem.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Return the answer to the people who contributed. A repair entry without report-back leaves them guessing."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "At which point can the reported shift conflict still change the procedure?"
+    },
+    {
+     "kind": "p",
+     "text": "Draft a report-back note naming the issue, response, remaining limit and next review."
+    }
+   ]
+  },
+  {
+   "courseId": "accessibility-as-leadership-responsibility",
+   "lessonId": "a9-four-doors",
+   "kicker": "Practice working example",
+   "title": "Work back from a usable town hall",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "A practice town hall is ten days away. The requested interpreter arrangement cannot yet be confirmed for that date. Compare the connected planning decisions."
+    },
+    {
+     "kind": "steps",
+     "ordered": false,
+     "items": [
+      {
+       "title": "Time and tools",
+       "text": "Check the booking lead time, accessible materials and the equipment people will use together.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "A date in an invitation is not evidence of a confirmed arrangement. Discuss a different date or workable format when the needed support is unavailable."
+       }
+      },
+      {
+       "title": "Talk and team",
+       "text": "Agree how contributions, questions and interpretation will fit, and who will respond if access fails.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "Leave enough time for actual participation. Assign the response to a role with authority to pause or adjust the event."
+       }
+      },
+      {
+       "title": "The readiness decision",
+       "text": "Confirm with the participant whether the combined arrangement is usable before declaring the event ready.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "One working piece cannot compensate for another missing one. A recording afterward does not restore influence over a live decision."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "What should the organizer resolve before sending a 'fully accessible' announcement?"
+    },
+    {
+     "kind": "p",
+     "text": "Record the unresolved arrangement, available options, responsible role and confirmation point."
+    }
+   ]
+  },
+  {
+   "courseId": "cultural-intelligence-somali",
+   "lessonId": "ci-somali-household-4",
+   "kicker": "Practice working example",
+   "title": "Let the person explain the name fields",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "The person in this example gives the name Hodan Yusuf Ali. The example does not establish a naming rule for everyone; the person's explanation drives the entry."
+    },
+    {
+     "kind": "steps",
+     "ordered": true,
+     "items": [
+      {
+       "title": "Name as provided",
+       "text": "Hodan Yusuf Ali — please use Hodan when speaking with me.",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "Keep the provided spelling while confirming pronunciation and preferred use. Do not shorten the name for staff convenience."
+       }
+      },
+      {
+       "title": "The form's assumption",
+       "text": "First name / middle name / family surname are mandatory fields.",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "The labels assume a structure the person may not use. Ask how their names should be recorded and check the system's approved filing guidance."
+       }
+      },
+      {
+       "title": "Before saving",
+       "text": "Read back the proposed entry and explain how it will appear in the relevant record.",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "Resolve a field constraint through the appropriate support route. Do not invent a family surname or change other household members to match."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "Which question belongs before entering Ali as a family surname?"
+    },
+    {
+     "kind": "p",
+     "text": "Draft a respectful confirmation question and a note describing the field constraint to resolve."
+    }
+   ]
+  },
+  {
+   "courseId": "cultural-intelligence-amharic",
+   "lessonId": "ci-amharic-household-4",
+   "kicker": "Practice working example",
+   "title": "Check the relationship between the name and the field",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "In this practice conversation, Selam Tesfaye explains that Tesfaye is her father's given name. Use her account rather than a form's assumption."
+    },
+    {
+     "kind": "steps",
+     "ordered": true,
+     "items": [
+      {
+       "title": "The person's explanation",
+       "text": "My name is Selam Tesfaye. Tesfaye is my father's given name.",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "Confirm spelling, pronunciation and preferred address with Selam. The example is not a rule to impose on another person."
+       }
+      },
+      {
+       "title": "The household record",
+       "text": "The form expects a parent and child to share a family surname.",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "A difference between their names does not by itself establish an error or misrepresentation. Confirm each person's name separately."
+       }
+      },
+      {
+       "title": "The filing question",
+       "text": "How should your name appear here, and what guidance does this record system require?",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "Explain and resolve the field constraint through the appropriate process. Do not silently rewrite a name to fit a U.S. surname pattern."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "What evidence do you actually have when a parent and child's names differ?"
+    },
+    {
+     "kind": "p",
+     "text": "Write a confirmation question and identify the filing guidance needed before saving."
+    }
+   ]
+  },
+  {
+   "courseId": "cultural-intelligence-arabic",
+   "lessonId": "ci-arabic-orientation-1",
+   "kicker": "Practice working example",
+   "title": "Turn a language label into a usable arrangement",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "A practice appointment request says Arabic. That is a starting point for confirmation, not a complete booking instruction."
+    },
+    {
+     "kind": "steps",
+     "ordered": true,
+     "items": [
+      {
+       "title": "Confirm spoken communication",
+       "text": "Ask which language and spoken variety the person wants for this appointment.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Religion, a country label or another household member's preference cannot answer this question."
+       }
+      },
+      {
+       "title": "Confirm the materials",
+       "text": "Ask what written language and format the person can use for the appointment information.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Spoken and written preferences need separate confirmation. A language label does not establish reading preference."
+       }
+      },
+      {
+       "title": "Confirm the booking",
+       "text": "Arrange qualified support through the appropriate process and check that the match works for the person.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Keep a responsible contact for a mismatch or failed connection. A referral marked Arabic is not proof that the arrangement is usable."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "Which question remains unanswered by the word Arabic on the referral?"
+    },
+    {
+     "kind": "p",
+     "text": "Draft a request with separate spoken, written and booking-confirmation fields."
+    }
+   ]
+  },
+  {
+   "courseId": "cultural-intelligence-burmese",
+   "lessonId": "ci-burmese-orientation-1",
+   "kicker": "Practice working example",
+   "title": "Correct the booking when the umbrella label is wrong",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "A practice referral lists Burmese in a combined country/language field. The person requests Hakha Chin for the conversation."
+    },
+    {
+     "kind": "steps",
+     "ordered": true,
+     "items": [
+      {
+       "title": "The incoming label",
+       "text": "Country/language: Burmese.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "The combined field does not tell you which language the person wants. Do not let it override a stated request."
+       }
+      },
+      {
+       "title": "The confirmed request",
+       "text": "The person asks for Hakha Chin and confirms that this is the language needed for the appointment.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Ask using a workable communication method. Do not require the person to accept Burmese because that label arrived first."
+       }
+      },
+      {
+       "title": "The corrected arrangement",
+       "text": "The booking contact updates the request and confirms qualified support for the stated language.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Check the match before proceeding. If the requested support is unavailable, keep responsibility for resolving the arrangement visible."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "Which field needs correction, and how will the appointment team know the correction reached the booking?"
+    },
+    {
+     "kind": "p",
+     "text": "Write a brief correction note containing the stated request, responsible contact and confirmation step."
+    }
+   ]
+  },
+  {
+   "courseId": "cultural-intelligence-chinese",
+   "lessonId": "ci-chinese-expression-7",
+   "kicker": "Practice working example",
+   "title": "Separate the conversation from the printed notice",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "In this practice request, a person asks for Cantonese interpretation and a notice in traditional Chinese. Record each request on its own terms."
+    },
+    {
+     "kind": "steps",
+     "ordered": false,
+     "items": [
+      {
+       "title": "Spoken request",
+       "text": "Cantonese interpretation for the appointment.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "Confirm the person's request and arrange qualified support. A relative's education or English ability does not replace this confirmation."
+       }
+      },
+      {
+       "title": "Written request",
+       "text": "Traditional Chinese for the notice, in a format the person can use.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "Do not substitute simplified Chinese merely because a translation already exists. Ask about the actual language and format preference."
+       }
+      },
+      {
+       "title": "Combined check",
+       "text": "Confirm that both the appointment and the notice are usable before the next action is due.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "A successful conversation does not prove the written instruction works. Ask the person how they understand the next step."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "What remains unresolved if the interpreter is booked but the only available notice uses a different writing system?"
+    },
+    {
+     "kind": "p",
+     "text": "Draft a two-part language request and a confirmation question for the next step."
+    }
+   ]
+  },
+  {
+   "courseId": "anti-racism-resource",
+   "lessonId": "ar-tokenism",
+   "kicker": "Practice working example",
+   "title": "Follow the invitation to the decision",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "In this example, a team is updating its recruitment materials. Follow what happens after someone responds to the invitation. A photograph can show who is present; these steps ask what people can influence."
+    },
+    {
+     "kind": "steps",
+     "ordered": true,
+     "items": [
+      {
+       "title": "Invitation",
+       "text": "The team changes its recruitment message and where it appears.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Check who can find the opportunity and understand the work. A new message does not by itself change selection or working conditions."
+       }
+      },
+      {
+       "title": "Entry",
+       "text": "Applicants encounter the actual requirements, screening and interview process.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Ask which requirements are connected to the work and where applicants can request access support."
+       }
+      },
+      {
+       "title": "Staying",
+       "text": "People encounter assignments, feedback, support and opportunities to progress.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Look for evidence about these processes. A recruitment image cannot tell you whether people receive support or stay."
+       }
+      },
+      {
+       "title": "Decision rights",
+       "text": "Someone sets the rules, controls resources and responds to concerns.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Name a decision that participants can still shape, how their input reaches it and who explains the result."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "Choose one step that the revised recruitment message leaves unchanged. What evidence would help you decide whether that process needs to change?"
+    },
+    {
+     "kind": "p",
+     "text": "In the lesson notes, name the decision, the people who can influence it, the responsible role and what you will check."
+    }
+   ]
+  },
+  {
+   "courseId": "disability-and-language",
+   "lessonId": "dl-book",
+   "kicker": "Practice working example",
+   "title": "Arrange the supports, then check the whole meeting",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "This practice planning sheet separates two requests so that neither disappears inside the other. Disability can be visible or invisible; ask what makes participation workable without assuming a diagnosis."
+    },
+    {
+     "kind": "steps",
+     "ordered": false,
+     "items": [
+      {
+       "title": "Language arrangements",
+       "text": "Confirm the language support requested and who will arrange a qualified interpreter.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "Record the responsible role and how the arrangement will be confirmed with the participant. A family member is not the default interpreter."
+       }
+      },
+      {
+       "title": "Access arrangements",
+       "text": "Confirm the requested format, communication support, setting and time through the relevant process.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "Ask about what the person needs for this meeting. Do not infer their needs from appearance or require them to explain a diagnosis to the group."
+       }
+      },
+      {
+       "title": "Shared meeting check",
+       "text": "Bring the arrangements together before the meeting: usable materials, working connections, enough time and a named contact if something fails.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "Confirm that the combination works for the participant. Completing one booking does not confirm the other request."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "A meeting has an interpreter booking, but the requested document format has not been confirmed. Which part of this plan remains open, and who should follow through?"
+    },
+    {
+     "kind": "p",
+     "text": "In the lesson notes, record the two separate arrangements and the shared confirmation step for one real meeting."
+    }
+   ]
+  },
+  {
+   "courseId": "cultural-broker-as-a-role",
+   "lessonId": "cb-scope",
+   "kicker": "Practice working example",
+   "title": "Read a scope of work before agreeing to it",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "This practice scope sheet is a discussion aid. Open each annotation to see what the sentence needs to make the role workable."
+    },
+    {
+     "kind": "steps",
+     "ordered": true,
+     "items": [
+      {
+       "title": "The systems being connected",
+       "text": "Help this service team and this named community organization understand the referral process.",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "Specify the actual organizations and work. One person is not responsible for representing an entire community."
+       }
+      },
+      {
+       "title": "Time and compensation",
+       "text": "Agree on the hours, workload and compensation before the work begins.",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "Put the agreement in the appropriate work arrangement. Do not treat additional relationship work as unlimited informal availability."
+       }
+      },
+      {
+       "title": "Boundaries",
+       "text": "Name what this role will do and where interpreting, investigation or training belongs.",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "A trusted relationship does not automatically authorize other professional duties. Record the appropriate referral when a request falls outside the role."
+       }
+      },
+      {
+       "title": "Decision responsibility",
+       "text": "Tell participants who remains responsible for the service decision.",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "Make the assigned worker or decision-maker visible. The bridge between organizations must not obscure who is accountable for the decision."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "A draft says only, “Help us work with the community.” Which two clauses would you add first, and what would you need to agree with the person doing the work?"
+    },
+    {
+     "kind": "p",
+     "text": "Draft a bounded scope in the lesson notes: systems, time, role limits and decision responsibility."
+    }
+   ]
+  },
+  {
+   "courseId": "language-access-plan",
+   "lessonId": "lp-walk",
+   "kicker": "Practice working example",
+   "title": "Walk one request all the way through",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "Use a practice appointment request to test a plan. At every handoff, ask who acts next and how the person requesting support will know what happened."
+    },
+    {
+     "kind": "steps",
+     "ordered": true,
+     "items": [
+      {
+       "title": "Receive the request",
+       "text": "A person asks for language support while arranging an appointment.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Confirm what they are requesting and the preferred way to communicate about the arrangement. Record only what the process needs."
+       }
+      },
+      {
+       "title": "Arrange the support",
+       "text": "The responsible role uses the appropriate booking process.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Name that role and the backup. A plan should be usable when the usual person is unavailable."
+       }
+      },
+      {
+       "title": "Confirm it works",
+       "text": "The team checks the arrangement, connection, materials and meeting time.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Confirm the details with the person, including how to report a problem. A sent booking request is not yet a completed arrangement."
+       }
+      },
+      {
+       "title": "Respond to a failure",
+       "text": "If the support is unavailable or unusable, someone owns the next step.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Use the person or area responsible or process to resolve the failure and communicate what happens next. Then review what the channel needs to change."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "Imagine the usual booking contact is away when the request arrives. At which step does your current plan stop giving a usable answer?"
+    },
+    {
+     "kind": "p",
+     "text": "Write the actual channel, responsible role, backup and confirmation method in the lesson notes."
+    }
+   ]
+  },
+  {
+   "courseId": "language-access-as-a-design",
+   "lessonId": "la-who",
+   "kicker": "Practice working example",
+   "title": "Compare the work a phone channel asks of a caller",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "These practice channel descriptions make the assumptions visible. Use them to examine one real form, phone line or lobby process."
+    },
+    {
+     "kind": "steps",
+     "ordered": false,
+     "items": [
+      {
+       "title": "A channel with untested assumptions",
+       "text": "The caller hears instructions only in English, waits on hold and is told to call again during a narrow time window.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "This design assumes the caller can use the language, stay connected and return during that window. Describe those demands before guessing who can meet them."
+       }
+      },
+      {
+       "title": "A channel to test with people who use it",
+       "text": "The team checks language needs, explains available ways to receive support and agrees on a workable next contact.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "Confirm what the channel can actually provide and who will follow through. Test whether the arrangement works; a promise or translated prompt alone is not evidence."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "Name one demand your chosen channel places on a person. What would you ask someone who uses it, and what could your team still change?"
+    },
+    {
+     "kind": "p",
+     "text": "Complete the lesson's pattern sentence with the channel's actual demands, then record one change to test."
+    }
+   ]
+  },
+  {
+   "courseId": "career-mentorship-and-sponsorship",
+   "lessonId": "ms-sponsor",
+   "kicker": "Practice working example",
+   "title": "Make the assignment a real opportunity",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "In this example, an employee is offered a stretch assignment. These annotations show what the offer needs beyond encouragement."
+    },
+    {
+     "kind": "steps",
+     "ordered": true,
+     "items": [
+      {
+       "title": "The work",
+       "text": "Name the assignment, its purpose and the decisions the employee can make.",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "An opportunity needs enough authority to do useful work. Ask what success would look like and how it will be evaluated."
+       }
+      },
+      {
+       "title": "The support",
+       "text": "Agree on time, workload coverage and someone who can help.",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "Extra work without coverage can turn a development offer into a burden. Discuss support before the person accepts."
+       }
+      },
+      {
+       "title": "The recognition",
+       "text": "Agree how the employee's contribution will be described where decisions are made.",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "Give accurate credit for the work. A sponsor can make the contribution visible without speaking over the person."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "Which part of this offer is missing from a stretch assignment you have seen? What would make the opportunity usable?"
+    },
+    {
+     "kind": "p",
+     "text": "Draft an assignment note with the work, authority, support and credit in the lesson notes."
+    }
+   ]
+  },
+  {
+   "courseId": "performance-and-development",
+   "lessonId": "pd-work",
+   "kicker": "Practice working example",
+   "title": "Give feedback someone can act on",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "Compare two practice feedback notes. One judges the person; the other names a piece of work and opens a conversation about what would improve it."
+    },
+    {
+     "kind": "steps",
+     "ordered": false,
+     "items": [
+      {
+       "title": "A label without usable evidence",
+       "text": "You are not ready to lead this work.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "The sentence does not identify an action, its effect or what support would help. It invites a judgment about the person rather than a discussion of the work."
+       }
+      },
+      {
+       "title": "A concrete observation and request",
+       "text": "The revised agenda arrived as the meeting began. Two participants asked for reading time. What would help us share the next version early enough for people to prepare?",
+       "more": {
+        "summary": "Examine this part",
+        "text": "Check that these observations are accurate. Ask about the process and support, then agree on the next step without grading a person's identity or intercultural orientation."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "Choose one feedback sentence you use. Can the other person identify the work, the observation and a possible next step?"
+    },
+    {
+     "kind": "p",
+     "text": "Rewrite that sentence in the lesson notes and add a question that invites their account of what happened."
+    }
+   ]
+  },
+  {
+   "courseId": "onboarding-and-first-90-days",
+   "lessonId": "on-access",
+   "kicker": "Practice working example",
+   "title": "Check readiness through the first week",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "This practice planning sequence follows the lesson's first-day focus. Adapt the timing and responsibilities to the role and the person's requests."
+    },
+    {
+     "kind": "steps",
+     "ordered": true,
+     "items": [
+      {
+       "title": "Before arrival",
+       "text": "Confirm the tools, information and access arrangements needed to begin.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Name who will check each arrangement. A request marked sent may still need follow-through through the relevant process."
+       }
+      },
+      {
+       "title": "At the start",
+       "text": "Try the actual tools and first task with the new colleague.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Ask what works and what is getting in the way. Visible equipment cannot tell you whether all access needs are met."
+       }
+      },
+      {
+       "title": "During the first week",
+       "text": "Return to unresolved issues with a named person who can act.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Make it clear how to ask for help and how the colleague will hear back. Do not make them repeat the same request to several people."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "Where could a new colleague currently arrive with a request unresolved? Who would notice and follow through?"
+    },
+    {
+     "kind": "p",
+     "text": "Record one readiness check, its responsible role and a follow-up point in the lesson notes."
+    }
+   ]
+  },
+  {
+   "courseId": "screening-and-selection",
+   "lessonId": "ss-sample",
+   "kicker": "Practice working example",
+   "title": "Compare the evidence and burden of a work sample",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "In this example, a team is choosing how to assess one writing skill. The examples are design questions to review through the appropriate hiring process."
+    },
+    {
+     "kind": "steps",
+     "ordered": false,
+     "items": [
+      {
+       "title": "A broad take-home assignment",
+       "text": "Write a complete strategy paper, with no stated time expectation or clear assessment criteria.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "Ask which parts demonstrate essential work, what effort the assignment requires and whether unrelated resources or available time affect the result."
+       }
+      },
+      {
+       "title": "A bounded sample to review",
+       "text": "Use a focused task that demonstrates the required skill, with clear criteria, a stated time expectation and confirmed access arrangements.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "Check the proposed design with the person or area responsible for hiring. Consider whether a shorter or scheduled task could produce the needed evidence and how any compensation question should be handled."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "What evidence does your proposed sample actually need to produce? Identify one demand that may not help assess that skill."
+    },
+    {
+     "kind": "p",
+     "text": "Write the skill, evidence, expected effort and one design question for the hiring team in the lesson notes."
+    }
+   ]
+  },
+  {
+   "courseId": "job-design-and-the-posting",
+   "lessonId": "jd-essential",
+   "kicker": "Practice working example",
+   "title": "Annotate the requirement before keeping it",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "Read this practice posting excerpt for a role that prepares reports and coordinates meetings. Check each requirement against the actual work."
+    },
+    {
+     "kind": "steps",
+     "ordered": true,
+     "items": [
+      {
+       "title": "Prepare clear reports",
+       "text": "Prepare reports that explain findings and next actions to the intended audience.",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "This describes work. Ask what evidence would demonstrate the skill and how it will be assessed."
+       }
+      },
+      {
+       "title": "Driver's license required",
+       "text": "The draft requires a driver's license, but the role description does not identify driving.",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "Ask the responsible hiring team whether driving is an essential function. Do not invent a reason for the requirement or make an individual exception in place of reviewing the job."
+       }
+      },
+      {
+       "title": "Great culture fit",
+       "text": "The draft asks for a person who will be a great culture fit.",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "Name the actual work behavior the phrase is meant to describe. Check whether it belongs in the requirement and whether candidates can understand how it will be assessed."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "Open one posting you work with. Which line needs a clearer connection to the work before it is used?"
+    },
+    {
+     "kind": "p",
+     "text": "Record the line, the actual function and the question to resolve with the hiring team in the lesson notes."
+    }
+   ]
+  },
+  {
+   "courseId": "equity-centered-leadership",
+   "lessonId": "el-agenda",
+   "kicker": "Practice working example",
+   "title": "Move input to a point where it can matter",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "Compare two practice agendas for the same decision. The order changes what participants can still influence."
+    },
+    {
+     "kind": "steps",
+     "ordered": false,
+     "items": [
+      {
+       "title": "Input after the decision",
+       "text": "Approve the proposed process. Assign implementation. Invite comments if time remains.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "The comments come after the choice. Ask which decisions remain open and whether participants know that limit."
+       }
+      },
+      {
+       "title": "Input before the decision",
+       "text": "Name the decision and its limits. Examine who is affected and what they have raised. Compare options. Record the decision, reasons and follow-up.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "Assign time and responsibility for considering the input. Explain which suggestions changed the proposal and how the team will respond to the rest."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "Where does input appear on the next agenda you help prepare? What can it still change at that point?"
+    },
+    {
+     "kind": "p",
+     "text": "Draft an agenda line with the decision, input needed and response owner in the lesson notes."
+    }
+   ]
+  },
+  {
+   "courseId": "culture-without-theater",
+   "lessonId": "cu-educate",
+   "kicker": "Practice working example",
+   "title": "Plan the learning as work",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "In this example, a team wants to learn after someone identifies a problem. These annotations keep responsibility with the team and make any teaching contribution voluntary and supported."
+    },
+    {
+     "kind": "steps",
+     "ordered": true,
+     "items": [
+      {
+       "title": "The purpose",
+       "text": "Name the process the team needs to understand and improve.",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "A colleague who points out a problem has not agreed to teach a session. Start with the work rather than assigning expertise by identity."
+       }
+      },
+      {
+       "title": "The resources",
+       "text": "Choose an appropriate course, job aid or qualified support.",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "Use resources already available for the question. Check what additional expertise is needed without making one person represent a whole community."
+       }
+      },
+      {
+       "title": "The work arrangement",
+       "text": "If someone agrees to contribute, discuss the scope, time, support and compensation through the appropriate arrangement.",
+       "more": {
+        "summary": "Examine this clause",
+        "text": "Make it possible to decline. The team still owns the learning and the response to the original issue."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "What would be missing if the plan were simply to ask the colleague who raised the problem to lead a lunch session?"
+    },
+    {
+     "kind": "p",
+     "text": "Write a learning purpose, resource and responsible role in the lesson notes; name how a voluntary contribution would be supported."
+    }
+   ]
+  },
+  {
+   "courseId": "how-it-shows-up-in-minnesota-human-services",
+   "lessonId": "mn-greater",
+   "kicker": "Practice working example",
+   "title": "Follow the whole service journey",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "Use the lesson's main-street image as context, then examine a practice appointment journey. A photograph cannot tell you a household's travel, connectivity or work circumstances."
+    },
+    {
+     "kind": "steps",
+     "ordered": true,
+     "items": [
+      {
+       "title": "Receive the information",
+       "text": "The person receives the appointment details and instructions.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Ask whether the language, format and delivery method are usable. Do not assume the town or household has one shared preference."
+       }
+      },
+      {
+       "title": "Arrange the contact",
+       "text": "The person tries to confirm or change the appointment.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Check the offered channels and hours. A portal may work for some people while another method is needed by others."
+       }
+      },
+      {
+       "title": "Reach the appointment",
+       "text": "The person makes the trip or joins remotely.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Ask about the actual journey, connection and timing rather than using the map or a rural label as a substitute."
+       }
+      },
+      {
+       "title": "Complete the next step",
+       "text": "The person leaves with the information and support needed to act.",
+       "more": {
+        "summary": "Examine this handoff",
+        "text": "Check how the next step fits their week and how they can ask for help. A successful arrival does not establish that the rest of the process worked."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "Which step in a process you use assumes travel or connection conditions you have not checked?"
+    },
+    {
+     "kind": "p",
+     "text": "Describe that assumption and a second channel to explore in the lesson notes."
+    }
+   ]
+  },
+  {
+   "courseId": "neurodiversity-and-cognitive-difference",
+   "lessonId": "nd-environment-first-loop",
+   "kicker": "Practice working example",
+   "title": "Ask what would make this setting work",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "The lesson's room image shows people reading and using a laptop. It cannot tell us how the light, sound, pace or communication method feels to either person."
+    },
+    {
+     "kind": "steps",
+     "ordered": false,
+     "items": [
+      {
+       "title": "The person's request",
+       "text": "A person asks to receive the questions in writing and have more time to respond.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "Use the request as information about this conversation. It does not establish a diagnosis, ability level or need for the same arrangement in every setting."
+       }
+      },
+      {
+       "title": "A change to try",
+       "text": "Share the questions in a usable written format, allow time and offer a quieter or different setting if requested.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "Ask whether the proposed change helps. Keep the person's own purpose for the conversation in view."
+       }
+      },
+      {
+       "title": "What to record",
+       "text": "Record the requested communication method, the adjustment tried and what the person says about it.",
+       "more": {
+        "summary": "Examine this part",
+        "text": "Describe the environment and what worked rather than turning silence, movement or eye contact into a character judgment."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with the work"
+    },
+    {
+     "kind": "p",
+     "text": "What could you change in a meeting before deciding that a person's way of participating is the problem?"
+    },
+    {
+     "kind": "p",
+     "text": "Write one environmental assumption, a question to ask and a change to test in the lesson notes."
+    }
+   ]
+  },
+  {
+   "courseId": "intercultural-conflict-styles",
+   "lessonId": "cs-notice",
+   "kicker": "Practice conversation",
+   "title": "Hear the deadline concern, then describe the delivery",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "Listen to two ways of raising the same deadline concern. Notice the wording and pace without using either style to judge a cultural group or the speaker."
+    },
+    {
+     "kind": "audio",
+     "label": "Version one: direct wording, steady pace",
+     "src": "/audio/learning-examples/conflict-direct.wav?v=4e9dbb367b38",
+     "transcript": "We cannot finish the review by Friday with the packet arriving Thursday. Can we move the deadline to Tuesday?"
+    },
+    {
+     "kind": "audio",
+     "label": "Version two: tentative wording",
+     "src": "/audio/learning-examples/conflict-indirect.wav?v=8958cabfb614",
+     "transcript": "I wonder whether Friday gives us enough review time. The packet arrives Thursday. Would Tuesday be possible?"
+    },
+    {
+     "kind": "moments",
+     "items": [
+      {
+       "title": "Compare what stayed the same",
+       "dialogue": "Both versions identify a Thursday packet, a Friday review deadline and Tuesday as an alternative.",
+       "question": "What changed in delivery, and what evidence about the work remained the same?",
+       "feedback": "The wording and pace changed. Neither version establishes honesty, competence, a cultural identity or leadership potential. A useful next question is: What review work must fit between receiving the packet and the decision?"
+      }
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "What might you say next in a similar conversation? Think it through privately, or jot down a line and what you hope it would help you understand."
+    }
+   ]
+  },
+  {
+   "courseId": "stay-and-exit-interviews",
+   "lessonId": "se-how",
+   "kicker": "Practice conversation",
+   "title": "Open a stay interview with a usable choice",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "Listen to the opening of an interview, or read along. What would you want to clarify before the conversation continues?"
+    },
+    {
+     "kind": "audio",
+     "label": "Listen to the practice opening",
+     "src": "/audio/learning-examples/stay-opening.wav?v=1ba79dbcfc0c",
+     "transcript": "Before we begin, let us review who can see the notes and how they will be used. I cannot promise more privacy than this process provides. If speaking with me makes this harder, we can discuss another appropriate interviewer. What part of the work has made staying harder?"
+    },
+    {
+     "kind": "moments",
+     "items": [
+      {
+       "title": "Pause before asking for the story",
+       "dialogue": "Colleague: I am worried that my supervisor will see my exact words.",
+       "question": "What needs an answer before the interviewer asks for more detail?",
+       "feedback": "Explain the actual recipients, use and limits of the notes through the relevant process. Do not invent a confidentiality promise. Discuss an appropriate alternative interviewer when needed; a colleague's identity does not assign them responsibility for everyone with that identity."
+      }
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "What might you say next in a similar conversation? Think it through privately, or jot down a line and what you hope it would help you understand."
+    }
+   ]
+  },
+  {
+   "courseId": "working-with-an-interpreter",
+   "lessonId": "wi-time",
+   "kicker": "Practice conversation",
+   "title": "Make room for each turn",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "Follow an appointment from preparation through an understanding check. Pause at each exchange to consider what would help the person take part."
+    },
+    {
+     "kind": "p",
+     "text": "You can listen or read along. The spoken text is available beside each recording."
+    },
+    {
+     "kind": "moments",
+     "items": [
+      {
+       "title": "Before the appointment",
+       "src": "/audio/learning-examples/interpreter-before.wav?v=5b04379a53ab",
+       "dialogue": "Worker to interpreter: We will discuss the appointment notice and the next step. Here are the terms used on the form. We have allowed time for each turn.",
+       "question": "What belongs in this briefing?",
+       "feedback": "Explain the topic and terms. Do not brief the interpreter on a judgment about the person's character. Confirm the arrangement and enough time for the actual conversation."
+      },
+      {
+       "title": "During the conversation",
+       "src": "/audio/learning-examples/interpreter-turn.wav?v=082b5c4a80b9",
+       "dialogue": "Worker, addressing the person: What would you like us to understand about this appointment? The worker stops speaking while the interpreter conveys the question and the person responds.",
+       "question": "Where does the worker's attention belong?",
+       "feedback": "Address the person and leave room for interpretation and their response. Avoid layering a second question over the first turn. When the interpreter joins remotely, keep direct attention to the person who is with you."
+      },
+      {
+       "title": "Before leaving",
+       "src": "/audio/learning-examples/interpreter-check.wav?v=8761b3a2c6fe",
+       "dialogue": "Worker: To check that I explained it clearly, how will this next step fit into your week? What should we clarify?",
+       "question": "How is this different from accepting a nod?",
+       "feedback": "The question checks the explanation and the usable next step without making a nod stand for understanding. Give the person time and an accessible way to respond."
+      }
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "What might you say next in a similar conversation? Think it through privately, or jot down a line and what you hope it would help you understand."
+    }
+   ]
+  },
+  {
+   "courseId": "teams-in-minimization",
+   "lessonId": "tm-lines",
+   "kicker": "Practice conversation",
+   "title": "Bring the discussion back to the packet",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "In this example, a team is discussing a late packet. Pause at each turn to consider how the chair can keep the work open to examination."
+    },
+    {
+     "kind": "p",
+     "text": "You can listen or read along. The spoken text is available beside each recording."
+    },
+    {
+     "kind": "moments",
+     "items": [
+      {
+       "title": "The discussion drifts",
+       "src": "/audio/learning-examples/packet-drift.wav?v=92a3c6af9e5a",
+       "dialogue": "Colleague: Some people here just do not understand inclusion. Another colleague starts defending their awareness.",
+       "question": "What can the chair name without ranking either person?",
+       "feedback": "Name the drift toward evaluating people. Invite the team to describe what happened in the packet process and whose circumstances it assumed."
+      },
+      {
+       "title": "The chair redirects",
+       "src": "/audio/learning-examples/packet-redirect.wav?v=c4b5b892892a",
+       "dialogue": "Chair: Let us return to the packet. It arrived at the start of the meeting. Two people asked for reading time. What can we change about when it goes out?",
+       "question": "Which parts of this account can the group check?",
+       "feedback": "The arrival time and the requests are observations in this practice scene. They give the team something to verify and change without assigning a developmental stage or motive."
+      },
+      {
+       "title": "The team records the next step",
+       "src": "/audio/learning-examples/packet-next-step.wav?v=69ada3901b81",
+       "dialogue": "Chair: Who can send the next draft early enough for review? Let us agree the arrangement and check on Friday whether people had usable preparation time.",
+       "question": "What still needs agreement?",
+       "feedback": "Confirm the responsible role, practical timing and what the review will examine. A date alone does not show the change worked. A formal complaint belongs in its appropriate process."
+      }
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "What might you say next in a similar conversation? Think it through privately, or jot down a line and what you hope it would help you understand."
+    }
+   ]
+  },
+  {
+   "courseId": "brain-injury-and-complex-disability",
+   "lessonId": "bi-pace-and-write-loop",
+   "kicker": "Practice conversation",
+   "title": "Agree on one topic and a next-step card",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "This practice dialogue responds to a person's stated needs. It does not simulate an injury or ask the learner to test someone's memory."
+    },
+    {
+     "kind": "p",
+     "text": "You can listen or read along. The spoken text is available beside each recording."
+    },
+    {
+     "kind": "moments",
+     "items": [
+      {
+       "title": "Start with today",
+       "src": "/audio/learning-examples/pace-today.wav?v=e5f655dacfa3",
+       "dialogue": "Person: A long meeting will not work for me today. Worker: Here are our previous notes. What still fits, and what is most useful to discuss today?",
+       "question": "What does offering the previous notes change?",
+       "feedback": "The person can refer to the record instead of being required to recall the last meeting. Ask about today's needs rather than assuming last month's arrangement still works."
+      },
+      {
+       "title": "Narrow the conversation",
+       "src": "/audio/learning-examples/pace-topic.wav?v=fbb9757a9587",
+       "dialogue": "Person: I want to settle the transport question. Worker: Let us focus on that and leave the other topics for an agreed next conversation.",
+       "question": "Whose purpose organizes the shorter meeting?",
+       "feedback": "The person's stated transport question remains the purpose. Shortening the agenda supports that purpose; it is not a judgment about ability."
+      },
+      {
+       "title": "Put the next step in a usable form",
+       "src": "/audio/learning-examples/pace-next-step.wav?v=2e0fb218c8eb",
+       "dialogue": "Next-step card: Transport question — worker will check the available option; person prefers a written response; follow-up time to be agreed together.",
+       "question": "What must be confirmed before handing over the card?",
+       "feedback": "Confirm the actual responsible contact, response format and timing. Ask whether the card works for the person; it is an agreement aid, not a recall test."
+      }
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "What might you say next in a similar conversation? Think it through privately, or jot down a line and what you hope it would help you understand."
+    }
+   ]
+  },
+  {
+   "courseId": "cultural-intelligence-hmong",
+   "lessonId": "ci-hmong-orientation-2",
+   "kicker": "Read the source in context",
+   "title": "Read the dates without assigning a life story",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "This selected timeline connects war, displacement and resettlement. It supplies public history; a person decides what they want to share about their own life."
+    },
+    {
+     "kind": "timeline",
+     "items": [
+      {
+       "date": "1961",
+       "text": "U.S.-supported recruitment of Hmong forces in Laos expanded during the conflict known as the Secret War.",
+       "href": "https://www.mnhs.org/hmong/hmong-timeline",
+       "label": "MNHS: Hmong timeline"
+      },
+      {
+       "date": "1975",
+       "text": "As the war ended, some Hmong families were airlifted to Thailand; many others escaped on foot. Refugee camps became part of many families' journeys.",
+       "href": "https://www.mnhs.org/hmong/hmong-timeline",
+       "label": "MNHS: Hmong timeline"
+      },
+      {
+       "date": "November 1975",
+       "text": "MNHS dates the first Hmong family's resettlement in Minnesota to November 1975.",
+       "href": "https://www.mnhs.org/hmong/hmong-timeline",
+       "label": "MNHS: Hmong timeline"
+      },
+      {
+       "date": "After 1980 and in 2004",
+       "text": "Further arrivals followed the Refugee Act of 1980. Another wave arrived after Wat Tham Krabok closed in 2004.",
+       "href": "https://www.mnhs.org/hmong/hmong-timeline",
+       "label": "MNHS: Hmong timeline"
+      }
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "Date comparison: the lesson above says December 1975. The linked MNHS timeline says November 1975; MNopedia identifies November 5. Use the cited source and its stated date when writing about the arrival."
+    },
+    {
+     "kind": "link",
+     "href": "https://www.mnhs.org/mnopedia/search/index/hmong-and-hmong-americans-minnesota",
+     "label": "MNopedia: Hmong and Hmong Americans in Minnesota"
+    },
+    {
+     "kind": "question",
+     "text": "In this example, a team meets a U.S.-born young adult and an older relative. What does this timeline help the team understand, and what must they still ask each person?"
+    },
+    {
+     "kind": "p",
+     "text": "Use the lesson notes to record one supported observation and one question the source cannot answer."
+    }
+   ]
+  },
+  {
+   "courseId": "cultural-intelligence-bosnian",
+   "lessonId": "ci-bosnian-orientation-2",
+   "kicker": "Read the source in context",
+   "title": "Keep the historical sequence and the present person distinct",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "These non-graphic entries orient the lesson's history. They do not ask anyone to describe personal experiences of war."
+    },
+    {
+     "kind": "timeline",
+     "items": [
+      {
+       "date": "1992–1995",
+       "text": "War in Bosnia and Herzegovina brought civilian targeting and mass displacement.",
+       "href": "https://main.ushmm.org/genocide-prevention/countries/bosnia-herzegovina/srebrenica-1993",
+       "label": "USHMM: Srebrenica, 1993–1995"
+      },
+      {
+       "date": "July 1995",
+       "text": "Bosnian Serb forces committed genocide at Srebrenica after the enclave fell.",
+       "href": "https://main.ushmm.org/genocide-prevention/countries/bosnia-herzegovina/srebrenica-1993",
+       "label": "USHMM: Srebrenica, 1993–1995"
+      },
+      {
+       "date": "December 14, 1995",
+       "text": "The peace agreement initialed at Dayton was formally signed in Paris.",
+       "href": "https://clintonwhitehouse6.archives.gov/1995/12/1995-12-22-president-letter-on-us-support-of-nato-in-bosnia.html",
+       "label": "National Archives: December 1995 letter"
+      }
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "Children and later generations have their own lives. A family connection to this history does not establish a person's experience, language preference or willingness to discuss it."
+    },
+    {
+     "kind": "question",
+     "text": "What is a respectful way to confirm the support needed for a present-day appointment without asking the person to narrate war history?"
+    },
+    {
+     "kind": "p",
+     "text": "Use the lesson notes to record one supported observation and one question the source cannot answer."
+    }
+   ]
+  },
+  {
+   "courseId": "cultural-intelligence-cuban",
+   "lessonId": "ci-cuban-orientation-2",
+   "kicker": "Read the source in context",
+   "title": "More than one arrival period",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "Read these selected periods alongside the lesson. The timeline gives historical context; it does not determine an individual's circumstances or eligibility."
+    },
+    {
+     "kind": "timeline",
+     "items": [
+      {
+       "date": "1959 and the early 1960s",
+       "text": "The Cuban Revolution was followed by a major period of migration to the United States.",
+       "href": "https://www.loc.gov/classroom-materials/immigration/puerto-rican-cuban/crossing-the-straits/",
+       "label": "Library of Congress: Crossing the Straits"
+      },
+      {
+       "date": "1980",
+       "text": "The Mariel boatlift brought another substantial group of Cuban arrivals.",
+       "href": "https://www.loc.gov/classroom-materials/immigration/puerto-rican-cuban/crossing-the-straits/",
+       "label": "Library of Congress: Crossing the Straits"
+      },
+      {
+       "date": "1994",
+       "text": "A further period of departures by boat forms another part of the migration history.",
+       "href": "https://guides.loc.gov/latinx-civil-rights/cuban-adjustment-act",
+       "label": "Library of Congress: Cuban migration chronology"
+      }
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "Later arrivals and U.S.-born descendants are also part of Cuban American life. A date cannot tell you a person's language preference, politics or reasons for moving."
+    },
+    {
+     "kind": "question",
+     "text": "In this example, a household includes a recent arrival and a U.S.-born adult. What would you confirm separately instead of assigning one migration story to the household?"
+    },
+    {
+     "kind": "p",
+     "text": "Use the lesson notes to record one supported observation and one question the source cannot answer."
+    }
+   ]
+  },
+  {
+   "courseId": "cultural-intelligence-african-american",
+   "lessonId": "ci-african-american-place-5",
+   "kicker": "Read the source in context",
+   "title": "Rondo: a neighborhood before the highway",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "Compare an authentic streetscape with the neighborhood’s broad geographic context and MnDOT’s historical parcel map. Each shows a different part of the history."
+    },
+    {
+     "kind": "figure",
+     "src": "/images/learning-history/rondo-avenue-c1900.jpg",
+     "alt": "Black-and-white view of Rondo Avenue around 1900, with houses, bare trees, a road and open foreground.",
+     "caption": "Rondo Avenue from the Josiah B. Cheney residence, 604 Rondo Avenue, around 1900. Minnesota Historical Society; listed as public domain.",
+     "link": {
+      "href": "https://www.mnhs.org/mnopedia/search/index/place/rondo-neighborhood-st-paul",
+      "label": "Photograph and historical context at MNopedia"
+     }
+    },
+    {
+     "kind": "h3",
+     "text": "Geographic orientation — schematic, not a parcel or route-alignment map"
+    },
+    {
+     "kind": "p",
+     "text": "Rondo’s broad historic neighborhood boundaries: University Avenue to the north, Selby Avenue to the south, Lexington Avenue to the west and Rice Street to the east. A band indicates that I-94 cut across the neighborhood; it does not plot the exact alignment. Broad orientation only · not to scale."
+    },
+    {
+     "kind": "p",
+     "text": "MNopedia describes the neighborhood’s rough boundaries as University, Selby, Rice and Lexington, and dates the highway construction that divided it to 1956–1968."
+    },
+    {
+     "kind": "link",
+     "href": "https://www.mnhs.org/mnopedia/search/index/place/rondo-neighborhood-st-paul",
+     "label": "Read the neighborhood history"
+    },
+    {
+     "kind": "h3",
+     "text": "Explore the actual historical parcels"
+    },
+    {
+     "kind": "p",
+     "text": "Use the mapped parcels to examine the relationship between the former neighborhood and the highway. The map opens with its own navigation and source context."
+    },
+    {
+     "kind": "link",
+     "href": "https://experience.arcgis.com/experience/da3af29276dc4d54a571e587fc972948",
+     "label": "MnDOT: Historic Rondo Parcels Within I-94"
+    },
+    {
+     "kind": "link",
+     "href": "https://www.dot.state.mn.us/library/history.html",
+     "label": "Listed by the MnDOT Library"
+    },
+    {
+     "kind": "question",
+     "text": "In this example, a team is choosing a new service location. What evidence about present-day travel and participation would it need, beyond a map, before deciding who benefits and who faces a burden?"
+    },
+    {
+     "kind": "p",
+     "text": "Use the lesson notes to record one supported observation and one question the source cannot answer."
+    }
+   ]
+  },
+  {
+   "courseId": "cultural-intelligence-american",
+   "lessonId": "ci-american-practice-13",
+   "kicker": "Read the source in context",
+   "title": "Read the number with its definition",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "The Census Bureau reports that the White alone, non-Hispanic population was 57.8% of the total U.S. population in the 2020 Census. That is a defined population category, not a percentage of people sharing one culture."
+    },
+    {
+     "kind": "table",
+     "caption": "What must travel with 57.8%",
+     "rows": [
+      [
+       "Source and year",
+       "U.S. Census Bureau · 2020 Census"
+      ],
+      [
+       "Geography",
+       "United States"
+      ],
+      [
+       "Numerator category",
+       "White alone, non-Hispanic population"
+      ],
+      [
+       "Denominator",
+       "Total U.S. population"
+      ],
+      [
+       "What it does not measure",
+       "A shared culture, an individual's identity or a language preference"
+      ]
+     ]
+    },
+    {
+     "kind": "link",
+     "href": "https://www.census.gov/programs-surveys/decennial-census/decade/2020/planning-management/release/faqs-race-ethnicity.html",
+     "label": "Census Bureau: 2020 race and ethnicity definitions and results"
+    },
+    {
+     "kind": "details",
+     "summary": "Revise this practice claim: “57.8% of Americans share one culture.”",
+     "text": "The statistic describes the specified race and Hispanic-origin category in the 2020 Census. It does not establish cultural uniformity. A usable sentence names the year, geography, category and denominator, then leaves cultural claims to evidence that actually addresses them."
+    },
+    {
+     "kind": "p",
+     "text": "Use the lesson notes to record one supported observation and one question the source cannot answer."
+    }
+   ]
+  },
+  {
+   "courseId": "employee-viewpoint-and-wellbeing-surveys",
+   "lessonId": "vs-blend",
+   "kicker": "Practice example · not DHS data",
+   "title": "One survey result, two work patterns",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "In this made-up example, 140 of 200 respondents report that they can plan their workload: 70% overall. The two groups have different work patterns and the same number of respondents."
+    },
+    {
+     "kind": "h3",
+     "text": "Respondents who could plan their workload"
+    },
+    {
+     "kind": "p",
+     "text": "Predictable schedule: 90%. Frequently changing schedule: 50%. Overall: 70%. Each group has 100 sample respondents. Ninety in the first group and 50 in the second gave the favorable response. The table shows a difference in these responses, not its cause."
+    },
+    {
+     "kind": "table",
+     "caption": "All sample survey responses",
+     "head": [
+      "Work pattern",
+      "Favorable / respondents",
+      "Percent"
+     ],
+     "rows": [
+      [
+       "Predictable schedule",
+       "90 / 100",
+       "90%"
+      ],
+      [
+       "Frequently changing schedule",
+       "50 / 100",
+       "50%"
+      ],
+      [
+       "Combined",
+       "140 / 200",
+       "70%"
+      ]
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "What the numbers can and cannot show"
+    },
+    {
+     "kind": "p",
+     "text": "The groups differ by 40 percentage points on this one question. We do not know who did not respond or what caused the difference. These work patterns are not identities or scores for a team. In real work, use only authorized breakdowns that protect privacy and make uncertainty visible."
+    },
+    {
+     "kind": "h3",
+     "text": "Bring a better question to the next review"
+    },
+    {
+     "kind": "p",
+     "text": "In the lesson notes, write one question about working conditions and one limit of this evidence. What would you need to learn before deciding what to change?"
+    }
+   ]
+  },
+  {
+   "courseId": "outcomes-not-intentions",
+   "lessonId": "out-blend",
+   "kicker": "Practice example · not DHS data",
+   "title": "An average wait can hide a long wait",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "Ten made-up applications have an average wait of 10 days. Looking at the individual waits changes the question you might ask next."
+    },
+    {
+     "kind": "h3",
+     "text": "Days each application waited"
+    },
+    {
+     "kind": "p",
+     "text": "Nine applications waited 2 days. One waited 82 days. The average was 10 days. The complete individual values are in the table below."
+    },
+    {
+     "kind": "table",
+     "caption": "All ten practice waits",
+     "head": [
+      "Application",
+      "Wait in days"
+     ],
+     "rows": [
+      [
+       "Case 1",
+       "2"
+      ],
+      [
+       "Case 2",
+       "2"
+      ],
+      [
+       "Case 3",
+       "2"
+      ],
+      [
+       "Case 4",
+       "2"
+      ],
+      [
+       "Case 5",
+       "2"
+      ],
+      [
+       "Case 6",
+       "2"
+      ],
+      [
+       "Case 7",
+       "2"
+      ],
+      [
+       "Case 8",
+       "2"
+      ],
+      [
+       "Case 9",
+       "2"
+      ],
+      [
+       "Case 10",
+       "82"
+      ]
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "What the numbers can and cannot show"
+    },
+    {
+     "kind": "p",
+     "text": "The median is 2 days and the longest wait is 82 days. The average is mathematically correct; it does not describe every experience. We have not been told why the last case waited longer. A closer review could identify a process barrier, a recording problem or another explanation."
+    },
+    {
+     "kind": "h3",
+     "text": "Bring a better question to the next review"
+    },
+    {
+     "kind": "p",
+     "text": "In the lesson notes, name the overall number you currently use, the variation it might hide and one additional view or question that could guide a useful change."
+    }
+   ]
+  },
+  {
+   "courseId": "critical-incidents-in-the-work",
+   "lessonId": "ci-write",
+   "kicker": "Practice scene · optional practice",
+   "title": "The papers arrive just before the decision",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "Use the scene to practice the lesson’s four lines. Look for the timing, materials and requests that can be described. The dialogue below supplies the facts of this practice event."
+    },
+    {
+     "kind": "figure",
+     "src": "/images/media-critical-incident-late-handout-v1.png",
+     "alt": "Four colleagues sit around a meeting table as two pass a stack of printed pages between them; notebooks and a laptop are on the table.",
+     "caption": "A practice illustration. The people and the event are imagined; the image does not show a real DHS meeting."
+    },
+    {
+     "kind": "moments",
+     "items": [
+      {
+       "title": "The handout arrives",
+       "time": "Two minutes before the planned decision",
+       "text": "A facilitator passes around a revised two-page summary. This is the first time the group has received this version.",
+       "dialogue": "Facilitator: “Here is the revised summary. Let's choose an option at ten.”"
+      },
+      {
+       "title": "A request is made",
+       "time": "One minute before the planned decision",
+       "text": "A participant asks for the file and time to read it. The scenario does not tell us why they need either.",
+       "dialogue": "Participant: “Could you send me the file? I need more time to read this version.”"
+      },
+      {
+       "title": "The decision is still open",
+       "time": "At the planned decision time",
+       "text": "No option has been selected. The facilitator asks what is needed before the group decides.",
+       "dialogue": "Facilitator: “What do we need before we choose?”"
+      }
+     ]
+    },
+    {
+     "kind": "choice",
+     "legend": "Which opening line stays with what was observed?",
+     "summary": "Consider this opening line",
+     "options": [
+      {
+       "label": "The revised summary arrived two minutes before the planned decision. A participant asked for the file and more reading time.",
+       "response": "This records the timing and the request supplied by the scene. It gives the team a process to examine without claiming to know anyone's motive, ability or diagnosis."
+      },
+      {
+       "label": "The facilitator did not care whether everyone could take part.",
+       "response": "The timing may create a barrier, but the scene does not establish what the facilitator cared about. Record when the summary arrived and what the participant requested, then examine the process."
+      },
+      {
+       "label": "The participant was not able to keep up with the group.",
+       "response": "A request for a file and more time does not establish a person's ability. The scene gives us a format, a short reading period and a request. Start there and ask what would make participation workable."
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Write the four lines"
+    },
+    {
+     "kind": "p",
+     "text": "Draft your response. Separate what the scene tells you from what you would need to ask."
+    },
+    {
+     "kind": "list",
+     "ordered": true,
+     "items": [
+      {
+       "strong": "What happened?",
+       "text": "Record the arrival time and request without assigning a motive."
+      },
+      {
+       "strong": "Who did this process work for?",
+       "text": "Consider the expectation that people can read a revised paper summary immediately. Treat your explanation as something to check."
+      },
+      {
+       "strong": "Who had a harder time?",
+       "text": "Describe the unmet request for a file and reading time. Ask what support would help; a person’s appearance does not answer that question."
+      },
+      {
+       "strong": "What should happen next?",
+       "text": "Propose a change while the decision is open, name who would follow through and choose a review date. If a formal requirement is involved, use the person or area responsible or process."
+      }
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "You might test sharing a usable version earlier and agreeing on reading time before the decision. Ask participants whether that change would meet their needs."
+    }
+   ]
+  },
+  {
+   "courseId": "plain-language-in-human-services",
+   "lessonId": "pl-how",
+   "kicker": "Practice writing example",
+   "title": "Make the next action easy to find",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "Compare two versions of a made-up workshop notice. The revision keeps the choices, reply date and offer of support while changing how a reader finds them."
+    },
+    {
+     "kind": "h3",
+     "text": "First draft"
+    },
+    {
+     "kind": "p",
+     "text": "In order to facilitate the finalization of arrangements for the forthcoming workshop, participants are requested to communicate their preferred session (morning or afternoon) to the workshop team by October 18. Requests for language or access support may be included with the reply. The team can answer questions."
+    },
+    {
+     "kind": "h3",
+     "text": "Revised draft"
+    },
+    {
+     "kind": "p",
+     "text": "Choose a workshop time. Reply by October 18."
+    },
+    {
+     "kind": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "Tell the workshop team whether you prefer morning or afternoon."
+      },
+      {
+       "text": "You can ask for language or access support when you reply."
+      }
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "Ask the workshop team if you have questions."
+    },
+    {
+     "kind": "h3",
+     "text": "Three moves to try"
+    },
+    {
+     "kind": "list",
+     "ordered": true,
+     "items": [
+      {
+       "strong": "Put the action first.",
+       "text": "The heading gives the choice and reply date before the background."
+      },
+      {
+       "strong": "Use familiar words.",
+       "text": "“Tell the team” replaces “communicate their preferred session.”"
+      },
+      {
+       "strong": "Separate the ideas.",
+       "text": "The choice, support and questions each have room to be read."
+      }
+     ]
+    },
+    {
+     "kind": "choice",
+     "legend": "What does this sample still need before someone could use it?",
+     "summary": "Consider the missing detail",
+     "options": [
+      {
+       "label": "A working way to contact the workshop team.",
+       "response": "Yes. The reader still needs a real reply method. In a working notice, add and check the contact details, then ask someone to find the action, date and way to get help."
+      },
+      {
+       "label": "A more formal heading.",
+       "response": "A more formal heading would not help someone send a reply. The sample still needs a working way to contact the workshop team."
+      },
+      {
+       "label": "An explanation of the team's internal scheduling process.",
+       "response": "The scheduling process is not needed to make this choice. The reader does need a working way to send a reply or ask for support."
+      }
+     ]
+    },
+    {
+     "kind": "h3",
+     "text": "Try it with one sentence you use"
+    },
+    {
+     "kind": "p",
+     "text": "Rewrite the action first. Keep the original facts and any required wording. Ask a colleague to point to what to do, when to do it and how to get help. Use what they find to revise the draft."
+    }
+   ]
+  }
+ ]
+}

@@ -65,9 +65,11 @@ describe("addresses that moved from the original application", () => {
       if (servedBytes !== undefined) expect(servedSha256).toMatch(/^[0-9a-f]{64}$/);
     }
     const served = inventory.files.filter(([address]) => originalFileKey("/" + address));
-    // Steps 3, 9 and 10 addresses answered from the bucket today; the rest wait for their own steps.
-    expect(served.length).toBe(6728);
+    // Steps 3, 4, 9 and 10 addresses answered from the bucket today; the rest wait for their own steps.
+    expect(served.length).toBe(6795);
     expect(served.filter(([a]) => /^learning\/(clas|intercultural)-curriculum\//.test(a)).length).toBe(132);
+    expect(served.filter(([a]) => a.startsWith("audio/learning-examples/")).length).toBe(25);
+    expect(served.filter(([a]) => a.startsWith("library/")).length).toBe(42);
     expect(served.filter(([a]) => a.startsWith("learning/self-directed/")).length).toBe(4898);
   });
 

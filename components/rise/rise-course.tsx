@@ -30,7 +30,6 @@ function LessonList({ course, progress, current, detail = false }: { course: Ris
       <span className="rise-state" data-state={lesson.tracked ? lessonState(progress, lesson.id) : "reading"}>{lesson.tracked ? LESSON_STATE_WORDS[lessonState(progress, lesson.id)] : "Reading"}</span>
     </Link>
     {detail && lesson.summary ? <p className="rise-lessons-sum">{lesson.summary}</p> : null}
-    {detail && lesson.interactiveHref ? <p className="rise-lessons-sum"><Link href={lesson.interactiveHref}>Open the interactive lesson</Link></p> : null}
   </li>)}</ol>;
 }
 

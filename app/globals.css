@@ -336,3 +336,19 @@ main :is(a, button, .button, .chip-button, .choice, [aria-pressed="true"], [aria
 .brief-introduction p { margin: 0 0 .7rem; }
 .brief-introduction audio { width: 100%; }
 .brief-introduction .transcript p { margin: .7rem 0 0; }
+
+/* Practice material the original lesson player showed beside a lesson (components/lesson-practice.tsx, one-codebase step 4). */
+.legacy-practice { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1.2rem; }
+.legacy-practice-steps { list-style: none; padding: 0; display: grid; gap: .9rem; }
+.legacy-practice-steps > li { border: 1px solid var(--line); border-radius: 4px; padding: .9rem 1.1rem; background: #fff; }
+.legacy-practice-steps h4 { margin: 0 0 .4rem; font-size: 1.05rem; }
+.legacy-practice summary { cursor: pointer; color: var(--blue); font-weight: 600; min-height: 2.75rem; padding: .5rem 0; }
+.legacy-practice blockquote { margin: .8rem 0; border-left: 4px solid #8b9ca9; padding-left: 1rem; }
+.legacy-practice-figure { margin: 1.2rem 0; }
+.legacy-practice-figure img { max-width: 100%; height: auto; display: block; }
+.legacy-practice-figure audio { width: 100%; max-width: 32rem; }
+.legacy-practice-table { overflow-x: auto; margin: 1rem 0; }
+.legacy-practice-choice { border: 0; padding: 0; margin: 1.2rem 0; }
+.legacy-practice-choice legend { font-weight: 700; font-size: 1.1rem; margin-bottom: .5rem; }
+.legacy-practice-choice ul { list-style: none; padding: 0; }
+.legacy-practice-choice li { border: 1px solid var(--line); border-radius: 4px; padding: .6rem 1rem; margin-bottom: .6rem; }
