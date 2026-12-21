@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { chooseVoice } from "@/lib/ask/voices";
+import { logFailure } from "@/lib/ask/log-safe";
 
 /**
  * Reads text aloud in the voice the page names: John for Ask, Kelly for every other read-aloud (owner, 2026-12-20;
@@ -95,11 +96,11 @@ export async function POST(request: NextRequest) {
       const next = reply.headers.get("location"); if (!next) break;
       reply = await fetch(new URL(next, VOICE_URL), { headers, redirect: "manual", signal: request.signal });
     }
-    if (!reply.ok || !reply.body) { console.error("ask speak: voice service", voice.voice, reply.status); return NextResponse.json({ error: "voice unavailable" }, { status: 502 }); }
+    if (!reply.ok || !reply.body) { console.error(JSON.stringify({ event: "ask_speak_voice_service", voice: voice.voice, status: reply.status })); return NextResponse.json({ error: "voice unavailable" }, { status: 502 }); }
     return new Response(reply.body, { headers: { "content-type": "text/event-stream", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
   } catch (error) {
     if (request.signal.aborted) return new NextResponse(null, { status: 499 });
-    console.error("ask speak failed", error instanceof Error ? error.message : error);
+    logFailure("ask_speak_failed", error, text);
     return NextResponse.json({ error: "voice unavailable" }, { status: 502 });
   }
 }
