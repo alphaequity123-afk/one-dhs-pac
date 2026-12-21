@@ -67,7 +67,7 @@ describe("Retired avatar videos (owner, 2026-12-20)", () => {
   it("keeps the recordings' words and records where everything is", () => {
     const doc = read("docs/RETIRED-AVATAR-VIDEOS.md");
     const kept = ["data/program-walkthrough-dsd.json", "data/one-dsd-welcome-transcript.json", "public/captions/one-dsd-welcome.vtt",
-      "public/images/home/one-dsd-walkthrough-title.png", "docs/retired-media/equity-in-practice-intro/clip.webm"];
+      "docs/retired-media/program-walkthrough-dsd/title-card.png", "docs/retired-media/equity-in-practice-intro/clip.webm"];
     for (const path of kept) expect(doc, path).toContain(path);
     expect(has("data/program-walkthrough-dsd.json")).toBe(true);
     // One DSD carries the welcome video's companions and the practice case; One DHS never had them.

@@ -305,7 +305,7 @@ export function render(view: View, options: Options = {}) {
  <footer><div class="wrap"><div class="footer-row"><strong>One DHS <span>People, Access and Culture</span></strong>
  ${link("Support", "/support")}${link("Accessibility", "/accessibility")}<a href="${full}">Full page</a>
  ${feedback ? '<button data-open="feedback-dialog">Page feedback</button>' : ""}
- <details><summary>All resources</summary><ul>${rows(reference)}</ul></details></div><small>Gary Banks, Equity and Inclusion Operations Consultant</small></div></footer>
+ <details><summary>All resources</summary><ul>${rows(reference)}</ul></details></div></div></footer>
  ${menu}${search}${media}${idea}${feedback}${saved}<div id="toast" class="toast" role="status"></div>
  </body></html>`;
 }
