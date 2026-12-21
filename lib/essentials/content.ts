@@ -147,22 +147,13 @@ export const hubs: Record<View, Hub> = {
     image: "team",
     lead: "A place to learn, practice and act. Find practical ways to bring equity into your work with colleagues and the Minnesotans you serve.",
     action: ["Find help by task", "#tasks"],
-    group: "Explore One DSD",
+    group: "What’s here for you",
+    // Owner, 2026-12-21: Minnesota Communities and the featured item sit with the other cards. Across DHS stays in the
+    // main menu; Begin with equity joins the featured rotation (lib/essentials/featured.ts).
     cards: [
       ["Your work", "Find practical tools for your role.", paths.work, "plan"],
-      [
-        "Across DHS",
-        "Explore administrations and offices.",
-        paths.areas,
-        "research",
-      ],
       ["Learn", "Choose a course or learning pathway.", paths.learn, "learn"],
-      [
-        "Begin with equity",
-        "See how five values guide decisions.",
-        paths.start,
-        "meeting",
-      ],
+      ["Minnesota Communities", "Meet the community briefs, starting with a short film.", paths.communities + "#welcome", "community"],
     ],
   },
   areas: {
