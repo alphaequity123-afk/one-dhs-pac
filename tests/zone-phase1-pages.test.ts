@@ -79,7 +79,9 @@ describe("pages moved from the original One DSD app (zone retirement phase 1)", 
     expect(agency).toContain('src="/equity-toolkit-player/app.js"');
     expect(agency).toContain("One DHS · Learn");
     expect(agency).not.toContain(">Private<");
-    expect(existsSync("public/equity-analysis")).toBe(false);
+    // The earlier toolkit's files came back on 2026-12-21 only to carry the community stories (/learn/community-stories);
+    // the toolkit address itself serves the player.
+    expect(agency).not.toContain("/equity-analysis/");
     expect(dhs).toContain("Department of Human Services Equity Policy");
     expect(dhs).toContain('href="/practice/analysis-toolkit"');
     expect(dhs).not.toContain('href="/practice/clas"');
