@@ -53,6 +53,10 @@ is not covered by this directive.
 
 Owner rule, December 20, 2026, for both applications. John answers Ask: written answers read aloud and spoken conversation. The program owner reads the cultural briefs, from the owner's own approved recordings only. Kelly reads trainings and every other read-aloud. `lib/voice-areas.ts` holds this table; a read-aloud control names its area and never a voice. When a voice cannot be reached, tell the reader and keep the written text available. Never substitute another voice, a generated voice or the device voice. Existing recordings with an approved cast (two-voice podcasts and scenario roles) keep that cast. This supersedes earlier notes that name Kelly as the Ask voice, John as the leadership read-aloud voice, or GEFen as the read-aloud voice for new work.
 
+## Kelly reads only the e-learning trainings
+
+Owner rule, December 21, 2026, for both applications. Kelly's voice belongs only to the e-learning trainings. No community brief, community story, or anything around them (story, goal, reflection, choices, introductions) carries a Kelly read-aloud control or a "Kelly's narration" message. The owner's own recorded narration of the cultural briefs and the Communities film stay. A character named Kelly inside a story is content, not narration, and stays as written.
+
 ## What Ask is, and what it may never do
 
 Owner rule, December 21, 2026, for both applications.
