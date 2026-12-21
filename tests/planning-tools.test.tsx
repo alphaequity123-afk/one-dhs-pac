@@ -11,11 +11,8 @@ import { dsdZoneRewrites, ORIGINAL_APPLICATION_GROUPS, suppliedByOriginal } from
 import { originalFileKey } from "@/lib/media/original-files";
 import ClasPage from "@/app/practice/clas/page";
 import RequirementsPage from "@/app/practice/requirements/page";
-import MyWork from "@/app/my-work/page";
 import PlanPage from "@/app/my-work/plan/page";
 import ActionPlanPage from "@/app/my-work/action-plan/page";
-import ReflectionsPage from "@/app/my-work/reflections/page";
-import DecisionRecordsPage from "@/app/my-work/decision-records/page";
 import ReviewHub from "@/app/equity-review/page";
 import AnalyzePage from "@/app/equity-review/analyze/page";
 import IdeasPage from "@/app/one-dsd/amplify/ideas/page";
@@ -23,7 +20,7 @@ import CoLeadsPage from "@/app/one-dsd/amplify/co-leads/page";
 import WellBeingPage from "@/app/one-dsd/amplify/well-being/page";
 import { CLAS_DECISION_QUESTIONS, CLAS_PLANNING_FIELDS, clasPlanningText, readClasNotes } from "@/lib/planning/clas";
 import { readRequirementsCrosswalk, REQUIREMENT_FIELDS, REQUIREMENT_STATUSES, requirementsSummary } from "@/lib/planning/requirements";
-import { emptyRecord, FIELDS_FOR, loadBook, lookBackDue, RECORD_STORAGE_KEYS, REFLECTION_PROMPTS } from "@/lib/planning/records";
+import { emptyRecord, FIELDS_FOR, loadBook, lookBackDue, RECORD_STORAGE_KEYS } from "@/lib/planning/records";
 import { emptyDecisionNotes, loadPlans, PRACTICE_PLANS_KEY, planText, practicePlanSections, savePlans, validPlans, type PracticePlans } from "@/lib/planning/practice-plans";
 import { DEPTH_LADDER, REVIEW_TOOLS, REVIEWS } from "@/lib/equity-review/review-hub";
 import { AMPLIFY_GUIDE_IDS, amplifyGuide, ideaBrief } from "@/lib/amplify/guides";
@@ -39,11 +36,8 @@ const html = (page: ReactElement) => renderToStaticMarkup(page);
 const PAGES: Array<[string, () => ReactElement]> = [
   ["/practice/clas", () => ClasPage()],
   ["/practice/requirements", () => RequirementsPage()],
-  ["/my-work", () => MyWork()],
   ["/my-work/plan", () => PlanPage()],
   ["/my-work/action-plan", () => ActionPlanPage()],
-  ["/my-work/reflections", () => ReflectionsPage()],
-  ["/my-work/decision-records", () => DecisionRecordsPage()],
   ["/equity-review", () => ReviewHub()],
   ["/equity-review/analyze", () => AnalyzePage()],
   ["/one-dsd/amplify/ideas", () => IdeasPage()],
@@ -100,7 +94,7 @@ describe("plan step 11: the original application no longer supplies the planning
   it("has no step 11 line, and sends none of the moved addresses to the original", () => {
     expect(ORIGINAL_APPLICATION_GROUPS.some(group => group.step === 11)).toBe(false);
     for (const [path] of PAGES) expect(sent(path), path).toBe(false);
-    for (const path of ["/my-work/explore", "/my-work/transfer", "/equity-review/toolkit", "/equity-review/general", "/equity-review/hcbs", "/equity-review/data", "/api/analyze", "/api/analyze/upload", "/api/ltss"]) expect(sent(path), path).toBe(false);
+    for (const path of ["/my-work", "/my-work/reflections", "/my-work/decision-records", "/my-work/explore", "/my-work/transfer", "/equity-review/toolkit", "/equity-review/general", "/equity-review/hcbs", "/equity-review/data", "/api/analyze", "/api/analyze/upload", "/api/ltss"]) expect(sent(path), path).toBe(false);
   });
 
   it("keeps the two handlers that original pages of later steps still call", () => {
@@ -117,9 +111,9 @@ describe("plan step 11: the original application no longer supplies the planning
     // One DHS meets the hub as the toolkit (phase 1); One DSD keeps the hub.
     expect(await redirected("dhs", "/equity-review")).toBe("/learn/equity-toolkit");
     expect(await redirected("dsd", "/equity-review")).toBeUndefined();
-    // One DSD's existing consolidation stays: the hub and the other My work tools open Your work.
-    for (const path of ["/my-work", "/my-work/reflections", "/my-work/decision-records", "/my-work/explore"]) expect(await redirected("dsd", path), path).toBe("/work");
-    for (const path of ["/my-work/explore", "/my-work/transfer"]) expect(await redirected("dhs", path), path).toBe("/work");
+    // My work's hub and other tools open Your work on both sites (One DHS follows One DSD); their drafts go to the journal.
+    for (const unit of ["dsd", "dhs"] as const) for (const path of ["/my-work", "/my-work/reflections", "/my-work/decision-records", "/my-work/explore", "/my-work/transfer"]) expect(await redirected(unit, path), `${unit} ${path}`).toBe("/work");
+    for (const unit of ["dsd", "dhs"] as const) for (const path of ["/my-work/plan", "/my-work/action-plan"]) expect(await redirected(unit, path), `${unit} ${path}`).toBeUndefined();
     expect(planningRedirects("dsd").every(rule => rule.permanent === false)).toBe(true);
   });
 
@@ -174,9 +168,6 @@ describe("the moved pages carry the original's content", () => {
     expect(text(html(IdeasPage()))).toContain("What are you noticing?");
     expect(text(html(WellBeingPage()))).toContain("Explore further");
 
-    const reflections = text(html(ReflectionsPage()));
-    expect(REFLECTION_PROMPTS).toHaveLength(5);
-    for (const prompt of REFLECTION_PROMPTS) expect(reflections).toContain(prompt.when);
     expect(text(html(AnalyzePage()))).toContain("Ask reads a document you attach.");
   });
 

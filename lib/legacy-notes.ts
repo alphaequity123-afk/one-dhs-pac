@@ -12,8 +12,9 @@ const SOURCES: { pattern: RegExp; store: "local" | "session"; title: (match: Reg
   { pattern: /^dsd-organizational-culture-workbook-v1$/, store: "session", title: () => "Examining a workplace practice" },
   { pattern: /^pac-three-goal-plan:(?:dsd|dhs)$/, store: "local", title: () => "Three-goal plan draft" },
   { pattern: /^one-dsd-structural-review-draft$/, store: "local", title: () => "Structural review draft" },
-  // Kept by the original application's planning tools (plan step 11). Plans, action plans, decision records and
-  // reflections also open in the rebuilt tools under /my-work, which read the same keys.
+  // Kept by the original application's planning tools (plan step 11). Practice plans and action plans also open in
+  // the rebuilt tools (/my-work/plan, /my-work/action-plan), which read the same keys. Decision records and
+  // reflections have no page any more (their addresses open Your work on both sites), so the journal is where they go.
   { pattern: /^one-dsd-practice-plans-v1$/, store: "local", title: () => "Practice plans" },
   { pattern: /^one-dsd-action-plans-v1$/, store: "local", title: () => "Action plans" },
   { pattern: /^one-dsd-decision-records-v1$/, store: "local", title: () => "Decision records" },

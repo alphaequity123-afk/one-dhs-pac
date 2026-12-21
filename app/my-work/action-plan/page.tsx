@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Your action plan" };
  */
 export default function ActionPlanPage() {
   return <article className="shell">
-    <p className="crumbs"><Link href="/my-work">My work</Link> › Your action plan</p>
+    <p className="crumbs"><Link href="/work">Your work</Link> › Your action plan</p>
     <p className="eyebrow">Put it into practice</p>
     <h1>Your action plan</h1>
     <p className="reading">Connect one learning insight with a next step within your responsibility. Identify what you need to retain, examine or revise, who should be involved, and when to review the result. The form starts with a thirty-day review date; adjust it to fit the work.</p>

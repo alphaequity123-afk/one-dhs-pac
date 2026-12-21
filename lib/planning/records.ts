@@ -1,10 +1,10 @@
 /**
- * Personal action plans, decision records and reflections (/my-work/action-plan, /decision-records, /reflections):
+ * Personal action plans (/my-work/action-plan), and the shapes of the original's decision records and reflections:
  * plain, typed field lists kept in the person's own browser. Moved from the original One DSD application at step 11
  * of docs/ONE-CODEBASE-PLAN.md (lib/implementation/records.ts there). The storage keys and the saved shape are the
- * original's, so records made on the original pages open here in the same browser. The team-space copy of a
- * decision record (an original-application team tool, plan step 13) was not moved; a record that carries its
- * reference keeps it untouched.
+ * original's, so action plans made on the original page open here in the same browser. Decision records and
+ * reflections have no page of their own any more (their addresses open Your work); the journal offers what a person
+ * kept in them (lib/legacy-notes.ts).
  */
 export const RECORD_STORAGE_KEYS = { "action-plan": "one-dsd-action-plans-v1", "decision-record": "one-dsd-decision-records-v1", reflection: "one-dsd-reflections-v1" } as const;
 
@@ -98,15 +98,6 @@ export function emptyRecord(kind: RecordKind, id: string, now: Date, prefill: Re
   const stamp = now.toISOString();
   return { id, kind, title: prefill.title?.slice(0, MAX_TITLE) || DEFAULT_TITLE[kind], createdAt: stamp, updatedAt: stamp, fields };
 }
-
-/** The original's prompts for each kind of reflection (lib/content/leadership-journey.ts there). */
-export const REFLECTION_PROMPTS: readonly { kind: string; when: string; questions: readonly string[] }[] = [
-  { kind: "After a lesson", when: "A few minutes, the same day.", questions: ["What stood out?", "Why does it matter for the work I do?", "What will I try?"] },
-  { kind: "A moment that mattered", when: "When something at work helped or got in the way of fair access or a good team.", questions: ["What happened, as I saw it?", "Who was affected, and how do I know?", "What was my part, and what would I do next time?"] },
-  { kind: "After a project or a stretch task", when: "Soon after it ends, while it is fresh.", questions: ["What did we set out to do?", "What happened?", "Why was there a difference?", "What will we keep, change or stop?"] },
-  { kind: "At the end of a path", when: "When you have finished the lessons you chose.", questions: ["What do I do differently now?", "What have I seen that tells me so?", "What is still hard?", "What comes next?"] },
-  { kind: "What I am leaving in place", when: "For leaders who set direction, once or twice a year.", questions: ["What will still be in place after me?", "What barriers remain?", "What will I personally do differently?"] },
-];
 
 /** A saved collection, or an empty one when nothing is saved. Records that do not match the shape are left out. */
 export function loadBook(raw: string | null): RecordBook {

@@ -98,11 +98,11 @@ const nextConfig: NextConfig = {
       // C: My work is a duplicate of Your work, so the hub and its other old addresses open Your work. Its two
       // plan tools are not duplicates: course pages ("Use it in a practice plan", "Turn this lesson into an action
       // plan") and the program charter still link to them (smoke report 2026-12-20, bug 8). Since plan step 11 they
-      // are this application's own pages (app/my-work/plan, app/my-work/action-plan) on both sites.
-      ...(process.env.PAC_UNIT === "dsd" ? [
-        { source: "/my-work", destination: "/work", permanent: false },
-        { source: "/my-work/:path((?!plan(?:/|$)|action-plan(?:/|$)).*)", destination: "/work", permanent: false },
-      ] : []),
+      // are this application's own pages (app/my-work/plan, app/my-work/action-plan) on both sites, and One DHS
+      // follows One DSD for the rest: drafts kept on the original reflection and decision-record pages are offered to
+      // the journal (lib/legacy-notes.ts).
+      { source: "/my-work", destination: "/work", permanent: false },
+      { source: "/my-work/:path((?!plan(?:/|$)|action-plan(?:/|$)).*)", destination: "/work", permanent: false },
       // A: Learn is the one home for courses. Only the hub pages move; each course, path and collection page stays.
       ...(process.env.PAC_UNIT === "dsd" ? [
         { source: "/learn/paths", destination: "/learn#find-courses", permanent: false },
