@@ -286,7 +286,7 @@ export function render(view: View, options: Options = {}) {
  <link rel="stylesheet" href="/essentials/style.css"><link rel="stylesheet" href="/personal.css"><script src="/essentials/app.js" defer></script><link rel="stylesheet" href="/essentials/guides.css"><script defer src="/essentials/guides.js"></script></head>
  <body data-program="dhs" data-view="${view}" data-path="${path}">
  <a class="skip" href="#main">Skip to main content</a>
- <header class="mast"><div class="wrap top"><a href="${href("/")}" class="brand" aria-label="One DHS People, Access and Culture home">
+ <header class="mast"><div class="wrap top"><a href="${href("/")}" class="brand">
  <img src="/essentials/logo.webp" srcset="/essentials/logo.webp 1x, /essentials/logo-2x.webp 2x, /essentials/logo-3x.webp 3x" width="340" height="72" alt="Minnesota Department of Human Services">
  <span><b>One DHS</b>People, Access and Culture</span></a>
  <div class="tools"><a class="find media-link" href="${href("/audio-library")}" data-open="recordings" aria-haspopup="dialog">Watch and listen</a>
