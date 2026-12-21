@@ -21,6 +21,7 @@ import { MODELS, aiConfigured, respond, respondStream } from "./openai";
 import { searchWeb, webQuestion, type WebFinding } from "./web-search";
 import { recordSearchStatus, researchUnavailableNote, searchStatusOf, webUnavailableGuidance, type Searched } from "./search-status";
 import { researchEnabled, searchResearch, type ResearchWork } from "./openalex";
+import { lookalikeCommunityFilter } from "./canonical-evidence";
 import { graphContext, relatedFor, retrieve, type RelatedResource, type RetrievedPassage } from "./retrieve";
 import { COMPETENCIES, JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { areaTitle } from "@/lib/workforce/areas";
@@ -333,7 +334,9 @@ async function finish(question: string, result: AskResult, started: number, retr
   const sources = retrieved.filter(p => cited.has(p.slug)).map(p => p.resourceId);
   const t = Date.now();
   const related = await bounded(relatedFor(sources, family, [...cited]), 800, [] as RelatedResource[]);
-  result.related = related.value;
+  // The same care as in search: readings about the community the question did not name are not suggested either.
+  const rightCommunity = lookalikeCommunityFilter(question);
+  result.related = rightCommunity ? related.value.filter(rightCommunity) : related.value;
   result.timings.related_ms = Date.now() - t;
   recordStage(result.timings, "related", related.outcome, result.timings.related_ms, related.error);
   result.timings.total_ms = Date.now() - started;
