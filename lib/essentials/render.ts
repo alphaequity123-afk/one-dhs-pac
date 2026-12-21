@@ -1,7 +1,7 @@
 import { briefGoals } from "./brief-goals.ts";
 import { application } from "./application.ts";
 import { posterUrl, resizedSet } from "../poster-image.ts";
-import { featuredThisWeek } from "./featured.ts";
+import { picksThisWeek } from "./featured.ts";
 
 /** The approved landing picture. A phone is sent a copy sized for its screen; the full 3840 pixels stay available to large screens. */
 const TEAM_PHOTO = "/images/home/people-access-culture-hero-team-4k.jpg";
@@ -180,13 +180,19 @@ export function render(view: View, options: Options = {}) {
   const taskRows = (render: typeof rows, data: readonly (readonly string[])[]) =>
     `<ul class="rows">${render(data.slice(0, 6))}</ul>` +
     (data.length > 6 ? `<details class="more-rows"><summary>More things you can do</summary><ul class="rows">${render(data.slice(6))}</ul></details>` : "");
-  // Featured this week: one card, one action, changed weekly (lib/essentials/featured.ts).
-  const featuredCard = (offline: boolean | undefined) => {
-    const item = featuredThisWeek("dhs");
-    const picture = offline ? `src="${esc(item.image)}"` : `src="${esc(posterUrl(item.image))}" srcset="${esc(resizedSet(item.image))}" sizes="(max-width: 820px) 100vw, 45vw"`;
-    return `<section class="featured wrap" aria-labelledby="featured-title"><img ${picture} width="3840" height="2560" loading="lazy" alt="${esc(item.alt)}">
- <div class="featured-text"><p class="featured-kicker">Featured this week · ${esc(item.kicker)}</p><h2 id="featured-title">${esc(item.title)}</h2><p>${esc(item.text)}</p><a class="primary" href="${href(item.href)}">${esc(item.action)}</a></div></section>`;
-  };
+  // The landing page's cards: one per section, each with that section's pick for the week (lib/essentials/featured.ts).
+  const sectionTiles = (offline: boolean | undefined) =>
+    picksThisWeek("dhs")
+      .map(({ name, who, image, pick }) => {
+        const picture = pick.image
+          ? `alt="${esc(pick.alt ?? "")}" ${offline ? `src="${esc(pick.image)}"` : `src="${esc(posterUrl(pick.image, 640))}" srcset="${esc(resizedSet(pick.image, [640, 1200]))}"`}`
+          : `alt="" src="/essentials/${image}-small.avif" srcset="${tileSet(image)}"`;
+        return `<article class="tile section-tile">
+ <img ${picture} sizes="(max-width: 39rem) 92vw, (max-width: 66rem) 46vw, 23vw" loading="lazy" decoding="async" width="400" height="216">
+ <button class="pin text-button" aria-pressed="false" data-save="${href(pick.href)}" data-label="${esc(pick.title)}" aria-label="Save ${esc(pick.title)}">Save</button>
+ <div class="tile-body"><p class="tile-section">${esc(name)}</p><h3><a href="${href(pick.href)}">${esc(pick.title)}</a></h3><p>${esc(pick.short)}</p><p class="tile-who">${esc(who)}</p></div></article>`;
+      })
+      .join("");
   const catalog = directory
     ? `<section class="section" id="directory">
  <h2>${view === "areas" ? "Administrations, offices and divisions" : view === "topics" ? "Topics A–Z" : "Community briefs"}</h2>
@@ -222,10 +228,11 @@ export function render(view: View, options: Options = {}) {
       ? `<section class="section" id="library-search"><form method="get" action="${portable ? original : ""}/library" role="search">
  <label for="query">Search the full Library</label><div class="flow"><input id="query" name="q" type="search" required maxlength="180" aria-describedby="query-note"><button class="primary">Search</button></div><p class="note" id="query-note">${privateText}</p></form></section>`
       : "";
-  const cards = hub.cards.length
+  const cards = hub.cards.length || view === "home"
     ? `<section class="section" aria-labelledby="group">
  <div class="section-heading"><h2 id="group">${hub.group}</h2><button type="button" data-open="saved" class="saved-link">Saved<span id="saved-count"></span></button></div>
- <div class="tiles">${hub.cards
+ ${view === "home" ? '<p class="section-note">One pick from each part of the program, new every Monday.</p>' : ""}
+ <div class="tiles">${view === "home" ? sectionTiles(portable) : hub.cards
    .map(
      ([title, description, url, image]) => `<article class="tile">
  <img alt="" src="/essentials/${image}-small.avif" srcset="${tileSet(image)}" sizes="(max-width: 39rem) 92vw, (max-width: 66rem) 46vw, 23vw" loading="lazy" decoding="async" width="400" height="216">
@@ -301,9 +308,9 @@ export function render(view: View, options: Options = {}) {
  <p class="tagline">A place to learn, practice and act.</p>
  <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
  <a class="primary" href="${href(target)}">${cta}</a>
- <p class="intro-link"><a href="${href("/program-introduction")}">New here? <strong>Start with the introduction</strong></a></p></div>
- <a class="briefs-circle" href="${href(paths.communities)}#welcome">Meet the briefs</a>
- </section>${portable ? "" : '<div id="personal-welcome" data-private></div>'}${featuredCard(portable)}` : `<div class="banner"><div class="wrap hero">
+ <p class="intro-link"><a href="${href("/program-introduction")}">New here? <strong>Start with the introduction</strong></a></p>
+ <p class="trust-line">There’s no sign-in, and nothing here tracks who you are or reports to your supervisor. Your notes stay in your own browser.</p></div>
+ </section>${portable ? "" : '<div id="personal-welcome" data-private></div>'}` : `<div class="banner"><div class="wrap hero">
  <div class="intro"><div class="eyebrow">${subnav}</div><h1>${esc(hub.title)}</h1>
  <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${cta}</a></div>
  <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
