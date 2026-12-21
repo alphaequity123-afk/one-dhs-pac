@@ -329,3 +329,48 @@
       video.poster = video.dataset.posterLarge;
     });
 })();
+
+/* Ask about this page (owner, 2026-12-21: Ask reads the page the person is on, on every page). These pages load no
+   other script, so when a link to Ask is pressed this keeps the page for the Ask page, in the same form and place
+   the full pages use (lib/ask/screen-context.ts): this browser tab only, read by Ask for 20 minutes. Menus, buttons,
+   forms, closed sections, personal content and the Ask panel itself are left out. A page that shows an email
+   address or a phone number is not kept at all, as on the full pages. */
+(() => {
+  "use strict";
+  const PRIVATE = /^\/(ask|embedded-tools|journal|personal-settings|manage|login|owner|api)(\/|$)/;
+  const IDENTIFIER = /\b\d{3}-\d{2}-\d{4}\b|\b(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b|[\w.+-]+@[\w-]+\.[\w.]+/;
+  const clean = (text, max) => (text || "").replace(/\s+/g, " ").trim().slice(0, max);
+  function pageText() {
+    const main = document.querySelector("main#main") || document.querySelector("main");
+    if (!main) return "";
+    const copy = main.cloneNode(true);
+    copy.querySelectorAll("input, textarea, select, button, script, style, noscript, [hidden], [aria-hidden='true'], nav, dialog, .ask-panel, [data-ask-panel], [data-private], .personal-welcome")
+      .forEach((node) => node.remove());
+    copy.querySelectorAll("details:not([open]) > :not(summary)").forEach((node) => node.remove());
+    copy.querySelectorAll("p, li, h1, h2, h3, h4, h5, h6, div, section, article, figure, figcaption, summary, td, th, br, dt, dd, a")
+      .forEach((node) => node.after(" "));
+    return clean(copy.textContent, 24000);
+  }
+  function keep() {
+    const path = location.pathname;
+    if (PRIVATE.test(path)) return;
+    const screen = { path: path.slice(0, 300), title: clean(document.title, 300), text: pageText() || undefined };
+    if (IDENTIFIER.test([screen.title, screen.text || ""].join("\n"))) return;
+    try {
+      sessionStorage.setItem("ask-last-screen", JSON.stringify({ at: Date.now(), screen }));
+    } catch {
+      /* storage is optional */
+    }
+  }
+  function leadsToAsk(target) {
+    const link = target instanceof Element ? target.closest("a[href]") : null;
+    if (!link) return false;
+    try {
+      return /^\/(ask|embedded-tools\/ask)(\/|$)/.test(new URL(link.getAttribute("href"), location.href).pathname);
+    } catch {
+      return false;
+    }
+  }
+  window.addEventListener("pointerdown", (event) => { if (leadsToAsk(event.target)) keep(); }, { capture: true, passive: true });
+  window.addEventListener("keydown", (event) => { if ((event.key === "Enter" || event.key === " ") && leadsToAsk(event.target)) keep(); }, { capture: true });
+})();
