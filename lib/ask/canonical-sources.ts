@@ -3,6 +3,7 @@ import foundation from "../../data/blocks/ref-program-foundation.json";
 import project from "../workplace/project-practice.json";
 import pilot from "../workplace/practice-pilot.json";
 import { DHS_EQUITY_POLICY_SLUG, DHS_EQUITY_POLICY_URL } from "./policy-evidence";
+import { applicationHref } from "./application-evidence";
 
 /**
  * The program's canonical sources, in one place.
@@ -159,6 +160,8 @@ export function canonicalSourceForSlug(slug: string): CanonicalSource | undefine
 export const isCanonicalParentSlug = (slug: string) => bySlug.has(slug);
 /** Where a result for this slug opens: a site page for a source that is a page, otherwise its resource page. */
 export function canonicalHref(slug: string): string {
+  const application = applicationHref(slug);
+  if (application) return application;
   const source = bySlug.get(slug);
   return source?.evidence === "site-page" && source.address ? source.address : `/r/${slug}`;
 }

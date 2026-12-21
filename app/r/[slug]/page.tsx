@@ -41,6 +41,7 @@ import { readingVersions } from "@/lib/depth/versions";
 import { withoutResearchNotes } from "@/lib/kb/research-notes";
 import { withoutRetiredLabels } from "@/lib/kb/retired-labels";
 import { hcbsPageHref } from "@/lib/hcbs/pages";
+import { applicationHref } from "@/lib/ask/application-evidence";
 
 export const dynamic = "force-dynamic";
 
@@ -56,6 +57,9 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   // The HCBS pages are pages of this application; Ask's and search's links to them land there.
   const hcbsPage = hcbsPageHref(requestedSlug);
   if (hcbsPage) permanentRedirect(hcbsPage);
+  // Ask's passage about the application itself opens the page that explains taking part.
+  const applicationPage = applicationHref(requestedSlug);
+  if (applicationPage) permanentRedirect(applicationPage);
   // A research-based leadership course has its own page; Ask's links to it land there.
   const developmentHref = developmentResourceHref((await params).slug);
   if (developmentHref) permanentRedirect(developmentHref);
