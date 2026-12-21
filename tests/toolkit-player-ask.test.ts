@@ -6,7 +6,7 @@ import { GET } from "@/app/learn/equity-toolkit/route";
 describe("Ask on the equity toolkit player", () => {
   it("adds Ask to the player's navigation and keeps the page for Ask, but never the analysis tool's own steps", async () => {
     const html = await (await GET()).text();
-    expect(html).toContain('<a id="tool-tab" href="#analysis-1">Analysis tool</a><a href="/ask">Ask</a></nav>');
+    expect(html).toContain('<a id="tool-tab" href="#analysis-1">Analysis tool</a><a href="/ask">Ask</a><a href="/work#start-decision">Find your starting point</a></nav>');
     expect(html).toContain('sessionStorage.setItem("ask-last-screen"');
     expect(html).toContain('if(/^#analysis/.test(location.hash))return;');
     // The pattern that keeps personal identifiers out arrives in the page intact.

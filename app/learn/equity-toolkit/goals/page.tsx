@@ -4,6 +4,8 @@ import goalModel from "@/data/equity-toolkit/equity-goals.json";
 import { publishedLibraryLinks } from "@/lib/equity-toolkit/library-links";
 import { EquityGoalExperience } from "@/components/equity-toolkit/equity-goal-experience";
 import { ResourceDownloads } from "@/components/resource-downloads";
+import { WhereGoalsSit } from "@/components/equity-toolkit/ecosystem-chain";
+import { adsaGoalConnectionLines } from "@/lib/equity-toolkit/ecosystem";
 import "@/components/equity-toolkit/equity-toolkit.css";
 
 export const dynamic = "force-dynamic";
@@ -27,7 +29,8 @@ export default async function ToolkitGoalsPage() {
     {dsd ? <p className="reading">These are ADSA goals, not an agency-wide requirement to choose three goals. This resource does not replace applicable policy, assigned responsibilities or decision authority.</p> : null}
     <ResourceDownloads slug="equity-toolkit-goals" title={dsd ? "Six equity goals and work plan" : "ADSA’s six equity goals"} noun="page" download="/api/downloads/page?path=%2Flearn%2Fequity-toolkit%2Fgoals" share="/learn/equity-toolkit/goals" />
     <p><Link href="/learn/equity-in-practice#put-it-into-practice">See the goals in a Disability Services Division video example</Link></p>
-    <EquityGoalExperience unit={unit.id} siteName={unit.name} resourceLinks={resourceLinks} />
+    <WhereGoalsSit dsd={dsd} />
+    <EquityGoalExperience unit={unit.id} siteName={unit.name} resourceLinks={resourceLinks} connections={adsaGoalConnectionLines()} />
     <nav aria-label="Continue the toolkit" className="toolkit-section">
       {dsd ? <p><Link className="button" href="/learn/equity-toolkit/apply">Apply this to your work</Link></p> : null}
       <p><Link href="/learn/equity-toolkit/practice">Continue to practice with the toolkit</Link></p>

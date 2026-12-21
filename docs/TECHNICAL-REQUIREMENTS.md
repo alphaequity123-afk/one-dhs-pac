@@ -225,3 +225,16 @@ loudly.
 | Reranking A/B | Built behind `ASK_RERANK_BUDGET_MS`. A baseline over 45 live questions exists; the comparison run waits on a no-traffic revision with the budget set. |
 | Migrations `0020` and `0021` | Written, not deployed. They drop the removed answer-cache table and the two page-count tables, all still present in the database. |
 | Structured output for Ask | The draft-then-repair chain could be replaced by schema-constrained generation. Gated on measurement, not yet started. |
+
+## 13. The equity chain, programs and decision routing
+
+The mapping layer is static data that pages and Ask read (docs/MAPPING.md). The equity chain and the DHS
+equity ecosystem come from `data/equity-toolkit/ecosystem.json`, in the owner's order and words; every link
+from an ecosystem goal to an ADSA goal is shown as a suggested connection. "Start from a decision" on `/work`
+resolves a job family and a decision kind (and optionally a program) to a starting step and track in the
+Equity Analysis Toolkit from `data/equity-toolkit/routing.json`. It is a GET form rendered on the server, so
+it needs no JavaScript or database and its result is a shareable address with nothing personal in it. Ask
+receives the same routing as tentative context (`lib/ask/routing-context.ts`) only when a question names a
+program or a kind of decision; it never replaces the retrieved passages and never presents a review as an
+obligation. The Toolkit player's files are not edited: its route adds a "Find your starting point" link and
+accepts `?track=full|scan`.

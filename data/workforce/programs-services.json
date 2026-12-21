@@ -1,0 +1,2011 @@
+{
+  "title": "DHS programs and services by area",
+  "authority": "A working inventory built from public DHS pages for routing staff to learning. It is not an official program list or organization chart. Descriptions are plain-language summaries of the cited page.",
+  "areaIds": "The 15 area ids in lib/workforce/areas.ts. The request asked for 18; the file has 15, and this inventory uses them all.",
+  "areaPlacement": "Placement under an area follows the area descriptions in lib/workforce/areas.ts and the public page. Entries marked areaInferred: true could not be tied to an administration or division from a public source.",
+  "decisionKindIds": "Each entry's decisionKinds use the ids in routing.json decisionKinds.",
+  "resourceIds": "resources are knowledge base slugs from the live search API (/r/<slug>); routing.json lists the same rule for validating them.",
+  "programs": [
+    {
+      "id": "hcbs-disability-waivers",
+      "name": "Home and community-based services disability waivers",
+      "areaId": "dsd",
+      "description": "Medicaid waivers that pay for services so people with disabilities can live in the community instead of a hospital, nursing facility or ICF/DD.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/hcbs-waivers/index.jsp",
+      "decisions": [
+        "Which waiver-specific eligibility and level-of-care rules apply, and how they are explained to people and families",
+        "How waiting lists, allocations and reserve capacity are prioritized across lead agencies",
+        "Which services are on each waiver's menu and who can reach them in rural areas and Tribal Nations",
+        "Whether people who use other languages or communication methods get the same information about their options"
+      ],
+      "decisionKinds": [
+        "eligibility",
+        "service-design",
+        "notices",
+        "engagement"
+      ],
+      "resources": [
+        "minnesota-waiver-descriptions-fact-sheet-centers-for-medicare-and-medicaid-servi",
+        "minnesota-statutes-section-256b-49-home-and-community-based-service-waivers-for",
+        "dsd-01-minnesota-service-system--what-a-waiver-actually-waives",
+        "community-based-services-manual-waiver-and-alternative-care-programs-overview-po"
+      ],
+      "hcbs": true
+    },
+    {
+      "id": "cadi-waiver",
+      "name": "Community Access for Disability Inclusion (CADI) Waiver",
+      "areaId": "dsd",
+      "description": "Home and community-based services for people with disabilities who need the level of care provided in a nursing facility.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/cadi-waiver/index.jsp",
+      "decisions": [
+        "How the nursing facility level of care is assessed and explained, including for people with psychiatric disabilities",
+        "Which CADI services a person is offered and how the choice among providers is presented",
+        "How lead agencies prioritize CADI openings and communicate waiting times",
+        "How service changes are written into a notice of action with appeal rights"
+      ],
+      "decisionKinds": [
+        "eligibility",
+        "individual-planning",
+        "notices",
+        "service-design"
+      ],
+      "resources": [
+        "community-based-services-manual-brain-injury-community-alternative-care-and-comm",
+        "dsd-mental-health-psychiatric-disability--working-across-mental-health-and-disability-servic",
+        "community-based-services-manual-notice-of-action-policy-summary"
+      ],
+      "hcbs": true
+    },
+    {
+      "id": "bi-waiver",
+      "name": "Brain Injury (BI) Waiver",
+      "areaId": "dsd",
+      "description": "Home and community-based services for people with an acquired or traumatic brain injury who need specialized nursing facility or neurobehavioral hospital level of care.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/brain-injury-waiver/index.jsp",
+      "decisions": [
+        "How brain injury is documented for eligibility and whether documentation requirements burden some groups more",
+        "Which cognitive and behavioral supports are authorized and how risk is discussed",
+        "How information is adapted for people with memory, processing or communication differences"
+      ],
+      "decisionKinds": [
+        "eligibility",
+        "individual-planning",
+        "notices"
+      ],
+      "resources": [
+        "community-based-services-manual-brain-injury-waiver-policy-summary",
+        "minnesota-brain-injury-waiver-federally-approved-waiver-plan-4169-r07-00-policy",
+        "minnesota-statutes-section-256b-093-services-for-persons-with-traumatic-brain-in"
+      ],
+      "hcbs": true
+    },
+    {
+      "id": "cac-waiver",
+      "name": "Community Alternative Care (CAC) Waiver",
+      "areaId": "dsd",
+      "description": "Home and community-based services for people who are chronically ill or medically fragile and need the level of care provided in a hospital.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/cac-waiver/index.jsp",
+      "decisions": [
+        "How hospital level of care is determined and explained to families",
+        "How paying parents, relatives or legally responsible individuals is handled",
+        "How home nursing, respite and family supports are authorized across counties"
+      ],
+      "decisionKinds": [
+        "eligibility",
+        "individual-planning",
+        "provider-rates"
+      ],
+      "resources": [
+        "community-alternative-care-waiver-policy-summary",
+        "paying-relatives-and-legally-responsible-individuals-policy-summary",
+        "community-based-services-manual-brain-injury-community-alternative-care-and-comm"
+      ],
+      "hcbs": true
+    },
+    {
+      "id": "dd-waiver",
+      "name": "Developmental Disabilities (DD) Waiver",
+      "areaId": "dsd",
+      "description": "Home and community-based services for people with a developmental disability or related condition who need the level of care provided in an ICF/DD.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/dd-waiver/index.jsp",
+      "decisions": [
+        "How diversion and other allocations are prioritized and tracked by race, language and region",
+        "How residential and day options are presented so a person can make an informed choice",
+        "How required maltreatment reporting information is delivered in an accessible form at each assessment"
+      ],
+      "decisionKinds": [
+        "eligibility",
+        "individual-planning",
+        "notices",
+        "data-evaluation"
+      ],
+      "resources": [
+        "developmental-disabilities-waiver-policy-summary",
+        "community-based-services-manual-developmental-disabilities-waiver-diversion-allo",
+        "adults-on-the-developmental-disabilities-waiver-must-receive-maltreatment-report",
+        "minnesota-developmental-disabilities-waiver-federally-approved-waiver-plan-0061"
+      ],
+      "hcbs": true
+    },
+    {
+      "id": "waiver-reimagine",
+      "name": "Waiver Reimagine (the new Disability Waiver Program)",
+      "areaId": "dsd",
+      "description": "The redesign that consolidates the four disability waivers into two, moves people to individual budgets and expands self-direction; DHS delayed its launch past January 1, 2027 and has not set a new date.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/waiver-reimagine/wr-july-2026-update.jsp",
+      "decisions": [
+        "How individual budget ranges are set and checked for unequal effects on groups of people",
+        "How people are moved from current waivers to the new ones and told what changes for them",
+        "Whose voices shape the design through the Advisory Task Force and public comment, and who is missing",
+        "How the online portal is made accessible and usable for people without reliable internet",
+        "What data will show whether the change reduced or widened disparities"
+      ],
+      "decisionKinds": [
+        "service-design",
+        "implementation",
+        "engagement",
+        "notices",
+        "technology",
+        "data-evaluation",
+        "budget-legislative"
+      ],
+      "resources": [
+        "waiver-reimagine-update-what-2026-legislative-changes-mean-for-the-new-disabilit",
+        "waiver-reimagine-launch-of-the-new-disability-waiver-program-delayed-past-januar",
+        "waiver-reimagine-phase-1-service-streamline-and-phase-2-recommendations-for-resh",
+        "dsd-leading-system-change--leading-a-major-redesign-under-uncertainty-waiver",
+        "minnesota-statutes-section-256b-4907-advisory-task-force-on-waiver-reimagine-pol"
+      ],
+      "hcbs": true,
+      "relatedUrls": [
+        "https://mn.gov/dhs/disability-waiver-program/background/",
+        "https://mn.gov/dhs/disability-waiver-program/resources/wr-updates.jsp",
+        "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/waiver-reimagine/wrtf.jsp"
+      ]
+    },
+    {
+      "id": "person-centered-practices",
+      "name": "Person-centered planning and practices",
+      "areaId": "dsd",
+      "description": "The expectation that support planning starts from what is important to and for the person, guided by the Person-Centered, Informed Choice and Transition Protocol (DHS-3825) that lead agencies must use.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/program-overviews/long-term-services-and-supports/person-centered-practices/index.jsp",
+      "decisions": [
+        "How a support plan records the person's own priorities separately from provider availability",
+        "How person-centered planning adapts to culture, family decision-making and language",
+        "When the protocol must be followed (first request, plan review, change in circumstances, moves, employment)",
+        "How lead agency reviews check person-centered practice across counties and Tribal Nations"
+      ],
+      "decisionKinds": [
+        "individual-planning",
+        "service-design",
+        "oversight"
+      ],
+      "resources": [
+        "manual-companion-protocol",
+        "dsd-practice-person-centered",
+        "dc-s29-culturally-responsive-person-centered-planning",
+        "42-cfr-441-301-c-person-centered-service-plans-and-home-and-community-based-sett"
+      ],
+      "hcbs": true,
+      "relatedUrls": [
+        "https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=DHS-312489"
+      ]
+    },
+    {
+      "id": "informed-choice",
+      "name": "Informed choice",
+      "areaId": "dsd",
+      "description": "Helping a person choose among real options, including community-based options, with information about each option and its effect on their life, and respecting the person's right to take risks.",
+      "sourceUrl": "https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=dhs-293178",
+      "decisions": [
+        "What information about options a person receives, in what language and format, and when",
+        "How risk is discussed without steering the person toward the most restrictive option",
+        "How informed choice about employment and integrated settings is documented",
+        "How informed choice applies at key transitions such as the 65th birthday discussion"
+      ],
+      "decisionKinds": [
+        "individual-planning",
+        "notices",
+        "service-design"
+      ],
+      "resources": [
+        "community-based-services-manual-guide-to-encouraging-informed-choice-and-discuss",
+        "supporting-informed-choice-and-person-centered-planning",
+        "dc-l16-informed-choice-as-a-leadership-responsibility--carry-an-information-question-through-the-responsi",
+        "dc-s11-disability-history-in-minnesota-and-the-u-s--understand-community-integration-and-informed-choi"
+      ],
+      "hcbs": true
+    },
+    {
+      "id": "mnchoices",
+      "name": "MnCHOICES assessment and support planning",
+      "areaId": "dsd",
+      "description": "The assessment and support planning application counties, Tribal Nations and managed care organizations use to determine eligibility and plan long-term services and supports.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/mnchoices/index.jsp",
+      "decisions": [
+        "How assessment questions, timelines and the summary worksheet work for people who use interpreters",
+        "How certified assessors are trained to ask about culture, family and communication",
+        "How assessment results are explained so a person can question them",
+        "How system changes to MnCHOICES are tested with assessors and the people assessed"
+      ],
+      "decisionKinds": [
+        "eligibility",
+        "individual-planning",
+        "technology",
+        "notices"
+      ],
+      "resources": [
+        "community-based-services-manual-mnchoices-assessment-process-policy-summary",
+        "working-with-interpreters-in-mnchoices-assessments-certified-assessor-resource-f",
+        "2025-legislative-changes-to-the-mnchoices-assessment-process-policy-summary",
+        "disability-services-division-and-lead-agencies-mnchoices-assessment-support-plan"
+      ],
+      "hcbs": true,
+      "relatedUrls": [
+        "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/mnchoices/index.jsp"
+      ],
+      "note": "Serves older adults and people with disabilities; placed under DSD because the division's guidance for lead agencies covers it.",
+      "areaInferred": true
+    },
+    {
+      "id": "community-based-services-manual",
+      "name": "Community-Based Services Manual (CBSM)",
+      "areaId": "dsd",
+      "description": "DHS's policy manual for lead agencies on home and community-based services: eligibility, assessment, support planning, waiver services, case management and appeals.",
+      "sourceUrl": "https://www.dhs.state.mn.us/ID_000402/",
+      "decisions": [
+        "How a new or revised policy section is worded so lead agencies apply it the same way everywhere",
+        "Which policy changes need an equity scan before they are published",
+        "How changes are announced to lead agencies, providers and people who use services",
+        "Whether the manual's language is plain and usable for staff who work in a second language"
+      ],
+      "decisionKinds": [
+        "service-design",
+        "notices",
+        "implementation"
+      ],
+      "resources": [
+        "community-based-services-manual-policy-summary",
+        "disability-services-division-and-lead-agencies-waiver-policy-and-the-community-b",
+        "checklist-for-changing-a-form-notice-or-letter"
+      ],
+      "hcbs": true,
+      "relatedUrls": [
+        "https://www.dhs.state.mn.us/id_000724/"
+      ]
+    },
+    {
+      "id": "waiver-case-management",
+      "name": "Waiver, Alternative Care and Essential Community Supports case management",
+      "areaId": "dsd",
+      "description": "Lead agency case management that coordinates a person's support plan, services and reviews under the waivers and related programs.",
+      "sourceUrl": "https://www.dhs.state.mn.us/ID_000402/",
+      "decisions": [
+        "How often and how a case manager contacts a person, and whether contact methods work for them",
+        "How service agreements are reviewed and approved",
+        "How caseload practices affect people with complex needs or limited English",
+        "How a person is told about changes and their appeal rights"
+      ],
+      "decisionKinds": [
+        "individual-planning",
+        "notices",
+        "service-design",
+        "oversight"
+      ],
+      "resources": [
+        "manual-companion-cm",
+        "disability-waiver-service-agreement-review-by-lead-agency-supervisors-2025-legis",
+        "manual-companion-noa"
+      ],
+      "hcbs": true
+    },
+    {
+      "id": "cdcs",
+      "name": "Consumer Directed Community Supports (CDCS)",
+      "areaId": "dsd",
+      "description": "A self-directed option under the waivers and Alternative Care in which the person manages an individual budget and chooses their own supports and workers.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/cdcs/cdcs.jsp",
+      "decisions": [
+        "How CDCS budgets are calculated and how changes are explained",
+        "Who learns about self-direction and who is never offered it",
+        "How financial management services and support planners are chosen",
+        "How budget rules affect families that hire relatives or community members who share their language"
+      ],
+      "decisionKinds": [
+        "service-design",
+        "individual-planning",
+        "provider-rates",
+        "notices"
+      ],
+      "resources": [
+        "consumer-directed-community-supports-policy-summary",
+        "consumer-directed-community-supports-policy-manual-policy-summary",
+        "minnesota-statutes-section-256b-4911-consumer-directed-community-supports-policy",
+        "instructions-for-consumer-directed-community-supports-budget-changes-in-the-revi"
+      ],
+      "hcbs": true,
+      "relatedUrls": [
+        "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/fms/index.jsp",
+        "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/participant-employer-options/index.jsp"
+      ]
+    },
+    {
+      "id": "cfss",
+      "name": "Community First Services and Supports (CFSS)",
+      "areaId": "dsd",
+      "description": "The service that replaced personal care assistance and the Consumer Support Grant, giving people more choice and control over help with daily activities, including a budget model.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/cfss-consultation-services/index.jsp",
+      "decisions": [
+        "How people moving from PCA or the Consumer Support Grant are told what changes and when",
+        "How consultation services providers are chosen and whether culturally specific providers can participate",
+        "How the agency and budget models are explained so the person can choose",
+        "How worker wages, stipends and enhanced rates reach workers who share a person's language and culture"
+      ],
+      "decisionKinds": [
+        "implementation",
+        "service-design",
+        "notices",
+        "provider-rates"
+      ],
+      "resources": [
+        "community-first-services-and-supports-and-personal-care-assistance-policy-summar",
+        "community-first-services-and-supports-replaces-personal-care-assistance-and-the",
+        "community-first-services-and-supports-policy-manual-policy-summary",
+        "community-based-services-manual-consumer-support-grant-transition-to-community-f"
+      ],
+      "hcbs": true,
+      "relatedUrls": [
+        "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/cfss/index.jsp",
+        "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/personal-care-assistance/index.jsp",
+        "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/self-directed/index.jsp"
+      ]
+    },
+    {
+      "id": "employment-services",
+      "name": "Employment First and waiver employment services",
+      "areaId": "dsd",
+      "description": "Minnesota's Employment First policy and the waiver employment services (exploration, development and support) that help people with disabilities reach competitive, integrated employment.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/employment-first/index.jsp",
+      "decisions": [
+        "How the employment conversation is held at every plan review and recorded as an informed choice",
+        "How employment services are authorized and whether rules discourage some providers or communities",
+        "How customized employment is offered to people with the highest support needs",
+        "What outcome data is tracked by race, disability type and region"
+      ],
+      "decisionKinds": [
+        "individual-planning",
+        "service-design",
+        "provider-rates",
+        "data-evaluation"
+      ],
+      "resources": [
+        "dsd-practice-employment-first",
+        "dc-s25-employment-first-for-staff--make-the-employment-choice-informative",
+        "dsd-05-customized-employment",
+        "community-based-services-manual-resource-guidance-for-employment-services-author"
+      ],
+      "hcbs": true,
+      "relatedUrls": [
+        "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/employment-first/employment-first-policy.jsp",
+        "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/employment-options/index.jsp"
+      ]
+    },
+    {
+      "id": "db101",
+      "name": "Disability Benefits 101",
+      "areaId": "dsd",
+      "description": "An online tool and planning service that helps people with disabilities understand how work affects their benefits.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/db-101/index.jsp",
+      "decisions": [
+        "Whether benefits planning information is usable in other languages and formats",
+        "How staff refer people to benefits planning before an employment decision"
+      ],
+      "decisionKinds": [
+        "notices",
+        "individual-planning",
+        "technology"
+      ],
+      "resources": [
+        "dsd-06-benefits-assets-economic--the-tools-that-exist",
+        "dsd-practice-employment-first"
+      ],
+      "hcbs": true,
+      "areaInferred": true
+    },
+    {
+      "id": "ma-epd",
+      "name": "Medical Assistance for Employed Persons with Disabilities (MA-EPD)",
+      "areaId": "dsd",
+      "description": "Medical Assistance for working people with disabilities whose income or assets are above the usual limits, with a premium based on income.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/ma-epd/ma-epd.jsp",
+      "decisions": [
+        "How premiums and income rules are explained so people are not discouraged from working",
+        "How eligibility staff and case managers identify people who could benefit"
+      ],
+      "decisionKinds": [
+        "eligibility",
+        "notices"
+      ],
+      "resources": [
+        "community-based-services-manual-medical-assistance-for-employed-persons-with-dis",
+        "minnesota-statutes-section-256b-057-subdivision-9-employed-persons-with-disabili"
+      ],
+      "hcbs": true,
+      "areaInferred": true
+    },
+    {
+      "id": "dwrs",
+      "name": "Disability Waiver Rate System (DWRS)",
+      "areaId": "dsd",
+      "description": "The uniform method DHS uses to set rates for disability waiver services, including component values, regional variance factors and exceptions.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/disability-waiver-rates-system/index.jsp",
+      "decisions": [
+        "How rate components and regional factors affect providers serving rural, Tribal or culturally specific communities",
+        "Who can request a rate exception and how the process is explained",
+        "How cost reporting requirements fall on small providers",
+        "How compensation thresholds for direct care staff are set and phased in"
+      ],
+      "decisionKinds": [
+        "provider-rates",
+        "budget-legislative",
+        "data-evaluation"
+      ],
+      "resources": [
+        "disability-waiver-rate-system-minnesota-statutes-256b-4914-policy-summary",
+        "disability-waiver-rate-system-exception-requests-policy-summary",
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "disability-waiver-rate-system-compensation-thresholds-for-direct-care-staff-dela"
+      ],
+      "hcbs": true
+    },
+    {
+      "id": "lead-agency-review",
+      "name": "HCBS lead agency review",
+      "areaId": "dsd",
+      "description": "DHS's review of how counties, Tribal Nations and managed care organizations carry out person-centered planning and waiver requirements.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/waiver-review/index.jsp",
+      "decisions": [
+        "Which practices the review protocol checks and whether it looks at disparities across groups",
+        "How findings and corrective actions are written so a lead agency can act on them",
+        "How the people who use services are heard in a review"
+      ],
+      "decisionKinds": [
+        "oversight",
+        "data-evaluation",
+        "review-results"
+      ],
+      "resources": [
+        "disability-services-division-and-lead-agencies-lead-agency-reviews",
+        "home-and-community-based-services-lead-agency-review-frequently-asked-questions",
+        "dc-t83-partnering-with-counties-and-lead-agencies"
+      ],
+      "hcbs": true
+    },
+    {
+      "id": "hcbs-settings",
+      "name": "HCBS settings rule transition",
+      "areaId": "dsd",
+      "description": "Minnesota's plan for meeting the federal rule that home and community-based settings support full access to community life.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/hcbs-transition/index.jsp",
+      "decisions": [
+        "How settings are assessed for integration and choice",
+        "How providers are supported to come into compliance without losing services for people",
+        "How people living in a setting are asked about their experience"
+      ],
+      "decisionKinds": [
+        "provider-rates",
+        "oversight",
+        "engagement"
+      ],
+      "resources": [
+        "42-cfr-441-301-c-person-centered-service-plans-and-home-and-community-based-sett",
+        "dsd-leading-system-change--the-frame-for-system-change-olmstead-settings-and"
+      ],
+      "hcbs": true,
+      "relatedUrls": [
+        "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/hcbs-transition/hcbs-toolkit-.jsp"
+      ]
+    },
+    {
+      "id": "positive-supports",
+      "name": "Positive supports",
+      "areaId": "dsd",
+      "description": "The Positive Supports Rule and practices that replace punishment and restrictive interventions with supports that improve quality of life.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/program-overviews/long-term-services-and-supports/positive-supports/index.jsp",
+      "decisions": [
+        "How behavior is interpreted across cultures and disabilities before a plan is written",
+        "How requests to extend emergency use of manual restraint are reviewed",
+        "Whether training and support for providers reach all regions and communities"
+      ],
+      "decisionKinds": [
+        "oversight",
+        "provider-rates",
+        "individual-planning"
+      ],
+      "resources": [
+        "community-based-services-manual-positive-supports-policy-summary",
+        "minnesota-rules-chapter-9544-positive-support-strategies-and-restrictive-interve",
+        "dsd-positive-supports--why-minnesota-moved-to-positive-supports",
+        "dc-s26-positive-supports-for-staff--distinguish-positive-support-from-punishment"
+      ],
+      "hcbs": true
+    },
+    {
+      "id": "intervention-respite-redesign",
+      "name": "Intervention and respite service redesign",
+      "areaId": "dsd",
+      "description": "DHS work to redesign intervention and respite services available under the disability waivers.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/redesign/index.jsp",
+      "decisions": [
+        "Whose experience of respite and intervention informs the redesign",
+        "How the change is phased so families do not lose care"
+      ],
+      "decisionKinds": [
+        "service-design",
+        "engagement",
+        "implementation"
+      ],
+      "resources": [
+        "dsd-practice-outreach",
+        "ipe-34-co-design-partnership--decision-rights-who-is-missing-and-the-report-back"
+      ],
+      "hcbs": true
+    },
+    {
+      "id": "evv",
+      "name": "Electronic visit verification (EVV)",
+      "areaId": "dsd",
+      "description": "The federally required system that documents that personal care and home health services billed to Medical Assistance were delivered.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/evv/index.jsp",
+      "decisions": [
+        "How EVV devices and apps work for workers and people with limited connectivity or literacy",
+        "How privacy and location data concerns are addressed",
+        "How compliance deadlines and enrollment are communicated to small providers"
+      ],
+      "decisionKinds": [
+        "technology",
+        "provider-rates",
+        "notices",
+        "implementation"
+      ],
+      "resources": [
+        "electronic-visit-verification-policy-summary",
+        "community-based-services-manual-electronic-visit-verification-policy-summary",
+        "minnesota-statutes-section-256b-073-electronic-visit-verification-policy-summary"
+      ],
+      "hcbs": true,
+      "areaInferred": true
+    },
+    {
+      "id": "family-support-grant",
+      "name": "Family Support Grant",
+      "areaId": "dsd",
+      "description": "Cash grants that help families of children with disabilities with the extra costs of caring for their child at home.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/fsg/index.jsp",
+      "decisions": [
+        "How families learn the grant exists and how the application is made accessible",
+        "How grant amounts and allowable costs are decided"
+      ],
+      "decisionKinds": [
+        "eligibility",
+        "notices",
+        "budget-legislative"
+      ],
+      "resources": [
+        "minnesota-statutes-252-32-family-support-program-family-support-grant-policy-sum",
+        "dsd-practice-funding"
+      ],
+      "hcbs": true
+    },
+    {
+      "id": "sils",
+      "name": "Semi-independent living services (SILS)",
+      "areaId": "dsd",
+      "description": "County-administered services that help adults with developmental disabilities build skills for living on their own.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/sils/index.jsp",
+      "decisions": [
+        "How counties allocate limited grant funds among eligible people",
+        "Which skills are prioritized and whether that reflects the person's goals and culture"
+      ],
+      "decisionKinds": [
+        "eligibility",
+        "individual-planning",
+        "budget-legislative"
+      ],
+      "resources": [
+        "semi-independent-living-services-for-persons-with-developmental-disabilities-min",
+        "minnesota-statutes-252-275-semi-independent-living-services-for-persons-with-dev"
+      ],
+      "hcbs": true
+    },
+    {
+      "id": "day-services",
+      "name": "Day services for adults with disabilities",
+      "areaId": "dsd",
+      "description": "Day training and habilitation and other day services that support skill building and community participation.",
+      "sourceUrl": "https://www.revisor.mn.gov/statutes/cite/252.41",
+      "decisions": [
+        "How day service needs are determined and how integrated alternatives are offered",
+        "How transportation and schedules affect who can attend"
+      ],
+      "decisionKinds": [
+        "service-design",
+        "individual-planning",
+        "provider-rates"
+      ],
+      "resources": [
+        "minnesota-statutes-252-41-to-252-46-day-services-for-adults-with-disabilities-po",
+        "day-services-needs-determination-policy-summary",
+        "community-based-services-manual-adult-day-services-policy-summary"
+      ],
+      "hcbs": true
+    },
+    {
+      "id": "icf-dd",
+      "name": "Intermediate Care Facilities for Persons with Developmental Disabilities (ICF/DD)",
+      "areaId": "dsd",
+      "description": "Medicaid-funded residential facilities that provide active treatment for people with developmental disabilities.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/icf-dd/index.jsp",
+      "decisions": [
+        "How people living in an ICF/DD learn about community-based alternatives",
+        "How facility rates and closures are planned so people keep continuity of care"
+      ],
+      "decisionKinds": [
+        "individual-planning",
+        "provider-rates",
+        "implementation"
+      ],
+      "resources": [
+        "manual-companion-cm",
+        "dsd-practice-community-living"
+      ],
+      "hcbs": true,
+      "areaInferred": true
+    },
+    {
+      "id": "autism-eidbi",
+      "name": "Early Intensive Developmental and Behavioral Intervention (EIDBI) and autism services",
+      "areaId": "dsd",
+      "description": "Medical Assistance services for people under 21 with autism spectrum disorder and related conditions.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/eidbi/index.jsp",
+      "decisions": [
+        "How families from different cultures learn about the benefit and choose a provider",
+        "How provider qualifications and integrity rules are set without shutting out culturally specific agencies",
+        "Which outcome data is reported and for whom"
+      ],
+      "decisionKinds": [
+        "provider-rates",
+        "eligibility",
+        "oversight",
+        "engagement"
+      ],
+      "resources": [
+        "neurodiversity-and-cognitive-difference",
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement"
+      ],
+      "hcbs": true,
+      "areaInferred": true,
+      "relatedUrls": [
+        "https://mn.gov/dhs/disability-aging/autism/index.jsp"
+      ]
+    },
+    {
+      "id": "disability-hub-mn",
+      "name": "Disability Hub MN",
+      "areaId": "dsd",
+      "description": "A free statewide resource network that helps people with disabilities and families find information and options, by phone, chat or online.",
+      "sourceUrl": "https://disabilityhubmn.org/",
+      "decisions": [
+        "How referrals between the Hub, the Senior LinkAge Line and lead agencies work for people who use other languages",
+        "Which communities the Hub reaches and which it does not"
+      ],
+      "decisionKinds": [
+        "engagement",
+        "notices",
+        "data-evaluation"
+      ],
+      "resources": [
+        "disability-hub-mn-disability-hub-mn",
+        "disability-services-division-and-lead-agencies-disability-hub-mn-referral-connec",
+        "referral-disability-hub-mn-to-senior-linkage-line"
+      ],
+      "hcbs": true,
+      "areaInferred": true
+    },
+    {
+      "id": "olmstead-plan",
+      "name": "Minnesota's Olmstead Plan (DHS commitments)",
+      "areaId": "dsd",
+      "description": "The state's cross-agency plan for people with disabilities to live, learn, work and enjoy life in the most integrated setting; DHS leads many of its goals.",
+      "sourceUrl": "https://mn.gov/olmstead/mn-olmstead-plan/",
+      "decisions": [
+        "Which DHS actions count toward Olmstead goals and how progress is measured",
+        "How people with disabilities take part in setting and reviewing goals"
+      ],
+      "decisionKinds": [
+        "data-evaluation",
+        "engagement",
+        "review-results"
+      ],
+      "resources": [
+        "minnesota-s-olmstead-plan-2026-putting-the-promise-of-olmstead-into-practice-pol",
+        "dc-l11-the-olmstead-decision-and-minnesota-s-olmstead-p",
+        "dsd-practice-community-living"
+      ],
+      "hcbs": true,
+      "areaInferred": true,
+      "note": "A cross-agency plan; the Olmstead Implementation Office is not part of DHS."
+    },
+    {
+      "id": "direct-care-workforce",
+      "name": "Direct care workforce compensation and supports",
+      "areaId": "dsd",
+      "description": "DHS work on pay, stipends and enhanced rates for workers who provide home and community-based services.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/compensation/index.jsp",
+      "decisions": [
+        "How stipends and enhanced rates reach workers who share people's language and culture",
+        "How workforce shortages are tracked by region and community"
+      ],
+      "decisionKinds": [
+        "provider-rates",
+        "budget-legislative",
+        "data-evaluation"
+      ],
+      "resources": [
+        "dsd-13-coaching-direct-support--turnover-is-the-quality-problem",
+        "disability-waiver-rate-system-compensation-thresholds-for-direct-care-staff-dela"
+      ],
+      "hcbs": true,
+      "areaInferred": true,
+      "relatedUrls": [
+        "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/pca-enhanced-rate/stipends.jsp"
+      ]
+    },
+    {
+      "id": "elderly-waiver",
+      "name": "Elderly Waiver (EW)",
+      "areaId": "adsa",
+      "description": "Home and community-based services for people 65 and older who need the level of care provided in a nursing facility.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/elderly-waiver/index.jsp",
+      "decisions": [
+        "How managed care organizations and lead agencies explain service options to older adults and families",
+        "How adult foster care and customized living rates affect where people can live"
+      ],
+      "decisionKinds": [
+        "eligibility",
+        "individual-planning",
+        "provider-rates"
+      ],
+      "resources": [
+        "elderly-waiver-policy-summary",
+        "minnesota-statutes-chapter-256s-medical-assistance-elderly-waiver-policy-summary"
+      ],
+      "hcbs": true
+    },
+    {
+      "id": "alternative-care",
+      "name": "Alternative Care (AC)",
+      "areaId": "adsa",
+      "description": "State-funded home and community-based services for people 65 and older at risk of nursing home placement who have low income and assets but are not yet on Medical Assistance.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/alternative-care/index.jsp",
+      "decisions": [
+        "How asset and income rules are explained so families are not discouraged",
+        "How cost-sharing is set and waived"
+      ],
+      "decisionKinds": [
+        "eligibility",
+        "notices"
+      ],
+      "resources": [
+        "minnesota-statutes-section-256b-0913-alternative-care-program-policy-summary",
+        "asset-assessment-no-longer-required-for-married-people-applying-for-alternative"
+      ],
+      "hcbs": true
+    },
+    {
+      "id": "essential-community-supports",
+      "name": "Essential Community Supports (ECS)",
+      "areaId": "adsa",
+      "description": "A limited set of state-funded services for older adults who do not meet nursing facility level of care but need some help to stay at home.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/essential-community-supports/essential-community-supports.jsp",
+      "decisions": [
+        "Who qualifies and how the limited service menu is explained",
+        "How people are reassessed as needs change"
+      ],
+      "decisionKinds": [
+        "eligibility",
+        "individual-planning"
+      ],
+      "resources": [
+        "community-based-services-manual-essential-community-supports-policy-summary",
+        "minnesota-statutes-section-256b-0922-essential-community-supports-policy-summary"
+      ],
+      "hcbs": true
+    },
+    {
+      "id": "long-term-care-consultation",
+      "name": "Long-term care consultation services",
+      "areaId": "adsa",
+      "description": "Assessment, options counseling and planning that help people make decisions about long-term care, including before entering a nursing home.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/long-term-care-consultation-services/index.jsp",
+      "decisions": [
+        "How options counseling presents community choices before facility placement",
+        "How consultation is offered in a person's language"
+      ],
+      "decisionKinds": [
+        "individual-planning",
+        "notices"
+      ],
+      "resources": [
+        "community-based-services-manual-level-of-care-nursing-facility-hospital-neurobeh",
+        "dsd-practice-person-centered"
+      ],
+      "hcbs": true
+    },
+    {
+      "id": "relocation-service-coordination",
+      "name": "Relocation service coordination",
+      "areaId": "adsa",
+      "description": "Help for people moving from an institution, such as a nursing home, back to the community.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/relocations-service-coordination/index.jsp",
+      "decisions": [
+        "How people in institutions learn that moving is possible",
+        "How housing, services and timing are coordinated so moves do not fail"
+      ],
+      "decisionKinds": [
+        "individual-planning",
+        "implementation"
+      ],
+      "resources": [
+        "dsd-practice-community-living",
+        "dsd-housing-instability--person-centered-housing-choice-and-the-most-integr"
+      ],
+      "hcbs": true
+    },
+    {
+      "id": "home-care",
+      "name": "Home care services",
+      "areaId": "adsa",
+      "description": "Medical Assistance home care, including home health aide, skilled nursing and therapies, in a person's home.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/home-care/index.jsp",
+      "decisions": [
+        "How home care authorizations are decided and communicated",
+        "How workforce shortages affect access in different regions"
+      ],
+      "decisionKinds": [
+        "eligibility",
+        "provider-rates",
+        "notices"
+      ],
+      "resources": [
+        "minnesota-health-care-programs-provider-manual-home-and-community-based-services"
+      ],
+      "hcbs": true,
+      "areaInferred": true
+    },
+    {
+      "id": "nursing-facilities",
+      "name": "Nursing facility rates and policy",
+      "areaId": "adsa",
+      "description": "Rate setting, payment and policy for Minnesota nursing homes, alongside screening and options counseling.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/nursing-homes/index.jsp",
+      "decisions": [
+        "How rate changes affect facilities serving more Medical Assistance residents",
+        "How residents and families learn about community alternatives"
+      ],
+      "decisionKinds": [
+        "provider-rates",
+        "budget-legislative",
+        "notices"
+      ],
+      "resources": [
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "community-based-services-manual-level-of-care-nursing-facility-hospital-neurobeh"
+      ]
+    },
+    {
+      "id": "adult-protection",
+      "name": "Adult protection and MAARC",
+      "areaId": "adsa",
+      "description": "The Minnesota Adult Abuse Reporting Center and county adult protection that respond to reports of abuse, neglect and financial exploitation of vulnerable adults.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/adult-protection/index.jsp",
+      "decisions": [
+        "How reports are received in languages other than English and by people who are Deaf or hard of hearing",
+        "How screening criteria apply across communities and whether some are over- or under-reported",
+        "How outreach about reporting reaches communities with low trust in government"
+      ],
+      "decisionKinds": [
+        "notices",
+        "oversight",
+        "engagement",
+        "data-evaluation"
+      ],
+      "resources": [
+        "ipe-32-complaints-incident-learning--what-a-complaint-count-actually-measures",
+        "ipe-32-complaints-incident-learning"
+      ],
+      "areaInferred": true
+    },
+    {
+      "id": "senior-nutrition",
+      "name": "Senior nutrition",
+      "areaId": "adsa",
+      "description": "Congregate and home-delivered meals for older adults.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/senior-nutrition/index.jsp",
+      "decisions": [
+        "Whether meals respect cultural and dietary practices",
+        "How grants reach culturally specific meal providers"
+      ],
+      "decisionKinds": [
+        "contracts-grants",
+        "service-design"
+      ],
+      "resources": [
+        "dsd-practice-funding"
+      ]
+    },
+    {
+      "id": "indian-elder-desk",
+      "name": "Indian Elder Desk",
+      "areaId": "adsa",
+      "description": "Information and help for American Indian elders and their families about services and benefits.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/indian-elder-desk/index.jsp",
+      "decisions": [
+        "How services are offered in ways that respect Tribal sovereignty and elders' preferences",
+        "How referrals to Tribal and county services are coordinated"
+      ],
+      "decisionKinds": [
+        "engagement",
+        "notices"
+      ],
+      "resources": [
+        "community-tribal-nations"
+      ]
+    },
+    {
+      "id": "deaf-hard-of-hearing-services",
+      "name": "Deaf, DeafBlind and Hard of Hearing State Services Division",
+      "areaId": "adsa",
+      "description": "DHS services for people who are deaf, DeafBlind or hard of hearing, including help applying for disability benefits and telephone equipment.",
+      "sourceUrl": "https://mn.gov/deaf-hard-of-hearing/",
+      "decisions": [
+        "How DHS programs provide ASL, CART and DeafBlind access",
+        "How materials and meetings are planned for effective communication"
+      ],
+      "decisionKinds": [
+        "notices",
+        "engagement",
+        "service-design"
+      ],
+      "resources": [
+        "organization-dhs-deaf-deafblind-and-hard-of-hearing-state-services-divisi",
+        "community-deaf-deafblind-hard-of-hearing",
+        "supervising-with-deaf-deafblind-and-hard-of-hearing-colleagues-job-aid"
+      ],
+      "areaInferred": true,
+      "relatedUrls": [
+        "https://mn.gov/dhs/disability-aging/living-with-hearing-loss/index.jsp"
+      ],
+      "note": "Placed under ADSA by its public page location under disability and aging; confirm the current administration."
+    },
+    {
+      "id": "medical-assistance",
+      "name": "Medical Assistance (Minnesota's Medicaid program)",
+      "areaId": "health-care",
+      "description": "Health care coverage with no monthly cost for Minnesotans with low incomes, including children, families, adults, seniors and people who are blind or have a disability.",
+      "sourceUrl": "https://mn.gov/dhs/health-care/medical-assistance/index.jsp",
+      "decisions": [
+        "How application and verification requirements burden people with irregular income, unstable housing or limited English",
+        "How notices explain what is needed and the deadline",
+        "How federal Medicaid changes are applied and explained",
+        "Which disability bases of eligibility are used and how they are communicated"
+      ],
+      "decisionKinds": [
+        "eligibility",
+        "notices",
+        "implementation"
+      ],
+      "resources": [
+        "community-based-services-manual-medical-assistance-policy-summary",
+        "checklist-for-changing-a-form-notice-or-letter",
+        "language-access-checklist"
+      ],
+      "relatedUrls": [
+        "https://mn.gov/dhs/federalchanges/index.jsp"
+      ]
+    },
+    {
+      "id": "minnesotacare",
+      "name": "MinnesotaCare",
+      "areaId": "health-care",
+      "description": "Low-cost health coverage for Minnesotans who do not qualify for Medical Assistance or Medicare and cannot get affordable insurance through an employer.",
+      "sourceUrl": "https://mn.gov/dhs/health-care/minnesotacare/index.jsp",
+      "decisions": [
+        "How premiums and payment deadlines affect who keeps coverage",
+        "How renewal and immigration-status rules are explained"
+      ],
+      "decisionKinds": [
+        "eligibility",
+        "notices"
+      ],
+      "resources": [
+        "checklist-for-changing-a-form-notice-or-letter",
+        "language-access-checklist"
+      ]
+    },
+    {
+      "id": "health-care-renewals",
+      "name": "Health care renewals and eligibility operations",
+      "areaId": "health-care",
+      "description": "The renewal process that decides whether Medical Assistance and MinnesotaCare enrollees remain eligible.",
+      "sourceUrl": "https://mn.gov/dhs/health-care/renew/",
+      "decisions": [
+        "How a returned call is distinguished from a missing document",
+        "How renewal forms and notices are tested with people who use different languages and formats",
+        "How procedural closures are tracked by group"
+      ],
+      "decisionKinds": [
+        "eligibility",
+        "notices",
+        "data-evaluation",
+        "technology"
+      ],
+      "resources": [
+        "questions-about-the-steps-time-and-effort-a-process-requires",
+        "checklist-for-changing-a-form-notice-or-letter",
+        "dc-l34-disaggregated-data-why-averages-hide-inequity"
+      ]
+    },
+    {
+      "id": "application-help",
+      "name": "Help applying for health coverage (navigators and assisters)",
+      "areaId": "health-care",
+      "description": "Free in-person help applying for health insurance in a person's language.",
+      "sourceUrl": "https://mn.gov/dhs/health-care/apply/get-help/index.jsp",
+      "decisions": [
+        "Which community organizations are funded to help and where gaps remain",
+        "How assisters learn about rule changes in time"
+      ],
+      "decisionKinds": [
+        "contracts-grants",
+        "engagement"
+      ],
+      "resources": [
+        "dsd-practice-outreach"
+      ]
+    },
+    {
+      "id": "smrt",
+      "name": "State Medical Review Team (SMRT)",
+      "areaId": "health-care",
+      "description": "The team that makes disability determinations for Medical Assistance when Social Security has not certified a disability.",
+      "sourceUrl": "https://mn.gov/dhs/health-care/resources/determining-disability/smrt/index.jsp",
+      "decisions": [
+        "How medical evidence requirements affect people without regular health care",
+        "How determinations and reconsideration rights are explained"
+      ],
+      "decisionKinds": [
+        "eligibility",
+        "notices"
+      ],
+      "resources": [
+        "community-based-services-manual-medical-assistance-policy-summary"
+      ]
+    },
+    {
+      "id": "tefra",
+      "name": "TEFRA option for children with disabilities",
+      "areaId": "health-care",
+      "description": "Medical Assistance for children with disabilities whose family income is too high for regular Medical Assistance, with a parental fee.",
+      "sourceUrl": "https://mn.gov/dhs/health-care/children-disability-blind/tefra/",
+      "decisions": [
+        "How parental fees are set and explained",
+        "How families learn the option exists"
+      ],
+      "decisionKinds": [
+        "eligibility",
+        "notices"
+      ],
+      "resources": []
+    },
+    {
+      "id": "managed-care",
+      "name": "Managed care for Minnesota Health Care Programs",
+      "areaId": "health-care",
+      "description": "Contracts with health plans that deliver Medical Assistance and MinnesotaCare services, including for seniors and people with disabilities.",
+      "sourceUrl": "https://mn.gov/dhs/health-care/resources/resolve-problems-with-care/index.jsp",
+      "decisions": [
+        "Which equity, language access and network requirements are written into health plan contracts",
+        "How enrollee complaints are tracked by group"
+      ],
+      "decisionKinds": [
+        "contracts-grants",
+        "oversight",
+        "data-evaluation"
+      ],
+      "resources": [
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong"
+      ],
+      "areaInferred": true
+    },
+    {
+      "id": "mhcp-provider-enrollment",
+      "name": "MHCP provider enrollment and provider communications",
+      "areaId": "health-care",
+      "description": "Enrollment, revalidation and news for providers serving Minnesota Health Care Programs members.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/minnesota-health-care-programs/provider-news/",
+      "decisions": [
+        "How revalidation and enrollment requirements are explained to small and culturally specific providers",
+        "How service disruptions for members are prevented when providers lose enrollment"
+      ],
+      "decisionKinds": [
+        "provider-rates",
+        "notices",
+        "implementation"
+      ],
+      "resources": [
+        "minnesota-statutes-section-256b-4912-home-and-community-based-waivers-providers"
+      ],
+      "areaInferred": true,
+      "relatedUrls": [
+        "https://mn.gov/dhs/find-care/index.jsp"
+      ]
+    },
+    {
+      "id": "estate-recovery",
+      "name": "Medical Assistance estate recovery and liens",
+      "areaId": "health-care",
+      "description": "Recovery of certain Medical Assistance costs from the estates of people who received services.",
+      "sourceUrl": "https://mn.gov/dhs/health-care/medical-assistance/estate-recovery/index.jsp",
+      "decisions": [
+        "How estate recovery is explained at application so people can make informed choices",
+        "How hardship waivers are offered"
+      ],
+      "decisionKinds": [
+        "notices",
+        "eligibility"
+      ],
+      "resources": []
+    },
+    {
+      "id": "crisis-response",
+      "name": "Mental health crisis response and 988",
+      "areaId": "behavioral-health",
+      "description": "Mobile crisis teams and the 988 Suicide and Crisis Lifeline for people in a mental health crisis.",
+      "sourceUrl": "https://mn.gov/dhs/mental-health/crisis-response/index.jsp",
+      "decisions": [
+        "How crisis services respond to people who use other languages or are Deaf",
+        "How crisis teams work with Tribal Nations and law enforcement",
+        "Which response times are tracked by region"
+      ],
+      "decisionKinds": [
+        "service-design",
+        "data-evaluation",
+        "engagement"
+      ],
+      "resources": [
+        "dsd-mental-health-psychiatric-disability--crisis-resources-and-crisis-planning-in-minnesota"
+      ]
+    },
+    {
+      "id": "adult-mental-health",
+      "name": "Adult mental health services",
+      "areaId": "behavioral-health",
+      "description": "Community mental health services for adults, including Adult Rehabilitative Mental Health Services and intensive residential treatment.",
+      "sourceUrl": "https://mn.gov/dhs/mental-health/adult-services/index.jsp",
+      "decisions": [
+        "How certification standards and the move to licensing affect culturally specific providers",
+        "How services reach people with co-occurring disabilities"
+      ],
+      "decisionKinds": [
+        "provider-rates",
+        "service-design",
+        "implementation"
+      ],
+      "resources": [
+        "dsd-mental-health-psychiatric-disability",
+        "dsd-mental-health-psychiatric-disability--psychiatric-disability-is-disability"
+      ],
+      "relatedUrls": [
+        "https://mn.gov/dhs/partners-and-providers/policies-procedures/adult-mental-health/adult-rehabilitative-mental-health-services/",
+        "https://mn.gov/dhs/partners-and-providers/partners-licensing/adult-behavioral-health-residential-facilities/index.jsp"
+      ]
+    },
+    {
+      "id": "childrens-mental-health",
+      "name": "Children's mental health services",
+      "areaId": "behavioral-health",
+      "description": "Mental health services for children and youth, from early intervention to crisis and ongoing care.",
+      "sourceUrl": "https://mn.gov/dhs/mental-health/children-and-youth/index.jsp",
+      "decisions": [
+        "How families learn about services and consent",
+        "How school-linked and culturally specific services are funded"
+      ],
+      "decisionKinds": [
+        "service-design",
+        "contracts-grants",
+        "engagement"
+      ],
+      "resources": []
+    },
+    {
+      "id": "ccbhc",
+      "name": "Certified Community Behavioral Health Clinics (CCBHC)",
+      "areaId": "behavioral-health",
+      "description": "Clinics that provide comprehensive mental health and substance use care; they move from certification to licensure on January 1, 2028.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/policies-procedures/behavioral-health/ccbhc/",
+      "decisions": [
+        "How the move to licensure is communicated and phased",
+        "Which communities CCBHCs serve and which they miss"
+      ],
+      "decisionKinds": [
+        "provider-rates",
+        "implementation",
+        "data-evaluation"
+      ],
+      "resources": []
+    },
+    {
+      "id": "substance-use-disorder",
+      "name": "Substance use disorder services and the Behavioral Health Fund",
+      "areaId": "behavioral-health",
+      "description": "Treatment and recovery services for substance use disorder, tobacco and problem gambling, with the Behavioral Health Fund paying for eligible people; DHS began determining fund eligibility for all applicants on July 1, 2026.",
+      "sourceUrl": "https://mn.gov/dhs/mental-health/addiction-and-recovery/index.jsp",
+      "decisions": [
+        "How the online Behavioral Health Fund application works for people without internet or in another language",
+        "How treatment standards accommodate people with disabilities",
+        "How American Indian and culturally specific programs are supported"
+      ],
+      "decisionKinds": [
+        "eligibility",
+        "technology",
+        "provider-rates",
+        "implementation"
+      ],
+      "resources": [
+        "dsd-co-occurring-substance-use--accessible-treatment-and-minnesota-s-substance-use",
+        "dsd-co-occurring-substance-use"
+      ],
+      "relatedUrls": [
+        "https://mn.gov/dhs/mental-health/addiction-and-recovery/alcohol-drugs-addictions/programs-and-services/household-income-behavioral-health-fund/index.jsp"
+      ]
+    },
+    {
+      "id": "behavioral-health-homes",
+      "name": "Behavioral health home services",
+      "areaId": "behavioral-health",
+      "description": "Care coordination that connects people with serious mental illness to physical health, behavioral health and social services.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/minnesota-health-care-programs/behavioral-health-home-services/certified-providers.jsp",
+      "decisions": [
+        "Where certified providers are located and who lacks access",
+        "How care coordination respects culture and family roles"
+      ],
+      "decisionKinds": [
+        "provider-rates",
+        "data-evaluation"
+      ],
+      "resources": []
+    },
+    {
+      "id": "recovery-residences",
+      "name": "Certified recovery residences and free-standing room and board",
+      "areaId": "behavioral-health",
+      "description": "Housing paired with recovery support for people in or after substance use disorder treatment.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/program-overviews/certified-recovery-residences/index.jsp",
+      "decisions": [
+        "How certification standards are applied and enforced fairly",
+        "How payment changes affect residents' housing stability"
+      ],
+      "decisionKinds": [
+        "provider-rates",
+        "oversight",
+        "budget-legislative"
+      ],
+      "resources": [],
+      "relatedUrls": [
+        "https://mn.gov/dhs/partners-and-providers/program-overviews/fsrb/index.jsp"
+      ]
+    },
+    {
+      "id": "housing-support",
+      "name": "Housing Support",
+      "areaId": "hhss",
+      "description": "A state-funded income supplement that pays for housing and food in approved settings for seniors and adults with disabilities who have low incomes.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/policies-procedures/housing-and-homelessness/",
+      "decisions": [
+        "How settings are approved and rates set",
+        "How people choose where to live and whether community settings are offered",
+        "How the program prevents institutionalization and homelessness for different groups"
+      ],
+      "decisionKinds": [
+        "provider-rates",
+        "eligibility",
+        "individual-planning"
+      ],
+      "resources": [
+        "dsd-housing-instability--minnesota-housing-supports-for-people-with-disabil",
+        "dsd-housing-instability"
+      ],
+      "relatedUrls": [
+        "https://mn.gov/dhs/housing-income/housing-services/programs-and-services/index.jsp"
+      ]
+    },
+    {
+      "id": "general-assistance",
+      "name": "General Assistance and Emergency General Assistance",
+      "areaId": "hhss",
+      "description": "Cash grants for adults without children who have very little income and cannot work enough to support themselves, with once-a-year help for emergencies.",
+      "sourceUrl": "https://mn.gov/dhs/housing-income/income-assistance/household-emergencies/",
+      "decisions": [
+        "How verification and work-limitation rules affect people with disabilities",
+        "How emergency help is explained and how fast it arrives"
+      ],
+      "decisionKinds": [
+        "eligibility",
+        "notices"
+      ],
+      "resources": [
+        "questions-about-the-steps-time-and-effort-a-process-requires"
+      ],
+      "relatedUrls": [
+        "https://mn.gov/dhs/housing-income/income-assistance/"
+      ]
+    },
+    {
+      "id": "msa",
+      "name": "Minnesota Supplemental Aid (MSA) and MSA Housing Assistance",
+      "areaId": "hhss",
+      "description": "Cash support for people who receive SSI or would except for income, with an add-on for people under 65 whose housing costs are high.",
+      "sourceUrl": "https://mn.gov/dhs/housing-income/income-assistance/minnesota-supplemental-aid/",
+      "decisions": [
+        "How MSA and the housing add-on are explained to people moving out of institutions",
+        "How asset limits affect people with disabilities"
+      ],
+      "decisionKinds": [
+        "eligibility",
+        "notices"
+      ],
+      "resources": []
+    },
+    {
+      "id": "emergency-services-program",
+      "name": "Emergency Services Program",
+      "areaId": "hhss",
+      "description": "Grants to providers that serve individuals, children and families experiencing homelessness.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/program-overviews/housing-and-homelessness/emergency-services-program.jsp",
+      "decisions": [
+        "How grant criteria and timelines affect smaller and culturally specific shelters",
+        "Whether shelters are accessible to people with disabilities"
+      ],
+      "decisionKinds": [
+        "contracts-grants",
+        "service-design"
+      ],
+      "resources": [
+        "dsd-practice-funding",
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong"
+      ]
+    },
+    {
+      "id": "homeless-grants",
+      "name": "Homelessness grant programs (Emergency Solutions Grant, Homeless Youth Act, Long-Term Homeless Supportive Services Fund, Transitional Housing)",
+      "areaId": "hhss",
+      "description": "State and federal grants for shelter, outreach, transitional housing and supportive services for people experiencing homelessness.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/program-overviews/housing-and-homelessness/emergency-solutions-grant.jsp",
+      "decisions": [
+        "How requests for proposals are written and how long applicants have to respond",
+        "How grantees report outcomes and whether data is disaggregated",
+        "How youth, Tribal and culturally specific providers are reached"
+      ],
+      "decisionKinds": [
+        "contracts-grants",
+        "data-evaluation",
+        "engagement"
+      ],
+      "resources": [
+        "dsd-practice-funding",
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong"
+      ],
+      "relatedUrls": [
+        "https://mn.gov/dhs/partners-and-providers/program-overviews/housing-and-homelessness/homeless-youth-act.jsp",
+        "https://mn.gov/dhs/partners-and-providers/program-overviews/housing-and-homelessness/lthssf.jsp",
+        "https://mn.gov/dhs/partners-and-providers/program-overviews/housing-and-homelessness/transitional-housing-program.jsp"
+      ]
+    },
+    {
+      "id": "housing-access-services",
+      "name": "Housing Access Services",
+      "areaId": "hhss",
+      "description": "Help for people with disabilities moving into their own home, such as finding housing and arranging furnishings and deposits.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/program-overviews/housing-and-homelessness/housing-access-services.jsp",
+      "decisions": [
+        "Who is referred and who is not",
+        "How the service coordinates with waiver case management"
+      ],
+      "decisionKinds": [
+        "individual-planning",
+        "engagement"
+      ],
+      "resources": [
+        "minnesota-statutes-section-256b-0658-housing-access-grants-policy-summary",
+        "dsd-housing-instability--person-centered-housing-choice-and-the-most-integr"
+      ]
+    },
+    {
+      "id": "social-security-advocacy",
+      "name": "Social Security Advocacy Services",
+      "areaId": "hhss",
+      "description": "Help for people with disabilities who are homeless or at risk of homelessness to apply for Social Security disability benefits.",
+      "sourceUrl": "https://mn.gov/dhs/disability-aging/social-security-advocacy-services/index.jsp",
+      "decisions": [
+        "How referrals reach people living outside or in shelters",
+        "How advocacy is offered in other languages"
+      ],
+      "decisionKinds": [
+        "engagement",
+        "eligibility"
+      ],
+      "resources": [],
+      "areaInferred": true
+    },
+    {
+      "id": "shelter-linked-mental-health",
+      "name": "Shelter-Linked Mental Health",
+      "areaId": "hhss",
+      "description": "Funding for mental health services for youth living in Safe Harbor or homeless youth shelters.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/program-overviews/housing-and-homelessness/shelter-linked-mental-health.jsp",
+      "decisions": [
+        "How services fit young people's culture and trust",
+        "How grantees are chosen"
+      ],
+      "decisionKinds": [
+        "contracts-grants",
+        "service-design"
+      ],
+      "resources": [],
+      "areaInferred": true
+    },
+    {
+      "id": "resettlement",
+      "name": "Resettlement Programs Office",
+      "areaId": "hhss",
+      "description": "Federally and state-funded services that help refugees and other new Americans meet basic needs during their first years in Minnesota.",
+      "sourceUrl": "https://mn.gov/dhs/resettlement/index.jsp",
+      "decisions": [
+        "How services and information are offered in newcomers' languages",
+        "How provider networks are funded across regions"
+      ],
+      "decisionKinds": [
+        "contracts-grants",
+        "notices",
+        "engagement"
+      ],
+      "resources": [
+        "dc-i63-refugee-resettlement-in-minnesota",
+        "language-access-checklist"
+      ],
+      "areaInferred": true,
+      "note": "The application's existing brief-goals table places this office under Communications and External Affairs; its DHS administration is not stated on the public page."
+    },
+    {
+      "id": "licensing",
+      "name": "Human services licensing",
+      "areaId": "oig",
+      "description": "Licensing and monitoring of programs such as home and community-based services (245D), adult foster care, adult day services and behavioral health programs.",
+      "sourceUrl": "https://mn.gov/dhs/licensing/index.jsp",
+      "decisions": [
+        "How licensing standards are explained to new and small providers",
+        "How correction orders and sanctions are decided consistently",
+        "How the move of behavioral health certifications to licenses is phased"
+      ],
+      "decisionKinds": [
+        "oversight",
+        "provider-rates",
+        "notices",
+        "implementation"
+      ],
+      "resources": [
+        "department-of-human-services-licensing-division-home-and-community-based-service",
+        "minnesota-statutes-chapter-245a-human-services-licensing-policy-summary",
+        "licensing-division-office-of-inspector-general-role-in-disability-services"
+      ],
+      "relatedUrls": [
+        "https://mn.gov/dhs/licensing/legislative-changes/"
+      ]
+    },
+    {
+      "id": "background-studies",
+      "name": "Background studies",
+      "areaId": "oig",
+      "description": "Studies that determine whether a person who works with vulnerable people has a record that disqualifies them, with set-aside and reconsideration options.",
+      "sourceUrl": "https://mn.gov/dhs/general-public/background-studies/what-is-new",
+      "decisions": [
+        "How disqualifications and set-asides affect workers from communities with higher justice involvement",
+        "How the process is explained to applicants and employers"
+      ],
+      "decisionKinds": [
+        "oversight",
+        "workforce",
+        "notices"
+      ],
+      "resources": [
+        "minnesota-statutes-chapter-245c-human-services-background-studies-policy-summary",
+        "dsd-justice-involvement-reentry--background-studies-employment-and-inclusive-servic"
+      ]
+    },
+    {
+      "id": "program-integrity",
+      "name": "Program integrity and provider investigations",
+      "areaId": "oig",
+      "description": "OIG work to prevent and stop fraud, waste and abuse, including data analysis, payment withholds, pre-payment review and investigations.",
+      "sourceUrl": "https://mn.gov/dhs/program-integrity/",
+      "decisions": [
+        "How targeting criteria are checked so they do not single out providers by culture or language",
+        "How payment withholds are timed so people do not lose services",
+        "How due process, notice and appeal rights are explained to providers and members"
+      ],
+      "decisionKinds": [
+        "oversight",
+        "data-evaluation",
+        "notices"
+      ],
+      "resources": [
+        "pi-equitable-oversight-design--two-kinds-of-harm-fraud-and-careless-enforcement",
+        "pi-equitable-oversight-design--due-process-notice-appeal-rights-and-continuity-of",
+        "pi-what-fraud-enforcement-costs--who-else-is-standing-in-the-blast-radius"
+      ],
+      "relatedUrls": [
+        "https://mn.gov/dhs/office-of-inspector-general/index.jsp",
+        "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/minnesota-health-care-programs/provider-news/pre-payment-review-faq.jsp"
+      ]
+    },
+    {
+      "id": "maltreatment-investigations",
+      "name": "Maltreatment investigations in licensed programs",
+      "areaId": "oig",
+      "description": "Investigation of reports of maltreatment of vulnerable adults and others in programs DHS licenses.",
+      "sourceUrl": "https://mn.gov/dhs/office-of-inspector-general/index.jsp",
+      "decisions": [
+        "How investigators communicate with people who use other languages or communication methods",
+        "How findings are written and appealed"
+      ],
+      "decisionKinds": [
+        "oversight",
+        "notices"
+      ],
+      "resources": [
+        "ipe-32-complaints-incident-learning--reviewing-what-went-wrong-without-ending-at-a-name"
+      ],
+      "areaInferred": true
+    },
+    {
+      "id": "workforce-development",
+      "name": "Workforce development, training and belonging",
+      "areaId": "employee-culture",
+      "description": "The Office of Employee Culture's work on staff development, onboarding, employee resource groups and workplace culture.",
+      "sourceUrl": "https://mn.gov/dhs/about-us/employment/careers-human-services/index.jsp",
+      "decisions": [
+        "How training is scheduled and made accessible to all shifts and roles",
+        "How employee resource groups are resourced",
+        "How climate survey results are shared and acted on"
+      ],
+      "decisionKinds": [
+        "workforce",
+        "engagement",
+        "data-evaluation"
+      ],
+      "resources": [
+        "team-climate-action-plan-template",
+        "facilitation-that-participants-can-use-in-their-work",
+        "dsd-practice-orientation"
+      ],
+      "note": "Named as a partner in the owner's DHS Equity Ecosystem deck (slide 1)."
+    },
+    {
+      "id": "recruitment-retention",
+      "name": "Diversity recruitment and retention, hiring",
+      "areaId": "employee-culture",
+      "description": "Recruitment, selection and retention practices, including inclusive hiring and the Connect 700 program.",
+      "sourceUrl": "https://mn.gov/dhs/about-us/employment/careers-human-services/index.jsp",
+      "decisions": [
+        "Whether a job requirement measures an essential skill or excludes direct-service or lived experience",
+        "How interview panels and questions are set",
+        "How retention and advancement are tracked by group"
+      ],
+      "decisionKinds": [
+        "workforce",
+        "data-evaluation"
+      ],
+      "resources": [
+        "inclusive-hiring-lifecycle-eight-stages-from-role-design-to-outcomes",
+        "dsd-practice-accessible-hiring",
+        "dc-l53-reducing-bias-in-hiring-and-selection--review-the-process-and-carry-improvements-forward"
+      ],
+      "note": "\"Diversity Recruitment & Retention\" is a participant group in the owner's deck (slide 3)."
+    },
+    {
+      "id": "equity-policy-toolkit",
+      "name": "DHS Equity Policy and Equity Analysis Toolkit",
+      "areaId": "equity-inclusion",
+      "description": "The agency's equity policy and the toolkit staff use to analyze how decisions affect different groups, supported by the Office of Innovation and Impact (formerly the Office for Equity and Inclusion).",
+      "sourceUrl": "https://mn.gov/dhs/assets/equity-policy_tcm1053-646921.pdf",
+      "decisions": [
+        "Whether a decision needs a full equity analysis, a scan or an everyday pause",
+        "How equity analyses are reviewed and recorded",
+        "How equity directors are involved before a decision is final"
+      ],
+      "decisionKinds": [
+        "service-design",
+        "review-results",
+        "budget-legislative"
+      ],
+      "resources": [
+        "department-of-human-services-equity-policy-policy-summary",
+        "dhs-equity-analysis-toolkit",
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies"
+      ],
+      "note": "The deck (slide 1) names the Office of Innovation and Impact, formerly the Office for Equity and Inclusion."
+    },
+    {
+      "id": "clas",
+      "name": "National CLAS Standards in DHS work",
+      "areaId": "equity-inclusion",
+      "description": "The national standards for culturally and linguistically appropriate services that guide language access, communication and governance.",
+      "sourceUrl": "https://mn.gov/dhs/assets/equity-policy_tcm1053-646921.pdf",
+      "decisions": [
+        "How language assistance is planned and funded",
+        "How materials are tested for cultural and linguistic fit"
+      ],
+      "decisionKinds": [
+        "notices",
+        "engagement",
+        "service-design"
+      ],
+      "resources": [
+        "national-clas-standards-implementation-checklist-and-action-worksheet-pdf-page-1",
+        "language-access-checklist"
+      ],
+      "note": "Source is the DHS Equity Policy, which the application cites for CLAS; the national standards are published by the U.S. Department of Health and Human Services."
+    },
+    {
+      "id": "tribal-urban-indian-relations",
+      "name": "Tribal and Urban Indian Relations",
+      "areaId": "indian-policy",
+      "description": "The DHS office that guides government-to-government relations, Tribal consultation and work with urban American Indian communities.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/program-overviews/tribal-and-urban-indian-relations/index.jsp",
+      "decisions": [
+        "Whether a proposed change triggers Tribal consultation and when it must begin",
+        "How Tribal Nations that serve as lead agencies are involved in program design",
+        "How Tribal data sovereignty is respected in reporting"
+      ],
+      "decisionKinds": [
+        "engagement",
+        "service-design",
+        "data-evaluation",
+        "budget-legislative"
+      ],
+      "resources": [
+        "community-tribal-nations",
+        "dsd-leading-system-change--designing-with-self-advocates-counties-and-tribal"
+      ],
+      "relatedUrls": [
+        "https://mn.gov/dhs/partners-and-providers/program-overviews/tribal-and-urban-indian-relations/tribal-information.jsp",
+        "https://mn.gov/dhs/partners-and-providers/program-overviews/american-indian-team/index.jsp"
+      ],
+      "note": "The area id is indian-policy; the deck (slide 3) uses the name Tribal and Urban Indian Relations."
+    },
+    {
+      "id": "community-relations-ceclc",
+      "name": "Community Relations and the Cultural and Ethnic Communities Leadership Council (CECLC)",
+      "areaId": "communications-external",
+      "description": "DHS's community relations work and the advisory council of cultural and ethnic community leaders.",
+      "sourceUrl": "https://mn.gov/dhs/assets/combined-2020-ceclc-minutes_tcm1053-503005.pdf",
+      "decisions": [
+        "Which decisions go to the council while options are still open",
+        "How council members are supported to participate",
+        "How the agency reports back what changed"
+      ],
+      "decisionKinds": [
+        "engagement",
+        "review-results"
+      ],
+      "resources": [
+        "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+        "ipe-15-stakeholder-partnership"
+      ],
+      "relatedUrls": [
+        "https://mn.gov/dhs/about-us/outreach-engagement/public-participation/index.jsp"
+      ]
+    },
+    {
+      "id": "public-communications",
+      "name": "Public communications and notices",
+      "areaId": "communications-external",
+      "description": "Agency communications, news releases and public information, including accessibility of DHS web content.",
+      "sourceUrl": "https://mn.gov/dhs/about-us/about-human-services/terms-rights-access/accessibility/index.jsp",
+      "decisions": [
+        "Whether a public message is in plain language, accessible and translated",
+        "Which communities a campaign reaches and through which channels"
+      ],
+      "decisionKinds": [
+        "notices",
+        "engagement",
+        "technology"
+      ],
+      "resources": [
+        "dsd-practice-communication",
+        "plain-language-and-accessible-documents-checklist",
+        "di-accessibility-basics--documents-and-plain-language"
+      ]
+    },
+    {
+      "id": "county-tribal-relations",
+      "name": "County and Tribal Nation partnership",
+      "areaId": "communications-external",
+      "description": "Relations with counties and Tribal Nations that deliver many DHS programs as lead agencies.",
+      "sourceUrl": "https://mn.gov/dhs/about-us/contact-us/county-and-tribal-nation-offices/index.jsp",
+      "decisions": [
+        "How policy changes are rolled out to lead agencies with different capacity",
+        "How feedback from counties and Tribal Nations changes guidance"
+      ],
+      "decisionKinds": [
+        "implementation",
+        "engagement"
+      ],
+      "resources": [
+        "dc-t83-partnering-with-counties-and-lead-agencies",
+        "dc-t83-partnering-with-counties-and-lead-agencies--return-useful-feedback-and-keep-continuation-recog"
+      ],
+      "areaInferred": true
+    },
+    {
+      "id": "legislative-relations",
+      "name": "Legislative and federal relations",
+      "areaId": "communications-external",
+      "description": "Preparing legislative proposals, fiscal notes and federal waiver requests.",
+      "sourceUrl": "https://mn.gov/dhs/about-us/legislative-media/media/news/",
+      "decisions": [
+        "Whether Tribal consultation and community input happen before a proposal is final",
+        "How equity effects are described in fiscal notes"
+      ],
+      "decisionKinds": [
+        "budget-legislative",
+        "engagement"
+      ],
+      "resources": [
+        "dc-l25-equity-in-legislative-proposals-and-fiscal-notes--separate-the-proposal-equity-inquiry-and-fiscal-es"
+      ],
+      "areaInferred": true
+    },
+    {
+      "id": "strategy-performance",
+      "name": "Strategy, performance and project management",
+      "areaId": "agency-effectiveness",
+      "description": "The Office of Strategy and Performance and agency project and continuous improvement work.",
+      "sourceUrl": "https://mn.gov/dhs/about-us/outreach-engagement/public-participation/human-service-performance-council/index.jsp",
+      "decisions": [
+        "Which measures a project tracks and whether they are disaggregated",
+        "How continuous improvement changes are tested with the people affected"
+      ],
+      "decisionKinds": [
+        "data-evaluation",
+        "review-results",
+        "technology"
+      ],
+      "resources": [
+        "dc-l34-disaggregated-data-why-averages-hide-inequity",
+        "dsd-practice-data"
+      ],
+      "note": "The deck (slide 1) names the Office of Strategy and Performance as the evaluation's lead partner."
+    },
+    {
+      "id": "research-irb",
+      "name": "Research and the Institutional Review Board",
+      "areaId": "agency-effectiveness",
+      "description": "Review of research involving DHS data or the people DHS serves.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/program-overviews/institutional-review-board/index.jsp",
+      "decisions": [
+        "How research protects privacy and Tribal data sovereignty",
+        "Whether communities studied see and shape the findings"
+      ],
+      "decisionKinds": [
+        "data-evaluation",
+        "engagement"
+      ],
+      "resources": [
+        "dc-l44-centering-people-with-disabilities-in-decision-m--use-experience-and-other-evidence-without-overstat"
+      ],
+      "areaInferred": true
+    },
+    {
+      "id": "contracts-grants-procurement",
+      "name": "Contracts, grants and procurement",
+      "areaId": "finance",
+      "description": "DHS requests for proposals, grants and contracts with providers and community organizations.",
+      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/grants-rfps/index.jsp",
+      "decisions": [
+        "How long applicants have to respond and what technical help is offered",
+        "Which requirements test real capability and which exclude small or culturally specific organizations",
+        "Whether translation and accessibility are allowable costs"
+      ],
+      "decisionKinds": [
+        "contracts-grants",
+        "budget-legislative"
+      ],
+      "resources": [
+        "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+        "dc-l26-equity-in-grants-and-contracting",
+        "dsd-practice-funding"
+      ]
+    },
+    {
+      "id": "budget",
+      "name": "Budget and financial operations",
+      "areaId": "finance",
+      "description": "Agency budget development, forecasts and financial operations.",
+      "sourceUrl": "https://mn.gov/dhs/about-us/agency-employees/agency/index.jsp",
+      "decisions": [
+        "Which budget options are analyzed for equity effects before a recommendation",
+        "How costs and savings fall on different groups"
+      ],
+      "decisionKinds": [
+        "budget-legislative",
+        "data-evaluation"
+      ],
+      "resources": [
+        "dc-l23-equity-in-rate-setting-and-budget-decisions",
+        "equity-in-budgets-rates-contracts-and-procurement"
+      ],
+      "areaInferred": true
+    },
+    {
+      "id": "appeals",
+      "name": "Appeals and fair hearings",
+      "areaId": "compliance",
+      "description": "Administrative review of human services decisions when a person disagrees with an action on their benefits or services.",
+      "sourceUrl": "https://www.revisor.mn.gov/statutes/cite/256.045",
+      "decisions": [
+        "How appeal rights are explained in notices and in other languages",
+        "How hearings are made accessible",
+        "What appeal patterns reveal about upstream decisions"
+      ],
+      "decisionKinds": [
+        "notices",
+        "oversight",
+        "data-evaluation"
+      ],
+      "resources": [
+        "community-based-services-manual-appeals-policy-summary",
+        "minnesota-statutes-256-045-administrative-and-judicial-review-of-human-services"
+      ]
+    },
+    {
+      "id": "civil-rights-ada",
+      "name": "Civil rights, ADA and equal opportunity",
+      "areaId": "compliance",
+      "description": "Agency responsibilities under civil rights law and the Americans with Disabilities Act for staff and the public.",
+      "sourceUrl": "https://mn.gov/dhs/about-us/about-human-services/terms-rights-access/accessibility/index.jsp",
+      "decisions": [
+        "How accommodation requests are handled for staff and the public",
+        "How complaints are tracked and used to change practice"
+      ],
+      "decisionKinds": [
+        "oversight",
+        "workforce",
+        "notices"
+      ],
+      "resources": [
+        "dsd-practice-rights",
+        "dc-l61-leading-an-accessible-organization--know-which-responsibility-applies"
+      ],
+      "areaInferred": true,
+      "note": "The deck's metrics name EOAD complaints; this map does not establish which office holds the function."
+    },
+    {
+      "id": "rulemaking-data-practices",
+      "name": "Rulemaking and data practices",
+      "areaId": "general-counsel",
+      "description": "Legal advice on rulemaking, data privacy and the sharing of information about the people DHS serves.",
+      "sourceUrl": "https://www.revisor.mn.gov/statutes/cite/14",
+      "decisions": [
+        "Who is told about a proposed rule and how they can comment",
+        "What data can be shared, with whom, and how identifiable information is minimized"
+      ],
+      "decisionKinds": [
+        "budget-legislative",
+        "engagement",
+        "data-evaluation"
+      ],
+      "resources": [
+        "ipe-03-public-power--map-the-trip-before-it-starts"
+      ],
+      "areaInferred": true,
+      "relatedUrls": [
+        "https://www.revisor.mn.gov/statutes/cite/13"
+      ]
+    },
+    {
+      "id": "agency-direction",
+      "name": "Agency direction and strategic priorities",
+      "areaId": "commissioners-office",
+      "description": "The commissioner's office sets agency priorities and approves major changes, including program integrity directions and the transfer of programs to other agencies.",
+      "sourceUrl": "https://mn.gov/dhs/about-us/agency-employees/agency/index.jsp",
+      "decisions": [
+        "What evidence of impact is required before a major change is approved",
+        "How continuity is protected when services move between agencies"
+      ],
+      "decisionKinds": [
+        "budget-legislative",
+        "review-results",
+        "implementation"
+      ],
+      "resources": [
+        "equity-scan-or-full-equity-analysis-what-goes-in-and-who-decides-which-applies"
+      ],
+      "areaInferred": true
+    }
+  ],
+  "notInDhs": [
+    {
+      "name": "Minnesota Family Investment Program (MFIP), Diversionary Work Program and family cash assistance",
+      "movedTo": "Department of Children, Youth, and Families (DCYF)",
+      "note": "Family economic support programs began moving from DHS to DCYF in fiscal year 2025.",
+      "sourceUrl": "https://mn.gov/mmb-stat/documents/budget/2026-27-biennial-budget-books/base-budget-november/human-services.pdf"
+    },
+    {
+      "name": "SNAP and food assistance",
+      "movedTo": "DCYF",
+      "note": "Nutrition programs are among those the 2026-27 budget book lists as transitioning to DCYF.",
+      "sourceUrl": "https://mn.gov/mmb-stat/documents/budget/2026-27-biennial-budget-books/base-budget-november/human-services.pdf"
+    },
+    {
+      "name": "Child care assistance, Child Care and Development Fund and Parent Aware",
+      "movedTo": "DCYF",
+      "sourceUrl": "https://www.house.mn.gov/hrd/issinfo/2025ChildrenFamilies.pdf"
+    },
+    {
+      "name": "Child support",
+      "movedTo": "DCYF",
+      "sourceUrl": "https://mn.gov/mmb-stat/documents/budget/2026-27-biennial-budget-books/base-budget-november/human-services.pdf"
+    },
+    {
+      "name": "Child protection, foster care, adoption, Northstar Care for Children and Indian child welfare",
+      "movedTo": "DCYF",
+      "note": "Licensing of child foster residence settings stayed at DHS.",
+      "sourceUrl": "https://mn.gov/dhs/licensing/legislative-changes/"
+    },
+    {
+      "name": "Child care and child foster care licensing (except child foster residence settings)",
+      "movedTo": "DCYF",
+      "sourceUrl": "https://mn.gov/dhs/licensing/legislative-changes/"
+    },
+    {
+      "name": "State-operated services: psychiatric hospitals, Minnesota Security Hospital, Minnesota Sex Offender Program and state-operated community services",
+      "movedTo": "Direct Care and Treatment (DCT), a separate agency since July 1, 2024",
+      "sourceUrl": "https://www.house.mn.gov/NewLaws/consolidated/2024"
+    },
+    {
+      "name": "Housing Stabilization Services",
+      "movedTo": "Ended, not moved: the Medicaid benefit ended October 31, 2025",
+      "sourceUrl": "https://mn.gov/dhs/housing-resources/"
+    }
+  ],
+  "counts": {
+    "adsa": 11,
+    "dsd": 30,
+    "health-care": 9,
+    "behavioral-health": 7,
+    "hhss": 9,
+    "oig": 4,
+    "employee-culture": 2,
+    "equity-inclusion": 2,
+    "indian-policy": 1,
+    "communications-external": 4,
+    "agency-effectiveness": 2,
+    "finance": 2,
+    "compliance": 2,
+    "general-counsel": 1,
+    "commissioners-office": 1
+  }
+}

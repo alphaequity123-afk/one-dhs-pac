@@ -3,6 +3,7 @@ import { ProgramIntroduction } from "@/components/program-introduction";
 import { currentUnit } from "@/lib/unit";
 import short from "@/data/program-introduction-short.json";
 import { MediaFailure } from "@/components/media-failure";
+import { EquityChain } from "@/components/equity-toolkit/ecosystem-chain";
 import "./program-introduction.css";
 
 export const metadata = {
@@ -36,6 +37,13 @@ export default function ProgramIntroductionPage() {
       </details>
       <p className="introduction-short-next">The full introduction follows, in twelve short parts.</p>
     </section>
+    {/* Outside the narrated segments, so no approved recording or transcript changes (docs/MAPPING.md). */}
+    <details className="introduction-note introduction-chain" id="where-this-program-sits">
+      <summary>Where this program sits</summary>
+      <p>The program grows from one foundation: the DHS Equity Policy and the tools and goals that carry it into everyday work. Here is how they fit together, from the agency to the division.</p>
+      <EquityChain />
+      <p><Link href="/learn/equity-toolkit/goals">Explore the six goals and where they sit</Link></p>
+    </details>
     {unit.id === "dsd" ? (
       <section className="introduction-note" aria-labelledby="dsd-equity-practice">
         <h2 id="dsd-equity-practice">Equity in practice</h2>

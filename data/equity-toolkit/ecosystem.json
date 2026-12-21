@@ -1,0 +1,706 @@
+{
+  "id": "dhs-equity-ecosystem",
+  "title": "The DHS equity ecosystem",
+  "chainPosition": 4,
+  "chain": [
+    {
+      "position": 1,
+      "id": "dhs-equity-policy",
+      "title": "DHS Equity Policy"
+    },
+    {
+      "position": 2,
+      "id": "dhs-equity-analysis-toolkit",
+      "title": "DHS Equity Analysis Toolkit"
+    },
+    {
+      "position": 3,
+      "id": "national-clas-standards",
+      "title": "National CLAS Standards"
+    },
+    {
+      "position": 4,
+      "id": "dhs-equity-ecosystem",
+      "title": "DHS equity ecosystem goals"
+    },
+    {
+      "position": 5,
+      "id": "adsa-implementation-goals",
+      "title": "Aging and Disability Services Administration six implementation goals"
+    },
+    {
+      "position": 6,
+      "id": "dsd",
+      "title": "Disability Services Division"
+    }
+  ],
+  "authority": "The owner's own documents are the only authority for this layer. Wording marked ownerWording is copied from them. Links marked basis \"inferred\" are this map's suggestions and are not stated in the documents; they are not DHS policy requirements.",
+  "sources": [
+    {
+      "id": "deck",
+      "title": "DHS Equity Ecosystem (.pptx), titled on its first slide \"Equity Outcome Map 2025-2026\"",
+      "note": "18 slides. Slides 2, 3, 4, 7 and 8 carry their content as images; their wording below was read from those images."
+    },
+    {
+      "id": "process-map",
+      "title": "DSD DEIA Ecosystem Process Map, version 2.0, February 2026",
+      "note": "Four copies were read: the PDF (February 21, 2026), a .docx (February 21, 2026), a later .docx (March 27, 2026) and a Google Doc (July 23, 2026). The eight systems, three review tracks and six steps are the same in all four. See versionNotes."
+    },
+    {
+      "id": "implementation-guide",
+      "title": "Disability Services Division: DEIA Ecosystem and Implementation Plan (Google Doc \"DSD DEIA Ecosystem\")",
+      "note": "The long-form guide behind the Process Map. Part 5 restates the six goals as the division's operational plan; Part 6 covers the Toolkit."
+    },
+    {
+      "id": "reconciliation",
+      "title": "Equity Maps Agent Reconciliation (.docx)",
+      "note": "An architecture note on interactive equity maps. It names an \"Equity Outcome Map\" and a \"Systems Map\" among six map types. Used for design only; it states no ecosystem goals."
+    }
+  ],
+  "origin": {
+    "ownerWording": "Starting in the Fall of 2025, the Office of Strategy and Performance partnered with the Office of Innovation and Impact (formerly the Office for Equity and Inclusion) and the Office of Employee Culture (OEC) to conduct an evaluation of current work on equity and antiracism across DHS. As a part of that process, we reviewed over 25 documents, dashboards, webpages, and other materials and we conducted 34 interviews with participants across DHS identified by the senior sponsors to address the breadth of the work happening across DHS.",
+    "source": {
+      "document": "DHS Equity Ecosystem (.pptx), titled on its first slide \"Equity Outcome Map 2025-2026\"",
+      "location": "slide 1"
+    },
+    "timeline": {
+      "ownerWording": [
+        "Initial Meeting + document review, Sept. 2025",
+        "Interviews + Document Review",
+        "Analysis",
+        "Co-Creation, April 2026"
+      ],
+      "source": {
+        "document": "DHS Equity Ecosystem (.pptx), titled on its first slide \"Equity Outcome Map 2025-2026\"",
+        "location": "slide 2 (image)"
+      }
+    },
+    "participants": {
+      "total": 34,
+      "groups": [
+        {
+          "count": 11,
+          "ownerWording": "Innovation & Impact (formerly OEI)"
+        },
+        {
+          "count": 4,
+          "ownerWording": "Diversity Recruitment & Retention"
+        },
+        {
+          "count": 4,
+          "ownerWording": "Office of Employee Culture"
+        },
+        {
+          "count": 9,
+          "ownerWording": "ADSA, BHA/HSSA, HCA, OIG, Ops"
+        },
+        {
+          "count": 6,
+          "ownerWording": "Tribal and Urban Indian Relations, Community Relations, CECLC"
+        }
+      ],
+      "source": {
+        "document": "DHS Equity Ecosystem (.pptx), titled on its first slide \"Equity Outcome Map 2025-2026\"",
+        "location": "slide 3 (image)"
+      }
+    }
+  },
+  "theoryOfChange": {
+    "if": "DHS centers equity in all work and operations (e.g. policies, program integrity, contracts, projects, workforce development, community engagement, trainings, performance plans, etc.)",
+    "then": [
+      {
+        "id": "toc-minnesotans",
+        "ownerWording": "Minnesotans receive the services they need, without disparities in access and experience, and are able to live their healthiest and fullest lives"
+      },
+      {
+        "id": "toc-employer",
+        "ownerWording": "DHS becomes an inclusive employer where all people can build a career"
+      }
+    ],
+    "description": "Succinctly describes what the overall goals are from the key activities, leading to a desired outcome.",
+    "source": {
+      "document": "DHS Equity Ecosystem (.pptx), titled on its first slide \"Equity Outcome Map 2025-2026\"",
+      "location": "slide 7 (image)"
+    }
+  },
+  "guidingPrinciples": {
+    "ownerWording": [
+      "Equitably Serving ALL Minnesotans",
+      "Transparency & Trust",
+      "Mutual Respect & Psychological Safety",
+      "Continuous Learning & Accountability",
+      "Stability & Sustainability",
+      "Stronger Together"
+    ],
+    "source": {
+      "document": "DHS Equity Ecosystem (.pptx), titled on its first slide \"Equity Outcome Map 2025-2026\"",
+      "location": "slide 4 (image)"
+    }
+  },
+  "knownBarriers": {
+    "ownerWording": [
+      "Unclear roles & responsibilities",
+      "Work culture",
+      "Systemic racism",
+      "Silos",
+      "Data access & decision making",
+      "Resources (staffing, time)",
+      "Superficial community engagement",
+      "Retention and turnover",
+      "Leadership & staff accountability",
+      "Political climate & safety",
+      "Training and capacity",
+      "Equity seen as “add on” / optional",
+      "Consistent foundational knowledge of what equity is / isn’t"
+    ],
+    "source": {
+      "document": "DHS Equity Ecosystem (.pptx), titled on its first slide \"Equity Outcome Map 2025-2026\"",
+      "location": "slides 5 and 6"
+    }
+  },
+  "goals": [
+    {
+      "id": "eco-centering-equity-dhs",
+      "title": "Centering Equity for DHS",
+      "theoryOfChangeLink": "toc-employer",
+      "desiredOutcomes": [
+        "Equity and antiracism are centered into everyday thinking, work, and operations across all administrations",
+        "Equity achievements survive leadership changes",
+        "Staff can bring the parts of themselves to work that they want to as they build their careers"
+      ],
+      "keyMetrics": [
+        "% of staff agreeing with the statement that they 'can bring the parts of themselves to work that they want to'",
+        "% of administration leaders agreeing with the statement that they 'understand their role in operationalizing equity work both internally and externally'",
+        "Retention rates",
+        "Career advancement rates",
+        "Workforce demographics",
+        "# of supervisor equity-related complaints or other EOAD complaints",
+        "% of staff indicating they have equity outcomes and understand how it applies to their role",
+        "Leadership competencies around accountability and developing others",
+        "% of staff agreeing that 'equity is important', and they 'believe equity is valued at DHS'"
+      ],
+      "source": {
+        "outcomes": {
+          "document": "DHS Equity Ecosystem (.pptx), titled on its first slide \"Equity Outcome Map 2025-2026\"",
+          "location": "slides 8 (image) and 9"
+        },
+        "metrics": {
+          "document": "DHS Equity Ecosystem (.pptx), titled on its first slide \"Equity Outcome Map 2025-2026\"",
+          "location": "slide 15"
+        }
+      },
+      "adsaGoals": [
+        {
+          "goal": "equity-goal-3",
+          "title": "Hiring and Retention",
+          "basis": "inferred",
+          "evidence": "The deck's metrics for this outcome include retention rates, career advancement rates and workforce demographics."
+        },
+        {
+          "goal": "equity-goal-4",
+          "title": "Learning and Development",
+          "basis": "inferred",
+          "evidence": "The deck's metrics include leadership competencies around accountability and developing others."
+        }
+      ],
+      "dsd": [
+        {
+          "system": "dsd-system-6",
+          "basis": "inferred",
+          "evidence": "Process Map System 6, Workforce Equity: \"Making our own division a fair and welcoming place to work, from how we hire to how we support staff to how people advance.\""
+        },
+        {
+          "system": "dsd-system-1",
+          "basis": "inferred",
+          "evidence": "\"Equity achievements survive leadership changes\" matches the Process Map's handoff plan and the guide's Part 11 (\"Survive staff changes\")."
+        }
+      ]
+    },
+    {
+      "id": "eco-centering-equity-minnesotans",
+      "title": "Centering Equity for Minnesotans",
+      "theoryOfChangeLink": "toc-minnesotans",
+      "desiredOutcomes": [
+        "Public funds are being spent on adults and children that need it most",
+        "Disparities in health outcomes and social determinants of health are reduced or eliminated",
+        "Policies are designed to combat systemic oppression"
+      ],
+      "keyMetrics": [
+        "% of projects, staff, leaders using the Equity Toolkit",
+        "% of policies, contracts, and programs including equity",
+        "% of Minnesotans agreeing that they experienced improved outcomes, reduced disparities in access and experience, and overall improved health and service benefits",
+        "% of Minnesotans with chronic disease or other health issue",
+        "% of resources going to Urban Indian communities",
+        "% of CECLC members agreeing that they felt there was participation, engagement, and ability to provide feedback on priorities",
+        "% of enterprise-wide initiatives tracking equity outcomes",
+        "% of staff agreeing that they feel valued, supported, and empowered to contribute to the public good"
+      ],
+      "source": {
+        "outcomes": {
+          "document": "DHS Equity Ecosystem (.pptx), titled on its first slide \"Equity Outcome Map 2025-2026\"",
+          "location": "slides 8 (image) and 9"
+        },
+        "metrics": {
+          "document": "DHS Equity Ecosystem (.pptx), titled on its first slide \"Equity Outcome Map 2025-2026\"",
+          "location": "slide 17"
+        }
+      },
+      "adsaGoals": [
+        {
+          "goal": "equity-goal-1",
+          "title": "Eliminate Disparities",
+          "basis": "inferred",
+          "evidence": "\"Disparities in health outcomes and social determinants of health are reduced or eliminated.\""
+        },
+        {
+          "goal": "equity-goal-5",
+          "title": "Contracts and Procurement",
+          "basis": "inferred",
+          "evidence": "Metric: \"% of policies, contracts, and programs including equity.\""
+        }
+      ],
+      "dsd": [
+        {
+          "system": "dsd-system-2",
+          "basis": "inferred",
+          "evidence": "Metric \"% of projects, staff, leaders using the Equity Toolkit\" and Process Map System 2, Equity Analysis."
+        },
+        {
+          "system": "dsd-system-3",
+          "basis": "inferred",
+          "evidence": "Process Map System 3, Data and Measuring Disparities."
+        }
+      ]
+    },
+    {
+      "id": "eco-continuous-learning",
+      "title": "Fostering a Continuous Learning Cycle",
+      "desiredOutcomes": [
+        "Staff feel safe to get feedback",
+        "Staff have the resources needed to learn and grow",
+        "Leaders at all levels understand what equity and antiracism work means, how it relates to their work, consider equity a core competency, participate actively, and hold themselves and others accountable"
+      ],
+      "keyMetrics": [
+        "% of staff, supervisors, managers, and leaders completing IDI",
+        "Average IDI score over time",
+        "% of staff completing OAR or other equity-focused trainings",
+        "% of leaders agreeing they understand what equity and antiracism work means, participate in trainings, and hold themselves and others accountable",
+        "% of staff, supervisors, managers, and leaders attending TSRT",
+        "% of participants indicating they learned something new they will apply to their work after participating in a training, workshop, or seminar"
+      ],
+      "metricCaution": "These are the deck's agency-level measures. The application does not score individuals, infer a person's or the agency's intercultural orientation, or treat course completion as cultural change (AGENTS.md).",
+      "source": {
+        "outcomes": {
+          "document": "DHS Equity Ecosystem (.pptx), titled on its first slide \"Equity Outcome Map 2025-2026\"",
+          "location": "slides 8 (image) and 10"
+        },
+        "metrics": {
+          "document": "DHS Equity Ecosystem (.pptx), titled on its first slide \"Equity Outcome Map 2025-2026\"",
+          "location": "slide 16"
+        }
+      },
+      "adsaGoals": [
+        {
+          "goal": "equity-goal-4",
+          "title": "Learning and Development",
+          "basis": "inferred",
+          "evidence": "IDI and equity-focused training metrics; ADSA goal 4 in the guide (Part 5.4) also names the IDI and ongoing skill-building."
+        }
+      ],
+      "dsd": [
+        {
+          "system": "dsd-system-4",
+          "basis": "inferred",
+          "evidence": "Process Map System 4, Learning and Staff Development."
+        },
+        {
+          "system": "dsd-system-8",
+          "basis": "inferred",
+          "evidence": "Process Map System 8, Accountability and Reporting."
+        }
+      ]
+    },
+    {
+      "id": "eco-centering-community",
+      "title": "Centering Community in Planning and Solutions",
+      "desiredOutcomes": [
+        "Community engagement is culturally responsible and accessible (including linguistically)",
+        "Community members are engaged in ways they can understand",
+        "DHS consistently incorporates community input into agency processes and program design"
+      ],
+      "keyMetrics": [
+        "% of community engagements that incorporate community input",
+        "# of community engagements",
+        "% of community participants agreeing that they felt understood, listened to, valued, experienced positive outcomes, and were appropriately served",
+        "# of decisions or policies co-created with community",
+        "Co-creation of roadmap with urban community for improving lives off reservation",
+        "% of new community organizations working with DHS",
+        "$ spent on communities and programs",
+        "% of contracts and funding spent with diverse vendors"
+      ],
+      "source": {
+        "outcomes": {
+          "document": "DHS Equity Ecosystem (.pptx), titled on its first slide \"Equity Outcome Map 2025-2026\"",
+          "location": "slides 8 (image) and 10"
+        },
+        "metrics": {
+          "document": "DHS Equity Ecosystem (.pptx), titled on its first slide \"Equity Outcome Map 2025-2026\"",
+          "location": "slide 18"
+        }
+      },
+      "adsaGoals": [
+        {
+          "goal": "equity-goal-2",
+          "title": "Community Engagement",
+          "basis": "inferred",
+          "evidence": "\"DHS consistently incorporates community input into agency processes and program design.\""
+        },
+        {
+          "goal": "equity-goal-6",
+          "title": "Communication and Accessibility",
+          "basis": "inferred",
+          "evidence": "\"Community engagement is culturally responsible and accessible (including linguistically).\""
+        },
+        {
+          "goal": "equity-goal-5",
+          "title": "Contracts and Procurement",
+          "basis": "inferred",
+          "evidence": "Metric: \"% of contracts and funding spent with diverse vendors.\""
+        }
+      ],
+      "dsd": [
+        {
+          "system": "dsd-system-5",
+          "basis": "inferred",
+          "evidence": "Process Map System 5, Community Engagement and Cultural Knowledge."
+        }
+      ]
+    }
+  ],
+  "keyActivities": {
+    "description": "The key activities focus on HOW we do our work to achieve the bigger goals DHS is striving to achieve",
+    "diagram": "Policy & Strategy leads to Workforce, Hiring, Learning & Capacity, Data Access & Decision making, Engagement, Integrity and Collaboration, carried by Communication, Meetings, Workgroups and Resources, toward the four outcomes.",
+    "items": [
+      {
+        "id": "act-policy-strategy",
+        "title": "Policy & Strategy",
+        "ownerWording": "Division strategic plans, analysis, equity embedded in hiring, job opportunities, contracting, funding/grants, training, communications, legislative proposals"
+      },
+      {
+        "id": "act-workforce",
+        "title": "Workforce",
+        "ownerWording": "Using data to understand demographic gaps, diversifying the workforce, belonging and wellbeing programs, culture of inclusion"
+      },
+      {
+        "id": "act-hiring",
+        "title": "Hiring",
+        "ownerWording": "Interview questions, panels, recruitment plans, internships, strategic leadership partnerships"
+      },
+      {
+        "id": "act-learning-capacity",
+        "title": "Learning & Capacity",
+        "ownerWording": "IDI, OAR, Equity Week, Provider training, workshops, seminars, supporting Equity Directors, leadership retreat, NEO, cultural celebrations, TSRT, AC forum"
+      },
+      {
+        "id": "act-data-decisions",
+        "title": "Data Access & Decision making",
+        "ownerWording": "Staff surveys, Tribal data sovereignty, disaggregating, benchmarks, analyzing for trends"
+      },
+      {
+        "id": "act-engagement",
+        "title": "Engagement",
+        "ownerWording": "Community outreach, feedback loops, RFPs, relationship building, plans, gov't to gov't, community-centered solutions, engagement month, CECLC"
+      },
+      {
+        "id": "act-integrity",
+        "title": "Integrity",
+        "ownerWording": "Tip line, ensuring public funds go to adults and children who need it"
+      },
+      {
+        "id": "act-collaboration",
+        "title": "Collaboration",
+        "ownerWording": "Improving coordination, partnering with ERGs, ensuring DHS staff has what they need, sharing curriculum"
+      },
+      {
+        "id": "act-communication",
+        "title": "Communication",
+        "ownerWording": "Liaise with central communications, contribute to newsletter content, establish shared equity language"
+      },
+      {
+        "id": "act-meetings",
+        "title": "Meetings",
+        "ownerWording": "Equity Directors, Committees, Equity Forum, Discussions, ERGs, Equity Retreat/Impact Summit, Tribal Consultations, work groups"
+      },
+      {
+        "id": "act-workgroups",
+        "title": "Workgroups",
+        "ownerWording": "Traditional healing, inclusive retention, CoPs, IDI, Advisory Councils, Community Liaisons"
+      },
+      {
+        "id": "act-resources",
+        "title": "Resources",
+        "ownerWording": "Equity Analysis Toolkit, Resource hubs for staff and community partners, Fast 5, Business area playbooks, community-centered tools & messages"
+      }
+    ],
+    "source": {
+      "document": "DHS Equity Ecosystem (.pptx), titled on its first slide \"Equity Outcome Map 2025-2026\"",
+      "location": "slides 8 (image) and 11 to 14"
+    },
+    "unexpandedAcronyms": [
+      "OAR",
+      "TSRT",
+      "NEO",
+      "AC forum",
+      "Fast 5",
+      "CoPs",
+      "CECLC",
+      "EOAD"
+    ]
+  },
+  "adsaGoals": {
+    "authority": "The six goals are the Aging and Disability Services Administration's (data/equity-toolkit/equity-goals.json). The implementation guide (Part 5) restates them as the Disability Services Division's operational plan, so their link to DSD is stated by the owner's documents.",
+    "items": [
+      {
+        "id": "equity-goal-1",
+        "title": "Eliminate Disparities",
+        "dsdWording": "Goal 1: Eliminate Disparities in Services and Outcomes",
+        "source": {
+          "document": "Disability Services Division: DEIA Ecosystem and Implementation Plan (Google Doc \"DSD DEIA Ecosystem\")",
+          "location": "Part 5.1"
+        }
+      },
+      {
+        "id": "equity-goal-2",
+        "title": "Community Engagement",
+        "dsdWording": "Goal 2: Authentic Community Engagement",
+        "source": {
+          "document": "Disability Services Division: DEIA Ecosystem and Implementation Plan (Google Doc \"DSD DEIA Ecosystem\")",
+          "location": "Part 5.2"
+        }
+      },
+      {
+        "id": "equity-goal-3",
+        "title": "Hiring and Retention",
+        "dsdWording": "Goal 3: Equitable Hiring and Retention",
+        "source": {
+          "document": "Disability Services Division: DEIA Ecosystem and Implementation Plan (Google Doc \"DSD DEIA Ecosystem\")",
+          "location": "Part 5.3"
+        }
+      },
+      {
+        "id": "equity-goal-4",
+        "title": "Learning and Development",
+        "dsdWording": "Goal 4: Learning and Development",
+        "source": {
+          "document": "Disability Services Division: DEIA Ecosystem and Implementation Plan (Google Doc \"DSD DEIA Ecosystem\")",
+          "location": "Part 5.4"
+        }
+      },
+      {
+        "id": "equity-goal-5",
+        "title": "Contracts and Procurement",
+        "dsdWording": "Goal 5: Equitable Contracts and Procurement",
+        "source": {
+          "document": "Disability Services Division: DEIA Ecosystem and Implementation Plan (Google Doc \"DSD DEIA Ecosystem\")",
+          "location": "Part 5.5"
+        }
+      },
+      {
+        "id": "equity-goal-6",
+        "title": "Communication and Accessibility",
+        "dsdWording": "Goal 6: Inclusive Communication and Accessibility",
+        "source": {
+          "document": "Disability Services Division: DEIA Ecosystem and Implementation Plan (Google Doc \"DSD DEIA Ecosystem\")",
+          "location": "Part 5.6"
+        }
+      }
+    ]
+  },
+  "dsdSystems": {
+    "title": "The eight parts of the DEIA program",
+    "source": {
+      "document": "DSD DEIA Ecosystem Process Map, version 2.0, February 2026",
+      "location": "\"The Eight Parts of the DEIA Program\""
+    },
+    "items": [
+      {
+        "id": "dsd-system-1",
+        "title": "Oversight and Coordination",
+        "ownerWording": "Keeps track of all equity work across the division so nothing is duplicated, forgotten, or working at cross-purposes.",
+        "adsaGoals": [],
+        "adsaBasis": "No single goal; it coordinates work under all six."
+      },
+      {
+        "id": "dsd-system-2",
+        "title": "Equity Analysis (How We Check Our Decisions)",
+        "ownerWording": "The DHS Equity Analysis Toolkit helps us look at how our decisions affect different groups of people, with special attention to racial equity, so we can catch problems before they happen.",
+        "adsaGoals": [
+          "equity-goal-1"
+        ],
+        "adsaBasis": "stated: the guide's Goal 1 commits to \"Use Equity Analysis Toolkit for all policy changes\" (Part 5.1)."
+      },
+      {
+        "id": "dsd-system-3",
+        "title": "Data and Measuring Disparities",
+        "ownerWording": "Building the ability to see where inequities exist in our services by collecting and analyzing data broken down by race, disability, language, and location.",
+        "adsaGoals": [
+          "equity-goal-1"
+        ],
+        "adsaBasis": "stated: Goal 1 \"Set data-driven disparity reduction targets\" (Part 5.1)."
+      },
+      {
+        "id": "dsd-system-4",
+        "title": "Learning and Staff Development",
+        "ownerWording": "Training that builds real skills, not just awareness. Starts with basics and builds to advanced leadership, with courses tailored to each person’s starting point.",
+        "adsaGoals": [
+          "equity-goal-4"
+        ],
+        "adsaBasis": "inferred from matching subject (Part 5.4)."
+      },
+      {
+        "id": "dsd-system-5",
+        "title": "Community Engagement and Cultural Knowledge",
+        "ownerWording": "Building real relationships with the communities we serve, so our work reflects their needs and not just our assumptions.",
+        "adsaGoals": [
+          "equity-goal-2",
+          "equity-goal-6"
+        ],
+        "adsaBasis": "inferred: Goal 2 names Tribal consultation and feedback loops; Goal 6 names translation (Parts 5.2 and 5.6)."
+      },
+      {
+        "id": "dsd-system-6",
+        "title": "Workforce Equity",
+        "ownerWording": "Making our own division a fair and welcoming place to work, from how we hire to how we support staff to how people advance.",
+        "adsaGoals": [
+          "equity-goal-3"
+        ],
+        "adsaBasis": "inferred from matching subject (Part 5.3)."
+      },
+      {
+        "id": "dsd-system-7",
+        "title": "Technology Tools",
+        "ownerWording": "Practical agentic digital tools that help the consultant and staff do equity work faster and more consistently, with built-in checks for bias.",
+        "versionNote": "The PDF and the February .docx read \"Practical digital tools that help staff do equity work faster and more consistently, with built-in checks for bias.\"",
+        "adsaGoals": [
+          "equity-goal-5",
+          "equity-goal-6",
+          "equity-goal-3"
+        ],
+        "adsaBasis": "inferred: contract checklist (5), translation and accessibility (6), job description checklist (3)."
+      },
+      {
+        "id": "dsd-system-8",
+        "title": "Accountability and Reporting",
+        "ownerWording": "How we track whether any of this is actually working, report honestly about progress, and course-correct when it is not.",
+        "adsaGoals": [],
+        "adsaBasis": "No single goal; the guide's annual report covers \"Progress on all six goals\" (Part 9.5)."
+      }
+    ]
+  },
+  "toolkitTracks": {
+    "source": {
+      "document": "DSD DEIA Ecosystem Process Map, version 2.0, February 2026",
+      "location": "\"The DHS Equity Analysis Toolkit\""
+    },
+    "items": [
+      {
+        "id": "full",
+        "title": "Equity Analysis Track",
+        "time": "weeks to months",
+        "ownerWording": "An intentional examination of how different people and groups may be affected by an action or decision. Use this for new policies, major budget decisions, programs not reviewed in three or more years, or anything with significant impact."
+      },
+      {
+        "id": "scan",
+        "title": "Equity Scan Track",
+        "time": "hours to days",
+        "ownerWording": "A shorter tool used to re-review a process, project, program, or decision that has already been through a formal equity analysis and had those results put into practice. Also used when a shortened timeline makes a full analysis impossible."
+      },
+      {
+        "id": "pause",
+        "title": "Equity Pause",
+        "time": "about 10 minutes",
+        "ownerWording": "A one-page checklist any staff member can use for everyday decisions. Who will this affect? What do I know about them? What do I not know? Who can I ask? What could go wrong?",
+        "note": "Named in the Process Map; not part of the toolkit player's analysis tool, which offers the full analysis and the scan."
+      }
+    ]
+  },
+  "toolkitSteps": {
+    "source": {
+      "document": "DSD DEIA Ecosystem Process Map, version 2.0, February 2026",
+      "location": "\"The Six Steps of a Full Equity Analysis\""
+    },
+    "items": [
+      {
+        "n": 1,
+        "title": "Set Your Goal",
+        "ownerWording": "What are you trying to achieve? What does ‘good’ look like?",
+        "playerStage": "full-stage-1"
+      },
+      {
+        "n": 2,
+        "title": "Look at the Data",
+        "ownerWording": "Break it down by race, disability, language, and location. What is missing?",
+        "playerStage": "full-stage-2"
+      },
+      {
+        "n": 3,
+        "title": "Talk to the People Affected",
+        "ownerWording": "Go to them. Listen. Pay them for their time. Write down who you reached and who you missed.",
+        "playerStage": "full-stage-3"
+      },
+      {
+        "n": 4,
+        "title": "Weigh Who Benefits and Who Is Burdened",
+        "ownerWording": "For each group: does this help them, hurt them, or leave them out?",
+        "playerStage": "full-stage-4"
+      },
+      {
+        "n": 5,
+        "title": "Make an Action Plan",
+        "ownerWording": "What will you do? Who is responsible? By when? What resources do you need?",
+        "playerStage": "full-stage-5"
+      },
+      {
+        "n": 6,
+        "title": "Track Whether It Worked",
+        "ownerWording": "Follow up. Report results. Keep the community relationship going.",
+        "playerStage": "full-stage-6"
+      }
+    ]
+  },
+  "toolkitInEcosystem": {
+    "ownerWording": [
+      {
+        "component": "Cultural Community Profiles",
+        "role": "Provide background knowledge for Steps 3 and 4"
+      },
+      {
+        "component": "Training Pathways",
+        "role": "Teach staff how to use the toolkit effectively"
+      },
+      {
+        "component": "Staff Culture Work",
+        "role": "Creates psychological safety to ask hard questions"
+      },
+      {
+        "component": "AI Tools",
+        "role": "Speed up data analysis and contract review"
+      },
+      {
+        "component": "Focus Group Findings",
+        "role": "Tell us where to apply the toolkit first"
+      }
+    ],
+    "source": {
+      "document": "Disability Services Division: DEIA Ecosystem and Implementation Plan (Google Doc \"DSD DEIA Ecosystem\")",
+      "location": "Part 6.6"
+    }
+  },
+  "versionNotes": [
+    "Most recent copy: the Google Doc \"DSD_DEIA_Ecosystem_Process_Map\" (modified July 23, 2026). Its text matches the March 27, 2026 .docx; both still carry the footer \"v2.0, February 2026\".",
+    "The March and July copies change the header from \"One DSD Equity Program\" to \"Disability Services Division DEIA Ecosystem\"; describe System 7 as \"agentic\" tools; rename \"Form the Equity Committee\" to \"Form the One DSD Team (equity and engagement)\"; widen the learning path from seven modules to \"100 plus modules\" (One DSD People and Culture learning paths); widen the first community profiles from five named communities to \"African-American, Hmong, Somali, all tribal nations/communities (never lump) and 'all' ethnic and cultural groups\"; and allow synthetic baseline data.",
+    "The March and July copies drop the per-system \"Legal basis\" and \"Handoff\" lines for Systems 1 to 3, leave the role names in the \"Who does what\" table blank and leave the handoff table empty. The February PDF and .docx have them filled in.",
+    "The PDF counts \"8 Systems, 3 Priority Tiers, 27 Actions\" and groups actions into Foundation (Year 1, months 1 to 6), Build (months 7 to 12), Expand (Year 2) and Sustain (Year 3 and beyond).",
+    "The full-analysis threshold differs: the Process Map says programs \"not reviewed in three or more years\"; the implementation guide's decision tree (Part 6.2 and Appendix D) says a prior analysis \"more than 2 years ago\" calls for a full analysis."
+  ]
+}
