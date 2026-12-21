@@ -67,6 +67,21 @@ gcloud compute routers nats create pac-nat --router=pac-router --region=us-centr
   --auto-allocate-nat-external-ips --nat-all-subnet-ip-ranges                      # $ outside web access
 ```
 
+### Outside access for Ask
+
+Ask makes two kinds of request to places outside Google from the front doors themselves:
+
+- `api.openalex.org` (published research). Without it every research question comes back with `research_status: not_reachable` and the answer says research could not be searched.
+- `vertexaisearch.cloud.google.com` (reading the publisher's own address behind each web source Google returns). Without it web sources are cited by Google's temporary forwarding address, which later stops working.
+
+The web search itself runs inside Vertex AI and needs no outside access.
+
+A front door reaches the public internet in one of two ways. With `--vpc-egress=private-ranges-only` it goes out directly and nothing more is needed. With `--vpc-egress=all-traffic` everything goes through the `pac` network, and the network needs the Cloud NAT in the command above (`pac-nat`). **$**: Cloud NAT is charged per hour for the gateway plus per gigabyte processed, and its reserved address is charged too; check the current prices on Google's Cloud NAT pricing page before saying yes. To see which a service uses: `gcloud run services describe SERVICE --region=us-central1 --format='value(spec.template.metadata.annotations)'` and read `run.googleapis.com/vpc-access-egress`.
+
+Either way, set `OPENALEX_API_KEY` (free, from openalex.org/settings/api-key) on both front doors. Cloud Run shares its outbound addresses with other customers, and OpenAlex counts keyless use by address, so without a key the day's allowance can already be spent by someone else (`research_status: limit_reached`).
+
+On 2026-12-20 every research question on the Cloud Run One DSD site came back with no studies, each within three seconds. To see why, read the log: `gcloud logging read 'jsonPayload.event="ask_research_search"' --limit=20 --format=json`. `outcome: not_reachable` or `failed` with no HTTP status means the network; `allowance_spent` or `refused` with `http_status: 429` means the allowance.
+
 ## 3. Database **$**
 
 Cloud SQL for PostgreSQL, private address only, same major version as Railway or newer. The size and

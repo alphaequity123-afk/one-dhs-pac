@@ -11,6 +11,7 @@ import { revisedEvidence } from "../dsd-practice/resource-revisions";
 import { sql } from "@/lib/db";
 import { keywordQuery } from "@/lib/kb/text";
 import { embed, aiConfigured } from "./openai";
+import { applySalience, canonicalTerms, fetchCanonicalRows, matchCanonicalSources, orderCanonical, slugsToFetch } from "./canonical-evidence";
 
 export type RetrievedPassage = {
   passageId: number;
@@ -27,6 +28,8 @@ export type RetrievedPassage = {
   score: number;
   keywordRank: number | null;
   semanticRank: number | null;
+  /** Set on passages read directly from a canonical source the question names or concerns (lib/ask/canonical-sources.ts). */
+  canonicalSource?: string;
 };
 
 export type RetrieveOptions = { semantic?: boolean; keywordMode?: "all" | "any"; limit?: number; tiers?: string[]; collections?: string[]; family?: string | null; area?: string | null };
@@ -36,14 +39,14 @@ export function vectorLiteral(values: number[] | null): string | null {
 }
 
 /** Keyword and meaning search over published passages, fused by reciprocal rank in the database. */
-export async function retrieve(question: string, options: RetrieveOptions = {}): Promise<{ passages: RetrievedPassage[]; usedEmbedding: boolean; timings: { embedding_ms: number; retrieval_db_ms: number } }> {
+export async function retrieve(question: string, options: RetrieveOptions = {}): Promise<{ passages: RetrievedPassage[]; usedEmbedding: boolean; canonical: string[]; timings: { embedding_ms: number; retrieval_db_ms: number } }> {
   const db = sql();
   if (!options.collections?.length && !options.tiers?.length) {
     const namedStarted = performance.now();
     const named = await namedPracticeEvidence(db, question);
-    if (named !== null) return { passages: named, usedEmbedding: false, timings: { embedding_ms: 0, retrieval_db_ms: Math.round(performance.now() - namedStarted) } };
+    if (named !== null) return { passages: named, usedEmbedding: false, canonical: named.map(passage => passage.slug), timings: { embedding_ms: 0, retrieval_db_ms: Math.round(performance.now() - namedStarted) } };
   }
-  if(!options.collections?.length&&!options.tiers?.length){const namedStarted=performance.now();const named=await namedReflectionEvidence(db,question);if(named.length)return {passages:named,usedEmbedding:false,timings:{embedding_ms:0,retrieval_db_ms:Math.round(performance.now()-namedStarted)}};}
+  if(!options.collections?.length&&!options.tiers?.length){const namedStarted=performance.now();const named=await namedReflectionEvidence(db,question);if(named.length)return {passages:named,usedEmbedding:false,canonical:['workplace-water-reflection'],timings:{embedding_ms:0,retrieval_db_ms:Math.round(performance.now()-namedStarted)}};}
   const embeddingStarted = performance.now();
   let vector: number[] | null = null;
   if (options.semantic !== false && aiConfigured()) {
@@ -51,6 +54,11 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
   }
   const embeddingMs = Math.round(performance.now() - embeddingStarted);
   const databaseStarted = performance.now();
+  // Canonical sources come first (owner, 2026-12-20). A source the question names is read directly by its slug,
+  // at the same time as the search, so finding it never depends on how similar its wording is to the question.
+  const unfiltered = !options.collections?.length && !options.tiers?.length;
+  const matches = unfiltered ? matchCanonicalSources(question) : [];
+  const canonicalRows = fetchCanonicalRows(db, slugsToFetch(matches), canonicalTerms(question, matches)).catch(error => { console.error("canonical source read failed; using search results only", error); return []; });
   const rows = await db<Array<{
     passage_id: string; resource_id: string; score: number; keyword_rank: string | null; semantic_rank: string | null;
     slug: string; title: string; kind: string; tier: string | null; collection_id: string | null; parent_title: string | null; source_url: string | null; heading: string; content: string; primary_home: string | null; topic_tags: string[] | null; provenance_type: string | null;
@@ -66,14 +74,22 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
     where r.status = 'published' and (r.parent_id is null or parent.status = 'published')
       and ${db.unsafe(`not (${WATER_COURSE_SQL})`)}
     order by s.score desc`;
+  const found: RetrievedPassage[] = rows.map(row => ({
+    passageId: Number(row.passage_id), resourceId: row.resource_id, slug: row.slug, title: row.title, kind: row.kind, tier: row.tier,
+    collection: row.collection_id, parentTitle: row.parent_title, sourceUrl: repairedSourceUrl(row.source_url), heading: [row.heading, row.primary_home ? `Primary home: ${row.primary_home}` : "", row.topic_tags?.length ? `Topics: ${row.topic_tags.join(", ")}` : "", row.provenance_type ? `Source type: ${row.provenance_type}` : ""].filter(Boolean).join(" · "), content: repairSourceLinks(row.content),
+    score: Number(row.score), keywordRank: row.keyword_rank === null ? null : Number(row.keyword_rank), semanticRank: row.semantic_rank === null ? null : Number(row.semantic_rank),
+  })).map(revisedEvidence);
+  const canonical = orderCanonical(await canonicalRows, matches, question).map(revisedEvidence);
+  // Program guidance built in the application is included when the question calls for it. It leads the search
+  // results as before, and follows a canonical source the question names or concerns.
+  const local: RetrievedPassage[] = unfiltered ? [...workplaceEvidence(question), ...practiceEvidence(question)] : [];
+  const ranked = applySalience(found, question, canonical.length > 0);
   return {
     usedEmbedding: Boolean(vector),
+    canonical: [...new Set(canonical.map(passage => passage.canonicalSource!))],
     timings: { embedding_ms: embeddingMs, retrieval_db_ms: Math.round(performance.now() - databaseStarted) },
-    passages: [...(!options.collections?.length && !options.tiers?.length ? [...workplaceEvidence(question), ...practiceEvidence(question)] : []), ...rows.map(row => ({
-      passageId: Number(row.passage_id), resourceId: row.resource_id, slug: row.slug, title: row.title, kind: row.kind, tier: row.tier,
-      collection: row.collection_id, parentTitle: row.parent_title, sourceUrl: repairedSourceUrl(row.source_url), heading: [row.heading, row.primary_home ? `Primary home: ${row.primary_home}` : "", row.topic_tags?.length ? `Topics: ${row.topic_tags.join(", ")}` : "", row.provenance_type ? `Source type: ${row.provenance_type}` : ""].filter(Boolean).join(" · "), content: repairSourceLinks(row.content),
-      score: Number(row.score), keywordRank: row.keyword_rank === null ? null : Number(row.keyword_rank), semanticRank: row.semantic_rank === null ? null : Number(row.semantic_rank),
-    })).map(revisedEvidence)].filter((hit,index,all)=>all.findIndex(other=>other.slug===hit.slug&&other.content===hit.content)===index).slice(0, options.limit ?? 40),
+    // The same passage can arrive from the direct read and from search; the first, canonical, copy is kept.
+    passages: [...canonical, ...local, ...ranked].filter((hit, index, all) => all.findIndex(other => other.slug === hit.slug && (other.content === hit.content || (other.passageId > 0 && other.passageId === hit.passageId))) === index).slice(0, options.limit ?? 40),
   };
 }
 
