@@ -107,7 +107,9 @@ describe("everything Ask returns leaves the working group's formal name out", ()
     const finish = code.slice(code.indexOf("async function finish("));
     expect(finish).toMatch(/withoutOwnerName\(result\.answer\)[\s\S]*neutralResult\(result\)/);
     expect(code).toContain("const onProgress = neutralStream(pageProgress)");
-    expect(code).toMatch(/observeGuard\("working_group"/);
+    // Every answer, as it streams and when it is finished, passes the same checks (lib/ask/checked-stream.ts).
+    expect(code).toMatch(/watch\("working_group", ownerless, neutralWorkingGroupName\(ownerless\)\)/);
+    expect(code).toContain("checkedStream(pageProgress, settled => check(settled.trim(), false).text)");
   });
 
   it("spoken Ask is told the rule and its library lookups are neutral", () => {

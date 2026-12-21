@@ -284,11 +284,14 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
       {nearLimit ? <p id="ask-count" className="ask-note ask-composer-note">{question.length.toLocaleString("en-US")} of 2,000 characters</p> : null}
       {error ? <p id="ask-error" className="error" role="alert">{error}</p> : null}
     </form>
-    {turns.length ? <div className="ask-chat-log" role="log" aria-label="Conversation" aria-busy={busy}>
+    {/* The conversation is not a live region: an answer appears word by word as it is written, and a screen reader
+        would announce every few words. The status line above announces each step instead (looking through the
+        library, checking current sources, writing, answer ready), and the finished answer is read in place. */}
+    {turns.length ? <section className="ask-chat-log" aria-label="Conversation" aria-busy={busy}>
       {turns.map((_, n) => {
         const i = turns.length - 1 - n, turn = turns[i];
         const writing = busy && i === last;
-        return <article className="ask-turn" key={i} aria-labelledby={`answer-${i}`}>
+        return <article className="ask-turn" key={i} aria-labelledby={`answer-${i}`} aria-busy={writing || undefined}>
           <p className="ask-you" id={`answer-${i}`} tabIndex={-1}>{turn.question}{turn.attachmentTitle ? <span className="ask-attached">{clip} {turn.attachmentTitle}</span> : null}</p>
           <div className="ask-reply">
             {turn.answer ? <AnswerText text={turn.answer} turn={i} /> : <p className="ask-thinking">{status || "Thinking…"}</p>}
@@ -315,6 +318,6 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
           </div>
         </article>;
       })}
-    </div> : null}
+    </section> : null}
   </div>;
 }
