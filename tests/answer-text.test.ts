@@ -37,4 +37,15 @@ describe("Ask reading format", () => {
     expect(html).toContain('file_name_here');
     expect(html).not.toContain('<em>');
   });
+  it("makes links to the program's own pages work and shows any other link as words only", () => {
+    const html = render("Open [the equity analysis toolkit](/equity-toolkit-player/) and read [Plain language](/r/plain-language?x=1#top). See [a site](https://example.com/a), [tricky](//evil.example/x) and [script](javascript:alert(1)).");
+    expect(html).toContain('<a href="/equity-toolkit-player/">the equity analysis toolkit</a>');
+    expect(html).toContain('<a href="/r/plain-language?x=1#top">Plain language</a>');
+    expect(html).not.toContain("example.com");
+    expect(html).not.toContain("evil.example");
+    expect(html).not.toContain('href="javascript');
+    expect(html.match(/<a /g)?.length).toBe(2);
+    expect(html).toContain("<span>a site</span>");
+    expect(html).not.toMatch(/\]\(/);
+  });
 });

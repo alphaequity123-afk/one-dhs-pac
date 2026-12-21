@@ -12,7 +12,7 @@ import { sql } from "@/lib/db";
 import { keywordQuery } from "@/lib/kb/text";
 import { embed, aiConfigured } from "./openai";
 import { logFailure } from "./log-safe";
-import { applySalience, canonicalTerms, fetchCanonicalRows, matchCanonicalSources, orderCanonical, slugsToFetch } from "./canonical-evidence";
+import { applySalience, canonicalTerms, fetchCanonicalRows, lookalikeCommunityFilter, matchCanonicalSources, orderCanonical, slugsToFetch } from "./canonical-evidence";
 
 export type RetrievedPassage = {
   passageId: number;
@@ -84,7 +84,9 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
   // Program guidance built in the application is included when the question calls for it. It leads the search
   // results as before, and follows a canonical source the question names or concerns.
   const local: RetrievedPassage[] = unfiltered ? [...workplaceEvidence(question), ...practiceEvidence(question)] : [];
-  const ranked = applySalience(found, question, canonical.length > 0);
+  // A question about American Indian people is not answered from readings about Indian American people, or the reverse.
+  const rightCommunity = lookalikeCommunityFilter(question);
+  const ranked = applySalience(rightCommunity ? found.filter(rightCommunity) : found, question, canonical.length > 0);
   return {
     usedEmbedding: Boolean(vector),
     canonical: [...new Set(canonical.map(passage => passage.canonicalSource!))],

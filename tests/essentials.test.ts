@@ -128,9 +128,10 @@ describe("One DHS Essentials", () => {
       for (const [, set] of html.matchAll(/srcset="(\/essentials\/[^"]+\.avif[^"]*)"/g))
         expect(set).toMatch(/ 3840w$/);
     }
-    expect(readFileSync("public/essentials/app.js", "utf8")).not.toMatch(
-      /sendBeacon|sessionStorage.setItem|innerHTML/,
-    );
+    const compactScript = readFileSync("public/essentials/app.js", "utf8");
+    expect(compactScript).not.toMatch(/sendBeacon|innerHTML/);
+    // The one thing kept: the page a person leaves for Ask, in this tab only, as the full pages keep it.
+    expect([...compactScript.matchAll(/sessionStorage\.setItem\(([^,]+),/g)].map(match => match[1])).toEqual(['"ask-last-screen"']);
   });
   it("preserves the agency directory and equity values", () => {
     const areas = render("areas");
