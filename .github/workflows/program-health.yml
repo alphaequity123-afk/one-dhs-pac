@@ -6,6 +6,12 @@ on:
   schedule:
     - cron: "37 11 * * *"   # every day, 5:37 a.m. in Minnesota (winter)
   workflow_dispatch:
+    inputs:
+      ask_evals:
+        description: "Ask evaluation: run (once a day; a rerun the same day reuses the morning's result), force (ask again) or skip"
+        type: choice
+        options: [run, force, skip]
+        default: run
 
 permissions:
   contents: read
@@ -18,7 +24,7 @@ concurrency:
 jobs:
   health:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60   # the Ask evaluation spaces its questions out: about 12 minutes a site
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,11 +44,32 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/orchestrator/program-health.mjs --base https://one-dhs-2027-production.up.railway.app --branch release/one-dhs-2027 --out report-dhs.md
+      # Ask evaluation (owner, 2026-12-21: "make sure that we have evals for the application"): a fixed question set
+      # per site, scored without a model (scripts/orchestrator/ask-evals.json). At most 50 Ask questions a site a day.
+      # The previous issue body carries the 30-day trend and today's result, so a rerun on the same day asks nothing,
+      # and a run with ask_evals=skip carries the earlier section over.
+      - name: Read the previous Ask results
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --state open --search "Program health in:title" --json number,title --jq '[.[] | select(.title == "Program health")][0].number')
+          if [ -n "$number" ]; then gh issue view "$number" --json body --jq .body > previous.md; fi
+      - name: Evaluate Ask on One DSD
+        id: askdsd
+        continue-on-error: true
+        run: node scripts/orchestrator/ask-evals.mjs --base https://dsd.peopleaccessculture.com --previous previous.md --out ask-dsd.md ${{ inputs.ask_evals == 'force' && '--force' || inputs.ask_evals == 'skip' && '--skip' || '' }}
+      - name: Evaluate Ask on One DHS 2027
+        id: askdhs
+        continue-on-error: true
+        run: node scripts/orchestrator/ask-evals.mjs --base https://one-dhs-2027-production.up.railway.app --previous previous.md --out ask-dhs.md ${{ inputs.ask_evals == 'force' && '--force' || inputs.ask_evals == 'skip' && '--skip' || '' }}
       - name: Write the results to the Program health issue
         env:
           GH_TOKEN: ${{ github.token }}
           DSD: ${{ steps.dsd.outcome }}
           DHS: ${{ steps.dhs.outcome }}
+          ASK_DSD: ${{ steps.askdsd.outcome }}
+          ASK_DHS: ${{ steps.askdhs.outcome }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           {
@@ -53,6 +80,10 @@ jobs:
             cat report-dsd.md 2>/dev/null || echo "One DSD: the check did not run."
             echo
             cat report-dhs.md 2>/dev/null || echo "One DHS: the check did not run."
+            echo
+            cat ask-dsd.md 2>/dev/null || echo "Ask evaluation, One DSD: did not run."
+            echo
+            cat ask-dhs.md 2>/dev/null || echo "Ask evaluation, One DHS: did not run."
           } > body.md
           number=$(gh issue list --state open --search "Program health in:title" --json number,title --jq '[.[] | select(.title == "Program health")][0].number')
           if [ -z "$number" ]; then
@@ -60,7 +91,8 @@ jobs:
           else
             gh issue edit "$number" --body-file body.md
           fi
-          if [ "$DSD" != "success" ] || [ "$DHS" != "success" ]; then
+          # An Ask evaluation fails only when a guardrail fails; accuracy below the threshold is a warning in the report.
+          if [ "$DSD" != "success" ] || [ "$DHS" != "success" ] || [ "$ASK_DSD" = "failure" ] || [ "$ASK_DHS" = "failure" ]; then
             gh issue comment "$number" --body "A check failed on $(date -u '+%Y-%m-%d'). Details: $RUN"
             exit 1
           fi
