@@ -82,7 +82,11 @@ app = swap(app, '<span>${expand}</span></button></div>', '<span>View full-size i
 // Each scenario line's words and speaker are already on the page, so the "Listen to <role>" button is dropped, and
 // the line recordings leave the lesson's recording list below. The files stay in media/.
 app = swap(app, '${idx>=0?`<button class="flat listen-line" data-clip="${idx}">Listen to ${esc(x.role.toLowerCase())}</button>`:\'\'}', "", 1);
-writeFileSync(join(target, "app.js"), app);
+// The player's script is kept in TypeScript (browser/equity-toolkit-player/app.ts) and served as
+// /equity-toolkit-player/app.js by scripts/browser/build.mjs. A new import replaces that source with the player's plain
+// script; `npm run typecheck` then lists where it needs its types again before it can be released.
+const appSource = join(process.cwd(), "browser/equity-toolkit-player/app.ts");
+writeFileSync(appSource, app);
 
 // Icons 10 to 12 are in the player's stylesheet.
 let style = readFileSync(join(source, "style.css"), "utf8");
@@ -130,7 +134,7 @@ writeFileSync(join(target, "index.html"), page);
 // pictograph, arrow or emoji character. A new icon in a later copy of the player stops the import here.
 const pictograph = /[\u2190-\u21ff\u2300-\u23ff\u25a0-\u27bf\u2900-\u297f\u2b00-\u2bff\u{1f000}-\u{1faff}]/u;
 for (const file of ["index.html", "app.js", "style.css", "course-data.js", "briefs.js", "readings.js", "topics.js"]) {
-  const text = readFileSync(join(target, file), "utf8");
+  const text = readFileSync(file === "app.js" ? appSource : join(target, file), "utf8");
   for (const mark of ["<svg", "icon(", "${tick}", "${play}", "${expand}", "${searchIcon}", "background-image", "mask-image", "mask:", "url(data:"]) {
     if (text.includes(mark)) throw new Error(`${file} still contains ${mark}. The player may have a new icon; add a step above that removes it.`);
   }
