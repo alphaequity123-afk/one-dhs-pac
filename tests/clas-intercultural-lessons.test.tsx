@@ -74,7 +74,7 @@ function appAnswers(path: string): boolean {
     for (const name of entries) {
       if (name.startsWith("(") && walk(join(dir, name), segments)) return true;
       if (name === segments[0] && walk(join(dir, name), segments.slice(1))) return true;
-      if (/^\[\.\.\..+\]$/.test(name)) return true;
+      if (/^\[\[?\.\.\..+\]\]?$/.test(name)) return true; // catch-all, optional too (the old-address routes, step 4)
       if (/^\[[^.\]]+\]$/.test(name) && walk(join(dir, name), segments.slice(1))) return true;
     }
     return false;

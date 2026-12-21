@@ -42,6 +42,8 @@ import { TRAININGS } from "../../lib/trainings/catalog.generated.ts";
 import { developmentResources } from "../../lib/kb/development-resources.ts";
 import { trainingResources } from "../../lib/kb/training-resources.ts";
 import { leadershipResources } from "../../lib/kb/leadership-resources.ts";
+import { addedPolicyResources, type OutreachPolicy } from "../../lib/kb/added-policies.ts";
+import { withAddedPackCourses, type AddedPackSnapshot } from "../../lib/kb/added-pack-courses.ts";
 
 type ExportDoc = { id: string; type: string; href: string; title: string; summary: string; text: string; tags?: string[]; publicResearchSources?: Array<{ url?: string; name?: string; title?: string }>; origin: string };
 type Classified = { id: string; type: string; href: string; tier: string | null; outcome: string | null; audience: string; collection: string; group: string; duplicate: boolean; course: string | null; course_recommendation: string | null; course_target: string | null; course_title: string | null };
@@ -247,6 +249,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const classified: Classified[] = JSON.parse(gunzipSync(readFileSync(classificationPath)).toString("utf8"));
   const decisions: Decisions = existsSync(decisionsPath) ? JSON.parse(readFileSync(decisionsPath, "utf8")) : {};
   const built = buildImport(docs, classified, decisions);
+  // Policy summaries the Community Outreach pages list that were written after the export (one-codebase step 4).
+  const outreachPolicies: OutreachPolicy[] = JSON.parse(readFileSync(`${root}data/community-outreach/policies.json`, "utf8")).policies;
+  built.resources.push(...addedPolicyResources(outreachPolicies, built.resources));
+  // Courses the original application published after the export, or rebuilt since (one-codebase step 4).
+  const addedPackPath = `${root}data/kb/source/added-pack-courses.json.gz`;
+  if (existsSync(addedPackPath)) {
+    const addedPack = JSON.parse(gunzipSync(readFileSync(addedPackPath)).toString("utf8")) as AddedPackSnapshot;
+    built.resources.splice(0, built.resources.length, ...(withAddedPackCourses(built.resources, addedPack) as ImportResource[]));
+  }
   const editorialPath = `${root}data/editorial/resource-revisions.json`;
   const revisions: EditorialRevision[] = existsSync(editorialPath) ? JSON.parse(readFileSync(editorialPath, "utf8")).revisions : [];
   const partialPath = `${root}data/editorial/partial-course-resource-revisions.json`;

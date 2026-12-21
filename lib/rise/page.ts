@@ -15,7 +15,7 @@ export type RiseCourseFile = {
   schemaVersion: 1; courseId: string; slug: string | null; title: string; format: CourseFormat; sources: RiseSource[];
   lessons: Array<{ id: string; slug: string | null; title: string; summary: string; minutes: number; bodySha256: string | null; reason?: string; blocks: RiseBlock[] }>;
 };
-export type RiseNavLesson = { id: string; title: string; href: string; minutes: number; tracked: boolean; summary?: string; interactiveHref?: string };
+export type RiseNavLesson = { id: string; title: string; href: string; minutes: number; tracked: boolean; summary?: string };
 export type RiseNavCourse = { slug: string; title: string; href: string; lessons: RiseNavLesson[] };
 export type PublishedLesson = { slug: string; title: string; summary?: string; legacy_href: string | null; body_sha256?: string | null };
 export type RiseLessonData = { nav: RiseNavCourse; lessonId: string; blocks: RiseBlock[]; sources: RiseSource[]; format: CourseFormat };
@@ -39,7 +39,7 @@ export function riseNav(file: RiseCourseFile, course: { slug: string; title: str
     // Followed only while the published text is the text the blocks were checked against.
     const tracked = !!lesson.bodySha256 && (row.body_sha256 == null || row.body_sha256 === lesson.bodySha256);
     lessons.push({ id: lesson.id, title: title(row.title), href: `/r/${row.slug}${query}`, minutes: lesson.minutes, tracked,
-      ...(row.summary ? { summary: row.summary } : {}), ...(!tracked && row.legacy_href ? { interactiveHref: row.legacy_href } : {}) });
+      ...(row.summary ? { summary: row.summary } : {}) });
   }
   return { slug: course.slug, title: course.title, href: `/r/${course.slug}${query}`, lessons };
 }

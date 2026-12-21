@@ -65,7 +65,6 @@ describe("the per-group fallback list", () => {
   // A step that removes its line removes its samples with it; the other steps' samples must still be sent.
   const answeredToday: Record<number, string[]> = {
     2: ["/api/ask/read-aloud", "/api/ask/voice/worker"],
-    4: ["/courses/assertive-communication", "/learn/readings/reading-068", "/library/tool-idi", "/community-outreach/policies/x", "/share/equity-toolkit"],
     5: ["/leading/journey", "/learn/leadership-styles/capstone", "/one-dsd/scenarios"],
     6: ["/program/model", "/understanding-dhs", "/data/equity-baseline/glossary", "/support/right-person"],
     7: ["/learn/collections/x", "/learn/paths/x", "/learn/cultural-intelligence/research", "/areas/work/x", "/growth", "/learn/clas", "/learn/intercultural"],

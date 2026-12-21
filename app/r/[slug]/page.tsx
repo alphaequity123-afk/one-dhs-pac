@@ -22,6 +22,11 @@ import { RiseCourseOverview, RiseLessonView } from "@/components/rise/rise-cours
 import { currentOwner } from "@/lib/auth";
 import { kindLabel, tierLabel } from "@/lib/labels";
 import { Unavailable } from "@/components/unavailable";
+import { MediaFailure } from "@/components/media-failure";
+import { CoursePodcast } from "@/components/course-podcast";
+import { LessonPractice } from "@/components/lesson-practice";
+import { LessonVideo } from "@/components/lesson-video";
+import { lessonVideo } from "@/lib/rise/videos";
 import { findAddedCourse } from "@/lib/kb/added-courses";
 import { AddedCourseView } from "@/components/added-course";
 import { ResourceReading } from "@/components/resource-reading";
@@ -112,6 +117,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const wholeSummaries = riseLessons.map(lesson => ({ ...lesson, title: withoutRetiredLabels(lesson.title), summary: wholeSentences(withoutRetiredLabels(lesson.summary).replace(/^\s*[-*•]\s+/, "")) }));
   const riseCourse = resource.kind === "course" ? riseCourseData(riseFile, resource, wholeSummaries, sequenceQuery) : null;
   const riseLesson = resource.kind === "lesson" ? riseLessonData(riseFile, resource, wholeSummaries, sequenceQuery) : null;
+  const video = resource.kind === "lesson" ? lessonVideo(resource.legacy_href) : null;
   const hero = resourceImage(resource.legacy_href);
   const intro = splitLead(resource.summary);
   // Long readings open in a Brief made of their own sentences, with Working (very long readings) and Full a click away.
@@ -168,6 +174,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       {resource.parent_slug ? <> › <Link href={`/r/${resource.parent_slug}${sequenceQuery}`}>{resource.parent_title}</Link></> : null}
     </p>
     <PageBand title={resource.title} lead={intro.lead.trim() === resource.title.trim() ? "" : intro.lead} image={hero?.src ?? null}>{intro.rest ? <p className="reading">{intro.rest}</p> : null}</PageBand>
+    {resource.kind === "course" ? <CoursePodcast slug={resource.slug} title={resource.title} /> : null}
     {resource.slug === "dc-t23-writing-a-team-agreement" && <AgreementSlips unit={currentUnit().id} />}
     {resource.slug === "dc-t14-welcoming-new-team-members" && <NewcomerConversations unit={currentUnit().id} />}
     {resource.parent_slug === "dc-t14-welcoming-new-team-members" && <p><Link href={`/r/dc-t14-welcoming-new-team-members${sequenceQuery}#newcomer-conversations`}>Use the newcomer conversations guide</Link></p>}
@@ -177,17 +184,20 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     {pills}
     {downloads}
     {ownerLink}
-    {resource.slug === 'stay-and-exit-interviews--practice-conversation' ? <p><Link href="/courses/stay-and-exit-interviews/se-how">Open the interactive lesson and listen to the practice example</Link></p> : null}
+    {/* The practice recording the older lesson player offered (one-codebase step 4: old lesson addresses open this page). */}
+    {resource.slug === 'stay-and-exit-interviews--practice-conversation' ? <figure><figcaption>Listen to the practice opening</figcaption><MediaFailure message="This recording could not be loaded. Its words are on this page."><audio controls preload="none" src="/audio/learning-examples/stay-opening.wav?v=1ba79dbcfc0c" aria-label="The practice opening">Your browser cannot play this recording.</audio></MediaFailure></figure> : null}
     {resource.legacy_id?.startsWith('manual-companion:') ? <p><Link href={`/practice/manual-companion?section=manual&page=${encodeURIComponent(resource.legacy_id.slice('manual-companion:'.length))}`}>Open this job aid in the Practice Companion</Link></p> : null}
     <ResourceSources references={resourceReferences(resource)} />
+    {resource.kind === "lesson" && video ? <LessonVideo video={video} title={resource.title} /> : null}
     {riseLesson ? <RiseLessonView key={resource.slug} course={riseLesson.nav} lessonId={riseLesson.lessonId} blocks={riseLesson.blocks} sources={riseLesson.sources} links={sourceLinks} format={riseLesson.format} /> : null}
+    {resource.kind === "lesson" ? <LessonPractice legacyHref={resource.legacy_href} /> : null}
     {community ? <BriefPractice slug={resource.parent_slug?.startsWith("community-") ? resource.parent_slug : resource.slug} title={resource.title} />
       : resource.kind === "course" || resource.kind === "lesson"
         ? <InPractice key={resource.slug} subject={resource.title} context={resource.parent_title ?? resource.slug} objective={resource.summary} objectiveShown={!intro.rest} />
         : null}
     {riseCourse ? <RiseCourseOverview course={riseCourse} /> : children.length ? <>
       <h2>{resource.kind === "course" ? "Lessons" : "In this resource"}</h2>
-      <ol className="list" style={{ listStyle: "decimal", paddingLeft: "2.75rem" }}>{children.map(child => <li key={child.slug}><Link href={`/r/${child.slug}${sequenceQuery}`}><strong>{sentenceCase(child.title)}</strong></Link><p>{wholeSentences(child.summary.replace(/^\s*[-*•]\s+/, ""))}</p>{child.kind === "lesson" && child.legacy_href && /^\/courses\/[^/]+\/[^/]+/.test(child.legacy_href) ? <p><Link href={child.legacy_href}>Open the interactive lesson</Link></p> : null}</li>)}</ol>
+      <ol className="list" style={{ listStyle: "decimal", paddingLeft: "2.75rem" }}>{children.map(child => <li key={child.slug}><Link href={`/r/${child.slug}${sequenceQuery}`}><strong>{sentenceCase(child.title)}</strong></Link><p>{wholeSentences(child.summary.replace(/^\s*[-*•]\s+/, ""))}</p></li>)}</ol>
     </> : null}
     {riseLesson ? null : paragraphs.length && resource.body.trim() !== resource.summary.trim() ? children.length ? <details className="transcript resource-context" open={Boolean(depthReading)}>
       <summary>{resource.kind === "course" ? "Read the course overview and context" : "Read the full resource and context"}</summary>

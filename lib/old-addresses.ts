@@ -100,3 +100,12 @@ export function oldBookmarks(unit: UnitId): Redirect[] {
   ];
   return pairs.map(([source, destination]) => ({ source, destination, permanent: false }));
 }
+
+/**
+ * Step 4: the retired three-year plan's documents open the program's logic model, as the original application did.
+ * Its other planning documents under /library are served as files (lib/media/original-files.ts); every other old
+ * course, lesson, reading, library, policy and share address is answered by the routes of lib/legacy-addresses.ts.
+ */
+export function oldLibraryFiles(): Redirect[] {
+  return [{ source: "/library/one-dsd-planning/One_DSD_Three_Year_Implementation_Plan.:ext(html|docx|pdf|txt)", destination: "/program/model", permanent: false }];
+}

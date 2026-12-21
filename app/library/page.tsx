@@ -4,6 +4,7 @@ import { byUnit } from "@/lib/unit";
 import { bestBets } from "@/lib/search/best-bets";
 import { RESOURCE_HOMES } from "@/lib/kb/organization";
 import Link from "next/link";
+import { MovedNote, movedKind } from "@/components/moved-note";
 import { redirect } from "next/navigation";
 import "./library.css";
 import { COLLECTION_DESCRIPTIONS, groupLibraryCollections, collectionTitle } from "@/lib/kb/library-groups";
@@ -15,7 +16,7 @@ import { kindLabel, tierLabel } from "@/lib/labels";
 import { Unavailable } from "@/components/unavailable";
 import { LeadershipSearchResults } from "@/components/leadership-search-results";
 
-type LibraryQuery = { q?: string | string[]; collection?: string | string[]; page?: string | string[]; scope?: string | string[] };
+type LibraryQuery = { q?: string | string[]; collection?: string | string[]; page?: string | string[]; scope?: string | string[]; moved?: string | string[] };
 const single = (value: string | string[] | undefined) => typeof value === "string" ? value : "";
 const PAGE_SIZE = 24;
 const collectionPageHref = (collection: string, page: number, includeReferences = false) => `/library?${new URLSearchParams({ collection, page: String(page), ...(includeReferences ? {scope:"all"} : {}) })}#collection-results`;
@@ -79,6 +80,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
     {landing ? <PageBand title={"Library"} lead="Find a source that helps you decide what to do next." image="/images/home/research.jpg"><p className="reading">{byUnit({ dhs: "Find guidance, courses and supporting resources by topic, program or task. You can also browse a collection to explore related material. Each source provides context to help you decide how the guidance applies to your work.", dsd: "When a question deserves a closer look, a useful source can help you understand the options and decide what to do next. Explore disability rights, person-centered practice, employment, culture and access, with guidance for the decisions DSD staff and leaders share." })}</p></PageBand> : <><h1>{selected ? selected.title : "Library"}</h1>
     <p className="reading">Read around the question you are considering. These resources offer different kinds of support—from practice examples to policy and research. Check each source’s purpose and scope as you decide what it means for the people affected.</p></>}
     {collection && !selected ? <p className="notice">That collection could not be found. It may have been renamed{includeReferences ? "" : ", or it may hold only program and policy references, which are not included right now"}. {query ? "This search covers all collections." : "You can choose a collection on this page or search the Library."}</p> : null}
+    <MovedNote kind={movedKind(params.moved)} searched={Boolean(query)} />
     {landing ? <p><Link href="/audio-library">Explore the Audio library</Link> for conversations and course recordings.</p> : null}
     {selected?.id === "leadership-learning" && !query ? <p><Link href="/learn/leadership">Open the leadership development program</Link> to explore the areas of practice, or <Link href="/learn/leadership/courses">choose a leadership course</Link> to try a workplace or service decision.</p> : null}
     <p className="library-scope">{includeReferences ? "Showing learning and published reference material." : "Showing staff learning and practice. Ask can also draw on published program references."} <Link href={scopeHref}>{includeReferences ? "Show staff learning and practice" : "Include program and policy references"}</Link></p>

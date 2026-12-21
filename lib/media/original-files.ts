@@ -15,7 +15,9 @@ export const ORIGINAL_ROUTE = "/original-files";
 
 /**
  * Step 3: media the 2027 pages already show. Step 10: the self-directed course player, its audio discussions and the
- * four shared files its pages load from the site root. Step 9: the CLAS and intercultural lesson recordings. Each entry is a folder (ends in "/") or one exact file.
+ * four shared files its pages load from the site root. Step 4: the tool pages and documents under /library and the
+ * older lesson player's practice recordings. Step 9: the CLAS and intercultural lesson recordings. Each entry is a
+ * folder (ends in "/") or one exact file.
  */
 export const MOVED_FOLDERS = [
   "/images/covers/",
@@ -27,6 +29,12 @@ export const MOVED_FOLDERS = [
   "/toolkit-work/",
   "/learning/self-directed/",
   "/learning/audio-discussions/",
+  // Step 4: the two folders of tool pages and documents the original served under /library, which is no longer sent
+  // to the original application.
+  "/library/equity-review-tools/",
+  "/library/one-dsd-planning/",
+  // Step 4: the practice recordings the original lesson player played beside some lessons (components/lesson-practice.tsx).
+  "/audio/learning-examples/",
   // Step 9: the CLAS and intercultural lessons' videos, posters, captions, transcripts, chapters and discussions.
   "/learning/clas-curriculum/",
   "/learning/intercultural-curriculum/",

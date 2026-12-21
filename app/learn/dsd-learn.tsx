@@ -1,5 +1,6 @@
 import { PageBand } from "@/components/page-band";
 import Link from "next/link";
+import { MovedNote, movedKind } from "@/components/moved-note";
 import { DsdPracticeLinks } from "@/components/dsd-practice-links";
 import { guides } from "@/lib/dsd-practice/guides";
 import { databaseConfigured } from "@/lib/db";
@@ -44,6 +45,7 @@ export async function DsdLearn({ searchParams }: { searchParams: Promise<Query> 
     {!landing ? <DsdPracticeLinks query={q || undefined} context={task?.title} compact={!task} /> : null}
     {value("browse") === "all" && !q && !family && !area && !tier ? <p><Link href="/learn/leadership/courses">Explore the leadership courses</Link> to practice workplace and service decisions by job family.</p> : null}
     {invalid ? <p role="status">That selection is no longer available. Choose a role, task or topic below.</p> : null}
+    <MovedNote kind={movedKind(params.moved)} searched={Boolean(q)} />
     {family && !task && !browsing ? <><p className="reading">Explore learning for {family.title.toLowerCase()}.</p><p className="meta">{family.typical_roles}</p><p>Choose a task or responsibility to find a suggested learning pathway. Each pathway connects relevant courses with an opportunity to apply the ideas. You can also browse all courses or explore another role.</p><p><Link href="/learn?view=role#roles">Explore another role</Link><Link href={`/work?family=${family.id}`}>Tools and resources for this work</Link></p></> : null}
     {family && !task && !browsing ? <p><Link href="/learn/leadership">Explore leadership development for any role</Link></p> : null}
     {task ? <section className="learning-path" aria-label="Suggested learning sequence">

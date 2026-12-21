@@ -46,7 +46,7 @@ const FORBIDDEN: RegExp[] = [
 ];
 /** Unrelated people, a city and a book title that share a word with him; removed before the search. */
 const UNRELATED = [
-  new RegExp(`${FIRST} (?:Locke|Yia Lee|Fisher|Latham|Faye)\\b`, "g"),
+  new RegExp(`${FIRST} (?:Locke|Yia Lee|Fisher|Latham|Faye|Klein)\\b`, "g"),
   new RegExp(`Locke, ${FIRST}\\b`, "g"),
   new RegExp(`Detroit and ${FIRST}\\b`, "g"),
   new RegExp(`(?:Black|Sunrise) ${LAST}\\b`, "g"),

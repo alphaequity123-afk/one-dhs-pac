@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 import { dsdZoneRewrites } from "./lib/dsd-zone";
 import { retiredAreaSlugs } from "./lib/leadership/areas";
 import { unitRedirects } from "./lib/unit-redirects";
-import { oldBookmarks, oneDsdConsolidation } from "./lib/old-addresses";
+import { oldBookmarks, oldLibraryFiles, oneDsdConsolidation } from "./lib/old-addresses";
 import { unitId } from "./lib/unit";
 import { collaborationRedirects } from "./lib/learning/collaboration";
 import { referencePageRedirects } from "./lib/reference-pages/redirects";
@@ -68,12 +68,8 @@ const nextConfig: NextConfig = {
       ...referencePageRedirects(),
       // Each choice on Teams and Cross-Collaboration is a page built ahead of time (lib/learning/collaboration.ts).
       ...collaborationRedirects(),
-      // Lesson addresses from before the toolkit course was rebuilt open the course.
-      { source: "/courses/dhs-equity-analysis-toolkit/:lesson(ea-[a-z-]+)", destination: "/courses/dhs-equity-analysis-toolkit", permanent: false },
       // Collections open in the Library (owner 2026-11-29: no page-not-found).
       { source: "/collections/:id", destination: "/library?collection=:id", permanent: false },
-      // Reviewed course introductions use current catalog wording; original interactive lessons remain available.
-      ...["stay-and-exit-interviews", "employee-viewpoint-and-wellbeing-surveys", "employee-life-cycle-as-a-system", "dc-t12-psychological-safety-for-team-members", "dc-t75-handoffs-that-work"].map(slug => ({ source: `/courses/${slug}`, destination: `/r/${slug}`, permanent: false })),
       { source: "/learn/leadership/leading-others", destination: "/learn/leadership/courses", permanent: true },
       // Owner decision 2026-11-22: the leadership films are retired; their addresses open the Leadership page.
       { source: "/learn/leadership/courses/feature", destination: "/learn/leadership", permanent: false },
@@ -86,6 +82,9 @@ const nextConfig: NextConfig = {
       ...oneDsdConsolidation(unitId(process.env.PAC_UNIT)),
       // Old bookmarks the original application used to forward (step 12; lib/old-addresses.ts).
       ...oldBookmarks(unitId(process.env.PAC_UNIT)),
+      // Old files under /library the original application forwarded (step 4; lib/old-addresses.ts). Old course, lesson,
+      // reading, library, policy and share addresses are answered by the routes of lib/legacy-addresses.ts.
+      ...oldLibraryFiles(),
       ...retiredAreaSlugs().map(([id, slug]) => ({ source: `/learn/leadership/practice/${id}`, destination: `/learn/leadership/practice/${slug}`, permanent: true })),
     ];
   },
