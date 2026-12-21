@@ -43,13 +43,15 @@ describe("landing cards, one per section", () => {
     }
   });
 
-  it("opens Minnesota Communities at its welcome film, with the landing page's short film one press away", () => {
+  it("opens Minnesota Communities at its welcome film, without the lead-in film", () => {
     const html = render("communities" as never, { available: true, owner: false, updates: [], communities: [], pathways: [] } as never);
     expect(html).toContain('id="welcome"');
     expect(html).toContain("Welcome to Minnesota Communities");
     const welcome = html.slice(html.indexOf('id="welcome"'));
     expect(welcome.indexOf("/brief-video/What-Happens-Next.mp4")).toBeLessThan(welcome.indexOf("<details"));
-    expect(welcome).toContain("/brief-video/Communities.mp4");
+    // Owner, 2026-12-21: the 1:13 lead-in film is gone everywhere; the narrated 7:19 film stays.
+    expect(html).not.toContain("/brief-video/Communities.mp4");
+    expect(html).not.toContain("What happens next?");
   });
 
   it("shows eight section cards on the landing page, and no round button", () => {
