@@ -1,5 +1,5 @@
 import { REASONING_GUIDANCE } from "./reasoning-guidance";
-import { asksForCurrentOrOutside, researchQuery, shouldSearchResearch, shouldSearchWeb } from "./search-policy";
+import { asksForCurrentOrOutside, asksForOutsideCheck, researchQuery, shouldSearchResearch, shouldSearchWeb } from "./search-policy";
 import { bounded, failureOutcome, recordStage, webWaitMs } from "./stage-bounds";
 import { responseShape, retrievalQuestion } from "./response-shape";
 import "server-only";
@@ -21,9 +21,11 @@ import { MODELS, aiConfigured, respond, respondStream } from "./openai";
 import { searchWeb, webQuestion, type WebFinding } from "./web-search";
 import { recordSearchStatus, researchUnavailableNote, searchStatusOf, webUnavailableGuidance, type Searched } from "./search-status";
 import { researchEnabled, searchResearch, type ResearchWork } from "./openalex";
-import { lookalikeCommunityFilter, waiverChangeGuidance, withPinnedPassages } from "./canonical-evidence";
+import { lookalikeCommunityFilter, matchCanonicalSources, waiverChangeGuidance, withPinnedPassages } from "./canonical-evidence";
+import { SITE_PAGE_GUIDANCE, sitePagePassages } from "./site-pages";
+import { checkedStream, type CheckedSink, type StreamedEvent } from "./checked-stream";
 import { APPLICATION_GUIDANCE, applicationPassage, asksAboutApplication } from "./application-evidence";
-import { WORKING_GROUP_GUIDANCE, neutralFinding, neutralPassage, neutralResult, neutralStream, type NeutralSink } from "./working-group-guard";
+import { WORKING_GROUP_GUIDANCE, neutralFinding, neutralPassage, neutralResult, neutralStream } from "./working-group-guard";
 import { neutralWorkingGroupName } from "@/lib/kb/working-group-wording";
 import { currentUnit } from "@/lib/unit";
 import { graphContext, relatedFor, retrieve, type RelatedResource, type RetrievedPassage } from "./retrieve";
@@ -32,7 +34,7 @@ import { areaTitle } from "@/lib/workforce/areas";
 import functionalContexts from "@/data/workforce/functional-context.json";
 import { occupationalContext, workFunctionSignals } from "./occupational-context";
 import { routingContext, routingSignalApplies } from "./routing-context";
-import { ANSWER_INSTRUCTIONS, GENERAL_ANSWER_INSTRUCTIONS, RERANK_INSTRUCTIONS, RESEARCH_GUIDANCE, RESEARCH_UNAVAILABLE_GUIDANCE, researchPassages, answerFromPassages, answerInput, connectionsBlock, applyRerank, checkCitations, dropUnsupportedSpecifics, parseRerank, rerankInput, splitFollowUps, type Citation, type EvidencePassage } from "./compose";
+import { ANSWER_INSTRUCTIONS, GENERAL_ANSWER_INSTRUCTIONS, RERANK_INSTRUCTIONS, RESEARCH_GUIDANCE, RESEARCH_UNAVAILABLE_GUIDANCE, researchPassages, answerFromPassages, answerInput, connectionsBlock, applyRerank, checkCitations, dropUnsupportedSpecifics, mergeSameSources, parseRerank, rerankInput, splitFollowUps, type Citation, type EvidencePassage } from "./compose";
 
 export type AskResult = {
   answer: string;
@@ -126,7 +128,15 @@ export async function ask(question: string, history: Array<{ question: string; a
   const webStarted = Date.now();
   // A question about this application is answered from the application's own facts: outside pages describe other products.
   const aboutApplication = !options.attachment && asksAboutApplication(question);
-  const wantsWeb = shouldSearchWeb(question, { attachment: Boolean(options.attachment), pagePath: options.screen?.path }) && !(aboutApplication && !asksForCurrentOrOutside(question));
+  // A page of this application the question names is read from the application itself (lib/ask/site-pages.ts).
+  const sitePages = options.attachment ? [] : sitePagePassages(searchQuestion);
+  // When the question names one of the program's own sources (an application page, the Toolkit, the Equity Policy, a
+  // community brief by name), that source answers it, so the answer does not wait 3 to 5 seconds for a web search
+  // (measured 2026-12-21) unless the person asked for current or outside information. Tribal matters keep the web.
+  const programSource = !options.attachment && (sitePages.length > 0 || matchCanonicalSources(question).some(match => match.strength === "named" && match.source.kind !== "tribal-guidance"))
+    && !asksForCurrentOrOutside(question) && !asksForOutsideCheck(question);
+  timings.program_source = programSource ? 1 : 0;
+  const wantsWeb = shouldSearchWeb(question, { attachment: Boolean(options.attachment), pagePath: options.screen?.path }) && !(aboutApplication && !asksForCurrentOrOutside(question)) && !programSource;
   timings.web_requested = wantsWeb ? 1 : 0;
   const webPending: Promise<WebFinding[]> = aiConfigured() && wantsWeb
     ? searchWeb(webQuestion(retrievalQuestion(question, history.at(-1)?.question), screen && options.screen ? options.screen.title : undefined))
@@ -151,15 +161,15 @@ export async function ask(question: string, history: Array<{ question: string; a
   const requester = topics.includes("roles") ? ownershipRequest(policyContext) : undefined;
   const outreach = outreachScope(policyContext);
   const updateDue = expectsAvailabilityUpdate(question);
-  const applyCaseFacts = (text: string) => {
+  // `complete` adds what belongs at the end of a finished answer; while it is still being written, that waits.
+  const applyCaseFacts = (text: string, complete = true) => {
     const current = outreach === "division" ? keepDivisionOutreach(text) : text;
     const grounded = requester ? groundOwnership(current, requester, policy?.sourceUrl === DHS_EQUITY_POLICY_URL + "#page=3" ? policy.n : undefined) : current;
-    return updateDue && grounded.trim() ? completeAvailabilityUpdate(grounded) : grounded;
+    return complete && updateDue && grounded.trim() ? completeAvailabilityUpdate(grounded) : grounded;
   };
   const suggestedQuestions = (questions: string[]) => outreach === "division"
     ? divisionQuestions(questions)
     : requester ? [...new Set(questions.map(q => groundOwnership(q, requester)))] : questions;
-  const verifyBeforeDisplay = updateDue || Boolean(policy);
   const answerHistory = requester || policy?.sourceUrl === DHS_EQUITY_POLICY_URL + "#page=5"
     ? history.map(turn => ({ question: turn.question, answer: "" }))
     : history;
@@ -193,8 +203,9 @@ export async function ask(question: string, history: Array<{ question: string; a
     return [];
   });
   // The application's own facts come first for a question about the application (lib/ask/application-evidence.ts).
-  const passages: RetrievedPassage[] = aboutApplication ? [applicationPassage(currentUnit()), ...searched] : searched;
+  const passages: RetrievedPassage[] = [...(aboutApplication ? [applicationPassage(currentUnit())] : []), ...sitePages, ...searched];
   timings.application_facts = aboutApplication ? 1 : 0;
+  timings.site_pages = sitePages.length;
   mark("search_ms", t);
   // The web gets its full time when the person asked for current or outside information or the library found little.
   const webWait = webWaitMs({ configuredMs: WEB_WAIT_MS(), requested: wantsWeb && aiConfigured(), explicit: asksForCurrentOrOutside(question), libraryPassages: passages.length + (policy ? EVIDENCE_COUNT : 0), enoughPassages: EVIDENCE_COUNT });
@@ -221,10 +232,12 @@ export async function ask(question: string, history: Array<{ question: string; a
   if (!passages.length && !policy && !web.length && !research.length) {
     t = Date.now();
     onProgress?.({ type: "stage", stage: "writing" });
-    const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + WORKING_GROUP_GUIDANCE + leadershipGuidance + webGuidance + researchGuidance + "\n" + shape.guidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion), routing: routing() }) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress, shape.detailed));
+    // Shown as it is written, each sentence checked the way the finished answer is (lib/ask/checked-stream.ts).
+    const shown = pageProgress ? checkedStream(pageProgress, settled => readerText(applyCaseFacts(settled.trim(), false))) : undefined;
+    const general = splitFollowUps(await write(GENERAL_ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + WORKING_GROUP_GUIDANCE + leadershipGuidance + webGuidance + researchGuidance + "\n" + shape.guidance, answerInput(question, [], history, { family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null, functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null, occupationalContext: occupationalContext(searchQuestion), functionSignals: workFunctionSignals(searchQuestion), routing: routing() }) + curriculum + attachment + screen, shown, shape.detailed));
     general.answer = applyCaseFacts(general.answer);
     if (tribal) general.answer = keepTribalDeference(general.answer);
-    if (verifyBeforeDisplay) { onProgress?.({ type: "text", delta: general.answer }); onProgress?.flush(); }
+    shown?.finish(readerText(general.answer));
     mark("answer_ms", t);
     return finish(question, { answer: general.answer, citations: [], outcome: "answered", timings, retrieved: 0, related: [], followUps: suggestedQuestions(general.followUps) }, started, [], family);
   }
@@ -292,11 +305,36 @@ export async function ask(question: string, history: Array<{ question: string; a
   const libraryEvidence: EvidencePassage[] = withPolicyEvidence(chosen.map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl })), policy);
   // Nothing the writer reads names the case management working group formally (owner rule, 2026-12-21).
   const evidence: EvidencePassage[] = [...libraryEvidence, ...webPassages(web, libraryEvidence.length + 1), ...researchPassages(research, libraryEvidence.length + web.length + 1)].map(neutralPassage);
-  const evidenceGuidance = (aboutApplication ? APPLICATION_GUIDANCE : "") + waiverChangeGuidance(question, chosen);
+  const evidenceGuidance = (aboutApplication ? APPLICATION_GUIDANCE : "") + (chosen.some(p => sitePages.includes(p)) ? SITE_PAGE_GUIDANCE : "") + waiverChangeGuidance(question, chosen);
+  // The checks every answer passes before a reader sees it. `final` is false while the answer is still being
+  // written: then nothing is recorded and nothing that belongs at the end of the answer is added yet.
+  const check = (answerText: string, final: boolean) => {
+    const watch = (name: string, before: string, after: string) => final ? observeGuard(name, before, after, timings) : after;
+    const skip = (name: string) => { if (final) skipGuard(name, timings); };
+    const scoped = policy ? watch("stated_scope", answerText, keepStatedScope(answerText, scope)) : (skip("stated_scope"), answerText);
+    const cased = watch("case_facts", scoped, applyCaseFacts(scoped, final));
+    const attributed = watch("policy_attribution", cased, clarifyPolicyAttribution(cased, policy));
+    const complete = completePolicyAnswer(attributed, evidence, topics, { appendMissing: final });
+    watch("policy_notes", attributed, complete.answer);
+    // A date, amount or percentage that no source given to the writer states is taken out before the answer is shown.
+    const grounded = dropUnsupportedSpecifics(complete.answer, complete.evidence, curriculum + attachment + screen);
+    watch("unsupported_specifics", complete.answer, grounded.text);
+    const cited = checkCitations(grounded.text, complete.evidence);
+    watch("citations", grounded.text, cited.text);
+    // Owner rule (2026-12-20): Ask never says the program owner's name or the retired "digital" + "twin" term.
+    const ownerless = watch("owner_name", cited.text, withoutOwnerName(cited.text));
+    // Owner rule (2026-12-21): nor the case management working group's formal name or acronym (lib/ask/working-group-guard.ts).
+    const unnamed = watch("working_group", ownerless, neutralWorkingGroupName(ownerless));
+    // Tribal matters keep their deference to the responsible offices, checked on the answer as it will be shown.
+    const text = tribal ? (final ? watch("tribal_deference", unnamed, keepTribalDeference(unnamed)) : unnamed) : (skip("tribal_deference"), unnamed);
+    return { ...cited, text, dropped: grounded.dropped };
+  };
   t = Date.now();
   onProgress?.({ type: "stage", stage: "writing" });
+  // The answer appears as it is written, a checked sentence at a time (lib/ask/checked-stream.ts).
+  const shown = pageProgress ? checkedStream(pageProgress, settled => check(settled.trim(), false).text) : undefined;
   let draft: string;
-  try { draft = await write(ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + WORKING_GROUP_GUIDANCE + leadershipGuidance + evidenceGuidance + webGuidance + researchGuidance + "\n" + shape.guidance, answerInput(question, evidence, answerHistory, context) + curriculum + attachment + screen, verifyBeforeDisplay ? undefined : onProgress, shape.detailed); }
+  try { draft = await write(ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + WORKING_GROUP_GUIDANCE + leadershipGuidance + evidenceGuidance + webGuidance + researchGuidance + "\n" + shape.guidance, answerInput(question, evidence, answerHistory, context) + curriculum + attachment + screen, shown, shape.detailed); }
   catch (error) {
     // Writing failed after every attempt: give what the library itself says, and say plainly that this happened,
     // so the quoted passages are never mistaken for a written answer (owner, 2026-12-04).
@@ -310,44 +348,28 @@ export async function ask(question: string, history: Array<{ question: string; a
   }
   mark("answer_ms", t);
   const split = splitFollowUps(draft);
-  // Each safeguard below is recorded as fired, silent or not applicable, so a guarantee
-  // that quietly did not match the wording can be told from one that was not needed.
-  const scoped = policy
-    ? observeGuard("stated_scope", split.answer, keepStatedScope(split.answer, scope), timings)
-    : (skipGuard("stated_scope", timings), split.answer);
-  const cased = observeGuard("case_facts", scoped, applyCaseFacts(scoped), timings);
-  const attributed = observeGuard("policy_attribution", cased, clarifyPolicyAttribution(cased, policy), timings);
-  const complete = completePolicyAnswer(attributed, evidence, topics);
-  observeGuard("policy_notes", attributed, complete.answer, timings);
-  // A date, amount or percentage that no source given to the writer states is taken out before the answer is final.
-  const grounded = dropUnsupportedSpecifics(complete.answer, complete.evidence, curriculum + attachment + screen);
-  observeGuard("unsupported_specifics", complete.answer, grounded.text, timings);
-  // A count only: the clauses themselves are answer text and are never logged.
-  if (grounded.dropped) console.info(JSON.stringify({ event: "ask_dropped_unsupported", clauses: Number(grounded.dropped) }));
-  const cited = checkCitations(grounded.text, complete.evidence);
-  observeGuard("citations", grounded.text, cited.text, timings);
-  // Owner rule (2026-12-20): Ask never says the program owner's name or the retired "digital" + "twin" term.
-  const ownerless = observeGuard("owner_name", cited.text, withoutOwnerName(cited.text), timings);
-  // Owner rule (2026-12-21): nor the case management working group's formal name or acronym (lib/ask/working-group-guard.ts).
-  const unnamed = observeGuard("working_group", ownerless, neutralWorkingGroupName(ownerless), timings);
-  // Tribal matters keep their deference to the responsible offices, checked on the answer as it will be shown.
-  const checked = tribal
-    ? { ...cited, text: observeGuard("tribal_deference", unnamed, keepTribalDeference(unnamed), timings) }
-    : (skipGuard("tribal_deference", timings), { ...cited, text: unnamed });
+  // Each safeguard is recorded as fired, silent or not applicable, so a guarantee that quietly did not match the
+  // wording can be told from one that was not needed.
+  const checked = check(split.answer, true);
   logGuards(timings);
-  if (verifyBeforeDisplay) { onProgress?.({ type: "text", delta: checked.text }); onProgress?.flush(); }
+  // A count only: the clauses themselves are answer text and are never logged.
+  if (checked.dropped) console.info(JSON.stringify({ event: "ask_dropped_unsupported", clauses: Number(checked.dropped) }));
+  shown?.finish(readerText(checked.text));
   timings.uncited_sentences = checked.uncitedSentences;
   timings.invalid_refs = checked.invalidRefs;
-  timings.unsupported_dropped = grounded.dropped;
+  timings.unsupported_dropped = checked.dropped;
   const answered = await finish(question, { answer: checked.text, citations: checked.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: suggestedQuestions(split.followUps) }, started, passages, family);
   return answered;
 }
+
+/** The answer as finish() hands it to the reader: without the program owner's name or the working group's formal name. */
+const readerText = (text: string) => neutralWorkingGroupName(withoutOwnerName(text));
 
 /** A long attached document takes the model longer to read: 45 seconds, plus about 10 more per 100,000 characters, up to 4 minutes. */
 const answerTimeout = (input: string) => 45_000 + Math.min(195_000, Math.floor(input.length / 10));
 
 /** Write the answer, showing it as it is written; try again and then a second model before giving up. */
-async function write(instructions: string, input: string, onProgress?: NeutralSink<AskProgress>, detailed = false): Promise<string> {
+async function write(instructions: string, input: string, onProgress?: CheckedSink | ((event: StreamedEvent) => void) & { flush: () => void }, detailed = false): Promise<string> {
   const attempts = [MODELS.answer(), MODELS.answer(), MODELS.rerank()];
   let last: unknown;
   for (const model of attempts) {
@@ -364,6 +386,10 @@ async function write(instructions: string, input: string, onProgress?: NeutralSi
 }
 
 async function finish(question: string, result: AskResult, started: number, retrieved: RetrievedPassage[], family: string | null = null): Promise<AskResult> {
+  // One source is listed once, on every path, the library and policy fallbacks included (lib/ask/compose.ts).
+  const merged = mergeSameSources(result.answer, result.citations);
+  result.answer = merged.answer;
+  result.citations = merged.citations;
   // What to read next comes from the knowledge graph around the cited resources. It never holds up the answer for long.
   const cited = new Set(result.citations.map(c => c.slug));
   const sources = retrieved.filter(p => cited.has(p.slug)).map(p => p.resourceId);
