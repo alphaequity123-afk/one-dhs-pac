@@ -5,6 +5,7 @@ import { unitRedirects } from "./lib/unit-redirects";
 import { unitId } from "./lib/unit";
 import image4k from "./lib/image-4k-map.json";
 import { staticCacheHeaders } from "./lib/static-cache";
+import { securityHeaders } from "./lib/security-headers";
 import { execSync } from "node:child_process";
 
 /** The commit this build was made from, when the build has a git checkout. Cloud Run and Railway name the build themselves (lib/build-id.ts). */
@@ -44,7 +45,7 @@ const nextConfig: NextConfig = {
   },
   // Files in public/ may be kept by the browser for a while instead of being re-checked on every page (lib/static-cache.ts).
   async headers() {
-    return staticCacheHeaders();
+    return [...securityHeaders(), ...staticCacheHeaders()];
   },
   // Earlier addresses for the leadership courses and areas of practice keep working.
   async redirects() {
