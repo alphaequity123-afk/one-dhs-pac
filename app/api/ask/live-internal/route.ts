@@ -3,6 +3,7 @@ import { timingSafeEqual } from "node:crypto";
 import { liveSetup, runLiveTool } from "@/lib/ask/live-setup";
 import { familyFromCookieHeader } from "@/lib/workforce/family";
 import { areaFromCookieHeader } from "@/lib/workforce/areas";
+import { logFailure } from "@/lib/ask/log-safe";
 
 /**
  * Internal to the spoken-Ask relay (live-relay.cjs), which runs in the same container and sends a secret
@@ -27,7 +28,8 @@ export async function POST(request: Request) {
   if (body?.op === "tool" && typeof body.name === "string") {
     try { return NextResponse.json(await runLiveTool(body.name, body.args, context)); }
     catch (error) {
-      console.error("live lookup failed", error instanceof Error ? error.message : error);
+      // The lookup's words come from the conversation, so they are withheld from the log line too.
+      logFailure("ask_live_lookup_failed", error, ...(body.args && typeof body.args === "object" ? Object.values(body.args as Record<string, unknown>).filter((v): v is string => typeof v === "string") : []));
       return NextResponse.json({ response: { error: "The library could not be searched just now. Answer from general guidance and say so." }, links: [] });
     }
   }
