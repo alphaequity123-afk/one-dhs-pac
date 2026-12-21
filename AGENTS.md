@@ -91,6 +91,10 @@ Two wording rules:
 
 Calm, not sterile. Pages should start light and deepen as people explore. They must still offer enough ways in for more than 2,000 DHS staff, and about 200 in DSD, across many professions; job families are one of those ways in.
 
+## Ask's voice: the fallback
+
+Owner decision, December 21, 2026: John remains the Ask voice. If John's voice ever cannot be restored, Kelly becomes the Ask voice, since she is already part of the program. This is a change to `VOICE_BY_AREA` in `lib/voice-areas.ts`, made only when the owner confirms it; until then, a voice that cannot be reached is reported to the reader and never silently replaced. Ask's words are never read in the program owner's voice.
+
 ## The anchor units, and how the program is offered
 
 Owner direction, December 21, 2026, for both applications.
