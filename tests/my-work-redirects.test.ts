@@ -24,14 +24,9 @@ describe("My work addresses on One DSD", () => {
   });
 });
 
-/** One-codebase plan, step 5: One DHS follows One DSD, except where people kept drafts in this browser (step 11). */
+/** One-codebase plan, steps 5 and 11: One DHS follows One DSD; drafts kept in the original tools go to the journal. */
 describe("My work addresses on One DHS", () => {
-  it("opens Your work for the duplicate hub and its course finder", async () => {
-    for (const path of ["/my-work", "/my-work/explore"]) expect(await destination("dhs", path), path).toBe("/work");
-  });
-  it("leaves the tools that hold a person's drafts with the pages that supply them until step 11", async () => {
-    for (const path of ["/my-work/reflections", "/my-work/decision-records", "/my-work/transfer"]) {
-      expect(await destination("dhs", path), path).toBeUndefined();
-    }
+  it("opens Your work for the hub, the course finder and the tools whose drafts the journal now offers", async () => {
+    for (const path of ["/my-work", "/my-work/explore", "/my-work/reflections", "/my-work/decision-records", "/my-work/transfer"]) expect(await destination("dhs", path), path).toBe("/work");
   });
 });

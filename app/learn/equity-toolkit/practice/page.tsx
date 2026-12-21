@@ -34,7 +34,7 @@ export default async function ToolkitPracticePage() {
       <summary>Work through your decision</summary>
       <p className="reading">When you have a real decision in hand, choose a tool for the stage your work is at, record your notes and download a copy. Use a general description of the work and leave out names, case details and other confidential information.</p>
       <p><Link className="button" href="/practice/analysis-toolkit">Open the analysis toolkit</Link></p>
-      {dsd ? <p><Link href="/equity-review/toolkit">Or analyze a decision in the One DSD equity review</Link></p> : null}
+      {dsd ? <p><Link href="/equity-review">Or choose an in-depth review in the One DSD equity review</Link></p> : null}
     </details>
     <details className="toolkit-supporting" id="toolkit-resources">
       <summary>Toolkit and related resources</summary>

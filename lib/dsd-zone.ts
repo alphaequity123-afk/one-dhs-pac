@@ -36,10 +36,11 @@ export const ORIGINAL_APPLICATION_GROUPS: ReadonlyArray<{ step: number; group: s
   { step: 9, group: "CLAS and intercultural lessons", prefixes: ["/learn/clas", "/learn/intercultural"] },
   // The recordings themselves are under /learning, in the last line.
   { step: 10, group: "Self-directed player", prefixes: ["/learn/self-directed", "/learning/self-directed"] },
-  // /practice/clas, /practice/requirements and three Amplify pages are sent first (beforeFiles, below) and also go at step 11.
-  { step: 11, group: "Planning tools that keep drafts in the browser, and the assistant tools behind them", prefixes: ["/my-work", "/equity-review", "/api/analyze", "/api/tutor", "/api/ltss", "/api/practice"] },
   { step: 13, group: "Owner, team and contributor tools, and internal handlers", prefixes: ["/consultant", "/one-dsd-team", "/api/consultant", "/api/contribute", "/api/owner", "/api/page-edits", "/api/page-text", "/api/media", "/api/course-media", "/equity-workspace", "/api/equity-workspace", "/team-space", "/api/team-space", "/one-dsd/team", "/api/one-dsd", "/embedded-tools", "/api/leaders", "/api/offline", "/api/cron", "/api/connected", "/api/equity-analysis", "/api/program", "/api/intake", "/api/sp-clone-request", "/ask/study", "/home"] },
-  { step: 14, group: "Media, downloads and page files every remaining original page uses", prefixes: ["/images", "/videos", "/audio", "/learning", "/learning-media", "/learning-pilots", "/legacy-one-dhs-media", "/documents", "/fonts", "/pdfjs", "/data/ltss", "/toolkit-work", "/api/downloads", "/api/learn", "/audio-player.html", "/internal-standalone.css", "/program-chrome.css", "/source-link-map.json", "/standalone-shell.css", "/standalone-shell.js", "/favicon.ico"] },
+  // /api/tutor (the switched-off guided-practice helper) and /api/practice (an anonymous count, switched off) are
+  // called by original pages that other steps still have to move (CLAS lessons, the equity baseline); they came
+  // here from step 11 when its planning tools moved.
+  { step: 14, group: "Media, downloads, page files and handlers every remaining original page uses", prefixes: ["/api/tutor", "/api/practice", "/images", "/videos", "/audio", "/learning", "/learning-media", "/learning-pilots", "/legacy-one-dhs-media", "/documents", "/fonts", "/pdfjs", "/data/ltss", "/toolkit-work", "/api/downloads", "/api/learn", "/audio-player.html", "/internal-standalone.css", "/program-chrome.css", "/source-link-map.json", "/standalone-shell.css", "/standalone-shell.js", "/favicon.ico"] },
 ];
 
 /** Every prefix still sent to the original application, without repeats. */
@@ -61,14 +62,11 @@ export function dsdZoneRewrites(origin?: string) {
   }
   const base = url.origin;
   return {
+    // The three Amplify pages and /practice/clas, /practice/requirements were sent here first until plan step 11 moved
+    // them into this application (app/one-dsd/amplify/*, app/practice/clas, app/practice/requirements).
     beforeFiles: [
-      // These Amplify Equity pages live in the division program; without this the agency's Amplify route answers "not found".
-      ...['ideas', 'co-leads', 'well-being'].map(page => ({ source: `/one-dsd/amplify/${page}`, destination: `${base}/one-dsd/amplify/${page}` })),
       { source: '/dsd-static/:path*', destination: `${base}/dsd-static/:path*` },
       { source: '/dsd-api/ask', destination: `${base}/api/ask` },
-      // The Equity Analysis Toolkit links to these two planning tools, which the original app supplies; this app's own
-      // /practice/[id] route would otherwise answer them with page not found (site health check 2026-11-22).
-      ...['clas', 'requirements'].flatMap(id => [{ source: `/practice/${id}`, destination: `${base}/practice/${id}` }, { source: `/practice/${id}/:path*`, destination: `${base}/practice/${id}/:path*` }]),
     ],
     afterFiles: [],
     // `/x/:path*` matches `/x` itself and everything under it.

@@ -7,7 +7,8 @@ describe("division zone routing", () => {
   it("keeps agency routes ahead of the legacy program", () => {
     const rules = dsdZoneRewrites("https://division.example");
     expect(rules.afterFiles).toEqual([]);
-    expect(rules.beforeFiles.map(r => r.source)).toEqual(['/one-dsd/amplify/ideas', '/one-dsd/amplify/co-leads', '/one-dsd/amplify/well-being', '/dsd-static/:path*', '/dsd-api/ask', '/practice/clas', '/practice/clas/:path*', '/practice/requirements', '/practice/requirements/:path*']);
+    // The Amplify pages and the two planning tools that were sent first moved into this application at plan step 11.
+    expect(rules.beforeFiles.map(r => r.source)).toEqual(['/dsd-static/:path*', '/dsd-api/ask']);
   });
   it("remains inactive until the division service is configured", () => {
     expect(dsdZoneRewrites()).toEqual({ beforeFiles: [], afterFiles: [], fallback: [] });
@@ -71,10 +72,9 @@ describe("the per-group fallback list", () => {
     8: ["/community-outreach", "/community-outreach/county-map"],
     9: ["/learn/clas/curriculum", "/learn/intercultural"],
     10: ["/learn/self-directed", "/learning/self-directed/index.html"],
-    11: ["/my-work/plan", "/my-work/action-plan", "/equity-review/toolkit"],
     12: ["/toolkit-studio", "/learn/orientation", "/program-foundation/legacy-resources"],
     13: ["/consultant", "/consultant/program", "/equity-workspace", "/team-space", "/embedded-tools/ask", "/ask/study", "/home"],
-    14: ["/images/covers/x.webp", "/toolkit-work/Equity-Analysis-Toolkit-Guide.html", "/standalone-shell.js", "/favicon.ico"],
+    14: ["/api/tutor", "/api/practice/equity-review-completed", "/images/covers/x.webp", "/toolkit-work/Equity-Analysis-Toolkit-Guide.html", "/standalone-shell.js", "/favicon.ico"],
   };
   it("still sends each remaining group's addresses to the original application", () => {
     for (const group of ORIGINAL_APPLICATION_GROUPS) {
