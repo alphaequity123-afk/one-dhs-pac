@@ -2,7 +2,7 @@
  * The approved landing picture is 3840 pixels wide. A phone used to download all of it (449 kB), as the welcome
  * video's still on One DSD and as the landing picture on One DHS. It is now requested through the image resizer:
  * 1200 pixels by default, with the full size for screens that can show it (components/dsd-welcome-video.tsx,
- * public/essentials/app.js and lib/essentials/render.ts). The picture itself is unchanged.
+ * browser/essentials/app.ts and lib/essentials/render.ts). The picture itself is unchanged.
  */
 export const POSTER_WIDTH = 1200;
 export const POSTER_LARGE_WIDTH = 3840;

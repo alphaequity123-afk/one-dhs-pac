@@ -195,6 +195,16 @@ describe("One DSD Essentials", () => {
     ])
       expect(await rewrite(path)).toBeNull();
     expect(await rewrite(paths.inside, { rsc: "1" })).toBeNull();
+    // In production Next.js removes the "rsc" header before the proxy runs: the router's prefetch and navigation
+    // requests are told apart by the browser's fetch metadata. They get an empty reply that ends at once, instead
+    // of a compact page's HTML that the router never reads (which kept /ask from ever going quiet).
+    const routerRequests: Array<Record<string, string>> = [{ "sec-fetch-dest": "empty", "next-url": "/ask" }, { "sec-fetch-dest": "empty" }, { "next-router-prefetch": "1" }];
+    for (const router of routerRequests) {
+      const reply = await proxy(new NextRequest("https://example.org" + paths.inside, { headers: router }));
+      expect(reply.status).toBe(204);
+      expect(reply.headers.get("x-middleware-rewrite")).toBeNull();
+    }
+    expect(await rewrite(paths.inside, { "sec-fetch-dest": "document", accept: "text/html" })).toBe("https://example.org/essentials/inside");
     for (const path of [
       "/audio-library",
       "/media/cultural-humility/v3/video.mp4",

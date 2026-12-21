@@ -1,5 +1,6 @@
 import { DHS_EQUITY_POLICY_SLUG, DHS_EQUITY_POLICY_URL } from "./policy-evidence";
 import { applicationHref } from "./application-evidence";
+import { sitePageHref } from "./site-page-addresses";
 
 export const publishedEquityPolicy = DHS_EQUITY_POLICY_URL;
 /** A source from the web search run for this answer (owner, 2026-12-01). */
@@ -12,7 +13,8 @@ export const isEquityPolicyCitation = (slug: string) => slug === DHS_EQUITY_POLI
 export function askCitationHref(citation: { slug: string; sourceUrl?: string | null }): string {
   if (citation.slug === "site-understanding-into-action") return "/understanding-into-action";
   // The application's own facts open the page about taking part (lib/ask/application-evidence.ts).
-  const application = applicationHref(citation.slug);
+  // So do the application's own pages Ask reads as sources (lib/ask/site-pages.ts).
+  const application = applicationHref(citation.slug) ?? sitePageHref(citation.slug);
   if (application) return application;
   // A web source found for this answer opens the page it came from.
   if (isWebCitation(citation) || isResearchCitation(citation)) return citation.sourceUrl!;
