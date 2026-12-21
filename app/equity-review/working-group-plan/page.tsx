@@ -3,14 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PrintButton } from "@/components/print-button";
 import { currentUnit } from "@/lib/unit";
-import { CHARGE, CHECKPOINTS, KICKOFF_DECISIONS, LAW, MEETINGS, PROGRAM_SUPPORT, RECOMMENDATION_RECORD, REUSE_STEPS, ROADMAP, TOPICS, TOPIC_METHOD, WORKING_GROUP_PLAN_CHECKED } from "@/lib/equity-review/working-group-plan";
+import { CHARGE, CHECKPOINTS, KICKOFF_DECISIONS, LAW, MEETINGS, PROGRAM_SUPPORT, RECOMMENDATION_RECORD, REUSE_STEPS, ROADMAP, TOPICS, TOPIC_METHOD } from "@/lib/equity-review/working-group-plan";
 import styles from "./plan.module.css";
 import "@/components/equity-toolkit/equity-toolkit.css";
 import { ResourceDownloads } from "@/components/resource-downloads";
 
 export const metadata: Metadata = {
   title: "Plan a legislatively required working group",
-  description: "A reusable plan for a working group created by law, with the Waiver Case Management Advisory Working Group (2026 to 2027) as the worked example.",
+  description: "A reusable plan for a working group created by law, with a case management working group (2026 to 2027) as the worked example.",
 };
 
 /** Resources that are pages of this application on both sites; the others are One DSD addresses still served by the original app. */
@@ -27,9 +27,9 @@ export default async function WorkingGroupPlanPage({ searchParams }: { searchPar
   return <article className={`shell ${styles.page}`}>
     <p className={`crumbs ${styles.noPrint}`}>{dsd ? <><Link href="/equity-review">Equity in practice</Link> · <Link href="/community-outreach/how-the-system-connects">How the system connects</Link></> : <Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link>}</p>
     <h1 className={styles.title}>Plan a legislatively required working group</h1>
-    <p className={styles.lede}>When the Legislature creates a working group or task force, the law sets its purpose, members, meetings, duties and report date. This page turns that charge into a month-by-month plan, using the Waiver Case Management Advisory Working Group as the worked example, and shows how to reuse the plan for another group.</p>
+    <p className={styles.lede}>When the Legislature creates a working group or task force, the law sets its purpose, members, meetings, duties and report date. This page turns that charge into a month-by-month plan, using a legislatively required case management working group as the worked example, and shows how to reuse the plan for another group.</p>
     {dsd ? null : <p className={styles.note}>The worked example comes from the Disability Services Division. The method applies to any working group the Legislature creates.</p>}
-    <p className={styles.note}>The charge below is quoted from the law. The workplan, topic method, recommendation record and checkpoints are proposed practice for confirmation by the group and the department, not statutory requirements. Checked on {WORKING_GROUP_PLAN_CHECKED}.</p>
+    <p className={styles.note}>The charge below is quoted from the law. The workplan, topic method, recommendation record and checkpoints are proposed practice for confirmation by the group and the department, not statutory requirements.</p>
     <ResourceDownloads slug="working-group-plan" title="Plan a legislatively required working group" noun="plan" download="/api/downloads/page?path=%2Fequity-review%2Fworking-group-plan%3Fview%3Dcomplete" share="/equity-review/working-group-plan" />
     {expanded ? <nav aria-label="On this page" className={styles.links}><a href="#charge">The charge</a><a href="#roadmap">Roadmap</a><a href="#meetings">Meetings</a><a href="#method">Each topic</a><a href="#topics">Topic plans</a><a href="#record">Recommendation record</a><a href="#checkpoints">Checkpoints</a><a href="#kickoff">Kickoff</a><a href="#reuse">Reuse this plan</a><a href="#support">Resources for each duty</a></nav> : null}
 
