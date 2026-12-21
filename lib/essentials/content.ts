@@ -153,7 +153,7 @@ export const hubs: Record<View, Hub> = {
     image: "team",
     lead: "A place to learn, practice and act. Find practical ways to bring equity into your work with colleagues and the Minnesotans you serve.",
     action: ["Find help by task", "#tasks"],
-    group: "Explore One DHS",
+    group: "What’s here for you",
     cards: [
       ["Your work", "Find practical tools for your role.", paths.work, "plan"],
       [
