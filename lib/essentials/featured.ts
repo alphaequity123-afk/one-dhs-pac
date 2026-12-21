@@ -121,7 +121,7 @@ export function sections(unit: Unit): Section[] {
         {
           title: "Meet the community briefs",
           short:
-            "Start with a short film, then explore communities across Minnesota.",
+            "Learn about Minnesota’s communities, and find a better question to bring to your work.",
           href: paths.communities + "#welcome",
         },
       ],
