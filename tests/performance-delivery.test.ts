@@ -59,7 +59,7 @@ describe("what a browser may keep", () => {
 
   it("is wired into the application's configuration", () => {
     const config = readFileSync(new URL("../next.config.ts", import.meta.url), "utf8");
-    expect(config).toMatch(/async headers\(\) \{\s+return staticCacheHeaders\(\);/);
+    expect(config).toMatch(/async headers\(\) \{\s+return \[\.\.\.securityHeaders\(\), \.\.\.staticCacheHeaders\(\)\];/);
     expect(staticCacheHeaders()).toHaveLength(STATIC_CACHE_RULES.length);
     expect(staticCacheHeaders()[0].headers).toEqual([{ key: "Cache-Control", value: STATIC_CACHE_RULES[0].value }]);
   });
