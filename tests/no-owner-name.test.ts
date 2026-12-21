@@ -54,16 +54,6 @@ const UNRELATED = [
 ];
 /** The raw export, and the only records in it that carry the name (checked below, so a new one is noticed). */
 const RAW_EXPORT = "data/kb/source/one-dsd-export.jsonl.gz";
-const TEMPORARILY_ALLOWED = new Set<string>();
-/**
- * TEMPORARY: re-recording in progress, removed when the new introductions are exported. The owner's brief
- * introductions (the toolkit player's introduction section and the community brief pages) were recorded opening
- * "Hello, I'm" followed by the owner's name, and their transcripts say so. New recordings without the name are being
- * made; when they are exported, these two files are regenerated with them and this list must be emptied. Nothing
- * else may be added here.
- */
-const BRIEF_INTRODUCTIONS_RERECORDING = new Set(["data/brief-introductions.json", "public/equity-toolkit-additions/introductions.js"]);
-const RECORDED_GREETING = new RegExp(`Hello, (?:I'm|this is) ${FIRST} ${LAST}`, "g");
 const RAW_EXPORT_RECORDS = [
   "asset-program-ded7d5489f58bf438e308aac", // /courses/the-record: the export's page text; readers get the reviewed course reading instead
   "asset-program-17a8019122ef1d6132d83bd0", // /learn/equity-toolkit#podcast-equity-toolkit: a site page, never imported
@@ -106,11 +96,9 @@ describe("the program owner's name appears nowhere either application serves", (
     const found: string[] = [];
     let checked = 0;
     for (const root of ["app", "components", "lib", "public", "data"]) for (const path of files(root)) {
-      if (path === RAW_EXPORT || TEMPORARILY_ALLOWED.has(path)) continue;
-      let text = readable(path);
+      if (path === RAW_EXPORT) continue;
+      const text = readable(path);
       if (text === null) continue;
-      // Only the recorded greeting is allowed in the introductions being re-recorded; the name anywhere else still fails.
-      if (BRIEF_INTRODUCTIONS_RERECORDING.has(path)) text = text.replace(RECORDED_GREETING, "Hello.");
       checked++;
       for (const hit of offending(text)) found.push(`${path}: …${hit}…`);
     }
