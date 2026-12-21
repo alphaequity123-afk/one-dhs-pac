@@ -42,7 +42,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     if (note === SHORTENED && text.length < MAX_QUESTION) tell("");
   }
   // Ask (owner, 2026-12-01): the person can speak and see their words typed into the box, then send them; each
-  // written answer can be read aloud in John's approved voice (owner, 2026-12-02; Kelly remains deployed as the fallback). There is no live voice conversation.
+  // written answer can be read aloud in John's approved voice (owner, 2026-12-20: John is the voice of Ask; no other voice stands in for him). There is no live voice conversation.
   const [dictating, setDictating] = useState(false);
   const [reading, setReading] = useState<number | null>(null);
   const speaker = useRef<KellySpeaker | null>(null);
@@ -67,7 +67,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     setDictating(listener.current.listening);
   }
   function readAloud(turn: Turn, i: number) {
-    if (!speaker.current) speaker.current = new KellySpeaker(on => { if (!on) setReading(null); }, () => { setReading(null); setActionNote({ turn: i, text: "This answer couldn't be read aloud right now. The written answer is here." }); }, "john", () => setActionNote(null));
+    if (!speaker.current) speaker.current = new KellySpeaker(on => { if (!on) setReading(null); }, () => { setReading(null); setActionNote({ turn: i, text: "This answer couldn't be read aloud right now. The written answer is here." }); }, "ask", () => setActionNote(null));
     if (reading === i) { speaker.current.stop(); setReading(null); setActionNote(null); return; }
     speaker.current.unlock(); setActionNote({ turn: i, text: "Preparing John’s voice… The written answer is ready to read." });
     void speaker.current.speak(turn.answer);
