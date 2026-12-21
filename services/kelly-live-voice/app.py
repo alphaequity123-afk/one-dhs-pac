@@ -70,6 +70,7 @@ if hasattr(os, "sched_getaffinity") and len(os.sched_getaffinity(0)) > THREADS:
 ASR_THREADS = int(os.environ.get("KELLY_ASR_THREADS", "2"))
 KELLY_LOUDNESS = float(os.environ.get("KELLY_LOUDNESS_LUFS", "-25.7"))
 KELLY_RATE = float(os.environ.get("KELLY_SPEAKING_RATE", "15.6"))
+KEEP_WARM_S = float(os.environ.get("KELLY_KEEP_WARM_SECONDS", "120"))
 MAX_TEXT = 600           # characters: one sentence, generously
 MAX_AUDIO_SECONDS = 30    # one utterance
 OUT_RATE = 24000
@@ -101,6 +102,7 @@ class Turnstile:
 
 
 class State:
+    last_used = 0.0
     ready_speech = False
     ready_listen = False
     engine: subprocess.Popen | None = None
@@ -223,7 +225,35 @@ async def warm() -> None:
         text = await loop.run_in_executor(None, S.asr.recognize, probe)
         log.info("listening warm-up %.2fs: %s", time.time() - t, text)
     S.ready_listen = True
+    S.last_used = time.time()
     log.info("ready")
+    asyncio.create_task(keep_warm(probe))
+
+
+async def keep_warm(probe) -> None:
+    """After a quiet spell the first request was measured at 3.8 s to first audio (1.1 s for the second, then 0.3-0.5 s):
+    the idle engine and its memory go cold. A short sentence and a short transcription every two quiet minutes keep
+    both on the fast path. Never while a visitor is being served."""
+    loop = asyncio.get_running_loop()
+    while True:
+        await asyncio.sleep(30)
+        if time.time() - S.last_used < KEEP_WARM_S or S.speech_gate.inside or S.listen_gate.inside:
+            continue
+        try:
+            await S.speech_gate.enter()
+            try:
+                async for _ in engine_stream("Hello, I am here."):
+                    pass
+            finally:
+                S.speech_gate.leave()
+            await S.listen_gate.enter()
+            try:
+                await loop.run_in_executor(None, S.asr.recognize, probe[:16000 * 2])
+            finally:
+                S.listen_gate.leave()
+        except Exception as exc:  # noqa: BLE001 - the next real request reports any real failure
+            log.warning("keep-warm failed: %s", exc)
+        S.last_used = time.time()
 
 
 @asynccontextmanager
@@ -276,7 +306,7 @@ async def speech(request: Request):
     if S.speech_gate.full():
         return error(429, "busy")
     await S.speech_gate.enter()
-    started = time.time()
+    S.last_used = started = time.time()
     stream = engine_stream(text)
     try:
         first = await stream.__anext__()
@@ -331,7 +361,7 @@ async def transcribe(request: Request):
         return error(429, "busy")
     await S.listen_gate.enter()
     try:
-        t = time.time()
+        S.last_used = t = time.time()
         text = await asyncio.get_running_loop().run_in_executor(None, S.asr.recognize, audio.astype(np.float32))
         log.info("transcribe audio=%.2fs took=%.3fs", audio.size / 16000, time.time() - t)
     finally:

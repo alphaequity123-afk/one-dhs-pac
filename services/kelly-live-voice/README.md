@@ -64,6 +64,7 @@ transcription.
 | `KELLY_LISTEN_SLOTS` / `KELLY_LISTEN_QUEUE` | `2` / `24` | Concurrent transcriptions / waiting line |
 | `KELLY_THREADS` | CPU count | Cores the speech engine's decoders share |
 | `KELLY_ASR_THREADS` | `2` | Threads per transcription |
+| `KELLY_KEEP_WARM_SECONDS` | `120` | After this long without a request, a short sentence and transcription keep both models warm |
 | `KELLY_LOUDNESS_LUFS` / `KELLY_SPEAKING_RATE` | `-25.7` / `15.6` | Kelly's measured loudness and pace, given to the engine |
 
 ## Server size
@@ -78,6 +79,11 @@ Measured on a shared 4-vCPU Intel Xeon (Sapphire Rapids, 2.3 GHz) while other bu
 - Transcription: **0.30–0.35 s** for a 5 s utterance, 0.53–0.57 s for 10 s; every test utterance word for word.
 - Memory: 1.65 GB for the speech engine, 1.2 GB for the service with listening: about 2.9 GB.
 - CPU: the speech engine used about 2.3 core-seconds per second of speech on this machine.
+
+On Railway (8 vCPU / 8 GB limit, AMD EPYC 9655P, measured from another service over the private network,
+2026-12-21): first audio **0.30–0.50 s** once warm, a 4.5 s sentence finished in 2.0–2.4 s (real-time factor
+0.45–0.52); two at once 1.7–2.3 s to first audio at real-time factor 1.0–1.2; transcription of 5 s in 0.28–0.39 s.
+The first request after 20 idle minutes took 3.8 s, hence the keep-warm.
 
 For live use, every sentence should finish faster than it plays (real-time factor under 1), not only start fast.
 Sizing from the numbers above, with dedicated (not shared or burstable) x86-64 CPUs with AVX2:
