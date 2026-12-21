@@ -51,11 +51,11 @@ is not covered by this directive.
 
 ## One voice for each area
 
-Owner rule, December 20, 2026, for both applications. John answers Ask: written answers read aloud and spoken conversation. The program owner reads the cultural briefs, from the owner's own approved recordings only. Kelly reads trainings and every other read-aloud. `lib/voice-areas.ts` holds this table; a read-aloud control names its area and never a voice. When a voice cannot be reached, tell the reader and keep the written text available. Never substitute another voice, a generated voice or the device voice. Existing recordings with an approved cast (two-voice podcasts and scenario roles) keep that cast. This supersedes earlier notes that name Kelly as the Ask voice, John as the leadership read-aloud voice, or GEFen as the read-aloud voice for new work.
+Owner rule, December 20, 2026, for both applications, with Ask changed on December 21, 2026 (see "Ask's voice: Kelly, live" below). Kelly is Ask's voice: written answers read aloud and the live spoken conversation. The program owner reads the cultural briefs and the Communities film, from the owner's own approved recordings only. Kelly reads the e-learning trainings. `lib/voice-areas.ts` holds this table; a read-aloud control names its area and never a voice. When a voice cannot be reached, tell the reader and keep the written text available. Never substitute another voice, a generated voice or the device voice. Existing recordings with an approved cast (two-voice podcasts and scenario roles) keep that cast. This supersedes earlier notes that name John as the Ask voice or the leadership read-aloud voice, or GEFen as the read-aloud voice for new work.
 
-## Kelly reads only the e-learning trainings
+## Kelly reads the e-learning trainings and speaks for Ask
 
-Owner rule, December 21, 2026, for both applications. Kelly's voice belongs only to the e-learning trainings. No community brief, community story, or anything around them (story, goal, reflection, choices, introductions) carries a Kelly read-aloud control or a "Kelly's narration" message. The owner's own recorded narration of the cultural briefs and the Communities film stay. A character named Kelly inside a story is content, not narration, and stays as written.
+Owner rule, December 21, 2026, for both applications. Kelly's voice belongs to the e-learning trainings and to Ask (see "Ask's voice: Kelly, live"). No community brief, community story, or anything around them (story, goal, reflection, choices, introductions) carries a Kelly read-aloud control or a "Kelly's narration" message. The owner's own recorded narration of the cultural briefs and the Communities film stay. A character named Kelly inside a story is content, not narration, and stays as written.
 
 ## What Ask is, and what it may never do
 
@@ -95,9 +95,14 @@ Two wording rules:
 
 Calm, not sterile. Pages should start light and deepen as people explore. They must still offer enough ways in for more than 2,000 DHS staff, and about 200 in DSD, across many professions; job families are one of those ways in.
 
-## Ask's voice: the fallback
+## Ask's voice: Kelly, live
 
-Owner decision, December 21, 2026: John remains the Ask voice. If John's voice ever cannot be restored, Kelly becomes the Ask voice, since she is already part of the program. This is a change to `VOICE_BY_AREA` in `lib/voice-areas.ts`, made only when the owner confirms it; until then, a voice that cannot be reached is reported to the reader and never silently replaced. Ask's words are never read in the program owner's voice.
+Owner decision, December 21, 2026, for both applications. John is taken off Ask. Kelly is Ask's voice, both in the live conversation ("Talk with Ask", which works like Gemini Live: press one button, talk naturally, Ask answers out loud, the person can interrupt by talking, and Ask knows the page they are on) and when a written answer is read aloud. This replaces the earlier rule that John is the Ask voice with Kelly as the fallback.
+
+- **The pipeline belongs to the program.** Listening: Silero voice activity detection runs in the browser from this application's own files (`public/ask-live/vad/`). Hearing and speaking: the program's own Kelly voice service (`KELLY_LIVE_VOICE_URL`, optional `KELLY_LIVE_VOICE_TOKEN`), whose contract is `docs/KELLY-LIVE-VOICE.md`; the 2027 routes are `/api/ask/transcribe-live` and `/api/ask/kelly-live`. Thinking: the same Ask as a typed question (`/api/ask`), with the page and the conversation so far, so spoken answers have the same grounding, sources and limits. Code: `components/ask-live.tsx`, `components/kelly-live-player.ts`, `lib/ask/kelly-live-voice.ts`.
+- **No substitute voice.** When Kelly's voice service is not set or cannot be reached, Ask says plainly that Kelly's voice is not available right now, keeps the live captions and the written answer, and never uses another voice, a generated voice or the device voice.
+- **Unchanged:** Kelly reads the e-learning trainings; the program owner's voice reads the cultural briefs and the Communities film, from recordings. Ask's words are never read in the program owner's voice.
+- Nothing said is recorded or kept by the application; logs carry an event name, class and message only.
 
 ## Voluntary, inviting, honest: how the applications speak
 

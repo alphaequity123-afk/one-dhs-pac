@@ -6,7 +6,9 @@ import { askCitationHref, isEquityPolicyCitation, isResearchCitation, isWebCitat
 import { useEffect, useRef, useState } from "react";
 import { AnswerText } from "./answer-text";
 import "./ask-chat.css";
-import { KellySpeaker, Listener } from "./ask-speech";
+import { Listener } from "./ask-speech";
+import { AskSpeaker } from "./kelly-live-player";
+import { AskLive } from "./ask-live";
 import { captureScreen } from "@/lib/ask/screen-context";
 import { stageMessage } from "@/lib/ask/stage-messages";
 import { MAX_ASK_FEEDBACK_SOURCES, ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
@@ -43,7 +45,8 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
     if (note === SHORTENED && text.length < MAX_QUESTION) tell("");
   }
   // Ask (owner, 2026-12-01): the person can speak and see their words typed into the box, then send them; each
-  // written answer can be read aloud in John's approved voice (owner, 2026-12-20: John is the voice of Ask; no other voice stands in for him). There is no live voice conversation.
+  // written answer can be read aloud in Kelly's voice, and Talk with Ask holds a live spoken conversation (owner, 2026-12-21:
+  // Kelly is Ask's voice; no other voice stands in for her).
   const [dictating, setDictating] = useState(false);
   const [reading, setReading] = useState<number | null>(null);
   const [autoRead, setAutoRead] = useState(automaticVoice);
@@ -55,7 +58,7 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
       try { setAutoRead(localStorage.getItem("dsd-ask-auto-read") !== "off"); } catch { /* optional */ }
     }
   }, [automaticVoice]);
-  const speaker = useRef<KellySpeaker | null>(null);
+  const speaker = useRef<AskSpeaker | null>(null);
   const listener = useRef<Listener | null>(null);
   // The Ask page exists to take a question, so the cursor starts in the box. Only there:
   // the compact Ask that sits at the foot of every other page must not steal focus from
@@ -86,10 +89,10 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
   }
   function speechError() {
     setReading(null);
-    setActionNote({ turn: speakingTurn.current, text: "Audio couldn’t start. Select Listen to try again." });
+    setActionNote({ turn: speakingTurn.current, text: "Kelly’s voice couldn’t read this answer just now. The written answer is here." });
   }
   function prepareSpeaker() {
-    if (!speaker.current) speaker.current = new KellySpeaker(on => { if (!on) setReading(null); }, speechError, "ask", () => setActionNote(null));
+    if (!speaker.current) speaker.current = new AskSpeaker(on => { if (!on) setReading(null); }, speechError, "ask", () => setActionNote(null));
     speaker.current.unlock();
   }
   // Unlock audio in the initiating gesture. A page-load requestSubmit must stay silent.
@@ -103,7 +106,7 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
     speakingTurn.current = i;
     try {
       prepareSpeaker();
-      setActionNote({ turn: i, text: "Preparing John’s voice… The written answer is ready to read." });
+      setActionNote({ turn: i, text: "Preparing Kelly’s voice… The written answer is ready to read." });
       setReading(i);
       void speaker.current!.speak(text).catch(speechError);
     } catch { speechError(); }
@@ -339,6 +342,7 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
         Read answers aloud automatically
       </label> : null}
     </form>
+    <AskLive screenContext={screenContext} leadershipModule={leadershipModule} learningTopic={learningTopic} />
     {turns.length ? <div className="ask-chat-log" role="log" aria-label="Conversation" aria-busy={busy}>
       {turns.map((_, n) => {
         const i = turns.length - 1 - n, turn = turns[i];

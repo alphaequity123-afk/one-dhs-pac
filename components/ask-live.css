@@ -1,0 +1,29 @@
+/* Talk with Ask (owner, 2026-12-21): one clear button, a visible state, captions of both sides. Navy var(--r-navy), green #78BE21.
+   Ask's own button rules (ask-chat.css) are strong; these match their weight so the start button stays the filled one. */
+.ask-live { margin: 12px 0 4px; padding: 12px 14px; border: 1px solid #dce3ea; border-radius: 14px; background: #f8fafc; }
+.ask-live-title { margin: 0 0 4px; font-size: 1rem; color: var(--r-navy, #003865); }
+.ask-live-help { margin: 0 0 10px; color: #41566a; max-width: 70ch; }
+html body:not(#ask-x) .ask-chat .ask-live-start, html body:not(#ask-x) .ask-live .ask-live-start { min-height: 44px !important; padding: 6px 20px !important; border-radius: 999px !important; background: var(--r-navy, #003865) !important; border-color: var(--r-navy, #003865) !important; color: #fff !important; font-weight: 600 !important; }
+html body:not(#ask-x) .ask-chat .ask-live-start:hover { background: #0b4a80 !important; }
+html body:not(#ask-x) .ask-live button { min-height: 44px !important; }
+.ask-live-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.ask-live-state { width: 14px; height: 14px; border-radius: 50%; background: #9fb0c2; flex: none; }
+.ask-live[data-phase="listening"] .ask-live-state { background: #78BE21; }
+.ask-live[data-phase="hearing"] .ask-live-state { background: #78BE21; box-shadow: 0 0 0 5px rgba(120, 190, 33, .3); }
+.ask-live[data-phase="thinking"] .ask-live-state { background: #f2b705; }
+.ask-live[data-phase="speaking"] .ask-live-state { background: var(--r-navy, #003865); box-shadow: 0 0 0 5px rgba(0, 56, 101, .2); }
+@media (prefers-reduced-motion: no-preference) {
+  .ask-live[data-phase="hearing"] .ask-live-state, .ask-live[data-phase="speaking"] .ask-live-state { animation: ask-live-pulse 1.4s ease-in-out infinite; }
+}
+@keyframes ask-live-pulse { 50% { transform: scale(1.25); } }
+.ask-live-status { font-weight: 600; color: #1f2d3d; margin-right: auto; }
+.ask-live-notice { margin: 10px 0 0; color: var(--r-ink, #1f2d3d); background: #fff; border-left: 3px solid #78BE21; padding: 8px 12px; }
+.ask-live-captions { margin-top: 12px; max-height: 46vh; overflow-y: auto; }
+.ask-live-captions ol { list-style: none; margin: 0; padding: 0; }
+.ask-live-line { margin: 0 0 10px; max-width: 75ch; white-space: pre-line; }
+.ask-live-line strong { display: block; color: var(--r-navy, #003865); }
+.ask-live-you strong { color: #2f5d12; }
+.ask-live-draft { color: #41566a; }
+.ask-live-sources { margin: 4px 0 0; padding-left: 1.2rem; white-space: normal; font-size: .9375rem; }
+.ask-live-empty { color: #5b6b7b; margin: 0; }
+@media (forced-colors: active) { .ask-live-state { border: 2px solid CanvasText; } html body:not(#ask-x) .ask-chat .ask-live-start { border: 2px solid ButtonText !important; } }

@@ -1,7 +1,8 @@
 /**
  * Spoken Ask in the single conversation window (owner, 2026-11-30): the person talks, pauses, and the answer is
  * written and then read aloud. Turn-taking: the microphone pauses while the answer is spoken.
- * The voice follows the area being read (lib/voice-areas.ts): John for Ask, Kelly for every other read-aloud.
+ * The voice follows the area being read (lib/voice-areas.ts). Ask itself reads through components/kelly-live-player.ts
+ * (owner, 2026-12-21: John is taken off Ask; Kelly is Ask's voice); this reader serves the trainings' read-aloud.
  */
 import { VOICE_BY_AREA, type LiveVoiceArea } from "@/lib/voice-areas";
 
@@ -55,7 +56,7 @@ export class KellySpeaker {
   private abort: AbortController | null = null;
   private epoch = 0;
   private speaking = false;
-  private voice: "john" | "kelly";
+  private voice: "kelly";
   /** `area` says what is being read; the voice comes from the owner's table and cannot be chosen here. */
   constructor(private onState: (speaking: boolean) => void, private onError: () => void, area: LiveVoiceArea, private onStart?: () => void) { this.voice = VOICE_BY_AREA[area]; }
 
@@ -115,11 +116,9 @@ export class KellySpeaker {
       // answered in another voice.
       // The voice's own service is asked for the reading only when it can be reached, so a reading never starts with
       // a request that fails. When it cannot, Kelly's reading stops here and the written answer stays.
-      let reply = await voiceReachable(this.voice) ? await fetch("/api/ask/speak", request) : new Response(null, { status: 503 });
+      const reply = await voiceReachable(this.voice) ? await fetch("/api/ask/speak", request) : new Response(null, { status: 503 });
       if (epoch !== this.epoch) return;
-      // John can also be reached through the division program's voice route, which knows him by name. Kelly has no
-      // second route: that program's unnamed voice is not confirmed to be hers.
-      if (this.voice === "john" && !reply.ok && epoch === this.epoch && !control.signal.aborted) reply = await fetch("/api/ask/read-aloud", request);
+      // There is no second route: the original application's voice route is no longer used (owner, 2026-12-21).
       if (!reply.ok || !reply.body) throw new Error(`voice ${reply.status}`);
       const reader = reply.body.getReader(), decoder = new TextDecoder();
       let buffer = "";
