@@ -1,23 +1,45 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { featuredItems, featuredThisWeek, weekNumber } from "@/lib/essentials/featured";
+import { picksThisWeek, sections, weekNumber } from "@/lib/essentials/featured";
 import { render } from "@/lib/essentials/render";
 
-/** Owner, 2026-12-21: one featured card on the landing page, changed weekly, never on a timer. */
-describe("featured this week", () => {
-  it("changes once a week, on Monday in Minnesota, and cycles through every item", () => {
+/** Owner, 2026-12-21: one landing card per section, each with a weekly pick and who it helps, leadership included. */
+describe("landing cards, one per section", () => {
+  it("changes once a week, on Monday in Minnesota, and cycles through every pick", () => {
     const monday = new Date("2026-12-21T15:00:00Z"), sunday = new Date("2026-12-27T15:00:00Z"), next = new Date("2026-12-28T15:00:00Z");
     expect(weekNumber(sunday)).toBe(weekNumber(monday));
     expect(weekNumber(next)).toBe(weekNumber(monday) + 1);
-    const seen = new Set(Array.from({ length: featuredItems("dsd").length }, (_, i) => featuredThisWeek("dsd", new Date(next.getTime() + i * 7 * 86_400_000)).title));
-    expect(seen.size).toBe(featuredItems("dsd").length);
+    for (const [i, section] of sections("dsd").entries()) {
+      const seen = new Set(Array.from({ length: section.picks.length }, (_, w) => picksThisWeek("dsd", new Date(monday.getTime() + w * 7 * 86_400_000))[i].pick.title));
+      expect(seen.size, section.name).toBe(section.picks.length);
+    }
+    // The week the owner asked for this, every section shows its first pick: Leadership leads with the sixteen styles.
+    const leadership = picksThisWeek("dsd", monday).find((s) => s.name === "Leadership")!;
+    expect(leadership.pick.title).toBe("Find your leadership style");
+    expect(leadership.pick.short).toContain("Sixteen");
   });
 
-  it("uses pictures that exist, with descriptive alt text, and a single action", () => {
-    for (const unit of ["dsd", "dhs"] as const) for (const item of featuredItems(unit)) {
-      expect(existsSync(`public${item.image}`), item.image).toBe(true);
-      expect(item.alt.length, item.title).toBeGreaterThan(30);
-      expect(item.href.startsWith("/"), item.href).toBe(true);
+  it("covers every section in the main menu, with pages that exist and pictures that are described", () => {
+    for (const unit of ["dsd", "dhs"] as const) {
+      const names = sections(unit).map((s) => s.name);
+      for (const name of ["Learn", "Practice", "Act", "Leadership", "Workplace", "Communities"]) expect(names).toContain(name);
+      // Not only tasks (owner, 2026-12-21): a card that celebrates sits in the top row.
+      expect(names.slice(0, 4)).toContain(unit === "dsd" ? "Amplify Equity" : "Celebrate");
+      expect(names.slice(0, 4)).toContain("Leadership");
+      for (const section of sections(unit)) {
+        expect(section.who.startsWith("For "), section.name).toBe(true);
+        expect(existsSync(`public/essentials/${section.image}-small.avif`), section.image).toBe(true);
+        for (const pick of section.picks) {
+          expect(pick.href.startsWith("/"), pick.href).toBe(true);
+          if (pick.image) {
+            expect(existsSync(`public${pick.image}`), pick.image).toBe(true);
+            expect((pick.alt ?? "").length, pick.title).toBeGreaterThan(30);
+          }
+        }
+      }
+      // No two cards share a picture, in any week.
+      const pictures = sections(unit).map((s) => s.image);
+      expect(new Set(pictures).size).toBe(pictures.length);
     }
   });
 
@@ -30,13 +52,14 @@ describe("featured this week", () => {
     expect(welcome).toContain("/brief-video/Communities.mp4");
   });
 
-  it("puts one card on the landing page and folds what was already there without removing it", () => {
+  it("shows eight section cards on the landing page, and no round button", () => {
     const html = render("home" as never, { available: true, owner: false, updates: [], communities: [], pathways: [] } as never);
-    expect(html.match(/class="featured wrap"/g)).toHaveLength(1);
-    expect(html).toContain("Featured this week");
-    // Two doors (owner, 2026-12-21): the introduction, and a round button that opens the briefs at their welcome film.
+    expect(html.match(/class="tile section-tile"/g)).toHaveLength(8);
+    expect(html).toContain('<p class="tile-section">Leadership</p>');
+    expect(html).toContain("For anyone who leads a team, a meeting or a project");
+    expect(html).toMatch(/href="[^"]*#welcome"/);
     expect(html).toContain('href="/program-introduction">New here? <strong>Start with the introduction</strong></a>');
-    expect(html).toMatch(/<a class="briefs-circle" href="[^"]+#welcome">Meet the briefs<\/a>/);
+    expect(html).not.toContain("briefs-circle");
     expect(html).not.toContain("home-communities");
     // All twelve tasks are still there: six in view and six one press away.
     for (const task of ["Plan a community meeting", "Find research and evidence", "Culture Calendar", "Start a new role"]) expect(html).toContain(task);
