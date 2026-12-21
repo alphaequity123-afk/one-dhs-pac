@@ -62,6 +62,11 @@ def usable_cpus() -> int:
 
 
 THREADS = int(os.environ.get("KELLY_THREADS", str(usable_cpus())))
+# Keep the service (and the engine it starts) on THREADS CPUs. Under a CPU quota on a many-core host, worker threads
+# spread over every core use up the quota early in each scheduling period and the whole container is then paused
+# until the next one; on exactly as many cores as the quota allows, that cannot happen.
+if hasattr(os, "sched_getaffinity") and len(os.sched_getaffinity(0)) > THREADS:
+    os.sched_setaffinity(0, sorted(os.sched_getaffinity(0))[:THREADS])
 ASR_THREADS = int(os.environ.get("KELLY_ASR_THREADS", "2"))
 KELLY_LOUDNESS = float(os.environ.get("KELLY_LOUDNESS_LUFS", "-25.7"))
 KELLY_RATE = float(os.environ.get("KELLY_SPEAKING_RATE", "15.6"))
@@ -162,9 +167,9 @@ def start_engine() -> subprocess.Popen:
             "--tts-default-voices-dir", ""]
     env = dict(os.environ)
     env.setdefault("ZONOS3_PREFIX_STREAM_FIRST_CHUNK_FRAMES", "1")
-    # Each decoder lane gets its share of the cores: ggml worker threads spin while they wait, so lanes that together
-    # ask for more threads than there are cores slow every stream down.
-    env.setdefault("ZAC_THREADS", str(max(1, THREADS // max(1, SPEECH_SLOTS))))
+    # The backbone runs 4 threads; each decoder lane gets its share of the remaining cores. ggml worker threads spin
+    # while they wait, so asking for more threads than there are cores slows every stream down.
+    env.setdefault("ZAC_THREADS", str(max(1, (THREADS - 4) // max(1, SPEECH_SLOTS)) if THREADS > 4 else max(1, THREADS // max(1, SPEECH_SLOTS))))
     # OpenBLAS (the decoders' matrix products) would otherwise start one thread per host core, not per usable CPU.
     env.setdefault("OPENBLAS_NUM_THREADS", env["ZAC_THREADS"])
     env.setdefault("OMP_NUM_THREADS", env["ZAC_THREADS"])
