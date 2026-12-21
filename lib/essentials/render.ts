@@ -339,7 +339,6 @@ const guides: Partial<Record<View | "decision" | "assessment",string>> = {
  * page (owner, 2026-12-21: calm pages with nothing removed). On the landing page, Minnesota Communities stays in view
  * with its picture and its way in; the film opens in place.
  */
-const COMMUNITIES_PHOTO = "/images/home/communities.upscaled-4k.webp";
 function guidedLabel(guide: string): string {
   const film = /<strong>([^<]+)<\/strong> · ([0-9:]+)/.exec(guide);
   if (film) return `Watch: ${film[1]} (${film[2]})`;
@@ -354,9 +353,8 @@ function guidedVideo(view: View, communities: string, portable?: boolean) {
   if (view === "learn") after = '<h3>MnCHOICES assessment</h3>' + guides.assessment;
   const example = `<details class="guided-open"><summary>${guidedLabel(guide)}</summary>${guide}${after}</details>`;
   if (view !== "home") return '<section class="pac-guidance" aria-label="Guided examples">' + example + '</section>';
-  const picture = portable ? `src="${COMMUNITIES_PHOTO}"` : `src="${esc(posterUrl(COMMUNITIES_PHOTO))}" srcset="${esc(resizedSet(COMMUNITIES_PHOTO))}" sizes="(max-width: 820px) 100vw, 40vw"`;
+  // Owner, 2026-12-21: the "What happens next?" film (Friday afternoon) stays visible and playable on the landing page.
   return `<section class="pac-guidance home-communities" aria-labelledby="communities-title">
- <div class="communities-row"><img ${picture} width="3840" height="2560" loading="lazy" alt="Neighbors of many ages and backgrounds share a potluck meal in a community hall.">
- <div><h2 id="communities-title">Minnesota Communities</h2><p>Briefs on the communities Minnesotans come from: their histories, strengths and the questions worth asking before you plan, write or meet.</p><a class="primary" href="${communities}">Explore Communities</a>
- ${example}</div></div></section>`;
+ <div class="communities-row"><div class="communities-film">${guide}</div>
+ <div><h2 id="communities-title">Minnesota Communities</h2><p>Briefs on the communities Minnesotans come from: their histories, strengths and the questions worth asking before you plan, write or meet.</p><a class="primary" href="${communities}">Explore Communities</a></div></div></section>`;
 }
