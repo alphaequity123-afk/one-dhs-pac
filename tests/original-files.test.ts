@@ -65,8 +65,9 @@ describe("addresses that moved from the original application", () => {
       if (servedBytes !== undefined) expect(servedSha256).toMatch(/^[0-9a-f]{64}$/);
     }
     const served = inventory.files.filter(([address]) => originalFileKey("/" + address));
-    // Step 3 and step 10 addresses answered from the bucket today; the rest wait for their own steps.
-    expect(served.length).toBe(6596);
+    // Step 3, step 4 and step 10 addresses answered from the bucket today; the rest wait for their own steps.
+    expect(served.length).toBe(6638);
+    expect(served.filter(([a]) => a.startsWith("library/")).length).toBe(42);
     expect(served.filter(([a]) => a.startsWith("learning/self-directed/")).length).toBe(4898);
   });
 

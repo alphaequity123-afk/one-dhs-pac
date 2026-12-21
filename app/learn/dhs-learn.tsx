@@ -1,5 +1,6 @@
 import { PageBand } from "@/components/page-band";
 import Link from "next/link";
+import { MovedNote, movedKind } from "@/components/moved-note";
 import { databaseConfigured } from "@/lib/db";
 import { outcomeAreas } from "@/lib/kb/resources";
 import { TIERS, tierLabel } from "@/lib/labels";
@@ -37,6 +38,7 @@ export async function DhsLearn({ searchParams }: { searchParams: Promise<Query> 
     {!family && !task && !browsing ? <p><Link href="/learn/tools">Find tools for your work</Link></p> : null}
     {value("browse") === "all" && !q && !family && !area && !tier ? <p><Link href="/learn/leadership/courses">Explore the leadership courses</Link> to practice workplace and service decisions by job family.</p> : null}
     {invalid ? <p role="status">That selection is no longer available. Choose a role, task or topic below.</p> : null}
+    <MovedNote kind={movedKind(params.moved)} searched={Boolean(q)} />
     {!family && !task && !browsing ? <>
       <nav className="learning-doors" aria-label="Ways to find learning"><a className="button" href="#roles">Find my role</a><a className="button secondary" href="#tasks">Explore learning pathways</a><Link href="/learn?browse=all">Browse all courses</Link><Link href="/learn/leadership/development/community-connection">Community Connection</Link><Link href="/learn/leadership/development/communication">Intercultural communication and community values</Link><Link href="/learn/leadership">{`${currentUnit().short} Leadership`}</Link></nav></> : null}
     {family && !task && !browsing ? <><p className="reading">Explore learning for {family.title.toLowerCase()}.</p><p className="meta">{family.typical_roles}</p><p>Choose a task or responsibility to find a suggested learning pathway. Each pathway connects relevant courses with an opportunity to apply the ideas. You can also browse all courses or explore another role.</p><p><Link href="/learn#roles">Explore another role</Link> · <Link href={`/work?family=${family.id}`}>Tools and resources for this work</Link></p></> : null}

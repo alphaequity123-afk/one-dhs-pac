@@ -90,9 +90,10 @@ describe("community outreach data", () => {
     expect(sourcingEntries()).toHaveLength(134);
   });
 
-  it("links 484 items to their library records, and 274 of the 282 policies", () => {
-    expect(catalogLinkCounts()).toEqual({ policies: 274, counties: 87, organizations: 42, providers: 33, connections: 40, sources: 8 });
-    expect(getPolicies().filter(p => policyHref(p.id).startsWith("/r/"))).toHaveLength(274);
+  it("links 492 items to their library records, every one of the 282 policies included", () => {
+    // 274 policy summaries came with the export; the other 8 are imported from the policy file (one-codebase step 4).
+    expect(catalogLinkCounts()).toEqual({ policies: 282, counties: 87, organizations: 42, providers: 33, connections: 40, sources: 8 });
+    expect(getPolicies().filter(p => policyHref(p.id).startsWith("/r/"))).toHaveLength(282);
   });
 
   it("matches the import file, when it has been built", () => {

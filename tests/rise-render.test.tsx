@@ -155,12 +155,12 @@ describe("Rise course cover", () => {
     expect(headingSkips(html)).toEqual([]);
   });
 
-  it("marks a lesson that opens in the reading view and keeps its link to the interactive lesson", () => {
+  it("marks a lesson that opens in the reading view, with no link to the older lesson player", () => {
     const nav = navOf(file);
-    nav.lessons[1] = { ...nav.lessons[1], tracked: false, interactiveHref: "/courses/x/y" };
+    nav.lessons[1] = { ...nav.lessons[1], tracked: false };
     const mixed = renderToStaticMarkup(createElement(RiseCourseOverview, { course: nav }));
     expect(mixed).toContain('data-state="reading">Reading</span>');
-    expect(mixed).toContain('<a href="/courses/x/y">Open the interactive lesson</a>');
+    expect(mixed).not.toContain("Open the interactive lesson");
   });
 });
 

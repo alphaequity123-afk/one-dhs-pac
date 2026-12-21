@@ -1,0 +1,9 @@
+/* The reading guide and its practice page (moved from the original application, one-codebase step 4). */
+.reading-guide section { margin-top: 2rem; }
+.reading-guide details { margin: 1rem 0; }
+.reading-guide summary { cursor: pointer; min-height: 2.75rem; padding: .5rem 0; font-weight: 600; }
+.reading-practice-choices { border: 0; padding: 0; margin: 1rem 0; }
+.reading-practice-choices legend { font-weight: 700; }
+.reading-practice-choices label { display: flex; gap: .75rem; align-items: baseline; padding: .85rem 0; cursor: pointer; }
+.reading-guide textarea { display: block; width: 100%; max-width: 100%; box-sizing: border-box; padding: .8rem; border: 1px solid #637f90; border-radius: .3rem; font: inherit; }
+.reading-guide video { max-width: 100%; height: auto; background: #102b40; }

@@ -45,7 +45,8 @@ describe("Rise view or reading view", () => {
     const edited = published.map((row, i) => i === 1 ? { ...row, body_sha256: bodySha256("edited") } : row);
     const nav = riseCourseData(file, course, edited)!;
     expect(nav.lessons.map(item => item.tracked)).toEqual([true, false, true, true, true, true]);
-    expect(nav.lessons[1].interactiveHref).toBe(lessons[1].legacy_href);
+    // Old course addresses open this course page now (one-codebase step 4), so no lesson links back to the older player.
+    expect(nav.lessons[1]).not.toHaveProperty("interactiveHref");
     expect(riseCourseData(file, course, edited.map(row => ({ ...row, body_sha256: "0" })))).toBeNull();
     expect(riseCourseData(file, { ...course, legacy_href: lessons[0].legacy_href }, published)).toBeNull();
   });
