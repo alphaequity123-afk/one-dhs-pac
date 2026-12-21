@@ -40,6 +40,7 @@ import { ReadingDepth } from "@/components/reading-depth";
 import { readingVersions } from "@/lib/depth/versions";
 import { withoutResearchNotes } from "@/lib/kb/research-notes";
 import { withoutRetiredLabels } from "@/lib/kb/retired-labels";
+import { hcbsPageHref } from "@/lib/hcbs/pages";
 
 export const dynamic = "force-dynamic";
 
@@ -52,6 +53,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ResourcePage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams?: Promise<{ path?: string; family?: string }> }) {
   const requestedSlug = (await params).slug;
   if (requestedSlug.startsWith("dsd-practice-")) { const { guides } = await import("@/lib/dsd-practice/guides"); const guide = guides.find(g => `dsd-practice-${g.id}` === requestedSlug); if(guide) permanentRedirect(`/practice/disability/${guide.id}`); }
+  // The HCBS pages are pages of this application; Ask's and search's links to them land there.
+  const hcbsPage = hcbsPageHref(requestedSlug);
+  if (hcbsPage) permanentRedirect(hcbsPage);
   // A research-based leadership course has its own page; Ask's links to it land there.
   const developmentHref = developmentResourceHref((await params).slug);
   if (developmentHref) permanentRedirect(developmentHref);

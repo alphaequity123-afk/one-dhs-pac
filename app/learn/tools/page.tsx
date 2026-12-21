@@ -3,6 +3,8 @@ import "@/app/learn/leadership/development/development.css";
 import Link from "next/link";
 export const metadata={title:"Tools for your work"};
 const tools=[
+ {question:"I work in home and community-based services",title:"Home and community-based services",href:"/hcbs",description:"Waivers, Waiver Reimagine, person-centered planning and informed choice, gathered by the task in front of you."},
+ {question:"I am weighing the equity of a waiver or HCBS change",title:"Equity questions for a waiver or HCBS policy change",href:"/hcbs/equity-questions",description:"Prompts a team can choose from, matched to the kind of change, with the tool and depth of analysis that fit."},
  {question:"I am working on an HCBS policy, waiver or program change",title:"HCBS policy and program tools",href:"/one-dsd/workplace/project-practice/policy-tools",description:"Six tools for scope and options, continuity, administrative burden, service pathways, partner readiness and accountability, plus a brief and clarity workbench."},
  {question:"I need to analyze a policy or program",title:"Analysis toolkit",href:"/practice/analysis-toolkit",description:"Twenty-one tools, from needs and root causes to cost-benefit, logic models and an equity data dashboard, arranged by stage."},
  {question:"I am using the Community-Based Services Manual",title:"Practice Companion",href:"/practice/manual-companion",description:"Find a clear job aid, related training or a question to explore with the policy owner."},

@@ -75,6 +75,8 @@ type Hub = {
   action: [label: string, href: string];
   group: string;
   cards: Card[];
+  /** Program areas with their own front door, listed by name under the cards. */
+  programs?: [title: string, href: string][];
 };
 const amplify: Card = [
   "Amplify Equity",
@@ -247,6 +249,8 @@ export const hubs: Record<View, Hub> = {
       ],
       tools,
     ],
+    // Owner, 2026-12-21: the division's home and community-based services unit is an anchor unit of the program.
+    programs: [["Home and community-based services: waivers, Waiver Reimagine and person-centered planning", "/hcbs"]],
   },
   learn: {
     title: "Learn",
