@@ -1,0 +1,480 @@
+{
+  "course": "DHS Equity Analysis Toolkit",
+  "folder": "public/equity-analysis-toolkit",
+  "totals": {
+    "files": 94,
+    "bytes": 27801884
+  },
+  "files": [
+    {
+      "path": "assets/Equity-Analysis-Planning-.docx",
+      "size": 164383,
+      "sha256": "ef9421949b933f4f815f8498c879fad70abf913a7e425fe3a00e61e6e9919330"
+    },
+    {
+      "path": "assets/Equity-Analysis-Planning-S.pdf",
+      "size": 73062,
+      "sha256": "895cc6d811ebc1051e1a42d17a367df833015ca588f9436dabf4a8bac0e7b22d"
+    },
+    {
+      "path": "assets/course-closing-with-music.mp3",
+      "size": 748147,
+      "sha256": "70571df63f72c45b95ca2fbe6848e0c81aa6e86bdb79b21bb08c3a4e7830c97a"
+    },
+    {
+      "path": "assets/course-welcome-with-music.mp3",
+      "size": 850025,
+      "sha256": "710c227eed33db2bd8e5eeaedca4f589b1040bda4eae498f4df56ce796c2aaf5"
+    },
+    {
+      "path": "assets/cover-navy-lockup-4k.jpg",
+      "size": 801592,
+      "sha256": "d142a703592b7e9005654abd32de5c8f7f29a31fc0ac4dc44e18d9b2ddd54a3c"
+    },
+    {
+      "path": "assets/dhs-logo-color.png",
+      "size": 120185,
+      "sha256": "c7c4dcdad8c5ac3db8584e764839c2f8d21c327f9eeeaa988ed338adfade8226"
+    },
+    {
+      "path": "assets/lesson-01-wide.jpg",
+      "size": 100419,
+      "sha256": "6ddaf9a1d9fc1ec230dcf389d090906b9b7d4b8f68a47bcf7045cbc0ec0546a8"
+    },
+    {
+      "path": "assets/lesson-02-intro.mp3",
+      "size": 704784,
+      "sha256": "2526a5f573c496290d485052091c85d029b274d16033bc6424cff5dc4332d5ce"
+    },
+    {
+      "path": "assets/lesson-02-wide.jpg",
+      "size": 103616,
+      "sha256": "7bfb931b1b2cf1b6d06d1bfafda18ab5f31182626f069ad23528eceba53be68e"
+    },
+    {
+      "path": "assets/lesson-03-intro.mp3",
+      "size": 688588,
+      "sha256": "09dc8eb6d3e57a36b17150438fac46381ac3fe40b1a32d2133ba0635d4f8b5ae"
+    },
+    {
+      "path": "assets/lesson-03-wide.jpg",
+      "size": 115951,
+      "sha256": "9359e54e1369be17e85f13dde440f33eb458f772c877b29b8f116e519faeb923"
+    },
+    {
+      "path": "assets/lesson-04-intro.mp3",
+      "size": 724114,
+      "sha256": "b1cf331413883f02dea12e833c318961932b9a61b9509aa71a84ff2d9c582a11"
+    },
+    {
+      "path": "assets/lesson-04-wide.jpg",
+      "size": 72467,
+      "sha256": "eda31e56b5fd76fc2f515702e8fe9a0b4e86378e81af60dd86785c0df54fdf3c"
+    },
+    {
+      "path": "assets/lesson-05-intro.mp3",
+      "size": 736131,
+      "sha256": "a29019356d19b3d607f4970367ddfb3325b7e1f184eb42d55715ed497f7272f9"
+    },
+    {
+      "path": "assets/lesson-05-wide.jpg",
+      "size": 114814,
+      "sha256": "d464134712a1c7131e452e1a33fe59c509c04bf0ab5c243bc15f31fbd6bf6388"
+    },
+    {
+      "path": "assets/lesson-06-intro.mp3",
+      "size": 734563,
+      "sha256": "75cc23d20e09c765224def138a9f21cc572739a100d34a8943fec5011458e0ed"
+    },
+    {
+      "path": "assets/lesson-06-wide.jpg",
+      "size": 96387,
+      "sha256": "15939593ee55e6873da1e2ddb01807473942e1bc17fc66cf7f3e83f39c4a723b"
+    },
+    {
+      "path": "assets/lesson-07-intro.mp3",
+      "size": 705306,
+      "sha256": "9da2a7d7eaf48a7c37359d0c6d9c0e2816cd47d5f81d269683ebe4b593c5431b"
+    },
+    {
+      "path": "assets/lesson-07-wide.jpg",
+      "size": 97372,
+      "sha256": "c891ad3a650c8c587875b576277862cbe36859ede3b7aeb2190f36d9737be013"
+    },
+    {
+      "path": "assets/lesson-08-intro.mp3",
+      "size": 804571,
+      "sha256": "cba899b04f6bd1256c2c1fc1599875fba91730d7bc3e1f35baf5ec2e9a3cd716"
+    },
+    {
+      "path": "assets/lesson-08-wide.jpg",
+      "size": 80093,
+      "sha256": "b49fccd84ac515ec6a9168c7992422b16cfefae99d3d8ed58485da049ca905a4"
+    },
+    {
+      "path": "assets/lesson-09-intro.mp3",
+      "size": 785763,
+      "sha256": "329057e149a0fbb94ff30b047ea58465b52c318053e6c531d692c2a920a187f5"
+    },
+    {
+      "path": "assets/lesson-09-wide.jpg",
+      "size": 127516,
+      "sha256": "68807b61157e41e68d606739b70c71f1b2a47ec27f24e53d44a1cb1b539cf290"
+    },
+    {
+      "path": "assets/lesson-10-intro.mp3",
+      "size": 686498,
+      "sha256": "ce7e3f68d791439f4f565e30c15745ce7bff8967d72a0f074b8d2c211672f47b"
+    },
+    {
+      "path": "assets/lesson-10-wide.jpg",
+      "size": 90049,
+      "sha256": "0cc58afba715eba17723d2793a1f7443770fa0b16f18545f24868ab213ec6f01"
+    },
+    {
+      "path": "assets/lesson-11-intro.mp3",
+      "size": 829649,
+      "sha256": "ca29ebab010b0e003ab70fcfde105b61c1ad389c12293a286c69deb5daf20541"
+    },
+    {
+      "path": "assets/lesson-11-wide.jpg",
+      "size": 105351,
+      "sha256": "2d0fe4a6044c1881a2887e369cd9bc125e2fed28e1203dd03dede4502c5de883"
+    },
+    {
+      "path": "assets/lesson-12-intro.mp3",
+      "size": 645747,
+      "sha256": "92aaf11dd4df593ce274c1092c8c9c3a114831df0b969b60a88be9456f761a31"
+    },
+    {
+      "path": "assets/lesson-12-wide.jpg",
+      "size": 87064,
+      "sha256": "8079c35d8402795042499059e60398985937f03052644a3583aa7cd8c3e1afe6"
+    },
+    {
+      "path": "assets/lesson-13-intro.mp3",
+      "size": 700604,
+      "sha256": "69306af5d7a2712d9b7df3bab781969e572b10833fa20cf42ace013e662fbc29"
+    },
+    {
+      "path": "assets/lesson-13-wide.jpg",
+      "size": 126448,
+      "sha256": "cc9bc9b062fc5841a3a9f4f3463a86aa740baf8b00351f4d9fc90e1987b36299"
+    },
+    {
+      "path": "assets/lesson-14-intro.mp3",
+      "size": 623282,
+      "sha256": "58ea9d74a82b637e5bbf6d855666e16b484ea73507a93ba6f73e269e7f7b7eb9"
+    },
+    {
+      "path": "dhs/course.css",
+      "size": 6605,
+      "sha256": "ab90773a3a6a7920c33806f03198e0ade5aa4f7637764ec5fe56ccfcf72c9ea9"
+    },
+    {
+      "path": "dhs/logo-2x.webp",
+      "size": 12304,
+      "sha256": "9b35b5d3e5d764c66176468591704d653d31848a31347658cd3417c7d5d7bd76"
+    },
+    {
+      "path": "dhs/logo-3x.webp",
+      "size": 17184,
+      "sha256": "72a2e882c0d905f8e305c2f3d0a223c7037a5a574271e9f0d8383dd4fb8d395a"
+    },
+    {
+      "path": "dhs/logo.webp",
+      "size": 6214,
+      "sha256": "dd99db5aefb1e2ec44fbba8972ee75e76ebbafe4ebac974a53c6c2ef35bfa7d1"
+    },
+    {
+      "path": "dhs/sans.woff2",
+      "size": 30672,
+      "sha256": "c1b8191aa6e3eb69b6e9c7c0ac3cc46213e765c3acf2148363836037f951a3fb"
+    },
+    {
+      "path": "index.html",
+      "size": 1499,
+      "sha256": "ff58b62640d26687020e6f8325cf77a5a0711a03a76a97942d1155fea63ff4c0"
+    },
+    {
+      "path": "lib/ai-scenario/312c66b0.js",
+      "size": 13883,
+      "sha256": "f2732a68c05245d3dad1ed8e1a1dac8a67e288a462ee26af2403c94a8e462ce7"
+    },
+    {
+      "path": "lib/ai-scenario/57960b97.js",
+      "size": 46401,
+      "sha256": "04d0bedc95d63c1150ef4d81689b37d4156234d70b6190601c13e0db11069d7b"
+    },
+    {
+      "path": "lib/ai-scenario/5e51779a.js",
+      "size": 854,
+      "sha256": "65e0471c457c7dc71b8916ecd3741acbdee03ce8d0ade76e0cd7fa60c36f54d8"
+    },
+    {
+      "path": "lib/ai-scenario/5f155154.js",
+      "size": 305703,
+      "sha256": "6b704f69ef96c3b5e4db918020ad0e83dba16b0d1ec0711b4e73abfa63573708"
+    },
+    {
+      "path": "lib/ai-scenario/6237cfa3.js",
+      "size": 839,
+      "sha256": "07a399d1afe697d43abe849d5e5ed0180a3b747cb51b331e09d58763886fe32b"
+    },
+    {
+      "path": "lib/ai-scenario/841684f2.js",
+      "size": 570,
+      "sha256": "21afd55eef3ea3d85612142798d4e9442366f3dd9d0ded61174b538228c333d0"
+    },
+    {
+      "path": "lib/ai-scenario/c4a62a30.js",
+      "size": 407505,
+      "sha256": "7f349008927d154599fea996772c6373bafde7dd6b9fec8755751986d8631f4b"
+    },
+    {
+      "path": "lib/ai-scenario/entry.js",
+      "size": 6811,
+      "sha256": "59be738c9b6a5a650bc1f2338e3131196daee36b705c7e16e19f36a54f8b64de"
+    },
+    {
+      "path": "lib/dist/25ae1839.js",
+      "size": 5495,
+      "sha256": "290a110bfe22a67c94411a1d23fe365b46a71bf1a026fd9f57900ca5a12d835d"
+    },
+    {
+      "path": "lib/fonts/DqY-f7s5fCDS53YK.woff",
+      "size": 764528,
+      "sha256": "c0e44db51d30396b0f0c5249d210e57698159652a92ff37235fa22ae72fa1664"
+    },
+    {
+      "path": "lib/fonts/Lato2-Black.woff",
+      "size": 297272,
+      "sha256": "659bd5ede5d3ef9c2373704ddaab613313a6c323e631bb9c536f592f4a5092ce"
+    },
+    {
+      "path": "lib/fonts/Lato2-Bold.woff",
+      "size": 309728,
+      "sha256": "0e56b17d142eb366c8007031d14e34da48c70b4a9d9a0ca492e696a7bae45e1e"
+    },
+    {
+      "path": "lib/fonts/Lato2-Italic.woff",
+      "size": 328412,
+      "sha256": "26318a1467a5e5caf10b04cfa942d079632560cd7a29cec565fd1dc9f7ec5081"
+    },
+    {
+      "path": "lib/fonts/Lato2-Light.woff",
+      "size": 310884,
+      "sha256": "e74cf550f9ba8f374e026115e0f4298c242e0d79d214f4e27ba765251139bdb8"
+    },
+    {
+      "path": "lib/fonts/Lato2-Regular.woff",
+      "size": 309192,
+      "sha256": "5b9025dda4d7688e3311b0c17eddc501133b807def33effaef6593843cf5416e"
+    },
+    {
+      "path": "lib/fonts/PpViMp-r1xXSoLHA.woff",
+      "size": 747892,
+      "sha256": "7252cffd6f79eedea2031b550e2705605231ede85863316851983206f89cb901"
+    },
+    {
+      "path": "lib/fonts/xeF7f6GcTkHhLwuR.woff",
+      "size": 791444,
+      "sha256": "f2e822551ddada4b9e051a615e7d51d179816e45b02df7f3fe62857b700947f9"
+    },
+    {
+      "path": "lib/learn_dist/886ea310.js",
+      "size": 76649,
+      "sha256": "9dcfbbbd00fbd09a89195b3278662b166899fb9765955c6629afe597c09281fd"
+    },
+    {
+      "path": "lib/learn_dist/9b1f8619.js",
+      "size": 96550,
+      "sha256": "257586cbeb1498cd5dc0f5d6c0716e92ae759229fdaf676ce3837e0e74b10163"
+    },
+    {
+      "path": "lib/learn_dist/9b7d6e9a.css",
+      "size": 39638,
+      "sha256": "562b3c13de6010863f4804554f1c41a49d59e382e56575ea607f5b94451778d2"
+    },
+    {
+      "path": "lib/learn_dist/entry.js",
+      "size": 73653,
+      "sha256": "da3247c0b2c19460ca277842d42cc9152194e1d20855539ca32a2e421e3431cf"
+    },
+    {
+      "path": "lib/mondrian/37514259.js",
+      "size": 587503,
+      "sha256": "ef940a7a3bf4dcbd85b4d00c8099d6bba4950fb0f89483402edca35bb0a31c17"
+    },
+    {
+      "path": "lib/mondrian/3868877e.js",
+      "size": 887,
+      "sha256": "3bc54d5274e2409babf19cdd66fa1d330e697e7997e064075d76994cdd9fd619"
+    },
+    {
+      "path": "lib/mondrian/5d56aa22.js",
+      "size": 887,
+      "sha256": "bd8d12c27c44afa22dbbe51b6221c71a2c80517c2ab7160886771240c5dd5ad2"
+    },
+    {
+      "path": "lib/mondrian/67ca90d9.js",
+      "size": 49968,
+      "sha256": "4f5fda36762559f46215724930cea77a8a9e48b86696722bf0c19eb88536b2e0"
+    },
+    {
+      "path": "lib/mondrian/696a7ebe.js",
+      "size": 31034,
+      "sha256": "690b5f213e292e3a965bba1c7af3f909b999be73294ac431910d93d7a78d8d55"
+    },
+    {
+      "path": "lib/mondrian/ae66c3ec.js",
+      "size": 281617,
+      "sha256": "da5d6ed35d0a7a1efefaae0bf57b474c54993ec1ab2dbd98f4279a26cf02829b"
+    },
+    {
+      "path": "lib/mondrian/entry.js",
+      "size": 7433,
+      "sha256": "760a370d6cbe325814a87a4045f5a1c5a005a69e10e892db4d322245be1f86b8"
+    },
+    {
+      "path": "lib/rise/069d6516.js",
+      "size": 1805841,
+      "sha256": "800fd8efa4b40addf9df46b019e89312274d70a36c58e36878e8d968615123e8"
+    },
+    {
+      "path": "lib/rise/076ea487.js",
+      "size": 8496,
+      "sha256": "7bbae3c60d455666e6e40419c19419be33afe18549bed803d646d1261b82b16c"
+    },
+    {
+      "path": "lib/rise/1a7e8a87.js",
+      "size": 182220,
+      "sha256": "0c2b8be2d88612461a920d9c9af2942bb7f99e1f3f47fc7a4b6ffe4d19c36684"
+    },
+    {
+      "path": "lib/rise/2898a387.js",
+      "size": 36759,
+      "sha256": "6d57fdbd79e837eef3081549835e77df8d5efaed49764ef2d005433c83d5ecc2"
+    },
+    {
+      "path": "lib/rise/293fe2d6.js",
+      "size": 4352,
+      "sha256": "4c4d5b13e81b36eb64ad59d7e1379fed9954a0b5b56daa6e65966644c9ba6b31"
+    },
+    {
+      "path": "lib/rise/4c910333.js",
+      "size": 18458,
+      "sha256": "8c95f740514ec4311a528758c2854827c74574a4e052adfa6d7dfb67a6f2005b"
+    },
+    {
+      "path": "lib/rise/4d09d8de.js",
+      "size": 2468,
+      "sha256": "122d71ec056f6a15796f0a2c914b8ad49195e012563fda855375e1fed8fcc204"
+    },
+    {
+      "path": "lib/rise/4e2489ef.js",
+      "size": 1715575,
+      "sha256": "ba9a28629d6c7456a0fe89c455bc38d0ef8578735cf64100edce71e5465fd0f2"
+    },
+    {
+      "path": "lib/rise/666b9e7c.js",
+      "size": 198,
+      "sha256": "cf619be0b1b1d8220e6f073da430de9dc9afff3c7ec239849625fa307b16152c"
+    },
+    {
+      "path": "lib/rise/6fa54187.js",
+      "size": 6318,
+      "sha256": "4955f9e3589b5b024245e8231df918e8cd133e6db2c502fdd64c0f9999175b0e"
+    },
+    {
+      "path": "lib/rise/6ffc3e5c.css",
+      "size": 24844,
+      "sha256": "7a8f2a247a324577b19a76707030f8fe89f1e738d2ef35e6466597cd90dafe43"
+    },
+    {
+      "path": "lib/rise/769d5f71.js",
+      "size": 120,
+      "sha256": "b1d23a41e0a65a8b6dc32d59703b8770c65f40f53692ca194dc40c107df74178"
+    },
+    {
+      "path": "lib/rise/9005fc8e.js",
+      "size": 1153883,
+      "sha256": "97f367631a6535eaec4ac9941e5e6390ddb686acf7e2bf16fd1f23e491e7bd20"
+    },
+    {
+      "path": "lib/rise/90d9c94d.css",
+      "size": 1037771,
+      "sha256": "77dd5dc1a97d02069196ba5ff02b85f172df76f1c2872bac009afc7096488e9a"
+    },
+    {
+      "path": "lib/rise/92a687bc.js",
+      "size": 209634,
+      "sha256": "ae1fd314ed01a4d8bb084c2a50be4d26d8693b03f832c78cab60e4045ef1e596"
+    },
+    {
+      "path": "lib/rise/9aede266.ttf",
+      "size": 24868,
+      "sha256": "564148550d2e23f2d2cd45d4ee9e0d7b127a0df058b87887c2bc9c3bbcad5894"
+    },
+    {
+      "path": "lib/rise/a0183a5c.js",
+      "size": 13007,
+      "sha256": "30309c85058384b1ce70a01103b0dde40e74afa4bb409ba960dc1d6c3b02c629"
+    },
+    {
+      "path": "lib/rise/a92a71a0.js",
+      "size": 303789,
+      "sha256": "d5339d80a84586cc02205e6985eac653090327769a7920d87e72d4737391c565"
+    },
+    {
+      "path": "lib/rise/b1cca425.js",
+      "size": 1293691,
+      "sha256": "e936deafed368ba8083eb5a9a5e59a5ead7435ae5ef3b4bab2099cc4546a1c24"
+    },
+    {
+      "path": "lib/rise/bd22f14a.js",
+      "size": 8251,
+      "sha256": "6931469d286961d9c1f18909167b2059caf2d1b38e3f321fe2f5256daeec7beb"
+    },
+    {
+      "path": "lib/rise/bff47411.woff",
+      "size": 24944,
+      "sha256": "83b1e3cc08d1961c0577a3664dfc5218cc36de38df75f3496c33fb7aee9075c5"
+    },
+    {
+      "path": "lib/rise/edbbb53e.js",
+      "size": 16262,
+      "sha256": "dd70aed02f9f10e023a3f13eb11b5cf0bd2b37fb64ca6b82656d0afc022e4eb4"
+    },
+    {
+      "path": "lib/rise/f296322d.js",
+      "size": 3187,
+      "sha256": "389fa42697a33f8c3ba31b77789631dfce7f6eede69aad9f945838b4aad969ad"
+    },
+    {
+      "path": "lib/rise/fbaeb7b1.js",
+      "size": 44890,
+      "sha256": "dcd40102d4860f17bc34190bfc32fa6b74dd2f53bd68769f62d3ffe5bb048172"
+    },
+    {
+      "path": "lib/sandbox/4adfab46.css",
+      "size": 136,
+      "sha256": "818e8a6580213e1d41563d9926b88b7f4f1591c9c1cd487a706d9ad7681139ee"
+    },
+    {
+      "path": "lib/sandbox/7da31c8f.js",
+      "size": 10487,
+      "sha256": "16ea17446005286bcd69aa6350adbab86310508560c474cbd091267438ce19d4"
+    },
+    {
+      "path": "lib/sandbox/sandbox.html",
+      "size": 250,
+      "sha256": "27675841dae2f07e6f7ee69d27ef8950b81fe8abc9b0a42d6cb6a9f6fe208ebe"
+    },
+    {
+      "path": "runtime-data.js",
+      "size": 438934,
+      "sha256": "d4bf048d4cef9c60e5ddd7e1848320f35dda743a3b924aff7c910194d1dda7e8"
+    }
+  ]
+}

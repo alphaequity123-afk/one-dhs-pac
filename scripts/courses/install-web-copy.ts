@@ -175,10 +175,10 @@ function asRead(text: string): string {
 
 /**
  * Owner rule, 2026-12-22: in neither application does "director" follow "equity" or "division". The course's team
- * example has a "senior manager". Each place a text breaks that rule, with the words around it.
+ * example has a "manager" (the owner dropped "senior" the same day, so that is refused too). Each place a text breaks that rule, with the words around it.
  */
 export function retiredTitles(text: string): string[] {
-  const placesIn = (form: string) => [...form.matchAll(/\b(?:equity|division)[ \t\u00a0_-]*directors?\b/gi)]
+  const placesIn = (form: string) => [...form.matchAll(/\b(?:(?:equity|division)[ \t\u00a0_-]*directors?|senior[ \t\u00a0_-]*managers?)\b/gi)]
     .map(found => form.slice(Math.max(0, found.index - 50), found.index + found[0].length + 50).replace(/\s+/g, " ").trim());
   // As a reader meets it first. The text as it is written is searched as well, in case removing tags removed the place.
   const read = placesIn(asRead(text));

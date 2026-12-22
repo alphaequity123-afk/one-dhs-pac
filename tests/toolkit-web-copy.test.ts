@@ -188,7 +188,7 @@ const PAGE = '<!doctype html><html lang="en"><head><script src="lib/dist/25ae183
 const packed = (words: object) => `__jsonp("runtime-data.js","${Buffer.from(JSON.stringify(words).replace(/</g, "\\u003c").replace(/>/g, "\\u003e")).toString("base64")}");\r\n`;
 const lessons = (said: string) => ({ course: { title: "DHS Equity Analysis Toolkit", lessons: Array.from({ length: 14 }, (_, lesson) => ({ title: `Lesson ${lesson + 1}`, text: `<p>The program manager drafts the step.</p><p><strong>${said}:</strong> Who was not in the room?</p>` })) } });
 const COPY: Record<string, string> = {
-  "index.html": PAGE, "runtime-data.js": packed(lessons("Senior manager")), "lib/dist/25ae1839.js": "one();", "lib/rise/edbbb53e.js": "two();", "lib/sandbox/sandbox.html": "<p>frame</p>",
+  "index.html": PAGE, "runtime-data.js": packed(lessons("Manager")), "lib/dist/25ae1839.js": "one();", "lib/rise/edbbb53e.js": "two();", "lib/sandbox/sandbox.html": "<p>frame</p>",
   "assets/lesson-01.mp3": "sound", "assets/Equity-Analysis-Planning-.docx": "sheet", "dhs/course.css": "body{}", "dhs/logo.webp": "logo", "dhs/logo-2x.webp": "logo twice the size",
 };
 /** The two titles the owner retired, put together here so this file does not itself use them. */
@@ -326,7 +326,7 @@ describe("the installer", () => {
     const [equity, division] = RETIRED;
     for (const text of [`Ask your ${equity.toLowerCase()}.`, `${division}s meet monthly`, `<strong>${division}:</strong> yes`, equity.replace(" ", "\\u00a0"), division.replace(" ", "-")]) expect(retiredTitles(text), text).toHaveLength(1);
     // A heading and the paragraph after it, a subdivision's directory, and the people the course does name.
-    for (const text of [`<h2>${equity.split(" ")[0]}</h2><p>Directors and managers`, "the subdivision directory", "an equity professional, a senior manager and a director of a county agency"]) expect(retiredTitles(text), text).toEqual([]);
+    for (const text of [`<h2>${equity.split(" ")[0]}</h2><p>Directors and managers`, "the subdivision directory", "an equity professional, a manager and a director of a county agency"]) expect(retiredTitles(text), text).toEqual([]);
   });
 
   it("leaves the served copy and its list as they were when the new copy cannot be written", () => {

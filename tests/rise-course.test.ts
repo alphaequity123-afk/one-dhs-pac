@@ -67,10 +67,10 @@ const READ = /^(?:items\[\d+\]\.)?(?:title|paragraph|description|heading|caption
 /**
  * Two Rise typing slips, corrected in the copy, and one place where the export runs the end of a list into the next
  * paragraph. The owner's wording also differs from the export in one way: the team example's "division director" is a
- * "senior manager" (2026-12-22).
+ * "manager" (2026-12-22; first "senior manager", then simply "manager").
  */
 const corrected = (t: string) =>
-  t.replace(/division director/g, "senior manager").replace(/Division director/g, "Senior manager").replace("ScExampleenario: ", "Example: ").replace("scexampleenario-based", "example-based").replace("as a resultFor each", "as a result / For each");
+  t.replace(/division director/g, "manager").replace(/Division director/g, "Manager").replace("ScExampleenario: ", "Example: ").replace("scexampleenario-based", "example-based").replace("as a resultFor each", "as a result / For each");
 
 describe("One DSD's Rise copy of the Equity Analysis Toolkit course", () => {
   it("has the fourteen lessons of the Rise course, with the same titles in the same order", () => {
@@ -245,8 +245,10 @@ describe("One DSD's Rise copy of the Equity Analysis Toolkit course", () => {
   it("uses none of the retired words and names no one", () => {
     for (const [name, source] of [["course", json], ["rise.ts", script], ["rise.css", look]] as const) {
       expect(source, name).not.toMatch(/equity directors?\b/i);
-      // Owner, 2026-12-22: the team example's senior leader is a "senior manager", never a "division director".
+      // Owner, 2026-12-22: the team example's senior leader is a "manager", never a "division director".
       expect(source, name).not.toMatch(/division directors?\b/i);
+      // Owner, later the same day: just "manager"; "senior manager" is retired from this course too.
+      expect(source, name).not.toMatch(/senior managers?\b/i);
       expect(source, name).not.toMatch(/Equity and Inclusion Operations Consultant/i);
       expect(source, name).not.toMatch(/scenarios?\b|fictional|\bpilot|digital twin/i);
       // No line about systems, signing in or being tracked. (The course itself speaks of protecting people's privacy
