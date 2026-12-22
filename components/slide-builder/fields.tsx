@@ -1,0 +1,215 @@
+"use client";
+
+/**
+ * The Slide builder's form pieces: fields that change the course as the owner types or when they leave a number
+ * field, a confirm-style dialog, and a menu button. Each field has a visible label, shows why a change was not made
+ * next to it, and keeps its own text while the owner types, so a refused value never jumps back mid-word.
+ */
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { WORDS } from "@/lib/slides/builder-words";
+
+/** A change the editor tried: null when it was made, or the reason it was not. */
+export type Tried = string | null;
+
+export function Problem({ id, text }: { id: string; text: string | null }) {
+  return text ? <p className="sb-problem" id={id}>{text}</p> : null;
+}
+
+/**
+ * A whole-number field that changes the course when the owner presses Enter or leaves it. A refused value shows its
+ * reason and the field goes back to the number the course has.
+ */
+export function NumberField({ label, value, onCommit, disabled, help, min, max }: {
+  label: string; value: number; onCommit: (value: number) => Tried; disabled?: boolean; help?: string; min?: number; max?: number;
+}) {
+  const id = useId();
+  const [text, setText] = useState(String(value));
+  const [problem, setProblem] = useState<string | null>(null);
+  const editing = useRef(false);
+  useEffect(() => { if (!editing.current) setText(String(value)); }, [value]);
+  const commit = () => {
+    editing.current = false;
+    const trimmed = text.trim();
+    if (trimmed === String(value)) { setProblem(null); return; }
+    const number = Number(trimmed);
+    if (!/^-?\d+$/.test(trimmed) || !Number.isSafeInteger(number)) {
+      setProblem(`${WORDS.refused.whole} ${WORDS.refused.nothing}`);
+      setText(String(value));
+      return;
+    }
+    const tried = onCommit(number);
+    setProblem(tried);
+    if (tried) setText(String(value));
+  };
+  const describedBy = [problem ? `${id}-problem` : "", help ? `${id}-help` : ""].filter(Boolean).join(" ") || undefined;
+  return <div className="sb-field sb-number">
+    <label htmlFor={id}>{label}</label>
+    <input id={id} type="text" inputMode="numeric" value={text} disabled={disabled} aria-invalid={problem ? true : undefined} aria-describedby={describedBy}
+      data-min={min} data-max={max}
+      onFocus={() => { editing.current = true; }}
+      onChange={event => { editing.current = true; setText(event.target.value); }}
+      onBlur={commit}
+      onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); commit(); editing.current = true; } }} />
+    {help ? <p className="sb-help" id={`${id}-help`}>{help}</p> : null}
+    <Problem id={`${id}-problem`} text={problem} />
+  </div>;
+}
+
+/**
+ * A text field that changes the course as the owner types; all the typing in one visit to the field is one step of
+ * Undo. Words that cannot be kept (an empty title, say) stay in the field with the reason beside it.
+ */
+export function TextField({ label, value, onType, onDone, multiline, help, rows, disabled, required }: {
+  label: string; value: string; onType: (text: string) => Tried; onDone: () => void; multiline?: boolean; help?: string; rows?: number; disabled?: boolean; required?: boolean;
+}) {
+  const id = useId();
+  const [text, setText] = useState(value);
+  const [problem, setProblem] = useState<string | null>(null);
+  const editing = useRef(false);
+  useEffect(() => { if (!editing.current) setText(value); }, [value]);
+  const change = (next: string) => {
+    editing.current = true;
+    setText(next);
+    setProblem(onType(next));
+  };
+  const leave = () => {
+    editing.current = false;
+    onDone();
+    if (problem) { setText(value); setProblem(null); }
+  };
+  const describedBy = [problem ? `${id}-problem` : "", help ? `${id}-help` : ""].filter(Boolean).join(" ") || undefined;
+  const common = { id, value: text, disabled, "aria-invalid": problem ? true : undefined, "aria-describedby": describedBy, "aria-required": required || undefined, onBlur: leave };
+  return <div className="sb-field">
+    <label htmlFor={id}>{label}</label>
+    {multiline
+      ? <textarea {...common} rows={rows ?? 3} onChange={event => change(event.target.value)} />
+      : <input {...common} type="text" onChange={event => change(event.target.value)} />}
+    {help ? <p className="sb-help" id={`${id}-help`}>{help}</p> : null}
+    <Problem id={`${id}-problem`} text={problem} />
+  </div>;
+}
+
+export function SelectField<T extends string>({ label, value, options, onChoose, help, disabled }: {
+  label: string; value: T; options: { value: T; label: string }[]; onChoose: (value: T) => Tried; help?: string; disabled?: boolean;
+}) {
+  const id = useId();
+  const [problem, setProblem] = useState<string | null>(null);
+  return <div className="sb-field">
+    <label htmlFor={id}>{label}</label>
+    <select id={id} value={value} disabled={disabled} aria-describedby={[problem ? `${id}-problem` : "", help ? `${id}-help` : ""].filter(Boolean).join(" ") || undefined}
+      onChange={event => setProblem(onChoose(event.target.value as T))}>
+      {options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+    </select>
+    {help ? <p className="sb-help" id={`${id}-help`}>{help}</p> : null}
+    <Problem id={`${id}-problem`} text={problem} />
+  </div>;
+}
+
+export function CheckField({ label, checked, onToggle, help, disabled }: { label: string; checked: boolean; onToggle: (checked: boolean) => Tried; help?: string; disabled?: boolean }) {
+  const id = useId();
+  const [problem, setProblem] = useState<string | null>(null);
+  return <div className="sb-check">
+    <input id={id} type="checkbox" checked={checked} disabled={disabled} onChange={event => setProblem(onToggle(event.target.checked))}
+      aria-describedby={[problem ? `${id}-problem` : "", help ? `${id}-help` : ""].filter(Boolean).join(" ") || undefined} />
+    <label htmlFor={id}>{label}</label>
+    {help ? <p className="sb-help" id={`${id}-help`}>{help}</p> : null}
+    <Problem id={`${id}-problem`} text={problem} />
+  </div>;
+}
+
+/** A group of colour choices, each a radio button with the colour's name. */
+export function SwatchField({ legend, value, options, onChoose }: {
+  legend: string; value: string | null; options: { value: string | null; label: string; hex?: string }[]; onChoose: (value: string | null) => Tried;
+}) {
+  const name = useId();
+  const [problem, setProblem] = useState<string | null>(null);
+  return <fieldset className="sb-swatches">
+    <legend>{legend}</legend>
+    <div className="sb-swatch-row">
+      {options.map(option => {
+        const id = `${name}-${option.value ?? "none"}`;
+        return <div className="sb-swatch" key={id}>
+          <input type="radio" id={id} name={name} checked={value === option.value} onChange={() => setProblem(onChoose(option.value))} />
+          <label htmlFor={id}><span className="sb-swatch-chip" style={{ background: option.hex ?? "transparent" }} aria-hidden="true" />{option.label}</label>
+        </div>;
+      })}
+    </div>
+    <Problem id={`${name}-problem`} text={problem} />
+  </fieldset>;
+}
+
+/** A modal dialog with a heading, made with the browser's own <dialog>, so focus stays inside and Esc closes it. */
+export function Dialog({ open, title, onClose, children, describedBy }: { open: boolean; title: string; onClose: () => void; children: ReactNode; describedBy?: string }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const headingId = useId();
+  const returnTo = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (open && !dialog.open) {
+      returnTo.current = document.activeElement as HTMLElement | null;
+      dialog.showModal();
+    } else if (!open && dialog.open) {
+      dialog.close();
+    }
+  }, [open]);
+  return <dialog ref={ref} className="sb-dialog" aria-labelledby={headingId} aria-describedby={describedBy}
+    onClose={() => { onClose(); const back = returnTo.current; if (back && back.isConnected) back.focus(); }}
+    onCancel={event => { event.preventDefault(); onClose(); }}>
+    {open ? <>
+      <h2 id={headingId}>{title}</h2>
+      {children}
+    </> : null}
+  </dialog>;
+}
+
+export type MenuItem = { label: string; onSelect: () => void; disabled?: boolean };
+
+/**
+ * A button that opens a short menu. Arrow keys move through the items, Enter chooses, Esc closes and returns to the
+ * button.
+ */
+export function MenuButton({ label, items, className }: { label: string; items: MenuItem[]; className?: string }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const button = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLUListElement>(null);
+  const focusItem = (index: number) => {
+    const entries = menu.current?.querySelectorAll<HTMLButtonElement>("[role=menuitem]:not([aria-disabled=true])");
+    if (!entries?.length) return;
+    entries[(index + entries.length) % entries.length].focus();
+  };
+  useEffect(() => { if (open) focusItem(0); }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const away = (event: PointerEvent) => {
+      if (!menu.current?.contains(event.target as Node) && !button.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [open]);
+  const close = (refocus = true) => { setOpen(false); if (refocus) button.current?.focus(); };
+  const onKey = (event: KeyboardEvent<HTMLUListElement>) => {
+    const entries = [...(menu.current?.querySelectorAll<HTMLButtonElement>("[role=menuitem]:not([aria-disabled=true])") ?? [])];
+    const at = entries.indexOf(document.activeElement as HTMLButtonElement);
+    if (event.key === "ArrowDown") { event.preventDefault(); focusItem(at + 1); }
+    else if (event.key === "ArrowUp") { event.preventDefault(); focusItem(at - 1); }
+    else if (event.key === "Home") { event.preventDefault(); focusItem(0); }
+    else if (event.key === "End") { event.preventDefault(); focusItem(-1); }
+    else if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); close(); }
+    else if (event.key === "Tab") { close(false); }
+  };
+  return <div className={`sb-menu ${className ?? ""}`}>
+    <button ref={button} type="button" className="sb-button sb-menu-button" aria-haspopup="menu" aria-expanded={open} aria-controls={open ? id : undefined}
+      onClick={() => setOpen(value => !value)}
+      onKeyDown={event => { if (event.key === "ArrowDown" && !open) { event.preventDefault(); setOpen(true); } }}>
+      <span aria-hidden="true">More</span><span className="sr-only">{label}</span>
+    </button>
+    {open ? <ul ref={menu} id={id} role="menu" aria-label={label} className="sb-menu-list" onKeyDown={onKey}>
+      {items.map(item => <li role="none" key={item.label}>
+        <button type="button" role="menuitem" aria-disabled={item.disabled || undefined} tabIndex={-1}
+          onClick={() => { if (item.disabled) return; close(); item.onSelect(); }}>{item.label}</button>
+      </li>)}
+    </ul> : null}
+  </div>;
+}

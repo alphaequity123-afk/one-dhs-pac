@@ -273,6 +273,23 @@ function drawPanel(panel: LearnerPanel, context: DrawContext, reached: readonly 
   return node;
 }
 
+/**
+ * Objects are drawn in reading order, but they stack in the order the slide lists them: back to front. Panels sit
+ * above the slide's own objects.
+ */
+function stackObjects(stage: HTMLElement, slide: LearnerSlide): void {
+  const stack = (objects: readonly { id: string }[]) => objects.forEach((object, index) => {
+    const node = stage.querySelector<HTMLElement>(`[data-object="${object.id}"]`);
+    if (node) node.style.zIndex = String(index + 1);
+  });
+  stack(slide.objects);
+  slide.panels.forEach((panel, index) => {
+    const node = stage.querySelector<HTMLElement>(`[data-panel="${panel.id}"]`);
+    if (node) node.style.zIndex = String(slide.objects.length + 1 + index);
+    stack(panel.objects);
+  });
+}
+
 /** Shown on the stage, left out of the reading order and of reading view. */
 function decorative(node: HTMLElement): HTMLElement {
   node.classList.add('decor');
@@ -322,6 +339,7 @@ function drawSlide(container: HTMLElement, slide: LearnerSlide, options: DrawOpt
     }
   }
   for (const panel of slide.panels) if (!drawn.has(panel.id)) stage.append(drawPanel(panel, context, slide.order.filter(entry => panelOf.get(entry) === panel)));
+  stackObjects(stage, slide);
   if (context.inert) stage.inert = true;
   container.replaceChildren(stage);
   return stage;
