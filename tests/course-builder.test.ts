@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { course as courseSchema, toolkitCourse, type Block } from "@/lib/courses/schema";
+import { course as courseSchema, pictureAddress, toolkitCourse, type Block } from "@/lib/courses/schema";
 import { apply, BACKGROUNDS, FILE_FORMAT, isStarter, isToAdd, newCourse, openFile, plannedRecording, STARTER, starterBlock, toCourse, toFile, validate, type Action, type Draft, type Kind, type Target } from "@/lib/courses/builder/draft";
 import { EVERY_KIND, GROUPS, KINDS, kindEntry, type Field } from "@/lib/courses/builder/kinds";
 import { checks, headingLevels, RULE_NAME, titleNotes } from "@/lib/courses/builder/checks";
@@ -114,7 +114,7 @@ describe("Writing a course in the builder", () => {
     expect(all.course.lessons[0].blocks.map(entry => entry.block.kind)).toEqual(["text", ...kinds]);
     // A photograph, recording or document that is still to be added is marked, never passed off as a file.
     const image = starterBlock("image", "x") as Extract<Block, { kind: "image" }>;
-    expect(isToAdd(image.photo.base)).toBe(true);
+    expect(isToAdd(pictureAddress(image.photo))).toBe(true);
     // A spoken introduction is optional, so a new lesson starts without one (owner decision).
     expect(draft.course.lessons[0].introduction).toBeUndefined();
   });
@@ -194,7 +194,7 @@ describe("Writing a course in the builder", () => {
     const blocks = draft.course.lessons[0].blocks.map(entry => entry.block);
     const [photo, copy] = blocks.filter(block => block.kind === "image");
     expect(photo.photo).toEqual(chosen);
-    expect(isToAdd(copy.photo.base)).toBe(true);
+    expect(isToAdd(pictureAddress(copy.photo))).toBe(true);
     const sounds = blocks.filter(block => block.kind === "recording").map(block => block.recording.src);
     expect(sounds).toHaveLength(2);
     expect(new Set(sounds).size).toBe(2);
@@ -362,7 +362,10 @@ describe("The checks an author sees", () => {
     expect(checks(draft, media)).toEqual([]);
     draft = must(draft, { type: "set", target: lesson, path: ["introduction"], value: plannedRecording("Introduction", "lesson-1-introduction") });
     expect(checks(draft, media).map(item => item.rule).sort()).toEqual(["file", "transcript"]);
+    // A transcript of a few words for a recording of more than half a minute looks short.
     draft = must(draft, { type: "set", target: lesson, path: ["introduction"], value: { title: "Introduction", src: media.recordings[0].src, seconds: media.recordings[0].seconds, transcript: ["The words that are spoken."] } });
+    expect(checks(draft, media).map(item => item.message)).toEqual([`The transcript looks short for a ${media.recordings[0].seconds < 60 ? `${media.recordings[0].seconds}-second` : `${Math.round(media.recordings[0].seconds / 60)}-minute`} recording. Check that it has every word spoken.`]);
+    draft = must(draft, { type: "set", target: lesson, path: ["introduction", "transcript", 0], value: Array.from({ length: Math.ceil(media.recordings[0].seconds / 2) }, () => "word").join(" ") });
     expect(checks(draft, media)).toEqual([]);
     draft = must(draft, { type: "set", target: lesson, path: ["introduction", "src"], value: "/equity-toolkit-player/audio/not-there.mp3" });
     expect(checks(draft, media).map(item => item.rule)).toEqual(["file"]);

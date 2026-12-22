@@ -23,7 +23,7 @@ const coverLayout=C.cover&&C.coverLayout!=='none'?C.coverLayout==='above'?'above
 const hero=()=>{
  const c=C.cover;if(!c||coverLayout==='none')return '';
  const size=`alt="${esc(c.alt)}" width="${c.width}" height="${c.height}" fetchpriority="high"`;
- if('src' in c)return `<img class="hero" src="${esc(at(c.src))}" ${size}>`;
+ if('src' in c)return `<img class="hero" src="${esc(at(c.src))}" ${size}${c.focus?` style="object-position:${c.focus}"`:''}>`;
  const base=esc(at(c.base));
  return `<img class="hero" src="${base}-1600.webp" srcset="${[960,1600,2560].map(w=>`${base}-${w}.webp ${w}w`).join(', ')}" sizes="${coverLayout==='above'?'100vw':'(max-width: 960px) 100vw, 60vw'}" ${size}${c.focus?` style="object-position:${c.focus}"`:''}>`;
 };
@@ -127,8 +127,9 @@ function renderBlock(b: Block,i: number,n: number){
  case 'useAtWork':return `<div class="tool-banner"><div class="eyebrow">Apply it at work</div><h2>${esc(b.step)}</h2>${para(b.text)}<div class="row">${C.full?`<a class="primary" href="#analysis-${b.toolStep}">Open analysis tool</a>`:external(b.tool,b.href)}${(b.also||[]).map(x=>B.length&&x.href==='/minnesota-communities'?'<a href="#briefs">Cultural briefs</a>':routes[x.href]==='#overview'?'<a href="#overview">Course overview</a>':external(x.label,x.href)).join('')}</div></div>`;
  default:return b satisfies never
  }}
-/** A photograph across the full width of the page. The browser picks the size that suits the screen. */
-function band(p: Photo){
+/** A photograph across the full width of the page. The browser picks the size that suits the screen; a picture kept in one size is drawn as it is. */
+function band(p: Photo | Picture){
+ if('src' in p)return `<figure class="band"><img src="${esc(at(p.src))}" alt="${esc(p.alt)}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async"${p.focus?` style="object-position:${p.focus}"`:''}></figure>`;
  const set=(type: string,widths: number[])=>widths.map(w=>`${at(p.base)}-${w}.${type} ${w}w`).join(', '),sizes='(max-width: 960px) 100vw, 80vw';
  return `<figure class="band"><picture><source type="image/avif" srcset="${set('avif',[960,1600,2560,3840])}" sizes="${sizes}"><img src="${at(p.base)}-1600.webp" srcset="${set('webp',[960,1600,2560])}" sizes="${sizes}" alt="${esc(p.alt)}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async"${p.focus?` style="object-position:${p.focus}"`:''}></picture></figure>`
 }

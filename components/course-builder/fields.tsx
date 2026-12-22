@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import type { Cover, Photo, Recording } from "@/lib/courses/schema";
+import { pictureAddress, type Cover, type Photo, type Recording } from "@/lib/courses/schema";
 import { estimateSeconds, isStarter, isToAdd, TO_ADD, type Action, type Path, type Target } from "@/lib/courses/builder/draft";
 import type { Field } from "@/lib/courses/builder/kinds";
 import { focusSoon, useBuilder } from "./context";
@@ -287,7 +287,7 @@ export function Parts({ target, base, value, fields, root, name }: { target: Tar
         </Items>;
       }
       case "photo": {
-        const used = new Set(draft.course.lessons.flatMap(lesson => lesson.blocks.flatMap(entry => entry.block.kind === "image" ? [entry.block.photo.base] : [])));
+        const used = new Set(draft.course.lessons.flatMap(lesson => lesson.blocks.flatMap(entry => entry.block.kind === "image" ? [pictureAddress(entry.block.photo)] : [])));
         return <PhotoField key={field.key} target={target} path={path} value={at as Photo} used={used} name="Photograph"
           set={photo => { const r = edit({ type: "set", target, path, value: photo }); return { ok: r.ok, message: r.message }; }} />;
       }

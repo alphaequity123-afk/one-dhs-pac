@@ -3,7 +3,7 @@
 export const escapeXml = (value: string) => value.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 /** The format's own definition files. They sit beside the manifest, as SCORM 1.2 asks. */
-export const SCORM_DEFINITIONS = ["adlcp_rootv1p2.xsd", "ims_xml.xsd", "imscp_rootv1p1p2.xsd"];
+export const SCORM_DEFINITIONS = ["adlcp_rootv1p2.xsd", "ims_xml.xsd", "imscp_rootv1p1p2.xsd"] as const;
 
 /** A title in the manifest holds at most this many characters; a longer course title is cut here. */
 export const TITLE_LIMIT = 200;

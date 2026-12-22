@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { crc32, inflateRawSync } from "node:zlib";
 import { afterAll, describe, expect, it } from "vitest";
 import { course } from "../lib/courses/schema";
-import { courseFiles, coursePackages, exportCourse, readCourse } from "../scripts/courses/export";
+import { courseFiles, coursePackages, exportCourse, NODE_ZIP, readCourse } from "../scripts/courses/export";
 import { manifest } from "../scripts/courses/package/manifest";
 import { zip } from "../scripts/courses/package/zip";
 
@@ -56,7 +56,7 @@ describe("course exporter", () => {
   });
 
   it("gives the same bytes every time", () => {
-    expect(zip(coursePackages("small", base).scorm).equals(zip(coursePackages("small", base).scorm))).toBe(true);
+    expect(Buffer.from(zip(coursePackages("small", base).scorm, NODE_ZIP)).equals(Buffer.from(zip(coursePackages("small", base).scorm, NODE_ZIP)))).toBe(true);
   });
 
   it("holds every file the page and its styles load, all beside the page", () => {
@@ -79,7 +79,7 @@ describe("course exporter", () => {
   });
 
   it("names no course in the exporter's own code", () => {
-    for (const file of ["export.ts", "package/page.ts", "package/manifest.ts", "package/zip.ts", "package/copy.css"]) expect(readFileSync(`scripts/courses/${file}`, "utf8"), file).not.toMatch(/equity-analysis-toolkit|Equity Analysis/);
+    for (const file of ["scripts/courses/export.ts", "scripts/courses/package/page.ts", "scripts/courses/package/manifest.ts", "scripts/courses/package/zip.ts", "public/course-copy/copy.css", "lib/courses/engine/packages.ts"]) expect(readFileSync(file, "utf8"), file).not.toMatch(/equity-analysis-toolkit|Equity Analysis/);
     for (const file of ["copy.ts", "scorm.ts"]) expect(readFileSync(`browser/course-copy/${file}`, "utf8"), file).not.toMatch(/equity/i);
   });
 
@@ -138,7 +138,7 @@ describe("SCORM 1.2 manifest", () => {
 
 describe("zip writer", () => {
   it("refuses names that are not safe on every system", () => {
-    for (const name of ["a\\b", "/a", "../a", "a//b", "a b"]) expect(() => zip([{ name, data: Buffer.from("") }]), name).toThrow("not a safe file name");
-    expect(() => zip([{ name: "a", data: Buffer.from("") }, { name: "A", data: Buffer.from("") }])).toThrow("Two files");
+    for (const name of ["a\\b", "/a", "../a", "a//b", "a b"]) expect(() => zip([{ name, data: Buffer.from("") }], NODE_ZIP), name).toThrow("not a safe file name");
+    expect(() => zip([{ name: "a", data: Buffer.from("") }, { name: "A", data: Buffer.from("") }], NODE_ZIP)).toThrow("Two files");
   });
 });

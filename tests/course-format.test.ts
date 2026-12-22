@@ -59,7 +59,8 @@ describe("The Equity Analysis Toolkit course", () => {
   });
 
   it("shows one photograph in each of lessons 1 to 13, never the same one twice", () => {
-    const photos = course.lessons.map(l => l.blocks.flatMap(b => b.kind === "image" ? [b.photo] : []));
+    // Every photograph in this course is kept in several sizes.
+    const photos = course.lessons.map(l => l.blocks.flatMap(b => b.kind === "image" && "base" in b.photo ? [b.photo] : []));
     expect(photos.map(p => p.length)).toEqual([...Array(13).fill(1), 0]);
     const all = photos.flat();
     expect(new Set(all.map(p => p.base)).size).toBe(13);

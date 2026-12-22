@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useWorkspaceStorage } from "@/components/use-workspace-storage";
 import { apply, newCourse, openFile, toFile, type Action, type CourseFile, type Draft } from "@/lib/courses/builder/draft";
 import { checks as runChecks, RULE_NAME, summary, type Check, type ContrastFinding, type Media, type Rule } from "@/lib/courses/builder/checks";
+import { pictureAddress } from "@/lib/courses/schema";
 import {
   addCourse, CHANGED_MESSAGE, changedSinceDownload, copyCourse, deleteCourse, draftOf, fileId, fileName, fileText, fingerprint, isQuotaError, keepCourse,
   keepVersion, listed, markDownloaded, moveDraft, newId, openStore, replaceCourse, restoreVersion, ROOM_MESSAGE, shortOfRoom, undoRestore,
@@ -241,7 +242,7 @@ export function CourseBuilder({ media }: { media: Media }) {
     const result = apply(now.draft, action);
     if (result.refused) return { ok: false, message: result.refused, draft: now.draft };
     // Typing in one place is one step to undo, not one for every letter.
-    const merge = action.type === "cover" ? JSON.stringify(["cover", action.photo?.base, action.photo?.focus]) : action.type === "set" || action.type === "renameSection" ? JSON.stringify([action.type, "target" in action ? action.target : "", "path" in action ? action.path : action.index]) : "";
+    const merge = action.type === "cover" ? JSON.stringify(["cover", action.photo && pictureAddress(action.photo), action.photo?.focus]) : action.type === "set" || action.type === "renameSection" ? JSON.stringify([action.type, "target" in action ? action.target : "", "path" in action ? action.path : action.index]) : "";
     const time = Date.now();
     const joins = merge !== "" && merge === now.merge && time - now.at < 3000;
     const next: History = { draft: result.draft, past: joins ? now.past : [...now.past.slice(-49), now.draft], future: [], merge, at: time };
