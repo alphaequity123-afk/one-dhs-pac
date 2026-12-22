@@ -102,7 +102,7 @@
         button.hidden = true;
         notice('');
         document.title = window.COURSE.title;
-        byId('view')!.innerHTML = `<div class="wrap copy-closed"><h1 tabindex="-1">${saved ? 'Your progress is saved' : 'Your progress may not be saved'}</h1><p>${saved ? 'You can close this window. When you open the course again, it starts where you left off.' : 'The learning system did not confirm it. Close this window and open the course again to check.'}</p></div>`;
+        byId('view')!.innerHTML = `<div class="wrap copy-closed"><h1 tabindex="-1">${saved ? 'Your progress is saved' : 'Your progress may not be saved'}</h1><p>${saved ? 'You can close this window. Your place and your finished lessons will be here when you open the course again.' : 'The learning system did not confirm it. Close this window and open the course again to check.'}</p></div>`;
         document.querySelector<HTMLElement>('.copy-closed h1')!.focus();
         // Going back to a lesson after leaving starts a new visit.
         addEventListener('hashchange', () => location.reload());

@@ -9,8 +9,9 @@ course on One DSD (`/learn/equity-toolkit`) is the first course kept in it.
 | A course's words, questions and media addresses | `data/courses/<course>.json` |
 | Check a course and write the script its player loads | `node scripts/courses/build.ts` (`--check` only checks) |
 | Make the web sizes of the photographs | `node scripts/courses/photos.ts` |
-| The player | `browser/equity-toolkit-player/app.ts`, `public/equity-toolkit-player/style.css` |
+| The player | `browser/equity-toolkit-player/app.ts` (the cultural briefs beside it: `brief-pages.ts`), `public/equity-toolkit-player/style.css` |
 | Tests | `tests/course-format.test.ts` |
+| Make a web copy and a SCORM file from a course | [COURSE-ENGINE.md](COURSE-ENGINE.md) |
 
 ## Editing the course
 
@@ -18,6 +19,11 @@ Change `data/courses/equity-analysis-toolkit.json`, then run `node scripts/cours
 lesson and block at fault if something does not fit the format: an unknown field, a missing transcript, a question
 without one answer that fits, a photograph used twice. Never edit `public/equity-toolkit-player/course-data.js`; the
 tests stop when it does not match the JSON.
+
+## What a course holds
+
+`title`, `summary`, `description`, `outcomes`, `sources`, `sections` and `lessons`. Optional: `shortTitle`, shown on the
+cover and beside the lessons, and `cover`, the picture on the first page.
 
 ## What a lesson holds
 
