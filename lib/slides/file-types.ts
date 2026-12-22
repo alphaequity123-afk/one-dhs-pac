@@ -5,9 +5,10 @@
  *
  * Also the size of a picture (JPEG, PNG, WebP, AVIF) and the length of a recording (MP3, M4A), read from the file.
  *
- * Imports here are relative, so scripts can load this file with Node as it is.
+ * Nothing here needs Node: every file is read as plain bytes (a Uint8Array), so the same checks run on a server, in a
+ * script and in a page. Imports here are relative, so scripts can load this file with Node as it is.
  */
-import { avifSize, mp3Seconds } from "../courses/builder/media.ts";
+import { mp3Seconds } from "../courses/builder/in-file.ts";
 import { srtToVtt } from "./captions.ts";
 
 export type MediaKind = "picture" | "audio" | "captions" | "document";
@@ -106,8 +107,22 @@ export function pictureSize(data: Uint8Array, type: string): { width: number; he
     }
     return null;
   }
-  if (type === "image/avif") return avifSize(Buffer.from(data.buffer, data.byteOffset, data.byteLength));
+  if (type === "image/avif") return avifSize(data);
   return null;
+}
+
+/** Width and height of an AVIF picture, from its image-size boxes ("ispe"): the widest one, which is the picture itself. */
+export function avifSize(data: Uint8Array): { width: number; height: number } | null {
+  const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  let best: { width: number; height: number } | null = null;
+  // "ispe" is i, s, p, e: 0x69 0x73 0x70 0x65. The box's two numbers follow its four bytes of version and flags.
+  for (let at = data.indexOf(0x69); at >= 0 && at + 16 <= data.length; at = data.indexOf(0x69, at + 1)) {
+    if (data[at + 1] !== 0x73 || data[at + 2] !== 0x70 || data[at + 3] !== 0x65) continue;
+    const size = { width: view.getUint32(at + 8), height: view.getUint32(at + 12) };
+    if (!best || size.width > best.width) best = size;
+    at += 3;
+  }
+  return best;
 }
 
 /** The length of an M4A recording, from its movie header. */
@@ -130,7 +145,7 @@ export function m4aSeconds(data: Uint8Array): number | null {
 
 /** The length of a recording in seconds, to three places. */
 export function audioSeconds(data: Uint8Array, type: string): number | null {
-  const seconds = type === "audio/mpeg" ? mp3Seconds(Buffer.from(data.buffer, data.byteOffset, data.byteLength)) : m4aSeconds(data);
+  const seconds = type === "audio/mpeg" ? mp3Seconds(data) : m4aSeconds(data);
   return seconds && seconds > 0 ? Math.round(seconds * 1000) / 1000 : null;
 }
 

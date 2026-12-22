@@ -3,8 +3,9 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import * as core from "../lib/slides/import-script";
 import { checkSlideFile, type Slide, type SlideObject } from "../lib/slides/schema";
-import { importChecked, importScript, KIND_DESIGNS, namedChoice, readScript, reportText, type ScriptSlide } from "../scripts/slides/import-script";
+import { folderRecordings, importChecked, importScript, KIND_DESIGNS, namedChoice, readScript, reportText, type ScriptSlide } from "../scripts/slides/import-script";
 import { playerEntries } from "../scripts/slides/page";
 
 const folder = join(process.cwd(), "tests/fixtures/slides/toolkit-script");
@@ -160,5 +161,53 @@ describe("importing a slide-by-slide script", () => {
     } finally {
       rmSync(out, { recursive: true, force: true });
     }
+  });
+
+  describe("the importer itself, which reads no file", () => {
+    it("lists the recordings a script names, once each", () => {
+      expect(core.recordingsNamed(lessons)).toEqual(["audio/organizational-culture/c1.mp3", "intros/lesson-02-intro.mp3"]);
+      expect(core.recordingsNamed([])).toEqual([]);
+    });
+
+    it("asks the caller's lookup for each recording, and uses what it answers", () => {
+      const asked: string[] = [];
+      const made = core.importChecked(lessons, {
+        title: "Example script course",
+        recording: name => {
+          asked.push(name);
+          return name === "intros/lesson-02-intro.mp3" ? { src: "bucket:0f5d7c1e9a3b24680f5d7c1e9a3b24680f5d7c1e9a3b24680f5d7c1e9a3b2468.m4a", type: "audio/mp4", bytes: 4321, seconds: 6.5 } : null;
+        },
+      });
+      expect(asked).toEqual(["audio/organizational-culture/c1.mp3", "intros/lesson-02-intro.mp3"]);
+      const made2 = made.file.course.sections.flatMap(section => section.slides);
+      const found = made2[scriptSlides.findIndex(script => script.id === "L2-S01")], missing = made2[0];
+      expect(made.file.course.media.find(m => m.id === found.narration?.media)).toEqual({ id: found.narration!.media, kind: "audio", src: "bucket:0f5d7c1e9a3b24680f5d7c1e9a3b24680f5d7c1e9a3b24680f5d7c1e9a3b2468.m4a", type: "audio/mp4", bytes: 4321, seconds: 6.5 });
+      expect(made.file.course.media.find(m => m.id === found.narration?.captions)!.cues!.at(-1)!.end).toBeCloseTo(6.5, 3);
+      expect(missing.narration?.media).toBeUndefined();
+      expect(missing.authorNote).toContain("reuse_audio: audio/organizational-culture/c1.mp3 (not found)");
+      expect(made.report.recordings).toEqual({ found: 1, toAdd: 1, none: scriptSlides.length - 2 });
+    });
+
+    it("with no lookup, notes every named recording as one to add", () => {
+      const made = core.importChecked(lessons, { title: "Example script course" });
+      expect(made.file.course.media).toEqual([]);
+      expect(made.report.recordings).toEqual({ found: 0, toAdd: 2, none: scriptSlides.length - 2 });
+      expect(made.report.notes.filter(entry => entry.note.startsWith("Recording to add:")).map(entry => entry.slide)).toEqual(["L1-S01", "L2-S01"]);
+    });
+
+    it("makes the course the command line makes, given the lookup the command line uses", () => {
+      const lookup = folderRecordings(join(process.cwd(), "public"));
+      expect(core.importChecked(lessons, { title: "Example script course", recording: lookup })).toEqual({ file, report });
+      expect(lookup("audio/organizational-culture/c1.mp3")).toMatchObject({ src: "/audio/organizational-culture/c1.mp3", type: "audio/mpeg" });
+      // Never outside the folder, and only a recording.
+      expect(lookup("../package.json")).toBeNull();
+      expect(lookup("images/dhs-logo.png")).toBeNull();
+      expect(lookup("audio/organizational-culture/not-there.mp3")).toBeNull();
+    });
+
+    it("tells a script lesson from anything else", () => {
+      expect(lessons.every(core.isScriptLesson)).toBe(true);
+      for (const not of [null, "lesson", {}, { title: "A lesson" }, { title: "A lesson", slides: [{ id: "a", title: "A slide" }] }]) expect(core.isScriptLesson(not)).toBe(false);
+    });
   });
 });

@@ -18,12 +18,16 @@ how progress is kept. The plan for the whole course platform is in [COURSE-PLATF
 | The learner's copy of a course | `lib/slides/learner.ts` |
 | The player | `browser/slide-player/` (`app.ts`, `engine.ts`, `media.ts`, `saving.ts`, `wording.ts`) and `public/slide-player/style.css` |
 | The page, the web copy and the SCORM package | `scripts/slides/page.ts` |
-| Turning a slide-by-slide script into a course | `scripts/slides/import-script.ts` |
+| Turning a slide-by-slide script into a course | `lib/slides/import-script.ts` (the importer, which reads no file), `scripts/slides/import-script.ts` (the command line, which reads lesson files and finds recordings in `public/`) |
 | The example course and the courses the checks refuse | `tests/fixtures/slides/` |
 | Tests | `tests/slides-*.test.ts` |
 | The player in a browser: keyboard, reading view, axe, narration, SCORM | `node scripts/slides/check-player.mjs` |
 
 Every file in `lib/slides/` imports its neighbours with relative `.ts` paths, so scripts run them with Node as they are.
+
+Everything in `lib/slides/` except `lib/slides/server/` and `lib/slides/media-files.ts` can be bundled for a plain page:
+none of it, and nothing it imports, needs Node, Next.js or a server. Files are read as plain bytes (`Uint8Array`), never
+as Node's `Buffer`. `tests/slides-browser-safe.test.ts` follows every import and fails when one breaks this.
 
 ## Working with a course file
 

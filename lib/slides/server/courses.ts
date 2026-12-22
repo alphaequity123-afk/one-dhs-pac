@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { allSlides, fileText, newCourse, openCourse } from "@/lib/slides/draft";
 import { WORDS } from "@/lib/slides/builder-words";
 import type { SlideCourse } from "@/lib/slides/schema";
-import { importChecked, type ScriptLesson } from "@/scripts/slides/import-script";
+import { importChecked, isScriptLesson as isLesson } from "@/scripts/slides/import-script";
 import { createCourse, readCourse, type CourseRow } from "./store";
 
 /**
@@ -17,12 +17,6 @@ export type Start =
   | { start: "copy"; id: string };
 
 export type Started = { ok: true; row: CourseRow; course: SlideCourse; notes?: number } | { ok: false; status: number; problems: string[] };
-
-const isLesson = (value: unknown): value is ScriptLesson => {
-  const lesson = value as ScriptLesson;
-  return Boolean(lesson) && typeof lesson === "object" && typeof lesson.title === "string" && Array.isArray(lesson.slides)
-    && lesson.slides.every(slide => slide && typeof slide === "object" && typeof slide.id === "string" && typeof slide.title === "string" && typeof slide.narration === "string");
-};
 
 export async function startCourse(body: Start): Promise<Started> {
   switch (body?.start) {
