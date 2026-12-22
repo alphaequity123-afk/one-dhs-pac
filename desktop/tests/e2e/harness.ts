@@ -25,7 +25,7 @@ export const axePath = require.resolve("axe-core/axe.min.js");
 let steps = 0;
 const failures: string[] = [];
 export const stepCount = () => steps;
-/** The longest one step may take. The slowest, the package checker, takes well under a minute. */
+/** The longest a step may take unless it says otherwise. The package checker on a short course takes well under a minute. */
 const STEP_LIMIT = 4 * 60 * 1000;
 /** `work`, or a failure once `ms` have passed: a question to a page that has stopped answering never ends by itself. */
 export const within = <T>(ms: number, work: Promise<T>, late: string): Promise<T> => {
@@ -43,11 +43,11 @@ export const stateOf = (run: Running) => within(5000, run.app.evaluate(({ app, B
  * One numbered step of the run. A step that fails stops the run: what follows would depend on it. So does a step that
  * never ends, which is failed with what the main process can say about the window.
  */
-export async function step<T>(name: string, work: () => Promise<T>): Promise<T> {
+export async function step<T>(name: string, work: () => Promise<T>, limit = STEP_LIMIT): Promise<T> {
   steps++;
   const started = Date.now();
   try {
-    const result = await within(STEP_LIMIT, work(), `The step did not finish in ${STEP_LIMIT / 60000} minutes.`).catch(async error => {
+    const result = await within(limit, work(), `The step did not finish in ${limit / 60000} minutes.`).catch(async error => {
       if (open && error instanceof Error && error.message.startsWith("The step did not finish")) error.message += `\n  The application: ${await stateOf(open)}`;
       throw error;
     });

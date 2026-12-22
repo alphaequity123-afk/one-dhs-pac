@@ -4,10 +4,11 @@
  * (desktop/scripts/e2e.mjs builds the application first and gives it a screen on a computer that has none).
  */
 import { createHash } from "node:crypto";
-import { chmodSync, copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
+import { chmodSync, copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, utimesSync, watch as watchFolder, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { zipFile, zipFiles } from "../../main/zip-read.ts";
+import { sampleFile } from "../../../tests/course-sample.ts";
 import {
   answer, axe, axePath, axeResults, controls, desktop, electronPath, fitsItsWindow, focus, heading, keys, makePhotograph, menu, notFound, ok, quit, readNetLog, refusingProxy, repo, report, run, same, start,
   stateOf, status, step, stepCount, system, until, within, type Places, type Running,
@@ -41,6 +42,15 @@ let app: Running | undefined;
 let failed: unknown;
 let launched = 0;
 const begin = async () => { launched++; return start(places, watch); };
+/** A run of the application with folders of its own, beside the main run's: its network record is read with the others. */
+const beginIn = async (own: Places) => { launched++; return start(own, watch); };
+const placesFor = (name: string, courses = join(work, name, "Documents", "Course Builder")): Places => {
+  const own: Places = { work, data: join(work, name, "application data"), courses };
+  mkdirSync(own.data, { recursive: true });
+  writeFileSync(join(own.data, "settings.json"), JSON.stringify({ coursesFolder: own.courses }));
+  return own;
+};
+const gone = (running: Running) => new Promise<void>(done => { if (running.app.process().exitCode !== null) done(); else running.app.process().once("exit", () => done()); });
 try {
   // ---- First start ---------------------------------------------------------------------------------------------------
   app = await step("the application starts in a window of its own, named Course Builder", async () => {
@@ -257,7 +267,9 @@ try {
   });
 
   // ---- A crash, and starting again -------------------------------------------------------------------------------------
-  await step("a crash in the middle of a save loses nothing: the last kept copy opens, and the half-written file is cleared away", async () => {
+  // The application is stopped here once the save has finished, with a half-written file from an earlier save put
+  // beside the course by hand. Stopping it for real while a save is under way is further down ("stopped dead").
+  await step("a crash just after a save, with a half-written file an earlier save left beside the course: the last kept copy opens, and the half-written file is cleared away", async () => {
     await kb.push(`Open ${TITLE}`, { back: true });
     await kb.push("Open lesson 1, Their first week");
     await kb.fill("Heading (optional)", "Typed just before the power went");
@@ -344,6 +356,43 @@ try {
     ok(await frame.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), "nothing in the preview scrolls sideways");
     return frame;
   };
+  /** The kinds of block in the courses this run previews lesson by lesson and publishes. */
+  const kindsShown = new Set<string>();
+  /**
+   * Every lesson of the open course, shown in the preview at one width. Each is drawn by the application's own course
+   * player with its heading, every one of its blocks and every picture; nothing is wider than the frame; and nothing
+   * was refused by the preview's policy or went wrong in its scripts.
+   */
+  const everyLesson = async (width: number, name: "desktop" | "phone", course: string, blocks: number[]) => {
+    await page().locator('[data-view="preview"]').click();
+    await until(() => heading(page()), found => found[0] === "Preview", "the preview opened");
+    await page().locator(`input[name="cb-device"][value="${name}"]`).check();
+    const lessons = (await page().locator("#cb-preview-shown option").allInnerTexts()).slice(1);
+    same(lessons.length, blocks.length, `the preview offers each lesson of ${course}`);
+    const plain = (words: string) => words.toLowerCase().replace(/[^a-z0-9]+/g, "");
+    let pictures = 0;
+    for (const [n, label] of lessons.entries()) {
+      app!.errors.length = 0;
+      await page().locator("#cb-preview-shown").selectOption({ index: n + 1 });
+      await page().locator(`iframe[title="Preview at ${name} width"]`).waitFor();
+      await until(async () => (await player(`#lesson-${n + 1}`)).evaluate(() => window.innerWidth).catch(() => 0), got => got === width, `lesson ${n + 1} of ${course} is shown ${width} pixels wide`);
+      const frame = await player(`#lesson-${n + 1}`);
+      await until(() => frame.locator("#view h1").first().innerText().catch(() => ""), words => plain(words) !== "" && plain(label).includes(plain(words)), `lesson ${n + 1} of ${course} is drawn under its title (${label})`);
+      const seen = await frame.evaluate(async () => {
+        const images = [...document.querySelectorAll<HTMLImageElement>("#view img")];
+        // A picture below the fold is read only when it is scrolled to: here each is asked for now.
+        await Promise.all(images.map(img => { img.loading = "eager"; return img.complete ? undefined : new Promise(done => { img.onload = img.onerror = done; setTimeout(done, 15000); }); }));
+        return { blocks: document.querySelectorAll("#view .learning-block").length, images: images.length, broken: images.filter(img => !img.naturalWidth).map(img => img.currentSrc || img.src), sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      });
+      same(seen.blocks, blocks[n], `every block of lesson ${n + 1} of ${course} is drawn at ${name} width`);
+      same(seen.broken, [], `every picture in lesson ${n + 1} of ${course} is drawn at ${name} width`);
+      ok(seen.sideways <= 1, `lesson ${n + 1} of ${course} scrolls sideways by ${seen.sideways} pixels at ${name} width`);
+      same(app!.errors, [], `nothing was refused and nothing went wrong while lesson ${n + 1} of ${course} was drawn at ${name} width`);
+      await axe(page(), `Preview of ${course}, lesson ${n + 1}, at ${name} width`);
+      pictures += seen.images;
+    }
+    return { lessons: lessons.length, blocks: blocks.reduce((sum, count) => sum + count, 0), pictures };
+  };
   await step("preview inside the application at desktop width: the lesson as a learner sees it, with the recording playing", async () => {
     await kb2.push("Preview", { back: true });
     await until(() => heading(page()), found => found[0] === "Preview", "the preview opened");
@@ -375,6 +424,74 @@ try {
     await axe(page(), "Preview at phone width");
     await picture(app!, "07-preview-phone");
   });
+  await step("the preview runs no script or style written into its page and no handler written on a tag; its own scripts and style are files of the application", async () => {
+    const frame = await player("#lesson-1");
+    const tried = await frame.evaluate(async () => {
+      const blocked: string[] = [];
+      addEventListener("securitypolicyviolation", event => blocked.push(event.violatedDirective));
+      const win = window as unknown as { ran: string[] };
+      win.ran = [];
+      // A request of the preview's own.
+      const fetched = await fetch("/media.json").then(() => "fetched", () => "refused");
+      // What words in a course could try, if one ever reached the page as markup.
+      const script = document.createElement("script");
+      script.textContent = "window.ran.push('a script written into the page')";
+      document.head.append(script);
+      const holder = document.createElement("div");
+      holder.innerHTML = '<img src="/not-there.png" onerror="window.ran.push(\'a handler on a picture\')"><button type="button" id="e2e-press" onclick="window.ran.push(\'a handler on a button\')">x</button><a id="e2e-link" href="javascript:window.ran.push(\'a script in a link\')">y</a>';
+      document.body.append(holder);
+      (holder.querySelector("#e2e-press") as HTMLButtonElement).click();
+      (holder.querySelector("#e2e-link") as HTMLAnchorElement).click();
+      const style = document.createElement("style");
+      style.textContent = "body{outline:7px solid rgb(1,2,3) !important}";
+      document.head.append(style);
+      // The test tool's own call is let past the policy while it runs. After a wait the page is on its own, as its scripts are.
+      await new Promise(done => setTimeout(done, 500));
+      let evaluated = "refused";
+      try { evaluated = String(new Function("return 'ran'")()); } catch { /* refused */ }
+      const outline = getComputedStyle(document.body).outlineColor;
+      holder.remove(); script.remove(); style.remove();
+      return { ran: win.ran, blocked, evaluated, fetched, outline, scripts: [...document.scripts].map(one => one.getAttribute("src") ?? "(written in the page)"), styles: document.querySelectorAll("style").length };
+    });
+    same(tried.ran, [], "nothing written into the page ran");
+    same([tried.evaluated, tried.fetched], ["refused", "refused"], "nor text made into code, nor a request of its own");
+    ok(tried.outline !== "rgb(1, 2, 3)", "a style written into the page was not applied");
+    for (const part of ["script-src-elem", "script-src-attr", "style-src-elem"]) ok(tried.blocked.includes(part), `the policy refused ${part}: ${tried.blocked.join(", ")}`);
+    ok(tried.scripts.length > 0 && tried.scripts.every(src => src.startsWith("/") && src.endsWith(".js")), `every script of the preview is a file of the application: ${tried.scripts.join(", ")}`);
+    ok(tried.scripts.includes("/preview-before.js") && tried.scripts.includes("/preview-after.js"), "the preview's own two scripts are files");
+    same(tried.styles, 0, "and no style is written into the page");
+    const policy = await page().evaluate(() => fetch("/preview.html").then(response => response.headers.get("content-security-policy") ?? ""));
+    ok(policy.startsWith("default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline';") && policy.includes("connect-src 'none'") && !/script-src[^;]*unsafe/.test(policy), `the preview is served with its strict policy: ${policy}`);
+    // What those tries wrote to the console is expected; anything after this is not.
+    app!.errors.length = 0;
+  });
+  await step("a file kept with a course is data, never a page: it is not opened in the window or in a frame, and a page or a script among a course's files is not served at all", async () => {
+    const photo = everyFile(join(places.courses, "Courses", id, "files")).find(name => /\.(png|webp|jpg)$/.test(name))!;
+    const planted = join(places.courses, "Courses", id, "files", "page-5a1e0c2d.html");
+    writeFileSync(planted, "<!doctype html><script>parent.document.title = 'changed by a planted page'</script>");
+    try {
+      const seen = await page().evaluate(async ([kept, plant]) => {
+        const got = await fetch(kept);
+        const inFrame: string[] = [];
+        for (const address of [kept, plant]) {
+          const frame = document.createElement("iframe");
+          frame.title = "A frame made by the test";
+          frame.src = address;
+          document.body.append(frame);
+          await new Promise(done => setTimeout(done, 700));
+          try { inFrame.push(frame.contentWindow?.location.href ?? ""); } catch { inFrame.push("a page of another origin"); }
+          frame.remove();
+        }
+        return { status: got.status, type: got.headers.get("content-type"), policy: got.headers.get("content-security-policy"), sniff: got.headers.get("x-content-type-options"), planted: (await fetch(plant)).status, inFrame, title: document.title };
+      }, [`/kept/${id}/${photo}`, `/kept/${id}/page-5a1e0c2d.html`]);
+      same([seen.status, seen.policy, seen.sniff], [200, "default-src 'none'; sandbox", "nosniff"], "the photograph is served as data that can do nothing");
+      same(seen.planted, 404, "a page among the course's files is not served");
+      same(seen.inFrame, ["about:blank", "about:blank"], "a frame pointed at either stays empty");
+      same(seen.title, "Course Builder", "and the builder's page is untouched");
+      same(await heading(page()), ["Preview"], "with the course still open in it");
+    } finally { rmSync(planted, { force: true }); }
+    app!.errors.length = 0;
+  });
 
   // ---- Checks, find and replace, notes -----------------------------------------------------------------------------
   await step("screens: Checks, Find and replace, Notes (axe on each)", async () => {
@@ -388,6 +505,32 @@ try {
     await kb2.push("Notes", { back: true });
     await until(() => heading(page()), found => /^Notes/.test(found[0] ?? ""), "the notes opened");
     await axe(page(), "Notes");
+  });
+
+  await step("keyboard: one replacement is made in Find and replace, and one note for authors is written on a lesson", async () => {
+    const file = () => readFileSync(join(places.courses, "Courses", id, "course.json"), "utf8");
+    await kb2.push("Find and replace", { back: true });
+    await until(() => heading(page()), found => /^Find and replace/.test(found[0] ?? ""), "find and replace opened");
+    await kb2.fill("Find", "anyone who works beside");
+    await until(() => page().locator(".cb-find").innerText(), words => words.includes("1 match in 1 place."), "the words were found");
+    await kb2.fill("Replace with", "everyone who works beside");
+    await kb2.push(/^Replace match 1: /);
+    await until(() => page().locator(".cb-find").innerText(), words => words.includes("Replaced 1 match. Undo puts it back."), "the replacement was made, and said");
+    await until(file, text => text.includes("For everyone who works beside someone new to the team.") && !text.includes("For anyone who works beside"), "the replacement is in the course's file");
+    // A note for the people writing the course, on lesson 1.
+    await kb2.push("Write", { back: true });
+    await kb2.push("Course details and lessons");
+    await until(() => heading(page()), found => found[0] === "Course details", "the course details opened");
+    await kb2.push(/^Notes for authors: lesson 1, Their first week$/);
+    await kb2.fill(/^New note on lesson 1, /, "Check the second paragraph with the team before publishing.");
+    await kb2.push(/^Add the note: lesson 1, /);
+    await until(() => status(page()), words => words === "Note added: lesson 1, Their first week.", "the note was added, and said");
+    await until(file, text => text.includes("Check the second paragraph with the team before publishing."), "the note is in the course's file");
+    await kb2.push("Notes", { back: true });
+    await until(() => heading(page()), found => /^Notes/.test(found[0] ?? ""), "the notes opened");
+    const notes = await page().locator(".cb-notes").innerText();
+    ok(notes.includes("Check the second paragraph with the team before publishing.") && /Open notes \(1\)/.test(notes), `the note is listed as open: ${notes.slice(0, 300)}`);
+    await axe(page(), "Notes, with a note");
   });
 
   // ---- Publishing ------------------------------------------------------------------------------------------------------
@@ -404,7 +547,8 @@ try {
     await until(() => page().locator("dialog[open]").innerText(), words => words.includes(`Published: three files are in ${publishedDsd}.`), "the three files were published", 120000);
     same(readdirSync(publishedDsd).sort(), ["meeting-a-new-colleague-scorm12.zip", "meeting-a-new-colleague-web.zip", "meeting-a-new-colleague.course.json"], "the three files are in Published, under the course's name");
     const after = await page().locator("dialog[open]").innerText();
-    for (const words of ["The web copy. Unzip it and open index.html to see the course in a browser, or put its files on any web server.", "The TrainLink file (SCORM 1.2). Add it to a learning system such as TrainLink as it is, without unzipping it.", "The course file. It is what One DSD takes in, and it opens in Course Builder again at any time."]) ok(after.includes(words), `it says: ${words}`);
+    for (const words of ["The web copy. Unzip it and open index.html to see the course in a browser, or put its files on any web server.", "The TrainLink file (SCORM 1.2). Add it to a learning system such as TrainLink as it is, without unzipping it.", "The course file. Keep it: it opens in Course Builder again at any time, with everything in the course. One DSD cannot show a course from this file as a page yet."]) ok(after.includes(words), `it says: ${words}`);
+    ok(!/takes in/.test(after), "it does not say a website takes the course file in");
     same(everyFile(publishedDsd).filter(name => name.endsWith(".tmp")), [], "no half-written file is left");
     await axe(page(), "Publish, after publishing");
     await picture(app!, "09-published");
@@ -498,7 +642,7 @@ try {
     await kb2.push("Choose another folder");
     await until(() => page().locator("dialog[open]").innerText(), words => words.includes(`Published: three files are in ${publishedDhs}.`), "the three files were published in the chosen folder", 120000);
     ok((await system(app!)).asked.some(asked => asked.startsWith("open: ") && asked.endsWith("openDirectory,createDirectory")), `the system's folder window was shown: ${(await system(app!)).asked.join(" | ")}`);
-    ok((await page().locator("dialog[open]").innerText()).includes("The course file. It is what One DHS takes in, and it opens in Course Builder again at any time."), "it says which application takes the course file");
+    ok((await page().locator("dialog[open]").innerText()).includes("The course file. Keep it: it opens in Course Builder again at any time, with everything in the course. One DHS cannot show a course from this file as a page yet."), "it says what the course file is for, and that One DHS cannot show it yet");
     for (const kind of ["web", "scorm12"]) {
       const html = await unzipped(join(publishedDhs, `meeting-a-new-colleague-${kind}.zip`), "index.html");
       ok(html.includes("<strong>One DHS</strong> People, Access and Culture") && html.includes('data-site="https://dhs.peopleaccessculture.com"') && !html.includes("One DSD"), `${kind}: the One DHS header and address, and no other`);
@@ -841,11 +985,26 @@ try {
   });
 
   // ---- The course that comes with the application ---------------------------------------------------------------------
-  await step("the Equity Analysis Toolkit course opens as a copy and publishes; its packages hold the same files, byte for byte, as the command line makes", async () => {
-    const kb5 = keys(page());
+  const kb5 = keys(page());
+  let toolkitId = "";
+  const toolkitCourse = () => (JSON.parse(readFileSync(join(places.courses, "Courses", toolkitId, "course.json"), "utf8")) as { file: { course: { lessons: { blocks: { kind: string }[] }[] } } }).file.course;
+  await step("the Equity Analysis Toolkit course opens as a copy", async () => {
+    const before = courseFolders();
     await kb5.push("Open the Equity Analysis Toolkit course");
     await until(() => status(page()), words => words.startsWith("A copy of “") && words.includes("is open. It is kept in Your courses; the course in One DSD stays as it is."), "the Toolkit course opened as a copy", 60000);
+    toolkitId = (await until(() => courseFolders().filter(name => !before.includes(name)), added => added.length === 1, "the copy is a folder of its own in Your courses"))[0];
+    await until(() => existsSync(join(places.courses, "Courses", toolkitId, "course.json")), Boolean, "the copy is kept");
     await axe(page(), "Course details of the Toolkit course");
+  });
+  for (const [width, name] of [[1280, "desktop"], [390, "phone"]] as const) {
+    await step(`the Toolkit course in the preview at ${name} width: every lesson is drawn whole, with nothing refused and nothing off its side (axe on each)`, async () => {
+      const shown = await everyLesson(width, name, "the Toolkit course", toolkitCourse().lessons.map(lesson => lesson.blocks.length));
+      for (const lesson of toolkitCourse().lessons) for (const block of lesson.blocks) kindsShown.add(block.kind);
+      console.log(`      ${shown.lessons} lessons, ${shown.blocks} blocks, ${shown.pictures} pictures`);
+    }, 8 * 60 * 1000);
+  }
+  let toolkitPublished = { folder: "", name: "" };
+  await step("the Toolkit course publishes; its packages hold the same files, byte for byte, as the command line makes", async () => {
     await kb5.push("Publish", { back: true });
     await page().locator("dialog[open] h2", { hasText: "Publish" }).waitFor();
     await kb5.push("Publish", { next: true });
@@ -857,16 +1016,451 @@ try {
     same(made, [`${name}-scorm12.zip`, `${name}-web.zip`, `${name}.course.json`], "the three files");
     const files = await sameAsCommandLine(folder, name);
     console.log(`      ${files} files compared`);
+    toolkitPublished = { folder, name };
     await kb5.press("Escape");
     await kb5.push("Close this course", { back: true });
     await until(() => status(page()), words => /is kept in Your courses\.$/.test(words), "the course was kept and closed");
-  });
+  }, 12 * 60 * 1000);
+  await step("the package checker takes the whole Toolkit course in both of the packages the application made", async () => {
+    console.log(`      ${await check(toolkitPublished.folder, "toolkit", toolkitPublished.name)}`);
+  }, 20 * 60 * 1000);
 
   // ---- Nothing leaves the computer -----------------------------------------------------------------------------------
   await step("every file the pages asked the application for was there: the player's files and the program's media", async () => {
     same(notFound, [], "nothing of the player or the media was asked for and not found");
   });
   await step("the application quits from its menu", async () => { await quit(app!); app = undefined; });
+
+  // ---- When the courses folder is not there ------------------------------------------------------------------------------
+  // Each of the runs below has folders of its own, beside the main run's, so nothing here touches the course above.
+  await step("a courses folder that is not where it was: nothing is made in its place, and the application asks; Look again opens it once it is back (axe)", async () => {
+    const own = placesFor("missing");
+    app = await beginIn(own);
+    const first = keys(page());
+    await first.fill("Course title", "Kept on a drive");
+    await first.press("Enter");
+    await until(() => status(page()), words => words === "Started “Kept on a drive”.", "a course was started");
+    await page().getByText(/^Draft kept on this computer at /).waitFor();
+    await quit(app); app = undefined;
+    const before = everyFile(own.courses).sort();
+    ok(before.some(name => name.endsWith("/course.json")), `the course is a file in the courses folder: ${before.join(", ")}`);
+    // The drive is unplugged, or the folder is renamed: the folder the application remembers is not there.
+    const away = `${own.courses} (not connected)`;
+    renameSync(own.courses, away);
+    app = await beginIn(own);
+    same(await heading(page()), ["The courses folder is not where it was"], "the application says the folder is not there");
+    const says = await page().locator(".cb-trouble").innerText();
+    ok(says.includes(`Your courses were kept in ${own.courses}. That folder is not there now, and Course Builder has not made a new one in its place.`) && says.includes("Nothing was deleted by Course Builder."), `it says what happened: ${says.slice(0, 400)}`);
+    same(existsSync(own.courses), false, "no new, empty folder was made where the courses were");
+    const screen = await page().locator(".course-builder").innerText();
+    ok(!screen.includes("No course is kept here yet.") && await page().locator('[data-tool="open"]').count() === 0, "it does not show an empty list as if there had never been a course");
+    const ways = await page().locator('[data-tool="way-on"]').allInnerTexts();
+    same([ways[0], ways[1], ways.at(-1)], ["Look again", "Choose the folder your courses are in", "Start with an empty courses folder there"], `the ways on are offered, the one that changes nothing first: ${ways.join(" | ")}`);
+    await axe(page(), "The courses folder is not where it was");
+    await picture(app, "13-courses-folder-not-there");
+    const again = keys(page());
+    await again.push("Look again");
+    await new Promise(done => setTimeout(done, 500));
+    same(await heading(page()), ["The courses folder is not where it was"], "looking again while it is still gone asks again");
+    same(existsSync(own.courses), false, "and still makes nothing");
+    // The drive is connected again.
+    renameSync(away, own.courses);
+    await again.push("Look again");
+    await until(() => page().getByRole("button", { name: "Open Kept on a drive", exact: true }).count(), count => count === 1, "the course is listed once its folder is back");
+    same(everyFile(own.courses).sort(), before, "and every file in the folder is as it was");
+    await quit(app); app = undefined;
+  });
+
+  // ---- A course that cannot be kept --------------------------------------------------------------------------------------
+  await step("a course that cannot be kept is never shown as kept: the page says so, and Course Builder keeps it by itself once the disk takes files again; while it cannot, the course and the window stay open, a copy is set aside, and it is offered back at the next start (axe)", async () => {
+    const own = placesFor("not-kept");
+    app = await beginIn(own);
+    const kbn = keys(page());
+    await kbn.fill("Course title", "Not lost");
+    await kbn.press("Enter");
+    await until(() => status(page()), words => words === "Started “Not lost”.", "a course was started");
+    await page().getByText(/^Draft kept on this computer at /).waitFor();
+    const [course] = readdirSync(join(own.courses, "Courses"));
+    const folder = join(own.courses, "Courses", course), held = join(work, "not-kept", "held");
+    const aside = join(own.data, "Courses not kept", `${course}.json`), line = page().locator(".cb-saved");
+    // The disk stops taking the course's files: its folder is taken away and a plain file stands where it was.
+    const stopTaking = () => { renameSync(folder, held); writeFileSync(folder, "Not a folder."); };
+    const takeAgain = () => { rmSync(folder); renameSync(held, folder); };
+    stopTaking();
+    const first = "Words typed the first time the disk would not take them.";
+    await kbn.fill("Summary", first);
+    await until(() => line.innerText(), words => words.startsWith("The changes to this course are not kept yet."), "the page says the changes are not kept", 30000);
+    await until(() => existsSync(aside) ? readFileSync(aside, "utf8") : "", text => text.includes(first), "a copy of the course as it is now is set aside in the application's own data");
+    // The disk takes files again. Nothing more is typed: Course Builder's own next try keeps the course, and says so.
+    takeAgain();
+    await until(() => line.innerText(), words => /^Draft kept on this computer at /.test(words), "Course Builder tried again by itself, kept the course, and says so", 45000);
+    ok(readFileSync(join(folder, "course.json"), "utf8").includes(first), "the words typed while the disk would not take them are in the course's file");
+    await until(() => existsSync(aside), there => !there, "the copy that was set aside is cleared away once the course is kept where it belongs");
+    same(await line.getAttribute("role"), null, "and the line is no longer an alert");
+    const keptBefore = readFileSync(join(folder, "course.json"), "utf8");
+    // The disk stops again, and this time stays stopped until after Course Builder is closed.
+    stopTaking();
+    const typed = "Words typed while the disk would not take them.";
+    await kbn.fill("Summary", typed);
+    await until(() => line.innerText(), words => words.startsWith("The changes to this course are not kept yet."), "the page says again that the changes are not kept", 30000);
+    const words = await line.innerText();
+    ok(!/Draft kept on this computer/.test(words) && words.includes("Course Builder keeps trying.") && words.includes("Download the course file"), `it does not say the draft was kept, and says what to do: ${words}`);
+    ok(!words.includes("Try again."), `it does not ask the author to try again: Course Builder does that itself: ${words}`);
+    same(await line.getAttribute("role"), "alert", "and it is said at once to a screen reader");
+    await until(() => existsSync(aside) ? readFileSync(aside, "utf8") : "", text => text.includes(typed), "a copy of the course as it is now is set aside in the application's own data");
+    await axe(page(), "A course that is not kept yet");
+    await picture(app, "14-not-kept-yet");
+    // Closing the course would put the working copy away: it stays open instead.
+    await kbn.push("Close this course", { back: true });
+    await until(() => status(page()), said => said.startsWith("“Not lost” is not kept yet, so it stays open."), "closing the course is stopped, and the page says why");
+    same(await heading(page()), ["Course details", "Lessons and sections"], "the course is still open");
+    same((await focus(page())).name, "Download the course file", "the keyboard is on the way to put the work somewhere safe");
+    // Quitting: the window stays open and asks.
+    await menu(app, "File", "Quit");
+    await page().locator("dialog[open] h2", { hasText: "“Not lost” is not kept yet" }).waitFor();
+    const asks = await page().locator("dialog[open]").innerText();
+    ok(asks.includes("A copy of the course as it is now has been set aside in Course Builder’s own data on this computer.") && asks.includes("Course Builder offers that copy back the next time it opens."), `the question says where the work is: ${asks}`);
+    same((await focus(page())).name, "Stay in Course Builder", "the keyboard starts on the choice that loses nothing");
+    await axe(page(), "Closing with a course that is not kept");
+    await kbn.press("Enter");
+    await until(() => page().locator("dialog[open]").count(), open => open === 0, "the question was put away");
+    await new Promise(done => setTimeout(done, 1500));
+    same(await app.app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().filter(one => one.isVisible()).length), 1, "the window is still open");
+    same(await page().getByLabel("Summary", { exact: true }).inputValue(), typed, "with the words still in it");
+    // Asked again, and this time closed: the copy that was set aside stays on the computer.
+    await menu(app, "File", "Quit");
+    await page().locator("dialog[open] h2", { hasText: "“Not lost” is not kept yet" }).waitFor();
+    const left = gone(app);
+    await kbn.tabTo("Close Course Builder", { back: true });
+    // The window closes on this key, before the key is let go.
+    await page().keyboard.press("Enter").catch(() => undefined);
+    await within(30000, left, "The application did not close when it was told to.");
+    app = undefined;
+    ok(readFileSync(aside, "utf8").includes(typed), "the copy that was set aside is still there after closing");
+    // The disk takes files again.
+    takeAgain();
+    same(readFileSync(join(folder, "course.json"), "utf8"), keptBefore, "the course in the courses folder is as it was last kept, without the words");
+    app = await beginIn(own);
+    same((await heading(page()))[0], "A course could not be kept last time", "the next start offers the copy back, first on the page");
+    await axe(page(), "A course that was set aside is offered back");
+    await picture(app, "15-set-aside-offered-back");
+    await keys(page()).push(/^Put it back in Your courses/);
+    await until(() => status(page()), said => said.startsWith("“Not lost” is back in Your courses as it was when Course Builder closed."), "the copy was put back, and the page says so");
+    ok(readFileSync(join(folder, "course.json"), "utf8").includes(typed), "the words typed while the disk would not take them are in the course's file");
+    ok(everyFile(join(folder, "versions")).length >= 1, "the course as it was kept before is kept as a version");
+    same(existsSync(aside), false, "and the copy that was set aside is cleared away");
+    same(await page().locator("#cb-aside-title").count(), 0, "nothing is offered back any more");
+    await quit(app); app = undefined;
+  });
+
+  // ---- Files in the courses folder that cannot be read, or are a second copy ------------------------------------------------
+  await step("a course whose file was cut short is named on the page while the course that reads stays listed, and is listed again once its file is whole; a second copy a sync program left beside a course is found and kept as a version (axe)", async () => {
+    const own = placesFor("unread");
+    app = await beginIn(own);
+    let kbu = keys(page());
+    for (const title of ["Reads whole", "Cut short"]) {
+      await kbu.fill("Course title", title);
+      await kbu.press("Enter");
+      await until(() => status(page()), words => words === `Started “${title}”.`, `“${title}” was started`);
+      await page().getByText(/^Draft kept on this computer at /).waitFor();
+      await kbu.push("Close this course");
+      await page().getByRole("button", { name: `Open ${title}`, exact: true }).waitFor();
+    }
+    await quit(app); app = undefined;
+    const folderOf = (title: string) => {
+      const id = readdirSync(join(own.courses, "Courses")).find(name => (JSON.parse(readFileSync(join(own.courses, "Courses", name, "course.json"), "utf8")) as { title: string }).title === title);
+      if (!id) throw new Error(`No course named ${title} is in the folder.`);
+      return join(own.courses, "Courses", id);
+    };
+    const whole = folderOf("Reads whole"), cut = folderOf("Cut short");
+    // One course's file is cut short, as a sync or a full disk can leave it; and a second copy of the other is set beside it.
+    const good = readFileSync(join(cut, "course.json")), half = good.subarray(0, Math.floor(good.length / 2));
+    writeFileSync(join(cut, "course.json"), half);
+    const record = JSON.parse(readFileSync(join(whole, "course.json"), "utf8")) as { changed: number };
+    const second = "course-OTHER-COMPUTER.json", secondTitle = "Reads whole, as changed on the other computer";
+    writeFileSync(join(whole, second), JSON.stringify({ ...record, title: secondTitle, changed: record.changed + 60000 }));
+
+    app = await beginIn(own);
+    kbu = keys(page());
+    const notes = page().locator("section.cb-note", { has: page().locator("#cb-folder-notes") });
+    await notes.waitFor();
+    same(await page().locator("#cb-folder-notes").innerText(), "One course could not be read just now", "the page says one course could not be read");
+    const said = await notes.innerText();
+    ok(said.includes(join(cut, "course.json")) && said.includes("This file is not whole") && said.includes("Course Builder has left it exactly as it is"), `it names the file and says why, and that the file is untouched: ${said}`);
+    ok(said.includes("Another copy of a course was found") && said.includes(join(whole, second)) && said.includes("Open Versions for the course to keep it as a version"), `it names the second copy and says what to do with it: ${said}`);
+    same(await page().getByRole("button", { name: "Open Reads whole", exact: true }).count(), 1, "the course that reads is still listed");
+    same(await page().getByRole("button", { name: "Open Cut short", exact: true }).count(), 0, "the course that does not read is not listed as if it were whole");
+    ok(readFileSync(join(cut, "course.json")).equals(half), "the file that is not whole is exactly as it was");
+    await axe(page(), "A course that could not be read, and another copy of a course");
+    await picture(app, "21-could-not-be-read");
+
+    await kbu.push("Versions of Reads whole");
+    await page().locator("dialog[open] h2", { hasText: "Versions of “Reads whole”" }).waitFor();
+    same(await page().locator("#cb-copies-title").innerText(), "Another copy of this course was found", "Versions shows the second copy");
+    await axe(page(), "Versions, with another copy of the course");
+    await kbu.push(`Keep as a version: ${secondTitle}`);
+    await until(() => status(page()), words => words.includes(`The other copy, “${secondTitle}”, is kept as a version of this course.`), "the copy was kept as a version, and the page says so");
+    same(existsSync(join(whole, second)), false, "the second copy's file is gone: what it held is in the version");
+    const versions = readdirSync(join(whole, "versions")).map(name => JSON.parse(readFileSync(join(whole, "versions", name), "utf8")) as { name?: string; title?: string });
+    ok(versions.some(version => version.title === secondTitle && (version.name ?? "").includes(second)), `a version holds the second copy, named after its file: ${JSON.stringify(versions.map(version => version.name))}`);
+    same((JSON.parse(readFileSync(join(whole, "course.json"), "utf8")) as { title: string }).title, "Reads whole", "the course itself is as it was");
+    same(await page().locator("#cb-copies-title").count(), 0, "no copy is offered any more");
+    await kbu.press("Escape");
+    await page().locator("dialog[open]").waitFor({ state: "detached" }).catch(() => undefined);
+
+    // The file is whole again (a sync finished, or the author put a copy back): Try again lists the course.
+    writeFileSync(join(cut, "course.json"), good);
+    await kbu.push("Try again");
+    await page().getByRole("button", { name: "Open Cut short", exact: true }).waitFor();
+    same(await page().locator("#cb-folder-notes").count(), 0, "nothing is said to be unread any more");
+    await quit(app); app = undefined;
+  });
+
+  // ---- Stopped dead while saving -----------------------------------------------------------------------------------------
+  // The application is stopped with SIGKILL, which gives it no warning and lets nothing finish, while a save is under
+  // way: at the moment a save's own half-made file appears on the disk, or at a moment chosen by chance around it.
+  const sha = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
+  /** What a course's folder must be however the application was stopped. Read here from the disk, not by the application. */
+  const wholeOnDisk = (root: string, course: string) => {
+    const folder = join(root, "Courses", course);
+    const record = JSON.parse(readFileSync(join(folder, "course.json"), "utf8")) as { id: string; title: string; file: { format: string; course: { title: string; summary: string; lessons: { blocks: unknown[] }[] } } };
+    ok(record.id === course && record.file?.format === "course-builder" && typeof record.file.course?.title === "string" && Array.isArray(record.file.course.lessons), "course.json reads as a whole course");
+    const described = existsSync(join(folder, "about")) ? readdirSync(join(folder, "about")).filter(name => name.endsWith(".json")) : [];
+    for (const name of described) {
+      const about = JSON.parse(readFileSync(join(folder, "about", name), "utf8")) as { type: string; name: string; print: string };
+      const file = join(folder, "files", name.slice(0, -5));
+      ok(typeof about.type === "string" && typeof about.name === "string" && existsSync(file), `${name} describes a file that is there`);
+      same(sha(readFileSync(file)), about.print, `the bytes of ${name.slice(0, -5)} are the bytes its description was written for`);
+    }
+    const used = [...new Set([...JSON.stringify(record.file).matchAll(/\/course-media\/in-file\/([^"\\]+)/g)].map(found => found[1]))];
+    for (const name of used) ok(described.includes(`${name}.json`), `the course shows ${name}, which is kept with it whole`);
+    const versions = existsSync(join(folder, "versions")) ? readdirSync(join(folder, "versions")).filter(name => /^\d+\.json$/.test(name)) : [];
+    for (const name of versions) {
+      const version = JSON.parse(readFileSync(join(folder, "versions", name), "utf8")) as { course: string; time: number; file: { course: { lessons: unknown[] } } };
+      ok(version.course === course && version.time === Number(name.slice(0, -5)) && Array.isArray(version.file?.course?.lessons), `version ${name} reads as a whole course`);
+    }
+    return { summary: record.file.course.summary, files: described.length, used, versions: versions.length, blocks: record.file.course.lessons.reduce((sum, lesson) => sum + lesson.blocks.length, 0) };
+  };
+  /**
+   * Does something that makes the application save, and stops the application dead: at the moment a half-made file
+   * of the kind given appears in the course's folder, or so many milliseconds after the act is done.
+   * Answers the half-made files that stop left on the disk.
+   */
+  const stopDuring = async (running: Running, folder: string, when: RegExp | number, act: () => Promise<unknown>): Promise<string[]> => {
+    const halves = () => everyFile(folder).filter(name => name.endsWith(".tmp"));
+    const before = halves();
+    for (const part of ["versions", "files", "about"]) mkdirSync(join(folder, part), { recursive: true });
+    let stopped = false;
+    const stop = () => { if (!stopped) { stopped = true; try { process.kill(running.pid, "SIGKILL"); } catch { /* It has already gone. */ } } };
+    const left = gone(running);
+    // Each folder a save writes in is watched by itself, so the system hands over the name of every file made there.
+    // (A watch of the whole tree learns of a new file by listing the folder again, and misses one that has already
+    // been renamed into place.)
+    const watchers = typeof when === "number" ? [] : ["", "versions", "files", "about"].map(part => watchFolder(join(folder, part), (_event, name) => { if (name && when.test(part ? `${part}/${String(name)}` : String(name))) stop(); }));
+    try {
+      // Once the application is stopped, whatever the act was still waiting for fails: that is expected. A failure
+      // while the application is still running is the act's own, and is said.
+      let own: unknown;
+      const acting = act().catch(error => { if (!stopped) own = error; });
+      if (typeof when === "number") { await acting; await new Promise(done => setTimeout(done, when)); stop(); }
+      await within(30000, left, `The application was not stopped: no file like ${String(when)} was being written.`).catch(error => { throw own ?? error; });
+      await acting;
+    } finally { for (const watcher of watchers) watcher.close(); }
+    await running.app.close().catch(() => undefined);
+    return halves().filter(name => !before.includes(name));
+  };
+  const stops = placesFor("stopped");
+  const tally = { course: "", cut: 0, halves: 0, kept: 0, kills: 0 };
+  await step("stopped dead ten times while typing is being saved: every time the course opens whole, at the words last kept or the words just typed", async () => {
+    app = await beginIn(stops);
+    const first = keys(page());
+    await first.fill("Course title", "Stopped while saving");
+    await first.press("Enter");
+    await until(() => status(page()), words => words === "Started “Stopped while saving”.", "a course was started");
+    await page().getByText(/^Draft kept on this computer at /).waitFor();
+    const course = readdirSync(join(stops.courses, "Courses"))[0], folder = join(stops.courses, "Courses", course);
+    tally.course = course;
+    let last = wholeOnDisk(stops.courses, course).summary;
+    for (let n = 1; n <= 10; n++) {
+      const next = `Summary number ${n}, typed just before the application was stopped.`;
+      // Odd turns stop it the moment the save's half-made file appears; even turns at a moment chosen by chance around the save.
+      const cut = await stopDuring(app, folder, n % 2 ? /^course\.json\.[0-9a-f]{12}\.tmp$/ : 360 + Math.floor(Math.random() * 200), () => page().getByLabel("Summary", { exact: true }).fill(next));
+      tally.kills++;
+      if (cut.length) tally.cut++;
+      tally.halves += cut.length;
+      const now = wholeOnDisk(stops.courses, course);
+      ok(now.summary === last || now.summary === next, `after stop ${n} the course holds the words last kept or the words just typed, never a mixture: ${now.summary.slice(0, 80)}`);
+      if (now.summary === next) tally.kept++;
+      app = await beginIn(stops);
+      same(await page().locator("#cb-folder-notes").count(), 0, `after stop ${n} the application reads every course`);
+      await page().getByRole("button", { name: "Open Stopped while saving", exact: true }).click();
+      await until(() => heading(page()), found => found[0] === "Course details", `after stop ${n} the course opens`);
+      same(await page().getByLabel("Summary", { exact: true }).inputValue(), now.summary, `after stop ${n} the application shows what the file holds`);
+      last = now.summary;
+    }
+    console.log(`      ${tally.kills} stops; ${tally.cut} left a half-made file beside the course (the save was cut short); after ${tally.kept} the words just typed had been kept, after ${tally.kills - tally.kept} the words kept before`);
+  });
+  await step("stopped dead ten more times while a photograph is being kept and while a version is being kept: every file kept with the course has its bytes and its description, and every version reads", async () => {
+    const course = tally.course, folder = join(stops.courses, "Courses", course);
+    const openIt = async () => {
+      await page().getByRole("button", { name: "Open Stopped while saving", exact: true }).click();
+      await until(() => heading(page()), found => found[0] === "Course details", "the course opens");
+    };
+    // The course is open from the step before. Five photographs, each stopped at a different part of keeping it.
+    // The fourth is stopped a moment after the photograph was placed and kept, so one photograph is in the course for the stops that follow.
+    const parts: [string, RegExp | number][] = [["the photograph's bytes", /^files\/.+\.tmp$/], ["the photograph's description", /^about\/.+\.tmp$/], ["the course, as the photograph was placed", /^course\.json\.[0-9a-f]{12}\.tmp$/], ["a moment after the photograph was placed and kept", 300], ["the photograph's bytes", /^files\/.+\.tmp$/]];
+    let withPhotograph = 0;
+    for (const [n, [what, half]] of parts.entries()) {
+      const mine = makePhotograph(join(work, "stopped", `Photograph ${n + 1}.png`), 1200 + n * 40, 800 + n * 10);
+      await page().getByRole("button", { name: /^Open lesson 1, / }).click();
+      await until(() => heading(page()), found => /^Lesson 1: /.test(found[0] ?? ""), "the lesson opens");
+      await page().getByRole("button", { name: "Add a block at the end", exact: true }).click();
+      await page().locator("dialog[open]").getByLabel("Find a block").fill("photograph");
+      await page().locator("dialog[open]").getByRole("button", { name: /^Photograph/ }).first().click();
+      await until(() => status(page()), words => /^Photograph added as block \d+\.$/.test(words), "a Photograph block was added");
+      // The block itself is kept before the photograph is chosen, so the stop below is at the photograph.
+      await new Promise(done => setTimeout(done, 1200));
+      const before = wholeOnDisk(stops.courses, course);
+      const input = page().locator('input[type="file"][accept*="image"]').last();
+      const cut = await stopDuring(app!, folder, half, async () => {
+        await input.setInputFiles(mine);
+        await page().locator("dialog[open] textarea").fill(`Photograph ${n + 1}: a field under a wide sky.`);
+        await page().locator("dialog[open]").getByRole("button", { name: "Place the photograph", exact: true }).click();
+        if (typeof half === "number") await until(() => wholeOnDisk(stops.courses, course).used.length, count => count > before.used.length, "the photograph was placed, and the course was kept with it");
+      });
+      tally.kills++;
+      if (cut.length) tally.cut++;
+      tally.halves += cut.length;
+      const now = wholeOnDisk(stops.courses, course);
+      ok(now.files >= before.files && now.blocks >= before.blocks && before.used.every(name => now.used.includes(name)), `after the stop at ${what}, nothing that was kept is gone`);
+      if (now.used.length > before.used.length) withPhotograph++;
+      if (typeof half === "number") same(now.used.length, before.used.length + 1, "the photograph that was placed and kept is in the course, with its bytes and its description");
+      app = await beginIn(stops);
+      same(await page().locator("#cb-folder-notes").count(), 0, `after the stop at ${what}, the application reads every course`);
+      await openIt();
+      // Every photograph the course shows is drawn from the file kept with it.
+      await page().locator('[data-view="files"]').click();
+      await until(() => heading(page()), found => found[0] === "Files", "the Files screen opens");
+      const listed = await page().locator("#cb-main").innerText();
+      ok(now.files === 0 ? true : listed.includes(`${now.files} file`), `after the stop at ${what}, the application lists the ${now.files} files kept with the course: ${listed.slice(0, 200)}`);
+      await page().locator('[data-view="write"]').click();
+      await until(() => heading(page()), found => found[0] === "Course details" || /^Lesson 1: /.test(found[0] ?? ""), "the course is shown again");
+      if (!(await heading(page()))[0].startsWith("Course details")) { await page().getByRole("button", { name: "Course details and lessons", exact: true }).click(); await until(() => heading(page()), found => found[0] === "Course details", "the course details open"); }
+    }
+    // Five versions, each stopped while its file was being written.
+    await page().getByRole("button", { name: "Close this course", exact: true }).click();
+    await until(() => status(page()), words => words === "“Stopped while saving” is kept in Your courses.", "the course was kept and closed");
+    let versionsKept = 0;
+    for (let n = 1; n <= 5; n++) {
+      const before = wholeOnDisk(stops.courses, course);
+      await page().getByRole("button", { name: "Versions of Stopped while saving", exact: true }).click();
+      await page().locator("dialog[open] h2", { hasText: "Versions of “Stopped while saving”" }).waitFor();
+      await page().getByLabel("Name for this version (optional)").fill(`Version ${n}, kept as the application was stopped`);
+      const cut = await stopDuring(app!, folder, n % 2 ? /^versions\/.+\.tmp$/ : Math.floor(Math.random() * 60), () => page().keyboard.press("Enter"));
+      tally.kills++;
+      if (cut.length) tally.cut++;
+      tally.halves += cut.length;
+      const now = wholeOnDisk(stops.courses, course);
+      ok(now.versions >= before.versions, `after stop ${n} while a version was kept, every version kept before is still there`);
+      if (now.versions > before.versions) versionsKept++;
+      app = await beginIn(stops);
+      same(await page().locator("#cb-folder-notes").count(), 0, `after stop ${n} while a version was kept, the application reads every course`);
+      await page().getByRole("button", { name: "Versions of Stopped while saving", exact: true }).click();
+      await page().locator("dialog[open] h2", { hasText: "Versions of “Stopped while saving”" }).waitFor();
+      await until(() => page().locator("dialog[open] .cb-version").count(), count => count >= now.versions, `after stop ${n}, the application lists the ${now.versions} versions on the disk`);
+      ok(!(await page().locator("dialog[open]").innerText()).includes("could not be read"), `after stop ${n}, no version is said to be unreadable`);
+      await page().keyboard.press("Escape");
+      await until(() => page().locator("dialog[open]").count(), open => open === 0, "the versions window closed");
+    }
+    const end = wholeOnDisk(stops.courses, course);
+    console.log(`      ${tally.kills} stops in all; ${tally.cut} of them left a half-made file (the write was cut short). The course now has ${end.blocks} blocks, ${end.files} files kept with it (${end.used.length} shown in it, ${withPhotograph} placed before a stop), ${end.versions} versions (${versionsKept} kept before a stop)`);
+    ok(tally.kills >= 20, "the application was stopped at least twenty times");
+    ok(tally.cut >= 5, `at least five of the stops cut a write short (${tally.cut} did), so the stops were in the middle of saving`);
+    ok(withPhotograph >= 1 && end.used.length >= 1, "a photograph that was placed is still in the course after the stops that followed");
+    await quit(app!); app = undefined;
+    // The half-made files those stops left are cleared away at a later start, once they are old enough to be nobody's work in hand.
+    const halves = everyFile(folder).filter(name => name.endsWith(".tmp"));
+    same(halves.length, tally.halves, "each stop that cut a write short left its half-made file, and nothing else did");
+    const long = new Date(Date.now() - 20 * 60 * 1000);
+    for (const name of halves) utimesSync(join(folder, name), long, long);
+    app = await beginIn(stops);
+    await until(() => status(page()), words => words.includes(`${halves.length} unfinished saves from an earlier run were cleared away; every course is as it was last kept.`), "a later start clears the half-made files away, and says so");
+    same(everyFile(folder).filter(name => name.endsWith(".tmp")), [], "none is left");
+    same(wholeOnDisk(stops.courses, course), end, "and the course, its files and its versions are exactly as they were");
+    await quit(app); app = undefined;
+  });
+
+  // ---- A course with the newer kinds of block ----------------------------------------------------------------------------
+  const sampleRun = placesFor("sample");
+  let samplePublished = { folder: "", name: "" };
+  await step("a course file holding fourteen more kinds of block opens from the menu; each lesson is drawn in the preview at desktop and at phone width, and a download link there says where it works (axe on each)", async () => {
+    // The sample reads one picture by a path from the repository's own folder.
+    const here = process.cwd();
+    process.chdir(repo);
+    const sample = (() => { try { return sampleFile(); } finally { process.chdir(here); } })();
+    const file = join(work, "sample", "Sample of every new block.course.json");
+    writeFileSync(file, JSON.stringify(sample));
+    app = await beginIn(sampleRun);
+    await answer(app, { open: file });
+    await menu(app, "File", "Open a course file");
+    await until(() => status(page()), words => words.startsWith("Opened “Sample of every new block”"), "the course file opened", 30000);
+    same(await status(page()), "Opened “Sample of every new block” from Sample of every new block.course.json. It is kept in Your courses.", "with everything in it");
+    const blocks = sample.course.lessons.map(lesson => lesson.blocks.length);
+    for (const lesson of sample.course.lessons) for (const block of lesson.blocks) kindsShown.add(block.kind);
+    for (const [width, name] of [[1280, "desktop"], [390, "phone"]] as const) {
+      const shown = await everyLesson(width, name, "the sample course", blocks);
+      console.log(`      at ${name} width: ${shown.lessons} lessons, ${shown.blocks} blocks, ${shown.pictures} pictures`);
+    }
+    // A download link in the preview: the browser engine's own downloads are off, so the preview says where the link works.
+    await page().locator('input[name="cb-device"][value="desktop"]').check();
+    const at = sample.course.lessons.findIndex(lesson => lesson.blocks.some(block => block.kind === "downloads"));
+    await page().locator("#cb-preview-shown").selectOption({ index: at + 1 });
+    await until(async () => (await player(`#lesson-${at + 1}`)).evaluate(() => window.innerWidth).catch(() => 0), got => got === 1280, "the lesson with downloads is shown");
+    const frame = await player(`#lesson-${at + 1}`);
+    const links = frame.locator("#view a[download]");
+    same(await links.count(), 3, "the lesson's three download links are drawn");
+    for (const n of [0, 2]) {
+      await links.nth(n).focus();
+      await page().keyboard.press("Enter");
+      await until(() => status(page()), words => words === "A download link saves its file in the published course. The preview does not save files.", "the builder says where a download link works");
+      await until(() => frame.locator("#preview-note").innerText(), words => words === "A download link saves its file in the published course. The preview does not save files.", "and so does the preview itself");
+    }
+    ok(!frame.isDetached() && frame.url().endsWith(`#lesson-${at + 1}`), "the preview stays where it was");
+    same(app.errors, [], "and nothing went wrong");
+    ok((await page().locator(".cb-preview").innerText()).includes("A download link saves its file only in the published course."), "the words above the preview say so too");
+  }, 8 * 60 * 1000);
+  await step("the sample course publishes from the application, and the package checker takes the whole of it in both packages", async () => {
+    const kbs = keys(page());
+    await kbs.push("Publish", { back: true });
+    await page().locator("dialog[open] h2", { hasText: "Publish" }).waitFor();
+    await kbs.push("Publish", { next: true });
+    const said = await until(() => page().locator("dialog[open]").innerText(), words => /Published: three files are in |could not|cannot|was not/.test(words), "the sample course was published", 180000);
+    const folder = /Published: three files are in (.+?)\.(\s|$)/.exec(said)?.[1];
+    ok(folder && existsSync(folder), `the sample course was published: ${said.slice(-600)}`);
+    const name = readdirSync(folder).find(file => file.endsWith("-web.zip"))!.replace(/-web\.zip$/, "");
+    samplePublished = { folder, name };
+    for (const kind of ["web", "scorm12"]) ok((await listed(join(folder, `${name}-${kind}.zip`))).some(inZip => inZip.endsWith("meeting-notes-5a1e0c2d.txt")), `the ${kind} package carries the document the Downloads block links to`);
+    console.log(`      ${await check(folder, "sample", name)}`);
+    await kbs.press("Escape");
+  }, 12 * 60 * 1000);
+  await step("the window itself cannot be sent to a file kept with a course: it stays on the builder's page, with the course still open", async () => {
+    const [course] = readdirSync(join(sampleRun.courses, "Courses"));
+    const address = `/kept/${course}/portrait-7b3f9a10.webp`;
+    same(await page().evaluate(kept => fetch(kept).then(got => [got.status, got.headers.get("content-type")]), address), [200, "image/webp"], "the photograph is there to be read as data");
+    const before = await heading(page());
+    // The window is asked to go there, as a link or a script could ask. (Nothing after this step asks the page to wait.)
+    await page().evaluate(kept => { location.href = kept; }, address);
+    await new Promise(done => setTimeout(done, 800));
+    same(await app!.app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].webContents.getURL()), "course-builder://app/", "the window stays on the builder's own page");
+    same(await heading(page()), before, "with the course still open in it");
+    await quit(app!); app = undefined;
+  });
+  await step("between them, the courses this run opened, previewed and published in the application hold every kind of block the builder offers", async () => {
+    const offered = [...readFileSync(join(repo, "lib/courses/builder/kinds.ts"), "utf8").matchAll(/^  \{ kind: "(\w+)"/gm)].map(found => found[1]);
+    same(offered.length, 28, "the builder's list of blocks has 28 kinds");
+    same(offered.filter(kind => !kindsShown.has(kind)), [], "each of them was in a course this run previewed lesson by lesson and published");
+    console.log(`      ${kindsShown.size} kinds: ${[...kindsShown].sort().join(", ")}`);
+  });
   await step("the watch is a real one: a request made on purpose, outside the application's own rules, is seen by it", async () => {
     // A run of its own, with its own folders. The request goes to a name that does not exist, by way of the refusing proxy.
     const control: Places = { work: join(work, "control"), data: join(work, "control", "application data"), courses: join(work, "control", "courses") };

@@ -232,6 +232,40 @@ describe("the engine's own record of its network use", () => {
     expect([seen.events, seen.network.length, seen.addresses]).toEqual([2, 1, ["https://example.org/"]]);
   });
 
+  it("reads a record whose last entry was cut off part-way, as a run that is stopped dead leaves it: every entry before it counts", () => {
+    const unfinished = netLog([{ type: 4, source: 2 }, { type: 2, source: 1, params: { url: "https://example.org/" } }, { type: 3, source: 0, params: { host: "example.org:443" } }], false);
+    // Cut in the middle of the last entry.
+    const seen = parseNetRecord(unfinished.slice(0, unfinished.length - 30));
+    expect([seen.events, seen.network, seen.addresses]).toEqual([2, ["URL_REQUEST_START_JOB (URL_REQUEST)"], ["https://example.org/"]]);
+    // Cut before the first entry was whole: nothing was recorded, and that reads as an empty record, not as a failure.
+    const start = unfinished.indexOf('"events":[') + '"events":[\n'.length;
+    expect(parseNetRecord(unfinished.slice(0, start + 12))).toEqual({ events: 0, network: [], addresses: [] });
+    expect(parseNetRecord(unfinished.slice(0, start))).toEqual({ events: 0, network: [], addresses: [] });
+    // Cut before its names were all written: no entry had been written yet.
+    expect(parseNetRecord(unfinished.slice(0, 40))).toEqual({ events: 0, network: [], addresses: [] });
+  });
+
+  it("reads a record stopped while it was being finished: every entry counts, whatever came after the list was closed", () => {
+    const entries = [{ type: 4, source: 2 }, { type: 2, source: 1, params: { url: "https://example.org/" } }, { type: 5, source: 3, params: { address: "203.0.113.5:443" } }];
+    const finished = netLog(entries);
+    const list = finished.slice(0, finished.length - 1);
+    const expected = [3, ["URL_REQUEST_START_JOB (URL_REQUEST)", "TCP_CONNECT (SOCKET)"], ["https://example.org/", "203.0.113.5:443"]];
+    // The list of entries was closed and nothing more was written; then with what the engine adds at the end, cut off or whole but for the last bracket.
+    for (const text of [list, `${list},\n"polledData": [{"activeFieldTrialGroups":[],"spdyStatus":{"enable_http2":true}}]`, `${list},\n"polledData": [{"activeFieldTrialGroups":[],"spdySta`]) {
+      const seen = parseNetRecord(text);
+      expect([seen.events, seen.network, seen.addresses], text.slice(-40)).toEqual(expected);
+    }
+  });
+
+  it("does not pass over an entry it cannot read in the middle of a record", () => {
+    const unfinished = netLog([{ type: 4, source: 2 }, { type: 2, source: 1, params: { url: "https://example.org/" } }, { type: 4, source: 2 }], false);
+    const lines = unfinished.split("\n");
+    lines[lines.length - 3] = lines[lines.length - 3].slice(0, 25);
+    expect(() => parseNetRecord(lines.join("\n"))).toThrow("is not whole");
+    expect(() => parseNetRecord("Not a record of anything.")).toThrow("it is not a net log");
+    expect(() => parseNetRecord("")).toThrow("it is not a net log");
+  });
+
   it("says so when no record was written", () => {
     expect(() => readNetRecord(join(folder(), "none.json"))).toThrow("No net log was written at");
   });

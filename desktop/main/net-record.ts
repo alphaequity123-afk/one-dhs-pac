@@ -25,14 +25,41 @@ type Log = {
 };
 
 /**
+ * The log in the text. The engine writes it a line at a time: its names (`constants`), then `"events": [`, then one
+ * entry to a line, then what it holds at the end (`polledData`). A run that was stopped dead leaves it cut off at any
+ * of those places, so a log that is not whole is read by its lines: every entry that is whole is read, and only a
+ * last line that was cut off part-way is left out. A log cut off before its names were written holds no entry at all.
+ * An entry that cannot be read anywhere but at the end is not passed over: that is an error.
+ */
+function whole(text: string): Log {
+  try { return JSON.parse(text) as Log; } catch { /* Not finished: read by its lines. */ }
+  const lines = text.split("\n").map(line => line.trim()).filter(Boolean);
+  const start = lines.findIndex(line => line.startsWith('"events"'));
+  const none: Log = { constants: { logEventTypes: {}, logSourceType: {} }, events: [] };
+  // Cut off before its names were all written: it is a net log, and no entry had been written yet.
+  if (start < 0) { if (/^\{\s*"constants"\s*:/.test(text)) return none; throw new Error("The net log could not be read: it is not a net log."); }
+  let constants: Log["constants"];
+  try { constants = (JSON.parse(`${lines.slice(0, start).join("\n").replace(/,$/, "")}}`) as Log).constants; }
+  catch { throw new Error("The net log could not be read: its list of names is not whole."); }
+  const events: Log["events"] = [];
+  for (let at = start + 1; at < lines.length; at++) {
+    const line = lines[at];
+    if (line.startsWith('"polledData"') || line === "}" || line === "]" || line === "],") break;
+    // An entry ends with a comma; the last one ends with the bracket that closes the list.
+    const last = /\}\],?$/.test(line);
+    try { events.push(JSON.parse(line.replace(/\]?,?$/, "")) as Log["events"][number]); }
+    catch { if (at === lines.length - 1) break; throw new Error(`The net log could not be read: entry ${at - start} is not whole.`); }
+    if (last) break;
+  }
+  return { constants, events };
+}
+
+/**
  * What a net log's text holds. `network` is every event that is a request, a name looked up or a connection; what is
  * left is housekeeping the engine does with no network at all, such as noting that its cookie store exists.
  */
 export function parseNetRecord(written: string): NetRecord {
-  let text = written.trim();
-  let log: Log;
-  // A log the engine did not get to finish (a run that was stopped dead) has no closing brackets.
-  try { log = JSON.parse(text) as Log; } catch { text = text.replace(/,\s*$/, ""); log = JSON.parse(`${text}]}`) as Log; }
+  const log = whole(written.trim());
   const names = Object.fromEntries(Object.entries(log.constants.logEventTypes).map(([name, id]) => [id, name]));
   const sources = Object.fromEntries(Object.entries(log.constants.logSourceType).map(([name, id]) => [id, name]));
   const network: string[] = [], addresses = new Set<string>();
