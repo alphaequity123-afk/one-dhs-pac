@@ -101,7 +101,9 @@ function linesToParagraphs(lines: string[], list = true): Paragraph[] {
 
 export function importScript(lessons: ScriptLesson[], options: ImportOptions = {}): { file: SlideCourseFile; report: ImportReport } {
   const makeId = idMaker();
-  const publicFolder = resolve(options.publicFolder ?? join(root, "public"));
+  // The importer also runs on the server (the Slide builder's "Start from a slide script"); the comments keep the build
+  // from tracing the whole project because of these reads in the public folder.
+  const publicFolder = resolve(/*turbopackIgnore: true*/ options.publicFolder ?? join(root, "public"));
   const media: MediaItem[] = [];
   const report: ImportReport = { sections: 0, slides: 0, designs: {}, recordings: { found: 0, toAdd: 0, none: 0 }, practice: { questions: 0, sorts: 0, cards: 0, notPlaced: 0 }, kept: {}, notes: [] };
   let number = 0, spoken = 0;
@@ -151,12 +153,12 @@ export function importScript(lessons: ScriptLesson[], options: ImportOptions = {
       spoken += words(script.narration);
       if (script.say_as) narration.sayAs = script.say_as;
       if (script.reuse_audio) {
-        const found = join(publicFolder, script.reuse_audio);
-        if (found.startsWith(publicFolder + sep) && existsSync(found) && /\.mp3$/i.test(found)) {
-          const data = readFileSync(found);
+        const found = join(/*turbopackIgnore: true*/ publicFolder, script.reuse_audio);
+        if (found.startsWith(publicFolder + sep) && existsSync(/*turbopackIgnore: true*/ found) && /\.mp3$/i.test(found)) {
+          const data = readFileSync(/*turbopackIgnore: true*/ found);
           const seconds = Math.round(mp3Seconds(data) * 1000) / 1000;
           const audio = makeId("aud", key), captions = makeId("cap", key);
-          media.push({ id: audio, kind: "audio", src: `/${relative(publicFolder, found).split(sep).join("/")}`, type: "audio/mpeg", bytes: statSync(found).size, seconds });
+          media.push({ id: audio, kind: "audio", src: `/${relative(publicFolder, found).split(sep).join("/")}`, type: "audio/mpeg", bytes: statSync(/*turbopackIgnore: true*/ found).size, seconds });
           media.push({ id: captions, kind: "captions", type: "text/vtt", bytes: 0, cues: captionsFromScript(script.narration, seconds) });
           Object.assign(narration, { media: audio, captions });
           report.recordings.found++;
