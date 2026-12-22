@@ -19,7 +19,7 @@ export type Background = (typeof BACKGROUNDS)[number];
 export type Look = { backgrounds: Record<string, Background[]> };
 
 /**
- * The file the builder saves and opens: `{ format, version, id, course, look, media }` (docs/COURSE-BUILDER.md).
+ * The file the builder saves and opens: `{ format, version, id, course, look, media }` (docs/COURSE-BUILDER-REFERENCE.md).
  * Version 1 had no `media`; version 2 holds the photographs, recordings and documents the author added.
  */
 export const FILE_FORMAT = "course-builder";

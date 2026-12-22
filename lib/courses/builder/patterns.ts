@@ -2,7 +2,7 @@
  * Starting patterns: the blocks a new lesson can start with, and the lessons a new course can start with. Every word a
  * pattern brings is a starter word the checks list until the author replaces it, apart from words copied from the
  * course itself (its outcomes and sources). Practice in a pattern is for practice: a person can try it or move on, and
- * nothing is scored. See docs/COURSE-BUILDER.md.
+ * nothing is scored. See docs/COURSE-BUILDER-REFERENCE.md.
  */
 import type { Block } from "@/lib/courses/schema";
 import { apply, newCourse, STARTER, starterBlock, type Draft, type DraftCourse } from "./draft";

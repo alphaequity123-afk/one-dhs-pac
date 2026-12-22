@@ -8,8 +8,10 @@ It works with no internet connection and makes no network request at all. It has
 keeps no record of use. Nothing about learners is kept anywhere: the courses it makes are voluntary, with no scores,
 no locks and no gates.
 
-What the builder does for an author (lessons, blocks, checks, the preview, versions, notes) is in
-[COURSE-BUILDER.md](COURSE-BUILDER.md). This note is about the application around it.
+This is the engineering note: the application around the builder. The guide for a person who uses Course Builder,
+with how it is installed, updated and removed, is [COURSE-BUILDER.md](COURSE-BUILDER.md). What the builder does for an
+author, screen by screen (lessons, blocks, checks, the preview, versions, notes), is in
+[COURSE-BUILDER-REFERENCE.md](COURSE-BUILDER-REFERENCE.md).
 
 | Part | Where |
 | --- | --- |
@@ -23,6 +25,10 @@ What the builder does for an author (lessons, blocks, checks, the preview, versi
 | The bridge's names and types, shared by both sides | `desktop/shared/bridge.ts` |
 | Preload: the only thing a page is given | `desktop/preload/preload.ts` |
 | Page side: the store and the host the builder uses | `desktop/renderer/host.ts`, `desktop/renderer/index.tsx` |
+| Page side: whatever the Tab key lands on is shown whole | `desktop/renderer/in-sight.ts` |
+| The application's check of itself (`--self-check`) | `desktop/main/self-check.ts`, `desktop/renderer/self-check.ts`, `desktop/shared/self-check.ts`, with `desktop/main/zip-read.ts` and `desktop/main/net-record.ts` |
+| Installing and removing on Windows | `desktop/windows/install-course-builder.ps1`, `desktop/windows/uninstall-course-builder.ps1` |
+| Making the Windows delivery | `desktop/scripts/package.mjs` |
 | What the builder asks of the place it runs in | `lib/courses/builder/host.ts` |
 | Where courses are kept, and About | `components/course-builder/application.tsx` |
 | Building, starting, tests | `desktop/scripts/` |
@@ -39,17 +45,35 @@ npm run desktop:build        # writes desktop/dist/
 npm run desktop:start        # opens the application from desktop/dist/
 npm run desktop:typecheck
 npm run desktop:test         # unit tests, then the end-to-end run in the real application
+npm run desktop:package      # builds, then writes the Windows delivery into desktop/out/
 ```
 
-`desktop/dist/` holds `main.cjs`, `preload.cjs`, `icon.png`, `dictionaries/` and `app/`, the pages. `app/` is the whole
-of what a page can load: `index.html`, `builder.js`, `builder.css`, `preview.html`, `media.json`,
-`toolkit-course.json`, and the course player's fixed files (`equity-toolkit-player/`, `equity-toolkit-additions/`,
-`course-copy/` and the Toolkit course's own media). Nothing in `dist/` is kept in git.
+`desktop/dist/` is what an installed copy runs from. It holds `main.cjs`, `preload.cjs`, `package.json`, `icon.png`,
+`icon.ico`, `dictionaries/` and `app/`, the pages. `app/` is the whole of what a page can load: `index.html`,
+`builder.js`, `builder.css`, `self-check.html`, `self-check.js`, `preview.html`, `media.json`, `toolkit-course.json`,
+and the course player's fixed files (`equity-toolkit-player/`, `equity-toolkit-additions/`, `course-copy/` and the
+Toolkit course's own media). Nothing in `dist/` or `out/` is kept in git.
+
+Only what the application reads is copied in. `desktop/scripts/build.mjs` works out the list: the files every package
+holds (`KIT`), each photograph, recording, portrait and document `media.json` offers, and every file the Toolkit course
+names. The build stops if one of them is missing. The websites' other pages and their media are left out, which is
+what keeps `dist/` to 186 files and about 32 MB. The end-to-end run fails if a page asks the application for a file
+that is not there.
+
+`dist/package.json` is written by the build and holds five things: the name, `productName` (Course Builder, which
+names the data folder), the version, `main`, and `electronVersion`, the one Electron this copy was built for and
+tested on.
 
 The end-to-end run (`desktop/tests/e2e/journey.ts`) starts the real application with Playwright's Electron support.
 On Linux with no screen it runs under `xvfb-run`. As root, which is how a container runs, Chromium's own sandbox
 cannot start, so the run passes `--no-sandbox` for that run only; the application itself never does. `SHOTS=/folder`
 keeps a picture of each screen, and `KEEP=/folder` keeps the three files the run published.
+
+Each step of the run has four minutes. A step that takes longer fails and says what the application was doing (its
+window, its page's address, whether the page still answers), and the run then closes the application by its process
+id if it will not close by itself. This is there because one run, on a computer with no graphics card, stopped
+answering in the middle of the larger-text step and would otherwise have waited forever. The cause was not found, and
+it did not happen again in the runs that followed.
 
 ## One builder, not a copy
 
@@ -247,6 +271,24 @@ to add a course file to a website without a build.
 The published packages need none of that. The web copy, unzipped onto any web server or opened from a folder, is the
 whole course, with the header of the application it is for. The TrainLink file goes into a learning system as it is.
 
+## A small screen and larger text
+
+The smallest screen the application is meant for is 1280 by 720. At 200% text that leaves a page 640 wide and about
+345 high. Three things keep it usable by keyboard there:
+
+- When the screen changes, the keyboard is put at the start of the new screen and the start is brought into sight
+  (`focusSoon` in `components/course-builder/context.tsx`). Without that, a lesson opened from far down the list of
+  lessons showed its middle, because part of the tall screen was already showing and the browser engine saw no need
+  to move.
+- Whatever the Tab key lands on is shown whole (`desktop/renderer/in-sight.ts`). Left to itself the engine brings only
+  the text cursor into sight, which left the lower lines of a field of several lines under the window's edge.
+- The page keeps a little room around what it brings into sight (`scroll-padding-block` in
+  `desktop/renderer/desktop.css`, `scroll-margin-block` in `components/course-builder/builder.css`).
+
+The end-to-end run sets the window to 1280 by 720 and the text to 200%, then checks on every screen that nothing runs
+off the side or is cut off, that each screen opens at its start, and that each of 60 controls in a lesson is in sight
+when the Tab key lands on it.
+
 ## The menu and the keyboard
 
 | Menu | Commands |
@@ -260,23 +302,160 @@ Each menu opens with Alt and its first letter, and each command in File, View an
 text size is remembered, and so are the window's size and
 place. Quitting with a course open keeps it first.
 
+## The check of itself
+
+`"Course Builder.exe" --self-check <folder>` is how an installed copy is shown to work without touching a person's
+courses or their screen. `--self-check=<folder>` is read the same way.
+
+- The folder is made if it is not there. The application keeps its courses in `<folder>/courses` and its own data in
+  `<folder>/user-data` for that run only (`app.setPath("userData")`, set before the single-instance lock, so a check
+  can run while Course Builder is open and neither notices the other). A folder that already holds a run is refused:
+  nothing is ever deleted from it.
+- The window is made and never shown. The system's Open and Save windows are replaced by ones that refuse, and no menu
+  is set.
+- The window loads `self-check.html`, and the main process calls the function that page registers. The page uses what
+  the screens use: the bridge, `desktopHost`, the folder store, and the builder's own functions (`newCourse`, `apply`,
+  `keepCourse`, `keepVersion`, `restoreVersion`, `prepare` for the photograph, `checks`, `readyToPublish` and
+  `publishInto`). `publishInto` (`lib/courses/builder/publish.ts`) is the function the Publish dialog calls, so the
+  check and the dialog cannot drift apart.
+- The page's steps: open the courses folder; create and keep a course; add a lesson with a text block; add a
+  photograph, from a small picture built into the check, as the author's own file; add a knowledge check; pass every
+  check that stops publishing; keep a version; change the course; restore the version; publish; close the course,
+  open it again from disk with a new store, and compare.
+- The main process then looks at the disk for itself (`checkOnDisk`): the web copy is a zip that holds `index.html`;
+  the TrainLink file holds `imsmanifest.xml` and the page it starts; the course in the courses folder is the course in
+  the published course file, photograph bytes included; no temporary file is left.
+- The network: every request the session refused is counted, and the engine's own network record (`netLog`, kept in
+  `<folder>/network-record.json` from before the page loads) must hold no request, no name looked up and no
+  connection.
+
+`<folder>/self-check.json` is written last, whole or not at all:
+
+```json
+{ "check": "Course Builder self-check", "passed": true, "application": "Course Builder", "version": "0.1.0",
+  "electron": "45.8.2", "chromium": "…", "node": "…", "platform": "win32", "arch": "x64", "system": "…", "packaged": true,
+  "started": "…", "milliseconds": 1427, "outboundRequests": 0, "windowShown": false, "folder": "…",
+  "steps": [{ "step": "A course is created and kept", "result": "pass", "reason": "…" }] }
+```
+
+The application ends with code 0 only when every step passed, no request was seen and no window was shown; with 1
+when a step failed; with 2 when `--self-check` was given no folder. The whole check has four minutes.
+
+## The Windows delivery
+
+`npm run desktop:package` writes five files into `desktop/out/`:
+
+| File | What it is |
+| --- | --- |
+| `course-builder-app-<version>.zip` | The payload: `desktop/dist/` as a zip, to be unpacked as `resources\app`. 186 files, about 30 MB. |
+| `course-builder-app-<version>.zip.sha256` | Its SHA-256. |
+| `install-course-builder.ps1` | Installs or updates. |
+| `uninstall-course-builder.ps1` | Removes. |
+| `INSTALL.txt` | The steps in plain words, with this payload's SHA-256 in the install line. |
+
+The payload is written by the repository's own zip writer (`scripts/courses/package/zip.ts`) with one fixed date, so
+the same files give the same bytes and the same SHA-256. The scripts and `INSTALL.txt` are written with Windows line
+endings. `npm run desktop:package -- <folder>` writes into another folder, which must be new or empty.
+
+Electron is not in the delivery. The installer names one release, `electron-v45.8.2-win32-x64.zip`, with its SHA-256
+(`995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3`, from that release's own `SHASUMS256.txt`), and
+downloads it with `curl.exe` from `https://github.com/electron/electron/releases/download/v45.8.2/`. The package
+script refuses to make a delivery when the installer's version is not the one in `desktop/package.json`, and the
+installer refuses a payload whose `electronVersion` is not its own. **When Electron is updated, change three things
+together:** the version in `desktop/package.json`, the version and SHA-256 in the installer, and the dictionary
+(`desktop/assets/dictionaries/README.md`).
+
+### What the installer does
+
+`install-course-builder.ps1 -Payload <zip> [-PayloadSha256 <hex>] [-InstallTo <folder>] [-Runtime <zip>] [-NoShortcuts]`.
+It is plain ASCII and uses nothing newer than Windows PowerShell 5.1. It needs no administrator rights.
+
+1. It stops, changing nothing, if a program named Course Builder is running.
+2. It checks the payload before anything is written or downloaded: its SHA-256 against `-PayloadSha256`, or against
+   the `.sha256` file beside it; that it is a whole zip; that no name in it points outside the folder it is unpacked
+   into; that it holds the application's starting files.
+3. It gets the runtime: the copy kept from last time, or the file given with `-Runtime`, or a download. Whichever it
+   is, its SHA-256 must be the one written in the installer. The file is kept in `<install folder> runtime`, so an
+   update needs no download.
+4. It unpacks the runtime and the payload into a new folder beside the install folder
+   (`<install folder> new <8 characters>`), renames `electron.exe` to `Course Builder.exe`, removes the runtime's own
+   stand-in application (`resources\default_app.asar`), puts the payload in `resources\app`, and checks the result.
+5. Only then does it swap: the installed copy is renamed aside, the new one is renamed into place, and the old one is
+   removed. A rename either happens or does not, so at every moment there is one whole copy. If the second rename
+   fails, the first is undone. A run that is cut short between the two is put right by the next run, which puts the
+   earlier copy back before it does anything else.
+6. It makes two shortcuts named Course Builder, on the Desktop and in the Start menu, with the application's `.ico`.
+   It asks Windows where both folders are (`[Environment]::GetFolderPath`), because the Desktop is often inside
+   OneDrive. A shortcut of that name that opens something else is left alone.
+
+It writes only to the install folder, to folders beside it whose names begin with the install folder's name
+(`… runtime`, `… new …`, `… old …`), and to the two shortcuts. It replaces or clears away a folder only when the folder
+carries a small file the installer itself left there (`course-builder-install.json` in an install,
+`course-builder-installing.txt` in one being built). It never reads or writes the courses folder. The default install
+folder is `Programs\Course Builder` under the person's local application data folder, which is not inside OneDrive.
+
+Being named `Course Builder.exe` and not `electron.exe` is also what makes Electron treat the copy as packaged
+(`app.isPackaged`), so the developer tools are off in an installed copy.
+
+`uninstall-course-builder.ps1 [-InstallTo <folder>]` removes the install folder (only when it carries the installer's
+file), the kept runtime, folders an install left unfinished, and the two shortcuts when they open that copy. It leaves
+the courses folder and the application's data folder (`%APPDATA%\Course Builder`) alone and says so.
+
+### What was tested, and how
+
+There was no Windows computer to test on. What stands in for one:
+
+- **The scripts, as text** (`desktop/tests/unit/windows-scripts.test.ts`, always): plain ASCII; no `&&`, `||`, `?:`,
+  `??` or `?.`; the pinned Electron is the one in `desktop/package.json`; TLS 1.2 is set; every path is given with
+  `-LiteralPath`; nothing asks for administrator rights or runs text as code.
+- **The scripts, run** (the same file, when PowerShell 7 is at hand: `PWSH=/path/to/pwsh`, or `pwsh` on the PATH;
+  skipped otherwise). Both parse with no errors, and the parser finds no operator newer than 5.1. Then, against a
+  small stand-in for the Electron zip and with every path holding spaces: a first install, an update from the kept
+  runtime, a removal, the default install folder, ten refusals that each leave the installed copy byte for byte as
+  it was (wrong SHA-256, missing file, a payload that is not Course Builder or is for another Electron, half a zip, a
+  zip that names `..\outside.txt`, the wrong runtime), a folder that holds something else, an install cut short and
+  put right, a shortcut that cannot be made, and both scripts refusing while a program named Course Builder runs.
+  Things beside the install folder that are not Course Builder's are compared before and after, and never change.
+- **The real files, once by hand on Linux with PowerShell 7.4**: the installer as it is, with the real
+  `electron-v45.8.2-win32-x64.zip` and the real payload, installed, removed, and installed again with the download
+  done by Linux `curl` under the name `curl.exe`.
+- **The payload as an installed copy** (the end-to-end run, on Linux): the delivery is made, the payload zip is
+  unpacked into `resources/app` under this computer's Electron renamed to `Course Builder`, and that copy's
+  `--self-check` must pass with `packaged` true. So a file missing from the zip fails here.
+
+What none of that reaches, and must be seen on a Windows computer:
+
+- Windows PowerShell 5.1 itself running the scripts (PowerShell 7 on Linux read and ran them).
+- `curl.exe` as Windows ships it, on the person's own network.
+- The two shortcuts: making them, their icon, removing them, and the Desktop inside OneDrive.
+- A file held open by a running copy or by a virus checker when the folders are swapped.
+- Course Builder itself on Windows: the window, the menu and its Alt letters, the icon in the taskbar, spell check,
+  the system's Open and Save windows, Documents inside OneDrive, and `--self-check` from the installed copy.
+- Whether Windows shows a warning the first time the program is started.
+
 ## What the tests show
 
 - Unit tests (`desktop/tests/unit/`): writing a file whole or not at all, starting again after a crash, safe names, two
   writers, the folder store against the memory store, the scheme's answers, every bridge call's checks, moving the
-  folder, settings, the page's side of the bridge, and the preload.
+  folder, settings, the page's side of the bridge, the preload, the self-check's reading of the disk and the network
+  record, and the Windows scripts.
+- Publishing, in the repository's own tests (`tests/course-builder-publish.test.ts`): `readyToPublish` and
+  `publishInto`, the one path the Publish dialog and the self-check both take.
 - The end-to-end run: a course written by keyboard alone with the author's own photograph and recording; a version
   kept and restored; a crash in the middle of a save; quitting and starting again; the preview at desktop and phone
   width; publishing for One DSD and for One DHS; both packages taken from start to end by
   `scripts/courses/check-packages.mjs`, the TrainLink file in its stand-in learning system; the menu and its keys;
-  moving the folder; every screen at 200% text; a second start; and axe (WCAG 2.1 A and AA) on every screen.
+  moving the folder; every screen in a window of 1280 by 720 at 200% text; a second start; `--self-check` beside the
+  open application, its packages through the package checker, and its refusals; the delivery, unpacked as an
+  installed copy and checking itself; and axe (WCAG 2.1 A and AA) on every screen.
 - No request leaves: the run starts the application behind a proxy that refuses and counts everything, and reads the
   browser engine's own network record for each run. Both must show nothing. One request made on purpose, outside the
   application's rules, proves that the watch would have seen one.
 
 ## Not in this application
 
-- An installer for Windows. The application is built and started from this repository; packaging it is separate work.
+- An installer made with a packaging tool, a signed program, or an entry in Windows' list of installed programs. The
+  two scripts above are the whole of installing and removing.
 - A helper for learners that answers questions inside a course. None is built here and no setting for one exists.
 - A look for a course that is for neither One DSD nor One DHS. That needs decisions first: the name and second line in
   the header, a logo, the public address its links open, and what the link back to "the application" should say.

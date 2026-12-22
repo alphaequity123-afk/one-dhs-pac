@@ -92,6 +92,6 @@ picture.
 A photograph can also be one file in a single size: `{ src, alt, width, height, focus? }`, the same shape as a cover
 with `src`. The player draws it as one picture, with `focus` as above. This is what an author's own photograph is in
 the course builder: the builder turns it into one WebP up to 2,560 pixels wide, and keeps it inside the course under
-`/course-media/in-file/<name>` (see [COURSE-BUILDER.md](COURSE-BUILDER.md)). A photograph in a single size is not made
+`/course-media/in-file/<name>` (see [COURSE-BUILDER-REFERENCE.md](COURSE-BUILDER-REFERENCE.md)). A photograph in a single size is not made
 again in other sizes, so `node scripts/courses/photos.ts` leaves it alone. Recordings, photographs and downloads for this course are in the repository beside the player, as its earlier
 recordings are; nothing needs the media bucket.

@@ -48,7 +48,7 @@ To take the exported course in a browser from start to finish, and check it for 
 node scripts/courses/check-packages.mjs equity-analysis-toolkit
 ```
 
-For a course file from the builder, give the same `<name>`. Packages downloaded from the builder's Publish dialog are
+For a course file from the builder, give the same `<name>`. Packages published from Course Builder are
 checked the same way: put them in `dist/courses/` as `<name>-web.zip` and `<name>-scorm12.zip` first. This needs
 Playwright, axe-core and `unzip`; the top of the script says how to point to them. It opens the SCORM file with a
 small stand-in for a learning system. **That is not TrainLink.** Try each new package on a TrainLink test course
@@ -57,7 +57,7 @@ before people use it.
 ## Publish from the course builder
 
 Course Builder's Publish dialog makes the same two packages on the author's computer and writes them, with the course
-file, into one folder ([COURSE-BUILDER.md](COURSE-BUILDER.md)). Both places check a course the same way
+file, into one folder ([COURSE-BUILDER.md](COURSE-BUILDER.md) says what each file is for). Both places check a course the same way
 (`schemaFor` in `lib/courses/schema.ts`): the Equity Analysis Toolkit course with its worksheets and the table that ties
 the analysis tool to its lessons, any other course on its own. Both also keep a link in the Toolkit course to its own
 page in the application inside the package, as the course overview (`homeFor`). So the Toolkit course opened in the
@@ -147,8 +147,9 @@ In TrainLink, set the course to be complete when its status is completed, with n
 ## Writing a course
 
 Courses are written in Course Builder, an application of its own on the author's computer
-([COURSE-BUILDER.md](COURSE-BUILDER.md), [COURSE-BUILDER-DESKTOP.md](COURSE-BUILDER-DESKTOP.md)). Neither website has a
-builder page. It keeps several courses, their versions and their own files as files in a folder, saves each as a
+([COURSE-BUILDER.md](COURSE-BUILDER.md) for the person who uses it, [COURSE-BUILDER-REFERENCE.md](COURSE-BUILDER-REFERENCE.md)
+for each of its parts, [COURSE-BUILDER-DESKTOP.md](COURSE-BUILDER-DESKTOP.md) for the application around it). Neither
+website has a builder page. It keeps several courses, their versions and their own files as files in a folder, saves each as a
 course file, and publishes both packages; the export takes the course file as it is (above).
 
 What is built:

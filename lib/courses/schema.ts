@@ -34,7 +34,7 @@ export const photo = z.strictObject({
 
 /**
  * A picture kept as one file, in one size: `src` is its address. An author's own photograph is kept this way, inside
- * the course file (docs/COURSE-BUILDER.md); the player draws it as one picture.
+ * the course file (docs/COURSE-BUILDER-REFERENCE.md); the player draws it as one picture.
  */
 export const picture = z.strictObject({
   src: file,

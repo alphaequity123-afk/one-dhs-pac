@@ -490,7 +490,8 @@ describe("The look and the preview", () => {
 
 describe("The builder's words and place in the application", () => {
   const filesIn = (folder: string): string[] => readdirSync(folder).flatMap(name => statSync(join(folder, name)).isDirectory() ? filesIn(join(folder, name)) : [join(folder, name)]);
-  const sources = ["components/course-builder", "lib/courses/builder", "desktop/main", "desktop/preload", "desktop/renderer"].flatMap(filesIn).concat("docs/COURSE-BUILDER.md", "docs/COURSE-BUILDER-DESKTOP.md");
+  const sources = ["components/course-builder", "lib/courses/builder", "desktop/main", "desktop/preload", "desktop/renderer", "desktop/shared", "desktop/windows"].flatMap(filesIn)
+    .concat("docs/COURSE-BUILDER.md", "docs/COURSE-BUILDER-REFERENCE.md", "docs/COURSE-BUILDER-DESKTOP.md", "desktop/scripts/package.mjs");
   const read = (file: string) => readFileSync(file, "utf8");
 
   it("is called Course Builder, and names no other product", () => {

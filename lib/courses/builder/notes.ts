@@ -2,7 +2,7 @@
  * Notes for authors: what a reviewer or a co-author writes on a lesson or a block, for the people writing the course.
  * Notes are never part of the course. They are kept in the course file beside the look (`notes`), lesson by lesson and
  * in step with each lesson's blocks, as backgrounds are; toCourse(), the export and both packages never carry them, so
- * no learner ever sees one. See docs/COURSE-BUILDER.md.
+ * no learner ever sees one. See docs/COURSE-BUILDER-REFERENCE.md.
  *
  * In the working copy a lesson's notes sit on the lesson and a block's notes on the block, so they follow a block
  * when it moves, is copied, or changes its kind. This file reads and writes them; it imports only types from draft.ts,

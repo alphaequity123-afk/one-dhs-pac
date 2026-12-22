@@ -8,7 +8,7 @@
  *
  * A course that is opened is kept as it was written. Its fields stay in their order and anything the builder does
  * not edit (the Equity Analysis Toolkit's worksheet questions, for one) is carried through untouched, so opening a
- * course and saving it again changes nothing. See docs/COURSE-BUILDER.md.
+ * course and saving it again changes nothing. See docs/COURSE-BUILDER-REFERENCE.md.
  */
 import { z } from "zod";
 import { countedPhoto, course as courseSchema, photo as photoSchema, schemaFor, picture as pictureSchema, pictureAddress, type Block, type Course, type Cover, type DocumentType, type Lesson, type Recording } from "@/lib/courses/schema";
