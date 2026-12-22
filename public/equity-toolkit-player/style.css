@@ -212,9 +212,10 @@ progress::-moz-progress-bar{background:var(--green)}
 .downloads span{font-size:17px;color:var(--muted)}
 .learning-block.kind-credit{margin-block:40px 0}
 .kind-credit p{font-size:16px}
-.learning-block blockquote{padding:22px 2px 4px;color:var(--navy);font-size:clamp(24px,2.1vw,33px);font-weight:600;line-height:1.38;letter-spacing:-.02em;text-wrap:pretty}
-.learning-block blockquote:before{content:'';width:64px;height:5px;background:var(--lime);display:block;margin-bottom:21px}
-blockquote footer{font-size:17px;color:var(--muted);margin-top:18px;letter-spacing:0}
+.learning-block :is(blockquote,.statement){margin:0;padding:22px 2px 4px;color:var(--navy);font-size:clamp(24px,2.1vw,33px);font-weight:600;line-height:1.38;letter-spacing:-.02em;text-wrap:pretty}
+.learning-block :is(blockquote,.statement):before{content:'';width:64px;height:5px;background:var(--lime);display:block;margin-bottom:21px}
+/* The words a quotation's speaker is credited with sit under it, as before it was a figure. */
+.quote blockquote{padding-bottom:0}.quote figcaption{padding:0 2px 4px;margin-top:18px;font-size:17px;font-weight:600;line-height:1.38;color:var(--muted)}
 .note,.tool-banner,.duo>div,.sort-done,.feedback{padding:24px 27px;background:var(--tint);border-left:5px solid var(--lime)}
 .tool-banner{padding:31px}
 .duo h2{font-size:22px}

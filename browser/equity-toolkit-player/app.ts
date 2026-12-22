@@ -103,9 +103,9 @@ function optionPanel<O extends Choice>(question: string,options: O[],feedback: (
 function renderBlock(b: Block,i: number,n: number){
  const l=L[n-1],title='heading' in b&&b.heading?`<h2>${esc(b.heading)}</h2>`:'',intro='intro' in b&&b.intro?para(b.intro):'';
  switch(b.kind){
- case 'text':return title+b.paragraphs.map(para).join('');
+ case 'text':return title+intro+b.paragraphs.map(para).join('');
  case 'image':return band(b.photo);
- case 'statement':return `<blockquote>${esc(b.text)}</blockquote>`;
+ case 'statement':return `<p class="statement">${esc(b.text)}</p>`;
  case 'note':return `<div class="note"><strong>${esc(b.lead)}</strong>${para(b.text)}</div>`;
  case 'numbered':return title+'<ol>'+b.items.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>';
  case 'accordion':return title+intro+b.items.map(x=>`<details><summary>${esc(x.title)}</summary>${para(x.body)}</details>`).join('');
@@ -115,7 +115,7 @@ function renderBlock(b: Block,i: number,n: number){
  case 'scenario':return `<div class="eyebrow">Team example</div>${title}${para(b.setup)}${b.lines.map(x=>`<div class="dialogue"><span class="face"><img src="${at(`/equity-toolkit-player/images/C${x.cast}.webp`)}" alt="" width="600" height="1066" loading="lazy"></span><div><strong>${esc(x.role)}</strong>${para(x.text)}</div></div>`).join('')}${optionPanel(b.question,b.options,o=>o.feedback,o=>o.best)}`;
  case 'check':{const checks=l.blocks.filter(x=>x.kind==='check');return `<div class="eyebrow">${checks.length>1?`Question ${checks.indexOf(b)+1} of ${checks.length}`:'Check your understanding'}</div>`+optionPanel(b.question,b.options,o=>o.correct?b.right:b.wrong,o=>o.correct,'h2')}
  case 'sorting':return title+intro+b.items.map(x=>`<label class="sort-row"><span>${esc(x.text)}</span><select class="sort" data-answer="${x.category}"><option value="">Choose a category</option>${b.categories.map((c,j)=>`<option value="${j}">${esc(c)}</option>`).join('')}</select><small aria-live="polite"></small></label>`).join('')+`<div class="sort-done" role="status" hidden>${esc(b.done)}</div>`;
- case 'quote':return `<blockquote>${esc(b.text)}<footer>${esc(b.who)}</footer></blockquote>`;
+ case 'quote':return `<figure class="quote"><blockquote>${esc(b.text)}</blockquote><figcaption>${esc(b.who)}</figcaption></figure>`;
  case 'continue':return '<button class="primary keepgoing">Continue</button>';
  case 'recording':return title+player(b.recording,l.id+':'+i);
  case 'downloads':return title+intro+`<ul class="downloads">${b.items.map(x=>`<li><a href="${esc(at(x.href))}" download>Download the ${esc(x.type)} version</a><span>${esc(x.title)}, ${x.pages} ${x.pages===1?'page':'pages'}</span></li>`).join('')}</ul>`;
