@@ -117,6 +117,25 @@ describe("One DSD's Rise copy of the Equity Analysis Toolkit course", () => {
     }
   });
 
+  it("marks as right the answer Rise's own feedback calls right", () => {
+    // The export has no "correct" field; Rise's feedback for each answer says it instead ("This is correct.",
+    // "Right.", "Yes.", "This is incorrect."). The marked answer never has feedback that rejects it, and an answer
+    // whose feedback accepts it is the marked one.
+    const accepts = /^(?:This is correct|Correct|Right|Yes|Exactly)\b/;
+    const rejects = /^(?:This is incorrect|Incorrect)\b/;
+    let accepted = 0;
+    for (const check of course.lessons.flatMap(l => l.blocks.flatMap(b => b.kind === "check" ? [b] : []))) {
+      for (const option of check.options) {
+        if (option.correct) expect(option.feedback ?? "", check.question).not.toMatch(rejects);
+        if (accepts.test(option.feedback ?? "")) {
+          accepted++;
+          expect(option.correct, `${check.question} / ${option.text}`).toBe(true);
+        }
+      }
+    }
+    expect(accepted).toBeGreaterThan(10);
+  });
+
   it("puts each sorting card in a pile that exists, and completes the two cards Rise cut short", () => {
     const sorts = course.lessons.flatMap(l => l.blocks.flatMap(b => b.kind === "sorting" ? [b] : []));
     expect(sorts).toHaveLength(10);
@@ -127,6 +146,45 @@ describe("One DSD's Rise copy of the Equity Analysis Toolkit course", () => {
     const lesson12 = plain(course.lessons[11]);
     expect(lesson12).toContain("Named roles with dates for reviewing effects and results, a report back to the people who took part, and the open issues listed.");
     expect(lesson12).toContain("Assigning a specific staff member to report back to the lobby sessions in January.");
+  });
+
+  it("names each pile in Rise's own words, and sorts the cards Rise's way where a source says how", () => {
+    // Rise's text export lists only the cards of a sorting activity, not its piles or which pile each card belongs
+    // in. Each pile is named with the words Rise itself uses to introduce the activity, in the heading and paragraph
+    // just above it ("Sorting Activity: Real Accountability vs. Vague Promise"). Lessons 2, 4 and 8 were written
+    // from an authoring document that names the piles and places every card; those are kept exactly as it has them.
+    const AUTHORED: Record<number, { piles: string[]; answers: number[] }> = {
+      2: { piles: ["The slogan", "The blended number", "Monitor later"], answers: [0, 1, 2, 0, 2, 1] },
+      4: { piles: ["Community result", "Organizational outcome", "A miss"], answers: [0, 1, 2, 0, 1] },
+      8: { piles: ["Specific to this work", "Could fit any project"], answers: [0, 0, 1, 1] },
+    };
+    let checked = 0;
+    for (const [n, lesson] of course.lessons.entries()) {
+      for (const [b, block] of lesson.blocks.entries()) {
+        if (block.kind !== "sorting") continue;
+        checked++;
+        const authored = AUTHORED[n + 1];
+        if (authored) {
+          expect(block.piles, lesson.title).toEqual(authored.piles);
+          expect(block.cards.map(c => c.pile), lesson.title).toEqual(authored.answers);
+          continue;
+        }
+        const before = exported.lessons[n].blocks[b - 1];
+        expect(before.type, lesson.title).toBe("text/heading paragraph");
+        const words = before.fields.map(([, value]) => value).join(" ").toLowerCase();
+        for (const pile of block.piles) expect(words, `${lesson.title}: ${pile}`).toContain(pile.toLowerCase());
+      }
+    }
+    expect(checked).toBe(10);
+    // Lesson 13's paragraph lists the statements under "Strong conclusion:" and "Weak conclusion:".
+    const lesson13 = course.lessons[12].blocks.find(b => b.kind === "sorting");
+    const paragraph = exported.lessons[12].blocks[16].fields.find(([field]) => field === "items[0].paragraph")![1];
+    const [, strong, weak] = paragraph.split(/\* (?:Strong|Weak) conclusion: /);
+    expect(lesson13?.kind).toBe("sorting");
+    if (lesson13?.kind === "sorting") {
+      expect(lesson13.piles).toEqual(["Strong conclusion", "Weak conclusion"]);
+      for (const card of lesson13.cards) expect([strong, weak][card.pile], card.text).toContain(card.text);
+    }
   });
 
   it("plays the narration recordings, each with its full transcript and its true length", () => {
