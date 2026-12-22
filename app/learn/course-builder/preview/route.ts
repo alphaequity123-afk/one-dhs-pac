@@ -1,0 +1,19 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { previewDocument } from "@/lib/courses/builder/preview";
+
+// The course builder's preview: the application's course player with the course being written (lib/courses/builder/preview.ts).
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  const page = await readFile(join(process.cwd(), "public/equity-toolkit-player/index.html"), "utf8");
+  return new Response(previewDocument(page), {
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store",
+      "Referrer-Policy": "no-referrer",
+      // As on the player's own page (app/learn/equity-toolkit/route.ts): its controls are attached by inline scripts.
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'",
+    },
+  });
+}
