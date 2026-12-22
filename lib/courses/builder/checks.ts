@@ -5,7 +5,7 @@
 import { lessonIdProblem } from "@/lib/courses/engine/packages";
 import { pictureAddress, type Block, type Cover, type Recording } from "@/lib/courses/schema";
 import { TITLE_LIMIT } from "@/scripts/courses/package/manifest";
-import { carriedParts, isStarter, isToAdd, toCourse, type Draft, type DraftBlock } from "./draft";
+import { carriedParts, isStarter, isToAdd, outlineProblems, sayOutline, toCourse, type Draft, type DraftBlock } from "./draft";
 import { inFileName, isInFile, usedNames } from "./in-file";
 import { kindEntry } from "./kinds";
 import { BACKGROUND } from "./look";
@@ -27,7 +27,7 @@ export type ContrastFinding = { block: number; text: string; ratio: number; need
  */
 export type CourseFiles = { files: Record<string, { type: string; name: string }>; inVersions?: Set<string> };
 
-export type Rule = "file" | "ids" | "description" | "transcript" | "download" | "empty" | "headings" | "contrast" | "title" | "table" | "unused";
+export type Rule = "file" | "ids" | "outline" | "description" | "transcript" | "download" | "empty" | "headings" | "contrast" | "title" | "table" | "unused";
 export type Check = {
   id: string; rule: Rule; message: string; where: string; lesson?: string; block?: string;
   /** Something that would break a package: publishing waits until it is put right. */
@@ -39,6 +39,7 @@ export type Check = {
 export const RULE_NAME: Record<Rule, string> = {
   file: "Files still to add",
   ids: "Lesson ids",
+  outline: "Sections and their lessons",
   description: "Photograph descriptions",
   transcript: "Transcripts",
   download: "Names of documents",
@@ -134,6 +135,8 @@ export function checks(draft: Draft, media?: Media, measured: Record<string, Con
   if (titleNote) add("title", `The course title has ${[...course.title.trim()].length} characters. ${titleNote}`, "Course details");
   const ids = lessonIdProblem(course);
   if (ids) add("ids", ids, "Lessons", undefined, undefined, stop);
+  // A course opened with sections out of step with its lessons is named here, and left as it is for the author to put right.
+  for (const problem of outlineProblems(course)) add("outline", sayOutline(problem), "Lessons");
   // A cover laid out with no photograph shows none, so its photograph is not checked.
   const cover: Cover | undefined = course.coverLayout === "none" ? undefined : course.cover;
   if (cover) {

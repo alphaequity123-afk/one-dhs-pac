@@ -51,7 +51,7 @@ export function Outline({ onOpen, onDelete }: { onOpen: (lesson: string) => void
     if (result.ok) focusSoon(`[data-lesson-row="${index + by}"] [data-tool="${by < 0 ? "up" : "down"}"]`);
   }
   function addSection() {
-    const result = edit({ type: "addSection", name: section });
+    const result = edit({ type: "addSection", name: section, at: course.lessons.length, lesson: `Lesson ${course.lessons.length + 1}` });
     say(result.ok ? `Section added: ${section.trim()}.` : result.message);
     if (result.ok) setSection("");
   }

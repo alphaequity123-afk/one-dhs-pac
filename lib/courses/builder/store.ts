@@ -228,7 +228,11 @@ export function counts(file: CourseFile) {
  * with its bytes, so the course's own words show any change to its files.
  */
 export const fileText = (id: string, file: CourseFile, media?: Record<string, FileEntry>) =>
-  JSON.stringify({ format: file.format, version: file.version, id, course: file.course, look: file.look, ...(media ? { media } : {}) }, null, 2) + "\n";
+  JSON.stringify({
+    format: file.format, version: file.version, id, course: file.course, look: file.look,
+    // Notes for authors, and the mark of a copy for review, beside the course and never in it (notes.ts).
+    ...(file.notes ? { notes: file.notes } : {}), ...(file.review ? { review: file.review } : {}), ...(media ? { media } : {}),
+  }, null, 2) + "\n";
 
 /** The files a course uses, with their bytes: what a downloaded course file holds. */
 export async function filesOf(course: unknown, kept: KeptFile[]): Promise<Record<string, InFile>> {

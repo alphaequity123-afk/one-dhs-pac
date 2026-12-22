@@ -237,12 +237,12 @@ describe("Writing a course in the builder", () => {
     expect(block("sorting").categories).toHaveLength(2);
     expect(block("sorting").items.map(item => item.category)).toEqual([0, 0, 1]);
 
-    draft = must(draft, { type: "addSection", name: "Going further" });
-    draft = must(draft, { type: "addLesson", title: "A second lesson" });
-    draft = must(draft, { type: "set", target: { at: "lesson", lesson: "a-second-lesson" }, path: ["section"], value: "Going further" });
+    expect(refused(draft, { type: "addSection", name: "Going further", at: 1 })).toMatch(/starts with a lesson/);
+    draft = must(draft, { type: "addSection", name: "Going further", at: 1, lesson: "A second lesson" });
+    expect(draft.course.lessons[1]).toMatchObject({ id: "a-second-lesson", section: "Going further" });
     draft = must(draft, { type: "renameSection", index: 1, name: "Next steps" });
     expect(draft.course.lessons[1].section).toBe("Next steps");
-    expect(refused(draft, { type: "addSection", name: "Next steps" })).toMatch(/already/);
+    expect(refused(draft, { type: "addSection", name: "Next steps", at: 1 })).toMatch(/already/);
     draft = must(draft, { type: "removeSection", index: 1 });
     expect(draft.course.lessons[1].section).toBe("Lessons");
     expect(refused(draft, { type: "removeSection", index: 0 })).toMatch(/at least one section/);
@@ -307,14 +307,24 @@ describe("Writing a course in the builder", () => {
         { type: "addLesson", title: pick(["", "Another lesson", "Lesson 1"]) },
         { type: "moveLesson", lesson: lesson.id, by },
         { type: "deleteLesson", lesson: lesson.id },
-        { type: "addSection", name: pick(["", "Lessons", "More"]) },
+        { type: "addSection", name: pick(["", "Lessons", "More"]), at: random(draft.course.lessons.length + 1), lesson: pick([undefined, "", "Another lesson"]) },
+        { type: "moveSection", index: random(3), by },
+        { type: "duplicateLesson", lesson: lesson.id },
+        { type: "placeLesson", lesson: lesson.id, section: pick(draft.course.sections), index: pick([undefined, random(draft.course.lessons.length + 1)]) },
+        { type: "addLesson", title: "Another lesson", index: random(draft.course.lessons.length + 1), section: pick([undefined, ...draft.course.sections]) },
+        { type: "changeKind", lesson: lesson.id, block: entry.key, kind: pick(kinds) },
+        { type: "moveBlocks", lesson: lesson.id, blocks: [entry.key], to: pick(draft.course.lessons).id, index: random(4) },
+        { type: "duplicateBlocks", lesson: lesson.id, blocks: lesson.blocks.filter(() => random(2) === 0).map(item => item.key) },
+        { type: "deleteBlocks", lesson: lesson.id, blocks: lesson.blocks.filter(() => random(2) === 0).map(item => item.key) },
+        { type: "backgroundBlocks", lesson: lesson.id, blocks: [entry.key], value: pick(BACKGROUNDS) },
         { type: "renameSection", index: random(3), name: pick(["", "Renamed", "Lessons"]) },
         { type: "removeSection", index: random(3) },
         { type: "set", target: { at: "lesson", lesson: lesson.id }, path: [pick(["title", "minutes", "section", "introduction", "narration", "id", "blocks"])], value: pick(["", "Words", 0, 7, undefined]) },
         { type: "set", target: { at: "course" }, path: [pick(["title", "summary", "description", "outcomes", "sources", "sections", "lessons"])], value: pick(["", "Words", [], ["Words"], undefined]) },
       ];
       let result: ReturnType<typeof apply>;
-      try { result = apply(draft, pick(actions)); } catch (error) { throw new Error(`Turn ${turn} threw: ${String(error)}`); }
+      const chosen = pick(actions);
+      try { result = apply(draft, chosen); } catch (error) { throw new Error(`Turn ${turn} threw: ${String(error)} on ${JSON.stringify(chosen)}\n${(error as Error).stack}`); }
       if (!result.refused) made++;
       else expect(result.draft).toBe(draft);
       draft = result.draft;
