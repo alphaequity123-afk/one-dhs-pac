@@ -68,6 +68,63 @@ the application serves them: `public/course-copy/copy.css` and the SCORM 1.2 def
 
 Every package carries the One DSD header, Disability Services Division.
 
+## Slide courses: the second kind of course
+
+The Slide builder (`/manage/slide-builder`, [SLIDE-BUILDER.md](SLIDE-BUILDER.md)) makes a second kind of course: slides
+in the slide format ([SLIDE-FORMAT.md](SLIDE-FORMAT.md)), played by the slide player (`browser/slide-player/`) in slide
+view or reading view. It is packaged by the same engine, into the same two zips:
+
+```
+npm run course:export -- path/to/<file>.slides.json [--media <folder>]...
+npm run course:export -- store:<course id>             the newest published version in the course store
+npm run course:export -- store:<course id>@<version>   one published version
+```
+
+Both zips are written to `dist/courses/` and named after the course's short name: `<short name>-web.zip` and
+`<short name>-scorm12.zip`. The course's files are read from each `--media` folder, then `public/`, then the media
+bucket (`MEDIA_BUCKET_*`), where an upload is kept as `platform/<sha256>.<ending>`; the export stops, and lists them,
+when any is missing. `store:` reads `platform_course_versions` and needs `DATABASE_URL`.
+
+What a slide package shares with a lesson course's, and what is its own:
+
+| Shared | Its own |
+| --- | --- |
+| `scripts/courses/package/zip.ts` (fixed dates, fixed order: the same course gives the same bytes) | `scripts/courses/package/slides.ts`: the page, the learner's copy of the course and the file list |
+| The SCORM 1.2 layer (`browser/course-copy/scorm.ts`) and its manifest and XSDs | The slide player and its scripts (`SLIDE_KIT`) |
+| The One DSD header | Media at `media/<id>.<ending>`, captions inside the page |
+
+- The manifest's identifier is `course-<course id>`. The course id never changes, so a learning system keeps a person's
+  record when a course is published again with slides added, moved or retitled.
+- The author's notes on each slide are left out of both packages.
+- The page in the application is `/learn/course/<short name>` on One DSD, for the version the owner chooses to show
+  ([SLIDE-BUILDER.md](SLIDE-BUILDER.md), "Publish").
+- The Slide builder's Publish dialog downloads the same two zips for each published version
+  (`lib/slides/server/packages.ts`), built on the server by the same code: byte for byte what the export writes for that
+  version, every time.
+
+What the SCORM file of a slide course does:
+
+- The first launch marks the course incomplete. Viewing every slide on the main path marks it completed; slides marked
+  extra are not needed. It sends no score, no interactions and no objectives. Practice questions are never scored.
+- It keeps the place (the slide's id), the slides viewed and the place in each recording, in under 4,096 characters,
+  and offers to continue at that slide next time. A completed course stays completed.
+- **Exit course** saves and ends the visit. With no learning system, the course works as a web copy and keeps the place
+  in the browser.
+
+To take both packages in a browser from start to finish:
+
+```
+node scripts/slides/check-packages.mjs [<file>.slides.json] [--media <folder>]
+```
+
+With no course named, it uses the example course in `tests/fixtures/slides/`. It exports the course twice and checks the
+bytes match, validates `imsmanifest.xml` against the three XSDs with `xmllint`, looks for author notes in every file,
+walks the web copy by keyboard over http and from a file, walks the SCORM file by keyboard in the stand-in learning
+system (incomplete at launch, **Exit course** and resume, completed, still completed on a later visit, no score,
+interaction or objective calls, the kept data under 4,096 characters), runs axe on every slide of both at 1440 and 390
+pixels, and checks there is no sideways scrolling at 320 and 640. `scripts/slides/check-player.mjs` takes the slide
+player itself through every kind of object, practice question and narration.
+
 ## Add a course from a course file
 
 A course written in the builder can become one of the application's courses:
@@ -129,10 +186,13 @@ In TrainLink, set the course to be complete when its status is completed, with n
 | SCORM 1.2 and saving | `browser/course-copy/scorm.ts`, `browser/course-copy/copy.ts` |
 | Player | `browser/equity-toolkit-player/app.ts` |
 | Tests | `tests/course-export.test.ts`, `tests/course-scorm.test.ts`, `tests/course-copy.test.ts`, `tests/course-look.test.ts`, `tests/course-builder-files.test.ts`; the player run in a stand-in page: `tests/course-player-page.ts` |
+| Slide courses: packages, the page and the learner's copy | `scripts/courses/package/slides.ts`; in the application, `lib/slides/server/packages.ts` and `lib/slides/server/served.ts` |
+| Slide courses: tests and checks | `tests/slides-package.test.ts`, `scripts/slides/check-packages.mjs`, `scripts/slides/check-player.mjs` |
 
 ## Writing a course
 
-Courses are written in the course builder, `/learn/course-builder` ([COURSE-BUILDER.md](COURSE-BUILDER.md)). It keeps
+Lesson courses are written in the course builder, `/learn/course-builder` ([COURSE-BUILDER.md](COURSE-BUILDER.md)); slide
+courses in the Slide builder, `/manage/slide-builder` ([SLIDE-BUILDER.md](SLIDE-BUILDER.md)). It keeps
 several courses, their versions and their own files in the author's browser, saves each as a course file, and
 publishes both packages; the export takes the course file as it is (above).
 

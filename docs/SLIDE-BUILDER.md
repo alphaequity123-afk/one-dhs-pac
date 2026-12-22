@@ -4,13 +4,17 @@ Where slide courses are made: `/manage/slide-builder`, on One DSD only, for the 
 menu, card, site map or search entry. The owner opens it by its address after signing in at `/manage/login`.
 
 A slide course is the format in `docs/SLIDE-FORMAT.md` (`lib/slides/schema.ts`). The builder edits that format and adds
-nothing to it. The plan for the whole platform is `docs/COURSE-PLATFORM.md`; this is package b of it.
+nothing to it. The plan for the whole platform is `docs/COURSE-PLATFORM.md`; the builder is package b of it, and
+Preview, Check and Publish are package d.
 
 | Part | Where |
 | --- | --- |
 | The pages | `app/manage/slide-builder/page.tsx` (the course list), `app/manage/slide-builder/[courseId]/page.tsx` (the editor), `slide-builder.css` |
 | The route handlers | `app/manage/slide-builder/api/` (see "Handlers" below) |
-| The screens | `components/slide-builder/` (`course-list.tsx`, `editor.tsx`, `course-map.tsx`, `canvas.tsx`, `side.tsx`, `properties.tsx`, `actions.tsx`, `practice.tsx`, `values.tsx`, `narration.tsx`, `fields.tsx`, `context.ts`) |
+| The screens | `components/slide-builder/` (`course-list.tsx`, `editor.tsx`, `course-map.tsx`, `canvas.tsx`, `side.tsx`, `properties.tsx`, `actions.tsx`, `practice.tsx`, `values.tsx`, `narration.tsx`, `fields.tsx`, `context.ts`; `check.tsx`, `publish.tsx`, `preview.tsx`) |
+| The preview page | `app/manage/slide-builder/[courseId]/preview/page.tsx` |
+| The check before publishing | `lib/slides/checks.ts`, words the program avoids in `lib/slides/wording.ts` |
+| Published versions, their packages and the page learners open | `lib/slides/server/store.ts`, `lib/slides/server/packages.ts`, `lib/slides/server/served.ts`, `app/learn/course/[slug]/` |
 | Every word the builder shows | `lib/slides/builder-words.ts` |
 | The working copy, every change, undo and redo | `lib/slides/draft.ts` |
 | Actions and tests in words, their defaults, where a value is used | `lib/slides/rules.ts` |
@@ -22,7 +26,7 @@ nothing to it. The plan for the whole platform is `docs/COURSE-PLATFORM.md`; thi
 | Uploads to the media bucket | `lib/slides/server/uploads.ts` |
 | Files the site already serves, to choose from | `lib/slides/server/site-files.ts` |
 | Tables | `supabase/migrations/0024_course_platform.sql`, rollback `supabase/rollback/0024_course_platform.sql` |
-| Tests and checks | `tests/slides-draft.test.ts`, `tests/slides-actions.test.ts`, `tests/slides-narration.test.ts`, `tests/slides-file-types.test.ts`, `tests/slides-routes.test.ts`, `tests/slides-migration.test.ts`, `scripts/slides/check-migration.mjs`, `scripts/slides/check-builder.mjs`, `scripts/slides/check-player.mjs` |
+| Tests and checks | `tests/slides-draft.test.ts`, `tests/slides-actions.test.ts`, `tests/slides-narration.test.ts`, `tests/slides-file-types.test.ts`, `tests/slides-routes.test.ts`, `tests/slides-migration.test.ts`, `tests/slides-checks.test.ts` (with `tests/fixtures/slides/check-courses.ts`), `tests/slides-package.test.ts`, `scripts/slides/check-migration.mjs`, `scripts/slides/check-builder.mjs`, `scripts/slides/check-player.mjs`, `scripts/slides/check-publishing.mjs`, `scripts/slides/check-packages.mjs` (the last three start the application with `scripts/slides/check-app.mjs`) |
 
 ## Who can open it
 
@@ -35,7 +39,11 @@ Every page calls `ownerPage()` first and every handler calls `ownerRequest()` fi
   `X-Robots-Tag: noindex, nofollow`.
 
 `tests/slides-routes.test.ts` holds all of this, and also scans the site's pages, components, data and public files
-for any link to `/manage/slide-builder` outside the builder's own files.
+for any link to `/manage/slide-builder` outside the builder's own files, and for any link to `/learn/course/` outside
+the builder and the page itself.
+
+The one page learners open, `/learn/course/<short name>`, is the exception to "owner only": it answers on One DSD to
+anyone, but only for a version the owner chose to show (see "Publish"). On One DHS it answers 404.
 
 ## The course is always valid
 
@@ -133,20 +141,36 @@ photographs and images, `public/audio`, `public/documents`, `public/downloads`).
 | `api/media` | GET, POST | Uploaded media and site files; add a site file or upload a file |
 | `api/media/<file>` | GET | A short-lived link to an uploaded file |
 | `api/canvas` | GET | The page the canvas draws slides in |
+| `api/courses/<id>/preview` | GET | The learner player with the saved draft (`?start=<slide id>&view=slide` or `reading`) |
+| `api/courses/<id>/versions` | GET, POST | The published versions, the one shown and the package size; publish the saved draft (409 when not the saved revision, 422 when an item stops publishing) |
+| `api/courses/<id>/versions/<n>/web.zip` | GET | The web copy of version n |
+| `api/courses/<id>/versions/<n>/scorm12.zip` | GET | The TrainLink file (SCORM 1.2) of version n |
+| `api/courses/<id>/shown` | PUT, DELETE | Show a version in One DSD; stop showing it |
+
+Outside `api/`, with no owner check, on One DSD only:
+
+| Address | What it does |
+| --- | --- |
+| `/learn/course/<short name>` | The version shown, in the learner player; 404 when none is shown |
+| `/learn/course/<short name>/media/<file>` | Sends the learner to the file: a short-lived link (10 minutes) for an upload, the site's copy for a site file |
 
 ## Tables
 
-`0024_course_platform.sql` adds `platform_courses` (draft, revision, deleted), `platform_course_versions` (published and
-kept versions, used from package d) and `platform_media` (one row per stored file). The rollback removes all three.
+`0024_course_platform.sql` adds `platform_courses` (draft, revision, deleted, the version shown), `platform_course_versions`
+(each published version: its number and the course file as it was, never changed afterwards) and `platform_media` (one
+row per stored file). The rollback removes all three.
 `scripts/slides/check-migration.mjs` applies the migration and the rollback on a throwaway PostgreSQL 16 cluster and
 checks both; `tests/slides-migration.test.ts` does the same in memory.
 
 ## Checks
 
 ```sh
-npx vitest run tests/slides-draft.test.ts tests/slides-file-types.test.ts tests/slides-routes.test.ts tests/slides-migration.test.ts
+npx vitest run tests/slides-*.test.ts
 node scripts/slides/check-migration.mjs
 PLAYWRIGHT=<path to playwright> AXE=<path to axe.min.js> node scripts/slides/check-builder.mjs
+PLAYWRIGHT=<path to playwright> AXE=<path to axe.min.js> node scripts/slides/check-publishing.mjs
+PLAYWRIGHT=<path to playwright> AXE=<path to axe.min.js> node scripts/slides/check-player.mjs
+PLAYWRIGHT=<path to playwright> AXE=<path to axe.min.js> node scripts/slides/check-packages.mjs
 ```
 
 `check-builder.mjs` starts a throwaway PostgreSQL 16 cluster, applies the migrations, starts a stand-in media bucket and
@@ -169,11 +193,84 @@ PLAYWRIGHT=<path to playwright> AXE=<path to axe.min.js> node scripts/slides/che
 It removes the cluster, and `.next` when it made it, when it ends. `BASE` and `PASSWORD` run it against a server that is
 already running instead.
 
+`check-publishing.mjs` starts the same things and uses Preview, Check and Publish by keyboard alone on the course in
+`tests/fixtures/slides/check-courses.ts`, which has one of each problem:
+
+1. the Check panel lists each problem exactly once (words past their box measured in the browser), and each item moves
+   the focus to its field;
+2. Publish is blocked by the button and by the server while items stop publishing; the three are then fixed through
+   their items, and version 1 is published;
+3. both downloads give the same bytes twice, and answer 401 when signed out;
+4. "Show in One DSD": the page opens without sign-in, its pictures load through its media address, axe finds nothing
+   on clean slides and only the contrast the Check pointed out on the slide that keeps it, and the page answers 404
+   once the owner stops showing it;
+5. Preview opens at the chosen slide at each size, reading view has no sideways scroll at 320, 390 and 640, and the
+   learner's saved place and settings are unchanged afterwards;
+6. axe on the editor with the Check panel open, the Publish dialog and the preview page; no pointer event at all;
+7. a One DHS server on the same database answers 404 for the preview, the downloads and the shown page
+   (`SKIP_DHS=1` leaves it out).
+
+`check-packages.mjs` takes the two packages as they are delivered ([COURSE-ENGINE.md](COURSE-ENGINE.md), "Slide
+courses").
+
 `check-player.mjs` uses the example course as learners do. Among its checks, by keyboard alone in slide view and reading
 view, it answers, checks, shows the answer, changes and skips each kind of practice question, hears each answer's
 "Fits" or "Does not fit" and feedback in the polite status while the focus stays on "Check my answer", and finds no
 score on the page, in the browser's storage or sent to the learning system.
 
-## Later packages
+## Preview
 
-Check, Preview and Publish (package d) are not in the editor yet.
+**Preview** above the editor saves any changes and opens `/manage/slide-builder/<id>/preview?slide=<slide id>`, at the
+slide being edited. The page frames the real learner player with the saved draft
+(`api/courses/<id>/preview`), so the course plays as learners will see it, narration, panels and practice included.
+
+- **Size:** Wide (1280 by 800), Tablet (820 by 1180), Phone (390 by 844), 200% text (640 wide, the layout at 200%
+  zoom) and Narrow (320 wide). A frame wider than the screen scrolls inside its own area.
+- **View:** slide view or reading view. **Start at:** any slide.
+- A preview keeps the place and the viewed slides in memory only: nothing is written to the browser's storage, so it
+  never changes a learner's saved place or settings, and it never reaches a learning system.
+
+## Check
+
+**Check** opens a panel above the canvas; Publish shows the same items first. Items that stop publishing come first;
+the rest are suggestions. Each item says where it is and what to do, and is a button that opens its slide, panel, tab
+and field and moves the focus there ("Opened …" is announced). "Check again" measures again.
+
+| Item | Stops publishing |
+| --- | --- |
+| A picture with neither a description nor "decorative" | Yes |
+| A video with no transcript | Yes |
+| A video or narration with no captions | Yes |
+| Captions not yet checked against the recording | No |
+| Words below 4.5 to 1 against their fill (3 to 1 for large words), worked out from the look; words over a picture are listed as "check by eye" | No |
+| An empty slide title, or one that repeats another slide's | No |
+| A panel no button opens; an object hidden at the start that nothing shows | No |
+| A custom reading order far from the order on the slide | No |
+| Words that run past their box, measured in a hidden copy of the canvas page at full size | No |
+| Starter words and files still to add | No |
+| Buttons on one slide with the same label that go to different places | No |
+| An object timed to a sentence on a slide with no recording; a link that is not https | No |
+| Words the program avoids (the list is in `lib/slides/wording.ts`), with what to say instead | No |
+| Packages over 100 MB | No |
+
+`lib/slides/checks.ts` works the items out from the course alone (only the overflow comes from the browser), so the
+server runs the same check when asked to publish. `tests/slides-checks.test.ts` holds a course with one of each
+problem, a clean course, and the target of each item.
+
+## Publish
+
+**Publish** saves any changes and shows the check. Only the items that stop publishing keep **Publish a new version**
+from working; suggestions never do. Publishing keeps the saved course as the next numbered version in
+`platform_course_versions`. A version never changes: publishing again makes a new one. The server refuses to publish a
+revision that is not the saved one (409) or a course with an item that stops publishing (422).
+
+Each version then offers:
+
+- **Download the web copy** and **Download the TrainLink file (SCORM 1.2)**: built on the server from the version and
+  its files (site files from `public/`, uploads from the media bucket), byte for byte the zips `npm run course:export --
+  store:<id>@<n>` writes (`tests/slides-package.test.ts`). The same version always gives the same bytes. The dialog points out
+  packages over 100 MB, which are slow to send and to open in TrainLink.
+- **Show version n in One DSD**: the version is then at `/learn/course/<short name>`, unlisted (no menu, card, site map
+  or search entry, `noindex`). One version is shown at a time. **Stop showing in One DSD** takes it down; the address
+  then answers 404. The page has its own content security policy (scripts from the site, and the course's data by its
+  hash), and its media are sent from `/learn/course/<short name>/media/<file>`.

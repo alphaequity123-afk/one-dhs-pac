@@ -9,8 +9,9 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it, vi } from "vitest";
 import { bucketConfig } from "../lib/media/bucket";
+import { buildPackage } from "../lib/slides/server/packages";
 import { apply, allSlides } from "../lib/slides/draft";
 import { readCourseMedia, readMediaFile } from "../lib/slides/media-files";
 import type { SlideCourse } from "../lib/slides/schema";
@@ -20,6 +21,8 @@ import { packageNames, SLIDE_KIT } from "../scripts/courses/package/slides";
 import { NODE_ZIP } from "../scripts/courses/export";
 import { zip } from "../scripts/courses/package/zip";
 import { readSlideFile } from "../scripts/slides/page";
+
+vi.mock("server-only", () => ({}));
 
 const FIXTURE = "tests/fixtures/slides/example.slides.json";
 const FILES = join(process.cwd(), "tests/fixtures/slides/files");
@@ -172,3 +175,23 @@ describe("where a course's files are read from", () => {
   });
 });
 
+
+describe("Downloads from the Publish dialog", () => {
+  it("give the same bytes as the command line for the same course", async () => {
+    const { web, scorm } = await slideCoursePackages(example, { media: [FILES], env: {} as NodeJS.ProcessEnv });
+    const sources = { folders: [FILES], publicFolder: join(process.cwd(), "public"), bucket: null };
+    for (const [kind, entries] of [["web", web], ["scorm", scorm]] as const) {
+      const built = await buildPackage(example, kind, sources);
+      if (!built.ok) throw new Error(`missing: ${built.missing.join(", ")}`);
+      expect(built.name).toBe(packageNames(example.course)[kind]);
+      const hash = (data: Uint8Array) => createHash("sha256").update(data).digest("hex");
+      expect(hash(built.data)).toBe(hash(zip([...entries], NODE_ZIP)));
+    }
+  });
+
+  it("list the files that are missing instead of making a package", async () => {
+    const built = await buildPackage(example, "web", { publicFolder: join(process.cwd(), "public"), bucket: null });
+    expect(built.ok).toBe(false);
+    if (!built.ok) expect(built.missing.length).toBeGreaterThan(0);
+  });
+});

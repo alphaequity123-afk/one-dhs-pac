@@ -112,6 +112,9 @@ describe("words the program avoids", () => {
   it("are found as whole words, whatever their capitals, with what to say instead", () => {
     expect(avoidedWords("A Scenario for the pilot.").map(found => found.word)).toEqual(["Scenario", "pilot"]);
     expect(avoidedWords("Autopilot and scenarios-free")).toEqual([{ word: "scenarios", instead: "Say “example”." }]);
+    const term = ["digital", "twin"];
+    expect(avoidedWords(`A ${term.join(" ")}.`).map(found => found.word)).toEqual([term.join(" ")]);
+    expect(avoidedWords(`Two ${term.join("-")}s.`).map(found => found.word)).toEqual([`${term.join("-")}s`]);
     expect(avoidedWords("A plain example.")).toEqual([]);
     for (const entry of AVOIDED_WORDS) expect(entry.instead).toMatch(/\.$/);
   });
