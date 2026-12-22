@@ -3,7 +3,7 @@ param(
   [string]$Out = "",
   [string]$Assets = (Join-Path $PSScriptRoot "dhs")
 )
-# Adds the DHS header and course look to a course package downloaded from Rise.
+# Adds the DHS header, the green title bars and the course colours to a course package downloaded from Rise.
 # Works on the Web download and on the LMS (SCORM) download. The original file is never changed: a finished copy is written.
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
@@ -30,6 +30,37 @@ try {
   $name = $page.FullName; $page.Delete()
   $writer = New-Object IO.StreamWriter($archive.CreateEntry($name).Open(), $utf8); $writer.Write($html); $writer.Dispose()
 
+  # Colour: every lesson gets the same background for the same kind of block (look.json). Words, pictures and sound are not touched.
+  $look = Get-Content (Join-Path $PSScriptRoot "look.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+  $data = $archive.GetEntry($folder + "runtime-data.js")
+  if (-not $data) { $data = $archive.GetEntry($name) }
+  $reader = New-Object IO.StreamReader($data.Open(), $utf8); $text = $reader.ReadToEnd(); $reader.Dispose()
+  $found = [regex]::Match($text, '"([A-Za-z0-9+/=]{2000,})"')
+  if (-not $found.Success) { throw "The course text was not found where Rise normally keeps it. Nothing was changed." }
+  Add-Type -AssemblyName System.Web.Extensions
+  $json = New-Object Web.Script.Serialization.JavaScriptSerializer; $json.MaxJsonLength = [int]::MaxValue; $json.RecursionLimit = 1000
+  $course = $json.DeserializeObject($utf8.GetString([Convert]::FromBase64String($found.Groups[1].Value)))
+  $coloured = 0
+  foreach ($lesson in $course["course"]["lessons"]) {
+    foreach ($block in $lesson["items"]) {
+      $kind = $look.blocks.PSObject.Properties["$($block["family"])/$($block["variant"])"]
+      if (-not $kind) { continue }
+      $settings = $block["settings"]
+      $given = $look.($kind.Value)
+      if (-not $settings.ContainsKey("backgroundType")) {
+        $settings["backgroundType"] = $given.backgroundType
+        if ($given.backgroundColor) { $settings["backgroundColor"] = $given.backgroundColor }
+        $coloured++
+      }
+      $settings["v"] = 2; $settings["paddingTop"] = $given.paddingTop; $settings["paddingBottom"] = $given.paddingBottom; $settings["paddingLinked"] = $true
+      foreach ($key in "markerColorContrast", "snippetColorContrast") { if (-not $settings.ContainsKey($key)) { $settings[$key] = "AUTO" } }
+    }
+  }
+  $packed = [Convert]::ToBase64String($utf8.GetBytes($json.Serialize($course)))
+  $text = $text.Remove($found.Groups[1].Index, $found.Groups[1].Length).Insert($found.Groups[1].Index, $packed)
+  $dataName = $data.FullName; $data.Delete()
+  $writer = New-Object IO.StreamWriter($archive.CreateEntry($dataName).Open(), $utf8); $writer.Write($text); $writer.Dispose()
+
   $added = @()
   foreach ($file in Get-ChildItem $Assets -File | Where-Object { $_.Name -ne "header.html" }) {
     $target = $folder + "dhs/" + $file.Name
@@ -50,4 +81,4 @@ try {
     }
   }
 } finally { $archive.Dispose() }
-"Finished: $Out"
+"Finished: $Out ($coloured blocks coloured)"
