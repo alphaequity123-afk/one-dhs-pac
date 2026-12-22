@@ -82,3 +82,13 @@ function playedSeconds(file: File): Promise<number> {
 export function sizeNote(total: number): string {
   return total > COURSE_NOTE ? `This course’s own files come to ${sizeOf(total)}. The course file and the packages hold all of them, so they will be large to download and send.` : "";
 }
+
+/** What the builder needs to know of a file already kept with the course: a photograph's size, a recording's length, a PDF's pages. */
+export async function readKept(url: string, type: string): Promise<{ width?: number; height?: number; seconds?: number; pages?: number }> {
+  const blob = await (await fetch(url)).blob();
+  const kind = FILE_TYPES[type]?.kind;
+  if (kind === "picture") { const bitmap = await createImageBitmap(blob); const size = { width: bitmap.width, height: bitmap.height }; bitmap.close(); return size; }
+  const data = new Uint8Array(await blob.arrayBuffer());
+  if (kind === "recording") return { seconds: recordingSeconds(data, type) || await playedSeconds(new File([blob], "recording", { type })) };
+  return type === "application/pdf" ? { pages: pdfPages(data) } : {};
+}

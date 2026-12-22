@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useWorkspaceStorage } from "@/components/use-workspace-storage";
 import { apply, newCourse, openFile, toCourse, toFile, type Action, type CourseFile, type Draft } from "@/lib/courses/builder/draft";
 import { checks as runChecks, placesOf, RULE_NAME, stopping, summary, type Check, type ContrastFinding, type CourseFiles, type Media, type Place as FilePlace, type Rule } from "@/lib/courses/builder/checks";
-import { COURSE_NOTE, inFileAddress, nameFor, rewriteInFile, sizeOf, usedNames, type FileKind, type InFile } from "@/lib/courses/builder/in-file";
+import { COURSE_NOTE, FILE_TYPES, inFileAddress, nameFor, rewriteInFile, sizeOf, usedNames, type FileKind, type InFile } from "@/lib/courses/builder/in-file";
 import { prepare, sizeNote } from "@/lib/courses/builder/prepare";
 import { makePackages, packageId } from "@/lib/courses/builder/publish";
 import { course as courseSchema, pictureAddress } from "@/lib/courses/schema";
@@ -438,7 +438,7 @@ export function CourseBuilder({ media, address }: { media: Media; address: strin
     setPublishing(false);
     if (check.file) { setView("files"); setFilesStatus(""); void loadOthers(); focusSoon(`#cb-file-${CSS.escape(check.file)}`, "#cb-main"); return; }
     setPlace(check.lesson ?? "course"); setView("write");
-    focusSoon(check.block ? `#cb-block-${check.block}` : check.lesson ? `#cb-introduction-${CSS.escape(check.lesson)}` : "#cb-main", "#cb-main");
+    focusSoon(check.block ? `#cb-block-${check.block}` : check.lesson ? `#cb-introduction-${CSS.escape(check.lesson)}` : /cover/i.test(check.message) ? "#cb-cover" : "#cb-main", "#cb-main");
   }
 
   /** Downloads a course's file: the open course as it is now, or a kept one. Downloading clears the change marker. */
@@ -623,7 +623,7 @@ export function CourseBuilder({ media, address }: { media: Media; address: strin
   }
   function goToPlace(where: FilePlace) {
     setPlace(where.lesson ?? "course"); setView("write");
-    focusSoon(where.block ? `#cb-block-${where.block}` : where.lesson ? `#cb-introduction-${CSS.escape(where.lesson)}` : "#cb-main", "#cb-main");
+    focusSoon(where.block ? `#cb-block-${where.block}` : where.lesson ? `#cb-introduction-${CSS.escape(where.lesson)}` : "#cb-cover", "#cb-main");
   }
   function replaceOwn(from: string, added: Extract<Added, { ok: true }>) {
     const result = edit({ type: "replaceFile", from: inFileAddress(from), to: inFileAddress(added.file), width: added.width, height: added.height, seconds: added.seconds,
@@ -659,7 +659,7 @@ export function CourseBuilder({ media, address }: { media: Media; address: strin
       try {
         await keptStore.putFile({ ...item, course: id });
         await loadFiles(id);
-        const words = `“${item.name}” is now kept with this course too. Use it in a block: it is listed there as your own file.`;
+        const words = `“${item.name}” is now kept with this course too. Choose it where a block asks for a ${FILE_TYPES[item.type]?.kind === "picture" ? "photograph" : FILE_TYPES[item.type]?.kind === "recording" ? "recording" : "document"}: it is listed with your own files.`;
         setFilesStatus(words); say(words);
       } catch (error) { await failed(error, `“${item.name}” could not be kept with this course. Try again.`); }
     });

@@ -84,7 +84,7 @@ export function Outline({ onOpen, onDelete }: { onOpen: (lesson: string) => void
           <p className="cb-help" id={`${id}-layout-${option.value}-help`}>{option.help}</p>
         </div>)}
       </fieldset>
-      <fieldset className="cb-list">
+      <fieldset className="cb-list" id="cb-cover" tabIndex={-1}>
         <legend>Cover photograph</legend>
         <PhotoField target={COURSE} path={["cover"]} value={course.cover} used={used} name="Cover photograph" removable
           set={photo => { const r = edit({ type: "cover", photo }); return { ok: r.ok, message: r.message }; }} />

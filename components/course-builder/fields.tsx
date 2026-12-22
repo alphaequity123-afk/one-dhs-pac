@@ -3,7 +3,8 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { pictureAddress, type Cover, type Photo, type Picture, type Recording } from "@/lib/courses/schema";
 import { estimateSeconds, isStarter, isToAdd, TO_ADD, type Action, type Path, type Target } from "@/lib/courses/builder/draft";
-import { inFileAddress, inFileName, isInFile } from "@/lib/courses/builder/in-file";
+import { FILE_TYPES, inFileAddress, inFileName, isInFile } from "@/lib/courses/builder/in-file";
+import { readKept } from "@/lib/courses/builder/prepare";
 import type { Field } from "@/lib/courses/builder/kinds";
 import { focusSoon, useBuilder, type Added } from "./context";
 import { DescribePhoto, OwnFileInput } from "./own-files";
@@ -172,11 +173,22 @@ export function PhotoField({ value, set, used, target, path, name, removable }: 
   const ownFile = chosen && "src" in chosen && isInFile(chosen.src) ? files[inFileName(chosen.src)] : undefined;
   const altFid = fid(target, [...path, "alt"]);
   const keptAlt = value && !isStarter(value.alt) ? value.alt : undefined;
+  const ownPictures = Object.values(files).filter(file => FILE_TYPES[file.type]?.kind === "picture");
   function choose(base: string) {
     const picture = media.photos.find(item => item.base === base)!;
     const result = set({ ...picture, alt: value?.alt ?? "Describe what the photograph shows.", ...(value?.focus ? { focus: value.focus } : {}) });
     say(result.ok ? "Photograph chosen. Check that its description says what it shows." : result.message);
     if (result.ok) { setOpen(false); focusSoon(byFid(altFid)); }
+  }
+  /** One of the course's own photographs, chosen again: it is placed with its description, as a new one is. */
+  async function chooseOwn(file: string) {
+    const own = files[file];
+    try {
+      const size = await readKept(own.url, own.type);
+      setOpen(false);
+      setPending({ ok: true, file, name: own.name, width: size.width, height: size.height });
+      say(`“${own.name}” chosen. Write its description to place it.`);
+    } catch { say(`“${own.name}” could not be read. Add it again.`); }
   }
   function place(alt: string) {
     if (!pending) return;
@@ -193,13 +205,28 @@ export function PhotoField({ value, set, used, target, path, name, removable }: 
       : <p className="cb-photo-none">No photograph chosen yet.</p>}
     {ownFile ? <p className="cb-help">Your own photograph: {ownFile.name}.</p> : null}
     <div className="cb-row">
-      <button type="button" className="cb-small" aria-expanded={open} aria-controls={`${id}-choices`} onClick={() => setOpen(!open)}>{chosen ? "Choose another program photograph" : "Choose a program photograph"}</button>
+      <button type="button" className="cb-small" aria-expanded={open} aria-controls={`${id}-choices`} onClick={() => setOpen(!open)}>{chosen ? "Choose another photograph" : "Choose a photograph"}</button>
       <OwnFileInput kind="picture" label="Add your own photograph" extra={name === "Photograph" ? undefined : `for the ${name.toLowerCase()}`} onAdded={added => { setPending(added); say(`“${added.name}” is ready, ${added.width} by ${added.height} pixels. Write its description to place it.`); }} />
       {removable && value ? <button type="button" className="cb-small" onClick={() => { set(undefined); say(`${name} removed.`); }}>Remove the photograph</button> : null}
     </div>
     <DescribePhoto key={pending?.file ?? "none"} photo={pending} before={keptAlt} onPlace={place} onCancel={() => { setPending(null); say("The photograph was not placed. It stays in Files, where you can remove it."); }} />
     <div id={`${id}-choices`} hidden={!open}>
       {open ? <>
+        {ownPictures.length ? <>
+          <p className="cb-help">Your own photographs, kept with this course.</p>
+          <ul className="cb-photo-choices">
+            {ownPictures.map(item => {
+              const here = inFileAddress(item.file);
+              const taken = used.has(here) && here !== address;
+              return <li key={item.file}>
+                <button type="button" aria-pressed={here === address} aria-disabled={taken || undefined} onClick={() => { if (taken) say("That photograph is already used in this course."); else void chooseOwn(item.file); }}>
+                  <img src={item.url} alt="" loading="lazy" />
+                  <span>{item.name}{taken ? ", already used in this course" : ""}</span>
+                </button>
+              </li>;
+            })}
+          </ul>
+        </> : null}
         <p className="cb-help">These are the photographs already in the application. Each can be used once in a course.</p>
         <ul className="cb-photo-choices">
           {media.photos.map(item => {
@@ -239,7 +266,13 @@ export function RecordingField({ target, path, value, name }: { target: Target; 
     say(`Your recording “${file.name}” is added: ${lengthOf(file.seconds!)}. ${starter ? "Write the exact words spoken in the transcript." : "Check that the transcript matches it word for word."}`);
     focusSoon(byFid(fid(target, [...path, "transcript", 0])));
   }
+  const ownRecordings = Object.values(files).filter(file => FILE_TYPES[file.type]?.kind === "recording");
   function choose(src: string) {
+    if (isInFile(src)) {
+      const own = files[inFileName(src)];
+      if (own) void readKept(own.url, own.type).then(read => added({ ok: true, file: own.file, name: own.name, seconds: read.seconds }), () => say(`“${own.name}” could not be read. Add it again.`));
+      return;
+    }
     const file = media.recordings.find(item => item.src === src);
     const next: Recording = file ? { ...value, src: file.src, seconds: file.seconds } : { ...value, src: `${TO_ADD}audio/${name}.mp3`, seconds: estimateSeconds(value.transcript) };
     const result = edit({ type: "set", target, path, value: next });
@@ -251,7 +284,8 @@ export function RecordingField({ target, path, value, name }: { target: Target; 
       <label htmlFor={`${id}-file`}>Recording</label>
       <select id={`${id}-file`} value={waiting ? "" : value.src} aria-describedby={`${id}-length`} onChange={event => choose(event.target.value)}>
         <option value="">Not recorded yet</option>
-        {!waiting && !listed ? <option value={value.src}>{ownFile ? `Your recording: ${ownFile.name}` : value.src}</option> : null}
+        {!waiting && !listed && !ownFile ? <option value={value.src}>{value.src}</option> : null}
+        {ownRecordings.map(item => <option key={item.file} value={inFileAddress(item.file)}>Your recording: {item.name}</option>)}
         {media.recordings.map(item => <option key={item.src} value={item.src}>{item.src.split("/").slice(-2).join("/")} ({lengthOf(item.seconds)})</option>)}
       </select>
       <p className="cb-help" id={`${id}-length`}>{waiting
@@ -259,7 +293,7 @@ export function RecordingField({ target, path, value, name }: { target: Target; 
         : `Length: ${lengthOf(value.seconds)}.`}</p>
     </div>
     <div className="cb-row cb-own">
-      <OwnFileInput kind="recording" label="Add your own recording" extra={`for ${value.title}`} onAdded={added} />
+      <OwnFileInput kind="recording" label="Add your own recording" extra={isStarter(value.title) ? undefined : `for ${value.title}`} onAdded={added} />
       {ownFile ? <audio controls preload="none" src={ownFile.url} aria-label={`Listen to ${ownFile.name}`} /> : null}
     </div>
     <Items target={target} path={[...path, "transcript"]} label="Transcript: the exact words spoken" item="Paragraph" min={1} count={value.transcript.length} starter={() => "Write the exact words spoken in the recording."}>
@@ -339,6 +373,13 @@ type DocumentItem = { title: string; type: string; pages: number; href: string }
 function DocumentField({ target, path, value, label, help }: { target: Target; path: Path; value: DocumentItem; label: string; help: string }) {
   const { files, edit, say } = useBuilder();
   const ownFile = isInFile(value.href) ? files[inFileName(value.href)] : undefined;
+  const ownDocuments = Object.values(files).filter(file => FILE_TYPES[file.type]?.kind === "document");
+  const id = useId();
+  function chooseOwn(file: string) {
+    const own = files[file];
+    if (!own) return;
+    void readKept(own.url, own.type).then(read => added({ ok: true, file, name: own.name, pages: read.pages }), () => say(`“${own.name}” could not be read. Add it again.`));
+  }
   function added(file: Extract<Added, { ok: true }>) {
     const word = file.file.endsWith(".pdf") ? "PDF" : "Word";
     const title = isStarter(value.title) ? file.name.replace(/\.[^.]*$/, "") : value.title;
@@ -350,9 +391,16 @@ function DocumentField({ target, path, value, label, help }: { target: Target; p
   }
   return <>
     <div className="cb-row cb-own">
-      <OwnFileInput kind="document" label="Add your own file" extra={`for ${value.title}`} onAdded={added} />
+      <OwnFileInput kind="document" label="Add your own file" extra={isStarter(value.title) ? undefined : `for ${value.title}`} onAdded={added} />
       {ownFile ? <p className="cb-help">Your own file: {ownFile.name}.</p> : null}
     </div>
+    {ownDocuments.length ? <div className="cb-field cb-short">
+      <label htmlFor={`${id}-own`}>Or one of your files in this course</label>
+      <select id={`${id}-own`} value={ownFile ? ownFile.file : ""} onChange={event => { if (event.target.value) chooseOwn(event.target.value); }}>
+        <option value="">Choose a file</option>
+        {ownDocuments.map(item => <option key={item.file} value={item.file}>{item.name}</option>)}
+      </select>
+    </div> : null}
     <Words target={target} path={[...path, "href"]} value={value.href} label={label} help={help} />
   </>;
 }
