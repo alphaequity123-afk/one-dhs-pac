@@ -58,7 +58,10 @@ try {
   }
   # Rise writes the account holder's name into every download, even when the course shows no author. Take it out.
   foreach ($person in $course["course"]["authors"]) { $person["authorName"] = ""; $person["avatar"] = "" }
-  $packed = [Convert]::ToBase64String($utf8.GetBytes($json.Serialize($course)))
+  # Wording safety net: phrases in look.json "words" are replaced wherever they still appear.
+  $written = $json.Serialize($course); $reworded = 0
+  foreach ($word in $look.words.PSObject.Properties) { $reworded += ([regex]::Matches($written, [regex]::Escape($word.Name))).Count; $written = $written.Replace($word.Name, $word.Value) }
+  $packed = [Convert]::ToBase64String($utf8.GetBytes($written))
   $text = $text.Remove($found.Groups[1].Index, $found.Groups[1].Length).Insert($found.Groups[1].Index, $packed)
   $dataName = $data.FullName; $data.Delete()
   $writer = New-Object IO.StreamWriter($archive.CreateEntry($dataName).Open(), $utf8); $writer.Write($text); $writer.Dispose()
@@ -83,4 +86,4 @@ try {
     }
   }
 } finally { $archive.Dispose() }
-"Finished: $Out ($coloured blocks coloured)"
+"Finished: $Out ($coloured blocks coloured, $reworded phrases reworded)"
