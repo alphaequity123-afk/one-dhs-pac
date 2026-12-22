@@ -68,7 +68,7 @@ describe("checks before publishing", () => {
   it("say where each item is and what to do, in plain words", () => {
     const items = runChecks(problemCourse(), { overflow: [PROBLEM_OVERFLOW] });
     const words = items.map(item => `${item.where}: ${item.words}`).join("\n");
-    expect(words).toContain("Slide 3, “Pictures and colours”");
+    expect(words).toContain("Slide 3, “Pictures and colors”");
     expect(words).toContain("the contrast of the words is 1.0 to 1. It needs to be at least 4.5 to 1");
     expect(words).toContain("“scenario” in the words of “Avoided word”. Say “example”.");
     expect(words).not.toMatch(/\b(error|invalid|failed|violation)\b/i);

@@ -518,7 +518,7 @@ export const WORDS = {
     readingOrder: "The reading order is far from the order the slide is seen in. Check it, or go back to the automatic order.",
     onShape: (name: string) => ` on the ${name.toLowerCase()} shape`,
     overPicture: (name: string, picture: string) => `The words in ${quoted(name)} sit over the picture ${quoted(picture)}. Check by eye that they are easy to read everywhere on the picture.`,
-    contrast: (name: string, what: string, on: string, ratio: string, need: number) => `In ${quoted(name)}${on}, the contrast of the ${what} is ${ratio} to 1. It needs to be at least ${need} to 1. Change the colours, or move the words.`,
+    contrast: (name: string, what: string, on: string, ratio: string, need: number) => `In ${quoted(name)}${on}, the contrast of the ${what} is ${ratio} to 1. It needs to be at least ${need} to 1. Change the colors, or move the words.`,
     size: (mb: number) => `The packages will be about ${mb} MB. Over 100 MB, a package is slow to send and to open in TrainLink. Make large files smaller, or leave some out.`,
     kinds: { title: "title", heading: "headings", words: "words", link: "links" },
     places: {

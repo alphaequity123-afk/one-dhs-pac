@@ -75,11 +75,11 @@ export function CheckList({ items, onGo, adviceOpen = true }: { items: CheckItem
   const adviceList = <ul className="sb-plain-list sb-checks-list" aria-labelledby={adviceId}>{advice.map(entry)}</ul>;
   return <>
     {stops.length ? <>
-      <h4 id={stopsId} className="sb-checks-stops">{C.stopsHeading}</h4>
+      <h3 id={stopsId} className="sb-checks-stops">{C.stopsHeading}</h3>
       <ul className="sb-plain-list sb-checks-list" aria-labelledby={stopsId}>{stops.map(entry)}</ul>
     </> : null}
     {advice.length ? adviceOpen
-      ? <><h4 id={adviceId}>{C.adviceHeading}</h4>{adviceList}</>
+      ? <><h3 id={adviceId}>{C.adviceHeading}</h3>{adviceList}</>
       : <details className="sb-checks-advice"><summary><span id={adviceId}>{C.adviceHeading}</span> ({advice.length})</summary>{adviceList}</details>
       : null}
   </>;

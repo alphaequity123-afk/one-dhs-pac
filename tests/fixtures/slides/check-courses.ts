@@ -68,7 +68,7 @@ export function problemCourse(): SlideCourse {
   slides.push(
     {
       // A picture with no description; words over another picture (checked by eye); words on a navy shape (contrast).
-      id: "slidepics01", number: 3, title: "Pictures and colours", design: "blank", background: "white",
+      id: "slidepics01", number: 3, title: "Pictures and colors", design: "blank", background: "white",
       objects: [
         { kind: "picture", id: "picnoalt01", name: "Undescribed picture", media: "mnoalt0001", fit: "fill", box: { x: 40, y: 40, w: 560, h: 300 } },
         { kind: "picture", id: "picunder01", name: "Background picture", media: "mpicture01", fit: "fill", box: { x: 680, y: 40, w: 560, h: 300 } },
