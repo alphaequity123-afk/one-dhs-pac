@@ -115,7 +115,8 @@ describe("Writing a course in the builder", () => {
     // A photograph, recording or document that is still to be added is marked, never passed off as a file.
     const image = starterBlock("image", "x") as Extract<Block, { kind: "image" }>;
     expect(isToAdd(image.photo.base)).toBe(true);
-    expect(isToAdd(draft.course.lessons[0].introduction!.src)).toBe(true);
+    // A spoken introduction is optional, so a new lesson starts without one (owner decision).
+    expect(draft.course.lessons[0].introduction).toBeUndefined();
   });
 
   it("describes every part of every kind, so each can be edited", () => {
@@ -263,7 +264,6 @@ describe("Writing a course in the builder", () => {
   it("adds a spoken introduction to a lesson and takes it away, each where the format lists it", () => {
     let draft = newCourse("A new course");
     const target: Target = { at: "lesson", lesson: "lesson-1" };
-    draft = must(draft, { type: "set", target, path: ["introduction"], value: undefined });
     expect(Object.keys(draft.course.lessons[0])).toEqual(["id", "title", "minutes", "section", "blocks"]);
     draft = must(draft, { type: "set", target, path: ["introduction"], value: plannedRecording("Introduction", "lesson-1-introduction") });
     draft = must(draft, { type: "set", target, path: ["narration"], value: plannedRecording("The lesson’s main points", "lesson-1-narration") });
@@ -340,7 +340,8 @@ describe("The checks an author sees", () => {
     expect(has("transcript", key("recording"))).toBe(true);
     expect(has("file", key("recording"))).toBe(true);
     expect(has("file", key("downloads"))).toBe(true);
-    expect(has("transcript", undefined)).toBe(true);
+    // A new lesson has no spoken introduction, so nothing is said about one.
+    expect(has("transcript", undefined)).toBe(false);
     expect(list.some(item => item.rule === "empty" && !item.lesson)).toBe(true);
     for (const kind of kinds) if (!["continue", "image", "useAtWork"].includes(kind)) expect(has("empty", key(kind)), kind).toBe(true);
     expect(list.every(item => item.where && item.message && RULE_NAME[item.rule])).toBe(true);
@@ -357,6 +358,9 @@ describe("The checks an author sees", () => {
     draft = must(draft, { type: "set", target: { at: "course" }, path: ["description", 0], value: "For anyone who greets a new member of the team." });
     draft = must(draft, { type: "set", target: { at: "course" }, path: ["outcomes", 0], value: "Plan a first week." });
     draft = must(draft, { type: "set", target: block, path: ["paragraphs", 0], value: "A first week sets the tone." });
+    // A lesson without a spoken introduction has nothing more to look at.
+    expect(checks(draft, media)).toEqual([]);
+    draft = must(draft, { type: "set", target: lesson, path: ["introduction"], value: plannedRecording("Introduction", "lesson-1-introduction") });
     expect(checks(draft, media).map(item => item.rule).sort()).toEqual(["file", "transcript"]);
     draft = must(draft, { type: "set", target: lesson, path: ["introduction"], value: { title: "Introduction", src: media.recordings[0].src, seconds: media.recordings[0].seconds, transcript: ["The words that are spoken."] } });
     expect(checks(draft, media)).toEqual([]);

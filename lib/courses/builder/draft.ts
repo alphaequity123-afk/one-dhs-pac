@@ -142,13 +142,10 @@ export function starterBlock(kind: Kind, name: string): Block {
   }
 }
 
+/** A new lesson. A spoken introduction is optional (owner decision), so a new lesson starts without one. */
 function starterLesson(draft: Draft, title: string, section: string): DraftLesson {
   const id = lessonId(draft, title);
-  return {
-    id, title, minutes: 5, section,
-    introduction: plannedRecording("Introduction", `${id}-introduction`),
-    blocks: [{ key: nextKey(draft), background: "white", block: starterBlock("text", id) }],
-  };
+  return { id, title, minutes: 5, section, blocks: [{ key: nextKey(draft), background: "white", block: starterBlock("text", id) }] };
 }
 
 /** A course to start writing in: one section, one lesson, one text block. */

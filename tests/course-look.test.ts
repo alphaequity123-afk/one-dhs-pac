@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -73,6 +73,14 @@ describe("exporting a course written in the builder", () => {
   it("names the packages after the course file", () => {
     const [web, scorm] = exportCourse(path, { base, out: join(base, "out") });
     expect([web.path, scorm.path]).toEqual([join(base, "out/meeting-a-new-colleague-web.zip"), join(base, "out/meeting-a-new-colleague-scorm12.zip")]);
+  });
+
+  it("exports both packages of a course whose lessons have no spoken introduction", () => {
+    // New lessons start without one (owner decision), so this course has none.
+    expect(file.course.lessons.map(lesson => "introduction" in lesson)).toEqual([false, false]);
+    const [web, scorm] = exportCourse(path, { base, out: join(base, "silent") });
+    for (const zip of [web, scorm]) expect(statSync(zip.path).size).toBeGreaterThan(1000);
+    expect(coursePackages(path, base).web.some(entry => /introduction/.test(entry.name))).toBe(false);
   });
 
   it("exports a course with no coloured block exactly as a course on its own", () => {
