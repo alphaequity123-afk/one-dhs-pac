@@ -85,6 +85,7 @@ export function Outline({ onOpen, onDelete }: { onOpen: (lesson: string) => void
 /** Where a lesson can be moved to, as Move to lists them: "Position 5, after “Who to ask”". */
 export function placesFor(course: { sections: string[]; lessons: { id: string; title: string; section: string }[] }, lesson: string): { value: string; label: string }[] {
   const others = course.lessons.filter(item => item.id !== lesson);
+  const own = course.lessons.find(item => item.id === lesson)?.section;
   const places: { value: string; label: string }[] = [];
   for (let i = 0; i <= others.length; i++) {
     const before = others[i - 1], after = others[i];
@@ -94,7 +95,8 @@ export function placesFor(course: { sections: string[]; lessons: { id: string; t
       places.push({ value: `${i}|${section}`, label });
     }
   }
-  for (const section of course.sections) if (!course.lessons.some(item => item.section === section)) places.push({ value: `${others.length}|${section}`, label: `At the end, in “${section}”` });
+  // A section none of the other lessons are in: the lesson goes where the section's place in the outline puts it.
+  for (const section of course.sections) if (section !== own && !others.some(item => item.section === section) && !places.some(place => place.value.endsWith(`|${section}`))) places.push({ value: `-|${section}`, label: `In “${section}”` });
   return places;
 }
 
@@ -216,8 +218,8 @@ function LessonRow({ index, onOpen, onDelete, after }: { index: number; onOpen: 
   }
   function moveTo() {
     if (!to) { say(`Choose where to move ${name} first.`); return; }
-    const [place, section] = [Number(to.split("|")[0]), to.slice(to.indexOf("|") + 1)];
-    const at = said(edit({ type: "placeLesson", lesson: lesson.id, section, index: place }), "moved");
+    const [place, section] = [to.split("|")[0], to.slice(to.indexOf("|") + 1)];
+    const at = said(edit({ type: "placeLesson", lesson: lesson.id, section, ...(place === "-" ? {} : { index: Number(place) }) }), "moved");
     if (at !== null) { setTo(""); focusSoon(`[data-lesson-id="${CSS.escape(lesson.id)}"] [data-tool="move-to"]`); }
   }
   function duplicate() {

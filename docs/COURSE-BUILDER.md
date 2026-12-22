@@ -8,18 +8,23 @@ nothing to it.
 | Part | Where |
 | --- | --- |
 | The page | `app/learn/course-builder/page.tsx`, `builder.css` |
-| The screens | `components/course-builder/` (`builder.tsx` with the Publish dialog, `courses.tsx` for Your courses and versions, `dialogs.tsx`, `outline.tsx`, `lesson-editor.tsx`, `fields.tsx`, `own-files.tsx` for Files and adding a file) |
+| The screens | `components/course-builder/` (`builder.tsx` with the Publish dialog, `courses.tsx` for Your courses and versions, `dialogs.tsx`, `outline.tsx`, `lesson-editor.tsx`, `fields.tsx`, `own-files.tsx` for Files and adding a file, `paste-box.tsx`, `find.tsx`, `notes.tsx`, `review.tsx` for a copy for review) |
 | Your courses, their versions and their own files, kept in this browser | `lib/courses/builder/store.ts` |
 | Own files: names, kinds, reading a course file's files, a recording's length, a PDF's pages | `lib/courses/builder/in-file.ts` |
 | Readying a file the author adds (a photograph made into WebP) | `lib/courses/builder/prepare.ts` |
 | Publishing: the two packages, made in the browser | `lib/courses/builder/publish.ts`, with `lib/courses/engine/packages.ts` |
 | The working copy and every change an author can make | `lib/courses/builder/draft.ts` |
+| Undo and Redo, each step named | `lib/courses/builder/history.ts` |
+| Starting patterns for lessons and courses | `lib/courses/builder/patterns.ts` |
+| Reading pasted text | `lib/courses/builder/paste.ts` |
+| Find and replace | `lib/courses/builder/find.ts` |
+| Notes for authors, and bringing in a returned copy's notes | `lib/courses/builder/notes.ts` |
 | The block library: each kind's name and the parts an author writes | `lib/courses/builder/kinds.ts` |
 | The checks list | `lib/courses/builder/checks.ts` |
 | Block backgrounds: colours, the style the player is given, and reading a course file | `lib/courses/builder/look.ts` |
 | The preview page | `lib/courses/builder/preview.ts`, `app/learn/course-builder/preview/route.ts` |
 | Pictures and recordings to choose from | `lib/courses/builder/media.ts` |
-| Tests | `tests/course-builder.test.ts`, `tests/course-store.test.ts`, `tests/course-builder-courses.test.ts`, `tests/course-builder-files.test.ts` |
+| Tests | `tests/course-builder.test.ts`, `tests/course-store.test.ts`, `tests/course-builder-courses.test.ts`, `tests/course-builder-files.test.ts`, `tests/course-builder-writing.test.ts`, `tests/course-builder-screens.test.ts` |
 
 ## The course is always valid
 
@@ -38,6 +43,8 @@ The builder saves and opens one file:
 
 ```json
 { "format": "course-builder", "version": 2, "id": "course-…", "course": { }, "look": { "backgrounds": { "<lesson id>": ["white", "navy"] } },
+  "notes": { "<lesson id>": { "lesson": [ ], "blocks": [[ ], [{ "id": "note-…", "text": "Shorten this.", "by": "Sam", "time": 1800000000000 }]] } },
+  "review": { "of": "course-…", "name": "Sam" },
   "media": { "team-meeting-fed53ccf.webp": { "type": "image/webp", "name": "Team meeting.jpg", "data": "<base64>" } } }
 ```
 
@@ -51,11 +58,116 @@ for #D3E5F3, `navy` for #003865), listed only for lessons that use one. The buil
 without the wrapper. Course files saved before the format had a cover kept the cover in `look`; opening one moves it
 into the course.
 
+`notes` holds the notes for authors, beside the course and never inside it: for each lesson that has any, the notes
+on the lesson and a list for each block by its place. `review` is there only in a copy for review (below). Neither
+reaches the web copy or the TrainLink file. A file without them, or with a note the builder cannot read, opens with
+the notes it can read.
+
 `media` holds the author's own files that the course uses, each by its name in the course, with its kind (`type`),
 the name it had on the author's computer (`name`) and its bytes in base64 (`data`). The course names each one as
 `/course-media/in-file/<name>`. A file nothing in the course uses is left out of the download. A version 1 file has no
 `media` and opens as before. Opening a file stops, with a plain message and nothing added, when the course names a file
 the course file does not hold, or when the file holds a kind of file a course cannot hold.
+
+## The outline: sections and their lessons
+
+The course details page shows the outline as one list: each section's name, with its lessons beneath it in order. A
+section's lessons stay together, and the sections come in the order of the learner's menu. `apply` keeps that rule:
+a change that would split a section's lessons, or leave a section without a lesson, is refused with the reason. A
+course opened from a file that does not keep the rule opens as it is, and the checks list names each place that
+breaks it ("Sections and their lessons") without changing anything. The Equity Analysis Toolkit course keeps it.
+
+- **Lessons.** Each lesson has Open lesson, Move up, Move down, Duplicate and Delete, and a Move to list that names
+  each place by position and the lesson before it ("Position 5, after “Who to ask”"). Moving a lesson past a
+  section's name moves it into that section. Duplicate puts a copy just below, titled "… (copy)", with its blocks,
+  backgrounds and notes; its photograph blocks wait for photographs of their own, and recordings still to make get
+  addresses of their own. A lesson's own page can also move it into another section.
+- **Adding.** "Add a lesson here" sits at the top and end of each section and between lessons; "Add a section here"
+  sits between lessons, and the new section takes that lesson and the ones after it in its section. "Add a section at
+  the end" asks for the new section's first lesson too.
+- **Sections.** Each section can be renamed, moved up or down with its lessons, or removed; a removed section's
+  lessons join the section before it (or after it, for the first).
+
+Each of these is one step for Undo, and is announced with where the lesson or section is now.
+
+## Starting patterns
+
+Add a lesson can start blank or from a pattern. A pattern's new words are starter words: the checks list names each
+one until it is replaced.
+
+| Pattern | What it starts with |
+| --- | --- |
+| Opening | Text, what a person will be able to do after the lesson as a numbered list, and a key message |
+| Worked example | A team example with a question, and a note |
+| Practice | Two questions with feedback and a sorting activity: a person can try them or move on, and nothing is scored |
+| Apply it at work | Text, numbered steps and a download; a link to the analysis tool only when the course already uses it |
+| Closing | The course outcomes, a key message, and "Sources and further reading" made from the course's sources |
+
+Your courses offers two course patterns under "Start from a pattern": "Short course: three lessons" (Opening, a lesson
+to write, Closing) and "Practice course" (Opening, Worked example, Practice, Apply it at work, Closing).
+
+## Pasting text
+
+"Start a lesson from pasted text" (in Add a lesson) and "Paste text" (in Add a block) read text pasted from a document
+or a web page: the formatting the clipboard carries when there is some, plain text otherwise. Headings, paragraphs
+and lists are kept word for word. The author picks what to make: Text, Numbered list, Panels, Tabs, Steps, Flip cards
+or Sorting cards, and sees what it will make before anything is added ("4 panels, each with a heading"). Pictures are
+not brought in: each is listed, and Text leaves a photograph block waiting for it. The blocks arrive in one step.
+
+In any list in the builder (outcomes, paragraphs, points, cards), pasting several lines into one item makes one item
+for each line, in one step, and says so ("Made 4 points from the pasted lines").
+
+## Find and replace
+
+Find and replace searches the course details, section names, lesson titles, every block's words, transcripts and
+photograph descriptions. It leaves file and link addresses alone, and the parts the builder carries through without
+editing. Matches are grouped by lesson and block, each with the words around it, Go to (which opens the place and
+selects the words), and Replace. Replace all is one step for Undo. Match case and Whole words narrow the search; the
+number of matches is announced as it changes.
+
+## Change to
+
+A block whose parts carry over to another kind has a Change to list: Panels, Tabs and Steps between each other; Text
+and Numbered list; Key message, Quotation and Note. It lists only those kinds, and says before the change what will
+not carry over (a heading inside a tab, the words under a text heading, who said a quotation) and what arrives with
+starter words. The change is one step for Undo.
+
+## Several blocks at once
+
+"Select blocks" puts a labelled box on each block of the lesson ("Select block 3, Sorting"). The selected blocks can
+then be moved to a place in the lesson or to the end of another lesson, given one background, duplicated, or deleted
+(Delete asks first and says how many). A lesson keeps at least one block. Each is one step for Undo. A single block
+also has "Move to another lesson".
+
+## Undo, Redo and keyboard shortcuts
+
+Each change is one step, named when it is undone or redone ("Undone: block 3, Sorting, deleted."), and focus moves to
+the place that changed. Typing in one field is one step, not one for each letter.
+
+| Keys | What they do |
+| --- | --- |
+| Ctrl+Z (Command+Z on a Mac) | Undo |
+| Ctrl+Shift+Z (Command+Shift+Z), or Ctrl+Y | Redo |
+
+The shortcuts work when focus is outside a text field. In a text field, the browser's own undo works on the words
+being typed. Every change has a button too, and nothing needs dragging.
+
+## Notes for authors and a copy for review
+
+Any lesson or block can have notes for authors: questions, things to check, ideas. They are kept in the course file
+beside the course (`notes`, above), never inside it, so the web copy, the TrainLink file and the exporter never carry
+them, and learners never see them. The Notes view lists open and resolved notes by lesson and block, each with Go to,
+Resolve (or Reopen) and Remove; the toolbar shows how many are open.
+
+"Download a copy for review" gives a course file marked for review (`review.of` names the course it copies). Opened in
+the builder, it starts in review mode: the words are shown and cannot be edited, the preview and the checks work, and
+notes can be added on any lesson or block, with an optional "Name shown on your notes". The reviewer downloads the
+course file and sends it back.
+
+"Bring in notes from a returned copy" adds the returned copy's notes to the course. A note finds its lesson by the
+lesson's id, and its block by the block's place and words. A note whose block has changed is put on its lesson,
+saying so ("This note was on block 3, which has changed."). Notes already in the course are not added twice. Bringing
+notes in is one step for Undo.
 
 ## From the course file to the web copy and the SCORM file
 

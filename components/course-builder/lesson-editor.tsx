@@ -127,7 +127,7 @@ function MoveToLesson({ lesson, entry, number }: { lesson: DraftLesson; entry: D
   </div>;
 }
 
-function BlockCard({ lesson, entry, index, count, onDelete, selecting, selected, onSelect }: {
+export function BlockCard({ lesson, entry, index, count, onDelete, selecting, selected, onSelect }: {
   lesson: DraftLesson; entry: DraftBlock; index: number; count: number; onDelete: () => void; selecting: boolean; selected: boolean; onSelect: (on: boolean) => void;
 }) {
   const { edit, say } = useBuilder();
@@ -174,7 +174,7 @@ function BlockCard({ lesson, entry, index, count, onDelete, selecting, selected,
 const numbers = (list: number[]) => list.length === 1 ? `block ${list[0]}` : `blocks ${list.slice(0, -1).join(", ")} and ${list.at(-1)}`;
 
 /** What to do with the blocks selected: move them, give them a background, copy or delete them. Each is one step. */
-function Selected({ lesson, chosen, onDone, onAsk }: { lesson: DraftLesson; chosen: string[]; onDone: (keep: string[]) => void; onAsk: (ask: Ask) => void }) {
+export function Selected({ lesson, chosen, onDone, onAsk }: { lesson: DraftLesson; chosen: string[]; onDone: (keep: string[]) => void; onAsk: (ask: Ask) => void }) {
   const { draft, edit, say } = useBuilder();
   const id = useId();
   const [to, setTo] = useState("");

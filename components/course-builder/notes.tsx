@@ -45,9 +45,9 @@ function NoteItem({ note, place }: { note: Note; place: string }) {
  * Notes for authors on one lesson or block: how many are open, and, when opened, each note and a box to add one.
  * Notes are kept beside the course and never reach learners.
  */
-export function NotesFor({ lesson, block, place, reviewer }: { lesson: string; block?: string; place: string; reviewer?: string }) {
+export function NotesFor({ lesson, block, place, reviewer, opened = false }: { lesson: string; block?: string; place: string; reviewer?: string; opened?: boolean }) {
   const { draft, edit, say } = useBuilder();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(opened);
   const [text, setText] = useState("");
   const id = useId();
   const owner = draft.course.lessons.find(item => item.id === lesson);
@@ -61,10 +61,10 @@ export function NotesFor({ lesson, block, place, reviewer }: { lesson: string; b
     if (result.ok) { setText(""); focusSoon(`[id="${id}-text"]`); }
   }
   return <div className="cb-notes-for" data-notes-for={block ?? lesson}>
-    <button type="button" className="cb-small" aria-expanded={open} aria-controls={`${id}-panel`} data-tool="notes" onClick={() => setOpen(!open)}>
+    <button type="button" className="cb-small" aria-expanded={open} aria-controls={open ? `${id}-panel` : undefined} data-tool="notes" onClick={() => setOpen(!open)}>
       Notes for authors{notes.length ? ` (${waiting} open${notes.length > waiting ? `, ${notes.length - waiting} resolved` : ""})` : ""}<span className="cb-visually-hidden">: {place}</span>
     </button>
-    <div id={`${id}-panel`} className="cb-notes-panel" hidden={!open}>
+    {open ? <div id={`${id}-panel`} className="cb-notes-panel">
       {notes.length ? <ul className="cb-note-list">{notes.map(item => <NoteItem key={item.id} note={item} place={place} />)}</ul> : null}
       <div className="cb-field">
         <label htmlFor={`${id}-text`}>New note<span className="cb-visually-hidden"> on {place}</span></label>
@@ -72,7 +72,7 @@ export function NotesFor({ lesson, block, place, reviewer }: { lesson: string; b
         <p className="cb-help" id={`${id}-help`}>For the people writing the course. Notes stay in the course file and never reach learners.</p>
       </div>
       <button type="button" className="cb-small cb-strong" data-tool="add-note" aria-label={`Add the note: ${place}`} onClick={add}>Add the note</button>
-    </div>
+    </div> : null}
   </div>;
 }
 
