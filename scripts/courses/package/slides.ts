@@ -5,7 +5,8 @@
  * unchanged. See docs/COURSE-ENGINE.md ("A second kind of course") and docs/SLIDE-BUILDER.md.
  *
  * Nothing here needs Node: whoever calls it hands over the course file, the bytes of each media file (by media id) and
- * the fixed files every package holds. The command line (scripts/courses/export.ts) compiles the player from browser/
+ * the fixed files every package holds. `slidePackageSources` makes the same two lists with each media file read only
+ * when the zip writer reaches it, for courses too large to hold whole (lib/slides/publish.ts). The command line (scripts/courses/export.ts) compiles the player from browser/
  * and reads media from public/, a folder or the media bucket; the application (lib/slides/server/publish.ts) reads the
  * same files from public/ and the bucket. So both places make the same packages, byte for byte.
  *
@@ -20,9 +21,9 @@ import { learnerCourse, type LearnerCourse } from "../../../lib/slides/learner.t
 import type { MediaItem, SlideCourse, SlideCourseFile } from "../../../lib/slides/schema.ts";
 import { escapeXml as esc, manifest, SCORM_DEFINITIONS } from "./manifest.ts";
 import type { CourseSite } from "./page.ts";
-import type { ZipEntry } from "./zip.ts";
+import type { ZipEntry, ZipSource } from "./zip.ts";
 
-export type { ZipEntry } from "./zip.ts";
+export type { ZipEntry, ZipSource } from "./zip.ts";
 
 /** The player's scripts, in the order the page loads them. The SCORM runtime comes before them in a package. */
 export const PLAYER_SCRIPTS = ["slide-player/wording.js", "slide-player/engine.js", "slide-player/saving.js", "slide-player/media.js", "slide-player/app.js"] as const;
@@ -154,28 +155,59 @@ export function missingMedia(course: SlideCourse, media: ReadonlyMap<string, Uin
   return mediaWithFiles(course).filter(item => !media.has(item.id)).map(item => item.src!);
 }
 
-/** Both packages, as the files each one holds, in the order they are zipped. */
-export function slidePackages({ file, media, kit, site }: SlidePackageInput): { web: ZipEntry[]; scorm: ZipEntry[] } {
+/**
+ * The files of both packages, in the order they are zipped. `held` gives what stands for each media file's bytes: the
+ * bytes themselves, or a way to read them later. Every other file is made here.
+ */
+function packageFiles<D>(file: SlideCourseFile, learner: LearnerCourse, kit: SlideKit, site: CourseSite, held: (item: MediaItem) => D): Record<"web" | "scorm", { name: string; data: Uint8Array | D }[]> {
+  type Entry = { name: string; data: Uint8Array | D };
   const course = file.course;
-  const missing = missingMedia(course, media);
-  if (missing.length) throw new Error(`The course names ${missing.length === 1 ? "a file that is" : "files that are"} not there:\n${missing.map(src => `  ${src}`).join("\n")}`);
-  const learner = learnerCopy(course, item => media.get(item.id));
-  const fixed = (name: SlideKitName): ZipEntry => ({ name, data: kit[name] });
-  const page = (scorm: boolean): ZipEntry => ({ name: "index.html", data: bytes(playerPage({ course: learner, site, scorm })) });
-  const player: ZipEntry[] = [
+  const fixed = (name: SlideKitName): Entry => ({ name, data: kit[name] });
+  const page = (scorm: boolean): Entry => ({ name: "index.html", data: bytes(playerPage({ course: learner, site, scorm })) });
+  const player: Entry[] = [
     ...PLAYER_SCRIPTS.map(fixed),
     fixed("slide-player/style.css"),
     fixed("course-copy/copy.css"),
     fixed("equity-toolkit-player/sans.woff2"),
     fixed("equity-toolkit-player/logo-3x.webp"),
   ];
-  const files: ZipEntry[] = mediaWithFiles(course).map(item => ({ name: packagedName(item), data: media.get(item.id)! }));
-  const data: ZipEntry = { name: "slide-player/course-data.js", data: bytes(courseData(learner)) };
-  const scorm: ZipEntry[] = [page(true), data, fixed("course-copy/scorm.js"), ...player, ...files, ...SCORM_DEFINITIONS.map(fixed)];
+  const files: Entry[] = mediaWithFiles(course).map(item => ({ name: packagedName(item), data: held(item) }));
+  const data: Entry = { name: "slide-player/course-data.js", data: bytes(courseData(learner)) };
+  const scorm: Entry[] = [page(true), data, fixed("course-copy/scorm.js"), ...player, ...files, ...SCORM_DEFINITIONS.map(fixed)];
   return {
     web: [page(false), data, ...player, ...files],
     scorm: [{ name: "imsmanifest.xml", data: bytes(manifest({ id: course.id, title: course.title, files: scorm.map(entry => entry.name) })) }, ...scorm],
   };
+}
+
+/** Both packages, as the files each one holds, in the order they are zipped. */
+export function slidePackages({ file, media, kit, site }: SlidePackageInput): { web: ZipEntry[]; scorm: ZipEntry[] } {
+  const course = file.course;
+  const missing = missingMedia(course, media);
+  if (missing.length) throw new Error(`The course names ${missing.length === 1 ? "a file that is" : "files that are"} not there:\n${missing.map(src => `  ${src}`).join("\n")}`);
+  return packageFiles(file, learnerCopy(course, item => media.get(item.id)), kit, site, item => media.get(item.id)!);
+}
+
+export type SlideSourceInput = {
+  file: SlideCourseFile;
+  /**
+   * The bytes of a captions file. Asked for every captions file while the lists are made, because captions travel
+   * inside the course data as cues; the bytes are not kept afterwards.
+   */
+  captions: (item: MediaItem) => Uint8Array | undefined;
+  /** The bytes of one media item's file. Asked each time a zip writer reaches the file, and not before. */
+  read: (item: MediaItem) => Uint8Array | Promise<Uint8Array>;
+  kit: SlideKit;
+  site: CourseSite;
+};
+
+/**
+ * Both packages, as `slidePackages` gives them, for `zipStream`: the same files in the same order, with each media
+ * file read when the writer reaches it rather than held from the start. Zipped, they are the same bytes
+ * (tests/slides-desktop-publish.test.ts).
+ */
+export function slidePackageSources({ file, captions, read, kit, site }: SlideSourceInput): { web: ZipSource[]; scorm: ZipSource[] } {
+  return packageFiles(file, learnerCopy(file.course, captions), kit, site, item => () => read(item));
 }
 
 /** The packages' names: "<short name>-web.zip" and "<short name>-scorm12.zip". */

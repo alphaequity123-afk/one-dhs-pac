@@ -132,9 +132,10 @@ export async function* zipStream(entries: Iterable<ZipSource> | AsyncIterable<Zi
       if (listed.length >= MOST_FILES) throw new Error("A course package holds at most 65,534 files; this one has more.");
       checkName(entry.name, names);
     }
-    const data = typeof entry.data === "function" ? await entry.data() : entry.data;
+    let data: Uint8Array | undefined = typeof entry.data === "function" ? await entry.data() : entry.data;
     const ready = prepare(entry, data, tools.crc32);
-    const packed = ready.stored ? data : await tools.deflate(data);
+    let packed: Uint8Array | undefined = ready.stored ? data : await tools.deflate(data);
+    data = undefined;
     const file: Listed & { at: number } = { ...ready, packedSize: packed.length, at: offset };
     offset += 30 + file.path.length + packed.length;
     if (offset > 0xffffffff) throw new Error(TOO_LARGE);
@@ -146,6 +147,8 @@ export async function* zipStream(entries: Iterable<ZipSource> | AsyncIterable<Zi
     directory += 46 + file.path.length;
     yield header;
     if (packed.length) yield packed;
+    // The bytes were handed on. Nothing here holds them while the next file is read.
+    packed = undefined;
   }
   const out = new Uint8Array(directory + 22), view = new DataView(out.buffer);
   let index = 0;
@@ -171,16 +174,27 @@ export async function* zipStream(entries: Iterable<ZipSource> | AsyncIterable<Zi
 export async function* inPieces(parts: AsyncIterable<Uint8Array> | Iterable<Uint8Array>, size = 4 * 1024 * 1024): AsyncGenerator<Uint8Array, void, undefined> {
   if (!Number.isInteger(size) || size < 1) throw new RangeError("A piece holds at least one byte.");
   let piece = new Uint8Array(size), filled = 0;
-  for await (const part of parts) {
-    for (let at = 0; at < part.length;) {
-      // A long part with nothing waiting is cut where it lies, without being copied.
-      if (!filled && part.length - at >= size) { yield part.subarray(at, at + size); at += size; continue; }
-      const take = Math.min(size - filled, part.length - at);
-      piece.set(part.subarray(at, at + take), filled);
-      filled += take;
-      at += take;
-      if (filled === size) { yield piece; piece = new Uint8Array(size); filled = 0; }
+  const source: AsyncIterator<Uint8Array> | Iterator<Uint8Array> = Symbol.asyncIterator in parts ? parts[Symbol.asyncIterator]() : parts[Symbol.iterator]();
+  try {
+    for (;;) {
+      let step: IteratorResult<Uint8Array> | undefined = await source.next();
+      if (step.done) break;
+      let part: Uint8Array | undefined = step.value;
+      step = undefined;
+      for (let at = 0; at < part.length;) {
+        // A long part with nothing waiting is cut where it lies, without being copied.
+        if (!filled && part.length - at >= size) { yield part.subarray(at, at + size); at += size; continue; }
+        const take = Math.min(size - filled, part.length - at);
+        piece.set(part.subarray(at, at + take), filled);
+        filled += take;
+        at += take;
+        if (filled === size) { yield piece; piece = new Uint8Array(size); filled = 0; }
+      }
+      // The part was handed on. Nothing here holds it while the next one is made.
+      part = undefined;
     }
+  } finally {
+    await source.return?.();
   }
   if (filled) yield piece.subarray(0, filled);
 }

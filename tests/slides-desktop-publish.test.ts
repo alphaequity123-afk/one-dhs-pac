@@ -14,13 +14,13 @@ import { runChecks } from "../lib/slides/checks";
 import { apply, allSlides, fileText } from "../lib/slides/draft";
 import { keepPublishedNumbers } from "../lib/slides/ids";
 import type { MediaSources } from "../lib/slides/media-files";
-import { APPLICATIONS, FILE_USES, packageVersion, publishSlideCourse, readyToPublish, type PackageFile, type ReadFile } from "../lib/slides/publish";
+import { APPLICATIONS, courseFile, FILE_USES, packageVersion, PIECE_BYTES, PUBLISH_WORDS, publishSlideCourse, readyToPublish, type PackageFile, type ReadFile } from "../lib/slides/publish";
 import type { MediaItem, SlideCourse, SlideCourseFile } from "../lib/slides/schema";
 import { buildPackage, SITE, versionFile } from "../lib/slides/server/packages";
 import { DSD_PUBLIC_ADDRESS } from "../lib/site-origins";
 import { exportSlides } from "../scripts/courses/export";
-import { packageNames } from "../scripts/courses/package/slides";
-import type { AsyncZipTools } from "../scripts/courses/package/zip";
+import { mediaWithFiles, packageNames, slidePackages, slidePackageSources, SLIDE_KIT, type SlideKit, type SlideKitName } from "../scripts/courses/package/slides";
+import { zipAsync, zipStream, type AsyncZipTools } from "../scripts/courses/package/zip";
 import { readSlideFile } from "../scripts/slides/page";
 import { cleanCourse, problemCourse } from "./fixtures/slides/check-courses";
 
@@ -107,6 +107,13 @@ async function website(course: SlideCourse, earlier: unknown[], sources: MediaSo
   }
   return { document, made };
 }
+
+/** The text a course is published as, when nothing was published before. */
+const readyText = (course: SlideCourse) => {
+  const ready = readyToPublish(course);
+  if (!ready.ok) throw new Error("not ready");
+  return ready.text;
+};
 
 const change = (course: SlideCourse, ...changes: Parameters<typeof apply>[1][]) => changes.reduce((current, next) => {
   const applied = apply(current, next);
@@ -247,6 +254,149 @@ describe("publishing a slide course without a server", () => {
     expect(said).toContain("Making the web copy.");
     expect(said).toContain("Making the TrainLink file.");
     expect(said.some(words => /^Gathering the course's files: \d+ of \d+\.$/.test(words))).toBe(true);
+  });
+});
+
+describe("publishing one file at a time", () => {
+  it("reads every file once to check it, and again only when a zip reaches it", async () => {
+    const { course, own } = ownCourse();
+    const asked: string[] = [];
+    const published = await publishSlideCourse({ course, earlier: [], number: 1, read: reader(own, asked), fixed, zip: NODE_TOOLS });
+    if (!published.ok) throw new Error(JSON.stringify(published));
+    const all = mediaWithFiles(published.course).map(item => item.src!);
+    expect(all.length).toBeGreaterThan(2);
+    // The first reading: each file once, in the course's order, and no zip made yet.
+    expect(asked).toEqual(all);
+    for (const kind of ["web", "scorm"] as const) {
+      asked.length = 0;
+      const parts = fileOf(published.files, kind).data()[Symbol.asyncIterator]();
+      expect(asked, kind).toEqual([]);
+      for (let part = await parts.next(); !part.done; part = await parts.next());
+      // Each file once more, in the order the zip holds them.
+      expect(asked, kind).toEqual(all);
+    }
+    // The course file reads the author's own files and no others.
+    asked.length = 0;
+    await bytesOf(fileOf(published.files, "course"));
+    expect(asked).toEqual([...own.keys()]);
+    expect(published.notes).toEqual([]);
+  });
+
+  it("gives the files the packager gives when it holds everything, read when reached", async () => {
+    const { course, own } = ownCourse();
+    const ready = readyToPublish(course);
+    if (!ready.ok) throw new Error("not ready");
+    const kit = {} as SlideKit;
+    for (const name of Object.keys(SLIDE_KIT) as SlideKitName[]) kit[name] = (await fixed(SLIDE_KIT[name]))!;
+    const media = new Map<string, Uint8Array>();
+    for (const item of mediaWithFiles(ready.course)) media.set(item.id, (await reader(own)(item))!);
+    const held = slidePackages({ file: ready.file, media, kit, site: APPLICATIONS.dsd });
+    const reached: string[] = [];
+    const lazy = slidePackageSources({ file: ready.file, captions: item => media.get(item.id), read: item => { reached.push(item.id); return media.get(item.id)!; }, kit, site: APPLICATIONS.dsd });
+    expect(reached).toEqual([]);
+    for (const kind of ["web", "scorm"] as const) {
+      expect(lazy[kind].map(entry => entry.name)).toEqual(held[kind].map(entry => entry.name));
+      const parts: Buffer[] = [];
+      for await (const part of zipStream(lazy[kind], NODE_TOOLS)) parts.push(Buffer.from(part));
+      expect(Buffer.concat(parts).equals(Buffer.from(await zipAsync(held[kind], NODE_TOOLS))), kind).toBe(true);
+    }
+    expect(reached.length).toBe(2 * media.size);
+  });
+
+  it("hands a large zip over in pieces, each written before the next file is read", async () => {
+    // A stand-in recording of 9 MB: bytes that do not pack, as a recording's do not.
+    const big = new Uint8Array(9 * 1024 * 1024);
+    for (let i = 0, seed = 7; i < big.length; i++) big[i] = (seed = (seed * 1103515245 + 12345) & 0x7fffffff) >>> 16;
+    const { course, own } = ownCourse();
+    const audio = course.media.find(item => item.id === "maudio0001")!;
+    audio.src = `bucket:${sha(big)}.mp3`;
+    audio.bytes = big.length;
+    own.set(audio.src, big);
+    const events: string[] = [];
+    const read: ReadFile = async item => { events.push(`read ${item.id}`); return reader(own)(item); };
+    const published = await publishSlideCourse({ course, earlier: [], number: 1, read, fixed, zip: NODE_TOOLS });
+    if (!published.ok) throw new Error(JSON.stringify(published));
+    for (const file of published.files) {
+      events.length = 0;
+      const sizes: number[] = [];
+      for await (const piece of file.data()) { sizes.push(piece.length); events.push("piece"); }
+      expect(sizes.length, file.kind).toBeGreaterThanOrEqual(3);
+      expect(sizes.slice(0, -1).every(size => size === PIECE_BYTES), file.kind).toBe(true);
+      expect(sizes.at(-1)!).toBeLessThanOrEqual(PIECE_BYTES);
+      // The recording's pieces are handed over before the file after it is read.
+      const recording = events.indexOf("read maudio0001"), next = events.findIndex((event, index) => index > recording && event.startsWith("read"));
+      if (next > 0) expect(events.slice(recording, next).filter(event => event === "piece").length, file.kind).toBeGreaterThanOrEqual(2);
+    }
+    expect(PIECE_BYTES).toBe(4 * 1024 * 1024);
+  });
+
+  it("stops a zip, in a sentence, when a file changes or goes away after it was checked", async () => {
+    const { course, own } = ownCourse();
+    const picture = course.media.find(item => item.id === "mpicture01")!;
+    for (const after of ["changed", "gone"] as const) {
+      let checked = false;
+      const read: ReadFile = async item => {
+        const data = await reader(own)(item);
+        if (!checked || item.id !== picture.id) return data;
+        return after === "gone" ? undefined : new Uint8Array([...data!, 1]);
+      };
+      const published = await publishSlideCourse({ course, earlier: [], number: 1, read, fixed, zip: NODE_TOOLS });
+      if (!published.ok) throw new Error(JSON.stringify(published));
+      checked = true;
+      for (const kind of ["web", "scorm"] as const) await expect(bytesOf(fileOf(published.files, kind)), `${kind} ${after}`).rejects.toThrow(PUBLISH_WORDS.moved(picture.src!));
+      // The course file does not hold the application's picture, so it is still made.
+      expect((await bytesOf(fileOf(published.files, "course"))).length).toBeGreaterThan(1000);
+    }
+    expect(PUBLISH_WORDS.moved("/images/a.webp")).toBe("A file the course names changed or went away while the course was being published (/images/a.webp). Publish the course again.");
+  });
+
+  it("stops the course file too when one of the author's own files changes after it was checked", async () => {
+    const { course, own } = ownCourse();
+    let checked = false;
+    const read: ReadFile = async item => checked && item.id === "maudio0001" ? new Uint8Array([1, 2, 3]) : reader(own)(item);
+    const published = await publishSlideCourse({ course, earlier: [], number: 1, read, fixed, zip: NODE_TOOLS });
+    if (!published.ok) throw new Error(JSON.stringify(published));
+    checked = true;
+    for (const file of published.files) await expect(bytesOf(file), file.kind).rejects.toThrow("changed or went away while the course was being published");
+  });
+
+  it("leaves the course file out, and says so, when the course names an own file a course file cannot hold", async () => {
+    const { course, own } = ownCourse();
+    const film = new TextEncoder().encode("a stand-in film");
+    course.media.push({ id: "mownvid001", kind: "video", src: `bucket:${sha(film)}.mp4`, type: "video/mp4", bytes: film.length, width: 16, height: 9, seconds: 1, transcript: ["Words."] });
+    own.set(`bucket:${sha(film)}.mp4`, film);
+    const published = await publishSlideCourse({ course, earlier: [], number: 1, read: reader(own), fixed, zip: NODE_TOOLS });
+    if (!published.ok) throw new Error(JSON.stringify(published));
+    expect(published.files.map(file => file.kind)).toEqual(["web", "scorm"]);
+    expect(published.notes).toEqual(["The course file was not made.", "A course file cannot hold a file of this kind yet:", `bucket:${sha(film)}.mp4`]);
+    expect(unzipped(await bytesOf(fileOf(published.files, "web"))).get("media/mownvid001.mp4")!.equals(Buffer.from(film))).toBe(true);
+  });
+
+  it("leaves the course file out, and says why, when it would be too large or too full to open again", async () => {
+    const { course, own } = ownCourse();
+    const input = { course, earlier: [], number: 1, read: reader(own), fixed, zip: NODE_TOOLS };
+    const recording = [...own.keys()].find(src => src.endsWith(".mp3"))!, size = own.get(recording)!.length;
+    const total = [...own.values()].reduce((sum, data) => sum + data.length, 0);
+    const cases: [Parameters<typeof publishSlideCourse>[0]["room"], string[]][] = [
+      [{ entryBytes: size - 1 }, [`A course file can hold files of up to ${Math.round((size - 1) / 1024)} KB each. This one is larger:`, recording]],
+      [{ totalBytes: total }, [`The files added to this course come to ${Math.round((total + readyText(course).length) / 1024)} KB together. A course file can hold ${Math.round(total / 1024)} KB.`]],
+      [{ entries: 2 }, ["This course has 2 added files. A course file can hold 1."]],
+    ];
+    for (const [room, why] of cases) {
+      const published = await publishSlideCourse({ ...input, room });
+      if (!published.ok) throw new Error(JSON.stringify(published));
+      expect(published.files.map(file => file.kind)).toEqual(["web", "scorm"]);
+      expect(published.notes).toEqual(["The course file was not made.", ...why]);
+      // Asked for on its own, the course file says the same and is not made.
+      const alone = await courseFile({ file: published.file, read: reader(own), zip: NODE_TOOLS, room });
+      expect(alone).toEqual({ ok: false, stage: "files", missing: [], changed: [], problems: why });
+    }
+    // With exactly enough room it is made.
+    const fits = await publishSlideCourse({ ...input, room: { entryBytes: size, totalBytes: total + readyText(course).length, entries: 3 } });
+    expect(fits.ok && fits.files.map(file => file.kind)).toEqual(["web", "scorm", "course"]);
+    // What a course file may hold when nothing is said is what the reader will open.
+    expect(PUBLISH_WORDS.heavy(2, 64 * 1024 * 1024)).toBe("A course file can hold files of up to 64 MB each. These are larger:");
+    expect(PUBLISH_WORDS.full(3 * 1024 ** 3, 2048 * 1024 * 1024)).toBe("The files added to this course come to 3,072 MB together. A course file can hold 2,048 MB.");
   });
 });
 

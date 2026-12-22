@@ -70,6 +70,17 @@ describe("the zip writer that takes one file at a time", async () => {
     await expect(inPieces(zipStream(entries, NODE_ZIP), 0).next()).rejects.toThrow("at least one byte");
   });
 
+  it("cuts plain lists of parts too, and closes what it reads from when the reader stops early", async () => {
+    const parts = [text("abc"), text(""), text("defgh"), text("i")];
+    const pieces: string[] = [];
+    for await (const piece of inPieces(parts, 4)) pieces.push(Buffer.from(piece).toString());
+    expect(pieces).toEqual(["abcd", "efgh", "i"]);
+    let closed = false;
+    const source = async function* () { try { for (;;) yield text("0123456789"); } finally { closed = true; } };
+    for await (const piece of inPieces(source(), 4)) { expect(piece.length).toBe(4); break; }
+    expect(closed).toBe(true);
+  });
+
   it("asks for a file only when every file before it has been handed on", async () => {
     const events: string[] = [];
     const sources: ZipSource[] = ["a.mp3", "b.json", "c.mp3", "d.txt"].map(name => ({ name, data: async () => { events.push(`read ${name}`); return text(`the bytes of ${name}`.repeat(50)); } }));
