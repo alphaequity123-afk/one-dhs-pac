@@ -26,8 +26,12 @@ describe("site addresses that would fall through to the One DSD program", () => 
       expect(target("dhs", path)).toBeUndefined();
     }
   });
-  it("leaves One DSD on the program's pages and redirects only /trainings there", () => {
-    expect(unitRedirects("dsd")).toEqual([{ source: "/trainings", destination: "/learn", permanent: false }]);
+  it("leaves One DSD on the program's pages: it redirects only /trainings and the short address of the course's web copy", () => {
+    expect(unitRedirects("dsd")).toEqual([
+      { source: "/trainings", destination: "/learn", permanent: false },
+      // docs/EQUITY-ANALYSIS-TOOLKIT-WEB-COPY.md; tests/toolkit-web-copy.test.ts covers it on both sites.
+      { source: "/equity-analysis-toolkit", destination: "/equity-analysis-toolkit/index.html", permanent: false },
+    ]);
     expect(target("dhs", "/trainings")).toBe("/learn");
   });
   it("never redirects an address that is a page of this application, or into another redirect", () => {

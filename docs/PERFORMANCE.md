@@ -121,7 +121,9 @@ No sign-in. Counts only.
 - **Files in `public/` may be kept by the browser** (`lib/static-cache.ts`): fonts 30 days; pictures, audio and
   video 1 day, then a stale copy while a fresh one is fetched; the compact pages' and toolkit's style sheets and
   scripts 5 minutes. Documents and downloads are still checked every time. Nothing is marked immutable, because
-  these files keep their names when they change. Resized pictures (`/_next/image`) follow the 1-day rule.
+  these files keep their names when they change. The one exception is the course's web copy: the authoring tool's
+  files under `public/equity-analysis-toolkit/lib/` are named after their contents and may be kept for a year
+  (`docs/EQUITY-ANALYSIS-TOOLKIT-WEB-COPY.md`). Resized pictures (`/_next/image`) follow the 1-day rule.
 - **The approved landing picture** (3840 pixels, 449 kB) is no longer sent whole to every device. On One DSD it is
   the welcome video's still: requested at 1200 pixels (96 kB), and screens above 1400 device pixels then ask for the
   full size. On One DHS it is the landing picture of the compact home page: offered at 640, 1200, 1920 and 3840

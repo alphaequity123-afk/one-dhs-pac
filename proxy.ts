@@ -3,6 +3,7 @@ import { forwardDestination } from "@/lib/forward-address";
 import { recordings } from "./lib/media/protected-recordings";
 import { viewOf } from "./lib/essentials/content";
 import { unitId } from "@/lib/unit";
+import { equityToolkitHref, inToolkitWebCopy } from "@/lib/unit-redirects";
 import { zoneIdentityToken } from "./lib/zone-identity";
 import { contentSecurityPolicyReportOnly } from "./lib/security-headers";
 
@@ -34,6 +35,10 @@ async function route(request: NextRequest) {
   // pages) open Begin with equity: One DSD since 2026-11-22, One DHS since 2026-12-21 (docs/ONE-CODEBASE-PLAN.md, step 5).
   const former = /^\/one-dsd\/([^/]+)/.exec(request.nextUrl.pathname)?.[1];
   if (former && !FORMER_PROGRAM_KEEPS.has(former)) return NextResponse.redirect(new URL("/start", publicBase(request)), 307);
+  // The course's web copy is for One DSD only (docs/EQUITY-ANALYSIS-TOOLKIT-WEB-COPY.md). On One DHS a redirect sends its
+  // address to One DHS's own toolkit page (lib/unit-redirects.ts); this does the same for the address written with
+  // percent signs, which a redirect does not recognize and the file server would otherwise answer.
+  if (unitId() === "dhs" && inToolkitWebCopy(request.nextUrl.pathname)) return NextResponse.redirect(new URL(equityToolkitHref(), publicBase(request)), 307);
   const headers = new Headers(request.headers);
   headers.set("x-one-dsd-front-door", "1");
   // The friendly .web.app address forwards only the __session cookie, so choices travel inside it.

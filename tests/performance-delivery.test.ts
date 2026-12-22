@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { STATIC_CACHE_RULES, staticCacheHeaders } from "../lib/static-cache";
+import { NAMED_AFTER_CONTENTS, STATIC_CACHE_RULES, staticCacheHeaders } from "../lib/static-cache";
 import { posterUrl, resizedSet, POSTER_WIDTH, POSTER_LARGE_WIDTH } from "../lib/poster-image";
 import { buildId } from "../lib/build-id";
 
@@ -19,14 +19,15 @@ const maxAge = (value: string) => Number(/max-age=(\d+)/.exec(value)?.[1]);
 
 describe("what a browser may keep", () => {
   it("keeps fonts for a month", () => {
-    for (const path of ["/fonts/google-sans-flex/google-sans-flex-latin-opsz-normal.woff2", "/essentials/sans.woff2", "/equity-analysis/sans.woff2"]) {
+    for (const path of ["/fonts/google-sans-flex/google-sans-flex-latin-opsz-normal.woff2", "/essentials/sans.woff2", "/equity-analysis/sans.woff2", "/equity-analysis-toolkit/dhs/sans.woff2"]) {
       expect(cacheFor(path), path).toHaveLength(1);
       expect(maxAge(cacheFor(path)[0])).toBe(30 * 86400);
     }
   });
 
   it("keeps pictures, audio and video for a day and may show a stale copy while it fetches a fresh one", () => {
-    for (const path of ["/images/home/learn.jpg", "/images/water/01.upscaled-4k.webp", "/essentials/learn-1776.avif", "/essentials/logo-3x.webp", "/equity-analysis/images/l5.webp", "/videos/people-access-culture-hero-720.mp4", "/brief-video/Friday.mp4", "/captions/one-dsd-welcome.vtt", "/audio/a-recording.mp3", "/favicon.ico"]) {
+    for (const path of ["/images/home/learn.jpg", "/images/water/01.upscaled-4k.webp", "/essentials/learn-1776.avif", "/essentials/logo-3x.webp", "/equity-analysis/images/l5.webp", "/videos/people-access-culture-hero-720.mp4", "/brief-video/Friday.mp4", "/captions/one-dsd-welcome.vtt", "/audio/a-recording.mp3", "/favicon.ico",
+      "/equity-analysis-toolkit/assets/lesson-01.mp3", "/equity-analysis-toolkit/assets/photo-01.jpg", "/equity-analysis-toolkit/assets/diagram.png", "/equity-analysis-toolkit/dhs/logo-2x.webp"]) {
       expect(cacheFor(path), path).toHaveLength(1);
       expect(maxAge(cacheFor(path)[0])).toBe(86400);
       if (path !== "/favicon.ico") expect(cacheFor(path)[0]).toContain("stale-while-revalidate=");
@@ -39,8 +40,27 @@ describe("what a browser may keep", () => {
     }
   });
 
-  it("marks nothing immutable, because these files keep their names when they change", () => {
-    for (const rule of STATIC_CACHE_RULES) expect(rule.value).not.toContain("immutable");
+  it("marks nothing immutable except the course copy's files that are named after their contents", () => {
+    // Every other file keeps its name when it changes, so a browser must come back for it.
+    expect(STATIC_CACHE_RULES.filter(rule => rule.value.includes("immutable")).map(rule => rule.value)).toEqual([NAMED_AFTER_CONTENTS]);
+    expect(maxAge(NAMED_AFTER_CONTENTS)).toBe(365 * 86400);
+    for (const path of ["/equity-analysis-toolkit/lib/dist/25ae1839.js", "/equity-analysis-toolkit/lib/rise/069d6516.js", "/equity-analysis-toolkit/lib/rise/0a1b2c3d.css", "/equity-analysis-toolkit/lib/rise/9f8e7d6c.ttf",
+      "/equity-analysis-toolkit/lib/fonts/1a2b3c4d.woff", "/equity-analysis-toolkit/lib/sandbox/5e6f7a8b.js", "/equity-analysis-toolkit/lib/mondrian/0123456789abcdef.js"]) {
+      expect(cacheFor(path), path).toEqual([NAMED_AFTER_CONTENTS]);
+    }
+    // A plain name, a short name, or the same kind of name anywhere else in public/ is not kept that long.
+    for (const path of ["/equity-analysis-toolkit/lib/rise/main.js", "/equity-analysis-toolkit/lib/rise/069d651.js", "/equity-analysis-toolkit/lib/rise/069d6516.js.map", "/equity-analysis-toolkit/lib/rise/vendor-069d6516.js",
+      "/equity-analysis-toolkit/assets/069d6516.js", "/equity-analysis-toolkit/069d6516.js", "/equity-analysis/lib/rise/069d6516.js", "/essentials/069d6516.js", "/learning/course/lib/rise/069d6516.js", "/lib/rise/069d6516.js"]) {
+      for (const value of cacheFor(path)) expect(value, path).not.toContain("immutable");
+    }
+  });
+
+  it("checks the course copy's page, its course text, the header's style sheet and its downloads every time", () => {
+    // These keep their names from one export to the next. With no rule, a corrected course is never mixed with old files.
+    for (const path of ["/equity-analysis-toolkit", "/equity-analysis-toolkit/index.html", "/equity-analysis-toolkit/runtime-data.js", "/equity-analysis-toolkit/dhs/course.css", "/equity-analysis-toolkit/lib/sandbox/sandbox.html",
+      "/equity-analysis-toolkit/lib/rise/main.js", "/equity-analysis-toolkit/assets/Equity-Analysis-Planning-.docx", "/equity-analysis-toolkit/assets/Equity-Analysis-Planning-S.pdf"]) {
+      expect(cacheFor(path), path).toEqual([]);
+    }
   });
 
   it("leaves pages, documents, downloads, the bucket's media and the application's own routes alone", () => {

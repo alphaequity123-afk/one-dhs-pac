@@ -7,3 +7,7 @@ public/guide-videos/one-dhs-workflows-chapters.json -text whitespace=cr-at-eol
 
 # One line-ending style everywhere, so tests and checksums behave the same on Windows.
 * text=auto eol=lf
+
+# The course copy is served byte for byte as it was approved, and its list records each file's fingerprint
+# (docs/EQUITY-ANALYSIS-TOOLKIT-WEB-COPY.md). Keep this below the line above: a later line wins.
+public/equity-analysis-toolkit/** -text

@@ -9,10 +9,22 @@
  * - style sheets and scripts of the compact pages and the toolkit: 5 minutes, with no stale use, so a page never
  *   mixes new markup with old styles for longer than that;
  * - documents and downloads: unchanged (checked every time), so a corrected file is never served stale.
+ *
+ * The web copy of the course (public/equity-analysis-toolkit, docs/EQUITY-ANALYSIS-TOOLKIT-WEB-COPY.md) follows the
+ * same rules for its pictures, recordings and the header's font. Two things are its own:
+ * - the authoring tool names each file under lib/ after its contents, so a changed file has a new name. Those files
+ *   may be kept for a year and are the only ones marked immutable. The installer stops if such a file ever changes
+ *   under the same name;
+ * - index.html, runtime-data.js, dhs/course.css and lib/sandbox/sandbox.html keep their names from one export to the
+ *   next and have no rule, so they are checked every time and a corrected course is never mixed with old files.
  */
 const FONT = "public, max-age=2592000, stale-while-revalidate=31536000";
 const MEDIA = "public, max-age=86400, stale-while-revalidate=2592000";
 const CODE = "public, max-age=300";
+export const NAMED_AFTER_CONTENTS = "public, max-age=31536000, immutable";
+
+/** A file of the course copy that the authoring tool named after its contents, as a path inside the copy. */
+export const COURSE_HASHED_FILE = "lib/(?:[^/]+/)*[0-9a-f]{8,}\\.(?:js|css|woff2?|ttf)";
 
 const MEDIA_FILE = "(?:avif|webp|png|jpe?g|gif|svg|ico|mp3|mp4|m4a|webm|vtt)";
 
@@ -20,11 +32,12 @@ export type StaticCacheRule = { source: string; value: string };
 
 // Each source is one path-to-regexp parameter with its own pattern, the form Next.js documents for regex matching.
 export const STATIC_CACHE_RULES: StaticCacheRule[] = [
-  { source: "/:file((?:fonts/.*|(?:essentials|equity-analysis)/.*\\.woff2?))", value: FONT },
+  { source: "/:file((?:fonts/.*|(?:essentials|equity-analysis|equity-analysis-toolkit/dhs)/.*\\.woff2?))", value: FONT },
   { source: "/:file((?:images|videos|brief-video|guide-videos|ask-voice|learning-media|captions)/.*)", value: MEDIA },
-  { source: `/:file((?:essentials|equity-analysis|learning|learning-pilots|audio)/.*\\.${MEDIA_FILE})`, value: MEDIA },
+  { source: `/:file((?:essentials|equity-analysis|learning|learning-pilots|audio|equity-analysis-toolkit/(?:assets|dhs))/.*\\.${MEDIA_FILE})`, value: MEDIA },
   { source: "/favicon.ico", value: MEDIA },
   { source: "/:file((?:essentials|equity-analysis)/.*\\.(?:css|js))", value: CODE },
+  { source: `/:file(equity-analysis-toolkit/${COURSE_HASHED_FILE})`, value: NAMED_AFTER_CONTENTS },
 ];
 
 /** In the form next.config.ts returns from headers(). */
