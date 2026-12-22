@@ -111,6 +111,8 @@ html.rise .rz-k-audio .eyebrow { color: var(--dhs-navy); }
 html.rise .rz-k-audio .rec summary { color: var(--dhs-navy); }
 html.rise .rz-k-audio .rec-words { color: var(--rz-text); }
 .rz-caption { margin: 4px 0 0; padding-bottom: 12px; font-size: 15px; border-bottom: 1px solid #6b7a86; }
+/* Under a Rise caption, the recording's title and length are read to screen readers only (rise.ts). */
+html.rise .rz-captioned .rec-head { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* A photograph across the whole width of the lesson, cut as Rise cut it. */
 .rz-k-image { padding: 30px 0; }

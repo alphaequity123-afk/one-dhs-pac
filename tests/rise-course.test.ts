@@ -362,6 +362,28 @@ describe("what a reader sees in each Rise block, as rise.ts draws it", () => {
     expect(problems).toEqual([]);
   });
 
+  it("shows Rise's caption alone over a captioned recording, with no second title or length beside it", () => {
+    let captions = 0;
+    for (const [n, lesson] of course.lessons.entries()) {
+      for (const [b, block] of lesson.blocks.entries()) {
+        if (block.kind !== "audio") continue;
+        const html = drawn[n][b];
+        if (!block.caption) {
+          expect(html, `lesson ${n + 1} block ${b + 1}`).not.toContain("rz-captioned");
+          continue;
+        }
+        captions++;
+        // Lesson 1: "Welcome to the course. Press play to listen, about 42 seconds." Rise shows only this line; the
+        // player's own heading ("Welcome to the course", "43 seconds") stays for screen readers, hidden from the eye.
+        expect(html).toMatch(/^<div class="rz-captioned"><div class="rec" role="group" aria-labelledby="rec-[\w-]+"/);
+        expect(html).toMatch(/<div class="rec-head">[\s\S]*?<span class="rec-length">43 seconds<\/span><\/div>/);
+        expect(html.split(block.caption)).toHaveLength(2);
+      }
+    }
+    expect(captions).toBe(1);
+    expect(look).toMatch(/html\.rise \.rz-captioned \.rec-head \{[^}]*position: absolute;[^}]*clip-path: inset\(50%\)/);
+  });
+
   it("draws nothing in a Rise block that Rise does not have, apart from the player's own controls", () => {
     const added: string[] = [];
     for (const [n, lesson] of course.lessons.entries()) {

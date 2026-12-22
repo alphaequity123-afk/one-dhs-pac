@@ -26,7 +26,11 @@ const RISE_BACKGROUND: Partial<Record<RiseBlock['kind'],string>>={audio:'listen'
 
 function riseBlock(b: RiseBlock,id: string,l: RiseLesson){
  switch(b.kind){
- case 'audio':return player(b.recording,l.id+':'+id,b.recording.title)+(b.caption?`<p class="rz-caption">${riseInline(b.caption)}</p>`:'');
+ // Rise shows only its caption under the recording, so a captioned recording's own title and length are left to
+ // screen readers (they name its controls) rather than shown twice, with a second length beside "about 42 seconds".
+ case 'audio':{
+ const controls=player(b.recording,l.id+':'+id,b.recording.title);
+ return b.caption?`<div class="rz-captioned">${controls}<p class="rz-caption">${riseInline(b.caption)}</p></div>`:controls}
  case 'heading':return `<h2>${riseInline(b.heading)}</h2>${riseBody(b.body)}`;
  case 'paragraph':return riseBody(b.body);
  case 'image':return band(b.photo);
