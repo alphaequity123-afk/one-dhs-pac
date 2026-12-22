@@ -102,6 +102,10 @@ export const lesson = z.strictObject({
 
 const courseFields = z.strictObject({
   title: text,
+  /** A shorter name for the cover and the lesson list. Without it the title is shown. */
+  shortTitle: text.optional(),
+  /** The picture on the first page. */
+  cover: z.strictObject({ src: file, alt: text, width: z.int().positive(), height: z.int().positive() }).optional(),
   summary: text,
   description: z.array(text).min(1),
   outcomes: z.array(text).min(1),

@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.base.json",
+  "include": [
+    "*.ts",
+    // Page scripts: TypeScript's DOM libraries, as prepared by scripts/browser/build.mjs (prepareDomLibrary).
+    "../../node_modules/.cache/browser-ts/lib.dom.d.ts",
+    "../../node_modules/.cache/browser-ts/lib.dom.iterable.d.ts",
+    // The player's own types: the course, its saved state and what a copy tells the player.
+    "../equity-toolkit-player/types.d.ts"
+  ]
+}

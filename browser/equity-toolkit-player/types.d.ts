@@ -1,11 +1,11 @@
-// The data the player's page loads before app.ts, each as a plain script that sets one property of window:
+// The data the player's page loads before brief-pages.ts and app.ts, each as a plain script that sets one property of window:
 // course-data.js (COURSE), briefs.js (BRIEFS), readings.js (READINGS), topics.js (PILOT), all in
 // public/equity-toolkit-player/, and public/equity-toolkit-additions/introductions.js (INTRODUCTIONS, BRIEF_STORIES,
 // BRIEF_STORY_AUDIO). Those files are data, not code: course-data.js is written from data/courses/ by
 // scripts/courses/build.ts, the others by scripts/toolkit/import-player.mjs and the recording export; tests/browser-typescript.test.ts checks each of them against these declarations.
 
 /** The course's own format, lessons and blocks: one definition, lib/courses/schema.ts, for the data and the player. */
-type Course = import("../../lib/courses/schema").ToolkitCourse;
+type Course = import("../../lib/courses/schema").Course & Partial<Pick<import("../../lib/courses/schema").ToolkitCourse, "full" | "scan" | "mapping">>;
 type Lesson = import("../../lib/courses/schema").Lesson;
 type Block = import("../../lib/courses/schema").Block;
 type Recording = import("../../lib/courses/schema").Recording;
@@ -56,9 +56,25 @@ interface Pilot { topics: Topic[]; sources: [string, string, string][]; guide: [
 
 interface Introduction { seconds: number; transcript: string[] }
 
+/** What a downloaded copy of a course tells the player (browser/course-copy/copy.ts). The application's page has none. */
+interface CourseCopy {
+  /** The application's address, for links from the course to its other pages. */
+  site: string;
+  /** Where the course itself is in the application, such as "/learn/equity-toolkit"; empty when it is not there. */
+  home: string;
+  /** True while a learning system keeps the record of what is finished. */
+  recorded: boolean;
+  /** Where one of the course's files is, given its address on the site. */
+  file(address: string): string;
+  load(): Partial<PlayerState>;
+  save(state: PlayerState): void;
+}
+
 interface Window {
   COURSE: Course;
-  BRIEFS: Brief[];
+  COURSE_COPY?: CourseCopy;
+  /** The application's cultural briefs; a downloaded copy of a course has none. */
+  BRIEFS?: Brief[];
   READINGS: Record<string, Reading[]>;
   PILOT: Pilot;
   INTRODUCTIONS?: Record<string, Introduction>;

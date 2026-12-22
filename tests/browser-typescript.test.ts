@@ -15,6 +15,8 @@ describe("browser scripts in TypeScript", () => {
     expect(served.sort()).toEqual([
       "/ask-voice/capture-worklet.js",
       "/ask-voice/playback-worklet.js",
+      "/course-copy/copy.js",
+      "/course-copy/scorm.js",
       "/equity-analysis/community.js",
       "/equity-analysis/learning.js",
       "/equity-analysis/listen.js",
@@ -27,6 +29,7 @@ describe("browser scripts in TypeScript", () => {
       "/equity-analysis/stories.js",
       "/equity-analysis/workspace.js",
       "/equity-toolkit-player/app.js",
+      "/equity-toolkit-player/brief-pages.js",
       "/essentials/app.js",
       "/essentials/guides.js",
     ]);
@@ -35,6 +38,8 @@ describe("browser scripts in TypeScript", () => {
       readFileSync("public/equity-toolkit-player/index.html", "utf8"),
       readFileSync("lib/essentials/render.ts", "utf8"),
       readFileSync("components/ask-voice.tsx", "utf8"),
+      // A copied course loads its scripts from beside its page (scripts/courses/package/page.ts).
+      readFileSync("scripts/courses/package/page.ts", "utf8").replaceAll('"course-copy/', '"/course-copy/'),
     ].join("\n");
     for (const path of served) expect(pages, path).toContain(`"${path}"`);
   });
