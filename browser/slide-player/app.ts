@@ -145,7 +145,18 @@ function drawCards(object: Extract<SlideObject, { kind: 'cards' }>, context: Dra
   return node;
 }
 
-function drawQuestion(object: Extract<SlideObject, { kind: 'question' }>, level: number): HTMLElement {
+/** The choices in the order to show them: mixed for each learner when the author asked, never in the editor's drawing. */
+function choiceOrder<T>(choices: readonly T[], shuffle: boolean): T[] {
+  const list = [...choices];
+  if (!shuffle) return list;
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+
+function drawQuestion(object: Extract<SlideObject, { kind: 'question' }>, level: number, still: boolean): HTMLElement {
   const question = object.question;
   const node = make('div', { class: 'o o-question', 'data-question': object.id });
   const promptId = `prompt-${object.id}`;
@@ -157,7 +168,7 @@ function drawQuestion(object: Extract<SlideObject, { kind: 'question' }>, level:
     const fits = question.choices.filter(choice => choice.fits).length;
     if (question.type === 'choose-all' && question.sayHowMany) fieldset.append(make('p', { class: 'q-how-many' }, WORDS.chooseHowMany(fits)));
     const list = make('ul', { class: 'q-choices', role: 'list' });
-    for (const choice of question.choices) {
+    for (const choice of choiceOrder(question.choices, Boolean(question.shuffle) && !still)) {
       const inputId = `choice-${choice.id}`;
       list.append(make('li', { class: 'q-choice', 'data-choice': choice.id },
         make('input', { type: question.type === 'choose-one' ? 'radio' : 'checkbox', id: inputId, name: `q-${object.id}`, value: choice.id }),
@@ -235,7 +246,7 @@ function drawObject(object: SlideObject, context: DrawContext, level: number, or
       node = drawCards(object, context);
       break;
     case 'question':
-      node = drawQuestion(object, level);
+      node = drawQuestion(object, level, context.inert);
       break;
     case 'video':
       node = drawVideo(object, context);
@@ -385,6 +396,8 @@ function startPlayer(): void {
   let screen: 'start' | 'slide' | 'end' = 'start';
   let current = 0;
   let returnTo: string | null = null;
+  // The button that went to this slide, so "Back to" can put the focus on it again.
+  let returnButton: { slide: string; button: string } | null = null;
   let narrationChosen = false;
   let revealAll = false;
   let overflowing = false;
@@ -835,7 +848,7 @@ function startPlayer(): void {
       switch (effect.kind) {
         case 'open-panel': openPanel(effect.panel, node); break;
         case 'close-panel': { const panel = node.closest<HTMLElement>('.panel') ?? stage?.querySelector<HTMLElement>('.panel:not([hidden])'); if (panel) closePanel(panel); break; }
-        case 'go-to': goTo(effect.slide, slideNow().id); return;
+        case 'go-to': returnButton = { slide: slideNow().id, button: object.id }; goTo(effect.slide, slideNow().id); return;
         case 'end': showEnd(); return;
         case 'show': { const shown = stage?.querySelector<HTMLElement>(`[data-object="${effect.object}"]`); if (shown) shown.hidden = false; break; }
         case 'look': redrawObject(effect.object); break;
@@ -862,11 +875,14 @@ function startPlayer(): void {
     window.requestAnimationFrame(checkFit);
   }
 
-  function setFeedback(id: string, verdict: string, words: string | undefined): void {
+  // What checking said, gathered for one polite announcement.
+  let spoken: string[] = [];
+  function setFeedback(id: string, verdict: string, words: string | undefined, label?: string): void {
     const node = document.getElementById(`feedback-${id}`);
     if (!node) return;
     node.replaceChildren(...(verdict ? [make('strong', {}, `${verdict}.`), ' '] : []), words ?? '');
     node.hidden = !verdict && !words;
+    if (label && (verdict || words)) spoken.push(`${label}: ${verdict ? `${verdict}. ` : ''}${words ?? ''}`.trim());
   }
 
   /** Feedback in place, nothing scored: each answer says whether it fits and why. */
@@ -877,6 +893,7 @@ function startPlayer(): void {
     const note = node.querySelector<HTMLElement>('.q-note')!;
     const showButton = node.querySelector<HTMLElement>('.q-show')!;
     let message = '';
+    spoken = [];
     if (question.type === 'sort') {
       const answers = question.items.map(item => ({ item, group: node.querySelector<HTMLSelectElement>(`select[data-item="${item.id}"]`)?.value ?? '' }));
       if (!showAll && answers.every(answer => !answer.group)) { message = WORDS.sortFirst; }
@@ -886,9 +903,9 @@ function startPlayer(): void {
           if (showAll) {
             const select = node.querySelector<HTMLSelectElement>(`select[data-item="${item.id}"]`);
             if (select) select.value = item.group;
-            setFeedback(item.id, WORDS.fits, [WORDS.belongsIn(right), item.feedback].filter(Boolean).join(' '));
+            setFeedback(item.id, WORDS.fits, [WORDS.belongsIn(right), item.feedback].filter(Boolean).join(' '), item.text);
           } else if (group) {
-            setFeedback(item.id, group === item.group ? WORDS.fits : WORDS.notFit, group === item.group ? item.feedback : [WORDS.belongsIn(right), item.feedback].filter(Boolean).join(' '));
+            setFeedback(item.id, group === item.group ? WORDS.fits : WORDS.notFit, group === item.group ? item.feedback : [WORDS.belongsIn(right), item.feedback].filter(Boolean).join(' '), item.text);
           } else setFeedback(item.id, '', undefined);
         }
         showButton.hidden = showAll || answers.every(answer => answer.group === answer.item.group);
@@ -903,8 +920,8 @@ function startPlayer(): void {
           if (showAll && choice.fits) {
             const input = node.querySelector<HTMLInputElement>(`input[value="${choice.id}"]`);
             if (input) input.checked = true;
-            setFeedback(choice.id, WORDS.fits, choice.feedback);
-          } else if (picked) setFeedback(choice.id, anyFit ? (choice.fits ? WORDS.fits : WORDS.notFit) : '', choice.feedback);
+            setFeedback(choice.id, WORDS.fits, choice.feedback, choice.text);
+          } else if (picked) setFeedback(choice.id, anyFit ? (choice.fits ? WORDS.fits : WORDS.notFit) : '', choice.feedback, choice.text);
           else if (!showAll) setFeedback(choice.id, '', undefined);
         }
         const missed = question.choices.some(choice => choice.fits && !chosen.includes(choice));
@@ -914,7 +931,9 @@ function startPlayer(): void {
     }
     note.textContent = message;
     note.hidden = !message;
-    say(message || (showAll ? WORDS.theAnswer : WORDS.check));
+    // Said politely while the focus stays on "Check my answer": each answer's verdict and feedback, then any note.
+    const heard = [showAll ? `${WORDS.theAnswer}.` : '', ...spoken, message].filter(Boolean).join(' ');
+    say(heard || WORDS.check);
     if (showAll) node.querySelector<HTMLElement>('input,select')?.focus();
     window.requestAnimationFrame(checkFit);
   }
@@ -966,7 +985,14 @@ function startPlayer(): void {
     if (current >= entries.length - 1) { showEnd(); return; }
     showSlide(current + 1);
   });
-  backButton.addEventListener('click', () => { if (returnTo) goTo(returnTo); });
+  backButton.addEventListener('click', () => {
+    if (!returnTo) return;
+    const button = returnButton?.slide === returnTo ? returnButton.button : null;
+    const target = entries.findIndex(entry => entry.slide.id === returnTo);
+    if (target < 0) return;
+    showSlide(target, { focus: !button });
+    if (button) (stage?.querySelector<HTMLElement>(`[data-button="${button}"]`) ?? stage?.querySelector<HTMLElement>('#slide-title'))?.focus();
+  });
   playButton.addEventListener('click', () => { void playOrPause(); });
   restartButton.addEventListener('click', () => { narrationChosen = true; narrator.restart(); });
   position.addEventListener('input', () => narrator.seek(Number(position.value)));
