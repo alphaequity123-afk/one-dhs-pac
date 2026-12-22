@@ -57,6 +57,8 @@
     clearTimeout(timer);
     timer = 0;
     if (!session || !latest || ended) return;
+    // A lesson is finished once the person has viewed it to its end or moved on from it (app.ts); nothing is a gate.
+    // The course is completed when every lesson is finished, with no score.
     const complete = lessons.every(l => latest!.completed[l.id]);
     notice(session.save({ location: lessons[latest.lesson - 1]?.id ?? '', data: pack(latest) }, complete) ? '' : NOT_RECORDING);
   };

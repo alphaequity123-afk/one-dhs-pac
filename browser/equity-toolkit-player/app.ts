@@ -2,7 +2,9 @@
 const C=window.COURSE,L=C.lessons,B=window.BRIEFS||[],P=window.COURSE_COPY,$=<E extends Element = HTMLElement>(s: string,r: ParentNode=document)=>r.querySelector(s) as E,$$=<E extends Element = HTMLElement>(s: string,r: ParentNode=document)=>Array.from(r.querySelectorAll<E>(s));
 const site=P?.site||"",key="dhs-toolkit-player-v1";
 const fresh=(): PlayerState=>({lesson:1,clip:{},positions:{},completed:{},answers:{},mode:'full',brief:{},speed:1});
-let state=fresh(),saveOK=true,activeLesson=0,audio: HTMLAudioElement | null=null,listScroll=0;
+let state=fresh(),saveOK=true,activeLesson=0,audio: HTMLAudioElement | null=null,listScroll=0,seen: IntersectionObserver | null=null;
+/** Lessons the person marked as not finished during this visit. Reaching their end again does not finish them. */
+const unmarked=new Set<string>();
 try{Object.assign(state,P?P.load():JSON.parse(localStorage.getItem(key)||'{}') as Partial<PlayerState>)}catch{saveOK=false}
 function persist(){try{if(P)P.save(state);else localStorage.setItem(key,JSON.stringify(state))}catch{saveOK=false}}
 /** Where the page finds one of the course's files: at the site's address, or beside the page in a downloaded copy. */
@@ -15,13 +17,15 @@ const lessonURL=(n: number)=>'#lesson-'+n,analysisURL=(n: number)=>'#analysis-'+
 const lengthOf=(t: number)=>{const m=Math.floor(t/60),s=t%60;return [m?m+(m===1?' minute':' minutes'):'',s?s+(s===1?' second':' seconds'):''].filter(Boolean).join(' ')};
 const checked=()=>L.filter(l=>state.completed[l.id]).length;
 const resume=()=>`<a class="primary" href="#lesson-${state.lesson}">${state.started||Object.keys(state.clip).length?'Resume course':'Start course'}</a>`;
+/** How the cover is laid out: the photograph beside the title, across the top above it, or no photograph. */
+const coverLayout=C.cover&&C.coverLayout!=='none'?C.coverLayout==='above'?'above':'beside':'none';
 /** The cover: one picture file, or a photograph kept in several sizes, from which the browser picks the one that suits the screen. */
 const hero=()=>{
- const c=C.cover;if(!c)return '';
+ const c=C.cover;if(!c||coverLayout==='none')return '';
  const size=`alt="${esc(c.alt)}" width="${c.width}" height="${c.height}" fetchpriority="high"`;
  if('src' in c)return `<img class="hero" src="${esc(at(c.src))}" ${size}>`;
  const base=esc(at(c.base));
- return `<img class="hero" src="${base}-1600.webp" srcset="${[960,1600,2560].map(w=>`${base}-${w}.webp ${w}w`).join(', ')}" sizes="(max-width: 960px) 100vw, 60vw" ${size}${c.focus?` style="object-position:${c.focus}"`:''}>`;
+ return `<img class="hero" src="${base}-1600.webp" srcset="${[960,1600,2560].map(w=>`${base}-${w}.webp ${w}w`).join(', ')}" sizes="${coverLayout==='above'?'100vw':'(max-width: 960px) 100vw, 60vw'}" ${size}${c.focus?` style="object-position:${c.focus}"`:''}>`;
 };
 /** A block's background, when the page gives the player a look beside the course (lib/courses/builder/look.ts). */
 const tone=(l: Lesson,i: number)=>{const t=window.COURSE_LOOK?.backgrounds[l.id]?.[i];return t==='blue'||t==='navy'?' bg-'+t:''};
@@ -38,7 +42,7 @@ function lessonList(){
 }
 function overview(){
  setView(courseName,`<div class="wrap coursehome">
- <section class="cover"><div class="cover-copy"><div class="eyebrow">DHS learning</div><h1>${esc(courseName)}</h1><p class="lead">${esc(C.summary)}</p><div class="row">${resume()}<button class="flat" id="show-lessons">View lessons</button></div></div>${hero()}</section>
+ <section class="cover cover-${coverLayout}">${coverLayout==='above'?hero():''}<div class="cover-copy"><div class="eyebrow">DHS learning</div><h1>${esc(courseName)}</h1><p class="lead">${esc(C.summary)}</p><div class="row">${resume()}<button class="flat" id="show-lessons">View lessons</button></div></div>${coverLayout==='beside'?hero():''}</section>
  <div class="homecols"><section id="outline" tabindex="-1"><h2>Course outline</h2>${progress()}${lessonList()}</section>
  <aside><h2>About the course</h2>${C.description.map(s=>`<p>${esc(s)}</p>`).join('')}
  <details><summary>Learning objectives</summary><ul>${C.outcomes.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></details>
@@ -46,7 +50,7 @@ function overview(){
  ${B.length||C.full?`<div class="resources"><h3>Course resources</h3>${B.length?`<a href="#briefs">Explore ${B.length} cultural briefs</a>`:''}${C.full?'<a href="#analysis-1">Open the six-step analysis tool</a>':''}</div>`:''}
  ${saveOK||P?.recorded?'':'<p class="muted">Progress is available for this session only.</p>'}${P?.recorded?'':'<button id="reset" class="flat">Reset progress</button>'}</aside></div></div>`);
  $('#show-lessons').onclick=()=>{$('#outline').focus();$('#outline').scrollIntoView()};
- if($('#reset'))$('#reset').onclick=()=>{if(confirm(P?'Clear your progress in this course from this browser?':'Clear your lesson progress, recording positions, guide notes and analysis responses from this browser?')){state=fresh();persist();overview()}}
+ if($('#reset'))$('#reset').onclick=()=>{if(confirm(P?'Clear your progress in this course from this browser?':'Clear your lesson progress, recording positions, guide notes and analysis responses from this browser?')){state=fresh();unmarked.clear();persist();overview()}}
 }
 /**
  * A recording: its title and length, one row of controls, and the exact words behind "Read the transcript". It never
@@ -142,15 +146,19 @@ function lesson(n: number){
  <div class="reading">${blocks}<div class="row foot"><a href="${n>1?lessonURL(n-1):'#overview'}">${n>1?'Previous lesson':'Course overview'}</a><button class="primary" id="complete-next"></button></div></div></div></div>`);
  function labels(){
  $('#mark-done').innerHTML=isDone()?'Completed · Undo':'Mark lesson complete';
- $('#complete-next').textContent=(isDone()?'':'Complete and ')+(n===L.length?(isDone()?'Course overview':'finish course'):(isDone()?'Next lesson':'continue'));
+ $('#complete-next').textContent=n<L.length?'Next lesson':'Back to the course overview';
  }
+ /** A lesson is finished once it is viewed: nothing is a gate, and a learning system is told when every lesson is finished. */
+ function finish(){state.completed[l.id]=true;persist();$('#prog').innerHTML=progress();$('#lesson-nav').innerHTML=lessonList();labels()}
  labels();wirePlayers();
  const shell=$('.shell'),side=$('.sidebar'),menu=$('#menu');
  function open(open: boolean){shell.classList.toggle('closed',!open);menu.setAttribute('aria-expanded',open);if(open){const a=$('[aria-current]',side),scroller=matchMedia('(max-width: 960px)').matches?side:$('#lesson-nav');if(a)scroller.scrollTop=Math.max(0,scroller.scrollTop+a.getBoundingClientRect().top-scroller.getBoundingClientRect().top-scroller.clientHeight/2)}}
  open(!matchMedia('(max-width: 960px)').matches);
  menu.onclick=()=>open(shell.classList.contains('closed'));
- $('#mark-done').onclick=()=>{state.completed[l.id]=!isDone();persist();$('#prog').innerHTML=progress();$('#lesson-nav').innerHTML=lessonList();labels()};
+ $('#mark-done').onclick=()=>{state.completed[l.id]=!isDone();if(isDone())unmarked.delete(l.id);else unmarked.add(l.id);persist();$('#prog').innerHTML=progress();$('#lesson-nav').innerHTML=lessonList();labels()};
  $('#complete-next').onclick=()=>{state.completed[l.id]=true;persist();location.hash=n<L.length?lessonURL(n+1):'#overview'};
+ // Reaching the foot of the lesson finishes it, also when the whole lesson fits on the screen.
+ if(typeof IntersectionObserver==='function'){seen=new IntersectionObserver(found=>{if(found.some(x=>x.isIntersecting)&&!isDone()&&!unmarked.has(l.id))finish()});seen.observe($('.reading > .foot'))}
 }
 function analysis(n: number){
  const inst=(state.mode==='scan'?C.scan:C.full)!,stage=inst.stages[n-1],linked=C.mapping![n-1],l=L[linked-1];
@@ -196,7 +204,7 @@ $('#view').addEventListener('change',e=>{
 let previous='';
 function route(){
  if(location.hash==='#main'){history.replaceState(null,'',previous||'#overview');$('#main').focus();return}
- stopAudio();activeLesson=0;
+ stopAudio();activeLesson=0;seen?.disconnect();seen=null;
  const photo=$<HTMLDialogElement>('#photo');if(photo?.open)photo.close();
  const hash=location.hash,match=hash.match(/^#(lesson|analysis)-(\d+)$/);
  const b=B.find(x=>briefURL(x)===hash);

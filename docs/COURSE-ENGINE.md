@@ -52,9 +52,22 @@ before people use it.
 
 To show the course in the application as well, add it to `COURSES` in `scripts/courses/build.ts` and give it a page.
 
+## When a lesson is finished
+
+A lesson is finished once a person has viewed it: when the end of the lesson comes onto the screen (also at once,
+for a lesson shorter than the screen), or when they move on with the button at its foot. Nothing in a lesson has to
+be done first, and nothing is scored.
+
+- The button at the foot of a lesson reads **Next lesson**, and **Back to the course overview** on the last lesson.
+- **Mark lesson complete** at the top of a lesson stays as a mark a person can set or undo. A lesson they marked as
+  not finished is not finished again by viewing it during the same visit; moving on with the button at its foot still
+  finishes it. On a later visit, viewing it finishes it again.
+- This is the same in the application, the web copy and the SCORM file (`browser/equity-toolkit-player/app.ts`).
+
 ## What the SCORM file does
 
-- The first launch marks the course incomplete. Finishing every lesson marks it completed. It sends no score.
+- The first launch marks the course incomplete. Finishing every lesson, by viewing it, marks it completed. It sends
+  no score.
 - It keeps the current lesson, the finished lessons and the time spent, and opens at the same lesson next time. The
   place in each recording is kept while there is room.
 - A completed course stays completed, whatever a person does on a later visit.
@@ -72,7 +85,7 @@ In TrainLink, set the course to be complete when its status is completed, with n
 | Block backgrounds and reading a builder's course file | `lib/courses/builder/look.ts` |
 | SCORM 1.2 and saving | `browser/course-copy/scorm.ts`, `browser/course-copy/copy.ts` |
 | Player | `browser/equity-toolkit-player/app.ts` |
-| Tests | `tests/course-export.test.ts`, `tests/course-scorm.test.ts`, `tests/course-copy.test.ts`, `tests/course-look.test.ts` |
+| Tests | `tests/course-export.test.ts`, `tests/course-scorm.test.ts`, `tests/course-copy.test.ts`, `tests/course-look.test.ts`; the player run in a stand-in page: `tests/course-player-page.ts` |
 
 ## Writing a course
 

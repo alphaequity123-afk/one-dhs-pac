@@ -118,6 +118,22 @@ async function takeLesson(page, view, n) {
   }
 }
 
+/** A lesson is finished once its foot has been on the screen (finished by viewing, docs/COURSE-ENGINE.md). */
+async function viewToTheEnd(view, at) {
+  await view.locator(".reading > .foot").scrollIntoViewIfNeeded();
+  await view.getByRole("button", { name: "Completed · Undo" }).waitFor();
+  ok(true, `${at}: finished by viewing it to the end`);
+}
+
+/** 1 when a lesson just opened shows its foot on the screen at once, and is finished by that; otherwise 0. */
+async function finishedOnOpening(view) {
+  const foot = view.locator(".reading > .foot");
+  await foot.waitFor();
+  if (!await foot.evaluate(el => el.getBoundingClientRect().top < innerHeight)) return 0;
+  await view.getByRole("button", { name: "Completed · Undo" }).waitFor();
+  return 1;
+}
+
 /** The number of finished lessons shown beside the lessons. */
 const shown = async view => (await view.locator("#prog, #outline .progressline").first().innerText()).match(/\d+ of \d+/)[0];
 const heading = view => view.locator("h1").first().innerText();
@@ -136,11 +152,13 @@ async function walk({ page, view, leave }) {
       await view.getByRole("button", { name: "Next lesson" }).click();
       await view.locator("h1", { hasText: course.lessons[1].title }).waitFor();
     }
+    await viewToTheEnd(view, `lesson ${n}`);
     if (n === half) {
       view = await leave();
       await view.locator("h1", { hasText: course.lessons[n - 1].title }).waitFor();
-      same(await shown(view), `${n - 1} of ${total}`, "returns with the finished lessons");
+      same(await shown(view), `${n} of ${total}`, "returns with the finished lessons");
     }
+    same(await view.locator("#complete-next").innerText(), n < total ? "Next lesson" : "Back to the course overview", `lesson ${n}: the button at its foot`);
     await view.locator("#complete-next").click();
     if (n < total) await view.locator("h1", { hasText: course.lessons[n].title }).waitFor();
   }
@@ -207,10 +225,12 @@ async function scormWalk() {
     await answer().fill("Kept for one learner");
   }
   await page.goto("about:blank");
+  same(JSON.parse((await kept())["cmi.suspend_data"]).done.length, total - 1, "the undone lesson is kept");
   await page.goto(`${http}/lms/index.html?strict=1`);
   await frame().locator("h1").first().waitFor();
   await frame().locator("#exit-course:visible").waitFor();
-  same(await shown(frame()), `${total - 1} of ${total}`, "the undone lesson is kept");
+  // A later visit opens at the undone lesson, which viewing finishes again only when its foot is on the screen.
+  same(await shown(frame()), `${total - 1 + await finishedOnOpening(frame())} of ${total}`, "the undone lesson is kept, until it is viewed again");
   same((await kept())["cmi.core.lesson_status"], "completed", "stays completed");
   if (course.full) {
     await frame().locator("body").evaluate(() => { location.hash = "#analysis-1"; });
@@ -260,9 +280,10 @@ async function scormAlone() {
   await alone.page.goto(`${file}/lms/course/index.html#lesson-1`);
   await alone.page.locator("#complete-next").click();
   await alone.page.locator("h1", { hasText: course.lessons[1]?.title ?? "" }).waitFor();
+  const before = total > 1 ? 1 + await finishedOnOpening(alone.page) : 1;
   await alone.page.goto("about:blank");
   await alone.page.goto(`${file}/lms/course/index.html`);
-  same(await shown(alone.page), `1 of ${total}`, "keeps its place without a learning system");
+  same(await shown(alone.page), `${before} of ${total}`, "keeps its place without a learning system");
   same([await alone.page.locator("#exit-course").isVisible(), await alone.page.locator("#copy-notice").isVisible()], [false, false], "no exit button or message");
   same(alone.problems, [], "SCORM alone: no errors");
   await alone.context.close();

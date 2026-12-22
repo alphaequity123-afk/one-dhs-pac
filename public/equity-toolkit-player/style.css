@@ -300,3 +300,7 @@ progress::-moz-progress-bar{background:var(--green)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(min-width:961px){.shell:not(.closed) .sidebar{display:flex;flex-direction:column;padding-bottom:0;overflow:hidden}.sidehead{flex:none}#lesson-nav{overflow:auto;scrollbar-width:thin;padding-bottom:70px;overscroll-behavior:contain}}
 @media(min-width:961px){.cover .hero{align-self:stretch;height:100%;object-fit:cover}}
+/* The cover's other layouts: the photograph across the top with the title below it, or no photograph. Both are one column at any width. */
+.cover.cover-above,.cover.cover-none{display:block}
+.cover.cover-above .hero{width:100%;height:auto;aspect-ratio:2.4;object-fit:cover}
+.cover.cover-none .cover-copy{max-width:52em}

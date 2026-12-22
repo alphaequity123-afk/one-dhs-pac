@@ -238,3 +238,46 @@ describe("the player draws every block as the builder describes it", () => {
     expect(count).toBeGreaterThan(40);
   });
 });
+
+describe("the player draws the cover the author laid out", () => {
+  const cover = { base: "/course-media/photos/welcome", alt: "Two colleagues talk over coffee.", width: 3840, height: 2560 };
+  const layout = (coverLayout?: string, extra: Record<string, unknown> = { cover }) => draw(smallCourse({ ...extra, ...(coverLayout ? { coverLayout } : {}) }), undefined, "#overview");
+
+  it("puts the photograph beside the title unless the author chose otherwise", () => {
+    for (const html of [layout(), layout("beside")]) {
+      expect(html).toContain('<section class="cover cover-beside"><div class="cover-copy">');
+      expect(html).toMatch(/<\/div><img class="hero" [^>]*sizes="\(max-width: 960px\) 100vw, 60vw"[^>]*><\/section>/);
+    }
+  });
+
+  it("puts the photograph across the top, with the title below it", () => {
+    const html = layout("above");
+    expect(html).toMatch(/<section class="cover cover-above"><img class="hero" [^>]*sizes="100vw"[^>]*><div class="cover-copy">/);
+    expect(html).toContain('alt="Two colleagues talk over coffee."');
+  });
+
+  it("shows no picture when the author chose none, or the course has none", () => {
+    for (const html of [layout("none"), layout(undefined, {}), layout("above", {})]) {
+      expect(html).toContain('<section class="cover cover-none"><div class="cover-copy">');
+      expect(html).not.toContain("<img");
+      expect(html).toContain("<h1>Meeting a new colleague</h1>");
+    }
+  });
+
+  it("stacks every layout in one column on a narrow screen", () => {
+    const style = readFileSync("public/equity-toolkit-player/style.css", "utf8");
+    expect(style).toContain(".cover.cover-above,.cover.cover-none{display:block}");
+    // The layout beside the title stacks as it always has.
+    expect(style).toContain(" .cover,.briefhero{display:flex;flex-direction:column-reverse;align-items:stretch}");
+  });
+});
+
+describe("a lesson without a spoken introduction", () => {
+  it("has no recording at its top, and one where the lesson has it", () => {
+    const course = smallCourse();
+    const silent = draw(course, undefined, "#lesson-1");
+    expect(silent).not.toContain('class="rec"');
+    expect(silent).toContain("<h1>First lesson</h1>");
+    expect(draw(course, undefined, "#lesson-2")).toContain('data-rec="second:introduction"');
+  });
+});

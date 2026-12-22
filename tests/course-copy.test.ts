@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import { describe, expect, it } from "vitest";
 import { compileSource } from "../scripts/browser/build.mjs";
+import { openPlayer, smallCourse } from "./course-player-page";
 
 /** What a copied course keeps between visits (browser/course-copy/copy.ts), with a learning system and without one. */
 const script = ["scorm", "copy"].map(name => { const path = `browser/course-copy/${name}.ts`; return compileSource(readFileSync(path, "utf8"), path); }).join("\n");
@@ -70,5 +71,70 @@ describe("a copied course", () => {
     first.copy.save({ ...blank, lesson: 3, started: true });
     expect(openCopy({ stored: Object.fromEntries(first.store) }).address).toEqual(["#lesson-3"]);
     expect(first.copy.file("/a/b.mp3")).toBe("a/b.mp3");
+  });
+});
+
+/**
+ * Finished by viewing (owner decision): a lesson counts as finished once the person reaches its foot or moves on with
+ * the button there. "Mark lesson complete" stays as a mark the person sets or undoes.
+ */
+describe("a lesson finished by viewing it", () => {
+  const course = smallCourse();
+
+  it("is finished when the person reaches its foot, also when the whole lesson fits on the screen", () => {
+    const page = openPlayer({ course, hash: "#lesson-1", copy: true });
+    expect(page.kept().completed?.first).toBeUndefined();
+    expect(page.element("#mark-done").innerHTML).toBe("Mark lesson complete");
+    page.reachFoot();
+    expect(page.kept().completed).toEqual({ first: true });
+    expect(page.element("#mark-done").innerHTML).toBe("Completed · Undo");
+    expect(page.element("#prog").innerHTML).toContain("1 of 3 lessons complete");
+  });
+
+  it("is not finished again during the visit once the person marked it as not finished", () => {
+    const page = openPlayer({ course, hash: "#lesson-1", copy: true });
+    page.reachFoot();
+    page.press("#mark-done");
+    expect(page.kept().completed).toEqual({ first: false });
+    page.reachFoot();
+    expect(page.kept().completed).toEqual({ first: false });
+    // Away and back again in the same visit.
+    page.go("#lesson-2");
+    page.go("#lesson-1");
+    page.reachFoot();
+    expect(page.kept().completed?.first).toBe(false);
+    expect(page.element("#mark-done").innerHTML).toBe("Mark lesson complete");
+    // The person's own mark still works both ways.
+    page.press("#mark-done");
+    expect(page.kept().completed?.first).toBe(true);
+    page.press("#mark-done");
+    page.reachFoot();
+    expect(page.kept().completed?.first).toBe(false);
+    // On a later visit, reaching the foot finishes it again.
+    const later = openPlayer({ course, hash: "#lesson-1", copy: true, stored: { "course:copy": JSON.stringify(page.kept()) } });
+    later.reachFoot();
+    expect(later.kept().completed?.first).toBe(true);
+  });
+
+  it("is finished when the person moves on with the button at its foot, which never says complete", () => {
+    const page = openPlayer({ course, hash: "#lesson-1", copy: true });
+    expect(page.element("#complete-next").textContent).toBe("Next lesson");
+    page.press("#complete-next");
+    expect(page.hash()).toBe("#lesson-2");
+    expect(page.kept().completed).toEqual({ first: true });
+    expect(page.element("#complete-next").textContent).toBe("Next lesson");
+    page.go("#lesson-3");
+    expect(page.element("#complete-next").textContent).toBe("Back to the course overview");
+    page.press("#complete-next");
+    expect(page.hash()).toBe("#overview");
+    expect(page.kept().completed).toEqual({ first: true, third: true });
+    for (const label of ["Complete and continue", "Complete and finish course"]) expect(readFileSync("browser/equity-toolkit-player/app.ts", "utf8")).not.toContain(label);
+  });
+
+  it("is not finished by a lesson the person has left", () => {
+    const page = openPlayer({ course, hash: "#lesson-1", copy: true });
+    page.go("#overview");
+    expect(() => page.reachFoot()).toThrow("No lesson is watching its foot.");
+    expect(page.kept().completed ?? {}).toEqual({});
   });
 });
