@@ -3,7 +3,10 @@
 // Usage: node scripts/toolkit/import-player.mjs <folder holding the player's index.html, scripts, images, media and people>
 // The player's content, structure and behavior are kept as written. The changes are the ones needed to serve it from
 // the app's own address (media, image and people paths become absolute, and the hosting provider's injected script is
-// left out), the two additions noted below, and the removal of its icons under the owner's no-icons rule (further down).
+// left out), the two additions noted below, the removal of its icons under the owner's no-icons rule (further down),
+// and the owner's decisions of 2026-12-22 for the course: its wording, its re-recorded narration and the removal of
+// the standing figures (each marked "Owner, 2026-12-22" below).
+import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -11,10 +14,30 @@ const source = process.argv[2];
 if (!source) throw new Error("Give the folder that holds the player.");
 const target = join(process.cwd(), "public/equity-toolkit-player");
 const base = "/equity-toolkit-player/";
+const sha256 = value => createHash("sha256").update(value).digest("hex");
+// Owner, 2026-12-22: recordings made again here because the owner's wording (below) changed the words they speak. The
+// player's own copy says the earlier words, so each recording listed is read from this application before the folder
+// is emptied and put back afterwards. `words` is the fingerprint of the transcript that was recorded: if the player's
+// words for that lesson change again, the import stops until the lesson is recorded again (docs/KELLY-READINGS.md).
+const RERECORDED = [
+  { lesson: 10, clip: "narration", file: "lesson-10-narration.mp3", seconds: 33, sha256: "d8b89605f9807bf31d6fea99eeaa4ee02243f1ac9744b1b898d9c33b85b59d60", words: "6c1771e47bb609a9d965597b4c4fd3b0ba739e3d8ec9c907fab0400081dacb3d" },
+];
+const recorded = RERECORDED.map(item => {
+  const bytes = readFileSync(join(target, "media", item.file));
+  if (sha256(bytes) !== item.sha256) throw new Error(`${item.file} is not the recording this import expects. Nothing was changed.`);
+  return bytes;
+});
 rmSync(target, { recursive: true, force: true });
 mkdirSync(target, { recursive: true });
 for (const folder of ["images", "media", "people"]) cpSync(join(source, folder), join(target, folder), { recursive: true });
 for (const file of ["sans.woff2", "logo-3x.webp", "briefs.js", "readings.js", "topics.js"]) cpSync(join(source, file), join(target, file));
+RERECORDED.forEach((item, index) => writeFileSync(join(target, "media", item.file), recorded[index]));
+// Owner, 2026-12-22: no standing figures of people beside the lines of the team example. The player's seven figure
+// pictures are left out; the lesson photographs and the cover stay. The drawing and the course data follow below.
+const FIGURES = ["C1.webp", "C2.webp", "C4.webp", "C5.webp", "C6.webp", "C7.webp", "C8.webp"];
+const figures = readdirSync(join(target, "images")).filter(name => /^C\d+\.webp$/.test(name)).sort();
+if (figures.join() !== FIGURES.join()) throw new Error(`Expected the figure pictures ${FIGURES.join(", ")}, found ${figures.join(", ")}. The player changed; review this script.`);
+for (const name of figures) rmSync(join(target, "images", name));
 
 const count = (text, find) => text.split(find).length - 1;
 const swap = (text, find, replacement, expected) => {
@@ -24,6 +47,9 @@ const swap = (text, find, replacement, expected) => {
 let app = readFileSync(join(source, "app.js"), "utf8");
 app = swap(app, '"images/', `"${base}images/`, 3);
 app = swap(app, "'people/", `'${base}people/`, 1);
+// Owner, 2026-12-22: the standing figure beside each line of the team example is not drawn. The speaker's role stays
+// in words above the line.
+app = swap(app, `<div class="dialogue"><img src="${base}images/C\${x.cast}.webp" alt="" loading="lazy"><div><strong>`, '<div class="dialogue"><div><strong>', 1);
 // Links to the full community pages stay on whichever site is serving the player.
 app = app.replace(/const site="https:\/\/[^"]+"/, 'const site=""');
 if (!app.includes('const site=""')) throw new Error("The player's site address was not found.");
@@ -113,7 +139,32 @@ course = course.replaceAll('"media/', `"${base}media/`);
     lesson.clips = kept;
   }
   if (dropped !== 30) throw new Error(`Expected 30 scenario line recordings, found ${dropped}. The player changed; review this script.`);
+  // Owner, 2026-12-22: no standing figures. Each team example loses its figure (picture, description and label) and
+  // each line loses the number of the figure that stood beside it. The line keeps its speaker's role and words.
+  let characters = 0, casts = 0;
+  for (const lesson of data.lessons) for (const block of lesson.blocks) {
+    if (block.kind !== "scenario") continue;
+    if (block.character) { delete block.character; characters++; }
+    for (const line of block.lines ?? []) if ("cast" in line) { delete line.cast; casts++; }
+  }
+  if (characters !== 13 || casts !== 30) throw new Error(`Expected 13 figures and 30 lines with a figure, found ${characters} and ${casts}. The player changed; review this script.`);
   course = prefix + JSON.stringify(data) + ";\n";
+  // Owner, 2026-12-22: the course says "equity professional" where the player says "equity director", and "senior
+  // manager" where it says "division director". Nothing else in a sentence changes. Each rule names how many times it
+  // applies, so a later copy of the player cannot add or move a use unnoticed.
+  course = swap(course, "Equity director", "Equity professional", 4);
+  course = swap(course, "equity director", "equity professional", 12);
+  course = swap(course, "Division director", "Senior manager", 5);
+  course = swap(course, "division director", "senior manager", 2);
+  // The recordings made again for those words: each lesson's transcript must be the one that was recorded.
+  const worded = JSON.parse(course.slice(prefix.length, -2));
+  for (const item of RERECORDED) {
+    const clip = worded.lessons[item.lesson - 1].clips.find(candidate => candidate.id === item.clip);
+    if (!clip || !clip.src.endsWith(`/media/${item.file}`)) throw new Error(`Lesson ${item.lesson} no longer has the recording ${item.file}.`);
+    if (sha256(clip.transcript) !== item.words) throw new Error(`The words of lesson ${item.lesson}'s ${item.clip} changed. Record it again before importing (docs/KELLY-READINGS.md).`);
+    clip.seconds = item.seconds;
+  }
+  course = prefix + JSON.stringify(worded) + ";\n";
 }
 writeFileSync(join(target, "course-data.js"), course);
 
@@ -140,5 +191,15 @@ for (const file of ["index.html", "app.js", "style.css", "course-data.js", "brie
   }
   const found = text.match(pictograph);
   if (found) throw new Error(`${file} contains the character ${found[0]}, which may be used as an icon. Review it and add a step above if it is.`);
+}
+// Last check for the owner's decisions of 2026-12-22: neither earlier wording in the course, and no figure anywhere.
+{
+  const text = readFileSync(join(target, "course-data.js"), "utf8");
+  const wording = text.match(/(?:equity|division)\s+directors?/i);
+  if (wording) throw new Error(`course-data.js still says "${wording[0]}".`);
+  for (const file of ["course-data.js", "app.js"]) {
+    const written = file === "app.js" ? readFileSync(appSource, "utf8") : text;
+    for (const mark of ["images/C", "/images/cast/", ".cast", '"cast"', '"character"']) if (written.includes(mark)) throw new Error(`${file} still refers to a standing figure (${mark}).`);
+  }
 }
 console.log("Imported", readdirSync(target).length, "entries into", target);

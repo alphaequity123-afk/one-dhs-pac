@@ -23,7 +23,7 @@ type Block = BlockCommon & (
   | { kind: "process"; steps: Panel[]; items?: undefined }
   | { kind: "flashcards"; cards: { front: string; back: string }[] }
   | { kind: "twoColumn"; columns: { heading: string; text: string }[] }
-  | { kind: "scenario"; image?: Picture; character?: Picture & { role: string }; setup: string; lines?: { cast: number; role: string; text: string }[]; question: string; options: Choice[] }
+  | { kind: "scenario"; image?: Picture; setup: string; lines?: { role: string; text: string }[]; question: string; options: Choice[] }
   | { kind: "check"; question: string; options: Choice[]; right: string; wrong: string }
   | { kind: "sorting"; categories: string[]; items: { text: string; category: number }[]; done: string }
   | { kind: "quote"; text: string; who: string }
