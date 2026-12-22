@@ -310,6 +310,29 @@ describe("a course file from someone else", () => {
     expect(cut.details.at(-1)).toMatch(/^And \d+ more\.$/);
   });
 
+  it("shows a hostile course's own words safely: no control or direction characters, and never at length", async () => {
+    const { course } = ownCourse();
+    const hostile = JSON.parse(fileText(course));
+    hostile.course.sections[0].title = `A\u0007\u202e${"x".repeat(5000)}`;
+    hostile.course.sections[0].slides[0].title = `T\u001b[31m\n${"y".repeat(5000)}`;
+    hostile.course.sections[0].slides[0].more = 1;
+    hostile.course.sections[0].slides[0].objects[1].name = `N\u0000\u2066${"z".repeat(3000)}`;
+    hostile.course.sections[0].slides[0].objects[1].more = 1;
+    hostile.course[`k\u0007\u200f${"w".repeat(4000)}`] = 1;
+    const opened = await refused(byHand(JSON.stringify(hostile), entries()));
+    expect(opened.reason).toBe("course-format");
+    expect(opened.details.length).toBeGreaterThanOrEqual(4);
+    for (const line of opened.details) {
+      expect([...line].length, line).toBeLessThanOrEqual(241);
+      expect(line, line).not.toMatch(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/);
+    }
+    expect(opened.details.some(line => line.endsWith("…"))).toBe(true);
+    // A format's name is the file's own word too.
+    const named = await refused(byHand(JSON.stringify({ format: `slide\u202e\u0007${"f".repeat(3000)}`, version: 1, course: {} }), entries()));
+    expect(named.reason).toBe("course-format");
+    expect(named.problem).toBe("This course file cannot be opened. This file does not hold a slide course.");
+  });
+
   it("is refused when its course names files that are not in it", async () => {
     const { course, srcOf } = ownCourse();
     const one = await refused(byHand(course, entries().slice(1)));
@@ -367,6 +390,9 @@ describe("a course file from someone else", () => {
     const second = await refused(byHand(course, entries()));
     expect(second.reason).toBe("kind");
     expect(second.problem).toMatch(/Its course gives "media\/[a-f0-9]{12}….mp3" the type text\/html, but it is audio\/mpeg\.$/);
+    // A type is the file's own word, and may be any length.
+    audio.type = `text/${"a".repeat(5000)}`;
+    expect((await refused(byHand(course, entries()))).problem.length).toBeLessThan(400);
   });
 
   it("is refused when a file is larger than its kind may be, without reading the file", async () => {

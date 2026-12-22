@@ -9,7 +9,8 @@
  *   kind a course can hold;
  * - one of its media files is packed rather than kept as it is, so no small file can swell when it is written out;
  * - the course is larger than a course can be (checked before it is unpacked), is not text, or does not fit the
- *   format; the problems are listed in the format's own words;
+ *   format; the problems are listed in the format's own words, with anything they quote from the file cut short and
+ *   cleared of control and direction characters;
  * - the course names an added file that is not in it, or it holds a file the course does not name;
  * - a media file's SHA-256 is not the one in its name, its first bytes are not the kind its name's ending says, it is
  *   larger than its kind may be, or the course uses it as another kind or type than it is.
@@ -79,8 +80,17 @@ const CANNOT = "This course file cannot be opened.";
 const KIND_OF: Record<Ending, MediaKind> = { webp: "picture", jpg: "picture", png: "picture", avif: "picture", mp3: "audio", m4a: "audio", vtt: "captions", pdf: "document", docx: "document", xlsx: "document", pptx: "document" };
 /** "a picture", "a recording": a kind of file, in a sentence. */
 const a = (kind: MediaItem["kind"]) => kind === "video" ? "a video" : `a ${KIND_WORDS[kind].toLowerCase()}`;
-/** The most problems with the course that are listed. */
-const MOST_LISTED = 8;
+/** The most problems with the course that are listed, and the most characters of each. */
+const MOST_LISTED = 8, MOST_SHOWN = 240;
+
+/**
+ * Words that came out of the file, made safe to show: no control characters, no characters that turn the direction of
+ * the text or cannot be seen, and never at length. The format's own messages quote a course's titles and names.
+ */
+function tidy(words: string): string {
+  const seen = [...words.replace(/[\u0000-\u001f\u007f-\u009f\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]+/g, " ").replace(/ {2,}/g, " ").trim()];
+  return seen.length > MOST_SHOWN ? `${seen.slice(0, MOST_SHOWN).join("")}…` : seen.join("");
+}
 
 /** A name from the zip as it is shown: a media file's long name is cut short. The zip reader has made sure it is plain. */
 function shown(name: string): string {
@@ -137,11 +147,12 @@ export async function openCourseFile(source: ByteSource, tools: UnzipTools, give
     return refused("course-text", "Its course is not kept as text that can be read.");
   }
   const upgraded = upgradeSlideFile(value);
-  if (!upgraded.ok) return refused("course-format", upgraded.problem);
+  // A sentence that quotes the file is used only when what it quotes is short and plain.
+  if (!upgraded.ok) return refused("course-format", tidy(upgraded.problem) === upgraded.problem ? upgraded.problem : "This file does not hold a slide course.");
   const checked = checkSlideFile(upgraded.value);
   if (!checked.ok) {
     const more = checked.problems.length - MOST_LISTED;
-    return refused("course-format", "Its course does not fit the slide course format:", more > 0 ? [...checked.problems.slice(0, MOST_LISTED), `And ${more} more.`] : checked.problems);
+    return refused("course-format", "Its course does not fit the slide course format:", [...checked.problems.slice(0, MOST_LISTED).map(tidy), ...(more > 0 ? [`And ${more} more.`] : [])]);
   }
   const file = checked.file;
 
@@ -174,7 +185,7 @@ export async function openCourseFile(source: ByteSource, tools: UnzipTools, give
     if (found.ext !== ending) return refused("kind", `${show} has a name that ends in .${ending}, but it holds ${a(found.kind)} (${found.ext.toUpperCase()}).`);
     for (const item of users.get(wanted.src) ?? []) {
       if (item.kind !== found.kind) return refused("kind", `Its course uses ${show} as ${a(item.kind)}, but it is ${a(found.kind)}.`);
-      if (item.type !== found.type) return refused("kind", `Its course gives ${show} the type ${item.type}, but it is ${found.type}.`);
+      if (item.type !== found.type) return refused("kind", `Its course gives ${show} the type ${tidy(item.type)}, but it is ${found.type}.`);
     }
     media.push({
       src: wanted.src, name: wanted.name, kind: found.kind, type: found.type, bytes: data.length,
