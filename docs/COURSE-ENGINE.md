@@ -188,6 +188,7 @@ In TrainLink, set the course to be complete when its status is completed, with n
 | Tests | `tests/course-export.test.ts`, `tests/course-scorm.test.ts`, `tests/course-copy.test.ts`, `tests/course-look.test.ts`, `tests/course-builder-files.test.ts`; the player run in a stand-in page: `tests/course-player-page.ts` |
 | Slide courses: packages, the page and the learner's copy | `scripts/courses/package/slides.ts`; in the application, `lib/slides/server/packages.ts` and `lib/slides/server/served.ts` |
 | Slide courses: tests and checks | `tests/slides-package.test.ts`, `scripts/slides/check-packages.mjs`, `scripts/slides/check-player.mjs` |
+| Slide courses: publishing without a server, the slide course file, the zip reader | `lib/slides/publish.ts`, `lib/slides/course-file.ts`, `lib/slides/open-course-file.ts`, `scripts/courses/package/unzip.ts`; see [SLIDE-COURSE-FILE.md](SLIDE-COURSE-FILE.md) |
 
 ## Writing a course
 

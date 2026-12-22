@@ -169,7 +169,7 @@ export async function* zipStream(entries: Iterable<ZipSource> | AsyncIterable<Zi
 
 /**
  * The same bytes in pieces of `size` bytes, the last one perhaps shorter: short parts are joined and long ones cut, so
- * a file can be written a piece at a time. Holds one piece beside the part it is cutting. 4 MiB when no size is given.
+ * a file can be written a piece at a time. Holds one piece beside the part it is cutting. 4 MB when no size is given.
  */
 export async function* inPieces(parts: AsyncIterable<Uint8Array> | Iterable<Uint8Array>, size = 4 * 1024 * 1024): AsyncGenerator<Uint8Array, void, undefined> {
   if (!Number.isInteger(size) || size < 1) throw new RangeError("A piece holds at least one byte.");
