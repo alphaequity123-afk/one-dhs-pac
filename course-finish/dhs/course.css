@@ -1,6 +1,6 @@
 /* DHS look for a course exported from Rise.
    The header matches the One DSD application: navy band, white logo box at the top left, thin divider, name, gold line.
-   Every rule starts with "html body" because Rise adds its own styles after this file loads. */
+   Rules for Rise parts start with "#app" because Rise adds its own styles after this file loads. */
 @font-face {
   font-family: "DHS Header Sans";
   src: url("sans.woff2") format("woff2");
@@ -26,12 +26,12 @@ html body > #app {
   min-height: 0;
   position: relative;
 }
-html body .course-navigation__sidebar,
-html body .course-navigation__sidebar > div,
-html body .course-navigation__lessonNav,
-html body .course-navigation__lessonNav > div,
-html body .lessonNavigation__wrapper,
-html body .nav-sidebar__content {
+#app .course-navigation__sidebar,
+#app .course-navigation__sidebar > div,
+#app .course-navigation__lessonNav,
+#app .course-navigation__lessonNav > div,
+#app .lessonNavigation__wrapper,
+#app .nav-sidebar__content {
   height: 100%;
 }
 
@@ -71,10 +71,10 @@ html body .nav-sidebar__content {
 }
 
 /* The bar under every title is the green of the application's header. */
-html body .lesson-header-wrap {
+#app .lesson-header-wrap {
   --color-header-bar: var(--dhs-green);
 }
-html body .cover__header-content-title::after {
+#app .cover__header-content-title::after {
   content: "";
   display: block;
   width: 160px;
@@ -84,7 +84,7 @@ html body .cover__header-content-title::after {
 }
 
 /* Cover photo: show the right side of the picture, so the words on the whiteboard are whole and no old text shows. */
-html body .cover__header-graphic {
+#app .cover__header-graphic {
   background-position: 100% 50%;
 }
 
@@ -107,7 +107,7 @@ html body .cover__header-graphic {
   .dhs-header__name strong {
     font-size: 18px;
   }
-  html body .cover__header-content-title::after {
+  #app .cover__header-content-title::after {
     width: 40px;
     height: 4px;
     margin-top: 16px;
