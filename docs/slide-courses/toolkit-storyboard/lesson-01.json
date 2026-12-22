@@ -1,0 +1,343 @@
+{
+ "lesson": 1,
+ "title": "What the Toolkit is For",
+ "slides": [
+  {
+   "id": "L1-S01",
+   "kind": "title",
+   "title": "DHS Equity Analysis Toolkit",
+   "on_screen": [
+    "Bring equity into your everyday work.",
+    "Welcome to the course",
+    "Lesson 1: What the Toolkit is For"
+   ],
+   "narration": "This first lesson is about timing. Every week, teams across the department make decisions that will last, like a new rule, a budget line or a different way to deliver a service. The Equity Analysis Toolkit helps you check who a change will help and who will carry the cost, while the work can still change. Throughout this course, we will follow one team moving county visit requests from the phone to an online form. By the end of this lesson, you will know when a full analysis or a shorter scan fits, and you will be able to name the six steps.",
+   "reuse_audio": "music/course-welcome-with-music.mp3",
+   "visual": "Course cover layout: cover-navy-lockup-4k.jpg runs the full width of the slide across the top (navy panel with the Minnesota Department of Human Services and One DSD lockup on the left, colleagues in a meeting on the right, the whiteboard reading \"Nothing about us without us\"). The navy (#003865) continues below the picture so the cover panel and the slide read as one. Course title in large white type on the navy under the lockup, the first description line beneath it, then \"Welcome to the course\" and a green (#78be21) \"Lesson 1: What the Toolkit is For\" line at the bottom left. Alt text: \"Department of Human Services and One DSD logo beside colleagues meeting at a table; the whiteboard reads Nothing about us without us.\"",
+   "note": "Course description, kept in full for the course library and course details (the slide shows its first sentence): \"Bring equity into your everyday work. Use evidence and people’s experiences to make decisions that improve access. The DHS Equity Analysis Toolkit is a method, not a form. Used before a decision is final, it shows who a change will help, who will carry its costs, and what to change while there is still time. In this course you’ll follow one DHS team as it moves county visit requests from the phone to an online form, and work through the Toolkit’s preparation and its six steps with them.\" Rise block 1 caption kept: \"Welcome to the course. Press play to listen, about 42 seconds.\" The slide version plays the welcome when the slide opens. Its voice track is the same recording as intros/lesson-01-intro.mp3 (checked by matching the two recordings: the lesson 1 introduction starts 4 seconds into the welcome, after the opening music), so the narration text is the lesson 1 introduction transcript and lesson 1 has no second intro slide; if Lesson 1 is opened on its own from the menu, intros/lesson-01-intro.mp3 is the same words without music.",
+   "source_blocks": [
+    1
+   ]
+  },
+  {
+   "id": "L1-S02",
+   "kind": "photo",
+   "title": "Why Equity Analysis Matters at DHS",
+   "on_screen": [
+    "Every decision shapes lives and communities",
+    "Improve access and reduce disparities",
+    "The right time leads to lasting change"
+   ],
+   "narration": "Every decision made at DHS has the power to shape lives and communities. Equity analysis is not just about compliance—it's about making sure our choices genuinely improve access and reduce disparities for everyone we serve. By using the DHS Equity Analysis Toolkit thoughtfully and at the right time, we can ensure our work leads to meaningful, lasting change for both staff and the people who rely on our services.",
+   "say_as": "Every decision made at D H S has the power to shape lives and communities. Equity analysis is not just about compliance—it's about making sure our choices genuinely improve access and reduce disparities for everyone we serve. By using the D H S Equity Analysis Toolkit thoughtfully and at the right time, we can ensure our work leads to meaningful, lasting change for both staff and the people who rely on our services.",
+   "visual": "Full-width photo lesson-images/wide/lesson-01-wide.jpg across the top two-thirds; title and the three points on a white band below. Alt text: \"Three colleagues talk through a proposal at a table with a laptop.\"",
+   "note": "Rise block 3 image: lesson-01-wide.jpg, alt text \"Three colleagues talk through a proposal at a table with a laptop.\"",
+   "source_blocks": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "L1-S03",
+   "kind": "content",
+   "title": "In This Lesson",
+   "on_screen": [
+    "1. The purpose and timing of the Toolkit",
+    "2. A full analysis or a scan",
+    "3. Why timing matters"
+   ],
+   "narration": "In this lesson, you will explore key concepts related to the DHS Equity Analysis Toolkit and its application in practice.\n1. Explain the purpose and timing of the DHS Equity Analysis Toolkit.\n2. Distinguish between a full analysis and a scan.\n3. Recognize why timing is critical for genuine impact.",
+   "say_as": "In this lesson, you will explore key concepts related to the D H S Equity Analysis Toolkit and its application in practice.\nOne. Explain the purpose and timing of the D H S Equity Analysis Toolkit.\nTwo. Distinguish between a full analysis and a scan.\nThree. Recognize why timing is critical for genuine impact.",
+   "visual": "Plain designed layout: three numbered rows on a light background, each number in a navy circle, revealed in turn as it is spoken.",
+   "source_blocks": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "L1-S04",
+   "kind": "content",
+   "title": "A Method, Not Just a Form",
+   "on_screen": [
+    "Evidence and people’s experiences",
+    "Used before decisions are final",
+    "Who benefits, who is burdened, what to adjust"
+   ],
+   "narration": "The DHS Equity Analysis Toolkit is a practical method designed to help you bring equity into your everyday work. It’s not just a form to fill out—it’s a way to use evidence and people’s experiences to guide decisions before they are finalized. By applying the Toolkit early, you can identify who will benefit from a change, who might be burdened, and what adjustments are needed to ensure fair access and outcomes.",
+   "say_as": "The D H S Equity Analysis Toolkit is a practical method designed to help you bring equity into your everyday work. It’s not just a form to fill out—it’s a way to use evidence and people’s experiences to guide decisions before they are finalized. By applying the Toolkit early, you can identify who will benefit from a change, who might be burdened, and what adjustments are needed to ensure fair access and outcomes.",
+   "visual": "Plain designed layout: a pale blue (#d3e5f3) panel with a simple outline of a blank form on the left, faded, and the three points on the right in navy type, each with a small green tick.",
+   "source_blocks": [
+    6
+   ]
+  },
+  {
+   "id": "L1-S05",
+   "kind": "content",
+   "title": "The Key Word Is Before",
+   "on_screen": [
+    "Before: the analysis can still move the design",
+    "After the vote: it can only describe the choice"
+   ],
+   "narration": "The key word is before. An analysis done while the work can still change can move the design. The same pages filled in after the vote can only describe a choice that was already made.",
+   "visual": "Statement layout: full navy (#003865) band, the title in large white type with \"before\" in green (#78be21); the two lines below it, side by side, the \"Before\" line in bright white and the \"After the vote\" line slightly dimmed.",
+   "source_blocks": [
+    7
+   ]
+  },
+  {
+   "id": "L1-S06",
+   "kind": "content",
+   "title": "When and how should you use the Toolkit?",
+   "on_screen": [
+    "Full analysis: long-term impact, leadership approval",
+    "Preparation and all six steps",
+    "Equity scan: the same six questions, shorter",
+    "Never a blank"
+   ],
+   "narration": "When and how should you use the Toolkit? Understanding the right approach ensures your work is both effective and aligned with DHS policy.\nFull analysis. The DHS Equity Policy calls for a formal analysis when an action will have a prolonged or long-term impact and needs leadership approval: policy, budget, hiring, technology, contracts, service delivery. Work through preparation and all six steps.\nEquity scan. A shorter, honest version of the same six questions, when current guidance says a scan fits or to check work that already had a full analysis. A short timeline alone doesn't make a scan enough, and a scan is never a blank.",
+   "say_as": "When and how should you use the Toolkit? Understanding the right approach ensures your work is both effective and aligned with D H S policy.\nFull analysis. The D H S Equity Policy calls for a formal analysis when an action will have a prolonged or long-term impact and needs leadership approval: policy, budget, hiring, technology, contracts, service delivery. Work through preparation and all six steps.\nEquity scan. A shorter, honest version of the same six questions, when current guidance says a scan fits or to check work that already had a full analysis. A short timeline alone doesn't make a scan enough, and a scan is never a blank.",
+   "visual": "Plain designed layout: two columns on a light background, \"Full analysis\" on the left and \"Equity scan\" on the right, each a navy-topped card; each card opens to show its two lines as the narration reaches it.",
+   "note": "Rise block 8 line \"Expand each section to learn when to use a full analysis versus an equity scan.\" introduced the accordion. In the slide version both sections are shown and spoken, so that line is kept here in the note rather than spoken. The heading is spoken as the opening line.",
+   "source_blocks": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "L1-S07",
+   "kind": "practice",
+   "title": "Full Analysis vs. Scan: Flashcard Review",
+   "on_screen": [
+    "Optional practice",
+    "Select a card to turn it over."
+   ],
+   "narration": "Review each flashcard to check your knowledge about when to use a full analysis or a scan, and what makes each approach unique.",
+   "practice": {
+    "type": "flip cards",
+    "prompt": "Review each flashcard to check your knowledge about when to use a full analysis or a scan, and what makes each approach unique.",
+    "items": [
+     "Formal analysis is required",
+     "Equity scan is appropriate",
+     "Short timeline means scan"
+    ],
+    "feedback": [
+     "An action will have a prolonged or long-term impact and needs leadership approval.",
+     "Current guidance says a scan fits or to check work that already had a full analysis.",
+     "False. A short timeline alone doesn't make a scan enough."
+    ]
+   },
+   "visual": "Three flip cards in a row on a light background; the front shows the statement, the back shows the answer.",
+   "note": "Card fronts are in practice.items and card backs in practice.feedback, matched by position. Optional practice: never a gate, no score; learners can move on at any time.",
+   "source_blocks": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "L1-S08",
+   "kind": "content",
+   "title": "Introduction to the DHS Equity Analysis Toolkit Process",
+   "on_screen": [
+    "Equity at the center of your decisions",
+    "Six steps you'll follow"
+   ],
+   "narration": "The DHS Equity Analysis Toolkit guides you through a structured process to ensure equity is at the center of your decisions. Here are the six steps you’ll follow:",
+   "say_as": "The D H S Equity Analysis Toolkit guides you through a structured process to ensure equity is at the center of your decisions. Here are the six steps you’ll follow:",
+   "visual": "Plain designed layout: a horizontal track of six numbered navy circles, 1 to 6, joined by a green line, drawn in from left to right as \"Here are the six steps\" is spoken; numbers only, the step names follow on the next three slides, which carry the same track.",
+   "note": "Rise process card 1, \"Introduction to the DHS Equity Analysis Toolkit Process\", is the slide title and its text is spoken here. Rise process card 2, \"Summary of the Equity Analysis Process\" (\"These steps help ensure your analysis is thorough, actionable, and focused on real-world impact.\"), is spoken at the end of L1-S11, after the six steps, so this slide's last line leads straight into the steps. Its wording is unchanged; only its place moved. The six step cards are on L1-S09 to L1-S11.",
+   "source_blocks": [
+    12
+   ]
+  },
+  {
+   "id": "L1-S09",
+   "kind": "content",
+   "title": "Steps 1 and 2",
+   "on_screen": [
+    "1. Set Desired Results and Outcomes",
+    "2. Data"
+   ],
+   "narration": "Set Desired Results and Outcomes. Define what the proposal is, the results you want in the community, the outcomes for DHS, and who it affects.\nData. Gather evidence about inequities and their causes, describe what success would look like, and note what information is missing.",
+   "say_as": "Set Desired Results and Outcomes. Define what the proposal is, the results you want in the community, the outcomes for D H S, and who it affects.\nData. Gather evidence about inequities and their causes, describe what success would look like, and note what information is missing.",
+   "visual": "Same six-circle track across the top, steps 1 and 2 lit in navy, the other four pale. Below it, two cards side by side, one per step, each with the step number and name and a simple line icon; each card highlights as it is spoken.",
+   "note": "Rise process cards 3 and 4. The narration continues from \"Here are the six steps you’ll follow:\" on L1-S08. Each Rise step name is spoken as written, followed by its description; the step numbers are shown on screen only.",
+   "source_blocks": [
+    12
+   ]
+  },
+  {
+   "id": "L1-S10",
+   "kind": "content",
+   "title": "Steps 3 and 4",
+   "on_screen": [
+    "3. Engaging Communities",
+    "4. Benefits and Burdens"
+   ],
+   "narration": "Engaging Communities. Identify who is most affected, how you involved them, and what they told you.\nBenefits and Burdens. Determine who gains, who carries the costs, and how you'll change the proposal to reduce harm.",
+   "visual": "Same six-circle track across the top, steps 1 and 2 shown as done (green), 3 and 4 lit in navy, 5 and 6 pale. Below it, two cards side by side, one per step, each with the step number and name and a simple line icon; each card highlights as it is spoken.",
+   "note": "Rise process cards 5 and 6. Each Rise step name is spoken as written, followed by its description; the step numbers are shown on screen only.",
+   "source_blocks": [
+    12
+   ]
+  },
+  {
+   "id": "L1-S11",
+   "kind": "content",
+   "title": "Steps 5 and 6",
+   "on_screen": [
+    "5. Implementation",
+    "6. Accountability, Communication and Evaluation",
+    "Thorough, actionable, focused on real-world impact"
+   ],
+   "narration": "Implementation. Lay out the plan: actions, who is responsible, dates and resources, and whether it's funded and staffed.\nAccountability, Communication and Evaluation. Decide how you'll measure results, share them with the people affected, and correct course as needed.\nThese steps help ensure your analysis is thorough, actionable, and focused on real-world impact.",
+   "visual": "Same six-circle track across the top, steps 1 to 4 shown as done (green), 5 and 6 lit in navy. Below it, two cards side by side, one per step, each with the step number and name and a simple line icon; each card highlights as it is spoken. On the closing line all six circles turn green and the third point appears beneath the cards.",
+   "note": "Rise process cards 7 and 8, then Rise process card 2, \"Summary of the Equity Analysis Process\", moved here from L1-S08 so it follows the steps it sums up (wording unchanged). Each Rise step name is spoken as written, followed by its description; the step numbers are shown on screen only.",
+   "source_blocks": [
+    12
+   ]
+  },
+  {
+   "id": "L1-S12",
+   "kind": "content",
+   "title": "Where the Toolkit Comes From",
+   "on_screen": [
+    "The DHS guide: companion to the Equity Policy",
+    "Six steps from the Government Alliance on Race and Equity",
+    "One approach across state government"
+   ],
+   "narration": "Where did the Toolkit come from and how does it fit into DHS work? This context helps you see how your work fits into a larger movement for equity.\nThe DHS guide. The DHS Equity Analysis Toolkit and Scan Guide (2023) is a companion to the DHS Equity Policy. Its six steps follow the method of the Government Alliance on Race and Equity, used by governments across the country.\nOne approach across state government. Minnesota's enterprise Equity Analysis Tool was built by the Office of Equity, Opportunity, and Accessibility with the Office of Inclusion and equity practitioners from several agencies, DHS among them. It shares the same purpose: find and reduce disparities in decisions, policies, programs and practices.",
+   "say_as": "Where did the Toolkit come from and how does it fit into D H S work? This context helps you see how your work fits into a larger movement for equity.\nThe D H S guide. The D H S Equity Analysis Toolkit and Scan Guide, twenty twenty-three, is a companion to the D H S Equity Policy. Its six steps follow the method of the Government Alliance on Race and Equity, used by governments across the country.\nOne approach across state government. Minnesota's enterprise Equity Analysis Tool was built by the Office of Equity, Opportunity, and Accessibility with the Office of Inclusion and equity practitioners from several agencies, D H S among them. It shares the same purpose: find and reduce disparities in decisions, policies, programs and practices.",
+   "visual": "Plain designed layout: four section cards in a row (The DHS guide, One approach across state government, What works elsewhere, What stays with you); the first two open in turn as they are spoken, the last two stay closed for the next slide.",
+   "note": "Rise block 13 line \"Explore each section to understand the origins, best practices, and scope of the DHS Equity Analysis Toolkit.\" introduced the accordion. In the slide version every section is shown and spoken (this slide and the next), so that line is kept here in the note rather than spoken. The block 13 heading \"Where did the Toolkit come from and how does it fit into DHS work?\" is spoken as the opening line.",
+   "source_blocks": [
+    13,
+    14
+   ]
+  },
+  {
+   "id": "L1-S13",
+   "kind": "content",
+   "title": "How It Fits Into Your Work",
+   "on_screen": [
+    "Elsewhere: start early, be clear, name who is accountable",
+    "You own the analysis of your own work",
+    "Formal paths stay formal"
+   ],
+   "narration": "What works elsewhere. Places that do this well, from King County to the District of Columbia, report the same lessons: start early, use clear guidance on what to include, end with a plain conclusion and its limits, and make someone accountable for what comes next.\nWhat stays with you. You own the analysis of your own work. Your equity professional or committee helps you align it. Civil rights, Tribal consultation and labor relations keep their own formal paths; the Toolkit doesn't replace them.",
+   "visual": "Same four-card layout as the previous slide; the first two shown as already covered, \"What works elsewhere\" and \"What stays with you\" open in turn as they are spoken.",
+   "note": "Continues Rise block 14 (accordion sections 3 and 4).",
+   "source_blocks": [
+    14
+   ]
+  },
+  {
+   "id": "L1-S14",
+   "kind": "content",
+   "title": "In Our Example: When to Start",
+   "on_screen": [
+    "Use the Toolkit early, during design",
+    "Best practice: start at the beginning",
+    "Reason: early use allows real change"
+   ],
+   "narration": "This example highlights a decision point about when to incorporate equity considerations into a new online form process. The Toolkit should be used early in the project, during the design phase, rather than waiting until the end. By using the Toolkit now, the team can identify and address potential equity issues before the form is finalized, ensuring the process is inclusive and effective from the start.\nBest practice: Use the Toolkit at the beginning of the project to inform design decisions.\nReason: Early use allows for meaningful changes that can improve equity outcomes, rather than making minor adjustments after the main decisions are already made.",
+   "visual": "Plain designed layout: a simple horizontal project line from start to finish with a small online-form icon; the early, design part of the line is shaded green and marked with the Toolkit, the end of the line stays grey. The three points sit below the line.",
+   "note": "The two Rise bullet points (Best practice, Reason) are spoken as their own lines; the bullet marks are not read.",
+   "source_blocks": [
+    15
+   ]
+  },
+  {
+   "id": "L1-S15",
+   "kind": "practice",
+   "title": "Check Your Understanding",
+   "on_screen": [
+    "Optional practice",
+    "Choose an answer to see its feedback."
+   ],
+   "narration": "Here's a question to try. What's the right way to use the Toolkit here?",
+   "practice": {
+    "type": "multiple choice",
+    "prompt": "What's the right way to use the Toolkit here?",
+    "items": [
+     "Fill it in after approval, so the final decision is described accurately.",
+     "Start now with preparation, and use the six steps to shape the design before October.",
+     "Only use it if someone files a complaint.",
+     "Skip the Toolkit for small projects."
+    ],
+    "feedback": [
+     "A record written after the decision can explain a choice, but it can't test or change it.",
+     "Right. The Toolkit is most useful while the design can still move.",
+     "The Toolkit is meant to prevent harm, not to respond after it.",
+     "The Toolkit should be used for any decision with potential impact, regardless of project size."
+    ]
+   },
+   "visual": "Plain designed question layout: the question at the top, four answer buttons stacked below; the feedback for the chosen answer appears in a panel underneath.",
+   "note": "The question is shown once, by the practice component (practice.prompt). The strongest answer is the second choice. Each choice shows its own feedback (matched by position) when selected. The short lead-in \"Here's a question to try.\" is the only added spoken line. Optional practice: never a gate, no score; learners can move on at any time.",
+   "source_blocks": [
+    16
+   ]
+  },
+  {
+   "id": "L1-S16",
+   "kind": "practice",
+   "title": "One More Check",
+   "on_screen": [
+    "Optional practice",
+    "Choose an answer to see its feedback."
+   ],
+   "narration": "A team finishes a hiring process, then attaches a blank Toolkit to the packet. What is this?",
+   "practice": {
+    "type": "multiple choice",
+    "prompt": "A team finishes a hiring process, then attaches a blank Toolkit to the packet. What is this?",
+    "items": [
+     "Compliance: the form is in the packet.",
+     "A cover sheet. The analysis needed to happen while the process could still change.",
+     "Enough, as long as equity staff sign off.",
+     "A best practice for documentation."
+    ],
+    "feedback": [
+     "A form attached after the decision describes a choice; it doesn't test one. Work through the steps while the work can still move.",
+     "The Toolkit is the method before the lock, not a page added after it.",
+     "A form attached after the decision describes a choice; it doesn't test one. Work through the steps while the work can still move.",
+     "A form attached after the decision describes a choice; it doesn't test one. Work through the steps while the work can still move."
+    ]
+   },
+   "visual": "Same question layout as the previous slide.",
+   "note": "The question is shown once, by the practice component (practice.prompt). The strongest answer is the second choice. Each choice shows its own feedback (matched by position) when selected; the other three choices share the same Rise feedback. Optional practice: never a gate, no score; learners can move on at any time.",
+   "source_blocks": [
+    17
+   ]
+  },
+  {
+   "id": "L1-S17",
+   "kind": "summary",
+   "title": "Keep These in Mind",
+   "on_screen": [
+    "Before the decision is final",
+    "Same six questions; a blank form answers none",
+    "You own the analysis; formal paths stay formal"
+   ],
+   "narration": "Use the Toolkit before a decision is final, while the work can still change. A full analysis and a scan ask the same six questions; a blank form answers none. You own the analysis of your work; formal paths stay formal.",
+   "visual": "Statement layout: full navy (#003865) band with the three points in large white type, each with a small green (#78be21) marker.",
+   "source_blocks": [
+    18
+   ]
+  },
+  {
+   "id": "L1-S18",
+   "kind": "summary",
+   "title": "Your Turn",
+   "on_screen": [
+    "Pick work that is still in progress",
+    "Start applying what you’ve learned",
+    "Carry it through the rest of the course"
+   ],
+   "narration": "Now it's your turn: Think of a piece of work you’re involved with that is still in progress. Open it in the analysis tool and start applying what you’ve learned. You’ll carry this example through the rest of the course, building your skills step by step.",
+   "visual": "Plain designed closing layout: light background, the three points as a short checklist, with a small notepad icon beside the title.",
+   "note": "Last slide of Lesson 1.",
+   "source_blocks": [
+    19
+   ]
+  }
+ ]
+}

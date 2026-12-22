@@ -1,0 +1,355 @@
+{
+ "lesson": 14,
+ "title": "Put It Together",
+ "slides": [
+  {
+   "id": "L14-S01",
+   "kind": "title",
+   "title": "Put It Together",
+   "on_screen": [
+    "Lesson 14",
+    "Put It Together"
+   ],
+   "narration": "This last lesson puts the whole toolkit together. There are 6 questions drawn from across the course, from when to use the toolkit to what an honest plan looks like when a safeguard is only partly funded. There is no score Each answer explains why it fits, so take your time and treat each question as one more chance to practice. You can come back and try them as often as you like. When you are done, try the planning sheet on a decision of your own while it can still change.",
+   "say_as": "This last lesson puts the whole Toolkit together. There are six questions drawn from across the course, from when to use the Toolkit to what an honest plan looks like when a safeguard is only partly funded. There is no score. Each answer explains why it fits, so take your time and treat each question as one more chance to practice. You can come back and try them as often as you like. When you are done, try the planning sheet on a decision of your own, while it can still change.",
+   "reuse_audio": "intros/lesson-14-intro.mp3",
+   "visual": "Lesson title layout: course navy (#003865) background; 'Lesson 14' eyebrow and the title 'Put It Together' in white on the left. On the right, a plain row of seven small connected markers labelled Preparation and Steps 1 to 6, all lit in green (#78be21), showing the whole Toolkit in one place.",
+   "note": "Plays the spoken lesson introduction already recorded (Rise block 1 audio, intros/lesson-14-intro.mp3). Narration is the Rise transcript word for word, punctuation included, and is the slide transcript; the recording speaks these same words (checked against the recording). say_as is the script the recording was read from (intros/lesson-14-intro.txt): it says 6 as 'six' and differs from the transcript only in written form ('Toolkit' with a capital, a full stop after 'There is no score', a comma before 'while it can still change'), which cannot be heard. Lesson 14 has no lesson photo in the Rise course, so this slide uses a plain designed layout.",
+   "source_blocks": [
+    1
+   ]
+  },
+  {
+   "id": "L14-S02",
+   "kind": "content",
+   "title": "Practice: Walk One Example Through the Toolkit",
+   "on_screen": [
+    "Six questions, one county visit example",
+    "From preparation through all six steps",
+    "No score; each answer explains why it fits"
+   ],
+   "narration": "This last lesson brings the whole Toolkit together. Six questions follow the county visit example from preparation through all six steps. There is no score. Each answer explains why it fits, so take your time and try them as often as you like. When you finish, try the planning sheet on a decision of your own.",
+   "visual": "Plain designed layout on a light background: the title at the top, the three points on the left; on the right the same row of seven markers (Preparation, Steps 1 to 6) as the title slide, with a thin dotted line running through them to show one example travelling the whole Toolkit.",
+   "source_blocks": [
+    2
+   ]
+  },
+  {
+   "id": "L14-S03",
+   "kind": "content",
+   "title": "In This Lesson",
+   "on_screen": [
+    "1. Revisit foundational Toolkit principles",
+    "2. Apply your knowledge to example-based questions",
+    "3. Receive targeted feedback"
+   ],
+   "narration": "This lesson is designed to help you strengthen your understanding of essential Toolkit principles and apply them in practical situations. You will also benefit from personalized feedback to support your learning journey.\n1. Revisit foundational Toolkit principles.\n2. Apply your knowledge to example-based questions.\n3. Receive targeted feedback to reinforce and clarify key concepts.",
+   "say_as": "This lesson is designed to help you strengthen your understanding of essential Toolkit principles and apply them in practical situations. You will also benefit from personalized feedback to support your learning journey.\nOne. Revisit foundational Toolkit principles.\nTwo. Apply your knowledge to example-based questions.\nThree. Receive targeted feedback to reinforce and clarify key concepts.",
+   "visual": "Plain designed layout: three numbered rows on a light background, each number in a navy circle, revealed in turn as it is spoken.",
+   "note": "Rise text block 3 and numbered list block 4. In the Rise text, list item 2 has a garbled word left over from an earlier word swap (stray letters on either side of 'example'). The slide uses 'Apply your knowledge to example-based questions.', which is what the line was meant to say and follows the course's use of 'example'. The other two items are word for word.",
+   "source_blocks": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "L14-S04",
+   "kind": "content",
+   "title": "Six Knowledge Checks",
+   "on_screen": [
+    "The most important principles, steps and common mistakes",
+    "Read each example, reflect, then use the feedback",
+    "Ready to use the Toolkit in real DHS work"
+   ],
+   "narration": "The following knowledge checks cover the most important principles, steps, and common mistakes from the course. Read each example carefully, reflect on your answer, and use the feedback to close any remaining knowledge gaps. This is your chance to ensure you’re ready to use the Toolkit effectively in real DHS work.",
+   "say_as": "The following knowledge checks cover the most important principles, steps, and common mistakes from the course. Read each example carefully, reflect on your answer, and use the feedback to close any remaining knowledge gaps. This is your chance to ensure you’re ready to use the Toolkit effectively in real D H S work.",
+   "visual": "Plain designed layout on soft blue (#d3e5f3): the title in navy, the three points as short lines each with a small green (#78be21) marker; a quiet row of six numbered circles along the bottom previews the six questions that follow.",
+   "source_blocks": [
+    5
+   ]
+  },
+  {
+   "id": "L14-S05",
+   "kind": "practice",
+   "title": "Question 1 of 6",
+   "on_screen": [
+    "Optional practice",
+    "When should the Toolkit be used?"
+   ],
+   "narration": "When should the Toolkit be used?",
+   "practice": {
+    "type": "multiple choice",
+    "prompt": "When should the Toolkit be used?",
+    "items": [
+     "After approval, to document the decision.",
+     "Before the decision is final, while the work can still change.",
+     "Only after a complaint.",
+     "When the project is complete."
+    ],
+    "feedback": [
+     "This is incorrect. Using the Toolkit after approval only allows you to document a decision, not influence it.",
+     "This is correct. The Toolkit should be used before the decision is final so it can shape the work, not just document it.",
+     "This is incorrect. Waiting until after a complaint means the Toolkit cannot influence the outcome.",
+     "This is incorrect. Using the Toolkit after project completion only allows for documentation, not improvement or change."
+    ]
+   },
+   "visual": "Question layout on soft blue (#d3e5f3): the question at the top, the four choices as full-width buttons; the feedback for the chosen answer appears in a panel below the choices. A small row of six circles in the top corner shows which question this is (position only, never right or wrong); the first circle is filled.",
+   "note": "The strongest answer is the second choice. Each choice shows its own feedback (matched by position) when selected. Optional practice: never a gate, no score; learners can try other choices or move on at any time. Rise knowledge check; the question is also the Rise block title.",
+   "source_blocks": [
+    6
+   ]
+  },
+  {
+   "id": "L14-S06",
+   "kind": "practice",
+   "title": "Question 2 of 6",
+   "on_screen": [
+    "Optional practice",
+    "What does preparation ask about?"
+   ],
+   "narration": "What does preparation ask about?",
+   "practice": {
+    "type": "multiple choice",
+    "prompt": "What does preparation ask about?",
+    "items": [
+     "The budget.",
+     "Whether the team represents the organization and the people affected, and which perspectives it's missing.",
+     "The launch date only.",
+     "The project timeline."
+    ],
+    "feedback": [
+     "While budget is important, preparation in this context is not primarily about the budget.",
+     "Preparation focuses on ensuring the team represents the organization and those affected, and considers which perspectives might be missing.",
+     "Preparation is not just about the launch date; it involves broader considerations.",
+     "Although timelines are important, preparation here is more about team composition and perspectives."
+    ]
+   },
+   "visual": "Same question layout as L14-S05; circle 2 of the six is filled to show the position.",
+   "note": "The strongest answer is the second choice. Each choice shows its own feedback (matched by position) when selected. Optional practice: never a gate, no score; learners can try other choices or move on at any time.",
+   "source_blocks": [
+    7
+   ]
+  },
+  {
+   "id": "L14-S07",
+   "kind": "practice",
+   "title": "Question 3 of 6",
+   "on_screen": [
+    "Optional practice",
+    "Step 1 says all Minnesotans will benefit. What's needed?"
+   ],
+   "narration": "Step 1 says all Minnesotans will benefit. What's needed?",
+   "practice": {
+    "type": "multiple choice",
+    "prompt": "Step 1 says all Minnesotans will benefit. What's needed?",
+    "items": [
+     "Nothing; it's inclusive.",
+     "Community results and organizational outcomes, with the affected groups named, using data and the community briefs.",
+     "A longer values paragraph.",
+     "More general statements about equity."
+    ],
+    "feedback": [
+     "This is incorrect. Saying 'all Minnesotans' is too general and does not specify which groups are most affected.",
+     "This is correct. Naming the affected groups and using data ensures disparities are visible and can be addressed.",
+     "This is incorrect. Lengthening the paragraph does not address the need to specify which groups are affected.",
+     "This is incorrect. General statements do not identify specific groups or disparities."
+    ]
+   },
+   "visual": "Same question layout as L14-S05; circle 3 of the six is filled to show the position.",
+   "note": "The strongest answer is the second choice. Each choice shows its own feedback (matched by position) when selected. Optional practice: never a gate, no score; learners can try other choices or move on at any time.",
+   "source_blocks": [
+    8
+   ]
+  },
+  {
+   "id": "L14-S08",
+   "kind": "practice",
+   "title": "Question 4 of 6",
+   "on_screen": [
+    "Optional practice",
+    "One lunchtime webinar with supervisors is…"
+   ],
+   "narration": "One lunchtime webinar with supervisors is…",
+   "practice": {
+    "type": "multiple choice",
+    "prompt": "One lunchtime webinar with supervisors is…",
+    "items": [
+     "Engagement complete.",
+     "A start. Name who's still missing and reach the most affected people where they are.",
+     "Enough if the data is strong.",
+     "The final step in engagement."
+    ],
+    "feedback": [
+     "This is incorrect. One webinar does not complete the engagement process, especially if it does not include the most affected people.",
+     "This is correct. Effective engagement means identifying and reaching the people most affected, not just supervisors.",
+     "This is incorrect. Strong data does not replace the need to engage directly with the most affected community members.",
+     "This is incorrect. A webinar with supervisors is not the final step; engagement should continue with those most impacted."
+    ]
+   },
+   "visual": "Same question layout as L14-S05; circle 4 of the six is filled to show the position.",
+   "note": "The strongest answer is the second choice. Each choice shows its own feedback (matched by position) when selected. Optional practice: never a gate, no score; learners can try other choices or move on at any time.",
+   "source_blocks": [
+    9
+   ]
+  },
+  {
+   "id": "L14-S09",
+   "kind": "practice",
+   "title": "Question 5 of 6",
+   "on_screen": [
+    "Optional practice",
+    "'We'll monitor impacts after launch' is…"
+   ],
+   "narration": "'We'll monitor impacts after launch' is…",
+   "practice": {
+    "type": "multiple choice",
+    "prompt": "'We'll monitor impacts after launch' is…",
+    "items": [
+     "A change to the proposal.",
+     "Not a change. Step 4 asks you to change the proposal to reduce the burden.",
+     "Required by the Toolkit.",
+     "The best way to address burdens."
+    ],
+    "feedback": [
+     "This is incorrect. Monitoring impacts after launch does not change the proposal; it only observes what happens after implementation.",
+     "This is correct. Simply monitoring does not reduce the burden; Step 4 requires an actual change to the proposal.",
+     "This is incorrect. The Toolkit requires changes to reduce burden, not just monitoring.",
+     "This is incorrect. The best way to address burdens is to change the proposal, not just monitor impacts."
+    ]
+   },
+   "visual": "Same question layout as L14-S05; circle 5 of the six is filled to show the position.",
+   "note": "The strongest answer is the second choice. Each choice shows its own feedback (matched by position) when selected. Optional practice: never a gate, no score; learners can try other choices or move on at any time.",
+   "source_blocks": [
+    10
+   ]
+  },
+  {
+   "id": "L14-S10",
+   "kind": "practice",
+   "title": "Question 6 of 6",
+   "on_screen": [
+    "Optional practice",
+    "The safeguard in step 5 is only partly funded. What's honest?"
+   ],
+   "narration": "The safeguard in step 5 is only partly funded. What's honest?",
+   "practice": {
+    "type": "multiple choice",
+    "prompt": "The safeguard in step 5 is only partly funded. What's honest?",
+    "items": [
+     "Approve and hope.",
+     "Say so, and change the date or the plan until it's real.",
+     "Announce it for next year.",
+     "Move forward without changes."
+    ],
+    "feedback": [
+     "Approving and hoping does not address the lack of funding and is not an honest approach.",
+     "Being transparent about the funding status and adjusting the plan or timeline is the honest approach.",
+     "Announcing it for next year does not solve the current funding issue and is not fully honest about the present situation.",
+     "Moving forward without addressing the funding gap is not honest and could result in the safeguard not being implemented."
+    ]
+   },
+   "visual": "Same question layout as L14-S05; circle 6 of the six is filled to show the position.",
+   "note": "The strongest answer is the second choice. Each choice shows its own feedback (matched by position) when selected. Optional practice: never a gate, no score; learners can try other choices or move on at any time.",
+   "source_blocks": [
+    11
+   ]
+  },
+  {
+   "id": "L14-S11",
+   "kind": "content",
+   "title": "Carry Your Own Work Through",
+   "on_screen": [
+    "You’ve finished the course.",
+    "Open the analysis tool",
+    "Preparation and all six steps, before its approval date"
+   ],
+   "narration": "You’ve finished the course. Open the analysis tool and carry your own work through preparation and all six steps, before its approval date.",
+   "visual": "Statement layout: full navy (#003865) band with the three lines in large white type, each with a thin green (#78be21) rule to its left; nothing else on the slide.",
+   "note": "Rise impact statement block 12. Rise block 13 that followed it was a Continue button (label \"Continue\", hint \"Complete the content above before moving on.\") that held back the closing section until the questions were done. The slide version has no gates: the player's Next button moves on at any time, so the button and its hint are kept here only as a note.",
+   "source_blocks": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "L14-S12",
+   "kind": "summary",
+   "title": "Congratulations",
+   "on_screen": [
+    "Congratulations on completing the course!",
+    "Keep practicing and revisit the Toolkit as needed",
+    "Support your colleagues"
+   ],
+   "narration": "Congratulations on completing the course! By mastering the DHS Equity Analysis Toolkit, you’re equipped to create real, lasting change in your work. Keep practicing, revisit the Toolkit as needed, and support your colleagues in building a more equitable DHS. Your commitment makes a difference—thank you for taking this important step.",
+   "say_as": "Congratulations on completing the course! By mastering the D H S Equity Analysis Toolkit, you’re equipped to create real, lasting change in your work. Keep practicing, revisit the Toolkit as needed, and support your colleagues in building a more equitable D H S. Your commitment makes a difference—thank you for taking this important step.",
+   "visual": "Plain designed closing layout: light background, the title in large navy type with a short green (#78be21) accent rule above it; the three points as a short list below.",
+   "source_blocks": [
+    14
+   ]
+  },
+  {
+   "id": "L14-S13",
+   "kind": "summary",
+   "title": "Thank You",
+   "on_screen": [
+    "Start early",
+    "Ask who a change will help and who will carry its cost",
+    "Bring people in while the decision is still open",
+    "Take one step this week"
+   ],
+   "narration": "Thank you for taking the time to work through the equity analysis toolkit. You have followed one team from a first idea to a plan that still had room to change. The same steps are ready for your own work. Start early. Ask who a change will help and who will carry its cost and bring people in while the decision is still open. You can come back to any lesson whenever you need it. Take one step this week and share what you learn with your team.",
+   "reuse_audio": "music/course-closing-with-music.mp3",
+   "visual": "Course closing layout, matching the opening slide of Lesson 1: cover-navy-lockup-4k.jpg runs the full width across the top (navy panel with the Department of Human Services and One DSD lockup on the left, colleagues in a meeting on the right, the whiteboard reading \"Nothing about us without us\"). The navy (#003865) continues below the picture so the cover and the slide read as one. 'Thank You' in large white type under the lockup, the four points in white beneath it, each with a small green (#78be21) marker. Alt text: \"Department of Human Services and One DSD logo beside colleagues meeting at a table; the whiteboard reads Nothing about us without us.\"",
+   "note": "Plays the course closing recording with music (Rise block 15 audio, music/course-closing-with-music.mp3). Narration is the slide transcript. It follows the Rise transcript word for word, punctuation and lower case included, except for one transcription slip: the recording says 'share what you learn with your team' (checked against the recording itself and its script, music/course-closing.txt), where the Rise transcript has 'learned'. The Rise sentence, kept here word for word: 'Take one step this week and share what you learned with your team.' If the Rise wording is preferred, the last sentence needs a new recording; until then the transcript matches what is heard. The script music/course-closing.txt has the same words as the recording, written with capitals ('Equity Analysis Toolkit') and different punctuation ('The same steps are ready for your own work: start early, ask who a change will help and who will carry its cost, and bring people in while the decision is still open.' and 'Take one step this week, and share'), which cannot be heard. The music is credited on L14-S16.",
+   "source_blocks": [
+    15
+   ]
+  },
+  {
+   "id": "L14-S14",
+   "kind": "download",
+   "title": "Planning Sheet (Word)",
+   "on_screen": [
+    "Put It Together: Equity Analysis Planning Sheet",
+    "Word document (.docx)"
+   ],
+   "narration": "Here is the planning sheet to download, as a Word document.",
+   "visual": "Download layout on a light background: a large file card with a small picture of the planning sheet's first page (heading 'Put It Together: Equity Analysis Planning Sheet'), the file name Equity-Analysis-Planning-Sheet.docx beneath it, and a navy Download button.",
+   "note": "Rise attachment block 16. File: planning-sheet/Equity-Analysis-Planning-Sheet.docx (in Rise stored as yuQ7uXjMilgA-b8Z.docx, original name Equity-Analysis-Planning-Sheet.docx). The Rise block has no words of its own, so the short spoken line is new.",
+   "source_blocks": [
+    16
+   ]
+  },
+  {
+   "id": "L14-S15",
+   "kind": "download",
+   "title": "Planning Sheet (PDF)",
+   "on_screen": [
+    "Put It Together: Equity Analysis Planning Sheet",
+    "PDF, 4 pages"
+   ],
+   "narration": "It is also here as a PDF.",
+   "say_as": "It is also here as a P D F.",
+   "visual": "Same download layout as L14-S14: file card with the first-page picture, the file name Equity-Analysis-Planning-Sheet.pdf beneath it, and a navy Download button.",
+   "note": "Rise attachment block 17. File: planning-sheet/Equity-Analysis-Planning-Sheet.pdf (in Rise stored as nJIJQShT34KyiNZJ.pdf, original name Equity-Analysis-Planning-Sheet.pdf). The Rise block has no words of its own, so the short spoken line is new.",
+   "source_blocks": [
+    17
+   ]
+  },
+  {
+   "id": "L14-S16",
+   "kind": "credit",
+   "title": "Music credit",
+   "on_screen": [
+    "Smooth Lovin' by Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0, creativecommons.org/licenses/by/4.0."
+   ],
+   "narration": "Music credit. Smooth Lovin' by Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0, creativecommons.org/licenses/by/4.0.",
+   "say_as": "Music credit. Smooth Lovin', by Kevin MacLeod, incompetech dot com. Licensed under Creative Commons, By Attribution four point oh, creative commons dot org, slash licenses, slash by, slash four point oh.",
+   "visual": "Plain credit layout: light background, 'Music credit' heading in navy with the credit line beneath it in regular type, both left-aligned; incompetech.com and creativecommons.org/licenses/by/4.0 shown as links.",
+   "note": "Rise block 18, exact credit text, for the music under the course closing recording (L14-S13). Last slide of the course.",
+   "source_blocks": [
+    18
+   ]
+  }
+ ]
+}
