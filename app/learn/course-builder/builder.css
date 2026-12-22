@@ -79,6 +79,8 @@
 .cb-add { margin-top: 10px !important; }
 .cb-mark { display: flex !important; gap: 8px; align-items: center; min-height: 32px; margin: 0 0 10px !important; color: var(--cb-ink) !important; font-size: 1rem !important; cursor: pointer; }
 .course-builder input:is([type=radio], [type=checkbox]) { width: 20px; height: 20px; margin: 0; accent-color: var(--cb-navy); flex: none; }
+.cb-choice { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 10px; align-items: center; margin: 0 0 10px; }
+.cb-choice .cb-help { grid-column: 2; }
 .cb-portrait { display: flex; gap: 12px; align-items: end; }
 .cb-face { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; flex: none; border: 1px solid var(--cb-line); margin-bottom: 14px; background: #fff; }
 .cb-face img { width: 222%; max-width: none; height: auto; margin: -1% 0 0 -58%; display: block; }

@@ -95,11 +95,13 @@ function ItemTools({ name, index, count, min, base, onMove, onRemove }: { name: 
 }
 
 type ListProps = { target: Target; path: Path; label: string; item: string; min: number; max?: number; count: number; starter: () => unknown; children: (index: number) => ReactNode; removeAction?: (index: number) => Action;
+  /** A line under the list's name, such as where a learner sees it. */
+  help?: string;
   /** Show each item's name and number above its parts, where the parts' own labels do not say which item they belong to. */
   named?: boolean };
 
 /** A list an author can add to, reorder and remove from, by buttons. */
-export function Items({ target, path, label, item, min, max, count, starter, children, removeAction, named }: ListProps) {
+export function Items({ target, path, label, item, min, max, count, starter, children, removeAction, named, help }: ListProps) {
   const { edit, say } = useBuilder();
   const base = fid(target, path);
   const id = useId();
@@ -120,8 +122,9 @@ export function Items({ target, path, label, item, min, max, count, starter, chi
     say(result.ok ? `${item} ${count + 1} added.` : result.message);
     if (result.ok) focusSoon(`[data-item="${CSS.escape(`${base}/${count}`)}"] :is(input, textarea, select)`);
   }
-  return <fieldset className="cb-list">
+  return <fieldset className="cb-list" aria-describedby={help ? `${id}-help` : undefined}>
     <legend>{label}</legend>
+    {help ? <p className="cb-help" id={`${id}-help`}>{help}</p> : null}
     <ol>
       {Array.from({ length: count }, (_, index) => <li key={index} data-item={`${base}/${index}`}>
         {named
@@ -279,7 +282,7 @@ export function Parts({ target, base, value, fields, root, name }: { target: Tar
       }
       case "list": {
         const list = (at as Record<string, unknown>[] | undefined) ?? [];
-        return <Items key={field.key} target={target} path={path} label={field.label} item={field.item} min={field.min} max={field.max} count={list.length} starter={field.starter} named>
+        return <Items key={field.key} target={target} path={path} label={field.label} item={field.item} min={field.min} max={field.max} count={list.length} starter={field.starter} help={field.help} named>
           {index => <Parts target={target} base={[...path, index]} value={list[index]} fields={field.fields} root={root} name={name} />}
         </Items>;
       }

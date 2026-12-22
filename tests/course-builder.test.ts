@@ -368,6 +368,21 @@ describe("The checks an author sees", () => {
     expect(checks(draft, media).map(item => item.rule)).toEqual(["file"]);
   });
 
+  it("keeps the cover layout the author chose, after the cover, and leaves it out for the usual layout", () => {
+    let draft = newCourse("A new course");
+    draft = must(draft, { type: "cover", photo: { base: "/course-media/photos/welcome", alt: "Two colleagues talk over coffee.", width: 3840, height: 2560 } });
+    draft = must(draft, { type: "set", target: { at: "course" }, path: ["coverLayout"], value: "above" });
+    expect(Object.keys(toFile(draft).course)).toEqual(["title", "cover", "coverLayout", "summary", "description", "outcomes", "sources", "sections", "lessons"]);
+    expect(apply(draft, { type: "set", target: { at: "course" }, path: ["coverLayout"], value: "left" }).refused).toBeTruthy();
+    // With no photograph shown, the photograph is not checked: here its file is not in the media list.
+    const cover = (list: ReturnType<typeof checks>) => list.filter(item => !item.lesson && /cover/i.test(item.message));
+    expect(cover(checks(draft, { photos: [], recordings: [], portraits: [], downloads: [] })).length).toBeGreaterThan(0);
+    draft = must(draft, { type: "set", target: { at: "course" }, path: ["coverLayout"], value: "none" });
+    expect(cover(checks(draft, { photos: [], recordings: [], portraits: [], downloads: [] }))).toEqual([]);
+    draft = must(draft, { type: "set", target: { at: "course" }, path: ["coverLayout"], value: undefined });
+    expect("coverLayout" in toFile(draft).course).toBe(false);
+  });
+
   it("notes a course title long enough for a catalogue or a SCORM package to cut", () => {
     expect(titleNotes("A".repeat(100))).toEqual([]);
     expect(titleNotes("A".repeat(101))).toEqual(["Some learning system catalogues cut titles longer than 100 characters."]);
@@ -468,7 +483,7 @@ describe("The builder's words and place in the application", () => {
   });
 
   it("says example, never scenario, in anything an author reads", () => {
-    const labels = (fields: Field[]): string[] => fields.flatMap(field => ["label" in field ? field.label : "", "item" in field ? field.item : "", "help" in field ? field.help : "", ...(field.type === "list" ? labels(field.fields) : [])]);
+    const labels = (fields: Field[]): string[] => fields.flatMap(field => ["label" in field ? field.label : "", "item" in field ? field.item : "", "help" in field ? field.help ?? "" : "", ...(field.type === "list" ? labels(field.fields) : [])]);
     const said = [...KINDS.flatMap(entry => [entry.name, entry.about, entry.group, ...labels(entry.fields)]), ...Object.values(STARTER), ...Object.values(RULE_NAME)];
     for (const text of said) expect(text).not.toMatch(/scenario|fictional/i);
     expect(kindEntry("scenario").name).toBe("Worked example with a question");

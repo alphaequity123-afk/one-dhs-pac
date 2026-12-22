@@ -1,15 +1,17 @@
 "use client";
 
 import { useId, useState } from "react";
+import type { CoverLayout } from "@/lib/courses/schema";
 import type { Target } from "@/lib/courses/builder/draft";
-import { carriedParts, STARTER } from "@/lib/courses/builder/draft";
+import { carriedName, carriedParts, STARTER } from "@/lib/courses/builder/draft";
+import { titleNotes } from "@/lib/courses/builder/checks";
 import { focusSoon, useBuilder } from "./context";
 import { Count, Items, Parts, PhotoField, Words } from "./fields";
 import type { Field } from "@/lib/courses/builder/kinds";
 
 const COURSE: Target = { at: "course" };
 const SOURCES: Field[] = [{
-  type: "list", key: "sources", label: "Sources and further reading", item: "Source", min: 0,
+  type: "list", key: "sources", label: "Sources and further reading", item: "Source", min: 0, help: "Shown under Sources and further reading.",
   starter: () => ({ title: STARTER.sourceTitle, href: "/learn", note: STARTER.sourceNote }),
   fields: [
     { type: "line", key: "title", label: "Name of the source" },
@@ -17,6 +19,13 @@ const SOURCES: Field[] = [{
     { type: "area", key: "note", label: "What a person will find there" },
   ],
 }];
+
+/** How the first page shows the cover. No colour or font is chosen here: the course keeps the application's look. */
+const LAYOUTS: { value: CoverLayout; label: string; help: string }[] = [
+  { value: "beside", label: "Photograph beside the title", help: "The title and summary on one side, the photograph on the other." },
+  { value: "above", label: "Photograph across the top", help: "The photograph across the page, with the title and summary below it." },
+  { value: "none", label: "No photograph", help: "The title and summary alone. A photograph chosen below is kept for later." },
+];
 
 /** The course outline: what the course is, its lessons in order, and the sections that group them. */
 export function Outline({ onOpen, onDelete }: { onOpen: (lesson: string) => void; onDelete: (lesson: string) => void }) {
@@ -27,6 +36,8 @@ export function Outline({ onOpen, onDelete }: { onOpen: (lesson: string) => void
   const id = useId();
   const carried = carriedParts(draft);
   const used = new Set<string>();
+  const length = [...course.title.trim()].length;
+  const layout = course.coverLayout ?? "beside";
 
   function addLesson() {
     const result = edit({ type: "addLesson", title });
@@ -48,23 +59,38 @@ export function Outline({ onOpen, onDelete }: { onOpen: (lesson: string) => void
   return <div className="cb-outline">
     <section aria-labelledby={`${id}-details`}>
       <h2 id={`${id}-details`}>Course details</h2>
-      <Words target={COURSE} path={["title"]} value={course.title} label="Course title" look="title" />
-      <Words target={COURSE} path={["shortTitle"]} value={course.shortTitle} label="Short title, shown on the cover and beside the lessons" optional
-        help="Leave it empty to show the course title there." />
-      <Words target={COURSE} path={["summary"]} value={course.summary} label="Summary, shown beside the cover" long />
-      <Items target={COURSE} path={["description"]} label="About the course" item="Paragraph" min={1} count={course.description.length} starter={() => "Describe the course: who it is for and what it covers."}>
+      <Words target={COURSE} path={["title"]} value={course.title} label="Course title" look="title"
+        help={[`${length} ${length === 1 ? "character" : "characters"}. Shown on the cover when there is no short name, and as the course’s name in a learning system.`, ...titleNotes(course.title)].join(" ")} />
+      <Words target={COURSE} path={["shortTitle"]} value={course.shortTitle} label="Short name for the cover and lesson list" optional
+        help="Shown on the cover and above the lesson list. Leave it empty to show the course title there." />
+      <Words target={COURSE} path={["summary"]} value={course.summary} label="Summary" long help="Shown on the cover, under the title." />
+      <Items target={COURSE} path={["description"]} label="About the course" item="Paragraph" min={1} count={course.description.length} starter={() => "Describe the course: who it is for and what it covers."}
+        help="Shown under About the course.">
         {index => <Words target={COURSE} path={["description", index]} value={course.description[index]} label={`Paragraph ${index + 1}`} long />}
       </Items>
-      <Items target={COURSE} path={["outcomes"]} label="What a person will be able to do" item="Outcome" min={1} count={course.outcomes.length} starter={() => "Name one thing a person can do after this course."}>
+      <Items target={COURSE} path={["outcomes"]} label="What a person will be able to do" item="Outcome" min={1} count={course.outcomes.length} starter={() => "Name one thing a person can do after this course."}
+        help="Shown under Learning objectives.">
         {index => <Words target={COURSE} path={["outcomes", index]} value={course.outcomes[index]} label={`Outcome ${index + 1}`} long />}
       </Items>
+      <fieldset className="cb-list cb-layouts">
+        <legend>Cover layout</legend>
+        {LAYOUTS.map(option => <div key={option.value} className="cb-choice">
+          <input type="radio" id={`${id}-layout-${option.value}`} name={`${id}-layout`} value={option.value} checked={layout === option.value} aria-describedby={`${id}-layout-${option.value}-help`}
+            onChange={() => {
+              const result = edit({ type: "set", target: COURSE, path: ["coverLayout"], value: option.value === "beside" ? undefined : option.value });
+              say(result.ok ? `Cover layout: ${option.label.toLowerCase()}.` : result.message);
+            }} />
+          <label htmlFor={`${id}-layout-${option.value}`}>{option.label}</label>
+          <p className="cb-help" id={`${id}-layout-${option.value}-help`}>{option.help}</p>
+        </div>)}
+      </fieldset>
       <fieldset className="cb-list">
         <legend>Cover photograph</legend>
         <PhotoField target={COURSE} path={["cover"]} value={course.cover} used={used} name="Cover photograph" removable
           set={photo => { const r = edit({ type: "cover", photo }); return { ok: r.ok, message: r.message }; }} />
       </fieldset>
       <Parts target={COURSE} base={[]} value={course as unknown as Record<string, unknown>} fields={SOURCES} root={{}} name="course" />
-      {carried.length ? <p className="cb-help">This course also carries parts the builder does not edit ({carried.join(", ")}). They are kept exactly as they are.</p> : null}
+      {carried.length ? <p className="cb-help">This course also carries parts the builder does not edit: {carried.map(carriedName).join("; ")}. They are kept exactly as they are, and a copy of the course leaves them out.</p> : null}
     </section>
 
     <section aria-labelledby={`${id}-lessons`}>

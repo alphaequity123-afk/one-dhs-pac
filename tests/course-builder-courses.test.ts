@@ -2,8 +2,10 @@ import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { BuilderContext } from "@/components/course-builder/context";
 import { CopyDialog, Courses, Versions, versionName, type CoursesProps } from "@/components/course-builder/courses";
-import { newCourse } from "@/lib/courses/builder/draft";
+import { Outline } from "@/components/course-builder/outline";
+import { apply, newCourse, type Draft } from "@/lib/courses/builder/draft";
 import { addCourse, CHANGED_MESSAGE, keepVersion, markDownloaded, memoryStore, ONE_COURSE_MESSAGE, ROOM_MESSAGE, type CourseRecord } from "@/lib/courses/builder/store";
 
 /** The builder's start page, Your courses (components/course-builder/courses.tsx), drawn on the server. */
@@ -110,5 +112,41 @@ describe("a course's versions", () => {
     expect(html).toContain('<dialog class="cb-dialog" aria-labelledby="cb-copy-title">');
     expect(html).toContain('value="Meeting a new colleague (copy)"');
     expect(html).toContain(">Make the copy</button>");
+  });
+});
+
+describe("course details", () => {
+  const details = (draft: Draft) => renderToStaticMarkup(createElement(BuilderContext.Provider, {
+    value: { draft, media: { photos: [], recordings: [], portraits: [], downloads: [] }, edit: () => ({ ok: true, message: "", draft }), say: nothing },
+  }, createElement(Outline, { onOpen: nothing, onDelete: nothing })));
+
+  it("counts the title's characters, and notes a title a catalogue or package would cut", () => {
+    const short = details(newCourse("Meeting a new colleague"));
+    expect(short).toContain("23 characters.");
+    expect(short).not.toContain("100 characters");
+    const long = details(newCourse("A".repeat(120)));
+    expect(long).toContain("120 characters.");
+    expect(long).toContain("Some learning system catalogues cut titles longer than 100 characters");
+    const longest = details(newCourse("A".repeat(210)));
+    expect(longest).toContain("200 characters");
+  });
+
+  it("says beside each part where a learner sees it", () => {
+    const html = details(newCourse("Meeting a new colleague"));
+    expect(html).toContain("Short name for the cover and lesson list<span class=\"cb-optional\"> (optional)</span>");
+    expect(html).toContain("Shown under Learning objectives.");
+    expect(html).toContain("Shown under Sources and further reading.");
+    expect(html).toContain("Shown under About the course.");
+  });
+
+  it("offers three cover layouts, beside the title to begin with, and no colour or font to choose", () => {
+    const draft = newCourse("Meeting a new colleague");
+    const html = details(draft);
+    expect(html).toContain("<legend>Cover layout</legend>");
+    const radios = (markup: string) => [...markup.matchAll(/<input type="radio"[^>]*>/g)].map(m => [/value="(\w+)"/.exec(m[0])![1], /checked/.test(m[0])]);
+    expect(radios(html)).toEqual([["beside", true], ["above", false], ["none", false]]);
+    const above = apply(draft, { type: "set", target: { at: "course" }, path: ["coverLayout"], value: "above" }).draft;
+    expect(radios(details(above))).toEqual([["beside", false], ["above", true], ["none", false]]);
+    expect(html).not.toMatch(/type="color"|font/i);
   });
 });
