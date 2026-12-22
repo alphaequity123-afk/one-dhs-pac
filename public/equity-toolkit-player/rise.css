@@ -194,7 +194,8 @@ html.rise .rz-option input { flex: none; width: 22px; height: 22px; min-height: 
 .rz-option:has(input:checked) { background: #eaf2f8; }
 .rz-option:has(input:disabled) { cursor: default; }
 .rz-choose { margin: 10px 0 0; font-size: 16px; color: #8a3b00; text-align: center; }
-.rz-choose:empty { display: none; }
+/* Status lines stay in the page while empty (never display: none), so screen readers read their first message too. */
+.rz-choose:empty { margin: 0; }
 html.rise .rz-submit { display: block; min-width: 170px; margin: 30px auto 0; }
 .rz-result { margin-top: 28px; padding: 24px 28px; border-left: 5px solid #b5651d; background: #fdf4ea; font-size: 16px; }
 .rz-result.rz-good { border-left-color: var(--dhs-navy); background: #eaf2f8; }
@@ -203,18 +204,21 @@ html.rise .rz-result:focus-visible { outline: 3px solid #036fa5; }
 .rz-verdict { font-weight: 750; color: var(--dhs-navy); font-size: 18px; }
 html.rise .rz-try { margin-top: 18px; }
 
-/* Sorting: the card on top, the navy piles under it. A card in the wrong pile comes back. */
-.rz-deck { width: min(380px, 100%); margin: 0 auto 30px; padding: 26px 28px; background: #fff; box-shadow: 0 4px 16px #00000014; text-align: center; }
+/* Sorting: the card on top, the navy piles under it. The card can be dragged onto a pile with a mouse, a finger or a
+   pen, or put on one with the pile's button; a card on the wrong pile comes back. */
+.rz-deck { width: min(380px, 100%); margin: 0 auto 30px; text-align: center; }
+.rz-drag { position: relative; padding: 26px 28px; background: #fff; box-shadow: 0 4px 16px #00000014; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+.rz-drag.rz-dragging { z-index: 3; cursor: grabbing; box-shadow: 0 12px 30px #00000038; }
 .rz-count { margin: 0 0 10px; color: #3d4d5a; font-size: 14px; font-weight: 650; }
 .rz-card-text { margin: 0; color: var(--rz-text); font-size: 17px; font-weight: 600; line-height: 1.5; }
 html.rise .rz-card-text:focus { outline: 0; }
 .rz-how { margin: 14px 0 0; color: #3d4d5a; font-size: 15px; }
-.rz-said { margin: 12px 0 0; color: var(--dhs-navy); font-size: 15px; font-weight: 600; }
-.rz-said:empty { display: none; }
+/* Room for one line is kept, so the piles do not jump when a message comes and goes. */
+.rz-said { min-height: 1.5em; margin: 12px 0 0; color: var(--dhs-navy); font-size: 15px; font-weight: 600; line-height: 1.5; }
 .rz-piles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 24px; }
 @container (min-width: 1000px) { .rz-piles { margin-inline: -60px; } }
 html.rise .rz-pile button { display: grid; place-items: center; width: 100%; min-height: 160px; padding: 20px; border: 0; border-radius: 0; background: var(--dhs-navy); color: #fff; font-size: 17px; font-weight: 700; line-height: 1.35; text-align: center; box-shadow: 0 4px 16px #00000014; }
-html.rise .rz-pile button:hover:not(:disabled) { box-shadow: inset 0 0 0 5px var(--dhs-green); background: var(--dhs-navy); }
+html.rise .rz-pile button:hover:not(:disabled), html.rise .rz-pile.rz-over button { box-shadow: inset 0 0 0 5px var(--dhs-green); background: var(--dhs-navy); }
 html.rise .rz-pile button:disabled { cursor: default; }
 html.rise .rz-pile ul { list-style: none; margin: 10px 0 0; padding: 0; }
 html.rise .rz-pile li { margin: 0 0 8px; padding: 10px 12px; background: #fff; font-size: 15px; line-height: 1.45; }
@@ -296,4 +300,9 @@ html.rise :is(.rz-on-band, .rz-impact) a { color: #fff; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html.rise .rz-card { transition: background-color 0.15s; }
+  /* A card dropped anywhere but its pile slides back to the deck; with less motion asked for, it is simply back. */
+  .rz-drag.rz-return { transition: transform 0.2s ease-out; }
+}
+@media (forced-colors: active) {
+  html.rise .rz-pile.rz-over button { outline: 3px solid Highlight; outline-offset: -6px; }
 }

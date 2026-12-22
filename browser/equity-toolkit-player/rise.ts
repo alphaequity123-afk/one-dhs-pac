@@ -51,9 +51,11 @@ function riseBlock(b: RiseBlock,id: string,l: RiseLesson){
  <div class="rz-dots" role="group" aria-label="Go to a card">${cards.map((x,k)=>`<button data-go="${k}" aria-label="${esc(label(k))}" ${k?'':'aria-current="step"'}>${name(k)}</button>`).join('')}</div></div>`}
  case 'check':return `<form class="rz-check" data-right="${esc(b.right||'')}" data-wrong="${esc(b.wrong||'')}"><fieldset><legend>${riseInline(b.question)}</legend>${b.options.map((o,k)=>`<label class="rz-option"><input type="radio" name="${id}" value="${k}" data-good="${o.correct?1:0}" data-feedback="${esc(o.feedback||'')}"><span>${riseInline(o.text)}</span></label>`).join('')}</fieldset>
  <p class="rz-choose" role="status"></p><button class="rz-submit">Submit</button><div class="rz-result" tabindex="-1" hidden></div></form>`;
+ // Sorting: the card on top (it can be dragged onto a pile), a status line, and a button for each pile, named
+ // "Put in <pile>", which does the same from the keyboard or a screen reader.
  case 'sorting':return `<div class="rz-sort" data-cards="${esc(JSON.stringify(b.cards))}">
- <div class="rz-deck"><p class="rz-count"></p><p class="rz-card-text" tabindex="-1"></p><p class="rz-how">Choose the pile this card belongs in.</p><p class="rz-said" role="status"></p></div>
- <div class="rz-piles" role="group" aria-label="Piles: choose the one this card belongs in">${b.piles.map((p,k)=>`<div class="rz-pile"><button data-pile="${k}">${riseInline(p)}</button><ul aria-label="${esc(p)}"></ul></div>`).join('')}</div>
+ <div class="rz-deck"><div class="rz-drag"><p class="rz-count"></p><p class="rz-card-text" tabindex="-1"></p></div><p class="rz-how">Choose the pile this card belongs in.</p><p class="rz-said" role="status"></p></div>
+ <div class="rz-piles" role="group" aria-label="Piles">${b.piles.map((p,k)=>`<div class="rz-pile"><button data-pile="${k}"><span class="rz-hidden">Put in </span>${riseInline(p)}</button><ul aria-label="${esc(p)}"></ul></div>`).join('')}</div>
  <div class="rz-sorted" hidden><p tabindex="-1">Every card is sorted.</p><button class="rz-again">Start again</button></div></div>`;
  case 'continue':return '';
  case 'attachment':return `<a class="rz-file" href="${esc(b.href)}" download><span class="rz-file-name">${esc(b.name)}</span><span class="rz-file-about">${b.type==='Word'?'Word document':'PDF'}, ${b.pages} ${b.pages===1?'page':'pages'}</span><span class="rz-file-get">Download</span></a>`;
@@ -93,7 +95,7 @@ function riseCover(){
 /** A lesson: the course's lessons at the side, the navy title, every block in order, the way to the tool, then the next lesson. */
 function riseLesson(n: number){
  const course=riseCourse(),lessons=course.lessons,l=lessons[n-1];
- activeLesson=n;state.started=true;state.lesson=n;persist();
+ activeLesson=n;state.started=true;state.lesson=n;persist();riseHeld=null;
  const blocks=l.blocks.map((b,i)=>b.kind==='continue'?'':`<section class="rz-block rz-k-${b.kind}${RISE_BACKGROUND[b.kind]?' rz-on-'+RISE_BACKGROUND[b.kind]:''}"><div class="rz-inner">${riseBlock(b,`rz-${n}-${i+1}`,l)}</div></section>`).join('');
  const whole=l.atWork.toolStep===1&&(n<4||n===lessons.length),go=whole?'Open the analysis tool':`Open step ${l.atWork.toolStep} in the analysis tool`;
  const also=(l.atWork.also||[]).map(x=>x.href==='/minnesota-communities'?'<a href="#briefs">Cultural briefs</a>':external(x.label,x.href)).join('');
@@ -121,35 +123,126 @@ function riseLesson(n: number){
  }
 }
 
-/** Sorting, one card at a time as in Rise: choose the pile it belongs in; a card in the wrong pile comes back. */
+/** Words as a reader sees them, without the marks for bold and links: status lines are plain text. */
+const risePlain=(t: string)=>t.replace(/\*\*/g,'').replace(/\[([^\][]+)\]\((https:\/\/[^)\s]+)\)/g,'$1');
+
+/**
+ * Writes a status line (role=status) so that screen readers read it out, even when it repeats the last one word for
+ * word: the line is emptied first and filled again a moment later. `heard` is read out but not shown, for words that
+ * are already on the screen. The line stays in the page while empty, so its first message is read too.
+ */
+function riseSay(line: HTMLElement,said: string,heard=''){
+ const html=esc(said)+(heard?`<span class="rz-hidden"> ${esc(heard)}</span>`:'');
+ clearTimeout(Number(line.dataset.later));
+ if(html&&line.innerHTML===html){line.textContent='';line.dataset.later=String(setTimeout(()=>{line.innerHTML=html},150))}
+ else line.innerHTML=html;
+}
+
+/** A sorting card and the number of the pile it belongs in. */
+type RiseCard={text: string,pile: number};
+const riseCards=(box: HTMLElement)=>JSON.parse(box.dataset.cards!) as RiseCard[];
+
+/**
+ * Putting the card on top of the deck (number `at`) on a pile, by its button or by dragging the card there: whether it
+ * belongs there, where the deck is then, and the words for the status line. A card on the wrong pile stays on top. The
+ * words never name a pile, and nothing is counted: `said` is shown and read out; `heard`, read out only, gives the next
+ * card's words, so a screen reader user at the pile buttons knows what to sort next.
+ */
+function riseSortStep(cards: RiseCard[],at: number,pile: number){
+ if(cards[at].pile!==pile)return {right:false,at,done:false,said:'This card goes in another pile.',heard:''};
+ const next=at+1;
+ if(next>=cards.length)return {right:true,at:next,done:true,said:'',heard:''};
+ return {right:true,at:next,done:false,said:'Sorted.',heard:`Card ${next+1} of ${cards.length}: ${risePlain(cards[next].text)}`};
+}
+
+/** Sorting, one card at a time as in Rise: put each card on the pile it belongs in; a card on the wrong pile comes back. */
 function riseSortStart(box: HTMLElement){
- const cards=JSON.parse(box.dataset.cards!) as {text: string,pile: number}[];
  box.dataset.at='0';
  for(const list of $$('.rz-pile ul',box))list.innerHTML='';
- $('.rz-deck',box).hidden=false;$('.rz-sorted',box).hidden=true;$('.rz-said',box).textContent='';
+ $('.rz-deck',box).hidden=false;$('.rz-sorted',box).hidden=true;riseSay($('.rz-said',box),'');
  for(const btn of $$<HTMLButtonElement>('[data-pile]',box))btn.disabled=false;
- riseSortShow(box,cards);
+ riseSortShow(box);
 }
-function riseSortShow(box: HTMLElement,cards: {text: string,pile: number}[]){
- const at=Number(box.dataset.at);
+function riseSortShow(box: HTMLElement){
+ const cards=riseCards(box),at=Number(box.dataset.at);
  $('.rz-count',box).textContent=`Card ${at+1} of ${cards.length}`;
  $('.rz-card-text',box).innerHTML=riseInline(cards[at].text);
 }
+/** The card on top goes on a pile, from the pile's button or by a drop. Returns whether it belonged there. */
 function riseSortChoose(box: HTMLElement,pile: number){
- const cards=JSON.parse(box.dataset.cards!) as {text: string,pile: number}[],at=Number(box.dataset.at),card=cards[at];
- const name=$$('[data-pile]',box)[pile].textContent;
- if(card.pile!==pile){$('.rz-said',box).textContent=`Not ${name}. Try another pile.`;return}
- $$('.rz-pile ul',box)[pile].insertAdjacentHTML('beforeend',`<li>${riseInline(card.text)}</li>`);
- if(at+1<cards.length){box.dataset.at=String(at+1);$('.rz-said',box).textContent=`Correct: ${name}. Next card.`;riseSortShow(box,cards);return}
- $('.rz-said',box).textContent='';$('.rz-deck',box).hidden=true;
+ const cards=riseCards(box),at=Number(box.dataset.at),step=riseSortStep(cards,at,pile);
+ riseSay($('.rz-said',box),step.said,step.heard);
+ if(!step.right)return false;
+ $$('.rz-pile ul',box)[pile].insertAdjacentHTML('beforeend',`<li>${riseInline(cards[at].text)}</li>`);
+ box.dataset.at=String(step.at);
+ if(!step.done){riseSortShow(box);return true}
+ $('.rz-deck',box).hidden=true;
  for(const btn of $$<HTMLButtonElement>('[data-pile]',box))btn.disabled=true;
  const done=$('.rz-sorted',box);done.hidden=false;$('p',done).focus();
+ return true;
+}
+
+/**
+ * Dragging the card onto a pile with a mouse, a finger or a pen (pointer events). Letting go over a pile does exactly
+ * what that pile's button does; anywhere else, or with Escape, the card goes back to the deck.
+ */
+let riseHeld: {box: HTMLElement,card: HTMLElement,pointer: number,x: number,y: number,top: number,lastX: number,lastY: number,moved: boolean,over: number,frame: number} | null=null;
+/** Set for the moment after a drag, so a click the browser sends on release cannot also press a pile's button. */
+let riseDragged=false;
+/** The number of the pile whose box (as getBoundingClientRect gives it) holds a point on the screen, or -1. */
+function risePileAt(boxes: {left: number,top: number,right: number,bottom: number}[],x: number,y: number){
+ return boxes.findIndex(r=>x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom);
+}
+function riseDragStart(e: PointerEvent){
+ const card=(e.target as Element).closest<HTMLElement>('.rz-drag');
+ if(!card||riseHeld||!e.isPrimary||e.button!==0)return;
+ const box=card.closest<HTMLElement>('.rz-sort')!;
+ if($('.rz-deck',box).hidden)return;
+ e.preventDefault();
+ card.setPointerCapture(e.pointerId);
+ card.classList.remove('rz-return');
+ riseHeld={box,card,pointer:e.pointerId,x:e.clientX,y:e.clientY,top:scrollY,lastX:e.clientX,lastY:e.clientY,moved:false,over:-1,frame:0};
+}
+function riseDragMove(e: PointerEvent){
+ const held=riseHeld;if(!held||e.pointerId!==held.pointer)return;
+ held.lastX=e.clientX;held.lastY=e.clientY;
+ // A small movement is still a press, not a drag.
+ if(!held.moved&&Math.hypot(e.clientX-held.x,e.clientY-held.y)<6)return;
+ if(!held.moved){held.moved=true;held.card.classList.add('rz-dragging');held.frame=requestAnimationFrame(riseDragScroll)}
+ risePlace(held);
+}
+/** Keeps the card under the pointer and marks the pile it is over. */
+function risePlace(held: NonNullable<typeof riseHeld>){
+ held.card.style.transform=`translate(${held.lastX-held.x}px,${held.lastY-held.y+scrollY-held.top}px)`;
+ const piles=$$('.rz-pile',held.box),over=risePileAt(piles.map(p=>p.getBoundingClientRect()),held.lastX,held.lastY);
+ if(over!==held.over){piles.forEach((p,k)=>p.classList.toggle('rz-over',k===over));held.over=over}
+}
+/** While the card is held near the top or bottom of the window the page scrolls, so every pile can be reached on a phone. */
+function riseDragScroll(){
+ const held=riseHeld;if(!held)return;
+ const edge=Math.min(64,innerHeight/6),step=held.lastY>innerHeight-edge?14:held.lastY<edge?-14:0;
+ if(step){scrollBy({top:step,behavior:'instant'});risePlace(held)}
+ held.frame=requestAnimationFrame(riseDragScroll);
+}
+function riseDragEnd(e: Event,drop: boolean){
+ const held=riseHeld;if(!held||('pointerId' in e&&e.pointerId!==held.pointer))return;
+ riseHeld=null;cancelAnimationFrame(held.frame);
+ if(held.card.hasPointerCapture(held.pointer))held.card.releasePointerCapture(held.pointer);
+ for(const p of $$('.rz-pile',held.box))p.classList.remove('rz-over');
+ held.card.classList.remove('rz-dragging');
+ if(!held.moved)return;
+ riseDragged=true;setTimeout(()=>{riseDragged=false});
+ const sorted=drop&&held.over>=0&&riseSortChoose(held.box,held.over);
+ // A sorted card's place is taken at once by the next card; one that was not sorted slides back to the deck (rise.css
+ // slides it only for people who have not asked for less motion).
+ if(!sorted)held.card.classList.add('rz-return');
+ held.card.style.transform='';
 }
 
 /** One set of handlers for every block on a lesson page. */
 function riseWire(view: HTMLElement){
  view.addEventListener('click',e=>{
- const btn=(e.target as Element).closest<HTMLButtonElement>('button');if(!btn)return;
+ const btn=(e.target as Element).closest<HTMLButtonElement>('button');if(!btn||riseDragged)return;
  if(btn.matches('.rz-turn')){
  const card=btn.closest<HTMLElement>('.rz-card')!,turned=btn.getAttribute('aria-expanded')!=='true';
  btn.setAttribute('aria-expanded',turned);card.classList.toggle('rz-turned',turned);
@@ -167,6 +260,13 @@ function riseWire(view: HTMLElement){
  else if(btn.matches('.rz-again')){const box=btn.closest<HTMLElement>('.rz-sort')!;riseSortStart(box);$('.rz-card-text',box).focus()}
  });
  view.addEventListener('submit',e=>{if((e.target as Element).matches('.rz-check')){e.preventDefault();riseAnswer(e.target as HTMLFormElement)}});
+ view.addEventListener('pointerdown',riseDragStart);
+ view.addEventListener('pointermove',riseDragMove);
+ view.addEventListener('pointerup',e=>riseDragEnd(e,true));
+ view.addEventListener('pointercancel',e=>riseDragEnd(e,false));
+ view.addEventListener('lostpointercapture',e=>riseDragEnd(e,false));
+ // Escape puts a held card back, wherever the focus is while the card is held.
+ view.ownerDocument.addEventListener('keydown',e=>{if(e.key==='Escape'&&riseHeld)riseDragEnd(e,false)});
  view.addEventListener('keydown',e=>{
  const tab=(e.target as Element).closest<HTMLButtonElement>('[role=tab]');if(!tab)return;
  const tabs=$$<HTMLButtonElement>('[role=tab]',tab.parentElement!),k=tabs.indexOf(tab);
@@ -191,8 +291,8 @@ function riseGo(box: HTMLElement,to: number,focus: boolean){
 }
 function riseAnswer(form: HTMLFormElement){
  const chosen=$<HTMLInputElement>('input:checked',form),note=$('.rz-choose',form);
- if(!chosen){note.textContent='Choose an answer, then press Submit.';return}
- note.textContent='';
+ if(!chosen){riseSay(note,'Choose an answer, then press Submit.');return}
+ riseSay(note,'');
  const good=chosen.dataset.good==='1',words=chosen.dataset.feedback||(good?form.dataset.right:form.dataset.wrong)||'';
  for(const input of $$<HTMLInputElement>('input',form))input.disabled=true;
  $('.rz-submit',form).hidden=true;

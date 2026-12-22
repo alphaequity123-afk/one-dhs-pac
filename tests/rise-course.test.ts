@@ -432,6 +432,165 @@ describe("what a reader sees in each Rise block, as rise.ts draws it", () => {
   });
 });
 
+describe("sorting: a card goes on a pile by the pile's button or by dragging it there", () => {
+  const rise = loadRisePlayer(course);
+  type Step = { right: boolean; at: number; done: boolean; said: string; heard: string };
+  const step = (cards: unknown, at: number, pile: number) => ({ ...(rise.riseSortStep(cards, at, pile) as Step) });
+  const sorts = course.lessons.flatMap((lesson, n) => lesson.blocks.flatMap((block, b) =>
+    block.kind === "sorting" ? [{ title: lesson.title, block, html: String(rise.riseBlock(block, `rz-${n + 1}-${b + 1}`, lesson)) }] : []));
+  const unmarked = (t: string) => t.replace(/\*\*/g, "").replace(/\[([^\][]+)\]\(https:\/\/[^)\s]+\)/g, "$1");
+
+  it("sorts every card of every activity onto its own pile, and keeps a card put on another pile on top", () => {
+    expect(sorts).toHaveLength(10);
+    for (const { title, block } of sorts) {
+      let at = 0;
+      for (const [k, card] of block.cards.entries()) {
+        for (const other of block.piles.keys()) {
+          if (other === card.pile) continue;
+          // The same words for every wrong pile: no pile is named, so no "Not Not a real plan".
+          expect(step(block.cards, at, other), title).toEqual({ right: false, at, done: false, said: "This card goes in another pile.", heard: "" });
+        }
+        const next = step(block.cards, at, card.pile);
+        if (k === block.cards.length - 1) expect(next, title).toEqual({ right: true, at: at + 1, done: true, said: "", heard: "" });
+        // A screen reader at the pile buttons hears the next card's words, which are already on the screen.
+        else expect(next, title).toEqual({ right: true, at: at + 1, done: false, said: "Sorted.", heard: `Card ${k + 2} of ${block.cards.length}: ${unmarked(block.cards[k + 1].text)}` });
+        at = next.at;
+      }
+    }
+  });
+
+  it("names each pile's button \"Put in\" and the pile, and keeps the status line in the page", () => {
+    for (const { title, block, html } of sorts) {
+      for (const [k, pile] of block.piles.entries()) expect(html, title).toContain(`<button data-pile="${k}"><span class="rz-hidden">Put in </span>${pile}</button>`);
+      expect(html).toContain('<div class="rz-piles" role="group" aria-label="Piles">');
+      expect(html).toContain('<div class="rz-deck"><div class="rz-drag"><p class="rz-count"></p><p class="rz-card-text" tabindex="-1"></p></div>');
+      expect(html).toContain('<p class="rz-said" role="status"></p>');
+    }
+    // A status line hidden with display: none while empty is not in the accessibility tree, and the message that
+    // fills it is often not read out. The question's status line is kept the same way.
+    expect(look).not.toMatch(/\.rz-(?:said|choose)[^{]*\{[^}]*display:\s*none/);
+    expect(look).toMatch(/\.rz-drag \{[^}]*touch-action: none;/);
+    // The slide back is motion, so it is only for people who have not asked for less.
+    const transitions = look.match(/[^{}]*\{[^}]*transition:[^}]*\}/g) ?? [];
+    const opening = "@media (prefers-reduced-motion: no-preference) {";
+    for (const rule of transitions.filter(r => r.includes("rz-drag"))) {
+      const before = look.slice(0, look.indexOf(rule)), start = before.lastIndexOf(opening);
+      const between = before.slice(start + opening.length);
+      expect(start, rule).toBeGreaterThan(0);
+      expect(between.split("{").length, rule).toBe(between.split("}").length);
+    }
+    expect(transitions.some(r => r.includes(".rz-drag.rz-return"))).toBe(true);
+  });
+
+  it("reads out a status line again when the same words come twice", () => {
+    const timers: Array<() => void> = [];
+    const player = loadRisePlayer(course, { setTimeout: (run: () => void) => timers.push(run), clearTimeout: () => {} });
+    const line = { innerHTML: "", dataset: {} as Record<string, string>, set textContent(value: string) { this.innerHTML = value; } };
+    player.riseSay(line, "This card goes in another pile.");
+    expect(line.innerHTML).toBe("This card goes in another pile.");
+    expect(timers).toHaveLength(0);
+    // The same words again: emptied now and filled a moment later, so a screen reader hears them a second time.
+    player.riseSay(line, "This card goes in another pile.");
+    expect(line.innerHTML).toBe("");
+    timers.shift()!();
+    expect(line.innerHTML).toBe("This card goes in another pile.");
+    player.riseSay(line, "Sorted.", "Card 2 of 5: Review as needed.");
+    expect(line.innerHTML).toBe('Sorted.<span class="rz-hidden"> Card 2 of 5: Review as needed.</span>');
+  });
+
+  it("finds the pile under the pointer", () => {
+    const boxes = [{ left: 0, top: 300, right: 180, bottom: 460 }, { left: 200, top: 300, right: 380, bottom: 460 }];
+    expect(rise.risePileAt(boxes, 90, 380)).toBe(0);
+    expect(rise.risePileAt(boxes, 380, 460)).toBe(1);
+    expect(rise.risePileAt(boxes, 190, 380)).toBe(-1);
+    expect(rise.risePileAt(boxes, 90, 120)).toBe(-1);
+  });
+
+  /** One sorting activity on a stand-in page: just the parts of the page rise.ts reads and changes. */
+  function page(block: (typeof sorts)[number]["block"]) {
+    let focused: unknown = null;
+    const element = (extra: Record<string, unknown> = {}) => {
+      const classes = new Set<string>();
+      return {
+        hidden: false, disabled: false, innerHTML: "", dataset: {} as Record<string, string>, style: { transform: "" }, items: [] as string[],
+        classList: { add: (c: string) => classes.add(c), remove: (c: string) => classes.delete(c), toggle: (c: string, on: boolean) => (on ? classes.add(c) : classes.delete(c)), contains: (c: string) => classes.has(c) },
+        get textContent() { return this.innerHTML; }, set textContent(value: string) { this.innerHTML = value; },
+        focus() { focused = this; },
+        insertAdjacentHTML(_where: string, html: string) { this.items.push(html); },
+        ...extra,
+      };
+    };
+    const captured = new Set<number>();
+    const box = element(), deck = element(), said = element(), sorted = element({ hidden: true }), done = element();
+    const named: Record<string, ReturnType<typeof element>> = { ".rz-deck": deck, ".rz-said": said, ".rz-sorted": sorted, ".rz-count": element(), ".rz-card-text": element(), p: done };
+    const piles = block.piles.map((_, k) => element({ getBoundingClientRect: () => ({ left: k * 200, right: k * 200 + 180, top: 300, bottom: 460 }) }));
+    const lists = block.piles.map(() => element()), buttons = block.piles.map(() => element());
+    const card = element({
+      closest: (selector: string) => (selector === ".rz-drag" ? card : selector === ".rz-sort" ? box : null),
+      setPointerCapture: (id: number) => captured.add(id), hasPointerCapture: (id: number) => captured.has(id), releasePointerCapture: (id: number) => captured.delete(id),
+    });
+    const all: Record<string, unknown[]> = { ".rz-pile": piles, ".rz-pile ul": lists, "[data-pile]": buttons };
+    const player = loadRisePlayer(course, {
+      $: (selector: string) => named[selector], $$: (selector: string) => all[selector],
+      scrollY: 0, innerHeight: 800, scrollBy: () => {}, requestAnimationFrame: () => 1, cancelAnimationFrame: () => {},
+      setTimeout: (run: () => void) => { run(); return 0; }, clearTimeout: () => {},
+    });
+    box.dataset.cards = JSON.stringify(block.cards);
+    player.riseSortStart(box);
+    const pointer = (x: number, y: number) => ({ target: card, isPrimary: true, button: 0, pointerId: 7, clientX: x, clientY: y, preventDefault() {} });
+    /** Picks the card up at (100, 100), moves it to (x, y) and lets go there. */
+    const drag = (x: number, y: number) => {
+      player.riseDragStart(pointer(100, 100));
+      player.riseDragMove(pointer(x, y));
+      const over = piles.map(p => p.classList.contains("rz-over"));
+      const moved = card.style.transform;
+      player.riseDragEnd(pointer(x, y), true);
+      return { over, moved };
+    };
+    return { player, box, said, lists, piles, card, captured, sorted, drag, focused: () => focused };
+  }
+
+  it("puts a dragged card on the pile it is let go over, with the same words as that pile's button", () => {
+    const { block } = sorts.find(s => s.title === "Step 5: Implementation")!;
+    expect(block.piles).toEqual(["Real plan", "Not a real plan"]);
+    const byDrag = page(block), byButton = page(block);
+    // Card 1 ("Actions are listed, but no one is assigned responsibility.") belongs in "Not a real plan" (pile 2).
+    const first = byDrag.drag(290, 380);
+    expect(first.moved).toBe("translate(190px,280px)");
+    expect(first.over).toEqual([false, true]);
+    expect(byDrag.box.dataset.at).toBe("1");
+    expect(byDrag.lists[1].items).toEqual(["<li>Actions are listed, but no one is assigned responsibility.</li>"]);
+    expect(byDrag.card.style.transform).toBe("");
+    expect(byDrag.card.classList.contains("rz-return")).toBe(false);
+    expect(byDrag.piles.some(p => p.classList.contains("rz-over"))).toBe(false);
+    expect(byDrag.captured.size).toBe(0);
+    byButton.player.riseSortChoose(byButton.box, 1);
+    expect(byDrag.said.innerHTML).toBe(byButton.said.innerHTML);
+    expect(byDrag.said.innerHTML).toBe('Sorted.<span class="rz-hidden"> Card 2 of 5: Each action has a responsible role and a deadline.</span>');
+    // Card 2 belongs in "Real plan": let go over the other pile, it comes back with the button's words.
+    byDrag.drag(290, 380);
+    byButton.player.riseSortChoose(byButton.box, 1);
+    expect(byDrag.box.dataset.at).toBe("1");
+    expect(byDrag.said.innerHTML).toBe("This card goes in another pile.");
+    expect(byDrag.said.innerHTML).toBe(byButton.said.innerHTML);
+    expect(byDrag.card.classList.contains("rz-return")).toBe(true);
+    // Let go over no pile, or barely moved (a press, not a drag): nothing is sorted.
+    byDrag.drag(190, 380);
+    byDrag.drag(102, 103);
+    expect(byDrag.box.dataset.at).toBe("1");
+    // Escape while holding the card puts it back.
+    byDrag.player.riseDragStart({ target: byDrag.card, isPrimary: true, button: 0, pointerId: 7, clientX: 100, clientY: 100, preventDefault() {} });
+    byDrag.player.riseDragMove({ target: byDrag.card, isPrimary: true, button: 0, pointerId: 7, clientX: 90, clientY: 380, preventDefault() {} });
+    byDrag.player.riseDragEnd({ key: "Escape" }, false);
+    expect(byDrag.box.dataset.at).toBe("1");
+    // The rest, dragged onto their own piles, finish the activity.
+    for (const card of block.cards.slice(1)) byDrag.drag(card.pile * 200 + 90, 380);
+    expect(byDrag.sorted.hidden).toBe(false);
+    expect(byDrag.lists.map(l => l.items.length)).toEqual([2, 3]);
+    expect(byDrag.said.innerHTML).toBe("");
+  });
+});
+
 describe("the toolkit page on each front door", () => {
   it("serves One DSD the Rise copy with the DHS header, and keeps the analysis tool beside it", async () => {
     vi.stubEnv("PAC_UNIT", "dsd");
