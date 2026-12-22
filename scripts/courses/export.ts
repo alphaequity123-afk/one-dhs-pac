@@ -2,7 +2,8 @@
  * Make two packages from one course: a web copy anyone can open, and a SCORM 1.2 file for a learning system.
  * Usage: npm run course:export -- <course>     writes dist/courses/<course>-web.zip and <course>-scorm12.zip
  * <course> is the name of its file in data/courses/, without .json, or the path of a course file the course builder
- * saved (<name>.course.json), whose look (block backgrounds) the packages keep. See docs/COURSE-ENGINE.md.
+ * saved (<name>.course.json), whose look (block backgrounds) and own files (photographs, recordings and documents
+ * under /course-media/in-file/) the packages keep. See docs/COURSE-ENGINE.md.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
@@ -10,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { crc32, deflateRawSync } from "node:zlib";
 import { z } from "zod";
 import { inFileName, isInFile, missingProblem } from "../../lib/courses/builder/in-file.ts";
-import { lookProblems, readCourseFile, type Look } from "../../lib/courses/builder/look.ts";
+import { FILE_FORMAT, lookProblems, readCourseFile, type Look } from "../../lib/courses/builder/look.ts";
 import { courseFiles, KIT, packages as makePackages, type Kit } from "../../lib/courses/engine/packages.ts";
 import { course as anyCourse, toolkitCourse, type Course } from "../../lib/courses/schema.ts";
 import { DSD_PUBLIC_ADDRESS } from "../../lib/site-origins.ts";
@@ -51,7 +52,7 @@ export function readSource(name: string, base = root): CourseSource {
     if (!/^[a-z0-9-]+$/.test(id)) throw new Error(`Rename ${name} using only small letters, numbers and hyphens, such as my-course.course.json; the packages are named after it.`);
   } else {
     const folder = join(base, "data/courses");
-    const known = existsSync(folder) ? readdirSync(folder).filter(file => file.endsWith(".json")).map(file => file.slice(0, -5)).sort() : [];
+    const known = existsSync(folder) ? readdirSync(folder).filter(file => file.endsWith(".json") && !file.endsWith(".look.json")).map(file => file.slice(0, -5)).sort() : [];
     if (!known.includes(id)) throw new Error(`There is no course named "${id}". The courses are: ${known.join(", ") || "none yet"}.`);
     if (!/^[a-z0-9-]+$/.test(id)) throw new Error(`Rename data/courses/${id}.json using only small letters, numbers and hyphens; the packages are named after it.`);
   }
@@ -63,6 +64,13 @@ export function readSource(name: string, base = root): CourseSource {
   }
   const file = readCourseFile(data);
   if (!file) throw new Error(`${source} does not hold a course.`);
+  // A course that `npm run course:add` put in data/courses/ keeps its block backgrounds beside it, in <name>.look.json.
+  const lookPath = join(base, `data/courses/${id}.look.json`);
+  if (!isPath(name) && !file.wrapped && existsSync(lookPath)) {
+    const beside = readCourseFile({ format: FILE_FORMAT, course: file.course, look: JSON.parse(readFileSync(lookPath, "utf8")) });
+    if (beside?.lookProblem) throw new Error(`The backgrounds in data/courses/${id}.look.json are not in the form the course builder saves:\n${beside.lookProblem}`);
+    if (beside) file.look = beside.look;
+  }
   if (file.lookProblem) throw new Error(`The backgrounds in ${source} are not in the form the course builder saves:\n${file.lookProblem}`);
   // A course that carries the analysis tool's worksheet (full, scan and mapping) is checked with it, wherever it was saved.
   const schema: z.ZodType<Course> = COURSES.find(entry => entry.source === source)?.schema ?? ("full" in file.course ? toolkitCourse : anyCourse);

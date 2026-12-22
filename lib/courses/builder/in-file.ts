@@ -118,7 +118,7 @@ export function fileEntries(course: unknown, files: Record<string, InFile>): Rec
 /** A name for a file inside the course, from its name on the author's computer and a fingerprint of its bytes. */
 export function nameFor(original: string, type: string, print: string, taken: (name: string) => boolean = () => false): string {
   const ending = FILE_TYPES[type]?.ending ?? "bin";
-  const stem = original.replace(/\.[^.]*$/, "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 50).replace(/-+$/, "") || "file";
+  const stem = original.replace(/\.[^.]*$/, "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 50).replace(/-+$/, "") || "file";
   const short = print.replace(/[^a-z0-9]/g, "").slice(0, 8) || "0";
   let name = `${stem}-${short}.${ending}`;
   for (let n = 2; taken(name); n++) name = `${stem}-${short}-${n}.${ending}`;

@@ -8,6 +8,7 @@
  * course, in the single draft the builder kept before it had a list (`course-builder-draft-v1`).
  */
 import { carriedName, carriedParts, openFile, toFile, withoutCarried, type CourseFile, type Draft } from "./draft";
+import { toBase64, usedNames, type FileEntry, type InFile } from "./in-file";
 
 /** The single draft the builder kept before it kept a list of courses. */
 export const DRAFT_KEY = "course-builder-draft-v1";
@@ -37,8 +38,24 @@ export type CourseRecord = {
   fingerprint: string;
   /** Fingerprint of the course file when it was last downloaded. */
   downloaded?: string;
-  /** Photographs, recordings and files the author added to this course. Filled by a later step; empty for now. */
-  media: Record<string, unknown>;
+};
+
+/**
+ * A photograph, recording or document an author added to a course, as this browser keeps it: beside the course, in a
+ * store of its own, so keeping the course after each change does not write every file again. A file's name in the
+ * course (`file`) ends with the start of its fingerprint, so a changed file is a new name and the course's own words
+ * change with it.
+ */
+export type KeptFile = {
+  course: string;
+  /** Its name under /course-media/in-file/. */
+  file: string;
+  type: string;
+  /** Its name on the author's computer. */
+  name: string;
+  data: Blob;
+  /** Fingerprint (SHA-256) of its bytes. */
+  print: string;
 };
 
 /** Why a version was kept automatically. */
@@ -70,27 +87,44 @@ export interface CourseStore {
   listVersions(id: string): Promise<VersionRecord[]>;
   putVersion(version: VersionRecord): Promise<void>;
   removeVersion(id: string, time: number): Promise<void>;
+  /** The files kept with a course, or with every course when no course is named. */
+  listFiles(id?: string): Promise<KeptFile[]>;
+  putFile(file: KeptFile): Promise<void>;
+  removeFile(id: string, file: string): Promise<void>;
   /** How many courses the store can keep: one where the browser has no IndexedDB. */
   readonly capacity: number;
+  /** False where files are kept for this visit only (a browser that keeps one course). */
+  readonly keepsFiles: boolean;
 }
 
 const newestFirst = <T extends { changed?: number; time?: number }>(a: T, b: T) => (b.changed ?? b.time ?? 0) - (a.changed ?? a.time ?? 0);
+const byName = (a: KeptFile, b: KeptFile) => a.course.localeCompare(b.course) || a.file.localeCompare(b.file);
 const copy = <T>(value: T): T => structuredClone(value);
 
 /** A store that keeps courses in memory only: for the tests, and on a shared device. */
 export function memoryStore(): CourseStore {
   const courses = new Map<string, CourseRecord>();
   const versions = new Map<string, VersionRecord>();
-  const key = (id: string, time: number) => JSON.stringify([id, time]);
+  const files = new Map<string, KeptFile>();
+  const key = (id: string, time: number | string) => JSON.stringify([id, time]);
   return {
     capacity: Infinity,
+    keepsFiles: true,
     list: async () => [...courses.values()].map(copy).sort(newestFirst),
     get: async id => courses.has(id) ? copy(courses.get(id)!) : undefined,
     put: async record => { courses.set(record.id, copy(record)); },
-    remove: async id => { courses.delete(id); for (const [k, v] of versions) if (v.course === id) versions.delete(k); },
+    remove: async id => {
+      courses.delete(id);
+      for (const [k, v] of versions) if (v.course === id) versions.delete(k);
+      for (const [k, v] of files) if (v.course === id) files.delete(k);
+    },
     listVersions: async id => [...versions.values()].filter(v => v.course === id).map(copy).sort(newestFirst),
     putVersion: async version => { versions.set(key(version.course, version.time), copy(version)); },
     removeVersion: async (id, time) => { versions.delete(key(id, time)); },
+    // A file's bytes never change, so the same Blob is handed out rather than a copy of it.
+    listFiles: async id => [...files.values()].filter(f => id === undefined || f.course === id).map(f => ({ ...f })).sort(byName),
+    putFile: async file => { files.set(key(file.course, file.file), { ...file }); },
+    removeFile: async (id, file) => { files.delete(key(id, file)); },
   };
 }
 
@@ -102,64 +136,75 @@ const finished = (transaction: IDBTransaction) => new Promise<void>((resolve, re
 });
 
 /**
- * The store the browser keeps between visits: one IndexedDB database with a `courses` store, keyed by course id, and
- * a `versions` store, keyed by course id and time.
+ * The store the browser keeps between visits: one IndexedDB database with a `courses` store, keyed by course id; a
+ * `versions` store, keyed by course id and time; and (since version 2 of the database) a `files` store for the
+ * photographs, recordings and documents an author adds, keyed by course id and the file's name.
  */
 export async function indexedDbStore(factory: IDBFactory = indexedDB): Promise<CourseStore> {
-  const opening = factory.open(DATABASE, 1);
+  const opening = factory.open(DATABASE, 2);
   opening.onupgradeneeded = () => {
     const db = opening.result;
     if (!db.objectStoreNames.contains("courses")) db.createObjectStore("courses", { keyPath: "id" });
     if (!db.objectStoreNames.contains("versions")) db.createObjectStore("versions", { keyPath: ["course", "time"] });
+    if (!db.objectStoreNames.contains("files")) db.createObjectStore("files", { keyPath: ["course", "file"] });
   };
   const db = await done(opening);
   const of = (id: string) => IDBKeyRange.bound([id, -Infinity], [id, Infinity]);
+  const named = (id: string) => IDBKeyRange.bound([id, ""], [id, "\uffff"]);
   const write = async (names: string[], act: (t: IDBTransaction) => void) => { const t = db.transaction(names, "readwrite"); act(t); await finished(t); };
   return {
     capacity: Infinity,
+    keepsFiles: true,
     list: async () => (await done(db.transaction("courses").objectStore("courses").getAll()) as CourseRecord[]).sort(newestFirst),
     get: async id => await done(db.transaction("courses").objectStore("courses").get(id)) as CourseRecord | undefined,
     put: record => write(["courses"], t => { t.objectStore("courses").put(record); }),
-    remove: id => write(["courses", "versions"], t => { t.objectStore("courses").delete(id); t.objectStore("versions").delete(of(id)); }),
+    remove: id => write(["courses", "versions", "files"], t => { t.objectStore("courses").delete(id); t.objectStore("versions").delete(of(id)); t.objectStore("files").delete(named(id)); }),
     listVersions: async id => (await done(db.transaction("versions").objectStore("versions").getAll(of(id))) as VersionRecord[]).sort(newestFirst),
     putVersion: version => write(["versions"], t => { t.objectStore("versions").put(version); }),
     removeVersion: (id, time) => write(["versions"], t => { t.objectStore("versions").delete([id, time]); }),
+    listFiles: async id => (await done(db.transaction("files").objectStore("files").getAll(id === undefined ? undefined : named(id))) as KeptFile[]).sort(byName),
+    putFile: file => write(["files"], t => { t.objectStore("files").put(file); }),
+    removeFile: (id, file) => write(["files"], t => { t.objectStore("files").delete([id, file]); }),
   };
 }
 
 type Storage = { getItem(key: string): string | null; setItem(key: string, value: string): void; removeItem(key: string): void };
-type Envelope = { file?: unknown; openedOrder?: string[]; id?: string; changed?: number; fingerprint?: string; downloaded?: string; media?: Record<string, unknown> };
+type Envelope = { file?: unknown; openedOrder?: string[]; id?: string; changed?: number; fingerprint?: string; downloaded?: string };
 
 /**
  * Where the browser has no IndexedDB: the one draft the builder kept before (`course-builder-draft-v1`), as one course.
- * Versions are kept for this visit only.
+ * Versions, and the files an author adds, are kept for this visit only: local storage has no room for them.
  */
 export function singleDraftStore(storage: Storage): CourseStore {
-  const versions = memoryStore();
+  const visit = memoryStore();
   const read = (): CourseRecord | undefined => {
     let envelope: Envelope;
     try { envelope = JSON.parse(storage.getItem(DRAFT_KEY) ?? "null") as Envelope; } catch { return undefined; }
     if (!envelope) return undefined;
-    const opened = openFile(envelope.file);
+    const opened = openFile(envelope.file, { kept: true });
     if (!opened.ok) return undefined;
     const file = toFile(opened.draft);
     return {
       id: envelope.id ?? "kept-course", file, ...(envelope.openedOrder ? { openedOrder: envelope.openedOrder } : {}), ...counts(file),
-      changed: envelope.changed ?? 0, fingerprint: envelope.fingerprint ?? "", ...(envelope.downloaded ? { downloaded: envelope.downloaded } : {}), media: envelope.media ?? {},
+      changed: envelope.changed ?? 0, fingerprint: envelope.fingerprint ?? "", ...(envelope.downloaded ? { downloaded: envelope.downloaded } : {}),
     };
   };
   return {
     capacity: 1,
+    keepsFiles: false,
     list: async () => { const one = read(); return one ? [one] : []; },
     get: async id => { const one = read(); return one?.id === id ? one : undefined; },
     put: async record => {
-      const envelope: Envelope = { file: record.file, openedOrder: record.openedOrder, id: record.id, changed: record.changed, fingerprint: record.fingerprint, downloaded: record.downloaded, media: record.media };
+      const envelope: Envelope = { file: record.file, openedOrder: record.openedOrder, id: record.id, changed: record.changed, fingerprint: record.fingerprint, downloaded: record.downloaded };
       storage.setItem(DRAFT_KEY, JSON.stringify(envelope));
     },
-    remove: async id => { if (read()?.id === id) storage.removeItem(DRAFT_KEY); await versions.remove(id); },
-    listVersions: id => versions.listVersions(id),
-    putVersion: version => versions.putVersion(version),
-    removeVersion: (id, time) => versions.removeVersion(id, time),
+    remove: async id => { if (read()?.id === id) storage.removeItem(DRAFT_KEY); await visit.remove(id); },
+    listVersions: id => visit.listVersions(id),
+    putVersion: version => visit.putVersion(version),
+    removeVersion: (id, time) => visit.removeVersion(id, time),
+    listFiles: id => visit.listFiles(id),
+    putFile: file => visit.putFile(file),
+    removeFile: (id, file) => visit.removeFile(id, file),
   };
 }
 
@@ -177,8 +222,47 @@ export function counts(file: CourseFile) {
   return { title: file.course.title, lessons: file.course.lessons.length, blocks: file.course.lessons.reduce((sum, lesson) => sum + lesson.blocks.length, 0) };
 }
 
-/** The words of the course file "Download the course file" saves: the file with the course's id. */
-export const fileText = (id: string, file: CourseFile) => JSON.stringify({ format: file.format, version: file.version, id, course: file.course, look: file.look }, null, 2) + "\n";
+/**
+ * The words of the course file "Download the course file" saves: the file with the course's id, and the files the
+ * course uses (`media`). Without `media`, the words a fingerprint is taken of: a file's name in the course changes
+ * with its bytes, so the course's own words show any change to its files.
+ */
+export const fileText = (id: string, file: CourseFile, media?: Record<string, FileEntry>) =>
+  JSON.stringify({ format: file.format, version: file.version, id, course: file.course, look: file.look, ...(media ? { media } : {}) }, null, 2) + "\n";
+
+/** The files a course uses, with their bytes: what a downloaded course file holds. */
+export async function filesOf(course: unknown, kept: KeptFile[]): Promise<Record<string, InFile>> {
+  const used = new Set(usedNames(course));
+  const files: Record<string, InFile> = {};
+  for (const item of kept) if (used.has(item.file)) files[item.file] = { type: item.type, name: item.name, data: new Uint8Array(await item.data.arrayBuffer()) };
+  return files;
+}
+
+/** The whole course file a person downloads, with every file the course uses in base64. */
+export async function downloadText(id: string, file: CourseFile, kept: KeptFile[]): Promise<string> {
+  const files = await filesOf(file.course, kept);
+  const media = Object.fromEntries(usedNames(file.course).flatMap(name => files[name] ? [[name, { type: files[name].type, name: files[name].name, data: toBase64(files[name].data) }]] : []));
+  return fileText(id, file, media);
+}
+
+/** A file as this browser keeps it, from its bytes. */
+export async function keptFile(course: string, file: string, from: InFile): Promise<KeptFile> {
+  return { course, file, type: from.type, name: from.name, data: new Blob([from.data as Uint8Array<ArrayBuffer>], { type: from.type }), print: await bytesPrint(from.data) };
+}
+
+/** Keeps the files a course file brought with it, beside the course. */
+export async function keepFiles(store: CourseStore, course: string, files: Record<string, InFile>): Promise<void> {
+  for (const [name, from] of Object.entries(files)) await store.putFile(await keptFile(course, name, from));
+}
+
+/** A SHA-256 fingerprint of a file's bytes. */
+export async function bytesPrint(bytes: Uint8Array): Promise<string> {
+  const subtle = globalThis.crypto?.subtle;
+  if (subtle) return [...new Uint8Array(await subtle.digest("SHA-256", bytes as Uint8Array<ArrayBuffer>))].map(byte => byte.toString(16).padStart(2, "0")).join("");
+  let hash = 2166136261;
+  for (let i = 0; i < bytes.length; i++) hash = Math.imul(hash ^ bytes[i], 16777619) >>> 0;
+  return `${hash.toString(16).padStart(8, "0")}${bytes.length.toString(16)}`;
+}
 
 /** The name a downloaded course file is given. */
 export const fileName = (title: string) => `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "course"}.course.json`;
@@ -210,17 +294,17 @@ export function fileId(value: unknown): string | undefined {
 }
 
 /** A course as it is kept, from a draft. */
-export async function recordOf(id: string, draft: Draft, keep: Partial<Pick<CourseRecord, "downloaded" | "media">> = {}, now = Date.now()): Promise<CourseRecord> {
+export async function recordOf(id: string, draft: Draft, keep: Partial<Pick<CourseRecord, "downloaded">> = {}, now = Date.now()): Promise<CourseRecord> {
   const file = toFile(draft);
   return {
     id, file, ...(draft.openedOrder ? { openedOrder: draft.openedOrder } : {}), ...counts(file), changed: now,
-    fingerprint: await fingerprint(fileText(id, file)), ...(keep.downloaded ? { downloaded: keep.downloaded } : {}), media: keep.media ?? {},
+    fingerprint: await fingerprint(fileText(id, file)), ...(keep.downloaded ? { downloaded: keep.downloaded } : {}),
   };
 }
 
-/** The draft to write in, from a kept course or version. */
+/** The draft to write in, from a kept course or version. Its files are kept beside it, in the store. */
 export function draftOf(kept: Pick<CourseRecord, "file" | "openedOrder">): Draft | null {
-  const opened = openFile(kept.file);
+  const opened = openFile(kept.file, { kept: true });
   if (!opened.ok) return null;
   return kept.openedOrder ? { ...opened.draft, openedOrder: kept.openedOrder } : opened.draft;
 }
@@ -246,7 +330,7 @@ export async function moveDraft(store: CourseStore, storage: Storage, now = Date
   const kept = storage.getItem(DRAFT_KEY);
   if (!kept) return null;
   const envelope = JSON.parse(kept) as Envelope;
-  const opened = openFile(envelope.file);
+  const opened = openFile(envelope.file, { kept: true });
   if (!opened.ok) throw new Error(opened.problem);
   const draft = envelope.openedOrder ? { ...opened.draft, openedOrder: envelope.openedOrder } : opened.draft;
   const record = await recordOf(fileId(envelope) ?? newId(), draft, {}, now);
@@ -255,9 +339,10 @@ export async function moveDraft(store: CourseStore, storage: Storage, now = Date
   return record;
 }
 
-/** A course added to the list: started, opened from a file, or a copy of the Toolkit course. */
-export async function addCourse(store: CourseStore, draft: Draft, id = newId(), now = Date.now()): Promise<CourseRecord> {
+/** A course added to the list: started, opened from a file (with the files it holds), or a copy of the Toolkit course. */
+export async function addCourse(store: CourseStore, draft: Draft, id = newId(), now = Date.now(), files: Record<string, InFile> = {}): Promise<CourseRecord> {
   const record = await recordOf(id, draft, {}, now);
+  await keepFiles(store, id, files);
   await store.put(record);
   return record;
 }
@@ -319,11 +404,15 @@ async function putFile(store: CourseStore, current: CourseRecord, from: Pick<Ver
   return record;
 }
 
-/** A course file opened in place of the kept course with the same id: the kept one is kept as a version first. */
-export async function replaceCourse(store: CourseStore, id: string, draft: Draft, now = Date.now()): Promise<CourseRecord> {
+/**
+ * A course file opened in place of the kept course with the same id: the kept one is kept as a version first. The
+ * files the file brought are added; the kept course's files stay, for that version.
+ */
+export async function replaceCourse(store: CourseStore, id: string, draft: Draft, now = Date.now(), files: Record<string, InFile> = {}): Promise<CourseRecord> {
   const current = await store.get(id);
   if (current) await keepVersion(store, current, { reason: "replace" }, now);
-  const record = await recordOf(id, draft, current ? { downloaded: current.downloaded, media: current.media } : {}, now);
+  const record = await recordOf(id, draft, current ? { downloaded: current.downloaded } : {}, now);
+  await keepFiles(store, id, files);
   await store.put(record);
   return record;
 }
@@ -340,6 +429,9 @@ export async function copyCourse(store: CourseStore, id: string, title: string, 
   const left = carriedParts(draft).map(carriedName);
   const plain = withoutCarried(draft);
   const record = await addCourse(store, { course: { ...plain.course, title } }, newId(), now);
+  // The copy keeps the files the course uses, as files of its own.
+  const used = new Set(usedNames(original.file.course));
+  for (const file of await store.listFiles(id)) if (used.has(file.file)) await store.putFile({ ...file, course: record.id });
   return { record, left };
 }
 

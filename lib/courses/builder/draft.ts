@@ -11,8 +11,9 @@
  * course and saving it again changes nothing. See docs/COURSE-BUILDER.md.
  */
 import { z } from "zod";
-import { course as courseSchema, photo as photoSchema, type Block, type Course, type Lesson, type Photo, type Recording } from "@/lib/courses/schema";
-import { FILE_FORMAT, readCourseFile, type Background, type Look } from "./look";
+import { course as courseSchema, photo as photoSchema, picture as pictureSchema, type Block, type Course, type Cover, type Lesson, type Recording } from "@/lib/courses/schema";
+import { fileEntries, missingProblem, type FileEntry, type InFile } from "./in-file";
+import { FILE_FORMAT, FILE_VERSION, readCourseFile, type Background, type Look } from "./look";
 
 export { BACKGROUNDS, FILE_FORMAT, type Background } from "./look";
 export type Kind = Block["kind"];
@@ -28,15 +29,19 @@ export type Draft = {
 };
 
 /**
- * What the builder saves and opens: the course, and the look beside it. `id` names the course among the courses kept
- * in this browser (lib/courses/builder/store.ts); a file without one is given one when it is opened.
+ * What the builder saves and opens: the course, the look beside it, and the files the author added. `id` names the
+ * course among the courses kept in this browser (lib/courses/builder/store.ts); a file without one is given one when
+ * it is opened. Version 1 had no `media`. A course kept in this browser keeps its files beside the course file, in the
+ * store, so `media` is filled only in the file a person downloads.
  */
 export type CourseFile = {
   format: typeof FILE_FORMAT;
-  version: 1;
+  version: 1 | 2;
   id?: string;
   course: Course;
   look: Look;
+  /** The files the course uses, by their name under /course-media/in-file/, each in base64 (in-file.ts). */
+  media?: Record<string, FileEntry>;
 };
 
 /** Where a picture, recording or download will be once somebody adds the file. The checks list names each one. */
@@ -160,10 +165,15 @@ export function toCourse(draft: Draft): Course {
   return { ...draft.course, lessons: draft.course.lessons.map(l => ({ ...l, blocks: l.blocks.map(b => b.block) })) };
 }
 
-export function toFile(draft: Draft): CourseFile {
+/**
+ * The course file for a draft. With `files`, the file holds every file the course uses, in base64, as the file a person
+ * downloads does; files nothing uses are left out.
+ */
+export function toFile(draft: Draft, files?: Record<string, InFile>): CourseFile {
   const backgrounds: Record<string, Background[]> = {};
   for (const l of draft.course.lessons) if (l.blocks.some(b => b.background !== "white")) backgrounds[l.id] = l.blocks.map(b => b.background);
-  return { format: FILE_FORMAT, version: 1, course: toCourse(draft), look: { backgrounds } };
+  const course = toCourse(draft);
+  return { format: FILE_FORMAT, version: FILE_VERSION, course, look: { backgrounds }, ...(files ? { media: fileEntries(course, files) } : {}) };
 }
 
 const COURSE_FIELDS = new Set(["title", "shortTitle", "cover", "coverLayout", "summary", "description", "outcomes", "sources", "sections", "lessons"]);
@@ -209,13 +219,21 @@ export function withoutCarried(draft: Draft): Draft {
   return { course };
 }
 
-export type Opened = { ok: true; draft: Draft } | { ok: false; problem: string };
+/** An opened file: the draft, and the files it holds (version 2), by their name under /course-media/in-file/. */
+export type Opened = { ok: true; draft: Draft; files: Record<string, InFile> } | { ok: false; problem: string };
 
-/** Open a saved file: one the builder wrote, or a course in the format on its own (data/courses/*.json). */
-export function openFile(value: unknown): Opened {
+/**
+ * Open a saved file: one the builder wrote (version 1 or 2), or a course in the format on its own
+ * (data/courses/*.json). A file a person opens must hold every file its course names, each of a kind a course can
+ * hold. A course this browser keeps keeps its files in the store, so `kept` opens its file without asking for them.
+ */
+export function openFile(value: unknown, { kept = false }: { kept?: boolean } = {}): Opened {
   const file = readCourseFile(value);
   if (!file) return { ok: false, problem: "This file does not hold a course." };
   const source = file.course;
+  if (file.filesProblem) return { ok: false, problem: file.filesProblem };
+  const missing = kept ? "" : missingProblem(source, file.files);
+  if (missing) return { ok: false, problem: `${missing} Download the course file again where it was written, and open that one.` };
   const checked = courseSchema.safeParse(knownFields(source));
   if (!checked.success) return { ok: false, problem: `This file does not fit the course format. ${sayIssue(checked.error.issues[0], source)}` };
   // Backgrounds the file gives in a shape the builder does not know are left out: the blocks start on white.
@@ -228,7 +246,7 @@ export function openFile(value: unknown): Opened {
   };
   const draft: Draft = { course };
   if ("mapping" in source) draft.openedOrder = course.lessons.map(l => l.id);
-  return { ok: true, draft };
+  return { ok: true, draft, files: file.files };
 }
 
 /** Where a change is made. */
@@ -256,7 +274,7 @@ export type Action =
   | { type: "deleteBlock"; lesson: string; block: string }
   | { type: "background"; lesson: string; block: string; value: Background }
   /** Choose the cover photograph, or take it away. Its description is edited with `set` at ["cover", "alt"]. */
-  | { type: "cover"; photo: Photo | undefined };
+  | { type: "cover"; photo: Cover | undefined };
 
 export type Applied = { draft: Draft; refused?: string };
 
@@ -446,7 +464,7 @@ function change(draft: Draft, action: Action): Draft | null | string {
       return blocksOf(draft, action.lesson, blocks => blocks.map(b => b.key === action.block ? { ...b, background: action.value } : b));
     case "cover": {
       if (!action.photo) { const { cover: _gone, ...rest } = draft.course; return { ...draft, course: rest }; }
-      if (!photoSchema.safeParse(action.photo).success) return "That photograph needs an address on this site, a description, and its width and height.";
+      if (!photoSchema.safeParse(action.photo).success && !pictureSchema.safeParse(action.photo).success) return "That photograph needs an address on this site, a description, and its width and height.";
       return { ...draft, course: inPlace(draft.course, { ...draft.course, cover: action.photo }) };
     }
     default: return action satisfies never;
