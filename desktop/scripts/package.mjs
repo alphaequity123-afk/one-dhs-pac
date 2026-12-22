@@ -66,7 +66,7 @@ ${"=".repeat(title.length)}
 
 What is in this folder
   ${payloadName.padEnd(42)}Course Builder itself: the application's own files.
-  ${`${payloadName}.sha256`.padEnd(42)}The SHA-256 of that file.
+  ${`${payloadName}.sha256`.padEnd(42)}The SHA-256 of that file, for a check that it is not damaged.
   ${SCRIPTS[0].padEnd(42)}Installs Course Builder, or updates a copy that is already installed.
   ${SCRIPTS[1].padEnd(42)}Removes it.
   ${"INSTALL.txt".padEnd(42)}This file.
@@ -89,6 +89,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ".\\${SCRIPTS[0]}" -Payload 
   4. Read what it prints. It ends by saying that Course Builder ${about.version} is installed, and where.
   5. Start Course Builder from its shortcut on the Desktop or in the Start menu.
 
+  The long row of letters and numbers at the end of that line is the SHA-256 of the application's file. The
+  installer checks the file against it before it installs anything, and installs nothing without it. Use the line as
+  it is written here, in the INSTALL.txt that was given to you with the files.
+
 To check that the installed copy works
   Course Builder can check itself. It writes a small course, keeps a version of it, publishes it and opens it again,
   in a new folder of its own. It shows no window and does not touch your courses. Paste these three lines, one at a
@@ -105,6 +109,11 @@ To update
   Close Course Builder. Then do the same as to install, with the new files. The copy you have is replaced only when
   the new one is complete, and the Electron file is not downloaded again unless the new version needs another one.
 
+If an install or an update was interrupted
+  If the PowerShell window was closed, or the computer went to sleep or lost power, while the install line was
+  running, the shortcuts can stop opening Course Builder. Nothing is lost. Run the install line again: it puts back
+  the copy you had before it does anything else, says so, and then installs. Your courses are not part of this.
+
 To remove
   Close Course Builder, then paste this line and press Enter:
 
@@ -112,8 +121,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ".\\${SCRIPTS[1]}"
 
   It removes the installed copy, the kept Electron file and the two shortcuts. Your courses stay where they are.
 
+Never keep courses in the folder Course Builder is installed in
+  An update or a removal replaces everything in that folder. Course Builder does not let you choose it as the place
+  for courses, and the install and remove lines stop, changing nothing, if they find a folder named Courses or
+  Published in it. They then say where those folders are, so you can move them first.
+
 If you want it in another folder
-  Add  -InstallTo "<the folder>"  to the install line, and the same to the remove line.
+  Add  -InstallTo "<the folder>"  to the install line, and the same to the remove line. Not the folder your courses
+  are kept in (Documents\\Course Builder), and not a folder inside it: the installer refuses those.
 
 If the download does not work
   Download the file at the address above in a browser. Then add  -Runtime "<where you saved it>"  to the install line.
@@ -122,7 +137,8 @@ Where things are
   Course Builder       %LOCALAPPDATA%\\Programs\\Course Builder
   The Electron file    %LOCALAPPDATA%\\Programs\\Course Builder runtime
   Your courses         Documents\\Course Builder, unless you chose another place in Course Builder
-  Its own settings     %APPDATA%\\Course Builder
+  Its own data         %APPDATA%\\Course Builder  (the size of its window and where your courses are kept; and,
+                       in "Courses not kept", a copy of a course it could not keep when it last closed, if any)
 `;
 if (/[^\x0a\x20-\x7e]/.test(install)) { console.error("INSTALL.txt must be plain ASCII."); process.exit(1); }
 

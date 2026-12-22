@@ -89,6 +89,8 @@ describe.skipIf(!found)("the Windows scripts, run by PowerShell 7 against a stan
   const computer = () => {
     const root = folder(), home = join(root, "home of one person"), files = join(root, "the files");
     mkdirSync(join(home, ".local/share"), { recursive: true });
+    // The person's Documents folder, where Course Builder keeps courses: the scripts ask the system where it is.
+    mkdirSync(join(home, "Documents"));
     mkdirSync(files);
     // The installer as it is, but for one line: the SHA-256 it expects is the stand-in's, since the stand-in is not Electron.
     const real = text(INSTALL), pinned = /^\$ElectronSha256 = "([0-9a-f]{64})"/m.exec(real)![1];
@@ -182,22 +184,111 @@ describe.skipIf(!found)("the Windows scripts, run by PowerShell 7 against a stan
     expect(others()).toEqual(before);
   }, 240_000);
 
-  it("with no -InstallTo it installs into Programs, in Course Builder, under the person's own local application data folder, and the .sha256 file beside the payload is used", () => {
+  it("with no -InstallTo it installs into Programs, in Course Builder, under the person's own local application data folder", () => {
     const pc = computer();
     const payload = pc.put("course-builder-app-0.1.0.zip", payloadOf("0.1.0"));
-    writeFileSync(`${payload.path}.sha256`, `${payload.sha256}  course-builder-app-0.1.0.zip\r\n`);
-    const done = pc.run(INSTALL, ["-Payload", payload.path, "-Runtime", pc.runtime, "-NoShortcuts"]);
+    const done = pc.run(INSTALL, ["-Payload", payload.path, "-PayloadSha256", payload.sha256, "-Runtime", pc.runtime, "-NoShortcuts"]);
     expect(done.said).toContain("The payload was checked (SHA-256 matches).");
     expect(done.code, done.said).toBe(0);
     expect(existsSync(join(pc.home, ".local/share/Programs/Course Builder/Course Builder.exe"))).toBe(true);
-    // And a wrong line in that file stops the next install.
-    writeFileSync(`${payload.path}.sha256`, `${"0".repeat(64)}  course-builder-app-0.1.0.zip\r\n`);
-    const wrong = pc.run(INSTALL, ["-Payload", payload.path, "-NoShortcuts"]);
-    expect(wrong.said).toContain("is not the file expected");
-    expect(wrong.code).toBe(1);
     const removed = pc.uninstall([]);
     expect(removed.code, removed.said).toBe(0);
     expect(readdirSync(join(pc.home, ".local/share/Programs"))).toEqual([]);
+  }, 240_000);
+
+  it("a payload is never installed unchecked: without -PayloadSha256 the installer stops, and the .sha256 file beside the payload counts only as a check for damage, when asked for", () => {
+    const pc = computer();
+    const payload = pc.put("course-builder-app-0.1.0.zip", payloadOf("0.1.0"));
+    writeFileSync(`${payload.path}.sha256`, `${payload.sha256}  course-builder-app-0.1.0.zip\r\n`);
+    // The .sha256 file comes from the same place as the payload, so it is not a check that the payload is the one meant.
+    const bare = pc.run(INSTALL, ["-Payload", payload.path, "-InstallTo", pc.target, "-Runtime", pc.runtime, "-NoShortcuts"]);
+    expect(bare.said).toContain("No SHA-256 was given for the payload, so it cannot be checked and was not installed.");
+    expect(bare.said).toContain("-PayloadSha256");
+    expect(bare.said).toContain("Nothing was changed.");
+    expect(bare.said).toContain("Course Builder was not installed.");
+    expect(bare.code).toBe(1);
+    expect(existsSync(pc.programs)).toBe(false);
+    // Asked for in so many words, the file beside the payload is used, and the installer says what that does and does not show.
+    const asked = pc.run(INSTALL, ["-Payload", payload.path, "-PayloadNotChecked", "-InstallTo", pc.target, "-Runtime", pc.runtime, "-NoShortcuts"]);
+    expect(asked.said).toContain("The payload is not damaged: it matches the .sha256 file beside it. It was not checked against a SHA-256 of your own (-PayloadNotChecked).");
+    expect(asked.code, asked.said).toBe(0);
+    // A wrong line in that file still stops an install.
+    writeFileSync(`${payload.path}.sha256`, `${"0".repeat(64)}  course-builder-app-0.1.0.zip\r\n`);
+    const wrong = pc.run(INSTALL, ["-Payload", payload.path, "-PayloadNotChecked", "-InstallTo", pc.target, "-NoShortcuts"]);
+    expect(wrong.said).toContain("is not the file expected");
+    expect(wrong.code).toBe(1);
+    // With no file beside it either, the installer says the payload was not checked, and what its SHA-256 is.
+    const alone = pc.put("alone.zip", payloadOf("0.2.0"));
+    const unchecked = pc.run(INSTALL, ["-Payload", alone.path, "-PayloadNotChecked", "-InstallTo", pc.target, "-NoShortcuts"]);
+    expect(unchecked.said).toContain(`The payload was not checked, as asked (-PayloadNotChecked), and no .sha256 file is beside it. Its SHA-256 is ${alone.sha256}`);
+    expect(unchecked.code, unchecked.said).toBe(0);
+  }, 240_000);
+
+  it("courses are never installed over or removed: the courses folder is refused as the install folder, and an install folder that holds courses is left exactly as it is", () => {
+    const pc = computer();
+    const good = pc.put("course-builder-app-0.1.0.zip", payloadOf("0.1.0"));
+    // Documents/Course Builder is where the application keeps courses. Before the first course it is not there, or is empty.
+    const coursesHome = join(pc.home, "Documents", "Course Builder");
+    for (const into of [coursesHome, join(coursesHome, "Program")]) {
+      const done = pc.run(INSTALL, ["-Payload", good.path, "-PayloadSha256", good.sha256, "-InstallTo", into, "-Runtime", pc.runtime, "-NoShortcuts"]);
+      expect(done.said).toContain("that is where Course Builder keeps your courses");
+      expect(done.said).toContain("Nothing was changed.");
+      expect(done.code).toBe(1);
+      expect(existsSync(coursesHome)).toBe(false);
+    }
+    // Courses kept beside the program, as "Where courses are kept" allowed before: an update and a removal both stop.
+    expect(pc.install(good, ["-Runtime", pc.runtime]).code).toBe(0);
+    mkdirSync(join(pc.target, "Courses", "course-a", "versions"), { recursive: true });
+    writeFileSync(join(pc.target, "Courses", "course-a", "course.json"), '{"id":"course-a"}');
+    writeFileSync(join(pc.target, "Courses", "course-a", "versions", "1.json"), '{"course":"course-a"}');
+    mkdirSync(join(pc.target, "Published", "A course"), { recursive: true });
+    writeFileSync(join(pc.target, "Published", "A course", "a-course.course.json"), "{}");
+    const before = everything(pc.programs);
+    const update = pc.install(pc.put("course-builder-app-0.2.0.zip", payloadOf("0.2.0")));
+    expect(update.said).toContain(`holds courses: ${join(pc.target, "Courses")}, ${join(pc.target, "Published")}.`);
+    expect(update.said).toContain("Your courses are still there, exactly as they were.");
+    expect(update.said).not.toContain("Your courses were not touched.");
+    expect(update.said).toContain("Course Builder was not installed.");
+    expect(update.code).toBe(1);
+    expect(everything(pc.programs)).toEqual(before);
+    const removal = pc.uninstall();
+    expect(removal.said).toContain(`holds courses: ${join(pc.target, "Courses")}, ${join(pc.target, "Published")}.`);
+    expect(removal.said).toContain("Nothing was removed.");
+    expect(removal.said).not.toContain("Your courses were not touched.");
+    expect(removal.code).toBe(1);
+    expect(everything(pc.programs)).toEqual(before);
+    // A copy moved aside by an install that was cut short, holding courses, is not cleared away either.
+    renameSync(pc.target, join(pc.programs, "Course Builder old 89abcdef"));
+    mkdirSync(pc.target);
+    const fresh = pc.install(pc.put("course-builder-app-0.3.0.zip", payloadOf("0.3.0")));
+    expect(fresh.said).toContain("A folder an earlier install left behind holds courses, so it was left exactly as it is:");
+    expect(fresh.code, fresh.said).toBe(0);
+    expect(readFileSync(join(pc.programs, "Course Builder old 89abcdef", "Courses", "course-a", "course.json"), "utf8")).toBe('{"id":"course-a"}');
+    const gone = pc.uninstall();
+    expect(gone.said).toContain("A folder an earlier install left behind holds courses, so it was left exactly as it is:");
+    expect(gone.code, gone.said).toBe(0);
+    expect(readFileSync(join(pc.programs, "Course Builder old 89abcdef", "Courses", "course-a", "versions", "1.json"), "utf8")).toBe('{"course":"course-a"}');
+    expect(existsSync(join(pc.programs, "Course Builder old 89abcdef", "Published", "A course", "a-course.course.json"))).toBe(true);
+    // Once the courses are moved out, the install folder is an install folder again.
+    renameSync(join(pc.programs, "Course Builder old 89abcdef", "Courses"), join(pc.home, "Documents", "Courses"));
+    renameSync(join(pc.programs, "Course Builder old 89abcdef", "Published"), join(pc.home, "Documents", "Published"));
+    expect(pc.uninstall().code).toBe(0);
+    expect(existsSync(join(pc.programs, "Course Builder old 89abcdef"))).toBe(false);
+  }, 480_000);
+
+  it("the removal says when a course that could not be kept is waiting in the application's own data folder", () => {
+    const pc = computer();
+    expect(pc.install(pc.put("course-builder-app-0.1.0.zip", payloadOf("0.1.0")), ["-Runtime", pc.runtime]).code).toBe(0);
+    mkdirSync(join(pc.home, ".config", "Course Builder", "Courses not kept"), { recursive: true });
+    const none = pc.uninstall();
+    expect(none.said).toContain("It holds no course, and you can delete it yourself.");
+    expect(pc.install(pc.put("course-builder-app-0.1.0.zip", payloadOf("0.1.0")), ["-Runtime", pc.runtime]).code).toBe(0);
+    writeFileSync(join(pc.home, ".config", "Course Builder", "Courses not kept", "course-a.json"), "{}");
+    const waiting = pc.uninstall();
+    expect(waiting.said).toContain("It holds a copy of a course that could not be kept when Course Builder last closed");
+    expect(waiting.said).not.toContain("It holds no course");
+    expect(waiting.code, waiting.said).toBe(0);
+    expect(existsSync(join(pc.home, ".config", "Course Builder", "Courses not kept", "course-a.json"))).toBe(true);
   }, 240_000);
 
   it("every refusal says why in plain words, ends with a code that is not 0, and leaves the copy already installed exactly as it was", () => {
@@ -267,7 +358,9 @@ describe.skipIf(!found)("the Windows scripts, run by PowerShell 7 against a stan
 
     const next = pc.put("course-builder-app-0.2.0.zip", payloadOf("0.2.0"));
     const stopped = pc.install({ ...next, sha256: next.sha256 }, ["-Runtime", join(pc.files, "no such runtime.zip")]);
-    expect(stopped.said).toContain("An earlier install was cut short. The copy you had before it was put back.");
+    // The installer says what it put right: the copy it put back, and the unfinished folder it cleared away.
+    expect(stopped.said).toContain(`An earlier install was cut short. The copy you had before it was put back: ${pc.target}`);
+    expect(stopped.said).toContain(`A folder an earlier install left unfinished was cleared away: ${join(pc.programs, "Course Builder new 11112222")}`);
     expect(stopped.code).toBe(1);
     expect(everything(pc.target)).toEqual(whole);
     expect(readdirSync(pc.programs).sort()).toEqual(["Course Builder", "Course Builder new 33334444", "Course Builder runtime"]);

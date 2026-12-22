@@ -10,10 +10,12 @@
 #   2. The Electron runtime the installer kept beside it, in "<install folder> runtime".
 #   3. The two shortcuts named "Course Builder", on the Desktop and in the Start menu, if they open this copy.
 #
-# It stops, changing nothing, if Course Builder is open. It needs no administrator rights.
+# It stops, changing nothing, if Course Builder is open, or if the install folder holds courses (a folder named
+# Courses or Published): it says where they are, and removes nothing until they have been moved somewhere else. It
+# needs no administrator rights.
 #
 # It never touches your courses. They stay where Course Builder kept them: in Documents\Course Builder, unless you
-# chose another place. Course Builder's own small settings folder is left alone as well; this script says where it is.
+# chose another place. Course Builder's own small data folder is left alone as well; this script says where it is.
 #
 # Windows PowerShell 5.1 or later. Plain ASCII.
 
@@ -43,6 +45,18 @@ function Get-FullPath([string] $Path) {
 function Test-Inside([string] $Path, [string] $Folder) {
   if (-not $Path) { return $false }
   return $Path.StartsWith($Folder + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase)
+}
+
+function Join-Names($Names) { return (@($Names) -join ", ") }
+
+# The folders Course Builder keeps courses in. A folder that holds them is never removed.
+function Get-CourseFolders([string] $Folder) {
+  $found = @()
+  foreach ($name in @("Courses", "Published")) {
+    $at = Join-Path -Path $Folder -ChildPath $name
+    if (Test-Path -LiteralPath $at) { $found += $at }
+  }
+  return $found
 }
 
 function Move-Folder([string] $From, [string] $To) {
@@ -91,6 +105,10 @@ try {
     throw """$target"" does not look like a Course Builder install: the file $InstallMarker, which the installer leaves there, is missing. Nothing was removed."
   }
   if (Test-Path -LiteralPath $target) {
+    $held = @(Get-CourseFolders $target)
+    if ($held.Count -gt 0) {
+      throw "The folder ""$target"" holds courses: $(Join-Names $held). Removing Course Builder removes everything in that folder, so it was stopped before anything was removed. Your courses are still there, exactly as they were. Move those folders somewhere else first (for example into ""Course Builder"" in your Documents folder), then run this again. Nothing was removed."
+    }
     # The folder is moved aside whole before anything in it is deleted. If something has one of its files open, the
     # move is refused and the install is left complete, never half removed.
     $aside = Join-Path -Path $parent -ChildPath ($leaf + " old " + [System.Guid]::NewGuid().ToString("N").Substring(0, 8))
@@ -123,7 +141,11 @@ try {
     $pattern = "^" + [System.Text.RegularExpressions.Regex]::Escape($leaf) + " (new|old) [0-9a-f]{8}$"
     foreach ($left in @(Get-ChildItem -LiteralPath $parent -Directory | Where-Object { $_.Name -match $pattern })) {
       $mine = (Test-Path -LiteralPath (Join-Path -Path $left.FullName -ChildPath $BuildingMarker)) -or (Test-Path -LiteralPath (Join-Path -Path $left.FullName -ChildPath $InstallMarker))
-      if ($mine) {
+      $held = @()
+      if ($mine) { $held = @(Get-CourseFolders $left.FullName) }
+      if ($held.Count -gt 0) {
+        Say "  A folder an earlier install left behind holds courses, so it was left exactly as it is: $(Join-Names $held)."
+      } elseif ($mine) {
         Remove-Item -LiteralPath $left.FullName -Recurse -Force
         Say "  Removed a folder an earlier install left unfinished: $($left.FullName)"
         $removed = $true
@@ -134,7 +156,15 @@ try {
   if ($removed) { Say "Course Builder was removed." } else { Say "Course Builder is not installed in ""$target"". Nothing was removed." }
   Say "Your courses were not touched. They are where Course Builder kept them: in Documents\Course Builder, unless you chose another place."
   $settings = [System.Environment]::GetFolderPath([System.Environment+SpecialFolder]::ApplicationData)
-  if ($settings) { Say "Course Builder's own settings (the size of its window, and where your courses are kept) are in ""$(Join-Path -Path $settings -ChildPath $AppName)"". That folder was left alone too. It holds no course, and you can delete it yourself." }
+  if ($settings) {
+    $data = Join-Path -Path $settings -ChildPath $AppName
+    Say "Course Builder's own data (the size of its window, and where your courses are kept) is in ""$data"". That folder was left alone too."
+    $notKept = Join-Path -Path $data -ChildPath "Courses not kept"
+    $waiting = @()
+    if (Test-Path -LiteralPath $notKept -PathType Container) { $waiting = @(Get-ChildItem -LiteralPath $notKept -File) }
+    if ($waiting.Count -gt 0) { Say "It holds a copy of a course that could not be kept when Course Builder last closed, in ""$notKept"". Keep that folder if you want that copy." }
+    else { Say "It holds no course, and you can delete it yourself." }
+  }
   exit 0
 } catch {
   Say "Course Builder was not removed, or not all of it."

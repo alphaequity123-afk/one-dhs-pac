@@ -3,14 +3,20 @@
 #   powershell -NoProfile -ExecutionPolicy Bypass -File ".\install-course-builder.ps1" -Payload ".\course-builder-app-<version>.zip" -PayloadSha256 "<sha-256 of that file>"
 #
 #   -Payload <zip>        The Course Builder application, as "npm run desktop:package" makes it. Required.
-#   -PayloadSha256 <hex>  The SHA-256 of that file. When it is left out, the ".sha256" file beside the payload is used.
+#   -PayloadSha256 <hex>  The SHA-256 of that file, as it was given to you with the payload. Required: a payload that
+#                         has not been checked against it is not installed.
+#   -PayloadNotChecked    Install without -PayloadSha256. Only for a payload you built yourself on this computer. The
+#                         ".sha256" file beside the payload, if there is one, is then used: it shows a damaged file,
+#                         but not a file that was swapped for another, since it comes from the same place.
 #   -InstallTo <folder>   Where to install. Left out: "Programs\Course Builder" in your own local application data folder.
+#                         Never the folder your courses are kept in (Documents\Course Builder), or a folder inside it.
 #   -Runtime <zip>        The official Electron zip named below, if you have already downloaded it. Left out: it is
 #                         downloaded once from the Electron project's own release page, and kept for the next update.
 #   -NoShortcuts          Make no shortcuts.
 #
 # What it does, and all it does:
-#   1. Stops, changing nothing, if Course Builder is open.
+#   1. Stops, changing nothing, if Course Builder is open, or if the install folder holds courses (a folder named
+#      Courses or Published): an update replaces everything in the install folder, so courses are never kept there.
 #   2. Gets the one Electron runtime named below (with curl.exe, or from -Runtime), checks its SHA-256 against the value
 #      written in this file, and keeps a copy in "<install folder> runtime" so an update needs no download.
 #   3. Checks the payload's SHA-256.
@@ -29,7 +35,8 @@ param(
   [string] $InstallTo = "",
   [switch] $NoShortcuts,
   [string] $Runtime = "",
-  [string] $PayloadSha256 = ""
+  [string] $PayloadSha256 = "",
+  [switch] $PayloadNotChecked
 )
 
 $ErrorActionPreference = "Stop"
@@ -73,6 +80,19 @@ function Get-FullPath([string] $Path) {
 function Test-Inside([string] $Path, [string] $Folder) {
   if (-not $Path) { return $false }
   return $Path.StartsWith($Folder + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase)
+}
+
+function Join-Names($Names) { return (@($Names) -join ", ") }
+
+# The folders Course Builder keeps courses in. An install folder never holds them: an update or a removal replaces
+# everything in it. A folder that does hold them is left exactly as it is, and the person is told where they are.
+function Get-CourseFolders([string] $Folder) {
+  $found = @()
+  foreach ($name in @("Courses", "Published")) {
+    $at = Join-Path -Path $Folder -ChildPath $name
+    if (Test-Path -LiteralPath $at) { $found += $at }
+  }
+  return $found
 }
 
 function New-Token {
@@ -155,6 +175,20 @@ try {
   $kept = Join-Path -Path $runtimeFolder -ChildPath $ElectronFile
   $exe = Join-Path -Path $target -ChildPath $ExeName
 
+  # ---- Never the folder courses are kept in -------------------------------------------------------------------------
+  # Course Builder keeps courses in "Course Builder" in your Documents folder. Windows is asked where Documents is.
+  $documents = [System.Environment]::GetFolderPath([System.Environment+SpecialFolder]::MyDocuments)
+  if ($documents) {
+    $coursesHome = Join-Path -Path (Get-FullPath $documents) -ChildPath $AppName
+    if (($target -ieq $coursesHome) -or (Test-Inside $target $coursesHome)) {
+      throw "Course Builder cannot be installed into ""$target"": that is where Course Builder keeps your courses (""$coursesHome""), and an update replaces everything in the install folder. Leave -InstallTo out, or choose another folder. Nothing was changed."
+    }
+  }
+  $held = @(Get-CourseFolders $target)
+  if ($held.Count -gt 0) {
+    throw "The folder ""$target"" holds courses: $(Join-Names $held). An install or an update replaces everything in the install folder, so it was stopped before anything was changed. Your courses are still there, exactly as they were. Move those folders somewhere else first (for example into ""Course Builder"" in your Documents folder; in Course Builder, File, Where courses are kept, then shows them from there), or choose another folder with -InstallTo. Nothing was changed."
+  }
+
   if (-not (Test-Path -LiteralPath $Payload -PathType Leaf)) { throw "The payload ""$Payload"" is not there. Give the Course Builder zip file with -Payload." }
   $payloadPath = (Resolve-Path -LiteralPath $Payload).ProviderPath
 
@@ -166,16 +200,24 @@ try {
   # ---- The payload, checked before anything is written or downloaded ---------------------------------------------
   $wanted = $PayloadSha256.Trim().ToLowerInvariant()
   $beside256 = $payloadPath + ".sha256"
+  if ((-not $wanted) -and (-not $PayloadNotChecked)) {
+    throw "No SHA-256 was given for the payload, so it cannot be checked and was not installed. Run this again with -PayloadSha256 ""<the 64 letters and numbers that came with the payload>"". They are in INSTALL.txt. (For a payload you built yourself on this computer, add -PayloadNotChecked instead.) Nothing was changed."
+  }
+  # Without -PayloadSha256 the file beside the payload is all there is. It comes from the same place as the payload, so
+  # it shows a damaged file, and cannot show a file that was swapped for another.
+  $fromBeside = $false
   if ((-not $wanted) -and (Test-Path -LiteralPath $beside256 -PathType Leaf)) {
     $wanted = (@(Get-Content -LiteralPath $beside256)[0] -split "\s+")[0].Trim().ToLowerInvariant()
+    $fromBeside = $true
   }
   $sum = Get-Sha256 $payloadPath
   if ($wanted) {
     if ($wanted -notmatch "^[0-9a-f]{64}$") { throw "The SHA-256 given for the payload is not 64 letters and numbers: ""$wanted"". Nothing was changed." }
     if ($sum -ne $wanted) { throw "The payload ""$payloadPath"" is not the file expected. Its SHA-256 is $sum, and $wanted was expected. Get the file again. Nothing was changed." }
-    Say "The payload was checked (SHA-256 matches)."
+    if ($fromBeside) { Say "The payload is not damaged: it matches the .sha256 file beside it. It was not checked against a SHA-256 of your own (-PayloadNotChecked)." }
+    else { Say "The payload was checked (SHA-256 matches)." }
   } else {
-    Say "No SHA-256 was given for the payload and no .sha256 file is beside it, so it could not be checked. Its SHA-256 is $sum"
+    Say "The payload was not checked, as asked (-PayloadNotChecked), and no .sha256 file is beside it. Its SHA-256 is $sum"
   }
   $payloadNames = @(Get-ZipNames $payloadPath)
   foreach ($needed in @("package.json", "main.cjs", "preload.cjs", "icon.ico", "app/index.html")) {
@@ -191,14 +233,19 @@ try {
     $earlier = @($beside | Where-Object { ($_.Name -match " old [0-9a-f]{8}$") -and (Test-Path -LiteralPath (Join-Path -Path $_.FullName -ChildPath $InstallMarker)) } | Sort-Object -Property LastWriteTime -Descending)
     if ($earlier.Count -gt 0) {
       Move-Folder $earlier[0].FullName $target
-      Say "An earlier install was cut short. The copy you had before it was put back."
+      Say "An earlier install was cut short. The copy you had before it was put back: $target"
       $beside = @(Get-ChildItem -LiteralPath $parent -Directory | Where-Object { $_.Name -match $pattern })
     }
   }
   # Folders an earlier run of this installer left behind are cleared away, and only those: each carries this installer's mark.
   foreach ($old in $beside) {
     $mine = (Test-Path -LiteralPath (Join-Path -Path $old.FullName -ChildPath $BuildingMarker)) -or (Test-Path -LiteralPath (Join-Path -Path $old.FullName -ChildPath $InstallMarker))
-    if ($mine) { Remove-Folder $old.FullName }
+    if (-not $mine) { continue }
+    # A leftover that holds courses is never cleared away.
+    $held = @(Get-CourseFolders $old.FullName)
+    if ($held.Count -gt 0) { Say "A folder an earlier install left behind holds courses, so it was left exactly as it is: $(Join-Names $held)."; continue }
+    Remove-Folder $old.FullName
+    Say "A folder an earlier install left unfinished was cleared away: $($old.FullName)"
   }
   $updating = $false
   if (Test-Path -LiteralPath $target) {
