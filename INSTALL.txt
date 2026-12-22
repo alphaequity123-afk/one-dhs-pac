@@ -21,7 +21,7 @@ To install
      A PowerShell window opens in that folder.
   3. Copy this line, paste it into the PowerShell window, and press Enter:
 
-powershell -NoProfile -ExecutionPolicy Bypass -File ".\install-course-builder.ps1" -Payload ".\course-builder-app-0.1.0.zip" -PayloadSha256 "09fd736c98eb06a52b153b162cbc73d92be396bd73efc89f1710fe78e1054dcb"
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\install-course-builder.ps1" -Payload ".\course-builder-app-0.1.0.zip" -PayloadSha256 "00d5731cff28373bc88dad76346df1982b4d0a5708affb28b991c8afe4c82ebf"
 
   4. Read what it prints. It ends by saying that Course Builder 0.1.0 is installed, and where.
   5. Start Course Builder from its shortcut on the Desktop or in the Start menu.
