@@ -12,10 +12,9 @@
  * link. A body is a list of paragraphs and bulleted lists; a list item can hold a list of its own.
  */
 import { z } from "zod";
-import { photo, recording } from "./schema.ts";
+import { photo, recording, siteFile as file } from "./schema.ts";
 
 const text = z.string().trim().min(1);
-const file = z.string().regex(/^\/[\w./-]+$/, "Use an address on this site, starting with /.");
 
 const listItem = z.union([text, z.strictObject({ text, list: z.array(text).min(1) })]);
 /** One paragraph, or one bulleted list. */

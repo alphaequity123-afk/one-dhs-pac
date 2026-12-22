@@ -12,8 +12,12 @@
 import { z } from "zod";
 
 const text = z.string().trim().min(1);
-/** A file this application serves, from the site's root. */
-const file = z.string().regex(/^\/[\w./-]+$/, "Use an address on this site, starting with /.");
+/**
+ * A file this application serves, from the site's root. An address that starts with // names another site (the page's
+ * scheme with someone else's host), so it is refused.
+ */
+export const siteFile = z.string().regex(/^\/(?!\/)[\w./-]+$/, "Use an address on this site, starting with one /.");
+const file = siteFile;
 const link = z.union([file, z.url({ protocol: /^https$/ })]);
 
 /** The widths scripts/courses/photos.ts writes for every photograph. */

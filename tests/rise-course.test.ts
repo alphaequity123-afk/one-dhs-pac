@@ -159,6 +159,23 @@ describe("One DSD's Rise copy of the Equity Analysis Toolkit course", () => {
     expect(script).not.toMatch(/disabled[^;]*lesson/i);
   });
 
+  it("accepts only addresses on this site for links, files, photographs and recordings", () => {
+    const changed = (change: (copy: ReturnType<typeof JSON.parse>) => void) => {
+      const copy = JSON.parse(json);
+      change(copy);
+      return riseCourse.safeParse(copy).success;
+    };
+    const attachment = (copy: ReturnType<typeof JSON.parse>) => copy.lessons[13].blocks.find((b: { kind: string }) => b.kind === "attachment");
+    expect(changed(() => {})).toBe(true);
+    expect(changed(copy => { copy.lessons[0].atWork.also = [{ label: "Program model", href: "/program/model" }]; })).toBe(true);
+    // An address that starts with // opens another site, even though it looks like one on this site.
+    expect(changed(copy => { copy.lessons[0].atWork.also = [{ label: "Program model", href: "//example.org/program/model" }]; })).toBe(false);
+    expect(changed(copy => { attachment(copy).href = "//example.org/x.pdf"; })).toBe(false);
+    expect(changed(copy => { copy.cover.base = "//example.org/cover"; })).toBe(false);
+    expect(changed(copy => { copy.lessons[0].blocks[0].recording.src = "//example.org/welcome.mp3"; })).toBe(false);
+    expect(changed(copy => { attachment(copy).href = "https://example.org/x.pdf"; })).toBe(false);
+  });
+
   it("links each lesson to the step of the analysis tool it teaches", () => {
     expect(script).toContain('href="#analysis-${l.atWork.toolStep}"');
     const steps = course.lessons.filter(l => /^Step \d:/.test(l.title));
