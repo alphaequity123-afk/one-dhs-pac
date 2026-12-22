@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { MediaFailure } from "@/components/media-failure";
 import type { Media, Place } from "@/lib/courses/builder/checks";
 import { FILE_TYPES, inFileAddress, sizeOf, type FileKind } from "@/lib/courses/builder/in-file";
 import { ACCEPT, sizeNote } from "@/lib/courses/builder/prepare";
@@ -74,7 +75,7 @@ const labelOf = (type: string) => FILE_TYPES[type]?.label ?? type;
 /** A small picture of a file: the photograph itself, or what kind of file it is. */
 function Preview({ type, url, name }: { type: string; url: string; name: string }) {
   if (kindOf(type) === "picture") return <img className="cb-file-picture" src={url} alt="" loading="lazy" />;
-  if (kindOf(type) === "recording") return <audio className="cb-file-audio" controls preload="none" src={url} aria-label={`Listen to ${name}`} />;
+  if (kindOf(type) === "recording") return <MediaFailure message={`“${name}” could not be played here. Try again, or replace it.`}><audio className="cb-file-audio" controls preload="none" src={url} aria-label={`Listen to ${name}`} /></MediaFailure>;
   return <span className="cb-file-kind" aria-hidden="true">{FILE_TYPES[type]?.ending.toUpperCase()}</span>;
 }
 

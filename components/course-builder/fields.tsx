@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { MediaFailure } from "@/components/media-failure";
 import { pictureAddress, type Cover, type Photo, type Picture, type Recording } from "@/lib/courses/schema";
 import { estimateSeconds, isStarter, isToAdd, TO_ADD, type Action, type Path, type Target } from "@/lib/courses/builder/draft";
 import { FILE_TYPES, inFileAddress, inFileName, isInFile } from "@/lib/courses/builder/in-file";
@@ -294,7 +295,7 @@ export function RecordingField({ target, path, value, name }: { target: Target; 
     </div>
     <div className="cb-row cb-own">
       <OwnFileInput kind="recording" label="Add your own recording" extra={isStarter(value.title) ? undefined : `for ${value.title}`} onAdded={added} />
-      {ownFile ? <audio controls preload="none" src={ownFile.url} aria-label={`Listen to ${ownFile.name}`} /> : null}
+      {ownFile ? <MediaFailure message={`“${ownFile.name}” could not be played here. Try again, or add the recording again.`}><audio controls preload="none" src={ownFile.url} aria-label={`Listen to ${ownFile.name}`} /></MediaFailure> : null}
     </div>
     <Items target={target} path={[...path, "transcript"]} label="Transcript: the exact words spoken" item="Paragraph" min={1} count={value.transcript.length} starter={() => "Write the exact words spoken in the recording."}>
       {index => <Words target={target} path={[...path, "transcript", index]} value={value.transcript[index]} label={`Transcript paragraph ${index + 1}`} long />}
