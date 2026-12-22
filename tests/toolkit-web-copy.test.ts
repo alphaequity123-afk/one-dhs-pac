@@ -4,8 +4,9 @@
  * These tests cover the address on both applications, the installer, and the installed copy itself: once installed, the
  * folder and the installer's list must agree file for file, so the approved copy cannot drift.
  */
+import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { crc32, deflateRawSync } from "node:zlib";
@@ -16,11 +17,10 @@ import { match } from "next/dist/compiled/path-to-regexp";
 import config from "../next.config";
 import { proxy } from "../proxy";
 import { suppliedByOriginal } from "../lib/dsd-zone";
-import { carriesOwnerName } from "../lib/owner-name";
 import { siteMapGroups } from "../lib/site-map";
 import { NAMED_AFTER_CONTENTS, STATIC_CACHE_RULES } from "../lib/static-cache";
 import { TOOLKIT_WEB_COPY, inToolkitWebCopy } from "../lib/unit-redirects";
-import { WEB_COPY_FOLDER, WEB_COPY_LIST, install, listOf, readFolder, summary, type WebCopyList } from "../scripts/courses/install-web-copy";
+import { WEB_COPY_FOLDER, WEB_COPY_LIST, courseWords, install, listOf, readFolder, replaceFolder, retiredTitles, retiredTitlesIn, summary, type WebCopyList } from "../scripts/courses/install-web-copy";
 
 type Rule = { source: string; destination: string; permanent?: boolean };
 const matcher = match as (source: string, options?: object) => (path: string) => false | { params: Record<string, string | string[]> };
@@ -32,7 +32,7 @@ afterEach(() => vi.unstubAllEnvs());
 const OTHER_ADDRESSES = ["/equity-analysis-toolkit-notes", "/equity-analysis", "/equity-analysis/style.css", "/learn/equity-analysis-toolkit", "/r/dhs-equity-analysis-toolkit"];
 
 /** The course's page and a file of each kind it loads. */
-const FILES = ["/index.html", "/runtime-data.js", "/dhs/course.css", "/lib/rise/069d6516.js", "/lib/sandbox/sandbox.html", "/lib/fonts/1a2b3c4d.woff", "/assets/lesson-01.mp3", "/assets/Equity-Analysis-Planning-.docx"].map(file => TOOLKIT_WEB_COPY + file);
+const FILES = ["/index.html", "/runtime-data.js", "/dhs/course.css", "/lib/rise/069d6516.js", "/lib/sandbox/sandbox.html", "/lib/fonts/Lato2-Bold.woff", "/assets/lesson-01.mp3", "/assets/Equity-Analysis-Planning-.docx"].map(file => TOOLKIT_WEB_COPY + file);
 
 async function redirectFor(unit: "dsd" | "dhs", path: string): Promise<Rule | undefined> {
   vi.stubEnv("PAC_UNIT", unit);
@@ -152,17 +152,20 @@ describe("the course is in no menu, site map, page or library record", () => {
   });
 });
 
-/** A small zip writer for these tests: any entry name, stored or deflated, and a Unix file kind when one is given. */
-function zipOf(entries: Array<{ name: string; data?: string; mode?: number; deflate?: boolean }>): Buffer {
+/**
+ * A small zip writer for these tests: any entry name, stored or deflated, a Unix file kind when one is given, and a
+ * recorded size that need not be true.
+ */
+function zipOf(entries: Array<{ name: string; data?: string | Buffer; mode?: number; deflate?: boolean; records?: number }>): Buffer {
   const parts: Buffer[] = [], index: Buffer[] = [];
   let offset = 0;
-  for (const { name, data = "", mode = 0, deflate = false } of entries) {
+  for (const { name, data = "", mode = 0, deflate = false, records } of entries) {
     const plain = Buffer.from(data), body = deflate ? deflateRawSync(plain) : plain, path = Buffer.from(name), fields = Buffer.alloc(26);
     fields.writeUInt16LE(20, 0);
     fields.writeUInt16LE(deflate ? 8 : 0, 4);
     fields.writeUInt32LE(crc32(plain), 10);
     fields.writeUInt32LE(body.length, 14);
-    fields.writeUInt32LE(plain.length, 18);
+    fields.writeUInt32LE(records ?? plain.length, 18);
     fields.writeUInt16LE(path.length, 22);
     const rest = Buffer.alloc(14);
     rest.writeUInt32LE((mode << 16) >>> 0, 6);
@@ -181,11 +184,18 @@ function zipOf(entries: Array<{ name: string; data?: string; mode?: number; defl
 }
 
 const PAGE = '<!doctype html><html lang="en"><head><script src="lib/dist/25ae1839.js"></script><link rel="stylesheet" href="dhs/course.css"></head><body><img src="dhs/logo.webp" srcset="dhs/logo.webp 1x, dhs/logo-2x.webp 2x" alt="Minnesota Department of Human Services"><div id="app"></div><script src="lib/rise/edbbb53e.js"></script></body></html>';
+/** runtime-data.js as the authoring tool writes it: the course's words as JSON with its tags escaped, packed as base64. */
+const packed = (words: object) => `__jsonp("runtime-data.js","${Buffer.from(JSON.stringify(words).replace(/</g, "\\u003c").replace(/>/g, "\\u003e")).toString("base64")}");\r\n`;
+const lessons = (said: string) => ({ course: { title: "DHS Equity Analysis Toolkit", lessons: Array.from({ length: 14 }, (_, lesson) => ({ title: `Lesson ${lesson + 1}`, text: `<p>The program manager drafts the step.</p><p><strong>${said}:</strong> Who was not in the room?</p>` })) } });
 const COPY: Record<string, string> = {
-  "index.html": PAGE, "runtime-data.js": "window.courseData = {};\r\n", "lib/dist/25ae1839.js": "one();", "lib/rise/edbbb53e.js": "two();", "lib/sandbox/sandbox.html": "<p>frame</p>",
+  "index.html": PAGE, "runtime-data.js": packed(lessons("Senior manager")), "lib/dist/25ae1839.js": "one();", "lib/rise/edbbb53e.js": "two();", "lib/sandbox/sandbox.html": "<p>frame</p>",
   "assets/lesson-01.mp3": "sound", "assets/Equity-Analysis-Planning-.docx": "sheet", "dhs/course.css": "body{}", "dhs/logo.webp": "logo", "dhs/logo-2x.webp": "logo twice the size",
 };
-const entries = (files: Record<string, string>) => Object.entries(files).map(([name, data], i) => ({ name: `content/${name}`, data, deflate: i % 2 === 0 }));
+/** The two titles the owner retired, put together here so this file does not itself use them. */
+const RETIRED = ["Equity", "Division"].map(word => `${word} ${"direc"}${"tor"}`);
+/** A Word file is a zip; Word often splits one phrase over several runs of text. */
+const wordFile = (first: string, rest: string) => zipOf([{ name: "word/document.xml", data: `<w:document><w:body><w:p><w:r><w:t>${first}</w:t></w:r><w:r><w:t xml:space="preserve"> ${rest}</w:t></w:r></w:p></w:body></w:document>`, deflate: true }]);
+const entries = (files: Record<string, string | Buffer>) => Object.entries(files).map(([name, data], i) => ({ name: `content/${name}`, data, deflate: i % 2 === 0 }));
 
 describe("the installer", () => {
   const scratch = mkdtempSync(join(tmpdir(), "web-copy-"));
@@ -194,7 +204,7 @@ describe("the installer", () => {
   /** A new, empty stand-in for the application's folder, and a place for the copy being installed. */
   const fresh = () => { const base = join(scratch, `base-${++made}`); mkdirSync(join(base, "public"), { recursive: true }); return base; };
   const zipFile = (zip: Buffer) => { const path = join(scratch, `copy-${++made}.zip`); writeFileSync(path, zip); return path; };
-  const folderOf = (files: Record<string, string>, inside = "") => {
+  const folderOf = (files: Record<string, string | Buffer>, inside = "") => {
     const folder = join(scratch, `folder-${++made}`);
     for (const [name, data] of Object.entries(files)) { mkdirSync(dirname(join(folder, inside, name)), { recursive: true }); writeFileSync(join(folder, inside, name), data); }
     return folder;
@@ -257,6 +267,21 @@ describe("the installer", () => {
     ["a page that loads a file the copy does not hold", () => zipFile(zipOf(entries(without("dhs/logo-2x.webp")))), /loads dhs\/logo-2x\.webp, which is not in the copy/],
     ["a zip cut short", () => zipFile(zipOf(entries(COPY)).subarray(0, 300)), /not a zip file, or it was cut short/],
     ["a folder with no course in it", () => folderOf({ "notes/readme.html": "x" }), /has no index\.html/],
+    ["a name too long for a disk to store", () => zipFile(zipOf(entries({ ...COPY, [`assets/${"a".repeat(300)}.jpg`]: "x" }))), /has a name longer than 255 bytes/],
+    ["a path that is a file and also a folder", () => zipFile(zipOf(entries({ ...COPY, "assets/lesson-01.mp3/inside.mp3": "x" }))), /assets\/lesson-01\.mp3 is a file and is also the folder of another file/],
+    ["an empty runtime-data.js", () => zipFile(zipOf(entries({ ...COPY, "runtime-data.js": "" }))), /runtime-data\.js is empty/],
+    ["an empty page", () => folderOf({ ...COPY, "index.html": "" }, "content"), /index\.html is empty/],
+    ["an empty picture", () => zipFile(zipOf(entries({ ...COPY, "assets/photo.jpg": "" }))), /assets\/photo\.jpg is empty/],
+    ["a hidden folder among the files", () => folderOf({ ...COPY, ".git/config.js": "x" }), /\.git\/config\.js: a name that begins with a dot/],
+    ["a hidden file in the zip", () => zipFile(zipOf(entries({ ...COPY, "assets/.hidden.js": "x" }))), /a name that begins with a dot/],
+    // The zip only says it holds this much; it is refused from what it says, before anything is unpacked.
+    ["a zip that says it holds far more than the course", () => zipFile(zipOf([...entries(COPY), ...[1, 2, 3, 4].map(n => ({ name: `content/assets/big-${n}.mp3`, data: "x", records: 29 * 1024 * 1024 }))])), /The copy is over 100 MiB/],
+    ["course words it cannot read, so cannot check", () => zipFile(zipOf(entries({ ...COPY, "runtime-data.js": "window.courseData = {};" }))), /does not hold the course's words as one long base64 string/],
+    ...RETIRED.flatMap((title): Array<[string, () => string, RegExp]> => [
+      [`course words in which "director" follows "${title.split(" ")[0].toLowerCase()}"`, () => zipFile(zipOf(entries({ ...COPY, "runtime-data.js": packed(lessons(title)) }))), /names a title the owner has retired[^]*in 14 places[^]*runtime-data\.js: "…[^\n]*Who was not in the room/],
+      [`a page in which "director" follows "${title.split(" ")[0].toLowerCase()}"`, () => folderOf({ ...COPY, "index.html": PAGE.replace('<div id="app">', `<p>Ask your ${title.toLowerCase()}.</p><div id="app">`) }), /names a title the owner has retired[^]*index\.html: "…/],
+      [`a Word download in which "directors" follows "${title.split(" ")[0].toLowerCase()}", split the way Word splits text`, () => zipFile(zipOf(entries({ ...COPY, "assets/Equity-Analysis-Planning-.docx": wordFile(title.split(" ")[0], title.split(" ")[1] + "s") }))), /names a title the owner has retired[^]*Equity-Analysis-Planning-\.docx: "…/],
+    ]),
   ];
 
   it.each(REFUSED)("refuses %s, and changes nothing", (_what, source, message) => {
@@ -288,12 +313,84 @@ describe("the installer", () => {
     expect(readdirSync(join(base, "public"))).toEqual([]);
   });
 
+  it("refuses a content/ folder that is a link, instead of following it", () => {
+    const elsewhere = folderOf(COPY), folder = join(scratch, `folder-${++made}`);
+    mkdirSync(folder);
+    symlinkSync(elsewhere, join(folder, "content"), "junction");
+    const base = fresh();
+    expect(() => install(folder, base)).toThrow(/content in .* is a link/);
+    expect(readdirSync(join(base, "public"))).toEqual([]);
+  });
+
+  it("does not take other words for the titles the owner retired", () => {
+    const [equity, division] = RETIRED;
+    for (const text of [`Ask your ${equity.toLowerCase()}.`, `${division}s meet monthly`, `<strong>${division}:</strong> yes`, equity.replace(" ", "\\u00a0"), division.replace(" ", "-")]) expect(retiredTitles(text), text).toHaveLength(1);
+    // A heading and the paragraph after it, a subdivision's directory, and the people the course does name.
+    for (const text of [`<h2>${equity.split(" ")[0]}</h2><p>Directors and managers`, "the subdivision directory", "an equity professional, a senior manager and a director of a county agency"]) expect(retiredTitles(text), text).toEqual([]);
+  });
+
+  it("leaves the served copy and its list as they were when the new copy cannot be written", () => {
+    const base = fresh();
+    install(zipFile(zipOf(entries(COPY))), base);
+    const before = [installed(base), list(base)];
+    // A new copy is written under output/ first. Here a file stands where that folder would be.
+    rmSync(join(base, "output"), { recursive: true, force: true });
+    writeFileSync(join(base, "output"), "in the way");
+    expect(() => install(zipFile(zipOf(entries({ ...COPY, "dhs/course.css": "body{color:navy}" }))), base)).toThrow(/^Nothing was changed\. The copy could not be written/);
+    expect([installed(base), list(base)]).toEqual(before);
+  });
+
+  it("keeps the copy that was served when the new one cannot be moved into place", () => {
+    const base = fresh(), target = join(base, WEB_COPY_FOLDER), incoming = join(base, "output/incoming"), aside = join(base, "output/aside");
+    const put = (folder: string, words: string) => { mkdirSync(folder, { recursive: true }); writeFileSync(join(folder, "index.html"), words); };
+    const page = (folder: string) => readFileSync(join(folder, "index.html"), "utf8");
+    /** Moves like the real thing until the move numbered `from`, which fails, as do those after it. */
+    const failingFrom = (from: number) => { let moves = 0; return (old: string, to: string) => { if (++moves >= from) throw new Error("the disk said no"); renameSync(old, to); }; };
+    put(target, "served");
+    put(incoming, "new");
+    // The served folder is moved aside, the new one fails to arrive, and the served one is put back.
+    let moves = 0;
+    expect(() => replaceFolder(incoming, target, aside, (old, to) => { if (++moves === 2) throw new Error("the disk said no"); renameSync(old, to); })).toThrow(/^Nothing was changed\. The new copy could not be moved into place: the disk said no/);
+    expect(page(target)).toBe("served");
+    expect([existsSync(incoming), existsSync(aside)]).toEqual([false, false]);
+    // It cannot even be moved aside: nothing has happened yet.
+    put(incoming, "new");
+    expect(() => replaceFolder(incoming, target, aside, failingFrom(1))).toThrow(/^Nothing was changed\. The copy that is served could not be moved aside/);
+    expect(page(target)).toBe("served");
+    // It cannot be put back either: the message says where it is.
+    put(incoming, "new");
+    expect(() => replaceFolder(incoming, target, aside, failingFrom(2))).toThrow(/^The copy that was served is now in .*aside\. Move that folder back to .*equity-analysis-toolkit by hand\./);
+    expect(page(aside)).toBe("served");
+    // And when every move works, the new copy is served and nothing is left beside it.
+    renameSync(aside, target);
+    put(incoming, "new");
+    replaceFolder(incoming, target, aside);
+    expect(page(target)).toBe("new");
+    expect([existsSync(incoming), existsSync(aside)]).toEqual([false, false]);
+  });
+
+  it("runs when the checkout is reached through a link: a run that prints nothing would have installed nothing", () => {
+    const link = join(scratch, "checkout");
+    symlinkSync(process.cwd(), link, "junction");
+    const run = (...given: string[]) => spawnSync(process.execPath, [join(link, "scripts/courses/install-web-copy.ts"), ...given], { encoding: "utf8" });
+    const nothingGiven = run();
+    expect([nothingGiven.status, nothingGiven.stdout]).toEqual([2, ""]);
+    expect(nothingGiven.stderr).toContain("Usage: node scripts/courses/install-web-copy.ts");
+    const nothingThere = run(join(scratch, "no-such.zip"));
+    expect([nothingThere.status, nothingThere.stdout]).toEqual([1, ""]);
+    expect(nothingThere.stderr).toContain("There is nothing at");
+  });
+
   it("refuses the installed folder as its own source, so a changed copy cannot be listed as the approved one", () => {
     const base = fresh();
     install(zipFile(zipOf(entries(COPY))), base);
     writeFileSync(join(base, WEB_COPY_FOLDER, "runtime-data.js"), "changed after approval");
     const before = list(base);
     expect(() => install(join(base, WEB_COPY_FOLDER), base)).toThrow(/is the installed copy itself/);
+    // Also when it is reached through a link.
+    const link = join(scratch, `link-${++made}`);
+    symlinkSync(join(base, WEB_COPY_FOLDER), link, "junction");
+    expect(() => install(link, base)).toThrow(/is the installed copy itself/);
     expect(list(base)).toBe(before);
   });
 
@@ -313,7 +410,7 @@ describe("the installer", () => {
     expect(() => install(zipFile(zipOf(entries({ ...COPY, "lib/rise/edbbb53e.js": "two(); three();" }))), base)).toThrow(/lib\/rise\/edbbb53e\.js changed but kept its name/);
     expect([installed(base), list(base)]).toEqual(before);
     // A file that keeps its name by design may change: it is checked every time it is opened.
-    install(zipFile(zipOf(entries({ ...COPY, "runtime-data.js": "window.courseData = { corrected: true };", "lib/sandbox/sandbox.html": "<p>new frame</p>" }))), base);
+    install(zipFile(zipOf(entries({ ...COPY, "runtime-data.js": packed(lessons("Program manager")), "lib/sandbox/sandbox.html": "<p>new frame</p>" }))), base);
     expect(installed(base)).toContain("lib/sandbox/sandbox.html=<p>new frame</p>");
   });
 });
@@ -351,7 +448,8 @@ describe("the installed web copy", () => {
     for (const path of files) {
       expect(rulesFor(path).length, path).toBeLessThanOrEqual(1);
       if (rulesFor(path)[0] === NAMED_AFTER_CONTENTS) expect(path, path).toMatch(/^lib\/(?:[^/]+\/)*[0-9a-f]{8,}\.[a-z0-9]+$/);
-      if (/^(?:assets|dhs)\/.*\.(?:mp3|jpe?g|png|webp|woff2?)$/.test(path)) expect(rulesFor(path), `${path} has no rule, so it is fetched again on every visit`).toHaveLength(1);
+      // Every picture and recording of the course, and every font wherever it is, is kept by the browser.
+      if (/^(?:assets|dhs)\/.*\.(?:mp3|jpe?g|png|webp)$/.test(path) || /\.(?:woff2?|ttf)$/.test(path)) expect(rulesFor(path), `${path} has no rule, so it is fetched again on every visit`).toHaveLength(1);
     }
     for (const path of ["index.html", "runtime-data.js", "dhs/course.css"]) {
       expect(files, path).toContain(path);
@@ -359,15 +457,15 @@ describe("the installed web copy", () => {
     }
   });
 
-  // The application-wide search for the owner's name (tests/no-owner-name.test.ts) reads the copy's page, header and
-  // downloads, and the course's words. It leaves out the authoring tool's scripts under lib/, so they are searched here.
-  it.skipIf(!folder)("does not carry the program owner's name in any script, and its course text can still be unpacked and searched", () => {
-    const text = (path: string) => readFileSync(`${WEB_COPY_FOLDER}/${path}`, "utf8");
-    expect(readFolder(WEB_COPY_FOLDER).map(file => file.path).filter(path => /\.(?:html|js|css)$/.test(path) && carriesOwnerName(text(path)))).toEqual([]);
-    // The course's words are one long base64 string in runtime-data.js, which is how both searches read them.
-    const packed = /[A-Za-z0-9+/]{2000,}={0,2}/.exec(text("runtime-data.js"))?.[0] ?? "";
-    const words = Buffer.from(packed, "base64").toString("utf8");
-    expect(words, "runtime-data.js no longer holds the course text as one base64 string, so the searches for the owner's name cannot read the course's words. Change them to read the new form.").toContain('"course"');
-    expect(carriesOwnerName(words)).toBe(false);
+  // The installer refuses a copy that uses one of the titles the owner retired. This holds the same for the copy that
+  // is served, however it reached the folder. tests/no-owner-name.test.ts searches every file of it for the owner's name.
+  it.skipIf(!folder)("uses neither of the titles the owner retired: in the course's words, its page, its scripts or its downloads", () => {
+    const REMEDY = "Correct the wording in the authoring tool or the finishing step, make the zip again and run the installer. Do not edit the installed files.";
+    const files = readFolder(WEB_COPY_FOLDER);
+    expect(courseWords(readFileSync(`${WEB_COPY_FOLDER}/runtime-data.js`, "utf8")), "runtime-data.js no longer holds the course's words as one long base64 string, so they cannot be read and checked. Teach courseWords in scripts/courses/install-web-copy.ts the new form.").toBeDefined();
+    expect(retiredTitlesIn(files), REMEDY).toEqual([]);
+    // The installer cannot read a PDF. Where pdftotext is installed, the PDF download is read here.
+    const pdfWords = (path: string) => { try { return execFileSync("pdftotext", [path, "-"], { maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] }).toString("utf8"); } catch { return ""; } };
+    for (const { path } of files.filter(file => /\.pdf$/i.test(file.path))) expect(retiredTitles(pdfWords(`${WEB_COPY_FOLDER}/${path}`)), `${path}. ${REMEDY}`).toEqual([]);
   });
 });

@@ -20,18 +20,11 @@ import { INTRODUCTION_RELEASES, introductionUnpublished } from "@/lib/media/trai
 
 const UNPUBLISHED = [["cultural-humility", "policy-program"], ["psychological-safety", "finance-contracts"], ["psychological-safety", "managers"]] as const;
 
-/**
- * The authoring tool's own scripts in the course's web copy (docs/EQUITY-ANALYSIS-TOOLKIT-WEB-COPY.md): megabytes of
- * packed code that is the same for every course and holds none of this site's addresses. The rest of the copy is read.
- */
-const COURSE_TOOL_FILES = join("public", "equity-analysis-toolkit", "lib");
-
 function* files(dir: string): Generator<string> {
   if (!existsSync(dir)) return;
   for (const name of readdirSync(dir)) {
     if (name === "node_modules" || name === ".next") continue;
     const path = join(dir, name);
-    if (path === COURSE_TOOL_FILES) continue;
     if (statSync(path).isDirectory()) yield* files(path);
     else if (/\.(?:tsx?|mjs|js|json|jsonl|html|txt|vtt|css|md)$/.test(name)) yield path;
   }

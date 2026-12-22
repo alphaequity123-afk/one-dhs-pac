@@ -30,8 +30,9 @@ const DHS_ONLY: Array<[string, string]> = [
   ["/minnesota-communities", "/library?collection=minnesota-communities"],
   ["/program-foundation", "/user-guide"],
   // The web copy of the course is for One DSD only, and public/ is shared by both builds. A redirect is applied before
-  // a file in public/ is served, so on One DHS the address and every file under it open One DHS's own toolkit
-  // (proxy.ts does the same for the address written with percent signs; see inToolkitWebCopy below).
+  // a file in public/ is served, so wherever this code is built as One DHS the address and every file under it open
+  // One DHS's own toolkit (proxy.ts does the same for the address written with percent signs; see inToolkitWebCopy
+  // below). One DHS's own release branch holds neither the folder nor this rule; the folder must not go there without it.
   [`${TOOLKIT_WEB_COPY}/:path*`, "/learn/equity-toolkit"],
 ];
 

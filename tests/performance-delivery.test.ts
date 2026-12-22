@@ -19,9 +19,13 @@ const maxAge = (value: string) => Number(/max-age=(\d+)/.exec(value)?.[1]);
 
 describe("what a browser may keep", () => {
   it("keeps fonts for a month", () => {
-    for (const path of ["/fonts/google-sans-flex/google-sans-flex-latin-opsz-normal.woff2", "/essentials/sans.woff2", "/equity-analysis/sans.woff2", "/equity-analysis-toolkit/dhs/sans.woff2"]) {
+    // The last five are the course copy's: the header's font, and the course's own fonts that keep their names from
+    // one export to the next (the names are the real ones).
+    for (const path of ["/fonts/google-sans-flex/google-sans-flex-latin-opsz-normal.woff2", "/essentials/sans.woff2", "/equity-analysis/sans.woff2", "/equity-analysis-toolkit/dhs/sans.woff2",
+      "/equity-analysis-toolkit/lib/fonts/Lato2-Bold.woff", "/equity-analysis-toolkit/lib/fonts/Lato2-Italic.woff", "/equity-analysis-toolkit/lib/fonts/DqY-f7s5fCDS53YK.woff", "/equity-analysis-toolkit/lib/rise/icons.ttf"]) {
       expect(cacheFor(path), path).toHaveLength(1);
-      expect(maxAge(cacheFor(path)[0])).toBe(30 * 86400);
+      expect(maxAge(cacheFor(path)[0]), path).toBe(30 * 86400);
+      expect(cacheFor(path)[0], path).not.toContain("immutable");
     }
   });
 
@@ -44,8 +48,9 @@ describe("what a browser may keep", () => {
     // Every other file keeps its name when it changes, so a browser must come back for it.
     expect(STATIC_CACHE_RULES.filter(rule => rule.value.includes("immutable")).map(rule => rule.value)).toEqual([NAMED_AFTER_CONTENTS]);
     expect(maxAge(NAMED_AFTER_CONTENTS)).toBe(365 * 86400);
-    for (const path of ["/equity-analysis-toolkit/lib/dist/25ae1839.js", "/equity-analysis-toolkit/lib/rise/069d6516.js", "/equity-analysis-toolkit/lib/rise/0a1b2c3d.css", "/equity-analysis-toolkit/lib/rise/9f8e7d6c.ttf",
-      "/equity-analysis-toolkit/lib/fonts/1a2b3c4d.woff", "/equity-analysis-toolkit/lib/sandbox/5e6f7a8b.js", "/equity-analysis-toolkit/lib/mondrian/0123456789abcdef.js"]) {
+    // A font named after its contents is kept for the year like the scripts, and by that one rule only.
+    for (const path of ["/equity-analysis-toolkit/lib/dist/25ae1839.js", "/equity-analysis-toolkit/lib/rise/069d6516.js", "/equity-analysis-toolkit/lib/rise/0a1b2c3d.css", "/equity-analysis-toolkit/lib/rise/9aede266.ttf",
+      "/equity-analysis-toolkit/lib/rise/bff47411.woff", "/equity-analysis-toolkit/lib/fonts/1a2b3c4d.woff", "/equity-analysis-toolkit/lib/sandbox/5e6f7a8b.js", "/equity-analysis-toolkit/lib/mondrian/0123456789abcdef.js"]) {
       expect(cacheFor(path), path).toEqual([NAMED_AFTER_CONTENTS]);
     }
     // A plain name, a short name, or the same kind of name anywhere else in public/ is not kept that long.
@@ -58,7 +63,7 @@ describe("what a browser may keep", () => {
   it("checks the course copy's page, its course text, the header's style sheet and its downloads every time", () => {
     // These keep their names from one export to the next. With no rule, a corrected course is never mixed with old files.
     for (const path of ["/equity-analysis-toolkit", "/equity-analysis-toolkit/index.html", "/equity-analysis-toolkit/runtime-data.js", "/equity-analysis-toolkit/dhs/course.css", "/equity-analysis-toolkit/lib/sandbox/sandbox.html",
-      "/equity-analysis-toolkit/lib/rise/main.js", "/equity-analysis-toolkit/assets/Equity-Analysis-Planning-.docx", "/equity-analysis-toolkit/assets/Equity-Analysis-Planning-S.pdf"]) {
+      "/equity-analysis-toolkit/lib/rise/main.js", "/equity-analysis-toolkit/lib/mondrian/entry.js", "/equity-analysis-toolkit/assets/Equity-Analysis-Planning-.docx", "/equity-analysis-toolkit/assets/Equity-Analysis-Planning-S.pdf"]) {
       expect(cacheFor(path), path).toEqual([]);
     }
   });

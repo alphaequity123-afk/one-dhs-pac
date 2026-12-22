@@ -14,8 +14,6 @@
  * raw legacy export the knowledge base is built from. It is never served; scripts/kb/build-import.ts reads
  * it and, as its last step, removes the name from every field of every resource (lib/owner-name.ts). The
  * export is kept byte for byte because the editorial integrity checks replay it against recorded hashes.
- * The only other files left out are the authoring tool's own scripts in the course's web copy; the reason is
- * beside COURSE_TOOL_FILES below.
  */
 import { describe, expect, it, vi } from "vitest";
 import { execFileSync } from "node:child_process";
@@ -61,14 +59,10 @@ const RAW_EXPORT_RECORDS = [
   "asset-program-17a8019122ef1d6132d83bd0", // /learn/equity-toolkit#podcast-equity-toolkit: a site page, never imported
 ];
 /**
- * The course's web copy (docs/EQUITY-ANALYSIS-TOOLKIT-WEB-COPY.md). Its page, header, downloads and course text are
- * searched like every other served file, and the course's words, which runtime-data.js holds packed as one long
- * base64 string, are unpacked and searched too. Only the authoring tool's own scripts and style sheets under lib/ are
- * left out: they are the same for every course, are megabytes of packed code in which a first name or a capitalized
- * word alone would be a chance match, and must stay byte for byte as approved, so a match could not be corrected.
- * tests/toolkit-web-copy.test.ts searches those files for his full name, his email address and the retired term.
+ * The course's web copy (docs/EQUITY-ANALYSIS-TOOLKIT-WEB-COPY.md) is searched like every other served file, the
+ * authoring tool's own scripts included. Its words are packed inside runtime-data.js as one long base64 string, so
+ * they are unpacked and searched as well.
  */
-const COURSE_TOOL_FILES = "public/equity-analysis-toolkit/lib/";
 const COURSE_TEXT = "public/equity-analysis-toolkit/runtime-data.js";
 const unpacked = (text: string) => [...text.matchAll(/[A-Za-z0-9+/]{2000,}={0,2}/g)].map(([run]) => Buffer.from(run, "base64").toString("utf8")).join("\n");
 const offending = (text: string) => {
@@ -109,7 +103,7 @@ describe("the program owner's name appears nowhere either application serves", (
     const found: string[] = [];
     let checked = 0;
     for (const root of ["app", "components", "lib", "public", "data"]) for (const path of files(root)) {
-      if (path === RAW_EXPORT || path.startsWith(COURSE_TOOL_FILES)) continue;
+      if (path === RAW_EXPORT) continue;
       const text = readable(path);
       if (text === null) continue;
       checked++;

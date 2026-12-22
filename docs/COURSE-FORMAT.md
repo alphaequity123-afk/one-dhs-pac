@@ -72,3 +72,6 @@ recordings keep the narration scripts as their transcripts (Rise made its own fr
 
 To change the copy, edit the JSON and run `node scripts/courses/build.ts`. `tests/rise-course.test.ts` compares it
 with the Rise export block for block, so a change made in Rise needs the export replaced as well.
+
+The authoring tool's own Web download of the course is a different thing. It is served as files at
+`/equity-analysis-toolkit`, in no menu, and nothing in it is edited here: `docs/EQUITY-ANALYSIS-TOOLKIT-WEB-COPY.md`.
