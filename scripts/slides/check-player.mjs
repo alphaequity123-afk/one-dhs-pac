@@ -297,6 +297,8 @@ async function narrationChecks(name, address) {
   same(await page.locator("[data-cue].is-waiting").evaluateAll(nodes => nodes.map(node => node.dataset.object)), ["h2numbers1", "h2quote001"], `${name}: timed objects wait for their sentence`);
   ok(await page.locator("#show-everything").isVisible(), `${name}: Show everything now is offered`);
   ok((await page.locator("#caption-band").innerText()).startsWith("Each slide shows one idea"), `${name}: the caption under the slide follows the recording`);
+  const [slideBox, bandBox] = [await page.locator(".frame").boundingBox(), await page.locator("#caption-band").boundingBox()];
+  ok(bandBox.y >= slideBox.y + slideBox.height - 1, `${name}: the caption band sits below the slide, never over it`);
   await page.locator("#play").click();
   await page.waitForFunction(() => document.querySelector("audio").paused);
   await page.waitForTimeout(100);
