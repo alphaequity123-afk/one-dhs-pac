@@ -586,12 +586,13 @@ describe("sorting: a card goes on a pile by the pile's button or by dragging it 
       player.riseDragStart(pointer(100, 100));
       player.riseDragMove(pointer(x, y));
       const over = piles.map(p => p.classList.contains("rz-over"));
-      const moved = card.style.transform, origin = (card.style as Record<string, string>).transformOrigin;
+      const moved = card.style.transform, width = (card.style as Record<string, string>).width;
+      const room = (deck.style as Record<string, string>).paddingTop, held = card.classList.contains("rz-dragging");
       player.riseDragEnd(pointer(x, y), true);
-      return { over, moved, origin };
+      return { over, moved, width, room, held };
     };
     const slide = (drawn: Drawn, transform: string) => { sliding = { drawn, transform }; card.style.transform = ""; };
-    return { player, box, said, lists, piles, card, captured, sorted, drag, pointer, slide, sliding: () => sliding !== null, focused: () => focused };
+    return { player, box, deck, said, lists, piles, card, captured, sorted, drag, pointer, slide, sliding: () => sliding !== null, focused: () => focused };
   }
 
   it("puts a dragged card on the pile it is let go over, with the same words as that pile's button", () => {
@@ -600,14 +601,22 @@ describe("sorting: a card goes on a pile by the pile's button or by dragging it 
     const byDrag = page(block), byButton = page(block);
     // Card 1 ("Actions are listed, but no one is assigned responsibility.") belongs in "Not a real plan" (pile 1).
     const first = byDrag.drag(90, 380);
-    // Held, the card is drawn at half its size round the point it was picked up by (the piles are 180 wide, so
-    // (180 - 48) / 380 would be smaller still; half is the least), so the mark on the pile under it shows round it.
-    expect(first.moved).toBe("translate(-10px,280px) scale(0.5)");
-    expect(first.origin).toBe("80px 60px");
+    // Held, the card is never drawn smaller: it is as wide as the narrowest pile (180 of its 380) and its words keep
+    // their size and wrap. The deck keeps the room the card took (117), so nothing under it moves. Over a pile, the card
+    // is drawn in that pile's column (its left edge at the pile's, 0 = 20 - 20), so it never covers the ring outside
+    // the pile's sides; down, it is held by the point it was picked up by (60 from its top).
+    expect(first.held).toBe(true);
+    expect(first.width).toBe("180px");
+    expect(first.room).toBe("117px");
+    expect(first.moved).toBe("translate(-20px,280px)");
     expect(first.over).toEqual([true, false]);
     expect(byDrag.box.dataset.at).toBe("1");
     expect(byDrag.lists[0].items).toEqual(["<li>Actions are listed, but no one is assigned responsibility.</li>"]);
+    // Let go, the card is back at rest at its own width, and the deck's room is given back.
     expect(byDrag.card.style.transform).toBe("");
+    expect((byDrag.card.style as Record<string, string>).width).toBe("");
+    expect((byDrag.deck.style as Record<string, string>).paddingTop).toBe("");
+    expect(byDrag.card.classList.contains("rz-dragging")).toBe(false);
     expect(byDrag.card.classList.contains("rz-return")).toBe(false);
     expect(byDrag.piles.some(p => p.classList.contains("rz-over"))).toBe(false);
     expect(byDrag.captured.size).toBe(0);
@@ -621,10 +630,12 @@ describe("sorting: a card goes on a pile by the pile's button or by dragging it 
     expect(byDrag.said.innerHTML).toBe("This card goes in another pile.");
     expect(byDrag.said.innerHTML).toBe(byButton.said.innerHTML);
     expect(byDrag.card.classList.contains("rz-return")).toBe(true);
-    // Pulled past either side of the window, the card stops at its edge (0 and 1000), so the page never grows wider:
-    // its left edge is 20 + 80 + x - 0.5 * 80, its right edge that and 0.5 * 380.
-    expect(byDrag.drag(1400, 380).moved).toBe("translate(750px,280px) scale(0.5)");
-    expect(byDrag.drag(-600, 380).moved).toBe("translate(-60px,280px) scale(0.5)");
+    // Away from the piles, the card follows the pointer, held 38 from its left (80 of 380 across, as a share of 180).
+    // Pulled past either side of the window, it stops at its edge (0 and 1000), so the page never grows wider: its left
+    // edge is 20 + x, its right edge that and 180.
+    expect(byDrag.drag(600, 380).moved).toBe("translate(542px,280px)");
+    expect(byDrag.drag(1400, 380).moved).toBe("translate(800px,280px)");
+    expect(byDrag.drag(-600, 380).moved).toBe("translate(-20px,280px)");
     // Let go over no pile, or barely moved (a press, not a drag): nothing is sorted.
     byDrag.drag(190, 380);
     byDrag.drag(102, 103);
@@ -634,8 +645,13 @@ describe("sorting: a card goes on a pile by the pile's button or by dragging it 
     byDrag.player.riseDragMove({ target: byDrag.card, isPrimary: true, button: 0, pointerId: 7, clientX: 90, clientY: 380, preventDefault() {} });
     byDrag.player.riseDragEnd({ key: "Escape" }, false);
     expect(byDrag.box.dataset.at).toBe("1");
-    // The rest, dragged onto their own piles, finish the activity.
-    for (const card of block.cards.slice(1)) byDrag.drag(card.pile * 200 + 90, 380);
+    // The rest, dragged onto their own piles, finish the activity. Over each pile the card is in that pile's column:
+    // its left edge at the pile's (0 or 200), wherever across the pile the pointer is.
+    for (const [k, card] of block.cards.slice(1).entries()) {
+      const held = byDrag.drag(card.pile * 200 + (k % 2 ? 170 : 10), 380);
+      expect(held.moved).toBe(`translate(${card.pile * 200 - 20}px,280px)`);
+      expect(held.over).toEqual(block.piles.map((_, p) => p === card.pile));
+    }
     expect(byDrag.sorted.hidden).toBe(false);
     expect(byDrag.lists.map(l => l.items.length)).toEqual([3, 2]);
     expect(byDrag.said.innerHTML).toBe("");
@@ -650,29 +666,29 @@ describe("sorting: a card goes on a pile by the pile's button or by dragging it 
     player.riseDragMove(pointer(290, 380));
     player.riseDragEnd(pointer(290, 380), true);
     expect(card.classList.contains("rz-return")).toBe(true);
-    // A moment later it is on its way: drawn at half its size at (120, 240). Pressed in its middle, it stays where it is
-    // drawn until it moves, and the slide is stopped.
-    const midway = "matrix(0.5, 0, 0, 0.5, 5, 230)";
-    slide({ left: 120, top: 240, width: 190, height: 58.5 }, midway);
-    player.riseDragStart(pointer(215, 269.25));
+    // A moment later it is on its way: drawn at (120, 240), 100 across and 200 down from where it rests (20, 40).
+    // Pressed in its middle, it stays where it is drawn until it moves, and the slide is stopped.
+    const midway = "matrix(1, 0, 0, 1, 100, 200)";
+    slide({ left: 120, top: 240, width: 380, height: 117 }, midway);
+    player.riseDragStart(pointer(310, 298.5));
     expect(sliding()).toBe(false);
     expect(card.classList.contains("rz-return")).toBe(false);
     expect(card.style.transform).toBe(midway);
-    // Moved, it is held by the middle of the card at rest (190, 58.5 from its corner at 20, 40), and that point is under
-    // the pointer: 20 + 190 + 5 = 215 across, 40 + 58.5 + 301.5 = 400 down. Measured mid-slide, the card would be held
-    // by the wrong point and drawn away from the pointer.
-    player.riseDragMove(pointer(215, 400));
-    expect(card.style.transform).toBe("translate(5px,301.5px) scale(0.5)");
-    expect(style.transformOrigin).toBe("190px 58.5px");
-    // Pulled past the right side, its right edge stops at the window's (1000): 20 + 190 * 0.5 + 695 + 380 * 0.5.
-    player.riseDragMove(pointer(1400, 400));
-    expect(card.style.transform).toBe("translate(695px,301.5px) scale(0.5)");
-    player.riseDragEnd(pointer(1400, 400), true);
+    // Moved, it is held by the middle of the card at rest (190 of 380 across, 58.5 down), which on the held card, 180
+    // wide, is 90 across: that point is under the pointer, 20 + 200 + 90 = 310 across, 40 + 501.5 + 58.5 = 600 down.
+    // Measured mid-slide, the card would be held by the wrong point and drawn away from the pointer.
+    player.riseDragMove(pointer(310, 600));
+    expect(card.style.transform).toBe("translate(200px,501.5px)");
+    expect(style.width).toBe("180px");
+    // Pulled past the right side, its right edge stops at the window's (1000): 20 + 800 + 180.
+    player.riseDragMove(pointer(1400, 600));
+    expect(card.style.transform).toBe("translate(800px,501.5px)");
+    player.riseDragEnd(pointer(1400, 600), true);
     expect(box.dataset.at).toBe("0");
     // Pressed while sliding back and let go without moving, it goes on back to the deck.
-    slide({ left: 120, top: 240, width: 190, height: 58.5 }, midway);
-    player.riseDragStart(pointer(215, 269.25));
-    player.riseDragEnd(pointer(215, 269.25), true);
+    slide({ left: 120, top: 240, width: 380, height: 117 }, midway);
+    player.riseDragStart(pointer(310, 298.5));
+    player.riseDragEnd(pointer(310, 298.5), true);
     expect(card.style.transform).toBe("");
     expect(card.classList.contains("rz-return")).toBe(true);
     expect(box.dataset.at).toBe("0");
@@ -766,13 +782,46 @@ describe("a lesson page and the cover, as rise.ts draws them", () => {
 
   it("marks the chosen tab, the card showing, the open lesson and the pile under a dragged card in forced colors", () => {
     const forced = /@media \(forced-colors: active\) \{([^@]*)\n\}/.exec(look)?.[1] ?? "";
-    for (const selector of ['.rz-tabs [role="tab"][aria-selected="true"]', ".rz-dots button[aria-current]", ".rz-pile.rz-over button", ".rz-side .rz-list a[aria-current]"]) {
+    for (const selector of ['.rz-tabs [role="tab"][aria-selected="true"]', ".rz-dots button[aria-current]", ".rz-side .rz-list a[aria-current]"]) {
       const at = forced.indexOf(selector);
       expect(at, selector).toBeGreaterThan(-1);
       expect(forced.slice(at).split("}")[0], selector).toContain("outline: 3px solid Highlight;");
     }
-    // The pile's mark is outside it, where the card held over the pile cannot cover it.
-    expect(forced).toMatch(/html\.rise \.rz-pile\.rz-over button \{ outline: 3px solid Highlight; outline-offset: 4px; \}/);
+    // The pile a card will go on keeps its ring outside it, in the highlight colour (the system's colours would
+    // otherwise take the navy away); the card held over it and each pile keep an edge of their own.
+    expect(forced).toMatch(/html\.rise \.rz-pile\.rz-over button::after \{ forced-color-adjust: none; border-color: Highlight; \}/);
+    expect(forced).toMatch(/html\.rise \.rz-drag \{ outline: 2px solid CanvasText; \}/);
+    expect(forced).toMatch(/html\.rise \.rz-pile button \{ border: 2px solid ButtonText; \}/);
+  });
+
+  it("keeps the words on a held card full size and rings the pile it will go on, outside its edge", () => {
+    // Held, the card is never scaled down (its words would be half size): rise.ts sets its width, not a scale.
+    const drag = script.slice(script.indexOf("function riseDragStart"), script.indexOf("function riseDragScroll"));
+    expect(drag).not.toMatch(/scale\(/);
+    expect(drag).not.toMatch(/transformOrigin/);
+    expect(drag).toMatch(/held\.card\.style\.width=`\$\{held\.width\}px`/);
+    // The held card is taken out of the deck's flow, but the deck keeps its room, so nothing below it moves.
+    expect(riseRule(".rz-deck").position).toBe("relative");
+    const held = riseRule(".rz-drag.rz-dragging");
+    expect([held.position, held.top, held.left, held["z-index"]]).toEqual(["absolute", "0", "0", "3"]);
+    expect(drag).toMatch(/held\.deck\.style\.paddingTop=`\$\{held\.rest\}px`/);
+    // Its words keep the size they have on the deck (17 and 14 at the reader's own text size), never under 14.
+    expect(riseRule(".rz-card-text")["font-size"]).toBe("1.0625rem");
+    expect(riseRule(".rz-count")["font-size"]).toBe("0.875rem");
+    expect(Object.keys(held).filter(k => /font|transform|zoom|scale/.test(k))).toEqual([]);
+    // The ring: 5px of navy, 12px outside the pile on every side, so the card in the pile's column never covers it.
+    const ring = riseRule("html.rise .rz-pile.rz-over button::after");
+    expect(ring).toMatchObject({ content: '""', position: "absolute", inset: "-12px", border: "5px solid var(--dhs-navy)", "pointer-events": "none" });
+    expect(riseRule("html.rise .rz-pile button").position).toBe("relative");
+    // Over a pile, rise.ts draws the card in that pile's column, centred on it.
+    expect(script).toMatch(/over>=0\?boxes\[over\]\.left\+\(boxes\[over\]\.width-width\)\/2-left:/);
+    // Navy on the light blue round the piles (#d3e5f3) is far above the 3:1 a mark needs (WCAG 1.4.11).
+    const lum = (hex: string) => {
+      const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    expect(look).toContain("--dhs-navy: #003865;");
+    expect((lum("#d3e5f3") + 0.05) / (lum("#003865") + 0.05)).toBeGreaterThan(3);
   });
 });
 
@@ -869,7 +918,7 @@ describe("words that fit the page, at any width and with the reader's own spacin
     for (const viewport of [961, 1024, 1440]) expect(cssLength(widths["--rz-side"], { viewport })).toBe(280);
     expect(cssLength(widths["--rz-side"], { root: 32, viewport: 1440 })).toBe(560);
     expect(cssLength(widths["--rz-side"], { root: 32, viewport: 1024 })).toBeCloseTo(409.6, 5);
-    expect(look).toMatch(/\n\.rz-deck \{ width: min\(23\.75rem, 100%\);/);
+    expect(look).toMatch(/\n\.rz-deck \{ position: relative; width: min\(23\.75rem, 100%\);/);
     expect(look).toMatch(/\n\.rz-piles \{[^}]*minmax\(min\(100%, 11\.25rem\), 1fr\)/);
     expect(look).toMatch(/\n\.rz-cards \{[^}]*minmax\(min\(100%, 13\.75rem\), 1fr\)/);
     // The lesson's title on a 320px screen: 28px at 16px; with text twice as large it is 48px, never smaller than the

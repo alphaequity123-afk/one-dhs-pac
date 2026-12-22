@@ -240,11 +240,12 @@ html.rise .rz-try { margin-top: 18px; }
 
 /* Sorting: the card on top, the navy piles under it. The card can be dragged onto a pile with a mouse, a finger or a
    pen, or put on one with the pile's button; a card on the wrong pile comes back. */
-.rz-deck { width: min(23.75rem, 100%); margin: 0 auto 30px; text-align: center; }
+.rz-deck { position: relative; width: min(23.75rem, 100%); margin: 0 auto 30px; text-align: center; }
 .rz-drag { position: relative; padding: 26px 28px; background: #fff; box-shadow: 0 4px 16px #00000014; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
-/* While held, the card is drawn smaller round the point it was picked up by and kept inside the window from side to
-   side (rise.ts), so the mark on the pile under it shows round it and the page never grows wider. */
-.rz-drag.rz-dragging { z-index: 3; cursor: grabbing; box-shadow: 0 12px 30px #00000038; }
+/* While held, the card leaves its place on the deck (the deck keeps the room it took, so nothing under it moves) and is
+   as wide as the narrowest pile; its words keep their size and wrap to that width (rise.ts). It is never drawn smaller,
+   and it stays inside the window from side to side, so the page never grows wider. */
+.rz-drag.rz-dragging { position: absolute; top: 0; left: 0; z-index: 3; padding-inline: 18px; cursor: grabbing; box-shadow: 0 12px 30px #00000038; }
 .rz-count { margin: 0 0 10px; color: #3d4d5a; font-size: 0.875rem; font-weight: 650; }
 .rz-card-text { margin: 0; color: var(--rz-text); font-size: 1.0625rem; font-weight: 600; line-height: 1.5; }
 /* The card's words and "Every card is sorted." take the focus from the page (rise.ts) and are not controls, so they
@@ -255,8 +256,12 @@ html.rise .rz-card-text:focus { outline: 0; box-shadow: none; }
 .rz-said { min-height: 1.5em; margin: 12px 0 0; color: var(--dhs-navy); font-size: 0.9375rem; font-weight: 600; line-height: 1.5; }
 .rz-piles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.25rem), 1fr)); gap: 24px; }
 @container (min-width: 1000px) { .rz-piles { margin-inline: -60px; } }
-html.rise .rz-pile button { display: grid; place-items: center; width: 100%; min-height: 10rem; padding: 20px; border: 0; border-radius: 0; background: var(--dhs-navy); color: #fff; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; text-align: center; box-shadow: 0 4px 16px #00000014; }
+html.rise .rz-pile button { position: relative; display: grid; place-items: center; width: 100%; min-height: 10rem; padding: 20px; border: 0; border-radius: 0; background: var(--dhs-navy); color: #fff; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; text-align: center; box-shadow: 0 4px 16px #00000014; }
 html.rise .rz-pile button:hover:not(:disabled), html.rise .rz-pile.rz-over button { box-shadow: inset 0 0 0 5px var(--dhs-green); background: var(--dhs-navy); }
+/* The pile a held card will go on: besides the green line inside it, a thick navy ring outside its edge, with a gap of
+   light blue between. Over a pile the card keeps to the pile's column (rise.ts), so it never covers the ring's sides
+   and never hides which pile it will go on; and the ring never crosses the card's words. */
+html.rise .rz-pile.rz-over button::after { content: ""; position: absolute; inset: -12px; border: 5px solid var(--dhs-navy); pointer-events: none; }
 html.rise .rz-pile button:disabled { cursor: default; }
 /* The cards on a pile line up with both of its edges, under a small gap (rz-pile-cards is left out of the block lists'
    indent above). */
@@ -355,8 +360,11 @@ html.rise :is(.rz-on-band, .rz-impact) a { color: #fff; }
 @media (forced-colors: active) {
   html.rise .rz-tabs [role="tab"][aria-selected="true"],
   html.rise .rz-dots button[aria-current] { outline: 3px solid Highlight; outline-offset: -6px; }
-  /* Outside the pile, so the card held over it cannot cover the mark. */
-  html.rise .rz-pile.rz-over button { outline: 3px solid Highlight; outline-offset: 4px; }
+  /* The ring outside the pile a held card will go on, in the highlight colour; and the edges of the card and of each
+     pile, which their shadows and backgrounds mark otherwise. */
+  html.rise .rz-pile.rz-over button::after { forced-color-adjust: none; border-color: Highlight; }
+  html.rise .rz-drag { outline: 2px solid CanvasText; }
+  html.rise .rz-pile button { border: 2px solid ButtonText; }
   html.rise .rz-side .rz-list a[aria-current] { outline: 3px solid Highlight; outline-offset: -4px; }
   html.rise .dhs-header nav a[aria-current]::after { forced-color-adjust: none; background: Highlight; }
 }
