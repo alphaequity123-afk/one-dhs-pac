@@ -63,7 +63,7 @@ The 14 lesson narrations of the course at `/learn/equity-toolkit` came with the 
 against her identity on the engine's speaker measure, and 0.94 at most against the program owner's voice.
 
 On 2026-12-22 the owner changed two wordings in the course: "equity director" became "equity professional" and
-"division director" became "senior manager". All 44 recordings of the course (14 narrations and 30 spoken lines of
+"division director" became "manager". All 44 recordings of the course (14 narrations and 30 spoken lines of
 the team example) were transcribed. One says a changed word: lesson 10's narration says "equity director" three
 times. No recording says "division director".
 

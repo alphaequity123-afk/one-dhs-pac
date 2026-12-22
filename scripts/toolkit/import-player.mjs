@@ -149,13 +149,14 @@ course = course.replaceAll('"media/', `"${base}media/`);
   }
   if (characters !== 13 || casts !== 30) throw new Error(`Expected 13 figures and 30 lines with a figure, found ${characters} and ${casts}. The player changed; review this script.`);
   course = prefix + JSON.stringify(data) + ";\n";
-  // Owner, 2026-12-22: the course says "equity professional" where the player says "equity director", and "senior
-  // manager" where it says "division director". Nothing else in a sentence changes. Each rule names how many times it
+  // Owner, 2026-12-22: the course says "equity professional" where the player says "equity director", and "manager"
+  // where it says "division director" (first "senior manager"; the owner then shortened it, so "senior manager" is
+  // retired too). Nothing else in a sentence changes. Each rule names how many times it
   // applies, so a later copy of the player cannot add or move a use unnoticed.
   course = swap(course, "Equity director", "Equity professional", 4);
   course = swap(course, "equity director", "equity professional", 12);
-  course = swap(course, "Division director", "Senior manager", 5);
-  course = swap(course, "division director", "senior manager", 2);
+  course = swap(course, "Division director", "Manager", 5);
+  course = swap(course, "division director", "manager", 2);
   // The recordings made again for those words: each lesson's transcript must be the one that was recorded.
   const worded = JSON.parse(course.slice(prefix.length, -2));
   for (const item of RERECORDED) {
@@ -195,7 +196,7 @@ for (const file of ["index.html", "app.js", "style.css", "course-data.js", "brie
 // Last check for the owner's decisions of 2026-12-22: neither earlier wording in the course, and no figure anywhere.
 {
   const text = readFileSync(join(target, "course-data.js"), "utf8");
-  const wording = text.match(/(?:equity|division)\s+directors?/i);
+  const wording = text.match(/(?:equity|division)\s+directors?|senior\s+managers?/i);
   if (wording) throw new Error(`course-data.js still says "${wording[0]}".`);
   for (const file of ["course-data.js", "app.js"]) {
     const written = file === "app.js" ? readFileSync(appSource, "utf8") : text;

@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 
 /**
  * Owner decisions, December 22, 2026, for the Equity Analysis Toolkit course on One DHS (/learn/equity-toolkit):
- * the course says "equity professional" and "senior manager", never "equity director" or "division director";
+ * the course says "equity professional" and "manager", never "equity director", "division director" or "senior
+ * manager" (the owner's first replacement for "division director", shortened to "manager" the same day);
  * a recording says the words of its transcript; and no standing figures of people are shown beside the lines of the
  * team example, where each speaker's role stays in words. scripts/toolkit/import-player.mjs applies the same decisions
  * when the player is imported again.
@@ -18,7 +19,7 @@ type Lesson = { id: string; title: string; blocks: Block[]; clips: Clip[] };
 const COURSE = JSON.parse(courseSource.slice(courseSource.indexOf("{"), courseSource.lastIndexOf("}") + 1)) as { lessons: Lesson[] };
 
 /** Either earlier wording, in any capitals, singular or plural, however the two words are spaced or joined. */
-const RETIRED = /(?:equity|division)[\s\u00a0_-]*directors?/i;
+const RETIRED = /(?:equity|division)[\s\u00a0_-]*directors?|senior[\s\u00a0_-]*managers?/i;
 const fingerprint = (value: string | Buffer) => createHash("sha256").update(value).digest("hex").slice(0, 16);
 
 /** Every name and every piece of text in the course data, with where it is. */
@@ -38,8 +39,9 @@ describe("the Equity Analysis Toolkit course on One DHS: wording", () => {
     }
   });
 
-  it('never says "equity director" or "division director", in any capitals', () => {
-    for (const phrase of ["equity director", "Equity Directors", "DIVISION DIRECTOR", "division  director", "Division-director"]) expect(phrase).toMatch(RETIRED);
+  it('never says "equity director", "division director" or "senior manager", in any capitals', () => {
+    for (const phrase of ["equity director", "Equity Directors", "DIVISION DIRECTOR", "division  director", "Division-director", "senior manager", "Senior Managers", "SENIOR  MANAGER"]) expect(phrase).toMatch(RETIRED);
+    for (const phrase of ["Program manager", "the manager and the management analyst", "equity professional"]) expect(phrase).not.toMatch(RETIRED);
     expect(courseSource).not.toMatch(RETIRED);
     for (const [where, text] of everyString(COURSE)) expect(text, where).not.toMatch(RETIRED);
   });
@@ -48,22 +50,28 @@ describe("the Equity Analysis Toolkit course on One DHS: wording", () => {
     for (const lesson of COURSE.lessons) for (const clip of lesson.clips) expect(clip.transcript, `${lesson.id} ${clip.id}`).not.toMatch(RETIRED);
   });
 
-  it('says "equity professional" and "senior manager" where the earlier words stood', () => {
+  it('says "equity professional" and "manager" where the earlier words stood', () => {
     const lesson10 = COURSE.lessons[9];
     expect(lesson10.title).toBe("Align with your equity professional, before the decision");
     expect(lesson10.clips[0].transcript.startsWith("Align with your equity professional, before the decision.\n\nBefore the decision is final, sit with your administration's equity professional or committee.")).toBe(true);
     expect(lesson10.clips[0].transcript).toContain("Meet your equity professional or committee before the decision is final.");
-    expect(courseSource).toContain("A senior manager wants county visit requests to move from the phone to an online form by October.");
-    expect(courseSource).toContain("herself, the senior manager and the management analyst.");
+    expect(courseSource).toContain("A manager wants county visit requests to move from the phone to an online form by October.");
+    expect(courseSource).toContain("herself, the manager and the management analyst.");
     const count = (find: string) => courseSource.split(find).length - 1;
-    expect([count("Equity professional"), count("equity professional"), count("Senior manager"), count("senior manager")]).toEqual([4, 12, 5, 2]);
+    expect([count("Equity professional"), count("equity professional")]).toEqual([4, 12]);
+    // "manager" on its own stands only where "division director" stood: five speakers' roles and two sentences. Every
+    // other "manager" in the course is the program manager, as before (21 uses).
+    const alone = courseSource.match(/(?<![Pp]rogram )\b[Mm]anagers?\b/g) ?? [];
+    expect([alone.filter(word => word === "Manager").length, alone.filter(word => word === "manager").length, alone.length]).toEqual([5, 2, 7]);
+    expect((courseSource.match(/[Pp]rogram manager/g) ?? []).length).toBe(21);
+    expect(count('"role":"Manager"')).toBe(5);
   });
 
   it("names every speaker of the team example by a role in words", () => {
     const lines = COURSE.lessons.flatMap(lesson => lesson.blocks.filter(block => block.kind === "scenario").flatMap(block => block.lines ?? []));
     expect(lines).toHaveLength(30);
     for (const line of lines) expect(line.role.trim().length > 0 && line.text.trim().length > 0, line.role).toBe(true);
-    expect([...new Set(lines.map(line => line.role))].sort()).toEqual(["Budget analyst", "Community engagement specialist", "County services supervisor", "Equity professional", "Management analyst", "Program manager", "Senior manager"]);
+    expect([...new Set(lines.map(line => line.role))].sort()).toEqual(["Budget analyst", "Community engagement specialist", "County services supervisor", "Equity professional", "Management analyst", "Manager", "Program manager"]);
   });
 });
 
@@ -98,7 +106,7 @@ describe("the Equity Analysis Toolkit course on One DHS: recordings", () => {
 
   it("is imported with the same decisions", () => {
     const script = readFileSync("scripts/toolkit/import-player.mjs", "utf8");
-    for (const rule of ['swap(course, "Equity director", "Equity professional", 4)', 'swap(course, "equity director", "equity professional", 12)', 'swap(course, "Division director", "Senior manager", 5)', 'swap(course, "division director", "senior manager", 2)']) expect(script).toContain(rule);
+    for (const rule of ['swap(course, "Equity director", "Equity professional", 4)', 'swap(course, "equity director", "equity professional", 12)', 'swap(course, "Division director", "Manager", 5)', 'swap(course, "division director", "manager", 2)']) expect(script).toContain(rule);
     const kept = /file: "lesson-10-narration\.mp3", seconds: (\d+), sha256: "([0-9a-f]{64})", words: "([0-9a-f]{64})"/.exec(script);
     expect(kept, "the import keeps lesson 10's recording").toBeTruthy();
     const clip = COURSE.lessons[9].clips[0];
