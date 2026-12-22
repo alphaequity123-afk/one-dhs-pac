@@ -34,7 +34,7 @@ for (const [kind, folder] of [["web", "web"], ["scorm12", "lms/course"]]) {
 }
 copyFileSync(join(root, "scripts/courses/package/stand-in.html"), join(work, "lms/index.html"));
 
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".xml": "text/xml", ".webp": "image/webp", ".avif": "image/avif", ".mp3": "audio/mpeg", ".woff2": "font/woff2", ".pdf": "application/pdf" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".xml": "text/xml", ".webp": "image/webp", ".avif": "image/avif", ".mp3": "audio/mpeg", ".woff2": "font/woff2", ".pdf": "application/pdf", ".txt": "text/plain" };
 const server = createServer((request, response) => {
   const file = join(work, decodeURIComponent(new URL(request.url, "http://x").pathname));
   if (!file.startsWith(work) || !existsSync(file) || statSync(file).isDirectory()) return response.writeHead(404).end();
@@ -88,8 +88,8 @@ async function takeLesson(page, view, n) {
     await player.locator("summary").click();
     ok((await player.locator(".rec-words").innerText()).length > 40, `${at}: transcript`);
   }
-  // Pictures arrive once they are scrolled to.
-  for (const picture of await view.locator("#view img").all()) {
+  // Pictures arrive once they are scrolled to. A full picture arrives when it is opened, below.
+  for (const picture of await view.locator("#view img:not(dialog img)").all()) {
     await picture.scrollIntoViewIfNeeded();
     ok(await picture.evaluate(async img => { if (!img.complete) await new Promise(done => { img.onload = img.onerror = done; }); return img.naturalWidth > 0; }), `${at}: picture`);
   }
@@ -112,6 +112,44 @@ async function takeLesson(page, view, n) {
   for (const item of await view.locator("select.sort").all()) await item.selectOption(await item.getAttribute("data-answer"));
   same(await view.locator(".sort-done:visible").count(), lesson.blocks.filter(b => b.kind === "sorting").length, `${at}: sorting`);
   for (const button of await view.locator(".keepgoing").all()) await button.click();
+  // Tables: a caption, and headings that say what each cell is.
+  for (const table of await view.locator("table.data-table").all()) {
+    ok(await table.locator("caption").count() === 1 && await table.locator('th[scope="col"]').count() > 0, `${at}: table caption and headings`);
+  }
+  // Charts: the drawing is named by its caption, and the same numbers open as a table.
+  for (const button of await view.locator(".chart-toggle").all()) {
+    const numbers = view.locator(`[id="${await button.getAttribute("aria-controls")}"]`);
+    ok(!await numbers.isVisible() && await button.getAttribute("aria-expanded") === "false", `${at}: chart numbers start shut`);
+    await button.click();
+    ok(await numbers.locator("table").isVisible() && await button.getAttribute("aria-expanded") === "true", `${at}: chart numbers as a table`);
+    await button.click();
+    ok(!await numbers.isVisible(), `${at}: chart numbers shut again`);
+  }
+  // Open the full picture: Escape and Close shut it, and focus goes back to the button.
+  for (const button of await view.locator(".picture-open").all()) {
+    const dialog = view.locator(`[id="${await button.getAttribute("data-dialog")}"]`);
+    for (const shut of ["Escape", "Close"]) {
+      await button.click();
+      ok(await dialog.evaluate(d => d.open), `${at}: full picture opens`);
+      ok(await dialog.locator("img").evaluate(async img => { if (!img.complete) await new Promise(done => { img.onload = img.onerror = done; }); return img.naturalWidth > 0; }), `${at}: full picture`);
+      if (shut === "Escape") await dialog.press("Escape"); else await dialog.getByRole("button", { name: "Close" }).click();
+      ok(!await dialog.evaluate(d => d.open) && await button.evaluate(b => document.activeElement === b), `${at}: ${shut} shuts the full picture and focus returns`);
+    }
+  }
+  // A practice conversation: each choice shows its response and the next step, with focus on it, until the end.
+  for (const talk of await view.locator(".talk").all()) {
+    let taken = 0;
+    while (await talk.locator(".talk-choice").count() && taken < 20) {
+      await talk.locator(".talk-choice").first().click();
+      taken++;
+      same(await talk.locator(".talk-path > li").count(), taken, `${at}: the conversation so far stays on the page`);
+      ok(await talk.locator(".talk-now h3").evaluate(h => document.activeElement === h), `${at}: focus moves to the next step`);
+    }
+    ok(await talk.locator(".talk-end").count() === 1, `${at}: the conversation ends`);
+    ok(!/score|points/i.test(await talk.innerText()), `${at}: no score`);
+    await talk.getByRole("button", { name: "Start again" }).click();
+    same(await talk.locator(".talk-path > li").count(), 0, `${at}: Start again`);
+  }
   for (const link of await view.locator(".downloads a").all()) {
     const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
     same(statSync(await download.path()).size, statSync(join(work, "web", await link.getAttribute("href"))).size, `${at}: download`);
@@ -313,7 +351,7 @@ async function layout() {
       await page.evaluate(async () => {
         await document.fonts.ready;
         for (const d of document.querySelectorAll("details")) d.open = true;
-        for (const b of document.querySelectorAll(".quiz .option:first-of-type, .flashcard:first-child")) b.click();
+        for (const b of document.querySelectorAll(".quiz .option:first-of-type, .flashcard:first-child, .chart-toggle, .talk-choice:first-child")) b.click();
         for (const s of document.querySelectorAll("select.sort")) { s.value = s.dataset.answer; s.dispatchEvent(new Event("change", { bubbles: true })); }
         for (const i of document.querySelectorAll("#view img")) i.loading = "eager";
         await Promise.all([...document.querySelectorAll("#view img")].map(i => i.decode().catch(() => {})));

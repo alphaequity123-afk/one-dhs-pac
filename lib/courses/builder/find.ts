@@ -27,7 +27,8 @@ export type Match = {
 };
 
 /** Parts that hold an address, a number, a choice or a mark, never words to find. */
-const NOT_WORDS = new Set(["kind", "src", "base", "href", "focus", "type", "cast", "category", "toolStep", "pages", "width", "height", "seconds", "correct", "best", "minutes", "id", "section", "coverLayout"]);
+const NOT_WORDS = new Set(["kind", "src", "base", "href", "focus", "type", "cast", "category", "toolStep", "pages", "width", "height", "seconds", "correct", "best", "minutes", "id", "section", "coverLayout",
+  "next", "look", "side", "level", "restart", "rowHeaders", "bytes", "value"]);
 
 const escape = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 export function pattern(query: string, options: FindOptions = {}): RegExp | null {
@@ -73,11 +74,20 @@ function lessonPart(path: Path): string {
 }
 
 function fieldPart(fields: Field[], path: Path): string {
-  const field = fields.find(item => item.key === path[0]);
+  // A table's column headings are edited with its cells.
+  const field = fields.find(item => item.key === path[0]) ?? (path[0] === "columns" ? fields.find(item => item.type === "table") : undefined);
   if (!field) return String(path[0]);
   if (field.type === "lines") return `${field.item}${ordinal(path, 1)}`;
   if (field.type === "list") return `${field.item}${ordinal(path, 1)}${path.length > 2 ? `, ${fieldPart(field.fields, path.slice(2)).toLowerCase()}` : ""}`;
-  if (field.type === "photo") return "Description of the photograph";
+  if (field.type === "photo") return field.optional ? "Description of the picture" : "Description of the photograph";
+  if (field.type === "table") return path[0] === "columns" ? `Heading of column ${Number(path[1]) + 1}` : `Row ${Number(path[1]) + 1}, column ${Number(path[2]) + 1}`;
+  if (field.type === "conversation") {
+    const part = path[2] === "choices"
+      ? `choice ${Number(path[3]) + 1}, ${path[4] === "text" ? "what a person can say" : path[4] === "response" ? "the response" : "closing message"}`
+      : path[2] === "role" ? "who is speaking" : path[2] === "says" ? "what they say" : "description of the portrait";
+    return `Step ${Number(path[1]) + 1}, ${part}`;
+  }
+  if (field.type === "face") return "Description of the portrait";
   if (field.type === "recording") return recordingPart("Recording", path.slice(1));
   return field.label;
 }

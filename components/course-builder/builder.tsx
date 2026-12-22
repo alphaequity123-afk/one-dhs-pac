@@ -8,7 +8,7 @@ import { record as recordStep, redo as redoStep, startHistory, undo as undoStep,
 import { bringIn, openNotes } from "@/lib/courses/builder/notes";
 import { patternCourse, type CoursePattern } from "@/lib/courses/builder/patterns";
 import { checks as runChecks, placesOf, RULE_NAME, stopping, summary, type Check, type ContrastFinding, type CourseFiles, type Media, type Place as FilePlace, type Rule } from "@/lib/courses/builder/checks";
-import { COURSE_NOTE, FILE_TYPES, inFileAddress, nameFor, rewriteInFile, sizeOf, usedNames, type FileKind, type InFile } from "@/lib/courses/builder/in-file";
+import { COURSE_NOTE, documentType, FILE_TYPES, inFileAddress, nameFor, rewriteInFile, sizeOf, usedNames, type FileKind, type InFile } from "@/lib/courses/builder/in-file";
 import { prepare, sizeNote } from "@/lib/courses/builder/prepare";
 import { makePackages, packageId } from "@/lib/courses/builder/publish";
 import { course as courseSchema } from "@/lib/courses/schema";
@@ -381,7 +381,7 @@ export function CourseBuilder({ media, address }: { media: Media; address: strin
     }
     const total = Object.values(kept.current).reduce((sum, item) => sum + item.data.size, 0);
     if (total > COURSE_NOTE) setTimeout(() => say(sizeNote(total)), 1500);
-    return { ok: true, file: name, name: chosen.name, width: ready.width, height: ready.height, seconds: ready.seconds, pages: ready.pages };
+    return { ok: true, file: name, name: chosen.name, width: ready.width, height: ready.height, seconds: ready.seconds, pages: ready.pages, bytes: ready.bytes };
   }, [queued, checkRoom, say]);
 
   /** Undo or Redo one step: it is named, and focus moves to the place that changed. */
@@ -710,7 +710,7 @@ export function CourseBuilder({ media, address }: { media: Media; address: strin
   }
   function replaceOwn(from: string, added: Extract<Added, { ok: true }>) {
     const result = edit({ type: "replaceFile", from: inFileAddress(from), to: inFileAddress(added.file), width: added.width, height: added.height, seconds: added.seconds,
-      pages: added.pages || undefined, document: added.file.endsWith(".pdf") ? "PDF" : added.file.match(/\.docx?$/) ? "Word" : undefined });
+      pages: added.pages || undefined, bytes: added.bytes, document: documentType(added.file) });
     const old = files[from]?.name ?? from;
     const words = result.ok ? `“${old}” is replaced by “${added.name}” everywhere the course uses it. Descriptions and transcripts are kept; check that they still fit.${added.file.match(/\.docx?$/) ? " Check the number of pages too." : ""}` : result.message;
     setFilesStatus(words); say(words);

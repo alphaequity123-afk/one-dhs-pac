@@ -216,9 +216,44 @@ describe("the player draws every block as the builder describes it", () => {
             else throw new Error(`No check for the number ${name}.`);
             break;
           }
-          case "choice": { value[field.key] = field.options[0]; shown.push({ text: `Download the ${field.options[0]} version`, field: name }); break; }
+          case "choice": { value[field.key] = field.options[0]; shown.push({ text: `<span>(${field.options[0]}, 7 pages)</span>`, field: name }); break; }
+          case "pick": {
+            const last = field.options.at(-1)!.value;
+            value[field.key] = last;
+            const looks: Record<string, string> = { level: "<h3>", side: "beside-right", look: at === "statement" ? `statement-${last}` : `quote-${last}` };
+            shown.push({ text: looks[field.key], field: name });
+            break;
+          }
+          case "toggle": {
+            value[field.key] = true;
+            shown.push({ text: field.key === "rowHeaders" ? 'scope="row"' : '<span class="part-number">Part 1:</span>', field: name });
+            break;
+          }
+          case "amount": { value[field.key] = 42.5; shown.push({ text: ">42.5", field: name }); break; }
+          case "table": {
+            const columns = [mark(), mark()], rows = [[mark(), mark()], [mark(), mark()]];
+            Object.assign(value, { columns, rows });
+            for (const text of [...columns, ...rows.flat()]) shown.push({ text, field: name });
+            break;
+          }
+          case "face": { value[field.key] = { cast: 5 }; shown.push({ text: "/equity-toolkit-player/images/C5.webp", field: name }); break; }
+          case "conversation": {
+            // The first step is on the page; the rest come as a person chooses.
+            const [role, says, first, second] = [mark(), mark(), mark(), mark()];
+            value.steps = [
+              { id: "s1", role, says, choices: [{ text: first, response: mark(), next: "s2" }, { text: second, response: mark(), end: mark() }] },
+              { id: "s2", role: mark(), says: mark(), choices: [{ text: mark(), response: mark(), end: mark() }, { text: mark(), response: mark(), end: mark() }] },
+            ];
+            for (const text of [role, says, first, second]) shown.push({ text, field: name });
+            break;
+          }
           case "address": { const href = `/${mark().toLowerCase()}`; value[field.key] = href; shown.push({ text: `href="${href}"`, field: name, full: at.endsWith("useAtWork") ? false : undefined }); break; }
-          case "photo": { const alt = mark(); value.photo = { ...(value.photo as object), alt }; shown.push({ text: `alt="${alt}"`, field: name }); break; }
+          case "photo": {
+            const alt = mark();
+            value[field.key] = { ...(value[field.key] as object ?? { src: "/course-media/pictures/event.webp", width: 1200, height: 800 }), alt };
+            shown.push({ text: `alt="${alt}"`, field: name });
+            break;
+          }
           case "recording": {
             const title = mark(), words = mark();
             value.recording = { ...(value.recording as object), title, transcript: [words] };

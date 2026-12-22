@@ -105,13 +105,14 @@ function optionPanel<O extends Choice>(question: string,options: O[],feedback: (
  return `<section class="quiz"><${level}>${esc(question)}</${level}>${options.map(o=>`<button class="option" data-feedback="${esc(feedback(o))}" data-good="${correct(o)?1:0}" aria-pressed="false">${esc(o.text)}</button>`).join('')}<div class="feedback" role="status" hidden></div></section>`
 }
 function renderBlock(b: Block,i: number,n: number){
- const l=L[n-1],title='heading' in b&&b.heading?`<h2>${esc(b.heading)}</h2>`:'',intro='intro' in b&&b.intro?para(b.intro):'';
+ const l=L[n-1],title='heading' in b&&b.heading?`<h2>${esc(b.heading)}</h2>`:'',intro='intro' in b&&b.intro?para(b.intro):'',id=`b-${n}-${i}`;
  switch(b.kind){
- case 'text':return title+intro+b.paragraphs.map(para).join('');
+ case 'text':{const h=b.level===3?'h3':'h2';return (b.heading?`<${h}>${esc(b.heading)}</${h}>`:'')+intro+b.paragraphs.map(para).join('')}
  case 'image':return band(b.photo);
- case 'statement':return `<p class="statement">${esc(b.text)}</p>`;
+ case 'statement':return `<p class="statement${b.look?' statement-'+b.look:''}">${esc(b.text)}</p>`;
  case 'note':return `<div class="note"><strong>${esc(b.lead)}</strong>${para(b.text)}</div>`;
- case 'numbered':return title+'<ol>'+b.items.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>';
+ case 'numbered':return title+intro+'<ol>'+b.items.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>';
+ case 'bulleted':return title+intro+'<ul>'+b.items.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
  case 'accordion':return title+intro+b.items.map(x=>`<details><summary>${esc(x.title)}</summary>${para(x.body)}</details>`).join('');
  case 'tabs':case 'process':{const list=b.kind==='tabs'?b.items:b.steps;return title+intro+`<div class="switch"><div class="tabs">${list.map((x,j)=>`<button data-tab="${j}" aria-pressed="${!j}">${esc(x.label||'Step '+(j+1))}</button>`).join('')}</div>${list.map((x,j)=>`<section data-panel="${j}" ${j?'hidden':''}>${x.title?'<h3>'+esc(x.title)+'</h3>':''}${para(x.body)}</section>`).join('')}</div>`}
  case 'flashcards':return title+intro+`<div class="flash">${b.cards.map(x=>`<button aria-pressed="false" class="flashcard"><span>${esc(x.front)}</span><span hidden>${esc(x.back)}</span><small>Turn card</small></button>`).join('')}</div>`;
@@ -119,11 +120,24 @@ function renderBlock(b: Block,i: number,n: number){
  case 'scenario':return `<div class="eyebrow">Team example</div>${title}${para(b.setup)}${b.lines.map(x=>`<div class="dialogue"><span class="face"><img src="${at(`/equity-toolkit-player/images/C${x.cast}.webp`)}" alt="" width="600" height="1066" loading="lazy"></span><div><strong>${esc(x.role)}</strong>${para(x.text)}</div></div>`).join('')}${optionPanel(b.question,b.options,o=>o.feedback,o=>o.best)}`;
  case 'check':{const checks=l.blocks.filter(x=>x.kind==='check');return `<div class="eyebrow">${checks.length>1?`Question ${checks.indexOf(b)+1} of ${checks.length}`:'Check your understanding'}</div>`+optionPanel(b.question,b.options,o=>o.correct?b.right:b.wrong,o=>o.correct,'h2')}
  case 'sorting':return title+intro+b.items.map(x=>`<label class="sort-row"><span>${esc(x.text)}</span><select class="sort" data-answer="${x.category}"><option value="">Choose a category</option>${b.categories.map((c,j)=>`<option value="${j}">${esc(c)}</option>`).join('')}</select><small aria-live="polite"></small></label>`).join('')+`<div class="sort-done" role="status" hidden>${esc(b.done)}</div>`;
- case 'quote':return `<figure class="quote"><blockquote>${esc(b.text)}</blockquote><figcaption>${esc(b.who)}</figcaption></figure>`;
+ case 'quote':{
+ // The portrait's description is empty: the name is written beside it.
+ const who=b.role?`<span class="quote-who">${esc(b.who)}</span><span class="quote-role">${esc(b.role)}</span>`:esc(b.who);
+ return `<figure class="quote${b.look?' quote-'+b.look:''}"><blockquote>${esc(b.text)}</blockquote>${b.portrait?`<figcaption class="with-face">${face(b.portrait,'')}<span class="quote-by">${who}</span></figcaption>`:`<figcaption>${who}</figcaption>`}</figure>`}
  case 'continue':return '<button class="primary keepgoing">Continue</button>';
  case 'recording':return title+player(b.recording,l.id+':'+i);
- case 'downloads':return title+intro+`<ul class="downloads">${b.items.map(x=>`<li><a href="${esc(at(x.href))}" download>Download the ${esc(x.type)} version</a><span>${esc(x.title)}, ${x.pages} ${x.pages===1?'page':'pages'}</span></li>`).join('')}</ul>`;
+ case 'downloads':return title+intro+`<ul class="downloads">${b.items.map(x=>{
+ // The link names the document, its kind of file and its length: pages where they apply, otherwise its size.
+ const size=x.pages?`${x.pages} ${x.pages===1?'page':'pages'}`:x.bytes?sizeOf(x.bytes):'';
+ return `<li><a href="${esc(at(x.href))}" download>Download ${esc(x.title)} <span>(${esc(x.type)}${size?', '+size:''})</span></a></li>`}).join('')}</ul>`;
  case 'credit':return `<p class="muted">${b.parts.map(x=>x.href?`<a href="${esc(x.href.startsWith('/')?site+x.href:x.href)}" target="_blank" rel="noopener noreferrer">${esc(x.text)}</a>`:esc(x.text)).join('')}</p>`;
+ case 'table':return title+intro+dataTable(b.caption,b.columns,b.rows,Boolean(b.rowHeaders));
+ case 'barChart':case 'lineChart':return title+intro+chart(b,id);
+ case 'wholePicture':return `<figure class="whole">${pictureTag(b.photo,'(max-width: 760px) 100vw, 760px')}${caption(b.caption,b.credit)}</figure>${fullPicture(b.photo,id,b.caption)}`;
+ case 'pictureBeside':return `<div class="beside${b.side==='right'?' beside-right':''}"><div class="beside-words">${title}${b.paragraphs.map(para).join('')}</div><div class="beside-picture"><figure>${pictureTag(b.photo,'(max-width: 560px) 100vw, 320px')}${caption(b.caption,b.credit)}</figure>${fullPicture(b.photo,id,b.caption)}</div></div>`;
+ case 'timeline':return title+intro+`<ol class="timeline">${b.events.map(x=>`<li><p class="timeline-date">${dateTag(x.date)}</p><h3>${esc(x.title)}</h3>${para(x.body)}${x.picture?`<figure class="timeline-picture">${pictureTag(x.picture,'(max-width: 560px) 100vw, 480px')}</figure>`:''}</li>`).join('')}</ol>`;
+ case 'divider':return b.part?`<h2 class="part-heading"><span class="part-number">Part ${partNumber(l,i)}:</span> ${esc(b.part)}</h2>`:'<hr class="divider">';
+ case 'conversation':return `<div class="eyebrow">Practice conversation</div>${title}${intro}<div class="talk" data-talk="${n}-${i}">${talk(b,`${n}-${i}`)}</div>`;
  case 'useAtWork':return `<div class="tool-banner"><div class="eyebrow">Apply it at work</div><h2>${esc(b.step)}</h2>${para(b.text)}<div class="row">${C.full?`<a class="primary" href="#analysis-${b.toolStep}">Open analysis tool</a>`:external(b.tool,b.href)}${(b.also||[]).map(x=>B.length&&x.href==='/minnesota-communities'?'<a href="#briefs">Cultural briefs</a>':routes[x.href]==='#overview'?'<a href="#overview">Course overview</a>':external(x.label,x.href)).join('')}</div></div>`;
  default:return b satisfies never
  }}
@@ -132,6 +146,130 @@ function band(p: Photo | Picture){
  if('src' in p)return `<figure class="band"><img src="${esc(at(p.src))}" alt="${esc(p.alt)}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async"${p.focus?` style="object-position:${p.focus}"`:''}></figure>`;
  const set=(type: string,widths: number[])=>widths.map(w=>`${at(p.base)}-${w}.${type} ${w}w`).join(', '),sizes='(max-width: 960px) 100vw, 80vw';
  return `<figure class="band"><picture><source type="image/avif" srcset="${set('avif',[960,1600,2560,3840])}" sizes="${sizes}"><img src="${at(p.base)}-1600.webp" srcset="${set('webp',[960,1600,2560])}" sizes="${sizes}" alt="${esc(p.alt)}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async"${p.focus?` style="object-position:${p.focus}"`:''}></picture></figure>`
+}
+
+/** About how large a file is, as a person reads it: "820 KB", "3.4 MB". */
+function sizeOf(bytes: number){const mb=bytes/1048576;return mb<1?Math.max(1,Math.round(bytes/1024))+' KB':(mb<10?mb.toFixed(1):String(Math.round(mb)))+' MB'}
+/** A picture at its own proportions, never cropped. A photograph kept in several sizes offers the browser each one. */
+function pictureTag(p: Photo | Picture,sizes: string){
+ const size=`alt="${esc(p.alt)}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async"`;
+ if('src' in p)return `<img src="${esc(at(p.src))}" ${size}>`;
+ const set=(type: string)=>[960,1600,2560].map(w=>`${at(p.base)}-${w}.${type} ${w}w`).join(', ');
+ return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><img src="${at(p.base)}-1600.webp" srcset="${set('webp')}" sizes="${sizes}" ${size}></picture>`
+}
+/** The caption and credit under a picture, when it has either. */
+const caption=(words?: string,credit?: string)=>words||credit?`<figcaption>${words?`<span>${esc(words)}</span>`:''}${credit?`<small class="credit">${esc(credit)}</small>`:''}</figcaption>`:'';
+/** "Open the full picture": the picture on its own, as large as the screen allows, in a dialog that Escape and Close shut. */
+function fullPicture(p: Photo | Picture,id: string,words?: string){
+ const src='src' in p?at(p.src):`${at(p.base)}-2560.webp`;
+ return `<button class="flat picture-open" data-dialog="${id}-full" aria-haspopup="dialog">Open the full picture</button><dialog class="picture-full" id="${id}-full" aria-label="${esc(words||'The full picture')}"><form method="dialog"><button class="picture-close">Close</button></form><img src="${esc(src)}" alt="${esc(p.alt)}" width="${p.width}" height="${p.height}" loading="lazy"></dialog>`
+}
+/** A square portrait: one of the cast pictures, framed to the face, or the author's own picture. */
+function face(p: Portrait,alt: string){
+ if('cast' in p)return `<span class="face"><img src="${at(`/equity-toolkit-player/images/C${p.cast}.webp`)}" alt="${esc(alt)}" width="600" height="1066" loading="lazy"></span>`;
+ return `<span class="face face-own"><img src="${esc(at(p.src))}" alt="${esc(alt)}" width="${p.width}" height="${p.height}" loading="lazy"></span>`
+}
+/** A table with its caption and headings. On a narrow screen each row becomes a list of "Column: value" (style.css). */
+function dataTable(words: string,columns: string[],rows: string[][],rowHeaders: boolean){
+ // The roles keep the table a table for a screen reader when the narrow layout stacks its rows.
+ const head=`<thead role="rowgroup"><tr role="row">${columns.map(c=>`<th scope="col" role="columnheader">${esc(c)}</th>`).join('')}</tr></thead>`;
+ const body=rows.map(r=>`<tr role="row">${r.map((cell,j)=>j===0&&rowHeaders?`<th scope="row" role="rowheader">${esc(cell)}</th>`:`<td role="cell" data-label="${esc(columns[j])}">${esc(cell)}</td>`).join('')}</tr>`).join('');
+ return `<table class="data-table${rowHeaders?' row-headers':''}" role="table"><caption>${esc(words)}</caption>${head}<tbody role="rowgroup">${body}</tbody></table>`
+}
+/** A chart's number as it is written: "45%", "$1,200", "38 people". */
+function amount(v: {value: number; unit?: string},unit?: string){
+ const u=v.unit??unit??'',number=v.value.toLocaleString('en-US',{maximumFractionDigits:2});
+ return !u?number:/^[$£€¥]$/.test(u)?u+number:/^[%‰°]/.test(u)?number+u:number+' '+u
+}
+/** The width of some chart text, in the chart's units: about 7.4 for each character at its text size. */
+const chartWidth=(t: string)=>Math.ceil(t.length*7.4);
+/** Words in at most three lines, each no wider than `width`; null when a word or the lines do not fit. */
+function chartLines(t: string,width: number){
+ const most=Math.max(1,Math.floor(width/7.4)),lines: string[]=[];let line='';
+ for(const word of t.split(/\s+/).filter(Boolean)){if(word.length>most)return null;if(!line)line=word;else if(line.length+1+word.length<=most)line+=' '+word;else{lines.push(line);line=word}}
+ if(line)lines.push(line);
+ return lines.length<=3?lines:null
+}
+type ChartBlock = Extract<Block,{kind: 'barChart' | 'lineChart'}>;
+/**
+ * A chart drawn for a width of `w` units: wide (640) for a lesson column, narrow (320) for a phone, each scaled to fit.
+ * Every label and value is written on it, so nothing is told by colour alone. Bars run across, one row each, with the
+ * label beside the bar (above it when narrow) and the value at its end. A line runs across with each label under its
+ * point and the value above it; when those do not fit, it runs down the chart in rows, as the bars do.
+ */
+function chartSvg(b: ChartBlock,w: number,label: string){
+ const narrow=w<480,values=b.values,said=values.map(v=>amount(v,b.unit)),most=Math.max(...values.map(v=>v.value))||1;
+ const text=(x: number,y: number,t: string,anchor='start')=>`<text x="${x}" y="${y}"${anchor==='start'?'':` text-anchor="${anchor}"`}>${esc(t)}</text>`;
+ const svg=(h: number,inner: string)=>`<svg class="chart-${narrow?'narrow':'wide'}" role="img" aria-labelledby="${label}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${inner}</svg>`;
+ // Rows: the label to the left (wide) or above (narrow), the drawing after it, the values at the far end.
+ const left=narrow?0:Math.min(250,Math.max(...values.map(v=>chartWidth(v.label)))+14),step=narrow?54:36;
+ const span=w-left-(Math.max(...said.map(chartWidth))+12),height=8+values.length*step;
+ const top=(j: number)=>narrow?26+j*step:10+j*step,labels=values.map((v,j)=>text(0,narrow?top(j)-8:top(j)+16,v.label)).join('');
+ if(b.kind==='barChart'){
+ const bars=values.map((v,j)=>{const len=v.value?Math.max(2,Math.round(v.value/most*span)):0;
+ return `<rect class="mark" data-mark="bar" x="${left}" y="${top(j)}" width="${len}" height="22"></rect>`+text(left+len+8,top(j)+16,said[j])}).join('');
+ return svg(height,`<line class="axis" x1="${left}" x2="${left}" y1="0" y2="${height}"></line>`+labels+bars)}
+ // Across: each point's label under it, its value above it, when every label and value fits its place.
+ const slot=(w-16)/values.length,base=narrow?150:170,lines=values.map(v=>chartLines(v.label,slot-6));
+ if(lines.every(Boolean)&&said.every(t=>chartWidth(t)<=slot-4)){
+ const xs=values.map((_,j)=>Math.round(8+slot*(j+.5))),ys=values.map(v=>Math.round(base-v.value/most*(base-36)));
+ const deepest=Math.max(...lines.map(x=>x!.length));
+ return svg(base+12+deepest*17,`<line class="axis" x1="0" x2="${w}" y1="${base}" y2="${base}"></line><polyline class="mark mark-line" data-mark="line" points="${xs.map((x,j)=>x+','+ys[j]).join(' ')}"></polyline>`
+ +xs.map((x,j)=>`<circle class="mark" data-mark="point" cx="${x}" cy="${ys[j]}" r="5"></circle>`+text(x,ys[j]-11,said[j],'middle')+lines[j]!.map((t,k)=>text(x,base+20+k*17,t,'middle')).join('')).join(''))}
+ // Down: one row for each value, the line through its points, the values in a column at the end.
+ const xs=values.map(v=>left+6+Math.round(v.value/most*(span-12)));
+ return svg(height,`<polyline class="mark mark-line" data-mark="line" points="${xs.map((x,j)=>`${x},${top(j)+11}`).join(' ')}"></polyline>`+labels
+ +xs.map((x,j)=>`<circle class="mark" data-mark="point" cx="${x}" cy="${top(j)+11}" r="5"></circle>`+text(w,top(j)+16,said[j],'end')).join(''))
+}
+/** A chart: its caption, the drawing at two widths, and the same numbers as a table, shown on request and in print. */
+function chart(b: ChartBlock,id: string){
+ const head=b.unit?`Value (${b.unit})`:'Value';
+ return `<figure class="chart"><figcaption id="${id}-caption">${esc(b.caption)}</figcaption>${chartSvg(b,640,id+'-caption')}${chartSvg(b,320,id+'-caption')}</figure>`
+ +`<button class="flat chart-toggle" aria-expanded="false" aria-controls="${id}-numbers">Show the numbers as a table</button>`
+ +`<div class="chart-numbers" id="${id}-numbers" data-shut>${dataTable(b.caption,['Label',head],b.values.map(v=>[v.label,amount(v,b.unit)]),true)}</div>`
+}
+const MONTHS=['january','february','march','april','may','june','july','august','september','october','november','december'];
+/** A date written in words or numbers, as a <time> where it can be read as one ("March 2024", "2024-03-05", "1998"). */
+function dateTag(t: string){
+ const month=(m: string)=>{const k=MONTHS.findIndex(x=>x===m.toLowerCase()||x.slice(0,3)===m.toLowerCase().replace(/\.$/,''));return k<0?'':String(k+1).padStart(2,'0')};
+ const day=(d: string)=>Number(d)>=1&&Number(d)<=31?d.padStart(2,'0'):'';
+ let when='',m: RegExpMatchArray | null;
+ const v=t.trim();
+ if(/^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/.test(v))when=v;
+ else if((m=v.match(/^([A-Za-z]+\.?) (\d{4})$/))&&month(m[1]))when=`${m[2]}-${month(m[1])}`;
+ else if((m=v.match(/^([A-Za-z]+\.?) (\d{1,2}),? (\d{4})$/))&&month(m[1])&&day(m[2]))when=`${m[3]}-${month(m[1])}-${day(m[2])}`;
+ else if((m=v.match(/^(\d{1,2}) ([A-Za-z]+\.?),? (\d{4})$/))&&month(m[2])&&day(m[1]))when=`${m[3]}-${month(m[2])}-${day(m[1])}`;
+ return when?`<time datetime="${when}">${esc(t)}</time>`:esc(t)
+}
+/** The number of a part heading: parts are counted through the lesson, from 1 again where a part says so. */
+function partNumber(l: Lesson,i: number){
+ let count=0;
+ l.blocks.slice(0,i+1).forEach(x=>{if(x.kind==='divider'&&x.part)count=x.restart?1:count+1});
+ return count
+}
+/** The choices made in each practice conversation on the page, by lesson and block: kept while the page is open. */
+const talks: Record<string, number[]>={};
+type Talk = Extract<Block,{kind: 'conversation'}>;
+/**
+ * A practice conversation as far as a person has taken it: the steps passed, each with what they chose and the
+ * response, then the step they are on, or the closing message. Nothing is scored and every choice may be made.
+ */
+function talk(b: Talk,key: string){
+ let step=b.steps[0],ended: Talk['steps'][number]['choices'][number] | undefined;
+ const past: {step: Talk['steps'][number]; choice: Talk['steps'][number]['choices'][number]}[]=[];
+ for(const c of talks[key]||[]){
+ const choice=step.choices[c];if(!choice)break;
+ past.push({step,choice});
+ if(choice.end!==undefined){ended=choice;break}
+ const next=b.steps.find(x=>x.id===choice.next);if(!next)break;step=next;
+ }
+ const id=`talk-${key}`,line=(x: Talk['steps'][number])=>`<div class="talk-line">${x.portrait?face(x.portrait,'alt' in x.portrait&&x.portrait.alt?x.portrait.alt:''):''}<p>${esc(x.says)}</p></div>`;
+ const heard=past.length?` aria-describedby="${id}-r${past.length-1}"`:'';
+ const now=ended
+ ?`<section class="talk-now talk-end"><h3 tabindex="-1"${heard}>The conversation ends here</h3>${para(ended.end!)}</section>`
+ :`<section class="talk-now"><h3 tabindex="-1"${heard}>${esc(step.role)}</h3>${line(step)}<div class="talk-choices" role="group" aria-label="Choose what to say">${step.choices.map((c,j)=>`<button class="talk-choice" data-choice="${j}">${esc(c.text)}</button>`).join('')}</div></section>`;
+ return (past.length?`<ol class="talk-path" aria-label="The conversation so far">${past.map((x,k)=>`<li><h3>${esc(x.step.role)}</h3>${line(x.step)}<p class="talk-chose"><strong>You chose:</strong> ${esc(x.choice.text)}</p><p class="talk-response" id="${id}-r${k}">${esc(x.choice.response)}</p></li>`).join('')}</ol>`:'')
+ +now+(past.length?'<button class="flat talk-restart">Start again</button>':'')
 }
 
 function lesson(n: number){
@@ -195,7 +333,24 @@ $('#view').addEventListener('click',e=>{
  }else if(btn.matches('.flashcard')){
  const value=btn.getAttribute('aria-pressed')==='true';btn.setAttribute('aria-pressed',!value);
  const [front,back]=$$('span',btn);front.hidden=!value;back.hidden=value;$('small',btn).textContent=value?'Turn card':'Show front'
- }else if(btn.matches('.keepgoing')){let next=btn.closest('section')!.nextElementSibling as HTMLElement | null;next?.focus();next?.scrollIntoView({block:'start'})}
+ }else if(btn.matches('.keepgoing')){let next=btn.closest('section')!.nextElementSibling as HTMLElement | null;next?.focus();next?.scrollIntoView({block:'start'})
+ }else if(btn.matches('.chart-toggle')){
+ // The same numbers as a table: shown and hidden by this button, and always in print.
+ const open=btn.getAttribute('aria-expanded')!=='true',numbers=btn.closest('.learning-block')!.querySelector('.chart-numbers')!;
+ btn.setAttribute('aria-expanded',open);btn.textContent=open?'Hide the table of numbers':'Show the numbers as a table';
+ if(open)numbers.removeAttribute('data-shut');else numbers.setAttribute('data-shut','');
+ }else if(btn.matches('.picture-open')){
+ const d=document.getElementById(btn.dataset.dialog!) as HTMLDialogElement | null;if(!d)return;
+ // Escape or Close shuts it, and focus goes back to the button that opened it.
+ d.addEventListener('close',()=>btn.focus(),{once:true});d.showModal();
+ }else if(btn.matches('.talk-choice,.talk-restart')){
+ const box=btn.closest<HTMLElement>('.talk')!,key=box.dataset.talk!,[n,i]=key.split('-').map(Number),b=L[n-1]?.blocks[i];
+ if(b?.kind!=='conversation')return;
+ talks[key]=btn.matches('.talk-restart')?[]:[...(talks[key]||[]),Number(btn.dataset.choice)];
+ box.innerHTML=talk(b,key);
+ // Focus moves to the step now on the screen; the conversation so far stays above it.
+ $('.talk-now h3',box).focus();
+ }
 });
 $('#view').addEventListener('change',e=>{
  const t=e.target as HTMLSelectElement;if(t.matches('.sort')){

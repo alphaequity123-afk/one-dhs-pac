@@ -1,7 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { pictureAddress, type Recording } from "@/lib/courses/schema";
+import { pictureAddress, type Portrait, type Recording } from "@/lib/courses/schema";
+import type { Step } from "@/lib/courses/builder/conversation";
 import { isToAdd, type DraftLesson } from "@/lib/courses/builder/draft";
 import { kindEntry, type Field } from "@/lib/courses/builder/kinds";
 import { BACKGROUND } from "@/lib/courses/builder/look";
@@ -30,8 +31,27 @@ function Words({ fields, value, root }: { fields: Field[]; value: Record<string,
     switch (field.type) {
       case "line": case "area": case "address":
         return at === undefined || at === "" ? null : <Said key={field.key} label={field.label}><p>{String(at)}</p></Said>;
-      case "number": case "choice":
-        return <Said key={field.key} label={field.label}><p>{String(at)}</p></Said>;
+      case "number": case "choice": case "amount":
+        return at === undefined ? null : <Said key={field.key} label={field.label}><p>{String(at)}{field.type === "amount" && value.unit ? ` ${String(value.unit)}` : ""}</p></Said>;
+      case "pick": return <Said key={field.key} label={field.label}><p>{(field.options.find(option => option.value === at) ?? field.options[0]).label}</p></Said>;
+      case "toggle": return at ? <p key={field.key} className="cb-read-mark">{field.label}</p> : null;
+      case "face": {
+        const face = at as Portrait | undefined;
+        return face ? <Said key={field.key} label={field.label}><p>{"cast" in face ? `Portrait ${face.cast}` : `Own picture${face.alt ? `. Description: ${face.alt}` : ""}`}</p></Said> : null;
+      }
+      case "table": {
+        const columns = root.columns as string[], rows = root.rows as string[][];
+        return <Said key={field.key} label={field.label}><table className="cb-read-table"><thead><tr>{columns.map((column, c) => <th key={c} scope="col">{column}</th>)}</tr></thead>
+          <tbody>{rows.map((row, r) => <tr key={r}>{row.map((cell, c) => <td key={c}>{cell}</td>)}</tr>)}</tbody></table></Said>;
+      }
+      case "conversation": {
+        const steps = at as Step[];
+        const where = (next?: string) => next === undefined ? "Ends the conversation." : `Goes to step ${steps.findIndex(step => step.id === next) + 1}.`;
+        return <Said key={field.key} label={field.label}><ol>{steps.map(step => <li key={step.id}>
+          <p><strong>{step.role}:</strong> {step.says}</p>
+          <ul>{step.choices.map((choice, c) => <li key={c}><p>{choice.text}</p><p>Response: {choice.response}</p><p>{where(choice.next)}{choice.end !== undefined ? ` Closing message: ${choice.end}` : ""}</p></li>)}</ul>
+        </li>)}</ol></Said>;
+      }
       case "category": return <Said key={field.key} label={field.label}><p>{(root.categories as string[])[at as number]}</p></Said>;
       case "portrait": return <Said key={field.key} label={field.label}><p>Portrait {String(at)}</p></Said>;
       case "mark": return at ? <p key={field.key} className="cb-read-mark">{field.label}</p> : null;
@@ -41,8 +61,9 @@ function Words({ fields, value, root }: { fields: Field[]; value: Record<string,
         return list.length ? <Said key={field.key} label={field.label}><ol>{list.map((item, i) => <li key={i}><p className="cb-item-name">{field.item} {i + 1}</p><Words fields={field.fields} value={item} root={root} /></li>)}</ol></Said> : null;
       }
       case "photo": {
-        const photo = at as { alt: string; base?: string; src?: string };
-        return <Said key={field.key} label="Photograph"><p>{isToAdd(pictureAddress(photo as { base: string })) ? "Photograph still to add. " : ""}Description: {photo.alt}</p></Said>;
+        const photo = at as { alt: string; base?: string; src?: string } | undefined;
+        if (!photo) return null;
+        return <Said key={field.key} label={field.optional ? "Picture" : "Photograph"}><p>{isToAdd(pictureAddress(photo as { base: string })) ? "Photograph still to add. " : ""}Description: {photo.alt}</p></Said>;
       }
       case "recording": return <RecordingWords key={field.key} value={at as Recording} label="Recording and its transcript" />;
       default: return field satisfies never;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
-import type { CoverLayout } from "@/lib/courses/schema";
+import { countedPhoto, type CoverLayout } from "@/lib/courses/schema";
 import type { Target } from "@/lib/courses/builder/draft";
 import { carriedName, carriedParts, STARTER } from "@/lib/courses/builder/draft";
 import { titleNotes } from "@/lib/courses/builder/checks";
@@ -226,7 +226,7 @@ function LessonRow({ index, onOpen, onDelete, after }: { index: number; onOpen: 
     const result = edit({ type: "duplicateLesson", lesson: lesson.id });
     if (!result.ok) { say(result.message); return; }
     const copy = result.draft.course.lessons[index + 1];
-    say(`Lesson ${index + 1} duplicated. The copy is lesson ${index + 2}, “${copy.title}”.${lesson.blocks.some(entry => entry.block.kind === "image") ? " Its photograph blocks wait for photographs of their own: each is used once in a course." : ""}`);
+    say(`Lesson ${index + 1} duplicated. The copy is lesson ${index + 2}, “${copy.title}”.${lesson.blocks.some(entry => countedPhoto(entry.block)) ? " Its photograph blocks wait for photographs of their own: each is used once in a course." : ""}`);
     focusSoon(titleOf(copy.id));
   }
   return <li data-lesson-row={index} data-lesson-id={lesson.id} value={index + 1}>

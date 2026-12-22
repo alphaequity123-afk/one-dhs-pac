@@ -2,10 +2,12 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { MediaFailure } from "@/components/media-failure";
-import { pictureAddress, type Cover, type Photo, type Picture, type Recording } from "@/lib/courses/schema";
-import { estimateSeconds, isStarter, isToAdd, TO_ADD, type Action, type Path, type Target } from "@/lib/courses/builder/draft";
+import { countedPhoto, pictureAddress, TABLE_COLUMNS, TABLE_ROWS, type Cover, type Photo, type Picture, type Portrait, type Recording } from "@/lib/courses/schema";
+import { estimateSeconds, isStarter, isToAdd, PAGED, STARTER, TO_ADD, type Action, type Path, type Target } from "@/lib/courses/builder/draft";
 import { pasteIntoList, plural } from "@/lib/courses/builder/paste";
-import { FILE_TYPES, inFileAddress, inFileName, isInFile } from "@/lib/courses/builder/in-file";
+import { documentType, FILE_TYPES, inFileAddress, inFileName, isInFile, sizeOf } from "@/lib/courses/builder/in-file";
+import { conversationProblems, goTo, newStep, removeStep, type Step } from "@/lib/courses/builder/conversation";
+import { addColumn, addRow, moveColumn, moveRow, pasteCells, readAmount, removeColumn, removeRow, tableAction, type Table } from "@/lib/courses/builder/tables";
 import { readKept } from "@/lib/courses/builder/prepare";
 import type { Field } from "@/lib/courses/builder/kinds";
 import { focusSoon, useBuilder, type Added } from "./context";
@@ -26,6 +28,8 @@ type WordsProps = {
   action?: (value: string) => Action;
   /** Words that are one item of a list: several lines pasted here make one item for each line. */
   list?: InList;
+  /** Pasted text this field handles itself, such as cells from a spreadsheet: true when it took the text. */
+  pasteInto?: (text: string) => boolean;
 };
 /** Where an item's words are in its list: the list, the item, and the part of the item that holds these words. */
 export type InList = { path: Path; list: unknown[]; index: number; part: Path; item: string };
@@ -34,7 +38,7 @@ export type InList = { path: Path; list: unknown[]; index: number; part: Path; i
  * Words edited where they stand. Each keystroke is kept when the course still fits the format. A part the format
  * requires cannot be left empty: the field may be cleared while typing, and the earlier words return on leaving it.
  */
-export function Words({ target, path, value, label, optional, long, look, help, action, list }: WordsProps) {
+export function Words({ target, path, value, label, optional, long, look, help, action, list, pasteInto }: WordsProps) {
   const { edit, say } = useBuilder();
   const [text, setText] = useState(value ?? "");
   const [problem, setProblem] = useState("");
@@ -55,6 +59,10 @@ export function Words({ target, path, value, label, optional, long, look, help, 
   }
   /** Several lines pasted into one item of a list: one item for each line, as one change. */
   function paste(event: React.ClipboardEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    if (pasteInto) {
+      if (pasteInto(event.clipboardData.getData("text/plain"))) { event.preventDefault(); focused.current = false; }
+      return;
+    }
     if (!list) return;
     const field = event.currentTarget;
     const made = pasteIntoList({
@@ -87,23 +95,25 @@ export function Words({ target, path, value, label, optional, long, look, help, 
 }
 
 /** A whole number. */
-export function Count({ target, path, value, label, min, max }: { target: Target; path: Path; value: number; label: string; min: number; max?: number }) {
+export function Count({ target, path, value, label, min, max, optional }: { target: Target; path: Path; value: number | undefined; label: string; min: number; max?: number; optional?: boolean }) {
   const { edit, say } = useBuilder();
-  const [text, setText] = useState(String(value));
+  const shown = value === undefined ? "" : String(value);
+  const [text, setText] = useState(shown);
   const focused = useRef(false);
   const id = useId();
-  useEffect(() => { if (!focused.current) setText(String(value)); }, [value]);
+  useEffect(() => { if (!focused.current) setText(shown); }, [shown]);
   function change(next: string) {
     setText(next);
     const number = Number(next);
-    if (/^\d+$/.test(next.trim()) && number >= min && (max === undefined || number <= max)) edit({ type: "set", target, path, value: number });
+    if (optional && !next.trim()) edit({ type: "set", target, path, value: undefined });
+    else if (/^\d+$/.test(next.trim()) && number >= min && (max === undefined || number <= max)) edit({ type: "set", target, path, value: number });
   }
   function leave() {
     focused.current = false;
-    if (String(value) !== text.trim()) { setText(String(value)); say(`${label}: use a whole number${max === undefined ? ` of ${min} or more` : ` from ${min} to ${max}`}. The earlier number was put back.`); }
+    if (shown !== text.trim()) { setText(shown); say(`${label}: use a whole number${max === undefined ? ` of ${min} or more` : ` from ${min} to ${max}`}. The earlier number was put back.`); }
   }
   return <div className="cb-field cb-short">
-    <label htmlFor={id}>{label}</label>
+    <label htmlFor={id}>{label}{optional ? <span className="cb-optional"> (optional)</span> : null}</label>
     <input id={id} type="text" inputMode="numeric" className="cb-words" value={text} data-fid={fid(target, path)}
       onFocus={() => { focused.current = true; }} onBlur={leave} onChange={event => change(event.target.value)} />
   </div>;
@@ -183,7 +193,11 @@ const FOCUS = [{ value: "", label: "The middle" }, { value: "50% 20%", label: "T
  * author's own photograph is one picture in a single size (`src`), kept with the course; it is placed only with a
  * description.
  */
-export function PhotoField({ value, set, used, target, path, name, removable }: { value: Photo | Cover | undefined; set: (photo: Photo | Picture | undefined) => { ok: boolean; message: string }; used: Set<string>; target: Target; path: Path; name: string; removable?: boolean }) {
+export function PhotoField({ value, set, used, target, path, name, removable, whole }: {
+  value: Photo | Cover | undefined; set: (photo: Photo | Picture | undefined) => { ok: boolean; message: string }; used: Set<string>; target: Target; path: Path; name: string; removable?: boolean;
+  /** Shown whole, never cropped: there is no part to keep in view. */
+  whole?: boolean;
+}) {
   const { media, files, say } = useBuilder();
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState<Extract<Added, { ok: true }> | null>(null);
@@ -264,7 +278,7 @@ export function PhotoField({ value, set, used, target, path, name, removable }: 
       </> : null}
     </div>
     {value ? <Words target={target} path={[...path, "alt"]} value={value.alt} label="Description of the photograph, for people who cannot see it" long /> : null}
-    {chosen ? <div className="cb-field cb-short">
+    {chosen && !whole ? <div className="cb-field cb-short">
       <label htmlFor={`${id}-focus`}>Part to keep in view on a wide screen</label>
       <select id={`${id}-focus`} value={chosen.focus ?? ""} onChange={event => { const { focus: _old, ...rest } = chosen; set(event.target.value ? { ...rest, focus: event.target.value } : rest); }}>
         {focusOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
@@ -340,11 +354,23 @@ export function Parts({ target, base, value, fields, root, name, inList }: {
         return <Words key={field.key} target={target} path={path} value={at as string | undefined} label={field.label} optional={field.optional} long={field.type === "area"} look={field.look}
           list={inList ? { ...inList, part: [field.key] } : undefined} />;
       case "address":
-        // A document's address: the author can add their own Word or PDF file here.
-        if (field.key === "href" && "pages" in value) return <DocumentField key={field.key} target={target} path={base} value={value as DocumentItem} label={field.label} help={field.help} />;
+        // A document's address: the author can add their own document here.
+        if (field.key === "href" && root.kind === "downloads") return <DocumentField key={field.key} target={target} path={base} value={value as DocumentItem} label={field.label} help={field.help} />;
         return <Words key={field.key} target={target} path={path} value={at as string | undefined} label={field.label} optional={field.optional} help={field.help} />;
       case "number":
-        return <Count key={field.key} target={target} path={path} value={at as number} label={field.label} min={field.min} max={field.max} />;
+        return <Count key={field.key} target={target} path={path} value={at as number | undefined} label={field.label} min={field.min} max={field.max} optional={field.optional} />;
+      case "pick":
+        return <Pick key={field.key} target={target} path={path} label={field.label} value={at as string | number | undefined} options={field.options} />;
+      case "toggle":
+        return <Toggle key={field.key} target={target} path={path} label={field.label} value={at === true} />;
+      case "amount":
+        return <Amount key={field.key} target={target} base={base} value={at as number} label={field.label} unit={value.unit as string | undefined} chartUnit={root.unit as string | undefined} />;
+      case "table":
+        return <TableField key={field.key} target={target} table={{ columns: root.columns as string[], rows: root.rows as string[][] }} label={field.label} />;
+      case "face":
+        return <FaceField key={field.key} target={target} path={path} value={at as Portrait | undefined} label={field.label} describe={field.describe} />;
+      case "conversation":
+        return <ConversationField key={field.key} target={target} steps={at as Step[]} label={field.label} />;
       case "choice":
         return <Choice key={field.key} target={target} path={path} label={field.label} value={String(at)} options={field.options.map(option => ({ value: option, label: option }))} />;
       case "category":
@@ -380,8 +406,9 @@ export function Parts({ target, base, value, fields, root, name, inList }: {
         </Items>;
       }
       case "photo": {
-        const used = new Set(draft.course.lessons.flatMap(lesson => lesson.blocks.flatMap(entry => entry.block.kind === "image" ? [pictureAddress(entry.block.photo)] : [])));
-        return <PhotoField key={field.key} target={target} path={path} value={at as Photo} used={used} name="Photograph"
+        // The photographs used once in a course: Photograph, Picture, whole and Picture beside words. A timeline's pictures are not counted.
+        const used = new Set(field.optional ? [] : draft.course.lessons.flatMap(lesson => lesson.blocks.flatMap(entry => { const photo = countedPhoto(entry.block); return photo ? [pictureAddress(photo)] : []; })));
+        return <PhotoField key={field.key} target={target} path={path} value={at as Photo | undefined} used={used} name={field.optional ? "Picture" : "Photograph"} removable={field.optional} whole={field.whole}
           set={photo => { const r = edit({ type: "set", target, path, value: photo }); return { ok: r.ok, message: r.message }; }} />;
       }
       case "recording":
@@ -391,11 +418,11 @@ export function Parts({ target, base, value, fields, root, name, inList }: {
   })}</>;
 }
 
-type DocumentItem = { title: string; type: string; pages: number; href: string };
+type DocumentItem = { title: string; type: string; pages?: number; bytes?: number; href: string };
 
 /**
- * Where a document is: an address on this site, or the author's own Word or PDF file, kept with the course. A PDF's
- * pages are counted; a Word document's are asked for.
+ * Where a document is: an address on this site, or the author's own document, kept with the course. A PDF's pages
+ * are counted and a Word document's are asked for; for Excel, PowerPoint and plain text, the file's size is shown.
  */
 function DocumentField({ target, path, value, label, help }: { target: Target; path: Path; value: DocumentItem; label: string; help: string }) {
   const { files, edit, say } = useBuilder();
@@ -405,13 +432,17 @@ function DocumentField({ target, path, value, label, help }: { target: Target; p
   function chooseOwn(file: string) {
     const own = files[file];
     if (!own) return;
-    void readKept(own.url, own.type).then(read => added({ ok: true, file, name: own.name, pages: read.pages }), () => say(`“${own.name}” could not be read. Add it again.`));
+    void readKept(own.url, own.type).then(read => added({ ok: true, file, name: own.name, pages: read.pages, bytes: read.bytes }), () => say(`“${own.name}” could not be read. Add it again.`));
   }
   function added(file: Extract<Added, { ok: true }>) {
-    const word = file.file.endsWith(".pdf") ? "PDF" : "Word";
+    const type = documentType(file.file) ?? "PDF";
     const title = isStarter(value.title) ? file.name.replace(/\.[^.]*$/, "") : value.title;
-    const result = edit({ type: "set", target, path, value: { ...value, title, type: word, pages: file.pages || value.pages, href: inFileAddress(file.file) } });
+    const { pages: _pages, bytes: _bytes, ...rest } = value;
+    const paged = PAGED.has(type);
+    const pages = paged ? file.pages || (value.type === type ? value.pages : undefined) : undefined;
+    const result = edit({ type: "set", target, path, value: { ...rest, title, type, ...(pages ? { pages } : {}), ...(file.bytes ? { bytes: file.bytes } : {}), href: inFileAddress(file.file) } });
     if (!result.ok) { say(result.message); return; }
+    if (!paged) { say(`Your file “${file.name}” is added, ${sizeOf(file.bytes ?? 0)}. Its size is shown beside its name, as pages do not apply.`); return; }
     if (file.pages) { say(`Your file “${file.name}” is added. It has ${file.pages} ${file.pages === 1 ? "page" : "pages"}.`); return; }
     say(`Your file “${file.name}” is added. How many pages does it have? Write the number in Pages.`);
     focusSoon(byFid(fid(target, [...path, "pages"])));
@@ -430,4 +461,212 @@ function DocumentField({ target, path, value, label, help }: { target: Target; p
     </div> : null}
     <Words target={target} path={[...path, "href"]} value={value.href} label={label} help={help} />
   </>;
+}
+
+/** One of a few ways to show a block. The first option is the usual one: choosing it leaves the part out. */
+function Pick({ target, path, label, value, options }: Chosen & { value: string | number | undefined; options: readonly { label: string; value?: string | number }[] }) {
+  const { edit, say } = useBuilder();
+  const id = useId();
+  const index = Math.max(0, options.findIndex(option => option.value === value));
+  return <div className="cb-field cb-short">
+    <label htmlFor={id}>{label}</label>
+    <select id={id} value={String(index)} data-fid={fid(target, path)}
+      onChange={event => { const r = edit({ type: "set", target, path, value: options[Number(event.target.value)].value }); if (!r.ok) say(r.message); }}>
+      {options.map((option, i) => <option key={option.label} value={String(i)}>{option.label}</option>)}
+    </select>
+  </div>;
+}
+
+/** A part that is on or off: on is kept as true, off leaves the part out. */
+function Toggle({ target, path, label, value }: Chosen & { value: boolean }) {
+  const { edit, say } = useBuilder();
+  return <label className="cb-mark">
+    <input type="checkbox" checked={value} data-fid={fid(target, path)}
+      onChange={event => { const r = edit({ type: "set", target, path, value: event.target.checked ? true : undefined }); if (!r.ok) say(r.message); }} />
+    <span>{label}</span>
+  </label>;
+}
+
+/**
+ * A chart's value, typed as it reads: "45%", "$1,200", "38 people". The number is kept, and the unit too where it
+ * differs from the chart's own.
+ */
+function Amount({ target, base, value, label, unit, chartUnit }: { target: Target; base: Path; value: number; label: string; unit?: string; chartUnit?: string }) {
+  const { edit, say } = useBuilder();
+  const [text, setText] = useState(String(value));
+  const focused = useRef(false);
+  const id = useId();
+  useEffect(() => { if (!focused.current) setText(String(value)); }, [value]);
+  function change(next: string) {
+    setText(next);
+    const read = readAmount(next);
+    if (!read) return;
+    const actions: Action[] = [{ type: "set", target, path: [...base, "value"], value: read.value }];
+    if (read.unit !== undefined) actions.push({ type: "set", target, path: [...base, "unit"], value: read.unit === chartUnit ? undefined : read.unit });
+    edit({ type: "batch", name: `${label} changed`, actions });
+  }
+  function leave() {
+    focused.current = false;
+    const read = readAmount(text);
+    if (!read) say(`${label}: write a number of 0 or more, such as 45, 45% or 1,200. The earlier number was put back.`);
+    else if (read.unit !== undefined && read.unit !== chartUnit) say(`${label}: ${read.value}, with its own unit, ${read.unit}.`);
+    setText(String(value));
+  }
+  return <div className="cb-field cb-short">
+    <label htmlFor={id}>{label}</label>
+    <input id={id} type="text" inputMode="decimal" className="cb-words" value={text} data-fid={fid(target, [...base, "value"])} aria-describedby={`${id}-help`}
+      onFocus={() => { focused.current = true; }} onBlur={leave} onChange={event => change(event.target.value)} />
+    <p className="cb-help" id={`${id}-help`}>A number, with its unit if you like: 45%, $1,200 or 38 people.{unit ? ` This value's unit: ${unit}.` : ""}</p>
+  </div>;
+}
+
+/**
+ * A table's column headings and cells, each in a field of its own, with buttons to add, move and remove rows and
+ * columns. Cells copied from a spreadsheet and pasted into any field fill the table from there.
+ */
+function TableField({ target, table, label }: { target: Target; table: Table; label: string }) {
+  const { edit, say } = useBuilder();
+  const id = useId();
+  const base = fid(target, ["table"]);
+  const name = (column: number) => table.columns[column]?.trim() || `Column ${column + 1}`;
+  function change(next: Table | null, done: string, refused: string, focus?: string) {
+    if (!next) { say(refused); return; }
+    const result = edit(tableAction(target, next, done));
+    say(result.ok ? done : result.message);
+    if (result.ok && focus) focusSoon(focus);
+  }
+  const paste = (row: number, column: number) => (text: string) => {
+    const made = pasteCells(table, row, column, text);
+    if (!made) return false;
+    change(made.table, `Pasted ${made.rows} ${made.rows === 1 ? "row" : "rows"} of ${made.columns} ${made.columns === 1 ? "cell" : "cells"} into the table.${made.cut ? ` Some did not fit: a table holds up to ${TABLE_COLUMNS} columns and ${TABLE_ROWS} rows.` : ""}`, "");
+    return true;
+  };
+  const moveTool = (kind: "row" | "column", index: number, count: number) => {
+    const first = index === 0, last = index === count - 1, word = kind === "row" ? `Row ${index + 1}` : name(index);
+    const [back, on] = kind === "row" ? ["Move up", "Move down"] : ["Move left", "Move right"];
+    const move = (by: -1 | 1) => change(kind === "row" ? moveRow(table, index, by) : moveColumn(table, index, by),
+      `${word} moved ${kind === "row" ? (by < 0 ? "up" : "down") : (by < 0 ? "left" : "right")}. It is now ${kind} ${index + by + 1} of ${count}.`, "", byFid(`${base}/${kind}/${index + by}/${by < 0 ? "back" : "on"}`));
+    return <div className="cb-item-tools" role="group" aria-label={word}>
+      <button type="button" className="cb-small" data-fid={`${base}/${kind}/${index}/back`} aria-disabled={first || undefined} aria-label={`${back}: ${word}`} onClick={() => { if (!first) move(-1); }}>{back}</button>
+      <button type="button" className="cb-small" data-fid={`${base}/${kind}/${index}/on`} aria-disabled={last || undefined} aria-label={`${on}: ${word}`} onClick={() => { if (!last) move(1); }}>{on}</button>
+      {count > 1 ? <button type="button" className="cb-small" aria-label={`Remove: ${word}`}
+        onClick={() => change(kind === "row" ? removeRow(table, index) : removeColumn(table, index), `${word} removed.`, "", byFid(`${base}/${kind === "row" ? "add-row" : "add-column"}`))}>Remove</button> : null}
+    </div>;
+  };
+  return <fieldset className="cb-list cb-table-edit" aria-describedby={`${id}-help`}>
+    <legend>{label}</legend>
+    <p className="cb-help" id={`${id}-help`}>Each cell has a field of its own. To fill the table from a spreadsheet, copy the cells there and paste them into any field here. A table holds up to {TABLE_COLUMNS} columns and {TABLE_ROWS} rows.</p>
+    <fieldset className="cb-list">
+      <legend>Column headings</legend>
+      <ol>{table.columns.map((column, c) => <li key={c}>
+        <Words target={target} path={["columns", c]} value={column} label={`Heading of column ${c + 1}`} pasteInto={paste(-1, c)} />
+        {moveTool("column", c, table.columns.length)}
+      </li>)}</ol>
+      {table.columns.length < TABLE_COLUMNS ? <button type="button" className="cb-small cb-add" data-fid={`${base}/add-column`}
+        onClick={() => change(addColumn(table), `Column ${table.columns.length + 1} added.`, "", `[data-fid="${CSS.escape(fid(target, ["columns", table.columns.length]))}"]`)}>Add a column</button> : null}
+    </fieldset>
+    <fieldset className="cb-list">
+      <legend>Rows</legend>
+      <ol>{table.rows.map((row, r) => <li key={r}>
+        <div role="group" aria-labelledby={`${id}-row-${r}`}>
+          <p className="cb-item-name" id={`${id}-row-${r}`}>Row {r + 1}</p>
+          {row.map((cell, c) => <Words key={c} target={target} path={["rows", r, c]} value={cell} label={`Row ${r + 1}, ${name(c)}`} pasteInto={paste(r, c)} />)}
+        </div>
+        {moveTool("row", r, table.rows.length)}
+      </li>)}</ol>
+      {table.rows.length < TABLE_ROWS ? <button type="button" className="cb-small cb-add" data-fid={`${base}/add-row`}
+        onClick={() => change(addRow(table), `Row ${table.rows.length + 1} added.`, "", `[data-fid="${CSS.escape(fid(target, ["rows", table.rows.length, 0]))}"]`)}>Add a row</button> : null}
+    </fieldset>
+  </fieldset>;
+}
+
+/**
+ * A portrait beside someone's words: none, one of the application's portraits, or the author's own picture. With
+ * `describe`, the author's own picture takes a description; the application's portraits stand beside a name.
+ */
+function FaceField({ target, path, value, label, describe }: { target: Target; path: Path; value: Portrait | undefined; label: string; describe?: boolean }) {
+  const { media, files, edit, say } = useBuilder();
+  const id = useId();
+  const own = Object.values(files).filter(file => FILE_TYPES[file.type]?.kind === "picture");
+  const now = !value ? "" : "cast" in value ? `cast:${value.cast}` : `src:${value.src}`;
+  const ownNow = value && "src" in value && isInFile(value.src) ? files[inFileName(value.src)] : undefined;
+  function put(next: Portrait | undefined, words: string) {
+    const result = edit({ type: "set", target, path, value: next });
+    say(result.ok ? words : result.message);
+  }
+  function choose(choice: string) {
+    if (!choice) { put(undefined, "No portrait."); return; }
+    if (choice.startsWith("cast:")) { put({ cast: Number(choice.slice(5)) }, `Portrait ${choice.slice(5)} chosen.`); return; }
+    const file = files[inFileName(choice.slice(4))];
+    if (!file) return;
+    void readKept(file.url, file.type).then(size => placeOwn({ ok: true, file: file.file, name: file.name, width: size.width, height: size.height }), () => say(`“${file.name}” could not be read. Add it again.`));
+  }
+  function placeOwn(added: Extract<Added, { ok: true }>) {
+    const alt = value && "alt" in value ? value.alt : undefined;
+    put({ src: inFileAddress(added.file), ...(describe && alt ? { alt } : {}), width: added.width!, height: added.height! }, `Your picture “${added.name}” is the portrait now.${describe ? " Describe it if it shows more than the person's name says." : ""}`);
+  }
+  const shown = !value ? undefined : "cast" in value ? `/equity-toolkit-player/images/C${value.cast}.webp` : ownNow?.url ?? (isInFile(value.src) ? undefined : value.src);
+  return <div className="cb-portrait">
+    {shown ? <span className={`cb-face${value && "src" in value ? " cb-face-own" : ""}`}><img src={shown} alt="" /></span> : null}
+    <div className="cb-field cb-short">
+      <label htmlFor={id}>{label}<span className="cb-optional"> (optional)</span></label>
+      <select id={id} value={now} data-fid={fid(target, path)} onChange={event => choose(event.target.value)}>
+        <option value="">No portrait</option>
+        {media.portraits.map(number => <option key={number} value={`cast:${number}`}>Portrait {number}</option>)}
+        {own.map(file => <option key={file.file} value={`src:${inFileAddress(file.file)}`}>Your picture: {file.name}</option>)}
+        {value && "src" in value && !ownNow ? <option value={now}>{value.src}</option> : null}
+      </select>
+    </div>
+    <OwnFileInput kind="picture" label="Add your own picture" extra={`as the ${label.toLowerCase()}`} onAdded={placeOwn} />
+    {describe && value && "src" in value ? <Words target={target} path={[...path, "alt"]} value={value.alt} label="Description of the portrait" optional /> : null}
+  </div>;
+}
+
+/**
+ * The steps of a practice conversation. It starts at step 1. In each step someone speaks, and a person has two or
+ * three choices; each choice has a response and goes on to a step chosen here, or ends with a closing message.
+ */
+function ConversationField({ target, steps, label }: { target: Target; steps: Step[]; label: string }) {
+  const { edit, say } = useBuilder();
+  const problems = conversationProblems(steps);
+  return <>
+    <Items target={target} path={["steps"]} label={label} item="Step" min={1} count={steps.length} starter={() => newStep(steps)} named
+      removeAction={index => removeStep(target, steps, index)}
+      help="The conversation starts at step 1. Each choice has a response, then goes on to a step or ends the conversation. Nothing is scored.">
+      {s => {
+        const step = steps[s];
+        return <>
+          <Words target={target} path={["steps", s, "role"]} value={step.role} label="Who is speaking" />
+          <FaceField target={target} path={["steps", s, "portrait"]} value={step.portrait} label="Portrait" describe />
+          <Words target={target} path={["steps", s, "says"]} value={step.says} label="What they say" long />
+          <Items target={target} path={["steps", s, "choices"]} label={`Choices in step ${s + 1}`} item="Choice" min={2} max={3} count={step.choices.length} named
+            starter={() => ({ text: STARTER.choice, response: STARTER.response, end: STARTER.closing })}>
+            {c => {
+              const choice = step.choices[c];
+              return <>
+                <Words target={target} path={["steps", s, "choices", c, "text"]} value={choice.text} label="What a person can say" long />
+                <Words target={target} path={["steps", s, "choices", c, "response"]} value={choice.response} label="The response to it" long />
+                <Destination steps={steps} value={choice.next ?? "end"} label={`Step ${s + 1}, choice ${c + 1}: then`} fidValue={fid(target, ["steps", s, "choices", c, "next"])}
+                  onChange={to => { const r = edit(goTo(target, steps, s, c, to)); say(r.ok ? (to === "end" ? "This choice ends the conversation. Write its closing message." : `This choice goes on to step ${steps.findIndex(x => x.id === to) + 1}.`) : r.message); }} />
+                {choice.end !== undefined ? <Words target={target} path={["steps", s, "choices", c, "end"]} value={choice.end} label="Closing message" long /> : null}
+              </>;
+            }}
+          </Items>
+        </>;
+      }}
+    </Items>
+    {problems.length ? <div className="cb-help" role="note"><p>To look at in this conversation:</p><ul>{problems.map(problem => <li key={problem.step}>{problem.message}</li>)}</ul></div> : null}
+  </>;
+}
+
+/** Where a choice goes: one of the conversation's steps, or the end. */
+function Destination({ steps, value, label, onChange, fidValue }: { steps: Step[]; value: string; label: string; onChange: (to: string) => void; fidValue: string }) {
+  const id = useId();
+  return <div className="cb-field cb-short">
+    <label htmlFor={id}>{label}</label>
+    <select id={id} value={value} data-fid={fidValue} onChange={event => onChange(event.target.value)}>
+      <option value="end">End the conversation, with a closing message</option>
+      {steps.map((step, i) => <option key={step.id} value={step.id}>Go to step {i + 1}: {isStarter(step.role) ? "who is speaking not named yet" : step.role}</option>)}
+    </select>
+  </div>;
 }

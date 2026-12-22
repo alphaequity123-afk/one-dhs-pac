@@ -58,14 +58,18 @@ function report(lesson){
 const failures=[];
 view.querySelectorAll(".reading > .learning-block").forEach((block,i)=>{
 if(!block.matches(".bg-blue,.bg-navy"))return;
-block.querySelectorAll("[hidden]").forEach(el=>el.removeAttribute("hidden"));block.querySelectorAll("details").forEach(el=>el.open=true);
+block.querySelectorAll("[hidden]").forEach(el=>el.removeAttribute("hidden"));block.querySelectorAll("[data-shut]").forEach(el=>el.removeAttribute("data-shut"));block.querySelectorAll("details").forEach(el=>el.open=true);
 const walker=document.createTreeWalker(block,NodeFilter.SHOW_TEXT);const seen=new Set();
 for(let node=walker.nextNode();node;node=walker.nextNode()){
 const text=node.textContent.replace(/\\s+/g," ").trim(),el=node.parentElement;if(!text||!el||el.closest("audio,option,script,style"))continue;
-const style=getComputedStyle(el);if(style.visibility==="hidden"||style.display==="none")continue;
-const fg=rgb(style.color),bg=behind(el),a=lum(fg),b=lum(bg),ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+const style=getComputedStyle(el);if(style.visibility==="hidden"||style.display==="none"||!el.getClientRects().length)continue;
+const fg=rgb(el instanceof SVGElement?style.fill:style.color),bg=behind(el),a=lum(fg),b=lum(bg),ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
 const size=parseFloat(style.fontSize),large=size>=24||(size>=18.66&&+style.fontWeight>=700),needs=large?3:4.5;
-if(ratio<needs&&!seen.has(text)){seen.add(text);failures.push({block:i,text:text.slice(0,60),ratio:Math.round(ratio*100)/100,needs})}}});
+if(ratio<needs&&!seen.has(text)){seen.add(text);failures.push({block:i,text:text.slice(0,60),ratio:Math.round(ratio*100)/100,needs})}}
+// A chart's bars, line and points are not text, and need a contrast of 3 to 1 with what is behind them.
+for(const mark of block.querySelectorAll("[data-mark]")){if(!mark.getClientRects().length)continue;
+const style=getComputedStyle(mark),paint=style.fill&&style.fill!=="none"?style.fill:style.stroke,a=lum(rgb(paint)),b=lum(behind(mark)),ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05),text=mark.dataset.mark==="bar"?"The bars of the chart":"The line of the chart";
+if(ratio<3&&!seen.has(text)){seen.add(text);failures.push({block:i,text,ratio:Math.round(ratio*100)/100,needs:3})}}});
 window.parent.postMessage({type:"course-builder-contrast",lesson:lesson.id,token:new URLSearchParams(location.search).get("measure"),failures},location.origin);
 }
 new MutationObserver(dress).observe(view,{childList:true});

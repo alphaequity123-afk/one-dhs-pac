@@ -208,8 +208,8 @@ progress::-moz-progress-bar{background:var(--green)}
 .learning-block.kind-image{margin-block:clamp(48px,5vw,76px)}
 .downloads{list-style:none;padding:0;margin:22px 0 0;border-top:1px solid var(--line)}
 .downloads li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 24px;margin:0;padding:12px 4px;border-bottom:1px solid var(--line)}
-.downloads a{display:inline-flex;align-items:center;min-height:44px}
-.downloads span{font-size:17px;color:var(--muted)}
+.downloads a{display:inline-block;min-height:44px;padding-block:9px}
+.downloads a span{font-weight:450;color:var(--muted);white-space:nowrap}
 .learning-block.kind-credit{margin-block:40px 0}
 .kind-credit p{font-size:16px}
 .learning-block :is(blockquote,.statement){margin:0;padding:22px 2px 4px;color:var(--navy);font-size:clamp(24px,2.1vw,33px);font-weight:600;line-height:1.38;letter-spacing:-.02em;text-wrap:pretty}
@@ -240,6 +240,84 @@ progress::-moz-progress-bar{background:var(--green)}
 .feedback.good,.sort-done{background:#f0f8e7;border-color:var(--lime)}
 .sort-row{display:grid;gap:9px;font-weight:520;border-top:1px solid var(--line);padding:20px 0}
 .sort{max-width:100%;white-space:normal}
+/* Blocks added with the course builder. A picture is never cropped: it keeps its own proportions at the column's width or smaller. */
+.learning-block .statement-lines{text-align:center;padding:4px 2px}
+.learning-block .statement-lines:before{margin:0 auto 21px}
+.learning-block .statement-lines:after{content:'';width:64px;height:5px;background:var(--lime);display:block;margin:21px auto 0}
+.learning-block :is(.statement-panel,.quote-panel){background:var(--tint);padding:clamp(22px,3vw,34px);border-radius:6px}
+.learning-block .statement-panel:before,.quote-panel blockquote:before{display:none}
+.quote-panel blockquote{padding-top:0}
+.quote figcaption.with-face{display:flex;align-items:center;gap:16px}
+.quote figcaption .face{width:64px;height:64px}
+.quote-who,.quote-role{display:block}.quote-role{font-weight:450}
+.face-own img{width:100%;height:100%;margin:0;object-fit:cover}
+.data-table{width:100%;border-collapse:collapse;margin:6px 0 0;font-size:16px;line-height:1.45}
+.data-table caption{caption-side:top;text-align:left;font-weight:700;color:var(--ink);padding:0 0 10px;font-size:17px}
+.data-table :is(th,td){text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.data-table thead th{border-bottom:2px solid var(--navy)}
+.data-table th{color:var(--ink);font-weight:700}
+.chart{margin:6px 0 0}
+.chart figcaption{font-weight:700;color:var(--ink);margin-bottom:14px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-size:13px;fill:var(--text)}
+.chart .mark{fill:var(--navy)}
+.chart .mark-line{fill:none;stroke:var(--navy);stroke-width:3;stroke-linejoin:round}
+.chart .axis{stroke:var(--muted);stroke-width:1}
+.chart-narrow{display:none!important}
+.chart-toggle{margin-top:10px}
+.chart-numbers{margin-top:12px}
+.chart-numbers[data-shut]{display:none}
+.whole{text-align:center}
+.whole img,.beside-picture img,.timeline-picture img{width:auto;max-width:100%;height:auto;margin-inline:auto}
+.whole img{max-height:85vh}
+:is(.whole,.beside-picture,.timeline-picture) figcaption{margin-top:10px;text-align:left;font-size:15px;line-height:1.5;color:var(--muted)}
+figcaption .credit{display:block;font-size:14px}
+.picture-open{margin-top:6px}
+.picture-full{padding:0;border:0;border-radius:6px;max-width:min(96vw,1700px);max-height:94vh;background:#fff;color:#243f52}
+.picture-full::backdrop{background:rgba(0,22,42,.8)}
+.picture-full form{display:flex;justify-content:flex-end;padding:10px}
+.picture-full img{width:auto;max-width:100%;max-height:calc(94vh - 72px);margin:0 auto}
+.beside{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,34px);align-items:start}
+.beside-picture{grid-column:1;grid-row:1}.beside-words{grid-column:2;grid-row:1}
+.beside-right{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.beside-right .beside-picture{grid-column:2}.beside-right .beside-words{grid-column:1}
+.beside-picture img{margin-inline:0}
+.timeline{list-style:none;padding:0 0 0 2px;margin:6px 0 0}
+.timeline>li{position:relative;margin:0;padding:0 0 28px 30px;border-left:3px solid var(--line)}
+.timeline>li:last-child{padding-bottom:4px}
+.timeline>li:before{content:'';position:absolute;left:-10px;top:3px;width:17px;height:17px;border-radius:50%;background:var(--lime)}
+.timeline-date{margin:0 0 4px;font-size:15px;font-weight:720;letter-spacing:.04em;color:var(--green)}
+.learning-block .timeline h3{margin-bottom:6px}
+.timeline p{margin:0}
+.timeline-picture{margin-top:14px}.timeline-picture img{max-height:360px;margin-inline:0}
+.divider{border:0;border-top:2px solid var(--line);margin:0}
+.part-number{display:block;font-size:15px;letter-spacing:.105em;text-transform:uppercase;color:var(--green);margin-bottom:8px}
+.talk{margin-top:8px}
+.talk-path{list-style:none;padding:0;margin:0}
+.talk-path>li{padding:0 0 20px;margin:0 0 20px;border-bottom:1px solid var(--line)}
+.learning-block .talk h3{font-size:19px;margin-bottom:10px}
+.talk-line{display:flex;gap:16px;align-items:center}
+.talk-line p{margin:0}
+.talk-chose{margin:14px 0 8px}
+.talk-response{padding:14px 18px;background:var(--tint);border-left:5px solid var(--lime)}
+.talk-choices{display:grid;gap:10px;margin-top:18px}
+.talk-choice{width:100%;text-align:left;font-size:16px}
+.talk-restart{margin-top:16px}
+/* A table becomes a list of "Column: value" when the column is too narrow for it, or the text is large. */
+@container (max-width:36em){
+ .data-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .data-table :is(tbody,tr,th,td){display:block}
+ .data-table tr{padding:10px 0;border-bottom:1px solid var(--line)}
+ .data-table tbody :is(th,td){border:0;padding:3px 0}
+ .data-table td:before{content:attr(data-label) ": ";content:attr(data-label) ": " / "";font-weight:700;color:var(--ink)}
+}
+@container (max-width:44em){
+ .chart-wide{display:none!important}.chart-narrow{display:block!important;max-width:460px}
+ .beside,.beside-right{grid-template-columns:minmax(0,1fr)}
+ .beside :is(.beside-picture,.beside-words){grid-column:1}
+ .beside .beside-picture{grid-row:1}.beside .beside-words{grid-row:2}
+}
+@media print{.chart-numbers[data-shut]{display:block}.chart-toggle,.picture-open{display:none}}
 @media(max-width:1140px){
  .private{display:none}.topin{padding:0 3.5vw}.top nav{gap:24px}
  .wrap{width:92%}

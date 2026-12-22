@@ -3,7 +3,8 @@
  * learner would still meet a gap. Each one names the lesson and block so the list can take the author there.
  */
 import { lessonIdProblem } from "@/lib/courses/engine/packages";
-import { pictureAddress, type Block, type Cover, type Recording } from "@/lib/courses/schema";
+import { CHART_VALUES, pictureAddress, picturesOf, type Block, type Cover, type Photo, type Picture, type Recording } from "@/lib/courses/schema";
+import { conversationProblems } from "./conversation";
 import { TITLE_LIMIT } from "@/scripts/courses/package/manifest";
 import { carriedParts, isStarter, isToAdd, outlineProblems, sayOutline, toCourse, type Draft, type DraftBlock } from "./draft";
 import { inFileName, isInFile, usedNames } from "./in-file";
@@ -27,7 +28,7 @@ export type ContrastFinding = { block: number; text: string; ratio: number; need
  */
 export type CourseFiles = { files: Record<string, { type: string; name: string }>; inVersions?: Set<string> };
 
-export type Rule = "file" | "ids" | "outline" | "description" | "transcript" | "download" | "empty" | "headings" | "contrast" | "title" | "table" | "unused";
+export type Rule = "file" | "ids" | "outline" | "description" | "transcript" | "download" | "empty" | "headings" | "contrast" | "title" | "table" | "unused" | "tables" | "charts" | "conversations";
 export type Check = {
   id: string; rule: Rule; message: string; where: string; lesson?: string; block?: string;
   /** Something that would break a package: publishing waits until it is put right. */
@@ -49,6 +50,9 @@ export const RULE_NAME: Record<Rule, string> = {
   title: "Length of the course title",
   table: "Parts the builder carries",
   unused: "Files nothing uses",
+  tables: "Tables",
+  charts: "Charts",
+  conversations: "Practice conversations",
 };
 
 /**
@@ -105,13 +109,42 @@ function hasStarter(value: unknown, skip: (key: string) => boolean): boolean {
 export function headingLevels(block: Block): number[] {
   const own = "heading" in block && block.heading ? [2] : [];
   switch (block.kind) {
+    case "text": return block.heading ? [block.level ?? 2] : [];
     case "tabs": return [...own, ...block.items.filter(item => item.title).map(() => 3)];
     case "process": return [...own, ...block.steps.filter(item => item.title).map(() => 3)];
-    case "scenario": return [...own, 3];
+    case "scenario": case "conversation": return [...own, 3];
+    case "timeline": return [...own, ...block.events.map(() => 3)];
+    case "divider": return block.part ? [2] : [];
     case "twoColumn": return [2, 2];
     case "check": case "useAtWork": return [2];
     default: return own;
   }
+}
+
+/** "row 2, Cost": where a cell is, by its row and its column's heading. */
+const cellName = (columns: string[], row: number, column: number) => `row ${row + 1}, ${columns[column]?.trim() || `column ${column + 1}`}`;
+const listed = (items: string[]) => items.length < 3 ? items.join(" and ") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+
+/** What a learner would miss in a table: empty cells, and a table of one column, which is a list set out as a table. */
+export function tableProblems(block: Extract<Block, { kind: "table" }>): string[] {
+  const problems: string[] = [];
+  const emptyHeadings = block.columns.flatMap((column, c) => column.trim() ? [] : [`column ${c + 1}`]);
+  if (emptyHeadings.length) problems.push(`This table has no heading for ${listed(emptyHeadings)}. A heading tells a screen reader what each cell is.`);
+  const empty = block.rows.flatMap((row, r) => row.flatMap((cell, c) => cell.trim() ? [] : [cellName(block.columns, r, c)]));
+  if (empty.length) problems.push(`This table has ${empty.length === 1 ? "an empty cell" : `${empty.length} empty cells`}: ${listed(empty.slice(0, 6))}${empty.length > 6 ? " and more" : ""}. Write something in each, such as “None” or “Not known”, so no cell reads as missing.`);
+  if (block.columns.length === 1) problems.push("This table has one column, so it sets out a list rather than a comparison. A Bulleted list or Text block reads better.");
+  return problems;
+}
+
+/** What makes a chart hard to read: more than 12 values, values with no label, and units that do not match. */
+export function chartProblems(block: Extract<Block, { kind: "barChart" | "lineChart" }>): string[] {
+  const problems: string[] = [];
+  if (block.values.length > CHART_VALUES) problems.push(`This chart has ${block.values.length} values. A chart reads best with ${CHART_VALUES} or fewer: use a table, or split it into two charts.`);
+  const unlabelled = block.values.flatMap((value, v) => value.label.trim() ? [] : [`value ${v + 1}`]);
+  if (unlabelled.length) problems.push(`In this chart, ${listed(unlabelled)} ${unlabelled.length === 1 ? "has" : "have"} no label. Each value needs one, to say what it counts.`);
+  const units = [...new Set(block.values.map(value => (value.unit ?? block.unit ?? "").trim()))];
+  if (units.length > 1) problems.push(`This chart mixes units (${units.map(unit => unit || "no unit").join(", ")}). Bars or points side by side should count the same thing: use one unit, or two charts.`);
+  return problems;
 }
 
 /**
@@ -165,15 +198,25 @@ export function checks(draft: Draft, media?: Media, measured: Record<string, Con
     lesson.blocks.forEach((entry: DraftBlock, b) => {
       const { block, key } = entry;
       const where = `${lessonName}: block ${b + 1}, ${kindEntry(block.kind).name}`;
-      if (block.kind === "image") {
-        const address = pictureAddress(block.photo);
+      for (const { picture, path } of picturesOf(block)) {
+        const name = path[0] === "photo" ? "This photograph" : path[0] === "events" ? `The picture of event ${Number(path[1]) + 1}` : path[0] === "steps" ? `The portrait in step ${Number(path[1]) + 1}` : "The portrait";
+        if ("cast" in picture) continue;
+        const address = pictureAddress(picture);
         const waiting = isToAdd(address);
-        const problem = descriptionProblem(block.photo.alt, waiting ? [] : namesOf(address, kept));
-        if (problem) add("description", `This photograph ${problem}`, where, lesson.id, key);
-        if (waiting) add("file", "No photograph has been chosen for this block yet.", where, lesson.id, key, stop);
-        else if (absent(address)) add("file", absentMessage(address, "This block"), where, lesson.id, key, stop);
-        else if ("base" in block.photo && known && !known.photos.has(block.photo.base)) add("file", `This block names a photograph that is not in the application: ${block.photo.base}`, where, lesson.id, key, stop);
+        // A portrait stands beside a name, so its description may be left empty; where there is one, it is checked.
+        const portrait = path[0] === "portrait" || path[0] === "steps";
+        const alt = (picture as Photo | Picture).alt as string | undefined;
+        if (!portrait || alt) {
+          const problem = descriptionProblem(alt ?? "", waiting ? [] : namesOf(address, kept));
+          if (problem && !(block.kind === "quote")) add("description", `${name} ${problem}`, where, lesson.id, key);
+        }
+        if (waiting) add("file", path[0] === "photo" ? "No photograph has been chosen for this block yet." : `${name} has no picture chosen yet.`, where, lesson.id, key, stop);
+        else if (absent(address)) add("file", absentMessage(address, path[0] === "photo" ? "This block" : name), where, lesson.id, key, stop);
+        else if ("base" in picture && known && !known.photos.has(picture.base)) add("file", `${path[0] === "photo" ? "This block" : name} names a photograph that is not in the application: ${picture.base}`, where, lesson.id, key, stop);
       }
+      if (block.kind === "table") for (const problem of tableProblems(block)) add("tables", problem, where, lesson.id, key);
+      if (block.kind === "barChart" || block.kind === "lineChart") for (const problem of chartProblems(block)) add("charts", problem, where, lesson.id, key);
+      if (block.kind === "conversation") for (const problem of conversationProblems(block.steps)) add("conversations", problem.message, where, lesson.id, key);
       if (block.kind === "recording") recording(block.recording, "This recording", where, lesson.id, key);
       if (block.kind === "downloads") for (const item of block.items) {
         if (isToAdd(item.href)) add("file", `“${item.title}” has no file yet.`, where, lesson.id, key, stop);
@@ -216,7 +259,7 @@ export function placesOf(draft: Draft): Map<string, Place[]> {
     if (lesson.narration) at(lesson.narration.src, { where: `${lessonName}: the main points read aloud`, lesson: lesson.id });
     lesson.blocks.forEach(({ block, key }, b) => {
       const place = { where: `${lessonName}: block ${b + 1}, ${kindEntry(block.kind).name}`, lesson: lesson.id, block: key };
-      if (block.kind === "image") at(pictureAddress(block.photo), place);
+      for (const { picture } of picturesOf(block)) if (!("cast" in picture)) at(pictureAddress(picture), place);
       if (block.kind === "recording") at(block.recording.src, place);
       if (block.kind === "downloads") for (const item of block.items) at(item.href, place);
     });

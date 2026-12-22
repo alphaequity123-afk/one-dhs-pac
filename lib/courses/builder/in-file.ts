@@ -31,9 +31,16 @@ export const FILE_TYPES: Record<string, { ending: string; kind: FileKind; label:
   "application/pdf": { ending: "pdf", kind: "document", label: "PDF document" },
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document": { ending: "docx", kind: "document", label: "Word document" },
   "application/msword": { ending: "doc", kind: "document", label: "Word document" },
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": { ending: "xlsx", kind: "document", label: "Excel workbook" },
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation": { ending: "pptx", kind: "document", label: "PowerPoint presentation" },
+  "text/plain": { ending: "txt", kind: "document", label: "Plain text file" },
 };
 /** What a course can hold, as an author reads it. */
-export const ALLOWED = "photographs (JPEG, PNG or WebP), recordings (MP3 or M4A), and Word or PDF documents";
+export const ALLOWED = "photographs (JPEG, PNG or WebP), recordings (MP3 or M4A), and Word, PDF, Excel, PowerPoint or plain text documents";
+
+/** The kind of document a Download block names for a file, by the ending of its name. */
+const DOCUMENT_BY_ENDING = { pdf: "PDF", docx: "Word", doc: "Word", xlsx: "Excel", pptx: "PowerPoint", txt: "Plain text" } as const;
+export const documentType = (file: string) => DOCUMENT_BY_ENDING[file.split(".").pop()?.toLowerCase() as keyof typeof DOCUMENT_BY_ENDING];
 
 /** A file's name inside the course: small letters, numbers and hyphens, then the ending its type has. */
 const NAME = /^[a-z0-9][a-z0-9-]{0,79}\.[a-z0-9]{2,4}$/;
