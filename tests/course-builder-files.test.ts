@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { crc32, inflateRawSync } from "node:zlib";
 import { afterAll, describe, expect, it } from "vitest";
-import { checks, stopping, unusedFiles, type CourseFiles } from "@/lib/courses/builder/checks";
+import { checks, placesOf, stopping, unusedFiles, type CourseFiles } from "@/lib/courses/builder/checks";
 import { apply, newCourse, openFile, toCourse, toFile, type Action, type Draft } from "@/lib/courses/builder/draft";
 import {
   fileEntries, FILE_TYPES, fitsName, fromBase64, inFileAddress, m4aSeconds, mp3Seconds, nameFor, pdfPages, readFiles, recordingSeconds, rewriteInFile, toBase64, usedNames, type InFile,
@@ -120,6 +120,29 @@ describe("a course file with the author's own files (version 2)", () => {
     expect(usedNames(moved)).toEqual([]);
     expect(JSON.stringify(moved)).toContain(`/course-media/example/${WORD}`);
     expect(courseSchema.safeParse(moved).success).toBe(true);
+  });
+});
+
+describe("replacing an own file", () => {
+  it("puts the new file everywhere the old one was, keeping descriptions, transcripts and shown names", () => {
+    const draft = withOwnFiles();
+    const photo = must(draft, { type: "replaceFile", from: inFileAddress(PHOTO), to: inFileAddress("new-photo-00000000.webp"), width: 2560, height: 1440 });
+    const image = photo.course.lessons[0].blocks.find(entry => entry.block.kind === "image")!.block;
+    expect(image.kind === "image" && image.photo).toEqual({ src: inFileAddress("new-photo-00000000.webp"), alt: "Two colleagues talking over coffee at a small table.", width: 2560, height: 1440 });
+    const sound = must(draft, { type: "replaceFile", from: inFileAddress(RECORDING), to: inFileAddress("new-take-00000000.mp3"), seconds: 95 });
+    const recording = sound.course.lessons[0].blocks.find(entry => entry.block.kind === "recording")!.block;
+    expect(recording.kind === "recording" && [recording.recording.src, recording.recording.seconds, recording.recording.title]).toEqual([inFileAddress("new-take-00000000.mp3"), 95, "Welcome"]);
+    const sheet = must(draft, { type: "replaceFile", from: inFileAddress(WORD), to: inFileAddress("sheet-00000000.pdf"), pages: 3, document: "PDF" });
+    const downloads = sheet.course.lessons[0].blocks.find(entry => entry.block.kind === "downloads")!.block;
+    expect(downloads.kind === "downloads" && downloads.items[0]).toEqual({ title: "First-week planning sheet", type: "PDF", pages: 3, href: inFileAddress("sheet-00000000.pdf") });
+    expect(apply(draft, { type: "replaceFile", from: inFileAddress("not-used-00000000.png"), to: inFileAddress("x-00000000.png") }).refused).toBe("Nothing in the course uses that file.");
+  });
+
+  it("says where each file is used, as the checks name the place", () => {
+    const draft = withOwnFiles();
+    const places = placesOf(draft);
+    expect(places.get(inFileAddress(PHOTO))).toEqual([{ where: "Lesson 1, Lesson 1: block 2, Photograph", lesson: "lesson-1", block: keyOf(draft, "image") }]);
+    expect(places.get(inFileAddress(WORD))?.[0].where).toBe("Lesson 1, Lesson 1: block 4, Download");
   });
 });
 

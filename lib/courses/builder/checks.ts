@@ -198,6 +198,29 @@ export function checks(draft: Draft, media?: Media, measured: Record<string, Con
   return found;
 }
 
+/** Where a file is used in the course: the place, as the checks name it, and the lesson and block to go to. */
+export type Place = { where: string; lesson?: string; block?: string };
+
+/** Every place each address is used in the course, by address. */
+export function placesOf(draft: Draft): Map<string, Place[]> {
+  const found = new Map<string, Place[]>();
+  const at = (address: string, place: Place) => found.set(address, [...(found.get(address) ?? []), place]);
+  const course = draft.course;
+  if (course.cover && course.coverLayout !== "none") at(pictureAddress(course.cover), { where: "Course details: the cover" });
+  course.lessons.forEach((lesson, l) => {
+    const lessonName = `Lesson ${l + 1}, ${lesson.title}`;
+    if (lesson.introduction) at(lesson.introduction.src, { where: `${lessonName}: the spoken introduction`, lesson: lesson.id });
+    if (lesson.narration) at(lesson.narration.src, { where: `${lessonName}: the main points read aloud`, lesson: lesson.id });
+    lesson.blocks.forEach(({ block, key }, b) => {
+      const place = { where: `${lessonName}: block ${b + 1}, ${kindEntry(block.kind).name}`, lesson: lesson.id, block: key };
+      if (block.kind === "image") at(pictureAddress(block.photo), place);
+      if (block.kind === "recording") at(block.recording.src, place);
+      if (block.kind === "downloads") for (const item of block.items) at(item.href, place);
+    });
+  });
+  return found;
+}
+
 /** Files kept with the course that neither the course nor any kept version of it uses. */
 export function unusedFiles(draft: Draft, kept?: CourseFiles): string[] {
   if (!kept) return [];

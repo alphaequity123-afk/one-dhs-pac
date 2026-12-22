@@ -2,25 +2,29 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useWorkspaceStorage } from "@/components/use-workspace-storage";
-import { apply, newCourse, openFile, toFile, type Action, type CourseFile, type Draft } from "@/lib/courses/builder/draft";
-import { checks as runChecks, RULE_NAME, summary, type Check, type ContrastFinding, type Media, type Rule } from "@/lib/courses/builder/checks";
-import { pictureAddress } from "@/lib/courses/schema";
+import { apply, newCourse, openFile, toCourse, toFile, type Action, type CourseFile, type Draft } from "@/lib/courses/builder/draft";
+import { checks as runChecks, placesOf, RULE_NAME, stopping, summary, type Check, type ContrastFinding, type CourseFiles, type Media, type Place as FilePlace, type Rule } from "@/lib/courses/builder/checks";
+import { COURSE_NOTE, inFileAddress, nameFor, rewriteInFile, sizeOf, usedNames, type FileKind, type InFile } from "@/lib/courses/builder/in-file";
+import { prepare, sizeNote } from "@/lib/courses/builder/prepare";
+import { makePackages, packageId } from "@/lib/courses/builder/publish";
+import { course as courseSchema, pictureAddress } from "@/lib/courses/schema";
 import {
-  addCourse, CHANGED_MESSAGE, changedSinceDownload, copyCourse, deleteCourse, draftOf, fileId, fileName, fileText, fingerprint, isQuotaError, keepCourse,
+  addCourse, bytesPrint, CHANGED_MESSAGE, changedSinceDownload, copyCourse, deleteCourse, downloadText, draftOf, fileId, fileName, fileText, fingerprint, isQuotaError, keepCourse,
   keepVersion, listed, markDownloaded, moveDraft, newId, openStore, replaceCourse, restoreVersion, ROOM_MESSAGE, shortOfRoom, undoRestore,
-  type CourseRecord, type CourseStore, type VersionRecord,
+  type CourseRecord, type CourseStore, type KeptFile, type VersionRecord,
 } from "@/lib/courses/builder/store";
-import { BuilderContext, focusSoon, type Outcome } from "./context";
+import { BuilderContext, focusSoon, type Added, type OwnFile, type Outcome } from "./context";
 import { CopyDialog, Courses, Versions, versionName, when } from "./courses";
-import { Confirm, type Ask } from "./dialogs";
+import { Confirm, useDialog, type Ask } from "./dialogs";
 import { LessonEditor } from "./lesson-editor";
 import { Outline } from "./outline";
+import { FilesView } from "./own-files";
 import "@/app/learn/course-builder/builder.css";
 
 const PREVIEW = "/learn/course-builder/preview";
 const WIDTHS = [{ id: "desktop", name: "Desktop", width: 1280 }, { id: "tablet", name: "Tablet", width: 768 }, { id: "phone", name: "Phone", width: 390 }] as const;
 type Device = (typeof WIDTHS)[number]["id"];
-type View = "write" | "preview" | "checks";
+type View = "write" | "preview" | "checks" | "files";
 /** `course` is the course details page; otherwise a lesson's id. */
 type Place = "course" | string;
 type History = { draft: Draft; past: Draft[]; future: Draft[]; merge: string; at: number };
@@ -96,11 +100,73 @@ function Checks({ list, measuring, unmeasured, onGo }: { list: Check[]; measurin
   </section>;
 }
 
+/** What the Publish dialog makes, and what it is doing now. */
+type Making = { what: "web" | "scorm"; words: string } | null;
+
+/**
+ * Publish: the checks first, then the web copy, the TrainLink file (SCORM 1.2) and the course file, each a download.
+ * Checks that would break a package stop the two packages until they are put right; the rest are listed.
+ */
+function PublishDialog({ open, list, waiting, changed, making, status, onMake, onDownload, onGo, onChecks, onClose }: {
+  open: boolean; list: Check[]; waiting: boolean; changed: boolean; making: Making; status: string;
+  onMake: (what: "web" | "scorm") => void; onDownload: () => void; onGo: (check: Check) => void; onChecks: () => void; onClose: () => void;
+}) {
+  const { dialog, giveBack } = useDialog(open, "#cb-publish-title");
+  const stops = stopping(list);
+  const others = list.filter(item => !item.stops);
+  const blocked = stops.length > 0;
+  const reason = making ? `Wait: ${making.words}` : blocked ? `Put right the ${stops.length === 1 ? "thing" : `${stops.length} things`} above first.` : "";
+  const make = (what: "web" | "scorm") => { if (!making && !blocked) onMake(what); };
+  return <dialog ref={dialog} className="cb-dialog" aria-labelledby="cb-publish-title" onClose={() => { giveBack(); onClose(); }}>
+    <div className="cb-dialog-head">
+      <h2 id="cb-publish-title" tabIndex={-1}>Publish</h2>
+      <button type="button" className="cb-small" onClick={() => dialog.current?.close()}>Close</button>
+    </div>
+    <p>Publishing makes the course into a web copy that opens in a browser, and a TrainLink file (SCORM 1.2). Both carry the One DSD header, Disability Services Division.</p>
+    <p className="cb-note">Completed when a person has finished every lesson. No score is sent.<br />In TrainLink, set the course to be complete when its status is completed, with no mastery score.</p>
+    {stops.length ? <section aria-labelledby="cb-publish-stops">
+      <h3 id="cb-publish-stops">To put right before publishing ({stops.length})</h3>
+      <ul className="cb-publish-list">{stops.map(item => <li key={item.id}>
+        <button type="button" className="cb-check" onClick={() => onGo(item)}><strong>{item.where}</strong><span>{item.message}</span><span className="cb-go">Go to</span></button>
+      </li>)}</ul>
+    </section> : null}
+    {others.length ? <section aria-labelledby="cb-publish-others">
+      <h3 id="cb-publish-others">Also worth a look ({others.length})</h3>
+      <p>These do not stop publishing. {RULE_NAME_LIST(others)}</p>
+      <p><button type="button" className="cb-small" onClick={onChecks}>Open the checks</button></p>
+    </section> : null}
+    {!list.length ? <p>{waiting ? "Contrast is still being measured. Open the checks to see it finish." : "Every check passes."}</p> : null}
+    {changed ? <p className="cb-changed">{CHANGED_MESSAGE}.</p> : null}
+    <div className="cb-row cb-publish-buttons">
+      <button type="button" className="cb-small cb-strong" aria-disabled={Boolean(making || blocked) || undefined} aria-describedby={reason ? "cb-publish-reason" : undefined} onClick={() => make("web")}>Download the web copy</button>
+      <button type="button" className="cb-small cb-strong" aria-disabled={Boolean(making || blocked) || undefined} aria-describedby={reason ? "cb-publish-reason" : undefined} onClick={() => make("scorm")}>Download the TrainLink file (SCORM 1.2)</button>
+      <button type="button" className="cb-small" aria-disabled={Boolean(making) || undefined} onClick={() => { if (!making) onDownload(); }}>Download the course file</button>
+    </div>
+    {reason ? <p className="cb-help" id="cb-publish-reason">{reason}</p> : null}
+    <p className="cb-help">Unzip the web copy and open index.html to see it in a browser, or put its files on any web server.</p>
+    <p className="cb-status" role="status" aria-live="polite">{status}</p>
+  </dialog>;
+}
+const RULE_NAME_LIST = (items: Check[]) => {
+  const counts = new Map<Rule, number>();
+  for (const item of items) counts.set(item.rule, (counts.get(item.rule) ?? 0) + 1);
+  return [...counts].map(([rule, n]) => `${RULE_NAME[rule]}: ${n}.`).join(" ");
+};
+
+/** Saves bytes or words as a file in the author's downloads. */
+function save(data: string | Uint8Array, name: string, type = "application/json") {
+  const link = document.createElement("a");
+  const address = URL.createObjectURL(new Blob([data as BlobPart], { type }));
+  link.href = address; link.download = name;
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(address), 1000);
+}
+
 /**
  * The course builder. An author keeps several courses in this browser, writes each as an outline of lessons, each a
  * stack of blocks; sees it in the application's own player; and keeps it as a course file. Nothing is sent anywhere.
  */
-export function CourseBuilder({ media }: { media: Media }) {
+export function CourseBuilder({ media, address }: { media: Media; address: string }) {
   const storage = useWorkspaceStorage("local");
   const [history, setHistory] = useState<History | null>(null);
   const [ready, setReady] = useState(false);
@@ -121,12 +187,21 @@ export function CourseBuilder({ media }: { media: Media }) {
   const [version, setVersion] = useState(0);
   const [measured, setMeasured] = useState<Record<string, { signature: string; failures: ContrastFinding[]; failed?: boolean }>>({});
   const [measure, setMeasure] = useState<{ lesson: string; index: number; token: number; signature: string } | null>(null);
+  const [files, setFiles] = useState<Record<string, OwnFile>>({});
+  const [inVersions, setInVersions] = useState<Set<string>>(new Set());
+  const [others, setOthers] = useState<{ course: string; title: string; items: KeptFile[] }[]>([]);
+  const [filesStatus, setFilesStatus] = useState("");
+  const [making, setMaking] = useState<Making>(null);
+  const [publishStatus, setPublishStatus] = useState("");
+  /** The files kept with the open course, with their bytes; `files` holds what the page shows of them. */
+  const kept = useRef<Record<string, KeptFile>>({});
+  const filesNow = useRef<Record<string, OwnFile>>({});
+  filesNow.current = files;
   const latest = useRef<History | null>(null);
   const store = useRef<CourseStore | null>(null);
   const opened = useRef<string | null>(null);
   /** Writes wait for the one before, so two keeps of the same course never cross. */
   const queue = useRef<Promise<unknown>>(Promise.resolve());
-  const publish = useRef<HTMLDialogElement>(null);
   const token = useRef(0);
   latest.current = history;
   opened.current = openId;
@@ -194,21 +269,47 @@ export function CourseBuilder({ media }: { media: Media }) {
 
   // The preview asks this page for the course when it loads (lib/courses/builder/preview.ts).
   useEffect(() => {
-    window.courseBuilderPreview = () => { const file = toFile(latest.current!.draft); return { course: file.course, look: file.look }; };
+    // The author's own files are kept in this browser, so the preview is given this page's addresses for them.
+    window.courseBuilderPreview = () => {
+      const file = toFile(latest.current!.draft);
+      return { course: rewriteInFile(file.course, name => filesNow.current[name]?.url ?? inFileAddress(name)), look: file.look };
+    };
     return () => { delete window.courseBuilderPreview; };
   }, []);
+
+  /** Shows the files kept with a course: each gets an address this page can show it at. */
+  const showFiles = useCallback((list: KeptFile[]) => {
+    for (const file of Object.values(filesNow.current)) URL.revokeObjectURL(file.url);
+    kept.current = Object.fromEntries(list.map(item => [item.file, item]));
+    const shown = Object.fromEntries(list.map(item => [item.file, { file: item.file, type: item.type, name: item.name, size: item.data.size, url: URL.createObjectURL(item.data) }]));
+    filesNow.current = shown;
+    setFiles(shown);
+  }, []);
+  /** The files a kept version of the course still uses, so they are not counted as unused. */
+  const loadVersionFiles = useCallback(async (id: string) => {
+    const list = await store.current?.listVersions(id) ?? [];
+    setInVersions(new Set(list.flatMap(item => usedNames(item.file.course))));
+  }, []);
+  const loadFiles = useCallback(async (id: string) => {
+    const list = await store.current?.listFiles(id).catch(() => []) ?? [];
+    if (opened.current === id) showFiles(list);
+    await loadVersionFiles(id);
+  }, [showFiles, loadVersionFiles]);
+  useEffect(() => () => { for (const file of Object.values(filesNow.current)) URL.revokeObjectURL(file.url); }, []);
 
   /** Opens a kept course to write in. Whoever calls it keeps the course open before first (keepNow). */
   const begin = useCallback((record: CourseRecord, message: string) => {
     const next = draftOf(record);
     if (!next) { say(`“${record.title}” could not be opened. Download its course file to keep it.`); return; }
     opened.current = record.id;
+    showFiles([]);
+    void loadFiles(record.id);
     const fresh: History = { draft: next, past: [], future: [], merge: "", at: 0 };
     latest.current = fresh;
     setOpenId(record.id); setHistory(fresh);
     setPlace("course"); setView("write"); setMeasured({}); setSaved(""); setStatus(message);
     focusSoon("#cb-title");
-  }, [say]);
+  }, [say, showFiles, loadFiles]);
 
   /** In a browser that keeps one course, a new course takes the place of the one kept: the author is asked first. */
   const makeRoom = useCallback((title: string, act: () => void) => {
@@ -222,14 +323,14 @@ export function CourseBuilder({ media }: { media: Media }) {
   }, [courses, mode]);
 
   /** Adds a course to the list and opens it. The course open before is kept first. */
-  const add = useCallback((next: Draft, message: (record: CourseRecord) => string, id?: string) => makeRoom(next.course.title, () => void (async () => {
+  const add = useCallback((next: Draft, message: (record: CourseRecord) => string, id?: string, brought: Record<string, InFile> = {}) => makeRoom(next.course.title, () => void (async () => {
     await keepNow();
     await queued(async () => {
       const kept = store.current;
       if (!kept) return;
       try {
         if (mode === "one" && courses[0]) await kept.remove(courses[0].id);
-        const record = await addCourse(kept, next, id);
+        const record = await addCourse(kept, next, id, Date.now(), brought);
         await refresh();
         begin(record, message(record));
       } catch (error) { await failed(error, "The course could not be kept here. Try again."); }
@@ -251,6 +352,30 @@ export function CourseBuilder({ media }: { media: Media }) {
     return { ok: true, message: "", draft: result.draft };
   }, []);
 
+  /** Keeps a file the author chose with the open course: readied, named by its bytes, and shown at once. */
+  const addOwn = useCallback(async (chosen: File, kind: FileKind): Promise<Added> => {
+    const id = opened.current, keptStore = store.current;
+    if (!id || !keptStore) return { ok: false, message: "No course is open." };
+    const ready = await prepare(chosen, kind);
+    if ("problem" in ready) return { ok: false, message: ready.problem };
+    const print = await bytesPrint(ready.data);
+    const name = nameFor(chosen.name, ready.type, print, taken => Boolean(kept.current[taken]) && kept.current[taken].print !== print);
+    if (!kept.current[name]) {
+      const item: KeptFile = { course: id, file: name, type: ready.type, name: chosen.name, data: new Blob([ready.data as Uint8Array<ArrayBuffer>], { type: ready.type }), print };
+      try { await queued(() => keptStore.putFile(item)); } catch (error) {
+        return { ok: false, message: await checkRoom(error) ? ROOM_MESSAGE : `“${chosen.name}” could not be kept in this browser. Try again.` };
+      }
+      kept.current = { ...kept.current, [name]: item };
+      const shown = { ...filesNow.current, [name]: { file: name, type: item.type, name: item.name, size: item.data.size, url: URL.createObjectURL(item.data) } };
+      filesNow.current = shown;
+      setFiles(shown);
+      void checkRoom();
+    }
+    const total = Object.values(kept.current).reduce((sum, item) => sum + item.data.size, 0);
+    if (total > COURSE_NOTE) setTimeout(() => say(sizeNote(total)), 1500);
+    return { ok: true, file: name, name: chosen.name, width: ready.width, height: ready.height, seconds: ready.seconds, pages: ready.pages };
+  }, [queued, checkRoom, say]);
+
   function step(back: boolean) {
     const now = latest.current;
     if (!now) return;
@@ -267,7 +392,9 @@ export function CourseBuilder({ media }: { media: Media }) {
     say(back ? "Undone." : "Redone.");
   }
 
-  const list = useMemo(() => draft ? runChecks(draft, media, Object.fromEntries(Object.entries(measured).map(([lesson, item]) => [lesson, item.failures]))) : [], [draft, media, measured]);
+  const keptFiles = useMemo<CourseFiles>(() => ({ files: Object.fromEntries(Object.values(files).map(file => [file.file, { type: file.type, name: file.name }])), inVersions }), [files, inVersions]);
+  const list = useMemo(() => draft ? runChecks(draft, media, Object.fromEntries(Object.entries(measured).map(([lesson, item]) => [lesson, item.failures])), keptFiles) : [], [draft, media, measured, keptFiles]);
+  const places = useMemo(() => draft ? placesOf(draft) : new Map<string, FilePlace[]>(), [draft]);
 
   // Measure contrast where a block has a coloured background: one lesson at a time, in a player kept off screen.
   useEffect(() => {
@@ -298,33 +425,22 @@ export function CourseBuilder({ media }: { media: Media }) {
     return () => { window.removeEventListener("message", hear); clearTimeout(timer); };
   }, [measure]);
 
-  useEffect(() => {
-    const element = publish.current;
-    if (!element) return;
-    if (publishing && !element.open) element.showModal();
-    if (!publishing && element.open) element.close();
-  }, [publishing]);
-
   function go(next: Place) { setPlace(next); setView("write"); setStatus(""); focusSoon("#cb-main"); }
   function show(next: View) {
     if (next === "preview") setVersion(n => n + 1);
+    if ((next === "files" || next === "checks") && opened.current) void loadVersionFiles(opened.current);
+    if (next === "files") { setFilesStatus(""); void loadOthers(); }
     if (next === "checks") setMeasured(all => Object.fromEntries(Object.entries(all).filter(([, item]) => !item.failed)));
     setView(next); setStatus("");
     focusSoon("#cb-main");
   }
   function goToCheck(check: Check) {
+    setPublishing(false);
+    if (check.file) { setView("files"); setFilesStatus(""); void loadOthers(); focusSoon(`#cb-file-${CSS.escape(check.file)}`, "#cb-main"); return; }
     setPlace(check.lesson ?? "course"); setView("write");
     focusSoon(check.block ? `#cb-block-${check.block}` : check.lesson ? `#cb-introduction-${CSS.escape(check.lesson)}` : "#cb-main", "#cb-main");
   }
 
-  /** Saves words as a file in the author's downloads. */
-  function save(text: string, name: string) {
-    const link = document.createElement("a");
-    const address = URL.createObjectURL(new Blob([text], { type: "application/json" }));
-    link.href = address; link.download = name;
-    document.body.append(link); link.click(); link.remove();
-    setTimeout(() => URL.revokeObjectURL(address), 1000);
-  }
   /** Downloads a course's file: the open course as it is now, or a kept one. Downloading clears the change marker. */
   async function download(id: string) {
     const kept = store.current;
@@ -333,11 +449,14 @@ export function CourseBuilder({ media }: { media: Media }) {
     const record = courses.find(item => item.id === id) ?? await kept.get(id);
     const now = id === opened.current && latest.current ? toFile(latest.current.draft) : record?.file;
     if (!now) return;
-    const text = fileText(id, now), name = fileName(now.course.title);
+    // The course file holds the files the course uses, in base64; the marker is the course's own words.
+    const text = await downloadText(id, now, await kept.listFiles(id)), name = fileName(now.course.title);
     save(text, name);
-    say(`Course file downloaded: ${name}. Open it here again at any time.`);
+    const message = `Course file downloaded: ${name}${usedNames(now.course).length ? `, ${sizeOf(text.length)}, with the course’s own files` : ""}. Open it here again at any time.`;
+    say(message);
+    if (publishing) setPublishStatus(message);
     try {
-      const marked = await queued(async () => markDownloaded(kept, id, await fingerprint(text)));
+      const marked = await queued(async () => markDownloaded(kept, id, await fingerprint(fileText(id, now))));
       if (marked) setCourses(items => items.map(item => item.id === id ? marked : item));
     } catch (error) { await failed(error, `Course file downloaded: ${name}.`); }
   }
@@ -347,21 +466,21 @@ export function CourseBuilder({ media }: { media: Media }) {
     let result: ReturnType<typeof openFile>;
     try { value = JSON.parse(await file.text()); result = openFile(value); } catch { result = { ok: false, problem: "This file could not be read as a course file." }; }
     if (!result.ok) { say(result.problem); return; }
-    const next = result.draft, id = fileId(value), kept = store.current;
+    const next = result.draft, brought = result.files, id = fileId(value), kept = store.current;
     const same = id && kept ? await kept.get(id) : undefined;
     const message = (record: CourseRecord) => `Opened “${record.title}” from ${file.name}. It is kept in Your courses.`;
     // A browser that keeps one course: the file takes the place of the kept course, which add() asks about first.
-    if (!same || !id || mode === "one") { add(next, message, id ?? newId()); return; }
+    if (!same || !id || mode === "one") { add(next, message, id ?? newId(), brought); return; }
     setAsk({
       title: `“${same.title}” is already kept here`,
       body: `The file ${file.name} holds the same course. Keep both, or put the file in place of the kept one? The kept one is kept as a version first.`,
       yes: "Keep both",
-      act: () => add(next, record => `Opened “${record.title}” from ${file.name}. Both are kept in Your courses.`),
+      act: () => add(next, record => `Opened “${record.title}” from ${file.name}. Both are kept in Your courses.`, undefined, brought),
       also: { label: "Replace the kept one", act: () => void (async () => {
         await keepNow();
         await queued(async () => {
           try {
-            const record = await replaceCourse(kept!, id, next);
+            const record = await replaceCourse(kept!, id, next, Date.now(), brought);
             await refresh();
             begin(record, `“${record.title}” from ${file.name} is open. The course it replaced is kept as a version.`);
           } catch (error) { await failed(error, "The course could not be replaced. The kept one is as it was."); }
@@ -388,7 +507,7 @@ export function CourseBuilder({ media }: { media: Media }) {
     const id = opened.current;
     await keepNow();
     opened.current = null; latest.current = null;
-    setOpenId(null); setHistory(null); setPublishing(false); setSaved("");
+    setOpenId(null); setHistory(null); setPublishing(false); setSaved(""); showFiles([]);
     await refresh();
     setStatus(`“${title}” is kept in Your courses.`);
     focusSoon(`[data-tool="open"][data-course="${id}"]`, "#cb-title");
@@ -472,10 +591,10 @@ export function CourseBuilder({ media }: { media: Media }) {
       } catch (error) { await failed(error, "The restore could not be undone. Try again."); }
     });
   }
-  function downloadVersion(chosen: VersionRecord) {
+  async function downloadVersion(chosen: VersionRecord) {
     const stamp = new Date(chosen.time).toISOString().slice(0, 16).replace(/[-:T]/g, "");
     const name = fileName(chosen.title).replace(/\.course\.json$/, `-${stamp}.course.json`);
-    save(fileText(chosen.course, chosen.file), name);
+    save(await downloadText(chosen.course, chosen.file, await store.current?.listFiles(chosen.course) ?? []), name);
     say(`Version downloaded: ${name}.`);
   }
   function deleteVersion(chosen: VersionRecord) {
@@ -492,6 +611,84 @@ export function CourseBuilder({ media }: { media: Media }) {
     });
   }
 
+  // Files.
+  async function loadOthers() {
+    const keptStore = store.current, id = opened.current;
+    if (!keptStore || !id) return;
+    const all = await keptStore.listFiles().catch(() => [] as KeptFile[]);
+    const titles = new Map(courses.map(item => [item.id, item.title]));
+    const byCourse = new Map<string, KeptFile[]>();
+    for (const item of all) if (item.course !== id && titles.has(item.course)) byCourse.set(item.course, [...(byCourse.get(item.course) ?? []), item]);
+    setOthers([...byCourse].map(([course, items]) => ({ course, title: titles.get(course)!, items })));
+  }
+  function goToPlace(where: FilePlace) {
+    setPlace(where.lesson ?? "course"); setView("write");
+    focusSoon(where.block ? `#cb-block-${where.block}` : where.lesson ? `#cb-introduction-${CSS.escape(where.lesson)}` : "#cb-main", "#cb-main");
+  }
+  function replaceOwn(from: string, added: Extract<Added, { ok: true }>) {
+    const result = edit({ type: "replaceFile", from: inFileAddress(from), to: inFileAddress(added.file), width: added.width, height: added.height, seconds: added.seconds,
+      pages: added.pages || undefined, document: added.file.endsWith(".pdf") ? "PDF" : added.file.match(/\.docx?$/) ? "Word" : undefined });
+    const old = files[from]?.name ?? from;
+    const words = result.ok ? `“${old}” is replaced by “${added.name}” everywhere the course uses it. Descriptions and transcripts are kept; check that they still fit.${added.file.match(/\.docx?$/) ? " Check the number of pages too." : ""}` : result.message;
+    setFilesStatus(words); say(words);
+    if (result.ok) focusSoon(`#cb-file-${CSS.escape(added.file)}`);
+  }
+  function removeOwn(list: OwnFile[]) {
+    const keptStore = store.current, id = opened.current;
+    if (!keptStore || !id || !list.length) return;
+    const names = list.map(file => `“${file.name}”`);
+    setAsk({
+      title: list.length === 1 ? `Remove ${names[0]}?` : `Remove ${list.length} unused files?`,
+      body: `${listed(names)} ${list.length === 1 ? "is" : "are"} not used in the course or in any kept version of it, and will be removed from this browser. This cannot be undone.`,
+      yes: list.length === 1 ? "Remove the file" : "Remove the files",
+      act: () => void queued(async () => {
+        try {
+          for (const file of list) await keptStore.removeFile(id, file.file);
+          await loadFiles(id);
+          const words = `${listed(names)} ${list.length === 1 ? "was" : "were"} removed.`;
+          setFilesStatus(words); say(words);
+          focusSoon("#cb-files-title");
+        } catch (error) { await failed(error, "The files could not be removed. Try again."); }
+      }),
+    });
+  }
+  function useOther(item: KeptFile) {
+    const keptStore = store.current, id = opened.current;
+    if (!keptStore || !id) return;
+    void queued(async () => {
+      try {
+        await keptStore.putFile({ ...item, course: id });
+        await loadFiles(id);
+        const words = `“${item.name}” is now kept with this course too. Use it in a block: it is listed there as your own file.`;
+        setFilesStatus(words); say(words);
+      } catch (error) { await failed(error, `“${item.name}” could not be kept with this course. Try again.`); }
+    });
+  }
+
+  // Publishing.
+  async function makePackage(what: "web" | "scorm") {
+    const now = latest.current, id = opened.current;
+    if (!now || !id || making) return;
+    const checked = courseSchema.safeParse(toCourse(now.draft));
+    if (!checked.success) { setPublishStatus("The course does not fit the format yet. Open the checks."); return; }
+    const file = toFile(now.draft);
+    const name = packageId(fileName(file.course.title));
+    const label = what === "web" ? "the web copy" : "the TrainLink file";
+    setMaking({ what, words: `making ${label}.` });
+    setPublishStatus(`Making ${label}…`);
+    try {
+      const own = Object.fromEntries(Object.values(kept.current).map(item => [item.file, item.data]));
+      const made = await makePackages({ id: name, course: checked.data, look: file.look, address, files: own,
+        progress: words => { setMaking({ what, words: words.charAt(0).toLowerCase() + words.slice(1) }); setPublishStatus(words); } });
+      const data = what === "web" ? made.web : made.scorm;
+      const zipName = `${name}-${what === "web" ? "web" : "scorm12"}.zip`;
+      save(data, zipName, "application/zip");
+      setPublishStatus(`${what === "web" ? "The web copy" : "The TrainLink file"} is ready: ${zipName}, ${sizeOf(data.length)}. It is in your downloads.`);
+    } catch (error) {
+      setPublishStatus(`${what === "web" ? "The web copy" : "The TrainLink file"} could not be made. ${(error as Error).message}`);
+    } finally { setMaking(null); }
+  }
+
   const statusLine = <p className="cb-status" role="status" aria-live="polite">{status}</p>;
 
   if (!ready) return <div className="course-builder"><h1>Course builder</h1><p>Opening…</p></div>;
@@ -506,7 +703,7 @@ export function CourseBuilder({ media }: { media: Media }) {
       onOpen={id => void openKept(id)} onDownload={id => void download(id)} onCopy={id => setCopying(id)}
       onVersions={id => void openVersions(id)} onDelete={id => void askDelete(id)} />
     <Versions course={versionsCourse} versions={versions} undo={undo} status={status} onClose={() => { setVersionsOf(null); setUndo(null); }}
-      onKeep={keepThis} onRestore={restore} onUndo={undoLast} onDownload={downloadVersion}
+      onKeep={keepThis} onRestore={restore} onUndo={undoLast} onDownload={chosen => void downloadVersion(chosen)}
       onDelete={chosen => setAsk({ title: "Delete this version?", body: `“${versionName(chosen)}”, ${when(chosen.time)}, will be deleted. This cannot be undone.`, yes: "Delete the version", act: () => deleteVersion(chosen) })} />
     <CopyDialog course={courses.find(item => item.id === copying) ?? null} onClose={() => setCopying(null)} onCopy={title => void makeCopy(title)} />
     <Confirm ask={ask} onClose={() => setAsk(null)} />
@@ -517,12 +714,12 @@ export function CourseBuilder({ media }: { media: Media }) {
   const unmeasured = lessons.flatMap((lesson, i) => measured[lesson.id]?.failed ? [`lesson ${i + 1}, ${lesson.title}`] : []);
   const lessonIndex = lessons.findIndex(lesson => lesson.id === place);
   const current = lessonIndex >= 0 ? lessons[lessonIndex] : null;
-  const views: { id: View; name: string }[] = [{ id: "write", name: "Write" }, { id: "preview", name: "Preview" }, { id: "checks", name: `Checks (${list.length})` }];
+  const views: { id: View; name: string }[] = [{ id: "write", name: "Write" }, { id: "preview", name: "Preview" }, { id: "checks", name: `Checks (${list.length})` }, { id: "files", name: "Files" }];
   const record = courses.find(item => item.id === openId);
   const changed = record ? changedSinceDownload(record) : false;
   const openInput = <label className="cb-small cb-file">Open a course file<input type="file" accept=".json,application/json" className="cb-visually-hidden" onChange={event => { const file = event.target.files?.[0]; if (file) void readFile(file); event.target.value = ""; }} /></label>;
 
-  return <BuilderContext.Provider value={{ draft, media, edit, say }}>
+  return <BuilderContext.Provider value={{ draft, media, edit, say, files, addOwn }}>
     <div className="course-builder">
       <header className="cb-head">
         <div>
@@ -535,7 +732,7 @@ export function CourseBuilder({ media }: { media: Media }) {
           <button type="button" className="cb-small" aria-describedby={changed ? "cb-changed" : undefined} onClick={() => void download(openId!)}>Download the course file</button>
           {openInput}
           <button type="button" className="cb-small" onClick={() => void close()}>Close this course</button>
-          <button type="button" className="cb-small cb-strong" onClick={() => setPublishing(true)}>Publish</button>
+          <button type="button" className="cb-small cb-strong" onClick={() => { setPublishStatus(""); setPublishing(true); }}>Publish</button>
           {changed ? <p className="cb-changed" id="cb-changed">{CHANGED_MESSAGE}</p> : null}
         </div>
       </header>
@@ -566,22 +763,16 @@ export function CourseBuilder({ media }: { media: Media }) {
           {view === "write" && current ? <LessonEditor key={current.id} lesson={current} number={lessonIndex + 1} total={lessons.length} /> : null}
           {view === "preview" ? <Preview draft={draft} place={place} version={version} /> : null}
           {view === "checks" ? <Checks list={list} measuring={waiting} unmeasured={unmeasured} onGo={goToCheck} /> : null}
+          {view === "files" ? <FilesView media={media} places={places} inVersions={inVersions} others={others} status={filesStatus} onGo={goToPlace}
+            onReplace={replaceOwn} onRemove={file => removeOwn([file])} onRemoveUnused={removeOwn} onUse={useOther} /> : null}
         </div>
       </div>
 
       {measure ? <iframe className="cb-measure" title="Contrast measurement" aria-hidden="true" tabIndex={-1} src={`${PREVIEW}?measure=${measure.token}#lesson-${measure.index + 1}`} /> : null}
 
-      <dialog ref={publish} className="cb-dialog" aria-labelledby="cb-publish-title" onClose={() => setPublishing(false)}>
-        <h2 id="cb-publish-title">Publish</h2>
-        <p>Publishing makes two things from a finished course: a web copy that opens in a browser, and a SCORM file for a learning management system. The course export makes both from the course file you download here, with the same backgrounds and cover you see in the preview.</p>
-        <p>{list.length ? `The checks list has ${list.length} ${list.length === 1 ? "thing" : "things"} to look at first.` : waiting || unmeasured.length ? "Open the checks first: contrast is still to be measured." : "Every check passes."}</p>
-        {changed ? <p className="cb-changed">{CHANGED_MESSAGE}.</p> : null}
-        <div className="cb-row">
-          <button type="button" className="cb-small cb-strong" onClick={() => { void download(openId!); setPublishing(false); }}>Download the course file</button>
-          <button type="button" className="cb-small" onClick={() => { setPublishing(false); show("checks"); }}>Open the checks</button>
-          <button type="button" className="cb-small" onClick={() => setPublishing(false)}>Close</button>
-        </div>
-      </dialog>
+      <PublishDialog open={publishing} list={list} waiting={waiting || unmeasured.length > 0} changed={changed} making={making} status={publishStatus}
+        onMake={what => void makePackage(what)} onDownload={() => void download(openId!)} onGo={goToCheck}
+        onChecks={() => { setPublishing(false); show("checks"); }} onClose={() => setPublishing(false)} />
       <Confirm ask={ask} onClose={() => setAsk(null)} />
     </div>
   </BuilderContext.Provider>;

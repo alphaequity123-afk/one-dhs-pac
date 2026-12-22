@@ -117,7 +117,7 @@ describe("a course's versions", () => {
 
 describe("course details", () => {
   const details = (draft: Draft) => renderToStaticMarkup(createElement(BuilderContext.Provider, {
-    value: { draft, media: { photos: [], recordings: [], portraits: [], downloads: [] }, edit: () => ({ ok: true, message: "", draft }), say: nothing },
+    value: { draft, media: { photos: [], recordings: [], portraits: [], downloads: [] }, edit: () => ({ ok: true, message: "", draft }), say: nothing, files: {}, addOwn: async () => ({ ok: false as const, message: "" }) },
   }, createElement(Outline, { onOpen: nothing, onDelete: nothing })));
 
   it("counts the title's characters, and notes a title a catalogue or package would cut", () => {

@@ -274,7 +274,13 @@ export type Action =
   | { type: "deleteBlock"; lesson: string; block: string }
   | { type: "background"; lesson: string; block: string; value: Background }
   /** Choose the cover photograph, or take it away. Its description is edited with `set` at ["cover", "alt"]. */
-  | { type: "cover"; photo: Cover | undefined };
+  | { type: "cover"; photo: Cover | undefined }
+  /**
+   * Put a new file in place of one the course keeps inside itself, everywhere the course uses it. A photograph keeps
+   * its description and focus, a recording its transcript, a document its shown name; their sizes, length and pages
+   * are the new file's.
+   */
+  | { type: "replaceFile"; from: string; to: string; width?: number; height?: number; seconds?: number; pages?: number; document?: "Word" | "PDF" };
 
 export type Applied = { draft: Draft; refused?: string };
 
@@ -466,6 +472,21 @@ function change(draft: Draft, action: Action): Draft | null | string {
       if (!action.photo) { const { cover: _gone, ...rest } = draft.course; return { ...draft, course: rest }; }
       if (!photoSchema.safeParse(action.photo).success && !pictureSchema.safeParse(action.photo).success) return "That photograph needs an address on this site, a description, and its width and height.";
       return { ...draft, course: inPlace(draft.course, { ...draft.course, cover: action.photo }) };
+    }
+    case "replaceFile": {
+      const { from, to } = action;
+      let found = false;
+      const swap = (value: unknown): unknown => {
+        if (Array.isArray(value)) return value.map(swap);
+        if (!value || typeof value !== "object") return value;
+        const item = value as Record<string, unknown>;
+        if (item.src === from && typeof item.width === "number") { found = true; return { ...item, src: to, width: action.width ?? item.width, height: action.height ?? item.height }; }
+        if (item.src === from && Array.isArray(item.transcript)) { found = true; return { ...item, src: to, seconds: action.seconds ?? item.seconds }; }
+        if (item.href === from && typeof item.pages === "number") { found = true; return { ...item, href: to, pages: action.pages ?? item.pages, type: action.document ?? item.type }; }
+        return Object.fromEntries(Object.entries(item).map(([key, inner]) => [key, swap(inner)]));
+      };
+      const course = swap(draft.course) as DraftCourse;
+      return found ? { ...draft, course: inPlace(draft.course, course) } : "Nothing in the course uses that file.";
     }
     default: return action satisfies never;
   }

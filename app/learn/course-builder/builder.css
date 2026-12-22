@@ -153,6 +153,32 @@
 .course-builder .cb-check:hover { background: var(--cb-soft); }
 .course-builder .cb-check strong { color: var(--cb-navy); }
 
+/* Files: the course's own photographs, recordings and documents, the program's photographs, and other courses' files. */
+.cb-files-part { margin: 0 0 30px; }
+.cb-files-part h3 { margin: 0 0 8px; }
+.cb-files-part h4 { margin: 18px 0 8px; color: var(--cb-navy); font-size: 1rem; }
+.cb-file-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 12px; }
+.cb-file-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.cb-file-item { display: grid; grid-template-columns: minmax(72px, 140px) minmax(0, 1fr); gap: 14px; padding: 12px 14px; border: 1px solid var(--cb-line); border-radius: 10px; background: #fff; min-width: 0; scroll-margin-top: 16px; }
+.course-builder .cb-file-item :is(h4, h5) { margin: 0 0 2px; color: var(--cb-ink); font-size: 1rem; overflow-wrap: anywhere; }
+.cb-file-facts { min-width: 0; }
+.cb-file-facts > p { margin: 4px 0 8px; }
+.cb-file-picture { display: block; width: 100%; height: auto; aspect-ratio: 1.5; object-fit: cover; border-radius: 6px; background: var(--cb-blue); }
+.cb-file-kind { display: grid; place-items: center; aspect-ratio: 1.5; border-radius: 6px; background: var(--cb-soft); border: 1px solid var(--cb-line); color: var(--cb-navy); font-weight: 700; letter-spacing: .06em; }
+.cb-file-audio, .cb-own audio { display: block; width: 100%; max-width: 360px; min-width: 0; }
+.cb-file-look .cb-file-audio { margin-top: 0; }
+.cb-uses { list-style: none; margin: 6px 0 10px; padding: 0; display: grid; gap: 6px; }
+.cb-uses li { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; min-width: 0; }
+.cb-uses li > span { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.cb-uses .cb-small { min-height: 34px; padding: 4px 12px; font-size: .9rem; }
+.cb-own { margin: 0 0 14px; }
+@media (max-width: 520px) { .cb-file-item { grid-template-columns: minmax(0, 1fr); } .cb-file-look { max-width: 220px; } }
+
+/* Publish. */
+.cb-publish-list { list-style: none; margin: 8px 0 16px; padding: 0; display: grid; gap: 8px; }
+.cb-go { color: var(--cb-navy); font-weight: 700; text-decoration: underline; }
+.cb-publish-buttons { margin: 14px 0 6px; }
+
 /* Dialogs: the block library and the questions before deleting. */
 .course-builder .cb-dialog { margin: auto; width: min(760px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 22px; border: 1px solid var(--cb-navy); border-radius: 12px; color: var(--cb-ink); overflow: auto; }
 .cb-dialog::backdrop { background: rgb(0 56 101 / .55); }
