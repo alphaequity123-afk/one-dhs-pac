@@ -77,7 +77,8 @@ It refuses everything the zip reader refuses (below), and also:
   with a listed ending;
 - a media file that is packed rather than kept as it is, so no small file can swell when it is written out;
 - a course over 64 MB (before it is unpacked), a course that is not text, or one that does not fit the slide course
-  format; up to eight problems are listed in the format's own words;
+  format; up to eight problems are listed in the format's own words. Those words quote the course's titles and names,
+  so each line is cleared of control characters and direction marks and cut to 240 characters before it is shown;
 - a course that names an added file that is not in the zip, or a zip that holds a file the course does not name;
 - a media file whose SHA-256 is not the one in its name, whose first bytes are not the kind its ending says, that is
   empty, that is over its kind's limit (picture 15 MB, recording 60 MB, captions 1 MB, document 25 MB), or that the
