@@ -2,8 +2,11 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-/** Opens and closes a native dialog with the page, and gives focus back to what opened it once it closes. */
-export function useDialog(open: boolean) {
+/**
+ * Opens and closes a native dialog with the page, and gives focus back to what opened it once it closes. `first`
+ * names where focus starts inside it; without it the browser chooses the first control.
+ */
+export function useDialog(open: boolean, first?: string) {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   useEffect(() => {
@@ -12,9 +15,10 @@ export function useDialog(open: boolean) {
     if (open && !element.open) {
       opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       element.showModal();
+      if (first) element.querySelector<HTMLElement>(first)?.focus();
     }
     if (!open && element.open) element.close();
-  }, [open]);
+  }, [open, first]);
   /** Call when the dialog has closed. A step that moves focus on purpose (with focusSoon) still wins, as it runs later. */
   const giveBack = () => {
     const back = opener.current;
@@ -35,9 +39,12 @@ export type Ask = {
   no?: string;
 };
 
-/** A question before something that cannot be taken back by Undo, or that removes a lot at once. */
+/**
+ * A question before something that cannot be taken back by Undo, or that removes a lot at once. Focus starts on the
+ * button that changes nothing, so Enter pressed by habit loses nothing.
+ */
 export function Confirm({ ask, onClose }: { ask: Ask | null; onClose: () => void }) {
-  const { dialog, giveBack } = useDialog(Boolean(ask));
+  const { dialog, giveBack } = useDialog(Boolean(ask), '[data-confirm="no"]');
   return <dialog ref={dialog} className="cb-dialog" aria-labelledby="cb-confirm-title" aria-describedby="cb-confirm-body" onClose={() => { giveBack(); onClose(); }}>
     <h2 id="cb-confirm-title">{ask?.title}</h2>
     <p id="cb-confirm-body">{ask?.body}</p>
@@ -50,8 +57,8 @@ export function Confirm({ ask, onClose }: { ask: Ask | null; onClose: () => void
 }
 
 /** A dialog with a heading of its own, for a panel such as a course's versions. */
-export function Panel({ open, title, id, onClose, children, status }: { open: boolean; title: string; id: string; onClose: () => void; children: ReactNode; status?: string }) {
-  const { dialog, giveBack } = useDialog(open);
+export function Panel({ open, title, id, onClose, children, status, first }: { open: boolean; title: string; id: string; onClose: () => void; children: ReactNode; status?: string; first?: string }) {
+  const { dialog, giveBack } = useDialog(open, first);
   return <dialog ref={dialog} className="cb-dialog" aria-labelledby={id} onClose={() => { giveBack(); onClose(); }}>
     <div className="cb-dialog-head">
       <h2 id={id}>{title}</h2>

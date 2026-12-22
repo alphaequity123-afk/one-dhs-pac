@@ -101,7 +101,7 @@ export type VersionsProps = {
 /** A course's versions: keep one now, and restore, download or delete an earlier one. */
 export function Versions({ course, versions, undo, status, onClose, onKeep, onRestore, onUndo, onDownload, onDelete }: VersionsProps) {
   const [name, setName] = useState("");
-  return <Panel open={Boolean(course)} id="cb-versions-title" title={course ? `Versions of “${course.title}”` : "Versions"} onClose={() => { setName(""); onClose(); }} status={status}>
+  return <Panel open={Boolean(course)} id="cb-versions-title" title={course ? `Versions of “${course.title}”` : "Versions"} onClose={() => { setName(""); onClose(); }} status={status} first="#cb-version-name">
     <p className="cb-help">A version is the course as it was at one time. Versions are also kept automatically: before a restore, before a course file takes the course’s place, and once a day while the course is written. Up to 20 of those are kept; versions you name stay until you delete them.</p>
     <form className="cb-add-line" onSubmit={event => { event.preventDefault(); onKeep(name); setName(""); }}>
       <div className="cb-field"><label htmlFor="cb-version-name">Name for this version (optional)</label><input id="cb-version-name" type="text" className="cb-words" value={name} onChange={event => setName(event.target.value)} /></div>
@@ -132,7 +132,7 @@ export function CopyDialog({ course, onClose, onCopy }: { course: CourseRecord |
   const [title, setTitle] = useState<string | null>(null);
   const [problem, setProblem] = useState("");
   const shown = course ? title ?? `${course.title} (copy)` : "";
-  return <Panel open={Boolean(course)} id="cb-copy-title" title={course ? `Make a copy of “${course.title}”` : "Make a copy"} onClose={() => { setTitle(null); setProblem(""); onClose(); }}>
+  return <Panel open={Boolean(course)} id="cb-copy-title" title={course ? `Make a copy of “${course.title}”` : "Make a copy"} onClose={() => { setTitle(null); setProblem(""); onClose(); }} first="#cb-copy-name">
     <form onSubmit={event => {
       event.preventDefault();
       const next = shown.trim();
