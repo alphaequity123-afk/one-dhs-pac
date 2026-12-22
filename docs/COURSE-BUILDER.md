@@ -19,12 +19,14 @@ nothing to it.
 | Reading pasted text | `lib/courses/builder/paste.ts` |
 | Find and replace | `lib/courses/builder/find.ts` |
 | Notes for authors, and bringing in a returned copy's notes | `lib/courses/builder/notes.ts` |
-| The block library: each kind's name and the parts an author writes | `lib/courses/builder/kinds.ts` |
+| The block library: each kind's name, its one-line description, the parts an author writes, and Find a block | `lib/courses/builder/kinds.ts` |
+| Tables: adding, moving and removing rows and columns, spreadsheet paste, reading an amount ("45%") | `lib/courses/builder/tables.ts` |
+| Practice conversations: steps, where each choice goes, and the steps no choice reaches or that have no way out | `lib/courses/builder/conversation.ts` |
 | The checks list | `lib/courses/builder/checks.ts` |
 | Block backgrounds: colours, the style the player is given, and reading a course file | `lib/courses/builder/look.ts` |
 | The preview page | `lib/courses/builder/preview.ts`, `app/learn/course-builder/preview/route.ts` |
 | Pictures and recordings to choose from | `lib/courses/builder/media.ts` |
-| Tests | `tests/course-builder.test.ts`, `tests/course-store.test.ts`, `tests/course-builder-courses.test.ts`, `tests/course-builder-files.test.ts`, `tests/course-builder-writing.test.ts`, `tests/course-builder-screens.test.ts` |
+| Tests | `tests/course-builder.test.ts`, `tests/course-store.test.ts`, `tests/course-builder-courses.test.ts`, `tests/course-builder-files.test.ts`, `tests/course-builder-writing.test.ts`, `tests/course-builder-screens.test.ts`, `tests/course-blocks.test.ts` (with the sample course in `tests/course-sample.ts`) |
 
 ## The course is always valid
 
@@ -127,10 +129,45 @@ number of matches is announced as it changes.
 
 ## Change to
 
-A block whose parts carry over to another kind has a Change to list: Panels, Tabs and Steps between each other; Text
-and Numbered list; Key message, Quotation and Note. It lists only those kinds, and says before the change what will
-not carry over (a heading inside a tab, the words under a text heading, who said a quotation) and what arrives with
-starter words. The change is one step for Undo.
+A block whose parts carry over to another kind has a Change to list: Panels, Tabs and Steps between each other; Text,
+Numbered list and Bulleted list; Key message, Quotation and Note; Picture, whole and Picture beside words; Bar chart
+and Line chart. It lists only those kinds, and says before the change what will not carry over (a heading inside a
+tab, a smaller heading size, who said a quotation, the words beside a picture) and what arrives with starter words.
+Numbered list and Bulleted list change into each other with every point kept. The change is one step for Undo.
+
+## The blocks for this program's learning
+
+Add a block lists each kind under its group (Words; Pictures and sound; Tables, charts and timelines; Things to open;
+Questions and activities; Moving on), each with a one-line description. With more than 25 kinds, **Find a block**
+sits at the top: it narrows the list to the kinds whose name or description has the words typed (or, when none has,
+to a group of that name), and says how many match ("2 kinds of block match “chart”."). What each kind holds and how
+the player draws it is in [COURSE-FORMAT.md](COURSE-FORMAT.md).
+
+- **Text** can be a heading on its own, and its heading can be the smaller size. The checks list warns when a smaller
+  heading comes before any main heading in a lesson.
+- **Key message** and **Quotation** have a Look: a bar, between lines, or on a panel. A quotation can have a second
+  line under the name (a role) and a portrait: one of the program's portraits or the author's own picture.
+- **Table**: a caption; column headings, each with Move left, Move right and Remove; rows, each with Move up, Move down
+  and Remove; Add a column and Add a row. Every cell has a label ("Row 2, County"). Pasting cells copied from a
+  spreadsheet into a cell fills the table from there, adding rows and columns as needed, in one step. "The first column names each row" is a box to tick, which makes those cells row headings. The checks name an empty heading or cell, and a table of one column (which
+  reads better as a list).
+- **Bar chart** and **Line chart**: a caption, an optional unit, and values, each with a label and an amount. An amount
+  typed as "45%" or "$1,200" keeps its unit. The checks name more than 12 values, a value with no label, and values
+  in different units.
+- **Picture, whole** and **Picture beside words**: a photograph shown whole, never trimmed, so there is no part to keep
+  in view; a caption and a credit. Both count in the rule that a photograph is used once in a course.
+- **Timeline**: events with a date, a title, words and an optional picture, each with Move up and Move down. Pasting
+  several lines into a title makes an event for each line.
+- **Divider**: a plain line, or with a part name a heading "Part 2: …", numbered through the lesson; "Start numbering
+  again" starts at Part 1.
+- **Download**: Word, PDF, Excel, PowerPoint or plain text. Pages are asked for a Word document and counted for a PDF;
+  for the others the link shows the file's size.
+- **Practice conversation**: its steps as a list, each with who speaks, an optional portrait, what they say and two or
+  three choices. Each choice has the response a person sees, and a list for what happens next: "Go to step 2: Program
+  lead", or "End the conversation, with a closing message". Removing a step turns the choices that went to it into
+  endings. The checks name a step no choice reaches, and steps whose choices only go round each other with no way to
+  end. In the course a person can try every choice and start again; nothing is scored and nothing has to be done
+  before moving on.
 
 ## Several blocks at once
 
@@ -199,8 +236,11 @@ browser, and goes inside the course file and both packages. Nothing is sent to a
   `<img>`.
 - **Add your own recording** (a Recording block, a spoken introduction, the main points read aloud): MP3 or M4A. Its
   length is read from the file, and the first transcript paragraph is opened for its words.
-- **Add your own file** (a Download block): Word or PDF. A PDF's pages are counted; for a Word document the builder
-  asks for the number of pages. The title starts as the file's name, without its ending.
+- **Add your own file** (a Download block): Word, PDF, Excel, PowerPoint or plain text. A PDF's pages are counted; for
+  a Word document the builder asks for the number of pages; for the others the link shows the file's size. The title
+  starts as the file's name, without its ending.
+- **Add your own picture** (a portrait in a Quotation or a practice conversation): the same as a photograph, made into
+  one WebP picture. A quotation's portrait needs no description, because the name beside it says who it is.
 
 A file may be up to 20 MB. Once a course's own files come to more than 200 MB, the builder says that the course file
 and the packages will be large. Each file's name in the course is made from its own name and the start of a fingerprint
