@@ -48,6 +48,7 @@ is the style that draws them in the player.
 The builder keeps nothing on the server, so it cannot take in a photograph, a recording or a document. An author
 chooses from the files the application already serves. A new lesson's spoken introduction, and a new photograph,
 recording or download block, start with an address under `/course-media/to-add/`; the checks list names each one,
+a copy of a photograph block waits for a photograph of its own,
 and the length of a recording that is still to be made is estimated from its words.
 
 ## The preview
@@ -55,7 +56,8 @@ and the length of a recording that is still to be made is estimated from its wor
 The preview is the application's own player (`public/equity-toolkit-player/`), with its page, style and script as
 they are, given the course being written. Around it the preview page adds the block backgrounds and the cover, shows
 the course's own title where the player's page names the Equity Analysis Toolkit, and keeps the player's progress in
-memory so a preview never changes a person's own place in the published course.
+memory so a preview never changes a person's own place in the published course. The player moves focus to itself when
+it draws; the preview page holds that back until somebody uses it, so it never interrupts an author who is typing.
 
 The same page measures contrast: for a lesson with a coloured block, the builder draws it off screen, opens
 everything a block can hide, and reports any words below 4.5 to 1 (3 to 1 for large words).

@@ -33,16 +33,16 @@
 .course-builder [aria-disabled="true"] { border-color: #8c9aa6; color: #5d6b78; background: #f1f3f5; cursor: default; }
 .course-builder .cb-file:focus-within { outline: 3px solid var(--cb-navy); outline-offset: 2px; box-shadow: 0 0 0 5px #fff; }
 
-.cb-views { margin: 18px 0 0; border-bottom: 2px solid var(--cb-navy); }
-.cb-views ul { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0; padding: 0; }
-.course-builder .cb-views button { min-height: 44px; padding: 8px 20px; border: 1px solid var(--cb-line); border-bottom: 0; border-radius: 6px 6px 0 0; background: var(--cb-soft); color: var(--cb-navy); font: inherit; font-weight: 600; cursor: pointer; }
+.cb-views { margin: 14px 0 0; padding-bottom: 14px; border-bottom: 1px solid var(--cb-line); }
+.cb-views ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.course-builder .cb-views button { min-height: 44px; padding: 8px 20px; border: 1px solid var(--cb-line); background: var(--cb-soft); color: var(--cb-navy); font: inherit; font-weight: 600; cursor: pointer; }
 .course-builder .cb-views button:hover { background: var(--cb-blue); }
-.course-builder .cb-views button[aria-current] { background: var(--cb-navy); border-color: var(--cb-navy); color: #fff; box-shadow: inset 0 -4px var(--cb-green); }
+.course-builder .cb-views button[aria-current] { background: var(--cb-navy); border-color: var(--cb-navy); color: #fff; }
 
 .cb-body { display: grid; grid-template-columns: minmax(200px, 270px) minmax(0, 1fr); gap: 28px; margin-top: 24px; align-items: start; }
 .cb-body.cb-wide { grid-template-columns: minmax(0, 1fr); }
 .cb-main { min-width: 0; }
-.cb-nav-select { display: none; }
+.course-builder .cb-nav-select { display: none; }
 .cb-nav-list { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; padding: 4px; }
 .cb-nav ol { list-style: none; margin: 8px 0 0; padding: 0; }
 .course-builder .cb-nav button { display: flex; gap: 10px; width: 100%; min-height: 40px; padding: 8px 10px; border: 0; border-left: 4px solid transparent; border-radius: 0 6px 6px 0; background: none; color: var(--cb-ink); font: inherit; text-align: left; cursor: pointer; }
@@ -73,6 +73,7 @@
 .cb-list > legend { padding: 0 6px; color: var(--cb-navy); font-weight: 700; }
 .cb-list > ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .cb-list > ol > li { padding: 10px 12px; border-left: 3px solid var(--cb-blue); background: var(--cb-soft); border-radius: 0 6px 6px 0; }
+.course-builder .cb-item-name { margin: 0 0 6px; color: var(--cb-navy); font-weight: 700; }
 .cb-list .cb-list > ol > li { background: #fff; }
 .cb-item-tools .cb-small, .cb-add { min-height: 34px; padding: 4px 10px; font-size: .9rem; }
 .cb-add { margin-top: 10px !important; }
@@ -139,9 +140,10 @@
 .course-builder .cb-check strong { color: var(--cb-navy); }
 
 /* Dialogs: the block library and the questions before deleting. */
-.cb-dialog { width: min(760px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 22px; border: 1px solid var(--cb-navy); border-radius: 12px; color: var(--cb-ink); overflow: auto; }
+.course-builder .cb-dialog { margin: auto; width: min(760px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 22px; border: 1px solid var(--cb-navy); border-radius: 12px; color: var(--cb-ink); overflow: auto; }
 .cb-dialog::backdrop { background: rgb(0 56 101 / .55); }
 .cb-dialog-head { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.course-builder .cb-dialog-head .cb-small { flex: none; white-space: nowrap; }
 .cb-dialog h2 { margin: 0 0 10px; }
 .cb-dialog h3 { margin: 18px 0 8px; }
 .cb-kinds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 8px; }
@@ -153,7 +155,7 @@
 @media (max-width: 900px) {
   .cb-body { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .cb-nav-list { display: none; }
-  .cb-nav-select { display: grid; }
+  .course-builder .cb-nav-select { display: grid; }
   .cb-lessons > li { grid-template-columns: minmax(0, 1fr); }
   .cb-lessons > li > .cb-number { padding-top: 0; }
 }
@@ -162,3 +164,19 @@
   .cb-swatch { forced-color-adjust: none; }
 }
 @media print { .cb-bar, .cb-views, .cb-nav, .cb-tools, .cb-item-tools, .cb-add-here { display: none; } }
+
+/* The application draws every button as a rounded pill (app/recovered-theme.css). The builder keeps that for its short
+   buttons. Buttons that hold a title and a line of text are cards, so their words are not cut by the round ends. */
+html body:not(#cb1):not(#cb2):not(#cb3):not(#cb4) main .course-builder button:is(.cb-check, .cb-kinds *, .cb-photo-choices *, .cb-nav *) { border-radius: 10px !important; box-shadow: none !important; transform: none; font-weight: 400; }
+html body:not(#cb1):not(#cb2):not(#cb3):not(#cb4) main .course-builder button:is(.cb-check, .cb-kinds *, .cb-photo-choices *) { padding: 12px 16px; }
+html body:not(#cb1):not(#cb2):not(#cb3):not(#cb4) main .course-builder .cb-nav button { border-color: transparent !important; padding: 8px 12px; min-height: 40px; }
+html body:not(#cb1):not(#cb2):not(#cb3):not(#cb4) main .course-builder .cb-nav button[aria-current] { border-color: var(--cb-navy) !important; font-weight: 700; }
+html body:not(#cb1):not(#cb2):not(#cb3):not(#cb4) main .course-builder .cb-file { border-radius: 999px !important; border: 1px solid color-mix(in srgb, var(--cb-navy) 26%, #fff); min-height: 44px; padding-inline: 20px; color: var(--cb-navy); font-size: 1rem; }
+html body:not(#cb1):not(#cb2):not(#cb3):not(#cb4) main .course-builder button.cb-small { box-shadow: none !important; }
+html body:not(#cb1):not(#cb2):not(#cb3):not(#cb4) main .course-builder .cb-file { box-shadow: none; }
+/* Closer lines than the application's reading pages, which set wide paragraph and heading margins. */
+html body:not(#cb1):not(#cb2):not(#cb3):not(#cb4) main .course-builder .cb-head { margin-bottom: 0 !important; padding-bottom: 14px !important; }
+html body:not(#cb1):not(#cb2):not(#cb3):not(#cb4) main .course-builder :is(.cb-saved, .cb-status, .cb-help, .cb-problem) { margin-block: 6px 0 !important; }
+html body:not(#cb1):not(#cb2):not(#cb3):not(#cb4) main .course-builder .cb-item-name { margin-block: 0 6px !important; }
+html body:not(#cb1):not(#cb2):not(#cb3):not(#cb4) main .course-builder .cb-block-head h3 { margin-block: 0 !important; }
+html body:not(#cb1):not(#cb2):not(#cb3):not(#cb4) main .course-builder .cb-lesson-row .cb-count { margin-block: 0 24px !important; }

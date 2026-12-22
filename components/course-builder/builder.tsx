@@ -248,11 +248,11 @@ export function CourseBuilder({ media }: { media: Media }) {
     if (!publishing && element.open) element.close();
   }, [publishing]);
 
-  function go(next: Place) { setPlace(next); setView("write"); focusSoon(next === "course" ? "#cb-main" : "#cb-main"); }
+  function go(next: Place) { setPlace(next); setView("write"); setStatus(""); focusSoon("#cb-main"); }
   function show(next: View) {
     if (next === "preview") setVersion(n => n + 1);
     if (next === "checks") setMeasured(all => Object.fromEntries(Object.entries(all).filter(([, item]) => !item.failed)));
-    setView(next);
+    setView(next); setStatus("");
     focusSoon("#cb-main");
   }
   function goToCheck(check: Check) {

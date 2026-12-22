@@ -94,12 +94,15 @@ function ItemTools({ name, index, count, min, base, onMove, onRemove }: { name: 
   </div>;
 }
 
-type ListProps = { target: Target; path: Path; label: string; item: string; min: number; max?: number; count: number; starter: () => unknown; children: (index: number) => ReactNode; removeAction?: (index: number) => Action };
+type ListProps = { target: Target; path: Path; label: string; item: string; min: number; max?: number; count: number; starter: () => unknown; children: (index: number) => ReactNode; removeAction?: (index: number) => Action;
+  /** Show each item's name and number above its parts, where the parts' own labels do not say which item they belong to. */
+  named?: boolean };
 
 /** A list an author can add to, reorder and remove from, by buttons. */
-export function Items({ target, path, label, item, min, max, count, starter, children, removeAction }: ListProps) {
+export function Items({ target, path, label, item, min, max, count, starter, children, removeAction, named }: ListProps) {
   const { edit, say } = useBuilder();
   const base = fid(target, path);
+  const id = useId();
   const lower = item.toLowerCase();
   function move(index: number, by: -1 | 1) {
     const result = edit({ type: "move", target, path, index, by });
@@ -121,11 +124,13 @@ export function Items({ target, path, label, item, min, max, count, starter, chi
     <legend>{label}</legend>
     <ol>
       {Array.from({ length: count }, (_, index) => <li key={index} data-item={`${base}/${index}`}>
-        <div className="cb-item">{children(index)}</div>
+        {named
+          ? <div role="group" aria-labelledby={`${id}-${index}`}><p className="cb-item-name" id={`${id}-${index}`}>{item} {index + 1}</p>{children(index)}</div>
+          : children(index)}
         <ItemTools name={item} index={index} count={count} min={min} base={base} onMove={by => move(index, by)} onRemove={() => remove(index)} />
       </li>)}
     </ol>
-    {max === undefined || count < max ? <button type="button" className="cb-small cb-add" data-fid={`${base}/add`} onClick={add}>Add a {lower}</button> : null}
+    {max === undefined || count < max ? <button type="button" className="cb-small cb-add" data-fid={`${base}/add`} onClick={add}>{/^[aeiou]/.test(lower) ? "Add an" : "Add a"} {lower}</button> : null}
   </fieldset>;
 }
 
@@ -273,7 +278,7 @@ export function Parts({ target, base, value, fields, root, name }: { target: Tar
       }
       case "list": {
         const list = (at as Record<string, unknown>[] | undefined) ?? [];
-        return <Items key={field.key} target={target} path={path} label={field.label} item={field.item} min={field.min} max={field.max} count={list.length} starter={field.starter}>
+        return <Items key={field.key} target={target} path={path} label={field.label} item={field.item} min={field.min} max={field.max} count={list.length} starter={field.starter} named>
           {index => <Parts target={target} base={[...path, index]} value={list[index]} fields={field.fields} root={root} name={name} />}
         </Items>;
       }

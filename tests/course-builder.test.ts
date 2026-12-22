@@ -390,6 +390,8 @@ describe("The look and the preview", () => {
     expect(page).toContain('const KEY="dhs-toolkit-player-v1"');
     expect(readFileSync("browser/equity-toolkit-player/app.ts", "utf8")).toContain('key="dhs-toolkit-player-v1"');
     expect(page).toContain('<main id="main" tabindex="-1"><div id="view"></div></main>');
+    // Drawing the preview, or measuring contrast off screen, never takes focus from the author's typing.
+    expect(page).toContain("HTMLElement.prototype.focus=function(o){if(used)focus.call(this,o)}");
     expect(() => previewDocument("<html></html>")).toThrow(/player's page has changed/);
   });
 });
