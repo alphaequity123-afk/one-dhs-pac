@@ -776,6 +776,82 @@ describe("a lesson page and the cover, as rise.ts draws them", () => {
   });
 });
 
+/**
+ * A CSS length as the browser works it out: px, rem, em (of the root), cqi and vw, inside calc(), min(), max() and
+ * clamp(). `root` is the root font size, `container` the width of the lesson (its query container), `viewport` the
+ * window's width.
+ */
+function cssLength(value: string, { root = 16, container = 1160, viewport = 1440 } = {}): number {
+  let at = 0;
+  const text = value.replace(/\s+/g, " ").trim();
+  const space = () => { while (text[at] === " ") at++; };
+  const sum = (): number => {
+    let total = product();
+    for (space(); text[at] === "+" || text[at] === "-"; space()) {
+      const sign = text[at++] === "+" ? 1 : -1;
+      total += sign * product();
+    }
+    return total;
+  };
+  const product = (): number => {
+    let total = unit();
+    for (space(); text[at] === "*" || text[at] === "/"; space()) {
+      const op = text[at++];
+      const next = unit();
+      total = op === "*" ? total * next : total / next;
+    }
+    return total;
+  };
+  const unit = (): number => {
+    space();
+    const call = /^(calc|min|max|clamp)\(/.exec(text.slice(at));
+    if (call) {
+      at += call[0].length;
+      const args = [sum()];
+      for (space(); text[at] === ","; space()) { at++; args.push(sum()); }
+      if (text[at++] !== ")") throw new Error(`unclosed ${call[1]}( in ${value}`);
+      if (call[1] === "calc") return args[0];
+      if (call[1] === "min") return Math.min(...args);
+      if (call[1] === "max") return Math.max(...args);
+      return Math.max(args[0], Math.min(args[1], args[2]));
+    }
+    if (text[at] === "(") { at++; const inner = sum(); space(); at++; return inner; }
+    const number = /^(-?[\d.]+)(px|rem|em|cqi|vw|%)?/.exec(text.slice(at));
+    if (!number) throw new Error(`cannot read ${text.slice(at)} in ${value}`);
+    at += number[0].length;
+    const n = Number(number[1]);
+    return { px: n, rem: n * root, em: n * root, cqi: n * container / 100, vw: n * viewport / 100, "%": n, "": n }[number[2] ?? ""]!;
+  };
+  const result = sum();
+  if (at !== text.length) throw new Error(`cannot read ${text.slice(at)} in ${value}`);
+  return result;
+}
+/** The declarations of the first rule of rise.css with exactly this selector, outside any @media block. */
+function riseRule(selector: string) {
+  const top = look.replace(/@media[^{]*\{(?:[^{}]*\{[^}]*\})*\s*\}/g, "");
+  const found = new RegExp(`(?:^|\\n)${selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\{([^}]*)\\}`).exec(top);
+  if (!found) throw new Error(`rise.css has no rule for ${selector}`);
+  return Object.fromEntries(found[1].split(";").map(d => d.trim()).filter(Boolean).map(d => [d.slice(0, d.indexOf(":")).trim(), d.slice(d.indexOf(":") + 1).trim()]));
+}
+
+describe("words that fit the page, at any width and with the reader's own spacing", () => {
+  it("fits a long word of a lesson's title on a 320px screen with wider letter and word spacing (WCAG 1.4.12)", () => {
+    // At 320px wide with letter spacing 0.12em and word spacing 0.16em, "Implementation" (lesson 9) and
+    // "Accountability," (lesson 12) were wider than the 280px column at 32px and ran off the screen. Below 366px the
+    // title is a little smaller: 28px at 320px, where both fit. From 366px up it is 32px to 44px, as before.
+    const size = riseRule("html.rise .rz-head h1")["font-size"];
+    expect(cssLength(size, { container: 320, viewport: 320 })).toBeLessThanOrEqual(28);
+    expect(cssLength(size, { container: 320, viewport: 320 })).toBeGreaterThanOrEqual(27);
+    expect(cssLength(size, { container: 366, viewport: 366 })).toBeCloseTo(32, 0);
+    expect(cssLength(size, { container: 390, viewport: 390 })).toBe(32);
+    expect(cssLength(size, { container: 1160, viewport: 1440 })).toBe(44);
+    // A word longer than the line anywhere in the course (a title, a pile, a lesson in the list) breaks inside the
+    // line, without a hyphen, instead of running out of it.
+    expect(riseRule("html.rise :is(.rz-shell, .rz-cover)")["overflow-wrap"]).toBe("break-word");
+    expect(look).not.toMatch(/hyphens:\s*auto/);
+  });
+});
+
 describe("the toolkit page on each front door", () => {
   it("serves One DSD the Rise copy with the DHS header, and keeps the analysis tool beside it", async () => {
     vi.stubEnv("PAC_UNIT", "dsd");

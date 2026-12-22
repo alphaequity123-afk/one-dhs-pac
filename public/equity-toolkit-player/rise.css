@@ -15,7 +15,9 @@ html.rise {
   --rz-column: 760px;
   --rz-side: 280px;
 }
-html.rise :is(.rz-shell, .rz-cover) { color: var(--rz-text); font-size: 18px; line-height: 1.8; }
+/* A word too long for its line (a title at 320px wide with wider letter and word spacing, or with larger text) breaks
+   inside the line instead of running out of it. Only such a word breaks, and never with a hyphen. */
+html.rise :is(.rz-shell, .rz-cover) { color: var(--rz-text); font-size: 18px; line-height: 1.8; overflow-wrap: break-word; }
 html.rise :focus-visible { outline: 3px solid #036fa5; outline-offset: 3px; box-shadow: 0 0 0 5px #fff; }
 html.rise :is(.dhs-header, .rz-on-band, .rz-head, .rz-hero-copy, .rz-side-head, .rz-lesson-nav) :focus-visible { outline-color: #fff; box-shadow: 0 0 0 6px var(--dhs-navy); }
 html.rise :is(.rz-shell, .rz-cover) li { padding-left: 0; margin: 8px 0; }
@@ -91,7 +93,9 @@ html.rise #rz-menu:hover { background: #ffffff33; }
 .rz-of { margin: 0 0 14px; font-size: 14px; font-style: italic; font-weight: 600; }
 html.rise .rz-head:focus-visible { outline: 3px solid #fff; outline-offset: -6px; box-shadow: none; }
 html.rise .rz-head.rz-landed:focus-visible { outline: 0; }
-html.rise .rz-head h1 { color: #fff; font-size: clamp(32px, 4cqi, 44px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+/* The lesson's title is 32px to 44px; below 366px it is a little smaller (28px at 320px), so "Implementation" and
+   "Accountability," still fit the line with wider letter and word spacing. */
+html.rise .rz-head h1 { color: #fff; font-size: clamp(min(32px, 8.75cqi), 4cqi, 44px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
 html.rise .rz-head h1::after { content: ""; display: block; width: 160px; height: 5px; margin-top: 36px; background: var(--dhs-green); }
 
 /* Blocks. Reading blocks are white; Rise's backgrounds come from look.json. */
