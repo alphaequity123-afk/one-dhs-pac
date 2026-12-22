@@ -107,8 +107,13 @@ describe("pages moved from the original One DSD app (zone retirement phase 1)", 
       expect(served, unit).not.toContain("<svg");
       expect(served, unit).not.toMatch(pictograph);
     }
+    // A chart block is drawn as an SVG with its labels and values written on it: a drawing of numbers, not an icon.
+    // It is the player's one SVG, and it is named by the chart's caption.
+    const chart = '<svg class="chart-${narrow?\'narrow\':\'wide\'}" role="img" aria-labelledby="${label}"';
+    expect(file("app.js").split("<svg")).toHaveLength(2);
+    expect(file("app.js")).toContain(chart);
     for (const name of ["index.html", "app.js", "brief-pages.js", "style.css", "course-data.js", "briefs.js", "readings.js", "topics.js"]) {
-      expect(file(name), name).not.toContain("<svg");
+      expect(file(name).replace(chart, ""), name).not.toContain("<svg");
       expect(file(name), name).not.toMatch(pictograph);
     }
     for (const name of ["additions.css", "introductions.js"]) {

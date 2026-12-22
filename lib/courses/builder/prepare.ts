@@ -11,14 +11,19 @@ export const PICTURE_WIDTH = 2560;
 export const ACCEPT: Record<FileKind, string> = {
   picture: "image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp",
   recording: "audio/mpeg,audio/mp4,audio/x-m4a,.mp3,.m4a",
-  document: "application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword,.pdf,.docx,.doc",
+  document: [
+    "application/pdf", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/msword",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/vnd.openxmlformats-officedocument.presentationml.presentation", "text/plain",
+    ".pdf", ".docx", ".doc", ".xlsx", ".pptx", ".txt",
+  ].join(","),
 };
 const KIND_WORDS: Record<FileKind, string> = {
   picture: "a JPEG, PNG or WebP photograph",
   recording: "an MP3 or M4A recording",
-  document: "a Word document or a PDF",
+  document: "a Word, PDF, Excel, PowerPoint or plain text document",
 };
-const BY_ENDING: Record<string, string> = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", mp3: "audio/mpeg", m4a: "audio/mp4", pdf: "application/pdf", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", doc: "application/msword" };
+const BY_ENDING: Record<string, string> = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", mp3: "audio/mpeg", m4a: "audio/mp4", pdf: "application/pdf", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", doc: "application/msword",
+  xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation", txt: "text/plain" };
 
 /** The type of a chosen file, from the ending of its name, or from what the browser says. */
 export function typeOf(file: { name: string; type: string }): string {
@@ -27,7 +32,8 @@ export function typeOf(file: { name: string; type: string }): string {
   return file.type === "audio/x-m4a" ? "audio/mp4" : file.type;
 }
 
-export type Prepared = { type: string; data: Uint8Array; width?: number; height?: number; seconds?: number; pages?: number };
+/** A readied file. A document's size in bytes is kept, to show where pages do not apply. */
+export type Prepared = { type: string; data: Uint8Array; width?: number; height?: number; seconds?: number; pages?: number; bytes?: number };
 
 /** A file made ready to keep with the course, or the reason it cannot be, in words. */
 export async function prepare(file: File, kind: FileKind): Promise<Prepared | { problem: string }> {
@@ -41,7 +47,7 @@ export async function prepare(file: File, kind: FileKind): Promise<Prepared | { 
     if (!seconds) return { problem: `The length of “${file.name}” could not be read. Save it again as an MP3 and add it again.` };
     return { type, data, seconds };
   }
-  return { type, data, ...(type === "application/pdf" ? { pages: pdfPages(data) } : {}) };
+  return { type, data, bytes: data.length, ...(type === "application/pdf" ? { pages: pdfPages(data) } : {}) };
 }
 
 /** A photograph as one WebP up to 2,560 pixels wide. Where a browser cannot write WebP, it is kept as a JPEG. */
@@ -84,11 +90,11 @@ export function sizeNote(total: number): string {
 }
 
 /** What the builder needs to know of a file already kept with the course: a photograph's size, a recording's length, a PDF's pages. */
-export async function readKept(url: string, type: string): Promise<{ width?: number; height?: number; seconds?: number; pages?: number }> {
+export async function readKept(url: string, type: string): Promise<{ width?: number; height?: number; seconds?: number; pages?: number; bytes?: number }> {
   const blob = await (await fetch(url)).blob();
   const kind = FILE_TYPES[type]?.kind;
   if (kind === "picture") { const bitmap = await createImageBitmap(blob); const size = { width: bitmap.width, height: bitmap.height }; bitmap.close(); return size; }
   const data = new Uint8Array(await blob.arrayBuffer());
   if (kind === "recording") return { seconds: recordingSeconds(data, type) || await playedSeconds(new File([blob], "recording", { type })) };
-  return type === "application/pdf" ? { pages: pdfPages(data) } : {};
+  return { bytes: data.length, ...(type === "application/pdf" ? { pages: pdfPages(data) } : {}) };
 }

@@ -210,7 +210,7 @@
 .cb-select-block { display: flex; gap: 10px; align-items: center; min-height: 44px; padding: 6px 16px; background: var(--cb-blue); font-weight: 600; cursor: pointer; }
 .cb-select-block input { width: 20px; height: 20px; }
 .cb-block[data-selected] { outline: 3px solid var(--cb-navy); outline-offset: 2px; }
-.cb-selected { position: sticky; top: 8px; z-index: 2; margin: 0 0 12px; padding: 12px 14px; border: 2px solid var(--cb-navy); border-radius: 8px; background: #fff; }
+.cb-selected { margin: 0 0 12px; padding: 12px 14px; border: 2px solid var(--cb-navy); border-radius: 8px; background: #fff; }
 .cb-selected-count { font-weight: 700; color: var(--cb-navy); }
 .cb-selected .cb-row { margin-bottom: 8px; }
 /* Notes for authors (notes.tsx). */

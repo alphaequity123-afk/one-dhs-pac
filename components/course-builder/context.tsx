@@ -10,7 +10,7 @@ export type Outcome = { ok: boolean; message: string; draft: Draft };
 /** A photograph, recording or document kept with the open course, with an address this page can show it at. */
 export type OwnFile = { file: string; type: string; name: string; size: number; url: string };
 /** A file an author has just added: its name in the course, and what was read from it. */
-export type Added = { ok: true; file: string; name: string; width?: number; height?: number; seconds?: number; pages?: number } | { ok: false; message: string };
+export type Added = { ok: true; file: string; name: string; width?: number; height?: number; seconds?: number; pages?: number; bytes?: number } | { ok: false; message: string };
 
 /** What every part of the builder can reach: the course, the one way to change it, and the line that announces what happened. */
 export type Builder = {

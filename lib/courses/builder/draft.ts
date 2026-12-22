@@ -11,7 +11,7 @@
  * course and saving it again changes nothing. See docs/COURSE-BUILDER.md.
  */
 import { z } from "zod";
-import { course as courseSchema, photo as photoSchema, picture as pictureSchema, pictureAddress, type Block, type Course, type Cover, type Lesson, type Recording } from "@/lib/courses/schema";
+import { countedPhoto, course as courseSchema, photo as photoSchema, picture as pictureSchema, pictureAddress, type Block, type Course, type Cover, type DocumentType, type Lesson, type Recording } from "@/lib/courses/schema";
 import { fileEntries, missingProblem, type FileEntry, type InFile } from "./in-file";
 import { FILE_FORMAT, FILE_VERSION, readCourseFile, type Background, type Look } from "./look";
 import { copyNote, readNotes, readReview, writeNotes, type Note, type Notes, type Review } from "./notes";
@@ -55,6 +55,9 @@ export type CourseFile = {
   /** Present in a copy made for review (notes.ts). */
   review?: Review;
 };
+
+/** The kinds of document whose length is counted in pages. Another kind shows its size. */
+export const PAGED = new Set<DocumentType>(["Word", "PDF"]);
 
 /** Where a picture, recording or download will be once somebody adds the file. The checks list names each one. */
 export const TO_ADD = "/course-media/to-add/";
@@ -100,6 +103,17 @@ export const STARTER = {
   linkLabel: "Name of the link",
   sourceTitle: "Name of the source",
   sourceNote: "Say what a person will find there.",
+  caption: "Say what this shows.",
+  columnName: "Column name",
+  cell: "Write what goes here.",
+  chartLabel: "Label",
+  date: "When it happened",
+  eventTitle: "Name this event",
+  part: "Name this part",
+  says: "Write what this person says to you.",
+  choice: "Write something a person could say back.",
+  response: "Write how the conversation goes after this choice.",
+  closing: "Write the closing message for this path.",
   // Words the starting patterns begin with (patterns.ts).
   opening: "Say what this lesson is about, and why it matters in a person's work.",
   lessonOutcome: "Name one thing a person can do after this lesson.",
@@ -136,12 +150,15 @@ function lessonId(draft: Draft, title: string): string {
 export const plannedRecording = (title: string, name: string): Recording =>
   ({ title, src: `${TO_ADD}audio/${name}.mp3`, seconds: 1, transcript: [STARTER.transcript] });
 
+/** A photograph still to be chosen, at an address of its own. */
+const waitingPhoto = (name: string) => ({ base: `${TO_ADD}photos/${name}`, alt: STARTER.alt, width: 3840, height: 2560 });
+
 /** A new block of each kind, with starter words, already fitting the format. `name` makes its file addresses unique. */
 export function starterBlock(kind: Kind, name: string): Block {
   const panel = (extra: object) => ({ ...extra, body: STARTER.body });
   switch (kind) {
     case "text": return { kind, paragraphs: [STARTER.paragraph] };
-    case "image": return { kind, photo: { base: `${TO_ADD}photos/${name}`, alt: STARTER.alt, width: 3840, height: 2560 } };
+    case "image": return { kind, photo: waitingPhoto(name) };
     case "statement": return { kind, text: STARTER.statement };
     case "quote": return { kind, text: STARTER.quote, who: STARTER.who };
     case "note": return { kind, lead: STARTER.lead, text: STARTER.note };
@@ -162,15 +179,27 @@ export function starterBlock(kind: Kind, name: string): Block {
     case "downloads": return { kind, items: [{ title: STARTER.downloadTitle, type: "PDF", pages: 1, href: `${TO_ADD}downloads/${name}.pdf` }] };
     case "credit": return { kind, parts: [{ text: STARTER.credit }] };
     case "useAtWork": return { kind, tool: "DHS Equity Analysis Toolkit", step: STARTER.useStep, href: "/equity-review/toolkit", toolStep: 1, text: STARTER.useText };
+    case "bulleted": return { kind, items: [STARTER.item, STARTER.item] };
+    case "table": return { kind, caption: STARTER.caption, columns: [STARTER.columnName, STARTER.columnName], rows: [[STARTER.cell, STARTER.cell], [STARTER.cell, STARTER.cell]] };
+    case "barChart": case "lineChart": return { kind, caption: STARTER.caption, values: [{ label: STARTER.chartLabel, value: 10 }, { label: STARTER.chartLabel, value: 20 }] };
+    case "wholePicture": return { kind, photo: waitingPhoto(name) };
+    case "pictureBeside": return { kind, paragraphs: [STARTER.paragraph], photo: waitingPhoto(name) };
+    case "timeline": return { kind, events: [{ date: STARTER.date, title: STARTER.eventTitle, body: STARTER.body }, { date: STARTER.date, title: STARTER.eventTitle, body: STARTER.body }] };
+    case "divider": return { kind };
+    case "conversation": return { kind, steps: [{ id: "s1", role: STARTER.role, says: STARTER.says, choices: [
+      { text: STARTER.choice, response: STARTER.response, end: STARTER.closing }, { text: STARTER.choice, response: STARTER.response, end: STARTER.closing }] }] };
     default: return kind satisfies never;
   }
 }
 
 /**
- * Kinds whose parts carry over from one to another: Panels, Tabs and Steps; Text and Numbered list (paragraphs and
- * points); Key message, Quotation and Note. A block changes only within its own family (`changeKind`).
+ * Kinds whose parts carry over from one to another: Panels, Tabs and Steps; Text, Numbered list and Bulleted list
+ * (paragraphs and points); Key message, Quotation and Note; Picture, whole and Picture beside words; Bar chart and
+ * Line chart. A block changes only within its own family (`changeKind`).
  */
-const FAMILIES: Kind[][] = [["accordion", "tabs", "process"], ["text", "numbered"], ["statement", "quote", "note"]];
+const FAMILIES: Kind[][] = [
+  ["accordion", "tabs", "process"], ["text", "numbered", "bulleted"], ["statement", "quote", "note"], ["wholePicture", "pictureBeside"], ["barChart", "lineChart"],
+];
 export const changesFor = (kind: Kind): Kind[] => FAMILIES.find(family => family.includes(kind))?.filter(other => other !== kind) ?? [];
 
 type Panel = { label?: string; title?: string; body: string };
@@ -204,11 +233,30 @@ export function changeKind(block: Block, kind: Kind): { block: Block; lost: stri
     }
     return { block: kind === "tabs" ? { kind, ...common(block), items } : { kind: "process", ...common(block), steps: items }, lost, added };
   }
-  if (block.kind === "text" && kind === "numbered") {
-    if (block.intro) lost.push(`The words under the heading: “${block.intro}”`);
-    return { block: { kind, ...(block.heading !== undefined ? { heading: block.heading } : {}), items: [...block.paragraphs] }, lost, added };
+  if (block.kind === "text" && (kind === "numbered" || kind === "bulleted")) {
+    if (block.level === 3 && block.heading) lost.push("The smaller heading size: the heading becomes a main heading");
+    const items = [...block.paragraphs];
+    if (!items.length) { items.push(STARTER.item); added.push("A point, with starter words to replace"); }
+    return { block: { kind, ...common(block), items }, lost, added };
   }
-  if (block.kind === "numbered" && kind === "text") return { block: { kind, ...common(block), paragraphs: [...block.items] }, lost, added };
+  if ((block.kind === "numbered" || block.kind === "bulleted") && kind === "text") return { block: { kind, ...common(block), paragraphs: [...block.items] }, lost, added };
+  if ((block.kind === "numbered" || block.kind === "bulleted") && (kind === "numbered" || kind === "bulleted")) return { block: { kind, ...common(block), items: [...block.items] }, lost, added };
+  if (block.kind === "barChart" || block.kind === "lineChart") {
+    const { kind: _kind, ...parts } = structuredClone(block);
+    return { block: { kind: kind as "barChart" | "lineChart", ...parts }, lost, added };
+  }
+  if (block.kind === "wholePicture" || block.kind === "pictureBeside") {
+    const words = { ...(block.caption !== undefined ? { caption: block.caption } : {}), ...(block.credit !== undefined ? { credit: block.credit } : {}) };
+    if (kind === "pictureBeside") {
+      added.push("A paragraph beside the picture, with starter words to replace");
+      return { block: { kind, paragraphs: [STARTER.paragraph], photo: structuredClone(block.photo), ...words }, lost, added };
+    }
+    if (block.kind === "pictureBeside") {
+      if (block.heading) lost.push(`The heading: “${block.heading}”`);
+      block.paragraphs.forEach((paragraph, i) => lost.push(`Paragraph ${i + 1}: “${paragraph}”`));
+    }
+    return { block: { kind: "wholePicture", photo: structuredClone(block.photo), ...words }, lost, added };
+  }
   if (block.kind === "statement" || block.kind === "quote" || block.kind === "note") {
     if (block.kind === "quote") lost.push(`Who said it: “${block.who}”`);
     if (block.kind === "note") lost.push(`The lead-in: “${block.lead}”`);
@@ -220,19 +268,19 @@ export function changeKind(block: Block, kind: Kind): { block: Block; lost: stri
 }
 const convertBlock = (block: Block, kind: Kind): Block | undefined => changeKind(block, kind)?.block;
 
-type ImageBlock = Extract<Block, { kind: "image" }>;
-
 /**
  * A block placed somewhere new, with addresses of its own for files still to add. `copy`: a copy of a block that is
- * still in the course, so a photograph block waits for a photograph of its own, with a new description (a photograph is
- * used once in a course). Otherwise a photograph still to add keeps the description it came with.
+ * still in the course, so a block with a photograph (Photograph, Picture, whole, Picture beside words) waits for a
+ * photograph of its own, with a new description (a photograph is used once in a course). Otherwise a photograph still
+ * to add keeps the description it came with.
  */
 function placed(block: Block, name: string, copy: boolean): Block {
   const next = structuredClone(block);
-  if (next.kind === "image") {
-    const waiting = (starterBlock("image", name) as ImageBlock).photo;
+  const photo = countedPhoto(next);
+  if (photo && (next.kind === "image" || next.kind === "wholePicture" || next.kind === "pictureBeside")) {
+    const waiting = waitingPhoto(name);
     if (copy) next.photo = waiting;
-    else if (isToAdd(pictureAddress(next.photo))) next.photo = { ...waiting, alt: next.photo.alt };
+    else if (isToAdd(pictureAddress(photo))) next.photo = { ...waiting, alt: photo.alt };
   }
   if (next.kind === "recording" && isToAdd(next.recording.src)) next.recording.src = `${TO_ADD}audio/${name}.mp3`;
   return next;
@@ -422,7 +470,7 @@ export type Action =
    * its description and focus, a recording its transcript, a document its shown name; their sizes, length and pages
    * are the new file's.
    */
-  | { type: "replaceFile"; from: string; to: string; width?: number; height?: number; seconds?: number; pages?: number; document?: "Word" | "PDF" }
+  | { type: "replaceFile"; from: string; to: string; width?: number; height?: number; seconds?: number; pages?: number; bytes?: number; document?: DocumentType }
   /** Notes for authors (notes.ts). These are the only changes a copy for review takes. */
   | { type: "addNotes"; notes: NotePlace[] }
   | { type: "resolveNote"; id: string; resolved: boolean }
@@ -812,7 +860,15 @@ function change(draft: Draft, action: Action): Draft | null | string {
         const item = value as Record<string, unknown>;
         if (item.src === from && typeof item.width === "number") { found = true; return { ...item, src: to, width: action.width ?? item.width, height: action.height ?? item.height }; }
         if (item.src === from && Array.isArray(item.transcript)) { found = true; return { ...item, src: to, seconds: action.seconds ?? item.seconds }; }
-        if (item.href === from && typeof item.pages === "number") { found = true; return { ...item, href: to, pages: action.pages ?? item.pages, type: action.document ?? item.type }; }
+        if (item.href === from && typeof item.title === "string" && typeof item.type === "string") {
+          // A document: its kind, pages and size are the new file's. Pages are kept only for kinds of file that have them.
+          found = true;
+          const type = action.document ?? item.type;
+          const { pages: _pages, bytes: _bytes, ...rest } = item;
+          const pages = PAGED.has(type as DocumentType) ? action.pages ?? (type === item.type ? item.pages : undefined) : undefined;
+          const bytes = action.bytes ?? (item.href === to ? item.bytes : undefined);
+          return { ...rest, href: to, type, ...(pages !== undefined ? { pages } : {}), ...(bytes !== undefined ? { bytes } : {}) };
+        }
         // Notes for authors are words, not files.
         return Object.fromEntries(Object.entries(item).map(([key, inner]) => [key, key === "notes" ? inner : swap(inner)]));
       };

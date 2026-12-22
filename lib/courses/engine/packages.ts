@@ -13,7 +13,7 @@ import { manifest, SCORM_DEFINITIONS } from "../../../scripts/courses/package/ma
 import { page, type CourseSite } from "../../../scripts/courses/package/page.ts";
 import type { ZipEntry } from "../../../scripts/courses/package/zip.ts";
 import { backgroundCss, hasBackgrounds, type Look } from "../builder/look.ts";
-import { PHOTO_WIDTHS, WEBP_WIDTHS, type Course } from "../schema.ts";
+import { castAddress, PHOTO_WIDTHS, picturesOf, WEBP_WIDTHS, type Course } from "../schema.ts";
 
 export type { ZipEntry } from "../../../scripts/courses/package/zip.ts";
 
@@ -54,18 +54,19 @@ export function courseFiles(course: Course): string[] {
     if (lesson.introduction) files.add(lesson.introduction.src);
     if (lesson.narration) files.add(lesson.narration.src);
     for (const block of lesson.blocks) {
-      if (block.kind === "image") {
-        const photo = block.photo;
-        // A picture in one size is one file; a photograph is kept in every size the player offers.
-        if ("src" in photo) files.add(photo.src);
+      // Photographs, pictures and portraits: a picture in one size is one file, a photograph is kept in every size
+      // the player offers, and a portrait from the application is one of its cast pictures.
+      for (const { picture } of picturesOf(block)) {
+        if ("cast" in picture) files.add(castAddress(picture.cast));
+        else if ("src" in picture) files.add(picture.src);
         else {
-          for (const width of PHOTO_WIDTHS) files.add(`${photo.base}-${width}.avif`);
-          for (const width of WEBP_WIDTHS) files.add(`${photo.base}-${width}.webp`);
+          for (const width of PHOTO_WIDTHS) files.add(`${picture.base}-${width}.avif`);
+          for (const width of WEBP_WIDTHS) files.add(`${picture.base}-${width}.webp`);
         }
       }
       if (block.kind === "recording") files.add(block.recording.src);
       if (block.kind === "downloads") for (const item of block.items) files.add(item.href);
-      if (block.kind === "scenario") for (const line of block.lines) files.add(`/equity-toolkit-player/images/C${line.cast}.webp`);
+      if (block.kind === "scenario") for (const line of block.lines) files.add(castAddress(line.cast));
     }
   }
   return [...files].sort();

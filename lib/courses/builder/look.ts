@@ -40,7 +40,7 @@ const PLAYER = "--navy:#003865;--ink:#0a304f;--text:#243f52;--muted:#486277;--bl
  * surface (buttons, fields, notes, feedback, the recording) keeps the player's colours.
  */
 export function backgroundCss(): string {
-  const lightSurfaces = ":is(button,select,input,.note,.tool-banner,.duo>div,.sort-done,.feedback,.rec,.flashcard)";
+  const lightSurfaces = ":is(button,select,input,.note,.tool-banner,.duo>div,.sort-done,.feedback,.rec,.flashcard,.picture-full)";
   return [
     `.learning-block:is(.bg-blue,.bg-navy){padding:clamp(22px,3.4vw,44px);border-radius:6px}`,
     `.learning-block.kind-image:is(.bg-blue,.bg-navy){padding-inline:0}`,
@@ -51,6 +51,9 @@ export function backgroundCss(): string {
     `.learning-block.bg-navy :is(button,select){color:var(--blue)}`,
     `.learning-block.bg-navy .option{color:var(--ink)}`,
     `.learning-block.bg-navy .flashcard{color:var(--navy)}`,
+    // A button drawn as a link has no light surface of its own: it takes the navy block's white, pointed at or not.
+    // (button.flat outranks the light surfaces above, whose list holds .duo>div.)
+    `.learning-block.bg-navy :is(button.flat,button.flat:hover){color:#fff}`,
     `.learning-block.bg-navy :is(.primary,.primary:hover){color:#fff;border-color:#fff}`,
     `.learning-block.bg-navy :focus-visible{outline-color:#A2DC51;box-shadow:none}`,
   ].join("\n");

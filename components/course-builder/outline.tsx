@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
-import type { CoverLayout } from "@/lib/courses/schema";
+import { countedPhoto, type CoverLayout } from "@/lib/courses/schema";
 import type { Target } from "@/lib/courses/builder/draft";
 import { carriedName, carriedParts, STARTER } from "@/lib/courses/builder/draft";
 import { titleNotes } from "@/lib/courses/builder/checks";
@@ -226,7 +226,7 @@ function LessonRow({ index, onOpen, onDelete, after }: { index: number; onOpen: 
     const result = edit({ type: "duplicateLesson", lesson: lesson.id });
     if (!result.ok) { say(result.message); return; }
     const copy = result.draft.course.lessons[index + 1];
-    say(`Lesson ${index + 1} duplicated. The copy is lesson ${index + 2}, “${copy.title}”.${lesson.blocks.some(entry => entry.block.kind === "image") ? " Its photograph blocks wait for photographs of their own: each is used once in a course." : ""}`);
+    say(`Lesson ${index + 1} duplicated. The copy is lesson ${index + 2}, “${copy.title}”.${lesson.blocks.some(entry => countedPhoto(entry.block)) ? " Its photograph blocks wait for photographs of their own: each is used once in a course." : ""}`);
     focusSoon(titleOf(copy.id));
   }
   return <li data-lesson-row={index} data-lesson-id={lesson.id} value={index + 1}>
@@ -310,14 +310,14 @@ function Lessons({ onOpen, onDelete }: { onOpen: (lesson: string) => void; onDel
     <ol className="cb-outline-list">
       {runs.map((run, r) => <li key={`${run.section}-${r}`} className="cb-outline-section" aria-label={`Section: ${run.section}`}>
         {sectionHead(run.section, `${run.section}-${r}`)}
-        <div className="cb-add-here">{addLessonHere(run.lessons[0], run.section, `at the top of “${run.section}”`, `Add a lesson at the top of the section “${run.section}”`)}</div>
+        <div className="cb-add-here">{addLessonHere(run.lessons[0], run.section, `at the top of “${run.section}”`, `Add a lesson here, at the top of the section “${run.section}”`)}</div>
         <ol className="cb-lessons" start={run.lessons[0] + 1}>
           {run.lessons.map((i, n) => <LessonRow key={course.lessons[i].id} index={i} onOpen={onOpen} onDelete={onDelete} after={n < run.lessons.length - 1 ? <>
-            {addLessonHere(i + 1, run.section, `after ${lessonName(i)}`, `Add a lesson after ${lessonName(i)}`)}
-            <button type="button" className="cb-small" data-add-section={i + 1} aria-label={`Add a section after ${lessonName(i)}`} onClick={() => setSectionAt({ at: i + 1, end: false, where: `at ${lessonName(i + 1)}` })}>Add a section here</button>
+            {addLessonHere(i + 1, run.section, `after ${lessonName(i)}`, `Add a lesson here, after ${lessonName(i)}`)}
+            <button type="button" className="cb-small" data-add-section={i + 1} aria-label={`Add a section here, after ${lessonName(i)}`} onClick={() => setSectionAt({ at: i + 1, end: false, where: `at ${lessonName(i + 1)}` })}>Add a section here</button>
           </> : undefined} />)}
         </ol>
-        <div className="cb-add-here">{addLessonHere(run.lessons.at(-1)! + 1, run.section, `at the end of “${run.section}”`, `Add a lesson at the end of the section “${run.section}”`)}</div>
+        <div className="cb-add-here">{addLessonHere(run.lessons.at(-1)! + 1, run.section, `at the end of “${run.section}”`, `Add a lesson here, at the end of the section “${run.section}”`)}</div>
       </li>)}
       {empty.map(name => <li key={`empty-${name}`} className="cb-outline-section" aria-label={`Section: ${name}`}>
         {sectionHead(name, `empty-${name}`)}

@@ -120,6 +120,8 @@ describe("Writing a course in the builder", () => {
   });
 
   it("describes every part of every kind, so each can be edited", () => {
+    // A table's field edits its column headings and its rows together.
+    const keysOf = (field: Field) => field.type === "table" ? [field.key, "columns"] : [field.key];
     const walk = (fields: Field[], value: Record<string, unknown>, where: string) => {
       for (const field of fields) {
         const at = value[field.key];
@@ -127,18 +129,19 @@ describe("Writing a course in the builder", () => {
           expect(Array.isArray(at) || at === undefined, `${where}.${field.key}`).toBe(true);
           const sample = ((at as Record<string, unknown>[] | undefined) ?? [])[0] ?? field.starter();
           walk(field.fields, sample, `${where}.${field.key}`);
-        } else if (!("optional" in field && field.optional) && field.type !== "mark") expect(at, `${where}.${field.key}`).toBeDefined();
+        // A mark, a choice of look, an on-or-off part and a portrait leave their part out until the author chooses.
+        } else if (!("optional" in field && field.optional) && !["mark", "pick", "toggle", "face"].includes(field.type)) expect(at, `${where}.${field.key}`).toBeDefined();
       }
     };
     for (const kind of kinds) {
       const block = starterBlock(kind, "x") as unknown as Record<string, unknown>;
-      const described = new Set(kindEntry(kind).fields.map(field => field.key));
+      const described = new Set(kindEntry(kind).fields.flatMap(keysOf));
       for (const name of Object.keys(block)) if (name !== "kind") expect(described.has(name), `${kind}.${name} has no field in the library`).toBe(true);
       walk(kindEntry(kind).fields, block, kind);
     }
     // Every block in the Toolkit course is fully described too: no part of it is out of an author's reach.
     for (const lesson of toolkit.lessons) for (const block of lesson.blocks as Record<string, unknown>[]) {
-      const described = new Set(kindEntry(block.kind as Kind).fields.map(field => field.key));
+      const described = new Set(kindEntry(block.kind as Kind).fields.flatMap(keysOf));
       for (const name of Object.keys(block)) if (name !== "kind") expect(described.has(name), `${block.kind}.${name}`).toBe(true);
     }
   });
@@ -205,7 +208,8 @@ describe("Writing a course in the builder", () => {
     const lesson = draft.course.lessons[0];
     const of = (kind: Kind): Target => ({ at: "block", lesson: lesson.id, block: lesson.blocks.find(entry => entry.block.kind === kind)!.key });
     expect(refused(draft, { type: "set", target: of("text"), path: ["paragraphs", 0], value: "   " })).toMatch(/needs some words/);
-    expect(refused(draft, { type: "remove", target: of("text"), path: ["paragraphs"], index: 0 })).toMatch(/at least 1/);
+    // A text block may be a heading on its own, so its last paragraph goes only when it has a heading.
+    expect(refused(draft, { type: "remove", target: of("text"), path: ["paragraphs"], index: 0 })).toMatch(/needs a heading or a paragraph/);
     expect(refused(draft, { type: "remove", target: of("tabs"), path: ["items"], index: 0 })).toMatch(/at least 2/);
     expect(refused(draft, { type: "set", target: of("text"), path: ["kind"], value: "statement" })).toBeTruthy();
     expect(refused(draft, { type: "set", target: of("downloads"), path: ["items", 0, "href"], value: "planning sheet.pdf" })).toMatch(/address/);
@@ -353,7 +357,9 @@ describe("The checks an author sees", () => {
     // A new lesson has no spoken introduction, so nothing is said about one.
     expect(has("transcript", undefined)).toBe(false);
     expect(list.some(item => item.rule === "empty" && !item.lesson)).toBe(true);
-    for (const kind of kinds) if (!["continue", "image", "useAtWork"].includes(kind)) expect(has("empty", key(kind)), kind).toBe(true);
+    // A block with no words of its own (a divider) or only a photograph has none to report.
+    for (const kind of kinds) if (!["continue", "image", "wholePicture", "divider", "useAtWork"].includes(kind)) expect(has("empty", key(kind)), kind).toBe(true);
+    for (const kind of ["wholePicture", "pictureBeside"] as const) expect(has("description", key(kind)) && has("file", key(kind)), kind).toBe(true);
     expect(list.every(item => item.where && item.message && RULE_NAME[item.rule])).toBe(true);
     expect(new Set(list.map(item => item.id)).size).toBe(list.length);
     // The photograph block's starter description is reported once, as a description, not again as starter words.

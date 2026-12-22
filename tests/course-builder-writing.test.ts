@@ -352,7 +352,10 @@ describe("Change to", () => {
   it("offers only kinds whose parts carry over", () => {
     expect(changesFor("accordion")).toEqual(["tabs", "process"]);
     expect(changesFor("tabs")).toEqual(["accordion", "process"]);
-    expect(changesFor("text")).toEqual(["numbered"]);
+    expect(changesFor("text")).toEqual(["numbered", "bulleted"]);
+    expect(changesFor("numbered")).toEqual(["text", "bulleted"]);
+    expect(changesFor("wholePicture")).toEqual(["pictureBeside"]);
+    expect(changesFor("barChart")).toEqual(["lineChart"]);
     expect(changesFor("quote")).toEqual(["statement", "note"]);
     expect(changesFor("sorting")).toEqual([]);
     for (const kind of Object.keys(EVERY_KIND) as Kind[]) for (const other of changesFor(kind)) expect(changesFor(other)).toContain(kind);
@@ -387,7 +390,10 @@ describe("Change to", () => {
   it("says before the change what will not carry over", () => {
     expect(changeKind({ kind: "quote", text: "We start with who is affected.", who: "A program lead" }, "statement")!.lost).toEqual(["Who said it: “A program lead”"]);
     expect(changeKind({ kind: "statement", text: "Ask first." }, "note")).toEqual({ block: { kind: "note", lead: STARTER.lead, text: "Ask first." }, lost: [], added: ["A lead-in, with starter words to replace"] });
-    expect(changeKind({ kind: "text", heading: "Why", intro: "Some words first.", paragraphs: ["A."] }, "numbered")!.lost).toEqual(["The words under the heading: “Some words first.”"]);
+    // A list draws the words under its heading, so they carry over; a smaller heading becomes a main one.
+    expect(changeKind({ kind: "text", heading: "Why", intro: "Some words first.", paragraphs: ["A."] }, "numbered")).toEqual({ block: { kind: "numbered", heading: "Why", intro: "Some words first.", items: ["A."] }, lost: [], added: [] });
+    expect(changeKind({ kind: "text", heading: "Why", level: 3, paragraphs: [] }, "bulleted")).toEqual({
+      block: { kind: "bulleted", heading: "Why", items: [STARTER.item] }, lost: ["The smaller heading size: the heading becomes a main heading"], added: ["A point, with starter words to replace"] });
     expect(changeKind({ kind: "tabs", items: [{ label: "One", title: "The first", body: "A." }, { label: "Two", body: "B." }] }, "accordion")!.lost).toEqual(["The heading inside tab 1: “The first”"]);
     const single = changeKind({ kind: "accordion", items: [{ title: "Only one", body: "A." }] }, "tabs")!;
     expect(single.added).toEqual(["A second tab, with starter words to replace"]);

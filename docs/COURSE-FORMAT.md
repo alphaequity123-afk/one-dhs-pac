@@ -10,7 +10,7 @@ course on One DSD (`/learn/equity-toolkit`) is the first course kept in it.
 | Check a course and write the script its player loads | `node scripts/courses/build.ts` (`--check` only checks) |
 | Make the web sizes of the photographs | `node scripts/courses/photos.ts` |
 | The player | `browser/equity-toolkit-player/app.ts` (the cultural briefs beside it: `brief-pages.ts`), `public/equity-toolkit-player/style.css` |
-| Tests | `tests/course-format.test.ts` |
+| Tests | `tests/course-format.test.ts`, `tests/course-blocks.test.ts` |
 | Make a web copy and a SCORM file from a course | [COURSE-ENGINE.md](COURSE-ENGINE.md) |
 
 ## Editing the course
@@ -40,13 +40,45 @@ tests stop when it does not match the JSON.
 - `narration` (optional): the lesson's main points read aloud. Leave it out when the page's words have changed since
   the recording was made, so nobody hears words that differ from the page. Lessons 10 and 14 have none for that
   reason; their earlier recordings are still in `public/equity-toolkit-player/media/`.
-- `blocks`: `text`, `image`, `statement`, `quote`, `note`, `numbered`, `accordion`, `tabs`, `process`, `flashcards`,
-  `twoColumn`, `scenario`, `check`, `sorting`, `continue`, `recording`, `downloads`, `credit`, `useAtWork`.
+- `blocks`: `text`, `image`, `statement`, `quote`, `note`, `numbered`, `bulleted`, `accordion`, `tabs`, `process`,
+  `flashcards`, `twoColumn`, `scenario`, `check`, `sorting`, `continue`, `recording`, `downloads`, `credit`,
+  `useAtWork`, `table`, `barChart`, `lineChart`, `wholePicture`, `pictureBeside`, `timeline`, `divider`,
+  `conversation`.
+
+## The blocks for this program's learning
+
+Each of these is drawn by the same player in the application, the builder's preview, the web copy and the SCORM file.
+
+| Kind | What it holds | How it is drawn |
+| --- | --- | --- |
+| `text` | `heading?`, `level?: 3`, `intro?`, `paragraphs` | A heading on its own is allowed (`paragraphs: []`); a text block needs a heading or a paragraph. `level: 3` draws a smaller heading (`<h3>`); the builder's check warns when one comes before any main heading in a lesson. |
+| `numbered`, `bulleted` | `heading?`, `intro?`, `items` | `<ol>` or `<ul>`. |
+| `statement` | `text`, `look?: "lines" \| "panel"` | The key message as a bar (no look), between two short lines, or on a panel. |
+| `quote` | `text`, `who`, `role?`, `portrait?`, `look?: "panel"` | `role` is a second line under the name. A portrait is a square picture beside the name, with an empty description: the name says who it is. No quotation-mark picture is drawn. |
+| `table` | `heading?`, `intro?`, `caption`, `columns` (1 to 6), `rows` (1 to 30, each as long as `columns`), `rowHeaders?: true` | `<table>` with `<caption>`, `<th scope="col">`, and `<th scope="row">` for the first cell of each row when `rowHeaders` is set. Where the lesson is narrow, or text is at 200%, each row stacks as "Column: value". |
+| `barChart`, `lineChart` | `heading?`, `intro?`, `caption`, `unit?`, `values` (`label` up to 30 characters, `value`, `unit?`) | An SVG named by the caption, with every label and value written on it; a narrower drawing replaces it on a narrow screen. "Show the numbers as a table" (with `aria-expanded`) opens the same values as a table. The table is in the page, shut, so reading view and print show it. The format allows up to 40 values so a draft can hold them; the builder's check asks for 12 or fewer. |
+| `wholePicture` | `photo`, `caption?`, `credit?` | `<figure>` with `<figcaption>`, never cropped. "Open the full picture" opens a `<dialog>` that Escape and Close shut, with focus back on the button. |
+| `pictureBeside` | `heading?`, `paragraphs`, `photo`, `side?: "right"`, `caption?`, `credit?` | The words come first in the page; the picture sits on the left (or right). Where the lesson is narrow, or text is at 200%, the picture moves above the words. Has "Open the full picture" too. |
+| `timeline` | `heading?`, `intro?`, `events` (`date`, `title`, `body`, `picture?`) | `<ol>`; a date a computer can read (2024, 2024-06, 2024-06-05, March 2024, March 5, 2024 or 5 March 2024) is a `<time datetime>`. Each title is a smaller heading. |
+| `divider` | `part?`, `restart?: true` | A plain line, or with `part` a real heading "Part 2: …". Parts are numbered through the lesson; `restart` starts again at 1. |
+| `downloads` | `heading?`, `items` (`title`, `type`, `href`, `pages?`, `bytes?`) | `type` is Word, PDF, Excel, PowerPoint or Plain text. The link names the title, the type and the length: pages where given, or else the size. |
+| `conversation` | `heading?`, `intro?`, `steps` (`id`, `role`, `portrait?`, `says`, `choices`: 2 or 3, each `text`, `response`, and either `next` (a step's `id`) or `end` (a closing message)) | A practice conversation. A choice shows its response, then the next step or the closing message; focus moves to the new step's heading, and the path so far stays above it. "Start again" goes back to the first step. Nothing is scored and nothing is locked. |
+
+The once-per-course photograph rule counts `image`, `wholePicture` and `pictureBeside`. A timeline's pictures and
+portraits are not counted.
+
+A portrait (`quote.portrait`, a conversation step's `portrait`) is either `{ cast: n }`, one of the application's
+pictures in `public/equity-toolkit-player/images/C<n>.webp`, or a picture in a single size
+`{ src, alt?, width, height }`. A picture in an event, or a whole picture, is a photograph in either form below.
 
 ## Adding a kind of block
 
 Describe it in `lib/courses/schema.ts`, then draw it in the player's `renderBlock`. The type check fails until the
-player draws every kind the format allows.
+player draws every kind the format allows. For the builder, the same kind also needs: an entry in
+`lib/courses/builder/kinds.ts` with a one-line description, a starter block in `starterBlock` (`draft.ts`), its
+headings in `headingLevels` and any checks of its own (`checks.ts`), its pictures in `picturesOf` (`schema.ts`, which
+`courseFiles()` and the checks read), a walk through it in `scripts/courses/check-packages.mjs`, a line in the table
+above, and tests.
 
 ## Pictures and recordings
 

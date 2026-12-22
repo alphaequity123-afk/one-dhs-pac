@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import type { Block } from "@/lib/courses/schema";
+import { countedPhoto, type Block } from "@/lib/courses/schema";
 import { BACKGROUNDS, changeKind, changesFor, plannedRecording, type Background, type DraftBlock, type DraftLesson, type Kind, type Target } from "@/lib/courses/builder/draft";
-import { GROUPS, KINDS, kindEntry } from "@/lib/courses/builder/kinds";
+import { FIND_AFTER, findKinds, foundKinds, GROUPS, KINDS, kindEntry } from "@/lib/courses/builder/kinds";
 import { BACKGROUND } from "@/lib/courses/builder/look";
 import { focusSoon, useBuilder } from "./context";
 import { Confirm, type Ask } from "./dialogs";
@@ -18,13 +18,22 @@ function Library({ at, onChoose, onPaste, onClose }: { at: number | null; onChoo
   const dialog = useRef<HTMLDialogElement>(null);
   const [pasting, setPasting] = useState(false);
   const [made, setMade] = useState<Pasted | null>(null);
+  const [query, setQuery] = useState("");
+  const [heard, setHeard] = useState("");
   useEffect(() => {
     const element = dialog.current;
     if (!element) return;
     if (at !== null && !element.open) element.showModal();
     if (at === null && element.open) element.close();
   }, [at]);
-  return <dialog ref={dialog} className="cb-dialog cb-library" aria-labelledby="cb-library-title" onClose={() => { setPasting(false); setMade(null); onClose(); }}>
+  // With many kinds, Find a block narrows the groups to the kinds whose name or description has the words typed.
+  const finding = KINDS.length > FIND_AFTER;
+  const shown = new Set((finding ? findKinds(query) : KINDS).map(entry => entry.kind));
+  function find(next: string) {
+    setQuery(next);
+    setHeard(foundKinds(findKinds(next).length, next));
+  }
+  return <dialog ref={dialog} className="cb-dialog cb-library" aria-labelledby="cb-library-title" onClose={() => { setPasting(false); setMade(null); setQuery(""); setHeard(""); onClose(); }}>
     <div className="cb-dialog-head">
       <h2 id="cb-library-title">Add a block</h2>
       <button type="button" className="cb-small" onClick={onClose}>Close</button>
@@ -39,10 +48,15 @@ function Library({ at, onChoose, onPaste, onClose }: { at: number | null; onChoo
     </section> : <>
       <p>Choose what to add. It arrives with starter words for you to replace. Or paste text you already have.</p>
       <p><button type="button" className="cb-small" data-tool="paste-text" onClick={() => { setPasting(true); focusSoon("#cb-library-paste + .cb-paste textarea", ".cb-library textarea"); }}>Paste text</button></p>
-      {GROUPS.map(group => <section key={group} aria-labelledby={`cb-library-${group.replace(/\W+/g, "-")}`}>
+      {finding ? <div className="cb-field cb-find-kind">
+        <label htmlFor="cb-find-kind">Find a block</label>
+        <input id="cb-find-kind" type="search" className="cb-words" value={query} autoComplete="off" aria-describedby="cb-find-kind-count" onChange={event => find(event.target.value)} />
+        <p className="cb-help" id="cb-find-kind-count" role="status">{heard}</p>
+      </div> : null}
+      {GROUPS.filter(group => KINDS.some(entry => entry.group === group && shown.has(entry.kind))).map(group => <section key={group} aria-labelledby={`cb-library-${group.replace(/\W+/g, "-")}`}>
         <h3 id={`cb-library-${group.replace(/\W+/g, "-")}`}>{group}</h3>
         <ul className="cb-kinds">
-          {KINDS.filter(entry => entry.group === group).map(entry => <li key={entry.kind}>
+          {KINDS.filter(entry => entry.group === group && shown.has(entry.kind)).map(entry => <li key={entry.kind}>
             <button type="button" data-kind={entry.kind} onClick={() => onChoose(entry.kind)}><strong>{entry.name}</strong><span>{entry.about}</span></button>
           </li>)}
         </ul>
@@ -142,7 +156,7 @@ export function BlockCard({ lesson, entry, index, count, onDelete, selecting, se
   }
   function duplicate() {
     const result = edit({ type: "duplicateBlock", lesson: lesson.id, block: entry.key });
-    say(result.ok ? `${kind.name} duplicated. The copy is block ${number + 1}.${entry.block.kind === "image" ? " Choose a photograph for it: each can be used once in a course." : ""}` : result.message);
+    say(result.ok ? `${kind.name} duplicated. The copy is block ${number + 1}.${countedPhoto(entry.block) ? " Choose a photograph for it: each can be used once in a course." : ""}` : result.message);
     const copy = result.ok ? result.draft.course.lessons.find(l => l.id === lesson.id)?.blocks[index + 1] : undefined;
     if (copy) focusSoon(`#${blockId(copy.key)}`);
   }
@@ -312,7 +326,7 @@ export function LessonEditor({ lesson, number, total }: { lesson: DraftLesson; n
           {draft.course.sections.map(name => <option key={name}>{name}</option>)}
         </select>
       </div>
-      <button type="button" className="cb-small" data-tool="move-section" aria-label={`Move lesson ${number}, ${lesson.title}, into the section chosen`} onClick={moveToSection}>Move into this section</button>
+      <button type="button" className="cb-small" data-tool="move-section" aria-label={`Move into this section: lesson ${number}, ${lesson.title}`} onClick={moveToSection}>Move into this section</button>
     </div>
     <NotesFor lesson={lesson.id} place={`lesson ${number}, ${lesson.title}`} />
 

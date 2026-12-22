@@ -89,7 +89,7 @@ describe("a course file with the author's own files (version 2)", () => {
     const wrong = JSON.parse(JSON.stringify(toFile(withOwnFiles(), own)));
     wrong.media[WORD].type = "application/x-msdownload";
     const refused = openFile(wrong);
-    expect(!refused.ok && refused.problem).toBe("“Planning sheet.docx” is a kind of file a course cannot hold. A course holds photographs (JPEG, PNG or WebP), recordings (MP3 or M4A), and Word or PDF documents.");
+    expect(!refused.ok && refused.problem).toBe("“Planning sheet.docx” is a kind of file a course cannot hold. A course holds photographs (JPEG, PNG or WebP), recordings (MP3 or M4A), and Word, PDF, Excel, PowerPoint or plain text documents.");
     const broken = JSON.parse(JSON.stringify(toFile(withOwnFiles(), own)));
     broken.media[PHOTO].data = "not base64 at all!";
     expect(openFile(broken).ok).toBe(false);
@@ -102,7 +102,7 @@ describe("a course file with the author's own files (version 2)", () => {
     for (const [name, item] of Object.entries(own)) expect(fitsName(name, item.type), name).toBe(true);
     expect(fitsName("../escape.webp", "image/webp")).toBe(false);
     expect(fitsName("photo.png", "image/webp")).toBe(false);
-    expect(Object.values(FILE_TYPES).map(type => type.ending).sort()).toEqual(["doc", "docx", "jpg", "m4a", "mp3", "pdf", "png", "webp"]);
+    expect(Object.values(FILE_TYPES).map(type => type.ending).sort()).toEqual(["doc", "docx", "jpg", "m4a", "mp3", "pdf", "png", "pptx", "txt", "webp", "xlsx"]);
   });
 
   it("turns bytes into base64 and back", () => {
