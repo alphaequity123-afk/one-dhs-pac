@@ -8,15 +8,18 @@ nothing to it.
 | Part | Where |
 | --- | --- |
 | The page | `app/learn/course-builder/page.tsx`, `builder.css` |
-| The screens | `components/course-builder/` (`builder.tsx`, `courses.tsx` for Your courses and versions, `dialogs.tsx`, `outline.tsx`, `lesson-editor.tsx`, `fields.tsx`) |
-| Your courses and their versions, kept in this browser | `lib/courses/builder/store.ts` |
+| The screens | `components/course-builder/` (`builder.tsx` with the Publish dialog, `courses.tsx` for Your courses and versions, `dialogs.tsx`, `outline.tsx`, `lesson-editor.tsx`, `fields.tsx`, `own-files.tsx` for Files and adding a file) |
+| Your courses, their versions and their own files, kept in this browser | `lib/courses/builder/store.ts` |
+| Own files: names, kinds, reading a course file's files, a recording's length, a PDF's pages | `lib/courses/builder/in-file.ts` |
+| Readying a file the author adds (a photograph made into WebP) | `lib/courses/builder/prepare.ts` |
+| Publishing: the two packages, made in the browser | `lib/courses/builder/publish.ts`, with `lib/courses/engine/packages.ts` |
 | The working copy and every change an author can make | `lib/courses/builder/draft.ts` |
 | The block library: each kind's name and the parts an author writes | `lib/courses/builder/kinds.ts` |
 | The checks list | `lib/courses/builder/checks.ts` |
 | Block backgrounds: colours, the style the player is given, and reading a course file | `lib/courses/builder/look.ts` |
 | The preview page | `lib/courses/builder/preview.ts`, `app/learn/course-builder/preview/route.ts` |
 | Pictures and recordings to choose from | `lib/courses/builder/media.ts` |
-| Tests | `tests/course-builder.test.ts`, `tests/course-store.test.ts`, `tests/course-builder-courses.test.ts` |
+| Tests | `tests/course-builder.test.ts`, `tests/course-store.test.ts`, `tests/course-builder-courses.test.ts`, `tests/course-builder-files.test.ts` |
 
 ## The course is always valid
 
@@ -34,7 +37,8 @@ same course. The tests hold this.
 The builder saves and opens one file:
 
 ```json
-{ "format": "course-builder", "version": 1, "id": "course-…", "course": { }, "look": { "backgrounds": { "<lesson id>": ["white", "navy"] } } }
+{ "format": "course-builder", "version": 2, "id": "course-…", "course": { }, "look": { "backgrounds": { "<lesson id>": ["white", "navy"] } },
+  "media": { "team-meeting-fed53ccf.webp": { "type": "image/webp", "name": "Team meeting.jpg", "data": "<base64>" } } }
 ```
 
 `id` says which course in Your courses the file belongs to, so opening it again can tell it is the same course. A file
@@ -47,6 +51,12 @@ for #D3E5F3, `navy` for #003865), listed only for lessons that use one. The buil
 without the wrapper. Course files saved before the format had a cover kept the cover in `look`; opening one moves it
 into the course.
 
+`media` holds the author's own files that the course uses, each by its name in the course, with its kind (`type`),
+the name it had on the author's computer (`name`) and its bytes in base64 (`data`). The course names each one as
+`/course-media/in-file/<name>`. A file nothing in the course uses is left out of the download. A version 1 file has no
+`media` and opens as before. Opening a file stops, with a plain message and nothing added, when the course names a file
+the course file does not hold, or when the file holds a kind of file a course cannot hold.
+
 ## From the course file to the web copy and the SCORM file
 
 The course export ([COURSE-ENGINE.md](COURSE-ENGINE.md)) takes the course file as it is:
@@ -56,27 +66,91 @@ npm run course:export -- path/to/<name>.course.json
 ```
 
 It checks the course against the format and the backgrounds against its lessons, and writes `<name>-web.zip` and
-`<name>-scorm12.zip`. The player draws the backgrounds itself when a page gives it the look (`window.COURSE_LOOK`),
-with `backgroundCss()` from `look.ts` as their style. The preview gives the player the look in the same way, so a
-course has the same backgrounds and cover in the preview, the web copy and the SCORM file. A course with no coloured
-block is exported exactly as a course on its own.
+`<name>-scorm12.zip`, with the author's own files inside both. The builder's Publish dialog (below) makes the same two
+files in the browser, from the same code; for the same course they hold the same files, byte for byte.
 
-## Files that are not in the application yet
+The player draws the backgrounds itself when a page gives it the look (`window.COURSE_LOOK`), with `backgroundCss()`
+from `look.ts` as their style. The preview gives the player the look in the same way, so a course has the same
+backgrounds and cover in the preview, the web copy and the SCORM file. A course with no coloured block is exported
+exactly as a course on its own.
 
-The builder keeps nothing on the server, so it cannot take in a photograph, a recording or a document. An author
-chooses from the files the application already serves. A new lesson's spoken introduction, and a new photograph,
-recording or download block, start with an address under `/course-media/to-add/`; the checks list names each one,
-a copy of a photograph block waits for a photograph of its own,
-and the length of a recording that is still to be made is estimated from its words.
+## Your own photographs, recordings and files
+
+An author can use the files the application already serves, or add their own. Each is kept with the course, in this
+browser, and goes inside the course file and both packages. Nothing is sent to a server.
+
+- **Add your own photograph** (a Photograph block, and the course's cover photograph): JPEG, PNG or WebP. The browser
+  makes it into one WebP picture, at most 2,560 pixels wide, and keeps that (a browser that cannot make WebP keeps a
+  JPEG). A photograph is placed only with a description: a dialog asks "Write a description of the photograph for
+  people who cannot see it." and places it once there are words. The course keeps it as a single-size picture
+  (`{ src, alt, width, height, focus? }`, see [COURSE-FORMAT.md](COURSE-FORMAT.md)), which the player draws as one
+  `<img>`.
+- **Add your own recording** (a Recording block, a spoken introduction, the main points read aloud): MP3 or M4A. Its
+  length is read from the file, and the first transcript paragraph is opened for its words.
+- **Add your own file** (a Download block): Word or PDF. A PDF's pages are counted; for a Word document the builder
+  asks for the number of pages. The title starts as the file's name, without its ending.
+
+A file may be up to 20 MB. Once a course's own files come to more than 200 MB, the builder says that the course file
+and the packages will be large. Each file's name in the course is made from its own name and the start of a fingerprint
+of its bytes (`team-meeting-fed53ccf.webp`), so a changed file is a new name. Each button has its own visible label,
+and what happened is said in the status line.
+
+Photographs, recordings and files that are already kept with the course can be chosen again in any block that takes
+that kind: own photographs are listed above the program photographs, own recordings in the list of recordings, and own
+documents in their own list.
+
+The checks list looks at own files as at any other:
+
+- a photograph with no description, a description under 12 characters, one that is the file's name, or one that
+  starts "Image of", "Picture of" or "Photo of";
+- a transcript that looks short for its recording ("The transcript looks short for a 3-minute recording");
+- a download whose title is still the file's name;
+- a file kept with the course that nothing uses ("Remove unused files", in Files, takes them away).
+
+A new lesson's spoken introduction, and a new photograph, recording or download block, start with an address under
+`/course-media/to-add/`; the checks list names each one, a copy of a photograph block waits for a photograph of its
+own, and the length of a recording that is still to be made is estimated from its words. An address that is still to
+be added, or an own file that is not kept with the course, stops publishing until it is put right.
+
+## Files
+
+The Files view lists, in three parts:
+
+- **In this course**: every file kept with the course, with a small picture of it, its kind and size, and where it is
+  used. Each place has **Go to**. Each file has **Replace** (a new file takes its place everywhere it is used; the
+  descriptions and transcripts stay, to be checked) and, when nothing uses it, **Remove**. **Remove unused files**
+  removes every file nothing uses, after a question.
+- **Program photographs**: the photographs the application already serves, and where this course uses them.
+- **From your other courses**: files kept with the author's other courses. **Use in this course** keeps a copy with
+  this course, to choose in a block.
+
+Every button names its file for a screen reader ("Replace Team meeting.jpg", "Use in this course: Cover.png"). The
+view works by keyboard alone, and says what happened in its status line.
+
+## Publish
+
+Publish opens with the checks. Anything that stops publishing (an address still to be added, a file the application
+does not serve, an own file not kept with the course, lesson ids a learning system cannot keep) is listed first, each
+with **Go to**; the other checks are counted, with **Open the checks**. The dialog says how completion works:
+"Completed when a person has finished every lesson. No score is sent." and "In TrainLink, set the course to be
+complete when its status is completed, with no mastery score."
+
+It has three buttons: **Download the web copy**, **Download the TrainLink file (SCORM 1.2)** and **Download the course
+file**. The first two wait, with the reason shown under them, while something stops publishing or while a package is
+being made. Making a package fetches the player's files from the application, adds the course and its own files, and
+zips them in the browser (`lib/courses/builder/publish.ts`, using the same code as `npm run course:export`); its
+progress and the size of each package are said in the dialog's status line. Both packages carry the One DSD header,
+Disability Services Division. The web copy opens by unzipping it and double-clicking `index.html`.
 
 ## The preview
 
-The preview is the application's own player (`public/equity-toolkit-player/`), with its page, style and script as
-they are, given the course being written and its look. The player draws the cover, the short title and the block
-backgrounds. Around it the preview page says in the window's title that it is a preview, leaves out the links to the
-application's other parts, and keeps the player's progress in memory so a preview never changes a person's own place
-in the published course. The player moves focus to itself when
-it draws; the preview page holds that back until somebody uses it, so it never interrupts an author who is typing.
+The preview is the application's own player (`public/equity-toolkit-player/`), with its page, style and script as they
+are, given the course being written and its look. The author's own files are given to it from this browser, as `blob:`
+addresses, so the preview shows them before anything is published. The player draws the cover, the short title and the
+block backgrounds. Around it the preview page says in the window's title that it is a preview, leaves out the links to
+the application's other parts, and keeps the player's progress in memory so a preview never changes a person's own
+place in the published course. The player moves focus to itself when it draws; the preview page holds that back until
+somebody uses it, so it never interrupts an author who is typing.
 
 The same page measures contrast: for a lesson with a coloured block, the builder draws it off screen, opens
 everything a block can hide, and reports any words below 4.5 to 1 (3 to 1 for large words).
@@ -126,12 +200,14 @@ differ from that. A course that was never downloaded shows no marker.
 ## Where courses are kept
 
 In this browser only (`lib/courses/builder/store.ts`), a moment after each change and when the page is left. Nothing
-is sent anywhere. Download the course file to keep a copy or to move a course to another computer.
+is sent anywhere. An author's own files are kept beside the courses rather than inside each one, so a change to the
+words does not rewrite them; they are copied with Make a copy, removed with the course, and written into the course
+file only when it is downloaded. Download the course file to keep a copy or to move a course to another computer.
 
 | Where the page runs | What is kept |
 | --- | --- |
-| A browser with IndexedDB | Every course and its versions, in the `course-builder` store (`courses` and `versions`). |
-| A browser that refuses it (some private windows) | One course, under `course-builder-draft-v1` in local storage. Starting or opening another course asks before it takes that one's place; versions last while the page stays open. |
+| A browser with IndexedDB | Every course and its versions, in the `course-builder` store (`courses` and `versions`), and the files an author adds, in `files`, by course and name. |
+| A browser that refuses it (some private windows) | One course, under `course-builder-draft-v1` in local storage. Starting or opening another course asks before it takes that one's place; versions and own files last while the page stays open, so download the course file before leaving. |
 | A shared device (`useWorkspaceStorage`) | Nothing between visits. The page says so. |
 
 A draft kept by the first version of the builder, under `course-builder-draft-v1`, is moved into Your courses on the
