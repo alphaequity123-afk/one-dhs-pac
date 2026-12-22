@@ -90,6 +90,7 @@ html.rise #rz-menu:hover { background: #ffffff33; }
 .rz-head { padding: 68px 0 72px; background: var(--dhs-navy); color: #fff; }
 .rz-of { margin: 0 0 14px; font-size: 14px; font-style: italic; font-weight: 600; }
 html.rise .rz-head:focus-visible { outline: 3px solid #fff; outline-offset: -6px; box-shadow: none; }
+html.rise .rz-head.rz-landed:focus-visible { outline: 0; }
 html.rise .rz-head h1 { color: #fff; font-size: clamp(32px, 4cqi, 44px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
 html.rise .rz-head h1::after { content: ""; display: block; width: 160px; height: 5px; margin-top: 36px; background: var(--dhs-green); }
 
@@ -104,7 +105,7 @@ html.rise .rz-head h1::after { content: ""; display: block; width: 160px; height
 .rz-block p { margin: 0 0 1em; }
 .rz-block p:last-child { margin-bottom: 0; }
 html.rise .rz-block h2 { margin: 0 0 8px; color: var(--dhs-navy); font-size: clamp(26px, 3cqi, 32px); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; text-wrap: wrap; }
-html.rise .rz-block :is(ul, ol):not(.rz-numbered, .rz-cards, .rz-list) { margin: 0 0 1em; padding-left: 32px; }
+html.rise .rz-block :is(ul, ol):not(.rz-numbered, .rz-cards, .rz-list, .rz-pile-cards) { margin: 0 0 1em; padding-left: 32px; }
 html.rise .rz-block li :is(ul, ol) { margin: 6px 0 0; }
 
 /* Recordings sit on light blue, as in Rise; the controls and the transcript are the player's own. */
@@ -155,10 +156,13 @@ html.rise .rz-tabs [role="tab"][aria-selected="true"] { background: #fff; border
 html.rise .rz-tabs [role="tabpanel"]:focus-visible { outline-offset: -3px; box-shadow: none; }
 
 /* Flip cards on navy: light blue in front, white behind. Each is square, and grows taller when its words need more
-   room (long words, larger text, wider spacing), so nothing spills out of it: no fixed height. */
+   room (long words, larger text, wider spacing), so nothing spills out of it: no fixed height. Its words are never
+   wider than the card: a word too long for the card (text made larger on its own) breaks inside it. Titles are short,
+   so words are not hyphenated. */
 .rz-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 28px; list-style: none; margin: 14px 0; padding: 0; }
 html.rise .rz-cards li { margin: 0; }
-.rz-card { position: relative; display: flex; flex-direction: column; justify-content: center; justify-content: safe center; align-items: center; gap: 14px; aspect-ratio: 1; padding: 26px 22px; background: var(--dhs-light); color: var(--dhs-navy); text-align: center; line-height: 1.3; overflow-wrap: break-word; hyphens: auto; }
+.rz-card { position: relative; display: flex; flex-direction: column; justify-content: center; justify-content: safe center; align-items: center; gap: 14px; aspect-ratio: 1; padding: 26px 22px; background: var(--dhs-light); color: var(--dhs-navy); text-align: center; line-height: 1.3; overflow-wrap: break-word; }
+.rz-card > * { max-width: 100%; }
 .rz-card:hover { background: #e3eef7; }
 .rz-card.rz-turned { background: #fff; }
 html.rise .rz-card p { margin: 0; }
@@ -212,10 +216,14 @@ html.rise .rz-try { margin-top: 18px; }
    pen, or put on one with the pile's button; a card on the wrong pile comes back. */
 .rz-deck { width: min(380px, 100%); margin: 0 auto 30px; text-align: center; }
 .rz-drag { position: relative; padding: 26px 28px; background: #fff; box-shadow: 0 4px 16px #00000014; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+/* While held, the card is drawn smaller round the point it was picked up by and kept inside the window from side to
+   side (rise.ts), so the mark on the pile under it shows round it and the page never grows wider. */
 .rz-drag.rz-dragging { z-index: 3; cursor: grabbing; box-shadow: 0 12px 30px #00000038; }
 .rz-count { margin: 0 0 10px; color: #3d4d5a; font-size: 14px; font-weight: 650; }
 .rz-card-text { margin: 0; color: var(--rz-text); font-size: 17px; font-weight: 600; line-height: 1.5; }
-html.rise .rz-card-text:focus { outline: 0; }
+/* The card's words and "Every card is sorted." take the focus from the page (rise.ts) and are not controls, so they
+   show no focus mark: neither the outline nor the white ring of the focus rule at the top. */
+html.rise .rz-card-text:focus { outline: 0; box-shadow: none; }
 .rz-how { margin: 14px 0 0; color: #3d4d5a; font-size: 15px; }
 /* Room for one line is kept, so the piles do not jump when a message comes and goes. */
 .rz-said { min-height: 1.5em; margin: 12px 0 0; color: var(--dhs-navy); font-size: 15px; font-weight: 600; line-height: 1.5; }
@@ -224,11 +232,13 @@ html.rise .rz-card-text:focus { outline: 0; }
 html.rise .rz-pile button { display: grid; place-items: center; width: 100%; min-height: 160px; padding: 20px; border: 0; border-radius: 0; background: var(--dhs-navy); color: #fff; font-size: 17px; font-weight: 700; line-height: 1.35; text-align: center; box-shadow: 0 4px 16px #00000014; }
 html.rise .rz-pile button:hover:not(:disabled), html.rise .rz-pile.rz-over button { box-shadow: inset 0 0 0 5px var(--dhs-green); background: var(--dhs-navy); }
 html.rise .rz-pile button:disabled { cursor: default; }
+/* The cards on a pile line up with both of its edges, under a small gap (rz-pile-cards is left out of the block lists'
+   indent above). */
 html.rise .rz-pile ul { list-style: none; margin: 10px 0 0; padding: 0; }
 html.rise .rz-pile li { margin: 0 0 8px; padding: 10px 12px; background: #fff; font-size: 15px; line-height: 1.45; }
 .rz-sorted { margin-top: 28px; text-align: center; }
 .rz-sorted p { font-size: 18px; font-weight: 700; color: var(--dhs-navy); }
-html.rise .rz-sorted p:focus { outline: 0; }
+html.rise .rz-sorted p:focus { outline: 0; box-shadow: none; }
 html.rise .rz-again { margin-top: 12px; }
 
 /* Files to download. */
@@ -311,8 +321,9 @@ html.rise :is(.rz-on-band, .rz-impact) a { color: #fff; }
    the card showing, the lesson open and the pile under a dragged card are marked with the theme's highlight colour. */
 @media (forced-colors: active) {
   html.rise .rz-tabs [role="tab"][aria-selected="true"],
-  html.rise .rz-dots button[aria-current],
-  html.rise .rz-pile.rz-over button { outline: 3px solid Highlight; outline-offset: -6px; }
+  html.rise .rz-dots button[aria-current] { outline: 3px solid Highlight; outline-offset: -6px; }
+  /* Outside the pile, so the card held over it cannot cover the mark. */
+  html.rise .rz-pile.rz-over button { outline: 3px solid Highlight; outline-offset: 4px; }
   html.rise .rz-side .rz-list a[aria-current] { outline: 3px solid Highlight; outline-offset: -4px; }
   html.rise .dhs-header nav a[aria-current]::after { forced-color-adjust: none; background: Highlight; }
 }

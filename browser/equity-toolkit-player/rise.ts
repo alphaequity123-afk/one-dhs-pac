@@ -55,7 +55,7 @@ function riseBlock(b: RiseBlock,id: string,l: RiseLesson){
  // "Put in <pile>", which does the same from the keyboard or a screen reader.
  case 'sorting':return `<div class="rz-sort" data-cards="${esc(JSON.stringify(b.cards))}">
  <div class="rz-deck"><div class="rz-drag"><p class="rz-count"></p><p class="rz-card-text" tabindex="-1"></p></div><p class="rz-how">Choose the pile this card belongs in.</p><p class="rz-said" role="status"></p></div>
- <div class="rz-piles" role="group" aria-label="Piles">${b.piles.map((p,k)=>`<div class="rz-pile"><button data-pile="${k}"><span class="rz-hidden">Put in </span>${riseInline(p)}</button><ul aria-label="${esc(p)}"></ul></div>`).join('')}</div>
+ <div class="rz-piles" role="group" aria-label="Piles">${b.piles.map((p,k)=>`<div class="rz-pile"><button data-pile="${k}"><span class="rz-hidden">Put in </span>${riseInline(p)}</button><ul class="rz-pile-cards" aria-label="${esc(p)}"></ul></div>`).join('')}</div>
  <div class="rz-sorted" hidden><p tabindex="-1">Every card is sorted.</p><button class="rz-again">Start again</button></div></div>`;
  case 'continue':return '';
  case 'attachment':return `<a class="rz-file" href="${esc(b.href)}" download><span class="rz-file-name">${esc(b.name)}</span><span class="rz-file-about">${b.type==='Word'?'Word document':'PDF'}, ${b.pages} ${b.pages===1?'page':'pages'}</span><span class="rz-file-get">Download</span></a>`;
@@ -104,7 +104,8 @@ function riseLesson(n: number){
  const also=(l.atWork.also||[]).map(x=>x.href==='/minnesota-communities'?'<a href="#briefs">Cultural briefs</a>':external(x.label,x.href)).join('');
  const next=n<lessons.length?`<a class="rz-next-lesson" href="#lesson-${n+1}"><span>Next lesson</span>${esc(lessons[n].title)}</a>`:'<a class="rz-next-lesson" href="#overview"><span>This is the last lesson</span>Back to the course overview</a>';
  // The Lessons button comes just before the list it shows, so the list follows it in the tab order on every screen.
- // "Skip to content" goes to the lesson's own header (#rz-lesson), past the list of lessons (app.ts).
+ // "Skip to content" goes to the lesson's own header (#rz-lesson), past the list of lessons, and so does the focus when
+ // a lesson opens (app.ts), so the next Tab reaches the lesson's first control.
  setView(l.title,`<div class="rz-shell" id="rz-shell">
  <div class="rz-tools"><button id="rz-menu" aria-controls="rz-side" aria-expanded="true">Lessons</button></div>
  <aside class="rz-side" id="rz-side" aria-label="Course"><div class="rz-side-head"><a class="rz-side-title" href="#overview">${esc(course.title)}</a><div id="rz-progress">${riseProgress()}</div></div>
@@ -192,7 +193,7 @@ function riseSortChoose(box: HTMLElement,pile: number){
  * Dragging the card onto a pile with a mouse, a finger or a pen (pointer events). Letting go over a pile does exactly
  * what that pile's button does; anywhere else, or with Escape, the card goes back to the deck.
  */
-let riseHeld: {box: HTMLElement,card: HTMLElement,pointer: number,x: number,y: number,top: number,lastX: number,lastY: number,moved: boolean,over: number,frame: number} | null=null;
+let riseHeld: {box: HTMLElement,card: HTMLElement,pointer: number,x: number,y: number,top: number,lastX: number,lastY: number,moved: boolean,over: number,frame: number,left: number,width: number,scale: number} | null=null;
 /** Set for the moment after a drag, so a click the browser sends on release cannot also press a pile's button. */
 let riseDragged=false;
 /** The number of the pile whose box (as getBoundingClientRect gives it) holds a point on the screen, or -1. */
@@ -207,7 +208,12 @@ function riseDragStart(e: PointerEvent){
  e.preventDefault();
  card.setPointerCapture(e.pointerId);
  card.classList.remove('rz-return');
- riseHeld={box,card,pointer:e.pointerId,x:e.clientX,y:e.clientY,top:scrollY,lastX:e.clientX,lastY:e.clientY,moved:false,over:-1,frame:0};
+ // Once it moves, the card is drawn smaller round the point it was picked up by, so it is narrower than the
+ // narrowest pile and the mark on the pile under it shows round it. The point picked up stays under the pointer.
+ const at=card.getBoundingClientRect(),narrowest=Math.min(...$$('.rz-pile',box).map(p=>p.getBoundingClientRect().width));
+ const scale=Math.round(Math.min(1,Math.max(0.5,(narrowest-48)/at.width))*1000)/1000;
+ card.style.transformOrigin=`${e.clientX-at.left}px ${e.clientY-at.top}px`;
+ riseHeld={box,card,pointer:e.pointerId,x:e.clientX,y:e.clientY,top:scrollY,lastX:e.clientX,lastY:e.clientY,moved:false,over:-1,frame:0,left:at.left,width:at.width,scale};
 }
 function riseDragMove(e: PointerEvent){
  const held=riseHeld;if(!held||e.pointerId!==held.pointer)return;
@@ -217,9 +223,14 @@ function riseDragMove(e: PointerEvent){
  if(!held.moved){held.moved=true;held.card.classList.add('rz-dragging');held.frame=requestAnimationFrame(riseDragScroll)}
  risePlace(held);
 }
-/** Keeps the card under the pointer and marks the pile it is over. */
+/**
+ * Keeps the card under the pointer and marks the pile it is over. From side to side the card stops at the edges of the
+ * window, so the page never grows wider while it is held (the pile is still the one under the pointer).
+ */
 function risePlace(held: NonNullable<typeof riseHeld>){
- held.card.style.transform=`translate(${held.lastX-held.x}px,${held.lastY-held.y+scrollY-held.top}px)`;
+ const {x,left,width,scale}=held,grip=x-left,room=document.documentElement.clientWidth;
+ const across=Math.min(Math.max(held.lastX-x,-left-grip*(1-scale)),room-left-grip-scale*(width-grip));
+ held.card.style.transform=`translate(${across}px,${held.lastY-held.y+scrollY-held.top}px) scale(${scale})`;
  const piles=$$('.rz-pile',held.box),over=risePileAt(piles.map(p=>p.getBoundingClientRect()),held.lastX,held.lastY);
  if(over!==held.over){piles.forEach((p,k)=>p.classList.toggle('rz-over',k===over));held.over=over}
 }

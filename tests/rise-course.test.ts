@@ -403,6 +403,13 @@ describe("what a reader sees in each Rise block, as rise.ts draws it", () => {
     expect(rule).toContain("justify-content: safe center;");
     expect(rule).not.toMatch(/(?:^|[ ;])(?:min-)?height:/);
     expect(look).not.toMatch(/\.rz-card\b[^{]*\{[^}]*(?:^|[ ;])(?:min-)?height:/m);
+    // The card centres its words (align-items: center), which sizes each to its longest word: with text made larger on
+    // its own (200%), "Professional's" was wider than the card and stuck out of it. Capped at the card's width, a word
+    // too long for it breaks inside it (overflow-wrap). Titles are not hyphenated ("perspec- tives").
+    expect(rule).toContain("align-items: center;");
+    expect(rule).toContain("overflow-wrap: break-word;");
+    expect(look).toMatch(/\n\.rz-card > \* \{ max-width: 100%; \}/);
+    expect(look).not.toMatch(/hyphens:\s*auto/);
   });
 
   it("draws nothing in a Rise block that Rise does not have, apart from the player's own controls", () => {
@@ -481,6 +488,34 @@ describe("sorting: a card goes on a pile by the pile's button or by dragging it 
     expect(transitions.some(r => r.includes(".rz-drag.rz-return"))).toBe(true);
   });
 
+  it("lines up the cards on a pile with both of its edges, under a small gap", () => {
+    for (const { title, block, html } of sorts) {
+      for (const pile of block.piles) expect(html, title).toContain(`<ul class="rz-pile-cards" aria-label="${pile}"></ul>`);
+    }
+    // The block lists' indent (padding-left: 32px, margin under) is more specific than any one list's own rule, so every
+    // list rise.ts draws with its own look is left out of it by its class. The cards on a pile were pushed 32px in.
+    const general = /html\.rise \.rz-block :is\(ul, ol\):not\(([^)]*)\) \{[^}]*padding-left: 32px;/.exec(look)?.[1] ?? "";
+    const own = [...new Set([...script.matchAll(/<(?:ul|ol) class="([\w-]+)"/g)].map(m => m[1]))];
+    expect(own).toEqual(expect.arrayContaining(["rz-numbered", "rz-cards", "rz-list", "rz-pile-cards"]));
+    for (const name of own) expect(general.split(/,\s*/), name).toContain(`.${name}`);
+    expect(look).toMatch(/html\.rise \.rz-pile ul \{ list-style: none; margin: 10px 0 0; padding: 0; \}/);
+  });
+
+  it("shows no focus mark on the words that take the focus when a card is sorted or the activity starts again", () => {
+    // The focus rule at the top draws an outline and a white ring (box-shadow). A rule that takes the outline away from
+    // something focused from the page must take the ring away too, or a white frame is left round "Every card is
+    // sorted." on the light blue; only a rule with its own :focus-visible look keeps the ring.
+    expect(look).toMatch(/html\.rise :focus-visible \{[^}]*box-shadow: 0 0 0 5px #fff;/);
+    const hiding = [...look.matchAll(/\n([^{}\n]+):focus \{([^}]*)\}/g)].filter(m => /outline: 0;/.test(m[2]));
+    expect(hiding.map(m => m[1])).toEqual(expect.arrayContaining(["html.rise .rz-card-text", "html.rise .rz-sorted p"]));
+    for (const [, selector, rule] of hiding) {
+      if (look.includes(`${selector}:focus-visible {`)) continue;
+      expect(rule, selector).toContain("box-shadow: none;");
+    }
+    expect(script).toMatch(/const done=\$\('\.rz-sorted',box\);done\.hidden=false;\$\('p',done\)\.focus\(\);/);
+    expect(script).toMatch(/riseSortStart\(box\);\$\('\.rz-card-text',box\)\.focus\(\)/);
+  });
+
   it("reads out a status line again when the same words come twice", () => {
     const timers: Array<() => void> = [];
     const player = loadRisePlayer(course, { setTimeout: (run: () => void) => timers.push(run), clearTimeout: () => {} });
@@ -522,9 +557,11 @@ describe("sorting: a card goes on a pile by the pile's button or by dragging it 
     const captured = new Set<number>();
     const box = element(), deck = element(), said = element(), sorted = element({ hidden: true }), done = element();
     const named: Record<string, ReturnType<typeof element>> = { ".rz-deck": deck, ".rz-said": said, ".rz-sorted": sorted, ".rz-count": element(), ".rz-card-text": element(), p: done };
-    const piles = block.piles.map((_, k) => element({ getBoundingClientRect: () => ({ left: k * 200, right: k * 200 + 180, top: 300, bottom: 460 }) }));
+    const piles = block.piles.map((_, k) => element({ getBoundingClientRect: () => ({ left: k * 200, right: k * 200 + 180, top: 300, bottom: 460, width: 180 }) }));
     const lists = block.piles.map(() => element()), buttons = block.piles.map(() => element());
+    // The card is 380 wide at (20, 40) in a window 1000 wide; picked up at (100, 100), it is held 80 from its left.
     const card = element({
+      getBoundingClientRect: () => ({ left: 20, top: 40, right: 400, bottom: 157, width: 380, height: 117 }),
       closest: (selector: string) => (selector === ".rz-drag" ? card : selector === ".rz-sort" ? box : null),
       setPointerCapture: (id: number) => captured.add(id), hasPointerCapture: (id: number) => captured.has(id), releasePointerCapture: (id: number) => captured.delete(id),
     });
@@ -532,6 +569,7 @@ describe("sorting: a card goes on a pile by the pile's button or by dragging it 
     const player = loadRisePlayer(course, {
       $: (selector: string) => named[selector], $$: (selector: string) => all[selector],
       scrollY: 0, innerHeight: 800, scrollBy: () => {}, requestAnimationFrame: () => 1, cancelAnimationFrame: () => {},
+      document: { documentElement: { clientWidth: 1000 } },
       setTimeout: (run: () => void) => { run(); return 0; }, clearTimeout: () => {},
     });
     box.dataset.cards = JSON.stringify(block.cards);
@@ -542,9 +580,9 @@ describe("sorting: a card goes on a pile by the pile's button or by dragging it 
       player.riseDragStart(pointer(100, 100));
       player.riseDragMove(pointer(x, y));
       const over = piles.map(p => p.classList.contains("rz-over"));
-      const moved = card.style.transform;
+      const moved = card.style.transform, origin = (card.style as Record<string, string>).transformOrigin;
       player.riseDragEnd(pointer(x, y), true);
-      return { over, moved };
+      return { over, moved, origin };
     };
     return { player, box, said, lists, piles, card, captured, sorted, drag, focused: () => focused };
   }
@@ -555,7 +593,10 @@ describe("sorting: a card goes on a pile by the pile's button or by dragging it 
     const byDrag = page(block), byButton = page(block);
     // Card 1 ("Actions are listed, but no one is assigned responsibility.") belongs in "Not a real plan" (pile 1).
     const first = byDrag.drag(90, 380);
-    expect(first.moved).toBe("translate(-10px,280px)");
+    // Held, the card is drawn at half its size round the point it was picked up by (the piles are 180 wide, so
+    // (180 - 48) / 380 would be smaller still; half is the least), so the mark on the pile under it shows round it.
+    expect(first.moved).toBe("translate(-10px,280px) scale(0.5)");
+    expect(first.origin).toBe("80px 60px");
     expect(first.over).toEqual([true, false]);
     expect(byDrag.box.dataset.at).toBe("1");
     expect(byDrag.lists[0].items).toEqual(["<li>Actions are listed, but no one is assigned responsibility.</li>"]);
@@ -573,6 +614,10 @@ describe("sorting: a card goes on a pile by the pile's button or by dragging it 
     expect(byDrag.said.innerHTML).toBe("This card goes in another pile.");
     expect(byDrag.said.innerHTML).toBe(byButton.said.innerHTML);
     expect(byDrag.card.classList.contains("rz-return")).toBe(true);
+    // Pulled past either side of the window, the card stops at its edge (0 and 1000), so the page never grows wider:
+    // its left edge is 20 + 80 + x - 0.5 * 80, its right edge that and 0.5 * 380.
+    expect(byDrag.drag(1400, 380).moved).toBe("translate(750px,280px) scale(0.5)");
+    expect(byDrag.drag(-600, 380).moved).toBe("translate(-60px,280px) scale(0.5)");
     // Let go over no pile, or barely moved (a press, not a drag): nothing is sorted.
     byDrag.drag(190, 380);
     byDrag.drag(102, 103);
@@ -634,6 +679,14 @@ describe("a lesson page and the cover, as rise.ts draws them", () => {
     expect(app).toContain("const skipTarget=(): HTMLElement=>document.getElementById('rz-lesson')??$('#main');");
     expect(app).toMatch(/\.skip'\)!\.onclick=e=>\{e\.preventDefault\(\);const to=skipTarget\(\);to\.focus\(\);to\.scrollIntoView\(\)\}/);
     expect(app).toMatch(/if\(location\.hash==='#main'\)\{[^}]*skipTarget\(\)\.focus\(\);return\}/);
+    // A lesson opened (Next lesson, the list of lessons, a reload) puts the focus where the skip link does, so the next
+    // Tab reaches the lesson's first control; with the focus on the main area it took 17 Tabs, past every lesson link.
+    const route = /^function route\(\)\{[\s\S]*?\n\}\n/m.exec(app)?.[0] ?? "";
+    expect(route).toContain("skipTarget().focus({preventScroll:true});");
+    expect(route).not.toContain("$('#main').focus(");
+    // Opened afresh, the header shows no mark until the focus moves; moved there from the keyboard later, it does.
+    expect(app).toMatch(/\nroute\(\);\n(?:\/\/[^\n]*\n)*\{const to=skipTarget\(\);to\.classList\.add\('rz-landed'\);to\.addEventListener\('blur',\(\)=>to\.classList\.remove\('rz-landed'\),\{once:true\}\)\}/);
+    expect(look).toMatch(/html\.rise \.rz-head\.rz-landed:focus-visible \{ outline: 0; \}/);
     // Only the Rise copy draws #rz-lesson; One DHS's player has no element with that id.
     expect(app.match(/rz-lesson/g)).toHaveLength(1);
     expect(readFileSync("public/equity-toolkit-player/index.html", "utf8")).not.toContain("rz-lesson");
@@ -674,6 +727,8 @@ describe("a lesson page and the cover, as rise.ts draws them", () => {
       expect(at, selector).toBeGreaterThan(-1);
       expect(forced.slice(at).split("}")[0], selector).toContain("outline: 3px solid Highlight;");
     }
+    // The pile's mark is outside it, where the card held over the pile cannot cover it.
+    expect(forced).toMatch(/html\.rise \.rz-pile\.rz-over button \{ outline: 3px solid Highlight; outline-offset: 4px; \}/);
   });
 });
 

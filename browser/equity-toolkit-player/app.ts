@@ -280,7 +280,9 @@ function route(){
  else if(match?.[1]==='lesson'){const n=Math.min(lessonsShown().length,Math.max(1,+match[2]));if(window.RISE_COURSE)riseLesson(n);else lesson(n)}
  else if(window.RISE_COURSE)riseCover();
  else overview();
- $('#main').focus({preventScroll:true});
+ // The focus goes where "Skip to content" goes: on One DSD's lessons the lesson's own header, so the next Tab reaches
+ // the lesson's first control, not the list of lessons; everywhere else the main area.
+ skipTarget().focus({preventScroll:true});
  const returning=hash==='#briefs'&&previous.startsWith('#brief/');
  window.scrollTo({top:returning?listScroll:0,behavior:'instant'});
  if(returning&&listScroll)$$<HTMLAnchorElement>('.tile').find(x=>x.hash===previous)?.focus({preventScroll:true});
@@ -290,6 +292,10 @@ if(window.RISE_COURSE)riseWire($('#view'));
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('hashchange',route);window.addEventListener('pagehide',stopAudio);
 route();
+// Opened afresh on a lesson (a reload or a saved address), the page has put the focus on the lesson's header, for
+// screen readers and the next Tab, but shows no mark round it until the focus moves (rise.css): browsers mark any focus
+// a script moves before the first click or key. Moved there from the keyboard later, by a link or the skip link, it is marked.
+{const to=skipTarget();to.classList.add('rz-landed');to.addEventListener('blur',()=>to.classList.remove('rz-landed'),{once:true})}
 
 function introduction(b: Brief){
  const item=(window.INTRODUCTIONS||{})[b.slug];if(!item)return '';
