@@ -107,7 +107,8 @@ describe("pages moved from the original One DSD app (zone retirement phase 1)", 
       expect(served, unit).not.toContain("<svg");
       expect(served, unit).not.toMatch(pictograph);
     }
-    for (const name of ["index.html", "app.js", "style.css", "course-data.js", "briefs.js", "readings.js", "topics.js"]) {
+    // rise.js, rise.css and course-data-rise.js are One DSD's Rise copy of the course (tests/rise-course.test.ts).
+    for (const name of ["index.html", "app.js", "style.css", "course-data.js", "briefs.js", "readings.js", "topics.js", "rise.js", "rise.css", "course-data-rise.js"]) {
       expect(file(name), name).not.toContain("<svg");
       expect(file(name), name).not.toMatch(pictograph);
     }
