@@ -16,9 +16,20 @@ All three use the same player, so a change to the player or to a lesson reaches 
 npm run course:export -- equity-analysis-toolkit
 ```
 
-The name is the course's file in `data/courses/`, without `.json`. Both zips are written to `dist/courses/`, which is
-not kept in git. The course is checked first: if something is missing or does not fit the format, the export stops and
-says what and where.
+The name is the course's file in `data/courses/`, without `.json`. A course written in the course builder is exported
+from the file the builder saved:
+
+```
+npm run course:export -- path/to/<name>.course.json
+```
+
+Both zips are written to `dist/courses/`, which is not kept in git, named after the course (`<name>`). The course is
+checked first: if something is missing or does not fit the format, the export stops and says what and where.
+
+A course file from the builder also holds block backgrounds. They come through to both packages: the page loads
+`course-copy/look.js`, which gives the player the backgrounds, and `course-copy/look.css`, their style. The builder's
+preview gives the player the same two things, so the course looks the same in all three. A course with no coloured
+block is exported exactly as a course on its own.
 
 To take the exported course in a browser from start to finish, and check it for accessibility:
 
@@ -26,7 +37,8 @@ To take the exported course in a browser from start to finish, and check it for 
 node scripts/courses/check-packages.mjs equity-analysis-toolkit
 ```
 
-This needs Playwright, axe-core and `unzip`; the top of the script says how to point to them. It opens the SCORM file
+For a course file from the builder, give the same `<name>`. This needs Playwright, axe-core and `unzip`; the top of
+the script says how to point to them. It opens the SCORM file
 with a small stand-in for a learning system. **That is not TrainLink.** Try each new package on a TrainLink test course
 before people use it.
 
@@ -57,28 +69,20 @@ In TrainLink, set the course to be complete when its status is completed, with n
 | Part | Where |
 | --- | --- |
 | Exporter | `scripts/courses/export.ts`, `scripts/courses/package/` |
+| Block backgrounds and reading a builder's course file | `lib/courses/builder/look.ts` |
 | SCORM 1.2 and saving | `browser/course-copy/scorm.ts`, `browser/course-copy/copy.ts` |
 | Player | `browser/equity-toolkit-player/app.ts` |
-| Tests | `tests/course-export.test.ts`, `tests/course-scorm.test.ts`, `tests/course-copy.test.ts` |
+| Tests | `tests/course-export.test.ts`, `tests/course-scorm.test.ts`, `tests/course-copy.test.ts`, `tests/course-look.test.ts` |
 
-## Proposal: the screens for writing a course
+## Writing a course
 
-Not built. What an author would see, in order:
+Courses are written in the course builder, `/learn/course-builder` ([COURSE-BUILDER.md](COURSE-BUILDER.md)). It saves a
+course file, and the export takes that file as it is (above).
 
-1. **Courses.** A list of courses, each with its state: draft, in review or published. Start a new one or copy one.
-2. **About the course.** Title, summary, what people will learn, and the cover picture with its description.
-3. **Outline.** Sections and lessons. Add, rename and reorder them.
-4. **Lesson.** The lesson as learners see it. Add a block from a short list, such as text, photograph, flip cards,
-   steps, sorting or question, and type in place. Upload a recording and its transcript together.
-5. **Check.** A list of what still needs attention, such as a missing transcript or picture description. Each item
-   opens the place to fix it.
-6. **Review.** A link for a reviewer to read the course and leave comments beside each block.
-7. **Publish.** Show it in the application, download the web copy, or download the SCORM file.
+Still to decide:
 
-Needed from the owner before this starts:
-
-- A name for the engine, and the look of these screens.
 - Who may write a course, who reviews it and who may publish it.
-- Whether every course needs a spoken introduction. The format requires one for each lesson today.
 - Whether each course carries the One DSD header, or some carry One DHS.
-- The first course to write with it.
+
+Still to change: a spoken introduction is optional for each lesson. The format still asks for one in every lesson, so
+a lesson without its recording cannot be exported yet.

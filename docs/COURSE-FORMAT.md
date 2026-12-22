@@ -23,7 +23,9 @@ tests stop when it does not match the JSON.
 ## What a course holds
 
 `title`, `summary`, `description`, `outcomes`, `sources`, `sections` and `lessons`. Optional: `shortTitle`, shown on the
-cover and beside the lessons, and `cover`, the picture on the first page.
+cover and beside the lessons, and `cover`, the picture on the first page: one file (`src`, `alt`, `width`, `height`),
+or a photograph in several sizes as an image block holds one (`base`, `alt`, `width`, `height` and `focus`), which is
+what the course builder chooses.
 
 ## What a lesson holds
 

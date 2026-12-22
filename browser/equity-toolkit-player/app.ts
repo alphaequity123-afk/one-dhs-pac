@@ -15,7 +15,16 @@ const lessonURL=(n: number)=>'#lesson-'+n,analysisURL=(n: number)=>'#analysis-'+
 const lengthOf=(t: number)=>{const m=Math.floor(t/60),s=t%60;return [m?m+(m===1?' minute':' minutes'):'',s?s+(s===1?' second':' seconds'):''].filter(Boolean).join(' ')};
 const checked=()=>L.filter(l=>state.completed[l.id]).length;
 const resume=()=>`<a class="primary" href="#lesson-${state.lesson}">${state.started||Object.keys(state.clip).length?'Resume course':'Start course'}</a>`;
-const hero=()=>C.cover?`<img class="hero" src="${esc(at(C.cover.src))}" alt="${esc(C.cover.alt)}" width="${C.cover.width}" height="${C.cover.height}" fetchpriority="high">`:'';
+/** The cover: one picture file, or a photograph kept in several sizes, from which the browser picks the one that suits the screen. */
+const hero=()=>{
+ const c=C.cover;if(!c)return '';
+ const size=`alt="${esc(c.alt)}" width="${c.width}" height="${c.height}" fetchpriority="high"`;
+ if('src' in c)return `<img class="hero" src="${esc(at(c.src))}" ${size}>`;
+ const base=esc(at(c.base));
+ return `<img class="hero" src="${base}-1600.webp" srcset="${[960,1600,2560].map(w=>`${base}-${w}.webp ${w}w`).join(', ')}" sizes="(max-width: 960px) 100vw, 60vw" ${size}${c.focus?` style="object-position:${c.focus}"`:''}>`;
+};
+/** A block's background, when the page gives the player a look beside the course (lib/courses/builder/look.ts). */
+const tone=(l: Lesson,i: number)=>{const t=window.COURSE_LOOK?.backgrounds[l.id]?.[i];return t==='blue'||t==='navy'?' bg-'+t:''};
 /** Pages of the application that are also part of this page, so a link to one stays here. */
 const routes: Record<string, string>={[P?P.home:'/learn/equity-toolkit']:'#overview',...(C.full?{'/equity-review/toolkit':'#analysis-1'}:{}),...(B.length?{'/minnesota-communities':'#briefs'}:{})};
 const external=(label: string,href: string)=>routes[href]?`<a href="${routes[href]}">${esc(label)}</a>`:`<a href="${esc(href.startsWith('/')?site+href:href)}" target="_blank" rel="noopener noreferrer">${esc(label)}${href.startsWith("/")?" (optional · One DSD)":""}</a>`;
@@ -123,7 +132,7 @@ function band(p: Photo){
 function lesson(n: number){
  activeLesson=n;state.started=true;state.lesson=n;persist();
  const l=L[n-1],isDone=()=>Boolean(state.completed[l.id]);
- const blocks=l.blocks.map((b,i)=>`<section class="learning-block kind-${b.kind}" tabindex="-1">${renderBlock(b,i,n)}</section>`).join('');
+ const blocks=l.blocks.map((b,i)=>`<section class="learning-block kind-${b.kind}${tone(l,i)}" tabindex="-1">${renderBlock(b,i,n)}</section>`).join('');
  setView(l.title,`<div class="shell">
  <aside class="sidebar" id="sidebar"><a class="sidehead" href="#overview"><div class="sidelabel">${esc(courseName)}<div id="prog">${progress()}</div></div></a><nav id="lesson-nav" aria-label="Lesson navigator">${lessonList()}</nav></aside>
  <div class="lesson-main"><div class="toolbar"><button id="menu" aria-controls="sidebar" aria-expanded="true">Lessons</button><a href="#overview">Course overview</a></div>

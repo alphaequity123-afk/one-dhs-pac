@@ -48,6 +48,9 @@ const http = `http://127.0.0.1:${server.address().port}`;
 const file = pathToFileURL(work).href;
 const browser = await chromium.launch();
 const course = JSON.parse(readFileSync(join(work, "web/course-copy/course-data.js"), "utf8").replace(/^window\.COURSE = /, "").replace(/;\n$/, ""));
+// A course written in the course builder may carry block backgrounds (docs/COURSE-ENGINE.md).
+const lookFile = join(work, "web/course-copy/look.js");
+const look = existsSync(lookFile) ? JSON.parse(readFileSync(lookFile, "utf8").replace(/^window\.COURSE_LOOK = /, "").replace(/;\n$/, "")) : { backgrounds: {} };
 const total = course.lessons.length, half = Math.ceil(total / 2);
 let checks = 0;
 const ok = (value, message) => { checks++; assert.ok(value, message); };
@@ -70,6 +73,8 @@ async function takeLesson(page, view, n) {
   const lesson = course.lessons[n - 1], at = `lesson ${n}`;
   await view.locator("h1", { hasText: lesson.title }).waitFor();
   same(await view.locator(".learning-block").count(), lesson.blocks.length, `${at}: every block is drawn`);
+  const tones = look.backgrounds[lesson.id] ?? [];
+  same(await view.locator(".learning-block").evaluateAll(blocks => blocks.map(b => b.className.match(/\bbg-(blue|navy)\b/)?.[1] ?? "white")), lesson.blocks.map((_, i) => tones[i] ?? "white"), `${at}: every block on its background`);
 
   // Recordings: each loads at its stated length, plays, pauses and has its transcript.
   for (const details of await view.locator("details.more-audio").all()) await details.locator("summary").first().click();

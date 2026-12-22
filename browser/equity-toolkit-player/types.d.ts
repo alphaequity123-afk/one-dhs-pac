@@ -70,9 +70,16 @@ interface CourseCopy {
   save(state: PlayerState): void;
 }
 
+/**
+ * Block backgrounds beside a course: for each lesson that uses them, one for every block ("white", "blue" or "navy").
+ * The builder's preview and an exported copy give it (lib/courses/builder/look.ts); the application's page does not.
+ */
+interface CourseLook { backgrounds: Record<string, string[]> }
+
 interface Window {
   COURSE: Course;
   COURSE_COPY?: CourseCopy;
+  COURSE_LOOK?: CourseLook;
   /** The application's cultural briefs; a downloaded copy of a course has none. */
   BRIEFS?: Brief[];
   READINGS: Record<string, Reading[]>;

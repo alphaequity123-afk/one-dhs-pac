@@ -54,19 +54,43 @@ describe("Opening and saving a course in the builder", () => {
     expect(JSON.stringify(saved)).toBe(JSON.stringify(expected));
   });
 
-  it("keeps the cover and each block's background beside the course, and reads them back", () => {
+  it("keeps the cover in the course and each block's background beside it, and reads them back", () => {
     let draft = everyKind();
     const lesson = draft.course.lessons[0];
     draft = must(draft, { type: "background", lesson: lesson.id, block: lesson.blocks[1].key, value: "navy" });
     draft = must(draft, { type: "background", lesson: lesson.id, block: lesson.blocks[3].key, value: "blue" });
-    draft = must(draft, { type: "cover", photo: { base: "/equity-toolkit-player/photos/lesson-01", alt: "A team reviews a proposal together.", width: 3840, height: 2560 } });
+    const cover = { base: "/equity-toolkit-player/photos/lesson-01", alt: "A team reviews a proposal together.", width: 3840, height: 2560 };
+    draft = must(draft, { type: "cover", photo: cover });
+    draft = must(draft, { type: "set", target: { at: "course" }, path: ["shortTitle"], value: "New colleagues" });
     const file = JSON.parse(JSON.stringify(toFile(draft)));
     expect(courseSchema.safeParse(file.course).success).toBe(true);
     expect(JSON.stringify(file.course)).not.toMatch(/background|"key"/);
+    // The format has a place for the cover and the short title, so they are part of the course, where a reader of the file expects them.
+    expect(file.course.cover).toEqual(cover);
+    expect(Object.keys(file.course).slice(0, 4)).toEqual(["title", "shortTitle", "cover", "summary"]);
+    expect(file.look).toEqual({ backgrounds: { [lesson.id]: draft.course.lessons[0].blocks.map((_, i) => i === 1 ? "navy" : i === 3 ? "blue" : "white") } });
     const reopened = open(file);
     expect(reopened.course.lessons[0].blocks.map(entry => entry.background)).toEqual(draft.course.lessons[0].blocks.map(entry => entry.background));
-    expect(reopened.cover).toEqual(draft.cover);
+    expect(reopened.course.cover).toEqual(cover);
     expect(toFile(reopened)).toEqual(toFile(draft));
+    // The cover's description is edited where it is; an empty short title is taken away.
+    draft = must(draft, { type: "set", target: { at: "course" }, path: ["cover", "alt"], value: "Two colleagues read a proposal at a table." });
+    expect(toCourse(draft).cover?.alt).toBe("Two colleagues read a proposal at a table.");
+    draft = must(draft, { type: "set", target: { at: "course" }, path: ["shortTitle"], value: undefined });
+    expect("shortTitle" in toCourse(draft)).toBe(false);
+    expect(refused(draft, { type: "set", target: { at: "course" }, path: ["cover", "alt"], value: "" })).toMatch(/words/);
+    expect("cover" in toCourse(must(draft, { type: "cover", photo: undefined }))).toBe(false);
+  });
+
+  it("opens a course file whose cover was kept beside the course, and keeps it in the course", () => {
+    const draft = newCourse("Earlier file");
+    const cover = { base: "/equity-toolkit-player/photos/lesson-02", alt: "People talk around a meeting table.", width: 3840, height: 2560 };
+    const earlier = { format: FILE_FORMAT, version: 1, course: toCourse(draft), look: { cover, backgrounds: {} } };
+    const reopened = open(earlier);
+    expect(reopened.course.cover).toEqual(cover);
+    expect(toFile(reopened).look).toEqual({ backgrounds: {} });
+    // The Toolkit course comes with its own cover picture, one file, and keeps it.
+    expect(open(toolkit).course.cover).toEqual(toolkit.cover);
   });
 
   it("refuses a file that is not a course, and says why", () => {

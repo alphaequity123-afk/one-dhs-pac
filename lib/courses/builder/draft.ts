@@ -1,8 +1,8 @@
 /**
  * The course builder's working copy of a course, and every change an author can make to it.
  *
- * The working copy is the course itself, in the format of lib/courses/schema.ts, with two things beside it that the
- * format has no place for: the cover photograph and each block's background (the "look"). Every change goes through
+ * The working copy is the course itself, in the format of lib/courses/schema.ts, with one thing beside it that the
+ * format has no place for: each block's background (the "look", lib/courses/builder/look.ts). Every change goes through
  * `apply`, which makes the change on a copy and keeps it only when the course still fits the format. So there is one
  * place that guarantees the promise the builder makes: whatever is on the screen can be saved as a valid course.
  *
@@ -12,9 +12,9 @@
  */
 import { z } from "zod";
 import { course as courseSchema, photo as photoSchema, type Block, type Course, type Lesson, type Photo, type Recording } from "@/lib/courses/schema";
+import { FILE_FORMAT, readCourseFile, type Background, type Look } from "./look";
 
-export const BACKGROUNDS = ["white", "blue", "navy"] as const;
-export type Background = (typeof BACKGROUNDS)[number];
+export { BACKGROUNDS, FILE_FORMAT, type Background } from "./look";
 export type Kind = Block["kind"];
 
 /** A block in the working copy: `key` names it while the builder is open and is never saved. */
@@ -23,18 +23,16 @@ export type DraftLesson = Omit<Lesson, "blocks"> & { blocks: DraftBlock[] };
 export type DraftCourse = Omit<Course, "lessons"> & { lessons: DraftLesson[] };
 export type Draft = {
   course: DraftCourse;
-  cover?: Photo;
   /** The lessons' order when a course with a step-to-lesson table was opened, to notice when that table needs review. */
   openedOrder?: string[];
 };
 
 /** What the builder saves and opens: the course, and the look beside it. */
-export const FILE_FORMAT = "course-builder";
 export type CourseFile = {
   format: typeof FILE_FORMAT;
   version: 1;
   course: Course;
-  look: { cover?: Photo; backgrounds: Record<string, Background[]> };
+  look: Look;
 };
 
 /** Where a picture, recording or download will be once somebody adds the file. The checks list names each one. */
@@ -163,38 +161,53 @@ export function toCourse(draft: Draft): Course {
 export function toFile(draft: Draft): CourseFile {
   const backgrounds: Record<string, Background[]> = {};
   for (const l of draft.course.lessons) if (l.blocks.some(b => b.background !== "white")) backgrounds[l.id] = l.blocks.map(b => b.background);
-  return { format: FILE_FORMAT, version: 1, course: toCourse(draft), look: { ...(draft.cover ? { cover: draft.cover } : {}), backgrounds } };
+  return { format: FILE_FORMAT, version: 1, course: toCourse(draft), look: { backgrounds } };
 }
 
-const COURSE_FIELDS = new Set(["title", "summary", "description", "outcomes", "sources", "sections", "lessons"]);
+const COURSE_FIELDS = new Set(["title", "shortTitle", "cover", "summary", "description", "outcomes", "sources", "sections", "lessons"]);
 /** The part of a course file the general course format describes. Other parts are carried, not checked or edited. */
 function knownFields(value: Record<string, unknown>) {
   return Object.fromEntries(Object.entries(value).filter(([name]) => COURSE_FIELDS.has(name)));
 }
+/**
+ * The course with a field the author has just added (a short title, a cover) placed where the format lists it, after
+ * the fields that come before it, so a saved file reads in the expected order. Other fields keep their places.
+ */
+function inPlace(before: DraftCourse, after: DraftCourse): DraftCourse {
+  const order = [...COURSE_FIELDS];
+  const added = Object.keys(after).filter(name => !(name in before));
+  if (!added.length) return after;
+  const names = Object.keys(after).filter(name => !added.includes(name));
+  for (const name of added) {
+    const rank = order.indexOf(name);
+    let at = 0;
+    names.forEach((other, i) => { const r = order.indexOf(other); if (r >= 0 && r < rank) at = i + 1; });
+    names.splice(at, 0, name);
+  }
+  return Object.fromEntries(names.map(name => [name, after[name as keyof DraftCourse]])) as DraftCourse;
+}
+
 /** The parts of an opened course that the builder carries without editing. */
 export const carriedParts = (draft: Draft) => Object.keys(draft.course).filter(name => !COURSE_FIELDS.has(name));
-
-const lookSchema = z.object({ cover: photoSchema.optional(), backgrounds: z.record(z.string(), z.array(z.enum(BACKGROUNDS))).default({}) });
 
 export type Opened = { ok: true; draft: Draft } | { ok: false; problem: string };
 
 /** Open a saved file: one the builder wrote, or a course in the format on its own (data/courses/*.json). */
 export function openFile(value: unknown): Opened {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return { ok: false, problem: "This file does not hold a course." };
-  const wrapped = (value as { format?: unknown }).format === FILE_FORMAT;
-  const source = (wrapped ? (value as { course?: unknown }).course : value) as Record<string, unknown> | undefined;
-  if (!source || typeof source !== "object") return { ok: false, problem: "This file does not hold a course." };
+  const file = readCourseFile(value);
+  if (!file) return { ok: false, problem: "This file does not hold a course." };
+  const source = file.course;
   const checked = courseSchema.safeParse(knownFields(source));
   if (!checked.success) return { ok: false, problem: `This file does not fit the course format. ${sayIssue(checked.error.issues[0], source)}` };
-  const look = lookSchema.safeParse(wrapped ? (value as { look?: unknown }).look ?? {} : {});
-  const backgrounds = look.success ? look.data.backgrounds : {};
+  // Backgrounds the file gives in a shape the builder does not know are left out: the blocks start on white.
+  const backgrounds = file.look.backgrounds;
   let count = 0;
   const original = structuredClone(source) as unknown as Course;
   const course: DraftCourse = {
     ...original,
     lessons: original.lessons.map(l => ({ ...l, blocks: l.blocks.map((block, i) => ({ key: `b${++count}`, background: backgrounds[l.id]?.[i] ?? "white", block })) })),
   };
-  const draft: Draft = { course, ...(look.success && look.data.cover ? { cover: look.data.cover } : {}) };
+  const draft: Draft = { course };
   if ("mapping" in source) draft.openedOrder = course.lessons.map(l => l.id);
   return { ok: true, draft };
 }
@@ -223,11 +236,12 @@ export type Action =
   | { type: "duplicateBlock"; lesson: string; block: string }
   | { type: "deleteBlock"; lesson: string; block: string }
   | { type: "background"; lesson: string; block: string; value: Background }
+  /** Choose the cover photograph, or take it away. Its description is edited with `set` at ["cover", "alt"]. */
   | { type: "cover"; photo: Photo | undefined };
 
 export type Applied = { draft: Draft; refused?: string };
 
-const COURSE_EDITS = new Set(["title", "summary", "description", "outcomes", "sources"]);
+const COURSE_EDITS = new Set(["title", "shortTitle", "cover", "summary", "description", "outcomes", "sources"]);
 const LESSON_EDITS = new Set(["title", "minutes", "section", "introduction", "narration"]);
 
 function getIn(root: unknown, path: Path): unknown {
@@ -314,9 +328,11 @@ function blocksOf(draft: Draft, lesson: string, change: (blocks: DraftBlock[], l
 
 function change(draft: Draft, action: Action): Draft | null | string {
   switch (action.type) {
-    case "set":
+    case "set": {
       if (!allowed(action.target, action.path)) return null;
-      return onTarget(draft, action.target, root => updateIn(root, action.path, () => action.value));
+      const next = onTarget(draft, action.target, root => updateIn(root, action.path, () => action.value));
+      return next && action.target.at === "course" ? { ...next, course: inPlace(draft.course, next.course) } : next;
+    }
     case "insert":
       if (!allowed(action.target, action.path)) return null;
       return onTarget(draft, action.target, root => updateIn(root, action.path, list => {
@@ -408,8 +424,9 @@ function change(draft: Draft, action: Action): Draft | null | string {
     case "background":
       return blocksOf(draft, action.lesson, blocks => blocks.map(b => b.key === action.block ? { ...b, background: action.value } : b));
     case "cover": {
-      if (!action.photo) { const { cover: _gone, ...rest } = draft; return rest; }
-      return photoSchema.safeParse(action.photo).success ? { ...draft, cover: action.photo } : "That photograph needs an address on this site, a description, and its width and height.";
+      if (!action.photo) { const { cover: _gone, ...rest } = draft.course; return { ...draft, course: rest }; }
+      if (!photoSchema.safeParse(action.photo).success) return "That photograph needs an address on this site, a description, and its width and height.";
+      return { ...draft, course: inPlace(draft.course, { ...draft.course, cover: action.photo }) };
     }
     default: return action satisfies never;
   }

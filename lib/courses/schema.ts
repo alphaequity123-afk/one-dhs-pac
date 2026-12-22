@@ -104,8 +104,11 @@ const courseFields = z.strictObject({
   title: text,
   /** A shorter name for the cover and the lesson list. Without it the title is shown. */
   shortTitle: text.optional(),
-  /** The picture on the first page. */
-  cover: z.strictObject({ src: file, alt: text, width: z.int().positive(), height: z.int().positive() }).optional(),
+  /**
+   * The picture on the first page: one file (`src`), or a photograph kept in several sizes (`base`), as an image
+   * block holds one. The course builder chooses the second kind.
+   */
+  cover: z.union([z.strictObject({ src: file, alt: text, width: z.int().positive(), height: z.int().positive() }), photo]).optional(),
   summary: text,
   description: z.array(text).min(1),
   outcomes: z.array(text).min(1),
@@ -164,5 +167,6 @@ export type Panel = z.infer<typeof panel>;
 export type Block = z.infer<typeof block>;
 export type Lesson = z.infer<typeof lesson>;
 export type Course = z.infer<typeof course>;
+export type Cover = NonNullable<Course["cover"]>;
 export type Question = z.infer<typeof question>;
 export type ToolkitCourse = z.infer<typeof toolkitCourse>;

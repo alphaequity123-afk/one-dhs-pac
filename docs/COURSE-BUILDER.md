@@ -12,7 +12,7 @@ nothing to it.
 | The working copy and every change an author can make | `lib/courses/builder/draft.ts` |
 | The block library: each kind's name and the parts an author writes | `lib/courses/builder/kinds.ts` |
 | The checks list | `lib/courses/builder/checks.ts` |
-| Block backgrounds: colours and the style the player is given | `lib/courses/builder/look.ts` |
+| Block backgrounds: colours, the style the player is given, and reading a course file | `lib/courses/builder/look.ts` |
 | The preview page | `lib/courses/builder/preview.ts`, `app/learn/course-builder/preview/route.ts` |
 | Pictures and recordings to choose from | `lib/courses/builder/media.ts` |
 | Tests | `tests/course-builder.test.ts` |
@@ -33,15 +33,28 @@ same course. The tests hold this.
 The builder saves and opens one file:
 
 ```json
-{ "format": "course-builder", "version": 1, "course": { }, "look": { "cover": { }, "backgrounds": { "<lesson id>": ["white", "navy"] } } }
+{ "format": "course-builder", "version": 1, "course": { }, "look": { "backgrounds": { "<lesson id>": ["white", "navy"] } } }
 ```
 
-`course` is a course in the format, exactly as `data/courses/*.json` holds one. `look` holds what the format has no
-place for: the cover photograph, and a background for each block of a lesson (`white`, `blue` for #D3E5F3, `navy`
-for #003865), listed only for lessons that use one. The builder also opens a course on its own, without the wrapper.
+`course` is a course in the format, exactly as `data/courses/*.json` holds one, with its short title and cover
+photograph. `look` holds what the format has no place for: a background for each block of a lesson (`white`, `blue`
+for #D3E5F3, `navy` for #003865), listed only for lessons that use one. The builder also opens a course on its own,
+without the wrapper. Course files saved before the format had a cover kept the cover in `look`; opening one moves it
+into the course.
 
-The export step reads `course` as it reads any course, and `look` for the backgrounds; `backgroundCss()` in `look.ts`
-is the style that draws them in the player.
+## From the course file to the web copy and the SCORM file
+
+The course export ([COURSE-ENGINE.md](COURSE-ENGINE.md)) takes the course file as it is:
+
+```
+npm run course:export -- path/to/<name>.course.json
+```
+
+It checks the course against the format and the backgrounds against its lessons, and writes `<name>-web.zip` and
+`<name>-scorm12.zip`. The player draws the backgrounds itself when a page gives it the look (`window.COURSE_LOOK`),
+with `backgroundCss()` from `look.ts` as their style. The preview gives the player the look in the same way, so a
+course has the same backgrounds and cover in the preview, the web copy and the SCORM file. A course with no coloured
+block is exported exactly as a course on its own.
 
 ## Files that are not in the application yet
 
@@ -54,9 +67,10 @@ and the length of a recording that is still to be made is estimated from its wor
 ## The preview
 
 The preview is the application's own player (`public/equity-toolkit-player/`), with its page, style and script as
-they are, given the course being written. Around it the preview page adds the block backgrounds and the cover, shows
-the course's own title where the player's page names the Equity Analysis Toolkit, and keeps the player's progress in
-memory so a preview never changes a person's own place in the published course. The player moves focus to itself when
+they are, given the course being written and its look. The player draws the cover, the short title and the block
+backgrounds. Around it the preview page says in the window's title that it is a preview, leaves out the links to the
+application's other parts, and keeps the player's progress in memory so a preview never changes a person's own place
+in the published course. The player moves focus to itself when
 it draws; the preview page holds that back until somebody uses it, so it never interrupts an author who is typing.
 
 The same page measures contrast: for a lesson with a coloured block, the builder draws it off screen, opens

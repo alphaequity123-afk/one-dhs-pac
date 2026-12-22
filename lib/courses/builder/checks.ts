@@ -58,9 +58,9 @@ export function checks(draft: Draft, media?: Media, measured: Record<string, Con
   const add = (rule: Rule, message: string, where: string, lesson?: string, block?: string) =>
     found.push({ id: `${rule}:${lesson ?? "course"}:${block ?? ""}:${found.length}`, rule, message, where, lesson, block });
 
-  if ([course.summary, ...course.description, ...course.outcomes, ...course.sources.flatMap(source => [source.title, source.note])].some(isStarter)) add("empty", "The course details still have starter words.", "Course details");
-  if (draft.cover && (isStarter(draft.cover.alt) || draft.cover.alt.trim().length < 12)) add("description", "The cover photograph needs a description of what it shows.", "Course details");
-  if (draft.cover && known && !known.photos.has(draft.cover.base)) add("file", "The cover photograph's file is not in the application yet.", "Course details");
+  if ([course.shortTitle, course.summary, ...course.description, ...course.outcomes, ...course.sources.flatMap(source => [source.title, source.note])].some(isStarter)) add("empty", "The course details still have starter words.", "Course details");
+  if (course.cover && (isStarter(course.cover.alt) || course.cover.alt.trim().length < 12)) add("description", "The cover photograph needs a description of what it shows.", "Course details");
+  if (course.cover && "base" in course.cover && known && !known.photos.has(course.cover.base)) add("file", "The cover photograph's file is not in the application yet.", "Course details");
 
   const recording = (item: Recording, name: string, where: string, lesson: string, block?: string) => {
     if (item.transcript.some(isStarter)) add("transcript", `${name} has no transcript yet. Write the exact words spoken.`, where, lesson, block);

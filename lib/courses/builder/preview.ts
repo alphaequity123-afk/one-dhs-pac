@@ -4,11 +4,12 @@
  * a lesson in the preview is drawn by the same code a learner's lesson is.
  *
  * Three things are added around the player, none of them inside it:
- * - the course comes from the builder page that frames this one (`window.parent.courseBuilderPreview()`);
+ * - the course comes from the builder page that frames this one (`window.parent.courseBuilderPreview()`), with its
+ *   look (`window.COURSE_LOOK`), so the player draws the block backgrounds as the exported copies do (look.ts);
  * - the player's saved progress is kept in this page's memory, so previewing never touches a person's own place in
  *   the published course;
- * - what the format has no place for is applied after the player draws: block backgrounds, the cover photograph,
- *   and the course's own title where the player's page names the Equity Analysis Toolkit.
+ * - after the player draws, the window's title says it is a preview, and the links to the application's other
+ *   parts beside the course are left out.
  * With ?measure=1 the page also opens everything a block can hide and measures the contrast of the words on
  * coloured blocks, and tells the builder what it found (the checks list).
  */
@@ -30,6 +31,7 @@ HTMLElement.prototype.focus=function(o){if(used)focus.call(this,o)};
 const none={id:"none",title:"",version:"",authorityNote:"",preparationIntro:"",preparation:[],stages:[]};
 window.COURSE=Object.assign({full:none,scan:none,mapping:[]},give.course);
 window.BRIEFS=[];
+window.COURSE_LOOK=give.look;
 window.PREVIEW=give;
 const here=()=>/^#lesson-\\d+$/.test(location.hash)||location.hash==="#overview"||location.hash===""||location.hash==="#main";
 let last=here()?location.hash:"#overview";if(!here())history.replaceState(null,"",last);
@@ -39,20 +41,14 @@ const note=document.getElementById("preview-note");if(note)note.textContent="Tha
 const s=document.createElement("script");s.src="/equity-toolkit-player/app.js";s.onload=()=>window.dispatchEvent(new Event("preview-ready"));document.body.append(s);
 })();`;
 
-/** Runs after the player has drawn: backgrounds, cover and title, and the contrast measurement. */
+/** Runs after the player has drawn: the window's title, and the contrast measurement. */
 const AFTER = `(()=>{"use strict";
 const view=document.getElementById("view"),measure=new URLSearchParams(location.search).has("measure");
 function dress(){
 const give=window.PREVIEW;if(!give)return;
 const course=give.course,m=location.hash.match(/^#lesson-(\\d+)$/),lesson=m?course.lessons[Math.min(course.lessons.length,Math.max(1,+m[1]))-1]:null;
 document.title=(lesson?lesson.title+" | ":"")+course.title+" | Preview";
-const label=view.querySelector(".sidelabel");if(label&&label.firstChild&&label.firstChild.nodeType===3)label.firstChild.textContent=course.title;
-const h1=view.querySelector(".cover h1");if(h1)h1.textContent=course.title;
-const hero=view.querySelector("img.hero");
-if(hero){const c=give.look.cover;if(c){hero.src=c.base+"-1600.webp";hero.alt=c.alt;hero.width=c.width;hero.height=c.height;if(c.focus)hero.style.objectPosition=c.focus}else hero.remove()}
 view.querySelector(".resources")?.remove();
-if(lesson){const tones=give.look.backgrounds[lesson.id]||[];
-view.querySelectorAll(".reading > .learning-block").forEach((el,i)=>{const tone=tones[i];if(tone&&tone!=="white")el.classList.add("bg-"+tone)})}
 if(measure&&lesson)setTimeout(()=>report(lesson),60);
 }
 const rgb=c=>{const m=c.match(/[\\d.]+/g)||[];return {r:+m[0],g:+m[1],b:+m[2],a:m.length>3?+m[3]:1}};

@@ -49,6 +49,8 @@ export function Outline({ onOpen, onDelete }: { onOpen: (lesson: string) => void
     <section aria-labelledby={`${id}-details`}>
       <h2 id={`${id}-details`}>Course details</h2>
       <Words target={COURSE} path={["title"]} value={course.title} label="Course title" look="title" />
+      <Words target={COURSE} path={["shortTitle"]} value={course.shortTitle} label="Short title, shown on the cover and beside the lessons" optional
+        help="Leave it empty to show the course title there." />
       <Words target={COURSE} path={["summary"]} value={course.summary} label="Summary, shown beside the cover" long />
       <Items target={COURSE} path={["description"]} label="About the course" item="Paragraph" min={1} count={course.description.length} starter={() => "Describe the course: who it is for and what it covers."}>
         {index => <Words target={COURSE} path={["description", index]} value={course.description[index]} label={`Paragraph ${index + 1}`} long />}
@@ -58,7 +60,7 @@ export function Outline({ onOpen, onDelete }: { onOpen: (lesson: string) => void
       </Items>
       <fieldset className="cb-list">
         <legend>Cover photograph</legend>
-        <PhotoField target={COURSE} path={["cover"]} value={draft.cover} used={used} name="Cover photograph" removable
+        <PhotoField target={COURSE} path={["cover"]} value={course.cover} used={used} name="Cover photograph" removable
           set={photo => { const r = edit({ type: "cover", photo }); return { ok: r.ok, message: r.message }; }} />
       </fieldset>
       <Parts target={COURSE} base={[]} value={course as unknown as Record<string, unknown>} fields={SOURCES} root={{}} name="course" />

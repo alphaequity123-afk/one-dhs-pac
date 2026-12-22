@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import type { Photo, Recording } from "@/lib/courses/schema";
+import type { Cover, Photo, Recording } from "@/lib/courses/schema";
 import { estimateSeconds, isStarter, isToAdd, TO_ADD, type Action, type Path, type Target } from "@/lib/courses/builder/draft";
 import type { Field } from "@/lib/courses/builder/kinds";
 import { focusSoon, useBuilder } from "./context";
@@ -151,55 +151,56 @@ const FOCUS = [{ value: "", label: "The middle" }, { value: "50% 20%", label: "T
 
 /**
  * A photograph: chosen from the pictures the application already has, with the description a screen reader reads.
- * `set` keeps the choice, so the same field serves a photograph block and the course cover.
+ * `set` keeps the choice, so the same field serves a photograph block and the course cover. A course's cover may
+ * also be one picture file (`src`) that came with the course; choosing a photograph here puts one in its place.
  */
-export function PhotoField({ value, set, used, target, path, name, removable }: { value: Photo | undefined; set: (photo: Photo | undefined) => { ok: boolean; message: string }; used: Set<string>; target: Target; path: Path; name: string; removable?: boolean }) {
+export function PhotoField({ value, set, used, target, path, name, removable }: { value: Photo | Cover | undefined; set: (photo: Photo | undefined) => { ok: boolean; message: string }; used: Set<string>; target: Target; path: Path; name: string; removable?: boolean }) {
   const { media, say } = useBuilder();
   const [open, setOpen] = useState(false);
   const id = useId();
-  const chosen = value && !isToAdd(value.base) ? value : undefined;
-  const known = chosen && media.photos.some(photo => photo.base === chosen.base);
+  const photo = value && "base" in value ? value : undefined;
+  const chosen = photo && !isToAdd(photo.base) ? photo : undefined;
+  const known = chosen && media.photos.some(item => item.base === chosen.base);
   function choose(base: string) {
-    const picture = media.photos.find(photo => photo.base === base)!;
-    const result = set({ ...picture, alt: value?.alt ?? "Describe what the photograph shows.", ...(value?.focus ? { focus: value.focus } : {}) });
+    const picture = media.photos.find(item => item.base === base)!;
+    const result = set({ ...picture, alt: value?.alt ?? "Describe what the photograph shows.", ...(photo?.focus ? { focus: photo.focus } : {}) });
     say(result.ok ? "Photograph chosen. Check that its description says what it shows." : result.message);
     if (result.ok) { setOpen(false); focusSoon(byFid(fid(target, [...path, "alt"]))); }
   }
-  const focusOptions = value?.focus && !FOCUS.some(option => option.value === value.focus) ? [...FOCUS, { value: value.focus, label: `As set (${value.focus})` }] : FOCUS;
+  const focusOptions = photo?.focus && !FOCUS.some(option => option.value === photo.focus) ? [...FOCUS, { value: photo.focus, label: `As set (${photo.focus})` }] : FOCUS;
   return <div className="cb-photo">
     {chosen
       ? <img className="cb-photo-now" src={known ? `${chosen.base}-960.webp` : undefined} alt={`${name}, as chosen: ${chosen.alt}`} width={chosen.width} height={chosen.height} style={chosen.focus ? { objectPosition: chosen.focus } : undefined} />
-      : <p className="cb-photo-none">No photograph chosen yet.</p>}
+      : value && "src" in value
+        ? <img className="cb-photo-now" src={value.src} alt={`${name}, as it came with the course: ${value.alt}`} width={value.width} height={value.height} />
+        : <p className="cb-photo-none">No photograph chosen yet.</p>}
     <div className="cb-row">
-      <button type="button" className="cb-small" aria-expanded={open} aria-controls={`${id}-choices`} onClick={() => setOpen(!open)}>{chosen ? "Choose another photograph" : "Choose a photograph"}</button>
+      <button type="button" className="cb-small" aria-expanded={open} aria-controls={`${id}-choices`} onClick={() => setOpen(!open)}>{chosen || value ? "Choose another photograph" : "Choose a photograph"}</button>
       {removable && value ? <button type="button" className="cb-small" onClick={() => { set(undefined); say(`${name} removed.`); }}>Remove the photograph</button> : null}
     </div>
     <div id={`${id}-choices`} hidden={!open}>
       {open ? <>
         <p className="cb-help">These are the photographs already in the application. Each can be used once in a course.</p>
         <ul className="cb-photo-choices">
-          {media.photos.map(photo => {
-            const taken = used.has(photo.base) && photo.base !== value?.base;
-            return <li key={photo.base}>
-              <button type="button" aria-pressed={photo.base === value?.base} aria-disabled={taken || undefined} onClick={() => { if (taken) say("That photograph is already used in this course."); else choose(photo.base); }}>
-                <img src={`${photo.base}-960.webp`} alt="" width={photo.width} height={photo.height} loading="lazy" />
-                <span>{photo.base.split("/").pop()}{taken ? ", already used in this course" : ""}</span>
+          {media.photos.map(item => {
+            const taken = used.has(item.base) && item.base !== photo?.base;
+            return <li key={item.base}>
+              <button type="button" aria-pressed={item.base === photo?.base} aria-disabled={taken || undefined} onClick={() => { if (taken) say("That photograph is already used in this course."); else choose(item.base); }}>
+                <img src={`${item.base}-960.webp`} alt="" width={item.width} height={item.height} loading="lazy" />
+                <span>{item.base.split("/").pop()}{taken ? ", already used in this course" : ""}</span>
               </button>
             </li>;
           })}
         </ul>
       </> : null}
     </div>
-    {value ? <>
-      <Words target={target} path={[...path, "alt"]} value={value.alt} label="Description of the photograph, for people who cannot see it" long
-        action={removable ? alt => ({ type: "cover", photo: { ...value, alt } }) : undefined} />
-      <div className="cb-field cb-short">
-        <label htmlFor={`${id}-focus`}>Part to keep in view on a wide screen</label>
-        <select id={`${id}-focus`} value={value.focus ?? ""} onChange={event => { const { focus: _old, ...rest } = value; set(event.target.value ? { ...rest, focus: event.target.value } : rest); }}>
-          {focusOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
-        </select>
-      </div>
-    </> : null}
+    {value ? <Words target={target} path={[...path, "alt"]} value={value.alt} label="Description of the photograph, for people who cannot see it" long /> : null}
+    {photo ? <div className="cb-field cb-short">
+      <label htmlFor={`${id}-focus`}>Part to keep in view on a wide screen</label>
+      <select id={`${id}-focus`} value={photo.focus ?? ""} onChange={event => { const { focus: _old, ...rest } = photo; set(event.target.value ? { ...rest, focus: event.target.value } : rest); }}>
+        {focusOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+      </select>
+    </div> : null}
   </div>;
 }
 

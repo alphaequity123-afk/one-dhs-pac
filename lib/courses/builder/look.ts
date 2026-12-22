@@ -1,9 +1,24 @@
 /**
  * The look the builder adds beside a course: a background for each block. One table of colours feeds the editor's
- * swatches, the style the preview adds to the player, and the contrast arithmetic, so they cannot drift apart.
- * The export step can use `backgroundCss()` as it is.
+ * swatches, the style the player is given, and the contrast arithmetic, so they cannot drift apart.
+ *
+ * The player draws the backgrounds itself when a page gives it the look (`window.COURSE_LOOK`): the builder's
+ * preview does, and so do the web copy and the SCORM file the export makes (scripts/courses/export.ts), each with
+ * `backgroundCss()` as its style. So a course looks the same in all three.
+ *
+ * Imports here are relative, so the export script can load this file with Node as it is.
  */
-import type { Background } from "./draft";
+import { z } from "zod";
+import { photo } from "../schema.ts";
+
+export const BACKGROUNDS = ["white", "blue", "navy"] as const;
+export type Background = (typeof BACKGROUNDS)[number];
+
+/** What a page gives the player beside the course: for each lesson that uses one, a background for every block. */
+export type Look = { backgrounds: Record<string, Background[]> };
+
+/** The file the builder saves and opens: `{ format, version, course, look }` (docs/COURSE-BUILDER.md). */
+export const FILE_FORMAT = "course-builder";
 
 export const BACKGROUND: Record<Background, { name: string; fill: string; ink: string }> = {
   white: { name: "White", fill: "#ffffff", ink: "#243f52" },
@@ -34,6 +49,46 @@ export function backgroundCss(): string {
     `.learning-block.bg-navy :is(.primary,.primary:hover){color:#fff;border-color:#fff}`,
     `.learning-block.bg-navy :focus-visible{outline-color:#A2DC51;box-shadow:none}`,
   ].join("\n");
+}
+
+/** Whether a look colours any block. A course without one is drawn, and exported, exactly as before. */
+export const hasBackgrounds = (look: Look) => Object.values(look.backgrounds).some(tones => tones.some(tone => tone !== "white"));
+
+const lookSchema = z.object({
+  /** Where the builder's first course files kept the cover photograph, before the format had a place for it. */
+  cover: photo.optional(),
+  backgrounds: z.record(z.string(), z.array(z.enum(BACKGROUNDS))).default({}),
+});
+
+export type CourseFileParts = { course: Record<string, unknown>; look: Look; wrapped: boolean; lookProblem?: string };
+
+/**
+ * The course and the look in a file the builder saved, or a course on its own (data/courses/*.json), which has no
+ * look. The course is not checked here; whoever reads the file checks it against the format. A cover photograph that
+ * an earlier course file kept in the look moves into the course, where the format keeps it now.
+ */
+export function readCourseFile(value: unknown): CourseFileParts | null {
+  const isRecord = (item: unknown): item is Record<string, unknown> => Boolean(item) && typeof item === "object" && !Array.isArray(item);
+  if (!isRecord(value)) return null;
+  const wrapped = value.format === FILE_FORMAT;
+  const course = wrapped ? value.course : value;
+  if (!isRecord(course)) return null;
+  if (!wrapped) return { course, look: { backgrounds: {} }, wrapped };
+  const look = lookSchema.safeParse(value.look ?? {});
+  if (!look.success) return { course, look: { backgrounds: {} }, wrapped, lookProblem: z.prettifyError(look.error) };
+  const withCover = look.data.cover && !("cover" in course) ? { ...course, cover: look.data.cover } : course;
+  return { course: withCover, look: { backgrounds: look.data.backgrounds }, wrapped };
+}
+
+/** Where a look does not match its course: a lesson it does not have, or a different number of blocks. */
+export function lookProblems(course: { lessons: { id: string; blocks: unknown[] }[] }, look: Look): string[] {
+  const problems: string[] = [];
+  for (const [id, tones] of Object.entries(look.backgrounds)) {
+    const lesson = course.lessons.find(item => item.id === id);
+    if (!lesson) problems.push(`Backgrounds are given for a lesson the course does not have: ${id}.`);
+    else if (tones.length !== lesson.blocks.length) problems.push(`Lesson ${id} has ${lesson.blocks.length} ${lesson.blocks.length === 1 ? "block" : "blocks"}, and ${tones.length} ${tones.length === 1 ? "background is" : "backgrounds are"} given for it.`);
+  }
+  return problems;
 }
 
 const channel = (value: number) => (value /= 255) <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;

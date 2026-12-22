@@ -388,8 +388,8 @@ export function CourseBuilder({ media }: { media: Media }) {
 
       <dialog ref={publish} className="cb-dialog" aria-labelledby="cb-publish-title" onClose={() => setPublishing(false)}>
         <h2 id="cb-publish-title">Publish</h2>
-        <p>Publishing makes two things from a finished course: a web copy that opens in a browser, and a SCORM file for a learning management system. Both come from the export step, which is being built separately and is not part of the builder yet.</p>
-        <p>What the builder gives that step is the course file. {list.length ? `The checks list has ${list.length} ${list.length === 1 ? "thing" : "things"} to look at first.` : waiting || unmeasured.length ? "Open the checks first: contrast is still to be measured." : "Every check passes."}</p>
+        <p>Publishing makes two things from a finished course: a web copy that opens in a browser, and a SCORM file for a learning management system. The course export makes both from the course file you download here, with the same backgrounds and cover you see in the preview.</p>
+        <p>{list.length ? `The checks list has ${list.length} ${list.length === 1 ? "thing" : "things"} to look at first.` : waiting || unmeasured.length ? "Open the checks first: contrast is still to be measured." : "Every check passes."}</p>
         <div className="cb-row">
           <button type="button" className="cb-small cb-strong" onClick={() => { download(); setPublishing(false); }}>Download the course file</button>
           <button type="button" className="cb-small" onClick={() => { setPublishing(false); show("checks"); }}>Open the checks</button>
