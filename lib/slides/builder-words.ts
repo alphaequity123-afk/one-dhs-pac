@@ -51,7 +51,7 @@ export const WORDS = {
 
   list: {
     title: "Your slide courses",
-    lead: "Write courses made of slides here. Each course is saved as you work, and only you can see it.",
+    lead: "Write courses made of slides here. Each course is saved as you work.",
     newCourse: "New course",
     newTitleLabel: "Title of the new course",
     create: "Create course",
