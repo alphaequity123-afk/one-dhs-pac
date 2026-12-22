@@ -173,12 +173,12 @@ async function heard(page, expected, message) {
 }
 
 /** Presses Tab (or Shift+Tab) until the focused element matches `selector`. */
-async function tabTo(page, selector, { back = false, most = 400 } = {}) {
+async function tabTo(page, selector, { back = false, most = 400, text } = {}) {
   for (let i = 0; i < most; i++) {
-    if (await page.evaluate(want => document.activeElement?.matches(want) ?? false, selector)) return;
+    if (await page.evaluate(([want, words]) => (document.activeElement?.matches(want) ?? false) && (words === undefined || document.activeElement.textContent.trim() === words), [selector, text])) return;
     await page.keyboard.press(back ? "Shift+Tab" : "Tab");
   }
-  throw new Error(`Tab never reached ${selector}`);
+  throw new Error(`Tab never reached ${selector}${text ? ` (${text})` : ""}`);
 }
 
 /** Opens a tab of the slide details by keyboard: Tab to the selected tab, then arrow keys to the one wanted. */
@@ -190,11 +190,25 @@ async function openTab(page, name) {
     return !document.activeElement || document.activeElement === document.body || all.indexOf(document.activeElement) < all.indexOf(tab);
   }, selected);
   await tabTo(page, selected, { back: !ahead });
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 10; i++) {
     if ((await page.evaluate(() => document.activeElement?.textContent)) === name) return;
     await page.keyboard.press("ArrowRight");
   }
   throw new Error(`The ${name} tab was not found`);
+}
+
+/** Chooses an option of a select by keyboard alone: Tab to it, then arrow keys until the option wanted is chosen. */
+async function chooseByKeys(page, select, label) {
+  await tabTo(page, `[id="${await select.getAttribute("id")}"]`, { back: true });
+  const chosen = () => page.evaluate(() => document.activeElement?.selectedOptions?.[0]?.textContent ?? "");
+  for (const key of ["ArrowDown", "ArrowUp"]) {
+    for (let i = 0; i < 14; i++) {
+      if ((await chosen()) === label) return;
+      await page.keyboard.press(key);
+      await page.waitForTimeout(60);
+    }
+  }
+  if ((await chosen()) !== label) throw new Error(`The option ${label} was not found`);
 }
 
 async function typeInto(page, text) {
@@ -411,6 +425,140 @@ let walkCourseId;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
+// 2b. By keyboard: a value, a button action with a condition and an otherwise, narration with captions, an object
+// timed to a sentence and a practice question. axe on each part.
+
+console.log("Actions, values, narration and practice by keyboard");
+let actionsCourseId;
+{
+  const { context, page } = await signedIn();
+  const problems = await watch(page);
+  await page.goto(`${base}/manage/slide-builder`);
+  await page.waitForSelector("h1");
+  await page.evaluate(() => { window.__pointer = 0; });
+  await page.keyboard.press("Tab");
+  await tabTo(page, "input[name=title]");
+  await typeInto(page, "Actions walk");
+  await page.keyboard.press("Enter");
+  await page.waitForURL(/\/manage\/slide-builder\/[a-z][a-z0-9]{7,15}$/, { timeout: 60000 });
+  actionsCourseId = page.url().split("/").pop();
+  await page.waitForFunction(() => document.querySelector("iframe")?.contentDocument?.querySelector(".stage"), undefined, { timeout: 60000 });
+  await page.evaluate(() => { window.__pointer = 0; });
+
+  // A yes-or-no value, from the Values tab.
+  await openTab(page, "Values");
+  await tabTo(page, "#sb-panel-values .sb-add .sb-button.is-primary");
+  await page.keyboard.press("Enter");
+  await heard(page, "Added value “Value 1”", "adding a value is announced");
+
+  // A button.
+  await openTab(page, "Objects");
+  await tabTo(page, ".sb-add select");
+  await page.keyboard.press("b");
+  same(await page.evaluate(() => document.activeElement.value), "button", "typing B in the kind list chooses Button");
+  await tabTo(page, ".sb-add .sb-button.is-primary");
+  await page.keyboard.press("Enter");
+  await heard(page, "Added Button 1", "adding the button is announced");
+
+  // Its action: set the value to yes, only if the value is no; otherwise switch it.
+  await openTab(page, "Properties");
+  await tabTo(page, ".sb-actions > .sb-button");
+  await page.keyboard.press("Enter");
+  await heard(page, "Button 1: rule added", "adding a rule is announced");
+  const rule = page.getByRole("group", { name: "Rule 1: When the learner selects this", exact: true });
+  ok(await rule.count() === 1, "the rule is a group named “Rule 1: When the learner selects this”");
+  const action = () => rule.getByRole("group", { name: /^Action 1:/ });
+  await chooseByKeys(page, action().getByRole("combobox", { name: "Action", exact: true }), "Set value");
+  await heard(page, "Button 1: action changed", "choosing the kind of action is announced");
+  same(await action().getByRole("combobox", { name: "Value", exact: true }).inputValue() !== "", true, "the action names its value in a labelled select");
+  await chooseByKeys(page, action().getByRole("combobox", { name: "To", exact: true }), "Yes");
+  await chooseByKeys(page, rule.getByRole("combobox", { name: "Only if", exact: true }), "All of these are true");
+  await heard(page, "Button 1: condition changed", "adding the condition is announced");
+  const test = rule.getByRole("group", { name: "Test 1: “Value 1” is equal to no", exact: true });
+  ok(await test.count() === 1, "the test is a group whose name says it in words");
+  for (const name of ["Test", "Value", "Is", "To"]) ok(await test.getByRole("combobox", { name, exact: true }).count() === 1, `the test has a select labelled ${name}`);
+  await tabTo(page, ".sb-rule .sb-button", { text: "Add an action for otherwise" });
+  await page.keyboard.press("Enter");
+  await heard(page, "Button 1: action added", "adding an otherwise action is announced");
+  const otherwise = rule.getByRole("group", { name: /^Otherwise, action 1:/ });
+  await chooseByKeys(page, otherwise.getByRole("combobox", { name: "Action", exact: true }), "Switch value");
+  same(await rule.locator(".sb-in-words").textContent(),
+    "In words: When the learner selects this, only if all of these are true (“Value 1” is equal to no): set “Value 1” to yes. Otherwise: switch “Value 1” between yes and no.",
+    "the rule reads as one sentence");
+
+  // A second action, moved up to run first.
+  await tabTo(page, ".sb-rule .sb-button", { back: true, text: "Add an action" });
+  await page.keyboard.press("Enter");
+  await heard(page, "Button 1: action added", "adding a second action is announced");
+  await tabTo(page, 'button[aria-label="Move up: Rule 1, action 2"]');
+  await page.keyboard.press("Enter");
+  await heard(page, "Button 1: action moved up", "moving an action up is announced");
+  await saved(page);
+  const draft = JSON.parse((await draftOf(page, actionsCourseId)).file).course;
+  const button = draft.sections[0].slides[0].objects.find(object => object.kind === "button");
+  const valueId = draft.values[0].id;
+  same(button.when.length, 1, "the button has one rule");
+  same(button.when[0].onlyIf, { all: [{ value: valueId, is: "equal", to: false }] }, "the saved condition tests the value");
+  same(button.when[0].then.map(entry => entry.do)[1], "set-value", "the moved action is now second");
+  same(button.when[0].otherwise, [{ do: "switch-value", value: valueId }], "the otherwise action is saved");
+  await runAxe(page, "the actions editor");
+  await shot(page, "actions-editor");
+
+  // The Values tab lists where the value is used.
+  await openTab(page, "Values");
+  const used = await page.locator("#sb-panel-values .sb-value li").allInnerTexts();
+  same([used.length, used.every(entry => entry.includes("Button 1"))], [2, true], `the Used in list names Button 1's actions and its test (${used.join(" | ")})`);
+  await runAxe(page, "the Values tab with a value");
+  await shot(page, "values-tab");
+
+  // Narration: a script, captions made from it, a nudge on the first cue.
+  await openTab(page, "Narration");
+  await tabTo(page, "#sb-panel-narration .sb-button.is-primary");
+  await page.keyboard.press("Enter");
+  await heard(page, "Added narration for the slide", "adding narration is announced");
+  await tabTo(page, "#sb-panel-narration textarea");
+  await typeInto(page, "First we look closely. Then we listen with care. Last we act together.");
+  await page.keyboard.press("Tab");
+  await tabTo(page, "#sb-panel-narration .sb-button", { text: "Make captions from the script" });
+  await page.keyboard.press("Enter");
+  await heard(page, "Made 3 captions from the script", "making captions is announced");
+  same(await page.locator("#sb-panel-narration .sb-cue").count(), 3, "a cue starts at every sentence");
+  await tabTo(page, "#sb-panel-narration .sb-cue .sb-button", { text: "Start 0.1 seconds later" });
+  await page.keyboard.press("Enter");
+  await heard(page, "Caption 1 changed", "nudging a cue is announced");
+  await runAxe(page, "the Narration tab with captions");
+  await shot(page, "narration-tab");
+
+  // The button appears at the second sentence.
+  await openTab(page, "Properties");
+  await chooseByKeys(page, page.getByRole("combobox", { name: "Appears at", exact: true }), "Sentence 2: Then we listen with care.");
+  await heard(page, "Button 1: appears at changed", "timing an object is announced");
+
+  // A practice question.
+  await openTab(page, "Objects");
+  await chooseByKeys(page, page.locator(".sb-add select"), "Practice: true or false");
+  await tabTo(page, ".sb-add .sb-button.is-primary");
+  await page.keyboard.press("Enter");
+  await heard(page, "Added Practice question 1", "adding a practice question is announced");
+  await openTab(page, "Properties");
+  ok(await page.getByRole("group", { name: "Choice 1", exact: true }).count() === 1, "each choice is a group");
+  await runAxe(page, "a practice question's fields");
+  await shot(page, "practice-fields");
+  await saved(page);
+  const finished = JSON.parse((await draftOf(page, actionsCourseId)).file).course;
+  const slide = finished.sections[0].slides[0];
+  same(slide.narration.script, "First we look closely. Then we listen with care. Last we act together.", "the script is saved");
+  same(slide.objects.find(object => object.kind === "button").cue, 2, "the button appears at sentence 2");
+  const question = slide.objects.find(object => object.kind === "question").question;
+  same([question.type, question.choices.map(choice => choice.text), question.shuffle ?? false], ["choose-one", ["True", "False"], false], "the true-or-false question has two choices, in order");
+
+  same(await page.evaluate(() => window.__pointer), 0, "this walk used no pointer at all");
+  same(problems, [], "no errors on the page during this walk");
+  log("value, action with a condition, narration, timing and practice, by keyboard");
+  await context.close();
+}
+
+// ---------------------------------------------------------------------------------------------------------------
 // 3. The mouse walk: drags snap to 8 and to guides, handles resize, fields agree.
 
 console.log("Mouse walk");
@@ -585,7 +733,7 @@ for (const width of [1440, 640]) {
   await page.goto(`${base}/manage/slide-builder/${walkCourseId}`);
   await page.waitForFunction(() => document.querySelector("iframe")?.contentDocument?.querySelector(".stage"), undefined, { timeout: 60000 });
   await page.locator(".sb-slide-button").nth(1).click();
-  for (const tab of ["Properties", "Objects", "Panels", "Reading order", "Course media", "Course"]) {
+  for (const tab of ["Properties", "Objects", "Panels", "Reading order", "Narration", "Values", "Course media", "Course"]) {
     await page.getByRole("tab", { name: tab, exact: true }).click();
     await page.waitForTimeout(150);
     await runAxe(page, `the editor's ${tab} tab at ${width} wide`);

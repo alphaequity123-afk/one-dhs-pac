@@ -82,10 +82,10 @@ const focused = view => view.locator("body").evaluate(() => {
   return node ? { id: node.id, tag: node.tagName.toLowerCase(), text: node.textContent.trim().replace(/\s+/g, " "), object: node.dataset.object ?? node.closest("[data-object]")?.dataset.object ?? "", panel: node.closest(".panel")?.dataset.panel ?? "" } : null;
 });
 
-/** Presses Tab until the focus is on what `matches` looks for. */
-async function tabTo(page, view, matches, what, most = 80) {
+/** Presses Tab (or Shift+Tab) until the focus is on what `matches` looks for. */
+async function tabTo(page, view, matches, what, most = 80, key = "Tab") {
   for (let n = 0; n < most; n++) {
-    await page.keyboard.press("Tab");
+    await page.keyboard.press(key);
     const now = await focused(view);
     if (now && matches(now)) return now;
   }
@@ -179,8 +179,10 @@ async function keyboardChecks(name, address) {
   await page.locator("[data-object=c4deepbtn1]").click();
   await page.locator('.stage[data-slide="slidedeep1"]').waitFor();
   same(await page.locator("#back-to").innerText(), "Back to Reveal and remember", `${name}: a jump offers the way back`);
-  await page.locator("#back-to").click();
+  await page.locator("#back-to").focus();
+  await page.keyboard.press("Enter");
   await page.locator('.stage[data-slide="slidecard1"]').waitFor();
+  same((await focused(page)).object, "c4deepbtn1", `${name}: Back to returns the focus to the button that went there`);
   same(problems, [], `${name}: no errors and no outside requests`);
   await context.close();
 }
@@ -277,6 +279,94 @@ async function accessibilityChecks(address) {
     await page.locator("#next").click();
     await page.locator("#next").click();
     await noViolations(page, `${view}: end page`);
+    await context.close();
+  }
+}
+
+/**
+ * Practice by keyboard alone, in slide view and in reading view: for each kind, answer, check, show the answer,
+ * change the answer, check again and go on. Feedback is said politely while the focus stays on "Check my answer",
+ * each answer says "Fits" or "Does not fit" in words, and nothing is scored or kept.
+ */
+async function practiceChecks(address) {
+  for (const [view, viewport] of [["slide view", { width: 1440, height: 900 }], ["reading view", { width: 390, height: 844 }]]) {
+    const { context, page, problems } = await open({ viewport });
+    await page.goto(address);
+    await begin(page);
+    const status = () => page.locator("#player-status").innerText();
+    const heard = async (words, what) => {
+      await page.waitForFunction(want => document.querySelector("#player-status")?.textContent.includes(want), words, { timeout: 5000 }).catch(() => undefined);
+      ok((await status()).includes(words), `${view}: ${what}: heard "${await status()}"`);
+    };
+    const onCheck = async what => same((await focused(page))?.text, "Check my answer", `${view}: ${what}: the focus stays on "Check my answer"`);
+    const check = async what => { await tabTo(page, page, f => f.text === "Check my answer", "Check my answer"); await page.keyboard.press("Enter"); await onCheck(what); };
+    const reveal = async () => { await tabTo(page, page, f => f.text === "Show the answer", "Show the answer"); await page.keyboard.press("Enter"); };
+    same(await page.locator("#player-status").getAttribute("role"), "status", `${view}: feedback is said through a polite status`);
+    ok(await page.locator("#player-status").getAttribute("aria-live") !== "assertive", `${view}: the status never interrupts`);
+
+    // Choose one.
+    await goTo(page, "slidechoo1");
+    await page.locator("#slide-title").focus();
+    const pointer = await page.evaluate(() => { window.__pointer = 0; for (const type of ["pointerdown", "mousedown"]) document.addEventListener(type, event => { if (event.isTrusted) window.__pointer++; }, true); return 0; });
+    ok((await page.locator(".q-label").first().innerText()) === "Practice (optional)", `${view}: practice is labelled as optional`);
+    await tabTo(page, page, f => f.id === "choice-q6choicea1", "the first choice");
+    await page.keyboard.press("Space");
+    await check("choose one");
+    await heard("After the plan is final: Does not fit. By then, their ideas may take months to act on.", "choose one: the verdict and feedback are said");
+    same(await page.locator("#feedback-q6choicea1").innerText(), "Does not fit. By then, their ideas may take months to act on.", `${view}: choose one: feedback shows in place, in words`);
+    await reveal();
+    await heard("While the plan can still change: Fits. Their ideas can still shape it.", "choose one: showing the answer is said");
+    ok((await status()).startsWith("The answer. "), `${view}: choose one: what is said starts with "The answer."`);
+    ok(await page.locator("#choice-q6choiceb1").isChecked(), `${view}: choose one: the answer is chosen`);
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowDown");
+    ok(await page.locator("#choice-q6choicec1").isChecked(), `${view}: choose one: the answer can be changed with arrow keys`);
+    await check("choose one, changed");
+    await heard("Only if someone complains: Does not fit.", "choose one: the changed answer is checked");
+
+    // Choose all that apply: skipping the first question, by Next.
+    await tabTo(page, page, f => f.id === "next", "Next");
+    await page.keyboard.press("Enter");
+    await page.locator('.stage[data-slide="slidechal1"]').waitFor();
+    await tabTo(page, page, f => f.id === "choice-q7choicea1", "the first choice");
+    await page.keyboard.press("Space");
+    await check("choose all");
+    await heard("Breaking data out by group: Fits. Groups show what an average hides. Another choice fits too.", "choose all: the verdict, feedback and note are said");
+    await tabTo(page, page, f => f.id === "choice-q7choicec1", "the third choice", 20, "Shift+Tab");
+    await page.keyboard.press("Space");
+    await check("choose all, changed");
+    await heard("Using one statewide average: Does not fit. An average can hide a burden on one group.", "choose all: the changed answer is checked");
+    await reveal();
+    await heard("The answer.", "choose all: showing the answer is said");
+    same(await page.locator(".o-question input:checked").evaluateAll(nodes => nodes.map(node => node.value).sort()), ["q7choicea1", "q7choiceb1", "q7choicec1"], `${view}: choose all: both answers are shown chosen, beside the learner's own`);
+
+    // Sort into groups.
+    await tabTo(page, page, f => f.id === "next", "Next");
+    await page.keyboard.press("Enter");
+    await page.locator('.stage[data-slide="slidesort1"]').waitFor();
+    await tabTo(page, page, f => f.id === "item-q8itemone1", "the first statement's group");
+    await page.keyboard.press("ArrowDown");
+    same(await page.locator("#item-q8itemone1").inputValue(), "q8groupst1", `${view}: sort: a group is chosen with the arrow keys`);
+    await check("sort");
+    await heard("We wrote down who is missing: Fits. Naming a gap is part of good preparation.", "sort: the verdict and feedback are said");
+    await tabTo(page, page, f => f.id === "item-q8itemone1", "the first statement's group", 20, "Shift+Tab");
+    await page.keyboard.press("ArrowDown");
+    await check("sort, changed");
+    await heard("We wrote down who is missing: Does not fit. It belongs in Strong preparation.", "sort: the changed answer is checked");
+    await reveal();
+    await heard("The answer.", "sort: showing the answer is said");
+    same(await page.locator(".o-question select").evaluateAll(nodes => nodes.map(node => node.value)), ["q8groupst1", "q8groupgp1", "q8groupst1"], `${view}: sort: every statement shows its group`);
+    await tabTo(page, page, f => f.id === "next", "Next");
+    await page.keyboard.press("Enter");
+    await page.locator('.stage[data-slide="slideclip1"]').waitFor();
+    same(await page.evaluate(() => window.__pointer), pointer, `${view}: practice used no pointer`);
+
+    // Nothing scored, shown or kept.
+    const words = await page.evaluate(() => document.body.innerText);
+    ok(!/\bscore|\bpoints?\b|\b(in)?correct\b|\d+\s*(of|out of)\s*\d+\s*(right|correct)|passed|failed/i.test(words), `${view}: no score anywhere on the page`);
+    const kept = await page.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }));
+    for (const id of ["q6choice", "q7choice", "q8item", "q8group", "score"]) ok(!kept.includes(id), `${view}: ${id} is not kept in the browser`);
+    same(problems, [], `${view}: practice: no errors`);
     await context.close();
   }
 }
@@ -403,6 +493,7 @@ try {
   for (const width of [320, 390, 640]) await readingChecks(width, `${http}/web/index.html`);
   await textSizeCheck(`${http}/web/index.html`);
   await accessibilityChecks(`${http}/web/index.html`);
+  await practiceChecks(`${http}/web/index.html`);
   await narrationChecks("file", `${fileUrl}/web/index.html`);
   await narrationChecks("http", `${http}/web/index.html`);
   await webSavingCheck(`${http}/web/index.html`);
