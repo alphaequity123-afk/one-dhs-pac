@@ -15,25 +15,31 @@
  *
  * Imports here are relative, so scripts can load this file with Node as it is.
  */
-import { KIND_NAMES, WORDS } from "./builder-words.ts";
+import { KIND_NAMES, QUESTION_KIND_NAMES, VALUE_KIND_NAMES, WORDS } from "./builder-words.ts";
+import { captionsFromScript, readVtt, splitSentences, srtToVtt, writeVtt, type Cue } from "./captions.ts";
 import { DESIGNS, type DesignId, type PlaceholderRole } from "./designs.ts";
-import { collectIds, newId } from "./ids.ts";
-import { parseMarks } from "./inline.ts";
+import { BUILT_IN_VALUES, collectIds, newId } from "./ids.ts";
+import { parseMarks, valueMarks } from "./inline.ts";
 import { LOOK_ID, MIN_BUTTON_UNITS, STAGE, type SlideBackground, BACKGROUND } from "./look.ts";
 import { openSlideFile } from "./migrate.ts";
 import { automaticOrder, type MediaLookup } from "./reading-order.ts";
+import { startOf, testsOf, valueByName, valueName, valueUses, type Branch, type Match, type Scalar } from "./rules.ts";
 import {
   checkSlideCourse, checkSlideFile, FORMAT, VERSION, PARAGRAPH_STYLES,
-  type ActionRule, type Look, type MediaItem, type Panel, type Paragraph, type Section, type Slide, type SlideCourse,
-  type SlideCourseFile, type SlideObject, type Test,
+  type Action, type ActionRule, type Look, type MediaItem, type Narration, type Panel, type Paragraph, type Question, type Section,
+  type Slide, type SlideCourse, type SlideCourseFile, type SlideObject, type Test, type Value,
 } from "./schema.ts";
 
 export const HISTORY_LIMIT = 200;
 
 export type Box = { x: number; y: number; w: number; h: number };
-/** The kinds of object package b adds. Practice questions and videos come with package c. */
-export const ADD_KINDS = ["text", "picture", "shape", "button", "cards", "title"] as const;
+/** The kinds of object the Objects tab adds: the plain kinds, then each kind of practice question. Videos come later. */
+export const QUESTION_KINDS = ["choose-one", "true-false", "choose-all", "sort"] as const;
+export type QuestionKind = (typeof QUESTION_KINDS)[number];
+export const ADD_KINDS = ["text", "picture", "shape", "button", "cards", "title", ...QUESTION_KINDS] as const;
 export type AddKind = (typeof ADD_KINDS)[number];
+/** What each kind of new object is called in the Objects tab's Add list. */
+export const addKindName = (kind: AddKind): string => (kind in QUESTION_KIND_NAMES ? QUESTION_KIND_NAMES[kind as QuestionKind] : KIND_NAMES[kind as keyof typeof KIND_NAMES]);
 /** The one action a button's simple field sets: show a panel on this slide, or go to a slide. */
 export type SimpleAction = { do: "show-panel"; panel: string } | { do: "go-to"; slide: string };
 export type ParagraphStyle = (typeof PARAGRAPH_STYLES)[number];
@@ -58,7 +64,40 @@ export type ObjectPatch = {
   label?: string;
   style?: "primary" | "secondary";
   prompt?: string | null;
+  /** Appears at sentence n of the slide's narration; null shows it from the start. */
+  cue?: number | null;
 };
+
+/** One change to a button's rules: what the actions editor in the Properties tab sends. */
+export type RuleEdit =
+  | { op: "add-rule"; action: Action }
+  | { op: "remove-rule"; rule: number }
+  | { op: "add-action"; rule: number; branch: Branch; action: Action }
+  | { op: "set-action"; rule: number; branch: Branch; index: number; action: Action }
+  | { op: "move-action"; rule: number; branch: Branch; index: number; by: -1 | 1 }
+  | { op: "remove-action"; rule: number; branch: Branch; index: number }
+  | { op: "match"; rule: number; match: Match; test?: Test }
+  | { op: "add-test"; rule: number; test: Test }
+  | { op: "set-test"; rule: number; index: number; test: Test }
+  | { op: "remove-test"; rule: number; index: number };
+
+/** One change to a practice question. There are no points, tries or pass marks to set. */
+export type QuestionEdit =
+  | { op: "prompt"; text: string }
+  | { op: "type"; type: "choose-one" | "choose-all" }
+  | { op: "shuffle"; on: boolean }
+  | { op: "say-how-many"; on: boolean }
+  | { op: "add-choice" }
+  | { op: "choice"; choice: string; text?: string; feedback?: string; fits?: boolean }
+  | { op: "move-choice"; choice: string; by: -1 | 1 }
+  | { op: "remove-choice"; choice: string }
+  | { op: "add-group" }
+  | { op: "group"; group: string; name: string }
+  | { op: "remove-group"; group: string }
+  | { op: "add-item" }
+  | { op: "item"; item: string; text?: string; group?: string; feedback?: string | null }
+  | { op: "move-item"; item: string; by: -1 | 1 }
+  | { op: "remove-item"; item: string };
 
 export type Change =
   | { do: "course-details"; title?: string; summary?: string; slug?: string }
@@ -87,6 +126,17 @@ export type Change =
   | { do: "add-paragraph"; slide: string; object: string; after: number }
   | { do: "remove-paragraph"; slide: string; object: string; index: number }
   | { do: "button-action"; slide: string; object: string; action: SimpleAction | null }
+  | { do: "rules"; slide: string; object: string; edit: RuleEdit }
+  | { do: "add-value"; type: Value["type"]; name?: string }
+  | { do: "edit-value"; value: string; name?: string; start?: Scalar }
+  | { do: "remove-value"; value: string }
+  | { do: "set-extra"; slide: string; extra: boolean }
+  | { do: "narration"; slide: string; panel?: string; script?: string; media?: string | null; note?: string | null; captionsChecked?: boolean }
+  | { do: "remove-narration"; slide: string; panel?: string }
+  | { do: "captions-from-script"; slide: string; panel?: string }
+  | { do: "import-captions"; slide: string; panel?: string; text: string }
+  | { do: "edit-cue"; slide: string; panel?: string; index: number; start?: number; end?: number; text?: string }
+  | { do: "question"; slide: string; object: string; edit: QuestionEdit }
   | { do: "add-card"; slide: string; object: string }
   | { do: "edit-card"; slide: string; object: string; card: string; front?: string; back?: string }
   | { do: "move-card"; slide: string; object: string; card: string; by: -1 | 1 }
@@ -340,12 +390,13 @@ function makeSlide(course: SlideCourse, design: DesignId, fresh: () => string): 
   return slide;
 }
 
-/** The object that fills a design's placeholder, when it can be made without the owner's choice (titles and words). */
+/** The object that fills a design's placeholder, when it can be made without the owner's choice (titles, words and questions). */
 function placeholderObject(design: DesignId, role: PlaceholderRole, fresh: () => string): SlideObject | null {
   const placeholder = DESIGNS[design].placeholders.find(entry => entry.role === role);
   if (!placeholder) return null;
   const base = { id: fresh(), name: placeholder.name, role, box: { ...placeholder.box } };
   if (placeholder.kind === "title") return { kind: "title", ...base };
+  if (placeholder.kind === "question") return { kind: "question", ...base, question: starterQuestion("choose-one", fresh) };
   if (placeholder.kind === "text") {
     return { kind: "text", ...base, paragraphs: [{ style: "body", runs: [{ text: placeholder.starter ?? WORDS.starter.text }] }], ...(design === "title" ? { size: "large" as const } : {}) };
   }
@@ -366,7 +417,7 @@ function fitDesign(slide: Slide, design: DesignId, reset: boolean, fresh: () => 
       }
       continue;
     }
-    if (placeholder.kind === "title" || (reset && placeholder.kind === "text")) {
+    if (placeholder.kind === "title" || (reset && (placeholder.kind === "text" || placeholder.kind === "question"))) {
       const made = placeholderObject(design, placeholder.role, fresh);
       if (made) slide.objects.push(made);
     }
@@ -450,6 +501,18 @@ function boxIn(area: Box, want: Box): Box {
   return { x: Math.min(Math.max(want.x, area.x), area.x + area.w - w), y: Math.min(Math.max(want.y, area.y), area.y + area.h - h), w, h };
 }
 
+/** A new practice question of a kind, with starter words the owner replaces. */
+export function starterQuestion(kind: QuestionKind, fresh: () => string): Question {
+  if (kind === "sort") {
+    const starter = WORDS.starter.questions.sort;
+    const groups = starter.groups.map(name => ({ id: fresh(), name }));
+    return { type: "sort", prompt: starter.prompt, groups, items: starter.items.map(item => ({ id: fresh(), text: item.text, group: groups[item.group].id, feedback: item.feedback })) };
+  }
+  const starter = WORDS.starter.questions[kind];
+  const choices = starter.choices.map(choice => ({ id: fresh(), ...choice }));
+  return kind === "choose-all" ? { type: "choose-all", prompt: starter.prompt, choices } : { type: "choose-one", prompt: starter.prompt, choices };
+}
+
 /** What each new object starts as, before its id and box. */
 function starterObject(kind: AddKind, course: SlideCourse, slide: Slide, panel: Panel | null, mediaId: string | undefined, fresh: () => string, box?: Box): SlideObject {
   const area = areaOf(panel);
@@ -475,6 +538,13 @@ function starterObject(kind: AddKind, course: SlideCourse, slide: Slide, panel: 
         kind: "cards", id: fresh(), name: name("cards"), box: place({ ...inset, w: Math.min(1120, area.w - 48), h: 448 }),
         cards: [1, 2].map(n => ({ id: fresh(), ...WORDS.starter.card(n) })),
       };
+    case "choose-one": case "true-false": case "choose-all": case "sort": {
+      const placeholder = !panel && DESIGNS[slide.design].placeholders.find(entry => entry.kind === "question" && !slide.objects.some(object => object.role === entry.role));
+      const question = starterQuestion(kind, fresh);
+      const named = `${KIND_NAMES.question} ${count("question")}`;
+      if (placeholder && !box) return { kind: "question", id: fresh(), name: named, role: placeholder.role, box: { ...placeholder.box }, question };
+      return { kind: "question", id: fresh(), name: named, box: place({ ...inset, w: Math.min(1120, area.w - 48), h: Math.min(480, area.h - (panel ? 96 : 184)) }), question };
+    }
     case "picture": {
       const item = course.media.find(entry => entry.id === mediaId);
       if (!item || item.kind !== "picture") return refuse(WORDS.refused.notFound);
@@ -792,10 +862,14 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
               set("focus", value || undefined);
               break;
             case "label": object.label = words(value as string); break;
+            case "cue":
+              if (value !== null && found.panel) refuse(WORDS.refused.timedInPanel);
+              set("cue", value ?? undefined);
+              break;
             default: set(key, value);
           }
         }
-        const field = change.field ?? (patch.name !== undefined ? "name" : Object.keys(patch)[0]);
+        const field = change.field ?? (patch.name !== undefined ? "name" : patch.cue !== undefined ? WORDS.properties.appearsAt.toLowerCase() : Object.keys(patch)[0]);
         return patch.name !== undefined && Object.keys(patch).length === 1 ? WORDS.done.renamed(patch.name) : WORDS.done.edited(found.object, field);
       });
 
@@ -805,7 +879,7 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
         const paragraph = object.paragraphs[change.index] ?? refuse(WORDS.refused.notFound);
         if (change.style) paragraph.style = change.style;
         if (change.text !== undefined) {
-          const runs = parseMarks(words(change.text)!);
+          const runs = withValues(course, words(change.text)!);
           if (!runs.length) refuse(WORDS.refused.words);
           paragraph.runs = runs;
         }
@@ -880,7 +954,7 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
         }
         if (change.name !== undefined) look.name = words(change.name)!;
         if (change.label !== undefined) look.label = words(change.label);
-        if (change.text !== undefined) look.paragraphs = words(change.text)!.split(/\n{2,}/).filter(part => /\S/.test(part)).map(part => ({ style: "body" as const, runs: parseMarks(part) }));
+        if (change.text !== undefined) look.paragraphs = words(change.text)!.split(/\n{2,}/).filter(part => /\S/.test(part)).map(part => ({ style: "body" as const, runs: withValues(course, part) }));
         if (change.media !== undefined) look.media = change.media;
         if (change.alt !== undefined) { if (change.alt) look.alt = words(change.alt); else delete look.alt; }
         return WORDS.done.lookChanged(object);
@@ -1008,13 +1082,361 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
       return { course: { ...course, media: course.media.filter(entry => entry !== item) }, label: WORDS.done.mediaRemoved(mediaName(item)) };
     }
 
+    case "rules":
+      return onSlide(course, change.slide, slide => {
+        const found = locate(slide, change.object) ?? refuse(WORDS.refused.notFound);
+        if (found.object.kind !== "button") refuse(WORDS.refused.notFound);
+        const button = found.object as Extract<SlideObject, { kind: "button" }>;
+        button.when = editRules(button.when, change.edit);
+        return WORDS.done.rules(button, ruleWhat(change.edit));
+      });
+
+    case "add-value": {
+      const n = course.values.length + 1;
+      let name = change.name ?? WORDS.starter.value(n);
+      for (let k = n; !change.name && valueNameTaken(course, name); k++) name = WORDS.starter.value(k + 1);
+      if (valueNameTaken(course, words(name)!)) refuse(WORDS.refused.valueName(name));
+      const value: Value = { id: fresh(), name, type: change.type, start: startOf(change.type) };
+      return { course: { ...course, values: [...course.values, value] }, label: WORDS.done.valueAdded(name), created: value.id };
+    }
+
+    case "edit-value": {
+      const at = course.values.findIndex(entry => entry.id === change.value);
+      if (at < 0) refuse(WORDS.refused.notFound);
+      const value = { ...course.values[at] };
+      if (change.name !== undefined) {
+        if (valueNameTaken(course, words(change.name)!, value.id)) refuse(WORDS.refused.valueName(change.name.trim()));
+        value.name = change.name;
+      }
+      if (change.start !== undefined) {
+        const kind = typeof change.start === "boolean" ? "yes-no" : typeof change.start === "number" ? "number" : "text";
+        if (kind !== value.type) refuse(WORDS.refused.valueKind(VALUE_KIND_NAMES[value.type]));
+        if (typeof change.start === "number" && !Number.isFinite(change.start)) refuse(WORDS.refused.number);
+        if (typeof change.start === "string") words(change.start);
+        value.start = change.start;
+      }
+      const values = [...course.values];
+      values[at] = value;
+      return { course: { ...course, values }, label: WORDS.done.valueChanged(value.name) };
+    }
+
+    case "remove-value": {
+      const value = course.values.find(entry => entry.id === change.value) ?? refuse(WORDS.refused.notFound);
+      const uses = valueUses(course, value.id);
+      if (uses.length) refuse(WORDS.refused.valueInUse(value.name, uses.length));
+      return { course: { ...course, values: course.values.filter(entry => entry !== value) }, label: WORDS.done.valueRemoved(value.name) };
+    }
+
+    case "set-extra":
+      return onSlide(course, change.slide, slide => {
+        if (change.extra) slide.extra = true; else delete slide.extra;
+        return WORDS.done.extra(slide.title, change.extra);
+      });
+
+    case "narration":
+      return onSlide(course, change.slide, slide => {
+        const { host, where } = narrationHost(slide, change.panel);
+        const added = !host.narration;
+        if (!host.narration) {
+          if (change.script === undefined) refuse(WORDS.refused.noScript);
+          host.narration = { script: words(change.script)! };
+        }
+        const narration = host.narration as Narration;
+        if (change.script !== undefined) narration.script = words(change.script)!;
+        if (change.media !== undefined) { if (change.media) narration.media = change.media; else delete narration.media; }
+        if (change.note !== undefined) { if (change.note && /\S/.test(change.note)) narration.note = change.note; else delete narration.note; }
+        if (change.captionsChecked !== undefined) { if (change.captionsChecked) narration.captionsChecked = true; else delete narration.captionsChecked; }
+        if (added) return WORDS.done.narrationAdded(where);
+        if (change.captionsChecked !== undefined && Object.keys(change).length === 3 + (change.panel ? 1 : 0)) return WORDS.done.captionsChecked(change.captionsChecked);
+        return WORDS.done.narrationChanged(where);
+      });
+
+    case "remove-narration":
+      return onSlide(course, change.slide, slide => {
+        const { host, where } = narrationHost(slide, change.panel);
+        if (!host.narration) refuse(WORDS.refused.nothing);
+        delete host.narration;
+        let timed = 0;
+        if (!change.panel) for (const object of slide.objects) if (object.cue !== undefined) { delete object.cue; timed++; }
+        if (!slide.narration && !slide.panels.some(panel => panel.narration)) dropActions(everyObject(slide), action => action.do === "play-narration", () => false);
+        return { label: WORDS.done.narrationRemoved(where, timed) };
+      });
+
+    case "captions-from-script": case "import-captions":
+      return onSlide(course, change.slide, (slide, next) => {
+        const { host } = narrationHost(slide, change.panel);
+        const narration = host.narration ?? refuse(WORDS.refused.noScript);
+        let cues: Cue[];
+        if (change.do === "captions-from-script") {
+          const recording = narration.media ? next.media.find(item => item.id === narration.media) : undefined;
+          cues = captionsFromScript(narration.script, recording?.seconds ?? spokenSeconds(narration.script));
+        } else {
+          try {
+            const text = change.text.replace(/^\uFEFF/, "");
+            cues = readVtt(/^WEBVTT/.test(text) ? text : srtToVtt(text));
+          } catch (error) {
+            return refuse(WORDS.refused.captions(error instanceof Error ? error.message : ""));
+          }
+          if (!cues.length) refuse(WORDS.refused.captions(""));
+        }
+        ownCaptions(next, narration, cues, slide.title, fresh);
+        delete narration.captionsChecked;
+        return change.do === "captions-from-script" ? WORDS.done.captionsMade(cues.length) : WORDS.done.captionsImported(cues.length);
+      });
+
+    case "edit-cue":
+      return onSlide(course, change.slide, (slide, next) => {
+        const { host } = narrationHost(slide, change.panel);
+        const narration = host.narration ?? refuse(WORDS.refused.notFound);
+        const item = next.media.find(entry => entry.id === narration.captions);
+        const cues = item?.cues ? item.cues.map(entry => ({ ...entry })) : refuse(WORDS.refused.notFound);
+        const cue = cues[change.index] ?? refuse(WORDS.refused.notFound);
+        const time = (value: number) => Math.round(value * 1000) / 1000;
+        if (change.start !== undefined) cue.start = time(change.start);
+        if (change.end !== undefined) cue.end = time(change.end);
+        if (change.text !== undefined) cue.text = words(change.text)!;
+        if (!Number.isFinite(cue.start) || !Number.isFinite(cue.end) || cue.start < 0 || cue.end <= cue.start) refuse(WORDS.refused.cueTimes);
+        ownCaptions(next, narration, cues, slide.title, fresh);
+        delete narration.captionsChecked;
+        return WORDS.done.cueChanged(change.index + 1);
+      });
+
+    case "question":
+      return onSlide(course, change.slide, slide => {
+        const found = locate(slide, change.object) ?? refuse(WORDS.refused.notFound);
+        if (found.object.kind !== "question") refuse(WORDS.refused.notFound);
+        const object = found.object as Extract<SlideObject, { kind: "question" }>;
+        object.question = editQuestion(object.question, change.edit, fresh);
+        return WORDS.done.question(object);
+      });
+
     case "replace-course":
       return { course: change.course, label: WORDS.done.replaced };
   }
 }
 
+/** Typed words with marks, with {{Value name}} marks turned into value runs. A name the course does not have is refused. */
+function withValues(course: SlideCourse, text: string): Paragraph["runs"] {
+  for (const name of valueMarks(text)) if (!valueByName(course, name)) refuse(WORDS.refused.noValue(name));
+  // A value's run keeps the value's own name as its words: what shows where the value cannot.
+  return parseMarks(text, name => valueByName(course, name)).map(run => (run.value ? { ...run, text: valueName(course, run.value) ?? run.text } : run));
+}
+
+/** Whether another value (or one the player keeps) already has this name. */
+function valueNameTaken(course: SlideCourse, name: string, except?: string): boolean {
+  const wanted = name.trim().toLowerCase();
+  return course.values.some(value => value.id !== except && value.name.trim().toLowerCase() === wanted)
+    || Object.values(BUILT_IN_VALUES).some(builtIn => builtIn.toLowerCase() === wanted);
+}
+
+/** What a rule change is called in Undo. */
+function ruleWhat(edit: RuleEdit): string {
+  const what = WORDS.done.ruleWhat;
+  switch (edit.op) {
+    case "add-rule": return what.addRule;
+    case "remove-rule": return what.removeRule;
+    case "add-action": return what.addAction;
+    case "set-action": return what.setAction;
+    case "move-action": return what.moveAction(edit.by < 0);
+    case "remove-action": return what.removeAction;
+    case "match": return what.match;
+    case "add-test": return what.addTest;
+    case "set-test": return what.setTest;
+    case "remove-test": return what.removeTest;
+  }
+}
+
+/** A button's rules after one change from the actions editor. The schema then checks every target and value. */
+export function editRules(when: ActionRule[], edit: RuleEdit): ActionRule[] {
+  const rules = structuredClone(when);
+  if (edit.op === "add-rule") return [...rules, { then: [edit.action] }];
+  const rule = rules[edit.rule] ?? refuse(WORDS.refused.notFound);
+  const list = (branch: Branch) => (branch === "then" ? rule.then : rule.otherwise ?? []);
+  const setList = (branch: Branch, actions: Action[]) => {
+    if (branch === "then") rule.then = actions;
+    else if (actions.length) rule.otherwise = actions;
+    else delete rule.otherwise;
+  };
+  const tests = testsOf(rule);
+  const setTests = (next: Test[]) => {
+    if (!next.length) refuse(WORDS.refused.lastTest);
+    rule.onlyIf = rule.onlyIf && "any" in rule.onlyIf ? { any: next } : { all: next };
+  };
+  switch (edit.op) {
+    case "remove-rule": rules.splice(edit.rule, 1); return rules;
+    case "add-action":
+      if (edit.branch === "otherwise" && !rule.onlyIf) refuse(WORDS.refused.nothing);
+      setList(edit.branch, [...list(edit.branch), edit.action]);
+      return rules;
+    case "set-action": {
+      const actions = [...list(edit.branch)];
+      if (!actions[edit.index]) refuse(WORDS.refused.notFound);
+      actions[edit.index] = edit.action;
+      setList(edit.branch, actions);
+      return rules;
+    }
+    case "move-action": {
+      const actions = [...list(edit.branch)];
+      const to = edit.index + edit.by;
+      if (!actions[edit.index] || to < 0 || to >= actions.length) refuse(WORDS.refused.nothing);
+      actions.splice(to, 0, ...actions.splice(edit.index, 1));
+      setList(edit.branch, actions);
+      return rules;
+    }
+    case "remove-action": {
+      const actions = list(edit.branch).filter((_, i) => i !== edit.index);
+      if (actions.length === list(edit.branch).length) refuse(WORDS.refused.notFound);
+      if (edit.branch === "then" && !actions.length) refuse(WORDS.refused.lastAction);
+      setList(edit.branch, actions);
+      return rules;
+    }
+    case "match":
+      if (edit.match === "always") { delete rule.onlyIf; delete rule.otherwise; return rules; }
+      if (!tests.length && !edit.test) refuse(WORDS.refused.nothing);
+      rule.onlyIf = edit.match === "all" ? { all: tests.length ? tests : [edit.test!] } : { any: tests.length ? tests : [edit.test!] };
+      return rules;
+    case "add-test":
+      if (!rule.onlyIf) rule.onlyIf = { all: [edit.test] };
+      else setTests([...tests, edit.test]);
+      return rules;
+    case "set-test": {
+      if (!tests[edit.index]) refuse(WORDS.refused.notFound);
+      const next = [...tests];
+      next[edit.index] = edit.test;
+      setTests(next);
+      return rules;
+    }
+    case "remove-test": {
+      if (!tests[edit.index]) refuse(WORDS.refused.notFound);
+      setTests(tests.filter((_, i) => i !== edit.index));
+      return rules;
+    }
+  }
+}
+
+/** A question after one change. Choose-one keeps one choice that fits at most: marking one unmarks the others. */
+function editQuestion(question: Question, edit: QuestionEdit, fresh: () => string): Question {
+  const q = structuredClone(question);
+  const move = <T extends { id: string }>(list: T[], id: string, by: -1 | 1) => {
+    const at = list.findIndex(entry => entry.id === id);
+    if (at < 0) refuse(WORDS.refused.notFound);
+    const to = at + by;
+    if (to < 0 || to >= list.length) refuse(WORDS.refused.nothing);
+    list.splice(to, 0, ...list.splice(at, 1));
+  };
+  switch (edit.op) {
+    case "prompt": q.prompt = words(edit.text)!; return q;
+    case "shuffle": if (q.type === "sort") refuse(WORDS.refused.nothing); if (edit.on) q.shuffle = true; else delete q.shuffle; return q;
+    case "say-how-many": if (q.type !== "choose-all") refuse(WORDS.refused.nothing); if (edit.on) q.sayHowMany = true; else delete q.sayHowMany; return q;
+    case "type": {
+      if (q.type === "sort") refuse(WORDS.refused.nothing);
+      if (edit.type === "choose-one" && q.choices.filter(choice => choice.fits).length > 1) refuse(WORDS.refused.oneFits);
+      const next: Question = { type: edit.type, prompt: q.prompt, choices: q.choices, ...(q.shuffle ? { shuffle: true as const } : {}) };
+      return next;
+    }
+    case "add-choice": case "choice": case "move-choice": case "remove-choice": {
+      if (q.type === "sort") refuse(WORDS.refused.nothing);
+      if (edit.op === "add-choice") {
+        if (q.choices.length >= 8) refuse(WORDS.refused.choices);
+        q.choices.push({ id: fresh(), ...WORDS.starter.choice(q.choices.length + 1) });
+        return q;
+      }
+      const choice = q.choices.find(entry => entry.id === edit.choice) ?? refuse(WORDS.refused.notFound);
+      if (edit.op === "move-choice") { move(q.choices, choice.id, edit.by); return q; }
+      if (edit.op === "remove-choice") {
+        if (q.choices.length <= 2) refuse(WORDS.refused.choices);
+        q.choices = q.choices.filter(entry => entry !== choice);
+        return q;
+      }
+      if (edit.text !== undefined) choice.text = words(edit.text)!;
+      if (edit.feedback !== undefined) choice.feedback = words(edit.feedback)!;
+      if (edit.fits !== undefined) {
+        if (edit.fits && q.type === "choose-one") q.choices.forEach(entry => { delete entry.fits; });
+        if (edit.fits) choice.fits = true; else delete choice.fits;
+      }
+      return q;
+    }
+    default: {
+      if (q.type !== "sort") refuse(WORDS.refused.nothing);
+      switch (edit.op) {
+        case "add-group":
+          if (q.groups.length >= 4) refuse(WORDS.refused.groups);
+          q.groups.push({ id: fresh(), name: WORDS.starter.group(q.groups.length + 1) });
+          return q;
+        case "group": { const group = q.groups.find(entry => entry.id === edit.group) ?? refuse(WORDS.refused.notFound); group.name = words(edit.name)!; return q; }
+        case "remove-group": {
+          const group = q.groups.find(entry => entry.id === edit.group) ?? refuse(WORDS.refused.notFound);
+          if (q.groups.length <= 2) refuse(WORDS.refused.groups);
+          if (q.items.some(item => item.group === group.id)) refuse(WORDS.refused.groupInUse(group.name));
+          q.groups = q.groups.filter(entry => entry !== group);
+          return q;
+        }
+        case "add-item":
+          if (q.items.length >= 12) refuse(WORDS.refused.items);
+          q.items.push({ id: fresh(), text: WORDS.starter.item(q.items.length + 1), group: q.groups[0].id });
+          return q;
+        case "item": {
+          const item = q.items.find(entry => entry.id === edit.item) ?? refuse(WORDS.refused.notFound);
+          if (edit.text !== undefined) item.text = words(edit.text)!;
+          if (edit.group !== undefined) { if (!q.groups.some(group => group.id === edit.group)) refuse(WORDS.refused.notFound); item.group = edit.group; }
+          if (edit.feedback !== undefined) { if (edit.feedback && /\S/.test(edit.feedback)) item.feedback = edit.feedback; else delete item.feedback; }
+          return q;
+        }
+        case "move-item": move(q.items, edit.item, edit.by); return q;
+        case "remove-item":
+          if (!q.items.some(entry => entry.id === edit.item)) refuse(WORDS.refused.notFound);
+          if (q.items.length <= 2) refuse(WORDS.refused.items);
+          q.items = q.items.filter(entry => entry.id !== edit.item);
+          return q;
+      }
+    }
+  }
+}
+
+/** Where narration lives: the slide itself or one of its panels, and how announcements name it. */
+function narrationHost(slide: Slide, panelId?: string): { host: Slide | Panel; where: string } {
+  if (!panelId) return { host: slide, where: WORDS.narration.slide.toLowerCase() };
+  const panel = slide.panels.find(entry => entry.id === panelId) ?? refuse(WORDS.refused.notFound);
+  return { host: panel, where: panel.name };
+}
+
+/** About how long a script takes to say, at 150 words a minute, for captions made before there is a recording. */
+export const spokenSeconds = (script: string) => Math.max(2, Math.round(script.split(/\s+/).filter(Boolean).length / 2.5 * 10) / 10);
+
+/** How many narrations and videos name a captions item. */
+function captionUses(course: SlideCourse, id: string): number {
+  let uses = course.media.filter(item => item.captions === id).length;
+  for (const slide of allSlides(course)) for (const narration of [slide.narration, ...slide.panels.map(panel => panel.narration)]) if (narration?.captions === id) uses++;
+  return uses;
+}
+
+/**
+ * Puts cues into the narration's own captions item, kept in the course. An item another narration or a video also
+ * uses is left as it is, and this narration gets a new one.
+ */
+function ownCaptions(course: SlideCourse, narration: Narration, cues: Cue[], title: string, fresh: () => string): void {
+  const current = narration.captions ? course.media.find(item => item.id === narration.captions) : undefined;
+  const bytes = new TextEncoder().encode(writeVtt(cues)).length;
+  if (current && current.kind === "captions" && captionUses(course, current.id) <= 1) {
+    // The cues are now kept in the course, so a file the item named before is no longer its source.
+    course.media = course.media.map(item => {
+      if (item !== current) return item;
+      const kept: MediaItem = { ...item, cues, bytes, type: "text/vtt" };
+      delete kept.src;
+      return kept;
+    });
+    return;
+  }
+  const item: MediaItem = { id: fresh(), kind: "captions", type: "text/vtt", bytes, title: `${WORDS.narration.captions}: ${title}`.slice(0, 120), cues };
+  course.media = [...course.media, item];
+  narration.captions = item.id;
+}
+
+/** The sentences of a script, for "Appears at". */
+export const scriptSentences = (script: string) => splitSentences(script);
+
 /** The fields each kind of object lets the Properties panel and the Objects list change. */
-const COMMON: (keyof ObjectPatch)[] = ["name", "locked", "skip", "startHidden"];
+const COMMON: (keyof ObjectPatch)[] = ["name", "locked", "skip", "startHidden", "cue"];
 export const PATCH_FIELDS: Record<SlideObject["kind"], (keyof ObjectPatch)[]> = {
   title: [...COMMON],
   text: [...COMMON, "size", "align"],

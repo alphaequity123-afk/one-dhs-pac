@@ -6,7 +6,7 @@
  */
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { WORDS, KIND_NAMES, MEDIA_KIND_NAMES } from "@/lib/slides/builder-words";
-import { ADD_KINDS, locate, mediaName, mediaUse, type AddKind } from "@/lib/slides/draft";
+import { ADD_KINDS, addKindName, locate, mediaName, mediaUse, type AddKind } from "@/lib/slides/draft";
 import { automaticOrder, panelsOpenedBy } from "@/lib/slides/reading-order";
 import type { MediaItem, Panel, SlideObject } from "@/lib/slides/schema";
 import type { EditorApi, TabId } from "./context";
@@ -64,7 +64,7 @@ function Objects({ api }: { api: EditorApi }) {
       <div className="sb-field">
         <label htmlFor={kindId}>{WORDS.objects.addWhat}</label>
         <select id={kindId} value={kind} onChange={event => setKind(event.target.value as AddKind)}>
-          {kinds.map(entry => <option key={entry} value={entry}>{KIND_NAMES[entry]}</option>)}
+          {kinds.map(entry => <option key={entry} value={entry}>{addKindName(entry)}</option>)}
         </select>
       </div>
       {kind === "picture" ? pictures.length ? <div className="sb-field">
