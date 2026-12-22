@@ -156,7 +156,7 @@ They are ordinary files. A person can back the folder up, or look inside it, wit
 
 ### Why a crash cannot lose a course
 
-Every write goes to a new temporary file beside the real one (`<name>.<12 letters>.tmp`), is flushed to the disk, and
+Every write goes to a new temporary file beside the real one (`<name>.<12 characters>.tmp`), is flushed to the disk, and
 is then renamed over the real file (`writeAtomic` in `desktop/main/atomic.ts`). The rename either happens or does not.
 So after a crash or a power cut the real file is the last good copy, whole, and at worst a temporary file is left
 over. On the next start, temporary files more than ten minutes old are cleared away and the application says so.
@@ -218,21 +218,34 @@ the header and the public address that links to the application open (`APPLICATI
 
 ## Bringing a course into a website
 
-What it takes today, for either website:
+What it takes today:
 
 1. Publish in Course Builder. Keep the course file, `<name>.course.json`.
 2. In a copy of this repository, run `npm run course:add -- path/to/<name>.course.json`. It checks the course and
-   writes `data/courses/<name>.json`, the course's own files under `public/course-media/<name>/`, and its look.
-3. The course is now in the repository, but no page shows it yet. A page plays a course only when the course is
-   listed in `COURSES` in `scripts/courses/build.ts` and has a page of its own under `app/`. Today only the Equity
-   Analysis Toolkit course is.
-4. Build and release the website as usual.
+   writes `data/courses/<name>.json` and the course's own files under `public/course-media/<name>/`; a course with
+   block backgrounds also gets `data/courses/<name>.look.json`. Nothing is overwritten.
+3. Build and release the website as usual. It then serves the course's own files at `/course-media/<name>/`.
 
-Steps 2 to 4 are work for someone who works in the code. What is missing for a person to do it alone is in the
-application that takes the course in, not in Course Builder: a page that plays any added course by its name, and a
-way to add a course file to a running website without a build.
+That is as far as it goes. A run of exactly this, with a course written and published by the end-to-end test, showed:
 
-The web copy needs none of that. Unzipped onto any web server, or opened from a folder, it is the whole course.
+- **One DSD** (`PAC_UNIT=dsd`). The course file is accepted, the build succeeds, and the course's photograph and
+  recording are served, byte for byte. No page shows the course: a page plays a course only when the course is listed
+  in `COURSES` in `scripts/courses/build.ts` and has a page of its own under `app/`, and today only the Equity
+  Analysis Toolkit course does. The website's player itself can play the course: handed the course's data in place of
+  the Toolkit's, it drew both lessons, the photograph, the recording (which played) and the question with its
+  feedback, with no error.
+- **One DHS** (`PAC_UNIT=dhs`). The same repository and the same step, so the course is accepted and its files are
+  served there too, and again no page shows it. One DHS keeps its own copy of the player as its release has it
+  (`public/equity-toolkit-player-dhs/`), and that copy cannot play a course made in Course Builder: it expects every
+  lesson to carry the Toolkit's spoken clips and stops at once without them. A page for such a course on One DHS
+  would have to use the shared player, as the published packages do.
+
+So a course gets into a website today only with work in the code. What is missing for a person to do it alone is in
+the websites, not in Course Builder: a page that plays any added course by its name, on the shared player, and a way
+to add a course file to a website without a build.
+
+The published packages need none of that. The web copy, unzipped onto any web server or opened from a folder, is the
+whole course, with the header of the application it is for. The TrainLink file goes into a learning system as it is.
 
 ## The menu and the keyboard
 
@@ -243,7 +256,8 @@ The web copy needs none of that. Unzipped onto any web server, or opened from a 
 | View | Larger text (Ctrl and plus), Smaller text (Ctrl and minus), Actual size (Ctrl+0), Full screen |
 | Help | About Course Builder |
 
-Every menu and command has a letter for the Alt key. The text size is remembered, and so are the window's size and
+Each menu opens with Alt and its first letter, and each command in File, View and Help has a letter of its own. The
+text size is remembered, and so are the window's size and
 place. Quitting with a course open keeps it first.
 
 ## What the tests show
