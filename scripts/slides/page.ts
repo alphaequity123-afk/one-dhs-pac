@@ -16,7 +16,8 @@ import type { SlideCourseFile } from "../../lib/slides/schema.ts";
 import { DSD_PUBLIC_ADDRESS } from "../../lib/site-origins.ts";
 import { compileSource } from "../browser/build.mjs";
 import type { CourseSite } from "../courses/package/page.ts";
-import { mediaWithFiles, SLIDE_KIT, slidePackages, type SlideKit, type ZipEntry } from "../courses/package/slides.ts";
+import type { LearnerCourse } from "../../lib/slides/learner.ts";
+import { learnerCopy, mediaWithFiles, SLIDE_KIT, slidePackages, type SlideKit, type ZipEntry } from "../courses/package/slides.ts";
 
 export { courseData, packagedName, playerPage, PLAYER_SCRIPTS } from "../courses/package/slides.ts";
 
@@ -35,6 +36,14 @@ export function findFile(src: string, base = root): string | null {
     if (existsSync(path)) return path;
   }
   return null;
+}
+
+/** The learner's copy of a course as a package holds it: media at media/<id>.<ext>, captions files read into cues. */
+export function packagedCourse(file: SlideCourseFile, base = root): LearnerCourse {
+  return learnerCopy(file.course, item => {
+    const path = item.src ? findFile(item.src, base) : null;
+    return path ? new Uint8Array(readFileSync(path)) : undefined;
+  });
 }
 
 /** The files every slide package holds: the player's scripts compiled from browser/, the rest from public/. */
