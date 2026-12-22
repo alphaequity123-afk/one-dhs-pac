@@ -83,6 +83,3 @@ Still to decide:
 
 - Who may write a course, who reviews it and who may publish it.
 - Whether each course carries the One DSD header, or some carry One DHS.
-
-Still to change: a spoken introduction is optional for each lesson. The format still asks for one in every lesson, so
-a lesson without its recording cannot be exported yet.

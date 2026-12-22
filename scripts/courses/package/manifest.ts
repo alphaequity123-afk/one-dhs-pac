@@ -5,9 +5,11 @@ export const escapeXml = (value: string) => value.replace(/[&<>"']/g, c => ({ "&
 /** The format's own definition files. They sit beside the manifest, as SCORM 1.2 asks. */
 export const SCORM_DEFINITIONS = ["adlcp_rootv1p2.xsd", "ims_xml.xsd", "imscp_rootv1p1p2.xsd"];
 
+/** A title in the manifest holds at most this many characters; a longer course title is cut here. */
+export const TITLE_LIMIT = 200;
+
 export function manifest({ id, title, files }: { id: string; title: string; files: string[] }): string {
-  // Titles in the format hold at most 200 characters.
-  const name = escapeXml([...title].slice(0, 200).join(""));
+  const name = escapeXml([...title].slice(0, TITLE_LIMIT).join(""));
   return `<?xml version="1.0" encoding="UTF-8"?>
 <manifest identifier="course-${id}" version="1.0"
   xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"

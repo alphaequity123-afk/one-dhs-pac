@@ -3,6 +3,7 @@
  * learner would still meet a gap. Each one names the lesson and block so the list can take the author there.
  */
 import type { Block, Recording } from "@/lib/courses/schema";
+import { TITLE_LIMIT } from "@/scripts/courses/package/manifest";
 import { carriedParts, isStarter, isToAdd, type Draft, type DraftBlock } from "./draft";
 import { kindEntry } from "./kinds";
 import { BACKGROUND } from "./look";
@@ -18,7 +19,7 @@ export type Media = {
 /** Text in the drawn lesson that does not stand out enough from its background, as measured in the player. */
 export type ContrastFinding = { block: number; text: string; ratio: number; needs: number };
 
-export type Rule = "description" | "transcript" | "file" | "empty" | "headings" | "contrast" | "table";
+export type Rule = "description" | "transcript" | "file" | "empty" | "headings" | "contrast" | "title" | "table";
 export type Check = { id: string; rule: Rule; message: string; where: string; lesson?: string; block?: string };
 
 export const RULE_NAME: Record<Rule, string> = {
@@ -28,8 +29,24 @@ export const RULE_NAME: Record<Rule, string> = {
   empty: "Blocks with starter words",
   headings: "Heading order",
   contrast: "Contrast on coloured backgrounds",
+  title: "Length of the course title",
   table: "Parts the builder carries",
 };
+
+/** Some learning system catalogues cut a course title after this many characters. */
+export const CATALOGUE_TITLE = 100;
+
+/**
+ * Gentle notes on the length of a course title: past 100 characters some catalogues cut it, and past 200 a SCORM
+ * package keeps only the first 200 as its name (scripts/courses/package/manifest.ts).
+ */
+export function titleNotes(title: string): string[] {
+  const length = [...title.trim()].length;
+  const notes: string[] = [];
+  if (length > CATALOGUE_TITLE) notes.push(`Some learning system catalogues cut titles longer than ${CATALOGUE_TITLE} characters.`);
+  if (length > TITLE_LIMIT) notes.push(`A SCORM package keeps the first ${TITLE_LIMIT} characters of the title as the course’s name in a learning system.`);
+  return notes;
+}
 
 function hasStarter(value: unknown, skip: (key: string) => boolean): boolean {
   if (typeof value === "string") return isStarter(value);
@@ -59,8 +76,12 @@ export function checks(draft: Draft, media?: Media, measured: Record<string, Con
     found.push({ id: `${rule}:${lesson ?? "course"}:${block ?? ""}:${found.length}`, rule, message, where, lesson, block });
 
   if ([course.shortTitle, course.summary, ...course.description, ...course.outcomes, ...course.sources.flatMap(source => [source.title, source.note])].some(isStarter)) add("empty", "The course details still have starter words.", "Course details");
-  if (course.cover && (isStarter(course.cover.alt) || course.cover.alt.trim().length < 12)) add("description", "The cover photograph needs a description of what it shows.", "Course details");
-  if (course.cover && "base" in course.cover && known && !known.photos.has(course.cover.base)) add("file", "The cover photograph's file is not in the application yet.", "Course details");
+  const titleNote = titleNotes(course.title).at(-1);
+  if (titleNote) add("title", `The course title has ${[...course.title.trim()].length} characters. ${titleNote}`, "Course details");
+  // A cover laid out with no photograph shows none, so its photograph is not checked.
+  const cover = course.coverLayout === "none" ? undefined : course.cover;
+  if (cover && (isStarter(cover.alt) || cover.alt.trim().length < 12)) add("description", "The cover photograph needs a description of what it shows.", "Course details");
+  if (cover && "base" in cover && known && !known.photos.has(cover.base)) add("file", "The cover photograph's file is not in the application yet.", "Course details");
 
   const recording = (item: Recording, name: string, where: string, lesson: string, block?: string) => {
     if (item.transcript.some(isStarter)) add("transcript", `${name} has no transcript yet. Write the exact words spoken.`, where, lesson, block);
@@ -70,7 +91,7 @@ export function checks(draft: Draft, media?: Media, measured: Record<string, Con
 
   course.lessons.forEach((lesson, l) => {
     const lessonName = `Lesson ${l + 1}, ${lesson.title}`;
-    recording(lesson.introduction, "The spoken introduction", lessonName, lesson.id);
+    if (lesson.introduction) recording(lesson.introduction, "The spoken introduction", lessonName, lesson.id);
     if (lesson.narration) recording(lesson.narration, "The main points read aloud", lessonName, lesson.id);
     let mainHeadingSeen = false;
     lesson.blocks.forEach((entry: DraftBlock, b) => {

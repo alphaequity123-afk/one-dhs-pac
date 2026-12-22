@@ -137,7 +137,7 @@ function lesson(n: number){
  <aside class="sidebar" id="sidebar"><a class="sidehead" href="#overview"><div class="sidelabel">${esc(courseName)}<div id="prog">${progress()}</div></div></a><nav id="lesson-nav" aria-label="Lesson navigator">${lessonList()}</nav></aside>
  <div class="lesson-main"><div class="toolbar"><button id="menu" aria-controls="sidebar" aria-expanded="true">Lessons</button><a href="#overview">Course overview</a></div>
  <div class="lesson-head"><span class="eyebrow">Lesson ${n} of ${L.length} &nbsp; · &nbsp; ${l.minutes} min</span><h1>${esc(l.title)}</h1><button id="mark-done" class="flat"></button></div>
- ${player(l.introduction,l.id+':introduction')}
+ ${l.introduction?player(l.introduction,l.id+':introduction'):''}
  ${l.narration?`<details class="more-audio"><summary>Listen to the lesson’s main points, ${lengthOf(l.narration.seconds)}</summary>${player(l.narration,l.id+':narration','The lesson’s main points, read aloud')}</details>`:''}
  <div class="reading">${blocks}<div class="row foot"><a href="${n>1?lessonURL(n-1):'#overview'}">${n>1?'Previous lesson':'Course overview'}</a><button class="primary" id="complete-next"></button></div></div></div></div>`);
  function labels(){

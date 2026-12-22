@@ -22,14 +22,20 @@ tests stop when it does not match the JSON.
 
 ## What a course holds
 
-`title`, `summary`, `description`, `outcomes`, `sources`, `sections` and `lessons`. Optional: `shortTitle`, shown on the
-cover and beside the lessons, and `cover`, the picture on the first page: one file (`src`, `alt`, `width`, `height`),
-or a photograph in several sizes as an image block holds one (`base`, `alt`, `width`, `height` and `focus`), which is
-what the course builder chooses.
+`title`, `summary`, `description`, `outcomes`, `sources`, `sections` and `lessons`. Optional:
+
+- `shortTitle`, shown on the cover and beside the lessons;
+- `cover`, the picture on the first page: one file (`src`, `alt`, `width`, `height`), or a photograph in several sizes
+  as an image block holds one (`base`, `alt`, `width`, `height` and `focus`), which is what the course builder chooses;
+- `coverLayout`, how the first page shows that picture: `beside` the title (the default, when it is left out), `above`
+  it across the top, or `none`, with no picture. A course laid out with `none` carries no cover picture in its
+  exported copies. Each layout stacks to one column on a narrow screen.
 
 ## What a lesson holds
 
-- `introduction`: the recording at the top of the lesson, with its length and exact transcript.
+- `introduction` (optional): the recording at the top of the lesson, with its length and exact transcript. A spoken
+  introduction is the author's choice for each lesson; the player shows one only where a lesson has it. The Equity
+  Analysis Toolkit course has one in every lesson.
 - `narration` (optional): the lesson's main points read aloud. Leave it out when the page's words have changed since
   the recording was made, so nobody hears words that differ from the page. Lessons 10 and 14 have none for that
   reason; their earlier recordings are still in `public/equity-toolkit-player/media/`.

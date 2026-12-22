@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BACKGROUNDS, type Background, type DraftBlock, type DraftLesson, type Kind, type Target } from "@/lib/courses/builder/draft";
+import { BACKGROUNDS, plannedRecording, type Background, type DraftBlock, type DraftLesson, type Kind, type Target } from "@/lib/courses/builder/draft";
 import { GROUPS, KINDS, kindEntry } from "@/lib/courses/builder/kinds";
 import { BACKGROUND } from "@/lib/courses/builder/look";
 import { focusSoon, useBuilder } from "./context";
@@ -124,22 +124,43 @@ export function LessonEditor({ lesson, number, total }: { lesson: DraftLesson; n
       </div>
     </div>
 
-    <section className="cb-block cb-fixed" aria-labelledby="cb-introduction-name" id={`cb-introduction-${lesson.id}`} tabIndex={-1}>
-      <header className="cb-block-head"><h3 id="cb-introduction-name"><span className="cb-number">Top of the lesson</span> Spoken introduction</h3></header>
-      <div className="cb-block-body">
-        <p className="cb-help">Every lesson opens with a short recording a person can play, and its words to read.</p>
-        <RecordingField target={target} path={["introduction"]} value={lesson.introduction} name={`${lesson.id}-introduction`} />
-      </div>
-    </section>
+    {lesson.introduction
+      ? <section className="cb-block cb-fixed" aria-labelledby="cb-introduction-name" id={`cb-introduction-${lesson.id}`} tabIndex={-1}>
+        <header className="cb-block-head">
+          <h3 id="cb-introduction-name"><span className="cb-number">Top of the lesson</span> Spoken introduction</h3>
+          <div className="cb-tools"><button type="button" className="cb-small" data-tool="remove-introduction" onClick={() => {
+            edit({ type: "set", target, path: ["introduction"], value: undefined });
+            say("The spoken introduction was removed. Undo brings it back.");
+            focusSoon('[data-tool="add-introduction"]');
+          }}>Remove the spoken introduction</button></div>
+        </header>
+        <div className="cb-block-body">
+          <p className="cb-help">A short recording a person can play at the top of the lesson, with its words to read. It is optional.</p>
+          <RecordingField target={target} path={["introduction"]} value={lesson.introduction} name={`${lesson.id}-introduction`} />
+        </div>
+      </section>
+      : <div className="cb-add-here"><button type="button" className="cb-small" data-tool="add-introduction" onClick={() => {
+        const result = edit({ type: "set", target, path: ["introduction"], value: plannedRecording("Introduction", `${lesson.id}-introduction`) });
+        say(result.ok ? "Spoken introduction added at the top of the lesson. Write its words, then choose its recording." : result.message);
+        if (result.ok) focusSoon('[data-tool="remove-introduction"]');
+      }}>Add a spoken introduction</button></div>}
     {lesson.narration
       ? <section className="cb-block cb-fixed" aria-labelledby="cb-narration-name">
         <header className="cb-block-head">
           <h3 id="cb-narration-name"><span className="cb-number">Top of the lesson</span> Main points read aloud</h3>
-          <div className="cb-tools"><button type="button" className="cb-small" onClick={() => { edit({ type: "set", target, path: ["narration"], value: undefined }); say("The main points read aloud were removed. Undo brings them back."); }}>Remove</button></div>
+          <div className="cb-tools"><button type="button" className="cb-small" data-tool="remove-narration" onClick={() => {
+            edit({ type: "set", target, path: ["narration"], value: undefined });
+            say("The main points read aloud were removed. Undo brings them back.");
+            focusSoon('[data-tool="add-narration"]');
+          }}>Remove</button></div>
         </header>
         <div className="cb-block-body"><RecordingField target={target} path={["narration"]} value={lesson.narration} name={`${lesson.id}-narration`} /></div>
       </section>
-      : <div className="cb-add-here"><button type="button" className="cb-small" onClick={() => { edit({ type: "set", target, path: ["narration"], value: { title: "The lesson’s main points", src: `/course-media/to-add/audio/${lesson.id}-narration.mp3`, seconds: 1, transcript: ["Write the exact words spoken in the recording."] } }); say("Main points read aloud added."); }}>Add the lesson’s main points read aloud</button></div>}
+      : <div className="cb-add-here"><button type="button" className="cb-small" data-tool="add-narration" onClick={() => {
+        edit({ type: "set", target, path: ["narration"], value: plannedRecording("The lesson’s main points", `${lesson.id}-narration`) });
+        say("Main points read aloud added.");
+        focusSoon('[data-tool="remove-narration"]');
+      }}>Add the lesson’s main points read aloud</button></div>}
 
     <h3 className="cb-stack-title">Blocks</h3>
     {addHere(0)}

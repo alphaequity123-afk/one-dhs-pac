@@ -93,8 +93,8 @@ export const lesson = z.strictObject({
   minutes: z.int().positive(),
   /** One of the course's `sections`. */
   section: text,
-  /** Spoken at the top of the lesson. */
-  introduction: recording,
+  /** Spoken at the top of the lesson (optional): the player shows it only when there is one. */
+  introduction: recording.optional(),
   /** The lesson's own words read aloud, where a recording matches the page. */
   narration: recording.optional(),
   blocks: z.array(block).min(1),
@@ -109,6 +109,11 @@ const courseFields = z.strictObject({
    * block holds one. The course builder chooses the second kind.
    */
   cover: z.union([z.strictObject({ src: file, alt: text, width: z.int().positive(), height: z.int().positive() }), photo]).optional(),
+  /**
+   * How the first page shows the cover: `beside` the title (the default, when this is left out), `above` it across the
+   * top, or `none`, with no picture even when the course has one.
+   */
+  coverLayout: z.enum(["beside", "above", "none"]).optional(),
   summary: text,
   description: z.array(text).min(1),
   outcomes: z.array(text).min(1),
@@ -168,5 +173,6 @@ export type Block = z.infer<typeof block>;
 export type Lesson = z.infer<typeof lesson>;
 export type Course = z.infer<typeof course>;
 export type Cover = NonNullable<Course["cover"]>;
+export type CoverLayout = NonNullable<Course["coverLayout"]>;
 export type Question = z.infer<typeof question>;
 export type ToolkitCourse = z.infer<typeof toolkitCourse>;

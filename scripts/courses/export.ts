@@ -74,10 +74,13 @@ export function readCourse(id: string, base = root): Course {
 /** The address of every file the course shows, plays or offers, once each. */
 export function courseFiles(course: Course): string[] {
   const files = new Set<string>();
-  if (course.cover && "src" in course.cover) files.add(course.cover.src);
-  if (course.cover && "base" in course.cover) for (const width of WEBP_WIDTHS) files.add(`${course.cover.base}-${width}.webp`);
+  // A cover laid out with no photograph shows none, so its picture is not carried.
+  const cover = course.coverLayout === "none" ? undefined : course.cover;
+  if (cover && "src" in cover) files.add(cover.src);
+  if (cover && "base" in cover) for (const width of WEBP_WIDTHS) files.add(`${cover.base}-${width}.webp`);
   for (const lesson of course.lessons) {
-    files.add(lesson.introduction.src);
+    // A spoken introduction is optional.
+    if (lesson.introduction) files.add(lesson.introduction.src);
     if (lesson.narration) files.add(lesson.narration.src);
     for (const block of lesson.blocks) {
       if (block.kind === "image") {

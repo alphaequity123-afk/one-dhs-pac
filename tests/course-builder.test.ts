@@ -2,9 +2,10 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { course as courseSchema, toolkitCourse, type Block } from "@/lib/courses/schema";
-import { apply, BACKGROUNDS, FILE_FORMAT, isStarter, isToAdd, newCourse, openFile, STARTER, starterBlock, toCourse, toFile, validate, type Action, type Draft, type Kind, type Target } from "@/lib/courses/builder/draft";
+import { apply, BACKGROUNDS, FILE_FORMAT, isStarter, isToAdd, newCourse, openFile, plannedRecording, STARTER, starterBlock, toCourse, toFile, validate, type Action, type Draft, type Kind, type Target } from "@/lib/courses/builder/draft";
 import { EVERY_KIND, GROUPS, KINDS, kindEntry, type Field } from "@/lib/courses/builder/kinds";
-import { checks, headingLevels, RULE_NAME } from "@/lib/courses/builder/checks";
+import { checks, headingLevels, RULE_NAME, titleNotes } from "@/lib/courses/builder/checks";
+import { manifest, TITLE_LIMIT } from "@/scripts/courses/package/manifest";
 import { BACKGROUND, backgroundCss, contrast } from "@/lib/courses/builder/look";
 import { previewDocument } from "@/lib/courses/builder/preview";
 import { readMedia } from "@/lib/courses/builder/media";
@@ -114,7 +115,7 @@ describe("Writing a course in the builder", () => {
     // A photograph, recording or document that is still to be added is marked, never passed off as a file.
     const image = starterBlock("image", "x") as Extract<Block, { kind: "image" }>;
     expect(isToAdd(image.photo.base)).toBe(true);
-    expect(isToAdd(draft.course.lessons[0].introduction.src)).toBe(true);
+    expect(isToAdd(draft.course.lessons[0].introduction!.src)).toBe(true);
   });
 
   it("describes every part of every kind, so each can be edited", () => {
@@ -250,12 +251,30 @@ describe("Writing a course in the builder", () => {
   it("estimates the length of a recording that is not made yet from its words, and leaves a real one alone", () => {
     let draft = newCourse("A new course");
     const target: Target = { at: "lesson", lesson: "lesson-1" };
+    draft = must(draft, { type: "set", target, path: ["introduction"], value: plannedRecording("Introduction", "lesson-1-introduction") });
     const words = Array.from({ length: 150 }, () => "word").join(" ");
     draft = must(draft, { type: "set", target, path: ["introduction", "transcript", 0], value: words });
-    expect(draft.course.lessons[0].introduction.seconds).toBe(60);
-    draft = must(draft, { type: "set", target, path: ["introduction"], value: { ...draft.course.lessons[0].introduction, src: "/equity-toolkit-player/audio/lesson-01-introduction.mp3", seconds: 71 } });
+    expect(draft.course.lessons[0].introduction!.seconds).toBe(60);
+    draft = must(draft, { type: "set", target, path: ["introduction"], value: { ...draft.course.lessons[0].introduction!, src: "/equity-toolkit-player/audio/lesson-01-introduction.mp3", seconds: 71 } });
     draft = must(draft, { type: "set", target, path: ["introduction", "transcript", 0], value: "Fewer words." });
-    expect(draft.course.lessons[0].introduction.seconds).toBe(71);
+    expect(draft.course.lessons[0].introduction!.seconds).toBe(71);
+  });
+
+  it("adds a spoken introduction to a lesson and takes it away, each where the format lists it", () => {
+    let draft = newCourse("A new course");
+    const target: Target = { at: "lesson", lesson: "lesson-1" };
+    draft = must(draft, { type: "set", target, path: ["introduction"], value: undefined });
+    expect(Object.keys(draft.course.lessons[0])).toEqual(["id", "title", "minutes", "section", "blocks"]);
+    draft = must(draft, { type: "set", target, path: ["introduction"], value: plannedRecording("Introduction", "lesson-1-introduction") });
+    draft = must(draft, { type: "set", target, path: ["narration"], value: plannedRecording("The lesson’s main points", "lesson-1-narration") });
+    // Added where the format lists them, so a saved file reads in the expected order.
+    expect(Object.keys(toFile(draft).course.lessons[0])).toEqual(["id", "title", "minutes", "section", "introduction", "narration", "blocks"]);
+    expect(checks(draft).filter(item => item.lesson === "lesson-1" && !item.block).map(item => item.rule).sort()).toEqual(["file", "file", "transcript", "transcript"]);
+    draft = must(draft, { type: "set", target, path: ["introduction"], value: undefined });
+    expect("introduction" in toFile(draft).course.lessons[0]).toBe(false);
+    expect(courseSchema.safeParse(toFile(draft).course).success).toBe(true);
+    // Only the recordings that exist are checked.
+    expect(checks(draft).filter(item => item.lesson === "lesson-1" && !item.block).every(item => /main points/.test(item.message))).toBe(true);
   });
 
   it("stays inside the format through a long run of changes, whatever they are", () => {
@@ -345,6 +364,17 @@ describe("The checks an author sees", () => {
     expect(checks(draft, media).map(item => item.rule)).toEqual(["file"]);
   });
 
+  it("notes a course title long enough for a catalogue or a SCORM package to cut", () => {
+    expect(titleNotes("A".repeat(100))).toEqual([]);
+    expect(titleNotes("A".repeat(101))).toEqual(["Some learning system catalogues cut titles longer than 100 characters."]);
+    expect(titleNotes("A".repeat(201))[1]).toMatch(/SCORM package keeps the first 200 characters/);
+    // The same limit the package's manifest cuts at.
+    expect(manifest({ id: "x", title: "A".repeat(201), files: [] })).toContain(`<title>${"A".repeat(TITLE_LIMIT)}</title>`);
+    const long = must(newCourse("A new course"), { type: "set", target: { at: "course" }, path: ["title"], value: "Words ".repeat(20).trim() });
+    expect(checks(long).filter(item => item.rule === "title").map(item => item.message)).toEqual(["The course title has 119 characters. Some learning system catalogues cut titles longer than 100 characters."]);
+    expect(checks(newCourse("A new course")).filter(item => item.rule === "title")).toEqual([]);
+  });
+
   it("follows the heading levels the player draws, and reports a smaller heading that comes first", () => {
     expect(headingLevels({ kind: "tabs", items: [{ title: "Inside", body: "Words" }, { body: "Words" }] })).toEqual([3]);
     expect(headingLevels({ kind: "tabs", heading: "Above", items: [{ title: "Inside", body: "Words" }, { body: "Words" }] })).toEqual([2, 3]);
@@ -382,8 +412,8 @@ describe("The checks an author sees", () => {
     expect(media.photos.every(photo => photo.width === 3840 && photo.height === 2560)).toBe(true);
     expect(media.portraits).toEqual([1, 2, 4, 5, 6, 7, 8]);
     for (const lesson of toolkit.lessons) {
-      const file = media.recordings.find(item => item.src === lesson.introduction.src)!;
-      expect(Math.abs(file.seconds - lesson.introduction.seconds), lesson.introduction.src).toBeLessThanOrEqual(1);
+      const file = media.recordings.find(item => item.src === lesson.introduction!.src)!;
+      expect(Math.abs(file.seconds - lesson.introduction!.seconds), lesson.introduction!.src).toBeLessThanOrEqual(1);
     }
   });
 });

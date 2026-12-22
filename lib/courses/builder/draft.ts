@@ -27,10 +27,14 @@ export type Draft = {
   openedOrder?: string[];
 };
 
-/** What the builder saves and opens: the course, and the look beside it. */
+/**
+ * What the builder saves and opens: the course, and the look beside it. `id` names the course among the courses kept
+ * in this browser (lib/courses/builder/store.ts); a file without one is given one when it is opened.
+ */
 export type CourseFile = {
   format: typeof FILE_FORMAT;
   version: 1;
+  id?: string;
   course: Course;
   look: Look;
 };
@@ -104,7 +108,8 @@ function lessonId(draft: Draft, title: string): string {
   return id;
 }
 
-const plannedRecording = (title: string, name: string): Recording =>
+/** A recording that is still to be made: its words come first, and the checks list names it until a file is chosen. */
+export const plannedRecording = (title: string, name: string): Recording =>
   ({ title, src: `${TO_ADD}audio/${name}.mp3`, seconds: 1, transcript: [STARTER.transcript] });
 
 /** A new block of each kind, with starter words, already fitting the format. `name` makes its file addresses unique. */
@@ -164,17 +169,19 @@ export function toFile(draft: Draft): CourseFile {
   return { format: FILE_FORMAT, version: 1, course: toCourse(draft), look: { backgrounds } };
 }
 
-const COURSE_FIELDS = new Set(["title", "shortTitle", "cover", "summary", "description", "outcomes", "sources", "sections", "lessons"]);
+const COURSE_FIELDS = new Set(["title", "shortTitle", "cover", "coverLayout", "summary", "description", "outcomes", "sources", "sections", "lessons"]);
+/** A lesson's fields in the order the format lists them. */
+const LESSON_FIELDS = ["id", "title", "minutes", "section", "introduction", "narration", "blocks"];
 /** The part of a course file the general course format describes. Other parts are carried, not checked or edited. */
 function knownFields(value: Record<string, unknown>) {
   return Object.fromEntries(Object.entries(value).filter(([name]) => COURSE_FIELDS.has(name)));
 }
 /**
- * The course with a field the author has just added (a short title, a cover) placed where the format lists it, after
- * the fields that come before it, so a saved file reads in the expected order. Other fields keep their places.
+ * A course or lesson with a field the author has just added (a short title, a cover, a spoken introduction) placed
+ * where the format lists it, after the fields that come before it, so a saved file reads in the expected order.
+ * Other fields keep their places.
  */
-function inPlace(before: DraftCourse, after: DraftCourse): DraftCourse {
-  const order = [...COURSE_FIELDS];
+function inPlace<T extends object>(before: T, after: T, order: string[] = [...COURSE_FIELDS]): T {
   const added = Object.keys(after).filter(name => !(name in before));
   if (!added.length) return after;
   const names = Object.keys(after).filter(name => !added.includes(name));
@@ -184,11 +191,26 @@ function inPlace(before: DraftCourse, after: DraftCourse): DraftCourse {
     names.forEach((other, i) => { const r = order.indexOf(other); if (r >= 0 && r < rank) at = i + 1; });
     names.splice(at, 0, name);
   }
-  return Object.fromEntries(names.map(name => [name, after[name as keyof DraftCourse]])) as DraftCourse;
+  return Object.fromEntries(names.map(name => [name, after[name as keyof T]])) as T;
 }
 
 /** The parts of an opened course that the builder carries without editing. */
 export const carriedParts = (draft: Draft) => Object.keys(draft.course).filter(name => !COURSE_FIELDS.has(name));
+
+/** What an author reads for a carried part: the Equity Analysis Toolkit's are named; any other by its name in the file. */
+const CARRIED_NAME: Record<string, string> = {
+  full: "the full analysis worksheet",
+  scan: "the adapted scan worksheet",
+  mapping: "the table that ties each step of the analysis tool to a lesson",
+};
+export const carriedName = (part: string) => CARRIED_NAME[part] ?? `“${part}”`;
+
+/** The course without the parts the builder carries but does not edit, as a copy of it starts. */
+export function withoutCarried(draft: Draft): Draft {
+  const carried = new Set(carriedParts(draft));
+  const course = Object.fromEntries(Object.entries(draft.course).filter(([name]) => !carried.has(name))) as DraftCourse;
+  return { course };
+}
 
 export type Opened = { ok: true; draft: Draft } | { ok: false; problem: string };
 
@@ -241,7 +263,7 @@ export type Action =
 
 export type Applied = { draft: Draft; refused?: string };
 
-const COURSE_EDITS = new Set(["title", "shortTitle", "cover", "summary", "description", "outcomes", "sources"]);
+const COURSE_EDITS = new Set(["title", "shortTitle", "cover", "coverLayout", "summary", "description", "outcomes", "sources"]);
 const LESSON_EDITS = new Set(["title", "minutes", "section", "introduction", "narration"]);
 
 function getIn(root: unknown, path: Path): unknown {
@@ -289,8 +311,10 @@ function onTarget(draft: Draft, target: Target, change: (root: unknown) => unkno
   if (l < 0) return null;
   const lessons = [...draft.course.lessons];
   if (target.at === "lesson") {
-    const next = change(lessons[l]) as DraftLesson;
-    lessons[l] = { ...next, introduction: estimated(next.introduction) as Recording, ...(next.narration ? { narration: estimated(next.narration) as Recording } : {}) };
+    const next = { ...(change(lessons[l]) as DraftLesson) };
+    if (next.introduction) next.introduction = estimated(next.introduction) as Recording;
+    if (next.narration) next.narration = estimated(next.narration) as Recording;
+    lessons[l] = inPlace(lessons[l], next, LESSON_FIELDS);
   } else {
     const b = lessons[l].blocks.findIndex(x => x.key === target.block);
     if (b < 0) return null;
