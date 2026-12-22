@@ -60,6 +60,7 @@ html.rise .rz-more h2 { color: var(--dhs-navy); font-size: 26px; margin-bottom: 
 .rz-links a { display: inline-flex; align-items: center; min-height: 44px; }
 html.rise .rz-more details { margin-top: 24px; }
 .rz-progress-line { font-size: 16px; color: #3d4d5a; }
+html.rise .rz-progress-line:focus-visible { outline: 3px solid var(--dhs-navy); outline-offset: 4px; }
 html.rise .rz-reset { min-height: 44px; padding: 6px 4px; border: 0; background: none; color: #005b90; text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
 
 /* A lesson: the light sidebar with the course's lessons, then the lesson. */
@@ -306,6 +307,12 @@ html.rise :is(.rz-on-band, .rz-impact) a { color: #fff; }
   /* A card dropped anywhere but its pile slides back to the deck; with less motion asked for, it is simply back. */
   .rz-drag.rz-return { transition: transform 0.2s ease-out; }
 }
+/* With forced colors (Windows contrast themes) backgrounds, shadows and border colours are replaced, so the chosen tab,
+   the card showing, the lesson open and the pile under a dragged card are marked with the theme's highlight colour. */
 @media (forced-colors: active) {
+  html.rise .rz-tabs [role="tab"][aria-selected="true"],
+  html.rise .rz-dots button[aria-current],
   html.rise .rz-pile.rz-over button { outline: 3px solid Highlight; outline-offset: -6px; }
+  html.rise .rz-side .rz-list a[aria-current] { outline: 3px solid Highlight; outline-offset: -4px; }
+  html.rise .dhs-header nav a[aria-current]::after { forced-color-adjust: none; background: Highlight; }
 }

@@ -48,7 +48,7 @@ function riseBlock(b: RiseBlock,id: string,l: RiseLesson){
  return `<div class="rz-process" data-at="0"><div class="rz-stage"><button class="rz-prev" disabled>Previous</button>
  <div class="rz-slides">${cards.map((x,k)=>`<div class="rz-slide" role="group" data-slide="${k}" tabindex="-1" aria-label="${esc(label(k))}" ${k?'hidden':''}>${k&&k<last?`<p class="rz-step">Step ${k}</p>`:''}<h3>${riseInline(x.title)}</h3>${riseBody(x.body)}${k===0?'<button class="rz-begin" data-go="1">Start</button>':''}</div>`).join('')}</div>
  <button class="rz-next">Next</button></div>
- <div class="rz-dots" role="group" aria-label="Go to a card">${cards.map((x,k)=>`<button data-go="${k}" aria-label="${esc(label(k))}" ${k?'':'aria-current="step"'}>${name(k)}</button>`).join('')}</div></div>`}
+ <div class="rz-dots" role="group" aria-label="Go to a card">${cards.map((x,k)=>`<button data-go="${k}"${k&&k<last?` aria-label="${esc(label(k))}"`:''} ${k?'':'aria-current="step"'}>${name(k)}</button>`).join('')}</div></div>`}
  case 'check':return `<form class="rz-check" data-right="${esc(b.right||'')}" data-wrong="${esc(b.wrong||'')}"><fieldset><legend>${riseInline(b.question)}</legend>${b.options.map((o,k)=>`<label class="rz-option"><input type="radio" name="${id}" value="${k}" data-good="${o.correct?1:0}" data-feedback="${esc(o.feedback||'')}"><span>${riseInline(o.text)}</span></label>`).join('')}</fieldset>
  <p class="rz-choose" role="status"></p><button class="rz-submit">Submit</button><div class="rz-result" tabindex="-1" hidden></div></form>`;
  // Sorting: the card on top (it can be dragged onto a pile), a status line, and a button for each pile, named
@@ -75,8 +75,11 @@ function risePicture(p: Photo,widths: number[],sizes: string,more: string){
  return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><img src="${p.base}-${widths[1]}.webp" srcset="${set('webp')}" sizes="${sizes}" alt="${esc(p.alt)}" width="${p.width}" height="${p.height}" ${more}></picture>`;
 }
 
-/** The cover: title and the way in on navy beside the photograph, then the description and every lesson. */
-function riseCover(){
+/**
+ * The cover: title and the way in on navy beside the photograph, then the description and every lesson. Drawn again
+ * after "Clear my progress" (`cleared`), it says so where the button was, and the focus goes there.
+ */
+function riseCover(cleared=false){
  const course=riseCourse(),started=state.started||Object.keys(state.positions).length>0;
  setView('Course overview',`<div class="rz-cover">
  <section class="rz-hero" aria-labelledby="rz-title"><div class="rz-hero-copy"><h1 id="rz-title">${esc(course.title)}</h1><a class="rz-start" href="#lesson-${started?state.lesson:1}">${started?'Resume course':'Start course'}</a></div>
@@ -88,8 +91,8 @@ function riseCover(){
  <p>The analysis tool takes your own work through preparation and the six steps, and each lesson links to the step it teaches. The cultural briefs help you prepare to engage the people a change affects.</p>
  <p class="rz-links"><a href="#analysis-1">Open the analysis tool</a><a href="#briefs">Explore 42 cultural briefs</a></p>
  <details><summary>Sources and further reading</summary>${C.sources.map(s=>`<p>${external(s.title,s.href)}<br>${esc(s.note)}</p>`).join('')}</details>
- <p class="rz-progress-line">${risePercent()}% of the course complete. <button class="rz-reset">Clear my progress</button></p></section></div></div>`);
- $('.rz-reset').onclick=()=>{if(confirm('Clear your lesson progress, recording positions, guide notes and analysis responses from this browser?')){state=fresh();persist();riseCover()}};
+ <p class="rz-progress-line" tabindex="-1">${cleared?'Your progress is cleared. ':''}${risePercent()}% of the course complete. <button class="rz-reset">Clear my progress</button></p></section></div></div>`);
+ $('.rz-reset').onclick=()=>{if(confirm('Clear your lesson progress, recording positions, guide notes and analysis responses from this browser?')){state=fresh();persist();riseCover(true);$('.rz-progress-line').focus()}};
 }
 
 /** A lesson: the course's lessons at the side, the navy title, every block in order, the way to the tool, then the next lesson. */

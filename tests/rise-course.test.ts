@@ -640,6 +640,42 @@ describe("a lesson page and the cover, as rise.ts draws them", () => {
     expect(readFileSync("public/equity-toolkit-player/index.html", "utf8")).not.toContain("rz-lesson");
     expect(script.match(/id="rz-lesson"/g)).toHaveLength(1);
   });
+
+  it("names the Intro and Summary buttons by their words, and each step's button by its step", () => {
+    const { player } = draw();
+    for (const [n, lesson] of course.lessons.entries()) {
+      for (const [b, block] of lesson.blocks.entries()) {
+        if (block.kind !== "process") continue;
+        const html = String(player.riseBlock(block, `rz-${n + 1}-${b + 1}`, lesson));
+        const dots = html.match(/<button data-go="\d+"[^>]*>[^<]*<\/button>/g)!.filter(d => !d.includes("rz-begin"));
+        expect(dots).toHaveLength(block.steps.length + 2);
+        expect(dots[0]).toBe('<button data-go="0" aria-current="step">Intro</button>');
+        expect(dots.at(-1)).toBe(`<button data-go="${block.steps.length + 1}" >Summary</button>`);
+        for (const [k, dot] of dots.slice(1, -1).entries()) {
+          expect(dot).toMatch(new RegExp(`^<button data-go="${k + 1}" aria-label="Step ${k + 1} of ${block.steps.length}: [^"]+" >${k + 1}</button>$`));
+        }
+      }
+    }
+  });
+
+  it("says where the progress was that it is cleared, and puts the focus there", () => {
+    const { player, seen, element } = draw();
+    player.riseCover();
+    expect(seen.html).toContain('<p class="rz-progress-line" tabindex="-1">0% of the course complete. <button class="rz-reset">Clear my progress</button></p>');
+    (element(".rz-reset").onclick as () => void)();
+    expect(seen.confirmed).toBe(1);
+    expect(seen.html).toContain('<p class="rz-progress-line" tabindex="-1">Your progress is cleared. 0% of the course complete. <button class="rz-reset">Clear my progress</button></p>');
+    expect(seen.focused).toBe(".rz-progress-line");
+  });
+
+  it("marks the chosen tab, the card showing, the open lesson and the pile under a dragged card in forced colors", () => {
+    const forced = /@media \(forced-colors: active\) \{([^@]*)\n\}/.exec(look)?.[1] ?? "";
+    for (const selector of ['.rz-tabs [role="tab"][aria-selected="true"]', ".rz-dots button[aria-current]", ".rz-pile.rz-over button", ".rz-side .rz-list a[aria-current]"]) {
+      const at = forced.indexOf(selector);
+      expect(at, selector).toBeGreaterThan(-1);
+      expect(forced.slice(at).split("}")[0], selector).toContain("outline: 3px solid Highlight;");
+    }
+  });
 });
 
 describe("the toolkit page on each front door", () => {
