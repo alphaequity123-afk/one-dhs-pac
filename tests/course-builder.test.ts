@@ -490,11 +490,11 @@ describe("The look and the preview", () => {
 
 describe("The builder's words and place in the application", () => {
   const filesIn = (folder: string): string[] => readdirSync(folder).flatMap(name => statSync(join(folder, name)).isDirectory() ? filesIn(join(folder, name)) : [join(folder, name)]);
-  const sources = ["components/course-builder", "lib/courses/builder", "app/learn/course-builder"].flatMap(filesIn).concat("docs/COURSE-BUILDER.md");
+  const sources = ["components/course-builder", "lib/courses/builder", "desktop/main", "desktop/preload", "desktop/renderer"].flatMap(filesIn).concat("docs/COURSE-BUILDER.md", "docs/COURSE-BUILDER-DESKTOP.md");
   const read = (file: string) => readFileSync(file, "utf8");
 
-  it("is called Course builder, and names no other product", () => {
-    expect(read("components/course-builder/builder.tsx")).toContain("<h1 id=\"cb-title\" tabIndex={-1}>Course builder</h1>");
+  it("is called Course Builder, and names no other product", () => {
+    expect(read("components/course-builder/builder.tsx")).toContain("<h1 id=\"cb-title\" tabIndex={-1}>Course Builder</h1>");
     for (const file of sources) {
       expect(read(file), file).not.toMatch(/articulate|storyline|\brise\b/i);
       expect(read(file), file).not.toMatch(/pilot|equity directors?|fictional/i);

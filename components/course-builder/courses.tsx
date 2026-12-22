@@ -13,7 +13,7 @@ const about = (words: string) => <span className="cb-visually-hidden">{words}</s
 
 export type CoursesProps = {
   courses: CourseRecord[];
-  /** "one": this browser keeps one course; "shared": nothing is kept between visits. */
+  /** "one": one course is kept at a time; "shared": nothing is kept once the application closes. */
   mode: "kept" | "one" | "shared";
   room: boolean;
   /** A new course: one blank lesson, or the lessons of a starting pattern. */
@@ -28,7 +28,7 @@ export type CoursesProps = {
   say: (message: string) => void;
 };
 
-/** The builder's start page: the courses kept in this browser, and three ways to add one. */
+/** The builder's start page: the courses kept on this computer, and three ways to add one. */
 export function Courses({ courses, mode, room, onStart, onOpenFile, onToolkit, onOpen, onDownload, onCopy, onVersions, onDelete, say }: CoursesProps) {
   const [title, setTitle] = useState("");
   const [pattern, setPattern] = useState<CoursePattern | "">("");
@@ -36,7 +36,7 @@ export function Courses({ courses, mode, room, onStart, onOpenFile, onToolkit, o
     <section aria-labelledby="cb-courses-title">
       <h2 id="cb-courses-title">Your courses</h2>
       {mode === "one" ? <p className="cb-note">{ONE_COURSE_MESSAGE}</p> : null}
-      {mode === "shared" ? <p className="cb-note">This device does not keep drafts between visits. Download the course file to keep your work.</p> : null}
+      {mode === "shared" ? <p className="cb-note">Drafts are not kept here after Course Builder closes. Download the course file to keep your work.</p> : null}
       {room ? <p className="cb-note">{ROOM_MESSAGE}</p> : null}
       {courses.length ? <ul className="cb-courses">
         {courses.map(course => <li key={course.id} className="cb-course">
@@ -82,12 +82,12 @@ export function Courses({ courses, mode, room, onStart, onOpenFile, onToolkit, o
       </section>
       <section aria-labelledby="cb-start-file">
         <h2 id="cb-start-file">Open a course file</h2>
-        <p>A course file you downloaded from here is added to your courses. It never takes the place of another course.</p>
+        <p>A course file saved from Course Builder is added to your courses. It never takes the place of another course.</p>
         <label className="cb-small cb-file">Open a course file<input type="file" accept=".json,application/json" className="cb-visually-hidden" onChange={event => { const file = event.target.files?.[0]; if (file) onOpenFile(file); event.target.value = ""; }} /></label>
       </section>
       <section aria-labelledby="cb-start-toolkit">
         <h2 id="cb-start-toolkit">Open the Equity Analysis Toolkit course</h2>
-        <p>A copy of the course already in the application is added to your courses. The course in the application stays as it is.</p>
+        <p>A copy of the Equity Analysis Toolkit course, which comes with Course Builder, is added to your courses. The course in One DSD stays as it is.</p>
         <button type="button" className="cb-small" onClick={onToolkit}>Open the Equity Analysis Toolkit course</button>
       </section>
     </div>
@@ -98,7 +98,7 @@ export function Courses({ courses, mode, room, onStart, onOpenFile, onToolkit, o
 export function versionName(version: VersionRecord) {
   if (version.name) return version.name;
   if (!version.reason) return "Kept without a name";
-  return `Kept automatically${{ restore: ", before a restore", replace: ", before a course file replaced it", daily: ", at the start of a day’s changes", elsewhere: ", as another tab or window left it" }[version.reason]}`;
+  return `Kept automatically${{ restore: ", before a restore", replace: ", before a course file replaced it", daily: ", at the start of a day’s changes", elsewhere: ", as it was left somewhere else" }[version.reason]}`;
 }
 
 export type VersionsProps = {

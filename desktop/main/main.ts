@@ -1,0 +1,177 @@
+/**
+ * Course Builder, the desktop application: one window that shows the builder's own pages from the application's own
+ * address (scheme.ts), with no Node in the page, and a short list of checked calls for everything that touches the
+ * computer (bridge.ts). It makes no network request of any kind. docs/COURSE-BUILDER-DESKTOP.md explains the design.
+ */
+import { app, BrowserWindow, dialog, ipcMain, Menu, protocol, screen, session, shell, type MenuItemConstructorOptions } from "electron";
+import { randomBytes } from "node:crypto";
+import { copyFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
+import { basename, join } from "node:path";
+import { CALLS, CHANNEL, EVENTS, type BridgeEvent } from "../shared/bridge";
+import { bridge } from "./bridge";
+import { FOLDER_NAME } from "./move";
+import { ORIGIN, respond, SCHEME } from "./scheme";
+import { settingsFile, type WindowPlace } from "./settings";
+
+const payload = join(__dirname, "app");
+const ours = (address: string) => address.startsWith(`${ORIGIN}/`) || address.startsWith(`blob:${ORIGIN}/`) || address === "about:blank" || address === "about:srcdoc";
+
+// The application's own address: standard and secure, so its pages have an origin and the features a secure page has.
+protocol.registerSchemesAsPrivileged([{ scheme: SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true, codeCache: true } }]);
+
+// Nothing leaves the computer. These stop the browser engine's own background requests (its updates of parts, its
+// reports); the session below refuses every address that is not the application's own.
+for (const off of ["disable-background-networking", "disable-component-update", "disable-domain-reliability", "disable-client-side-phishing-detection", "disable-sync", "no-pings", "disable-breakpad"]) app.commandLine.appendSwitch(off);
+app.commandLine.appendSwitch("disable-features", "MediaRouter,OptimizationHints,Translate,AutofillServerCommunication,CertificateTransparencyComponentUpdater,InterestFeedContentSuggestions,NetworkTimeServiceQuerying");
+
+/**
+ * Spell check uses a dictionary that comes with the application, copied into the place the browser engine looks before
+ * it starts, so it never fetches one. (On Windows the system's own spell checker is used and no file is needed.)
+ */
+function placeDictionaries() {
+  try {
+    const from = join(__dirname, "dictionaries"), to = join(app.getPath("userData"), "Dictionaries");
+    if (!existsSync(from)) return;
+    mkdirSync(to, { recursive: true });
+    for (const name of readdirSync(from)) if (name.endsWith(".bdic") && !existsSync(join(to, name))) copyFileSync(join(from, name), join(to, name));
+  } catch { /* Spell check then marks nothing; the application works as before. */ }
+}
+
+let window: BrowserWindow | null = null;
+const ZOOMS = [0.75, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3];
+
+// A second start shows the window that is already open, so one folder of courses is never open twice.
+if (!app.requestSingleInstanceLock()) app.quit(); else {
+  app.on("second-instance", () => { if (window) { if (window.isMinimized()) window.restore(); window.show(); window.focus(); } });
+  placeDictionaries();
+  void app.whenReady().then(start);
+}
+
+async function start() {
+  const settings = settingsFile(app.getPath("userData"));
+  await settings.load();
+  const usual = join(app.getPath("documents"), FOLDER_NAME);
+  const place = () => ({ path: settings.get().coursesFolder ?? usual, usual: !settings.get().coursesFolder || settings.get().coursesFolder === usual });
+  const send = (event: BridgeEvent) => { if (window && !window.isDestroyed()) window.webContents.send(EVENTS, event); };
+
+  // Course files chosen from the menu's Open window: each is read once, through the application's address, by a random word.
+  const chosen = new Map<string, { path: string; name: string; until: number }>();
+  let mayClose = false, closing: NodeJS.Timeout | undefined;
+  const finishClosing = () => { clearTimeout(closing); mayClose = true; if (window && !window.isDestroyed()) window.close(); };
+
+  const link = bridge({
+    place,
+    setPlace: path => settings.set({ coursesFolder: path === usual ? undefined : path }),
+    about: { name: app.getName(), version: app.getVersion(), parts: [`Electron ${process.versions.electron}`, `Chromium ${process.versions.chrome}`] },
+    closeReady: finishClosing,
+    windows: {
+      async save(name) {
+        const result = await dialog.showSaveDialog(window!, { title: "Save the course file", defaultPath: join(app.getPath("documents"), name), filters: [{ name: "Course files", extensions: ["json"] }], properties: ["showOverwriteConfirmation", "createDirectory"] });
+        return result.canceled || !result.filePath ? undefined : result.filePath;
+      },
+      async folder(title, button) {
+        const result = await dialog.showOpenDialog(window!, { title, buttonLabel: button, properties: ["openDirectory", "createDirectory"] });
+        return result.canceled || !result.filePaths[0] ? undefined : result.filePaths[0];
+      },
+      async show(folder) { mkdirSync(folder, { recursive: true }); const failed = await shell.openPath(folder); if (failed) throw new Error("The folder could not be opened."); },
+    },
+  });
+
+  // The session: the application's own address and nothing else, no permission beyond the clipboard, no downloads.
+  const here = session.defaultSession;
+  protocol.handle(SCHEME, request => respond(request, {
+    app: payload,
+    kept: (course, file) => { try { return link.kept(course, file); } catch { return undefined; } },
+    chosen: token => { const found = chosen.get(token); chosen.delete(token); return found && found.until > Date.now() ? found : undefined; },
+  }));
+  here.webRequest.onBeforeRequest((details, callback) => callback({ cancel: !(ours(details.url) || details.url.startsWith("data:") || details.url.startsWith("devtools:")) }));
+  const CLIPBOARD = new Set(["clipboard-read", "clipboard-sanitized-write"]);
+  here.setPermissionRequestHandler((contents, permission, callback) => callback(CLIPBOARD.has(permission) && ours(contents.getURL())));
+  here.setPermissionCheckHandler((_contents, permission, origin) => CLIPBOARD.has(permission) && `${origin}/`.startsWith(`${ORIGIN}/`));
+  here.on("will-download", event => event.preventDefault());
+  here.setSpellCheckerLanguages(["en-US"]);
+  // If a dictionary were ever missing, it would be asked for at the application's own address, which has none: never from outside.
+  here.setSpellCheckerDictionaryDownloadURL(`${ORIGIN}/dictionaries/`);
+
+  // Every call the page makes is answered only for the builder's own page, in the window's main frame.
+  for (const name of CALLS) ipcMain.handle(`${CHANNEL}:${name}`, (event, ...args: unknown[]) => {
+    const frame = event.senderFrame;
+    if (!window || !frame || event.sender !== window.webContents || frame !== window.webContents.mainFrame || !frame.url.startsWith(`${ORIGIN}/`)) throw new Error("Refused: Course Builder did not understand that request.");
+    return (link.calls[name] as (...values: unknown[]) => Promise<unknown>)(...args);
+  });
+
+  // The window stays on the builder's pages. Another address opens in the person's own browser, and only http or https.
+  app.on("web-contents-created", (_event, contents) => {
+    contents.setWindowOpenHandler(({ url }) => {
+      try { const to = new URL(url); if (to.protocol === "https:" || to.protocol === "http:") setImmediate(() => void shell.openExternal(to.href)); } catch { /* Not an address. */ }
+      return { action: "deny" };
+    });
+    contents.on("will-navigate", event => { if (!ours(event.url)) event.preventDefault(); });
+    contents.on("will-frame-navigate", event => { if (!ours(event.url)) event.preventDefault(); });
+    contents.on("will-redirect", event => { if (!ours(event.url)) event.preventDefault(); });
+    contents.on("will-attach-webview", event => event.preventDefault());
+  });
+
+  // The window, where and as large as it was left, if that place is still on a screen.
+  const kept = settings.get().window;
+  const onScreen = (at: WindowPlace) => at.x !== undefined && at.y !== undefined && screen.getAllDisplays().some(({ workArea }) => at.x! < workArea.x + workArea.width - 80 && at.x! + at.width > workArea.x + 80 && at.y! >= workArea.y - 10 && at.y! < workArea.y + workArea.height - 80);
+  window = new BrowserWindow({
+    width: kept?.width ?? 1280, height: kept?.height ?? 860, ...(kept && onScreen(kept) ? { x: kept.x, y: kept.y } : {}),
+    minWidth: 480, minHeight: 360, show: false, title: "Course Builder", backgroundColor: "#ffffff", icon: join(__dirname, "icon.png"),
+    webPreferences: {
+      preload: join(__dirname, "preload.cjs"), contextIsolation: true, sandbox: true, nodeIntegration: false, nodeIntegrationInSubFrames: false, nodeIntegrationInWorker: false,
+      webSecurity: true, allowRunningInsecureContent: false, webviewTag: false, navigateOnDragDrop: false, spellcheck: true, devTools: !app.isPackaged,
+    },
+  });
+  const own = window;
+  if (kept?.maximized) own.maximize();
+  const zoom = (factor: number) => { own.webContents.setZoomFactor(factor); void settings.set({ zoom: factor }); };
+  const step = (by: number) => { const now = own.webContents.getZoomFactor(), at = ZOOMS.reduce((best, value, index) => Math.abs(value - now) < Math.abs(ZOOMS[best] - now) ? index : best, 0); zoom(ZOOMS[Math.min(ZOOMS.length - 1, Math.max(0, at + by))]); };
+  own.webContents.on("did-finish-load", () => own.webContents.setZoomFactor(settings.get().zoom ?? 1));
+  own.once("ready-to-show", () => own.show());
+  const keepPlace = () => { if (own.isDestroyed() || own.isMinimized() || own.isFullScreen()) return; const { x, y, width, height } = own.getNormalBounds(); void settings.set({ window: { x, y, width, height, ...(own.isMaximized() ? { maximized: true } : {}) } }); };
+  let placing: NodeJS.Timeout | undefined;
+  for (const change of ["resize", "move", "maximize", "unmaximize"] as const) own.on(change as "resize", () => { clearTimeout(placing); placing = setTimeout(keepPlace, 400); });
+  // Closing waits for the page to keep the open course. A page that does not answer does not hold the window open for ever.
+  own.on("close", event => {
+    if (mayClose) { clearTimeout(placing); keepPlace(); return; }
+    event.preventDefault();
+    if (closing) return;
+    send({ type: "closing" });
+    closing = setTimeout(finishClosing, 8000);
+  });
+  own.webContents.on("render-process-gone", () => { mayClose = true; });
+  own.on("closed", () => { window = null; });
+  app.on("window-all-closed", () => { void link.stop().finally(() => app.quit()); });
+
+  const openCourseFile = async () => {
+    const result = await dialog.showOpenDialog(own, { title: "Open a course file", buttonLabel: "Open", properties: ["openFile"], filters: [{ name: "Course files", extensions: ["json"] }] });
+    if (result.canceled || !result.filePaths[0]) return;
+    const token = randomBytes(16).toString("hex");
+    chosen.set(token, { path: result.filePaths[0], name: basename(result.filePaths[0]), until: Date.now() + 5 * 60 * 1000 });
+    send({ type: "course-file", token, name: basename(result.filePaths[0]) });
+  };
+  const menu: MenuItemConstructorOptions[] = [
+    { label: "&File", submenu: [
+      { label: "&New course", accelerator: "CmdOrCtrl+N", click: () => send({ type: "new-course" }) },
+      { label: "&Open a course file…", accelerator: "CmdOrCtrl+O", click: () => void openCourseFile() },
+      { type: "separator" },
+      { label: "Open the &courses folder", click: () => void link.calls.openFolder().catch(() => undefined) },
+      { label: "&Where courses are kept", click: () => send({ type: "where-kept" }) },
+      { type: "separator" },
+      { label: "&Quit", accelerator: "CmdOrCtrl+Q", click: () => own.close() },
+    ] },
+    { label: "&Edit", submenu: [{ role: "undo" }, { role: "redo" }, { type: "separator" }, { role: "cut" }, { role: "copy" }, { role: "paste" }, { role: "delete" }, { type: "separator" }, { role: "selectAll" }] },
+    { label: "&View", submenu: [
+      { label: "&Larger text", accelerator: "CmdOrCtrl+Plus", click: () => step(1) },
+      { label: "Larger text", accelerator: "CmdOrCtrl+=", visible: false, acceleratorWorksWhenHidden: true, click: () => step(1) },
+      { label: "&Smaller text", accelerator: "CmdOrCtrl+-", click: () => step(-1) },
+      { label: "&Actual size", accelerator: "CmdOrCtrl+0", click: () => zoom(1) },
+      { type: "separator" },
+      { label: "&Full screen", role: "togglefullscreen" },
+    ] },
+    { label: "&Help", submenu: [{ label: `&About ${app.getName()}`, click: () => send({ type: "about" }) }] },
+  ];
+  Menu.setApplicationMenu(Menu.buildFromTemplate(menu));
+  await own.loadURL(`${ORIGIN}/`);
+}

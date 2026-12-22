@@ -1,6 +1,8 @@
 'use strict';
 const C=window.COURSE,L=C.lessons,B=window.BRIEFS||[],P=window.COURSE_COPY,$=<E extends Element = HTMLElement>(s: string,r: ParentNode=document)=>r.querySelector(s) as E,$$=<E extends Element = HTMLElement>(s: string,r: ParentNode=document)=>Array.from(r.querySelectorAll<E>(s));
-const site=P?.site||"",key="dhs-toolkit-player-v1";
+const site=P?.site||window.COURSE_SITE||"",key="dhs-toolkit-player-v1";
+/** The application the course is for, as a link to one of its pages names it. */
+const application=C.application==="dhs"?"One DHS":"One DSD";
 const fresh=(): PlayerState=>({lesson:1,clip:{},positions:{},completed:{},answers:{},mode:'full',brief:{},speed:1});
 let state=fresh(),saveOK=true,activeLesson=0,audio: HTMLAudioElement | null=null,listScroll=0,seen: IntersectionObserver | null=null;
 /** Lessons the person marked as not finished during this visit. Reaching their end again does not finish them. */
@@ -31,7 +33,7 @@ const hero=()=>{
 const tone=(l: Lesson,i: number)=>{const t=window.COURSE_LOOK?.backgrounds[l.id]?.[i];return t==='blue'||t==='navy'?' bg-'+t:''};
 /** Pages of the application that are also part of this page, so a link to one stays here. */
 const routes: Record<string, string>={[P?P.home:'/learn/equity-toolkit']:'#overview',...(C.full?{'/equity-review/toolkit':'#analysis-1'}:{}),...(B.length?{'/minnesota-communities':'#briefs'}:{})};
-const external=(label: string,href: string)=>routes[href]?`<a href="${routes[href]}">${esc(label)}</a>`:`<a href="${esc(href.startsWith('/')?site+href:href)}" target="_blank" rel="noopener noreferrer">${esc(label)}${href.startsWith("/")?" (optional · One DSD)":""}</a>`;
+const external=(label: string,href: string)=>routes[href]?`<a href="${routes[href]}">${esc(label)}</a>`:`<a href="${esc(href.startsWith('/')?site+href:href)}" target="_blank" rel="noopener noreferrer">${esc(label)}${href.startsWith("/")?` (optional · ${application})`:""}</a>`;
 function setView(title: string,content: string){document.title=title+' | '+C.title;$('#view').innerHTML=content}
 function progress(){
  const count=checked(),pct=Math.round(count*100/L.length);

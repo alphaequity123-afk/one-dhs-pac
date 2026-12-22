@@ -56,8 +56,8 @@ before people use it.
 
 ## Publish from the course builder
 
-The builder's Publish dialog makes the same two packages in the browser: **Download the web copy** and **Download the
-TrainLink file (SCORM 1.2)** ([COURSE-BUILDER.md](COURSE-BUILDER.md)). Both places check a course the same way
+Course Builder's Publish dialog makes the same two packages on the author's computer and writes them, with the course
+file, into one folder ([COURSE-BUILDER.md](COURSE-BUILDER.md)). Both places check a course the same way
 (`schemaFor` in `lib/courses/schema.ts`): the Equity Analysis Toolkit course with its worksheets and the table that ties
 the analysis tool to its lessons, any other course on its own. Both also keep a link in the Toolkit course to its own
 page in the application inside the package, as the course overview (`homeFor`). So the Toolkit course opened in the
@@ -70,7 +70,7 @@ file the course names, and the fixed files every package holds (`KIT`).
 | Where | Reads the files from | Zips with |
 | --- | --- | --- |
 | `npm run course:export` (`scripts/courses/export.ts`) | This repository: `public/`, and the scripts compiled from `browser/` | Node's deflate |
-| Publish, in the builder (`lib/courses/builder/publish.ts`) | The application, by fetching each address; own files from the browser | The browser's `CompressionStream` |
+| Publish, in the builder (`lib/courses/builder/publish.ts`) | Course Builder's own copy of the same files, by fetching each address from itself; own files from the courses folder | The browser engine's `CompressionStream` |
 
 Both use `scripts/courses/package/zip.ts`, which takes bytes (`Uint8Array`) and the deflate and CRC-32 to use. For the
 same course, the two places make packages that hold the same files, byte for byte (`tests/course-builder-files.test.ts`
@@ -78,7 +78,9 @@ holds this for the Equity Analysis Toolkit course). The fixed files a package ho
 the application serves them: `public/course-copy/copy.css` and the SCORM 1.2 definitions in
 `public/course-copy/scorm12/`.
 
-Every package carries the One DSD header, Disability Services Division.
+Every package carries the header of the application its course is for: One DSD, Disability Services Division (what a
+course is for when it does not say), or One DHS, People, Access and Culture (`application` in
+[COURSE-FORMAT.md](COURSE-FORMAT.md)). Links in the package to that application open its public address.
 
 ## Add a course from a course file
 
@@ -144,9 +146,10 @@ In TrainLink, set the course to be complete when its status is completed, with n
 
 ## Writing a course
 
-Courses are written in the course builder, `/learn/course-builder` ([COURSE-BUILDER.md](COURSE-BUILDER.md)), on One
-DSD only. Nothing links to it. It keeps several courses, their versions and their own files in the author's browser,
-saves each as a course file, and publishes both packages; the export takes the course file as it is (above).
+Courses are written in Course Builder, an application of its own on the author's computer
+([COURSE-BUILDER.md](COURSE-BUILDER.md), [COURSE-BUILDER-DESKTOP.md](COURSE-BUILDER-DESKTOP.md)). Neither website has a
+builder page. It keeps several courses, their versions and their own files as files in a folder, saves each as a
+course file, and publishes both packages; the export takes the course file as it is (above).
 
 What is built:
 
@@ -154,9 +157,9 @@ What is built:
   nothing that needs dragging.
 - The author's own photographs, recordings and documents, kept inside the course file, never on a server.
 - Your courses, versions, copies, notes for authors and a copy for review.
-- The checks, the preview, and Publish: the web copy, the TrainLink file and the course file, made in the browser.
-- Keeping work safe: kept a moment after each change and as the page is hidden or closed; a change from another tab
-  kept as a version; a course file that opens again even when some of its files were not kept.
+- The checks, the preview, and Publish: the web copy, the TrainLink file and the course file, written into one folder.
+- Keeping work safe: kept a moment after each change and before the window closes, each file written whole or not at
+  all; a course file that opens again even when some of its files were not kept.
 
 What is left, and why:
 
@@ -164,13 +167,16 @@ What is left, and why:
   TrainLink's largest accepted upload is not known.
 - **The owner's choices below.** Each changes what authors see, so none is made here.
   - Size limits for files kept inside a course: proposed 20 MB per file and a note when a course passes 200 MB.
-  - Which header the packages carry: One DSD, Disability Services Division for every course for now (`SITE_NAME` in
-    `lib/courses/engine/packages.ts`), or One DHS on some courses later.
+  - The second line of the One DHS header in packages. It reads "People, Access and Culture", as the One DHS site's
+    own header does (`APPLICATIONS` in `lib/courses/engine/packages.ts`).
+  - A look for a course that is for neither application: its header words, logo, public address, and what its link
+    back to "the application" says. Nothing is built for it.
   - When a SCORM course reports completed: when every lesson is finished (now), or whether authors may choose "most
     lessons".
   - How review works, and whether a reviewer's name is shown on their notes.
-  - Whether courses made in the builder get their own page in the One DSD app, or are offered only as web copies and
-    TrainLink files.
+  - Whether courses made in the builder get their own page in One DSD or One DHS, or are offered only as web copies
+    and TrainLink files. `npm run course:add` brings a course file into the repository, but no page plays an added
+    course yet ([COURSE-BUILDER-DESKTOP.md](COURSE-BUILDER-DESKTOP.md)).
   - Cover layouts, block background colors beyond white, light blue and navy, the next kinds of block, courses in other
     languages, and whether drafting help or generated speech is wanted at all (either would need an outside service).
   - A name for the builder and the engine. The plain label "Course builder" is kept.

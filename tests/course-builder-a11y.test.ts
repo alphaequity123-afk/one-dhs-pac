@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createElement, Fragment, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -10,9 +10,6 @@ import { Confirm } from "@/components/course-builder/dialogs";
 import { DescribePhoto, FilesView, OwnFileInput } from "@/components/course-builder/own-files";
 import { newCourse } from "@/lib/courses/builder/draft";
 import type { CourseRecord } from "@/lib/courses/builder/store";
-import CourseBuilderPage from "@/app/learn/course-builder/page";
-import { GET as preview } from "@/app/learn/course-builder/preview/route";
-import { GET as toolkitCourse } from "@/app/learn/course-builder/toolkit-course/route";
 
 /** The builder's dialogs and fields, drawn on the server: ids of their own, no field taken away from the keyboard. */
 const nothing = () => undefined;
@@ -61,25 +58,22 @@ describe("the builder's dialogs", () => {
     expect(source).toMatch(/aria-disabled=\{busy \|\| undefined\}/);
   });
 
-  it("says when this browser keeps added files only while the page is open", () => {
+  it("says when added files are kept only while Course Builder is open", () => {
     const props = { media: { photos: [], recordings: [], portraits: [], downloads: [] }, places: new Map(), inVersions: new Set<string>(), inHistory: new Set<string>(), others: [], status: "", onGo: nothing, onReplace: nothing, onRemove: nothing, onRemoveUnused: nothing, onUse: nothing };
-    expect(inBuilder(createElement(FilesView, { ...props, visit: true }))).toContain("only while this page is open");
-    expect(inBuilder(createElement(FilesView, { ...props, visit: false }))).not.toContain("only while this page is open");
+    expect(inBuilder(createElement(FilesView, { ...props, visit: true }))).toContain("only while Course Builder is open");
+    expect(inBuilder(createElement(FilesView, { ...props, visit: false }))).not.toContain("only while Course Builder is open");
   });
 });
 
-describe("the builder on One DHS", () => {
-  afterEach(() => { vi.unstubAllEnvs(); });
-
-  it("has no page, preview or Toolkit course file there, and is One DSD's", async () => {
-    vi.stubEnv("PAC_UNIT", "dhs");
-    expect(() => CourseBuilderPage()).toThrow();
-    expect((await preview()).status).toBe(404);
-    expect(toolkitCourse().status).toBe(404);
-    vi.stubEnv("PAC_UNIT", "dsd");
-    expect(CourseBuilderPage()).toBeTruthy();
-    expect((await preview()).status).toBe(200);
-    expect(toolkitCourse().status).toBe(200);
+describe("the builder and the two applications", () => {
+  it("is no page of One DSD or One DHS: neither has a builder page, a preview route or a course data route", () => {
+    // Course Builder is a desktop application of its own (desktop/, docs/COURSE-BUILDER-DESKTOP.md).
+    expect(existsSync("app/learn/course-builder")).toBe(false);
+    const routes = (folder: string): string[] => readdirSync(folder, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? routes(join(folder, entry.name)) : [join(folder, entry.name)]);
+    for (const file of routes("app")) {
+      expect(file, file).not.toMatch(/course-builder/);
+      if (/\.(tsx?|mjs)$/.test(file)) expect(readFileSync(file, "utf8"), file).not.toMatch(/components\/course-builder|lib\/courses\/builder\/(preview|store|publish)/);
+    }
   });
 });
 

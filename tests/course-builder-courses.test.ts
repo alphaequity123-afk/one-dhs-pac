@@ -139,11 +139,32 @@ describe("course details", () => {
     expect(html).toContain("Shown under About the course.");
   });
 
+  it("asks which application the course is for: One DSD to begin with, One DHS the only other choice", () => {
+    const draft = newCourse("Meeting a new colleague");
+    const radios = (markup: string) => [...markup.matchAll(/<input type="radio"[^>]*name="[^"]*-for"[^>]*>/g)].map(m => [/value="(\w+)"/.exec(m[0])![1], /checked/.test(m[0])]);
+    const html = details(draft);
+    expect(html).toContain("<legend>Application this course is for</legend>");
+    expect(radios(html)).toEqual([["dsd", true], ["dhs", false]]);
+    // Each choice says what a learner will see: the words at the top, and where links to the application open.
+    expect(html).toContain("The published course says One DSD, Disability Services Division at the top, and its links to the application open dsd.peopleaccessculture.com.");
+    expect(html).toContain("The published course says One DHS, People, Access and Culture at the top, and its links to the application open dhs.peopleaccessculture.com.");
+    const dhs = apply(draft, { type: "set", target: { at: "course" }, path: ["application"], value: "dhs" }).draft;
+    expect(dhs.course.application).toBe("dhs");
+    expect(radios(details(dhs))).toEqual([["dsd", false], ["dhs", true]]);
+    // One DSD is what a course is for when it says nothing, so choosing it again leaves the course file as it was.
+    const back = apply(dhs, { type: "set", target: { at: "course" }, path: ["application"], value: undefined }).draft;
+    expect("application" in back.course && back.course.application !== undefined).toBe(false);
+    // There is no third choice, and none can be typed in.
+    const other = apply(draft, { type: "set", target: { at: "course" }, path: ["application"], value: "other" });
+    expect(other.refused).toMatch(/Nothing was changed\.$/);
+    expect(other.draft).toBe(draft);
+  });
+
   it("offers three cover layouts, beside the title to begin with, and no colour or font to choose", () => {
     const draft = newCourse("Meeting a new colleague");
     const html = details(draft);
     expect(html).toContain("<legend>Cover layout</legend>");
-    const radios = (markup: string) => [...markup.matchAll(/<input type="radio"[^>]*>/g)].map(m => [/value="(\w+)"/.exec(m[0])![1], /checked/.test(m[0])]);
+    const radios = (markup: string) => [...markup.matchAll(/<input type="radio"[^>]*name="[^"]*-layout"[^>]*>/g)].map(m => [/value="(\w+)"/.exec(m[0])![1], /checked/.test(m[0])]);
     expect(radios(html)).toEqual([["beside", true], ["above", false], ["none", false]]);
     const above = apply(draft, { type: "set", target: { at: "course" }, path: ["coverLayout"], value: "above" }).draft;
     expect(radios(details(above))).toEqual([["beside", false], ["above", true], ["none", false]]);

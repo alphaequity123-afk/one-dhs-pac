@@ -1,19 +1,24 @@
 # Course builder
 
-Where a course is written: `/learn/course-builder`. Nothing links to it. It is One DSD's: what it publishes carries the
-One DSD header, so on One DHS the address, its preview and its copy of the Toolkit course have no page.
+Where a course is written: Course Builder, an application of its own on the author's computer
+([COURSE-BUILDER-DESKTOP.md](COURSE-BUILDER-DESKTOP.md)). It is not a page of One DSD or One DHS: neither website has
+a builder page, a preview address or a course data address. A course says which of the two applications it is for,
+and what is published carries that application's header.
 
 A course is the format in `docs/COURSE-FORMAT.md` (`lib/courses/schema.ts`). The builder edits that format and adds
 nothing to it.
 
 | Part | Where |
 | --- | --- |
-| The page | `app/learn/course-builder/page.tsx`, `builder.css` |
+| The page | `desktop/renderer/index.tsx`, with `components/course-builder/builder.css` |
 | The screens | `components/course-builder/` (`builder.tsx` with the Publish dialog, `courses.tsx` for Your courses and versions, `dialogs.tsx`, `outline.tsx`, `lesson-editor.tsx`, `fields.tsx`, `own-files.tsx` for Files and adding a file, `paste-box.tsx`, `find.tsx`, `notes.tsx`, `review.tsx` for a copy for review) |
-| Your courses, their versions and their own files, kept in this browser | `lib/courses/builder/store.ts` |
+| Your courses, their versions and their own files: what a store must do, with the stores kept in memory and in a browser | `lib/courses/builder/store.ts` |
+| The same, kept as files in the courses folder | `desktop/main/store.ts`, reached through `desktop/renderer/host.ts` |
+| What the builder asks of the application it runs in | `lib/courses/builder/host.ts` |
+| Where courses are kept, and About | `components/course-builder/application.tsx` |
 | Own files: names, kinds, reading a course file's files, a recording's length, a PDF's pages | `lib/courses/builder/in-file.ts` |
 | Readying a file the author adds (a photograph made into WebP) | `lib/courses/builder/prepare.ts` |
-| Publishing: the two packages, made in the browser | `lib/courses/builder/publish.ts`, with `lib/courses/engine/packages.ts` |
+| Publishing: the two packages, made in the application | `lib/courses/builder/publish.ts`, with `lib/courses/engine/packages.ts` |
 | The working copy and every change an author can make | `lib/courses/builder/draft.ts` |
 | Undo and Redo, each step named | `lib/courses/builder/history.ts` |
 | Starting patterns for lessons and courses | `lib/courses/builder/patterns.ts` |
@@ -25,7 +30,7 @@ nothing to it.
 | Practice conversations: steps, where each choice goes, and the steps no choice reaches or that have no way out | `lib/courses/builder/conversation.ts` |
 | The checks list | `lib/courses/builder/checks.ts` |
 | Block backgrounds: colors, the style the player is given, and reading a course file | `lib/courses/builder/look.ts` |
-| The preview page | `lib/courses/builder/preview.ts`, `app/learn/course-builder/preview/route.ts` |
+| The preview page | `lib/courses/builder/preview.ts`, written to `preview.html` by `desktop/scripts/build.mjs` |
 | Pictures and recordings to choose from | `lib/courses/builder/media.ts` |
 | Tests | `tests/course-builder.test.ts`, `tests/course-store.test.ts`, `tests/course-builder-courses.test.ts`, `tests/course-builder-files.test.ts`, `tests/course-builder-writing.test.ts`, `tests/course-builder-screens.test.ts`, `tests/course-builder-fixes.test.ts`, `tests/course-builder-a11y.test.ts`, `tests/course-blocks.test.ts` (with the sample course in `tests/course-sample.ts`) |
 
@@ -233,7 +238,7 @@ npm run course:export -- path/to/<name>.course.json
 
 It checks the course against the format and the backgrounds against its lessons, and writes `<name>-web.zip` and
 `<name>-scorm12.zip`, with the author's own files inside both. The builder's Publish dialog (below) makes the same two
-files in the browser, from the same code; for the same course they hold the same files, byte for byte.
+files in the application, from the same code; for the same course they hold the same files, byte for byte.
 
 The player draws the backgrounds itself when a page gives it the look (`window.COURSE_LOOK`), with `backgroundCss()`
 from `look.ts` as their style. The preview gives the player the look in the same way, so a course has the same
@@ -297,8 +302,7 @@ The Files view lists, in three parts:
   this course, to choose in a block.
 
 Every button names its file for a screen reader ("Replace Team meeting.jpg", "Use in this course: Cover.png"). The
-view works by keyboard alone, and says what happened in its status line. In a browser that keeps one course, the view
-says that files added are kept only while the page is open, and the first file added says so once.
+view works by keyboard alone, and says what happened in its status line.
 
 ## Publish
 
@@ -314,18 +318,21 @@ package can hold stops publishing, and the check says to make a copy, which leav
 line, a link in the Toolkit course to its own page in the application opens the course overview inside the package
 (`homeFor` in `lib/courses/schema.ts`).
 
-It has three buttons: **Download the web copy**, **Download the TrainLink file (SCORM 1.2)** and **Download the course
-file**. The first two wait, with the reason shown under them, while something stops publishing or while a package is
-being made. Making a package fetches the player's files from the application, adds the course and its own files, and
-zips them in the browser (`lib/courses/builder/publish.ts`, using the same code as `npm run course:export`); its
-progress and the size of each package are said in the dialog's status line. Both packages carry the One DSD header,
-Disability Services Division. The web copy opens by unzipping it and double-clicking `index.html`. When a package
-cannot be made, the dialog says so in a sentence and what to try next, never in the browser's own words.
+It has three buttons: **Publish**, **Choose another folder** and **Download the course file**. Publish waits, with
+the reason shown, while something stops publishing or while the packages are being made. Publishing reads the player's
+files from the application itself, adds the course and its own files, zips them (`lib/courses/builder/publish.ts`,
+using the same code as `npm run course:export`), and writes three files into one folder: `<name>-web.zip`,
+`<name>-scorm12.zip` and `<name>.course.json`. The folder is `Published`, then the course's name, inside the courses
+folder; Choose another folder asks for one in the system's own window. The dialog then lists the three files, each
+with its size and what it is for, and **Open the folder** shows them in the file manager. Both packages carry the
+header of the application the course is for: One DSD, Disability Services Division, or One DHS, People, Access and
+Culture. The web copy opens by unzipping it and double-clicking `index.html`. When a package cannot be made or a file
+cannot be written, the dialog says so in a sentence and what to try next, never in the system's own words.
 
 ## The preview
 
 The preview is the application's own player (`public/equity-toolkit-player/`), with its page, style and script as they
-are, given the course being written and its look. The author's own files are given to it from this browser, as `blob:`
+are, given the course being written and its look. The author's own files are given to it from the courses folder, as `blob:`
 addresses, so the preview shows them before anything is published. The player draws the cover, the short title and the
 block backgrounds. Around it the preview page says in the window's title that it is a preview, leaves out the links to
 the application's other parts, and keeps the player's progress in memory so a preview never changes a person's own
@@ -337,7 +344,7 @@ everything a block can hide, and reports any words below 4.5 to 1 (3 to 1 for la
 
 ## Your courses
 
-The builder opens at Your courses: every course kept in this browser, the one changed last first. Each has a heading,
+The builder opens at Your courses: every course kept in the courses folder, the one changed last first. Each has a heading,
 its number of lessons, when it last changed, and "Changed since you last downloaded the course file" when that is so.
 Its buttons are Open, Download the course file, Make a copy, Versions and Delete; each one names the course for a
 screen reader.
@@ -347,7 +354,8 @@ There are three ways to add a course, and none takes another course's place:
 - **Start a new course** with a title.
 - **Open a course file.** The file is added as a course. When its `id` is one a kept course has, the author chooses
   "Keep both" (the file becomes a new course) or "Replace the kept one" (the kept course is kept as a version first).
-- **Open the Equity Analysis Toolkit course.** A copy is added. The course in `data/courses/` stays as it is.
+- **Open the Equity Analysis Toolkit course.** A copy of the course that comes with the application is added. The
+  course in `data/courses/` stays as it is.
 
 **Make a copy** asks for the copy's title, "<title> (copy)" to begin with. A title that cannot be used is said in the
 dialog, beside the field. The copy has its own `id` and file name and
@@ -367,8 +375,8 @@ and lists each kept version: its name (or "Kept automatically" and why), the dat
 blocks. Each version can be restored, downloaded as a course file, or deleted.
 
 Versions are also kept automatically: before a restore, before "Replace the kept one", the first time a course
-changes each day (the course as it was before that day's changes), and when another tab or window changed the same
-course ("as another tab or window left it", below). Up to 20 automatic versions are kept for each course, the oldest
+changes each day (the course as it was before that day's changes), and when the kept course was changed from
+somewhere else while it was open. Up to 20 automatic versions are kept for each course, the oldest
 going first, never the one being restored; versions with a name stay until they are deleted. A restore keeps the
 course as it was as a version first, and "Undo the restore" brings that back.
 
@@ -381,26 +389,20 @@ differ from that. A course that was never downloaded shows no marker.
 
 ## Where courses are kept
 
-In this browser only (`lib/courses/builder/store.ts`), a moment after each change and when the page is hidden or left.
-Nothing is sent anywhere.
+As ordinary files in a folder on the author's computer: `Course Builder` inside Documents, unless the author moves it
+([COURSE-BUILDER-DESKTOP.md](COURSE-BUILDER-DESKTOP.md) has the layout and why a crash cannot lose a course). A course
+is kept a moment after each change, when it is closed, and before the window closes. Nothing is sent anywhere.
 
-A browser may stop before keeping a course has finished when a tab closes. So, as the page closes with changes not yet
-kept, the course is also written at once to local storage (`course-builder-unkept-v1`), and the next visit keeps it and
-says so. A course deleted since is not brought back.
+An author's own files are kept beside the course rather than inside it, so a change to the words does not rewrite
+them; they are copied with Make a copy, removed with the course, and written into the course file when it is
+downloaded or published. Download the course file to keep a copy or to move a course to another computer.
 
-The same course open in two tabs or windows: each tab remembers the course as it last opened or kept it. When the kept
-course has changed since, what the other tab kept is kept as a version first, and the page says so, so neither tab's
-work is lost. An author's own files are kept beside the courses rather than inside each one, so a change to the
-words does not rewrite them; they are copied with Make a copy, removed with the course, and written into the course
-file only when it is downloaded. Download the course file to keep a copy or to move a course to another computer.
+The bottom of Your courses shows the folder, with **Open the courses folder** and **Where courses are kept**, which
+can move the courses to another place. It asks first, says what it will do, and says what it did.
 
-| Where the page runs | What is kept |
-| --- | --- |
-| A browser with IndexedDB | Every course and its versions, in the `course-builder` store (`courses` and `versions`), and the files an author adds, in `files`, by course and name. |
-| A browser that refuses it (some private windows) | One course, under `course-builder-draft-v1` in local storage. Starting, opening or copying another course asks before it takes that one's place, and the one kept goes only once the new one is kept; versions and own files last while the page stays open, so download the course file before leaving. |
-| A shared device (`useWorkspaceStorage`) | Nothing between visits. The page says so. |
+When the disk refuses a write for want of room, or has little room left, the builder says so: make room on the disk,
+or delete versions or courses no longer needed.
 
-A draft kept by the first version of the builder, under `course-builder-draft-v1`, is moved into Your courses on the
-first visit, and the key is removed only once the course is kept. When the browser refuses a write for want of room,
-or has less than a tenth of its room left, the builder says so: download the course file, then delete versions or
-courses no longer needed.
+`lib/courses/builder/store.ts` still holds the stores that keep courses in memory and in a browser (IndexedDB, or one
+course in local storage). The application does not use the browser ones; they stay tested, and the folder store is
+held to the same expectations as the memory store.

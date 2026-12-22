@@ -30,7 +30,10 @@ tests stop when it does not match the JSON.
   what the course builder chooses from the program's photographs;
 - `coverLayout`, how the first page shows that picture: `beside` the title (the default, when it is left out), `above`
   it across the top, or `none`, with no picture. A course laid out with `none` carries no cover picture in its
-  exported copies. Each layout stacks to one column on a narrow screen.
+  exported copies. Each layout stacks to one column on a narrow screen;
+- `application`, which application the course is for: `dsd`, One DSD (the default, when it is left out), or `dhs`,
+  One DHS. The preview and both packages follow it: the words in the header, and the public address that links to the
+  application open (`APPLICATIONS` in `lib/courses/engine/packages.ts`). No other value is allowed.
 
 ## What a lesson holds
 

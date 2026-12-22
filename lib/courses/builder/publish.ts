@@ -36,8 +36,8 @@ export type PublishInput = {
   look: Look;
   /** The page of the application the course is on, if it has one. A course from the builder has none. */
   home?: string;
-  /** The address of the application, for the copy's links to its other parts. */
-  address: string;
+  /** The address the copy's links to the application open, when it is not the public address of the course's application. */
+  address?: string;
   /** The author's own files, by their name under /course-media/in-file/. */
   files: Record<string, Blob | Uint8Array>;
   /** Where the fixed files and the application's media come from. */
@@ -59,7 +59,7 @@ export async function packageEntries({ id, course, look, home = "", address, fil
   const kit = {} as Kit;
   for (const name of kitNames) {
     const data = await get(KIT[name]);
-    if (!data) throw new Error(`The application did not give ${KIT[name]}. Reload the page and try again.`);
+    if (!data) throw new Error(`Course Builder did not give ${KIT[name]}, one of its own files.`);
     kit[name] = data;
     step();
   }
@@ -96,11 +96,11 @@ export async function makePackages(input: PublishInput): Promise<Made> {
 export function packageFailure(error: unknown, what: "web" | "scorm"): string {
   const thing = what === "web" ? "The web copy" : "The TrainLink file";
   const said = error instanceof Error ? `${error.name} ${error.message}` : "";
-  if (typeof CompressionStream === "undefined" || /CompressionStream/.test(said)) return `${thing} could not be made, because this browser cannot make zip files. Open the course builder in a current version of Edge, Chrome, Firefox or Safari, and publish from there.`;
-  if (/not there/.test(said)) return `${thing} could not be made, because some photographs, recordings or documents the course uses could not be found. Reload the page and try again. If it happens again, open Files to see each file the course uses.`;
-  if (/did not give|fetch|network|load failed/i.test(said)) return `${thing} could not be made, because the application's files could not be reached. Check the connection, then try again.`;
-  if (/quota|memory|RangeError|allocation/i.test(said)) return `${thing} could not be made, because the course is too large for this browser to package at once. Close other tabs, then try again.`;
-  return `${thing} could not be made. Reload the page and try again. The course is kept as it is.`;
+  if (typeof CompressionStream === "undefined" || /CompressionStream/.test(said)) return `${thing} could not be made, because this copy of Course Builder cannot make zip files. Install the current version of Course Builder, and publish from there.`;
+  if (/not there/.test(said)) return `${thing} could not be made, because some photographs, recordings or documents the course uses could not be found. Close Course Builder, open it again and try again. If it happens again, open Files to see each file the course uses.`;
+  if (/did not give|fetch|network|load failed/i.test(said)) return `${thing} could not be made, because Course Builder's own files could not be read. Close Course Builder, open it again and try again.`;
+  if (/quota|memory|RangeError|allocation/i.test(said)) return `${thing} could not be made, because the course is too large to package at once. Close other programs, then try again.`;
+  return `${thing} could not be made. Try again. The course is kept as it is.`;
 }
 
 /** A package's name, from the course file's name: "meeting-a-new-colleague". */

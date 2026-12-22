@@ -14,7 +14,6 @@ import { inFileName, isInFile, missingProblem } from "../../lib/courses/builder/
 import { FILE_FORMAT, lookProblems, readCourseFile, type Look } from "../../lib/courses/builder/look.ts";
 import { courseFiles, KIT, packages as makePackages, type Kit } from "../../lib/courses/engine/packages.ts";
 import { homeFor, schemaFor, type Course } from "../../lib/courses/schema.ts";
-import { DSD_PUBLIC_ADDRESS } from "../../lib/site-origins.ts";
 import { compileSource } from "../browser/build.mjs";
 import { COURSES } from "./build.ts";
 import { zip, type ZipTools } from "./package/zip.ts";
@@ -114,7 +113,7 @@ function packages({ id, source, course, look, files }: CourseSource, base: strin
   if (missing.length) throw new Error(`${source} names ${missing.length === 1 ? "a file that is" : "files that are"} not in public/:\n${missing.map(address => `  ${address}`).join("\n")}`);
   const home = COURSES.find(entry => entry.source === source)?.page ?? homeFor(course);
   const made = makePackages({
-    id, course, look, home, address: DSD_PUBLIC_ADDRESS, kit: kitFiles(root),
+    id, course, look, home, kit: kitFiles(root),
     file: address => isInFile(address) ? files[inFileName(address)] : readFileSync(join(base, "public", address)),
   });
   const buffers = (entries: { name: string; data: Uint8Array }[]) => entries.map(({ name, data }) => ({ name, data: Buffer.isBuffer(data) ? data : Buffer.from(data.buffer, data.byteOffset, data.byteLength) }));

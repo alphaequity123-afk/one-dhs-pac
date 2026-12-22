@@ -1,5 +1,6 @@
 "use client";
 
+import { APPLICATIONS, applicationOf, type Application } from "@/lib/courses/engine/packages";
 import { useId, useState, type ReactNode } from "react";
 import { countedPhoto, type CoverLayout } from "@/lib/courses/schema";
 import type { Target } from "@/lib/courses/builder/draft";
@@ -67,6 +68,18 @@ export function Outline({ onOpen, onDelete }: { onOpen: (lesson: string) => void
             }} />
           <label htmlFor={`${id}-layout-${option.value}`}>{option.label}</label>
           <p className="cb-help" id={`${id}-layout-${option.value}-help`}>{option.help}</p>
+        </div>)}
+      </fieldset>
+      <fieldset className="cb-list cb-layouts">
+        <legend>Application this course is for</legend>
+        {(Object.keys(APPLICATIONS) as Application[]).map(option => <div key={option} className="cb-choice">
+          <input type="radio" id={`${id}-for-${option}`} name={`${id}-for`} value={option} checked={applicationOf(course) === option} aria-describedby={`${id}-for-${option}-help`}
+            onChange={() => {
+              const result = edit({ type: "set", target: COURSE, path: ["application"], value: option === "dsd" ? undefined : option });
+              say(result.ok ? `This course is for ${APPLICATIONS[option].name}.` : result.message);
+            }} />
+          <label htmlFor={`${id}-for-${option}`}>{APPLICATIONS[option].name}</label>
+          <p className="cb-help" id={`${id}-for-${option}-help`}>The published course says {APPLICATIONS[option].name}, {APPLICATIONS[option].organization} at the top, and its links to the application open {APPLICATIONS[option].address.replace("https://", "")}.</p>
         </div>)}
       </fieldset>
       <fieldset className="cb-list" id="cb-cover" tabIndex={-1}>

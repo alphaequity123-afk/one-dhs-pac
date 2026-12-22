@@ -21,7 +21,7 @@ const SCRIPTS = /<script src="\/equity-toolkit-player\/course-data\.js"><\/scrip
 /** Runs before the player: gives it the course and a place for its progress that is this page only. */
 const BEFORE = `(()=>{"use strict";
 const give=window.parent!==window&&typeof window.parent.courseBuilderPreview==="function"?window.parent.courseBuilderPreview():null;
-if(!give){document.getElementById("view").innerHTML='<div class="wrap"><h1>Preview</h1><p>This page shows a course while it is being written. Open it from the course builder.</p><p><a href="/learn/course-builder">Open the course builder</a></p></div>';return}
+if(!give){document.getElementById("view").innerHTML='<div class="wrap"><h1>Preview</h1><p>This page shows a course while it is being written. It opens inside Course Builder.</p></div>';return}
 const KEY="dhs-toolkit-player-v1";let kept=null;const get=Storage.prototype.getItem,set=Storage.prototype.setItem;
 Storage.prototype.getItem=function(k){return k===KEY?kept:get.call(this,k)};
 Storage.prototype.setItem=function(k,v){if(k===KEY){kept=String(v);return}set.call(this,k,v)};
@@ -32,6 +32,8 @@ HTMLElement.prototype.focus=function(o){if(used)focus.call(this,o)};
 window.COURSE=give.course;
 window.BRIEFS=[];
 window.COURSE_LOOK=give.look;
+// Links to pages of the application the course is for open at that application's public address.
+window.COURSE_SITE=give.site;
 window.PREVIEW=give;
 const here=()=>/^#lesson-\\d+$/.test(location.hash)||location.hash==="#overview"||location.hash===""||location.hash==="#main";
 let last=here()?location.hash:"#overview";if(!here())history.replaceState(null,"",last);
@@ -48,6 +50,7 @@ function dress(){
 const give=window.PREVIEW;if(!give)return;
 const course=give.course,m=location.hash.match(/^#lesson-(\\d+)$/),lesson=m?course.lessons[Math.min(course.lessons.length,Math.max(1,+m[1]))-1]:null;
 document.title=(lesson?lesson.title+" | ":"")+course.title+" | Preview";
+const whose=document.querySelector(".brand small");if(whose)whose.textContent="As a learner sees it, for "+(course.application==="dhs"?"One DHS":"One DSD");
 view.querySelector(".resources")?.remove();
 if(measure&&lesson)setTimeout(()=>report(lesson),60);
 }

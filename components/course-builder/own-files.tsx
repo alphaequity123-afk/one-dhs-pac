@@ -97,7 +97,7 @@ export type FilesProps = {
   inVersions: Set<string>;
   /** Files Undo or Redo can bring back while the page is open: not offered for removal. */
   inHistory: Set<string>;
-  /** True where this browser keeps files only while the page is open. */
+  /** True where files are kept only while the application is open. */
   visit: boolean;
   others: { course: string; title: string; items: KeptFile[] }[];
   status: string;
@@ -123,8 +123,8 @@ export function FilesView({ media, places, inVersions, inHistory, visit, others,
   return <section className="cb-files" aria-labelledby="cb-files-title">
     <h2 id="cb-files-title">Files</h2>
     <p className="cb-help">The photographs, recordings and documents this course uses. {visit
-      ? "This browser keeps files you add only while this page is open. Download the course file to keep them: it holds them with the course."
-      : "Files you add are kept with the course in this browser, and in the course file you download."}</p>
+      ? "Files you add are kept only while Course Builder is open. Download the course file to keep them: it holds them with the course."
+      : "Files you add are kept with the course on this computer, and in the course file you download."}</p>
     <p className="cb-status" role="status" aria-live="polite">{status}</p>
 
     <section aria-labelledby={`${id}-own`} className="cb-files-part">
@@ -189,7 +189,7 @@ export function FilesView({ media, places, inVersions, inHistory, visit, others,
             </li>;
           })}
         </ul>
-      </section>) : <p className="cb-help">Files you add to your other courses in this browser are listed here, to use in this one too.</p>}
+      </section>) : <p className="cb-help">Files you add to your other courses are listed here, to use in this one too.</p>}
     </section>
   </section>;
 }

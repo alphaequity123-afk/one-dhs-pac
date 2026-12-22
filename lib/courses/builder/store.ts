@@ -1,11 +1,13 @@
 /**
- * Where the course builder keeps courses: in this browser, and nowhere else. Each course is kept with its earlier
- * versions, so an author can write several courses, copy one, and go back to how a course was. Nothing is sent to a
- * server; a course leaves the browser only as a course file the author downloads.
+ * How Course Builder keeps courses: each with its earlier versions, so an author can write several courses, copy one,
+ * and go back to how a course was. Nothing is sent to a server; a course leaves the author's computer only as a course
+ * file the author saves or publishes.
  *
- * Two kinds of store share one interface: one kept by the browser between visits (IndexedDB), and one in memory, for
- * the tests and for a shared device, where nothing is kept between visits. A browser without IndexedDB keeps one
- * course, in the single draft the builder kept before it had a list (`course-builder-draft-v1`).
+ * Every kind of store shares one interface, `CourseStore`. The desktop application keeps courses as ordinary files in
+ * the courses folder (desktop/main/store.ts, reached through desktop/renderer/host.ts). The stores here are the ones a
+ * web page can use: one kept by a browser between visits (IndexedDB), one in memory, for the tests, and one that keeps
+ * a single draft where a browser has no IndexedDB (`course-builder-draft-v1`). No page mounts the browser stores now;
+ * the file store is tested against them, so the three behave alike (desktop/tests/store-parity.test.ts).
  */
 import { carriedName, carriedParts, openFile, toFile, withoutCarried, type CourseFile, type Draft } from "./draft";
 import { toBase64, usedNames, type FileEntry, type InFile } from "./in-file";
@@ -18,8 +20,8 @@ export const AUTOMATIC_LIMIT = 20;
 /** Below this share of room left, the author is asked to make room. */
 const LOW_ROOM = 0.1;
 
-export const ROOM_MESSAGE = "This browser is short of room. Download the course file, then delete versions or courses you no longer need.";
-export const ONE_COURSE_MESSAGE = "This browser can keep one course here at a time. Download the course file to keep the others.";
+export const ROOM_MESSAGE = "This computer is short of room. Download the course file, then delete versions or courses you no longer need.";
+export const ONE_COURSE_MESSAGE = "One course can be kept here at a time. Download the course file to keep the others.";
 export const CHANGED_MESSAGE = "Changed since you last downloaded the course file";
 
 /** One course as the builder keeps it. */
@@ -296,7 +298,11 @@ export async function bytesPrint(bytes: Uint8Array): Promise<string> {
 }
 
 /** The name a downloaded course file is given. */
-export const fileName = (title: string) => `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "course"}.course.json`;
+export const fileName = (title: string) => {
+  const stem = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80).replace(/-+$/, "") || "course";
+  // Windows keeps a few names for devices ("con", "nul", "com1"): a file cannot have one, whatever its ending.
+  return `${/^(con|prn|aux|nul|com[0-9]|lpt[0-9])$/.test(stem) ? `course-${stem}` : stem}.course.json`;
+};
 
 /** A SHA-256 fingerprint of a course file's words, to notice when the course has changed since it was downloaded. */
 export async function fingerprint(text: string): Promise<string> {

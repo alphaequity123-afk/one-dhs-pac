@@ -229,6 +229,11 @@ const courseFields = z.strictObject({
    * top, or `none`, with no picture even when the course has one.
    */
   coverLayout: z.enum(["beside", "above", "none"]).optional(),
+  /**
+   * Which application the course is for: `dsd` (One DSD, the default, when this is left out) or `dhs` (One DHS). The
+   * header of every package, and the address its links to the application open, follow it.
+   */
+  application: z.enum(["dsd", "dhs"]).optional(),
   summary: text,
   description: z.array(text).min(1),
   outcomes: z.array(text).min(1),

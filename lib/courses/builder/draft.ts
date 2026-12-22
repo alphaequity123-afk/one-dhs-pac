@@ -327,7 +327,7 @@ export function toFile(draft: Draft, files?: Record<string, InFile>): CourseFile
   };
 }
 
-export const COURSE_FIELDS = new Set(["title", "shortTitle", "cover", "coverLayout", "summary", "description", "outcomes", "sources", "sections", "lessons"]);
+export const COURSE_FIELDS = new Set(["title", "shortTitle", "cover", "coverLayout", "application", "summary", "description", "outcomes", "sources", "sections", "lessons"]);
 /** A lesson's fields in the order the format lists them. */
 const LESSON_FIELDS = ["id", "title", "minutes", "section", "introduction", "narration", "blocks"];
 /** The part of a course file the general course format describes. Other parts are carried, not checked or edited. */
@@ -482,7 +482,7 @@ export type Action =
 
 export type Applied = { draft: Draft; refused?: string };
 
-const COURSE_EDITS = new Set(["title", "shortTitle", "cover", "coverLayout", "summary", "description", "outcomes", "sources"]);
+const COURSE_EDITS = new Set(["title", "shortTitle", "cover", "coverLayout", "application", "summary", "description", "outcomes", "sources"]);
 const LESSON_EDITS = new Set(["title", "minutes", "section", "introduction", "narration"]);
 /** The changes a copy for review takes: its words stay as they are. */
 const NOTE_ACTIONS = new Set<Action["type"]>(["addNotes", "resolveNote", "removeNote", "reviewName"]);

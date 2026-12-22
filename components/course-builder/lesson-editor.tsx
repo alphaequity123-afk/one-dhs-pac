@@ -221,7 +221,7 @@ export function Selected({ lesson, chosen, onDone, onAsk }: { lesson: DraftLesso
   function remove() {
     onAsk({
       title: `Delete ${n === 1 ? "1 block" : `${n} blocks`}?`,
-      body: `${numbers(picked).replace(/^b/, "B")} of this lesson will be deleted. Undo brings ${them} back while this page stays open.`,
+      body: `${numbers(picked).replace(/^b/, "B")} of this lesson will be deleted. Undo brings ${them} back while the course stays open.`,
       yes: n === 1 ? "Delete the block" : `Delete ${n} blocks`,
       act: () => {
         const result = edit({ type: "deleteBlocks", lesson: lesson.id, blocks: chosen });

@@ -63,7 +63,7 @@ export function Panel({ open, title, id, onClose, children, status, first }: { o
   const { dialog, giveBack } = useDialog(open, first);
   return <dialog ref={dialog} className="cb-dialog" aria-labelledby={id} onClose={() => { giveBack(); onClose(); }}>
     <div className="cb-dialog-head">
-      <h2 id={id}>{title}</h2>
+      <h2 id={id} tabIndex={-1}>{title}</h2>
       <button type="button" className="cb-small" onClick={() => dialog.current?.close()}>Close</button>
     </div>
     {/* The rest of the page is set aside while a dialog is open, so what happens here is announced here too. */}

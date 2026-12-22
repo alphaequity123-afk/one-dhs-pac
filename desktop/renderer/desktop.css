@@ -1,0 +1,6 @@
+/* What the page around the builder gives it in the desktop application: the program's own typeface, and a plain page.
+   The builder's own rules are in components/course-builder/builder.css. */
+@font-face { font-family: DSD; src: url(/equity-toolkit-player/sans.woff2) format("woff2"); font-weight: 100 1000; font-display: swap; }
+html { background: #fff; color: #12283a; font-family: DSD, "Segoe UI", Arial, sans-serif; }
+body { margin: 0; font-size: 1.0625rem; line-height: 1.6; }
+button, input, select, textarea { font: inherit; }
