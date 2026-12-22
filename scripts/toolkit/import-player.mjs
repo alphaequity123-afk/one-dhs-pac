@@ -9,6 +9,10 @@ import { join } from "node:path";
 
 const source = process.argv[2];
 if (!source) throw new Error("Give the folder that holds the player.");
+// Since 2026-12-22 the course is kept in this application: its lessons in data/courses/equity-analysis-toolkit.json
+// (docs/COURSE-FORMAT.md), its recordings, photographs and downloads beside the player. This import empties the
+// player's folder and would undo that work, so it runs only when it is asked to by name.
+if (!process.argv.includes("--replace-course")) throw new Error("The course is now edited in data/courses/. Importing would replace it; see docs/COURSE-FORMAT.md.");
 const target = join(process.cwd(), "public/equity-toolkit-player");
 const base = "/equity-toolkit-player/";
 rmSync(target, { recursive: true, force: true });

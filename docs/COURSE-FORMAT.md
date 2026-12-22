@@ -1,0 +1,41 @@
+# The course format
+
+One format describes a course: its lessons, and the blocks each lesson is built from. The DHS Equity Analysis Toolkit
+course on One DSD (`/learn/equity-toolkit`) is the first course kept in it.
+
+| Part | Where |
+| --- | --- |
+| The format: every field and every kind of block | `lib/courses/schema.ts` |
+| A course's words, questions and media addresses | `data/courses/<course>.json` |
+| Check a course and write the script its player loads | `node scripts/courses/build.ts` (`--check` only checks) |
+| Make the web sizes of the photographs | `node scripts/courses/photos.ts` |
+| The player | `browser/equity-toolkit-player/app.ts`, `public/equity-toolkit-player/style.css` |
+| Tests | `tests/course-format.test.ts` |
+
+## Editing the course
+
+Change `data/courses/equity-analysis-toolkit.json`, then run `node scripts/courses/build.ts`. It stops with the
+lesson and block at fault if something does not fit the format: an unknown field, a missing transcript, a question
+without one answer that fits, a photograph used twice. Never edit `public/equity-toolkit-player/course-data.js`; the
+tests stop when it does not match the JSON.
+
+## What a lesson holds
+
+- `introduction`: the recording at the top of the lesson, with its length and exact transcript.
+- `narration` (optional): the lesson's main points read aloud. Leave it out when the page's words have changed since
+  the recording was made, so nobody hears words that differ from the page. Lessons 10 and 14 have none for that
+  reason; their earlier recordings are still in `public/equity-toolkit-player/media/`.
+- `blocks`: `text`, `image`, `statement`, `quote`, `note`, `numbered`, `accordion`, `tabs`, `process`, `flashcards`,
+  `twoColumn`, `scenario`, `check`, `sorting`, `continue`, `recording`, `downloads`, `credit`, `useAtWork`.
+
+## Adding a kind of block
+
+Describe it in `lib/courses/schema.ts`, then draw it in the player's `renderBlock`. The type check fails until the
+player draws every kind the format allows.
+
+## Pictures and recordings
+
+A photograph is named once, by `photo.base`; the player asks for the size that suits the screen
+(`<base>-<width>.avif`, with WebP for older browsers). `photo.focus` keeps faces in view when a wide screen trims the
+picture. Recordings, photographs and downloads for this course are in the repository beside the player, as its earlier
+recordings are; nothing needs the media bucket.

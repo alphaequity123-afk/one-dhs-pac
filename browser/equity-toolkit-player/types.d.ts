@@ -1,59 +1,19 @@
 // The data the player's page loads before app.ts, each as a plain script that sets one property of window:
 // course-data.js (COURSE), briefs.js (BRIEFS), readings.js (READINGS), topics.js (PILOT), all in
 // public/equity-toolkit-player/, and public/equity-toolkit-additions/introductions.js (INTRODUCTIONS, BRIEF_STORIES,
-// BRIEF_STORY_AUDIO). Those files are data written by scripts/toolkit/import-player.mjs and the recording export, not
-// code; tests/browser-typescript.test.ts checks each of them against these declarations.
+// BRIEF_STORY_AUDIO). Those files are data, not code: course-data.js is written from data/courses/ by
+// scripts/courses/build.ts, the others by scripts/toolkit/import-player.mjs and the recording export; tests/browser-typescript.test.ts checks each of them against these declarations.
 
-interface Picture { src: string; alt: string }
+/** The course's own format, lessons and blocks: one definition, lib/courses/schema.ts, for the data and the player. */
+type Course = import("../../lib/courses/schema").ToolkitCourse;
+type Lesson = import("../../lib/courses/schema").Lesson;
+type Block = import("../../lib/courses/schema").Block;
+type Recording = import("../../lib/courses/schema").Recording;
+type Photo = import("../../lib/courses/schema").Photo;
+type Question = import("../../lib/courses/schema").Question;
 
-/** Fields any block may carry; each kind below names the ones it uses. */
-interface BlockCommon { heading?: string; title?: string; intro?: string }
-/** A tab, a process step or an accordion item. */
-interface Panel { label?: string; title?: string; body: string }
+/** An answer a person can choose, in a lesson or in a brief's practice. */
 interface Choice { text: string; feedback?: string; best?: boolean; correct?: boolean }
-
-type Block = BlockCommon & (
-  | { kind: "text"; paragraphs: string[] }
-  | { kind: "image"; image: Picture }
-  | { kind: "statement"; text: string }
-  | { kind: "note"; lead: string; text: string }
-  | { kind: "numbered"; items: string[] }
-  | { kind: "accordion"; items: Panel[] }
-  | { kind: "tabs"; items: Panel[]; steps?: undefined }
-  | { kind: "process"; steps: Panel[]; items?: undefined }
-  | { kind: "flashcards"; cards: { front: string; back: string }[] }
-  | { kind: "twoColumn"; columns: { heading: string; text: string }[] }
-  | { kind: "scenario"; image?: Picture; character?: Picture & { role: string }; setup: string; lines?: { cast: number; role: string; text: string }[]; question: string; options: Choice[] }
-  | { kind: "check"; question: string; options: Choice[]; right: string; wrong: string }
-  | { kind: "sorting"; categories: string[]; items: { text: string; category: number }[]; done: string }
-  | { kind: "quote"; text: string; who: string }
-  | { kind: "continue" }
-  | { kind: "useAtWork"; tool: string; step: string; href: string; text: string; also?: { label: string; href: string }[] }
-);
-
-interface Clip { id: string; title: string; role: string; src: string; transcript: string; seconds: number }
-
-interface Lesson { id: string; title: string; minutes: number; section: string; blocks: Block[]; clips: Clip[] }
-
-interface SourceRef { sourceId: string; locator: string; startLine?: number; endLine?: number }
-interface Question { id: string; prompt: string; help: string; sourceRefs: SourceRef[] }
-interface Stage { id: string; title: string; description: string; questions: Question[] }
-/** One worksheet: the full analysis or the adapted scan. */
-interface Instrument { id: string; title: string; version: string; authorityNote: string; preparationIntro: string; preparation: Question[]; stages: Stage[] }
-
-interface Course {
-  title: string;
-  summary: string;
-  description: string[];
-  outcomes: string[];
-  sources: { title: string; href: string; note: string }[];
-  sections: string[];
-  lessons: Lesson[];
-  full: Instrument;
-  scan: Instrument;
-  /** For each of the six steps, the number of the lesson it belongs to. */
-  mapping: number[];
-}
 
 interface Brief {
   slug: string;
@@ -112,6 +72,7 @@ interface BriefProgress { stage: number; notes: Record<string, string>; time?: n
 /** The player's saved state (localStorage "dhs-toolkit-player-v1"). */
 interface PlayerState {
   lesson: number;
+  /** From the earlier player, so a person who began there still sees "Resume course". */
   clip: Record<string, number>;
   positions: Record<string, number>;
   completed: Record<string, boolean>;
