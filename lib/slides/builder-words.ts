@@ -440,6 +440,7 @@ export const WORDS = {
     upload: "Upload a recording",
     uploadButton: "Upload and use",
     listen: "Listen to the recording",
+    notLoaded: "The recording could not be loaded. Check the file in Course media, or choose another recording.",
     captions: "Captions",
     noCaptions: "No captions yet.",
     makeCaptions: "Make captions from the script",

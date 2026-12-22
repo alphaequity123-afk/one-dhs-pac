@@ -52,12 +52,12 @@ function RuleFields({ api, object, entry, r, rule }: { api: EditorApi; object: B
       onChoose={next => rule({ op: "match", rule: r, match: next, test: firstTest() })} />
     {tests.map((test, t) => <TestFields key={t} api={api} object={object} test={test} r={r} t={t} rule={rule} />)}
     {match !== "always" ? <button type="button" className="sb-button" onClick={() => { const test = firstTest(); return test ? rule({ op: "add-test", rule: r, test }) : null; }}>{A.addTest}</button> : null}
-    <fieldset className="sb-group">
+    <fieldset className="sb-group sb-branch">
       <legend>{A.doThese}</legend>
       {entry.then.map((action, a) => <ActionFields key={a} api={api} object={object} action={action} r={r} a={a} branch="then" count={entry.then.length} rule={rule} />)}
       <button type="button" className="sb-button" onClick={() => addAction("then")}>{A.add}</button>
     </fieldset>
-    {match !== "always" ? <fieldset className="sb-group">
+    {match !== "always" ? <fieldset className="sb-group sb-branch">
       <legend>{A.otherwise}</legend>
       {(entry.otherwise ?? []).map((action, a) => <ActionFields key={a} api={api} object={object} action={action} r={r} a={a} branch="otherwise" count={entry.otherwise!.length} rule={rule} />)}
       <button type="button" className="sb-button" onClick={() => addAction("otherwise")}>{A.addOtherwise}</button>

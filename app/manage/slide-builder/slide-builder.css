@@ -189,7 +189,11 @@
 
 /* Actions, values and narration (package c). Rules read as sentences; each action and test is its own group. */
 .sb-in-words { margin: 0 0 12px !important; padding: 8px 10px; border-left: 4px solid var(--sb-navy); background: var(--sb-soft); overflow-wrap: anywhere; }
-.sb-rule { border-color: var(--sb-navy); }
+.sb-rule { border-color: var(--sb-navy); padding: 8px 10px 4px; }
+/* Fewer frames inside frames: the actions heading and each branch are groups without a border of their own. */
+.sb-actions, .sb-branch { border: 0; padding: 0; margin: 0 0 10px; }
+.sb-actions > legend, .sb-branch > legend { padding: 0; margin: 0 0 6px; font-weight: 700; }
+.sb-action, .sb-test, .sb-cue { padding: 8px 10px 2px; }
 .sb-action, .sb-test, .sb-cue { background: #fff; }
 .sb-plain-list { margin: 0 0 12px; padding-left: 1.2em; }
 .sb-plain-list li { margin: 0 0 6px; overflow-wrap: anywhere; }

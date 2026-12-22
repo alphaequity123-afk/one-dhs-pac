@@ -62,6 +62,8 @@ type At = { slide: string; panel?: string };
 function NarrationFields({ api, narration, at }: { api: EditorApi; narration: Narration; at: At }) {
   const { course, change, typed, done, announce, uploads, mediaAddress } = api;
   const audio = useRef<HTMLAudioElement>(null);
+  const [audioProblem, setAudioProblem] = useState<string | null>(null);
+  const audioProblemId = useId();
   const recordings = course.media.filter(item => item.kind === "audio");
   const recording = course.media.find(item => item.id === narration.media);
   const captions = course.media.find(item => item.id === narration.captions);
@@ -80,7 +82,10 @@ function NarrationFields({ api, narration, at }: { api: EditorApi; narration: Na
       {recording ? <>
         <p>{recording.seconds ? N.length(clockTime(recording.seconds)) : N.lengthUnknown}</p>
         {/* The owner's own check of the recording; learners hear it in the player with captions. */}
-        <audio ref={audio} controls preload="metadata" src={mediaAddress(recording.src ?? "")} aria-label={N.listen} className="sb-audio" />
+        <audio ref={audio} controls preload="metadata" src={mediaAddress(recording.src ?? "")} aria-label={N.listen} className="sb-audio"
+          aria-describedby={audioProblem ? audioProblemId : undefined}
+          onError={() => { setAudioProblem(N.notLoaded); announce(N.notLoaded); }} onLoadedMetadata={() => setAudioProblem(null)} />
+        <Problem id={audioProblemId} text={audioProblem} />
       </> : null}
       {uploads ? <UploadRecording api={api} at={at} /> : null}
     </fieldset>
