@@ -270,7 +270,7 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
   const api: EditorApi = {
     course, slide, selection, select: setSelection, editingPanel, setEditingPanel,
     hiddenWhileEditing, toggleHidden: id => setHidden(set => { const next = new Set(set); if (next.has(id)) next.delete(id); else next.add(id); return next; }),
-    change, typed, done, announce, openSlide, uploads, numbers, setNumbers,
+    change, typed, done, announce, openSlide, uploads, mediaAddress, numbers, setNumbers,
   };
 
   const saveWords = saveState === "saved" ? WORDS.editor.saved : saveState === "saving" ? WORDS.editor.saving : saveState === "error" ? WORDS.editor.notSaved : WORDS.editor.unsaved;

@@ -71,7 +71,7 @@ export const WORDS = {
         prompt: "Write a statement here. Is it true or false?",
         choices: [
           { text: "True", fits: true as const, feedback: "Say why the statement is true." },
-          { text: "False", feedback: "Say why the statement is not false." },
+          { text: "False", feedback: "Say why the statement is true after all." },
         ],
       },
       "choose-all": {
@@ -465,6 +465,10 @@ export const WORDS = {
     needsRecording: "Choose a recording to play cues and set their starts.",
     remove: "Remove the narration",
     sayAs: "How to say it",
+    toCheck: "Captions still to check",
+    toCheckLead: "Listen to each recording with its captions on, then mark the captions as checked.",
+    toCheckNone: "Every set of captions is marked as checked.",
+    toCheckItem: (n: number, title: string, where: string) => `Slide ${n}, ${quoted(title)}: ${where}`,
   },
 
   practice: {

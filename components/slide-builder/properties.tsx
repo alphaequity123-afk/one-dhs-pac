@@ -2,16 +2,23 @@
 
 /**
  * The Properties tab: the selected object's fields, from its name and its numeric position and size to what its kind
- * has (words, shape, picture, button, cards, looks), then the slide's own fields: title, design and background.
+ * has (words, shape, picture, what a button does, cards, practice, looks) and when it appears during narration, then
+ * the slide's own fields: title, design, background and whether it is an extra slide.
  */
+import { useId, useState } from "react";
 import { WORDS, SHAPE_NAMES, STYLE_NAMES, BACKGROUND_NAMES, KIND_NAMES } from "@/lib/slides/builder-words";
+import { splitSentences } from "@/lib/slides/captions";
 import { DESIGN_IDS, DESIGNS, type DesignId } from "@/lib/slides/designs";
-import { allSlides, locate, mediaName, type Box, type ObjectPatch, type ParagraphStyle, type SimpleAction } from "@/lib/slides/draft";
+import { locate, mediaName, type Box, type ObjectPatch, type ParagraphStyle } from "@/lib/slides/draft";
+import { BUILT_IN_VALUES } from "@/lib/slides/ids";
 import { writeMarks } from "@/lib/slides/inline";
+import { valueName } from "@/lib/slides/rules";
 import { SLIDE_BACKGROUNDS, SWATCH, SWATCHES, type SlideBackground } from "@/lib/slides/look";
 import type { Panel, SlideObject } from "@/lib/slides/schema";
+import { ActionsEditor } from "./actions";
 import type { EditorApi } from "./context";
 import { CheckField, NumberField, SelectField, SwatchField, TextField } from "./fields";
+import { QuestionFields } from "./practice";
 
 const STYLES = Object.keys(STYLE_NAMES) as ParagraphStyle[];
 
@@ -40,6 +47,8 @@ function SlideFields({ api }: { api: EditorApi }) {
       options={SLIDE_BACKGROUNDS.map(id => ({ value: id, label: BACKGROUND_NAMES[id] }))}
       onChoose={background => change({ do: "set-background", slide: slide.id, background })} />
     <button type="button" className="sb-button" onClick={() => change({ do: "reset-design", slide: slide.id })}>{WORDS.properties.resetDesign}</button>
+    <CheckField label={WORDS.properties.extra} help={WORDS.properties.extraHelp} checked={Boolean(slide.extra)}
+      onToggle={extra => change({ do: "set-extra", slide: slide.id, extra })} />
   </fieldset>;
 }
 
@@ -78,9 +87,11 @@ function ObjectFields({ api, object, panel }: { api: EditorApi; object: SlideObj
         onType={text => edit({ description: text.trim() ? text : null }, "description")} onDone={done} />
     </> : null}
     {object.kind === "picture" ? <PictureKind api={api} object={object} edit={edit} /> : null}
-    {object.kind === "button" ? <ButtonKind api={api} object={object} panel={panel} edit={edit} /> : null}
+    {object.kind === "button" ? <ButtonKind api={api} object={object} edit={edit} /> : null}
     {object.kind === "cards" ? <CardsKind api={api} object={object} edit={edit} /> : null}
+    {object.kind === "question" ? <QuestionFields api={api} object={object} /> : null}
     {object.kind === "button" || object.kind === "text" || object.kind === "picture" ? <Looks api={api} object={object} /> : null}
+    {object.kind !== "title" ? <AppearsAt api={api} object={object} panel={panel} edit={edit} /> : null}
   </fieldset>;
 }
 
@@ -101,8 +112,9 @@ function TextKind({ api, object, edit }: { api: EditorApi; object: Extract<Slide
       <SelectField<ParagraphStyle> label={WORDS.properties.style} value={paragraph.style as ParagraphStyle}
         options={STYLES.map(style => ({ value: style, label: STYLE_NAMES[style] }))}
         onChoose={style => change({ do: "set-paragraph", ...at, index, style })} />
-      <TextField label={WORDS.properties.words} value={writeMarks(paragraph.runs)} multiline rows={3} help={WORDS.properties.marks}
+      <TextField label={WORDS.properties.words} value={writeMarks(paragraph.runs, id => valueName(api.course, id))} multiline rows={3} help={WORDS.properties.marksWithValues}
         onType={text => typed({ do: "set-paragraph", ...at, index, text }, `paragraph:${object.id}:${index}`)} onDone={done} />
+      <InsertValue api={api} onInsert={name => change({ do: "set-paragraph", ...at, index, text: `${writeMarks(paragraph.runs, id => valueName(api.course, id))}{{${name}}}` })} />
       {object.paragraphs.length > 1 ? <button type="button" className="sb-button" onClick={() => change({ do: "remove-paragraph", ...at, index })}>{WORDS.properties.removeParagraph}</button> : null}
     </fieldset>)}
     <button type="button" className="sb-button" onClick={() => change({ do: "add-paragraph", ...at, after: object.paragraphs.length - 1 })}>{WORDS.properties.addParagraph}</button>
@@ -127,33 +139,45 @@ function PictureKind({ api, object, edit }: { api: EditorApi; object: Extract<Sl
   </>;
 }
 
-function ButtonKind({ api, object, panel, edit }: { api: EditorApi; object: Extract<SlideObject, { kind: "button" }>; panel: Panel | null; edit: Edit }) {
-  const { course, slide, change, done } = api;
-  const single = object.when.length === 1 && object.when[0].then.length === 1 && !object.when[0].onlyIf ? object.when[0].then[0] : undefined;
-  const current = !object.when.length ? "none"
-    : single?.do === "show-panel" ? `panel:${single.panel}`
-    : single?.do === "go-to" && single.slide ? `slide:${single.slide}` : "more";
-  const options = [
-    { value: "none", label: WORDS.properties.actionNone },
-    ...(current === "more" ? [{ value: "more", label: WORDS.properties.actionMore }] : []),
-    ...(panel ? [] : slide.panels.map(entry => ({ value: `panel:${entry.id}`, label: WORDS.properties.actionPanel(entry.name) }))),
-    { value: "slide:next", label: WORDS.properties.actionNext },
-    { value: "slide:previous", label: WORDS.properties.actionPrevious },
-    ...allSlides(course).filter(entry => entry.id !== slide.id).map(entry => ({ value: `slide:${entry.id}`, label: WORDS.properties.actionSlide(entry.title) })),
-  ];
+function ButtonKind({ api, object, edit }: { api: EditorApi; object: Extract<SlideObject, { kind: "button" }>; edit: Edit }) {
+  const { done } = api;
   return <>
     <TextField label={WORDS.properties.label} value={object.label} onType={label => edit({ label }, "label")} onDone={done} required />
     <SelectField label={WORDS.properties.buttonStyle} value={object.style}
       options={[{ value: "primary", label: WORDS.properties.buttonStyles.primary }, { value: "secondary", label: WORDS.properties.buttonStyles.secondary }]}
       onChoose={style => edit({ style })} />
-    <SelectField label={WORDS.properties.action} value={current} options={options}
-      onChoose={value => {
-        if (value === "more") return null;
-        const [kind, id] = value.split(":");
-        const action: SimpleAction | null = kind === "panel" ? { do: "show-panel", panel: id } : kind === "slide" ? { do: "go-to", slide: id } : null;
-        return change({ do: "button-action", slide: slide.id, object: object.id, action });
-      }} />
+    <ActionsEditor api={api} object={object} />
   </>;
+}
+
+/** "Insert a value": puts {{Value name}} at the end of a paragraph's words. */
+function InsertValue({ api, onInsert }: { api: EditorApi; onInsert: (name: string) => string | null }) {
+  const id = useId();
+  const names = [...api.course.values.map(value => value.name), ...Object.values(BUILT_IN_VALUES)];
+  const [name, setName] = useState(names[0]);
+  const chosen = names.includes(name) ? name : names[0];
+  return <div className="sb-insert">
+    <div className="sb-field">
+      <label htmlFor={id}>{WORDS.properties.insertValue}</label>
+      <select id={id} value={chosen} onChange={event => setName(event.target.value)} aria-describedby={`${id}-help`}>
+        {names.map(entry => <option key={entry} value={entry}>{entry}</option>)}
+      </select>
+      <p className="sb-help" id={`${id}-help`}>{WORDS.properties.insertHelp}</p>
+    </div>
+    <button type="button" className="sb-button sb-small" onClick={() => onInsert(chosen)}>{WORDS.properties.insertButton}</button>
+  </div>;
+}
+
+/** "Appears at": a sentence of the slide's narration, while it plays. Panel objects show when their panel opens. */
+function AppearsAt({ api, object, panel, edit }: { api: EditorApi; object: SlideObject; panel: Panel | null; edit: Edit }) {
+  const { slide } = api;
+  if (panel) return <p className="sb-help">{WORDS.properties.appearsInPanel}</p>;
+  if (!slide.narration) return <p className="sb-help">{WORDS.properties.appearsNoScript}</p>;
+  const sentences = splitSentences(slide.narration.script);
+  const short = (text: string) => (text.length > 60 ? `${text.slice(0, 57).trimEnd()}…` : text);
+  return <SelectField label={WORDS.properties.appearsAt} value={String(object.cue ?? 0)} help={WORDS.properties.appearsHelp}
+    options={[{ value: "0", label: WORDS.properties.fromStart }, ...sentences.map((sentence, n) => ({ value: String(n + 1), label: WORDS.properties.sentence(n + 1, short(sentence)) }))]}
+    onChoose={value => edit({ cue: value === "0" ? null : Number(value) })} />;
 }
 
 function CardsKind({ api, object, edit }: { api: EditorApi; object: Extract<SlideObject, { kind: "cards" }>; edit: Edit }) {
@@ -186,8 +210,8 @@ function Looks({ api, object }: { api: EditorApi; object: SlideObject }) {
       <legend>{look.name}</legend>
       <TextField label={WORDS.properties.lookName} value={look.name} onType={name => typed({ do: "edit-look", ...at, look: look.id, name }, `look-name:${look.id}`)} onDone={done} />
       {object.kind === "button" ? <TextField label={WORDS.properties.lookLabel} value={look.label ?? ""} onType={label => typed({ do: "edit-look", ...at, look: look.id, label }, `look-label:${look.id}`)} onDone={done} /> : null}
-      {object.kind === "text" ? <TextField label={WORDS.properties.lookWords} value={look.paragraphs ? writeMarks(look.paragraphs[0].runs) : ""} multiline rows={2}
-        onType={text => typed({ do: "edit-look", ...at, look: look.id, text }, `look-text:${look.id}`)} onDone={done} help={WORDS.properties.marks} /> : null}
+      {object.kind === "text" ? <TextField label={WORDS.properties.lookWords} value={look.paragraphs ? look.paragraphs.map(paragraph => writeMarks(paragraph.runs, id => valueName(course, id))).join("\n\n") : ""} multiline rows={2}
+        onType={text => typed({ do: "edit-look", ...at, look: look.id, text }, `look-text:${look.id}`)} onDone={done} help={WORDS.properties.marksWithValues} /> : null}
       {object.kind === "picture" ? <SelectField label={WORDS.properties.lookPicture} value={look.media ?? ""}
         options={[{ value: "", label: WORDS.properties.actionNone }, ...pictures.map(item => ({ value: item.id, label: mediaName(item) }))]}
         onChoose={media => media ? change({ do: "edit-look", ...at, look: look.id, media }) : null} /> : null}

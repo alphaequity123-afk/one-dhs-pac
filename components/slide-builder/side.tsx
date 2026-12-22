@@ -1,7 +1,8 @@
 "use client";
 
 /**
- * The slide details beside the canvas, as tabs: Properties, Objects, Panels, Reading order, Course media and Course.
+ * The slide details beside the canvas, as tabs: Properties, Objects, Panels, Reading order, Narration, Values, Course
+ * media and Course.
  * Arrow keys move between the tabs; each tab's panel follows in the Tab order.
  */
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
@@ -11,9 +12,11 @@ import { automaticOrder, panelsOpenedBy } from "@/lib/slides/reading-order";
 import type { MediaItem, Panel, SlideObject } from "@/lib/slides/schema";
 import type { EditorApi, TabId } from "./context";
 import { CheckField, NumberField, SelectField, TextField } from "./fields";
+import { NarrationTab } from "./narration";
 import { Properties } from "./properties";
+import { Values } from "./values";
 
-const TABS: TabId[] = ["properties", "objects", "panels", "reading", "media", "course"];
+export const TABS: TabId[] = ["properties", "objects", "panels", "reading", "narration", "values", "media", "course"];
 
 export function SidePanel({ api, tab, setTab, order }: { api: EditorApi; tab: TabId; setTab: (tab: TabId) => void; order: string[] }) {
   const onKey = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -39,6 +42,8 @@ export function SidePanel({ api, tab, setTab, order }: { api: EditorApi; tab: Ta
       {tab === "objects" ? <Objects api={api} /> : null}
       {tab === "panels" ? <Panels api={api} /> : null}
       {tab === "reading" ? <Reading api={api} order={order} /> : null}
+      {tab === "narration" ? <NarrationTab api={api} /> : null}
+      {tab === "values" ? <Values api={api} /> : null}
       {tab === "media" ? <Media api={api} /> : null}
       {tab === "course" ? <CourseDetails api={api} /> : null}
     </div>

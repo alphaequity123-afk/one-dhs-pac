@@ -19,8 +19,10 @@ export function Problem({ id, text }: { id: string; text: string | null }) {
  * A whole-number field that changes the course when the owner presses Enter or leaves it. A refused value shows its
  * reason and the field goes back to the number the course has.
  */
-export function NumberField({ label, value, onCommit, disabled, help, min, max }: {
+export function NumberField({ label, value, onCommit, disabled, help, min, max, decimal }: {
   label: string; value: number; onCommit: (value: number) => Tried; disabled?: boolean; help?: string; min?: number; max?: number;
+  /** Takes numbers with a decimal point, such as 2.5 seconds. */
+  decimal?: boolean;
 }) {
   const id = useId();
   const [text, setText] = useState(String(value));
@@ -32,8 +34,8 @@ export function NumberField({ label, value, onCommit, disabled, help, min, max }
     const trimmed = text.trim();
     if (trimmed === String(value)) { setProblem(null); return; }
     const number = Number(trimmed);
-    if (!/^-?\d+$/.test(trimmed) || !Number.isSafeInteger(number)) {
-      setProblem(`${WORDS.refused.whole} ${WORDS.refused.nothing}`);
+    if (decimal ? !/^-?\d+(?:\.\d+)?$/.test(trimmed) || !Number.isFinite(number) : !/^-?\d+$/.test(trimmed) || !Number.isSafeInteger(number)) {
+      setProblem(decimal ? WORDS.refused.number : `${WORDS.refused.whole} ${WORDS.refused.nothing}`);
       setText(String(value));
       return;
     }
@@ -44,7 +46,7 @@ export function NumberField({ label, value, onCommit, disabled, help, min, max }
   const describedBy = [problem ? `${id}-problem` : "", help ? `${id}-help` : ""].filter(Boolean).join(" ") || undefined;
   return <div className="sb-field sb-number">
     <label htmlFor={id}>{label}</label>
-    <input id={id} type="text" inputMode="numeric" value={text} disabled={disabled} aria-invalid={problem ? true : undefined} aria-describedby={describedBy}
+    <input id={id} type="text" inputMode={decimal ? "decimal" : "numeric"} value={text} disabled={disabled} aria-invalid={problem ? true : undefined} aria-describedby={describedBy}
       data-min={min} data-max={max}
       onFocus={() => { editing.current = true; }}
       onChange={event => { editing.current = true; setText(event.target.value); }}

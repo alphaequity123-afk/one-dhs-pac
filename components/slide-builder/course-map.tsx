@@ -11,6 +11,7 @@ import { WORDS, BACKGROUND_NAMES } from "@/lib/slides/builder-words";
 import { DESIGN_IDS, DESIGNS, type DesignId } from "@/lib/slides/designs";
 import { allSlides, findSlide } from "@/lib/slides/draft";
 import { STAGE } from "@/lib/slides/look";
+import { goesTo } from "@/lib/slides/rules";
 import type { Slide } from "@/lib/slides/schema";
 import type { EditorApi } from "./context";
 import { Dialog, MenuButton, Problem } from "./fields";
@@ -122,6 +123,8 @@ export function CourseMap({ api, slideId }: { api: EditorApi; slideId: string })
               <span className="sb-slide-words">
                 <span className="sb-slide-title">{slide.number}. {slide.title}</span>
                 <span className="sb-slide-design">{WORDS.map.designOf(DESIGNS[slide.design].name)}{slide.background !== "white" ? `, ${BACKGROUND_NAMES[slide.background]}` : ""}</span>
+                {slide.extra ? <span className="sb-slide-extra">{WORDS.map.extraHelp}</span> : null}
+                {goesTo(slide).map(id => findSlide(course, id)?.slide).filter(Boolean).map(target => <span className="sb-slide-goes" key={target!.id}>{WORDS.map.goesTo(target!.title)}</span>)}
               </span>
             </button>
             <MenuButton label={WORDS.map.slideMenu(slide.title)} items={slideMenu(slide)} />

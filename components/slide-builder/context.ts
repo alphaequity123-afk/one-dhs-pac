@@ -6,7 +6,7 @@ import type { Change } from "@/lib/slides/draft";
 import type { SlideCourse, Slide } from "@/lib/slides/schema";
 import type { Tried } from "./fields";
 
-export type TabId = "properties" | "objects" | "panels" | "reading" | "media" | "course";
+export type TabId = "properties" | "objects" | "panels" | "reading" | "narration" | "values" | "media" | "course";
 
 export type EditorApi = {
   course: SlideCourse;
@@ -26,6 +26,8 @@ export type EditorApi = {
   announce: (text: string) => void;
   openSlide: (id: string) => void;
   uploads: boolean;
+  /** Where the owner's browser fetches a media item's file. */
+  mediaAddress: (src: string) => string;
   numbers: boolean;
   setNumbers: (on: boolean) => void;
 };

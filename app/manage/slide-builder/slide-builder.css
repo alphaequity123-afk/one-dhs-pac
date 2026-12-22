@@ -186,3 +186,19 @@
 #slide-builder .sb-slide-row .sb-menu-button { padding-inline: 12px !important; }
 #slide-builder .sb-slide-button { gap: 8px; }
 #slide-builder .sb-slide-row .sb-thumb { width: 56px; }
+
+/* Actions, values and narration (package c). Rules read as sentences; each action and test is its own group. */
+.sb-in-words { margin: 0 0 12px !important; padding: 8px 10px; border-left: 4px solid var(--sb-navy); background: var(--sb-soft); overflow-wrap: anywhere; }
+.sb-rule { border-color: var(--sb-navy); }
+.sb-action, .sb-test, .sb-cue { background: #fff; }
+.sb-plain-list { margin: 0 0 12px; padding-left: 1.2em; }
+.sb-plain-list li { margin: 0 0 6px; overflow-wrap: anywhere; }
+.sb-cues { list-style: none; margin: 0; padding: 0; }
+.sb-audio { display: block; width: 100%; margin: 0 0 12px; }
+.sb-insert { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: flex-end; margin: 0 0 8px; }
+.sb-insert .sb-field { flex: 1 1 12rem; margin-bottom: 4px; }
+.sb-insert .sb-button { margin-bottom: 12px; }
+.sb-slide-extra, .sb-slide-goes { color: var(--sb-muted); font-size: .9rem; overflow-wrap: anywhere; }
+.sb-slide-extra { font-weight: 600; color: var(--sb-navy); }
+.sb-root .sb-link-button { display: inline; min-height: 44px; padding: 10px 0; border: 0; background: none; color: #005b90; font: inherit; text-align: left; text-decoration: underline; cursor: pointer; }
+#slide-builder .sb-link-button { border: 0 !important; background: none !important; box-shadow: none !important; padding: 10px 0 !important; border-radius: 0 !important; color: #005b90 !important; transform: none !important; }
