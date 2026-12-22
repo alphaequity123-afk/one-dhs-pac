@@ -1,0 +1,1064 @@
+/**
+ * The Slide builder's working copy of a slide course, and every change the owner can make to it
+ * (docs/SLIDE-BUILDER.md).
+ *
+ * The working copy is the course itself, in the format of lib/slides/schema.ts. Every change goes through `apply`,
+ * which makes the change on a copy and keeps it only when the course still fits the format. So whatever the editor
+ * shows can always be saved, published and played. A change that would break the format comes back refused, with a
+ * plain message, and the course is left as it was.
+ *
+ * Only the slide a change touches is copied; the rest of the course is shared with the state before it. That keeps
+ * 200 steps of Undo small even for a long course.
+ *
+ * `record`, `undo`, `redo` and `seal` keep the history: the last 200 changes, each with its label. Typing in one field
+ * is one change: changes that carry the same `merge` key, one after another, replace each other in the history.
+ *
+ * Imports here are relative, so scripts can load this file with Node as it is.
+ */
+import { KIND_NAMES, WORDS } from "./builder-words.ts";
+import { DESIGNS, type DesignId, type PlaceholderRole } from "./designs.ts";
+import { collectIds, newId } from "./ids.ts";
+import { parseMarks } from "./inline.ts";
+import { LOOK_ID, MIN_BUTTON_UNITS, STAGE, type SlideBackground, BACKGROUND } from "./look.ts";
+import { openSlideFile } from "./migrate.ts";
+import { automaticOrder, type MediaLookup } from "./reading-order.ts";
+import {
+  checkSlideCourse, checkSlideFile, FORMAT, VERSION, PARAGRAPH_STYLES,
+  type ActionRule, type Look, type MediaItem, type Panel, type Paragraph, type Section, type Slide, type SlideCourse,
+  type SlideCourseFile, type SlideObject, type Test,
+} from "./schema.ts";
+
+export const HISTORY_LIMIT = 200;
+
+export type Box = { x: number; y: number; w: number; h: number };
+/** The kinds of object package b adds. Practice questions and videos come with package c. */
+export const ADD_KINDS = ["text", "picture", "shape", "button", "cards", "title"] as const;
+export type AddKind = (typeof ADD_KINDS)[number];
+/** The one action a button's simple field sets: show a panel on this slide, or go to a slide. */
+export type SimpleAction = { do: "show-panel"; panel: string } | { do: "go-to"; slide: string };
+export type ParagraphStyle = (typeof PARAGRAPH_STYLES)[number];
+
+/** Fields the Properties panel and the Objects list change. `null` removes an optional field. */
+export type ObjectPatch = {
+  name?: string;
+  locked?: boolean;
+  skip?: boolean;
+  startHidden?: boolean;
+  size?: "body" | "large" | number | null;
+  align?: "start" | "center" | null;
+  shape?: "rectangle" | "rounded" | "circle" | "line" | "arrow";
+  fill?: string | null;
+  outline?: string | null;
+  description?: string | null;
+  media?: string;
+  fit?: "fill" | "fit";
+  focus?: string | null;
+  alt?: string | null;
+  decorative?: boolean;
+  label?: string;
+  style?: "primary" | "secondary";
+  prompt?: string | null;
+};
+
+export type Change =
+  | { do: "course-details"; title?: string; summary?: string; slug?: string }
+  | { do: "add-section"; after?: string; title?: string }
+  | { do: "rename-section"; section: string; title: string }
+  | { do: "move-section"; section: string; by: -1 | 1 }
+  | { do: "delete-section"; section: string }
+  | { do: "add-slide"; design: DesignId; after?: string; section?: string }
+  | { do: "rename-slide"; slide: string; title: string }
+  | { do: "duplicate-slides"; slides: string[] }
+  | { do: "move-slides"; slides: string[]; by: -1 | 1 }
+  | { do: "move-slides-to-section"; slides: string[]; section: string }
+  | { do: "change-design"; slides: string[]; design: DesignId }
+  | { do: "reset-design"; slide: string }
+  | { do: "set-background"; slide: string; background: SlideBackground }
+  | { do: "delete-slides"; slides: string[] }
+  | { do: "add-object"; slide: string; panel?: string; kind: AddKind; media?: string; box?: Box }
+  | { do: "place"; slide: string; boxes: Record<string, Box> }
+  | { do: "nudge"; slide: string; objects: string[]; dx: number; dy: number }
+  | { do: "resize-by"; slide: string; objects: string[]; dw: number; dh: number }
+  | { do: "delete-objects"; slide: string; objects: string[] }
+  | { do: "duplicate-objects"; slide: string; objects: string[] }
+  | { do: "restack"; slide: string; object: string; to: "forward" | "back" }
+  | { do: "edit-object"; slide: string; object: string; patch: ObjectPatch; field?: string }
+  | { do: "set-paragraph"; slide: string; object: string; index: number; style?: ParagraphStyle; text?: string }
+  | { do: "add-paragraph"; slide: string; object: string; after: number }
+  | { do: "remove-paragraph"; slide: string; object: string; index: number }
+  | { do: "button-action"; slide: string; object: string; action: SimpleAction | null }
+  | { do: "add-card"; slide: string; object: string }
+  | { do: "edit-card"; slide: string; object: string; card: string; front?: string; back?: string }
+  | { do: "move-card"; slide: string; object: string; card: string; by: -1 | 1 }
+  | { do: "remove-card"; slide: string; object: string; card: string }
+  | { do: "add-look"; slide: string; object: string }
+  | { do: "edit-look"; slide: string; object: string; look: string; name?: string; label?: string; text?: string; media?: string; alt?: string | null }
+  | { do: "remove-look"; slide: string; object: string; look: string }
+  | { do: "add-panel"; slide: string; kind: "panel" | "dialog" }
+  | { do: "edit-panel"; slide: string; panel: string; name?: string; heading?: string; kind?: "panel" | "dialog"; area?: Box }
+  | { do: "delete-panel"; slide: string; panel: string }
+  | { do: "panel-opened-by"; slide: string; panel: string; button: string | "new" | null }
+  | { do: "reading-move"; slide: string; object: string; by: -1 | 1 }
+  | { do: "reading-automatic"; slide: string }
+  | { do: "add-media"; item: Omit<MediaItem, "id"> }
+  | { do: "edit-media"; media: string; alt?: string | null; decorative?: boolean; title?: string | null }
+  | { do: "remove-media"; media: string }
+  | { do: "replace-course"; course: SlideCourse };
+
+export type Applied =
+  | { ok: true; course: SlideCourse; label: string; select?: string[]; created?: string }
+  | { ok: false; problem: string };
+
+export type ApplyOptions = {
+  /** Ids used before in this session, beside those in the course, so none is given out twice. */
+  used?: Set<string>;
+  /** A random source for new ids (tests make it repeatable). */
+  random?: (limit: number) => number;
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// Making and opening courses
+
+const slugOf = (title: string) => {
+  const slug = title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/, "");
+  return slug.length >= 3 ? slug : "slide-course";
+};
+
+/** A new course: one section with a title slide that shows the course's title. */
+export function newCourse(title: string = WORDS.starter.courseTitle, options: ApplyOptions = {}): SlideCourse {
+  const used = options.used ?? new Set<string>();
+  const fresh = () => { const id = newId(used, options.random); used.add(id); return id; };
+  const course: SlideCourse = {
+    id: fresh(), slug: slugOf(title), title, summary: WORDS.starter.summary, language: "en", look: LOOK_ID, resume: "offer",
+    nextNumber: 1, values: [], sections: [], downloads: [], media: [],
+  };
+  const slide = makeSlide(course, "title", fresh);
+  slide.title = title;
+  course.sections.push({ id: fresh(), title: WORDS.starter.section, slides: [slide] });
+  return course;
+}
+
+/** The course as a file. */
+export const toFile = (course: SlideCourse): SlideCourseFile => ({ format: FORMAT, version: VERSION, course });
+
+/**
+ * The course file's text, written the same way every time: fields in the format's own order, two-space indents and
+ * a closing newline. Downloading, opening and downloading again gives the same bytes.
+ */
+export function fileText(course: SlideCourse): string {
+  const checked = checkSlideFile(toFile(course));
+  return `${JSON.stringify(checked.ok ? checked.file : toFile(course), null, 2)}\n`;
+}
+
+/** A course file's text or value, upgraded and checked. */
+export function openCourse(value: unknown): { ok: true; course: SlideCourse; upgradedFrom?: number } | { ok: false; problems: string[] } {
+  let parsed = value;
+  if (typeof value === "string") {
+    try { parsed = JSON.parse(value); } catch { return { ok: false, problems: [WORDS.list.unreadable] }; }
+  }
+  const opened = openSlideFile(parsed);
+  if (!opened.ok) return opened;
+  return opened.upgradedFrom ? { ok: true, course: opened.file.course, upgradedFrom: opened.upgradedFrom } : { ok: true, course: opened.file.course };
+}
+
+/** Every id the course holds. */
+export const courseIds = (course: SlideCourse) => new Set(collectIds(course).map(entry => entry.id));
+
+// ---------------------------------------------------------------------------------------------------------------
+// History
+
+export type Step = { course: SlideCourse; label: string };
+export type History = { course: SlideCourse; past: Step[]; future: Step[]; merge?: string };
+
+export const startHistory = (course: SlideCourse): History => ({ course, past: [], future: [] });
+
+/** Keeps a change. A change with the same `merge` key as the one before it replaces it: one field's typing is one step. */
+export function record(history: History, course: SlideCourse, label: string, merge?: string): History {
+  if (merge && history.merge === merge && history.past.length) {
+    const before = history.past[history.past.length - 1];
+    return { course, past: [...history.past.slice(0, -1), { course: before.course, label }], future: [], merge };
+  }
+  const past = [...history.past, { course: history.course, label }];
+  return { course, past: past.slice(Math.max(0, past.length - HISTORY_LIMIT)), future: [], merge };
+}
+
+/** Ends the run of typing in a field, so the next change is a step of its own. */
+export const seal = (history: History): History => (history.merge ? { ...history, merge: undefined } : history);
+
+export function undo(history: History): { history: History; label: string } | null {
+  const last = history.past[history.past.length - 1];
+  if (!last) return null;
+  return { label: last.label, history: { course: last.course, past: history.past.slice(0, -1), future: [{ course: history.course, label: last.label }, ...history.future] } };
+}
+
+export function redo(history: History): { history: History; label: string } | null {
+  const next = history.future[0];
+  if (!next) return null;
+  return { label: next.label, history: { course: next.course, past: [...history.past, { course: history.course, label: next.label }], future: history.future.slice(1) } };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Finding things
+
+export type Found = { section: Section; s: number; slide: Slide; l: number };
+
+export function findSlide(course: SlideCourse, id: string): Found | undefined {
+  for (let s = 0; s < course.sections.length; s++) {
+    const l = course.sections[s].slides.findIndex(slide => slide.id === id);
+    if (l >= 0) return { section: course.sections[s], s, slide: course.sections[s].slides[l], l };
+  }
+  return undefined;
+}
+
+export const allSlides = (course: SlideCourse) => course.sections.flatMap(section => section.slides);
+
+/** Where an object sits on a slide: its list (the base or a panel's), its place in it, and its panel. */
+export function locate(slide: Slide, objectId: string): { list: SlideObject[]; index: number; object: SlideObject; panel: Panel | null } | undefined {
+  const index = slide.objects.findIndex(object => object.id === objectId);
+  if (index >= 0) return { list: slide.objects, index, object: slide.objects[index], panel: null };
+  for (const panel of slide.panels) {
+    const at = panel.objects.findIndex(object => object.id === objectId);
+    if (at >= 0) return { list: panel.objects, index: at, object: panel.objects[at], panel };
+  }
+  return undefined;
+}
+
+/** The area an object must stay inside: the stage, or its panel's area. */
+export const areaOf = (panel: Panel | null): Box => (panel ? panel.area : { x: 0, y: 0, w: STAGE.width, h: STAGE.height });
+
+const mediaLookup = (course: SlideCourse): MediaLookup => {
+  const items = new Map(course.media.map(item => [item.id, item]));
+  return id => items.get(id);
+};
+
+/** How many slides use a media item, as a picture, a look's picture, a recording or captions. */
+export function mediaUse(course: SlideCourse, mediaId: string): number {
+  let slides = 0;
+  for (const slide of allSlides(course)) {
+    const text = JSON.stringify({ objects: slide.objects, panels: slide.panels, narration: slide.narration });
+    if (text.includes(`"${mediaId}"`)) slides++;
+  }
+  return slides;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Checking a box
+
+/** Why a box cannot be used for an object, in words, or null when it fits. */
+export function boxProblem(object: SlideObject, box: Box, panel: Panel | null): string | null {
+  const area = areaOf(panel);
+  const where = panel ? WORDS.refused.inPanel(panel.name) : WORDS.refused.onSlide;
+  if (![box.x, box.y, box.w, box.h].every(Number.isInteger)) return `${WORDS.refused.whole} ${WORDS.refused.nothing}`;
+  if (box.w < 1 || box.h < 1) return `${WORDS.refused.tooSmall} ${WORDS.refused.nothing}`;
+  if (object.kind === "button" && box.h < MIN_BUTTON_UNITS) return WORDS.refused.button(MIN_BUTTON_UNITS);
+  if (box.w > area.w) return WORDS.refused.wide(WORDS.properties.width, area.w, where);
+  if (box.h > area.h) return WORDS.refused.wide(WORDS.properties.height, area.h, where);
+  if (box.x < area.x || box.x + box.w > area.x + area.w) return WORDS.refused.across(WORDS.properties.x, area.x, area.x + area.w - box.w, where);
+  if (box.y < area.y || box.y + box.h > area.y + area.h) return WORDS.refused.across(WORDS.properties.y, area.y, area.y + area.h - box.h, where);
+  return null;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The change function
+
+class Refused extends Error {}
+function refuse(message: string): never { throw new Refused(message); }
+
+/**
+ * Makes one change on a copy of the course and returns the new course, or a plain message saying why the change was
+ * not made. The course passed in is never changed.
+ */
+export function apply(course: SlideCourse, change: Change, options: ApplyOptions = {}): Applied {
+  // The ids in use are gathered only when a change needs a new one.
+  let used: Set<string> | undefined;
+  const fresh = () => {
+    used ??= new Set<string>([...(options.used ?? []), ...courseIds(course)]);
+    const id = newId(used, options.random);
+    used.add(id);
+    options.used?.add(id);
+    return id;
+  };
+  let result: { course: SlideCourse; label: string; select?: string[]; created?: string };
+  try {
+    result = change.do === "replace-course" ? { course: change.course, label: WORDS.done.replaced } : make(course, change, fresh);
+  } catch (error) {
+    if (error instanceof Refused) return { ok: false, problem: error.message };
+    throw error;
+  }
+  const checked = checkSlideCourse(result.course);
+  if (!checked.ok) return { ok: false, problem: WORDS.refused.general(checked.problems[0]) };
+  return { ok: true, ...result };
+}
+
+type Made = { course: SlideCourse; label: string; select?: string[]; created?: string };
+
+/** A shallow copy of the course whose sections and slide lists can be changed without touching the original. */
+function copyCourse(course: SlideCourse): SlideCourse {
+  return { ...course, sections: course.sections.map(section => ({ ...section, slides: [...section.slides] })) };
+}
+
+/** Changes one slide: `edit` gets a deep copy to change in place, and returns the label. */
+function onSlide(course: SlideCourse, slideId: string, edit: (slide: Slide, next: SlideCourse) => string | { label: string; select?: string[]; created?: string }): Made {
+  const found = findSlide(course, slideId) ?? refuse(WORDS.refused.notFound);
+  const next = copyCourse(course);
+  const slide = structuredClone(found.slide);
+  next.sections[found.s].slides[found.l] = slide;
+  const outcome = edit(slide, next);
+  keepReadingOrder(slide, mediaLookup(next));
+  return typeof outcome === "string" ? { course: next, label: outcome } : { course: next, ...outcome };
+}
+
+/** Keeps an author's own reading order complete after a change: gone objects leave it, new ones join where they fall. */
+export function keepReadingOrder(slide: Slide, media?: MediaLookup): void {
+  if (!slide.readingOrder) return;
+  const automatic = automaticOrder(slide, media);
+  const reached = new Set(automatic);
+  const order = slide.readingOrder.filter((id, i, all) => reached.has(id) && all.indexOf(id) === i);
+  automatic.forEach((id, i) => {
+    if (order.includes(id)) return;
+    const before = automatic.slice(0, i).reverse().find(other => order.includes(other));
+    order.splice(before ? order.indexOf(before) + 1 : 0, 0, id);
+  });
+  slide.readingOrder = order;
+}
+
+const words = (text: string | undefined, fallback?: string) => {
+  if (text === undefined) return fallback;
+  if (!/\S/.test(text)) refuse(WORDS.refused.words);
+  return text;
+};
+
+/** A new slide of a design, with its title and its text placeholders. */
+function makeSlide(course: SlideCourse, design: DesignId, fresh: () => string): Slide {
+  const number = course.nextNumber;
+  course.nextNumber = number + 1;
+  const slide: Slide = { id: fresh(), number, title: WORDS.starter.slide, design, background: DESIGNS[design].background, objects: [], panels: [] };
+  for (const placeholder of DESIGNS[design].placeholders) {
+    const object = placeholderObject(design, placeholder.role, fresh);
+    if (object) slide.objects.push(object);
+  }
+  return slide;
+}
+
+/** The object that fills a design's placeholder, when it can be made without the owner's choice (titles and words). */
+function placeholderObject(design: DesignId, role: PlaceholderRole, fresh: () => string): SlideObject | null {
+  const placeholder = DESIGNS[design].placeholders.find(entry => entry.role === role);
+  if (!placeholder) return null;
+  const base = { id: fresh(), name: placeholder.name, role, box: { ...placeholder.box } };
+  if (placeholder.kind === "title") return { kind: "title", ...base };
+  if (placeholder.kind === "text") {
+    return { kind: "text", ...base, paragraphs: [{ style: "body", runs: [{ text: placeholder.starter ?? WORDS.starter.text }] }], ...(design === "title" ? { size: "large" as const } : {}) };
+  }
+  return null;
+}
+
+/** Moves a slide's objects to a design's placeholders by role. `reset` also brings back missing text placeholders. */
+function fitDesign(slide: Slide, design: DesignId, reset: boolean, fresh: () => string): void {
+  slide.design = design;
+  slide.background = DESIGNS[design].background;
+  for (const placeholder of DESIGNS[design].placeholders) {
+    const object = slide.objects.find(entry => entry.role === placeholder.role)
+      ?? (placeholder.kind === "title" ? slide.objects.find(entry => entry.kind === "title") : undefined);
+    if (object) {
+      if (object.kind === placeholder.kind || (placeholder.kind === "title" && object.kind === "title")) {
+        object.box = { ...placeholder.box };
+        object.role = placeholder.role;
+      }
+      continue;
+    }
+    if (placeholder.kind === "title" || (reset && placeholder.kind === "text")) {
+      const made = placeholderObject(design, placeholder.role, fresh);
+      if (made) slide.objects.push(made);
+    }
+  }
+}
+
+/** Every id inside a slide, given new ones, with the slide's own references to them changed to match. */
+function renumberSlide(slide: Slide, fresh: () => string): void {
+  const map = new Map<string, string>();
+  const visit = (item: unknown) => {
+    if (Array.isArray(item)) item.forEach(visit);
+    else if (item && typeof item === "object") {
+      const node = item as Record<string, unknown>;
+      if (typeof node.id === "string") { const next = fresh(); map.set(node.id, next); node.id = next; }
+      for (const [key, value] of Object.entries(node)) if (key !== "id" && value && typeof value === "object") visit(value);
+    }
+  };
+  visit(slide.objects);
+  visit(slide.panels);
+  slide.id = fresh();
+  const swap = (id: string) => map.get(id) ?? id;
+  const rules = (rule: ActionRule) => {
+    for (const action of [...rule.then, ...(rule.otherwise ?? [])]) {
+      if (action.do === "show-panel") action.panel = swap(action.panel);
+      if (action.do === "show") action.object = swap(action.object);
+      if (action.do === "change-look") { action.object = swap(action.object); if (action.look !== "normal") action.look = swap(action.look); }
+    }
+    if (rule.onlyIf) for (const test of "all" in rule.onlyIf ? rule.onlyIf.all : rule.onlyIf.any) swapTest(test, swap);
+  };
+  for (const object of [...slide.objects, ...slide.panels.flatMap(panel => panel.objects)]) {
+    if (object.kind === "button") object.when.forEach(rules);
+    if (object.kind === "question" && object.question.type === "sort") object.question.items.forEach(item => { item.group = swap(item.group); });
+  }
+  if (slide.readingOrder) slide.readingOrder = slide.readingOrder.map(swap);
+}
+
+function swapTest(test: Test, swap: (id: string) => string) {
+  if ("object" in test) test.object = swap(test.object);
+  if ("panel" in test) test.panel = swap(test.panel);
+}
+
+/** Removes actions and tests that point at things no longer there, and says how many actions went. */
+function dropActions(objects: SlideObject[], gone: (action: { do: string; panel?: string; object?: string; slide?: string }) => boolean, goneTest: (test: Test) => boolean): number {
+  let dropped = 0;
+  for (const object of objects) {
+    if (object.kind !== "button") continue;
+    const rules: ActionRule[] = [];
+    for (const rule of object.when) {
+      const then = rule.then.filter(action => !gone(action));
+      const otherwise = rule.otherwise?.filter(action => !gone(action));
+      dropped += rule.then.length - then.length + (rule.otherwise?.length ?? 0) - (otherwise?.length ?? 0);
+      let onlyIf = rule.onlyIf;
+      if (onlyIf) {
+        const tests = ("all" in onlyIf ? onlyIf.all : onlyIf.any).filter(test => !goneTest(test));
+        onlyIf = tests.length ? ("all" in onlyIf ? { all: tests } : { any: tests }) : undefined;
+      }
+      if (!then.length) continue;
+      rules.push({ ...(onlyIf ? { onlyIf } : {}), then, ...(otherwise?.length ? { otherwise } : {}) });
+    }
+    object.when = rules;
+  }
+  return dropped;
+}
+
+const everyObject = (slide: Slide) => [...slide.objects, ...slide.panels.flatMap(panel => panel.objects)];
+
+/** A place for a new object that does not sit exactly on another one: down and right in steps of 24. */
+function freePlace(box: Box, others: SlideObject[], area: Box): Box {
+  const next = { ...box };
+  for (let tries = 0; tries < 12 && others.some(other => other.box.x === next.x && other.box.y === next.y); tries++) {
+    next.x += 24; next.y += 24;
+  }
+  next.x = Math.min(Math.max(next.x, area.x), area.x + area.w - next.w);
+  next.y = Math.min(Math.max(next.y, area.y), area.y + area.h - next.h);
+  return next;
+}
+
+/** A box of the given size placed within an area, as near its top left as the default asks. */
+function boxIn(area: Box, want: Box): Box {
+  const w = Math.min(want.w, area.w), h = Math.min(want.h, area.h);
+  return { x: Math.min(Math.max(want.x, area.x), area.x + area.w - w), y: Math.min(Math.max(want.y, area.y), area.y + area.h - h), w, h };
+}
+
+/** What each new object starts as, before its id and box. */
+function starterObject(kind: AddKind, course: SlideCourse, slide: Slide, panel: Panel | null, mediaId: string | undefined, fresh: () => string, box?: Box): SlideObject {
+  const area = areaOf(panel);
+  const inset = panel ? { x: area.x + 24, y: area.y + 88 } : { x: 80, y: 184 };
+  const count = (k: SlideObject["kind"]) => everyObject(slide).filter(object => object.kind === k).length + 1;
+  const name = (k: SlideObject["kind"]) => `${KIND_NAMES[k]} ${count(k)}`;
+  const place = (want: Box) => box ?? freePlace(boxIn(panel ? { ...area, y: area.y + 72, h: area.h - 72 } : area, want), panel ? panel.objects : slide.objects, area);
+  switch (kind) {
+    case "title": {
+      if (panel) refuse(WORDS.refused.titleInPanel);
+      if (slide.objects.some(object => object.kind === "title")) refuse(WORDS.refused.oneTitle);
+      const placeholder = DESIGNS[slide.design].placeholders.find(entry => entry.kind === "title");
+      return { kind: "title", id: fresh(), name: KIND_NAMES.title, role: "title", box: box ?? { ...(placeholder?.box ?? { x: 0, y: 0, w: 1280, h: 136 }) } };
+    }
+    case "text":
+      return { kind: "text", id: fresh(), name: name("text"), box: place({ ...inset, w: 560, h: 160 }), paragraphs: [{ style: "body", runs: [{ text: WORDS.starter.text }] }] };
+    case "shape":
+      return { kind: "shape", id: fresh(), name: name("shape"), box: place({ ...inset, w: 320, h: 176 }), shape: "rectangle", fill: "light" };
+    case "button":
+      return { kind: "button", id: fresh(), name: name("button"), box: place({ x: inset.x, y: panel ? area.y + area.h - 96 : 560, w: 320, h: 72 }), label: WORDS.starter.button, style: "primary", when: [] };
+    case "cards":
+      return {
+        kind: "cards", id: fresh(), name: name("cards"), box: place({ ...inset, w: Math.min(1120, area.w - 48), h: 448 }),
+        cards: [1, 2].map(n => ({ id: fresh(), ...WORDS.starter.card(n) })),
+      };
+    case "picture": {
+      const item = course.media.find(entry => entry.id === mediaId);
+      if (!item || item.kind !== "picture") return refuse(WORDS.refused.notFound);
+      const placeholder = !panel && DESIGNS[slide.design].placeholders.find(entry => entry.kind === "picture" && !slide.objects.some(object => object.role === entry.role));
+      if (placeholder && !box) return { kind: "picture", id: fresh(), name: name("picture"), role: placeholder.role, box: { ...placeholder.box }, media: item.id, fit: "fill" };
+      const w = 480, h = item.width && item.height ? Math.max(8, Math.round(480 * item.height / item.width / 8) * 8) : 320;
+      return { kind: "picture", id: fresh(), name: name("picture"), box: place({ ...inset, w, h: Math.min(h, area.h - (panel ? 96 : 0)) }), media: item.id, fit: "fit" };
+    }
+  }
+}
+
+/** The change itself, on copies. Throws Refused with a plain message when it cannot be made. */
+function make(course: SlideCourse, change: Change, fresh: () => string): Made {
+  switch (change.do) {
+    case "course-details": {
+      const next = { ...course };
+      if (change.title !== undefined) next.title = words(change.title)!;
+      if (change.summary !== undefined) next.summary = words(change.summary)!;
+      if (change.slug !== undefined) {
+        if (!/^[a-z0-9-]{3,60}$/.test(change.slug)) refuse(WORDS.refused.slug);
+        next.slug = change.slug;
+      }
+      return { course: next, label: WORDS.done.courseDetails };
+    }
+
+    case "add-section": {
+      const next = copyCourse(course);
+      const title = words(change.title, WORDS.starter.newSection)!;
+      const slide = makeSlide(next, "title-and-text", fresh);
+      const section: Section = { id: fresh(), title, slides: [slide] };
+      const at = change.after ? next.sections.findIndex(entry => entry.id === change.after) + 1 : next.sections.length;
+      next.sections.splice(at > 0 ? at : next.sections.length, 0, section);
+      return { course: next, label: WORDS.done.addSection(title), created: slide.id, select: [slide.id] };
+    }
+
+    case "rename-section": {
+      const next = copyCourse(course);
+      const section = next.sections.find(entry => entry.id === change.section) ?? refuse(WORDS.refused.notFound);
+      section.title = words(change.title)!;
+      return { course: next, label: WORDS.done.renameSection(section.title) };
+    }
+
+    case "move-section": {
+      const next = copyCourse(course);
+      const at = next.sections.findIndex(entry => entry.id === change.section);
+      if (at < 0) refuse(WORDS.refused.notFound);
+      const to = at + change.by;
+      if (to < 0 || to >= next.sections.length) refuse(WORDS.refused.nothing);
+      const [section] = next.sections.splice(at, 1);
+      next.sections.splice(to, 0, section);
+      return { course: next, label: WORDS.done.moveSection(section.title, change.by < 0) };
+    }
+
+    case "delete-section": {
+      if (course.sections.length < 2) refuse(WORDS.refused.lastSection);
+      const next = copyCourse(course);
+      const at = next.sections.findIndex(entry => entry.id === change.section);
+      if (at < 0) refuse(WORDS.refused.notFound);
+      const [section] = next.sections.splice(at, 1);
+      dropSlideReferences(next, new Set(section.slides.map(slide => slide.id)));
+      return { course: next, label: WORDS.done.deleteSection(section.title) };
+    }
+
+    case "add-slide": {
+      const next = copyCourse(course);
+      const slide = makeSlide(next, change.design, fresh);
+      let s = next.sections.length - 1, l = next.sections[s].slides.length;
+      if (change.after) {
+        const found = findSlide(next, change.after) ?? refuse(WORDS.refused.notFound);
+        s = found.s; l = found.l + 1;
+      } else if (change.section) {
+        s = next.sections.findIndex(entry => entry.id === change.section);
+        if (s < 0) refuse(WORDS.refused.notFound);
+        l = next.sections[s].slides.length;
+      }
+      next.sections[s].slides.splice(l, 0, slide);
+      return { course: next, label: WORDS.done.addSlide(slide.title, DESIGNS[change.design].name), created: slide.id, select: [slide.id] };
+    }
+
+    case "rename-slide":
+      return onSlide(course, change.slide, slide => {
+        slide.title = words(change.title)!;
+        return WORDS.done.renameSlide(slide.title);
+      });
+
+    case "duplicate-slides": {
+      const next = copyCourse(course);
+      const made: string[] = [];
+      for (const id of inCourseOrder(next, change.slides)) {
+        const found = findSlide(next, id) ?? refuse(WORDS.refused.notFound);
+        const copy = structuredClone(found.slide);
+        renumberSlide(copy, fresh);
+        copy.number = next.nextNumber;
+        next.nextNumber++;
+        copy.title = WORDS.starter.copy(found.slide.title).slice(0, 120);
+        next.sections[found.s].slides.splice(found.l + 1, 0, copy);
+        made.push(copy.id);
+      }
+      return { course: next, label: WORDS.done.duplicateSlides(made.length), select: made, created: made[0] };
+    }
+
+    case "move-slides": {
+      const next = copyCourse(course);
+      const chosen = new Set(change.slides);
+      // The course as one list of slides with section breaks, moved as a block, then cut back into sections.
+      type Place = { slide: Slide } | { section: Section };
+      const flat: Place[] = next.sections.flatMap(section => [{ section }, ...section.slides.map(slide => ({ slide }))]);
+      const order = change.by < 0 ? flat.map((_, i) => i) : flat.map((_, i) => flat.length - 1 - i);
+      for (const i of order) {
+        const entry = flat[i];
+        if (!("slide" in entry) || !chosen.has(entry.slide.id)) continue;
+        const j = i + change.by;
+        if (j < 1 || j >= flat.length) refuse(WORDS.refused.nothing);
+        const other = flat[j];
+        if ("slide" in other && chosen.has(other.slide.id)) refuse(WORDS.refused.nothing);
+        flat[i] = other; flat[j] = entry;
+      }
+      const sections: Section[] = [];
+      for (const entry of flat) {
+        if ("section" in entry) sections.push({ ...entry.section, slides: [] });
+        else sections[sections.length - 1].slides.push(entry.slide);
+      }
+      const empty = sections.find(section => !section.slides.length);
+      if (empty) refuse(WORDS.refused.emptySection(empty.title));
+      next.sections = sections;
+      return { course: next, label: WORDS.done.moveSlides(chosen.size, change.by < 0) };
+    }
+
+    case "move-slides-to-section": {
+      const next = copyCourse(course);
+      const target = next.sections.find(entry => entry.id === change.section) ?? refuse(WORDS.refused.notFound);
+      const moving = inCourseOrder(next, change.slides).filter(id => !target.slides.some(slide => slide.id === id)).map(id => findSlide(next, id)!.slide);
+      for (const section of next.sections) {
+        if (section === target) continue;
+        const kept = section.slides.filter(slide => !moving.includes(slide));
+        if (!kept.length && section.slides.length) refuse(WORDS.refused.emptySection(section.title));
+        section.slides = kept;
+      }
+      target.slides.push(...moving);
+      return { course: next, label: WORDS.done.moveToSection(change.slides.length, target.title) };
+    }
+
+    case "change-design": {
+      let next = course;
+      for (const id of change.slides) next = onSlide(next, id, slide => { fitDesign(slide, change.design, false, fresh); return ""; }).course;
+      return { course: next, label: WORDS.done.changeDesign(change.slides.length, DESIGNS[change.design].name) };
+    }
+
+    case "reset-design":
+      return onSlide(course, change.slide, slide => {
+        fitDesign(slide, slide.design, true, fresh);
+        return WORDS.done.resetDesign(DESIGNS[slide.design].name);
+      });
+
+    case "set-background":
+      return onSlide(course, change.slide, slide => {
+        slide.background = change.background;
+        return WORDS.done.background(BACKGROUND[change.background].name);
+      });
+
+    case "delete-slides": {
+      const next = copyCourse(course);
+      const gone = new Set(change.slides);
+      if (allSlides(next).every(slide => gone.has(slide.id))) refuse(WORDS.refused.allSlides);
+      const first = allSlides(next).find(slide => gone.has(slide.id));
+      if (!first) refuse(WORDS.refused.notFound);
+      for (const section of next.sections) {
+        const kept = section.slides.filter(slide => !gone.has(slide.id));
+        if (!kept.length) refuse(WORDS.refused.emptySection(section.title));
+        section.slides = kept;
+      }
+      const dropped = dropSlideReferences(next, gone);
+      return { course: next, label: WORDS.done.deleteSlides(gone.size, first!.title, dropped) };
+    }
+
+    case "add-object":
+      return onSlide(course, change.slide, (slide, next) => {
+        const panel = change.panel ? slide.panels.find(entry => entry.id === change.panel) ?? refuse(WORDS.refused.notFound) : null;
+        const object = starterObject(change.kind, next, slide, panel, change.media, fresh, change.box);
+        const problem = boxProblem(object, object.box, panel);
+        if (problem) refuse(problem);
+        (panel ? panel.objects : slide.objects).push(object);
+        return { label: WORDS.done.added(object), select: [object.id], created: object.id };
+      });
+
+    case "place":
+      return onSlide(course, change.slide, slide => {
+        const ids = Object.keys(change.boxes);
+        let label = "";
+        for (const id of ids) {
+          const found = locate(slide, id) ?? refuse(WORDS.refused.notFound);
+          if (found.object.locked) refuse(WORDS.refused.locked(found.object));
+          const box = change.boxes[id];
+          const problem = boxProblem(found.object, box, found.panel);
+          if (problem) refuse(problem);
+          const before = found.object.box;
+          found.object.box = { x: box.x, y: box.y, w: box.w, h: box.h };
+          const resized = before.w !== box.w || before.h !== box.h;
+          label = ids.length > 1 ? (resized ? WORDS.done.resizedMany(ids.length) : WORDS.done.movedMany(ids.length))
+            : resized ? WORDS.done.resized(found.object, box.w, box.h) : WORDS.done.moved(found.object, box.x, box.y);
+        }
+        return label || WORDS.refused.nothing;
+      });
+
+    case "nudge":
+      return onSlide(course, change.slide, slide => {
+        let moved = 0, label = "";
+        for (const id of change.objects) {
+          const found = locate(slide, id) ?? refuse(WORDS.refused.notFound);
+          if (found.object.locked) refuse(WORDS.refused.locked(found.object));
+          const area = areaOf(found.panel), box = found.object.box;
+          const x = Math.min(Math.max(box.x + change.dx, area.x), area.x + area.w - box.w);
+          const y = Math.min(Math.max(box.y + change.dy, area.y), area.y + area.h - box.h);
+          if (x !== box.x || y !== box.y) moved++;
+          found.object.box = { ...box, x, y };
+          label = WORDS.done.moved(found.object, x, y);
+        }
+        if (!moved) refuse(change.objects.length === 1 ? WORDS.refused.edge(locate(slide, change.objects[0])!.object) : WORDS.refused.nothing);
+        return change.objects.length > 1 ? WORDS.done.movedMany(change.objects.length) : label;
+      });
+
+    case "resize-by":
+      return onSlide(course, change.slide, slide => {
+        let changed = 0, label = "";
+        for (const id of change.objects) {
+          const found = locate(slide, id) ?? refuse(WORDS.refused.notFound);
+          if (found.object.locked) refuse(WORDS.refused.locked(found.object));
+          const area = areaOf(found.panel), box = found.object.box;
+          const least = found.object.kind === "button" ? MIN_BUTTON_UNITS : 8;
+          const w = Math.min(Math.max(box.w + change.dw, Math.min(8, box.w)), area.x + area.w - box.x);
+          const h = Math.min(Math.max(box.h + change.dh, Math.min(least, box.h)), area.y + area.h - box.y);
+          if (w !== box.w || h !== box.h) changed++;
+          found.object.box = { ...box, w, h };
+          label = WORDS.done.resized(found.object, w, h);
+        }
+        if (!changed) {
+          const object = locate(slide, change.objects[0])!.object;
+          refuse(change.dw < 0 || change.dh < 0 ? WORDS.refused.smallest(object) : WORDS.refused.edge(object));
+        }
+        return change.objects.length > 1 ? WORDS.done.resizedMany(change.objects.length) : label;
+      });
+
+    case "delete-objects":
+      return onSlide(course, change.slide, slide => {
+        const gone = new Set(change.objects);
+        const named: { name: string }[] = [];
+        for (const id of change.objects) named.push(locate(slide, id)?.object ?? refuse(WORDS.refused.notFound));
+        slide.objects = slide.objects.filter(object => !gone.has(object.id));
+        for (const panel of slide.panels) panel.objects = panel.objects.filter(object => !gone.has(object.id));
+        const dropped = dropActions(everyObject(slide), action => action.object !== undefined && gone.has(action.object), test => "object" in test && gone.has(test.object));
+        return { label: WORDS.done.deleted(named, dropped), select: [] };
+      });
+
+    case "duplicate-objects":
+      return onSlide(course, change.slide, slide => {
+        const made: SlideObject[] = [];
+        for (const id of change.objects) {
+          const found = locate(slide, id) ?? refuse(WORDS.refused.notFound);
+          if (found.object.kind === "title") refuse(WORDS.refused.oneTitle);
+          const copy = structuredClone(found.object);
+          const map = new Map<string, string>();
+          copy.id = fresh();
+          copy.looks?.forEach(entry => { const next = fresh(); map.set(entry.id, next); entry.id = next; });
+          if (copy.kind === "cards") copy.cards.forEach(card => { card.id = fresh(); });
+          if (copy.kind === "question") {
+            const q = copy.question;
+            if (q.type === "sort") {
+              q.groups.forEach(group => { const next = fresh(); map.set(group.id, next); group.id = next; });
+              q.items.forEach(item => { item.id = fresh(); item.group = map.get(item.group) ?? item.group; });
+            } else q.choices.forEach(choice => { choice.id = fresh(); });
+          }
+          // Actions come with the copy; those that changed the original's own looks now change the copy's.
+          if (copy.kind === "button") for (const rule of copy.when) for (const action of [...rule.then, ...(rule.otherwise ?? [])]) {
+            if (action.do === "change-look" && action.object === id) { action.object = copy.id; if (action.look !== "normal") action.look = map.get(action.look) ?? action.look; }
+          }
+          delete copy.role;
+          copy.name = WORDS.starter.objectCopy(found.object.name).slice(0, 80);
+          const area = areaOf(found.panel);
+          copy.box = { ...copy.box, x: Math.min(copy.box.x + 24, area.x + area.w - copy.box.w), y: Math.min(copy.box.y + 24, area.y + area.h - copy.box.h) };
+          found.list.splice(found.list.indexOf(found.object) + 1, 0, copy);
+          made.push(copy);
+        }
+        return { label: WORDS.done.duplicated(change.objects.map(id => locate(slide, id)!.object)), select: made.map(object => object.id) };
+      });
+
+    case "restack":
+      return onSlide(course, change.slide, slide => {
+        const found = locate(slide, change.object) ?? refuse(WORDS.refused.notFound);
+        const to = found.index + (change.to === "forward" ? 1 : -1);
+        if (to < 0 || to >= found.list.length) refuse(WORDS.refused.nothing);
+        found.list.splice(found.index, 1);
+        found.list.splice(to, 0, found.object);
+        return change.to === "forward" ? WORDS.done.forward(found.object) : WORDS.done.back(found.object);
+      });
+
+    case "edit-object":
+      return onSlide(course, change.slide, slide => {
+        const found = locate(slide, change.object) ?? refuse(WORDS.refused.notFound);
+        const object = found.object as Record<string, unknown> & SlideObject;
+        const patch = change.patch;
+        const set = (key: string, value: unknown) => { if (value === null || value === undefined || value === false) delete object[key]; else object[key] = value; };
+        const allowed = PATCH_FIELDS[object.kind];
+        for (const key of Object.keys(patch) as (keyof ObjectPatch)[]) {
+          if (!allowed.includes(key)) refuse(WORDS.refused.nothing);
+          const value = patch[key];
+          switch (key) {
+            case "name": object.name = words(value as string)!; break;
+            case "locked": set("locked", value ? true : undefined); break;
+            case "startHidden": set("startHidden", value ? true : undefined); break;
+            case "skip": set("reading", value ? "skip" : undefined); break;
+            case "decorative": set("decorative", value ? true : undefined); break;
+            case "description": case "prompt": case "alt": set(key, value === null || value === "" ? undefined : words(value as string)); break;
+            case "focus":
+              if (value !== null && value !== "" && !/^\d{1,3}% \d{1,3}%$/.test(String(value))) refuse(WORDS.refused.focus);
+              set("focus", value || undefined);
+              break;
+            case "label": object.label = words(value as string); break;
+            default: set(key, value);
+          }
+        }
+        const field = change.field ?? (patch.name !== undefined ? "name" : Object.keys(patch)[0]);
+        return patch.name !== undefined && Object.keys(patch).length === 1 ? WORDS.done.renamed(patch.name) : WORDS.done.edited(found.object, field);
+      });
+
+    case "set-paragraph":
+      return onSlide(course, change.slide, slide => {
+        const object = paragraphsOf(slide, change.object);
+        const paragraph = object.paragraphs[change.index] ?? refuse(WORDS.refused.notFound);
+        if (change.style) paragraph.style = change.style;
+        if (change.text !== undefined) {
+          const runs = parseMarks(words(change.text)!);
+          if (!runs.length) refuse(WORDS.refused.words);
+          paragraph.runs = runs;
+        }
+        return WORDS.done.words(object.owner);
+      });
+
+    case "add-paragraph":
+      return onSlide(course, change.slide, slide => {
+        const object = paragraphsOf(slide, change.object);
+        const style = object.paragraphs[change.after]?.style ?? "body";
+        object.paragraphs.splice(change.after + 1, 0, { style, runs: [{ text: WORDS.starter.text }] });
+        return WORDS.done.paragraphAdded(object.owner);
+      });
+
+    case "remove-paragraph":
+      return onSlide(course, change.slide, slide => {
+        const object = paragraphsOf(slide, change.object);
+        if (object.paragraphs.length < 2 || !object.paragraphs[change.index]) refuse(WORDS.refused.nothing);
+        object.paragraphs.splice(change.index, 1);
+        return WORDS.done.paragraphRemoved(object.owner);
+      });
+
+    case "button-action":
+      return onSlide(course, change.slide, slide => {
+        const found = locate(slide, change.object) ?? refuse(WORDS.refused.notFound);
+        if (found.object.kind !== "button") refuse(WORDS.refused.notFound);
+        (found.object as Extract<SlideObject, { kind: "button" }>).when = change.action ? [{ then: [change.action] }] : [];
+        return WORDS.done.action(found.object);
+      });
+
+    case "add-card": case "edit-card": case "move-card": case "remove-card":
+      return onSlide(course, change.slide, slide => {
+        const found = locate(slide, change.object) ?? refuse(WORDS.refused.notFound);
+        if (found.object.kind !== "cards") refuse(WORDS.refused.notFound);
+        const cards = (found.object as Extract<SlideObject, { kind: "cards" }>).cards;
+        if (change.do === "add-card") {
+          cards.push({ id: fresh(), ...WORDS.starter.card(cards.length + 1) });
+          return { label: WORDS.done.cards(found.object), created: cards[cards.length - 1].id };
+        }
+        const at = cards.findIndex(card => card.id === change.card);
+        if (at < 0) refuse(WORDS.refused.notFound);
+        if (change.do === "edit-card") {
+          if (change.front !== undefined) cards[at].front = words(change.front)!;
+          if (change.back !== undefined) cards[at].back = words(change.back)!;
+        } else if (change.do === "move-card") {
+          const to = at + change.by;
+          if (to < 0 || to >= cards.length) refuse(WORDS.refused.nothing);
+          cards.splice(to, 0, ...cards.splice(at, 1));
+        } else cards.splice(at, 1);
+        return WORDS.done.cards(found.object);
+      });
+
+    case "add-look": case "edit-look": case "remove-look":
+      return onSlide(course, change.slide, slide => {
+        const found = locate(slide, change.object) ?? refuse(WORDS.refused.notFound);
+        const object = found.object;
+        if (change.do === "add-look") {
+          const look: Look = { id: fresh(), name: WORDS.starter.look((object.looks?.length ?? 0) + 1) };
+          if (object.kind === "button") look.label = object.label;
+          else if (object.kind === "text" || (object.kind === "shape" && object.paragraphs)) look.paragraphs = structuredClone(object.paragraphs!);
+          else if (object.kind === "picture") look.media = object.media;
+          else refuse(WORDS.refused.nothing);
+          object.looks = [...(object.looks ?? []), look];
+          return { label: WORDS.done.lookAdded(object), created: look.id };
+        }
+        const look = object.looks?.find(entry => entry.id === change.look) ?? refuse(WORDS.refused.notFound);
+        if (change.do === "remove-look") {
+          object.looks = object.looks!.filter(entry => entry !== look);
+          if (!object.looks.length) delete object.looks;
+          dropActions(everyObject(slide), action => action.do === "change-look" && action.object === object.id && (action as { look?: string }).look === look.id, () => false);
+          return WORDS.done.lookRemoved(object);
+        }
+        if (change.name !== undefined) look.name = words(change.name)!;
+        if (change.label !== undefined) look.label = words(change.label);
+        if (change.text !== undefined) look.paragraphs = words(change.text)!.split(/\n{2,}/).filter(part => /\S/.test(part)).map(part => ({ style: "body" as const, runs: parseMarks(part) }));
+        if (change.media !== undefined) look.media = change.media;
+        if (change.alt !== undefined) { if (change.alt) look.alt = words(change.alt); else delete look.alt; }
+        return WORDS.done.lookChanged(object);
+      });
+
+    case "add-panel":
+      return onSlide(course, change.slide, slide => {
+        const n = slide.panels.filter(panel => panel.kind === change.kind).length + 1;
+        const name = change.kind === "dialog" ? WORDS.starter.dialogName(n) : WORDS.starter.panelName(n);
+        const area = change.kind === "dialog" ? { x: 240, y: 120, w: 800, h: 480 } : { x: 640, y: 160, w: 560, h: 480 };
+        const panel: Panel = { id: fresh(), name, kind: change.kind, heading: WORDS.starter.panelHeading, area, objects: [] };
+        slide.panels.push(panel);
+        return { label: WORDS.done.addPanel(name), created: panel.id };
+      });
+
+    case "edit-panel":
+      return onSlide(course, change.slide, slide => {
+        const panel = slide.panels.find(entry => entry.id === change.panel) ?? refuse(WORDS.refused.notFound);
+        if (change.name !== undefined) panel.name = words(change.name)!;
+        if (change.heading !== undefined) panel.heading = words(change.heading)!;
+        if (change.kind) panel.kind = change.kind;
+        if (change.area) {
+          const area = change.area;
+          const problem = boxProblem({ kind: "shape", id: panel.id, name: panel.name, box: area, shape: "rectangle" }, area, null);
+          if (problem) refuse(problem);
+          // Objects move with the panel, keeping their place inside it, and must still fit.
+          const dx = area.x - panel.area.x, dy = area.y - panel.area.y;
+          panel.area = { ...area };
+          for (const object of panel.objects) {
+            const box = { ...object.box, x: object.box.x + dx, y: object.box.y + dy };
+            const inside = boxProblem(object, box, panel);
+            if (inside) refuse(inside);
+            object.box = box;
+          }
+        }
+        return WORDS.done.editPanel(panel.name);
+      });
+
+    case "delete-panel":
+      return onSlide(course, change.slide, slide => {
+        const panel = slide.panels.find(entry => entry.id === change.panel) ?? refuse(WORDS.refused.notFound);
+        const inside = new Set(panel.objects.map(object => object.id));
+        slide.panels = slide.panels.filter(entry => entry !== panel);
+        const dropped = dropActions(everyObject(slide),
+          action => (action.do === "show-panel" && action.panel === panel.id) || (action.object !== undefined && inside.has(action.object)),
+          test => ("panel" in test && test.panel === panel.id) || ("object" in test && inside.has(test.object)));
+        return { label: WORDS.done.deletePanel(panel.name, dropped), select: [] };
+      });
+
+    case "panel-opened-by":
+      return onSlide(course, change.slide, slide => {
+        const panel = slide.panels.find(entry => entry.id === change.panel) ?? refuse(WORDS.refused.notFound);
+        // Buttons that open this panel now stop opening it; the chosen one opens it.
+        for (const object of slide.objects) {
+          if (object.kind !== "button") continue;
+          const opens = object.when.some(rule => [...rule.then, ...(rule.otherwise ?? [])].some(action => action.do === "show-panel" && action.panel === panel.id));
+          if (opens && object.id !== change.button) dropActions([object], action => action.do === "show-panel" && action.panel === panel.id, () => false);
+        }
+        if (change.button === null) return WORDS.done.openedBy(panel.name, null);
+        let button: SlideObject | undefined;
+        if (change.button === "new") {
+          button = starterObject("button", { ...course, media: [] }, slide, null, undefined, fresh);
+          (button as Extract<SlideObject, { kind: "button" }>).label = panel.heading.slice(0, 80);
+          slide.objects.push(button);
+        } else button = slide.objects.find(object => object.id === change.button);
+        if (!button || button.kind !== "button") refuse(WORDS.refused.notFound);
+        const target = button as Extract<SlideObject, { kind: "button" }>;
+        if (!target.when.some(rule => rule.then.some(action => action.do === "show-panel" && action.panel === panel.id))) target.when = [{ then: [{ do: "show-panel", panel: panel.id }] }];
+        return { label: WORDS.done.openedBy(panel.name, target.name), created: change.button === "new" ? target.id : undefined };
+      });
+
+    case "reading-move":
+      return onSlide(course, change.slide, (slide, next) => {
+        const media = mediaLookup(next);
+        keepReadingOrder(slide, media);
+        const order = slide.readingOrder ?? automaticOrder(slide, media);
+        const at = order.indexOf(change.object);
+        if (at < 0) refuse(WORDS.refused.notFound);
+        const to = at + change.by;
+        if (to < 0 || to >= order.length) refuse(WORDS.refused.nothing);
+        const moved = [...order];
+        moved.splice(to, 0, ...moved.splice(at, 1));
+        slide.readingOrder = moved;
+        return WORDS.done.readingMoved(locate(slide, change.object)!.object, to + 1);
+      });
+
+    case "reading-automatic":
+      return onSlide(course, change.slide, slide => {
+        delete slide.readingOrder;
+        return WORDS.done.readingAutomatic;
+      });
+
+    case "add-media": {
+      const existing = change.item.src ? course.media.find(item => item.src === change.item.src) : undefined;
+      if (existing) return { course, label: WORDS.done.mediaAdded(mediaName(existing)), created: existing.id };
+      const item = { id: fresh(), ...change.item } as MediaItem;
+      const next = { ...course, media: [...course.media, item] };
+      return { course: next, label: WORDS.done.mediaAdded(mediaName(item)), created: item.id };
+    }
+
+    case "edit-media": {
+      const at = course.media.findIndex(item => item.id === change.media);
+      if (at < 0) refuse(WORDS.refused.notFound);
+      const item = { ...course.media[at] };
+      if (change.alt !== undefined) { if (change.alt) item.alt = words(change.alt); else delete item.alt; }
+      if (change.decorative !== undefined) { if (change.decorative) item.decorative = true; else delete item.decorative; }
+      if (change.title !== undefined) { if (change.title) item.title = words(change.title); else delete item.title; }
+      const media = [...course.media];
+      media[at] = item;
+      const next = copyCourse({ ...course, media });
+      // A picture that becomes decorative, or stops being, changes what the slides that use it read.
+      next.sections.forEach(section => section.slides.forEach((slide, i) => {
+        if (!slide.readingOrder) return;
+        const copy = structuredClone(slide);
+        keepReadingOrder(copy, mediaLookup(next));
+        if (JSON.stringify(copy.readingOrder) !== JSON.stringify(slide.readingOrder)) section.slides[i] = copy;
+      }));
+      return { course: next, label: WORDS.done.mediaChanged(mediaName(item)) };
+    }
+
+    case "remove-media": {
+      const item = course.media.find(entry => entry.id === change.media) ?? refuse(WORDS.refused.notFound);
+      const uses = mediaUse(course, item.id);
+      if (uses || course.cover?.media === item.id || course.downloads.some(entry => entry.media === item.id)) refuse(WORDS.refused.mediaInUse(mediaName(item), Math.max(1, uses)));
+      return { course: { ...course, media: course.media.filter(entry => entry !== item) }, label: WORDS.done.mediaRemoved(mediaName(item)) };
+    }
+
+    case "replace-course":
+      return { course: change.course, label: WORDS.done.replaced };
+  }
+}
+
+/** The fields each kind of object lets the Properties panel and the Objects list change. */
+const COMMON: (keyof ObjectPatch)[] = ["name", "locked", "skip", "startHidden"];
+export const PATCH_FIELDS: Record<SlideObject["kind"], (keyof ObjectPatch)[]> = {
+  title: [...COMMON],
+  text: [...COMMON, "size", "align"],
+  shape: [...COMMON, "shape", "fill", "outline", "description"],
+  picture: [...COMMON, "media", "fit", "focus", "alt", "decorative"],
+  button: [...COMMON, "label", "style"],
+  cards: [...COMMON, "prompt"],
+  question: [...COMMON],
+  video: [...COMMON],
+};
+
+/** A media item's name in announcements: its title, or the last part of its address. */
+export function mediaName(item: Pick<MediaItem, "src" | "title" | "kind">): string {
+  if (item.title) return item.title;
+  const last = item.src?.split("/").pop() ?? "";
+  return last.startsWith("bucket:") ? item.kind : last || item.kind;
+}
+
+/** A text's or a shape's paragraphs, for changing them. */
+function paragraphsOf(slide: Slide, objectId: string): { paragraphs: Paragraph[]; owner: SlideObject } {
+  const found = locate(slide, objectId) ?? refuse(WORDS.refused.notFound);
+  const object = found.object;
+  if (object.kind === "text") return { paragraphs: object.paragraphs, owner: object };
+  if (object.kind === "shape") {
+    object.paragraphs ??= [{ style: "body", runs: [{ text: WORDS.starter.text }] }];
+    return { paragraphs: object.paragraphs, owner: object };
+  }
+  return refuse(WORDS.refused.notFound);
+}
+
+/** Slide ids in the order the course has them. */
+function inCourseOrder(course: SlideCourse, ids: string[]): string[] {
+  const chosen = new Set(ids);
+  return allSlides(course).filter(slide => chosen.has(slide.id)).map(slide => slide.id);
+}
+
+/** After slides are removed: actions on other slides that went to them, and tests that asked about them, go too. */
+function dropSlideReferences(course: SlideCourse, gone: Set<string>): number {
+  let dropped = 0;
+  course.sections.forEach(section => section.slides.forEach((slide, i) => {
+    const copy = structuredClone(slide);
+    const count = dropActions(everyObject(copy), action => action.do === "go-to" && action.slide !== undefined && gone.has(action.slide), test => "slide" in test && gone.has(test.slide));
+    if (count || JSON.stringify(copy) !== JSON.stringify(slide)) section.slides[i] = copy;
+    dropped += count;
+  }));
+  return dropped;
+}
