@@ -1,8 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { apply, forPackages, newCourse, openFile, toFile, type Action, type CourseFile, type Draft, type DraftLesson } from "@/lib/courses/builder/draft";
-import { homeFor } from "@/lib/courses/schema";
+import { apply, newCourse, openFile, toFile, type Action, type CourseFile, type Draft, type DraftLesson } from "@/lib/courses/builder/draft";
 import type { Match } from "@/lib/courses/builder/find";
 import { historyFiles, record as recordStep, redo as redoStep, startHistory, undo as undoStep, type History, type Where } from "@/lib/courses/builder/history";
 import { bringIn, openNotes } from "@/lib/courses/builder/notes";
@@ -11,7 +10,7 @@ import { checks as runChecks, placesOf, RULE_NAME, stopping, summary, type Check
 import { COURSE_NOTE, documentType, FILE_TYPES, inFileAddress, nameFor, rewriteInFile, roomProblem, sizeOf, usedNames, type FileKind, type InFile } from "@/lib/courses/builder/in-file";
 import { prepare, sizeNote } from "@/lib/courses/builder/prepare";
 import type { BuilderHost, MovePlan, PublishFolder } from "@/lib/courses/builder/host";
-import { makePackages, packageFailure, packageId } from "@/lib/courses/builder/publish";
+import { packageFailure, publishInto, readyToPublish } from "@/lib/courses/builder/publish";
 import { APPLICATIONS, applicationOf } from "@/lib/courses/engine/packages";
 import {
   addCourse, bytesPrint, CHANGED_MESSAGE, changedSinceDownload, copyCourse, deleteCourse, downloadParts, draftOf, fileId, fileName, fileText, fingerprint, isQuotaError,
@@ -75,7 +74,7 @@ function Preview({ draft, place, version, address }: { draft: Draft; place: Plac
     <h2 id="cb-preview-title">Preview</h2>
     <p className="cb-help">This is the course as a learner sees it in {APPLICATIONS[applicationOf(draft.course)].name}, drawn by that application’s own course player. Everything in it works: recordings, cards, questions.</p>
     <div className="cb-row">
-      <div className="cb-field cb-short">
+      <div className="cb-field cb-shown">
         <label htmlFor="cb-preview-shown">Show</label>
         <select id="cb-preview-shown" value={index < 0 ? "course" : shown} onChange={event => setShown(event.target.value)}>
           <option value="course">Course cover and outline</option>
@@ -799,48 +798,34 @@ export function CourseBuilder({ media, host }: { media: Media; host: BuilderHost
     });
   }
 
-  // Publishing: the web copy, the TrainLink file and the course file, written into one folder.
+  // Publishing: the web copy, the TrainLink file and the course file, written into one folder (publish.ts, publishInto).
   async function publish(choose: boolean) {
     const now = latest.current, id = opened.current, keptStore = store.current;
     if (!now || !id || !keptStore || making) return;
-    // Checked as the command line checks it: the Toolkit course with its worksheets, any other course on its own.
-    const checked = forPackages(now.draft);
-    if (!checked.ok) { setPublishStatus(checked.problem); return; }
-    const file = toFile(now.draft);
-    const name = packageId(fileName(file.course.title));
+    const ready = readyToPublish(now.draft);
+    if (!ready.ok) { setPublishStatus(ready.problem); return; }
+    const file = ready.file;
     let into: PublishFolder | null;
     try { into = await host.publishFolder({ id, title: file.course.title }, choose); } catch (error) { setPublishStatus(`That folder cannot be used. ${error instanceof Error ? error.message : ""}`.trim()); return; }
     if (!into) { setPublishStatus("No folder was chosen, so nothing was published."); return; }
     setPublished(null);
     setMaking({ what: "web", words: "making the web copy and the TrainLink file." });
     setPublishStatus("Making the web copy and the TrainLink file…");
-    let made: Awaited<ReturnType<typeof makePackages>>;
     try {
       await keepNow();
-      const own = Object.fromEntries(Object.values(kept.current).map(item => [item.file, item.data]));
-      made = await makePackages({ id: name, course: checked.course, look: file.look, home: homeFor(checked.course), files: own, fetch: host.fetch,
-        progress: words => { setMaking({ what: "web", words: words.charAt(0).toLowerCase() + words.slice(1) }); setPublishStatus(words); } });
-    } catch (error) { setPublishStatus(packageFailure(error, "web")); setMaking(null); return; }
-    try {
-      setPublishStatus("Writing the files into the folder…");
-      const web = `${name}-web.zip`, scorm = `${name}-scorm12.zip`, course = fileName(file.course.title);
-      await into.write(web, made.web);
-      await into.write(scorm, made.scorm);
-      const parts = await downloadParts(id, file, await keptStore.listFiles(id));
-      await into.write(course, parts.parts);
-      const app = APPLICATIONS[applicationOf(file.course)].name;
-      setPublished({ folder: into, files: [
-        { name: web, size: sizeOf(made.web.length), use: "The web copy. Unzip it and open index.html to see the course in a browser, or put its files on any web server." },
-        { name: scorm, size: sizeOf(made.scorm.length), use: "The TrainLink file (SCORM 1.2). Add it to a learning system such as TrainLink as it is, without unzipping it." },
-        { name: course, size: sizeOf(parts.size), use: `The course file. It is what ${app} takes in, and it opens in Course Builder again at any time.` },
-      ] });
-      setPublishStatus(`Published: three files are in ${into.path}.${parts.absent.length ? ` ${absentWords(parts.absent)}` : ""}`);
+      const done = await publishInto(ready, { id, store: keptStore, into, fetch: host.fetch,
+        progress: (words, stage) => { if (stage === "making") setMaking({ what: "web", words: words.charAt(0).toLowerCase() + words.slice(1) }); setPublishStatus(words); } });
+      if (!done.ok && done.stage === "make") { setPublishStatus(packageFailure(done.error, "web")); return; }
+      if (!done.ok) {
+        setPublishStatus(`The files could not all be written into ${into.path}. ${done.error instanceof Error ? done.error.message : ""} The course is kept as it is; try again, or choose another folder.`.replace(/\s+/g, " "));
+        return;
+      }
+      setPublished({ folder: into, files: done.files.map(item => ({ name: item.name, size: sizeOf(item.bytes), use: item.use })) });
+      setPublishStatus(`Published: three files are in ${into.path}.${done.absent.length ? ` ${absentWords(done.absent)}` : ""}`);
       try {
         const marked = await queued(async () => markDownloaded(keptStore, id, await fingerprint(fileText(id, file))));
         if (marked) setCourses(items => items.map(item => item.id === id ? marked : item));
       } catch { /* The files are published; the change marker stays until the course file is next saved. */ }
-    } catch (error) {
-      setPublishStatus(`The files could not all be written into ${into.path}. ${error instanceof Error ? error.message : ""} The course is kept as it is; try again, or choose another folder.`.replace(/\s+/g, " "));
     } finally { setMaking(null); }
   }
 

@@ -4,12 +4,13 @@
  * (desktop/scripts/e2e.mjs builds the application first and gives it a screen on a computer that has none).
  */
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
+import { chmodSync, copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { zipFile, zipFiles } from "../../main/zip-read.ts";
 import {
-  answer, axe, axePath, axeResults, controls, desktop, electronPath, fitsItsWindow, focus, heading, keys, makePhotograph, menu, ok, quit, readNetLog, refusingProxy, repo, report, run, same, start,
-  status, step, stepCount, system, until, type Places, type Running,
+  answer, axe, axePath, axeResults, controls, desktop, electronPath, fitsItsWindow, focus, heading, keys, makePhotograph, menu, notFound, ok, quit, readNetLog, refusingProxy, repo, report, run, same, start,
+  stateOf, status, step, stepCount, system, until, within, type Places, type Running,
 } from "./harness.ts";
 
 const work = mkdtempSync(join(tmpdir(), "course-builder-e2e-"));
@@ -429,13 +430,13 @@ try {
       same(names.includes("imsmanifest.xml"), kind === "scorm12", `${kind}: the manifest`);
     }
   });
-  const check = async (folder: string, name: string) => {
+  const check = async (folder: string, name: string, files = "meeting-a-new-colleague") => {
     // The checker reads dist/courses/<name>-web.zip and -scorm12.zip under the repository, so the two files are lent to it.
     const lent = join(repo, "dist/courses");
     mkdirSync(lent, { recursive: true });
     const borrowed = ["web", "scorm12"].map(kind => join(lent, `desktop-e2e-${name}-${kind}.zip`));
     try {
-      ["web", "scorm12"].forEach((kind, n) => copyFileSync(join(folder, `meeting-a-new-colleague-${kind}.zip`), borrowed[n]));
+      ["web", "scorm12"].forEach((kind, n) => copyFileSync(join(folder, `${files}-${kind}.zip`), borrowed[n]));
       const result = await run(process.execPath, [join(repo, "scripts/courses/check-packages.mjs"), `desktop-e2e-${name}`], { cwd: repo, env: { ...process.env, PLAYWRIGHT: join(desktop, "tests/e2e/browser.cjs"), AXE: axePath } });
       ok(result.code === 0, `The package checker found a problem:\n${result.out.slice(-3000)}`);
       return result.out.trim().split("\n").slice(-3).join(" | ");
@@ -646,13 +647,27 @@ try {
   });
 
   // ---- Larger text -----------------------------------------------------------------------------------------------------
-  await step("larger text: at 200% every screen still fits its window, with nothing cut off (axe on each)", async () => {
+  await step("a small screen and larger text: in a window of 1280 by 720 at 200%, every screen still fits, opens at its start, and has nothing cut off (axe on each)", async () => {
     const zoom = () => app!.app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].webContents.getZoomFactor());
+    // The smallest screen the application is meant for: a laptop's 1280 by 720.
+    const was = await app!.app.evaluate(({ BrowserWindow }) => { const own = BrowserWindow.getAllWindows()[0]; const bounds = own.getBounds(); own.setBounds({ ...bounds, width: 1280, height: 720 }); return bounds; });
+    await until(() => page().evaluate(() => innerHeight), height => height <= 720, "the window is 720 high");
     for (let n = 0; n < 5; n++) await menu(app!, "View", "Larger text");
     await until(zoom, factor => factor === 2, "the text is at 200%");
     await page().waitForTimeout(300);
     const kb4 = keys(page());
-    const screen = async (name: string) => { await page().waitForTimeout(200); await fitsItsWindow(page(), `${name} at 200%`); await axe(page(), `${name} at 200%`); await picture(app!, `12-200-${name.toLowerCase().replace(/[^a-z]+/g, "-")}`); };
+    /** Where the keyboard was put when the screen changed, the screen starts there: a lesson opens at its title, not at its middle. */
+    const startsInSight = async (name: string) => {
+      const at = await page().evaluate(() => { const main = document.getElementById("cb-main"); return main && document.activeElement === main ? { top: Math.round(main.getBoundingClientRect().top), height: innerHeight } : undefined; });
+      if (at) ok(at.top >= -1 && at.top < at.height - 40, `${name} opens with its start in sight (it starts at ${at.top} in a window ${at.height} high)`);
+      return Boolean(at);
+    };
+    const opened: string[] = [];
+    const screen = async (name: string) => {
+      await page().waitForTimeout(200);
+      if (await startsInSight(`${name} at 200%`)) opened.push(name);
+      await fitsItsWindow(page(), `${name} at 200%`); await axe(page(), `${name} at 200%`); await picture(app!, `12-200-${name.toLowerCase().replace(/[^a-z]+/g, "-")}`);
+    };
     await screen("Your courses");
     await menu(app!, "File", "Where courses are kept");
     await page().locator("dialog[open] h2", { hasText: "Where courses are kept" }).waitFor();
@@ -685,8 +700,28 @@ try {
     await page().locator("dialog[open] h2", { hasText: "Publish" }).waitFor();
     await screen("Publish");
     await kb4.press("Escape");
+    same(opened, ["Lesson editor", "Preview", "Checks", "Files"], "the screens the keyboard was moved to the start of, each checked to open there");
+    // Every field the Tab key lands on in the lesson is in sight: none is left under the window's edge.
+    await kb4.push("Write", { back: true });
+    await until(() => heading(page()), found => found[0] === "Lesson 1: Their first week", "the lesson is showing again");
+    const hidden: string[] = [];
+    for (let n = 0; n < 60; n++) {
+      await kb4.press("Tab");
+      const at = await page().evaluate(() => {
+        const el = document.activeElement as HTMLElement | null;
+        if (!el || el === document.body || el.tagName === "IFRAME") return undefined;
+        const box = el.getBoundingClientRect();
+        // A field taller than the window cannot be shown whole; its start must be.
+        const whole = box.height <= innerHeight - 8 ? box.top >= -2 && box.bottom <= innerHeight + 2 : box.top >= -2 && box.top < innerHeight - 40;
+        return whole && box.left >= -2 && box.right <= innerWidth + 2 ? undefined : `${el.tagName.toLowerCase()} “${(el.getAttribute("aria-label") || (el as HTMLInputElement).labels?.[0]?.textContent || el.textContent || "").trim().slice(0, 50)}” (${Math.round(box.left)},${Math.round(box.top)} to ${Math.round(box.right)},${Math.round(box.bottom)} in ${innerWidth} by ${innerHeight})`;
+      });
+      if (at) hidden.push(at);
+    }
+    same(hidden, [], "every one of the next 60 controls the Tab key landed on was in sight");
     await menu(app!, "View", "Actual size");
     await until(zoom, factor => factor === 1, "the text is its actual size again");
+    await app!.app.evaluate(({ BrowserWindow }, bounds) => { BrowserWindow.getAllWindows()[0].setBounds(bounds); }, was);
+    await until(() => app!.app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].getBounds().height), height => height === was.height, "the window is the size it was");
     await kb4.push("Close this course", { back: true });
     await until(() => status(page()), words => words === `“${TITLE}” is kept in Your courses.`, "the course was kept and closed");
   });
@@ -705,6 +740,104 @@ try {
     const seen = await until(() => app!.app.evaluate(({ BrowserWindow }) => ({ ...(globalThis as unknown as { e2e: { second: number; focused: number } }).e2e, windows: BrowserWindow.getAllWindows().length, minimized: BrowserWindow.getAllWindows()[0].isMinimized() })), now => now.second === 1, "the first application was told of the second start");
     same([seen.windows, seen.minimized], [1, false], "there is still one window, and it is showing");
     same(courseFolders(), [id], "the courses folder is as it was");
+  });
+
+  // ---- The application's check of itself -------------------------------------------------------------------------------
+  // "Course Builder.exe" --self-check <folder> is what an installed copy is checked with on Windows. Here it runs while
+  // Course Builder is open, is given that open copy's own data folder on the command line, and still keeps to its own.
+  type SelfCheck = { passed: boolean; application: string; version: string; electron: string; platform: string; milliseconds: number; outboundRequests: number; windowShown: boolean; steps: { step: string; result: string; reason: string }[] };
+  const selfCheck = async (folder: string, more: string[] = []) => {
+    const done = await run(electronPath, [...(process.getuid?.() === 0 ? ["--no-sandbox"] : []), `--user-data-dir=${places.data}`, `--proxy-server=http://127.0.0.1:${watch.port}`, ...more, desktop, "--self-check", folder], { wait: 300000 });
+    const written = join(folder, "self-check.json");
+    return { code: done.code, out: done.out, report: existsSync(written) ? JSON.parse(readFileSync(written, "utf8")) as SelfCheck : undefined };
+  };
+  const checked = join(work, "self check");
+  await step("--self-check: the application writes, versions, publishes and reopens a course in a folder of its own, shows no window, and reports each step", async () => {
+    const before = { settings: readFileSync(settings, "utf8"), courses: courseFolders(), windows: await app!.app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().length) };
+    await app!.app.evaluate(() => { (globalThis as unknown as { e2e: { second?: number } }).e2e.second = 0; });
+    const outside = join(work, "self-check-from-its-start.json");
+    const done = await selfCheck(checked, [`--log-net-log=${outside}`, "--net-log-capture-mode=Everything"]);
+    same(done.code, 0, `the self-check ends with code 0:\n${done.out.slice(-3000)}`);
+    const made = done.report;
+    ok(made, "self-check.json was written");
+    const failed = made.steps.filter(one => one.result !== "pass");
+    same(failed, [], "every step passed");
+    same([made.passed, made.outboundRequests, made.windowShown], [true, 0, false], "it passed, with no outbound request and no window shown");
+    same([made.application, made.version, made.platform], ["Course Builder", JSON.parse(readFileSync(join(desktop, "package.json"), "utf8")).version, process.platform], "it names the application, its version and the platform");
+    same(made.electron, await app!.app.evaluate(() => process.versions.electron), "and the Electron it ran on");
+    ok(made.milliseconds > 0 && made.steps.every(one => one.step && one.reason), "it says how long it took, and every step has a plain reason");
+    for (const words of ["A course is created and kept", "A lesson is added with a text block", "A photograph is added as the author's own file", "A knowledge check is added", "A version is kept", "The course is changed", "The version is restored", "The course is published",
+      "The web copy is a zip file that holds index.html", "The TrainLink file (SCORM 1.2) holds imsmanifest.xml and the page it starts", "The course is closed, opened again from the disk, and is the same", "Nothing was sent or fetched over the network", "No window was shown"])
+      ok(made.steps.some(one => one.step === words), `the report has the step “${words}”`);
+    console.log(`      ${made.steps.length} steps passed in ${made.milliseconds} ms; Electron ${made.electron} on ${made.platform}`);
+    // Seen from outside: a record kept from the very start of that run, and the proxy.
+    const seen = readNetLog(outside);
+    same([seen.network, seen.addresses], [[], []], "the engine's record of the whole run, from its start, holds no request and no address");
+    same(watch.asked, [], "and nothing asked the proxy for anything");
+    // The open Course Builder was left alone: not told of a second start, its settings and its courses as they were.
+    same(await app!.app.evaluate(() => (globalThis as unknown as { e2e: { second: number } }).e2e.second), 0, "the open application was not told of a second start");
+    same([readFileSync(settings, "utf8"), courseFolders(), await app!.app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().length)], [before.settings, before.courses, before.windows], "its settings, its courses and its window are as they were");
+    same(readdirSync(checked).sort(), ["courses", "network-record.json", "self-check.json", "user-data"], "everything the check made is inside its own folder");
+    same(readdirSync(join(checked, "courses", "Published", "Self-check course")).sort(), ["self-check-course-scorm12.zip", "self-check-course-web.zip", "self-check-course.course.json"], "the three published files");
+  });
+  await step("--self-check: the course it published is a whole course for the package checker, in both packages", async () => {
+    console.log(`      ${await check(join(checked, "courses", "Published", "Self-check course"), "self-check", "self-check-course")}`);
+  });
+  await step("--self-check: a folder that already holds a run is refused in plain words, nothing in it is changed, and the code is not 0", async () => {
+    const before = everyFile(join(checked, "courses")).sort();
+    const again = await selfCheck(checked);
+    same(again.code, 1, `the code: ${again.out.slice(-600)}`);
+    same([again.report?.passed, again.report?.steps.length, again.report?.steps[0].result], [false, 1, "fail"], "the report says it did not pass, and why");
+    ok(again.report!.steps[0].reason.includes("already holds something") && again.report!.steps[0].reason.includes("new or empty folder"), `the reason is plain: ${again.report!.steps[0].reason}`);
+    same(everyFile(join(checked, "courses")).sort(), before, "the earlier run's files are as they were");
+    const none = await run(electronPath, [...(process.getuid?.() === 0 ? ["--no-sandbox"] : []), desktop, "--self-check"], { wait: 60000 });
+    ok(none.code === 2 && none.out.includes("--self-check needs a folder after it"), `with no folder it says what it needs and ends with code 2: ${none.code} ${none.out.slice(-300)}`);
+    same(watch.asked, [], "nothing asked the proxy for anything");
+  });
+
+  // ---- The delivery -------------------------------------------------------------------------------------------------------
+  // What goes to a Windows computer is a zip of the application's own files, which the installer unpacks into
+  // resources/app under an Electron it has renamed. The same is done here with this computer's Electron, and the copy
+  // that results is asked to check itself: so a file missing from the zip, or anything that only works from the
+  // source folder, fails here and not on the person's computer.
+  if (process.platform === "linux") await step("the delivery: the payload zip, unpacked as the installer unpacks it under a renamed Electron, is a whole application and passes its own check", async () => {
+    const out = join(work, "delivery");
+    const made = await run(process.execPath, [join(desktop, "scripts/package.mjs"), out], { env: { ...process.env, SKIP_BUILD: "1" }, wait: 120000 });
+    same(made.code, 0, `the delivery was made:\n${made.out.slice(-1500)}`);
+    const version = JSON.parse(readFileSync(join(desktop, "package.json"), "utf8")).version as string;
+    const name = `course-builder-app-${version}.zip`;
+    same(readdirSync(out).sort(), ["INSTALL.txt", name, `${name}.sha256`, "install-course-builder.ps1", "uninstall-course-builder.ps1"].sort(), "the five files of the delivery");
+    const payload = readFileSync(join(out, name)), sum = createHash("sha256").update(payload).digest("hex");
+    same(readFileSync(join(out, `${name}.sha256`), "utf8"), `${sum}  ${name}\r\n`, "the SHA-256 beside the payload is the payload's");
+    const steps = readFileSync(join(out, "INSTALL.txt"), "utf8");
+    ok(steps.includes(`-Payload ".\\${name}" -PayloadSha256 "${sum}"`), "INSTALL.txt gives the install line with this payload's name and SHA-256");
+    ok(steps.includes(`Electron ${await app!.app.evaluate(() => process.versions.electron)}`), "and names the Electron the application was tested on");
+    // Made twice from the same files, the payload is the same bytes.
+    const twice = await run(process.execPath, [join(desktop, "scripts/package.mjs"), join(work, "delivery again")], { env: { ...process.env, SKIP_BUILD: "1" }, wait: 120000 });
+    same([twice.code, createHash("sha256").update(readFileSync(join(work, "delivery again", name))).digest("hex")], [0, sum], "making the delivery again gives the same payload, byte for byte");
+
+    const installed = join(work, "installed", "Course Builder"), exe = join(installed, "Course Builder");
+    cpSync(dirname(electronPath), installed, { recursive: true });
+    renameSync(join(installed, "electron"), exe);
+    chmodSync(exe, 0o755);
+    rmSync(join(installed, "resources", "default_app.asar"));
+    const names = zipFiles(payload).map(file => file.name);
+    for (const file of names) {
+      const at = join(installed, "resources", "app", ...file.split("/"));
+      mkdirSync(dirname(at), { recursive: true });
+      writeFileSync(at, zipFile(payload, file)!);
+    }
+    same(names.slice().sort(), everyFile(join(desktop, "dist")).sort(), "the payload holds every file of the built application, and nothing else");
+    const bytes = names.reduce((sum, file) => sum + statSync(join(installed, "resources", "app", ...file.split("/"))).size, 0);
+    const into = join(work, "installed", "self check");
+    const done = await run(exe, [...(process.getuid?.() === 0 ? ["--no-sandbox"] : []), `--proxy-server=http://127.0.0.1:${watch.port}`, "--self-check", into], { cwd: tmpdir(), wait: 300000 });
+    const report = existsSync(join(into, "self-check.json")) ? JSON.parse(readFileSync(join(into, "self-check.json"), "utf8")) as SelfCheck & { packaged: boolean } : undefined;
+    same(done.code, 0, `the installed copy's self-check ends with code 0:\n${done.out.slice(-3000)}`);
+    ok(report, "self-check.json was written");
+    same(report.steps.filter(one => one.result !== "pass"), [], "every step passed");
+    same([report.passed, report.packaged, report.outboundRequests, report.windowShown, report.version], [true, true, 0, false, version], "it ran as an installed copy, with no outbound request and no window shown");
+    same(watch.asked, [], "and nothing asked the proxy for anything");
+    console.log(`      ${name}: ${payload.length} bytes, ${names.length} files, ${bytes} bytes unpacked; ${report.steps.length} self-check steps passed as an installed copy`);
   });
 
   // ---- The course that comes with the application ---------------------------------------------------------------------
@@ -730,6 +863,9 @@ try {
   });
 
   // ---- Nothing leaves the computer -----------------------------------------------------------------------------------
+  await step("every file the pages asked the application for was there: the player's files and the program's media", async () => {
+    same(notFound, [], "nothing of the player or the media was asked for and not found");
+  });
   await step("the application quits from its menu", async () => { await quit(app!); app = undefined; });
   await step("the watch is a real one: a request made on purpose, outside the application's own rules, is seen by it", async () => {
     // A run of its own, with its own folders. The request goes to a name that does not exist, by way of the refusing proxy.
@@ -759,17 +895,24 @@ try {
   failed = error;
   console.log(`\n${error instanceof Error ? error.stack ?? error.message : String(error)}`);
   if (app) {
+    // A page that has stopped answering is not waited for: each of these gives up after a few seconds.
+    const seen = <T,>(read: Promise<T>, none: T) => within(5000, read, "no answer").catch(() => none);
     console.log("\nOn the screen when it failed:");
-    console.log(`  headings: ${(await heading(app.page).catch(() => [])).join(" | ")}`);
-    console.log(`  status: ${await status(app.page).catch(() => "")}`);
-    console.log(`  focus: ${JSON.stringify(await focus(app.page).catch(() => null))}`);
-    console.log(`  ${(await controls(app.page).catch(() => [])).join("\n  ")}`);
+    console.log(`  headings: ${(await seen(heading(app.page), [])).join(" | ")}`);
+    console.log(`  status: ${await seen(status(app.page), "")}`);
+    console.log(`  focus: ${JSON.stringify(await seen(focus(app.page), null))}`);
+    console.log(`  ${(await seen(controls(app.page), [])).join("\n  ")}`);
+    console.log(`  the application: ${await stateOf(app)}`);
     if (app.errors.length) console.log(`  errors: ${app.errors.join(" | ")}`);
-    await app.page.screenshot({ path: join(work, "failed.png") }).catch(() => undefined);
+    await seen(app.page.screenshot({ path: join(work, "failed.png") }), undefined);
     console.log(`  picture: ${join(work, "failed.png")}`);
   }
 } finally {
-  if (app) await app.app.close().catch(() => undefined);
+  if (app) {
+    const running = app;
+    // Closed as it would be by a person; if it does not close, this run's own application is stopped by its process id.
+    await within(15000, running.app.close(), "it did not close").catch(() => { try { process.kill(running.pid, "SIGKILL"); } catch { /* It has already gone. */ } });
+  }
   await watch.stop();
 }
 if (!failed && !process.env.KEEP_WORK) rmSync(work, { recursive: true, force: true });

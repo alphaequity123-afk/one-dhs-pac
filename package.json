@@ -29,6 +29,7 @@
     "course:export": "node scripts/courses/export.ts",
     "course:add": "node scripts/courses/add.ts",
     "desktop:build": "node desktop/scripts/run.mjs build",
+    "desktop:package": "node desktop/scripts/run.mjs package",
     "desktop:start": "node desktop/scripts/run.mjs start",
     "desktop:test": "node desktop/scripts/run.mjs test",
     "desktop:typecheck": "node desktop/scripts/run.mjs typecheck",

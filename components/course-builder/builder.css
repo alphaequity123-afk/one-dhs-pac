@@ -57,12 +57,16 @@
 /* Words edited where they stand. */
 .cb-field { display: grid; gap: 4px; margin: 0 0 14px; min-width: 0; flex: 1 1 260px; }
 .cb-field.cb-short { flex: 0 1 220px; }
+/* The list of lessons on the Preview screen: wide enough to read a lesson's name in. */
+.cb-field.cb-shown { flex: 0 1 26rem; }
 .course-builder label { display: block; margin: 0; color: var(--cb-muted); font-size: .9rem; font-weight: 600; }
 .cb-optional { font-weight: 400; }
 .course-builder :is(input[type=text], textarea, select) {
   width: 100%; min-height: 42px; margin: 0; padding: 8px 10px; border: 1px solid #7b8c9a; border-radius: 6px; background: #fff; color: var(--cb-ink); font: inherit; line-height: 1.5;
 }
 .course-builder textarea { min-height: 0; resize: vertical; field-sizing: content; }
+/* A field or button the Tab key lands on is shown whole, with room around it, not cut off at the window's edge. */
+.course-builder :is(input, textarea, select, button, summary, a) { scroll-margin-block: 16px; }
 .course-builder :is(input[type=text], textarea, select):hover { border-color: var(--cb-navy); }
 .course-builder .cb-title { font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; color: var(--cb-navy); letter-spacing: -.015em; }
 .course-builder .cb-heading { font-size: 1.2rem; font-weight: 700; color: var(--cb-navy); }

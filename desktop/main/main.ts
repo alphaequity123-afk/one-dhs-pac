@@ -3,14 +3,17 @@
  * address (scheme.ts), with no Node in the page, and a short list of checked calls for everything that touches the
  * computer (bridge.ts). It makes no network request of any kind. docs/COURSE-BUILDER-DESKTOP.md explains the design.
  */
-import { app, BrowserWindow, dialog, ipcMain, Menu, protocol, screen, session, shell, type MenuItemConstructorOptions } from "electron";
+import { app, BrowserWindow, dialog, ipcMain, Menu, netLog, protocol, screen, session, shell, type MenuItemConstructorOptions } from "electron";
 import { randomBytes } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { basename, join } from "node:path";
 import { CALLS, CHANNEL, EVENTS, type BridgeEvent } from "../shared/bridge";
+import { PAGE, RUN, type PageResult, type Step } from "../shared/self-check";
 import { bridge } from "./bridge";
 import { FOLDER_NAME } from "./move";
+import { readNetRecord, type NetRecord } from "./net-record";
 import { ORIGIN, respond, SCHEME } from "./scheme";
+import { checkOnDisk, makeReport, networkStep, placesIn, readPageResult, readyFolder, selfCheckAsked, TIME_LIMIT, writeReport, type Places } from "./self-check";
 import { settingsFile, type WindowPlace } from "./settings";
 
 const payload = join(__dirname, "app");
@@ -26,7 +29,8 @@ app.commandLine.appendSwitch("disable-features", "MediaRouter,OptimizationHints,
 
 /**
  * Spell check uses a dictionary that comes with the application, copied into the place the browser engine looks before
- * it starts, so it never fetches one. (On Windows the system's own spell checker is used and no file is needed.)
+ * it starts, so it never fetches one. Windows and Linux both read this dictionary; without it the engine would ask for
+ * one from the address set below, which is the application's own and holds none.
  */
 function placeDictionaries() {
   try {
@@ -38,19 +42,54 @@ function placeDictionaries() {
 }
 
 let window: BrowserWindow | null = null;
+const unseen = async (): Promise<never> => { throw new Error("Refused: the self-check opens no window."); };
 const ZOOMS = [0.75, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3];
 
+/**
+ * "Course Builder.exe" --self-check <folder>: the application checks itself and ends (self-check.ts). It keeps its
+ * courses and its own data inside <folder>, so a person's courses and settings are never read or changed, and it
+ * shows no window. The data folder is set before anything else is done, which is also what lets the check run while
+ * Course Builder is open.
+ */
+type Checking = { places: Places; started: number; ready: Step; refused: string[]; shown: boolean };
+const asked = selfCheckAsked(process.argv);
+let check: Checking | undefined;
+if (asked && "folder" in asked) {
+  const places = placesIn(asked.folder);
+  check = { places, started: Date.now(), ready: readyFolder(places), refused: [], shown: false };
+  if (check.ready.result === "pass") app.setPath("userData", places.data);
+}
+const checkAbout = () => ({
+  name: app.getName(), version: app.getVersion(), electron: process.versions.electron, chromium: process.versions.chrome, node: process.versions.node,
+  platform: process.platform, arch: process.arch, system: process.getSystemVersion(), packaged: app.isPackaged,
+});
+/** Writes the self-check's report and ends the application: code 0 when everything passed, 1 when anything did not. */
+function endSelfCheck(run: Checking, steps: Step[], outbound: number): never {
+  const report = makeReport(checkAbout(), run.places, run.started, steps, outbound, run.shown);
+  let written = true;
+  try { writeReport(run.places, report); } catch (error) { written = false; console.error(`The report could not be written: ${error instanceof Error ? error.message : String(error)}`); }
+  for (const step of steps) console.log(`${step.result === "pass" ? "passed" : "FAILED"}  ${step.step}: ${step.reason}`);
+  console.log(`${report.passed ? "The self-check passed" : "The self-check did not pass"}. ${written ? `The report is ${run.places.report}` : "No report was written"}.`);
+  app.exit(report.passed && written ? 0 : 1);
+  return process.exit(report.passed && written ? 0 : 1);
+}
+
+if (asked && "problem" in asked) { console.error(asked.problem); app.exit(2); }
+else if (check && check.ready.result === "fail") endSelfCheck(check, [check.ready], 0);
 // A second start shows the window that is already open, so one folder of courses is never open twice.
-if (!app.requestSingleInstanceLock()) app.quit(); else {
+else if (!app.requestSingleInstanceLock()) app.quit(); else {
   app.on("second-instance", () => { if (window) { if (window.isMinimized()) window.restore(); window.show(); window.focus(); } });
   placeDictionaries();
   void app.whenReady().then(start);
 }
 
 async function start() {
+  // The self-check's record of the engine's own network use starts before anything else does.
+  const recording = check ? await netLog.startLogging(check.places.record, { captureMode: "default" }).then(() => true, () => false) : false;
   const settings = settingsFile(app.getPath("userData"));
   await settings.load();
-  const usual = join(app.getPath("documents"), FOLDER_NAME);
+  // In a self-check the courses folder is the check's own, and the person's Documents folder is not asked for.
+  const usual = check ? check.places.courses : join(app.getPath("documents"), FOLDER_NAME);
   const place = () => ({ path: settings.get().coursesFolder ?? usual, usual: !settings.get().coursesFolder || settings.get().coursesFolder === usual });
   const send = (event: BridgeEvent) => { if (window && !window.isDestroyed()) window.webContents.send(EVENTS, event); };
 
@@ -64,7 +103,8 @@ async function start() {
     setPlace: path => settings.set({ coursesFolder: path === usual ? undefined : path }),
     about: { name: app.getName(), version: app.getVersion(), parts: [`Electron ${process.versions.electron}`, `Chromium ${process.versions.chrome}`] },
     closeReady: finishClosing,
-    windows: {
+    // A self-check shows nothing, so a call that would open one of the system's windows is refused instead.
+    windows: check ? { save: unseen, folder: unseen, show: unseen } : {
       async save(name) {
         const result = await dialog.showSaveDialog(window!, { title: "Save the course file", defaultPath: join(app.getPath("documents"), name), filters: [{ name: "Course files", extensions: ["json"] }], properties: ["showOverwriteConfirmation", "createDirectory"] });
         return result.canceled || !result.filePath ? undefined : result.filePath;
@@ -84,7 +124,11 @@ async function start() {
     kept: (course, file) => { try { return link.kept(course, file); } catch { return undefined; } },
     chosen: token => { const found = chosen.get(token); chosen.delete(token); return found && found.until > Date.now() ? found : undefined; },
   }));
-  here.webRequest.onBeforeRequest((details, callback) => callback({ cancel: !(ours(details.url) || details.url.startsWith("data:") || details.url.startsWith("devtools:")) }));
+  here.webRequest.onBeforeRequest((details, callback) => {
+    const cancel = !(ours(details.url) || details.url.startsWith("data:") || details.url.startsWith("devtools:"));
+    if (cancel) check?.refused.push(details.url);
+    callback({ cancel });
+  });
   const CLIPBOARD = new Set(["clipboard-read", "clipboard-sanitized-write"]);
   here.setPermissionRequestHandler((contents, permission, callback) => callback(CLIPBOARD.has(permission) && ours(contents.getURL())));
   here.setPermissionCheckHandler((_contents, permission, origin) => CLIPBOARD.has(permission) && `${origin}/`.startsWith(`${ORIGIN}/`));
@@ -117,18 +161,21 @@ async function start() {
   const onScreen = (at: WindowPlace) => at.x !== undefined && at.y !== undefined && screen.getAllDisplays().some(({ workArea }) => at.x! < workArea.x + workArea.width - 80 && at.x! + at.width > workArea.x + 80 && at.y! >= workArea.y - 10 && at.y! < workArea.y + workArea.height - 80);
   window = new BrowserWindow({
     width: kept?.width ?? 1280, height: kept?.height ?? 860, ...(kept && onScreen(kept) ? { x: kept.x, y: kept.y } : {}),
-    minWidth: 480, minHeight: 360, show: false, title: "Course Builder", backgroundColor: "#ffffff", icon: join(__dirname, "icon.png"),
+    minWidth: 480, minHeight: 360, show: false, title: "Course Builder", backgroundColor: "#ffffff",
+    // Windows draws an .ico best, in the title bar and on the taskbar; the installed program file itself is left as it came.
+    icon: join(__dirname, process.platform === "win32" ? "icon.ico" : "icon.png"),
     webPreferences: {
       preload: join(__dirname, "preload.cjs"), contextIsolation: true, sandbox: true, nodeIntegration: false, nodeIntegrationInSubFrames: false, nodeIntegrationInWorker: false,
       webSecurity: true, allowRunningInsecureContent: false, webviewTag: false, navigateOnDragDrop: false, spellcheck: true, devTools: !app.isPackaged,
     },
   });
   const own = window;
-  if (kept?.maximized) own.maximize();
+  if (kept?.maximized && !check) own.maximize();
   const zoom = (factor: number) => { own.webContents.setZoomFactor(factor); void settings.set({ zoom: factor }); };
   const step = (by: number) => { const now = own.webContents.getZoomFactor(), at = ZOOMS.reduce((best, value, index) => Math.abs(value - now) < Math.abs(ZOOMS[best] - now) ? index : best, 0); zoom(ZOOMS[Math.min(ZOOMS.length - 1, Math.max(0, at + by))]); };
   own.webContents.on("did-finish-load", () => own.webContents.setZoomFactor(settings.get().zoom ?? 1));
-  own.once("ready-to-show", () => own.show());
+  // A self-check never shows the window; if anything showed it, the check says so and does not pass.
+  if (check) own.on("show", () => { check.shown = true; }); else own.once("ready-to-show", () => own.show());
   const keepPlace = () => { if (own.isDestroyed() || own.isMinimized() || own.isFullScreen()) return; const { x, y, width, height } = own.getNormalBounds(); void settings.set({ window: { x, y, width, height, ...(own.isMaximized() ? { maximized: true } : {}) } }); };
   let placing: NodeJS.Timeout | undefined;
   for (const change of ["resize", "move", "maximize", "unmaximize"] as const) own.on(change as "resize", () => { clearTimeout(placing); placing = setTimeout(keepPlace, 400); });
@@ -172,6 +219,35 @@ async function start() {
     ] },
     { label: "&Help", submenu: [{ label: `&About ${app.getName()}`, click: () => send({ type: "about" }) }] },
   ];
-  Menu.setApplicationMenu(Menu.buildFromTemplate(menu));
-  await own.loadURL(`${ORIGIN}/`);
+  Menu.setApplicationMenu(check ? null : Menu.buildFromTemplate(menu));
+  if (!check) { await own.loadURL(`${ORIGIN}/`); return; }
+
+  // The self-check: the page writes and publishes a course with the builder's own code, and the disk is then looked at from here.
+  const run = check, steps: Step[] = [run.ready];
+  let page: PageResult = { steps: [] }, timer: NodeJS.Timeout | undefined;
+  try {
+    const stopped = new Promise<never>((_resolve, reject) => {
+      timer = setTimeout(() => reject(new Error(`It did not finish in ${TIME_LIMIT / 60000} minutes.`)), TIME_LIMIT);
+      own.webContents.once("render-process-gone", (_event, details) => reject(new Error(`The page stopped working (${details.reason}).`)));
+    });
+    await Promise.race([own.loadURL(`${ORIGIN}/${PAGE}`), stopped]);
+    page = readPageResult(await Promise.race([own.webContents.executeJavaScript(`window.${RUN}()`), stopped]));
+    steps.push(...page.steps);
+    if (!page.steps.length) steps.push({ step: "The page wrote and published a course", result: "fail", reason: "The page gave back no steps." });
+  } catch (error) {
+    steps.push({ step: "The page wrote and published a course", result: "fail", reason: `The page did not finish. ${error instanceof Error ? error.message : String(error)}` });
+  } finally { clearTimeout(timer); }
+  steps.push(...checkOnDisk(run.places, page));
+  await link.stop().catch(() => undefined);
+  let record: NetRecord | { problem: string };
+  try {
+    if (!recording) throw new Error("The record could not be started.");
+    await netLog.stopLogging();
+    record = readNetRecord(run.places.record);
+  } catch (error) { record = { problem: error instanceof Error ? error.message : String(error) }; }
+  const network = networkStep(run.refused, record);
+  const shown = run.shown || own.isVisible();
+  run.shown = shown;
+  steps.push(network.step, { step: "No window was shown", result: shown ? "fail" : "pass", reason: shown ? "The application's window was shown during the check." : "The application's window stayed hidden from start to finish." });
+  endSelfCheck(run, steps, network.outbound);
 }

@@ -35,12 +35,20 @@ export function useBuilder(): Builder {
   return value;
 }
 
-/** Move keyboard focus once the page has been redrawn: the first of these that is on the page. */
+/**
+ * Move keyboard focus once the page has been redrawn: the first of these that is on the page. Its start is brought
+ * into sight as well. The keyboard arriving does not move the page when part of a tall screen is already showing, so
+ * without this a lesson opened from far down the list of lessons would show its middle, not its title.
+ */
 export function focusSoon(...selectors: string[]) {
   requestAnimationFrame(() => requestAnimationFrame(() => {
     for (const selector of selectors) {
       const found = document.querySelector<HTMLElement>(selector);
-      if (found) { found.focus(); return; }
+      if (!found) continue;
+      found.focus();
+      const { top } = found.getBoundingClientRect();
+      if (top < 0 || top > window.innerHeight - 48) found.scrollIntoView({ block: "start" });
+      return;
     }
   }));
 }

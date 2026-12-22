@@ -11,6 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { deflateSync } from "node:zlib";
 import type { ElectronApplication, FileChooser, Frame, Page } from "playwright";
+import { readNetRecord } from "../../main/net-record.ts";
 
 export const desktop = join(dirname(fileURLToPath(import.meta.url)), "../..");
 export const repo = join(desktop, "..");
@@ -24,12 +25,32 @@ export const axePath = require.resolve("axe-core/axe.min.js");
 let steps = 0;
 const failures: string[] = [];
 export const stepCount = () => steps;
-/** One numbered step of the run. A step that fails stops the run: what follows would depend on it. */
+/** The longest one step may take. The slowest, the package checker, takes well under a minute. */
+const STEP_LIMIT = 4 * 60 * 1000;
+/** `work`, or a failure once `ms` have passed: a question to a page that has stopped answering never ends by itself. */
+export const within = <T>(ms: number, work: Promise<T>, late: string): Promise<T> => {
+  let timer: NodeJS.Timeout | undefined;
+  return Promise.race([work, new Promise<never>((_, fail) => { timer = setTimeout(() => fail(new Error(late)), ms); })]).finally(() => clearTimeout(timer));
+};
+/** The application the run has open now, so a step that never ends can say what state its window is in. */
+let open: Running | undefined;
+/** What the main process can say of its windows and its helper processes, when the page itself has stopped answering. */
+export const stateOf = (run: Running) => within(5000, run.app.evaluate(({ app, BrowserWindow }) => JSON.stringify({
+  windows: BrowserWindow.getAllWindows().map(one => ({ visible: one.isVisible(), minimized: one.isMinimized(), focused: one.isFocused(), crashed: one.webContents.isCrashed(), loading: one.webContents.isLoading(), zoom: one.webContents.getZoomFactor(), address: one.webContents.getURL() })),
+  processes: app.getAppMetrics().map(one => `${one.type}${one.serviceName ? ` ${one.serviceName}` : ""} ${one.pid}: ${Math.round(one.cpu.percentCPUUsage)}% of a processor, ${Math.round(one.memory.workingSetSize / 1024)} MB`),
+})), "the main process did not answer either").catch(error => `not known: ${error instanceof Error ? error.message : String(error)}`);
+/**
+ * One numbered step of the run. A step that fails stops the run: what follows would depend on it. So does a step that
+ * never ends, which is failed with what the main process can say about the window.
+ */
 export async function step<T>(name: string, work: () => Promise<T>): Promise<T> {
   steps++;
   const started = Date.now();
   try {
-    const result = await work();
+    const result = await within(STEP_LIMIT, work(), `The step did not finish in ${STEP_LIMIT / 60000} minutes.`).catch(async error => {
+      if (open && error instanceof Error && error.message.startsWith("The step did not finish")) error.message += `\n  The application: ${await stateOf(open)}`;
+      throw error;
+    });
     console.log(`ok ${String(steps).padStart(3)}  ${name}  (${Date.now() - started} ms)`);
     return result;
   } catch (error) {
@@ -61,31 +82,16 @@ export async function refusingProxy(): Promise<Watch> {
   return { port: address.port, asked, stop: () => new Promise(done => { server.closeAllConnections(); server.close(() => done()); }) };
 }
 
-/**
- * What the browser engine's own record of its network use (a net log) holds. `network` is every event that is a request,
- * a name looked up or a connection; what is left is housekeeping the engine does with no network at all, such as noting
- * that its cookie store exists.
- */
-export function readNetLog(path: string): { events: number; network: string[]; addresses: string[] } {
-  if (!existsSync(path)) throw new Error(`No net log was written at ${path}.`);
-  let text = readFileSync(path, "utf8").trim();
-  let log: { constants: { logEventTypes: Record<string, number>; logSourceType: Record<string, number> }; events: { type: number; source: { type: number }; params?: Record<string, unknown> }[] };
-  // A log the engine did not get to finish (the run that is stopped dead) has no closing brackets.
-  try { log = JSON.parse(text); } catch { text = text.replace(/,\s*$/, ""); log = JSON.parse(`${text}]}`); }
-  const names = Object.fromEntries(Object.entries(log.constants.logEventTypes).map(([name, id]) => [id, name]));
-  const sources = Object.fromEntries(Object.entries(log.constants.logSourceType).map(([name, id]) => [id, name]));
-  const NETWORK = /URL_REQUEST|REQUEST_ALIVE|HOST_RESOLVER|DNS_TRANSACTION|DNS_OVER|SOCKET|CONNECT_JOB|TRANSPORT_CONNECT|SSL|TCP_|UDP_|HTTP_STREAM|HTTP_TRANSACTION|HTTP2_SESSION|QUIC_SESSION(?!_POOL)|PROXY|PAC_|WEBSOCKET|WEB_TRANSPORT|CERT_VERIFIER|NETWORK_QUALITY|DOWNLOAD/;
-  const network: string[] = [], addresses = new Set<string>();
-  for (const event of log.events) {
-    const name = `${names[event.type] ?? event.type} (${sources[event.source?.type] ?? "?"})`;
-    if (NETWORK.test(name)) network.push(name);
-    for (const key of ["url", "host", "original_url", "group_id", "address"]) { const value = event.params?.[key]; if (typeof value === "string") addresses.add(value); }
-  }
-  return { events: log.events.length, network, addresses: [...addresses] };
-}
+/** The browser engine's own record of its network use, read by the same code the application's self-check uses. */
+export const readNetLog = readNetRecord;
 
 // ---- The application ----------------------------------------------------------------------------------------------
 export type Running = { app: ElectronApplication; page: Page; pid: number; errors: string[]; netLog: string };
+/**
+ * Every file of the player or the program's media that a page asked the application for and did not get, in any run.
+ * The application brings only the files it reads (scripts/build.mjs), so this must stay empty.
+ */
+export const notFound: string[] = [];
 export type Places = { data: string; courses: string; work: string };
 let launches = 0;
 
@@ -102,6 +108,7 @@ export async function start(places: Places, watch: Watch, more: string[] = []): 
   const page = await app.firstWindow();
   page.on("pageerror", error => errors.push(`page error: ${error.message}`));
   page.on("console", message => { if (message.type() === "error") errors.push(`console: ${message.text()}`); });
+  page.on("response", response => { if (response.status() >= 400 && /^course-builder:\/\/app\/(equity-toolkit-|course-copy\/|media\.json|toolkit-course\.json)/.test(response.url())) notFound.push(`${response.status()} ${response.url()}`); });
   await page.waitForSelector("#cb-title, .course-builder h1");
   await page.waitForSelector(".course-builder h2");
   // Windows the system would show are answered here, and what the application asks the system to open is written down.
@@ -117,7 +124,9 @@ export async function start(places: Places, watch: Watch, more: string[] = []): 
     shell.openPath = async (path: string) => { state.opened.push(path); return ""; };
     shell.openExternal = async (url: string) => { state.external.push(url); };
   });
-  return { app, page, pid: app.process().pid!, errors, netLog };
+  open = { app, page, pid: app.process().pid!, errors, netLog };
+  app.process().once("exit", () => { if (open?.app === app) open = undefined; });
+  return open;
 }
 type E2E = { save?: string; folder?: string; open?: string; opened: string[]; external: string[]; asked: string[] };
 export const system = (run: Running) => run.app.evaluate(() => (globalThis as unknown as { e2e: E2E }).e2e);

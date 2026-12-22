@@ -4,11 +4,14 @@
  * recordings and documents are fetched from the application; the author's own files come from this browser, where
  * they are kept with the course. Nothing is sent anywhere: the packages are downloaded.
  */
-import { courseFiles, KIT, packages, type Kit, type KitName } from "@/lib/courses/engine/packages";
-import type { Course } from "@/lib/courses/schema";
+import { APPLICATIONS, applicationOf, courseFiles, KIT, packages, type Kit, type KitName } from "@/lib/courses/engine/packages";
+import { homeFor, type Course } from "@/lib/courses/schema";
 import { crc32, zipAsync, type AsyncZipTools } from "@/scripts/courses/package/zip";
+import { forPackages, toFile, type CourseFile, type Draft } from "./draft";
+import type { PublishFolder } from "./host";
 import { inFileName, isInFile } from "./in-file";
 import type { Look } from "./look";
+import { downloadParts, fileName, type CourseStore } from "./store";
 
 /** In the browser, a zip is compressed with CompressionStream and checked with a small CRC-32 table. */
 export const BROWSER_ZIP: AsyncZipTools = {
@@ -105,3 +108,59 @@ export function packageFailure(error: unknown, what: "web" | "scorm"): string {
 
 /** A package's name, from the course file's name: "meeting-a-new-colleague". */
 export const packageId = (courseFileName: string) => courseFileName.replace(/\.course\.json$/, "").replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") || "course";
+
+/** A course that can be published: as its packages carry it, as its course file holds it, and the names of its three files. */
+export type Ready = { course: Course; file: CourseFile; names: { web: string; scorm: string; course: string } };
+
+/**
+ * The course as it will be published, or why it cannot be. It is checked as the command line checks it: the Toolkit
+ * course with its worksheets, any other course on its own.
+ */
+export function readyToPublish(draft: Draft): ({ ok: true } & Ready) | { ok: false; problem: string } {
+  const checked = forPackages(draft);
+  if (!checked.ok) return checked;
+  const file = toFile(draft);
+  const course = fileName(file.course.title), name = packageId(course);
+  return { ok: true, course: checked.course, file, names: { web: `${name}-web.zip`, scorm: `${name}-scorm12.zip`, course } };
+}
+
+/** One published file: its name, its size in bytes, and what it is for, in words an author reads. */
+export type PublishedFile = { kind: "web" | "scorm" | "course"; name: string; bytes: number; use: string };
+export type PublishedCourse =
+  | { ok: true; files: PublishedFile[]; /** Files the course names that are not kept with it. */ absent: string[] }
+  /** `make`: the packages could not be made. `write`: they could not all be written into the folder. */
+  | { ok: false; stage: "make" | "write"; error: unknown };
+
+/**
+ * Publishes a course into a folder: the web copy, the TrainLink file (SCORM 1.2) and the course file, in that order.
+ * The Publish window and the application's own self-check (desktop/renderer/self-check.ts) both publish through here,
+ * so what the self-check proves is what an author gets.
+ */
+export async function publishInto(ready: Ready, { id, store, into, fetch: get, progress = () => {} }: {
+  /** The course's id where it is kept. */
+  id: string; store: CourseStore; into: PublishFolder; fetch: Fetch;
+  /** Told what is happening, in words for the live region. */
+  progress?: (words: string, stage: "making" | "writing") => void;
+}): Promise<PublishedCourse> {
+  let made: Made, kept: Awaited<ReturnType<CourseStore["listFiles"]>>;
+  try {
+    kept = await store.listFiles(id);
+    made = await makePackages({
+      id: packageId(ready.names.course), course: ready.course, look: ready.file.look, home: homeFor(ready.course), files: Object.fromEntries(kept.map(item => [item.file, item.data])),
+      fetch: get, progress: words => progress(words, "making"),
+    });
+  } catch (error) { return { ok: false, stage: "make", error }; }
+  try {
+    progress("Writing the files into the folder…", "writing");
+    await into.write(ready.names.web, made.web);
+    await into.write(ready.names.scorm, made.scorm);
+    const parts = await downloadParts(id, ready.file, kept);
+    await into.write(ready.names.course, parts.parts);
+    const application = APPLICATIONS[applicationOf(ready.file.course)].name;
+    return { ok: true, absent: parts.absent, files: [
+      { kind: "web", name: ready.names.web, bytes: made.web.length, use: "The web copy. Unzip it and open index.html to see the course in a browser, or put its files on any web server." },
+      { kind: "scorm", name: ready.names.scorm, bytes: made.scorm.length, use: "The TrainLink file (SCORM 1.2). Add it to a learning system such as TrainLink as it is, without unzipping it." },
+      { kind: "course", name: ready.names.course, bytes: parts.size, use: `The course file. It is what ${application} takes in, and it opens in Course Builder again at any time.` },
+    ] };
+  } catch (error) { return { ok: false, stage: "write", error }; }
+}

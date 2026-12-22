@@ -12,6 +12,8 @@ data/workforce/work/
 output/
 # Course packages written by npm run course:export.
 dist/
+# The Windows delivery of Course Builder, written by npm run desktop:package.
+desktop/out/
 # Compiled from browser/ by scripts/browser/build.mjs (npm prebuild, predev and the tests). Edit the TypeScript there.
 public/ask-voice/capture-worklet.js
 public/ask-voice/playback-worklet.js

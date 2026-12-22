@@ -50,8 +50,9 @@ describe("publishing the Equity Analysis Toolkit course from the builder", () =>
     const checked = forPackages(opened.draft);
     expect(checked.ok && homeFor(checked.course)).toBe("/learn/equity-toolkit");
     expect(homeFor(newCourse("A course of our own").course)).toBe("");
-    const builder = readFileSync("components/course-builder/builder.tsx", "utf8");
-    expect(builder).toMatch(/makePackages\(\{[^}]*home: homeFor\(checked\.course\)/);
+    // The Publish window publishes through publishInto, which is where the question is asked (publish.ts).
+    expect(readFileSync("components/course-builder/builder.tsx", "utf8")).toMatch(/publishInto\(ready, /);
+    expect(readFileSync("lib/courses/builder/publish.ts", "utf8")).toMatch(/makePackages\(\{[^}]*home: homeFor\(ready\.course\)/);
     expect(readFileSync("scripts/courses/export.ts", "utf8")).toMatch(/\?\.page \?\? homeFor\(course\)/);
   });
 
