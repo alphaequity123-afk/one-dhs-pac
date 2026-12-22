@@ -828,7 +828,7 @@ function cssLength(value: string, { root = 16, container = 1160, viewport = 1440
 }
 /** The declarations of the first rule of rise.css with exactly this selector, outside any @media block. */
 function riseRule(selector: string) {
-  const top = look.replace(/@media[^{]*\{(?:[^{}]*\{[^}]*\})*\s*\}/g, "");
+  const top = look.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@media[^{]*\{(?:[^{}]*\{[^}]*\})*\s*\}/g, "");
   const found = new RegExp(`(?:^|\\n)${selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\{([^}]*)\\}`).exec(top);
   if (!found) throw new Error(`rise.css has no rule for ${selector}`);
   return Object.fromEntries(found[1].split(";").map(d => d.trim()).filter(Boolean).map(d => [d.slice(0, d.indexOf(":")).trim(), d.slice(d.indexOf(":") + 1).trim()]));
@@ -849,6 +849,76 @@ describe("words that fit the page, at any width and with the reader's own spacin
     // line, without a hyphen, instead of running out of it.
     expect(riseRule("html.rise :is(.rz-shell, .rz-cover)")["overflow-wrap"]).toBe("break-word");
     expect(look).not.toMatch(/hyphens:\s*auto/);
+  });
+
+  it("sizes every word of the course in rem, so it grows with the text size a reader sets in the browser", () => {
+    // A reader who sets a larger text size in the browser changes the root size; sizes in px stayed as they were. Every
+    // font size in rise.css, plain or inside clamp(), is now in rem: at the usual 16px it is the same number of pixels
+    // as before, and at 32px it is larger.
+    const sizes = [...look.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/font-size: ([^;]+);/g)].map(m => m[1]);
+    expect(sizes.length).toBeGreaterThan(50);
+    for (const size of sizes) {
+      expect(size).not.toMatch(/\dpx/);
+      expect(cssLength(size, { root: 32 }), size).toBeGreaterThan(cssLength(size, { root: 16 }));
+    }
+    // The widths that hold words grow with them: the reading column (760px at 16px) and the list of lessons (280px at
+    // 16px; with larger text it widens, to at most 40% of the window).
+    const widths = riseRule("html.rise");
+    expect(cssLength(widths["--rz-column"])).toBe(760);
+    expect(cssLength(widths["--rz-column"], { root: 32 })).toBe(1520);
+    for (const viewport of [961, 1024, 1440]) expect(cssLength(widths["--rz-side"], { viewport })).toBe(280);
+    expect(cssLength(widths["--rz-side"], { root: 32, viewport: 1440 })).toBe(560);
+    expect(cssLength(widths["--rz-side"], { root: 32, viewport: 1024 })).toBeCloseTo(409.6, 5);
+    expect(look).toMatch(/\n\.rz-deck \{ width: min\(23\.75rem, 100%\);/);
+    expect(look).toMatch(/\n\.rz-piles \{[^}]*minmax\(min\(100%, 11\.25rem\), 1fr\)/);
+    expect(look).toMatch(/\n\.rz-cards \{[^}]*minmax\(min\(100%, 13\.75rem\), 1fr\)/);
+    // The lesson's title on a 320px screen: 28px at 16px; with text twice as large it is 48px, never smaller than the
+    // lesson's text (36px).
+    const title = riseRule("html.rise .rz-head h1")["font-size"];
+    expect(cssLength(title, { root: 32, container: 320, viewport: 320 })).toBe(48);
+  });
+
+  it("gives the player's own parts inside the course the sizes style.css gives them, in rem", () => {
+    // The recordings' controls, "Show" and "Hide" and the skip link are sized in px in style.css, which One DHS shares
+    // and which stays as it is. rise.css gives them the same sizes in rem inside the course.
+    const player = readFileSync("public/equity-toolkit-player/style.css", "utf8");
+    const px = (rule: RegExp) => {
+      const found = rule.exec(player);
+      expect(found, String(rule)).not.toBeNull();
+      return Number(found![1]);
+    };
+    const inCourse = "html.rise :is(.rz-shell, .rz-cover) ";
+    const pairs: Array<[RegExp, string]> = [
+      [/\nbody\{[^}]*font:400 (\d+)px/, "html.rise .skip"],
+      [/\n\.eyebrow\{[^}]*font-size:(\d+)px/, `${inCourse}.eyebrow`],
+      [/\n\.rec-title\{[^}]*font-size:(\d+)px/, `${inCourse}.rec-title`],
+      [/\n\.rec-length\{[^}]*font-size:(\d+)px/, `${inCourse}:is(.rec-length, .rec-time, .rec-speed, .rec-status)`],
+      [/\n\.rec-time\{[^}]*font-size:(\d+)px/, `${inCourse}:is(.rec-length, .rec-time, .rec-speed, .rec-status)`],
+      [/\n\.rec-speed\{[^}]*font-size:(\d+)px/, `${inCourse}:is(.rec-length, .rec-time, .rec-speed, .rec-status)`],
+      [/\n\.rec-status\{[^}]*font-size:(\d+)px/, `${inCourse}:is(.rec-length, .rec-time, .rec-speed, .rec-status)`],
+      [/\n\.rec summary\{[^}]*font-size:(\d+)px/, `${inCourse}.rec summary`],
+      [/\n\.rec-words\{[^}]*font-size:(\d+)px/, `${inCourse}.rec-words`],
+      [/\nsummary:after\{[^}]*font-size:(\d+)px/, `${inCourse}summary::after`],
+      [/\nsmall,\.muted\{[^}]*font-size:(\d+)px/, `${inCourse}:is(small, .muted)`],
+    ];
+    for (const [rule, selector] of pairs) expect(cssLength(riseRule(selector)["font-size"]), selector).toBe(px(rule));
+    // Up to 760px wide style.css makes the page's text and the eyebrows a size smaller; so does rise.css.
+    const narrow = /@media\(max-width:760px\)\{\n[^@]*/.exec(player)?.[0] ?? "";
+    const riseNarrow = /@media \(max-width: 760px\) \{([^@]*)\n\}/.exec(look)?.[1] ?? "";
+    expect(cssLength(/html\.rise \.skip \{ font-size: ([^;]+);/.exec(riseNarrow)?.[1] ?? "")).toBe(Number(/body\{font-size:(\d+)px\}/.exec(narrow)?.[1]));
+    expect(cssLength(/\.eyebrow \{ font-size: ([^;]+);/.exec(riseNarrow)?.[1] ?? "")).toBe(Number(/\.eyebrow\{font-size:(\d+)px/.exec(narrow)?.[1]));
+  });
+
+  it("makes room for text twice as large instead of running off a 320px screen", () => {
+    // Checked in a browser at 1440, 640 and 320px wide with the root size at 200%: every lesson, every flip card turned,
+    // every tab, step and accordion open, the list of lessons open. These rules are what keeps it so.
+    expect(riseRule("html.rise :is(.rz-shell, .rz-cover) .rec-row")["flex-wrap"]).toBe("wrap");
+    const shrink = /\nhtml\.rise :is\(\.rz-shell, \.rz-cover\) :is\(([^{]*)\) \{ overflow-wrap: anywhere; \}/.exec(look)?.[1] ?? "";
+    for (const part of ["summary", ".rz-option", ".rz-list a", ".rz-tabs [role=\"tab\"]", ".rz-pile button", ".rz-lesson-nav a"]) expect(shrink.split(", "), part).toContain(part);
+    expect(riseRule(".rz-lesson-nav")["grid-template-columns"]).toBe("minmax(0, 1fr)");
+    expect(look).toMatch(/@media \(max-width: 767px\) \{[^@]*\n {2}\.rz-stage \{ grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\); \}/);
+    expect(riseRule("html.rise .rz-impact :is(ul, ol)")["max-width"]).toBe("100%");
+    expect(riseRule("html.rise .rz-hero h1")["max-width"]).toBe("min(12em, 100%)");
   });
 });
 
