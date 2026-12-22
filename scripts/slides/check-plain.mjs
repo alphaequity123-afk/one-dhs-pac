@@ -179,7 +179,9 @@ console.log("Every screen, at the usual size");
 {
   const { context, page, problems } = await open();
   const titles = [];
+  let screens = 0;
   await everyScreen(page, async name => {
+    screens++;
     await page.mouse.move(0, 0);
     await page.waitForTimeout(300);
     await shot(page, name);
@@ -192,7 +194,7 @@ console.log("Every screen, at the usual size");
   ok(await page.frameLocator(".sb-preview-area iframe").locator("main").getByText("Welcome to the example course").count(), "the preview plays the course from its first slide");
   same(problems, [], "the page reports nothing wrong on any screen");
   await context.close();
-  log(`${TABS.length + 6} screens: axe finds nothing, nothing scrolls sideways, no words cut off`);
+  log(`${screens} screens: axe finds nothing, nothing scrolls sideways, no words cut off`);
 }
 
 console.log("Every screen at 200% zoom, and with text alone twice as large");
