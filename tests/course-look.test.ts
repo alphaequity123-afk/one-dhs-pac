@@ -1,15 +1,15 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { runInNewContext } from "node:vm";
 import { afterAll, describe, expect, it } from "vitest";
-import { compileSource } from "../scripts/browser/build.mjs";
 import { courseFiles, coursePackages, exportCourse, readSource } from "../scripts/courses/export";
 import { page } from "../scripts/courses/package/page";
-import { apply, FILE_FORMAT, newCourse, openFile, toCourse, toFile, type Action, type Draft } from "@/lib/courses/builder/draft";
+import { apply, FILE_FORMAT, newCourse, openFile, starterBlock, toCourse, toFile, type Action, type Draft } from "@/lib/courses/builder/draft";
+import { KINDS, type Field } from "@/lib/courses/builder/kinds";
 import { backgroundCss, hasBackgrounds, lookProblems, readCourseFile } from "@/lib/courses/builder/look";
 import { previewDocument } from "@/lib/courses/builder/preview";
 import type { Course } from "@/lib/courses/schema";
+import { openPlayer, smallCourse } from "./course-player-page";
 
 /**
  * A course written in the course builder keeps its look (block backgrounds and cover) in the builder's preview, in
@@ -75,6 +75,14 @@ describe("exporting a course written in the builder", () => {
     expect([web.path, scorm.path]).toEqual([join(base, "out/meeting-a-new-colleague-web.zip"), join(base, "out/meeting-a-new-colleague-scorm12.zip")]);
   });
 
+  it("exports both packages of a course whose lessons have no spoken introduction", () => {
+    // New lessons start without one (owner decision), so this course has none.
+    expect(file.course.lessons.map(lesson => "introduction" in lesson)).toEqual([false, false]);
+    const [web, scorm] = exportCourse(path, { base, out: join(base, "silent") });
+    for (const zip of [web, scorm]) expect(statSync(zip.path).size).toBeGreaterThan(1000);
+    expect(coursePackages(path, base).web.some(entry => /introduction/.test(entry.name))).toBe(false);
+  });
+
   it("exports a course with no coloured block exactly as a course on its own", () => {
     // A course opened on its own has every block on white.
     const opened = openFile(toCourse(written()));
@@ -122,29 +130,8 @@ describe("exporting a course written in the builder", () => {
   });
 });
 
-/** The player's script run against a small stand-in for the page, returning what it draws for one address. */
-function draw(course: unknown, look: unknown, hash: string): string {
-  const drawn = new Map<string, Record<string, unknown>>();
-  const element = (): Record<string, unknown> => ({
-    innerHTML: "", textContent: "", hidden: false, open: false, scrollTop: 0, clientHeight: 0, style: {}, dataset: {},
-    classList: { toggle() {}, add() {}, remove() {}, contains: () => false },
-    addEventListener() {}, setAttribute() {}, removeAttribute() {}, getAttribute: () => null, focus() {}, scrollIntoView() {}, close() {},
-    querySelector: () => element(), querySelectorAll: () => [], closest: () => null, matches: () => false, getBoundingClientRect: () => ({ top: 0 }),
-  });
-  const document = {
-    title: "",
-    querySelector: (selector: string) => { if (!drawn.has(selector)) drawn.set(selector, element()); return drawn.get(selector); },
-    querySelectorAll: () => [],
-  };
-  const context: Record<string, unknown> = {
-    COURSE: course, COURSE_LOOK: look, document, location: { hash },
-    history: { replaceState() {}, scrollRestoration: "auto" }, localStorage: { getItem: () => null, setItem() {} },
-    matchMedia: () => ({ matches: false }), addEventListener() {}, scrollTo() {}, confirm: () => false,
-  };
-  context.window = context;
-  runInNewContext(compileSource(readFileSync("browser/equity-toolkit-player/app.ts", "utf8"), "app.ts"), context);
-  return String(drawn.get("#view")?.innerHTML);
-}
+/** What the player draws for one address (tests/course-player-page.ts). */
+const draw = (course: unknown, look: unknown, hash: string) => openPlayer({ course, look, hash }).view();
 
 describe("the player draws the look it is given", () => {
   const course = file.course;
@@ -181,5 +168,124 @@ describe("the player draws the look it is given", () => {
     // The export's page takes the same two parts: the look before the player, and the style.
     const copied = page({ id: "a", course, site: { name: "One DSD", organization: "Disability Services Division", address: "https://example.org" }, home: "", scorm: false, look: true });
     expect(copied).toContain('<script src="course-copy/look.js"></script>');
+  });
+});
+
+describe("the player draws every block as the builder describes it", () => {
+  const one = (block: unknown, extra: Record<string, unknown> = {}) => {
+    const course = smallCourse(extra);
+    return draw({ ...course, lessons: [{ ...course.lessons[1], blocks: [block] }] }, undefined, "#lesson-1");
+  };
+
+  it("draws a text block's words under the heading", () => {
+    const html = one({ kind: "text", heading: "Before the first day", intro: "Two things help most.", paragraphs: ["Say hello.", "Show the way."] });
+    expect(html).toContain("<h2>Before the first day</h2><p>Two things help most.</p><p>Say hello.</p><p>Show the way.</p>");
+  });
+
+  it("draws a key message as a paragraph of its own, and a quotation with who said it", () => {
+    const statement = one({ kind: "statement", text: "Ask before you assume." });
+    expect(statement).toContain('<p class="statement">Ask before you assume.</p>');
+    expect(statement).not.toContain("<blockquote");
+    const quote = one({ kind: "quote", text: "We learn by asking.", who: "A colleague" });
+    expect(quote).toContain('<figure class="quote"><blockquote>We learn by asking.</blockquote><figcaption>A colleague</figcaption></figure>');
+  });
+
+  /**
+   * Every part the block library offers an author (lib/courses/builder/kinds.ts) is given a value of its own in the
+   * builder's starter block, and that value must reach the page.
+   */
+  it("shows every part an author can write, for every kind of block", () => {
+    let count = 0;
+    const mark = () => `Part${String(++count).padStart(3, "0")}x`;
+    type Shown = { text: string; field: string; full?: boolean };
+    const fill = (fields: Field[], value: Record<string, unknown>, shown: Shown[], at: string) => {
+      for (const field of fields) {
+        const name = `${at}.${field.key}`;
+        switch (field.type) {
+          case "line": case "area": { const text = mark(); value[field.key] = text; shown.push({ text, field: name }); break; }
+          case "lines": { const items = [mark(), mark()]; value[field.key] = items; for (const text of items) shown.push({ text, field: name }); break; }
+          case "list": {
+            const items = (value[field.key] as Record<string, unknown>[] | undefined)?.length ? value[field.key] as Record<string, unknown>[] : [field.starter()];
+            value[field.key] = items.map((item, i) => { const next = { ...item }; fill(field.fields, next, shown, `${name}[${i}]`); return next; });
+            break;
+          }
+          case "number": {
+            if (field.key === "pages") { value.pages = 7; shown.push({ text: "7 pages", field: name }); }
+            // The step of the analysis tool: a course that carries the worksheet opens it in the page.
+            else if (field.key === "toolStep") { value.toolStep = 4; shown.push({ text: 'href="#analysis-4"', field: name, full: true }); }
+            else throw new Error(`No check for the number ${name}.`);
+            break;
+          }
+          case "choice": { value[field.key] = field.options[0]; shown.push({ text: `Download the ${field.options[0]} version`, field: name }); break; }
+          case "address": { const href = `/${mark().toLowerCase()}`; value[field.key] = href; shown.push({ text: `href="${href}"`, field: name, full: at.endsWith("useAtWork") ? false : undefined }); break; }
+          case "photo": { const alt = mark(); value.photo = { ...(value.photo as object), alt }; shown.push({ text: `alt="${alt}"`, field: name }); break; }
+          case "recording": {
+            const title = mark(), words = mark();
+            value.recording = { ...(value.recording as object), title, transcript: [words] };
+            shown.push({ text: title, field: `${name}.title` }, { text: `<p>${words}</p>`, field: `${name}.transcript` });
+            break;
+          }
+          case "mark": { shown.push({ text: 'data-good="1"', field: name }); break; }
+          case "category": { value.category = 1; shown.push({ text: 'data-answer="1"', field: name }); break; }
+          case "portrait": { value.cast = 3; shown.push({ text: "/equity-toolkit-player/images/C3.webp", field: name }); break; }
+          default: field satisfies never;
+        }
+      }
+    };
+    for (const entry of KINDS) {
+      const block = { ...starterBlock(entry.kind, "part") } as Record<string, unknown>;
+      const shown: Shown[] = [];
+      fill(entry.fields, block, shown, entry.kind);
+      const plain = one(block), withWorksheet = one(block, { full: { stages: [] } });
+      for (const part of shown) {
+        if (part.full !== true) expect(plain, `${part.field} on a page`).toContain(part.text);
+        if (part.full === true) expect(withWorksheet, `${part.field} in a course with the worksheet`).toContain(part.text);
+      }
+      if (entry.kind === "continue") expect(plain).toContain(">Continue</button>");
+    }
+    expect(count).toBeGreaterThan(40);
+  });
+});
+
+describe("the player draws the cover the author laid out", () => {
+  const cover = { base: "/course-media/photos/welcome", alt: "Two colleagues talk over coffee.", width: 3840, height: 2560 };
+  const layout = (coverLayout?: string, extra: Record<string, unknown> = { cover }) => draw(smallCourse({ ...extra, ...(coverLayout ? { coverLayout } : {}) }), undefined, "#overview");
+
+  it("puts the photograph beside the title unless the author chose otherwise", () => {
+    for (const html of [layout(), layout("beside")]) {
+      expect(html).toContain('<section class="cover cover-beside"><div class="cover-copy">');
+      expect(html).toMatch(/<\/div><img class="hero" [^>]*sizes="\(max-width: 960px\) 100vw, 60vw"[^>]*><\/section>/);
+    }
+  });
+
+  it("puts the photograph across the top, with the title below it", () => {
+    const html = layout("above");
+    expect(html).toMatch(/<section class="cover cover-above"><img class="hero" [^>]*sizes="100vw"[^>]*><div class="cover-copy">/);
+    expect(html).toContain('alt="Two colleagues talk over coffee."');
+  });
+
+  it("shows no picture when the author chose none, or the course has none", () => {
+    for (const html of [layout("none"), layout(undefined, {}), layout("above", {})]) {
+      expect(html).toContain('<section class="cover cover-none"><div class="cover-copy">');
+      expect(html).not.toContain("<img");
+      expect(html).toContain("<h1>Meeting a new colleague</h1>");
+    }
+  });
+
+  it("stacks every layout in one column on a narrow screen", () => {
+    const style = readFileSync("public/equity-toolkit-player/style.css", "utf8");
+    expect(style).toContain(".cover.cover-above,.cover.cover-none{display:block}");
+    // The layout beside the title stacks as it always has.
+    expect(style).toContain(" .cover,.briefhero{display:flex;flex-direction:column-reverse;align-items:stretch}");
+  });
+});
+
+describe("a lesson without a spoken introduction", () => {
+  it("has no recording at its top, and one where the lesson has it", () => {
+    const course = smallCourse();
+    const silent = draw(course, undefined, "#lesson-1");
+    expect(silent).not.toContain('class="rec"');
+    expect(silent).toContain("<h1>First lesson</h1>");
+    expect(draw(course, undefined, "#lesson-2")).toContain('data-rec="second:introduction"');
   });
 });

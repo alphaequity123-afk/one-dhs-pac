@@ -11,28 +11,49 @@
  * course and saving it again changes nothing. See docs/COURSE-BUILDER.md.
  */
 import { z } from "zod";
-import { course as courseSchema, photo as photoSchema, type Block, type Course, type Lesson, type Photo, type Recording } from "@/lib/courses/schema";
-import { FILE_FORMAT, readCourseFile, type Background, type Look } from "./look";
+import { course as courseSchema, photo as photoSchema, picture as pictureSchema, pictureAddress, type Block, type Course, type Cover, type Lesson, type Recording } from "@/lib/courses/schema";
+import { fileEntries, missingProblem, type FileEntry, type InFile } from "./in-file";
+import { FILE_FORMAT, FILE_VERSION, readCourseFile, type Background, type Look } from "./look";
+import { copyNote, readNotes, readReview, writeNotes, type Note, type Notes, type Review } from "./notes";
 
 export { BACKGROUNDS, FILE_FORMAT, type Background } from "./look";
+export type { Note, Notes, Review } from "./notes";
 export type Kind = Block["kind"];
 
-/** A block in the working copy: `key` names it while the builder is open and is never saved. */
-export type DraftBlock = { key: string; background: Background; block: Block };
-export type DraftLesson = Omit<Lesson, "blocks"> & { blocks: DraftBlock[] };
+/**
+ * A block in the working copy: `key` names it while the builder is open and is never saved. Its background and its
+ * notes for authors travel with it; neither is part of the course.
+ */
+export type DraftBlock = { key: string; background: Background; block: Block; notes?: Note[] };
+/** A lesson in the working copy, with its notes for authors beside it. toCourse() leaves the notes out. */
+export type DraftLesson = Omit<Lesson, "blocks"> & { blocks: DraftBlock[]; notes?: Note[] };
 export type DraftCourse = Omit<Course, "lessons"> & { lessons: DraftLesson[] };
 export type Draft = {
   course: DraftCourse;
   /** The lessons' order when a course with a step-to-lesson table was opened, to notice when that table needs review. */
   openedOrder?: string[];
+  /** A copy sent for review: its words stay as they are, and notes can be added (notes.ts). */
+  review?: Review;
 };
 
-/** What the builder saves and opens: the course, and the look beside it. */
+/**
+ * What the builder saves and opens: the course, the look beside it, and the files the author added. `id` names the
+ * course among the courses kept in this browser (lib/courses/builder/store.ts); a file without one is given one when
+ * it is opened. Version 1 had no `media`. A course kept in this browser keeps its files beside the course file, in the
+ * store, so `media` is filled only in the file a person downloads.
+ */
 export type CourseFile = {
   format: typeof FILE_FORMAT;
-  version: 1;
+  version: 1 | 2;
+  id?: string;
   course: Course;
   look: Look;
+  /** The files the course uses, by their name under /course-media/in-file/, each in base64 (in-file.ts). */
+  media?: Record<string, FileEntry>;
+  /** Notes for authors, lesson by lesson and in step with each lesson's blocks (notes.ts). Never part of the course. */
+  notes?: Notes;
+  /** Present in a copy made for review (notes.ts). */
+  review?: Review;
 };
 
 /** Where a picture, recording or download will be once somebody adds the file. The checks list names each one. */
@@ -79,6 +100,11 @@ export const STARTER = {
   linkLabel: "Name of the link",
   sourceTitle: "Name of the source",
   sourceNote: "Say what a person will find there.",
+  // Words the starting patterns begin with (patterns.ts).
+  opening: "Say what this lesson is about, and why it matters in a person's work.",
+  lessonOutcome: "Name one thing a person can do after this lesson.",
+  step: "Write a step a person can take.",
+  workText: "Describe a situation at work where a person could use this lesson.",
 } as const;
 const STARTERS = new Set<string>(Object.values(STARTER));
 export const isStarter = (value: unknown) => typeof value === "string" && STARTERS.has(value.trim());
@@ -90,11 +116,13 @@ export const estimateSeconds = (transcript: string[]) =>
 
 const slug = (value: string) => value.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
 
-function nextKey(draft: Draft): string {
+/** New keys for blocks, after the highest the working copy has. */
+function newKeys(draft: Draft, count: number): string[] {
   let highest = 0;
   for (const lesson of draft.course.lessons) for (const entry of lesson.blocks) highest = Math.max(highest, Number(entry.key.slice(1)) || 0);
-  return `b${highest + 1}`;
+  return Array.from({ length: count }, (_, i) => `b${highest + 1 + i}`);
 }
+const nextKey = (draft: Draft) => newKeys(draft, 1)[0];
 
 function lessonId(draft: Draft, title: string): string {
   const base = slug(title) || "lesson";
@@ -104,7 +132,8 @@ function lessonId(draft: Draft, title: string): string {
   return id;
 }
 
-const plannedRecording = (title: string, name: string): Recording =>
+/** A recording that is still to be made: its words come first, and the checks list names it until a file is chosen. */
+export const plannedRecording = (title: string, name: string): Recording =>
   ({ title, src: `${TO_ADD}audio/${name}.mp3`, seconds: 1, transcript: [STARTER.transcript] });
 
 /** A new block of each kind, with starter words, already fitting the format. `name` makes its file addresses unique. */
@@ -137,13 +166,90 @@ export function starterBlock(kind: Kind, name: string): Block {
   }
 }
 
-function starterLesson(draft: Draft, title: string, section: string): DraftLesson {
+/**
+ * Kinds whose parts carry over from one to another: Panels, Tabs and Steps; Text and Numbered list (paragraphs and
+ * points); Key message, Quotation and Note. A block changes only within its own family (`changeKind`).
+ */
+const FAMILIES: Kind[][] = [["accordion", "tabs", "process"], ["text", "numbered"], ["statement", "quote", "note"]];
+export const changesFor = (kind: Kind): Kind[] => FAMILIES.find(family => family.includes(kind))?.filter(other => other !== kind) ?? [];
+
+type Panel = { label?: string; title?: string; body: string };
+const panelsOf = (block: Block): Panel[] | undefined =>
+  block.kind === "accordion" || block.kind === "tabs" ? block.items : block.kind === "process" ? block.steps : undefined;
+const common = (block: Block) => {
+  const { heading, intro } = block as { heading?: string; intro?: string };
+  return { ...(heading !== undefined ? { heading } : {}), ...(intro !== undefined ? { intro } : {}) };
+};
+
+/** What a block becomes as another kind of its family, and the words that will not carry over and the parts that start new. */
+export function changeKind(block: Block, kind: Kind): { block: Block; lost: string[]; added: string[] } | undefined {
+  if (!changesFor(block.kind).includes(kind)) return undefined;
+  const lost: string[] = [], added: string[] = [];
+  const panels = panelsOf(block);
+  if (panels) {
+    const name = block.kind === "tabs" ? "Tab" : block.kind === "process" ? "Step" : "Panel";
+    if (kind === "accordion") {
+      const items = panels.map((panel, i) => {
+        const title = panel.label ?? panel.title ?? `${name} ${i + 1}`;
+        if (panel.label && panel.title && panel.title !== panel.label) lost.push(`The heading inside ${name.toLowerCase()} ${i + 1}: “${panel.title}”`);
+        return { title, body: panel.body };
+      });
+      return { block: { kind, ...common(block), items }, lost, added };
+    }
+    // To Tabs or Steps: a panel's heading becomes the name on its button. Tabs and Steps have the same parts.
+    const items: Panel[] = block.kind === "accordion" ? panels.map(panel => ({ label: panel.title!, body: panel.body })) : panels.map(panel => ({ ...panel }));
+    if (items.length < 2) {
+      items.push(kind === "tabs" ? { label: STARTER.tabLabel, body: STARTER.body } : { title: STARTER.stepTitle, body: STARTER.body });
+      added.push(kind === "tabs" ? "A second tab, with starter words to replace" : "A second step, with starter words to replace");
+    }
+    return { block: kind === "tabs" ? { kind, ...common(block), items } : { kind: "process", ...common(block), steps: items }, lost, added };
+  }
+  if (block.kind === "text" && kind === "numbered") {
+    if (block.intro) lost.push(`The words under the heading: “${block.intro}”`);
+    return { block: { kind, ...(block.heading !== undefined ? { heading: block.heading } : {}), items: [...block.paragraphs] }, lost, added };
+  }
+  if (block.kind === "numbered" && kind === "text") return { block: { kind, ...common(block), paragraphs: [...block.items] }, lost, added };
+  if (block.kind === "statement" || block.kind === "quote" || block.kind === "note") {
+    if (block.kind === "quote") lost.push(`Who said it: “${block.who}”`);
+    if (block.kind === "note") lost.push(`The lead-in: “${block.lead}”`);
+    if (kind === "quote") { added.push("Who said it, with starter words to replace"); return { block: { kind, text: block.text, who: STARTER.who }, lost, added }; }
+    if (kind === "note") { added.push("A lead-in, with starter words to replace"); return { block: { kind, lead: STARTER.lead, text: block.text }, lost, added }; }
+    return { block: { kind: "statement", text: block.text }, lost, added };
+  }
+  return undefined;
+}
+const convertBlock = (block: Block, kind: Kind): Block | undefined => changeKind(block, kind)?.block;
+
+type ImageBlock = Extract<Block, { kind: "image" }>;
+
+/**
+ * A block placed somewhere new, with addresses of its own for files still to add. `copy`: a copy of a block that is
+ * still in the course, so a photograph block waits for a photograph of its own, with a new description (a photograph is
+ * used once in a course). Otherwise a photograph still to add keeps the description it came with.
+ */
+function placed(block: Block, name: string, copy: boolean): Block {
+  const next = structuredClone(block);
+  if (next.kind === "image") {
+    const waiting = (starterBlock("image", name) as ImageBlock).photo;
+    if (copy) next.photo = waiting;
+    else if (isToAdd(pictureAddress(next.photo))) next.photo = { ...waiting, alt: next.photo.alt };
+  }
+  if (next.kind === "recording" && isToAdd(next.recording.src)) next.recording.src = `${TO_ADD}audio/${name}.mp3`;
+  return next;
+}
+/** A recording of a lesson copied to a new lesson: one still to be made gets its own address. */
+const placedRecording = (item: Recording | undefined, name: string): Recording | undefined =>
+  item && isToAdd(item.src) ? { ...item, src: `${TO_ADD}audio/${name}.mp3` } : item;
+
+/**
+ * A new lesson. A spoken introduction is optional (owner decision), so a new lesson starts without one. It starts with
+ * one text block, or with the blocks a starting pattern or pasted text gives (patterns.ts, paste.ts).
+ */
+function starterLesson(draft: Draft, title: string, section: string, blocks?: Block[]): DraftLesson {
   const id = lessonId(draft, title);
-  return {
-    id, title, minutes: 5, section,
-    introduction: plannedRecording("Introduction", `${id}-introduction`),
-    blocks: [{ key: nextKey(draft), background: "white", block: starterBlock("text", id) }],
-  };
+  const given = blocks?.length ? blocks : [starterBlock("text", id)];
+  const keys = newKeys(draft, given.length);
+  return { id, title, minutes: 5, section, blocks: given.map((block, i) => ({ key: keys[i], background: "white", block: placed(block, `${id}-${keys[i]}`, false) })) };
 }
 
 /** A course to start writing in: one section, one lesson, one text block. */
@@ -153,28 +259,39 @@ export function newCourse(title = "Untitled course"): Draft {
   return empty;
 }
 
-/** The course as the format describes it: what the player, the export step and a saved file hold. */
+/** The course as the format describes it: what the player, the export step and a saved file hold. Notes for authors are left out. */
 export function toCourse(draft: Draft): Course {
-  return { ...draft.course, lessons: draft.course.lessons.map(l => ({ ...l, blocks: l.blocks.map(b => b.block) })) };
+  return { ...draft.course, lessons: draft.course.lessons.map(({ notes: _notes, ...l }) => ({ ...l, blocks: l.blocks.map(b => b.block) })) };
 }
 
-export function toFile(draft: Draft): CourseFile {
+/**
+ * The course file for a draft. With `files`, the file holds every file the course uses, in base64, as the file a person
+ * downloads does; files nothing uses are left out.
+ */
+export function toFile(draft: Draft, files?: Record<string, InFile>): CourseFile {
   const backgrounds: Record<string, Background[]> = {};
   for (const l of draft.course.lessons) if (l.blocks.some(b => b.background !== "white")) backgrounds[l.id] = l.blocks.map(b => b.background);
-  return { format: FILE_FORMAT, version: 1, course: toCourse(draft), look: { backgrounds } };
+  const course = toCourse(draft);
+  const notes = writeNotes(draft.course.lessons);
+  return {
+    format: FILE_FORMAT, version: FILE_VERSION, course, look: { backgrounds }, ...(notes ? { notes } : {}), ...(draft.review ? { review: draft.review } : {}),
+    ...(files ? { media: fileEntries(course, files) } : {}),
+  };
 }
 
-const COURSE_FIELDS = new Set(["title", "shortTitle", "cover", "summary", "description", "outcomes", "sources", "sections", "lessons"]);
+export const COURSE_FIELDS = new Set(["title", "shortTitle", "cover", "coverLayout", "summary", "description", "outcomes", "sources", "sections", "lessons"]);
+/** A lesson's fields in the order the format lists them. */
+const LESSON_FIELDS = ["id", "title", "minutes", "section", "introduction", "narration", "blocks"];
 /** The part of a course file the general course format describes. Other parts are carried, not checked or edited. */
 function knownFields(value: Record<string, unknown>) {
   return Object.fromEntries(Object.entries(value).filter(([name]) => COURSE_FIELDS.has(name)));
 }
 /**
- * The course with a field the author has just added (a short title, a cover) placed where the format lists it, after
- * the fields that come before it, so a saved file reads in the expected order. Other fields keep their places.
+ * A course or lesson with a field the author has just added (a short title, a cover, a spoken introduction) placed
+ * where the format lists it, after the fields that come before it, so a saved file reads in the expected order.
+ * Other fields keep their places.
  */
-function inPlace(before: DraftCourse, after: DraftCourse): DraftCourse {
-  const order = [...COURSE_FIELDS];
+function inPlace<T extends object>(before: T, after: T, order: string[] = [...COURSE_FIELDS]): T {
   const added = Object.keys(after).filter(name => !(name in before));
   if (!added.length) return after;
   const names = Object.keys(after).filter(name => !added.includes(name));
@@ -184,37 +301,72 @@ function inPlace(before: DraftCourse, after: DraftCourse): DraftCourse {
     names.forEach((other, i) => { const r = order.indexOf(other); if (r >= 0 && r < rank) at = i + 1; });
     names.splice(at, 0, name);
   }
-  return Object.fromEntries(names.map(name => [name, after[name as keyof DraftCourse]])) as DraftCourse;
+  return Object.fromEntries(names.map(name => [name, after[name as keyof T]])) as T;
 }
 
 /** The parts of an opened course that the builder carries without editing. */
 export const carriedParts = (draft: Draft) => Object.keys(draft.course).filter(name => !COURSE_FIELDS.has(name));
 
-export type Opened = { ok: true; draft: Draft } | { ok: false; problem: string };
+/** What an author reads for a carried part: the Equity Analysis Toolkit's are named; any other by its name in the file. */
+const CARRIED_NAME: Record<string, string> = {
+  full: "the full analysis worksheet",
+  scan: "the adapted scan worksheet",
+  mapping: "the table that ties each step of the analysis tool to a lesson",
+};
+export const carriedName = (part: string) => CARRIED_NAME[part] ?? `“${part}”`;
 
-/** Open a saved file: one the builder wrote, or a course in the format on its own (data/courses/*.json). */
-export function openFile(value: unknown): Opened {
+/** The course without the parts the builder carries but does not edit, as a copy of it starts. */
+export function withoutCarried(draft: Draft): Draft {
+  const carried = new Set(carriedParts(draft));
+  const course = Object.fromEntries(Object.entries(draft.course).filter(([name]) => !carried.has(name))) as DraftCourse;
+  return { course };
+}
+
+/** An opened file: the draft, and the files it holds (version 2), by their name under /course-media/in-file/. */
+export type Opened = { ok: true; draft: Draft; files: Record<string, InFile> } | { ok: false; problem: string };
+
+/**
+ * Open a saved file: one the builder wrote (version 1 or 2), or a course in the format on its own
+ * (data/courses/*.json). A file a person opens must hold every file its course names, each of a kind a course can
+ * hold. A course this browser keeps keeps its files in the store, so `kept` opens its file without asking for them.
+ */
+export function openFile(value: unknown, { kept = false }: { kept?: boolean } = {}): Opened {
   const file = readCourseFile(value);
   if (!file) return { ok: false, problem: "This file does not hold a course." };
   const source = file.course;
+  if (file.filesProblem) return { ok: false, problem: file.filesProblem };
+  const missing = kept ? "" : missingProblem(source, file.files);
+  if (missing) return { ok: false, problem: `${missing} Download the course file again where it was written, and open that one.` };
   const checked = courseSchema.safeParse(knownFields(source));
   if (!checked.success) return { ok: false, problem: `This file does not fit the course format. ${sayIssue(checked.error.issues[0], source)}` };
   // Backgrounds the file gives in a shape the builder does not know are left out: the blocks start on white.
   const backgrounds = file.look.backgrounds;
   let count = 0;
   const original = structuredClone(source) as unknown as Course;
+  // Notes for authors are kept beside the course, only in a file the builder wrote.
+  const wrapper = file.wrapped ? value as { notes?: unknown; review?: unknown } : {};
+  const notes = readNotes(wrapper.notes, original.lessons);
+  const withNotes = <T extends object>(item: T, list: Note[] | undefined): T => list?.length ? { ...item, notes: list } : item;
   const course: DraftCourse = {
     ...original,
-    lessons: original.lessons.map(l => ({ ...l, blocks: l.blocks.map((block, i) => ({ key: `b${++count}`, background: backgrounds[l.id]?.[i] ?? "white", block })) })),
+    lessons: original.lessons.map(l => withNotes({
+      ...l,
+      blocks: l.blocks.map((block, i) => withNotes({ key: `b${++count}`, background: backgrounds[l.id]?.[i] ?? "white", block } as DraftBlock, notes.get(l.id)?.blocks[i])),
+    } as DraftLesson, notes.get(l.id)?.lesson)),
   };
   const draft: Draft = { course };
   if ("mapping" in source) draft.openedOrder = course.lessons.map(l => l.id);
-  return { ok: true, draft };
+  const review = readReview(wrapper.review);
+  if (review) draft.review = review;
+  return { ok: true, draft, files: file.files };
 }
 
 /** Where a change is made. */
 export type Target = { at: "course" } | { at: "lesson"; lesson: string } | { at: "block"; lesson: string; block: string };
 export type Path = (string | number)[];
+
+/** A note placed on a lesson, or on one of its blocks. */
+export type NotePlace = { lesson: string; block?: string; note: Note };
 
 export type Action =
   /** Put a value at a path. `undefined` removes a part the format lets a course leave out. */
@@ -225,24 +377,67 @@ export type Action =
   /** Mark an answer as the one that fits (`only`: the others are unmarked). */
   | { type: "mark"; target: Target; path: Path; index: number; flag: "correct" | "best"; on: boolean; only: boolean }
   | { type: "removeCategory"; target: Target; index: number }
-  | { type: "addLesson"; title: string }
+  /**
+   * Add a lesson: at the end, or at `index` of the lessons; in `section`, or the section of the lesson before it. It
+   * starts with one text block, or with `blocks` (a starting pattern, or pasted text).
+   */
+  | { type: "addLesson"; title: string; index?: number; section?: string; blocks?: Block[] }
+  /** A copy of a lesson, directly below it, titled "<title> (copy)". */
+  | { type: "duplicateLesson"; lesson: string }
+  /** One place up or down. A lesson at the edge of its section moves past the section's heading, into the next section. */
   | { type: "moveLesson"; lesson: string; by: -1 | 1 }
+  /** Put a lesson at `index` of the other lessons, in `section`. Without `index`, at the nearer end of that section. */
+  | { type: "placeLesson"; lesson: string; section: string; index?: number }
   | { type: "deleteLesson"; lesson: string }
-  | { type: "addSection"; name: string }
+  /**
+   * A new section starting at lesson `at`: that lesson and the rest of its section move into it. At the end of the
+   * course (`at` is the number of lessons), the section starts with a new lesson titled `lesson`.
+   */
+  | { type: "addSection"; name: string; at: number; lesson?: string }
   | { type: "renameSection"; index: number; name: string }
+  /** A section and its lessons move together, one place up or down. */
+  | { type: "moveSection"; index: number; by: -1 | 1 }
+  /** Its lessons join the section before it (or, for the first section, the one after it). */
   | { type: "removeSection"; index: number }
   | { type: "addBlock"; lesson: string; index: number; kind: Kind }
+  /** Blocks made from pasted text (paste.ts), put in at `index` as one step. */
+  | { type: "insertBlocks"; lesson: string; index: number; blocks: Block[] }
   | { type: "moveBlock"; lesson: string; block: string; by: -1 | 1 }
   | { type: "duplicateBlock"; lesson: string; block: string }
   | { type: "deleteBlock"; lesson: string; block: string }
   | { type: "background"; lesson: string; block: string; value: Background }
+  /** Change a block into another kind whose parts carry over (kinds.ts, kindsFor). */
+  | { type: "changeKind"; lesson: string; block: string; kind: Kind }
+  /** Several blocks of one lesson at once. `index` is a place among the blocks of `to` that are not moving. */
+  | { type: "moveBlocks"; lesson: string; blocks: string[]; to: string; index: number }
+  | { type: "backgroundBlocks"; lesson: string; blocks: string[]; value: Background }
+  | { type: "duplicateBlocks"; lesson: string; blocks: string[] }
+  | { type: "deleteBlocks"; lesson: string; blocks: string[] }
+  /** Several changes as one step, such as Replace all, or pasted lines made into items. `name` says what it was. */
+  | { type: "batch"; name: string; actions: Action[] }
   /** Choose the cover photograph, or take it away. Its description is edited with `set` at ["cover", "alt"]. */
-  | { type: "cover"; photo: Photo | undefined };
+  | { type: "cover"; photo: Cover | undefined }
+  /**
+   * Put a new file in place of one the course keeps inside itself, everywhere the course uses it. A photograph keeps
+   * its description and focus, a recording its transcript, a document its shown name; their sizes, length and pages
+   * are the new file's.
+   */
+  | { type: "replaceFile"; from: string; to: string; width?: number; height?: number; seconds?: number; pages?: number; document?: "Word" | "PDF" }
+  /** Notes for authors (notes.ts). These are the only changes a copy for review takes. */
+  | { type: "addNotes"; notes: NotePlace[] }
+  | { type: "resolveNote"; id: string; resolved: boolean }
+  | { type: "removeNote"; id: string }
+  /** The name a reviewer chooses to show on their notes. */
+  | { type: "reviewName"; name: string };
 
 export type Applied = { draft: Draft; refused?: string };
 
-const COURSE_EDITS = new Set(["title", "shortTitle", "cover", "summary", "description", "outcomes", "sources"]);
+const COURSE_EDITS = new Set(["title", "shortTitle", "cover", "coverLayout", "summary", "description", "outcomes", "sources"]);
 const LESSON_EDITS = new Set(["title", "minutes", "section", "introduction", "narration"]);
+/** The changes a copy for review takes: its words stay as they are. */
+const NOTE_ACTIONS = new Set<Action["type"]>(["addNotes", "resolveNote", "removeNote", "reviewName"]);
+export const isNoteAction = (action: Action) => NOTE_ACTIONS.has(action.type);
+export const REVIEW_REFUSAL = "This is a copy for review, so its words stay as they are. Add a note for the authors instead.";
 
 function getIn(root: unknown, path: Path): unknown {
   return path.reduce<unknown>((at, step) => (at && typeof at === "object" ? (at as Record<string | number, unknown>)[step] : undefined), root);
@@ -289,8 +484,10 @@ function onTarget(draft: Draft, target: Target, change: (root: unknown) => unkno
   if (l < 0) return null;
   const lessons = [...draft.course.lessons];
   if (target.at === "lesson") {
-    const next = change(lessons[l]) as DraftLesson;
-    lessons[l] = { ...next, introduction: estimated(next.introduction) as Recording, ...(next.narration ? { narration: estimated(next.narration) as Recording } : {}) };
+    const next = { ...(change(lessons[l]) as DraftLesson) };
+    if (next.introduction) next.introduction = estimated(next.introduction) as Recording;
+    if (next.narration) next.narration = estimated(next.narration) as Recording;
+    lessons[l] = inPlace(lessons[l], next, LESSON_FIELDS);
   } else {
     const b = lessons[l].blocks.findIndex(x => x.key === target.block);
     if (b < 0) return null;
@@ -326,6 +523,50 @@ function blocksOf(draft: Draft, lesson: string, change: (blocks: DraftBlock[], l
   });
 }
 
+/** A copy of a block for the same course: a key of its own, a photograph of its own to come, and its notes copied. */
+function copyOf(entry: DraftBlock, key: string, name: string): DraftBlock {
+  const { notes, ...rest } = entry;
+  return { ...rest, key, block: placed(entry.block, name, true), ...(notes?.length ? { notes: notes.map(item => copyNote(item, key)) } : {}) };
+}
+
+/** Where each section's lessons are in the course, and what breaks the rule that keeps them together, in order. */
+export type OutlineProblem = { kind: "empty" | "apart" | "order"; section: string; lessons: number[]; after?: string };
+
+/**
+ * The rule the outline keeps: each section has at least one lesson, a section's lessons are next to each other, and
+ * the sections come in the order the course lists them, which is the order the player shows them in.
+ */
+export function outlineProblems(course: { sections: string[]; lessons: { section: string }[] }): OutlineProblem[] {
+  const problems: OutlineProblem[] = [];
+  const numbers = (name: string) => course.lessons.flatMap((lesson, i) => lesson.section === name ? [i + 1] : []);
+  let last = 0;
+  course.sections.forEach((name, s) => {
+    const at = numbers(name);
+    if (!at.length) { problems.push({ kind: "empty", section: name, lessons: [] }); return; }
+    if (at.at(-1)! - at[0] + 1 !== at.length) problems.push({ kind: "apart", section: name, lessons: at });
+    else if (at[0] < last) problems.push({ kind: "order", section: name, lessons: at, after: course.sections[s - 1] });
+    last = Math.max(last, at.at(-1)!);
+  });
+  return problems;
+}
+
+/** "lessons 1, 2 and 5" */
+const lessonList = (numbers: number[]) => numbers.length === 1 ? `lesson ${numbers[0]}` : `lessons ${numbers.slice(0, -1).join(", ")} and ${numbers.at(-1)}`;
+
+/** What an author reads about a problem in the outline of a course that was opened that way (checks.ts). */
+export function sayOutline(problem: OutlineProblem): string {
+  if (problem.kind === "empty") return `The section “${problem.section}” has no lessons. Remove it, or move a lesson into it.`;
+  if (problem.kind === "apart") return `The lessons of “${problem.section}” are not together in the outline (${lessonList(problem.lessons)}). Move them next to each other: the learner's menu shows a section's lessons together.`;
+  return `“${problem.section}” comes after “${problem.after}” in the list of sections, and its lessons come before. Move the section, or its lessons, so the two orders match.`;
+}
+
+/** The lesson at a place among the others, with its section, once `lesson` is taken out. */
+function placeIn(lessons: DraftLesson[], lesson: DraftLesson, index: number, section: string): DraftLesson[] {
+  const others = lessons.filter(item => item.id !== lesson.id);
+  const at = Math.max(0, Math.min(index, others.length));
+  return [...others.slice(0, at), { ...lesson, section }, ...others.slice(at)];
+}
+
 function change(draft: Draft, action: Action): Draft | null | string {
   switch (action.type) {
     case "set": {
@@ -342,13 +583,14 @@ function change(draft: Draft, action: Action): Draft | null | string {
       }));
     case "remove":
       if (!allowed(action.target, action.path)) return null;
-      return onTarget(draft, action.target, root => updateIn(root, action.path, list => (list as unknown[]).filter((_, i) => i !== action.index)));
+      return onTarget(draft, action.target, root => updateIn(root, action.path, list => Array.isArray(list) ? list.filter((_, i) => i !== action.index) : list));
     case "move":
       if (!allowed(action.target, action.path)) return null;
-      return onTarget(draft, action.target, root => updateIn(root, action.path, list => swap(list as unknown[], action.index, action.by) ?? list));
+      return onTarget(draft, action.target, root => updateIn(root, action.path, list => Array.isArray(list) ? swap(list, action.index, action.by) ?? list : list));
     case "mark":
       if (!allowed(action.target, action.path)) return null;
-      return onTarget(draft, action.target, root => updateIn(root, action.path, list => (list as Record<string, unknown>[]).map((option, i) => {
+      // A part that is not a list is left as it is.
+      return onTarget(draft, action.target, root => updateIn(root, action.path, list => !Array.isArray(list) ? list : (list as Record<string, unknown>[]).map((option, i) => {
         const copy = { ...option };
         if (i === action.index) { if (action.on) copy[action.flag] = true; else delete copy[action.flag]; }
         else if (action.only && action.on) delete copy[action.flag];
@@ -363,13 +605,62 @@ function change(draft: Draft, action: Action): Draft | null | string {
         return { ...block, categories: block.categories.filter((_, i) => i !== action.index), items: block.items.map(item => ({ ...item, category: moved(item.category) })) };
       });
     case "addLesson": {
-      const last = draft.course.lessons.at(-1);
+      const lessons = draft.course.lessons;
       const title = action.title.trim();
       if (!title) return "A lesson needs a title.";
-      return lessonsOf(draft, lessons => [...lessons, starterLesson(draft, title, last?.section ?? draft.course.sections[0])]);
+      if (action.blocks && !action.blocks.length) return "A lesson needs at least one block.";
+      const index = Math.max(0, Math.min(action.index ?? lessons.length, lessons.length));
+      const section = action.section ?? lessons[index - 1]?.section ?? lessons[index]?.section ?? draft.course.sections[0];
+      if (!draft.course.sections.includes(section)) return null;
+      const lesson = starterLesson(draft, title, section, action.blocks);
+      return lessonsOf(draft, list => [...list.slice(0, index), lesson, ...list.slice(index)]);
     }
-    case "moveLesson":
-      return lessonsOf(draft, lessons => swap(lessons, lessons.findIndex(l => l.id === action.lesson), action.by));
+    case "duplicateLesson": {
+      const at = draft.course.lessons.findIndex(l => l.id === action.lesson);
+      if (at < 0) return null;
+      const original = draft.course.lessons[at];
+      const title = `${original.title} (copy)`;
+      const id = lessonId(draft, title);
+      const keys = newKeys(draft, original.blocks.length);
+      const { notes, ...rest } = original;
+      const copy: DraftLesson = {
+        ...rest, id, title,
+        ...(original.introduction ? { introduction: placedRecording(original.introduction, `${id}-introduction`) } : {}),
+        ...(original.narration ? { narration: placedRecording(original.narration, `${id}-narration`) } : {}),
+        blocks: original.blocks.map((entry, i) => copyOf(entry, keys[i], `${id}-${keys[i]}`)),
+        ...(notes?.length ? { notes: notes.map(item => copyNote(item, id)) } : {}),
+      };
+      return lessonsOf(draft, list => [...list.slice(0, at + 1), copy, ...list.slice(at + 1)]);
+    }
+    case "moveLesson": {
+      const lessons = draft.course.lessons;
+      const i = lessons.findIndex(l => l.id === action.lesson);
+      if (i < 0) return null;
+      const me = lessons[i];
+      const neighbour = lessons[i + action.by];
+      if (neighbour && neighbour.section === me.section) return lessonsOf(draft, list => swap(list, i, action.by));
+      // At the edge of its section: past the section's heading, into the section before or after it.
+      const s = draft.course.sections.indexOf(me.section);
+      const into = draft.course.sections[s + action.by];
+      if (s < 0 || into === undefined) return neighbour ? lessonsOf(draft, list => swap(list, i, action.by)) : null;
+      return lessonsOf(draft, list => list.map(l => l.id === me.id ? { ...l, section: into } : l));
+    }
+    case "placeLesson": {
+      const lessons = draft.course.lessons;
+      const lesson = lessons.find(l => l.id === action.lesson);
+      const s = draft.course.sections.indexOf(action.section);
+      if (!lesson || s < 0) return null;
+      let index = action.index;
+      if (index === undefined) {
+        // The nearer end of the section: its end when it comes before the lesson's own section, its start otherwise.
+        const own = draft.course.sections.indexOf(lesson.section);
+        const others = lessons.filter(l => l.id !== lesson.id);
+        const rank = (l: DraftLesson) => draft.course.sections.indexOf(l.section);
+        index = others.filter(l => s < own || s === own ? rank(l) <= s && (s !== own || lessons.indexOf(l) < lessons.indexOf(lesson)) : rank(l) < s).length;
+        if (s === own) return null;
+      }
+      return lessonsOf(draft, list => placeIn(list, lesson, index, action.section));
+    }
     case "deleteLesson":
       if (draft.course.lessons.length === 1) return "A course needs at least one lesson, so the last one stays.";
       return lessonsOf(draft, lessons => lessons.filter(l => l.id !== action.lesson));
@@ -377,7 +668,24 @@ function change(draft: Draft, action: Action): Draft | null | string {
       const name = action.name.trim();
       if (!name) return "A section needs a name.";
       if (draft.course.sections.includes(name)) return "There is already a section with that name.";
-      return { ...draft, course: { ...draft.course, sections: [...draft.course.sections, name] } };
+      const lessons = draft.course.lessons;
+      if (action.at >= lessons.length) {
+        const title = action.lesson?.trim();
+        if (!title) return "A new section at the end starts with a lesson: give the lesson a title.";
+        const withSection: Draft = { ...draft, course: { ...draft.course, sections: [...draft.course.sections, name] } };
+        return lessonsOf(withSection, list => [...list, starterLesson(withSection, title, name)]);
+      }
+      const from = lessons[action.at];
+      if (!from) return null;
+      const s = draft.course.sections.indexOf(from.section);
+      const sections = [...draft.course.sections.slice(0, s + 1), name, ...draft.course.sections.slice(s + 1)];
+      let inSection = true;
+      const moved = lessons.map((l, i) => {
+        if (i < action.at) return l;
+        inSection = inSection && l.section === from.section;
+        return inSection ? { ...l, section: name } : l;
+      });
+      return { ...draft, course: { ...draft.course, sections, lessons: moved } };
     }
     case "renameSection": {
       const old = draft.course.sections[action.index];
@@ -387,12 +695,21 @@ function change(draft: Draft, action: Action): Draft | null | string {
       if (draft.course.sections.some((s, i) => i !== action.index && s === name)) return "There is already a section with that name.";
       return { ...draft, course: { ...draft.course, sections: draft.course.sections.map((s, i) => i === action.index ? name : s), lessons: draft.course.lessons.map(l => l.section === old ? { ...l, section: name } : l) } };
     }
+    case "moveSection": {
+      const sections = swap(draft.course.sections, action.index, action.by);
+      if (!sections) return null;
+      // A section's lessons go with it: the lessons are put in the order of the sections, each keeping its place in its own.
+      const rank = (l: DraftLesson) => sections.indexOf(l.section);
+      const lessons = draft.course.lessons.map((l, i) => ({ l, i })).sort((a, b) => rank(a.l) - rank(b.l) || a.i - b.i).map(x => x.l);
+      return { ...draft, course: { ...draft.course, sections, lessons } };
+    }
     case "removeSection": {
       const old = draft.course.sections[action.index];
       if (old === undefined) return null;
       if (draft.course.sections.length === 1) return "A course needs at least one section, so the last one stays.";
       const sections = draft.course.sections.filter((_, i) => i !== action.index);
-      return { ...draft, course: { ...draft.course, sections, lessons: draft.course.lessons.map(l => l.section === old ? { ...l, section: sections[0] } : l) } };
+      const into = sections[Math.max(0, action.index - 1)];
+      return { ...draft, course: { ...draft.course, sections, lessons: draft.course.lessons.map(l => l.section === old ? { ...l, section: into } : l) } };
     }
     case "addBlock":
       return blocksOf(draft, action.lesson, (blocks, lesson) => {
@@ -401,20 +718,22 @@ function change(draft: Draft, action: Action): Draft | null | string {
         copy.splice(Math.max(0, Math.min(action.index, blocks.length)), 0, { key, background: "white", block: starterBlock(action.kind, `${lesson.id}-${key}`) });
         return copy;
       });
+    case "insertBlocks":
+      if (!action.blocks.length) return "There is nothing to add.";
+      return blocksOf(draft, action.lesson, (blocks, lesson) => {
+        const keys = newKeys(draft, action.blocks.length);
+        const made = action.blocks.map((block, i) => ({ key: keys[i], background: "white" as Background, block: placed(block, `${lesson.id}-${keys[i]}`, false) }));
+        const at = Math.max(0, Math.min(action.index, blocks.length));
+        return [...blocks.slice(0, at), ...made, ...blocks.slice(at)];
+      });
     case "moveBlock":
       return blocksOf(draft, action.lesson, blocks => swap(blocks, blocks.findIndex(b => b.key === action.block), action.by));
     case "duplicateBlock":
       return blocksOf(draft, action.lesson, blocks => {
         const at = blocks.findIndex(b => b.key === action.block);
         if (at < 0) return null;
-        const copy = [...blocks];
         const key = nextKey(draft);
-        const block = structuredClone(blocks[at].block);
-        // A photograph is used once in a course, so the copy waits for one of its own. A recording still to be made gets its own address.
-        if (block.kind === "image") block.photo = (starterBlock("image", `${action.lesson}-${key}`) as Extract<Block, { kind: "image" }>).photo;
-        if (block.kind === "recording" && isToAdd(block.recording.src)) block.recording.src = `${TO_ADD}audio/${action.lesson}-${key}.mp3`;
-        copy.splice(at + 1, 0, { ...blocks[at], key, block });
-        return copy;
+        return [...blocks.slice(0, at + 1), copyOf(blocks[at], key, `${action.lesson}-${key}`), ...blocks.slice(at + 1)];
       });
     case "deleteBlock": {
       const lesson = draft.course.lessons.find(l => l.id === action.lesson);
@@ -423,10 +742,124 @@ function change(draft: Draft, action: Action): Draft | null | string {
     }
     case "background":
       return blocksOf(draft, action.lesson, blocks => blocks.map(b => b.key === action.block ? { ...b, background: action.value } : b));
+    case "changeKind":
+      return blocksOf(draft, action.lesson, blocks => {
+        const at = blocks.findIndex(b => b.key === action.block);
+        if (at < 0) return null;
+        const next = convertBlock(blocks[at].block, action.kind);
+        if (!next) return null;
+        const copy = [...blocks];
+        copy[at] = { ...blocks[at], block: next };
+        return copy;
+      });
+    case "moveBlocks": {
+      const from = draft.course.lessons.find(l => l.id === action.lesson);
+      const to = draft.course.lessons.find(l => l.id === action.to);
+      if (!from || !to) return null;
+      const chosen = new Set(action.blocks);
+      const moving = from.blocks.filter(b => chosen.has(b.key));
+      if (!moving.length || moving.length !== chosen.size) return null;
+      if (moving.length === from.blocks.length && from.id !== to.id) return "A lesson needs at least one block, so at least one stays where it is.";
+      return lessonsOf(draft, lessons => lessons.map(l => {
+        if (l.id !== from.id && l.id !== to.id) return l;
+        const staying = l.blocks.filter(b => !chosen.has(b.key));
+        if (l.id !== to.id) return { ...l, blocks: staying };
+        const at = Math.max(0, Math.min(action.index, staying.length));
+        return { ...l, blocks: [...staying.slice(0, at), ...moving, ...staying.slice(at)] };
+      }));
+    }
+    case "backgroundBlocks": {
+      const chosen = new Set(action.blocks);
+      return blocksOf(draft, action.lesson, blocks => blocks.some(b => chosen.has(b.key)) ? blocks.map(b => chosen.has(b.key) ? { ...b, background: action.value } : b) : null);
+    }
+    case "duplicateBlocks": {
+      const chosen = new Set(action.blocks);
+      return blocksOf(draft, action.lesson, blocks => {
+        const count = blocks.filter(b => chosen.has(b.key)).length;
+        if (!count) return null;
+        const keys = newKeys(draft, count);
+        let n = 0;
+        // Each copy comes directly after the block it copies.
+        return blocks.flatMap(b => chosen.has(b.key) ? [b, copyOf(b, keys[n], `${action.lesson}-${keys[n++]}`)] : [b]);
+      });
+    }
+    case "deleteBlocks": {
+      const chosen = new Set(action.blocks);
+      const lesson = draft.course.lessons.find(l => l.id === action.lesson);
+      if (lesson && lesson.blocks.every(b => chosen.has(b.key))) return "A lesson needs at least one block, so they cannot all be deleted.";
+      return blocksOf(draft, action.lesson, blocks => blocks.some(b => chosen.has(b.key)) ? blocks.filter(b => !chosen.has(b.key)) : null);
+    }
+    case "batch": {
+      let next: Draft = draft;
+      for (const step of action.actions) {
+        const made = change(next, step);
+        if (made === null || typeof made === "string") return made;
+        next = made;
+      }
+      return action.actions.length ? next : null;
+    }
     case "cover": {
       if (!action.photo) { const { cover: _gone, ...rest } = draft.course; return { ...draft, course: rest }; }
-      if (!photoSchema.safeParse(action.photo).success) return "That photograph needs an address on this site, a description, and its width and height.";
+      if (!photoSchema.safeParse(action.photo).success && !pictureSchema.safeParse(action.photo).success) return "That photograph needs an address on this site, a description, and its width and height.";
       return { ...draft, course: inPlace(draft.course, { ...draft.course, cover: action.photo }) };
+    }
+    case "replaceFile": {
+      const { from, to } = action;
+      let found = false;
+      const swap = (value: unknown): unknown => {
+        if (Array.isArray(value)) return value.map(swap);
+        if (!value || typeof value !== "object") return value;
+        const item = value as Record<string, unknown>;
+        if (item.src === from && typeof item.width === "number") { found = true; return { ...item, src: to, width: action.width ?? item.width, height: action.height ?? item.height }; }
+        if (item.src === from && Array.isArray(item.transcript)) { found = true; return { ...item, src: to, seconds: action.seconds ?? item.seconds }; }
+        if (item.href === from && typeof item.pages === "number") { found = true; return { ...item, href: to, pages: action.pages ?? item.pages, type: action.document ?? item.type }; }
+        // Notes for authors are words, not files.
+        return Object.fromEntries(Object.entries(item).map(([key, inner]) => [key, key === "notes" ? inner : swap(inner)]));
+      };
+      const course = swap(draft.course) as DraftCourse;
+      return found ? { ...draft, course: inPlace(draft.course, course) } : "Nothing in the course uses that file.";
+    }
+    case "addNotes": {
+      if (!action.notes.length) return null;
+      if (action.notes.some(item => !item.note.text.trim())) return "A note needs some words.";
+      let lessons = draft.course.lessons;
+      for (const { lesson, block, note } of action.notes) {
+        const l = lessons.findIndex(x => x.id === lesson);
+        if (l < 0) return null;
+        const copy = [...lessons];
+        const b = block ? copy[l].blocks.findIndex(x => x.key === block) : -1;
+        if (b >= 0) {
+          const blocks = [...copy[l].blocks];
+          blocks[b] = { ...blocks[b], notes: [...(blocks[b].notes ?? []), note] };
+          copy[l] = { ...copy[l], blocks };
+        } else copy[l] = { ...copy[l], notes: [...(copy[l].notes ?? []), note] };
+        lessons = copy;
+      }
+      return { ...draft, course: { ...draft.course, lessons } };
+    }
+    case "resolveNote": case "removeNote": {
+      let found = false;
+      const edit = (list: Note[] | undefined): Note[] | undefined => {
+        if (!list?.some(item => item.id === action.id)) return list;
+        found = true;
+        const next = action.type === "removeNote" ? list.filter(item => item.id !== action.id)
+          : list.map(item => item.id !== action.id ? item : action.resolved ? { ...item, resolved: true } : (({ resolved: _r, ...rest }) => rest)(item));
+        return next.length ? next : undefined;
+      };
+      const tidy = <T extends { notes?: Note[] }>(item: T): T => {
+        const notes = edit(item.notes);
+        if (notes === item.notes) return item;
+        const { notes: _old, ...rest } = item;
+        return (notes ? { ...rest, notes } : rest) as T;
+      };
+      const lessons = draft.course.lessons.map(l => tidy({ ...l, blocks: l.blocks.map(tidy) }));
+      return found ? { ...draft, course: { ...draft.course, lessons } } : null;
+    }
+    case "reviewName": {
+      if (!draft.review) return null;
+      const name = action.name.trim().slice(0, 80);
+      const { name: _old, ...rest } = draft.review;
+      return { ...draft, review: name ? { ...rest, name } : rest };
     }
     default: return action satisfies never;
   }
@@ -457,11 +890,28 @@ export function validate(draft: Draft): { ok: true } | { ok: false; problem: str
   return result.success ? { ok: true } : { ok: false, problem: sayIssue(result.error.issues[0], course) };
 }
 
-/** Make a change, if the course still fits the format afterwards. Otherwise the course is unchanged and `refused` says why. */
+/** Why a change that would break the outline's rule is refused. */
+function sayRefusedOutline(problem: OutlineProblem): string {
+  if (problem.kind === "empty") return `That would leave the section “${problem.section}” without a lesson. Remove the section first, or move another lesson into it.`;
+  return `That would split the lessons of “${problem.section}”. Each section keeps its lessons together, in the order of the sections.`;
+}
+
+/**
+ * Make a change, if the course still fits the format afterwards. Otherwise the course is unchanged and `refused` says
+ * why. A change keeps the outline's rule (each section's lessons together, in section order, none empty) when the
+ * course kept it before; a course opened without it is named in the checks list and can be put right step by step.
+ * A copy for review takes notes only.
+ */
 export function apply(draft: Draft, action: Action): Applied {
+  if (draft.review && !isNoteAction(action)) return { draft, refused: REVIEW_REFUSAL };
   const next = change(draft, action);
   if (typeof next === "string") return { draft, refused: next };
   if (!next) return { draft, refused: "That change could not be made." };
   const checked = validate(next);
-  return checked.ok ? { draft: next } : { draft, refused: `${checked.problem} Nothing was changed.` };
+  if (!checked.ok) return { draft, refused: `${checked.problem} Nothing was changed.` };
+  if (!outlineProblems(draft.course).length) {
+    const [problem] = outlineProblems(next.course);
+    if (problem) return { draft, refused: sayRefusedOutline(problem) };
+  }
+  return { draft: next };
 }

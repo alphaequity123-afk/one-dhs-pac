@@ -26,6 +26,11 @@ npm run course:export -- path/to/<name>.course.json
 Both zips are written to `dist/courses/`, which is not kept in git, named after the course (`<name>`). The course is
 checked first: if something is missing or does not fit the format, the export stops and says what and where.
 
+A course file from the builder (version 2) can also hold the author's own photographs, recordings and documents, in
+`media`. The course names each as `/course-media/in-file/<name>`, and both packages hold it at that place:
+`course-media/in-file/<name>`. The export stops, and says which, when the course names an own file the course file does
+not hold, a file of a kind a course cannot hold, or a file that is not in `public/`.
+
 A course file from the builder also holds block backgrounds. They come through to both packages: the page loads
 `course-copy/look.js`, which gives the player the backgrounds, and `course-copy/look.css`, their style. The builder's
 preview gives the player the same two things, so the course looks the same in all three. A course with no coloured
@@ -37,10 +42,45 @@ To take the exported course in a browser from start to finish, and check it for 
 node scripts/courses/check-packages.mjs equity-analysis-toolkit
 ```
 
-For a course file from the builder, give the same `<name>`. This needs Playwright, axe-core and `unzip`; the top of
-the script says how to point to them. It opens the SCORM file
-with a small stand-in for a learning system. **That is not TrainLink.** Try each new package on a TrainLink test course
+For a course file from the builder, give the same `<name>`. Packages downloaded from the builder's Publish dialog are
+checked the same way: put them in `dist/courses/` as `<name>-web.zip` and `<name>-scorm12.zip` first. This needs
+Playwright, axe-core and `unzip`; the top of the script says how to point to them. It opens the SCORM file with a
+small stand-in for a learning system. **That is not TrainLink.** Try each new package on a TrainLink test course
 before people use it.
+
+## Publish from the course builder
+
+The builder's Publish dialog makes the same two packages in the browser: **Download the web copy** and **Download the
+TrainLink file (SCORM 1.2)** ([COURSE-BUILDER.md](COURSE-BUILDER.md)). There is one packaging code for both places,
+`lib/courses/engine/packages.ts`. It needs no Node: whoever calls it hands over the course, its look, the bytes of each
+file the course names, and the fixed files every package holds (`KIT`).
+
+| Where | Reads the files from | Zips with |
+| --- | --- | --- |
+| `npm run course:export` (`scripts/courses/export.ts`) | This repository: `public/`, and the scripts compiled from `browser/` | Node's deflate |
+| Publish, in the builder (`lib/courses/builder/publish.ts`) | The application, by fetching each address; own files from the browser | The browser's `CompressionStream` |
+
+Both use `scripts/courses/package/zip.ts`, which takes bytes (`Uint8Array`) and the deflate and CRC-32 to use. For the
+same course, the two places make packages that hold the same files, byte for byte (`tests/course-builder-files.test.ts`
+holds this for the Equity Analysis Toolkit course). The fixed files a package holds beside the player are kept where
+the application serves them: `public/course-copy/copy.css` and the SCORM 1.2 definitions in
+`public/course-copy/scorm12/`.
+
+Every package carries the One DSD header, Disability Services Division.
+
+## Add a course from a course file
+
+A course written in the builder can become one of the application's courses:
+
+```
+npm run course:add -- path/to/<name>.course.json
+```
+
+It writes `data/courses/<name>.json`, puts the course's own files in `public/course-media/<name>/` and changes their
+addresses to match, and writes the block backgrounds, if any, to `data/courses/<name>.look.json`, which the export reads
+beside the course. It stops, and changes nothing, when `data/courses/<name>.json` or its look is already there, when a
+different file of the same name is already in `public/course-media/<name>/`, or when the name is `in-file` or `to-add`.
+Then export it with `npm run course:export -- <name>`.
 
 ## Add a course
 
@@ -52,9 +92,22 @@ before people use it.
 
 To show the course in the application as well, add it to `COURSES` in `scripts/courses/build.ts` and give it a page.
 
+## When a lesson is finished
+
+A lesson is finished once a person has viewed it: when the end of the lesson comes onto the screen (also at once,
+for a lesson shorter than the screen), or when they move on with the button at its foot. Nothing in a lesson has to
+be done first, and nothing is scored.
+
+- The button at the foot of a lesson reads **Next lesson**, and **Back to the course overview** on the last lesson.
+- **Mark lesson complete** at the top of a lesson stays as a mark a person can set or undo. A lesson they marked as
+  not finished is not finished again by viewing it during the same visit; moving on with the button at its foot still
+  finishes it. On a later visit, viewing it finishes it again.
+- This is the same in the application, the web copy and the SCORM file (`browser/equity-toolkit-player/app.ts`).
+
 ## What the SCORM file does
 
-- The first launch marks the course incomplete. Finishing every lesson marks it completed. It sends no score.
+- The first launch marks the course incomplete. Finishing every lesson, by viewing it, marks it completed. It sends
+  no score.
 - It keeps the current lesson, the finished lessons and the time spent, and opens at the same lesson next time. The
   place in each recording is kept while there is room.
 - A completed course stays completed, whatever a person does on a later visit.
@@ -69,20 +122,22 @@ In TrainLink, set the course to be complete when its status is completed, with n
 | Part | Where |
 | --- | --- |
 | Exporter | `scripts/courses/export.ts`, `scripts/courses/package/` |
+| The packages, for the exporter and the builder | `lib/courses/engine/packages.ts`, `scripts/courses/package/zip.ts`; in the builder, `lib/courses/builder/publish.ts` |
+| Adding a course from a course file | `scripts/courses/add.ts` |
+| Own files in a course file | `lib/courses/builder/in-file.ts` |
 | Block backgrounds and reading a builder's course file | `lib/courses/builder/look.ts` |
 | SCORM 1.2 and saving | `browser/course-copy/scorm.ts`, `browser/course-copy/copy.ts` |
 | Player | `browser/equity-toolkit-player/app.ts` |
-| Tests | `tests/course-export.test.ts`, `tests/course-scorm.test.ts`, `tests/course-copy.test.ts`, `tests/course-look.test.ts` |
+| Tests | `tests/course-export.test.ts`, `tests/course-scorm.test.ts`, `tests/course-copy.test.ts`, `tests/course-look.test.ts`, `tests/course-builder-files.test.ts`; the player run in a stand-in page: `tests/course-player-page.ts` |
 
 ## Writing a course
 
-Courses are written in the course builder, `/learn/course-builder` ([COURSE-BUILDER.md](COURSE-BUILDER.md)). It saves a
-course file, and the export takes that file as it is (above).
+Courses are written in the course builder, `/learn/course-builder` ([COURSE-BUILDER.md](COURSE-BUILDER.md)). It keeps
+several courses, their versions and their own files in the author's browser, saves each as a course file, and
+publishes both packages; the export takes the course file as it is (above).
 
 Still to decide:
 
 - Who may write a course, who reviews it and who may publish it.
-- Whether each course carries the One DSD header, or some carry One DHS.
-
-Still to change: a spoken introduction is optional for each lesson. The format still asks for one in every lesson, so
-a lesson without its recording cannot be exported yet.
+- Whether some courses should carry One DHS. Every package carries the One DSD header for now (`SITE_NAME` in
+  `lib/courses/engine/packages.ts`).

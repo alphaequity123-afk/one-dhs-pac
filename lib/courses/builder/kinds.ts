@@ -11,7 +11,7 @@ export type Field =
   /** A list of passages: paragraphs, numbered points, categories. */
   | { type: "lines"; key: string; label: string; item: string; min: number; starter: string; long?: boolean; categories?: boolean }
   /** A list of things with parts of their own: cards, panels, answers. */
-  | { type: "list"; key: string; label: string; item: string; min: number; max?: number; fields: Field[]; starter: () => Record<string, unknown> }
+  | { type: "list"; key: string; label: string; item: string; min: number; max?: number; fields: Field[]; starter: () => Record<string, unknown>; help?: string }
   | { type: "number"; key: string; label: string; min: number; max?: number }
   | { type: "choice"; key: string; label: string; options: readonly string[] }
   | { type: "address"; key: string; label: string; optional?: boolean; help: string }

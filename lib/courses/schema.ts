@@ -20,15 +20,32 @@ const link = z.union([file, z.url({ protocol: /^https$/ })]);
 export const PHOTO_WIDTHS: readonly number[] = [960, 1600, 2560, 3840];
 export const WEBP_WIDTHS: readonly number[] = [960, 1600, 2560];
 
+/** The part of a picture to keep in view when a wide band trims it: a CSS object-position, such as "50% 20%". */
+const focus = z.string().regex(/^\d{1,3}% \d{1,3}%$/);
+
 /** A photograph kept in several sizes: `base` is its address without the width and file type. */
 export const photo = z.strictObject({
   base: file,
   alt: text,
   width: z.int().positive(),
   height: z.int().positive(),
-  /** The part to keep in view when a wide band trims the picture: a CSS object-position, such as "50% 20%". */
-  focus: z.string().regex(/^\d{1,3}% \d{1,3}%$/).optional(),
+  focus: focus.optional(),
 });
+
+/**
+ * A picture kept as one file, in one size: `src` is its address. An author's own photograph is kept this way, inside
+ * the course file (docs/COURSE-BUILDER.md); the player draws it as one picture.
+ */
+export const picture = z.strictObject({
+  src: file,
+  alt: text,
+  width: z.int().positive(),
+  height: z.int().positive(),
+  focus: focus.optional(),
+});
+
+/** The address that names a photograph or a picture: the same photograph is used once in a course. */
+export const pictureAddress = (item: { base: string } | { src: string }) => "base" in item ? item.base : item.src;
 
 /** A recording and the exact words spoken in it, one entry for each paragraph. */
 export const recording = z.strictObject({
@@ -49,8 +66,8 @@ const common = { heading: text.optional(), intro: text.optional() };
 
 export const block = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("text"), ...common, paragraphs: z.array(text).min(1) }),
-  /** A photograph across the full width of the page. */
-  z.strictObject({ kind: z.literal("image"), photo }),
+  /** A photograph across the full width of the page: one kept in several sizes, or a picture in one size. */
+  z.strictObject({ kind: z.literal("image"), photo: z.union([photo, picture]) }),
   z.strictObject({ kind: z.literal("statement"), text }),
   z.strictObject({ kind: z.literal("quote"), text, who: text }),
   z.strictObject({ kind: z.literal("note"), lead: text, text }),
@@ -93,8 +110,8 @@ export const lesson = z.strictObject({
   minutes: z.int().positive(),
   /** One of the course's `sections`. */
   section: text,
-  /** Spoken at the top of the lesson. */
-  introduction: recording,
+  /** Spoken at the top of the lesson (optional): the player shows it only when there is one. */
+  introduction: recording.optional(),
   /** The lesson's own words read aloud, where a recording matches the page. */
   narration: recording.optional(),
   blocks: z.array(block).min(1),
@@ -106,9 +123,14 @@ const courseFields = z.strictObject({
   shortTitle: text.optional(),
   /**
    * The picture on the first page: one file (`src`), or a photograph kept in several sizes (`base`), as an image
-   * block holds one. The course builder chooses the second kind.
+   * block holds either.
    */
-  cover: z.union([z.strictObject({ src: file, alt: text, width: z.int().positive(), height: z.int().positive() }), photo]).optional(),
+  cover: z.union([picture, photo]).optional(),
+  /**
+   * How the first page shows the cover: `beside` the title (the default, when this is left out), `above` it across the
+   * top, or `none`, with no picture even when the course has one.
+   */
+  coverLayout: z.enum(["beside", "above", "none"]).optional(),
   summary: text,
   description: z.array(text).min(1),
   outcomes: z.array(text).min(1),
@@ -128,8 +150,9 @@ function checkCourse(value: z.infer<typeof courseFields>, context: z.RefinementC
     ids.add(item.id);
     item.blocks.forEach((entry, b) => {
       if (entry.kind === "image") {
-        if (photos.has(entry.photo.base)) problem(`${entry.photo.base} is already used in this course.`, "lessons", l, "blocks", b);
-        photos.add(entry.photo.base);
+        const address = pictureAddress(entry.photo);
+        if (photos.has(address)) problem(`${address} is already used in this course.`, "lessons", l, "blocks", b);
+        photos.add(address);
       }
       if (entry.kind === "check" && entry.options.filter(o => o.correct).length !== 1) problem("A check needs exactly one answer that fits.", "lessons", l, "blocks", b);
       if (entry.kind === "scenario" && !entry.options.some(o => o.best)) problem("A scenario needs an answer that works best.", "lessons", l, "blocks", b);
@@ -162,11 +185,13 @@ export const toolkitCourse = z.strictObject({
 }).superRefine(checkCourse);
 
 export type Photo = z.infer<typeof photo>;
+export type Picture = z.infer<typeof picture>;
 export type Recording = z.infer<typeof recording>;
 export type Panel = z.infer<typeof panel>;
 export type Block = z.infer<typeof block>;
 export type Lesson = z.infer<typeof lesson>;
 export type Course = z.infer<typeof course>;
 export type Cover = NonNullable<Course["cover"]>;
+export type CoverLayout = NonNullable<Course["coverLayout"]>;
 export type Question = z.infer<typeof question>;
 export type ToolkitCourse = z.infer<typeof toolkitCourse>;

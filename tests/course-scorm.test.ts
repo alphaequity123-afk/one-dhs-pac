@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import { describe, expect, it } from "vitest";
 import { compileSource } from "../scripts/browser/build.mjs";
+import { openPlayer, smallCourse } from "./course-player-page";
 
 /** The SCORM 1.2 adapter (browser/course-copy/scorm.ts), run as the script a package holds, against a small learning system. */
 type Session = { location: string; data: string; finished: boolean; save(r: { location: string; data: string }, complete: boolean): boolean; finish(): boolean };
@@ -120,5 +121,36 @@ describe("SCORM 1.2 adapter", () => {
   it("writes time as HHHH:MM:SS.SS", () => {
     expect([0, 59_999, 60_000, 3_599_996, 90_061_230, -5].map(adapter.scormTime)).toEqual(["0000:00:00.00", "0000:01:00.00", "0000:01:00.00", "0001:00:00.00", "0025:01:01.23", "0000:00:00.00"]);
     expect(adapter.scormTime(1e15)).toBe("9999:59:59.99");
+  });
+});
+
+describe("a course a learning system opened, finished by viewing", () => {
+  it("is completed once every lesson has been viewed to its foot, and sends no score", () => {
+    const { api, calls, values } = system();
+    const page = openPlayer({ course: smallCourse(), hash: "#lesson-1", copy: true, api });
+    expect(values["cmi.core.lesson_status"]).toBe("incomplete");
+    page.reachFoot();
+    expect(JSON.parse(values["cmi.suspend_data"]).done).toEqual(["first"]);
+    page.go("#lesson-2");
+    page.reachFoot();
+    expect(values["cmi.core.lesson_status"]).toBe("incomplete");
+    page.go("#lesson-3");
+    page.reachFoot();
+    expect(JSON.parse(values["cmi.suspend_data"]).done).toEqual(["first", "second", "third"]);
+    expect(values["cmi.core.lesson_status"]).toBe("completed");
+    expect(calls.join()).not.toMatch(/score/i);
+  });
+
+  it("is not completed while a lesson the person marked as not finished stays that way", () => {
+    const { api, values } = system();
+    const page = openPlayer({ course: smallCourse(), hash: "#lesson-1", copy: true, api });
+    page.reachFoot();
+    page.press("#mark-done");
+    for (const lesson of ["#lesson-2", "#lesson-3", "#lesson-1"]) { page.go(lesson); page.reachFoot(); }
+    expect(JSON.parse(values["cmi.suspend_data"]).done).toEqual(["second", "third"]);
+    expect(values["cmi.core.lesson_status"]).toBe("incomplete");
+    // Moving on with the button at the lesson's foot finishes it.
+    page.press("#complete-next");
+    expect(values["cmi.core.lesson_status"]).toBe("completed");
   });
 });

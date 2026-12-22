@@ -13,7 +13,8 @@ export async function GET() {
       "Cache-Control": "no-store",
       "Referrer-Policy": "no-referrer",
       // As on the player's own page (app/learn/equity-toolkit/route.ts): its controls are attached by inline scripts.
-      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'",
+      // blob: is the builder page's own addresses for the photographs and recordings an author added (builder.tsx).
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'",
     },
   });
 }

@@ -10,6 +10,7 @@ type Lesson = import("../../lib/courses/schema").Lesson;
 type Block = import("../../lib/courses/schema").Block;
 type Recording = import("../../lib/courses/schema").Recording;
 type Photo = import("../../lib/courses/schema").Photo;
+type Picture = import("../../lib/courses/schema").Picture;
 type Question = import("../../lib/courses/schema").Question;
 
 /** An answer a person can choose, in a lesson or in a brief's practice. */

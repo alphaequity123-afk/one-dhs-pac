@@ -1,10 +1,11 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { course as courseSchema, toolkitCourse, type Block } from "@/lib/courses/schema";
-import { apply, BACKGROUNDS, FILE_FORMAT, isStarter, isToAdd, newCourse, openFile, STARTER, starterBlock, toCourse, toFile, validate, type Action, type Draft, type Kind, type Target } from "@/lib/courses/builder/draft";
+import { course as courseSchema, pictureAddress, toolkitCourse, type Block } from "@/lib/courses/schema";
+import { apply, BACKGROUNDS, FILE_FORMAT, isStarter, isToAdd, newCourse, openFile, plannedRecording, STARTER, starterBlock, toCourse, toFile, validate, type Action, type Draft, type Kind, type Target } from "@/lib/courses/builder/draft";
 import { EVERY_KIND, GROUPS, KINDS, kindEntry, type Field } from "@/lib/courses/builder/kinds";
-import { checks, headingLevels, RULE_NAME } from "@/lib/courses/builder/checks";
+import { checks, headingLevels, RULE_NAME, titleNotes } from "@/lib/courses/builder/checks";
+import { manifest, TITLE_LIMIT } from "@/scripts/courses/package/manifest";
 import { BACKGROUND, backgroundCss, contrast } from "@/lib/courses/builder/look";
 import { previewDocument } from "@/lib/courses/builder/preview";
 import { readMedia } from "@/lib/courses/builder/media";
@@ -113,8 +114,9 @@ describe("Writing a course in the builder", () => {
     expect(all.course.lessons[0].blocks.map(entry => entry.block.kind)).toEqual(["text", ...kinds]);
     // A photograph, recording or document that is still to be added is marked, never passed off as a file.
     const image = starterBlock("image", "x") as Extract<Block, { kind: "image" }>;
-    expect(isToAdd(image.photo.base)).toBe(true);
-    expect(isToAdd(draft.course.lessons[0].introduction.src)).toBe(true);
+    expect(isToAdd(pictureAddress(image.photo))).toBe(true);
+    // A spoken introduction is optional, so a new lesson starts without one (owner decision).
+    expect(draft.course.lessons[0].introduction).toBeUndefined();
   });
 
   it("describes every part of every kind, so each can be edited", () => {
@@ -192,7 +194,7 @@ describe("Writing a course in the builder", () => {
     const blocks = draft.course.lessons[0].blocks.map(entry => entry.block);
     const [photo, copy] = blocks.filter(block => block.kind === "image");
     expect(photo.photo).toEqual(chosen);
-    expect(isToAdd(copy.photo.base)).toBe(true);
+    expect(isToAdd(pictureAddress(copy.photo))).toBe(true);
     const sounds = blocks.filter(block => block.kind === "recording").map(block => block.recording.src);
     expect(sounds).toHaveLength(2);
     expect(new Set(sounds).size).toBe(2);
@@ -235,12 +237,12 @@ describe("Writing a course in the builder", () => {
     expect(block("sorting").categories).toHaveLength(2);
     expect(block("sorting").items.map(item => item.category)).toEqual([0, 0, 1]);
 
-    draft = must(draft, { type: "addSection", name: "Going further" });
-    draft = must(draft, { type: "addLesson", title: "A second lesson" });
-    draft = must(draft, { type: "set", target: { at: "lesson", lesson: "a-second-lesson" }, path: ["section"], value: "Going further" });
+    expect(refused(draft, { type: "addSection", name: "Going further", at: 1 })).toMatch(/starts with a lesson/);
+    draft = must(draft, { type: "addSection", name: "Going further", at: 1, lesson: "A second lesson" });
+    expect(draft.course.lessons[1]).toMatchObject({ id: "a-second-lesson", section: "Going further" });
     draft = must(draft, { type: "renameSection", index: 1, name: "Next steps" });
     expect(draft.course.lessons[1].section).toBe("Next steps");
-    expect(refused(draft, { type: "addSection", name: "Next steps" })).toMatch(/already/);
+    expect(refused(draft, { type: "addSection", name: "Next steps", at: 1 })).toMatch(/already/);
     draft = must(draft, { type: "removeSection", index: 1 });
     expect(draft.course.lessons[1].section).toBe("Lessons");
     expect(refused(draft, { type: "removeSection", index: 0 })).toMatch(/at least one section/);
@@ -250,12 +252,29 @@ describe("Writing a course in the builder", () => {
   it("estimates the length of a recording that is not made yet from its words, and leaves a real one alone", () => {
     let draft = newCourse("A new course");
     const target: Target = { at: "lesson", lesson: "lesson-1" };
+    draft = must(draft, { type: "set", target, path: ["introduction"], value: plannedRecording("Introduction", "lesson-1-introduction") });
     const words = Array.from({ length: 150 }, () => "word").join(" ");
     draft = must(draft, { type: "set", target, path: ["introduction", "transcript", 0], value: words });
-    expect(draft.course.lessons[0].introduction.seconds).toBe(60);
-    draft = must(draft, { type: "set", target, path: ["introduction"], value: { ...draft.course.lessons[0].introduction, src: "/equity-toolkit-player/audio/lesson-01-introduction.mp3", seconds: 71 } });
+    expect(draft.course.lessons[0].introduction!.seconds).toBe(60);
+    draft = must(draft, { type: "set", target, path: ["introduction"], value: { ...draft.course.lessons[0].introduction!, src: "/equity-toolkit-player/audio/lesson-01-introduction.mp3", seconds: 71 } });
     draft = must(draft, { type: "set", target, path: ["introduction", "transcript", 0], value: "Fewer words." });
-    expect(draft.course.lessons[0].introduction.seconds).toBe(71);
+    expect(draft.course.lessons[0].introduction!.seconds).toBe(71);
+  });
+
+  it("adds a spoken introduction to a lesson and takes it away, each where the format lists it", () => {
+    let draft = newCourse("A new course");
+    const target: Target = { at: "lesson", lesson: "lesson-1" };
+    expect(Object.keys(draft.course.lessons[0])).toEqual(["id", "title", "minutes", "section", "blocks"]);
+    draft = must(draft, { type: "set", target, path: ["introduction"], value: plannedRecording("Introduction", "lesson-1-introduction") });
+    draft = must(draft, { type: "set", target, path: ["narration"], value: plannedRecording("The lesson’s main points", "lesson-1-narration") });
+    // Added where the format lists them, so a saved file reads in the expected order.
+    expect(Object.keys(toFile(draft).course.lessons[0])).toEqual(["id", "title", "minutes", "section", "introduction", "narration", "blocks"]);
+    expect(checks(draft).filter(item => item.lesson === "lesson-1" && !item.block).map(item => item.rule).sort()).toEqual(["file", "file", "transcript", "transcript"]);
+    draft = must(draft, { type: "set", target, path: ["introduction"], value: undefined });
+    expect("introduction" in toFile(draft).course.lessons[0]).toBe(false);
+    expect(courseSchema.safeParse(toFile(draft).course).success).toBe(true);
+    // Only the recordings that exist are checked.
+    expect(checks(draft).filter(item => item.lesson === "lesson-1" && !item.block).every(item => /main points/.test(item.message))).toBe(true);
   });
 
   it("stays inside the format through a long run of changes, whatever they are", () => {
@@ -288,14 +307,24 @@ describe("Writing a course in the builder", () => {
         { type: "addLesson", title: pick(["", "Another lesson", "Lesson 1"]) },
         { type: "moveLesson", lesson: lesson.id, by },
         { type: "deleteLesson", lesson: lesson.id },
-        { type: "addSection", name: pick(["", "Lessons", "More"]) },
+        { type: "addSection", name: pick(["", "Lessons", "More"]), at: random(draft.course.lessons.length + 1), lesson: pick([undefined, "", "Another lesson"]) },
+        { type: "moveSection", index: random(3), by },
+        { type: "duplicateLesson", lesson: lesson.id },
+        { type: "placeLesson", lesson: lesson.id, section: pick(draft.course.sections), index: pick([undefined, random(draft.course.lessons.length + 1)]) },
+        { type: "addLesson", title: "Another lesson", index: random(draft.course.lessons.length + 1), section: pick([undefined, ...draft.course.sections]) },
+        { type: "changeKind", lesson: lesson.id, block: entry.key, kind: pick(kinds) },
+        { type: "moveBlocks", lesson: lesson.id, blocks: [entry.key], to: pick(draft.course.lessons).id, index: random(4) },
+        { type: "duplicateBlocks", lesson: lesson.id, blocks: lesson.blocks.filter(() => random(2) === 0).map(item => item.key) },
+        { type: "deleteBlocks", lesson: lesson.id, blocks: lesson.blocks.filter(() => random(2) === 0).map(item => item.key) },
+        { type: "backgroundBlocks", lesson: lesson.id, blocks: [entry.key], value: pick(BACKGROUNDS) },
         { type: "renameSection", index: random(3), name: pick(["", "Renamed", "Lessons"]) },
         { type: "removeSection", index: random(3) },
         { type: "set", target: { at: "lesson", lesson: lesson.id }, path: [pick(["title", "minutes", "section", "introduction", "narration", "id", "blocks"])], value: pick(["", "Words", 0, 7, undefined]) },
         { type: "set", target: { at: "course" }, path: [pick(["title", "summary", "description", "outcomes", "sources", "sections", "lessons"])], value: pick(["", "Words", [], ["Words"], undefined]) },
       ];
       let result: ReturnType<typeof apply>;
-      try { result = apply(draft, pick(actions)); } catch (error) { throw new Error(`Turn ${turn} threw: ${String(error)}`); }
+      const chosen = pick(actions);
+      try { result = apply(draft, chosen); } catch (error) { throw new Error(`Turn ${turn} threw: ${String(error)} on ${JSON.stringify(chosen)}\n${(error as Error).stack}`); }
       if (!result.refused) made++;
       else expect(result.draft).toBe(draft);
       draft = result.draft;
@@ -321,7 +350,8 @@ describe("The checks an author sees", () => {
     expect(has("transcript", key("recording"))).toBe(true);
     expect(has("file", key("recording"))).toBe(true);
     expect(has("file", key("downloads"))).toBe(true);
-    expect(has("transcript", undefined)).toBe(true);
+    // A new lesson has no spoken introduction, so nothing is said about one.
+    expect(has("transcript", undefined)).toBe(false);
     expect(list.some(item => item.rule === "empty" && !item.lesson)).toBe(true);
     for (const kind of kinds) if (!["continue", "image", "useAtWork"].includes(kind)) expect(has("empty", key(kind)), kind).toBe(true);
     expect(list.every(item => item.where && item.message && RULE_NAME[item.rule])).toBe(true);
@@ -338,11 +368,43 @@ describe("The checks an author sees", () => {
     draft = must(draft, { type: "set", target: { at: "course" }, path: ["description", 0], value: "For anyone who greets a new member of the team." });
     draft = must(draft, { type: "set", target: { at: "course" }, path: ["outcomes", 0], value: "Plan a first week." });
     draft = must(draft, { type: "set", target: block, path: ["paragraphs", 0], value: "A first week sets the tone." });
+    // A lesson without a spoken introduction has nothing more to look at.
+    expect(checks(draft, media)).toEqual([]);
+    draft = must(draft, { type: "set", target: lesson, path: ["introduction"], value: plannedRecording("Introduction", "lesson-1-introduction") });
     expect(checks(draft, media).map(item => item.rule).sort()).toEqual(["file", "transcript"]);
+    // A transcript of a few words for a recording of more than half a minute looks short.
     draft = must(draft, { type: "set", target: lesson, path: ["introduction"], value: { title: "Introduction", src: media.recordings[0].src, seconds: media.recordings[0].seconds, transcript: ["The words that are spoken."] } });
+    expect(checks(draft, media).map(item => item.message)).toEqual([`The transcript looks short for a ${media.recordings[0].seconds < 60 ? `${media.recordings[0].seconds}-second` : `${Math.round(media.recordings[0].seconds / 60)}-minute`} recording. Check that it has every word spoken.`]);
+    draft = must(draft, { type: "set", target: lesson, path: ["introduction", "transcript", 0], value: Array.from({ length: Math.ceil(media.recordings[0].seconds / 2) }, () => "word").join(" ") });
     expect(checks(draft, media)).toEqual([]);
     draft = must(draft, { type: "set", target: lesson, path: ["introduction", "src"], value: "/equity-toolkit-player/audio/not-there.mp3" });
     expect(checks(draft, media).map(item => item.rule)).toEqual(["file"]);
+  });
+
+  it("keeps the cover layout the author chose, after the cover, and leaves it out for the usual layout", () => {
+    let draft = newCourse("A new course");
+    draft = must(draft, { type: "cover", photo: { base: "/course-media/photos/welcome", alt: "Two colleagues talk over coffee.", width: 3840, height: 2560 } });
+    draft = must(draft, { type: "set", target: { at: "course" }, path: ["coverLayout"], value: "above" });
+    expect(Object.keys(toFile(draft).course)).toEqual(["title", "cover", "coverLayout", "summary", "description", "outcomes", "sources", "sections", "lessons"]);
+    expect(apply(draft, { type: "set", target: { at: "course" }, path: ["coverLayout"], value: "left" }).refused).toBeTruthy();
+    // With no photograph shown, the photograph is not checked: here its file is not in the media list.
+    const cover = (list: ReturnType<typeof checks>) => list.filter(item => !item.lesson && /cover/i.test(item.message));
+    expect(cover(checks(draft, { photos: [], recordings: [], portraits: [], downloads: [] })).length).toBeGreaterThan(0);
+    draft = must(draft, { type: "set", target: { at: "course" }, path: ["coverLayout"], value: "none" });
+    expect(cover(checks(draft, { photos: [], recordings: [], portraits: [], downloads: [] }))).toEqual([]);
+    draft = must(draft, { type: "set", target: { at: "course" }, path: ["coverLayout"], value: undefined });
+    expect("coverLayout" in toFile(draft).course).toBe(false);
+  });
+
+  it("notes a course title long enough for a catalogue or a SCORM package to cut", () => {
+    expect(titleNotes("A".repeat(100))).toEqual([]);
+    expect(titleNotes("A".repeat(101))).toEqual(["Some learning system catalogues cut titles longer than 100 characters."]);
+    expect(titleNotes("A".repeat(201))[1]).toMatch(/SCORM package keeps the first 200 characters/);
+    // The same limit the package's manifest cuts at.
+    expect(manifest({ id: "x", title: "A".repeat(201), files: [] })).toContain(`<title>${"A".repeat(TITLE_LIMIT)}</title>`);
+    const long = must(newCourse("A new course"), { type: "set", target: { at: "course" }, path: ["title"], value: "Words ".repeat(20).trim() });
+    expect(checks(long).filter(item => item.rule === "title").map(item => item.message)).toEqual(["The course title has 119 characters. Some learning system catalogues cut titles longer than 100 characters."]);
+    expect(checks(newCourse("A new course")).filter(item => item.rule === "title")).toEqual([]);
   });
 
   it("follows the heading levels the player draws, and reports a smaller heading that comes first", () => {
@@ -382,8 +444,8 @@ describe("The checks an author sees", () => {
     expect(media.photos.every(photo => photo.width === 3840 && photo.height === 2560)).toBe(true);
     expect(media.portraits).toEqual([1, 2, 4, 5, 6, 7, 8]);
     for (const lesson of toolkit.lessons) {
-      const file = media.recordings.find(item => item.src === lesson.introduction.src)!;
-      expect(Math.abs(file.seconds - lesson.introduction.seconds), lesson.introduction.src).toBeLessThanOrEqual(1);
+      const file = media.recordings.find(item => item.src === lesson.introduction!.src)!;
+      expect(Math.abs(file.seconds - lesson.introduction!.seconds), lesson.introduction!.src).toBeLessThanOrEqual(1);
     }
   });
 });
@@ -434,7 +496,7 @@ describe("The builder's words and place in the application", () => {
   });
 
   it("says example, never scenario, in anything an author reads", () => {
-    const labels = (fields: Field[]): string[] => fields.flatMap(field => ["label" in field ? field.label : "", "item" in field ? field.item : "", "help" in field ? field.help : "", ...(field.type === "list" ? labels(field.fields) : [])]);
+    const labels = (fields: Field[]): string[] => fields.flatMap(field => ["label" in field ? field.label : "", "item" in field ? field.item : "", "help" in field ? field.help ?? "" : "", ...(field.type === "list" ? labels(field.fields) : [])]);
     const said = [...KINDS.flatMap(entry => [entry.name, entry.about, entry.group, ...labels(entry.fields)]), ...Object.values(STARTER), ...Object.values(RULE_NAME)];
     for (const text of said) expect(text).not.toMatch(/scenario|fictional/i);
     expect(kindEntry("scenario").name).toBe("Worked example with a question");

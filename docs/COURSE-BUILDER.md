@@ -8,14 +8,23 @@ nothing to it.
 | Part | Where |
 | --- | --- |
 | The page | `app/learn/course-builder/page.tsx`, `builder.css` |
-| The screens | `components/course-builder/` (`builder.tsx`, `outline.tsx`, `lesson-editor.tsx`, `fields.tsx`) |
+| The screens | `components/course-builder/` (`builder.tsx` with the Publish dialog, `courses.tsx` for Your courses and versions, `dialogs.tsx`, `outline.tsx`, `lesson-editor.tsx`, `fields.tsx`, `own-files.tsx` for Files and adding a file, `paste-box.tsx`, `find.tsx`, `notes.tsx`, `review.tsx` for a copy for review) |
+| Your courses, their versions and their own files, kept in this browser | `lib/courses/builder/store.ts` |
+| Own files: names, kinds, reading a course file's files, a recording's length, a PDF's pages | `lib/courses/builder/in-file.ts` |
+| Readying a file the author adds (a photograph made into WebP) | `lib/courses/builder/prepare.ts` |
+| Publishing: the two packages, made in the browser | `lib/courses/builder/publish.ts`, with `lib/courses/engine/packages.ts` |
 | The working copy and every change an author can make | `lib/courses/builder/draft.ts` |
+| Undo and Redo, each step named | `lib/courses/builder/history.ts` |
+| Starting patterns for lessons and courses | `lib/courses/builder/patterns.ts` |
+| Reading pasted text | `lib/courses/builder/paste.ts` |
+| Find and replace | `lib/courses/builder/find.ts` |
+| Notes for authors, and bringing in a returned copy's notes | `lib/courses/builder/notes.ts` |
 | The block library: each kind's name and the parts an author writes | `lib/courses/builder/kinds.ts` |
 | The checks list | `lib/courses/builder/checks.ts` |
 | Block backgrounds: colours, the style the player is given, and reading a course file | `lib/courses/builder/look.ts` |
 | The preview page | `lib/courses/builder/preview.ts`, `app/learn/course-builder/preview/route.ts` |
 | Pictures and recordings to choose from | `lib/courses/builder/media.ts` |
-| Tests | `tests/course-builder.test.ts` |
+| Tests | `tests/course-builder.test.ts`, `tests/course-store.test.ts`, `tests/course-builder-courses.test.ts`, `tests/course-builder-files.test.ts`, `tests/course-builder-writing.test.ts`, `tests/course-builder-screens.test.ts` |
 
 ## The course is always valid
 
@@ -33,14 +42,132 @@ same course. The tests hold this.
 The builder saves and opens one file:
 
 ```json
-{ "format": "course-builder", "version": 1, "course": { }, "look": { "backgrounds": { "<lesson id>": ["white", "navy"] } } }
+{ "format": "course-builder", "version": 2, "id": "course-…", "course": { }, "look": { "backgrounds": { "<lesson id>": ["white", "navy"] } },
+  "notes": { "<lesson id>": { "lesson": [ ], "blocks": [[ ], [{ "id": "note-…", "text": "Shorten this.", "by": "Sam", "time": 1800000000000 }]] } },
+  "review": { "of": "course-…", "name": "Sam" },
+  "media": { "team-meeting-fed53ccf.webp": { "type": "image/webp", "name": "Team meeting.jpg", "data": "<base64>" } } }
 ```
+
+`id` says which course in Your courses the file belongs to, so opening it again can tell it is the same course. A file
+without one, or a course on its own, opens as a new course. The file's name comes from the course title
+(`meeting-a-new-colleague.course.json`).
 
 `course` is a course in the format, exactly as `data/courses/*.json` holds one, with its short title and cover
 photograph. `look` holds what the format has no place for: a background for each block of a lesson (`white`, `blue`
 for #D3E5F3, `navy` for #003865), listed only for lessons that use one. The builder also opens a course on its own,
 without the wrapper. Course files saved before the format had a cover kept the cover in `look`; opening one moves it
 into the course.
+
+`notes` holds the notes for authors, beside the course and never inside it: for each lesson that has any, the notes
+on the lesson and a list for each block by its place. `review` is there only in a copy for review (below). Neither
+reaches the web copy or the TrainLink file. A file without them, or with a note the builder cannot read, opens with
+the notes it can read.
+
+`media` holds the author's own files that the course uses, each by its name in the course, with its kind (`type`),
+the name it had on the author's computer (`name`) and its bytes in base64 (`data`). The course names each one as
+`/course-media/in-file/<name>`. A file nothing in the course uses is left out of the download. A version 1 file has no
+`media` and opens as before. Opening a file stops, with a plain message and nothing added, when the course names a file
+the course file does not hold, or when the file holds a kind of file a course cannot hold.
+
+## The outline: sections and their lessons
+
+The course details page shows the outline as one list: each section's name, with its lessons beneath it in order. A
+section's lessons stay together, and the sections come in the order of the learner's menu. `apply` keeps that rule:
+a change that would split a section's lessons, or leave a section without a lesson, is refused with the reason. A
+course opened from a file that does not keep the rule opens as it is, and the checks list names each place that
+breaks it ("Sections and their lessons") without changing anything. The Equity Analysis Toolkit course keeps it.
+
+- **Lessons.** Each lesson has Open lesson, Move up, Move down, Duplicate and Delete, and a Move to list that names
+  each place by position and the lesson before it ("Position 5, after “Who to ask”"). Moving a lesson past a
+  section's name moves it into that section. Duplicate puts a copy just below, titled "… (copy)", with its blocks,
+  backgrounds and notes; its photograph blocks wait for photographs of their own, and recordings still to make get
+  addresses of their own. A lesson's own page can also move it into another section.
+- **Adding.** "Add a lesson here" sits at the top and end of each section and between lessons; "Add a section here"
+  sits between lessons, and the new section takes that lesson and the ones after it in its section. "Add a section at
+  the end" asks for the new section's first lesson too.
+- **Sections.** Each section can be renamed, moved up or down with its lessons, or removed; a removed section's
+  lessons join the section before it (or after it, for the first).
+
+Each of these is one step for Undo, and is announced with where the lesson or section is now.
+
+## Starting patterns
+
+Add a lesson can start blank or from a pattern. A pattern's new words are starter words: the checks list names each
+one until it is replaced.
+
+| Pattern | What it starts with |
+| --- | --- |
+| Opening | Text, what a person will be able to do after the lesson as a numbered list, and a key message |
+| Worked example | A team example with a question, and a note |
+| Practice | Two questions with feedback and a sorting activity: a person can try them or move on, and nothing is scored |
+| Apply it at work | Text, numbered steps and a download; a link to the analysis tool only when the course already uses it |
+| Closing | The course outcomes, a key message, and "Sources and further reading" made from the course's sources |
+
+Your courses offers two course patterns under "Start from a pattern": "Short course: three lessons" (Opening, a lesson
+to write, Closing) and "Practice course" (Opening, Worked example, Practice, Apply it at work, Closing).
+
+## Pasting text
+
+"Start a lesson from pasted text" (in Add a lesson) and "Paste text" (in Add a block) read text pasted from a document
+or a web page: the formatting the clipboard carries when there is some, plain text otherwise. Headings, paragraphs
+and lists are kept word for word. The author picks what to make: Text, Numbered list, Panels, Tabs, Steps, Flip cards
+or Sorting cards, and sees what it will make before anything is added ("4 panels, each with a heading"). Pictures are
+not brought in: each is listed, and Text leaves a photograph block waiting for it. The blocks arrive in one step.
+
+In any list in the builder (outcomes, paragraphs, points, cards), pasting several lines into one item makes one item
+for each line, in one step, and says so ("Made 4 points from the pasted lines").
+
+## Find and replace
+
+Find and replace searches the course details, section names, lesson titles, every block's words, transcripts and
+photograph descriptions. It leaves file and link addresses alone, and the parts the builder carries through without
+editing. Matches are grouped by lesson and block, each with the words around it, Go to (which opens the place and
+selects the words), and Replace. Replace all is one step for Undo. Match case and Whole words narrow the search; the
+number of matches is announced as it changes.
+
+## Change to
+
+A block whose parts carry over to another kind has a Change to list: Panels, Tabs and Steps between each other; Text
+and Numbered list; Key message, Quotation and Note. It lists only those kinds, and says before the change what will
+not carry over (a heading inside a tab, the words under a text heading, who said a quotation) and what arrives with
+starter words. The change is one step for Undo.
+
+## Several blocks at once
+
+"Select blocks" puts a labelled box on each block of the lesson ("Select block 3, Sorting"). The selected blocks can
+then be moved to a place in the lesson or to the end of another lesson, given one background, duplicated, or deleted
+(Delete asks first and says how many). A lesson keeps at least one block. Each is one step for Undo. A single block
+also has "Move to another lesson".
+
+## Undo, Redo and keyboard shortcuts
+
+Each change is one step, named when it is undone or redone ("Undone: block 3, Sorting, deleted."), and focus moves to
+the place that changed. Typing in one field is one step, not one for each letter.
+
+| Keys | What they do |
+| --- | --- |
+| Ctrl+Z (Command+Z on a Mac) | Undo |
+| Ctrl+Shift+Z (Command+Shift+Z), or Ctrl+Y | Redo |
+
+The shortcuts work when focus is outside a text field. In a text field, the browser's own undo works on the words
+being typed. Every change has a button too, and nothing needs dragging.
+
+## Notes for authors and a copy for review
+
+Any lesson or block can have notes for authors: questions, things to check, ideas. They are kept in the course file
+beside the course (`notes`, above), never inside it, so the web copy, the TrainLink file and the exporter never carry
+them, and learners never see them. The Notes view lists open and resolved notes by lesson and block, each with Go to,
+Resolve (or Reopen) and Remove; the toolbar shows how many are open.
+
+"Download a copy for review" gives a course file marked for review (`review.of` names the course it copies). Opened in
+the builder, it starts in review mode: the words are shown and cannot be edited, the preview and the checks work, and
+notes can be added on any lesson or block, with an optional "Name shown on your notes". The reviewer downloads the
+course file and sends it back.
+
+"Bring in notes from a returned copy" adds the returned copy's notes to the course. A note finds its lesson by the
+lesson's id, and its block by the block's place and words. A note whose block has changed is put on its lesson,
+saying so ("This note was on block 3, which has changed."). Notes already in the course are not added twice. Bringing
+notes in is one step for Undo.
 
 ## From the course file to the web copy and the SCORM file
 
@@ -51,32 +178,151 @@ npm run course:export -- path/to/<name>.course.json
 ```
 
 It checks the course against the format and the backgrounds against its lessons, and writes `<name>-web.zip` and
-`<name>-scorm12.zip`. The player draws the backgrounds itself when a page gives it the look (`window.COURSE_LOOK`),
-with `backgroundCss()` from `look.ts` as their style. The preview gives the player the look in the same way, so a
-course has the same backgrounds and cover in the preview, the web copy and the SCORM file. A course with no coloured
-block is exported exactly as a course on its own.
+`<name>-scorm12.zip`, with the author's own files inside both. The builder's Publish dialog (below) makes the same two
+files in the browser, from the same code; for the same course they hold the same files, byte for byte.
 
-## Files that are not in the application yet
+The player draws the backgrounds itself when a page gives it the look (`window.COURSE_LOOK`), with `backgroundCss()`
+from `look.ts` as their style. The preview gives the player the look in the same way, so a course has the same
+backgrounds and cover in the preview, the web copy and the SCORM file. A course with no coloured block is exported
+exactly as a course on its own.
 
-The builder keeps nothing on the server, so it cannot take in a photograph, a recording or a document. An author
-chooses from the files the application already serves. A new lesson's spoken introduction, and a new photograph,
-recording or download block, start with an address under `/course-media/to-add/`; the checks list names each one,
-a copy of a photograph block waits for a photograph of its own,
-and the length of a recording that is still to be made is estimated from its words.
+## Your own photographs, recordings and files
+
+An author can use the files the application already serves, or add their own. Each is kept with the course, in this
+browser, and goes inside the course file and both packages. Nothing is sent to a server.
+
+- **Add your own photograph** (a Photograph block, and the course's cover photograph): JPEG, PNG or WebP. The browser
+  makes it into one WebP picture, at most 2,560 pixels wide, and keeps that (a browser that cannot make WebP keeps a
+  JPEG). A photograph is placed only with a description: a dialog asks "Write a description of the photograph for
+  people who cannot see it." and places it once there are words. The course keeps it as a single-size picture
+  (`{ src, alt, width, height, focus? }`, see [COURSE-FORMAT.md](COURSE-FORMAT.md)), which the player draws as one
+  `<img>`.
+- **Add your own recording** (a Recording block, a spoken introduction, the main points read aloud): MP3 or M4A. Its
+  length is read from the file, and the first transcript paragraph is opened for its words.
+- **Add your own file** (a Download block): Word or PDF. A PDF's pages are counted; for a Word document the builder
+  asks for the number of pages. The title starts as the file's name, without its ending.
+
+A file may be up to 20 MB. Once a course's own files come to more than 200 MB, the builder says that the course file
+and the packages will be large. Each file's name in the course is made from its own name and the start of a fingerprint
+of its bytes (`team-meeting-fed53ccf.webp`), so a changed file is a new name. Each button has its own visible label,
+and what happened is said in the status line.
+
+Photographs, recordings and files that are already kept with the course can be chosen again in any block that takes
+that kind: own photographs are listed above the program photographs, own recordings in the list of recordings, and own
+documents in their own list.
+
+The checks list looks at own files as at any other:
+
+- a photograph with no description, a description under 12 characters, one that is the file's name, or one that
+  starts "Image of", "Picture of" or "Photo of";
+- a transcript that looks short for its recording ("The transcript looks short for a 3-minute recording");
+- a download whose title is still the file's name;
+- a file kept with the course that nothing uses ("Remove unused files", in Files, takes them away).
+
+A new lesson's spoken introduction, and a new photograph, recording or download block, start with an address under
+`/course-media/to-add/`; the checks list names each one, a copy of a photograph block waits for a photograph of its
+own, and the length of a recording that is still to be made is estimated from its words. An address that is still to
+be added, or an own file that is not kept with the course, stops publishing until it is put right.
+
+## Files
+
+The Files view lists, in three parts:
+
+- **In this course**: every file kept with the course, with a small picture of it, its kind and size, and where it is
+  used. Each place has **Go to**. Each file has **Replace** (a new file takes its place everywhere it is used; the
+  descriptions and transcripts stay, to be checked) and, when nothing uses it, **Remove**. **Remove unused files**
+  removes every file nothing uses, after a question.
+- **Program photographs**: the photographs the application already serves, and where this course uses them.
+- **From your other courses**: files kept with the author's other courses. **Use in this course** keeps a copy with
+  this course, to choose in a block.
+
+Every button names its file for a screen reader ("Replace Team meeting.jpg", "Use in this course: Cover.png"). The
+view works by keyboard alone, and says what happened in its status line.
+
+## Publish
+
+Publish opens with the checks. Anything that stops publishing (an address still to be added, a file the application
+does not serve, an own file not kept with the course, lesson ids a learning system cannot keep) is listed first, each
+with **Go to**; the other checks are counted, with **Open the checks**. The dialog says how completion works:
+"Completed when a person has finished every lesson. No score is sent." and "In TrainLink, set the course to be
+complete when its status is completed, with no mastery score."
+
+It has three buttons: **Download the web copy**, **Download the TrainLink file (SCORM 1.2)** and **Download the course
+file**. The first two wait, with the reason shown under them, while something stops publishing or while a package is
+being made. Making a package fetches the player's files from the application, adds the course and its own files, and
+zips them in the browser (`lib/courses/builder/publish.ts`, using the same code as `npm run course:export`); its
+progress and the size of each package are said in the dialog's status line. Both packages carry the One DSD header,
+Disability Services Division. The web copy opens by unzipping it and double-clicking `index.html`.
 
 ## The preview
 
-The preview is the application's own player (`public/equity-toolkit-player/`), with its page, style and script as
-they are, given the course being written and its look. The player draws the cover, the short title and the block
-backgrounds. Around it the preview page says in the window's title that it is a preview, leaves out the links to the
-application's other parts, and keeps the player's progress in memory so a preview never changes a person's own place
-in the published course. The player moves focus to itself when
-it draws; the preview page holds that back until somebody uses it, so it never interrupts an author who is typing.
+The preview is the application's own player (`public/equity-toolkit-player/`), with its page, style and script as they
+are, given the course being written and its look. The author's own files are given to it from this browser, as `blob:`
+addresses, so the preview shows them before anything is published. The player draws the cover, the short title and the
+block backgrounds. Around it the preview page says in the window's title that it is a preview, leaves out the links to
+the application's other parts, and keeps the player's progress in memory so a preview never changes a person's own
+place in the published course. The player moves focus to itself when it draws; the preview page holds that back until
+somebody uses it, so it never interrupts an author who is typing.
 
 The same page measures contrast: for a lesson with a coloured block, the builder draws it off screen, opens
 everything a block can hide, and reports any words below 4.5 to 1 (3 to 1 for large words).
 
-## Where drafts are kept
+## Your courses
 
-In the browser, a moment after each change, under `course-builder-draft-v1`. Download the course file to keep a copy
-or to move it to another computer. Where drafts live later is the owner's decision.
+The builder opens at Your courses: every course kept in this browser, the one changed last first. Each has a heading,
+its number of lessons, when it last changed, and "Changed since you last downloaded the course file" when that is so.
+Its buttons are Open, Download the course file, Make a copy, Versions and Delete; each one names the course for a
+screen reader.
+
+There are three ways to add a course, and none takes another course's place:
+
+- **Start a new course** with a title.
+- **Open a course file.** The file is added as a course. When its `id` is one a kept course has, the author chooses
+  "Keep both" (the file becomes a new course) or "Replace the kept one" (the kept course is kept as a version first).
+- **Open the Equity Analysis Toolkit course.** A copy is added. The course in `data/courses/` stays as it is.
+
+**Make a copy** asks for the copy's title, "<title> (copy)" to begin with. The copy has its own `id` and file name and
+keeps the lessons, their ids and their backgrounds. It leaves out the parts the builder does not edit (for the Toolkit
+course: the full analysis worksheet, the adapted scan worksheet, and the table that ties each step of the analysis
+tool to a lesson) and says which it left out. **Delete** asks first, naming the course and how many versions go with
+it. **Close this course** goes back to Your courses and keeps everything, without a question.
+
+Every question is a `<dialog>` named by its heading that gives focus back to the button that opened it. What happens
+is said in the status line; while a panel is open, in the panel's own status line, since the rest of the page is set
+aside.
+
+## Versions
+
+A version is a course as it was at one time. Each course's Versions panel can keep one now, with a name or without,
+and lists each kept version: its name (or "Kept automatically" and why), the date and time, and its lessons and
+blocks. Each version can be restored, downloaded as a course file, or deleted.
+
+Versions are also kept automatically: before a restore, before "Replace the kept one", and the first time a course
+changes each day (the course as it was before that day's changes). Up to 20 automatic versions are kept for each
+course, the oldest going first; versions with a name stay until they are deleted. A restore keeps the course as it
+was as a version first, and "Undo the restore" brings that back.
+
+## The change marker
+
+"Changed since you last downloaded the course file" shows beside Download the course file while a course is open, in
+the Publish dialog, and on Your courses. Downloading the course file keeps a fingerprint of the file (SHA-256 of its
+text, or a shorter fingerprint where the page has no secure context); the marker shows while the course's file would
+differ from that. A course that was never downloaded shows no marker.
+
+## Where courses are kept
+
+In this browser only (`lib/courses/builder/store.ts`), a moment after each change and when the page is left. Nothing
+is sent anywhere. An author's own files are kept beside the courses rather than inside each one, so a change to the
+words does not rewrite them; they are copied with Make a copy, removed with the course, and written into the course
+file only when it is downloaded. Download the course file to keep a copy or to move a course to another computer.
+
+| Where the page runs | What is kept |
+| --- | --- |
+| A browser with IndexedDB | Every course and its versions, in the `course-builder` store (`courses` and `versions`), and the files an author adds, in `files`, by course and name. |
+| A browser that refuses it (some private windows) | One course, under `course-builder-draft-v1` in local storage. Starting or opening another course asks before it takes that one's place; versions and own files last while the page stays open, so download the course file before leaving. |
+| A shared device (`useWorkspaceStorage`) | Nothing between visits. The page says so. |
+
+A draft kept by the first version of the builder, under `course-builder-draft-v1`, is moved into Your courses on the
+first visit, and the key is removed only once the course is kept. When the browser refuses a write for want of room,
+or has less than a tenth of its room left, the builder says so: download the course file, then delete versions or
+courses no longer needed.

@@ -10,6 +10,7 @@
  */
 import { z } from "zod";
 import { photo } from "../schema.ts";
+import { readFiles, type InFile } from "./in-file.ts";
 
 export const BACKGROUNDS = ["white", "blue", "navy"] as const;
 export type Background = (typeof BACKGROUNDS)[number];
@@ -17,8 +18,12 @@ export type Background = (typeof BACKGROUNDS)[number];
 /** What a page gives the player beside the course: for each lesson that uses one, a background for every block. */
 export type Look = { backgrounds: Record<string, Background[]> };
 
-/** The file the builder saves and opens: `{ format, version, course, look }` (docs/COURSE-BUILDER.md). */
+/**
+ * The file the builder saves and opens: `{ format, version, id, course, look, media }` (docs/COURSE-BUILDER.md).
+ * Version 1 had no `media`; version 2 holds the photographs, recordings and documents the author added.
+ */
 export const FILE_FORMAT = "course-builder";
+export const FILE_VERSION = 2;
 
 export const BACKGROUND: Record<Background, { name: string; fill: string; ink: string }> = {
   white: { name: "White", fill: "#ffffff", ink: "#243f52" },
@@ -60,12 +65,22 @@ const lookSchema = z.object({
   backgrounds: z.record(z.string(), z.array(z.enum(BACKGROUNDS))).default({}),
 });
 
-export type CourseFileParts = { course: Record<string, unknown>; look: Look; wrapped: boolean; lookProblem?: string };
+export type CourseFileParts = {
+  course: Record<string, unknown>;
+  look: Look;
+  wrapped: boolean;
+  lookProblem?: string;
+  /** The files the course file holds (version 2), by their name in the course, with their bytes. */
+  files: Record<string, InFile>;
+  /** What is wrong with those files: one not in the form the builder saves, or of a kind a course cannot hold. */
+  filesProblem?: string;
+};
 
 /**
- * The course and the look in a file the builder saved, or a course on its own (data/courses/*.json), which has no
- * look. The course is not checked here; whoever reads the file checks it against the format. A cover photograph that
- * an earlier course file kept in the look moves into the course, where the format keeps it now.
+ * The course, the look and the files in a file the builder saved (version 1 or 2), or a course on its own
+ * (data/courses/*.json), which has neither. The course is not checked here; whoever reads the file checks it against
+ * the format, and checks that every file the course names is there (in-file.ts, missingProblem). A cover photograph
+ * that an earlier course file kept in the look moves into the course, where the format keeps it now.
  */
 export function readCourseFile(value: unknown): CourseFileParts | null {
   const isRecord = (item: unknown): item is Record<string, unknown> => Boolean(item) && typeof item === "object" && !Array.isArray(item);
@@ -73,11 +88,13 @@ export function readCourseFile(value: unknown): CourseFileParts | null {
   const wrapped = value.format === FILE_FORMAT;
   const course = wrapped ? value.course : value;
   if (!isRecord(course)) return null;
-  if (!wrapped) return { course, look: { backgrounds: {} }, wrapped };
+  if (!wrapped) return { course, look: { backgrounds: {} }, wrapped, files: {} };
+  const { files, problem: filesProblem } = readFiles(value.media);
+  const read = { files, ...(filesProblem ? { filesProblem } : {}) };
   const look = lookSchema.safeParse(value.look ?? {});
-  if (!look.success) return { course, look: { backgrounds: {} }, wrapped, lookProblem: z.prettifyError(look.error) };
+  if (!look.success) return { course, look: { backgrounds: {} }, wrapped, lookProblem: z.prettifyError(look.error), ...read };
   const withCover = look.data.cover && !("cover" in course) ? { ...course, cover: look.data.cover } : course;
-  return { course: withCover, look: { backgrounds: look.data.backgrounds }, wrapped };
+  return { course: withCover, look: { backgrounds: look.data.backgrounds }, wrapped, ...read };
 }
 
 /** Where a look does not match its course: a lesson it does not have, or a different number of blocks. */

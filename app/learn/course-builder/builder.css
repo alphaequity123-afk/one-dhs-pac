@@ -79,6 +79,8 @@
 .cb-add { margin-top: 10px !important; }
 .cb-mark { display: flex !important; gap: 8px; align-items: center; min-height: 32px; margin: 0 0 10px !important; color: var(--cb-ink) !important; font-size: 1rem !important; cursor: pointer; }
 .course-builder input:is([type=radio], [type=checkbox]) { width: 20px; height: 20px; margin: 0; accent-color: var(--cb-navy); flex: none; }
+.cb-choice { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 10px; align-items: center; margin: 0 0 10px; }
+.cb-choice .cb-help { grid-column: 2; }
 .cb-portrait { display: flex; gap: 12px; align-items: end; }
 .cb-face { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; flex: none; border: 1px solid var(--cb-line); margin-bottom: 14px; background: #fff; }
 .cb-face img { width: 222%; max-width: none; height: auto; margin: -1% 0 0 -58%; display: block; }
@@ -122,6 +124,18 @@
 .cb-start { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; margin-top: 20px; }
 .cb-start > section { padding: 20px; border: 1px solid var(--cb-line); border-radius: 10px; background: #fff; }
 
+/* Your courses: the courses kept in this browser, and a course's versions. */
+.cb-courses, .cb-versions { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; }
+.cb-course, .cb-version { padding: 14px 16px; border: 1px solid var(--cb-line); border-radius: 10px; background: #fff; min-width: 0; }
+.cb-course h3 { font-size: 1.15rem; overflow-wrap: anywhere; }
+.course-builder .cb-course-facts { margin: 4px 0 10px; color: var(--cb-muted); }
+.course-builder .cb-version-name { margin: 0; overflow-wrap: anywhere; }
+.course-builder .cb-changed { margin: 0 0 10px; padding-left: 10px; border-left: 4px solid var(--cb-navy); color: var(--cb-navy); font-weight: 600; }
+.cb-bar .cb-changed { flex-basis: 100%; margin: 0; }
+.course-builder .cb-note { max-width: 70ch; margin: 0 0 14px; padding: 10px 14px; border-left: 4px solid var(--cb-navy); background: var(--cb-soft); }
+.cb-course-tools, .cb-version .cb-row { gap: 8px; }
+.cb-courses-page > section { margin-bottom: 8px; }
+
 /* Preview. */
 .cb-devices { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 14px; padding: 0; border: 0; }
 .cb-devices legend { padding: 0; color: var(--cb-muted); font-size: .9rem; font-weight: 600; }
@@ -139,6 +153,32 @@
 .course-builder .cb-check:hover { background: var(--cb-soft); }
 .course-builder .cb-check strong { color: var(--cb-navy); }
 
+/* Files: the course's own photographs, recordings and documents, the program's photographs, and other courses' files. */
+.cb-files-part { margin: 0 0 30px; }
+.cb-files-part h3 { margin: 0 0 8px; }
+.cb-files-part h4 { margin: 18px 0 8px; color: var(--cb-navy); font-size: 1rem; }
+.cb-file-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 12px; }
+.cb-file-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.cb-file-item { display: grid; grid-template-columns: minmax(72px, 140px) minmax(0, 1fr); gap: 14px; padding: 12px 14px; border: 1px solid var(--cb-line); border-radius: 10px; background: #fff; min-width: 0; scroll-margin-top: 16px; }
+.course-builder .cb-file-item :is(h4, h5) { margin: 0 0 2px; color: var(--cb-ink); font-size: 1rem; overflow-wrap: anywhere; }
+.cb-file-facts { min-width: 0; }
+.cb-file-facts > p { margin: 4px 0 8px; }
+.cb-file-picture { display: block; width: 100%; height: auto; aspect-ratio: 1.5; object-fit: cover; border-radius: 6px; background: var(--cb-blue); }
+.cb-file-kind { display: grid; place-items: center; aspect-ratio: 1.5; border-radius: 6px; background: var(--cb-soft); border: 1px solid var(--cb-line); color: var(--cb-navy); font-weight: 700; letter-spacing: .06em; }
+.cb-file-audio, .cb-own audio { display: block; width: 100%; max-width: 360px; min-width: 0; }
+.cb-file-look .cb-file-audio { margin-top: 0; }
+.cb-uses { list-style: none; margin: 6px 0 10px; padding: 0; display: grid; gap: 6px; }
+.cb-uses li { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; min-width: 0; }
+.cb-uses li > span { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.cb-uses .cb-small { min-height: 34px; padding: 4px 12px; font-size: .9rem; }
+.cb-own { margin: 0 0 14px; }
+@media (max-width: 520px) { .cb-file-item { grid-template-columns: minmax(0, 1fr); } .cb-file-look { max-width: 220px; } }
+
+/* Publish. */
+.cb-publish-list { list-style: none; margin: 8px 0 16px; padding: 0; display: grid; gap: 8px; }
+.cb-go { color: var(--cb-navy); font-weight: 700; text-decoration: underline; }
+.cb-publish-buttons { margin: 14px 0 6px; }
+
 /* Dialogs: the block library and the questions before deleting. */
 .course-builder .cb-dialog { margin: auto; width: min(760px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 22px; border: 1px solid var(--cb-navy); border-radius: 12px; color: var(--cb-ink); overflow: auto; }
 .cb-dialog::backdrop { background: rgb(0 56 101 / .55); }
@@ -152,6 +192,62 @@
 .course-builder .cb-kinds strong { color: var(--cb-navy); }
 .cb-kinds span { font-size: .9rem; color: var(--cb-muted); }
 
+/* Sections as one outline, each with its lessons beneath it (outline.tsx). */
+.cb-outline-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 18px; }
+.cb-outline-section { padding: 12px 14px; border: 1px solid var(--cb-line); border-left: 4px solid var(--cb-navy); border-radius: 8px; background: var(--cb-soft); min-width: 0; }
+.cb-section-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end; }
+.cb-section-head > .cb-field { flex: 1 1 260px; margin-bottom: 4px; }
+.cb-outline-section .cb-lessons { margin-bottom: 0; }
+.cb-between { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding-top: 10px; border-top: 1px dashed var(--cb-line); margin-top: 6px; }
+.cb-between .cb-small { min-height: 36px; border-style: dashed; font-size: .92rem; }
+.cb-outline-end { margin-bottom: 18px; }
+.cb-move-to select, .cb-change-to select, .cb-selected select { max-width: 100%; }
+.cb-block-more { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 4px 16px 0; }
+.cb-change-to { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: end; min-width: 0; flex: 1 1 260px; }
+.cb-change-to > .cb-field { margin-bottom: 0; }
+.cb-change-to > .cb-help { flex: 1 1 100%; }
+.cb-stack-head { justify-content: space-between; align-items: center; }
+.cb-select-block { display: flex; gap: 10px; align-items: center; min-height: 44px; padding: 6px 16px; background: var(--cb-blue); font-weight: 600; cursor: pointer; }
+.cb-select-block input { width: 20px; height: 20px; }
+.cb-block[data-selected] { outline: 3px solid var(--cb-navy); outline-offset: 2px; }
+.cb-selected { position: sticky; top: 8px; z-index: 2; margin: 0 0 12px; padding: 12px 14px; border: 2px solid var(--cb-navy); border-radius: 8px; background: #fff; }
+.cb-selected-count { font-weight: 700; color: var(--cb-navy); }
+.cb-selected .cb-row { margin-bottom: 8px; }
+/* Notes for authors (notes.tsx). */
+.cb-notes-for { padding: 8px 16px 12px; }
+.cb-lesson-row .cb-notes-for, .cb-lesson > .cb-notes-for { padding-inline: 0; }
+.cb-notes-panel { margin-top: 8px; padding: 10px 12px; border-left: 3px solid var(--cb-green); background: var(--cb-soft); border-radius: 0 6px 6px 0; }
+.cb-note-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 10px; }
+.cb-note-item { padding: 10px 12px; border: 1px solid var(--cb-line); border-radius: 6px; background: #fff; overflow-wrap: anywhere; }
+.cb-note-item[data-resolved] { background: #f1f3f5; }
+.cb-note-who { font-weight: 700; color: var(--cb-navy); margin-bottom: 4px !important; }
+.cb-note-text { white-space: pre-wrap; }
+.cb-note-place { margin: 0 0 14px; }
+.cb-note-place h4 { margin: 0; font-size: 1rem; color: var(--cb-navy); overflow-wrap: anywhere; }
+.cb-notes > section { margin: 0 0 20px; }
+.cb-review-mark { font-weight: 400; }
+/* Pasting text (paste-box.tsx). */
+.cb-paste textarea { min-height: 8em; }
+.cb-paste-kinds { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.cb-choice-line { display: inline-flex; gap: 8px; align-items: center; min-height: 36px; cursor: pointer; }
+.cb-paste-result { margin: 0 0 12px; padding: 10px 12px; border-left: 3px solid var(--cb-navy); background: var(--cb-soft); }
+/* Find and replace (find.tsx). */
+.cb-find-form { display: grid; gap: 0 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.cb-find-form .cb-row { grid-column: 1 / -1; }
+.cb-find-group h3 { margin-top: 18px; overflow-wrap: anywhere; }
+.cb-find-group h4 { margin: 10px 0 6px; font-size: 1rem; color: var(--cb-muted); }
+.cb-find-list { margin: 0 0 10px; padding-left: 1.6em; display: grid; gap: 8px; }
+.cb-find-list p { margin-bottom: 4px !important; overflow-wrap: anywhere; }
+.cb-find-part { font-weight: 600; color: var(--cb-muted); }
+.course-builder mark { background: #ffe58a; color: var(--cb-ink); padding: 0 1px; }
+/* A copy for review: words shown, not edited (review.tsx). */
+.cb-read { margin: 0 0 12px; overflow-wrap: anywhere; }
+.cb-read-label { margin-bottom: 2px !important; font-weight: 600; color: var(--cb-muted); font-size: .95rem; }
+.cb-read ol, .cb-read ul { margin: 0 0 8px; padding-left: 1.4em; }
+.cb-read-title { font-size: 1.1rem; font-weight: 700; color: var(--cb-navy); }
+.cb-read-mark { font-weight: 600; }
+.cb-review .cb-block-body { padding-top: 8px; }
+
 @media (max-width: 900px) {
   .cb-body { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .cb-nav-list { display: none; }
@@ -163,7 +259,7 @@
   .course-builder .cb-views button[aria-current], .course-builder .cb-nav button[aria-current] { outline: 2px solid Highlight; }
   .cb-swatch { forced-color-adjust: none; }
 }
-@media print { .cb-bar, .cb-views, .cb-nav, .cb-tools, .cb-item-tools, .cb-add-here { display: none; } }
+@media print { .cb-bar, .cb-views, .cb-nav, .cb-tools, .cb-item-tools, .cb-add-here, .cb-between, .cb-block-more, .cb-selected, .cb-select-block, .cb-notes-for { display: none; } }
 
 /* The application draws every button as a rounded pill (app/recovered-theme.css). The builder keeps that for its short
    buttons. Buttons that hold a title and a line of text are cards, so their words are not cut by the round ends. */

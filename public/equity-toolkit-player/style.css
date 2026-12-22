@@ -212,9 +212,10 @@ progress::-moz-progress-bar{background:var(--green)}
 .downloads span{font-size:17px;color:var(--muted)}
 .learning-block.kind-credit{margin-block:40px 0}
 .kind-credit p{font-size:16px}
-.learning-block blockquote{padding:22px 2px 4px;color:var(--navy);font-size:clamp(24px,2.1vw,33px);font-weight:600;line-height:1.38;letter-spacing:-.02em;text-wrap:pretty}
-.learning-block blockquote:before{content:'';width:64px;height:5px;background:var(--lime);display:block;margin-bottom:21px}
-blockquote footer{font-size:17px;color:var(--muted);margin-top:18px;letter-spacing:0}
+.learning-block :is(blockquote,.statement){margin:0;padding:22px 2px 4px;color:var(--navy);font-size:clamp(24px,2.1vw,33px);font-weight:600;line-height:1.38;letter-spacing:-.02em;text-wrap:pretty}
+.learning-block :is(blockquote,.statement):before{content:'';width:64px;height:5px;background:var(--lime);display:block;margin-bottom:21px}
+/* The words a quotation's speaker is credited with sit under it, as before it was a figure. */
+.quote blockquote{padding-bottom:0}.quote figcaption{padding:0 2px 4px;margin-top:18px;font-size:17px;font-weight:600;line-height:1.38;color:var(--muted)}
 .note,.tool-banner,.duo>div,.sort-done,.feedback{padding:24px 27px;background:var(--tint);border-left:5px solid var(--lime)}
 .tool-banner{padding:31px}
 .duo h2{font-size:22px}
@@ -299,3 +300,7 @@ blockquote footer{font-size:17px;color:var(--muted);margin-top:18px;letter-spaci
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(min-width:961px){.shell:not(.closed) .sidebar{display:flex;flex-direction:column;padding-bottom:0;overflow:hidden}.sidehead{flex:none}#lesson-nav{overflow:auto;scrollbar-width:thin;padding-bottom:70px;overscroll-behavior:contain}}
 @media(min-width:961px){.cover .hero{align-self:stretch;height:100%;object-fit:cover}}
+/* The cover's other layouts: the photograph across the top with the title below it, or no photograph. Both are one column at any width. */
+.cover.cover-above,.cover.cover-none{display:block}
+.cover.cover-above .hero{width:100%;height:auto;aspect-ratio:2.4;object-fit:cover}
+.cover.cover-none .cover-copy{max-width:52em}
