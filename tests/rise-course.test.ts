@@ -560,8 +560,13 @@ describe("sorting: a card goes on a pile by the pile's button or by dragging it 
     const piles = block.piles.map((_, k) => element({ getBoundingClientRect: () => ({ left: k * 200, right: k * 200 + 180, top: 300, bottom: 460, width: 180 }) }));
     const lists = block.piles.map(() => element()), buttons = block.piles.map(() => element());
     // The card is 380 wide at (20, 40) in a window 1000 wide; picked up at (100, 100), it is held 80 from its left.
+    // While it slides back to the deck after a missed drop (slide), it is drawn elsewhere, and smaller, until the slide
+    // is stopped.
+    type Drawn = { left: number; top: number; width: number; height: number };
+    let sliding: { drawn: Drawn; transform: string } | null = null;
     const card = element({
-      getBoundingClientRect: () => ({ left: 20, top: 40, right: 400, bottom: 157, width: 380, height: 117 }),
+      getBoundingClientRect: () => sliding?.drawn ?? ({ left: 20, top: 40, right: 400, bottom: 157, width: 380, height: 117 }),
+      getAnimations: () => (sliding ? [{ cancel: () => { sliding = null; } }] : []),
       closest: (selector: string) => (selector === ".rz-drag" ? card : selector === ".rz-sort" ? box : null),
       setPointerCapture: (id: number) => captured.add(id), hasPointerCapture: (id: number) => captured.has(id), releasePointerCapture: (id: number) => captured.delete(id),
     });
@@ -570,6 +575,7 @@ describe("sorting: a card goes on a pile by the pile's button or by dragging it 
       $: (selector: string) => named[selector], $$: (selector: string) => all[selector],
       scrollY: 0, innerHeight: 800, scrollBy: () => {}, requestAnimationFrame: () => 1, cancelAnimationFrame: () => {},
       document: { documentElement: { clientWidth: 1000 } },
+      getComputedStyle: (el: unknown) => ({ transform: el === card && sliding ? sliding.transform : card.style.transform || "none" }),
       setTimeout: (run: () => void) => { run(); return 0; }, clearTimeout: () => {},
     });
     box.dataset.cards = JSON.stringify(block.cards);
@@ -584,7 +590,8 @@ describe("sorting: a card goes on a pile by the pile's button or by dragging it 
       player.riseDragEnd(pointer(x, y), true);
       return { over, moved, origin };
     };
-    return { player, box, said, lists, piles, card, captured, sorted, drag, focused: () => focused };
+    const slide = (drawn: Drawn, transform: string) => { sliding = { drawn, transform }; card.style.transform = ""; };
+    return { player, box, said, lists, piles, card, captured, sorted, drag, pointer, slide, sliding: () => sliding !== null, focused: () => focused };
   }
 
   it("puts a dragged card on the pile it is let go over, with the same words as that pile's button", () => {
@@ -632,6 +639,43 @@ describe("sorting: a card goes on a pile by the pile's button or by dragging it 
     expect(byDrag.sorted.hidden).toBe(false);
     expect(byDrag.lists.map(l => l.items.length)).toEqual([3, 2]);
     expect(byDrag.said.innerHTML).toBe("");
+  });
+
+  it("keeps a card picked up again while it slides back under the pointer and inside the window", () => {
+    const { block } = sorts.find(s => s.title === "Step 5: Implementation")!;
+    const { player, card, pointer, slide, sliding, box } = page(block);
+    const style = card.style as Record<string, string>;
+    // Card 1 belongs in "Not a real plan"; let go over "Real plan", it slides back to the deck.
+    player.riseDragStart(pointer(100, 100));
+    player.riseDragMove(pointer(290, 380));
+    player.riseDragEnd(pointer(290, 380), true);
+    expect(card.classList.contains("rz-return")).toBe(true);
+    // A moment later it is on its way: drawn at half its size at (120, 240). Pressed in its middle, it stays where it is
+    // drawn until it moves, and the slide is stopped.
+    const midway = "matrix(0.5, 0, 0, 0.5, 5, 230)";
+    slide({ left: 120, top: 240, width: 190, height: 58.5 }, midway);
+    player.riseDragStart(pointer(215, 269.25));
+    expect(sliding()).toBe(false);
+    expect(card.classList.contains("rz-return")).toBe(false);
+    expect(card.style.transform).toBe(midway);
+    // Moved, it is held by the middle of the card at rest (190, 58.5 from its corner at 20, 40), and that point is under
+    // the pointer: 20 + 190 + 5 = 215 across, 40 + 58.5 + 301.5 = 400 down. Measured mid-slide, the card would be held
+    // by the wrong point and drawn away from the pointer.
+    player.riseDragMove(pointer(215, 400));
+    expect(card.style.transform).toBe("translate(5px,301.5px) scale(0.5)");
+    expect(style.transformOrigin).toBe("190px 58.5px");
+    // Pulled past the right side, its right edge stops at the window's (1000): 20 + 190 * 0.5 + 695 + 380 * 0.5.
+    player.riseDragMove(pointer(1400, 400));
+    expect(card.style.transform).toBe("translate(695px,301.5px) scale(0.5)");
+    player.riseDragEnd(pointer(1400, 400), true);
+    expect(box.dataset.at).toBe("0");
+    // Pressed while sliding back and let go without moving, it goes on back to the deck.
+    slide({ left: 120, top: 240, width: 190, height: 58.5 }, midway);
+    player.riseDragStart(pointer(215, 269.25));
+    player.riseDragEnd(pointer(215, 269.25), true);
+    expect(card.style.transform).toBe("");
+    expect(card.classList.contains("rz-return")).toBe(true);
+    expect(box.dataset.at).toBe("0");
   });
 });
 
@@ -744,6 +788,28 @@ describe("the toolkit page on each front door", () => {
     expect(page).toContain('<a id="tool-tab" href="#analysis-1">Analysis tool</a><a href="/ask">Ask</a>');
     expect(page).toContain('aria-label="Back to One DSD Learn">One DSD · Learn</a>');
     expect(page.match(/<header/g)).toHaveLength(1);
+  });
+
+  it("draws One DSD's header in the order Tab reaches it, with each tab as wide as its words, on narrow screens", async () => {
+    vi.stubEnv("PAC_UNIT", "dsd");
+    const header = /<header class="top dhs-header">[\s\S]*?<\/header>/.exec(await (await GET()).text())?.[0] ?? "";
+    const id = header.indexOf('class="dhs-header__id"'), nav = header.indexOf("<nav "), back = header.indexOf('<a class="private"');
+    expect(id).toBeGreaterThan(-1);
+    expect(nav).toBeGreaterThan(id);
+    expect(back).toBeGreaterThan(nav);
+    expect(header.slice(nav)).toMatch(/<a href="\/ask">Ask<\/a><a href="\/work#start-decision">Find your starting point<\/a><\/nav>/);
+    // Up to 760px wide the player's style.css draws its tabs last (order: 3), after "One DSD · Learn" though Tab reaches
+    // them first, and stretches every tab, the last most of all (flex-grow: 99), so "Find your starting point" took
+    // the spare room and "Cultural briefs" and "Analysis tool" broke over two lines. rise.css, loaded after it, keeps
+    // the tabs in their place and each as wide as its words, over the whole of that range.
+    const player = readFileSync("public/equity-toolkit-player/style.css", "utf8");
+    expect(player).toMatch(/@media\(max-width:760px\)\{[^@]*\.top nav\{order:3;/);
+    const opening = look.lastIndexOf("@media (max-width: 767px) {", look.indexOf("html.rise .dhs-header nav { order: 0;"));
+    expect(opening).toBeGreaterThan(-1);
+    const rules = look.slice(opening).split("\n}")[0];
+    expect(rules).toMatch(/html\.rise \.dhs-header nav \{[^}]*order: 0;[^}]*justify-content: flex-start;/);
+    expect(rules).toMatch(/html\.rise \.dhs-header nav a \{[^}]*flex: 0 1 auto;/);
+    expect(Number(/@media \(max-width: (\d+)px\)/.exec(look.slice(opening))?.[1])).toBeGreaterThanOrEqual(760);
   });
 
   it("serves One DHS the player exactly as before", async () => {

@@ -282,8 +282,11 @@ html.rise :is(.rz-on-band, .rz-impact) a { color: #fff; }
   html.rise .dhs-header__logo { width: 126px; padding: 5px 9px; border-radius: 6px; }
   html.rise .dhs-header__name { padding-left: 12px; }
   html.rise .dhs-header__name strong { font-size: 18px; }
-  html.rise .dhs-header nav { width: 100%; gap: 0 18px; }
-  html.rise .dhs-header nav a { font-size: 15px; }
+  /* The tabs keep their place after One DSD, so they are drawn in the order Tab reaches them, with "One DSD · Learn"
+     after them (style.css would draw the tabs last). Each tab is as wide as its words and the tabs start at the left,
+     as on wider screens: no tab takes the spare room, and a tab that does not fit goes to the next line whole. */
+  html.rise .dhs-header nav { order: 0; width: 100%; justify-content: flex-start; gap: 0 18px; }
+  html.rise .dhs-header nav a { flex: 0 1 auto; font-size: 15px; }
   .rz-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .rz-hero-copy { padding: 28px 20px 32px; }
   html.rise .rz-hero h1::after { width: 40px; height: 4px; margin-top: 16px; }

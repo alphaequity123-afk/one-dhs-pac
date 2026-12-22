@@ -193,7 +193,7 @@ function riseSortChoose(box: HTMLElement,pile: number){
  * Dragging the card onto a pile with a mouse, a finger or a pen (pointer events). Letting go over a pile does exactly
  * what that pile's button does; anywhere else, or with Escape, the card goes back to the deck.
  */
-let riseHeld: {box: HTMLElement,card: HTMLElement,pointer: number,x: number,y: number,top: number,lastX: number,lastY: number,moved: boolean,over: number,frame: number,left: number,width: number,scale: number} | null=null;
+let riseHeld: {box: HTMLElement,card: HTMLElement,pointer: number,x: number,y: number,gripX: number,gripY: number,origin: string,top: number,lastX: number,lastY: number,moved: boolean,over: number,frame: number,left: number,width: number,scale: number} | null=null;
 /** Set for the moment after a drag, so a click the browser sends on release cannot also press a pile's button. */
 let riseDragged=false;
 /** The number of the pile whose box (as getBoundingClientRect gives it) holds a point on the screen, or -1. */
@@ -207,20 +207,28 @@ function riseDragStart(e: PointerEvent){
  if($('.rz-deck',box).hidden)return;
  e.preventDefault();
  card.setPointerCapture(e.pointerId);
+ // A card picked up again while it still slides back to the deck (rise.css) is moving and smaller, so its box says
+ // nothing about where it rests. The point pressed is found on the card as drawn; then the slide is stopped, the card
+ // is measured at rest, and the same point of the card is the one kept under the pointer. Until it moves, the card
+ // stays where it was drawn.
+ const drawn=card.getBoundingClientRect(),still=getComputedStyle(card).transform;
  card.classList.remove('rz-return');
+ for(const slide of card.getAnimations())slide.cancel();
+ card.style.transform='';
  // Once it moves, the card is drawn smaller round the point it was picked up by, so it is narrower than the
  // narrowest pile and the mark on the pile under it shows round it. The point picked up stays under the pointer.
  const at=card.getBoundingClientRect(),narrowest=Math.min(...$$('.rz-pile',box).map(p=>p.getBoundingClientRect().width));
+ if(still&&still!=='none')card.style.transform=still;
+ const gx=Math.min(at.width,Math.max(0,(e.clientX-drawn.left)*at.width/drawn.width)),gy=Math.min(at.height,Math.max(0,(e.clientY-drawn.top)*at.height/drawn.height));
  const scale=Math.round(Math.min(1,Math.max(0.5,(narrowest-48)/at.width))*1000)/1000;
- card.style.transformOrigin=`${e.clientX-at.left}px ${e.clientY-at.top}px`;
- riseHeld={box,card,pointer:e.pointerId,x:e.clientX,y:e.clientY,top:scrollY,lastX:e.clientX,lastY:e.clientY,moved:false,over:-1,frame:0,left:at.left,width:at.width,scale};
+ riseHeld={box,card,pointer:e.pointerId,x:e.clientX,y:e.clientY,gripX:at.left+gx,gripY:at.top+gy,origin:`${gx}px ${gy}px`,top:scrollY,lastX:e.clientX,lastY:e.clientY,moved:false,over:-1,frame:0,left:at.left,width:at.width,scale};
 }
 function riseDragMove(e: PointerEvent){
  const held=riseHeld;if(!held||e.pointerId!==held.pointer)return;
  held.lastX=e.clientX;held.lastY=e.clientY;
  // A small movement is still a press, not a drag.
  if(!held.moved&&Math.hypot(e.clientX-held.x,e.clientY-held.y)<6)return;
- if(!held.moved){held.moved=true;held.card.classList.add('rz-dragging');held.frame=requestAnimationFrame(riseDragScroll)}
+ if(!held.moved){held.moved=true;held.card.style.transformOrigin=held.origin;held.card.classList.add('rz-dragging');held.frame=requestAnimationFrame(riseDragScroll)}
  risePlace(held);
 }
 /**
@@ -228,9 +236,9 @@ function riseDragMove(e: PointerEvent){
  * window, so the page never grows wider while it is held (the pile is still the one under the pointer).
  */
 function risePlace(held: NonNullable<typeof riseHeld>){
- const {x,left,width,scale}=held,grip=x-left,room=document.documentElement.clientWidth;
- const across=Math.min(Math.max(held.lastX-x,-left-grip*(1-scale)),room-left-grip-scale*(width-grip));
- held.card.style.transform=`translate(${across}px,${held.lastY-held.y+scrollY-held.top}px) scale(${scale})`;
+ const {gripX,left,width,scale}=held,grip=gripX-left,room=document.documentElement.clientWidth;
+ const across=Math.min(Math.max(held.lastX-gripX,-left-grip*(1-scale)),room-left-grip-scale*(width-grip));
+ held.card.style.transform=`translate(${across}px,${held.lastY-held.gripY+scrollY-held.top}px) scale(${scale})`;
  const piles=$$('.rz-pile',held.box),over=risePileAt(piles.map(p=>p.getBoundingClientRect()),held.lastX,held.lastY);
  if(over!==held.over){piles.forEach((p,k)=>p.classList.toggle('rz-over',k===over));held.over=over}
 }
@@ -247,7 +255,8 @@ function riseDragEnd(e: Event,drop: boolean){
  if(held.card.hasPointerCapture(held.pointer))held.card.releasePointerCapture(held.pointer);
  for(const p of $$('.rz-pile',held.box))p.classList.remove('rz-over');
  held.card.classList.remove('rz-dragging');
- if(!held.moved)return;
+ // Pressed while sliding back and let go without moving, the card goes on back to the deck.
+ if(!held.moved){if(held.card.style.transform){held.card.classList.add('rz-return');held.card.style.transform=''}return}
  riseDragged=true;setTimeout(()=>{riseDragged=false});
  const sorted=drop&&held.over>=0&&riseSortChoose(held.box,held.over);
  // A sorted card's place is taken at once by the next card; one that was not sorted slides back to the deck (rise.css
