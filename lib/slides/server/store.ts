@@ -111,3 +111,62 @@ export async function mediaRecord(sha256: string): Promise<MediaRow | null> {
   const [row] = await sql()<MediaRow[]>`select sha256, kind, type, bytes::float8 as bytes, width, height, seconds, name, alt from platform_media where unit = ${UNIT} and sha256 = ${sha256}`;
   return row ?? null;
 }
+
+/*
+ * Published versions (platform_course_versions): numbered copies of the course file that never change once written.
+ * The course row's shown_version names the one One DSD shows at /learn/course/<slug>; null shows none.
+ */
+
+export type VersionRow = { number: number; created_at: Date; title: string; slug: string; slides: number };
+
+/** Keeps the course file as the next numbered version. Two publishes at once each get their own number. */
+export async function publishVersion(id: string, file: unknown): Promise<VersionRow | null> {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const [row] = await sql()<VersionRow[]>`insert into platform_course_versions (course_id, number, document, purpose)
+        select c.id, coalesce((select max(v.number) from platform_course_versions v where v.course_id = c.id), 0) + 1, ${sql().json(file as never)}, 'published'
+        from platform_courses c where c.unit = ${UNIT} and c.kind = ${KIND} and c.id = ${id} and c.deleted_at is null
+        returning number, created_at, document->'course'->>'title' as title, document->'course'->>'slug' as slug,
+          (select count(*)::int from jsonb_array_elements(document->'course'->'sections') s, jsonb_array_elements(s->'slides')) as slides`;
+      return row ?? null;
+    } catch (error) {
+      if ((error as { code?: string }).code !== "23505") throw error;
+    }
+  }
+  return null;
+}
+
+/** The course's published versions, newest first. */
+export async function listVersions(id: string): Promise<VersionRow[]> {
+  return sql()<VersionRow[]>`select v.number, v.created_at, v.document->'course'->>'title' as title, v.document->'course'->>'slug' as slug,
+      (select count(*)::int from jsonb_array_elements(v.document->'course'->'sections') s, jsonb_array_elements(s->'slides')) as slides
+    from platform_course_versions v join platform_courses c on c.id = v.course_id
+    where c.unit = ${UNIT} and c.kind = ${KIND} and c.id = ${id} and c.deleted_at is null and v.purpose = 'published'
+    order by v.number desc limit 200`;
+}
+
+/** One published version's course file, exactly as it was kept. */
+export async function readVersion(id: string, number: number): Promise<unknown | null> {
+  const [row] = await sql()<{ document: unknown }[]>`select v.document from platform_course_versions v join platform_courses c on c.id = v.course_id
+    where c.unit = ${UNIT} and c.kind = ${KIND} and c.id = ${id} and c.deleted_at is null and v.purpose = 'published' and v.number = ${number}`;
+  return row?.document ?? null;
+}
+
+/** Shows a published version on One DSD, or (null) shows none. Answers null when the course or version is not there. */
+export async function setShown(id: string, number: number | null): Promise<CourseRow | null> {
+  const [row] = await sql()<CourseRow[]>`update platform_courses c set shown_version = ${number}
+    where c.unit = ${UNIT} and c.kind = ${KIND} and c.id = ${id} and c.deleted_at is null
+      and (${number}::int is null or exists (select 1 from platform_course_versions v where v.course_id = c.id and v.number = ${number} and v.purpose = 'published'))
+    returning id, slug, title, revision, updated_at, deleted_at, shown_version`;
+  return row ?? null;
+}
+
+/** The version One DSD shows at /learn/course/<slug>: the shown version whose own short name is the one asked for. */
+export async function shownBySlug(slug: string): Promise<{ courseId: string; number: number; document: unknown } | null> {
+  const [row] = await sql()<{ course_id: string; number: number; document: unknown }[]>`select v.course_id, v.number, v.document
+    from platform_courses c join platform_course_versions v on v.course_id = c.id and v.number = c.shown_version
+    where c.unit = ${UNIT} and c.kind = ${KIND} and c.deleted_at is null and v.purpose = 'published'
+      and v.document->'course'->>'slug' = ${slug}
+    order by v.created_at desc limit 1`;
+  return row ? { courseId: row.course_id, number: row.number, document: row.document } : null;
+}

@@ -100,7 +100,7 @@ export type QuestionEdit =
   | { op: "remove-item"; item: string };
 
 export type Change =
-  | { do: "course-details"; title?: string; summary?: string; slug?: string }
+  | { do: "course-details"; title?: string; summary?: string; slug?: string; coverAlt?: string | null }
   | { do: "add-section"; after?: string; title?: string }
   | { do: "rename-section"; section: string; title: string }
   | { do: "move-section"; section: string; by: -1 | 1 }
@@ -151,7 +151,7 @@ export type Change =
   | { do: "reading-move"; slide: string; object: string; by: -1 | 1 }
   | { do: "reading-automatic"; slide: string }
   | { do: "add-media"; item: Omit<MediaItem, "id"> }
-  | { do: "edit-media"; media: string; alt?: string | null; decorative?: boolean; title?: string | null }
+  | { do: "edit-media"; media: string; alt?: string | null; decorative?: boolean; title?: string | null; transcript?: string | null; captions?: string | null }
   | { do: "remove-media"; media: string }
   | { do: "replace-course"; course: SlideCourse };
 
@@ -566,6 +566,11 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
       if (change.slug !== undefined) {
         if (!/^[a-z0-9-]{3,60}$/.test(change.slug)) refuse(WORDS.refused.slug);
         next.slug = change.slug;
+      }
+      if (change.coverAlt !== undefined && next.cover) {
+        const cover = { ...next.cover };
+        if (change.coverAlt) cover.alt = words(change.coverAlt); else delete cover.alt;
+        next.cover = cover;
       }
       return { course: next, label: WORDS.done.courseDetails };
     }
@@ -1062,6 +1067,15 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
       if (change.alt !== undefined) { if (change.alt) item.alt = words(change.alt); else delete item.alt; }
       if (change.decorative !== undefined) { if (change.decorative) item.decorative = true; else delete item.decorative; }
       if (change.title !== undefined) { if (change.title) item.title = words(change.title); else delete item.title; }
+      // A video's transcript: paragraphs separated by an empty line.
+      if (change.transcript !== undefined) {
+        const paragraphs = (change.transcript ?? "").split(/\n\s*\n/).map(text => text.trim()).filter(Boolean);
+        if (paragraphs.length) item.transcript = paragraphs; else delete item.transcript;
+      }
+      if (change.captions !== undefined) {
+        if (change.captions && !course.media.some(entry => entry.id === change.captions && entry.kind === "captions")) refuse(WORDS.refused.notFound);
+        if (change.captions) item.captions = change.captions; else delete item.captions;
+      }
       const media = [...course.media];
       media[at] = item;
       const next = copyCourse({ ...course, media });

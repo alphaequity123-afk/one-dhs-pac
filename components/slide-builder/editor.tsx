@@ -9,16 +9,19 @@
  * keeps a safety copy, offered back on the next visit.
  */
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { WORDS } from "@/lib/slides/builder-words";
 import { allSlides, apply, fileText, findSlide, locate, openCourse, record, redo, seal, startHistory, toFile, undo, type Change, type History } from "@/lib/slides/draft";
+import { packageBytes, runChecks, type CheckItem } from "@/lib/slides/checks";
 import { learnerCourse } from "@/lib/slides/learner";
 import { effectiveOrder } from "@/lib/slides/reading-order";
 import type { SlideCourse } from "@/lib/slides/schema";
 import { Canvas } from "./canvas";
+import { CheckPanel, useOverflow } from "./check";
 import type { EditorApi, TabId } from "./context";
 import { CourseMap } from "./course-map";
 import { Dialog, type Tried } from "./fields";
+import { PublishDialog } from "./publish";
 import { SidePanel } from "./side";
 
 type SaveState = "saved" | "waiting" | "saving" | "error" | "conflict";
@@ -43,6 +46,9 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
   const [editingPanel, setEditingPanel] = useState<string | null>(null);
   const [hiddenWhileEditing, setHidden] = useState<ReadonlySet<string>>(new Set());
   const [tab, setTab] = useState<TabId>("properties");
+  const [narrationTarget, setNarrationTarget] = useState("");
+  const [checkOpen, setCheckOpen] = useState(false);
+  const [publishOpen, setPublishOpen] = useState(false);
   const [numbers, setNumbers] = useState(false);
   const [live, setLive] = useState("");
   const [saveState, setSaveState] = useState<SaveState>("saved");
@@ -71,6 +77,7 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
     setSlideId(id);
     setSelection([]);
     setEditingPanel(null);
+    setNarrationTarget("");
   }, []);
 
   const afterChange = (change: Change, created?: string, select?: string[]) => {
@@ -270,7 +277,56 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
   const api: EditorApi = {
     course, slide, selection, select: setSelection, editingPanel, setEditingPanel,
     hiddenWhileEditing, toggleHidden: id => setHidden(set => { const next = new Set(set); if (next.has(id)) next.delete(id); else next.add(id); return next; }),
-    change, typed, done, announce, openSlide, uploads, mediaAddress, numbers, setNumbers,
+    change, typed, done, announce, openSlide, uploads, mediaAddress, numbers, setNumbers, narrationTarget, setNarrationTarget,
+  };
+
+  // ---------------------------------------------------------------------------------------------------------------
+  // The check, the preview and publishing
+
+  const { overflow, run: measure, measurer, measuring } = useOverflow(learner);
+  const checks = useMemo(() => runChecks(course, { overflow: overflow ?? [] }), [course, overflow]);
+
+  /** Opens an item's slide, tab and field, and moves the focus to the field. */
+  const goTo = (item: CheckItem) => {
+    const target = item.target;
+    if (target.slide) setSlideId(target.slide);
+    setEditingPanel(target.panel ?? null);
+    setSelection(target.object ? [target.object] : []);
+    if (target.narration !== undefined) setNarrationTarget(target.narration);
+    setTab(target.tab);
+    const focus = (tries: number) => {
+      const node = document.querySelector<HTMLElement>(`.sb-side [data-field="${CSS.escape(target.field)}"]`);
+      if (!node) {
+        if (tries < 20) window.setTimeout(() => focus(tries + 1), 50);
+        else announce(WORDS.check.notFound);
+        return;
+      }
+      const field = node.matches("input, select, textarea, button, a[href], [tabindex]") ? node : node.querySelector<HTMLElement>("input:checked, input, select, textarea, button");
+      field?.scrollIntoView({ block: "center" });
+      field?.focus();
+      announce(WORDS.check.went(item.where));
+    };
+    window.setTimeout(() => focus(0), 30);
+  };
+
+  /** Saves any changes now. Answers the revision the server has, or null when the course could not be saved. */
+  const saveFirst = useCallback(async (): Promise<number | null> => {
+    for (let tries = 0; tries < 50; tries++) {
+      if (holding.current) return null;
+      if (historyRef.current.course === saved.current && !saving.current) return revision.current;
+      window.clearTimeout(timer.current);
+      if (!saving.current) await save();
+      await new Promise(resolve => window.setTimeout(resolve, 100));
+    }
+    return null;
+  }, [save]);
+
+  const previewAddress = `/manage/slide-builder/${encodeURIComponent(courseId)}/preview?slide=${encodeURIComponent(slide.id)}`;
+  const openPreview = async (event: MouseEvent<HTMLAnchorElement>) => {
+    if (historyRef.current.course === saved.current) return;
+    event.preventDefault();
+    announce(WORDS.preview.saving);
+    if (await saveFirst() !== null) window.location.assign(previewAddress);
   };
 
   const saveWords = saveState === "saved" ? WORDS.editor.saved : saveState === "saving" ? WORDS.editor.saving : saveState === "error" ? WORDS.editor.notSaved : WORDS.editor.unsaved;
@@ -284,12 +340,23 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
       <div className="sb-tools" role="group" aria-label={WORDS.product}>
         <button type="button" className="sb-button" onClick={undoNow} aria-disabled={!nextUndo || undefined} title={nextUndo}>{WORDS.editor.undo}</button>
         <button type="button" className="sb-button" onClick={redoNow} aria-disabled={!nextRedo || undefined} title={nextRedo}>{WORDS.editor.redo}</button>
+        <a className="sb-button" href={previewAddress} onClick={event => { void openPreview(event); }} data-preview-link>{WORDS.preview.open}</a>
+        <button type="button" className="sb-button" aria-expanded={checkOpen} aria-controls={checkOpen ? "sb-check-panel" : undefined} data-check-open
+          onClick={() => {
+            if (!checkOpen) { measure(); window.setTimeout(() => document.querySelector<HTMLElement>("#sb-check-panel h2")?.focus(), 60); }
+            setCheckOpen(!checkOpen);
+          }}>{WORDS.check.open}</button>
+        <button type="button" className="sb-button is-primary" aria-haspopup="dialog" data-publish-open onClick={() => { measure(); setPublishOpen(true); }}>{WORDS.publish.open}</button>
         <button type="button" className="sb-button" onClick={download}>{WORDS.editor.download}</button>
         <button type="button" className="sb-button" onClick={() => fileInput.current?.click()}>{WORDS.editor.openFile}</button>
         <input ref={fileInput} type="file" accept=".json,application/json" className="sr-only" tabIndex={-1} aria-hidden="true"
           onChange={event => { void openFile(event.target.files?.[0]); event.target.value = ""; }} />
       </div>
     </div>
+
+    {checkOpen ? <CheckPanel items={checks} measuring={measuring} onGo={goTo} onAgain={measure}
+      onClose={() => { setCheckOpen(false); window.setTimeout(() => document.querySelector<HTMLElement>("[data-check-open]")?.focus(), 30); }} /> : null}
+    {measurer}
 
     <div className="sb-work">
       <section className="sb-map" aria-labelledby="sb-map-heading">
@@ -317,6 +384,9 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
     </div>
 
     <div className="sr-only" aria-live="polite" aria-atomic="true" data-live>{live}</div>
+
+    <PublishDialog open={publishOpen} onClose={() => setPublishOpen(false)} courseId={courseId} items={checks} measuring={measuring}
+      bytes={packageBytes(course)} saveFirst={saveFirst} onGo={goTo} announce={announce} />
 
     <Dialog open={conflict !== null} title={WORDS.editor.conflict.title} onClose={() => { /* a choice is needed */ }} describedBy="sb-conflict-body">
       <p id="sb-conflict-body">{WORDS.editor.conflict.body}</p>

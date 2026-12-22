@@ -379,17 +379,21 @@ function startPlayer(): void {
   const course = window.SLIDE_COURSE;
   const root = document.documentElement;
   const site = root.dataset.site ?? '';
+  // The owner's preview (the Slide builder): nothing is kept past the visit, not even settings, and it opens at the
+  // slide and in the view the owner chose.
+  const preview = root.hasAttribute('data-preview');
   let storage: Storage | null = null;
-  try { storage = window.localStorage; } catch { storage = null; }
+  if (!preview) try { storage = window.localStorage; } catch { storage = null; }
 
   const order = courseOrder(course);
   const entries: { slide: LearnerSlide; section: LearnerSection }[] = [];
   for (const section of course.sections) for (const slide of section.slides) entries.push({ slide, section });
   const media = new Map(course.media.map(item => [item.id, item]));
   const index = courseIndex(course);
-  const { store, notRecording } = openStore(window, course.id);
+  const { store, notRecording } = openStore(window, course.id, preview);
   const progress = readProgress(store, course, index);
   const settings = readSettings(storage);
+  if (preview && root.dataset.view === 'reading') settings.reading = 'on';
   const visit = newVisit(course);
   for (const id of progress.viewed) visit.viewed.add(id);
 
@@ -1130,7 +1134,9 @@ function startPlayer(): void {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); });
 
   applySettings();
-  showStart();
+  const startAt = preview && root.dataset.start ? entries.findIndex(entry => entry.slide.id === root.dataset.start) : -1;
+  if (startAt >= 0) showSlide(startAt);
+  else showStart();
 }
 
 if (document.body?.hasAttribute('data-slide-player') && window.SLIDE_COURSE) startPlayer();

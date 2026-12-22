@@ -113,7 +113,7 @@ function unpackProgress(text: string, at: string, index: CourseIndex): Progress 
 
 /** Where progress is kept. */
 interface ProgressStore {
-  kind: 'learning-system' | 'browser' | 'none';
+  kind: 'learning-system' | 'browser' | 'memory' | 'none';
   /** What was kept, if anything; `finished` when the learning system already has the course completed. */
   read(): { at: string; data: string; finished: boolean } | null;
   /** False when it could not be kept. */
@@ -139,6 +139,17 @@ function browserStore(key: string, storage: Storage | null): ProgressStore {
   };
 }
 
+/** The owner's preview: kept for this visit only, so a preview never changes a place saved in this browser. */
+function memoryStore(): ProgressStore {
+  let kept: { at: string; data: string } | null = null;
+  return {
+    kind: 'memory',
+    read: () => (kept ? { ...kept, finished: false } : null),
+    write(at, data) { kept = { at, data }; return true; },
+    finish() { return true; },
+  };
+}
+
 /** The learning system, through the shared SCORM 1.2 runtime: lesson_location is the slide id, suspend_data the packed progress. */
 function learningSystemStore(session: ScormSession): ProgressStore {
   return {
@@ -150,10 +161,12 @@ function learningSystemStore(session: ScormSession): ProgressStore {
 }
 
 /**
- * The store for this page. In a SCORM package (course-copy/scorm.js is loaded) it is the learning system; when the
- * learning system cannot be reached, nothing is kept and the page says so (`notRecording`).
+ * The store for this page. In the owner's preview it is memory alone. In a SCORM package (course-copy/scorm.js is
+ * loaded) it is the learning system; when the learning system cannot be reached, nothing is kept and the page says so
+ * (`notRecording`).
  */
-function openStore(win: Window, courseId: string): { store: ProgressStore; notRecording: boolean } {
+function openStore(win: Window, courseId: string, preview = false): { store: ProgressStore; notRecording: boolean } {
+  if (preview) return { store: memoryStore(), notRecording: false };
   if (typeof startScorm === 'function' && typeof findScormApi === 'function') {
     const api = findScormApi(win);
     const session = api ? startScorm(api) : null;

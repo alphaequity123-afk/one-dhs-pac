@@ -30,4 +30,7 @@ export type EditorApi = {
   mediaAddress: (src: string) => string;
   numbers: boolean;
   setNumbers: (on: boolean) => void;
+  /** Whose narration the Narration tab shows: "" for the slide's, or a panel's id. */
+  narrationTarget: string;
+  setNarrationTarget: (panel: string) => void;
 };

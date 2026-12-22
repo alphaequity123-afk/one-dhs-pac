@@ -206,3 +206,26 @@
 .sb-slide-extra { font-weight: 600; color: var(--sb-navy); }
 .sb-root .sb-link-button { display: inline; min-height: 44px; padding: 10px 0; border: 0; background: none; color: #005b90; font: inherit; text-align: left; text-decoration: underline; cursor: pointer; }
 #slide-builder .sb-link-button { border: 0 !important; background: none !important; box-shadow: none !important; padding: 10px 0 !important; border-radius: 0 !important; color: #005b90 !important; transform: none !important; }
+
+/* The check before publishing, the Publish dialog and the preview (components/slide-builder/check.tsx, publish.tsx,
+   preview.tsx). */
+.sb-checks { margin: 12px 0; padding: 12px 16px; border: 1px solid var(--sb-line); border-left: 6px solid var(--sb-navy); border-radius: 6px; background: var(--sb-soft); }
+.sb-checks-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.sb-checks-top h2 { margin: 0; }
+.sb-checks-list { list-style: none; padding-left: 0; }
+.sb-checks-where { font-weight: 700; }
+.sb-checks-stops { color: var(--sb-warn); }
+.sb-checks-advice summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 600; color: var(--sb-navy); }
+.sb-measure { position: fixed; left: -20000px; top: 0; border: 0; visibility: hidden; pointer-events: none; }
+.sb-dialog:has(.sb-publish) { max-width: min(46rem, calc(100vw - 32px)); }
+.sb-publish .sb-versions { list-style: none; padding-left: 0; }
+.sb-publish .sb-versions li { padding: 8px 0; border-top: 1px solid var(--sb-line); }
+.sb-warning { padding: 8px 12px; border-left: 6px solid var(--sb-warn); background: #fbf1f1; }
+.sb-publish a.sb-button { text-decoration: none; }
+.sb-topbar a.sb-button { text-decoration: none; }
+.sb-preview-controls { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: flex-start; margin: 0 0 12px; }
+.sb-preview-controls fieldset { border: 1px solid var(--sb-line); border-radius: 6px; padding: 8px 12px; margin: 0; min-width: 0; }
+.sb-preview-controls .sb-radio { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.sb-preview-controls .sb-radio input { width: 22px; height: 22px; margin: 0; accent-color: var(--sb-navy); }
+.sb-preview-area { overflow: auto; max-width: 100%; padding: 12px; border: 1px solid var(--sb-line); border-radius: 6px; background: #e9eef2; }
+.sb-preview-area iframe { display: block; border: 1px solid #5d6b78; background: #fff; }

@@ -21,6 +21,9 @@ import { avoidedWords } from "./wording.ts";
 /** A package larger than this is hard to send and slow to open in a learning system. */
 export const PACKAGE_WARNING_BYTES = 100 * 1000 * 1000;
 
+/** About how large each package of the course will be: its files, which barely shrink in a zip. */
+export const packageBytes = (course: Pick<SlideCourse, "media">) => course.media.reduce((sum, item) => sum + (item.src ? item.bytes : 0), 0);
+
 export type CheckTab = "properties" | "objects" | "panels" | "reading" | "narration" | "values" | "media" | "course";
 
 /** Where a check's link goes: the slide, the panel shown for editing, the object selected, the tab and the field. */
@@ -241,7 +244,7 @@ export function runChecks(course: SlideCourse, options: CheckOptions = {}): Chec
   }
 
   // ----- The size of the packages -----
-  const bytes = course.media.reduce((sum, item) => sum + (item.src ? item.bytes : 0), 0);
+  const bytes = packageBytes(course);
   if (bytes > PACKAGE_WARNING_BYTES) add("size", "packages", C.course, C.size(Math.round(bytes / 1e6)), { tab: "media", field: "media-list" });
 
   return items;

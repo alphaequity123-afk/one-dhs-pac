@@ -25,10 +25,18 @@ import * as restore from "../app/manage/slide-builder/api/courses/[courseId]/res
 import * as media from "../app/manage/slide-builder/api/media/route";
 import * as mediaFile from "../app/manage/slide-builder/api/media/[file]/route";
 import * as canvas from "../app/manage/slide-builder/api/canvas/route";
+import * as preview from "../app/manage/slide-builder/api/courses/[courseId]/preview/route";
+import * as versions from "../app/manage/slide-builder/api/courses/[courseId]/versions/route";
+import * as download from "../app/manage/slide-builder/api/courses/[courseId]/versions/[number]/[kind]/route";
+import * as shown from "../app/manage/slide-builder/api/courses/[courseId]/shown/route";
+import * as learnCourse from "../app/learn/course/[slug]/route";
+import * as learnMedia from "../app/learn/course/[slug]/media/[file]/route";
+import PreviewPage from "../app/manage/slide-builder/[courseId]/preview/page";
 
 const base = "http://test.local/manage/slide-builder";
 const courseParams = { params: Promise.resolve({ courseId: "abcdefghij" }) };
 const fileParams = { params: Promise.resolve({ file: `${"a".repeat(64)}.png` }) };
+const versionParams = (kind: string) => ({ params: Promise.resolve({ courseId: "abcdefghij", number: "1", kind }) });
 const json = (method: string, body: unknown) => new Request(`${base}/api/courses`, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
 /** Every route handler of the Slide builder, called as Next.js calls it. */
@@ -43,10 +51,18 @@ const handlers: [string, () => Promise<Response>][] = [
   ["POST media", () => media.POST(json("POST", { site: "/images/dhs-logo.png" }))],
   ["GET media file", () => mediaFile.GET(new Request(`${base}/api/media/x`), fileParams)],
   ["GET canvas", () => canvas.GET()],
+  ["GET preview", () => preview.GET(new Request(`${base}/api/courses/abcdefghij/preview?start=slideone01&view=reading`), courseParams)],
+  ["GET versions", () => versions.GET(new Request(`${base}/api/courses/abcdefghij/versions`), courseParams)],
+  ["POST versions", () => versions.POST(json("POST", { revision: 1 }), courseParams)],
+  ["GET web copy", () => download.GET(new Request(`${base}/api/courses/abcdefghij/versions/1/web.zip`), versionParams("web.zip"))],
+  ["GET TrainLink file", () => download.GET(new Request(`${base}/api/courses/abcdefghij/versions/1/scorm12.zip`), versionParams("scorm12.zip"))],
+  ["PUT shown", () => shown.PUT(json("PUT", { version: 1 }), courseParams)],
+  ["DELETE shown", () => shown.DELETE(new Request(`${base}/api/courses/abcdefghij/shown`, { method: "DELETE" }), courseParams)],
 ];
 const pages: [string, () => Promise<unknown>][] = [
   ["course list", () => ListPage()],
   ["editor", () => EditorPage(courseParams)],
+  ["preview", () => PreviewPage({ ...courseParams, searchParams: Promise.resolve({ slide: "slideone01" }) })],
 ];
 
 /** The Next.js signal a page throws: "NEXT_HTTP_ERROR_FALLBACK;404" for notFound(), "NEXT_REDIRECT;…" for redirect(). */
@@ -108,19 +124,41 @@ describe("Slide builder on One DSD, signed in", () => {
 
 describe("Slide builder pages", () => {
   const folder = join(__dirname, "../app/manage/slide-builder");
-  it.each(["page.tsx", "[courseId]/page.tsx"])("%s is kept out of search and checks its owner first", file => {
+  it.each(["page.tsx", "[courseId]/page.tsx", "[courseId]/preview/page.tsx"])("%s is kept out of search and checks its owner first", file => {
     const text = readFileSync(join(folder, file), "utf8");
     expect(text).toMatch(/robots:\s*\{\s*index:\s*false,\s*follow:\s*false\s*\}/);
     expect(text).toContain("await ownerPage()");
   });
   it("every route handler checks its owner before anything else", () => {
     const files = walk(join(folder, "api")).filter(file => file.endsWith("route.ts"));
-    expect(files.length).toBe(6);
+    expect(files.length).toBe(10);
     for (const file of files) {
       const text = readFileSync(file, "utf8");
       const exported = text.match(/export async function (GET|POST|PUT|DELETE)\b[^{]*\{[^\n]*\n\s*const stop = await ownerRequest\(\);\n\s*if \(stop\) return stop;/g) ?? [];
       const all = text.match(/export async function (GET|POST|PUT|DELETE)\b/g) ?? [];
       expect(exported.length, relative(folder, file)).toBe(all.length);
+    }
+  });
+});
+
+describe("A course shown on One DSD (/learn/course/<slug>)", () => {
+  const page = () => learnCourse.GET(new Request("http://test.local/learn/course/a-course"), { params: Promise.resolve({ slug: "a-course" }) });
+  const file = () => learnMedia.GET(new Request("http://test.local/learn/course/a-course/media/mpicture01.webp"), { params: Promise.resolve({ slug: "a-course", file: "mpicture01.webp" }) });
+  it("is not found on One DHS, before anything is read", async () => {
+    vi.stubEnv("PAC_UNIT", "dhs");
+    expect((await page()).status).toBe(404);
+    expect((await file()).status).toBe(404);
+  });
+  it("is not found on One DSD when no course is shown there", async () => {
+    vi.stubEnv("PAC_UNIT", "dsd");
+    expect((await page()).status).toBe(404);
+    expect((await file()).status).toBe(404);
+  });
+  it("needs no sign-in: it never asks who is there", () => {
+    for (const path of ["app/learn/course/[slug]/route.ts", "app/learn/course/[slug]/media/[file]/route.ts"]) {
+      const text = readFileSync(join(__dirname, "..", path), "utf8");
+      expect(text).not.toMatch(/currentOwner|ownerRequest|ownerPage/);
+      expect(text).toMatch(/unitId\(\) !== "dsd"/);
     }
   });
 });
@@ -137,6 +175,19 @@ describe("No way in from the rest of the site", () => {
         if (own.test(name) || !/\.(tsx?|mjs|js|json|md|mdx|html|txt|xml|csv)$/.test(name)) continue;
         if (statSync(file).size > 20_000_000) continue;
         if (readFileSync(file, "utf8").includes("/manage/slide-builder")) found.push(name);
+      }
+    }
+    expect(found).toEqual([]);
+  });
+  it("no page, menu, card, site map or search entry links to /learn/course/", () => {
+    const found: string[] = [];
+    const learn = /^app\/learn\/course\//;
+    for (const top of ["app", "components", "lib", "content", "data", "public", "proxy.ts", "next.config.ts"]) {
+      for (const file of walk(join(root, top))) {
+        const name = relative(root, file).split("\\").join("/");
+        if (own.test(name) || learn.test(name) || !/\.(tsx?|mjs|js|json|md|mdx|html|txt|xml|csv)$/.test(name)) continue;
+        if (statSync(file).size > 20_000_000) continue;
+        if (readFileSync(file, "utf8").includes("/learn/course/")) found.push(name);
       }
     }
     expect(found).toEqual([]);

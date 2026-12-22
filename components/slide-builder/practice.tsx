@@ -26,15 +26,15 @@ export function QuestionFields({ api, object }: { api: EditorApi; object: Questi
   </div>;
   return <>
     <p className="sb-help">{P.lead}</p>
-    <TextField label={P.prompt} value={q.prompt} multiline rows={2} required onType={text => type({ op: "prompt", text }, "prompt")} onDone={done} />
+    <TextField label={P.prompt} value={q.prompt} multiline rows={2} required field="prompt" onType={text => type({ op: "prompt", text }, "prompt")} onDone={done} />
     {q.type !== "sort" ? <>
       <SelectField label={P.type} value={q.type} options={[{ value: "choose-one", label: P.types["choose-one"] }, { value: "choose-all", label: P.types["choose-all"] }]}
         onChoose={next => edit({ op: "type", type: next })} />
       {q.choices.map((choice, index) => <fieldset className="sb-group" key={choice.id}>
         <legend>{P.choice(index + 1)}</legend>
-        <TextField label={P.words} value={choice.text} required onType={text => type({ op: "choice", choice: choice.id, text }, `choice-text:${choice.id}`)} onDone={done} />
+        <TextField label={P.words} value={choice.text} required field={`choice-text:${choice.id}`} onType={text => type({ op: "choice", choice: choice.id, text }, `choice-text:${choice.id}`)} onDone={done} />
         <CheckField label={P.fits} checked={Boolean(choice.fits)} onToggle={fits => edit({ op: "choice", choice: choice.id, fits })} />
-        <TextField label={P.feedback} value={choice.feedback} multiline rows={2} required help={P.feedbackHelp}
+        <TextField label={P.feedback} value={choice.feedback} multiline rows={2} required help={P.feedbackHelp} field={`choice-feedback:${choice.id}`}
           onType={feedback => type({ op: "choice", choice: choice.id, feedback }, `choice-feedback:${choice.id}`)} onDone={done} />
         {row(P.choice(index + 1), index, q.choices.length,
           () => edit({ op: "move-choice", choice: choice.id, by: -1 }), () => edit({ op: "move-choice", choice: choice.id, by: 1 }),
@@ -47,7 +47,7 @@ export function QuestionFields({ api, object }: { api: EditorApi; object: Questi
       <fieldset className="sb-group">
         <legend>{P.groups}</legend>
         {q.groups.map((group, index) => <div key={group.id}>
-          <TextField label={P.group(index + 1)} value={group.name} required onType={name => type({ op: "group", group: group.id, name }, `group:${group.id}`)} onDone={done} />
+          <TextField label={P.group(index + 1)} value={group.name} required field={`group:${group.id}`} onType={name => type({ op: "group", group: group.id, name }, `group:${group.id}`)} onDone={done} />
           <button type="button" className="sb-button sb-small" aria-label={`${P.removeGroup}: ${group.name}`} onClick={() => edit({ op: "remove-group", group: group.id })}>{P.removeGroup}</button>
         </div>)}
         <button type="button" className="sb-button" onClick={() => edit({ op: "add-group" })}>{P.addGroup}</button>
@@ -56,7 +56,7 @@ export function QuestionFields({ api, object }: { api: EditorApi; object: Questi
         <legend>{P.items}</legend>
         {q.items.map((item, index) => <fieldset className="sb-group" key={item.id}>
           <legend>{P.item(index + 1)}</legend>
-          <TextField label={P.words} value={item.text} required onType={text => type({ op: "item", item: item.id, text }, `item-text:${item.id}`)} onDone={done} />
+          <TextField label={P.words} value={item.text} required field={`item-text:${item.id}`} onType={text => type({ op: "item", item: item.id, text }, `item-text:${item.id}`)} onDone={done} />
           <SelectField label={P.belongsIn} value={item.group} options={q.groups.map(group => ({ value: group.id, label: group.name }))}
             onChoose={group => edit({ op: "item", item: item.id, group })} />
           <TextField label={P.itemFeedback} value={item.feedback ?? ""} multiline rows={2}

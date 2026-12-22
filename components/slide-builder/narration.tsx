@@ -20,8 +20,7 @@ const tenths = (seconds: number) => `${clockTime(seconds)}.${Math.floor((seconds
 const round = (seconds: number) => Math.round(seconds * 1000) / 1000;
 
 export function NarrationTab({ api }: { api: EditorApi }) {
-  const { slide, change } = api;
-  const [target, setTarget] = useState("");
+  const { slide, change, narrationTarget: target, setNarrationTarget: setTarget } = api;
   const panel = slide.panels.find(entry => entry.id === target) ?? null;
   const narration = panel ? panel.narration : slide.narration;
   const at = { slide: slide.id, ...(panel ? { panel: panel.id } : {}) };
@@ -71,12 +70,12 @@ function NarrationFields({ api, narration, at }: { api: EditorApi; narration: Na
   const key = `${at.slide}:${at.panel ?? ""}`;
 
   return <>
-    <TextField label={N.script} value={narration.script} multiline rows={6} required help={`${N.scriptHelp} ${N.sentences(sentences)}.`}
+    <TextField label={N.script} value={narration.script} multiline rows={6} required field="script" help={`${N.scriptHelp} ${N.sentences(sentences)}.`}
       onType={script => typed({ do: "narration", ...at, script }, `script:${key}`)} onDone={done} />
 
     <fieldset className="sb-group">
       <legend>{N.recording}</legend>
-      <SelectField label={N.recording} value={recording?.id ?? ""} help={N.recordingHelp}
+      <SelectField label={N.recording} value={recording?.id ?? ""} help={N.recordingHelp} field="recording"
         options={[{ value: "", label: N.noRecording }, ...recordings.map(item => ({ value: item.id, label: mediaName(item) }))]}
         onChoose={media => change({ do: "narration", ...at, media: media || null })} />
       {recording ? <>
@@ -94,16 +93,16 @@ function NarrationFields({ api, narration, at }: { api: EditorApi; narration: Na
       <legend>{N.captions}</legend>
       {!captions ? <p>{N.noCaptions}</p> : null}
       <div className="sb-row">
-        <button type="button" className="sb-button" onClick={() => change({ do: "captions-from-script", ...at })}>{N.makeCaptions}</button>
+        <button type="button" className="sb-button" data-field="captions" onClick={() => change({ do: "captions-from-script", ...at })}>{N.makeCaptions}</button>
       </div>
       <p className="sb-help">{N.makeHelp}</p>
       <ImportCaptions api={api} at={at} />
+      {captions ? <CheckField label={N.checked} help={N.checkedHelp} checked={Boolean(narration.captionsChecked)} field="captions-checked"
+        onToggle={checked => change({ do: "narration", ...at, captionsChecked: checked })} /> : null}
       {captions?.cues ? <>
         <div className="sb-row">
           <button type="button" className="sb-button" onClick={() => download(captions, captions.cues!)}>{N.exportCaptions}</button>
         </div>
-        <CheckField label={N.checked} help={N.checkedHelp} checked={Boolean(narration.captionsChecked)}
-          onToggle={checked => change({ do: "narration", ...at, captionsChecked: checked })} />
         <CueList api={api} at={at} cues={captions.cues} audio={audio} hasRecording={Boolean(recording)} announce={announce} />
       </> : captions ? <p className="sb-help">{N.inFile}</p> : null}
     </fieldset>

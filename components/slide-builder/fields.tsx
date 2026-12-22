@@ -19,8 +19,10 @@ export function Problem({ id, text }: { id: string; text: string | null }) {
  * A whole-number field that changes the course when the owner presses Enter or leaves it. A refused value shows its
  * reason and the field goes back to the number the course has.
  */
-export function NumberField({ label, value, onCommit, disabled, help, min, max, decimal }: {
+export function NumberField({ label, value, onCommit, disabled, help, min, max, decimal, field }: {
   label: string; value: number; onCommit: (value: number) => Tried; disabled?: boolean; help?: string; min?: number; max?: number;
+  /** The field's name for the checks' links (lib/slides/checks.ts). */
+  field?: string;
   /** Takes numbers with a decimal point, such as 2.5 seconds. */
   decimal?: boolean;
 }) {
@@ -47,7 +49,7 @@ export function NumberField({ label, value, onCommit, disabled, help, min, max, 
   return <div className="sb-field sb-number">
     <label htmlFor={id}>{label}</label>
     <input id={id} type="text" inputMode={decimal ? "decimal" : "numeric"} value={text} disabled={disabled} aria-invalid={problem ? true : undefined} aria-describedby={describedBy}
-      data-min={min} data-max={max}
+      data-min={min} data-max={max} data-field={field}
       onFocus={() => { editing.current = true; }}
       onChange={event => { editing.current = true; setText(event.target.value); }}
       onBlur={commit}
@@ -61,8 +63,9 @@ export function NumberField({ label, value, onCommit, disabled, help, min, max, 
  * A text field that changes the course as the owner types; all the typing in one visit to the field is one step of
  * Undo. Words that cannot be kept (an empty title, say) stay in the field with the reason beside it.
  */
-export function TextField({ label, value, onType, onDone, multiline, help, rows, disabled, required }: {
+export function TextField({ label, value, onType, onDone, multiline, help, rows, disabled, required, field }: {
   label: string; value: string; onType: (text: string) => Tried; onDone: () => void; multiline?: boolean; help?: string; rows?: number; disabled?: boolean; required?: boolean;
+  field?: string;
 }) {
   const id = useId();
   const [text, setText] = useState(value);
@@ -80,7 +83,7 @@ export function TextField({ label, value, onType, onDone, multiline, help, rows,
     if (problem) { setText(value); setProblem(null); }
   };
   const describedBy = [problem ? `${id}-problem` : "", help ? `${id}-help` : ""].filter(Boolean).join(" ") || undefined;
-  const common = { id, value: text, disabled, "aria-invalid": problem ? true : undefined, "aria-describedby": describedBy, "aria-required": required || undefined, onBlur: leave };
+  const common = { id, value: text, disabled, "aria-invalid": problem ? true : undefined, "aria-describedby": describedBy, "aria-required": required || undefined, onBlur: leave, "data-field": field };
   return <div className="sb-field">
     <label htmlFor={id}>{label}</label>
     {multiline
@@ -91,14 +94,14 @@ export function TextField({ label, value, onType, onDone, multiline, help, rows,
   </div>;
 }
 
-export function SelectField<T extends string>({ label, value, options, onChoose, help, disabled }: {
-  label: string; value: T; options: { value: T; label: string }[]; onChoose: (value: T) => Tried; help?: string; disabled?: boolean;
+export function SelectField<T extends string>({ label, value, options, onChoose, help, disabled, field }: {
+  label: string; value: T; options: { value: T; label: string }[]; onChoose: (value: T) => Tried; help?: string; disabled?: boolean; field?: string;
 }) {
   const id = useId();
   const [problem, setProblem] = useState<string | null>(null);
   return <div className="sb-field">
     <label htmlFor={id}>{label}</label>
-    <select id={id} value={value} disabled={disabled} aria-describedby={[problem ? `${id}-problem` : "", help ? `${id}-help` : ""].filter(Boolean).join(" ") || undefined}
+    <select id={id} value={value} disabled={disabled} data-field={field} aria-describedby={[problem ? `${id}-problem` : "", help ? `${id}-help` : ""].filter(Boolean).join(" ") || undefined}
       onChange={event => setProblem(onChoose(event.target.value as T))}>
       {options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
     </select>
@@ -107,11 +110,11 @@ export function SelectField<T extends string>({ label, value, options, onChoose,
   </div>;
 }
 
-export function CheckField({ label, checked, onToggle, help, disabled }: { label: string; checked: boolean; onToggle: (checked: boolean) => Tried; help?: string; disabled?: boolean }) {
+export function CheckField({ label, checked, onToggle, help, disabled, field }: { label: string; checked: boolean; onToggle: (checked: boolean) => Tried; help?: string; disabled?: boolean; field?: string }) {
   const id = useId();
   const [problem, setProblem] = useState<string | null>(null);
   return <div className="sb-check">
-    <input id={id} type="checkbox" checked={checked} disabled={disabled} onChange={event => setProblem(onToggle(event.target.checked))}
+    <input id={id} type="checkbox" checked={checked} disabled={disabled} data-field={field} onChange={event => setProblem(onToggle(event.target.checked))}
       aria-describedby={[problem ? `${id}-problem` : "", help ? `${id}-help` : ""].filter(Boolean).join(" ") || undefined} />
     <label htmlFor={id}>{label}</label>
     {help ? <p className="sb-help" id={`${id}-help`}>{help}</p> : null}
@@ -120,12 +123,12 @@ export function CheckField({ label, checked, onToggle, help, disabled }: { label
 }
 
 /** A group of colour choices, each a radio button with the colour's name. */
-export function SwatchField({ legend, value, options, onChoose }: {
-  legend: string; value: string | null; options: { value: string | null; label: string; hex?: string }[]; onChoose: (value: string | null) => Tried;
+export function SwatchField({ legend, value, options, onChoose, field }: {
+  legend: string; value: string | null; options: { value: string | null; label: string; hex?: string }[]; onChoose: (value: string | null) => Tried; field?: string;
 }) {
   const name = useId();
   const [problem, setProblem] = useState<string | null>(null);
-  return <fieldset className="sb-swatches">
+  return <fieldset className="sb-swatches" data-field={field}>
     <legend>{legend}</legend>
     <div className="sb-swatch-row">
       {options.map(option => {

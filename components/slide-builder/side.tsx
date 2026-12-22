@@ -68,7 +68,7 @@ function Objects({ api }: { api: EditorApi }) {
     <div className="sb-add">
       <div className="sb-field">
         <label htmlFor={kindId}>{WORDS.objects.addWhat}</label>
-        <select id={kindId} value={kind} onChange={event => setKind(event.target.value as AddKind)}>
+        <select id={kindId} value={kind} data-field="add-object" onChange={event => setKind(event.target.value as AddKind)}>
           {kinds.map(entry => <option key={entry} value={entry}>{addKindName(entry)}</option>)}
         </select>
       </div>
@@ -118,7 +118,7 @@ function ObjectGroup({ api, title, objects, panel }: { api: EditorApi; title: st
             <CheckField label={WORDS.objects.lock} checked={Boolean(object.locked)} onToggle={locked => change({ do: "edit-object", ...at, patch: { locked } })} />
             <CheckField label={WORDS.objects.hideWhileEditing} checked={hiddenWhileEditing.has(object.id)} onToggle={() => { toggleHidden(object.id); return null; }} />
             <CheckField label={WORDS.objects.skip} checked={object.reading === "skip"} onToggle={skip => change({ do: "edit-object", ...at, patch: { skip } })} />
-            <CheckField label={WORDS.objects.hiddenAtStart} checked={Boolean(object.startHidden)} onToggle={startHidden => change({ do: "edit-object", ...at, patch: { startHidden } })} />
+            <CheckField label={WORDS.objects.hiddenAtStart} checked={Boolean(object.startHidden)} field="start-hidden" onToggle={startHidden => change({ do: "edit-object", ...at, patch: { startHidden } })} />
             <div className="sb-row">
               <button type="button" className="sb-button" onClick={() => change({ do: "duplicate-objects", slide: slide.id, objects: [object.id] })}>{WORDS.objects.duplicate}</button>
               <button type="button" className="sb-button" onClick={() => change({ do: "delete-objects", slide: slide.id, objects: [object.id] })}>{WORDS.objects.delete}</button>
@@ -155,7 +155,7 @@ function Panels({ api }: { api: EditorApi }) {
           {editingPanel === panel.id ? WORDS.panels.showing : WORDS.panels.show}<span className="sr-only">: {panel.name}</span>
         </button>
         <TextField label={WORDS.panels.name} value={panel.name} onType={name => typed({ do: "edit-panel", ...at, name }, `panel-name:${panel.id}`)} onDone={done} />
-        <TextField label={WORDS.panels.heading2} value={panel.heading} onType={heading => typed({ do: "edit-panel", ...at, heading }, `panel-heading:${panel.id}`)} onDone={done} />
+        <TextField label={WORDS.panels.heading2} value={panel.heading} field={`panel-heading:${panel.id}`} onType={heading => typed({ do: "edit-panel", ...at, heading }, `panel-heading:${panel.id}`)} onDone={done} />
         <SelectField label={WORDS.panels.kind} value={panel.kind} options={[{ value: "panel", label: WORDS.panels.kinds.panel }, { value: "dialog", label: WORDS.panels.kinds.dialog }]}
           onChoose={kind => change({ do: "edit-panel", ...at, kind })} />
         <fieldset className="sb-group sb-position">
@@ -167,7 +167,7 @@ function Panels({ api }: { api: EditorApi }) {
             <NumberField label={WORDS.properties.height} value={panel.area.h} onCommit={h => change({ do: "edit-panel", ...at, area: { ...panel.area, h } })} />
           </div>
         </fieldset>
-        <SelectField label={WORDS.panels.openedBy} value={opener?.id ?? ""}
+        <SelectField label={WORDS.panels.openedBy} value={opener?.id ?? ""} field={`opened-by:${panel.id}`}
           options={[{ value: "", label: WORDS.panels.noButton }, ...buttons.map(button => ({ value: button.id, label: button.name })), { value: "new", label: WORDS.panels.newButton }]}
           onChoose={value => change({ do: "panel-opened-by", ...at, button: value === "" ? null : value })} />
         <button type="button" className="sb-button" onClick={() => change({ do: "delete-panel", ...at })}>{WORDS.panels.delete}<span className="sr-only">: {panel.name}</span></button>
@@ -207,7 +207,7 @@ function Reading({ api, order }: { api: EditorApi; order: string[] }) {
     <p className="sb-help">{WORDS.reading.lead}</p>
     <p>{automatic ? WORDS.reading.automatic : WORDS.reading.custom}</p>
     <div className="sb-row">
-      <button type="button" className="sb-button" aria-disabled={automatic || undefined} onClick={() => { if (!automatic) change({ do: "reading-automatic", slide: slide.id }); }}>{WORDS.reading.useAutomatic}</button>
+      <button type="button" className="sb-button" data-field="reading-automatic" aria-disabled={automatic || undefined} onClick={() => { if (!automatic) change({ do: "reading-automatic", slide: slide.id }); }}>{WORDS.reading.useAutomatic}</button>
     </div>
     <CheckField label={WORDS.canvas.numbers} checked={numbers} onToggle={on => { setNumbers(on); return null; }} />
     {!order.length ? <p className="sb-help">{WORDS.reading.none}</p> : null}
@@ -300,7 +300,7 @@ function Media({ api }: { api: EditorApi }) {
     <h3>{WORDS.media.heading}</h3>
     <p className="sb-help">{WORDS.media.lead}</p>
     {!course.media.length ? <p>{WORDS.media.none}</p> : null}
-    <ul className="sb-media">
+    <ul className="sb-media" data-field="media-list" tabIndex={-1} aria-label={WORDS.media.heading}>
       {course.media.map(item => {
         const uses = mediaUse(course, item.id);
         const name = mediaName(item);
@@ -308,11 +308,18 @@ function Media({ api }: { api: EditorApi }) {
           <p className="sb-media-name"><strong>{name}</strong> <span className="sb-kind">({MEDIA_KIND_NAMES[item.kind]}{item.width && item.height ? `, ${item.width} by ${item.height}` : ""}{item.seconds ? `, ${Math.round(item.seconds)} seconds` : ""})</span></p>
           <p className="sb-help">{uses ? WORDS.media.usedOn(uses) : WORDS.media.notUsed}</p>
           {item.kind === "picture" ? <>
-            <TextField label={`${WORDS.media.description}: ${name}`} value={item.alt ?? ""} multiline rows={2} disabled={Boolean(item.decorative)}
+            <TextField label={`${WORDS.media.description}: ${name}`} value={item.alt ?? ""} multiline rows={2} disabled={Boolean(item.decorative)} field={`media-alt:${item.id}`}
               onType={alt => typed({ do: "edit-media", media: item.id, alt: alt.trim() ? alt : null }, `media-alt:${item.id}`)} onDone={done} />
             <CheckField label={`${WORDS.media.decorative}: ${name}`} checked={Boolean(item.decorative)} onToggle={decorative => change({ do: "edit-media", media: item.id, decorative })} />
           </> : null}
-          {item.kind === "document" ? <TextField label={`${WORDS.media.title}: ${name}`} value={item.title ?? ""}
+          {item.kind === "video" ? <>
+            <TextField label={`${WORDS.media.transcript}: ${name}`} value={(item.transcript ?? []).join("\n\n")} multiline rows={4} help={WORDS.media.transcriptHelp} field={`media-transcript:${item.id}`}
+              onType={transcript => typed({ do: "edit-media", media: item.id, transcript: transcript.trim() ? transcript : null }, `media-transcript:${item.id}`)} onDone={done} />
+            <SelectField label={`${WORDS.media.captions}: ${name}`} value={item.captions ?? ""} help={WORDS.media.captionsHelp} field={`media-captions:${item.id}`}
+              options={[{ value: "", label: WORDS.media.noCaptions }, ...course.media.filter(entry => entry.kind === "captions").map(entry => ({ value: entry.id, label: mediaName(entry) }))]}
+              onChoose={captions => change({ do: "edit-media", media: item.id, captions: captions || null })} />
+          </> : null}
+          {item.kind === "document" ? <TextField label={`${WORDS.media.title}: ${name}`} value={item.title ?? ""} field={`media-title:${item.id}`}
             onType={title => typed({ do: "edit-media", media: item.id, title: title.trim() ? title : null }, `media-title:${item.id}`)} onDone={done} /> : null}
           <button type="button" className="sb-button" onClick={() => change({ do: "remove-media", media: item.id })}>{WORDS.media.remove}<span className="sr-only">: {name}</span></button>
         </li>;
@@ -351,10 +358,13 @@ function Media({ api }: { api: EditorApi }) {
 
 function CourseDetails({ api }: { api: EditorApi }) {
   const { course, typed, done } = api;
+  const cover = course.cover ? course.media.find(item => item.id === course.cover?.media) : undefined;
   return <div>
     <h3>{WORDS.course.heading}</h3>
-    <TextField label={WORDS.course.title} value={course.title} required onType={title => typed({ do: "course-details", title }, "course-title")} onDone={done} />
+    <TextField label={WORDS.course.title} value={course.title} required field="course-title" onType={title => typed({ do: "course-details", title }, "course-title")} onDone={done} />
     <TextField label={WORDS.course.slug} value={course.slug} help={WORDS.course.slugHelp} onType={slug => typed({ do: "course-details", slug }, "course-slug")} onDone={done} />
-    <TextField label={WORDS.course.summary} value={course.summary} multiline rows={3} onType={summary => typed({ do: "course-details", summary }, "course-summary")} onDone={done} />
+    <TextField label={WORDS.course.summary} value={course.summary} multiline rows={3} field="course-summary" onType={summary => typed({ do: "course-details", summary }, "course-summary")} onDone={done} />
+    {cover ? <TextField label={WORDS.course.coverDescription} value={course.cover?.alt ?? cover.alt ?? ""} multiline rows={2} help={WORDS.course.coverDescriptionHelp} field="cover-alt"
+      onType={coverAlt => typed({ do: "course-details", coverAlt: coverAlt.trim() ? coverAlt : null }, "cover-alt")} onDone={done} /> : null}
   </div>;
 }
