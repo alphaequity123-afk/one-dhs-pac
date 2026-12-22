@@ -164,10 +164,15 @@ export const EVERY_KIND: Record<Kind, true> = {
 
 /** Past this many kinds, the Add a block dialog offers Find a block above its groups. */
 export const FIND_AFTER = 25;
-/** The kinds whose name or description has every word of `query` in it, in the library's order. */
+/**
+ * The kinds whose name or description has every word of `query` in it, in the library's order. When none does, the
+ * kinds in a group whose name has the words: "questions" finds every kind under Questions and activities.
+ */
 export function findKinds(query: string): KindEntry[] {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  return KINDS.filter(entry => words.every(word => `${entry.name} ${entry.about} ${entry.group}`.toLowerCase().includes(word)));
+  const has = (text: string) => words.every(word => text.toLowerCase().includes(word));
+  const found = KINDS.filter(entry => has(`${entry.name} ${entry.about}`));
+  return found.length ? found : KINDS.filter(entry => has(entry.group));
 }
 /** What Find a block says after each change: how many kinds match. */
 export const foundKinds = (count: number, query: string) =>

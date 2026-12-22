@@ -151,8 +151,19 @@ async function takeLesson(page, view, n) {
     same(await talk.locator(".talk-path > li").count(), 0, `${at}: Start again`);
   }
   for (const link of await view.locator(".downloads a").all()) {
+    const href = await link.getAttribute("href"), size = statSync(join(work, "web", href)).size;
+    // A browser shows a plain text file opened from a folder (file://) in place of saving it; Back returns to the lesson.
+    const shown = page.url().startsWith("file:") && href.endsWith(".txt");
+    if (shown) {
+      const here = page.url();
+      await Promise.all([page.waitForURL(url => url.href.endsWith(href)), link.click()]);
+      same((await page.evaluate(() => document.body.innerText)).trim(), readFileSync(join(work, "web", href), "utf8").trim(), `${at}: plain text opened`);
+      await page.goBack();
+      await page.waitForURL(here);
+      continue;
+    }
     const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
-    same(statSync(await download.path()).size, statSync(join(work, "web", await link.getAttribute("href"))).size, `${at}: download`);
+    same(statSync(await download.path()).size, size, `${at}: download`);
   }
 }
 

@@ -51,8 +51,9 @@ export function backgroundCss(): string {
     `.learning-block.bg-navy :is(button,select){color:var(--blue)}`,
     `.learning-block.bg-navy .option{color:var(--ink)}`,
     `.learning-block.bg-navy .flashcard{color:var(--navy)}`,
-    // A button drawn as a link has no light surface of its own: it takes the navy block's white.
-    `.learning-block.bg-navy .flat{color:#fff}`,
+    // A button drawn as a link has no light surface of its own: it takes the navy block's white, pointed at or not.
+    // (button.flat outranks the light surfaces above, whose list holds .duo>div.)
+    `.learning-block.bg-navy :is(button.flat,button.flat:hover){color:#fff}`,
     `.learning-block.bg-navy :is(.primary,.primary:hover){color:#fff;border-color:#fff}`,
     `.learning-block.bg-navy :focus-visible{outline-color:#A2DC51;box-shadow:none}`,
   ].join("\n");
