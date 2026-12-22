@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { COURSE_PATTERNS, type CoursePattern } from "@/lib/courses/builder/patterns";
 import { changedSinceDownload, CHANGED_MESSAGE, ONE_COURSE_MESSAGE, ROOM_MESSAGE, type CourseRecord, type VersionRecord } from "@/lib/courses/builder/store";
 import { Panel } from "./dialogs";
 
@@ -15,7 +16,8 @@ export type CoursesProps = {
   /** "one": this browser keeps one course; "shared": nothing is kept between visits. */
   mode: "kept" | "one" | "shared";
   room: boolean;
-  onStart: (title: string) => void;
+  /** A new course: one blank lesson, or the lessons of a starting pattern. */
+  onStart: (title: string, pattern?: CoursePattern) => void;
   onOpenFile: (file: File) => void;
   onToolkit: () => void;
   onOpen: (id: string) => void;
@@ -29,6 +31,7 @@ export type CoursesProps = {
 /** The builder's start page: the courses kept in this browser, and three ways to add one. */
 export function Courses({ courses, mode, room, onStart, onOpenFile, onToolkit, onOpen, onDownload, onCopy, onVersions, onDelete, say }: CoursesProps) {
   const [title, setTitle] = useState("");
+  const [pattern, setPattern] = useState<CoursePattern | "">("");
   return <div className="cb-courses-page">
     <section aria-labelledby="cb-courses-title">
       <h2 id="cb-courses-title">Your courses</h2>
@@ -38,6 +41,7 @@ export function Courses({ courses, mode, room, onStart, onOpenFile, onToolkit, o
       {courses.length ? <ul className="cb-courses">
         {courses.map(course => <li key={course.id} className="cb-course">
           <h3 id={`cb-course-${course.id}`}>{course.title}</h3>
+          {course.file.review ? <p className="cb-course-facts"><strong>A copy for review.</strong> Its words stay as they are; add notes and send it back.</p> : null}
           <p className="cb-course-facts">{plural(course.lessons, "lesson", "lessons")}. Last changed {when(course.changed)}.</p>
           {changedSinceDownload(course) ? <p className="cb-changed">{CHANGED_MESSAGE}</p> : null}
           <div className="cb-row cb-course-tools">
@@ -57,9 +61,22 @@ export function Courses({ courses, mode, room, onStart, onOpenFile, onToolkit, o
         <form className="cb-add-line" onSubmit={event => {
           event.preventDefault();
           if (!title.trim()) { say("Give the course a title to start."); return; }
-          onStart(title.trim()); setTitle("");
+          onStart(title.trim(), pattern || undefined); setTitle(""); setPattern("");
         }}>
           <div className="cb-field"><label htmlFor="cb-new-title">Course title</label><input id="cb-new-title" type="text" className="cb-words" value={title} onChange={event => setTitle(event.target.value)} /></div>
+          <fieldset className="cb-list cb-patterns">
+            <legend>Start from a pattern<span className="cb-optional"> (optional)</span></legend>
+            <div className="cb-choice">
+              <input type="radio" id="cb-new-blank" name="cb-new-pattern" value="" checked={pattern === ""} onChange={() => setPattern("")} aria-describedby="cb-new-blank-about" />
+              <label htmlFor="cb-new-blank">One blank lesson</label>
+              <p className="cb-help" id="cb-new-blank-about">Build the course lesson by lesson.</p>
+            </div>
+            {COURSE_PATTERNS.map(option => <div key={option.id} className="cb-choice">
+              <input type="radio" id={`cb-new-${option.id}`} name="cb-new-pattern" value={option.id} checked={pattern === option.id} onChange={() => setPattern(option.id)} aria-describedby={`cb-new-${option.id}-about`} />
+              <label htmlFor={`cb-new-${option.id}`}>{option.name}</label>
+              <p className="cb-help" id={`cb-new-${option.id}-about`}>{option.about}</p>
+            </div>)}
+          </fieldset>
           <button type="submit" className="cb-small cb-strong">Start the course</button>
         </form>
       </section>

@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { MediaFailure } from "@/components/media-failure";
 import { pictureAddress, type Cover, type Photo, type Picture, type Recording } from "@/lib/courses/schema";
 import { estimateSeconds, isStarter, isToAdd, TO_ADD, type Action, type Path, type Target } from "@/lib/courses/builder/draft";
+import { pasteIntoList, plural } from "@/lib/courses/builder/paste";
 import { FILE_TYPES, inFileAddress, inFileName, isInFile } from "@/lib/courses/builder/in-file";
 import { readKept } from "@/lib/courses/builder/prepare";
 import type { Field } from "@/lib/courses/builder/kinds";
@@ -23,13 +24,17 @@ type WordsProps = {
   optional?: boolean; long?: boolean; look?: "heading" | "large" | "title"; help?: string;
   /** Used in place of the ordinary change, for words that other parts of the course depend on. */
   action?: (value: string) => Action;
+  /** Words that are one item of a list: several lines pasted here make one item for each line. */
+  list?: InList;
 };
+/** Where an item's words are in its list: the list, the item, and the part of the item that holds these words. */
+export type InList = { path: Path; list: unknown[]; index: number; part: Path; item: string };
 
 /**
  * Words edited where they stand. Each keystroke is kept when the course still fits the format. A part the format
  * requires cannot be left empty: the field may be cleared while typing, and the earlier words return on leaving it.
  */
-export function Words({ target, path, value, label, optional, long, look, help, action }: WordsProps) {
+export function Words({ target, path, value, label, optional, long, look, help, action, list }: WordsProps) {
   const { edit, say } = useBuilder();
   const [text, setText] = useState(value ?? "");
   const [problem, setProblem] = useState("");
@@ -48,8 +53,24 @@ export function Words({ target, path, value, label, optional, long, look, help, 
     const message = text.trim() ? problem || "That could not be kept, so your earlier words were put back." : "This part needs some words, so your earlier words were put back.";
     setText(value ?? ""); setProblem(message); say(`${label}: ${message}`);
   }
+  /** Several lines pasted into one item of a list: one item for each line, as one change. */
+  function paste(event: React.ClipboardEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    if (!list) return;
+    const field = event.currentTarget;
+    const made = pasteIntoList({
+      target, path: list.path, list: list.list, index: list.index, part: list.part, item: list.item.toLowerCase(), text: event.clipboardData.getData("text/plain"),
+      before: field.value.slice(0, field.selectionStart ?? field.value.length), after: field.value.slice(field.selectionEnd ?? field.value.length),
+    });
+    if (!made) return;
+    event.preventDefault();
+    const result = edit(made.action);
+    if (!result.ok) { say(result.message); return; }
+    focused.current = false;
+    say(`Made ${made.count} ${plural(list.item.toLowerCase())} from the pasted lines.`);
+    focusSoon(byFid(fid(target, [...list.path, list.index + made.count - 1, ...list.part])));
+  }
   const shared = {
-    id, value: text, "data-fid": fid(target, path), className: `cb-words${look ? ` cb-${look}` : ""}`,
+    id, value: text, "data-fid": fid(target, path), className: `cb-words${look ? ` cb-${look}` : ""}`, onPaste: paste,
     "aria-describedby": [help ? `${id}-help` : "", problem ? `${id}-problem` : ""].filter(Boolean).join(" ") || undefined,
     "aria-invalid": problem ? true : undefined,
     onFocus: (event: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => { focused.current = true; setProblem(""); if (isStarter(event.target.value)) event.target.select(); },
@@ -305,14 +326,19 @@ export function RecordingField({ target, path, value, name }: { target: Target; 
 }
 
 /** The parts of a block, or of one item in it, drawn from their description in the block library. */
-export function Parts({ target, base, value, fields, root, name }: { target: Target; base: Path; value: Record<string, unknown>; fields: Field[]; root: Record<string, unknown>; name: string }) {
+export function Parts({ target, base, value, fields, root, name, inList }: {
+  target: Target; base: Path; value: Record<string, unknown>; fields: Field[]; root: Record<string, unknown>; name: string;
+  /** These parts belong to one item of a list (a card, a panel): lines pasted into its words make one item each. */
+  inList?: Omit<InList, "part">;
+}) {
   const { media, edit, say, draft } = useBuilder();
   return <>{fields.map(field => {
     const path = [...base, field.key];
     const at = value[field.key];
     switch (field.type) {
       case "line": case "area":
-        return <Words key={field.key} target={target} path={path} value={at as string | undefined} label={field.label} optional={field.optional} long={field.type === "area"} look={field.look} />;
+        return <Words key={field.key} target={target} path={path} value={at as string | undefined} label={field.label} optional={field.optional} long={field.type === "area"} look={field.look}
+          list={inList ? { ...inList, part: [field.key] } : undefined} />;
       case "address":
         // A document's address: the author can add their own Word or PDF file here.
         if (field.key === "href" && "pages" in value) return <DocumentField key={field.key} target={target} path={base} value={value as DocumentItem} label={field.label} help={field.help} />;
@@ -344,13 +370,13 @@ export function Parts({ target, base, value, fields, root, name }: { target: Tar
         const list = at as string[];
         return <Items key={field.key} target={target} path={path} label={field.label} item={field.item} min={field.min} count={list.length} starter={() => field.starter}
           removeAction={field.categories ? index => ({ type: "removeCategory", target, index }) : undefined}>
-          {index => <Words target={target} path={[...path, index]} value={list[index]} label={`${field.item} ${index + 1}`} long={field.long} />}
+          {index => <Words target={target} path={[...path, index]} value={list[index]} label={`${field.item} ${index + 1}`} long={field.long} list={{ path, list, index, part: [], item: field.item }} />}
         </Items>;
       }
       case "list": {
         const list = (at as Record<string, unknown>[] | undefined) ?? [];
         return <Items key={field.key} target={target} path={path} label={field.label} item={field.item} min={field.min} max={field.max} count={list.length} starter={field.starter} help={field.help} named>
-          {index => <Parts target={target} base={[...path, index]} value={list[index]} fields={field.fields} root={root} name={name} />}
+          {index => <Parts target={target} base={[...path, index]} value={list[index]} fields={field.fields} root={root} name={name} inList={{ path, list, index, item: field.item }} />}
         </Items>;
       }
       case "photo": {

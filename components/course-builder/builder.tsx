@@ -2,12 +2,16 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useWorkspaceStorage } from "@/components/use-workspace-storage";
-import { apply, newCourse, openFile, toCourse, toFile, type Action, type CourseFile, type Draft } from "@/lib/courses/builder/draft";
+import { apply, newCourse, openFile, toCourse, toFile, type Action, type CourseFile, type Draft, type DraftLesson } from "@/lib/courses/builder/draft";
+import type { Match } from "@/lib/courses/builder/find";
+import { record as recordStep, redo as redoStep, startHistory, undo as undoStep, type History, type Where } from "@/lib/courses/builder/history";
+import { bringIn, openNotes } from "@/lib/courses/builder/notes";
+import { patternCourse, type CoursePattern } from "@/lib/courses/builder/patterns";
 import { checks as runChecks, placesOf, RULE_NAME, stopping, summary, type Check, type ContrastFinding, type CourseFiles, type Media, type Place as FilePlace, type Rule } from "@/lib/courses/builder/checks";
 import { COURSE_NOTE, FILE_TYPES, inFileAddress, nameFor, rewriteInFile, sizeOf, usedNames, type FileKind, type InFile } from "@/lib/courses/builder/in-file";
 import { prepare, sizeNote } from "@/lib/courses/builder/prepare";
 import { makePackages, packageId } from "@/lib/courses/builder/publish";
-import { course as courseSchema, pictureAddress } from "@/lib/courses/schema";
+import { course as courseSchema } from "@/lib/courses/schema";
 import {
   addCourse, bytesPrint, CHANGED_MESSAGE, changedSinceDownload, copyCourse, deleteCourse, downloadText, draftOf, fileId, fileName, fileText, fingerprint, isQuotaError, keepCourse,
   keepVersion, listed, markDownloaded, moveDraft, newId, openStore, replaceCourse, restoreVersion, ROOM_MESSAGE, shortOfRoom, undoRestore,
@@ -16,18 +20,24 @@ import {
 import { BuilderContext, focusSoon, type Added, type OwnFile, type Outcome } from "./context";
 import { CopyDialog, Courses, Versions, versionName, when } from "./courses";
 import { Confirm, useDialog, type Ask } from "./dialogs";
+import { FindView } from "./find";
 import { LessonEditor } from "./lesson-editor";
+import { NotesView } from "./notes";
 import { Outline } from "./outline";
 import { FilesView } from "./own-files";
+import { ReviewLesson, ReviewOutline } from "./review";
 import "@/app/learn/course-builder/builder.css";
 
 const PREVIEW = "/learn/course-builder/preview";
 const WIDTHS = [{ id: "desktop", name: "Desktop", width: 1280 }, { id: "tablet", name: "Tablet", width: 768 }, { id: "phone", name: "Phone", width: 390 }] as const;
 type Device = (typeof WIDTHS)[number]["id"];
-type View = "write" | "preview" | "checks" | "files";
+type View = "write" | "preview" | "checks" | "files" | "find" | "notes";
 /** `course` is the course details page; otherwise a lesson's id. */
 type Place = "course" | string;
-type History = { draft: Draft; past: Draft[]; future: Draft[]; merge: string; at: number };
+/** The words of the blocks and their backgrounds: what contrast is measured on. Notes for authors do not change it. */
+const lookOf = (lesson: DraftLesson) => JSON.stringify(lesson.blocks.map(entry => [entry.background, entry.block]));
+/** A text field: inside one, the browser's own Undo works on the words being typed. */
+const typing = (element: EventTarget | null) => element instanceof HTMLElement && (element.isContentEditable || element.tagName === "TEXTAREA" || (element.tagName === "INPUT" && !["checkbox", "radio", "button", "submit", "reset", "file", "range", "color"].includes((element as HTMLInputElement).type)));
 
 declare global {
   interface Window { courseBuilderPreview?: () => { course: CourseFile["course"]; look: CourseFile["look"] }; }
@@ -193,6 +203,7 @@ export function CourseBuilder({ media, address }: { media: Media; address: strin
   const [filesStatus, setFilesStatus] = useState("");
   const [making, setMaking] = useState<Making>(null);
   const [publishStatus, setPublishStatus] = useState("");
+  const [notesStatus, setNotesStatus] = useState("");
   /** The files kept with the open course, with their bytes; `files` holds what the page shows of them. */
   const kept = useRef<Record<string, KeptFile>>({});
   const filesNow = useRef<Record<string, OwnFile>>({});
@@ -304,7 +315,7 @@ export function CourseBuilder({ media, address }: { media: Media; address: strin
     opened.current = record.id;
     showFiles([]);
     void loadFiles(record.id);
-    const fresh: History = { draft: next, past: [], future: [], merge: "", at: 0 };
+    const fresh: History = startHistory(next);
     latest.current = fresh;
     setOpenId(record.id); setHistory(fresh);
     setPlace("course"); setView("write"); setMeasured({}); setSaved(""); setStatus(message);
@@ -342,11 +353,8 @@ export function CourseBuilder({ media, address }: { media: Media; address: strin
     if (!now) return { ok: false, message: "No course is open.", draft: newCourse() };
     const result = apply(now.draft, action);
     if (result.refused) return { ok: false, message: result.refused, draft: now.draft };
-    // Typing in one place is one step to undo, not one for every letter.
-    const merge = action.type === "cover" ? JSON.stringify(["cover", action.photo && pictureAddress(action.photo), action.photo?.focus]) : action.type === "set" || action.type === "renameSection" ? JSON.stringify([action.type, "target" in action ? action.target : "", "path" in action ? action.path : action.index]) : "";
-    const time = Date.now();
-    const joins = merge !== "" && merge === now.merge && time - now.at < 3000;
-    const next: History = { draft: result.draft, past: joins ? now.past : [...now.past.slice(-49), now.draft], future: [], merge, at: time };
+    // Each change is one named step to undo; typing in one place is one step, not one for every letter.
+    const next = recordStep(now, action, result.draft);
     latest.current = next;
     setHistory(next);
     return { ok: true, message: "", draft: result.draft };
@@ -376,21 +384,47 @@ export function CourseBuilder({ media, address }: { media: Media; address: strin
     return { ok: true, file: name, name: chosen.name, width: ready.width, height: ready.height, seconds: ready.seconds, pages: ready.pages };
   }, [queued, checkRoom, say]);
 
+  /** Undo or Redo one step: it is named, and focus moves to the place that changed. */
   function step(back: boolean) {
     const now = latest.current;
     if (!now) return;
-    const from = back ? now.past : now.future;
-    if (!from.length) { say(back ? "There is nothing to undo." : "There is nothing to redo."); return; }
-    const target = from[from.length - 1];
-    const next: History = back
-      ? { draft: target, past: now.past.slice(0, -1), future: [...now.future, now.draft], merge: "", at: 0 }
-      : { draft: target, past: [...now.past, now.draft], future: now.future.slice(0, -1), merge: "", at: 0 };
-    latest.current = next; setHistory(next);
-    if (place !== "course" && !target.course.lessons.some(lesson => lesson.id === place)) setPlace("course");
+    const moved = back ? undoStep(now) : redoStep(now);
+    if (!moved) { say(back ? "There is nothing to undo." : "There is nothing to redo."); return; }
+    latest.current = moved.history; setHistory(moved.history);
+    say(moved.said);
     // The preview draws the course once, when it opens, so it starts again to show the change.
-    if (view === "preview") setVersion(n => n + 1);
-    say(back ? "Undone." : "Redone.");
+    if (view === "preview") { setVersion(n => n + 1); return; }
+    if (view === "write") goWhere(moved.where, moved.history.draft);
   }
+  /** Shows the place a step changed and puts focus there. */
+  function goWhere(where: Where, now: Draft) {
+    const lesson = where.lesson && now.course.lessons.some(item => item.id === where.lesson) ? where.lesson : undefined;
+    const block = lesson && where.block && now.course.lessons.find(item => item.id === lesson)!.blocks.some(entry => entry.key === where.block) ? where.block : undefined;
+    if (where.outline || !lesson) {
+      setPlace("course");
+      focusSoon(...(lesson ? [`[data-lesson-id="${CSS.escape(lesson)}"] [data-tool="open"]`] : []), "#cb-main");
+      return;
+    }
+    setPlace(lesson);
+    focusSoon(...(block ? [`#cb-block-${block}`] : []), "#cb-lesson-title", "#cb-main");
+  }
+  // Ctrl+Z (Command+Z) undoes, and Ctrl+Shift+Z or Ctrl+Y redoes, when focus is not in a text field. In a text field
+  // the browser's own Undo works on the words being typed.
+  const stepRef = useRef(step);
+  stepRef.current = step;
+  useEffect(() => {
+    if (!openId) return;
+    const press = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || event.altKey || typing(event.target) || document.querySelector("dialog[open]")) return;
+      const key = event.key.toLowerCase();
+      if (key === "z" || (key === "y" && event.ctrlKey && !event.metaKey)) {
+        event.preventDefault();
+        stepRef.current(key === "z" && !event.shiftKey);
+      }
+    };
+    document.addEventListener("keydown", press);
+    return () => document.removeEventListener("keydown", press);
+  }, [openId]);
 
   const keptFiles = useMemo<CourseFiles>(() => ({ files: Object.fromEntries(Object.values(files).map(file => [file.file, { type: file.type, name: file.name }])), inVersions }), [files, inVersions]);
   const list = useMemo(() => draft ? runChecks(draft, media, Object.fromEntries(Object.entries(measured).map(([lesson, item]) => [lesson, item.failures])), keptFiles) : [], [draft, media, measured, keptFiles]);
@@ -403,7 +437,7 @@ export function CourseBuilder({ media, address }: { media: Media; address: strin
       const lessons = draft.course.lessons;
       for (const [index, lesson] of lessons.entries()) {
         const coloured = lesson.blocks.some(entry => entry.background !== "white");
-        const signature = coloured ? JSON.stringify(lesson.blocks) : "";
+        const signature = coloured ? lookOf(lesson) : "";
         if ((measured[lesson.id]?.signature ?? "") === signature) continue;
         if (!coloured) { setMeasured(all => { const { [lesson.id]: _gone, ...rest } = all; return rest; }); return; }
         setMeasure({ lesson: lesson.id, index, token: ++token.current, signature });
@@ -431,6 +465,7 @@ export function CourseBuilder({ media, address }: { media: Media; address: strin
     if ((next === "files" || next === "checks") && opened.current) void loadVersionFiles(opened.current);
     if (next === "files") { setFilesStatus(""); void loadOthers(); }
     if (next === "checks") setMeasured(all => Object.fromEntries(Object.entries(all).filter(([, item]) => !item.failed)));
+    if (next === "notes") setNotesStatus("");
     setView(next); setStatus("");
     focusSoon("#cb-main");
   }
@@ -439,6 +474,54 @@ export function CourseBuilder({ media, address }: { media: Media; address: strin
     if (check.file) { setView("files"); setFilesStatus(""); void loadOthers(); focusSoon(`#cb-file-${CSS.escape(check.file)}`, "#cb-main"); return; }
     setPlace(check.lesson ?? "course"); setView("write");
     focusSoon(check.block ? `#cb-block-${check.block}` : check.lesson ? `#cb-introduction-${CSS.escape(check.lesson)}` : /cover/i.test(check.message) ? "#cb-cover" : "#cb-main", "#cb-main");
+  }
+
+  /** Shows a match of Find and replace in its place, with its words selected. */
+  function goToMatch(match: Match) {
+    setPlace(match.lesson ?? "course"); setView("write");
+    const field = `[data-fid="${CSS.escape([match.target.at, "lesson" in match.target ? match.target.lesson : "", "block" in match.target ? match.target.block : "", ...match.path].join("/"))}"]`;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const element = document.querySelector<HTMLInputElement | HTMLTextAreaElement>(field);
+      if (!element) { focusSoon(...(match.block ? [`#cb-block-${match.block}`] : []), "#cb-main"); return; }
+      for (let at = element.parentElement; at; at = at.parentElement) if (at instanceof HTMLDetailsElement) at.open = true;
+      element.focus();
+      element.setSelectionRange?.(match.start, match.end);
+    }));
+  }
+  function goToNote(lesson: string, block?: string) {
+    setPlace(lesson); setView("write");
+    focusSoon(...(block ? [`#cb-block-${block}`] : []), "#cb-lesson-title", "#cb-main");
+  }
+
+  /** A copy of the open course for someone to review: its words fixed, notes welcome. It keeps the course's own files. */
+  async function downloadReview() {
+    const kept = store.current, now = latest.current, id = opened.current;
+    if (!kept || !now || !id) return;
+    await keepNow();
+    const file = toFile({ ...now.draft, review: { of: id } });
+    const text = await downloadText(newId(), file, await kept.listFiles(id));
+    const name = fileName(file.course.title).replace(/\.course\.json$/, "-for-review.course.json");
+    save(text, name);
+    const message = `A copy for review is downloaded: ${name}. Send it to the person reviewing. They open it in the course builder, add notes and send it back; then choose Bring in notes from a returned copy.`;
+    setNotesStatus(message); say(message);
+  }
+  /** Notes from a returned copy, each on its lesson and block. A note whose block has changed goes on its lesson. */
+  async function bringInNotes(file: File) {
+    if (!latest.current) return;
+    let result: ReturnType<typeof openFile>;
+    try { result = openFile(JSON.parse(await file.text())); } catch { result = { ok: false, problem: "This file could not be read as a course file." }; }
+    if (!result.ok) { setNotesStatus(result.problem); say(result.problem); return; }
+    const found = bringIn(latest.current.draft, result.draft);
+    if (!found.placed.length) {
+      const message = found.already ? `Every note in ${file.name} is already here.` : `${file.name} has no notes to bring in.`;
+      setNotesStatus(message); say(message); return;
+    }
+    const done = edit({ type: "addNotes", notes: found.placed });
+    const n = found.placed.length;
+    const message = done.ok
+      ? `Brought in ${n === 1 ? "1 note" : `${n} notes`} from ${file.name}.${found.moved ? ` ${found.moved === 1 ? "1 was on a block that has changed, so it is" : `${found.moved} were on blocks that have changed, so they are`} on ${found.moved === 1 ? "its lesson" : "their lessons"}.` : ""}${found.already ? ` ${found.already} ${found.already === 1 ? "was" : "were"} already here.` : ""} Undo takes them out again.`
+      : done.message;
+    setNotesStatus(message); say(message);
   }
 
   /** Downloads a course's file: the open course as it is now, or a kept one. Downloading clears the change marker. */
@@ -698,7 +781,7 @@ export function CourseBuilder({ media, address }: { media: Media; address: strin
       <p className="cb-lead">Write a course as a list of lessons. Build each lesson from blocks: text, photographs, recordings, cards, questions. See it as a learner will, then keep it as a course file.</p></div></header>
     {statusLine}
     <Courses courses={courses} mode={mode} room={room} say={say}
-      onStart={title => add(newCourse(title), record => `Started “${record.title}”.`)}
+      onStart={(title, pattern) => add(pattern ? patternCourse(title, pattern) : newCourse(title), record => `Started “${record.title}”${pattern ? `, with ${record.lessons} lessons from the pattern. Their starter words are listed in the checks until you replace them` : ""}.`)}
       onOpenFile={file => void readFile(file)} onToolkit={() => void openToolkit()}
       onOpen={id => void openKept(id)} onDownload={id => void download(id)} onCopy={id => setCopying(id)}
       onVersions={id => void openVersions(id)} onDelete={id => void askDelete(id)} />
@@ -710,21 +793,26 @@ export function CourseBuilder({ media, address }: { media: Media; address: strin
   </div>;
 
   const lessons = draft.course.lessons;
-  const waiting = lessons.some(lesson => lesson.blocks.some(entry => entry.background !== "white") && measured[lesson.id]?.signature !== JSON.stringify(lesson.blocks));
+  const waiting = lessons.some(lesson => lesson.blocks.some(entry => entry.background !== "white") && measured[lesson.id]?.signature !== lookOf(lesson));
   const unmeasured = lessons.flatMap((lesson, i) => measured[lesson.id]?.failed ? [`lesson ${i + 1}, ${lesson.title}`] : []);
   const lessonIndex = lessons.findIndex(lesson => lesson.id === place);
   const current = lessonIndex >= 0 ? lessons[lessonIndex] : null;
-  const views: { id: View; name: string }[] = [{ id: "write", name: "Write" }, { id: "preview", name: "Preview" }, { id: "checks", name: `Checks (${list.length})` }, { id: "files", name: "Files" }];
+  const review = Boolean(draft.review);
+  const waitingNotes = openNotes(draft);
+  const notesName = `Notes (${waitingNotes} open)`;
+  const views: { id: View; name: string }[] = review
+    ? [{ id: "write", name: "Read and add notes" }, { id: "preview", name: "Preview" }, { id: "checks", name: `Checks (${list.length})` }, { id: "notes", name: notesName }]
+    : [{ id: "write", name: "Write" }, { id: "preview", name: "Preview" }, { id: "checks", name: `Checks (${list.length})` }, { id: "find", name: "Find and replace" }, { id: "notes", name: notesName }, { id: "files", name: "Files" }];
   const record = courses.find(item => item.id === openId);
   const changed = record ? changedSinceDownload(record) : false;
   const openInput = <label className="cb-small cb-file">Open a course file<input type="file" accept=".json,application/json" className="cb-visually-hidden" onChange={event => { const file = event.target.files?.[0]; if (file) void readFile(file); event.target.value = ""; }} /></label>;
 
-  return <BuilderContext.Provider value={{ draft, media, edit, say, files, addOwn }}>
+  return <BuilderContext.Provider value={{ draft, media, edit, say, files, addOwn, review }}>
     <div className="course-builder">
       <header className="cb-head">
         <div>
           <h1 id="cb-title" tabIndex={-1}>Course builder</h1>
-          <p className="cb-course-name">{draft.course.title}</p>
+          <p className="cb-course-name">{draft.course.title}{review ? <span className="cb-review-mark">, a copy for review</span> : null}</p>
         </div>
         <div className="cb-bar" role="group" aria-label="Course file">
           <button type="button" className="cb-small" aria-disabled={!history!.past.length || undefined} onClick={() => step(true)}>Undo</button>
@@ -732,7 +820,8 @@ export function CourseBuilder({ media, address }: { media: Media; address: strin
           <button type="button" className="cb-small" aria-describedby={changed ? "cb-changed" : undefined} onClick={() => void download(openId!)}>Download the course file</button>
           {openInput}
           <button type="button" className="cb-small" onClick={() => void close()}>Close this course</button>
-          <button type="button" className="cb-small cb-strong" onClick={() => { setPublishStatus(""); setPublishing(true); }}>Publish</button>
+          <button type="button" className="cb-small" data-tool="notes-count" aria-current={view === "notes" ? "page" : undefined} onClick={() => show("notes")}>{notesName}</button>
+          {review ? null : <button type="button" className="cb-small cb-strong" onClick={() => { setPublishStatus(""); setPublishing(true); }}>Publish</button>}
           {changed ? <p className="cb-changed" id="cb-changed">{CHANGED_MESSAGE}</p> : null}
         </div>
       </header>
@@ -759,11 +848,16 @@ export function CourseBuilder({ media, address }: { media: Media; address: strin
           </div>
         </nav> : null}
         <div className="cb-main" id="cb-main" tabIndex={-1}>
-          {view === "write" && !current ? <Outline onOpen={go} onDelete={deleteLesson} /> : null}
-          {view === "write" && current ? <LessonEditor key={current.id} lesson={current} number={lessonIndex + 1} total={lessons.length} /> : null}
+          {view === "write" && !current ? review ? <ReviewOutline onOpen={go} /> : <Outline onOpen={go} onDelete={deleteLesson} /> : null}
+          {view === "write" && current ? review
+            ? <ReviewLesson key={current.id} lesson={current} number={lessonIndex + 1} total={lessons.length} reviewer={draft.review?.name} />
+            : <LessonEditor key={current.id} lesson={current} number={lessonIndex + 1} total={lessons.length} /> : null}
+          {view === "find" && !review ? <FindView onGo={goToMatch} /> : null}
+          {view === "notes" ? <NotesView review={review} reviewer={draft.review?.name ?? ""} status={notesStatus} onGo={goToNote}
+            onReviewCopy={() => void downloadReview()} onBringIn={file => void bringInNotes(file)} /> : null}
           {view === "preview" ? <Preview draft={draft} place={place} version={version} /> : null}
           {view === "checks" ? <Checks list={list} measuring={waiting} unmeasured={unmeasured} onGo={goToCheck} /> : null}
-          {view === "files" ? <FilesView media={media} places={places} inVersions={inVersions} others={others} status={filesStatus} onGo={goToPlace}
+          {view === "files" && !review ? <FilesView media={media} places={places} inVersions={inVersions} others={others} status={filesStatus} onGo={goToPlace}
             onReplace={replaceOwn} onRemove={file => removeOwn([file])} onRemoveUnused={removeOwn} onUse={useOther} /> : null}
         </div>
       </div>

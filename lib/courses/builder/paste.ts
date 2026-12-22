@@ -237,7 +237,10 @@ export function makeBlocks(pieces: Piece[], kind: PasteKind): Made {
  * before the cursor, the last the words after it; an item with parts of its own (a card, a panel) is copied for each
  * line with the pasted line in the same part. `list` is the list as it is, `index` the item, `part` the path inside it.
  */
-export function pasteIntoList(paste: { target: Target; path: Path; list: unknown[]; index: number; part: Path; before: string; after: string; text: string }): { action: Action; count: number } | null {
+/** "points", "categories": the name of several items of a list. */
+export const plural = (item: string) => /[^aeiou]y$/.test(item) ? `${item.slice(0, -1)}ies` : `${item}s`;
+
+export function pasteIntoList(paste: { target: Target; path: Path; list: unknown[]; index: number; part: Path; before: string; after: string; text: string; item?: string }): { action: Action; count: number } | null {
   const lines = linesOf(paste.text);
   if (lines.length < 2) return null;
   const { target, path, list, index, part } = paste;
@@ -256,5 +259,5 @@ export function pasteIntoList(paste: { target: Target; path: Path; list: unknown
     { type: "set", target, path: [...path, index, ...part], value: lines[0] },
     ...lines.slice(1).map((line, i): Action => ({ type: "insert", target, path, index: index + 1 + i, value: withWords(line) })),
   ];
-  return { action: { type: "batch", name: `${lines.length} points made from the pasted lines`, actions }, count: lines.length };
+  return { action: { type: "batch", name: `${lines.length} ${plural(paste.item ?? "point")} made from the pasted lines`, actions }, count: lines.length };
 }

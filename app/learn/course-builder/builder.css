@@ -192,6 +192,62 @@
 .course-builder .cb-kinds strong { color: var(--cb-navy); }
 .cb-kinds span { font-size: .9rem; color: var(--cb-muted); }
 
+/* Sections as one outline, each with its lessons beneath it (outline.tsx). */
+.cb-outline-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 18px; }
+.cb-outline-section { padding: 12px 14px; border: 1px solid var(--cb-line); border-left: 4px solid var(--cb-navy); border-radius: 8px; background: var(--cb-soft); min-width: 0; }
+.cb-section-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end; }
+.cb-section-head > .cb-field { flex: 1 1 260px; margin-bottom: 4px; }
+.cb-outline-section .cb-lessons { margin-bottom: 0; }
+.cb-between { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding-top: 10px; border-top: 1px dashed var(--cb-line); margin-top: 6px; }
+.cb-between .cb-small { min-height: 36px; border-style: dashed; font-size: .92rem; }
+.cb-outline-end { margin-bottom: 18px; }
+.cb-move-to select, .cb-change-to select, .cb-selected select { max-width: 100%; }
+.cb-block-more { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 4px 16px 0; }
+.cb-change-to { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: end; min-width: 0; flex: 1 1 260px; }
+.cb-change-to > .cb-field { margin-bottom: 0; }
+.cb-change-to > .cb-help { flex: 1 1 100%; }
+.cb-stack-head { justify-content: space-between; align-items: center; }
+.cb-select-block { display: flex; gap: 10px; align-items: center; min-height: 44px; padding: 6px 16px; background: var(--cb-blue); font-weight: 600; cursor: pointer; }
+.cb-select-block input { width: 20px; height: 20px; }
+.cb-block[data-selected] { outline: 3px solid var(--cb-navy); outline-offset: 2px; }
+.cb-selected { position: sticky; top: 8px; z-index: 2; margin: 0 0 12px; padding: 12px 14px; border: 2px solid var(--cb-navy); border-radius: 8px; background: #fff; }
+.cb-selected-count { font-weight: 700; color: var(--cb-navy); }
+.cb-selected .cb-row { margin-bottom: 8px; }
+/* Notes for authors (notes.tsx). */
+.cb-notes-for { padding: 8px 16px 12px; }
+.cb-lesson-row .cb-notes-for, .cb-lesson > .cb-notes-for { padding-inline: 0; }
+.cb-notes-panel { margin-top: 8px; padding: 10px 12px; border-left: 3px solid var(--cb-green); background: var(--cb-soft); border-radius: 0 6px 6px 0; }
+.cb-note-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 10px; }
+.cb-note-item { padding: 10px 12px; border: 1px solid var(--cb-line); border-radius: 6px; background: #fff; overflow-wrap: anywhere; }
+.cb-note-item[data-resolved] { background: #f1f3f5; }
+.cb-note-who { font-weight: 700; color: var(--cb-navy); margin-bottom: 4px !important; }
+.cb-note-text { white-space: pre-wrap; }
+.cb-note-place { margin: 0 0 14px; }
+.cb-note-place h4 { margin: 0; font-size: 1rem; color: var(--cb-navy); overflow-wrap: anywhere; }
+.cb-notes > section { margin: 0 0 20px; }
+.cb-review-mark { font-weight: 400; }
+/* Pasting text (paste-box.tsx). */
+.cb-paste textarea { min-height: 8em; }
+.cb-paste-kinds { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.cb-choice-line { display: inline-flex; gap: 8px; align-items: center; min-height: 36px; cursor: pointer; }
+.cb-paste-result { margin: 0 0 12px; padding: 10px 12px; border-left: 3px solid var(--cb-navy); background: var(--cb-soft); }
+/* Find and replace (find.tsx). */
+.cb-find-form { display: grid; gap: 0 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.cb-find-form .cb-row { grid-column: 1 / -1; }
+.cb-find-group h3 { margin-top: 18px; overflow-wrap: anywhere; }
+.cb-find-group h4 { margin: 10px 0 6px; font-size: 1rem; color: var(--cb-muted); }
+.cb-find-list { margin: 0 0 10px; padding-left: 1.6em; display: grid; gap: 8px; }
+.cb-find-list p { margin-bottom: 4px !important; overflow-wrap: anywhere; }
+.cb-find-part { font-weight: 600; color: var(--cb-muted); }
+.course-builder mark { background: #ffe58a; color: var(--cb-ink); padding: 0 1px; }
+/* A copy for review: words shown, not edited (review.tsx). */
+.cb-read { margin: 0 0 12px; overflow-wrap: anywhere; }
+.cb-read-label { margin-bottom: 2px !important; font-weight: 600; color: var(--cb-muted); font-size: .95rem; }
+.cb-read ol, .cb-read ul { margin: 0 0 8px; padding-left: 1.4em; }
+.cb-read-title { font-size: 1.1rem; font-weight: 700; color: var(--cb-navy); }
+.cb-read-mark { font-weight: 600; }
+.cb-review .cb-block-body { padding-top: 8px; }
+
 @media (max-width: 900px) {
   .cb-body { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .cb-nav-list { display: none; }
@@ -203,7 +259,7 @@
   .course-builder .cb-views button[aria-current], .course-builder .cb-nav button[aria-current] { outline: 2px solid Highlight; }
   .cb-swatch { forced-color-adjust: none; }
 }
-@media print { .cb-bar, .cb-views, .cb-nav, .cb-tools, .cb-item-tools, .cb-add-here { display: none; } }
+@media print { .cb-bar, .cb-views, .cb-nav, .cb-tools, .cb-item-tools, .cb-add-here, .cb-between, .cb-block-more, .cb-selected, .cb-select-block, .cb-notes-for { display: none; } }
 
 /* The application draws every button as a rounded pill (app/recovered-theme.css). The builder keeps that for its short
    buttons. Buttons that hold a title and a line of text are cards, so their words are not cut by the round ends. */

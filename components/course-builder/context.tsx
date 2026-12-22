@@ -24,6 +24,8 @@ export type Builder = {
   files: Record<string, OwnFile>;
   /** Keep a file the author chose with the course: readied, and named by its bytes. */
   addOwn: (chosen: File, kind: FileKind) => Promise<Added>;
+  /** A copy for review is open: its words are shown, not edited, and notes can be added (notes.tsx). */
+  review?: boolean;
 };
 
 export const BuilderContext = createContext<Builder | null>(null);

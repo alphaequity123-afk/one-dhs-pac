@@ -66,7 +66,7 @@ export const COURSE_PATTERNS: { id: CoursePattern; name: string; about: string; 
     lessons: [{ title: "Opening", pattern: "opening" }, { title: "Lesson 2", pattern: "blank" }, { title: "Closing", pattern: "closing" }],
   },
   {
-    id: "practice", name: "Practice course: Opening, Worked example, Practice, Apply it at work, Closing", about: "Five lessons, one of each lesson pattern.",
+    id: "practice", name: "Practice course: Opening, Worked example, Practice, Apply it at work, Closing", about: "Five lessons, each from its own lesson pattern. The practice in it is for trying out, never scored.",
     lessons: [
       { title: "Opening", pattern: "opening" }, { title: "Worked example", pattern: "example" }, { title: "Practice", pattern: "practice" },
       { title: "Apply it at work", pattern: "work" }, { title: "Closing", pattern: "closing" },
