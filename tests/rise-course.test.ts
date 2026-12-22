@@ -5,6 +5,7 @@ import { riseCourse, type RiseBlock } from "@/lib/courses/rise";
 import { carriesOwnerName } from "@/lib/owner-name";
 import { namesWorkingGroup } from "@/lib/kb/working-group-wording";
 import { mp3Seconds } from "./helpers/mp3";
+import { loadRisePlayer } from "./helpers/rise-player";
 
 /**
  * One DSD serves the Equity Analysis Toolkit course as it was made in Articulate Rise 360 (owner, 2026-12-22: "the
@@ -256,6 +257,134 @@ describe("One DSD's Rise copy of the Equity Analysis Toolkit course", () => {
     }
     // The narration is the program owner's voice; no line names whoever reads it.
     expect(json).not.toMatch(/narrat(?:ed|or) by|read by|voice of/i);
+  });
+});
+
+describe("what a reader sees in each Rise block, as rise.ts draws it", () => {
+  const rise = loadRisePlayer(course);
+  const drawn = course.lessons.map((lesson, n) =>
+    lesson.blocks.map((block, b) => String(rise.riseBlock(block, `rz-${n + 1}-${b + 1}`, lesson))));
+
+  /** Words a reader never sees as typed: bold marks, and a link shown as its text. */
+  const unmarked = (t: string) => t.replace(/\*\*/g, "").replace(/\[([^\][]+)\]\(https:\/\/[^)\s]+\)/g, "$1");
+  const decode = (t: string) =>
+    t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+  const encode = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  type Line = { text: string; from: "page" | "alt" | "feedback" | "card" };
+  /**
+   * What a reader can read in a block's HTML, line by line, in the order of the page: its text, the description of
+   * each picture, and the words a press brings up (an answer's feedback, each sorting card). Words hidden from the eye
+   * and the recording speeds are left out.
+   */
+  function readable(html: string): Line[] {
+    const lines: string[] = [];
+    const source: Line["from"][] = [];
+    const add = (text: string, from: Line["from"]) => {
+      for (const line of decode(text).split("\n")) {
+        const clean = line.replace(/\s+/g, " ").trim();
+        if (clean) { lines.push(clean); source.push(from); }
+      }
+    };
+    const cleaned = html
+      .replace(/<span class="rz-hidden">[^<]*<\/span>/g, "")
+      .replace(/<select[\s\S]*?<\/select>/g, "")
+      .replace(/<\/?(?:a|strong)\b[^>]*>/g, "");
+    for (const part of cleaned.split(/(<[^>]+>)/)) {
+      if (!part.startsWith("<")) { add(part, "page"); continue; }
+      for (const [, name, value] of part.matchAll(/([\w-]+)="([^"]*)"/g)) {
+        if (name === "alt") add(value, "alt");
+        if (name === "data-feedback" || name === "data-right" || name === "data-wrong") add(unmarked(value), "feedback");
+        if (name === "data-cards") for (const card of JSON.parse(decode(value)) as { text: string }[]) add(encode(unmarked(card.text)), "card");
+      }
+    }
+    return lines.map((text, k) => ({ text, from: source[k] }));
+  }
+
+  /** The export's words for one block, in the order the copy draws them, each paragraph or list item on its own. */
+  function riseWords(block: ExportBlock) {
+    const at = (field: string) => Number(/^items\[(\d+)\]/.exec(field)?.[1] ?? 0);
+    let fields = block.fields.filter(([field]) => READ.test(field));
+    // Flip cards: front, then back. Tabs: every title, then every panel. Step by step: the summary (Rise's second
+    // item) comes last. Questions: the feedback for right and wrong comes with the form, before the question.
+    if (block.type === "flashcard/flashcard") fields = fields.sort((x, y) => at(x[0]) - at(y[0]) || (x[0].includes("front") ? -1 : 1));
+    if (block.type === "interactive/tabs") fields = [...fields.filter(([f]) => f.endsWith("title")), ...fields.filter(([f]) => !f.endsWith("title"))];
+    if (block.type === "interactive-fullscreen/process") fields = [...fields.filter(([f]) => at(f) !== 1), ...fields.filter(([f]) => at(f) === 1)];
+    const general = (f: string) => /feedback(?:Correct|Incorrect)$/.test(f);
+    if (block.type === "knowledgeCheck/multiple choice") fields = [...fields.filter(([f]) => general(f)), ...fields.filter(([f]) => !general(f))];
+    return fields.flatMap(([field, value]) =>
+      corrected(value).split(/(?<=^|\s)[/*](?=\s|$)/).map(p => p.replace(/\s+/g, " ").trim()).filter(Boolean).map(text => ({ field, text: COMPLETED[text] ?? text })));
+  }
+  /** The two sorting cards in lesson 12 that Rise cut off mid-sentence, as the copy completes them. */
+  const COMPLETED: Record<string, string> = {
+    "Named roles with dates for reviewing effects and results, a report back to the":
+      "Named roles with dates for reviewing effects and results, a report back to the people who took part, and the open issues listed.",
+    "Assigning a specific staff member to report back to the lobby sessions in":
+      "Assigning a specific staff member to report back to the lobby sessions in January.",
+  };
+
+  /** The copy's own words around Rise's: the player's controls and labels, which Rise draws as icons or not at all. */
+  const PLAYER = /^(?:Listen|Play|Speed|Read the transcript|Turn card|Previous|Next|Start|Submit|Intro|Summary|Step \d+|\d+|Download|(?:Word document|PDF), \d+ pages?|Choose the pile this card belongs in\.|Every card is sorted\.|Start again|\d+:\d\d \/ \d+:\d\d|\d+ seconds?|\d+ minutes?(?: \d+ seconds?)?)$/;
+
+  it("draws every word of the Rise export, in its block, in Rise's order, each once", () => {
+    const problems: string[] = [];
+    for (const [n, lesson] of course.lessons.entries()) {
+      for (const [b, block] of exported.lessons[n].blocks.entries()) {
+        const where = `lesson ${n + 1} block ${b + 1}`;
+        if (block.type === "continue/continue") {
+          // Rise's one Continue button (lesson 14) hid the rest of the lesson; the owner asked that nothing wait for it.
+          expect(drawn[n][b], where).toBe("");
+          continue;
+        }
+        let lines = readable(drawn[n][b]);
+        if (block.type === "knowledgeCheck/multiple choice") {
+          // Each answer's feedback sits on its button, just before the answer's words: read it after them.
+          const ordered: Line[] = [];
+          let held: Line | null = null;
+          for (const line of lines) {
+            if (line.from === "feedback" && ordered.some(l => l.from === "page")) { held = line; continue; }
+            ordered.push(line);
+            if (held && line.from === "page") { ordered.push(held); held = null; }
+          }
+          lines = ordered;
+        }
+        const texts = lines.map(l => l.text);
+        const words = riseWords(block);
+        let cursor = 0;
+        for (const { field, text } of words) {
+          const found = texts.indexOf(text, cursor);
+          if (found < 0) problems.push(`${where} ${field}: ${texts.includes(text) ? "out of order" : "not drawn"}: ${text.slice(0, 90)}`);
+          else cursor = found + 1;
+          const times = texts.filter(t => t === text).length, expected = words.filter(w => w.text === text).length;
+          if (times > expected) problems.push(`${where} ${field}: drawn ${times} times: ${text.slice(0, 90)}`);
+        }
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+
+  it("draws nothing in a Rise block that Rise does not have, apart from the player's own controls", () => {
+    const added: string[] = [];
+    for (const [n, lesson] of course.lessons.entries()) {
+      for (const [b, block] of lesson.blocks.entries()) {
+        const rise = riseWords(exported.lessons[n].blocks[b]).map(w => w.text).join("\n");
+        // The copy's additions, each checked elsewhere: the narration's title and words (the recordings' test), the
+        // sorting piles (named in Rise's words, above) and the name of each file to download, which is Rise's own.
+        const own = new Set<string>([
+          ...(block.kind === "audio" ? [block.recording.title, ...block.recording.transcript, block.recording.note ?? ""] : []),
+          ...(block.kind === "sorting" ? block.piles : []),
+          ...(block.kind === "attachment" ? [block.name] : []),
+        ].map(t => t.replace(/\s+/g, " ").trim()));
+        for (const { text } of readable(drawn[n][b])) {
+          if (PLAYER.test(text) || own.has(text) || rise.includes(text)) continue;
+          added.push(`lesson ${n + 1} block ${b + 1} (${block.kind}): ${text.slice(0, 90)}`);
+        }
+        if (block.kind === "attachment") {
+          const original = exported.lessons[n].blocks[b].fields.find(([field]) => field.endsWith("attachment.originalUrl"));
+          expect(block.name, `lesson ${n + 1} block ${b + 1}`).toBe(original?.[1]);
+        }
+      }
+    }
+    expect(added).toEqual([]);
   });
 });
 
