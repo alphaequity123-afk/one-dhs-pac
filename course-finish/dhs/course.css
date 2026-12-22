@@ -26,6 +26,10 @@ html body > #app {
   min-height: 0;
   position: relative;
 }
+#app .page-lesson {
+  min-height: 0;
+}
+#app .page-lesson,
 #app .course-navigation__sidebar,
 #app .course-navigation__sidebar > div,
 #app .course-navigation__lessonNav,
@@ -83,9 +87,46 @@ html body > #app {
   background: var(--dhs-green);
 }
 
-/* Cover photo: show the right side of the picture, so the words on the whiteboard are whole and no old text shows. */
+/* Cover photo: show the presenter and the whole message on the whiteboard at every width. */
 #app .cover__header-graphic {
+  background-position: 80% 50%;
+}
+@media (min-width: 1024px) {
+  #app .cover__header-graphic {
+    background-position: 90% 50%;
+  }
+}
+@media (min-width: 1280px) {
+  #app .cover__header-graphic {
+    background-position: 100% 50%;
+  }
+}
+
+/* Phone cover: the title sits on solid navy with the photo underneath, so it is always easy to read. */
+#app .cover--layout-left-overlay .cover__header,
+#app .cover--layout-left-overlay .cover__header-content {
+  min-height: 0;
+}
+#app .cover--layout-left-overlay .cover__header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 12px 20px 0;
+  background: var(--dhs-navy);
+}
+#app .cover--layout-left-overlay .cover__header-content-info {
+  width: auto;
+}
+#app .cover--layout-left-overlay .cover__header-content-title {
+  margin-block-end: 28px;
+}
+#app .cover--layout-left-overlay .cover__header-image {
+  position: static;
+  width: auto;
+  aspect-ratio: 33 / 20;
+  margin: 12px -20px 0;
   background-position: 100% 50%;
+  background-size: auto 100%;
 }
 
 @media (max-width: 767px) {
@@ -124,5 +165,22 @@ html body > #app {
   }
   .dhs-header__name strong {
     font-size: 16px;
+  }
+}
+
+/* The narrowest phones. */
+@media (max-width: 359px) {
+  .dhs-header {
+    font-size: 13px;
+  }
+  .dhs-header__row {
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .dhs-header__logo {
+    width: 104px;
+  }
+  .dhs-header__name {
+    padding-left: 10px;
   }
 }
