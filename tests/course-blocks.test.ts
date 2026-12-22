@@ -9,9 +9,10 @@ import { BlockCard, LessonEditor } from "@/components/course-builder/lesson-edit
 import { block as blockSchema, course as courseSchema, type Block } from "@/lib/courses/schema";
 import { chartProblems, checks, headingLevels, tableProblems } from "@/lib/courses/builder/checks";
 import { conversationProblems, goTo, removeStep } from "@/lib/courses/builder/conversation";
-import { apply, changeKind, newCourse, openFile, starterBlock, toCourse, type Action, type Draft, type Kind } from "@/lib/courses/builder/draft";
+import { apply, changeKind, newCourse, openFile, STARTER, starterBlock, toCourse, type Action, type Draft, type Kind } from "@/lib/courses/builder/draft";
 import { findKinds, FIND_AFTER, foundKinds, KINDS } from "@/lib/courses/builder/kinds";
 import { readMedia } from "@/lib/courses/builder/media";
+import { pasteIntoList } from "@/lib/courses/builder/paste";
 import { addColumn, moveColumn, pasteCells, readAmount, removeRow } from "@/lib/courses/builder/tables";
 import { courseFiles, exportCourse } from "@/scripts/courses/export";
 import { openPlayer } from "./course-player-page";
@@ -367,5 +368,16 @@ describe("the builder offers the new blocks", () => {
     expect(html).toContain("End the conversation, with a closing message");
     expect(html).toContain(">Closing message<");
     expect(toCourse(draft).lessons[0].blocks[1].kind).toBe("conversation");
+  });
+
+  it("makes a timeline event for each line pasted into an event's title", () => {
+    let draft = newCourse("Dates");
+    const id = draft.course.lessons[0].id;
+    draft = must(draft, { type: "addBlock", lesson: id, index: 1, kind: "timeline" });
+    const target = { at: "block" as const, lesson: id, block: draft.course.lessons[0].blocks[1].key };
+    const events = (draft.course.lessons[0].blocks[1].block as Extract<Block, { kind: "timeline" }>).events;
+    const made = pasteIntoList({ target, path: ["events"], list: events, index: 0, part: ["title"], before: "", after: "", text: "First session\nSurvey sent\nPlan shared" })!;
+    draft = must(draft, made.action);
+    expect((draft.course.lessons[0].blocks[1].block as Extract<Block, { kind: "timeline" }>).events.map(event => event.title)).toEqual(["First session", "Survey sent", "Plan shared", STARTER.eventTitle]);
   });
 });
