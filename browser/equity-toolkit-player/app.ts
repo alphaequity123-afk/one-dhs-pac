@@ -272,6 +272,15 @@ function talk(b: Talk,key: string){
  +now+(past.length?'<button class="flat talk-restart">Start again</button>':'')
 }
 
+/**
+ * Draws the lesson list again with the new progress. A learner may be on one of its links when a lesson is finished
+ * (the foot of a lesson reached while moving through the list): that link keeps keyboard focus.
+ */
+function redrawNav(){
+ const nav=$('#lesson-nav'),on=document.activeElement as HTMLElement|null,had=on?.closest?.('#lesson-nav')?on.getAttribute('href'):null;
+ nav.innerHTML=lessonList();
+ if(had)nav.querySelector<HTMLElement>(`a[href="${CSS.escape(had)}"]`)?.focus();
+}
 function lesson(n: number){
  activeLesson=n;state.started=true;state.lesson=n;persist();
  const l=L[n-1],isDone=()=>Boolean(state.completed[l.id]);
@@ -288,13 +297,13 @@ function lesson(n: number){
  $('#complete-next').textContent=n<L.length?'Next lesson':'Back to the course overview';
  }
  /** A lesson is finished once it is viewed: nothing is a gate, and a learning system is told when every lesson is finished. */
- function finish(){state.completed[l.id]=true;persist();$('#prog').innerHTML=progress();$('#lesson-nav').innerHTML=lessonList();labels()}
+ function finish(){state.completed[l.id]=true;persist();$('#prog').innerHTML=progress();redrawNav();labels()}
  labels();wirePlayers();
  const shell=$('.shell'),side=$('.sidebar'),menu=$('#menu');
  function open(open: boolean){shell.classList.toggle('closed',!open);menu.setAttribute('aria-expanded',open);if(open){const a=$('[aria-current]',side),scroller=matchMedia('(max-width: 960px)').matches?side:$('#lesson-nav');if(a)scroller.scrollTop=Math.max(0,scroller.scrollTop+a.getBoundingClientRect().top-scroller.getBoundingClientRect().top-scroller.clientHeight/2)}}
  open(!matchMedia('(max-width: 960px)').matches);
  menu.onclick=()=>open(shell.classList.contains('closed'));
- $('#mark-done').onclick=()=>{state.completed[l.id]=!isDone();if(isDone())unmarked.delete(l.id);else unmarked.add(l.id);persist();$('#prog').innerHTML=progress();$('#lesson-nav').innerHTML=lessonList();labels()};
+ $('#mark-done').onclick=()=>{state.completed[l.id]=!isDone();if(isDone())unmarked.delete(l.id);else unmarked.add(l.id);persist();$('#prog').innerHTML=progress();redrawNav();labels()};
  $('#complete-next').onclick=()=>{state.completed[l.id]=true;persist();location.hash=n<L.length?lessonURL(n+1):'#overview'};
  // Reaching the foot of the lesson finishes it, also when the whole lesson fits on the screen.
  if(typeof IntersectionObserver==='function'){seen=new IntersectionObserver(found=>{if(found.some(x=>x.isIntersecting)&&!isDone()&&!unmarked.has(l.id))finish()});seen.observe($('.reading > .foot'))}

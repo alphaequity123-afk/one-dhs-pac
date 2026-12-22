@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 
 /**
  * Opens and closes a native dialog with the page, and gives focus back to what opened it once it closes. `first`
@@ -45,9 +45,11 @@ export type Ask = {
  */
 export function Confirm({ ask, onClose }: { ask: Ask | null; onClose: () => void }) {
   const { dialog, giveBack } = useDialog(Boolean(ask), '[data-confirm="no"]');
-  return <dialog ref={dialog} className="cb-dialog" aria-labelledby="cb-confirm-title" aria-describedby="cb-confirm-body" onClose={() => { giveBack(); onClose(); }}>
-    <h2 id="cb-confirm-title">{ask?.title}</h2>
-    <p id="cb-confirm-body">{ask?.body}</p>
+  // Each question has ids of its own: the builder and an open lesson can each have one on the page.
+  const id = useId();
+  return <dialog ref={dialog} className="cb-dialog" aria-labelledby={`${id}-title`} aria-describedby={`${id}-body`} onClose={() => { giveBack(); onClose(); }}>
+    <h2 id={`${id}-title`}>{ask?.title}</h2>
+    <p id={`${id}-body`}>{ask?.body}</p>
     <div className="cb-row">
       <button type="button" className="cb-small cb-strong" data-confirm="yes" onClick={() => { ask?.act(); dialog.current?.close(); }}>{ask?.yes}</button>
       {ask?.also ? <button type="button" className="cb-small cb-strong" data-confirm="also" onClick={() => { ask.also!.act(); dialog.current?.close(); }}>{ask.also.label}</button> : null}

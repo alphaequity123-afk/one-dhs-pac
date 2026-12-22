@@ -28,9 +28,11 @@ export function OwnFileInput({ kind, label, onAdded, extra }: { kind: FileKind; 
       if (added.ok) onAdded(added); else say(added.message);
     } finally { setBusy(false); }
   }
+  // While a file is readied the field stays where it is, so keyboard focus stays on it; a second choice waits (`busy`).
   return <label className="cb-small cb-file" aria-busy={busy || undefined}>
     {busy ? `Readying the ${WORDS[kind]}…` : label}{extra ? <span className="cb-visually-hidden"> {extra}</span> : null}
-    <input type="file" accept={ACCEPT[kind]} className="cb-visually-hidden" disabled={busy}
+    <input type="file" accept={ACCEPT[kind]} className="cb-visually-hidden" aria-disabled={busy || undefined}
+      onClick={event => { if (busy) event.preventDefault(); }}
       onChange={event => { const file = event.target.files?.[0]; event.target.value = ""; void chosen(file); }} />
   </label>;
 }
@@ -41,26 +43,29 @@ export function OwnFileInput({ kind, label, onAdded, extra }: { kind: FileKind; 
  */
 export function DescribePhoto({ photo, before, onPlace, onCancel }: { photo: { file: string; name: string } | null; before?: string; onPlace: (alt: string) => void; onCancel: () => void }) {
   const { files } = useBuilder();
-  const { dialog, giveBack } = useDialog(Boolean(photo), "#cb-describe-words");
+  // Every photograph field has this dialog, so each has ids of its own.
+  const id = useId();
+  const words = useRef<HTMLTextAreaElement>(null);
+  const { dialog, giveBack } = useDialog(Boolean(photo), "textarea");
   // Whoever shows this dialog gives it a key for each photograph, so the words start afresh for each one.
   const [text, setText] = useState(before ?? "");
   const [problem, setProblem] = useState("");
   const placed = useRef(false);
   function place() {
-    if (!text.trim()) { setProblem("Write a description first. The photograph is placed with it."); document.getElementById("cb-describe-words")?.focus(); return; }
+    if (!text.trim()) { setProblem("Write a description first. The photograph is placed with it."); words.current?.focus(); return; }
     placed.current = true;
     onPlace(text.trim());
     dialog.current?.close();
   }
-  return <dialog ref={dialog} className="cb-dialog" aria-labelledby="cb-describe-title" onClose={() => { if (!placed.current) { giveBack(); onCancel(); } placed.current = false; }}>
-    <h2 id="cb-describe-title">Describe the photograph</h2>
+  return <dialog ref={dialog} className="cb-dialog" aria-labelledby={`${id}-title`} onClose={() => { if (!placed.current) { giveBack(); onCancel(); } placed.current = false; }}>
+    <h2 id={`${id}-title`}>Describe the photograph</h2>
     {photo && files[photo.file] ? <img className="cb-photo-now" src={files[photo.file].url} alt="" /> : null}
     <div className="cb-field">
-      <label htmlFor="cb-describe-words">Description of the photograph, for people who cannot see it</label>
-      <textarea id="cb-describe-words" rows={3} value={text} aria-describedby="cb-describe-help cb-describe-problem" aria-invalid={problem ? true : undefined}
+      <label htmlFor={`${id}-words`}>Description of the photograph, for people who cannot see it</label>
+      <textarea id={`${id}-words`} ref={words} rows={3} value={text} aria-describedby={`${id}-help ${id}-problem`} aria-invalid={problem ? true : undefined}
         onChange={event => { setText(event.target.value); setProblem(""); }} />
-      <p className="cb-help" id="cb-describe-help">Write a description of the photograph for people who cannot see it.{before ? " It keeps the description of the photograph it replaces; check that it still fits." : ""}</p>
-      <p className="cb-problem" id="cb-describe-problem">{problem}</p>
+      <p className="cb-help" id={`${id}-help`}>Write a description of the photograph for people who cannot see it.{before ? " It keeps the description of the photograph it replaces; check that it still fits." : ""}</p>
+      <p className="cb-problem" id={`${id}-problem`} role="alert">{problem}</p>
     </div>
     <div className="cb-row">
       <button type="button" className="cb-small cb-strong" onClick={place}>Place the photograph</button>
@@ -90,6 +95,10 @@ export type FilesProps = {
   media: Media;
   places: Map<string, Place[]>;
   inVersions: Set<string>;
+  /** Files Undo or Redo can bring back while the page is open: not offered for removal. */
+  inHistory: Set<string>;
+  /** True where this browser keeps files only while the page is open. */
+  visit: boolean;
   others: { course: string; title: string; items: KeptFile[] }[];
   status: string;
   onGo: (place: Place) => void;
@@ -103,17 +112,19 @@ export type FilesProps = {
  * Files: the photographs, recordings and documents the course keeps inside itself, with where each is used; the
  * program's own photographs; and files kept with the author's other courses, which can be used here too.
  */
-export function FilesView({ media, places, inVersions, others, status, onGo, onReplace, onRemove, onRemoveUnused, onUse }: FilesProps) {
+export function FilesView({ media, places, inVersions, inHistory, visit, others, status, onGo, onReplace, onRemove, onRemoveUnused, onUse }: FilesProps) {
   const { files } = useBuilder();
   const id = useId();
   const own = Object.values(files).sort((a, b) => a.name.localeCompare(b.name));
   const total = own.reduce((sum, file) => sum + file.size, 0);
-  const unused = own.filter(file => !places.has(inFileAddress(file.file)) && !inVersions.has(file.file));
+  const unused = own.filter(file => !places.has(inFileAddress(file.file)) && !inVersions.has(file.file) && !inHistory.has(file.file));
   const note = sizeNote(total);
   const prints = new Set(own.map(file => file.file));
   return <section className="cb-files" aria-labelledby="cb-files-title">
     <h2 id="cb-files-title">Files</h2>
-    <p className="cb-help">The photographs, recordings and documents this course uses. Files you add are kept with the course in this browser, and in the course file you download.</p>
+    <p className="cb-help">The photographs, recordings and documents this course uses. {visit
+      ? "This browser keeps files you add only while this page is open. Download the course file to keep them: it holds them with the course."
+      : "Files you add are kept with the course in this browser, and in the course file you download."}</p>
     <p className="cb-status" role="status" aria-live="polite">{status}</p>
 
     <section aria-labelledby={`${id}-own`} className="cb-files-part">
@@ -131,10 +142,10 @@ export function FilesView({ media, places, inVersions, others, status, onGo, onR
               <h4>{file.name}</h4>
               <p className="cb-help">{labelOf(file.type)}, {sizeOf(file.size)}</p>
               {used.length ? <Uses places={used} name={file.name} onGo={onGo} />
-                : <p>{inVersions.has(file.file) ? "A kept version of this course uses it." : "Nothing in the course uses it."}</p>}
+                : <p>{inVersions.has(file.file) ? "A kept version of this course uses it." : inHistory.has(file.file) ? "Nothing in the course uses it now. Undo can bring back a place that used it, so it stays while this page is open." : "Nothing in the course uses it."}</p>}
               <div className="cb-row">
                 {used.length ? <OwnFileInput kind={kind} label="Replace" extra={file.name} onAdded={added => onReplace(file.file, added)} /> : null}
-                {!used.length && !inVersions.has(file.file) ? <button type="button" className="cb-small" onClick={() => onRemove(file)}>Remove<span className="cb-visually-hidden"> {file.name}</span></button> : null}
+                {!used.length && !inVersions.has(file.file) && !inHistory.has(file.file) ? <button type="button" className="cb-small" onClick={() => onRemove(file)}>Remove<span className="cb-visually-hidden"> {file.name}</span></button> : null}
               </div>
             </div>
           </li>;

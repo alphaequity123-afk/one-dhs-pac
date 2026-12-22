@@ -70,7 +70,7 @@ export const KINDS: KindEntry[] = [
     intro, { type: "lines", key: "paragraphs", label: "Paragraphs", item: "Paragraph", min: 0, starter: STARTER.paragraph, long: true }] },
   { kind: "statement", name: "Key message", about: "One sentence set large, for the point to remember.", group: "Words", fields: [
     { type: "area", key: "text", label: "Key message", look: "large" },
-    { type: "pick", key: "look", label: "Look", options: [{ label: "Large with a bar" }, { label: "Centred between two lines", value: "lines" }, { label: "On a tinted panel", value: "panel" }] }] },
+    { type: "pick", key: "look", label: "Look", options: [{ label: "Large with a bar" }, { label: "Centered between two lines", value: "lines" }, { label: "On a tinted panel", value: "panel" }] }] },
   { kind: "quote", name: "Quotation", about: "Someone's words, with who said them, and their role or a portrait if you like.", group: "Words", fields: [
     { type: "area", key: "text", label: "Quotation", look: "large" }, { type: "line", key: "who", label: "Who said it" },
     { type: "line", key: "role", label: "Second line: their role or community", optional: true },

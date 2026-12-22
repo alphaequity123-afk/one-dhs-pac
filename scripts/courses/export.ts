@@ -13,7 +13,7 @@ import { z } from "zod";
 import { inFileName, isInFile, missingProblem } from "../../lib/courses/builder/in-file.ts";
 import { FILE_FORMAT, lookProblems, readCourseFile, type Look } from "../../lib/courses/builder/look.ts";
 import { courseFiles, KIT, packages as makePackages, type Kit } from "../../lib/courses/engine/packages.ts";
-import { course as anyCourse, toolkitCourse, type Course } from "../../lib/courses/schema.ts";
+import { homeFor, schemaFor, type Course } from "../../lib/courses/schema.ts";
 import { DSD_PUBLIC_ADDRESS } from "../../lib/site-origins.ts";
 import { compileSource } from "../browser/build.mjs";
 import { COURSES } from "./build.ts";
@@ -73,7 +73,7 @@ export function readSource(name: string, base = root): CourseSource {
   }
   if (file.lookProblem) throw new Error(`The backgrounds in ${source} are not in the form the course builder saves:\n${file.lookProblem}`);
   // A course that carries the analysis tool's worksheet (full, scan and mapping) is checked with it, wherever it was saved.
-  const schema: z.ZodType<Course> = COURSES.find(entry => entry.source === source)?.schema ?? ("full" in file.course ? toolkitCourse : anyCourse);
+  const schema: z.ZodType<Course> = COURSES.find(entry => entry.source === source)?.schema ?? schemaFor(file.course);
   const result = schema.safeParse(file.course);
   if (!result.success) throw new Error(`${source} does not match the course format:\n${z.prettifyError(result.error)}`);
   const problems = lookProblems(result.data, file.look);
@@ -112,7 +112,7 @@ function packages({ id, source, course, look, files }: CourseSource, base: strin
   const addresses = courseFiles(course);
   const missing = addresses.filter(address => !isInFile(address) && !existsSync(join(base, "public", address)));
   if (missing.length) throw new Error(`${source} names ${missing.length === 1 ? "a file that is" : "files that are"} not in public/:\n${missing.map(address => `  ${address}`).join("\n")}`);
-  const home = COURSES.find(entry => entry.source === source)?.page ?? "";
+  const home = COURSES.find(entry => entry.source === source)?.page ?? homeFor(course);
   const made = makePackages({
     id, course, look, home, address: DSD_PUBLIC_ADDRESS, kit: kitFiles(root),
     file: address => isInFile(address) ? files[inFileName(address)] : readFileSync(join(base, "public", address)),

@@ -58,8 +58,12 @@ export type KeptFile = {
   print: string;
 };
 
-/** Why a version was kept automatically. */
-export type Reason = "restore" | "replace" | "daily";
+/**
+ * Why a version was kept automatically: before a restore, before a course file replaced the course, once a day while
+ * it was written, or because another tab or window had changed the course and this one's changes were about to replace
+ * what it kept (`elsewhere`).
+ */
+export type Reason = "restore" | "replace" | "daily" | "elsewhere";
 
 /** An earlier state of a course. Named versions are the author's; others were kept automatically. */
 export type VersionRecord = {
@@ -227,11 +231,13 @@ export function counts(file: CourseFile) {
  * course uses (`media`). Without `media`, the words a fingerprint is taken of: a file's name in the course changes
  * with its bytes, so the course's own words show any change to its files.
  */
-export const fileText = (id: string, file: CourseFile, media?: Record<string, FileEntry>) =>
+export const fileText = (id: string, file: CourseFile, media?: Record<string, FileEntry>, absent: string[] = []) =>
   JSON.stringify({
     format: file.format, version: file.version, id, course: file.course, look: file.look,
     // Notes for authors, and the mark of a copy for review, beside the course and never in it (notes.ts).
-    ...(file.notes ? { notes: file.notes } : {}), ...(file.review ? { review: file.review } : {}), ...(media ? { media } : {}),
+    ...(file.notes ? { notes: file.notes } : {}), ...(file.review ? { review: file.review } : {}),
+    // Files the course names that this browser does not have: named, so the file still opens and the checks list them.
+    ...(absent.length ? { absent } : {}), ...(media ? { media } : {}),
   }, null, 2) + "\n";
 
 /** The files a course uses, with their bytes: what a downloaded course file holds. */
@@ -242,11 +248,32 @@ export async function filesOf(course: unknown, kept: KeptFile[]): Promise<Record
   return files;
 }
 
-/** The whole course file a person downloads, with every file the course uses in base64. */
+/**
+ * The course file a person downloads, in parts: the course's words, then each file the course uses in base64, as a
+ * part of its own. The parts are saved as one file (a Blob), so a course with many large files is never one string, which
+ * a browser cannot make past a few hundred megabytes. A file the course names that this browser does not have is
+ * listed as `absent`, so the course file still opens, and `absent` says which.
+ */
+export async function downloadParts(id: string, file: CourseFile, kept: KeptFile[]): Promise<{ parts: string[]; size: number; held: string[]; absent: string[] }> {
+  const used = usedNames(file.course);
+  const byName = new Map(kept.map(item => [item.file, item]));
+  const held = used.filter(name => byName.has(name)), absent = used.filter(name => !byName.has(name));
+  // The words, then "media" written as JSON.stringify(…, null, 2) writes it, one file at a time.
+  const head = fileText(id, file, undefined, absent).replace(/\n}\n$/, "");
+  const parts = [head, held.length ? ',\n  "media": {' : ',\n  "media": {}'];
+  for (const [i, name] of held.entries()) {
+    const item = byName.get(name)!;
+    parts.push(`${i ? "," : ""}\n    ${JSON.stringify(name)}: {\n      "type": ${JSON.stringify(item.type)},\n      "name": ${JSON.stringify(item.name)},\n      "data": "`);
+    parts.push(toBase64(new Uint8Array(await item.data.arrayBuffer())));
+    parts.push('"\n    }');
+  }
+  parts.push(held.length ? "\n  }\n}\n" : "\n}\n");
+  return { parts, size: parts.reduce((sum, part) => sum + part.length, 0), held, absent };
+}
+
+/** The whole course file a person downloads, as text: for the tests, and for a course small enough to be one string. */
 export async function downloadText(id: string, file: CourseFile, kept: KeptFile[]): Promise<string> {
-  const files = await filesOf(file.course, kept);
-  const media = Object.fromEntries(usedNames(file.course).flatMap(name => files[name] ? [[name, { type: files[name].type, name: files[name].name, data: toBase64(files[name].data) }]] : []));
-  return fileText(id, file, media);
+  return (await downloadParts(id, file, kept)).parts.join("");
 }
 
 /** A file as this browser keeps it, from its bytes. */
@@ -343,31 +370,44 @@ export async function moveDraft(store: CourseStore, storage: Storage, now = Date
   return record;
 }
 
-/** A course added to the list: started, opened from a file (with the files it holds), or a copy of the Toolkit course. */
+/**
+ * A course added to the list: started, opened from a file (with the files it holds), or a copy of the Toolkit course.
+ * In a browser that keeps one course, the new course takes the place of the one kept: that one is removed only once
+ * the new one is kept, so nothing is lost if keeping it fails.
+ */
 export async function addCourse(store: CourseStore, draft: Draft, id = newId(), now = Date.now(), files: Record<string, InFile> = {}): Promise<CourseRecord> {
+  const before = store.capacity === 1 ? (await store.list()).filter(item => item.id !== id) : [];
   const record = await recordOf(id, draft, {}, now);
   await keepFiles(store, id, files);
   await store.put(record);
+  for (const other of before) await store.remove(other.id);
   return record;
 }
 
-/** Keeps the course being written: called a moment after each change. Once a day, the state before the day's changes is kept as a version. */
-export async function keepCourse(store: CourseStore, id: string, draft: Draft, now = Date.now()): Promise<{ record: CourseRecord; version?: VersionRecord }> {
+/**
+ * Keeps the course being written: called a moment after each change. Once a day, the state before the day's changes is
+ * kept as a version. `basedOn` is the fingerprint of the course as this page last opened or kept it: when the kept
+ * course is no longer that one, another tab or window has changed it, and what it kept is kept as a version (`elsewhere`)
+ * before this page's course takes its place, so neither one's work is lost.
+ */
+export async function keepCourse(store: CourseStore, id: string, draft: Draft, now = Date.now(), basedOn?: string): Promise<{ record: CourseRecord; version?: VersionRecord; elsewhere?: VersionRecord }> {
   const before = await store.get(id);
   const record = await recordOf(id, draft, before ?? {}, now);
   if (before && before.fingerprint === record.fingerprint) return { record: before };
-  let version: VersionRecord | undefined;
-  if (before) {
+  let version: VersionRecord | undefined, elsewhere: VersionRecord | undefined;
+  if (before && basedOn !== undefined && before.fingerprint !== basedOn) {
+    elsewhere = await keepVersion(store, before, { reason: "elsewhere" }, now);
+  } else if (before) {
     const day = new Date(now).toDateString();
     const today = (await store.listVersions(id)).some(item => item.reason === "daily" && new Date(item.time).toDateString() === day);
     if (!today) version = await keepVersion(store, before, { reason: "daily" }, now);
   }
   await store.put(record);
-  return { record, version };
+  return { record, version, elsewhere };
 }
 
 /** Keeps the course as it is now as a version: named by the author, or kept automatically for a reason. */
-export async function keepVersion(store: CourseStore, record: CourseRecord, how: { name?: string; reason?: Reason }, now = Date.now()): Promise<VersionRecord> {
+export async function keepVersion(store: CourseStore, record: CourseRecord, how: { name?: string; reason?: Reason }, now = Date.now(), protect: number[] = []): Promise<VersionRecord> {
   const taken = new Set((await store.listVersions(record.id)).map(item => item.time));
   let time = now;
   while (taken.has(time)) time++;
@@ -378,8 +418,11 @@ export async function keepVersion(store: CourseStore, record: CourseRecord, how:
   };
   await store.putVersion(version);
   if (version.reason) {
+    // The oldest go first, never the one just kept, and never a version the author is restoring (`protect`).
     const automatic = (await store.listVersions(record.id)).filter(item => item.reason && !item.name);
-    for (const old of automatic.slice(AUTOMATIC_LIMIT)) await store.removeVersion(record.id, old.time);
+    const held = automatic.filter(item => protect.includes(item.time)).length;
+    const removable = automatic.filter(item => !protect.includes(item.time));
+    for (const old of removable.slice(Math.max(1, AUTOMATIC_LIMIT - held))) await store.removeVersion(record.id, old.time);
   }
   return version;
 }
@@ -389,7 +432,7 @@ export async function restoreVersion(store: CourseStore, id: string, time: numbe
   const current = await store.get(id);
   const version = (await store.listVersions(id)).find(item => item.time === time);
   if (!current || !version) throw new Error("That version is no longer kept.");
-  const before = await keepVersion(store, current, { reason: "restore" }, now);
+  const before = await keepVersion(store, current, { reason: "restore" }, now, [time]);
   const record = await putFile(store, current, version, now);
   return { record, before };
 }
@@ -432,10 +475,12 @@ export async function copyCourse(store: CourseStore, id: string, title: string, 
   if (!original || !draft) throw new Error("The course is no longer kept.");
   const left = carriedParts(draft).map(carriedName);
   const plain = withoutCarried(draft);
-  const record = await addCourse(store, { course: { ...plain.course, title } }, newId(), now);
-  // The copy keeps the files the course uses, as files of its own.
+  const copyId = newId();
+  // The copy keeps the files the course uses, as files of its own. They are kept first: in a browser that keeps one
+  // course, the copy takes the original's place (addCourse), and the original's files go with it.
   const used = new Set(usedNames(original.file.course));
-  for (const file of await store.listFiles(id)) if (used.has(file.file)) await store.putFile({ ...file, course: record.id });
+  for (const file of await store.listFiles(id)) if (used.has(file.file)) await store.putFile({ ...file, course: copyId });
+  const record = await addCourse(store, { course: { ...plain.course, title } }, copyId, now);
   return { record, left };
 }
 
@@ -453,6 +498,61 @@ export async function markDownloaded(store: CourseStore, id: string, print: stri
   const next = { ...record, downloaded: print };
   await store.put(next);
   return next;
+}
+
+/**
+ * Changes made just before the page closes. Keeping a course is a chain of steps the browser may not finish once a tab
+ * is closing, so the page also writes the course at once, here in local storage, and the next visit keeps it
+ * (recoverRescued). One entry for each course, by its id.
+ */
+export const RESCUE_KEY = "course-builder-unkept-v1";
+type Rescued = { file: CourseFile; openedOrder?: string[]; basedOn?: string; time: number };
+const rescued = (storage: Storage): Record<string, Rescued> => {
+  try {
+    const value = JSON.parse(storage.getItem(RESCUE_KEY) ?? "{}") as unknown;
+    return value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, Rescued> : {};
+  } catch { return {}; }
+};
+const writeRescued = (storage: Storage, all: Record<string, Rescued>) => {
+  if (Object.keys(all).length) storage.setItem(RESCUE_KEY, JSON.stringify(all)); else storage.removeItem(RESCUE_KEY);
+};
+
+/** Writes the open course at once, as the page closes. False when local storage refused it. */
+export function rescue(storage: Storage, id: string, draft: Draft, basedOn: string | undefined, now = Date.now()): boolean {
+  try {
+    writeRescued(storage, { ...rescued(storage), [id]: { file: toFile(draft), ...(draft.openedOrder ? { openedOrder: draft.openedOrder } : {}), ...(basedOn ? { basedOn } : {}), time: now } });
+    return true;
+  } catch { return false; }
+}
+
+/** Once the course is kept, what was written as the page closed is no longer needed: written no later than `before`. */
+export function clearRescue(storage: Storage, id: string, before = Infinity) {
+  try {
+    const all = rescued(storage);
+    if (all[id] && all[id].time <= before) { delete all[id]; writeRescued(storage, all); }
+  } catch { /* Local storage may refuse; what is there is kept again on the next visit, which changes nothing. */ }
+}
+
+/**
+ * On the next visit: each course written as the page closed is kept, as keepCourse keeps a change. One that is the
+ * same as the kept course changes nothing, and one deleted since is not brought back. Returns the courses whose
+ * changes were kept.
+ */
+export async function recoverRescued(store: CourseStore, storage: Storage, now = Date.now()): Promise<CourseRecord[]> {
+  const all = rescued(storage);
+  const kept: CourseRecord[] = [];
+  for (const [id, entry] of Object.entries(all)) {
+    const opened = fileId({ id }) ? openFile(entry?.file, { kept: true }) : null;
+    // A course deleted since (in another tab or window) stays deleted.
+    const before = opened?.ok ? await store.get(id) : undefined;
+    if (opened?.ok && before) {
+      const draft = entry.openedOrder ? { ...opened.draft, openedOrder: entry.openedOrder } : opened.draft;
+      const { record } = await keepCourse(store, id, draft, now, entry.basedOn);
+      if (before.fingerprint !== record.fingerprint) kept.push(record);
+    }
+    clearRescue(storage, id);
+  }
+  return kept;
 }
 
 /** "a, b and c" */

@@ -402,14 +402,14 @@ describe("The checks an author sees", () => {
     expect("coverLayout" in toFile(draft).course).toBe(false);
   });
 
-  it("notes a course title long enough for a catalogue or a SCORM package to cut", () => {
+  it("notes a course title long enough for a catalog or a SCORM package to cut", () => {
     expect(titleNotes("A".repeat(100))).toEqual([]);
-    expect(titleNotes("A".repeat(101))).toEqual(["Some learning system catalogues cut titles longer than 100 characters."]);
+    expect(titleNotes("A".repeat(101))).toEqual(["Some learning system catalogs cut titles longer than 100 characters."]);
     expect(titleNotes("A".repeat(201))[1]).toMatch(/SCORM package keeps the first 200 characters/);
     // The same limit the package's manifest cuts at.
     expect(manifest({ id: "x", title: "A".repeat(201), files: [] })).toContain(`<title>${"A".repeat(TITLE_LIMIT)}</title>`);
     const long = must(newCourse("A new course"), { type: "set", target: { at: "course" }, path: ["title"], value: "Words ".repeat(20).trim() });
-    expect(checks(long).filter(item => item.rule === "title").map(item => item.message)).toEqual(["The course title has 119 characters. Some learning system catalogues cut titles longer than 100 characters."]);
+    expect(checks(long).filter(item => item.rule === "title").map(item => item.message)).toEqual(["The course title has 119 characters. Some learning system catalogs cut titles longer than 100 characters."]);
     expect(checks(newCourse("A new course")).filter(item => item.rule === "title")).toEqual([]);
   });
 

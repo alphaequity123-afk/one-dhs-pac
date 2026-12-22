@@ -33,9 +33,18 @@ function NoteItem({ note, place }: { note: Note; place: string }) {
         say(result.ok ? `Note ${note.resolved ? "reopened" : "resolved"}: ${place}.` : result.message);
         if (result.ok) focusSoon(`[data-note="${CSS.escape(note.id)}"] [data-tool="${note.resolved ? "resolve" : "reopen"}"]`);
       }}>{note.resolved ? "Reopen" : "Resolve"}</button>
-      <button type="button" className="cb-small" data-tool="remove-note" aria-label={`Remove: note on ${place}`} onClick={() => {
+      <button type="button" className="cb-small" data-tool="remove-note" aria-label={`Remove: note on ${place}`} onClick={event => {
+        // The note and this button go: focus moves to the next note in the same list, or the one before it, or the
+        // list's own place (the box for a new note, or the place's Go to).
+        const item = event.currentTarget.closest("li"), list = item?.parentElement;
+        const near = (item?.nextElementSibling ?? item?.previousElementSibling) as HTMLElement | null;
         const result = edit({ type: "removeNote", id: note.id });
         say(result.ok ? `Note removed: ${place}. Undo brings it back.` : result.message);
+        if (!result.ok) return;
+        const next = near?.dataset.note ? `[data-note="${CSS.escape(near.dataset.note)}"] [data-tool="remove-note"]` : "";
+        const holder = list?.closest("[data-notes-for], .cb-note-place");
+        const fallback = holder?.matches("[data-notes-for]") ? `[data-notes-for="${CSS.escape(holder.getAttribute("data-notes-for") ?? "")}"] textarea` : "";
+        focusSoon(...[next, fallback, "[data-notes-view] h2"].filter(Boolean));
       }}>Remove</button>
     </div>
   </li>;
@@ -100,8 +109,8 @@ export function NotesView({ review, reviewer, status, onGo, onReviewCopy, onBrin
       }) : <p>None.</p>}
     </section>;
   };
-  return <section className="cb-notes" aria-labelledby={`${id}-title`}>
-    <h2 id={`${id}-title`}>Notes for authors</h2>
+  return <section className="cb-notes" aria-labelledby={`${id}-title`} data-notes-view="">
+    <h2 id={`${id}-title`} tabIndex={-1}>Notes for authors</h2>
     <p>Notes are for the people writing the course: questions, things to check, ideas. They are kept in the course file, beside the course, and never reach learners. The web copy and the TrainLink file leave them out.</p>
     {review ? <div className="cb-field">
       <label htmlFor={`${id}-name`}>Name shown on your notes<span className="cb-optional"> (optional)</span></label>

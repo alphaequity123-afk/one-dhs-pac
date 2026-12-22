@@ -77,6 +77,11 @@ export type CourseFileParts = {
   files: Record<string, InFile>;
   /** What is wrong with those files: one not in the form the builder saves, or of a kind a course cannot hold. */
   filesProblem?: string;
+  /**
+   * Files the course names that the builder knew it did not have when it wrote the file (`absent`): they were not kept
+   * in that browser. A file with such a list opens, and the checks name each one so it can be added again.
+   */
+  absent: string[];
 };
 
 /**
@@ -91,9 +96,10 @@ export function readCourseFile(value: unknown): CourseFileParts | null {
   const wrapped = value.format === FILE_FORMAT;
   const course = wrapped ? value.course : value;
   if (!isRecord(course)) return null;
-  if (!wrapped) return { course, look: { backgrounds: {} }, wrapped, files: {} };
+  if (!wrapped) return { course, look: { backgrounds: {} }, wrapped, files: {}, absent: [] };
   const { files, problem: filesProblem } = readFiles(value.media);
-  const read = { files, ...(filesProblem ? { filesProblem } : {}) };
+  const absent = Array.isArray(value.absent) ? value.absent.filter((name): name is string => typeof name === "string") : [];
+  const read = { files, absent, ...(filesProblem ? { filesProblem } : {}) };
   const look = lookSchema.safeParse(value.look ?? {});
   if (!look.success) return { course, look: { backgrounds: {} }, wrapped, lookProblem: z.prettifyError(look.error), ...read };
   const withCover = look.data.cover && !("cover" in course) ? { ...course, cover: look.data.cover } : course;

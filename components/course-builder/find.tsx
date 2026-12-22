@@ -4,7 +4,7 @@ import { useId, useMemo, useState } from "react";
 import { findMatches, replaceMatches, type Match } from "@/lib/courses/builder/find";
 import type { Draft } from "@/lib/courses/builder/draft";
 import { kindEntry } from "@/lib/courses/builder/kinds";
-import { useBuilder } from "./context";
+import { focusSoon, useBuilder } from "./context";
 
 const count = (n: number, one: string, many = `${one}es`) => `${n} ${n === 1 ? one : many}`;
 
@@ -45,7 +45,11 @@ export function FindView({ onGo }: { onGo: (match: Match) => void }) {
   const places = new Set(matches.map(match => `${match.lesson}/${match.block}/${match.section}`)).size;
   const found = query ? matches.length ? `${count(matches.length, "match")} in ${places} ${places === 1 ? "place" : "places"}.` : "No matches." : "";
 
-  function replace(chosen: Match[], all: boolean) {
+  /**
+   * Replacing takes away the match, and the button pressed with it. Focus moves to the match that now has its number,
+   * or to the one before it, or, once there are none, to the Find field; the status line says what was replaced.
+   */
+  function replace(chosen: Match[], all: boolean, number = 0) {
     const name = all ? `${count(chosen.length, "match")} of “${query}” replaced with “${replacement}”` : `“${query}” replaced with “${replacement}” in ${chosen[0].part.toLowerCase()}`;
     const action = replaceMatches(draft, chosen, replacement, name);
     if (!action) return;
@@ -53,6 +57,7 @@ export function FindView({ onGo }: { onGo: (match: Match) => void }) {
     const words = result.ok ? `${all ? `Replaced ${count(chosen.length, "match")}` : "Replaced 1 match"}. Undo puts ${all && chosen.length > 1 ? "them" : "it"} back.` : result.message;
     // Said once, in this view's own status line.
     setDone(words);
+    focusSoon(...(all ? [] : [`[data-replace="${number}"]`, `[data-replace="${number - 1}"]`]), `[id="${id}-find"]`);
   }
 
   let lessonShown = "";
@@ -82,7 +87,7 @@ export function FindView({ onGo }: { onGo: (match: Match) => void }) {
             <p><span className="cb-find-part">{match.part}:</span> {match.before}<mark>{match.found}</mark>{match.after}</p>
             <div className="cb-row">
               <button type="button" className="cb-small" aria-label={`Go to match ${number}: ${match.part}, ${group.block ?? group.lesson}`} onClick={() => onGo(match)}>Go to</button>
-              <button type="button" className="cb-small" aria-label={`Replace match ${number}: ${match.part}, ${group.block ?? group.lesson}`} onClick={() => replace([match], false)}>Replace</button>
+              <button type="button" className="cb-small" data-replace={number} aria-label={`Replace match ${number}: ${match.part}, ${group.block ?? group.lesson}`} onClick={() => replace([match], false, number)}>Replace</button>
             </div>
           </li>)}
         </ol>

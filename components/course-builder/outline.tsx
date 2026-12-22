@@ -24,7 +24,7 @@ const SOURCES: Field[] = [{
   ],
 }];
 
-/** How the first page shows the cover. No colour or font is chosen here: the course keeps the application's look. */
+/** How the first page shows the cover. No color or font is chosen here: the course keeps the application’s look. */
 const LAYOUTS: { value: CoverLayout; label: string; help: string }[] = [
   { value: "beside", label: "Photograph beside the title", help: "The title and summary on one side, the photograph on the other." },
   { value: "above", label: "Photograph across the top", help: "The photograph across the page, with the title and summary below it." },

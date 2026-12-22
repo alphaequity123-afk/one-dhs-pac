@@ -1,11 +1,14 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { previewDocument } from "@/lib/courses/builder/preview";
+import { currentUnit } from "@/lib/unit";
 
 // The course builder's preview: the application's course player with the course being written (lib/courses/builder/preview.ts).
 export const dynamic = "force-dynamic";
 
 export async function GET() {
+  // The builder is One DSD's (app/learn/course-builder/page.tsx); One DHS has neither it nor its preview.
+  if (currentUnit().id !== "dsd") return new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   const page = await readFile(join(process.cwd(), "public/equity-toolkit-player/index.html"), "utf8");
   return new Response(previewDocument(page), {
     headers: {

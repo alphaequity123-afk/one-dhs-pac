@@ -6,7 +6,7 @@ import { lessonIdProblem } from "@/lib/courses/engine/packages";
 import { CHART_VALUES, pictureAddress, picturesOf, type Block, type Cover, type Photo, type Picture, type Recording } from "@/lib/courses/schema";
 import { conversationProblems } from "./conversation";
 import { TITLE_LIMIT } from "@/scripts/courses/package/manifest";
-import { carriedParts, isStarter, isToAdd, outlineProblems, sayOutline, toCourse, type Draft, type DraftBlock } from "./draft";
+import { carriedParts, forPackages, isStarter, isToAdd, outlineProblems, sayOutline, toCourse, type Draft, type DraftBlock } from "./draft";
 import { inFileName, isInFile, usedNames } from "./in-file";
 import { kindEntry } from "./kinds";
 import { BACKGROUND } from "./look";
@@ -24,9 +24,10 @@ export type ContrastFinding = { block: number; text: string; ratio: number; need
 
 /**
  * What the checks know of the files kept with the course (store.ts): each one's type and its name on the author's
- * computer, by its name in the course; and the names that a kept version of the course still uses.
+ * computer, by its name in the course; the names that a kept version of the course still uses; and the names that
+ * Undo or Redo can bring back while the page is open (history.ts, historyFiles).
  */
-export type CourseFiles = { files: Record<string, { type: string; name: string }>; inVersions?: Set<string> };
+export type CourseFiles = { files: Record<string, { type: string; name: string }>; inVersions?: Set<string>; inHistory?: Set<string> };
 
 export type Rule = "file" | "ids" | "outline" | "description" | "transcript" | "download" | "empty" | "headings" | "contrast" | "title" | "table" | "unused" | "tables" | "charts" | "conversations";
 export type Check = {
@@ -46,7 +47,7 @@ export const RULE_NAME: Record<Rule, string> = {
   download: "Names of documents",
   empty: "Blocks with starter words",
   headings: "Heading order",
-  contrast: "Contrast on coloured backgrounds",
+  contrast: "Contrast on colored backgrounds",
   title: "Length of the course title",
   table: "Parts the builder carries",
   unused: "Files nothing uses",
@@ -83,17 +84,17 @@ export function descriptionProblem(alt: string, names: string[] = []): string {
 /** "3-minute", "45-second": the length of a recording, as a word before "recording". */
 const lengthWord = (seconds: number) => seconds < 60 ? `${seconds}-second` : `${Math.round(seconds / 60)}-minute`;
 
-/** Some learning system catalogues cut a course title after this many characters. */
-export const CATALOGUE_TITLE = 100;
+/** Some learning system catalogs cut a course title after this many characters. */
+export const CATALOG_TITLE = 100;
 
 /**
- * Gentle notes on the length of a course title: past 100 characters some catalogues cut it, and past 200 a SCORM
+ * Gentle notes on the length of a course title: past 100 characters some catalogs cut it, and past 200 a SCORM
  * package keeps only the first 200 as its name (scripts/courses/package/manifest.ts).
  */
 export function titleNotes(title: string): string[] {
   const length = [...title.trim()].length;
   const notes: string[] = [];
-  if (length > CATALOGUE_TITLE) notes.push(`Some learning system catalogues cut titles longer than ${CATALOGUE_TITLE} characters.`);
+  if (length > CATALOG_TITLE) notes.push(`Some learning system catalogs cut titles longer than ${CATALOG_TITLE} characters.`);
   if (length > TITLE_LIMIT) notes.push(`A SCORM package keeps the first ${TITLE_LIMIT} characters of the title as the course’s name in a learning system.`);
   return notes;
 }
@@ -140,8 +141,8 @@ export function tableProblems(block: Extract<Block, { kind: "table" }>): string[
 export function chartProblems(block: Extract<Block, { kind: "barChart" | "lineChart" }>): string[] {
   const problems: string[] = [];
   if (block.values.length > CHART_VALUES) problems.push(`This chart has ${block.values.length} values. A chart reads best with ${CHART_VALUES} or fewer: use a table, or split it into two charts.`);
-  const unlabelled = block.values.flatMap((value, v) => value.label.trim() ? [] : [`value ${v + 1}`]);
-  if (unlabelled.length) problems.push(`In this chart, ${listed(unlabelled)} ${unlabelled.length === 1 ? "has" : "have"} no label. Each value needs one, to say what it counts.`);
+  const unlabeled = block.values.flatMap((value, v) => value.label.trim() ? [] : [`value ${v + 1}`]);
+  if (unlabeled.length) problems.push(`In this chart, ${listed(unlabeled)} ${unlabeled.length === 1 ? "has" : "have"} no label. Each value needs one, to say what it counts.`);
   const units = [...new Set(block.values.map(value => (value.unit ?? block.unit ?? "").trim()))];
   if (units.length > 1) problems.push(`This chart mixes units (${units.map(unit => unit || "no unit").join(", ")}). Bars or points side by side should count the same thing: use one unit, or two charts.`);
   return problems;
@@ -170,8 +171,11 @@ export function checks(draft: Draft, media?: Media, measured: Record<string, Con
   if (ids) add("ids", ids, "Lessons", undefined, undefined, stop);
   // A course opened with sections out of step with its lessons is named here, and left as it is for the author to put right.
   for (const problem of outlineProblems(course)) add("outline", sayOutline(problem), "Lessons");
-  // A cover laid out with no photograph shows none, so its photograph is not checked.
+  // A cover laid out with no photograph shows none, so its photograph is not checked; it is kept for when it is shown
+  // again, so a file of the author's that is not there is named, without stopping publishing.
   const cover: Cover | undefined = course.coverLayout === "none" ? undefined : course.cover;
+  const hidden = course.coverLayout === "none" ? course.cover : undefined;
+  if (hidden && absent(pictureAddress(hidden))) add("file", `${absentMessage(pictureAddress(hidden), "The cover")} The cover shows no photograph now, so this does not stop publishing.`, "Course details");
   if (cover) {
     const address = pictureAddress(cover);
     const problem = descriptionProblem(cover.alt, namesOf(address, kept));
@@ -237,6 +241,10 @@ export function checks(draft: Draft, media?: Media, measured: Record<string, Con
     }
   });
 
+  // The packages check the course as the command line does (draft.ts, forPackages): a part the builder carries that
+  // no package can hold stops publishing, and says what to do.
+  const packaged = carriedParts(draft).length ? forPackages(draft) : undefined;
+  if (packaged && !packaged.ok) add("table", packaged.problem, "Course details", undefined, undefined, stop);
   if (draft.openedOrder && draft.openedOrder.join("\n") !== course.lessons.map(l => l.id).join("\n")) {
     add("table", `This course carries parts the builder does not edit (${carriedParts(draft).join(", ")}), and one of them ties steps of the analysis tool to lesson numbers. Lessons were added, removed or reordered, so that table needs a look before publishing.`, "Course details");
   }
@@ -252,7 +260,8 @@ export function placesOf(draft: Draft): Map<string, Place[]> {
   const found = new Map<string, Place[]>();
   const at = (address: string, place: Place) => found.set(address, [...(found.get(address) ?? []), place]);
   const course = draft.course;
-  if (course.cover && course.coverLayout !== "none") at(pictureAddress(course.cover), { where: "Course details: the cover" });
+  // A cover set to show no photograph keeps its photograph for when it is shown again, so the file is still in use.
+  if (course.cover) at(pictureAddress(course.cover), { where: course.coverLayout === "none" ? "Course details: the cover photograph, kept while the cover shows none" : "Course details: the cover" });
   course.lessons.forEach((lesson, l) => {
     const lessonName = `Lesson ${l + 1}, ${lesson.title}`;
     if (lesson.introduction) at(lesson.introduction.src, { where: `${lessonName}: the spoken introduction`, lesson: lesson.id });
@@ -267,11 +276,11 @@ export function placesOf(draft: Draft): Map<string, Place[]> {
   return found;
 }
 
-/** Files kept with the course that neither the course nor any kept version of it uses. */
+/** Files kept with the course that neither the course, nor any kept version of it, nor Undo or Redo can bring back. */
 export function unusedFiles(draft: Draft, kept?: CourseFiles): string[] {
   if (!kept) return [];
   const used = new Set(usedNames(toCourse(draft)));
-  return Object.keys(kept.files).filter(name => !used.has(name) && !kept.inVersions?.has(name)).sort();
+  return Object.keys(kept.files).filter(name => !used.has(name) && !kept.inVersions?.has(name) && !kept.inHistory?.has(name)).sort();
 }
 
 /** The checks that would break a package. Publishing waits until each is put right. */

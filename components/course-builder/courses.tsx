@@ -98,7 +98,7 @@ export function Courses({ courses, mode, room, onStart, onOpenFile, onToolkit, o
 export function versionName(version: VersionRecord) {
   if (version.name) return version.name;
   if (!version.reason) return "Kept without a name";
-  return `Kept automatically${{ restore: ", before a restore", replace: ", before a course file replaced it", daily: ", at the start of a day’s changes" }[version.reason]}`;
+  return `Kept automatically${{ restore: ", before a restore", replace: ", before a course file replaced it", daily: ", at the start of a day’s changes", elsewhere: ", as another tab or window left it" }[version.reason]}`;
 }
 
 export type VersionsProps = {
@@ -143,8 +143,11 @@ export function Versions({ course, versions, undo, status, onClose, onKeep, onRe
   </Panel>;
 }
 
-/** Asks for the copy's title before making it. */
-export function CopyDialog({ course, onClose, onCopy }: { course: CourseRecord | null; onClose: () => void; onCopy: (title: string) => void }) {
+/**
+ * Asks for the copy's title before making it. A title that cannot be used is said inside the dialog, beside the field,
+ * as the rest of the page is set aside while the dialog is open.
+ */
+export function CopyDialog({ course, onClose, onCopy }: { course: CourseRecord | null; onClose: () => void; onCopy: (title: string) => string }) {
   // Until the author changes it, the title offered is the course's own with "(copy)" after it.
   const [title, setTitle] = useState<string | null>(null);
   const [problem, setProblem] = useState("");
@@ -153,14 +156,15 @@ export function CopyDialog({ course, onClose, onCopy }: { course: CourseRecord |
     <form onSubmit={event => {
       event.preventDefault();
       const next = shown.trim();
-      if (!next) { setProblem("Give the copy a title."); return; }
-      onCopy(next);
+      const refused = next ? onCopy(next) : "Give the copy a title.";
+      setProblem(refused);
+      if (refused) document.getElementById("cb-copy-name")?.focus();
     }}>
       <p className="cb-help">The copy has its own title and course file. It keeps the lessons and backgrounds.</p>
       <div className="cb-field">
         <label htmlFor="cb-copy-name">Title of the copy</label>
-        <input id="cb-copy-name" type="text" className="cb-words" value={shown} aria-describedby={problem ? "cb-copy-problem" : undefined} onChange={event => { setTitle(event.target.value); setProblem(""); }} />
-        {problem ? <p id="cb-copy-problem" className="cb-problem">{problem}</p> : null}
+        <input id="cb-copy-name" type="text" className="cb-words" value={shown} aria-describedby="cb-copy-problem" aria-invalid={problem ? true : undefined} onChange={event => { setTitle(event.target.value); setProblem(""); }} />
+        <p id="cb-copy-problem" className="cb-problem" role="alert">{problem}</p>
       </div>
       <div className="cb-row"><button type="submit" className="cb-small cb-strong">Make the copy</button></div>
     </form>

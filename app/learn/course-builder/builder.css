@@ -43,6 +43,8 @@
 .cb-body.cb-wide { grid-template-columns: minmax(0, 1fr); }
 .cb-main { min-width: 0; }
 .course-builder .cb-nav-select { display: none; }
+.cb-go-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cb-go-row select { flex: 1 1 12em; min-width: 0; max-width: 100%; }
 .cb-nav-list { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; padding: 4px; }
 .cb-nav ol { list-style: none; margin: 8px 0 0; padding: 0; }
 .course-builder .cb-nav button { display: flex; gap: 10px; width: 100%; min-height: 40px; padding: 8px 10px; border: 0; border-left: 4px solid transparent; border-radius: 0 6px 6px 0; background: none; color: var(--cb-ink); font: inherit; text-align: left; cursor: pointer; }
@@ -81,7 +83,7 @@
 .course-builder input:is([type=radio], [type=checkbox]) { width: 20px; height: 20px; margin: 0; accent-color: var(--cb-navy); flex: none; }
 .cb-choice { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 10px; align-items: center; margin: 0 0 10px; }
 .cb-choice .cb-help { grid-column: 2; }
-.cb-portrait { display: flex; gap: 12px; align-items: end; }
+.cb-portrait { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
 .cb-face { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; flex: none; border: 1px solid var(--cb-line); margin-bottom: 14px; background: #fff; }
 .cb-face img { width: 222%; max-width: none; height: auto; margin: -1% 0 0 -58%; display: block; }
 

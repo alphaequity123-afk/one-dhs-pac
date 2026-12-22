@@ -89,5 +89,19 @@ export async function makePackages(input: PublishInput): Promise<Made> {
   return { web: webZip, scorm: scormZip };
 }
 
+/**
+ * What an author reads when a package could not be made: what could not be done, in plain words, and what to do next.
+ * The browser's own message is never shown.
+ */
+export function packageFailure(error: unknown, what: "web" | "scorm"): string {
+  const thing = what === "web" ? "The web copy" : "The TrainLink file";
+  const said = error instanceof Error ? `${error.name} ${error.message}` : "";
+  if (typeof CompressionStream === "undefined" || /CompressionStream/.test(said)) return `${thing} could not be made, because this browser cannot make zip files. Open the course builder in a current version of Edge, Chrome, Firefox or Safari, and publish from there.`;
+  if (/not there/.test(said)) return `${thing} could not be made, because some photographs, recordings or documents the course uses could not be found. Reload the page and try again. If it happens again, open Files to see each file the course uses.`;
+  if (/did not give|fetch|network|load failed/i.test(said)) return `${thing} could not be made, because the application's files could not be reached. Check the connection, then try again.`;
+  if (/quota|memory|RangeError|allocation/i.test(said)) return `${thing} could not be made, because the course is too large for this browser to package at once. Close other tabs, then try again.`;
+  return `${thing} could not be made. Reload the page and try again. The course is kept as it is.`;
+}
+
 /** A package's name, from the course file's name: "meeting-a-new-colleague". */
 export const packageId = (courseFileName: string) => courseFileName.replace(/\.course\.json$/, "").replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") || "course";

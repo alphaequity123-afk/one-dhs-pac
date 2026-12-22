@@ -42,18 +42,40 @@ addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&toAsk(e.target
 const START_LINK = '<a href="/work#start-decision">Find your starting point</a>';
 const TRACKS = new Set(["full", "scan"]);
 const PLAYER_SCRIPT = '<script src="/equity-toolkit-player/app.js"></script>';
+
+/**
+ * One DHS keeps the player as its release has it. The One DSD course (spoken introductions, full-width photographs,
+ * the planning sheet) changed the shared player, so One DHS is served its own copy of the files that changed:
+ * public/equity-toolkit-player-dhs/ holds the release's page, style, course data and additions style, and
+ * browser/equity-toolkit-player-dhs/ its script. Everything else (cultural briefs, readings, people, recordings) is the
+ * shared player's, unchanged. tests/equity-toolkit-dhs.test.ts checks the copy against the release, file by file.
+ */
+const DHS_FILES: [string, string][] = [
+  ["/equity-toolkit-player/sans.woff2", "/equity-toolkit-player-dhs/sans.woff2"],
+  ["/equity-toolkit-player/style.css", "/equity-toolkit-player-dhs/style.css"],
+  ["/equity-toolkit-additions/additions.css", "/equity-toolkit-player-dhs/additions.css"],
+  ["/equity-toolkit-player/course-data.js", "/equity-toolkit-player-dhs/course-data.js"],
+  ["/equity-toolkit-player/app.js", "/equity-toolkit-player-dhs/app.js"],
+];
+const dhsPage = (page: string) => DHS_FILES.reduce((text, [from, to]) => text.replaceAll(`"${from}"`, `"${to}"`), page);
 const trackScript = (track: "full" | "scan") => `<script>try{const k="dhs-toolkit-player-v1",s=JSON.parse(localStorage.getItem(k)||"{}");s.mode="${track}";localStorage.setItem(k,JSON.stringify(s))}catch{}</script>`;
 
 export async function GET(request?: Request) {
   const unit = currentUnit();
   const asked = request ? new URL(request.url).searchParams.get("track") : null;
   const track = asked && TRACKS.has(asked) ? asked as "full" | "scan" : null;
-  const template = await readFile(join(process.cwd(), "public/equity-toolkit-player/index.html"), "utf8");
+  const dhs = unit.id === "dhs";
+  // Each path is written out whole, so the build traces only the two pages.
+  const page = dhs
+    ? await readFile(join(process.cwd(), "public/equity-toolkit-player-dhs/index.html"), "utf8")
+    : await readFile(join(process.cwd(), "public/equity-toolkit-player/index.html"), "utf8");
+  const template = dhs ? dhsPage(page) : page;
+  const script = dhs ? dhsPage(PLAYER_SCRIPT) : PLAYER_SCRIPT;
   const html = template
     .replace(PRIVATE_BADGE, `<a class="private" href="/learn" aria-label="Back to ${unit.short} Learn">${unit.short} · Learn</a>`)
     .replace('<meta name="robots" content="noindex,nofollow">', "")
     .replace(NAV_END, NAV_END.replace("</nav>", `<a href="/ask">Ask</a>${START_LINK}</nav>`))
-    .replace(PLAYER_SCRIPT, track ? trackScript(track) + PLAYER_SCRIPT : PLAYER_SCRIPT)
+    .replace(script, track ? trackScript(track) + script : script)
     .replace("</body>", `${ASK_HANDOFF}</body>`);
   return new Response(html, {
     headers: {

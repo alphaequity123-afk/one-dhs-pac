@@ -11,10 +11,10 @@
  * course and saving it again changes nothing. See docs/COURSE-BUILDER.md.
  */
 import { z } from "zod";
-import { countedPhoto, course as courseSchema, photo as photoSchema, picture as pictureSchema, pictureAddress, type Block, type Course, type Cover, type DocumentType, type Lesson, type Recording } from "@/lib/courses/schema";
-import { fileEntries, missingProblem, type FileEntry, type InFile } from "./in-file";
+import { countedPhoto, course as courseSchema, photo as photoSchema, schemaFor, picture as pictureSchema, pictureAddress, type Block, type Course, type Cover, type DocumentType, type Lesson, type Recording } from "@/lib/courses/schema";
+import { fileEntries, missingProblem, usedNames, type FileEntry, type InFile } from "./in-file";
 import { FILE_FORMAT, FILE_VERSION, readCourseFile, type Background, type Look } from "./look";
-import { copyNote, readNotes, readReview, writeNotes, type Note, type Notes, type Review } from "./notes";
+import { copyNote, NOTE_LIMIT, readNotes, readReview, writeNotes, type Note, type Notes, type Review } from "./notes";
 
 export { BACKGROUNDS, FILE_FORMAT, type Background } from "./look";
 export type { Note, Notes, Review } from "./notes";
@@ -371,7 +371,7 @@ export function withoutCarried(draft: Draft): Draft {
 }
 
 /** An opened file: the draft, and the files it holds (version 2), by their name under /course-media/in-file/. */
-export type Opened = { ok: true; draft: Draft; files: Record<string, InFile> } | { ok: false; problem: string };
+export type Opened = { ok: true; draft: Draft; files: Record<string, InFile>; absent: string[] } | { ok: false; problem: string };
 
 /**
  * Open a saved file: one the builder wrote (version 1 or 2), or a course in the format on its own
@@ -383,7 +383,7 @@ export function openFile(value: unknown, { kept = false }: { kept?: boolean } = 
   if (!file) return { ok: false, problem: "This file does not hold a course." };
   const source = file.course;
   if (file.filesProblem) return { ok: false, problem: file.filesProblem };
-  const missing = kept ? "" : missingProblem(source, file.files);
+  const missing = kept ? "" : missingProblem(source, file.files, file.absent);
   if (missing) return { ok: false, problem: `${missing} Download the course file again where it was written, and open that one.` };
   const checked = courseSchema.safeParse(knownFields(source));
   if (!checked.success) return { ok: false, problem: `This file does not fit the course format. ${sayIssue(checked.error.issues[0], source)}` };
@@ -406,7 +406,8 @@ export function openFile(value: unknown, { kept = false }: { kept?: boolean } = 
   if ("mapping" in source) draft.openedOrder = course.lessons.map(l => l.id);
   const review = readReview(wrapper.review);
   if (review) draft.review = review;
-  return { ok: true, draft, files: file.files };
+  // Files the course names that this file does not hold: kept in this browser already, or written as absent.
+  return { ok: true, draft, files: file.files, absent: usedNames(source).filter(name => !(name in file.files)) };
 }
 
 /** Where a change is made. */
@@ -472,7 +473,8 @@ export type Action =
    */
   | { type: "replaceFile"; from: string; to: string; width?: number; height?: number; seconds?: number; pages?: number; bytes?: number; document?: DocumentType }
   /** Notes for authors (notes.ts). These are the only changes a copy for review takes. */
-  | { type: "addNotes"; notes: NotePlace[] }
+  /** `brought`: notes from a returned copy, kept as they were written, whatever their length. */
+  | { type: "addNotes"; notes: NotePlace[]; brought?: boolean }
   | { type: "resolveNote"; id: string; resolved: boolean }
   | { type: "removeNote"; id: string }
   /** The name a reviewer chooses to show on their notes. */
@@ -878,6 +880,8 @@ function change(draft: Draft, action: Action): Draft | null | string {
     case "addNotes": {
       if (!action.notes.length) return null;
       if (action.notes.some(item => !item.note.text.trim())) return "A note needs some words.";
+      const long = action.brought ? undefined : action.notes.find(item => [...item.note.text.trim()].length > NOTE_LIMIT);
+      if (long) return `A note can be up to ${NOTE_LIMIT.toLocaleString("en-US")} characters, and this one has ${[...long.note.text.trim()].length.toLocaleString("en-US")}. Split it into two notes.`;
       let lessons = draft.course.lessons;
       for (const { lesson, block, note } of action.notes) {
         const l = lessons.findIndex(x => x.id === lesson);
@@ -944,6 +948,23 @@ export function validate(draft: Draft): { ok: true } | { ok: false; problem: str
   const course = toCourse(draft);
   const result = courseSchema.safeParse(knownFields(course as unknown as Record<string, unknown>));
   return result.success ? { ok: true } : { ok: false, problem: sayIssue(result.error.issues[0], course) };
+}
+
+/**
+ * The course as both packages carry it, checked against the format the command line checks it against (schemaFor):
+ * the Equity Analysis Toolkit's for a course that carries its worksheets, the general one for any other. Parts the
+ * builder carries that neither format knows cannot go into a package, so they are named.
+ */
+export function forPackages(draft: Draft): { ok: true; course: Course } | { ok: false; problem: string } {
+  const course = toCourse(draft);
+  const result = schemaFor(course).safeParse(course);
+  if (result.success) return { ok: true, course: result.data };
+  const issue = result.error.issues[0];
+  if (issue?.code === "unrecognized_keys" && !issue.path.length) {
+    const parts = (issue as { keys: string[] }).keys.map(carriedName);
+    return { ok: false, problem: `This course carries ${parts.length === 1 ? "a part" : "parts"} a package cannot hold: ${parts.join(", ")}. Make a copy of the course, which leaves ${parts.length === 1 ? "it" : "them"} out, and publish the copy.` };
+  }
+  return { ok: false, problem: `${carriedParts(draft).length ? "A part the builder carries without editing does not fit the format. " : ""}${sayIssue(issue, course)}` };
 }
 
 /** Why a change that would break the outline's rule is refused. */

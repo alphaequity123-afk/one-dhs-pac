@@ -7,6 +7,7 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: vi.fn() }), use
 import WorkPage from "@/app/work/page";
 import { render } from "@/lib/essentials/render";
 import { GET } from "@/app/learn/equity-toolkit/route";
+import { currentUnit } from "@/lib/unit";
 
 const page = async (query: Record<string, string>) => renderToStaticMarkup(await WorkPage({ searchParams: Promise.resolve(query) }));
 
@@ -75,7 +76,9 @@ describe("the Toolkit player's starting-point link and track", () => {
   it("opens the analysis tool in the asked track, and ignores anything else", async () => {
     const scan = await (await GET(new Request("https://example.test/learn/equity-toolkit?track=scan"))).text();
     expect(scan).toContain('s.mode="scan"');
-    expect(scan.indexOf('s.mode="scan"')).toBeLessThan(scan.indexOf('<script src="/equity-toolkit-player/app.js"></script>'));
+    // One DHS is served its release copy of the player (app/learn/equity-toolkit/route.ts).
+    const player = currentUnit().id === "dhs" ? "/equity-toolkit-player-dhs/app.js" : "/equity-toolkit-player/app.js";
+    expect(scan.indexOf(`<script src="${player}"></script>`)).toBeGreaterThan(scan.indexOf('s.mode="scan"'));
     const odd = await (await GET(new Request('https://example.test/learn/equity-toolkit?track=%22%3E%3Cscript%3E'))).text();
     expect(odd).not.toContain("s.mode=");
   });

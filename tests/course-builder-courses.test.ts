@@ -108,7 +108,7 @@ describe("a course's versions", () => {
 
   it("offers the copy's title, the course's own with (copy) after it", async () => {
     const { first } = await two();
-    const html = renderToStaticMarkup(createElement(CopyDialog, { course: first, onClose: nothing, onCopy: nothing }));
+    const html = renderToStaticMarkup(createElement(CopyDialog, { course: first, onClose: nothing, onCopy: () => "" }));
     expect(html).toContain('<dialog class="cb-dialog" aria-labelledby="cb-copy-title">');
     expect(html).toContain('value="Meeting a new colleague (copy)"');
     expect(html).toContain(">Make the copy</button>");
@@ -120,13 +120,13 @@ describe("course details", () => {
     value: { draft, media: { photos: [], recordings: [], portraits: [], downloads: [] }, edit: () => ({ ok: true, message: "", draft }), say: nothing, files: {}, addOwn: async () => ({ ok: false as const, message: "" }) },
   }, createElement(Outline, { onOpen: nothing, onDelete: nothing })));
 
-  it("counts the title's characters, and notes a title a catalogue or package would cut", () => {
+  it("counts the title's characters, and notes a title a catalog or package would cut", () => {
     const short = details(newCourse("Meeting a new colleague"));
     expect(short).toContain("23 characters.");
     expect(short).not.toContain("100 characters");
     const long = details(newCourse("A".repeat(120)));
     expect(long).toContain("120 characters.");
-    expect(long).toContain("Some learning system catalogues cut titles longer than 100 characters");
+    expect(long).toContain("Some learning system catalogs cut titles longer than 100 characters");
     const longest = details(newCourse("A".repeat(210)));
     expect(longest).toContain("200 characters");
   });

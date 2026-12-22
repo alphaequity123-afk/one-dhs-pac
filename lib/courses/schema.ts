@@ -306,6 +306,23 @@ export const toolkitCourse = z.strictObject({
   mapping: z.array(z.int().positive()),
 }).superRefine(checkCourse);
 
+/**
+ * The format a course is checked against before it is packaged: the Equity Analysis Toolkit's, when the course carries
+ * the analysis tool's worksheets, otherwise the general one. The command line (scripts/courses/export.ts) and the
+ * builder's Publish both choose this way, so the same course makes the same packages in either place.
+ */
+export const schemaFor = (value: object): z.ZodType<Course> => "full" in value ? toolkitCourse : course;
+
+/** The Equity Analysis Toolkit course's page in the application. */
+export const TOOLKIT_PAGE = "/learn/equity-toolkit";
+
+/**
+ * The application page a package treats as the course's own overview, so a link to it stays inside the package: the
+ * Toolkit's page for a course with the Toolkit's worksheets, none for any other course. The command line and the
+ * builder's Publish both ask here.
+ */
+export const homeFor = (value: object): string => "full" in value ? TOOLKIT_PAGE : "";
+
 export type Photo = z.infer<typeof photo>;
 export type Picture = z.infer<typeof picture>;
 export type Portrait = z.infer<typeof portrait>;
