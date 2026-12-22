@@ -17,7 +17,13 @@ function open() {
 function follow() {
   const at = lessons.findIndex(l => l === cur().L), hash = at < 0 ? "" : `#lesson-${at + 1}`;
   if (location.hash !== hash) history.replaceState(null, "", location.pathname + location.search + hash);
-  for (const a of document.querySelectorAll<HTMLAnchorElement>("[data-analysis]")) a.href = `/learn/equity-toolkit#analysis-${STEP[at] ?? 1}`;
+  const tools = document.querySelectorAll<HTMLAnchorElement>("[data-analysis]");
+  for (const a of tools) a.href = `/learn/equity-toolkit#analysis-${STEP[at] ?? 1}`;
+  // The analysis tool's "Return to lesson" reads the lesson number the Toolkit player has always kept in this browser.
+  if (tools.length && at >= 0) try {
+    const key = "dhs-toolkit-player-v1", kept = JSON.parse(localStorage.getItem(key) || "{}");
+    localStorage.setItem(key, JSON.stringify({...kept, lesson: at + 1}));
+  } catch {}
 }
 open();
 follow();
