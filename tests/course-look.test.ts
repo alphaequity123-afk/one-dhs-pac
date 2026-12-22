@@ -175,6 +175,8 @@ describe("the player draws the look it is given", () => {
   it("is given the same look and style in the builder's preview", () => {
     const preview = previewDocument(readFileSync("public/equity-toolkit-player/index.html", "utf8"));
     expect(preview).toContain("window.COURSE_LOOK=give.look;");
+    // The course is given as it is, with nothing added, so a lesson draws as it does in an exported copy.
+    expect(preview).toContain("window.COURSE=give.course;");
     expect(preview).toContain(`<style>${backgroundCss()}</style>`);
     // The export's page takes the same two parts: the look before the player, and the style.
     const copied = page({ id: "a", course, site: { name: "One DSD", organization: "Disability Services Division", address: "https://example.org" }, home: "", scorm: false, look: true });

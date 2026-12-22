@@ -28,8 +28,8 @@ Storage.prototype.setItem=function(k,v){if(k===KEY){kept=String(v);return}set.ca
 // The player moves focus to itself when it draws. Inside the builder that would take an author's typing away, so it waits until somebody uses this page.
 const focus=HTMLElement.prototype.focus;let used=false;for(const type of ["pointerdown","keydown"])addEventListener(type,()=>{used=true},{capture:true,once:true});
 HTMLElement.prototype.focus=function(o){if(used)focus.call(this,o)};
-const none={id:"none",title:"",version:"",authorityNote:"",preparationIntro:"",preparation:[],stages:[]};
-window.COURSE=Object.assign({full:none,scan:none,mapping:[]},give.course);
+// The course as it is: a course without the analysis tool's worksheet is drawn as its exported copy draws it.
+window.COURSE=give.course;
 window.BRIEFS=[];
 window.COURSE_LOOK=give.look;
 window.PREVIEW=give;
