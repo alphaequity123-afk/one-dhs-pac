@@ -51,6 +51,9 @@ interface Narrator {
 
 function makeNarrator(audio: HTMLAudioElement): Narrator {
   let narration: LearnerNarration | undefined, cues: readonly Cue[] | undefined, seconds = 0, failed = false;
+  // A saved place to go to once the recording's length is known. Loading another recording first forgets it, so a
+  // place saved for one slide never moves the next slide's recording.
+  let pendingSeek: (() => void) | null = null;
   const listeners: ((state: NarrationState) => void)[] = [];
   const ready = () => Boolean(audio.getAttribute('src'));
   const state = (): NarrationState => {
@@ -68,13 +71,18 @@ function makeNarrator(audio: HTMLAudioElement): Narrator {
   return {
     load(next, recording, captions, at = 0) {
       audio.pause();
+      if (pendingSeek) { audio.removeEventListener('loadedmetadata', pendingSeek); pendingSeek = null; }
       narration = next; cues = captions; failed = false;
       seconds = recording?.seconds ?? captions?.at(-1)?.end ?? 0;
       if (recording?.src) {
         audio.src = recording.src;
         audio.preload = 'metadata';
         try { audio.currentTime = at; } catch { /* set once the recording's length is known */ }
-        if (at) audio.addEventListener('loadedmetadata', () => { audio.currentTime = Math.min(at, audio.duration || at); }, { once: true });
+        if (at) {
+          const seek = () => { pendingSeek = null; audio.currentTime = Math.min(at, audio.duration || at); };
+          pendingSeek = seek;
+          audio.addEventListener('loadedmetadata', seek, { once: true });
+        }
       } else {
         audio.removeAttribute('src');
         audio.load();

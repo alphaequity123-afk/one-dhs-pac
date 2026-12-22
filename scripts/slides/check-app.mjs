@@ -2,7 +2,7 @@
  * The application as the Slide builder's browser checks need it: a throwaway PostgreSQL 16 database with the
  * migrations applied (scripts/slides/throwaway-postgres.mjs), a stand-in media bucket in memory, and `next dev` for a
  * unit on a free port. Each start returns a stop; stopping puts next-env.d.ts back and removes a .next folder the run
- * made. Used by scripts/slides/check-builder.mjs and scripts/slides/check-publishing.mjs.
+ * made. Used by scripts/slides/check-builder.mjs, scripts/slides/check-publishing.mjs and scripts/slides/check-walk.mjs.
  */
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";

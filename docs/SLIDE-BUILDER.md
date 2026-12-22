@@ -26,7 +26,7 @@ Preview, Check and Publish are package d.
 | Uploads to the media bucket | `lib/slides/server/uploads.ts` |
 | Files the site already serves, to choose from | `lib/slides/server/site-files.ts` |
 | Tables | `supabase/migrations/0024_course_platform.sql`, rollback `supabase/rollback/0024_course_platform.sql` |
-| Tests and checks | `tests/slides-draft.test.ts`, `tests/slides-actions.test.ts`, `tests/slides-narration.test.ts`, `tests/slides-file-types.test.ts`, `tests/slides-routes.test.ts`, `tests/slides-migration.test.ts`, `tests/slides-checks.test.ts` (with `tests/fixtures/slides/check-courses.ts`), `tests/slides-package.test.ts`, `scripts/slides/check-migration.mjs`, `scripts/slides/check-builder.mjs`, `scripts/slides/check-player.mjs`, `scripts/slides/check-publishing.mjs`, `scripts/slides/check-packages.mjs` (the last three start the application with `scripts/slides/check-app.mjs`) |
+| Tests and checks | `tests/slides-draft.test.ts`, `tests/slides-actions.test.ts`, `tests/slides-narration.test.ts`, `tests/slides-file-types.test.ts`, `tests/slides-routes.test.ts`, `tests/slides-migration.test.ts`, `tests/slides-checks.test.ts` (with `tests/fixtures/slides/check-courses.ts`), `tests/slides-package.test.ts`, `tests/slides-numbers-rules.test.ts`, `tests/slides-format.test.ts`, `scripts/slides/check-migration.mjs`, `scripts/slides/check-builder.mjs`, `scripts/slides/check-player.mjs`, `scripts/slides/check-publishing.mjs`, `scripts/slides/check-packages.mjs`, `scripts/slides/check-walk.mjs` (the builder, publishing and walk checks start the application with `scripts/slides/check-app.mjs`) |
 
 ## Who can open it
 
@@ -35,6 +35,10 @@ Every page calls `ownerPage()` first and every handler calls `ownerRequest()` fi
 - on One DHS (`PAC_UNIT=dhs`) every page is "not found" and every handler answers 404 with no body;
 - on One DSD, a visitor who is not signed in is sent to `/manage/login` from a page, and a handler answers 401 with no
   body;
+- a request that changes something (any method but GET and HEAD) must come from the builder's own pages: its `Origin`
+  must name this site (the host, or the first `X-Forwarded-Host` behind the proxy), or, with no `Origin`, the browser
+  must say `Sec-Fetch-Site: same-origin`. Anything else answers 403 with no body, so another site cannot make a
+  signed-in browser save, publish, show or delete;
 - every page is `noindex, nofollow`, and every handler's answer carries `Cache-Control: private, no-store` and
   `X-Robots-Tag: noindex, nofollow`.
 
@@ -54,15 +58,37 @@ the course still fits the format; otherwise nothing changes and the owner is tol
 - **History.** Each change is one step with a label ("Moved Title", "Added Picture 1"). Undo and Redo keep 200 steps.
   Typing in one field is one step, sealed when the field loses focus.
 - **Ids.** New ids never repeat an id the course holds or has held while open.
+- **Slide numbers.** Each slide keeps a permanent number (progress is kept by number). The editor remembers the highest
+  `nextNumber` the course has had while open, so a slide added after Undo, Redo or "Open a course file" never takes a
+  number an earlier slide had. Publishing goes further (see "Publish").
+- **Deleting what a rule uses.** When a slide, object or panel goes, actions that went to it are removed. A test that
+  asked about it is removed too: an "Any of these" rule keeps its other tests; an "All of these" rule can no longer be
+  true, so it keeps only its "Otherwise" actions (or goes, when it has none); a rule left with nothing to do goes. The
+  label says how many actions and tests went, and Undo brings them back. Removing a look or a slide's narration does
+  the same for the actions that changed to it or played it.
+- **Shorter narration.** When a slide's script gets shorter, objects timed to a sentence it no longer has move to its
+  last sentence, and the label says how many moved.
+- **Play narration in a panel.** A button inside a panel with its own narration plays that narration; elsewhere it
+  plays the slide's. The action is refused when neither has narration.
 - **Reading order.** A custom reading order keeps up with added, removed and duplicated objects.
 
 ## Saving
 
 - The editor saves the draft a moment (0.7 s) after each change, with the revision it was opened at.
+- **When a save fails.** A network or server problem shows "Not saved yet. Trying again.", says so once, and tries
+  every 5 seconds until it works ("Saved. Your changes are on the server again." is then announced). When the server refuses the draft (a short name
+  another course uses, a course it cannot read, or a sign-in that has ended) the top bar and the announcement say why
+  in words, starting "Not saved:", and the editor waits for the next change instead of trying again. Preview and
+  Publish say the same reason instead of opening.
+- **Short names.** A course's short name (its address) is unique among every course: the ones in the list, the
+  deleted ones, and the short name a shown version still uses. A save that takes one of those is refused with "Another
+  course already uses this short name…", and showing a version whose short name another course now uses is refused
+  (409). The course list gives a copy or a new course a free one.
 - **Another window.** When another window saved first, the server answers 409 and the editor asks: "Open the newer
   copy" or "Keep this one". Keeping saves over the newer copy.
 - **Safety copy.** Each unsaved change is also kept in the browser. If the page is closed before saving, the editor
-  offers it the next time, when the server still has the revision it was made from.
+  offers it the next time, when the server still has the revision it was made from. After each save that the owner
+  has already moved past, the safety copy is rewritten with the new revision, so it stays usable.
 - **Course files.** "Download the course file" saves `<short name>.slides.json`, written by `fileText()` so the same
   course always gives the same bytes. "Open a course file" checks and migrates a file, and replaces the course (the
   course keeps its id). The course list can also start a new course from a file.
@@ -116,6 +142,15 @@ the course still fits the format; otherwise nothing changes and the owner is tol
   - Course media: each item's description, decorative, document title; uploads; files the site already serves.
   - Course: title, short name for addresses, summary.
 - **Narrow screens and 200% zoom.** Below 1100 px the three columns stack: canvas, course map, tabs.
+- **Focus stays in place** (`components/slide-builder/focus.ts`). When a change removes the control that had focus
+  (a slide deleted from its menu, an object deleted from the Objects list, the last Move up on a list), the focus moves
+  to the same control in the new list when there is one, else to its neighbour, else to the slide being edited in the
+  course map; it never drops to the top of the page, so Ctrl+Z still works straight away. A dialog gives the focus
+  back to the control that opened it, or its nearest replacement. Move up and Move down at the ends of a list are
+  marked unavailable (`aria-disabled`) instead of being disabled, so they keep the focus. Announcements made while a
+  dialog is open are read inside the dialog.
+- **Numbers typed in a field** that cannot be read ("12px", "1,0") are refused in words under the field, and the
+  reason is also announced.
 
 ## Uploads
 
@@ -171,6 +206,7 @@ PLAYWRIGHT=<path to playwright> AXE=<path to axe.min.js> node scripts/slides/che
 PLAYWRIGHT=<path to playwright> AXE=<path to axe.min.js> node scripts/slides/check-publishing.mjs
 PLAYWRIGHT=<path to playwright> AXE=<path to axe.min.js> node scripts/slides/check-player.mjs
 PLAYWRIGHT=<path to playwright> AXE=<path to axe.min.js> node scripts/slides/check-packages.mjs
+PLAYWRIGHT=<path to playwright> AXE=<path to axe.min.js> [SHOTS=<folder>] node scripts/slides/check-walk.mjs
 ```
 
 `check-builder.mjs` starts a throwaway PostgreSQL 16 cluster, applies the migrations, starts a stand-in media bucket and
@@ -199,16 +235,33 @@ already running instead.
 1. the Check panel lists each problem exactly once (words past their box measured in the browser), and each item moves
    the focus to its field;
 2. Publish is blocked by the button and by the server while items stop publishing; the three are then fixed through
-   their items, and version 1 is published;
-3. both downloads give the same bytes twice, and answer 401 when signed out;
-4. "Show in One DSD": the page opens without sign-in, its pictures load through its media address, axe finds nothing
+   their items, and version 1 is published; Show moves the focus to Stop showing, and Stop showing moves it back to
+   Show;
+3. short names: another course cannot take the short name of a course, a deleted course or a shown version; a copy
+   gets a free one; a request from another site answers 403 with no body;
+4. both downloads give the same bytes twice, and answer 401 when signed out;
+5. "Show in One DSD": the page opens without sign-in, its pictures load through its media address, axe finds nothing
    on clean slides and only the contrast the Check pointed out on the slide that keeps it, and the page answers 404
    once the owner stops showing it;
-5. Preview opens at the chosen slide at each size, reading view has no sideways scroll at 320, 390 and 640, and the
+6. Preview opens at the chosen slide at each size, reading view has no sideways scroll at 320, 390 and 640, and the
    learner's saved place and settings are unchanged afterwards;
-6. axe on the editor with the Check panel open, the Publish dialog and the preview page; no pointer event at all;
-7. a One DHS server on the same database answers 404 for the preview, the downloads and the shown page
+7. axe on the editor with the Check panel open, the Publish dialog and the preview page; no pointer event at all;
+8. a One DHS server on the same database answers 404 for the preview, the downloads and the shown page
    (`SKIP_DHS=1` leaves it out).
+
+`check-walk.mjs` is the whole journey in one run, by keyboard alone: it writes a four-slide course (a panel opened by a
+new button, a yes-or-no value, a button whose rule asks about the value and has an Otherwise, a practice question),
+renames a slide in its dialog and checks the focus comes back, deletes a slide and checks the focus stays in the course
+map and Undo works at once, opens Check, Preview (wide and phone) and Publish, publishes and shows version 1, then walks
+the shown page as a learner (the panel opens, the practice question can be passed by, the end page is reached), with
+axe on each page. With `SHOTS=<folder>` it also opens the sample course and keeps pictures of the editor, preview,
+check, publishing and the published web copy at twice the pixel density.
+
+**The sample course.** `docs/slide-courses/clear-team-check-ins.slides.json` is a short example course (five slides) to
+open with "Open a course file", in the course list or in the editor. It has a panel a button opens, a yes-or-no value set by a
+button, a button whose rule asks about that value and changes a note's look (with an Otherwise), an optional practice
+question and a summary. The Check finds nothing in it (`tests/slides-format.test.ts`), and `check-packages.mjs` passes
+on it: `node scripts/slides/check-packages.mjs docs/slide-courses/clear-team-check-ins.slides.json`.
 
 `check-packages.mjs` takes the two packages as they are delivered ([COURSE-ENGINE.md](COURSE-ENGINE.md), "Slide
 courses").
@@ -261,13 +314,18 @@ problem, a clean course, and the target of each item.
 
 **Publish** saves any changes and shows the check. Only the items that stop publishing keep **Publish a new version**
 from working; suggestions never do. Publishing keeps the saved course as the next numbered version in
-`platform_course_versions`. A version never changes: publishing again makes a new one. The server refuses to publish a
+`platform_course_versions`. **Slide numbers stay put across versions:** a slide published before keeps its number,
+and a new slide never takes a number an earlier version gave another slide (`keepPublishedNumbers` in
+`lib/slides/ids.ts`), so a learner's saved progress in one version never marks the wrong slide as viewed in the next.
+The message after publishing says how many new slides were given fresh numbers. A version never changes: publishing again makes a new one. The server refuses to publish a
 revision that is not the saved one (409) or a course with an item that stops publishing (422).
 
 Each version then offers:
 
 - **Download the web copy** and **Download the TrainLink file (SCORM 1.2)**: built on the server from the version and
-  its files (site files from `public/`, uploads from the media bucket), byte for byte the zips `npm run course:export --
+  its files (site files from `public/`, uploads from the media bucket; a captions file missing from the bucket is left
+  out of the page learners open, with the words still in the transcript, while the downloads stop and say which file
+  is missing), byte for byte the zips `npm run course:export --
   store:<id>@<n>` writes (`tests/slides-package.test.ts`). The same version always gives the same bytes. The dialog points out
   packages over 100 MB, which are slow to send and to open in TrainLink.
 - **Show version n in One DSD**: the version is then at `/learn/course/<short name>`, unlisted (no menu, card, site map

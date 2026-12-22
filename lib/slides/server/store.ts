@@ -35,9 +35,23 @@ export async function readCourse(id: string): Promise<{ row: CourseRow; draft: u
   return { row: rest, draft };
 }
 
+/**
+ * The short names a course shows its learners at: each course's own (on its row) and, while a version is shown, the
+ * one written in that version. A course keeps the address of its shown version until it publishes again, so no other
+ * course may take either. `except` leaves one course's own names out.
+ */
+async function slugsInUse(like: string, except?: string): Promise<Set<string>> {
+  const rows = await sql()<{ slug: string }[]>`select c.slug from platform_courses c
+      where c.unit = ${UNIT} and (${except ?? null}::text is null or c.id <> ${except ?? null}) and (c.slug = ${like} or c.slug like ${like.slice(0, 56) + "-%"})
+    union
+    select v.document->'course'->>'slug' as slug from platform_courses c join platform_course_versions v on v.course_id = c.id and v.number = c.shown_version
+      where c.unit = ${UNIT} and (${except ?? null}::text is null or c.id <> ${except ?? null}) and v.purpose = 'published'`;
+  return new Set(rows.map(row => row.slug));
+}
+
 /** A slug no other course has: the one asked for, or it with -2, -3 and so on. */
 async function freeSlug(slug: string): Promise<string> {
-  const taken = new Set((await sql()<{ slug: string }[]>`select slug from platform_courses where unit = ${UNIT} and (slug = ${slug} or slug like ${slug.slice(0, 56) + "-%"})`).map(row => row.slug));
+  const taken = await slugsInUse(slug);
   if (!taken.has(slug)) return slug;
   for (let n = 2; n < 1000; n++) {
     const next = `${slug.slice(0, 60 - String(n).length - 1)}-${n}`;
@@ -73,6 +87,7 @@ export type Saved =
 
 /** Saves the draft when the stored revision is still the one the editor started from. */
 export async function saveDraft(id: string, course: SlideCourse, revision: number): Promise<Saved> {
+  if ((await slugsInUse(course.slug, id)).has(course.slug)) return { ok: false, why: "slug" };
   try {
     const [row] = await sql()<{ revision: number; updated_at: Date }[]>`update platform_courses
       set draft = ${sql().json(course as never)}, title = ${course.title}, slug = ${course.slug}, revision = revision + 1, updated_at = now()
@@ -136,6 +151,13 @@ export async function publishVersion(id: string, file: unknown): Promise<Version
   return null;
 }
 
+/** Every published version's course file, oldest first: what keeps slide numbers the same from version to version. */
+export async function publishedDocuments(id: string): Promise<unknown[]> {
+  const rows = await sql()<{ document: unknown }[]>`select v.document from platform_course_versions v join platform_courses c on c.id = v.course_id
+    where c.unit = ${UNIT} and c.kind = ${KIND} and c.id = ${id} and v.purpose = 'published' order by v.number`;
+  return rows.map(row => row.document);
+}
+
 /** The course's published versions, newest first. */
 export async function listVersions(id: string): Promise<VersionRow[]> {
   return sql()<VersionRow[]>`select v.number, v.created_at, v.document->'course'->>'title' as title, v.document->'course'->>'slug' as slug,
@@ -152,8 +174,16 @@ export async function readVersion(id: string, number: number): Promise<unknown |
   return row?.document ?? null;
 }
 
-/** Shows a published version on One DSD, or (null) shows none. Answers null when the course or version is not there. */
-export async function setShown(id: string, number: number | null): Promise<CourseRow | null> {
+/**
+ * Shows a published version on One DSD, or (null) shows none. Answers null when the course or version is not there,
+ * and "slug" when another course uses the short name that version was published with.
+ */
+export async function setShown(id: string, number: number | null): Promise<CourseRow | null | "slug"> {
+  if (number !== null) {
+    const [version] = await sql()<{ slug: string }[]>`select v.document->'course'->>'slug' as slug from platform_course_versions v
+      join platform_courses c on c.id = v.course_id where c.unit = ${UNIT} and c.kind = ${KIND} and c.id = ${id} and v.number = ${number} and v.purpose = 'published'`;
+    if (version && (await slugsInUse(version.slug, id)).has(version.slug)) return "slug";
+  }
   const [row] = await sql()<CourseRow[]>`update platform_courses c set shown_version = ${number}
     where c.unit = ${UNIT} and c.kind = ${KIND} and c.id = ${id} and c.deleted_at is null
       and (${number}::int is null or exists (select 1 from platform_course_versions v where v.course_id = c.id and v.number = ${number} and v.purpose = 'published'))
@@ -161,7 +191,10 @@ export async function setShown(id: string, number: number | null): Promise<Cours
   return row ?? null;
 }
 
-/** The version One DSD shows at /learn/course/<slug>: the shown version whose own short name is the one asked for. */
+/**
+ * The version One DSD shows at /learn/course/<slug>: the shown version whose own short name is the one asked for.
+ * Saving, starting and showing keep that name to one course (`slugsInUse`).
+ */
 export async function shownBySlug(slug: string): Promise<{ courseId: string; number: number; document: unknown } | null> {
   const [row] = await sql()<{ course_id: string; number: number; document: unknown }[]>`select v.course_id, v.number, v.document
     from platform_courses c join platform_course_versions v on v.course_id = c.id and v.number = c.shown_version

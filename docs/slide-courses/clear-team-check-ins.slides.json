@@ -1,0 +1,483 @@
+{
+  "format": "slide-course",
+  "version": 1,
+  "course": {
+    "id": "ceiauyeqqm",
+    "slug": "clear-team-check-ins",
+    "title": "Clear team check-ins",
+    "summary": "A short example course on running a team check-in that is quick, clear and kind. About 5 minutes.",
+    "language": "en",
+    "look": "dhs-1",
+    "resume": "offer",
+    "nextNumber": 6,
+    "values": [
+      {
+        "id": "cieuy6i262",
+        "name": "Planned a check-in",
+        "type": "yes-no",
+        "start": false
+      }
+    ],
+    "sections": [
+      {
+        "id": "aa2u2yymmi",
+        "title": "First section",
+        "slides": [
+          {
+            "id": "ii6uaie6ye",
+            "number": 1,
+            "title": "Clear team check-ins",
+            "design": "title",
+            "background": "navy",
+            "objects": [
+              {
+                "kind": "title",
+                "id": "oeuaqyee2y",
+                "name": "Title",
+                "box": {
+                  "x": 96,
+                  "y": 176,
+                  "w": 1088,
+                  "h": 208
+                },
+                "role": "title"
+              },
+              {
+                "kind": "text",
+                "id": "iey266au62",
+                "name": "Subtitle",
+                "box": {
+                  "x": 96,
+                  "y": 432,
+                  "w": 1088,
+                  "h": 160
+                },
+                "role": "subtitle",
+                "paragraphs": [
+                  {
+                    "style": "body",
+                    "runs": [
+                      {
+                        "text": "A quick check-in keeps a team in step. Here is one way to run it, with an example to try."
+                      }
+                    ]
+                  }
+                ],
+                "size": "large"
+              }
+            ],
+            "panels": []
+          },
+          {
+            "id": "i22uiiuauu",
+            "number": 2,
+            "title": "Three parts of a check-in",
+            "design": "title-and-text",
+            "background": "white",
+            "objects": [
+              {
+                "kind": "title",
+                "id": "gymiaye6mu",
+                "name": "Title",
+                "box": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 1280,
+                  "h": 136
+                },
+                "role": "title"
+              },
+              {
+                "kind": "text",
+                "id": "iqiyae26yy",
+                "name": "Words",
+                "box": {
+                  "x": 80,
+                  "y": 184,
+                  "w": 504,
+                  "h": 352
+                },
+                "role": "body",
+                "paragraphs": [
+                  {
+                    "style": "body",
+                    "runs": [
+                      {
+                        "text": "What moved.",
+                        "strong": true
+                      },
+                      {
+                        "text": " One thing that went forward since last time."
+                      }
+                    ]
+                  },
+                  {
+                    "style": "body",
+                    "runs": [
+                      {
+                        "text": "What is next.",
+                        "strong": true
+                      },
+                      {
+                        "text": " The one thing you will do before the next check-in."
+                      }
+                    ]
+                  },
+                  {
+                    "style": "body",
+                    "runs": [
+                      {
+                        "text": "What would help.",
+                        "strong": true
+                      },
+                      {
+                        "text": " Anything in your way, and who could help with it."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "button",
+                "id": "aq6auqqiqq",
+                "name": "See an example button",
+                "box": {
+                  "x": 80,
+                  "y": 560,
+                  "w": 320,
+                  "h": 72
+                },
+                "label": "See an example",
+                "style": "primary",
+                "when": [
+                  {
+                    "then": [
+                      {
+                        "do": "show-panel",
+                        "panel": "o2ya2e66me"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "panels": [
+              {
+                "id": "o2ya2e66me",
+                "name": "Example check-in",
+                "kind": "panel",
+                "heading": "An example check-in",
+                "area": {
+                  "x": 616,
+                  "y": 168,
+                  "w": 584,
+                  "h": 480
+                },
+                "objects": [
+                  {
+                    "kind": "text",
+                    "id": "umuqeea6a2",
+                    "name": "Example words",
+                    "box": {
+                      "x": 640,
+                      "y": 264,
+                      "w": 536,
+                      "h": 264
+                    },
+                    "paragraphs": [
+                      {
+                        "style": "body",
+                        "runs": [
+                          {
+                            "text": "From someone on the front desk team: “The new sign-in sheet is up. Next, I will ask three visitors how it went. It would help to have ten minutes with our team lead on Thursday.”"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "oemqyuu2qu",
+            "number": 3,
+            "title": "Plan your next check-in",
+            "design": "title-and-text",
+            "background": "white",
+            "objects": [
+              {
+                "kind": "title",
+                "id": "kma2aqe6aa",
+                "name": "Title",
+                "box": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 1280,
+                  "h": 136
+                },
+                "role": "title"
+              },
+              {
+                "kind": "text",
+                "id": "mqq26mi6u6",
+                "name": "Words",
+                "box": {
+                  "x": 80,
+                  "y": 184,
+                  "w": 1120,
+                  "h": 192
+                },
+                "role": "body",
+                "paragraphs": [
+                  {
+                    "style": "body",
+                    "runs": [
+                      {
+                        "text": "Think of your next check-in. Which of the three parts would you like to try first? When you have one in mind, choose the button below."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "button",
+                "id": "ayaiiq6ua2",
+                "name": "Planned button",
+                "box": {
+                  "x": 80,
+                  "y": 400,
+                  "w": 400,
+                  "h": 72
+                },
+                "label": "I have one in mind",
+                "style": "primary",
+                "when": [
+                  {
+                    "then": [
+                      {
+                        "do": "set-value",
+                        "value": "cieuy6i262",
+                        "to": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "button",
+                "id": "ga6yeqaauy",
+                "name": "Check button",
+                "box": {
+                  "x": 520,
+                  "y": 400,
+                  "w": 400,
+                  "h": 72
+                },
+                "label": "How am I doing?",
+                "style": "secondary",
+                "when": [
+                  {
+                    "onlyIf": {
+                      "all": [
+                        {
+                          "value": "cieuy6i262",
+                          "is": "equal",
+                          "to": true
+                        }
+                      ]
+                    },
+                    "then": [
+                      {
+                        "do": "change-look",
+                        "object": "e26umym2mm",
+                        "look": "k2m6mueyau"
+                      }
+                    ],
+                    "otherwise": [
+                      {
+                        "do": "change-look",
+                        "object": "e26umym2mm",
+                        "look": "oqie2meuqa"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "text",
+                "id": "e26umym2mm",
+                "name": "Progress note",
+                "box": {
+                  "x": 80,
+                  "y": 504,
+                  "w": 1120,
+                  "h": 144
+                },
+                "looks": [
+                  {
+                    "id": "k2m6mueyau",
+                    "name": "Ready",
+                    "paragraphs": [
+                      {
+                        "style": "body",
+                        "runs": [
+                          {
+                            "text": "You have a part in mind. Try it at your next check-in, and notice what changes."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "oqie2meuqa",
+                    "name": "Not yet",
+                    "paragraphs": [
+                      {
+                        "style": "body",
+                        "runs": [
+                          {
+                            "text": "Take a moment to choose one part. Any of the three is a good start."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "paragraphs": [
+                  {
+                    "style": "body",
+                    "runs": [
+                      {
+                        "text": "Choose “How am I doing?” at any time."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "panels": []
+          },
+          {
+            "id": "qiyea2qqe2",
+            "number": 4,
+            "title": "Practice: which part is this?",
+            "design": "practice",
+            "background": "white",
+            "objects": [
+              {
+                "kind": "title",
+                "id": "c6ue62eiqq",
+                "name": "Title",
+                "box": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 1280,
+                  "h": 136
+                },
+                "role": "title"
+              },
+              {
+                "kind": "question",
+                "id": "seia2my6ye",
+                "name": "Practice question",
+                "box": {
+                  "x": 80,
+                  "y": 168,
+                  "w": 1120,
+                  "h": 528
+                },
+                "role": "question",
+                "question": {
+                  "type": "choose-one",
+                  "prompt": "A teammate says: “I am waiting on the new forms, and I am not sure who to ask.” Which part of a check-in is this?",
+                  "choices": [
+                    {
+                      "id": "iaaayuqeqm",
+                      "text": "What moved",
+                      "feedback": "Not quite. Nothing has moved forward yet: the teammate is waiting."
+                    },
+                    {
+                      "id": "ey22y6imei",
+                      "text": "What is next",
+                      "feedback": "Close. Something is next, but the words are about what is in the way."
+                    },
+                    {
+                      "id": "wym6eea2q2",
+                      "text": "What would help",
+                      "fits": true,
+                      "feedback": "Yes. Something is in the way, and help from the right person would move it."
+                    }
+                  ]
+                }
+              }
+            ],
+            "panels": []
+          },
+          {
+            "id": "ueuaieqqmq",
+            "number": 5,
+            "title": "Keep these in mind",
+            "design": "summary",
+            "background": "light",
+            "objects": [
+              {
+                "kind": "title",
+                "id": "gmuaiii6ae",
+                "name": "Title",
+                "box": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 1280,
+                  "h": 136
+                },
+                "role": "title"
+              },
+              {
+                "kind": "text",
+                "id": "eem62iqq2y",
+                "name": "Points to keep",
+                "box": {
+                  "x": 80,
+                  "y": 184,
+                  "w": 1120,
+                  "h": 480
+                },
+                "role": "body",
+                "paragraphs": [
+                  {
+                    "style": "body",
+                    "runs": [
+                      {
+                        "text": "Keep it short: three parts, a few minutes each."
+                      }
+                    ]
+                  },
+                  {
+                    "style": "body",
+                    "runs": [
+                      {
+                        "text": "Say what would help. A check-in is where help gets found."
+                      }
+                    ]
+                  },
+                  {
+                    "style": "body",
+                    "runs": [
+                      {
+                        "text": "Thank you for taking the time."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "panels": []
+          }
+        ]
+      }
+    ],
+    "downloads": [],
+    "media": []
+  }
+}

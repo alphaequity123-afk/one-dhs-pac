@@ -256,6 +256,35 @@ try {
   await page.keyboard.press("Enter");
   await page.locator("dialog[open] [data-shown-link]").waitFor();
   same(await page.locator("dialog[open] [data-shown-link]").getAttribute("href"), `/learn/course/${course.slug}`, "One DSD: the dialog gives the page's address");
+  await page.waitForFunction(() => document.activeElement?.hasAttribute("data-stop-showing"));
+  ok(true, "One DSD: after Show, focus is on Stop showing (the Show button went away)");
+
+  // --- A shown course's short name is its own ----------------------------------------------------------------------
+  const names = await page.evaluate(async ({ slug, address }) => {
+    const send = async (url, method, body) => { const response = await fetch(url, { method, headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); return { status: response.status, body: await response.json().catch(() => ({})) }; };
+    const other = await send("/manage/slide-builder/api/courses", "POST", { start: "new", title: "Another course" });
+    const otherAddress = `/manage/slide-builder/api/courses/${other.body.course.id}`;
+    const draft = await (await fetch(otherAddress)).json();
+    const file = JSON.parse(draft.file);
+    const taking = await send(otherAddress, "PUT", { file: { ...file, course: { ...file.course, slug } }, revision: draft.revision });
+    // The shown course gets a new short name in its draft; the address of its shown version stays its own.
+    const own = await (await fetch(address)).json();
+    const ownFile = JSON.parse(own.file);
+    const renamed = await send(address, "PUT", { file: { ...ownFile, course: { ...ownFile.course, slug: `${slug}-renamed` } }, revision: own.revision });
+    const again = await send(otherAddress, "PUT", { file: { ...file, course: { ...file.course, slug } }, revision: draft.revision });
+    const copy = await send("/manage/slide-builder/api/courses", "POST", { start: "file", file: { ...JSON.parse(own.file) } });
+    const back = await send(address, "PUT", { file: ownFile, revision: renamed.body.revision });
+    await fetch(otherAddress, { method: "DELETE" });
+    await fetch(`/manage/slide-builder/api/courses/${copy.body.course?.id}`, { method: "DELETE" });
+    return { taking, renamed: renamed.status, again, copy: copy.body.course?.slug, back: back.status };
+  }, { slug: course.slug, address: api });
+  same([names.taking.status, names.taking.body.problems?.[0]], [422, WORDS.editor.slugTaken], "Short name: another course cannot take the short name of a shown course");
+  same(names.renamed, 200, "Short name: the shown course itself can change the short name in its draft");
+  same(names.again.status, 422, "Short name: while its shown version keeps the old address, no other course takes it");
+  ok(names.copy && names.copy !== course.slug, "Short name: a course started from a copy gets a short name of its own");
+  same(names.back, 200, "Short name: the shown course takes its short name back");
+  const crossSite = await context.request.put(`${base}${api}`, { headers: { origin: "https://elsewhere.example", "content-type": "application/json" }, data: { file: "{}", revision: 1 } });
+  same([crossSite.status(), await crossSite.text()], [403, ""], "Owner requests: a change sent from another site is refused with no body");
   const shown = await stranger.request.get(learn);
   same(shown.status(), 200, "One DSD: the shown version opens without sign-in");
   ok(/script-src 'self' 'sha256-/.test(shown.headers()["content-security-policy"] ?? ""), "One DSD: the page has its own content security policy");
@@ -355,10 +384,11 @@ try {
   await tabTo(page, "dialog[open] [data-stop-showing]");
   await page.keyboard.press("Enter");
   await page.locator('dialog[open] [data-show="1"]').waitFor();
+  await page.waitForFunction(() => document.activeElement?.getAttribute("data-show") === "1");
+  ok(true, "One DSD: after Stop showing, focus is on Show version 1");
   same((await stranger.request.get(learn)).status(), 404, "One DSD: the page answers 404 once the owner stops showing it");
   same((await stranger.request.get(`${learn}/media/mnoalt0001.webp`, { maxRedirects: 0 })).status(), 404, "One DSD: its media answer 404 too");
   // Show it again for the One DHS checks.
-  await tabTo(page, 'dialog[open] [data-show="1"]', { back: true });
   await page.keyboard.press("Enter");
   await page.locator("dialog[open] [data-shown-link]").waitFor();
 

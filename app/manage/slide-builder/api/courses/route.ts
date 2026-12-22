@@ -5,8 +5,8 @@ import { listed, startCourse, type Start } from "@/lib/slides/server/courses";
 import { listCourses } from "@/lib/slides/server/store";
 
 /** The owner's slide courses (GET), and a new one (POST): new, from a course file, from a slide script, or a copy. */
-export async function GET() {
-  const stop = await ownerRequest();
+export async function GET(request: Request) {
+  const stop = await ownerRequest(request);
   if (stop) return stop;
   if (!databaseConfigured()) return answer({ problems: [WORDS.list.unavailable] }, 503);
   const rows = await listCourses();
@@ -14,7 +14,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const stop = await ownerRequest();
+  const stop = await ownerRequest(request);
   if (stop) return stop;
   if (!databaseConfigured()) return answer({ problems: [WORDS.list.unavailable] }, 503);
   let body: Start;

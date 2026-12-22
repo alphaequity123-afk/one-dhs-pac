@@ -5,11 +5,15 @@
  * field, a confirm-style dialog, and a menu button. Each field has a visible label, shows why a change was not made
  * next to it, and keeps its own text while the owner types, so a refused value never jumps back mid-word.
  */
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { WORDS } from "@/lib/slides/builder-words";
+import { findPlace, placeOf, type Place } from "./focus";
 
 /** A change the editor tried: null when it was made, or the reason it was not. */
 export type Tried = string | null;
+
+/** The editor's way to say something to screen readers, for fields that find a problem before any change is tried. */
+export const AnnounceContext = createContext<(text: string) => void>(() => {});
 
 export function Problem({ id, text }: { id: string; text: string | null }) {
   return text ? <p className="sb-problem" id={id}>{text}</p> : null;
@@ -27,6 +31,7 @@ export function NumberField({ label, value, onCommit, disabled, help, min, max, 
   decimal?: boolean;
 }) {
   const id = useId();
+  const announce = useContext(AnnounceContext);
   const [text, setText] = useState(String(value));
   const [problem, setProblem] = useState<string | null>(null);
   const editing = useRef(false);
@@ -37,7 +42,9 @@ export function NumberField({ label, value, onCommit, disabled, help, min, max, 
     if (trimmed === String(value)) { setProblem(null); return; }
     const number = Number(trimmed);
     if (decimal ? !/^-?\d+(?:\.\d+)?$/.test(trimmed) || !Number.isFinite(number) : !/^-?\d+$/.test(trimmed) || !Number.isSafeInteger(number)) {
-      setProblem(decimal ? WORDS.refused.number : `${WORDS.refused.whole} ${WORDS.refused.nothing}`);
+      const reason = decimal ? WORDS.refused.number : `${WORDS.refused.whole} ${WORDS.refused.nothing}`;
+      setProblem(reason);
+      announce(`${label}: ${reason}`);
       setText(String(value));
       return;
     }
@@ -143,27 +150,41 @@ export function SwatchField({ legend, value, options, onChoose, field }: {
   </fieldset>;
 }
 
-/** A modal dialog with a heading, made with the browser's own <dialog>, so focus stays inside and Esc closes it. */
-export function Dialog({ open, title, onClose, children, describedBy }: { open: boolean; title: string; onClose: () => void; children: ReactNode; describedBy?: string }) {
+/**
+ * A modal dialog with a heading, made with the browser's own <dialog>, so focus stays inside and Esc closes it. It has
+ * a live region of its own (`data-dialog-live`), since screen readers hear only the dialog while it is open; the
+ * editor's announcements go there too. A dialog with its own status line passes `live={false}`.
+ *
+ * On closing, focus goes back to the control that opened it, or, when that control was drawn again or went away, to
+ * the same control drawn again or the nearest one (./focus.ts).
+ */
+export function Dialog({ open, title, onClose, children, describedBy, live = true }: { open: boolean; title: string; onClose: () => void; children: ReactNode; describedBy?: string; live?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const headingId = useId();
-  const returnTo = useRef<HTMLElement | null>(null);
+  const returnTo = useRef<Place | null>(null);
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
     if (open && !dialog.open) {
-      returnTo.current = document.activeElement as HTMLElement | null;
+      const active = document.activeElement;
+      returnTo.current = active instanceof HTMLElement && active !== document.body ? placeOf(active) : null;
       dialog.showModal();
     } else if (!open && dialog.open) {
       dialog.close();
     }
   }, [open]);
   return <dialog ref={ref} className="sb-dialog" aria-labelledby={headingId} aria-describedby={describedBy}
-    onClose={() => { onClose(); const back = returnTo.current; if (back && back.isConnected) back.focus(); }}
+    onClose={() => {
+      onClose();
+      const back = returnTo.current;
+      // The control may be drawn again by the change the dialog made, so look once the page has caught up.
+      if (back) window.setTimeout(() => { if (document.activeElement === document.body || !document.activeElement?.isConnected || document.activeElement === back.node) findPlace(back)?.focus(); }, 0);
+    }}
     onCancel={event => { event.preventDefault(); onClose(); }}>
     {open ? <>
       <h2 id={headingId}>{title}</h2>
       {children}
+      {live ? <div className="sr-only" aria-live="polite" aria-atomic="true" data-dialog-live /> : null}
     </> : null}
   </dialog>;
 }
@@ -174,7 +195,10 @@ export type MenuItem = { label: string; onSelect: () => void; disabled?: boolean
  * A button that opens a short menu. Arrow keys move through the items, Enter chooses, Esc closes and returns to the
  * button.
  */
-export function MenuButton({ label, items, className }: { label: string; items: MenuItem[]; className?: string }) {
+export function MenuButton({ label, items, className, focusKey }: { label: string; items: MenuItem[]; className?: string;
+  /** Names the button for ./focus.ts, so focus finds it again when its part is drawn again elsewhere. */
+  focusKey?: string;
+}) {
   const [open, setOpen] = useState(false);
   const id = useId();
   const button = useRef<HTMLButtonElement>(null);
@@ -205,7 +229,7 @@ export function MenuButton({ label, items, className }: { label: string; items: 
     else if (event.key === "Tab") { close(false); }
   };
   return <div className={`sb-menu ${className ?? ""}`}>
-    <button ref={button} type="button" className="sb-button sb-menu-button" aria-haspopup="menu" aria-expanded={open} aria-controls={open ? id : undefined}
+    <button ref={button} type="button" className="sb-button sb-menu-button" data-focus-key={focusKey} aria-haspopup="menu" aria-expanded={open} aria-controls={open ? id : undefined}
       onClick={() => setOpen(value => !value)}
       onKeyDown={event => { if (event.key === "ArrowDown" && !open) { event.preventDefault(); setOpen(true); } }}>
       <span aria-hidden="true">More</span><span className="sr-only">{label}</span>

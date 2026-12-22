@@ -113,8 +113,8 @@ function ActionFields({ api, object, action, r, a, branch, count, rule }: {
     {action.do === "switch-value" ? <SelectField label={A.value} value={action.value} options={valueOptions(course.values.filter(entry => entry.type === "yes-no"))}
       onChoose={id => set({ do: "switch-value", value: id })} /> : null}
     <div className="sb-row">
-      <button type="button" className="sb-button sb-small" disabled={a === 0} aria-label={`${A.moveUp}: ${short}`} onClick={() => rule({ op: "move-action", rule: r, branch, index: a, by: -1 })}>{A.moveUp}</button>
-      <button type="button" className="sb-button sb-small" disabled={a === count - 1} aria-label={`${A.moveDown}: ${short}`} onClick={() => rule({ op: "move-action", rule: r, branch, index: a, by: 1 })}>{A.moveDown}</button>
+      <button type="button" className="sb-button sb-small" aria-disabled={a === 0 || undefined} aria-label={`${A.moveUp}: ${short}`} onClick={() => { if (a > 0) rule({ op: "move-action", rule: r, branch, index: a, by: -1 }); }}>{A.moveUp}</button>
+      <button type="button" className="sb-button sb-small" aria-disabled={a === count - 1 || undefined} aria-label={`${A.moveDown}: ${short}`} onClick={() => { if (a < count - 1) rule({ op: "move-action", rule: r, branch, index: a, by: 1 }); }}>{A.moveDown}</button>
       <button type="button" className="sb-button sb-small" aria-label={`${A.remove}: ${short}`} onClick={() => rule({ op: "remove-action", rule: r, branch, index: a })}>{A.remove}</button>
     </div>
   </fieldset>;

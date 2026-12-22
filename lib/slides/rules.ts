@@ -28,7 +28,11 @@ const objectsOf = (slide: Slide): SlideObject[] => [...slide.objects, ...slide.p
 export const actionObjects = (slide: Slide) => objectsOf(slide).filter(object => object.kind !== "title");
 /** The objects with looks of their own. */
 export const lookedObjects = (slide: Slide) => objectsOf(slide).filter(object => object.looks?.length);
-const hasNarration = (slide: Slide) => Boolean(slide.narration || slide.panels.some(panel => panel.narration));
+/** Whether "Play narration" has something to play for this button: its panel's narration, or else the slide's. */
+const hasNarration = (slide: Slide, self?: string) => {
+  const home = self ? slide.panels.find(panel => panel.objects.some(object => object.id === self)) : undefined;
+  return Boolean(home?.narration ?? slide.narration);
+};
 
 /** A value's start, by kind. */
 export const startOf = (type: Value["type"]): Scalar => (type === "yes-no" ? false : type === "number" ? 0 : WORDS.starter.valueText);
@@ -52,7 +56,7 @@ export function defaultAction(kind: ActionKind, course: SlideCourse, slide: Slid
     case "set-value": { const value = values()[0]; return value ? { do: "set-value", value: value.id, to: value.start } : null; }
     case "add-to-value": { const value = values("number")[0]; return value ? { do: "add-to-value", value: value.id, amount: 1 } : null; }
     case "switch-value": { const value = values("yes-no")[0]; return value ? { do: "switch-value", value: value.id } : null; }
-    case "play-narration": return hasNarration(slide) ? { do: "play-narration" } : null;
+    case "play-narration": return hasNarration(slide, self) ? { do: "play-narration" } : null;
   }
 }
 

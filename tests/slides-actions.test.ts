@@ -149,7 +149,7 @@ describe("the actions editor", () => {
     // Type checks come from the format: a text value cannot be "at least", and a number value cannot be set to words.
     expect(refused(course, { do: "rules", slide: SLIDE, object: id, edit: { op: "set-test", rule: 0, index: 0, test: { value: "vchoice001", is: "at-least", to: 2 } } })).toMatch(/number value/);
     expect(refused(course, { do: "rules", slide: SLIDE, object: id, edit: { op: "set-action", rule: 0, branch: "then", index: 0, action: { do: "set-value", value: "vopened001", to: "many" } } })).toMatch(/is not/);
-    expect(refused(course, { do: "rules", slide: SLIDE, object: id, edit: { op: "set-action", rule: 0, branch: "then", index: 0, action: { do: "play-narration" } } })).toMatch(/plays narration/);
+    expect(refused(course, { do: "rules", slide: SLIDE, object: id, edit: { op: "set-action", rule: 0, branch: "then", index: 0, action: { do: "play-narration" } } })).toMatch(/plays the slide's narration, and this slide has none/);
   });
 
   it("says every rule in plain words", () => {

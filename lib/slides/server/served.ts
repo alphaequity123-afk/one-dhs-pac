@@ -37,7 +37,7 @@ export type Served = { html: string; headers: Record<string, string> };
 /** The page, and the headers that go with it: the one inline script (the course) is allowed by its hash alone. */
 export async function servedPage(course: SlideCourse, src: (item: MediaItem) => string, preview?: PageOptions["preview"]): Promise<Served> {
   const captions = await captionFiles(course);
-  const learner = learnerCopy(course, item => captions.get(item.id), src);
+  const learner = learnerCopy(course, item => captions.get(item.id), src, "leave-out");
   const inline = courseData(learner);
   const html = playerPage({ course: learner, site: IN_SITE, scorm: false, assets: "/", data: { inline }, ...(preview ? { preview } : {}) });
   const hash = createHash("sha256").update(inline).digest("base64");

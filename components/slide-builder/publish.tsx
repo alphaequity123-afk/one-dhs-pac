@@ -10,6 +10,7 @@ import { useCallback, useEffect, useId, useState } from "react";
 import { WORDS } from "@/lib/slides/builder-words";
 import { PACKAGE_WARNING_BYTES, type CheckItem } from "@/lib/slides/checks";
 import { CheckList } from "./check";
+import type { Saving } from "./editor";
 import { Dialog } from "./fields";
 
 const P = WORDS.publish;
@@ -20,8 +21,8 @@ const when = (iso: string) => new Date(iso).toLocaleString("en-US", { dateStyle:
 
 export function PublishDialog({ open, onClose, courseId, items, measuring, bytes, saveFirst, onGo, announce }: {
   open: boolean; onClose: () => void; courseId: string; items: CheckItem[]; measuring: boolean; bytes: number;
-  /** Saves any changes, then answers the revision the server has, or null when it could not. */
-  saveFirst: () => Promise<number | null>;
+  /** Saves any changes, then answers the revision the server has, or why it could not. */
+  saveFirst: () => Promise<Saving>;
   onGo: (item: CheckItem) => void; announce: (text: string) => void;
 }) {
   const base = `/manage/slide-builder/api/courses/${encodeURIComponent(courseId)}`;
@@ -50,15 +51,16 @@ export function PublishDialog({ open, onClose, courseId, items, measuring, bytes
     if (busy || stops.length || measuring) return;
     setProblems([]);
     setBusy("saving");
-    const revision = await saveFirst();
-    if (revision === null) { setBusy(null); say(P.notSaved); return; }
+    const saving = await saveFirst();
+    if (!("revision" in saving)) { setBusy(null); say(saving.problem); return; }
+    const revision = saving.revision;
     setBusy("publishing");
     try {
       const response = await fetch(`${base}/versions`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ revision }) });
-      const body = await response.json().catch(() => ({})) as { version?: Version; versions?: Version[]; problems?: string[] };
+      const body = await response.json().catch(() => ({})) as { version?: Version; versions?: Version[]; problems?: string[]; renumbered?: number };
       if (!response.ok || !body.version) { setProblems(body.problems ?? []); say(response.status === 409 ? P.notSaved : P.failed); return; }
       setVersions(body.versions ?? []);
-      say(P.published(body.version.number));
+      say(body.renumbered ? `${P.published(body.version.number)} ${P.renumbered(body.renumbered)}` : P.published(body.version.number));
     } catch {
       say(P.failed);
     } finally {
@@ -67,19 +69,25 @@ export function PublishDialog({ open, onClose, courseId, items, measuring, bytes
   };
 
   const showVersion = async (number: number | null) => {
+    const was = shown;
     try {
       const response = await fetch(`${base}/shown`, number === null
         ? { method: "DELETE" }
         : { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ version: number }) });
-      if (!response.ok) throw new Error(String(response.status));
-      const body = await response.json() as { course: { shownVersion: number | null } };
+      const body = await response.json().catch(() => ({})) as { course?: { shownVersion: number | null }; problems?: string[] };
+      if (!response.ok || !body.course) { say(body.problems?.[0] ?? P.failed); return; }
       setShown(body.course.shownVersion);
       say(number === null ? P.stopped : P.shownNow(number));
+      // The button pressed goes away: focus goes to the one that undoes it.
+      window.setTimeout(() => {
+        const next = document.querySelector<HTMLElement>(number === null ? `[data-show="${was}"]` : "[data-stop-showing]");
+        next?.focus();
+      }, 30);
     } catch { say(P.failed); }
   };
 
   const shownVersion = versions?.find(version => version.number === shown);
-  return <Dialog open={open} title={P.title} onClose={onClose} describedBy={statusId}>
+  return <Dialog open={open} title={P.title} onClose={onClose} describedBy={statusId} live={false}>
     <div className="sb-publish">
       <p className="sb-help">{P.checkLead}</p>
       <p id={statusId} role="status" data-publish-status>{busy === "saving" ? P.saving : busy === "publishing" ? P.publishing

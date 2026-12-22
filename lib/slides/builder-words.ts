@@ -35,6 +35,17 @@ export const QUESTION_KIND_NAMES = {
 export const VALUE_KIND_NAMES = { "yes-no": "Yes or no", number: "Number", text: "Short text" } as const;
 
 const plural = (count: number, one: string, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
+
+/** What went from buttons when something was deleted (lib/slides/draft.ts). */
+type Dropped = { actions: number; rules: number };
+/**
+ * ", and 2 actions that went to it, and changed 1 button rule that asked about it", or nothing. A rule changes when
+ * its condition can no longer be true: its "otherwise" actions then always run, or it goes when it has none.
+ */
+const droppedWords = (dropped: Dropped, actionsDid: string, rulesDid: string) => [
+  dropped.actions ? `, and ${plural(dropped.actions, "action")} that ${actionsDid}` : "",
+  dropped.rules ? `, and changed ${plural(dropped.rules, "button rule")} that ${rulesDid}` : "",
+].join("");
 const quoted = (text: string) => `“${text}”`;
 
 export const WORDS = {
@@ -139,6 +150,11 @@ export const WORDS = {
     saving: "Saving…",
     notSaved: "Not saved yet. Trying again.",
     unsaved: "Changes not saved yet",
+    savedAgain: "Saved. Your changes are on the server again.",
+    /** A save the server refused for a reason the owner can fix. The next change saves again. */
+    refusedSave: (problem: string) => `Not saved: ${problem}`,
+    signedOut: "You are signed out, so nothing can be saved. Sign in again in another tab, then make any change here to save.",
+    slugTaken: "Another course already uses this short name: one in your list, a deleted one, or one that still shows its learners a version at it. Choose another short name in the Course tab.",
     undo: "Undo",
     redo: "Redo",
     nothingToUndo: "There is nothing to undo.",
@@ -585,6 +601,8 @@ export const WORDS = {
     stopShowing: "Stop showing in One DSD",
     stopped: "The course no longer shows in One DSD. Its address now answers that the page is not found.",
     shownNow: (n: number) => `Version ${n} now shows in One DSD.`,
+    slugTaken: "Another course uses the short name this version was published with. Give this course another short name, publish again, and show the new version.",
+    renumbered: (n: number) => `${n === 1 ? "One slide was" : `${n} slides were`} given a new number in this version, so learners' saved places stay with the slides they belong to.`,
     missing: (n: number) => (n === 1 ? "A file this version names is not there:" : `${n} files this version names are not there:`),
     close: "Close",
   },
@@ -710,7 +728,7 @@ export const WORDS = {
     addSection: (title: string) => `Added section ${quoted(title)}`,
     renameSection: (title: string) => `Renamed the section to ${quoted(title)}`,
     moveSection: (title: string, up: boolean) => `Moved section ${quoted(title)} ${up ? "up" : "down"}`,
-    deleteSection: (title: string) => `Deleted section ${quoted(title)}. Undo is available`,
+    deleteSection: (title: string, dropped: Dropped) => `Deleted section ${quoted(title)}${droppedWords(dropped, "went to its slides", "asked about its slides")}. Undo is available`,
     addSlide: (title: string, design: string) => `Added slide ${quoted(title)} (${design})`,
     renameSlide: (title: string) => `Slide title changed to ${quoted(title)}`,
     duplicateSlides: (n: number) => n === 1 ? "Duplicated the slide" : `Duplicated ${plural(n, "slide")}`,
@@ -719,13 +737,13 @@ export const WORDS = {
     changeDesign: (n: number, design: string) => `${n === 1 ? "Design" : `Design of ${plural(n, "slide")}`} changed to ${design}`,
     resetDesign: (design: string) => `Reset the slide to the ${design} design`,
     background: (name: string) => `Background changed to ${name}`,
-    deleteSlides: (n: number, title: string, actions: number) => `Deleted ${n === 1 ? `slide ${quoted(title)}` : plural(n, "slide")}${actions ? `, and ${plural(actions, "action")} that went to ${n === 1 ? "it" : "them"}` : ""}. Undo is available`,
+    deleteSlides: (n: number, title: string, dropped: Dropped) => `Deleted ${n === 1 ? `slide ${quoted(title)}` : plural(n, "slide")}${droppedWords(dropped, `went to ${n === 1 ? "it" : "them"}`, `asked about ${n === 1 ? "it" : "them"}`)}. Undo is available`,
     added: (object: Named) => `Added ${object.name}`,
     moved: (object: Named, x: number, y: number) => `${object.name} moved to ${x}, ${y}`,
     movedMany: (n: number) => `Moved ${plural(n, "object")}`,
     resized: (object: Named, w: number, h: number) => `${object.name} resized to ${w} by ${h}`,
     resizedMany: (n: number) => `Resized ${plural(n, "object")}`,
-    deleted: (objects: Named[], actions: number) => `Deleted ${objects.length === 1 ? objects[0].name : plural(objects.length, "object")}${actions ? `, and ${plural(actions, "action")} that used ${objects.length === 1 ? "it" : "them"}` : ""}. Undo is available`,
+    deleted: (objects: Named[], dropped: Dropped) => `Deleted ${objects.length === 1 ? objects[0].name : plural(objects.length, "object")}${droppedWords(dropped, `used ${objects.length === 1 ? "it" : "them"}`, `asked about ${objects.length === 1 ? "it" : "them"}`)}. Undo is available`,
     duplicated: (objects: Named[]) => `Duplicated ${objects.length === 1 ? objects[0].name : plural(objects.length, "object")}`,
     forward: (object: Named) => `${object.name} brought forward`,
     back: (object: Named) => `${object.name} sent back`,
@@ -738,10 +756,10 @@ export const WORDS = {
     cards: (object: Named) => `${object.name}: cards changed`,
     lookAdded: (object: Named) => `${object.name}: look added`,
     lookChanged: (object: Named) => `${object.name}: look changed`,
-    lookRemoved: (object: Named) => `${object.name}: look removed`,
+    lookRemoved: (object: Named, dropped: Dropped = { actions: 0, rules: 0 }) => `${object.name}: look removed${droppedWords(dropped, "changed to it", "used it")}`,
     addPanel: (name: string) => `Added ${name}`,
     editPanel: (name: string) => `${name} changed`,
-    deletePanel: (name: string, actions: number) => `Deleted ${name}${actions ? `, and ${plural(actions, "action")} that opened it` : ""}. Undo is available`,
+    deletePanel: (name: string, dropped: Dropped) => `Deleted ${name}${droppedWords(dropped, "opened it", "asked about it")}. Undo is available`,
     openedBy: (panel: string, button: string | null) => button ? `${panel} is opened by ${button}` : `${panel} is opened by no button`,
     readingMoved: (object: Named, place: number) => `${object.name} is now number ${place} in the reading order`,
     readingAutomatic: "The slide uses the automatic reading order",
@@ -760,6 +778,7 @@ export const WORDS = {
     extra: (title: string, on: boolean) => on ? `Slide ${quoted(title)} is now an extra slide` : `Slide ${quoted(title)} is back on the main path`,
     narrationAdded: (where: string) => `Added narration for ${where}`,
     narrationChanged: (where: string) => `Narration for ${where} changed`,
+    narrationRetimed: (where: string, objects: number, sentences: number) => `Narration for ${where} changed. It has ${plural(sentences, "sentence")}, so ${plural(objects, "object")} timed later now ${objects === 1 ? "appears" : "appear"} at sentence ${sentences}`,
     narrationRemoved: (where: string, timed: number) => `Removed the narration for ${where}${timed ? `, and the timing of ${plural(timed, "object")}` : ""}. Undo is available`,
     captionsMade: (n: number) => `Made ${plural(n, "caption")} from the script`,
     captionsImported: (n: number) => `Imported ${plural(n, "caption")}`,

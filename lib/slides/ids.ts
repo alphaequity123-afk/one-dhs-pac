@@ -79,3 +79,55 @@ export function collectIds(value: unknown, path: (string | number)[] = []): { id
 export function takeSlideNumber(course: { nextNumber: number }): { number: number; nextNumber: number } {
   return { number: course.nextNumber, nextNumber: course.nextNumber + 1 };
 }
+
+type Numbered = { nextNumber: number; sections: readonly { slides: readonly { id: string; number: number }[] }[] };
+
+/**
+ * The slide numbers a new version is published with, so a learner's saved progress (kept by slide number) always
+ * points at the same slide from one version to the next.
+ *
+ * Undo, opening an older course file or bringing back a safety copy can bring back an earlier `nextNumber`, and a slide
+ * added after that would be handed a number an earlier version already gave another slide. So, against every version
+ * published before (oldest first):
+ * - a slide published before keeps the number it had then;
+ * - any other slide keeps its own number unless an earlier version gave that number to a different slide, and then
+ *   takes a number above every number handed out so far.
+ *
+ * Answers the course unchanged when every number already agrees, and otherwise a copy with the numbers and
+ * `nextNumber` changed.
+ */
+export function keepPublishedNumbers<T extends Numbered>(course: T, earlier: readonly Numbered[]): T {
+  const numberOf = new Map<string, number>();
+  const ownerOf = new Map<number, string>();
+  let next = course.nextNumber;
+  for (const version of earlier) {
+    next = Math.max(next, version.nextNumber);
+    for (const section of version.sections) for (const slide of section.slides) {
+      numberOf.set(slide.id, slide.number);
+      ownerOf.set(slide.number, slide.id);
+      next = Math.max(next, slide.number + 1);
+    }
+  }
+  const slides = course.sections.flatMap(section => section.slides);
+  for (const slide of slides) next = Math.max(next, slide.number + 1);
+  const given = new Map<string, number>();
+  const taken = new Set<number>();
+  // Slides published before come first, so they keep their numbers whatever else changed.
+  for (const slide of slides) {
+    const before = numberOf.get(slide.id);
+    if (before !== undefined && !taken.has(before)) { given.set(slide.id, before); taken.add(before); }
+  }
+  for (const slide of slides) {
+    if (given.has(slide.id)) continue;
+    const owner = ownerOf.get(slide.number);
+    const number = !taken.has(slide.number) && (owner === undefined || owner === slide.id) ? slide.number : next++;
+    given.set(slide.id, number);
+    taken.add(number);
+  }
+  if (slides.every(slide => given.get(slide.id) === slide.number)) return course;
+  return {
+    ...course,
+    nextNumber: Math.max(next, ...[...taken].map(number => number + 1)),
+    sections: course.sections.map(section => ({ ...section, slides: section.slides.map(slide => ({ ...slide, number: given.get(slide.id)! })) })),
+  };
+}

@@ -20,8 +20,8 @@ export function QuestionFields({ api, object }: { api: EditorApi; object: Questi
   const edit = (next: QuestionEdit) => change({ do: "question", slide: slide.id, object: object.id, edit: next });
   const type = (next: QuestionEdit, field: string) => typed({ do: "question", slide: slide.id, object: object.id, edit: next }, `${field}:${object.id}`);
   const row = (label: string, index: number, count: number, up: () => void, down: () => void, remove: () => void, removeWord: string) => <div className="sb-row">
-    <button type="button" className="sb-button sb-small" disabled={index === 0} aria-label={`${P.moveUp}: ${label}`} onClick={up}>{P.moveUp}</button>
-    <button type="button" className="sb-button sb-small" disabled={index === count - 1} aria-label={`${P.moveDown}: ${label}`} onClick={down}>{P.moveDown}</button>
+    <button type="button" className="sb-button sb-small" aria-disabled={index === 0 || undefined} aria-label={`${P.moveUp}: ${label}`} onClick={() => { if (index > 0) up(); }}>{P.moveUp}</button>
+    <button type="button" className="sb-button sb-small" aria-disabled={index === count - 1 || undefined} aria-label={`${P.moveDown}: ${label}`} onClick={() => { if (index < count - 1) down(); }}>{P.moveDown}</button>
     <button type="button" className="sb-button sb-small" onClick={remove}>{removeWord}</button>
   </div>;
   return <>

@@ -62,16 +62,24 @@ const decoder = new TextDecoder();
 /**
  * The learner's copy of a course: author notes left out, each file at `src(item)`, and the cues of captions kept in a
  * file read from that file's bytes.
+ *
+ * A package must hold every caption, so a missing or unreadable captions file stops it. The pages the application
+ * serves pass `missing: "leave-out"`: those captions are left out and the course still opens (the Check lists
+ * captions that are missing).
  */
-export function learnerCopy(course: SlideCourse, bytes: (item: MediaItem) => Uint8Array | undefined, src: (item: MediaItem) => string = packagedName): LearnerCourse {
+export function learnerCopy(course: SlideCourse, bytes: (item: MediaItem) => Uint8Array | undefined, src: (item: MediaItem) => string = packagedName, missing: "stop" | "leave-out" = "stop"): LearnerCourse {
   return learnerCourse(course, {
     src,
     cues: item => {
       const data = bytes(item);
-      if (!data) throw new Error(`The captions file ${item.src} for ${item.id} is not there.`);
+      if (!data) {
+        if (missing === "leave-out") return undefined;
+        throw new Error(`The captions file ${item.src} for ${item.id} is not there.`);
+      }
       try {
         return readVtt(decoder.decode(data));
       } catch (error) {
+        if (missing === "leave-out") return undefined;
         throw new Error(`The captions file ${item.src} for ${item.id} could not be read. ${(error as Error).message}`);
       }
     },

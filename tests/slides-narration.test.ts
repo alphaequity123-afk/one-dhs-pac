@@ -172,7 +172,11 @@ describe("timing objects to sentences", () => {
     course = timed.course;
     expect(locate(findSlide(course, SLIDE)!.slide, "c4hidden01")!.object.cue).toBe(3);
     expect(refused(course, { do: "edit-object", slide: SLIDE, object: "c4hidden01", patch: { cue: 5 } })).toMatch(/narration has 4 sentences/);
-    expect(refused(course, { do: "narration", slide: SLIDE, script: "Only one sentence now." })).toMatch(/appears at sentence 3/);
+    // A shorter script moves objects timed past its end to its last sentence, and says so; Undo brings them back.
+    const shorter = ok(apply(course, { do: "narration", slide: SLIDE, script: "Only one sentence. And a second." }, options()));
+    expect(shorter.label).toMatch(/It has 2 sentences, so 1 object timed later now appears at sentence 2/);
+    expect(locate(findSlide(shorter.course, SLIDE)!.slide, "c4hidden01")!.object.cue).toBe(2);
+    expect(locate(findSlide(course, SLIDE)!.slide, "c4hidden01")!.object.cue).toBe(3);
 
     const cues = captionsOf(course).cues!;
     const learner = learnerCourse(course, { src: item => item.src ?? "", cues: item => item.cues });

@@ -5,8 +5,8 @@ import { answer, ownerRequest } from "@/lib/slides/server/guard";
 import { setDeleted } from "@/lib/slides/server/store";
 
 /** Brings a deleted course back to the course list. */
-export async function POST(_request: Request, { params }: { params: Promise<{ courseId: string }> }) {
-  const stop = await ownerRequest();
+export async function POST(request: Request, { params }: { params: Promise<{ courseId: string }> }) {
+  const stop = await ownerRequest(request);
   if (stop) return stop;
   if (!databaseConfigured()) return answer({ problems: [WORDS.list.unavailable] }, 503);
   const { courseId } = await params;

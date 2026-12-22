@@ -379,8 +379,8 @@ function checkCourse(course: SlideCourse, context: z.RefinementCtx) {
       if (object.kind === "button") object.when.forEach((rule, r) => {
         const where: Path = [...path, "when", r];
         if (rule.onlyIf) ("all" in rule.onlyIf ? rule.onlyIf.all : rule.onlyIf.any).forEach((entry, t) => checkTest(entry, [...where, "onlyIf", "all" in rule.onlyIf! ? "all" : "any", t]));
-        rule.then.forEach((entry, a) => checkAction(entry, [...where, "then", a]));
-        rule.otherwise?.forEach((entry, a) => checkAction(entry, [...where, "otherwise", a]));
+        rule.then.forEach((entry, a) => checkAction(entry, [...where, "then", a], inPanel));
+        rule.otherwise?.forEach((entry, a) => checkAction(entry, [...where, "otherwise", a], inPanel));
       });
     };
 
@@ -391,7 +391,8 @@ function checkCourse(course: SlideCourse, context: z.RefinementCtx) {
       if (to !== undefined && kindOf(to) !== entry.type) problem(`Value "${entry.name}" is ${article(entry.type)} value, and ${JSON.stringify(to)} is not.`, path);
     };
 
-    function checkAction(entry: Action, path: Path) {
+    /** `home` is the panel the button is in, or null on the slide itself. */
+    function checkAction(entry: Action, path: Path, home: string | null) {
       switch (entry.do) {
         case "show-panel": if (!panels.has(entry.panel)) problem(`The action opens panel ${entry.panel}, which is not on this slide.`, path); break;
         case "go-to": if (entry.slide !== "next" && entry.slide !== "previous" && !slideIds.has(entry.slide)) problem(`The action goes to slide ${entry.slide}, which is not in the course.`, path); break;
@@ -409,7 +410,8 @@ function checkCourse(course: SlideCourse, context: z.RefinementCtx) {
         case "set-value": valueRule(entry.value, path, undefined, entry.to); break;
         case "add-to-value": valueRule(entry.value, path, ["number"]); break;
         case "switch-value": valueRule(entry.value, path, ["yes-no"]); break;
-        case "play-narration": if (!item.narration && !item.panels.some(p => p.narration)) problem("The action plays narration, and this slide has none.", path); break;
+        // It plays the narration where its button is: the panel's own, or else the slide's.
+        case "play-narration": if (!item.narration && !(home !== null && panels.get(home)?.narration)) problem(home === null ? "The action plays the slide's narration, and this slide has none. A button in a panel with narration can play the panel's." : "The action plays narration, and neither this panel nor its slide has any.", path); break;
         case "close-panel": break;
       }
     }

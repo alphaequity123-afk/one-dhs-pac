@@ -14,7 +14,7 @@ const ownerMedia = (src: string) => (src.startsWith("bucket:") ? `/manage/slide-
  * ?view=reading. The player keeps the visit in memory only, so a preview never changes a place saved in this browser.
  */
 export async function GET(request: Request, { params }: Context) {
-  const stop = await ownerRequest();
+  const stop = await ownerRequest(request);
   if (stop) return stop;
   const none = new Response(null, { status: 404, headers: NO_STORE });
   if (!databaseConfigured()) return none;

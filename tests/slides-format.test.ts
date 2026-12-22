@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { captionsFromScript, readVtt } from "../lib/slides/captions";
 import { DESIGN_IDS, DESIGNS } from "../lib/slides/designs";
 import { collectIds, ID_PATTERN, isId, newId, takeSlideNumber } from "../lib/slides/ids";
-import { isAllowedLink, parseMarks, runsText, writeMarks } from "../lib/slides/inline";
+import { isAllowedLink, parseMarks, runsText, writeMarks, type Run } from "../lib/slides/inline";
 import { learnerCourse } from "../lib/slides/learner";
 import { contrast, lookCss, STAGE, SWATCH, textPairs, TITLE_BAR } from "../lib/slides/look";
 import { openSlideFile, upgradeSlideFile } from "../lib/slides/migrate";
@@ -190,6 +190,38 @@ describe("text marks", () => {
     expect(runsText(runs)).toBe("Use Next or Contents, then the Learn page or DHS.");
   });
 
+  it("writes bold inside italic, italic inside bold and both at once so they read back the same", () => {
+    const cases: Run[][] = [
+      [{ text: "it ", em: true }, { text: "bold", strong: true, em: true }, { text: " it", em: true }],
+      [{ text: "a ", strong: true }, { text: "b", strong: true, em: true }, { text: " c", strong: true }],
+      [{ text: "both", strong: true, em: true }, { text: " then italic", em: true }],
+      [{ text: "bold ", strong: true }, { text: "and italic", strong: true, em: true }],
+      [{ text: "italic", em: true }, { text: "bold", strong: true }],
+      [{ text: "both", strong: true, em: true }],
+      [{ text: "x", em: true }, { text: "linked", em: true, href: "/learn" }, { text: "y", em: true }],
+    ];
+    for (const runs of cases) expect(parseMarks(writeMarks(runs)), writeMarks(runs)).toEqual(runs);
+    expect(parseMarks("***bold** then italic*")).toEqual([{ text: "bold", strong: true, em: true }, { text: " then italic", em: true }]);
+    expect(parseMarks("**bold *and italic***")).toEqual([{ text: "bold ", strong: true }, { text: "and italic", strong: true, em: true }]);
+    expect(parseMarks("*a***b**")).toEqual([{ text: "a", em: true }, { text: "b", strong: true }]);
+  });
+
+  it("never writes words that read back with stray stars or changed words, whatever the runs", () => {
+    // A fixed sequence of made-up runs: every mix of bold, italic and links, side by side.
+    let seed = 7;
+    const next = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+    for (let n = 0; n < 3000; n++) {
+      const runs: Run[] = Array.from({ length: 1 + Math.floor(next() * 5) }, () => ({
+        text: ["a", "bc", " d", "e f", "g "][Math.floor(next() * 5)],
+        ...(next() < 0.5 ? { strong: true as const } : {}),
+        ...(next() < 0.5 ? { em: true as const } : {}),
+        ...(next() < 0.1 ? { href: "/learn" } : {}),
+      }));
+      const back = parseMarks(writeMarks(runs));
+      expect(runsText(back)).toBe(runsText(runs));
+    }
+  });
+
   it("keeps marks that are not closed, and escaped marks, as characters", () => {
     expect(parseMarks("2 * 3 and **open")).toEqual([{ text: "2 * 3 and **open" }]);
     expect(parseMarks("a \\*star\\* and \\[box]")).toEqual([{ text: "a *star* and [box]" }]);
@@ -234,5 +266,22 @@ describe("the learner's copy of a course", () => {
     expect(learner.sections[1].slides[2].narration).not.toHaveProperty("starts");
     expect(look.panels[0].narration!.starts).toEqual([0]);
     expect(captionsFromScript("One. Two.", 2).length).toBe(2);
+  });
+});
+
+describe("the sample course in docs/slide-courses", () => {
+  it("opens, has a panel, a button rule that asks about a value, and an optional practice question, and the check finds nothing", async () => {
+    const { openCourse } = await import("../lib/slides/draft");
+    const { runChecks } = await import("../lib/slides/checks");
+    const opened = openCourse(readFileSync(join(__dirname, "../docs/slide-courses/clear-team-check-ins.slides.json"), "utf8"));
+    if (!opened.ok) throw new Error(opened.problems.join("\n"));
+    const course = opened.course;
+    const slides = course.sections.flatMap(section => section.slides);
+    expect(slides.length).toBeGreaterThanOrEqual(4);
+    expect(slides.some(slide => slide.panels.length > 0)).toBe(true);
+    const rules = slides.flatMap(slide => slide.objects).flatMap(object => (object.kind === "button" ? object.when : []));
+    expect(rules.some(rule => rule.onlyIf && JSON.stringify(rule.onlyIf).includes('"value"') && rule.otherwise)).toBe(true);
+    expect(slides.flatMap(slide => slide.objects).some(object => object.kind === "question")).toBe(true);
+    expect(runChecks(course, { overflow: [] })).toEqual([]);
   });
 });

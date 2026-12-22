@@ -53,6 +53,57 @@ the Media library follow in a later round. So does moving the Course builder beh
 - whether a missing picture description should stop publishing or only warn;
 - whether narration should play by itself on each new slide once a learner has chosen to hear it.
 
+## What is built, and what comes next
+
+**Built.** All four steps of the Slide builder are in place in One DSD, behind the owner sign-in, out of every menu,
+and absent from One DHS. `docs/SLIDE-BUILDER.md` describes each screen and handler.
+
+1. **The course format and the learner player.** Slide view, and a reading view for phones and large text with
+   nothing scrolling sideways. Panels and dialogs, looks, values and rules on buttons, narration with captions and
+   the full script in text, practice questions (choose one, choose all, sort) that are always optional and never
+   scored, Contents, Settings, and "pick up where you left off".
+2. **The editor.** A course list (start new, from a course file, from a slide script, or as a copy; delete and restore),
+   the course map, a canvas that works by keyboard as well as by mouse, the eight tabs beside it, Undo and Redo, and
+   saving with a check for a newer copy and a safety copy in the browser. Uploads go to the media bucket.
+3. **Buttons, narration and practice.** Rules in plain sentences, captions made from the script and timed by
+   sentence, objects that appear at a sentence, and the practice question editor.
+4. **Preview, Check and Publish.** Preview at five sizes in both views, the Check before publishing, numbered versions
+   that never change, the web copy and the TrainLink file (SCORM 1.2, completion only, no score) for each version, and
+   "Show in One DSD" at an unlisted address.
+
+**The last round of fixes** made these safer and calmer:
+
+- a slide keeps its number from one published version to the next, so saved progress always points at the right
+  slide, and the editor never hands out a number twice after Undo or opening a file;
+- deleting a slide, object, panel, look or narration tidies the rules that used it, and says what went;
+- a button in a panel plays that panel's narration; shorter scripts move timed objects to the last sentence;
+- the focus stays in place after deleting, moving, renaming, showing and stopping, and inside dialogs announcements
+  are read where the owner is;
+- a save the server refuses says why ("Not saved: …"), a short name can belong to only one course, and changing
+  requests from another site are refused;
+- words typed with bold, italic and links are read back without losing or changing a word; a missing captions file
+  no longer takes down the learner page.
+
+**A sample course** is in `docs/slide-courses/clear-team-check-ins.slides.json`: five slides on running a team
+check-in, with a panel, a value and a rule that asks about it, an optional practice question and a summary. Open it
+with "Open a course file".
+
+**How it was checked.** Unit tests for the format, every change, rules, narration, checks, packages, routes and the
+migration; and browser checks that start the application with a throwaway database: the builder by keyboard and by
+mouse, publishing and showing, the learner player, both packages in the stand-in learning system, and one keyboard
+walk from an empty list to a published course and a learner reaching its end (`scripts/slides/check-walk.mjs`). axe
+finds nothing on the editor, the preview, the Publish dialog or any learner page.
+
+**What comes next.**
+
+1. The owner's choices in section 15, above all names, whether missing descriptions stop publishing, and narration.
+2. The first real slide course: the slide version of the Equity Analysis Toolkit, brought in from its slide-by-slide
+   script, with your own narration recorded slide by slide.
+3. Review (section 9), then the Course library (section 10) and the Media library (section 11).
+4. Moving the Course builder behind the owner sign-in (section 12).
+5. Small things noticed while checking: the course map column is narrow on a laptop screen, so long slide titles wrap
+   over several lines; and the selection outline on the canvas sits over the first letter of words at a box's edge.
+
 ---
 
 ## 1. Decisions this design follows

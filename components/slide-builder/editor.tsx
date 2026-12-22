@@ -20,11 +20,15 @@ import { Canvas } from "./canvas";
 import { CheckPanel, useOverflow } from "./check";
 import type { EditorApi, TabId } from "./context";
 import { CourseMap } from "./course-map";
-import { Dialog, type Tried } from "./fields";
+import { AnnounceContext, Dialog, type Tried } from "./fields";
+import { sayInDialog, useFocusKeeper } from "./focus";
 import { PublishDialog } from "./publish";
 import { SidePanel } from "./side";
 
-type SaveState = "saved" | "waiting" | "saving" | "error" | "conflict";
+/** What saving before the preview or publishing came to: the revision the server has, or why it could not save. */
+export type Saving = { revision: number } | { problem: string };
+
+type SaveState = "saved" | "waiting" | "saving" | "error" | "refused" | "conflict";
 
 const safetyKey = (id: string) => `slide-builder-safety:${id}`;
 const mediaAddress = (src: string) => (src.startsWith("bucket:") ? `/manage/slide-builder/api/media/${src.slice("bucket:".length)}` : src);
@@ -56,11 +60,19 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
   const [safety, setSafety] = useState<SlideCourse | null>(null);
   const used = useRef(new Set<string>());
   const lastProblem = useRef<string | null>(null);
+  // The lowest number a new slide may take: it never goes down in this visit, even when Undo takes slides away, so a
+  // number once given is not given to another slide (learners' saved places are kept by slide number).
+  const floor = useRef(initial.nextNumber);
+  const raise = (next: SlideCourse) => { floor.current = Math.max(floor.current, next.nextNumber); };
+  const rootRef = useRef<HTMLDivElement>(null);
+  useFocusKeeper(rootRef);
 
-  // What is announced: set to empty first, so the same words said twice are read twice.
+  // What is announced: set to empty first, so the same words said twice are read twice. While a dialog is open, its
+  // own live region says it too, since screen readers hear only the dialog.
   const announce = useCallback((text: string) => {
     setLive("");
     window.setTimeout(() => setLive(text), 30);
+    sayInDialog(text);
   }, []);
 
   const found = findSlide(course, slideId) ?? findSlide(course, allSlides(course)[0].id)!;
@@ -92,8 +104,9 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
 
   const change = useCallback((next: Change): Tried => {
     const current = historyRef.current;
-    const result = apply(current.course, next, { used: used.current });
+    const result = apply(current.course, next, { used: used.current, nextNumber: floor.current });
     if (!result.ok) { announce(result.problem); return result.problem; }
+    raise(result.course);
     setHistory(record(seal(current), result.course, result.label));
     announce(result.label);
     afterChange(next, result.created, result.select);
@@ -103,14 +116,19 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
 
   const typed = useCallback((next: Change, field: string): Tried => {
     const current = historyRef.current;
-    const result = apply(current.course, next, { used: used.current });
+    // Each keystroke in one field is applied to the course as it was before the typing began, so what one keystroke
+    // changed in passing (an object's sentence, when the script was shorter for a moment) comes back with the next.
+    const merging = current.merge === field && current.past.length > 0;
+    const base = merging ? current.past[current.past.length - 1].course : current.course;
+    const result = apply(base, next, { used: used.current, nextNumber: floor.current });
     if (!result.ok) {
       if (lastProblem.current !== result.problem) announce(result.problem);
       lastProblem.current = result.problem;
       return result.problem;
     }
     lastProblem.current = null;
-    setHistory(record(current.merge === field ? current : seal(current), result.course, result.label, field));
+    raise(result.course);
+    setHistory(record(merging ? current : seal(current), result.course, result.label, field));
     return null;
   }, [announce, setHistory]);
 
@@ -141,10 +159,21 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
   const timer = useRef<number | undefined>(undefined);
   const holding = useRef(false);
 
+  // Why the server last refused to save (a short name another course uses, or signed out), and the course it refused.
+  // A refused course is not sent again; the next change is.
+  const [refusal, setRefusal] = useState<string | null>(null);
+  const refused = useRef<SlideCourse | null>(null);
+  // What the last failure said, so a failure is announced once and its end once.
+  const failure = useRef<string | null>(null);
+  const keepSafety = useCallback((kept: SlideCourse) => {
+    try { window.localStorage.setItem(safetyKey(courseId), JSON.stringify({ revision: revision.current, file: fileText(kept) })); } catch { /* storage full or off */ }
+  }, [courseId]);
+
   const save = useCallback(async (overRevision?: number) => {
     if (saving.current || (holding.current && overRevision === undefined)) return;
     const sending = historyRef.current.course;
     if (sending === saved.current && overRevision === undefined) { setSaveState("saved"); return; }
+    if (sending === refused.current && overRevision === undefined) return;
     saving.current = true;
     setSaveState("saving");
     let again = false;
@@ -160,32 +189,52 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
         setSaveState("conflict");
         return;
       }
+      if (response.status >= 400 && response.status < 500) {
+        // Sending the same course again would be refused again: say why, and wait for a change.
+        const body = await response.json().catch(() => ({})) as { problems?: string[] };
+        const reason = response.status === 401 ? WORDS.editor.signedOut : WORDS.editor.refusedSave(body.problems?.[0] ?? WORDS.list.failed);
+        refused.current = sending;
+        setRefusal(reason);
+        setSaveState("refused");
+        if (failure.current !== reason) announce(reason);
+        failure.current = reason;
+        return;
+      }
       if (!response.ok) throw new Error(String(response.status));
       const body = await response.json() as { revision: number };
       revision.current = body.revision;
       saved.current = sending;
+      refused.current = null;
+      setRefusal(null);
+      if (failure.current) { failure.current = null; announce(WORDS.editor.savedAgain); }
       if (historyRef.current.course === sending) {
         window.localStorage.removeItem(safetyKey(courseId));
         setSaveState("saved");
-      } else again = true;
+      } else {
+        // The course moved on while this was saving: the safety copy now names the revision just saved.
+        keepSafety(historyRef.current.course);
+        again = true;
+      }
     } catch {
       setSaveState("error");
+      if (failure.current !== WORDS.editor.notSaved) announce(WORDS.editor.notSaved);
+      failure.current = WORDS.editor.notSaved;
       window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => { void save(); }, 5000);
     } finally {
       saving.current = false;
     }
     if (again) void save();
-  }, [courseId]);
+  }, [courseId, announce, keepSafety]);
 
   useEffect(() => {
     if (course === saved.current) return;
-    try { window.localStorage.setItem(safetyKey(courseId), JSON.stringify({ revision: revision.current, file: fileText(course) })); } catch { /* storage full or off */ }
+    keepSafety(course);
     if (holding.current) return;
     setSaveState("waiting");
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => { void save(); }, 700);
-  }, [course, courseId, save]);
+  }, [course, keepSafety, save]);
 
   useEffect(() => {
     const leaving = (event: BeforeUnloadEvent) => { if (historyRef.current.course !== saved.current) event.preventDefault(); };
@@ -213,6 +262,7 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
       if (!opened.ok) throw new Error(opened.problems.join(" "));
       revision.current = body.revision;
       saved.current = opened.course;
+      raise(opened.course);
       setHistory(record(seal(historyRef.current), opened.course, WORDS.editor.conflict.openedNewer));
       holding.current = false;
       setConflict(null);
@@ -267,6 +317,19 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
     else if ((key === "z" && event.shiftKey) || key === "y") { event.preventDefault(); redoNow(); }
   };
 
+  // Undo and Redo also work when focus has dropped to the page (after something was deleted), unless a dialog is open.
+  useEffect(() => {
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      if (event.defaultPrevented || !(event.ctrlKey || event.metaKey) || event.target !== document.body) return;
+      if (document.querySelector("dialog[open]")) return;
+      const key = event.key.toLowerCase();
+      if (key === "z" && !event.shiftKey) { event.preventDefault(); undoNow(); }
+      else if ((key === "z" && event.shiftKey) || key === "y") { event.preventDefault(); redoNow(); }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [undoNow, redoNow]);
+
   const focusLater = (selector: string) => window.setTimeout(() => document.querySelector<HTMLElement>(selector)?.focus(), 40);
 
   const learner = useMemo(() => learnerCourse(course, { src: item => mediaAddress(item.src ?? ""), cues: () => undefined }), [course]);
@@ -309,16 +372,17 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
     window.setTimeout(() => focus(0), 30);
   };
 
-  /** Saves any changes now. Answers the revision the server has, or null when the course could not be saved. */
-  const saveFirst = useCallback(async (): Promise<number | null> => {
+  /** Saves any changes now. Answers the revision the server has, or why the course could not be saved. */
+  const saveFirst = useCallback(async (): Promise<Saving> => {
     for (let tries = 0; tries < 50; tries++) {
-      if (holding.current) return null;
-      if (historyRef.current.course === saved.current && !saving.current) return revision.current;
+      if (holding.current) return { problem: WORDS.editor.conflict.body };
+      if (historyRef.current.course === saved.current && !saving.current) return { revision: revision.current };
+      if (historyRef.current.course === refused.current && !saving.current) return { problem: failure.current ?? WORDS.publish.notSaved };
       window.clearTimeout(timer.current);
       if (!saving.current) await save();
       await new Promise(resolve => window.setTimeout(resolve, 100));
     }
-    return null;
+    return { problem: WORDS.publish.notSaved };
   }, [save]);
 
   const previewAddress = `/manage/slide-builder/${encodeURIComponent(courseId)}/preview?slide=${encodeURIComponent(slide.id)}`;
@@ -326,13 +390,16 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
     if (historyRef.current.course === saved.current) return;
     event.preventDefault();
     announce(WORDS.preview.saving);
-    if (await saveFirst() !== null) window.location.assign(previewAddress);
+    const result = await saveFirst();
+    if ("revision" in result) window.location.assign(previewAddress);
+    else announce(result.problem);
   };
 
-  const saveWords = saveState === "saved" ? WORDS.editor.saved : saveState === "saving" ? WORDS.editor.saving : saveState === "error" ? WORDS.editor.notSaved : WORDS.editor.unsaved;
+  const saveWords = saveState === "saved" ? WORDS.editor.saved : saveState === "saving" ? WORDS.editor.saving : saveState === "error" ? WORDS.editor.notSaved
+    : saveState === "refused" && refusal ? refusal : WORDS.editor.unsaved;
   const nextUndo = history.past.at(-1)?.label, nextRedo = history.future[0]?.label;
 
-  return <div id="slide-builder" className="sb-root sb-editor" onKeyDown={onKeyDown}>
+  return <AnnounceContext.Provider value={announce}><div id="slide-builder" ref={rootRef} className="sb-root sb-editor" onKeyDown={onKeyDown}>
     <div className="sb-topbar">
       <p className="sb-back"><Link href="/manage/slide-builder">{WORDS.editor.backToList}</Link></p>
       <h1 className="sb-course-title"><span className="sr-only">{WORDS.editor.courseLabel}: </span>{course.title}</h1>
@@ -359,7 +426,7 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
     {measurer}
 
     <div className="sb-work">
-      <section className="sb-map" aria-labelledby="sb-map-heading">
+      <section className="sb-map" aria-labelledby="sb-map-heading" data-focus-home='[data-slide-button][aria-current="true"]'>
         <CourseMap api={api} slideId={slide.id} />
       </section>
 
@@ -400,11 +467,11 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
       <p id="sb-safety-body">{WORDS.editor.safety.body}</p>
       <div className="sb-row">
         <button type="button" className="sb-button is-primary" onClick={() => {
-          if (safety) setHistory(record(seal(historyRef.current), safety, WORDS.editor.safety.use));
+          if (safety) { raise(safety); setHistory(record(seal(historyRef.current), safety, WORDS.editor.safety.use)); }
           setSafety(null);
         }}>{WORDS.editor.safety.use}</button>
         <button type="button" className="sb-button" onClick={() => { window.localStorage.removeItem(safetyKey(courseId)); setSafety(null); }}>{WORDS.editor.safety.leave}</button>
       </div>
     </Dialog>
-  </div>;
+  </div></AnnounceContext.Provider>;
 }

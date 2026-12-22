@@ -108,10 +108,10 @@ function ObjectGroup({ api, title, objects, panel }: { api: EditorApi; title: st
               <span className="sr-only">{WORDS.objects.select(object.name)}: </span>
               <span aria-hidden="true">{object.name}</span> <span className="sb-kind">({KIND_NAMES[object.kind]})</span>
             </button>
-            <button type="button" className="sb-button sb-small" disabled={index === 0} aria-label={`${WORDS.objects.forward}: ${object.name}`}
-              onClick={() => change({ do: "restack", slide: slide.id, object: object.id, to: "forward" })}>{WORDS.objects.forward}</button>
-            <button type="button" className="sb-button sb-small" disabled={index === frontToBack.length - 1} aria-label={`${WORDS.objects.back}: ${object.name}`}
-              onClick={() => change({ do: "restack", slide: slide.id, object: object.id, to: "back" })}>{WORDS.objects.back}</button>
+            <button type="button" className="sb-button sb-small" aria-disabled={index === 0 || undefined} aria-label={`${WORDS.objects.forward}: ${object.name}`}
+              onClick={() => { if (index > 0) change({ do: "restack", slide: slide.id, object: object.id, to: "forward" }); }}>{WORDS.objects.forward}</button>
+            <button type="button" className="sb-button sb-small" aria-disabled={index === frontToBack.length - 1 || undefined} aria-label={`${WORDS.objects.back}: ${object.name}`}
+              onClick={() => { if (index < frontToBack.length - 1) change({ do: "restack", slide: slide.id, object: object.id, to: "back" }); }}>{WORDS.objects.back}</button>
           </div>
           {chosen && selection.length === 1 ? <div className="sb-object-more">
             <TextField label={WORDS.objects.rename} value={object.name} onType={name => typed({ do: "edit-object", ...at, patch: { name } }, `name:${object.id}`)} onDone={done} />
@@ -219,10 +219,10 @@ function Reading({ api, order }: { api: EditorApi; order: string[] }) {
         return <li key={id}>
           <div className="sb-object-row">
             <span className="sb-reading-name">{object.name} <span className="sb-kind">({KIND_NAMES[object.kind]}{found.panel ? `, ${WORDS.reading.inPanel(found.panel.name)}` : ""})</span></span>
-            <button type="button" className="sb-button sb-small" disabled={index === 0} aria-label={`${WORDS.reading.moveUp}: ${object.name}`}
-              onClick={() => change({ do: "reading-move", slide: slide.id, object: id, by: -1 })}>{WORDS.reading.moveUp}</button>
-            <button type="button" className="sb-button sb-small" disabled={index === order.length - 1} aria-label={`${WORDS.reading.moveDown}: ${object.name}`}
-              onClick={() => change({ do: "reading-move", slide: slide.id, object: id, by: 1 })}>{WORDS.reading.moveDown}</button>
+            <button type="button" className="sb-button sb-small" aria-disabled={index === 0 || undefined} aria-label={`${WORDS.reading.moveUp}: ${object.name}`}
+              onClick={() => { if (index > 0) change({ do: "reading-move", slide: slide.id, object: id, by: -1 }); }}>{WORDS.reading.moveUp}</button>
+            <button type="button" className="sb-button sb-small" aria-disabled={index === order.length - 1 || undefined} aria-label={`${WORDS.reading.moveDown}: ${object.name}`}
+              onClick={() => { if (index < order.length - 1) change({ do: "reading-move", slide: slide.id, object: id, by: 1 }); }}>{WORDS.reading.moveDown}</button>
           </div>
           <CheckField label={`${WORDS.reading.skip}: ${object.name}`} checked={false} onToggle={skip => change({ do: "edit-object", slide: slide.id, object: id, patch: { skip } })} />
           {description(object)}

@@ -164,6 +164,11 @@ export type ApplyOptions = {
   used?: Set<string>;
   /** A random source for new ids (tests make it repeatable). */
   random?: (limit: number) => number;
+  /**
+   * The highest `nextNumber` the course has had while open. Undo, Redo and opening a course file bring back an earlier
+   * course with its earlier `nextNumber`; new slides still take numbers from here, so no number is handed out twice.
+   */
+  nextNumber?: number;
 };
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -328,9 +333,11 @@ export function apply(course: SlideCourse, change: Change, options: ApplyOptions
     options.used?.add(id);
     return id;
   };
+  const floor = options.nextNumber ?? 0;
+  const raised = (entry: SlideCourse) => (floor > entry.nextNumber ? { ...entry, nextNumber: floor } : entry);
   let result: { course: SlideCourse; label: string; select?: string[]; created?: string };
   try {
-    result = change.do === "replace-course" ? { course: change.course, label: WORDS.done.replaced } : make(course, change, fresh);
+    result = change.do === "replace-course" ? { course: raised(change.course), label: WORDS.done.replaced } : make(raised(course), change, fresh);
   } catch (error) {
     if (error instanceof Refused) return { ok: false, problem: error.message };
     throw error;
@@ -459,27 +466,62 @@ function swapTest(test: Test, swap: (id: string) => string) {
   if ("panel" in test) test.panel = swap(test.panel);
 }
 
-/** Removes actions and tests that point at things no longer there, and says how many actions went. */
-function dropActions(objects: SlideObject[], gone: (action: { do: string; panel?: string; object?: string; slide?: string }) => boolean, goneTest: (test: Test) => boolean): number {
-  let dropped = 0;
+/** What went from buttons when something was deleted: actions that pointed at it, and rules whose condition asked about it. */
+export type Dropped = { actions: number; rules: number };
+
+/**
+ * Removes actions that point at things no longer there, and keeps each rule doing what the player would now do.
+ *
+ * A test about something deleted can never be true again (nothing deleted is selected, opened or viewed). So a rule
+ * whose condition needs it ("all of these", or "any of these" with no other test left) can never run its actions,
+ * and its "otherwise" actions always run: the rule becomes those actions, or goes when there are none. A rule left
+ * with no actions of its own goes, its "otherwise" actions with it. Every such rule is counted, so the label can say so.
+ */
+function dropActions(objects: SlideObject[], gone: (action: { do: string; panel?: string; object?: string; slide?: string }) => boolean, goneTest: (test: Test) => boolean): Dropped {
+  const dropped: Dropped = { actions: 0, rules: 0 };
   for (const object of objects) {
     if (object.kind !== "button") continue;
     const rules: ActionRule[] = [];
     for (const rule of object.when) {
       const then = rule.then.filter(action => !gone(action));
-      const otherwise = rule.otherwise?.filter(action => !gone(action));
-      dropped += rule.then.length - then.length + (rule.otherwise?.length ?? 0) - (otherwise?.length ?? 0);
+      const otherwise = rule.otherwise?.filter(action => !gone(action)) ?? [];
+      dropped.actions += rule.then.length - then.length + (rule.otherwise?.length ?? 0) - otherwise.length;
       let onlyIf = rule.onlyIf;
+      let never = false;
       if (onlyIf) {
-        const tests = ("all" in onlyIf ? onlyIf.all : onlyIf.any).filter(test => !goneTest(test));
-        onlyIf = tests.length ? ("all" in onlyIf ? { all: tests } : { any: tests }) : undefined;
+        const all = "all" in onlyIf;
+        const tests = all ? (onlyIf as { all: Test[] }).all : (onlyIf as { any: Test[] }).any;
+        const kept = tests.filter(test => !goneTest(test));
+        if (kept.length !== tests.length) {
+          dropped.rules++;
+          if (all || !kept.length) never = true;
+          else onlyIf = { any: kept };
+        }
       }
-      if (!then.length) continue;
-      rules.push({ ...(onlyIf ? { onlyIf } : {}), then, ...(otherwise?.length ? { otherwise } : {}) });
+      if (never) {
+        if (otherwise.length) rules.push({ then: otherwise });
+        continue;
+      }
+      if (!then.length) {
+        if (otherwise.length) dropped.rules++;
+        continue;
+      }
+      rules.push({ ...(onlyIf ? { onlyIf } : {}), then, ...(otherwise.length ? { otherwise } : {}) });
     }
     object.when = rules;
   }
   return dropped;
+}
+
+/**
+ * "Play narration" plays the narration where its button is: its panel's own, or else the slide's. Buttons left with
+ * no narration to play lose that action.
+ */
+export const narrationFor = (slide: Pick<Slide, "narration">, panel: Pick<Panel, "narration"> | null) => panel?.narration ?? slide.narration;
+function dropSilentPlays(slide: Slide): void {
+  const plays = (action: { do: string }) => action.do === "play-narration";
+  if (!narrationFor(slide, null)) dropActions(slide.objects, plays, () => false);
+  for (const panel of slide.panels) if (!narrationFor(slide, panel)) dropActions(panel.objects, plays, () => false);
 }
 
 const everyObject = (slide: Slide) => [...slide.objects, ...slide.panels.flatMap(panel => panel.objects)];
@@ -609,8 +651,8 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
       const at = next.sections.findIndex(entry => entry.id === change.section);
       if (at < 0) refuse(WORDS.refused.notFound);
       const [section] = next.sections.splice(at, 1);
-      dropSlideReferences(next, new Set(section.slides.map(slide => slide.id)));
-      return { course: next, label: WORDS.done.deleteSection(section.title) };
+      const dropped = dropSlideReferences(next, new Set(section.slides.map(slide => slide.id)));
+      return { course: next, label: WORDS.done.deleteSection(section.title, dropped) };
     }
 
     case "add-slide": {
@@ -954,8 +996,8 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
         if (change.do === "remove-look") {
           object.looks = object.looks!.filter(entry => entry !== look);
           if (!object.looks.length) delete object.looks;
-          dropActions(everyObject(slide), action => action.do === "change-look" && action.object === object.id && (action as { look?: string }).look === look.id, () => false);
-          return WORDS.done.lookRemoved(object);
+          const dropped = dropActions(everyObject(slide), action => action.do === "change-look" && action.object === object.id && (action as { look?: string }).look === look.id, () => false);
+          return WORDS.done.lookRemoved(object, dropped);
         }
         if (change.name !== undefined) look.name = words(change.name)!;
         if (change.label !== undefined) look.label = words(change.label);
@@ -1160,6 +1202,13 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
         if (change.media !== undefined) { if (change.media) narration.media = change.media; else delete narration.media; }
         if (change.note !== undefined) { if (change.note && /\S/.test(change.note)) narration.note = change.note; else delete narration.note; }
         if (change.captionsChecked !== undefined) { if (change.captionsChecked) narration.captionsChecked = true; else delete narration.captionsChecked; }
+        // A shorter script keeps objects timed past its end: they appear at its last sentence instead.
+        let moved = 0;
+        if (!change.panel && change.script !== undefined) {
+          const last = splitSentences(narration.script).length;
+          for (const object of slide.objects) if (object.cue !== undefined && object.cue > last) { object.cue = last; moved++; }
+        }
+        if (moved) return WORDS.done.narrationRetimed(where, moved, splitSentences(narration.script).length);
         if (added) return WORDS.done.narrationAdded(where);
         if (change.captionsChecked !== undefined && Object.keys(change).length === 3 + (change.panel ? 1 : 0)) return WORDS.done.captionsChecked(change.captionsChecked);
         return WORDS.done.narrationChanged(where);
@@ -1172,7 +1221,7 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
         delete host.narration;
         let timed = 0;
         if (!change.panel) for (const object of slide.objects) if (object.cue !== undefined) { delete object.cue; timed++; }
-        if (!slide.narration && !slide.panels.some(panel => panel.narration)) dropActions(everyObject(slide), action => action.do === "play-narration", () => false);
+        dropSilentPlays(slide);
         return { label: WORDS.done.narrationRemoved(where, timed) };
       });
 
@@ -1488,13 +1537,14 @@ function inCourseOrder(course: SlideCourse, ids: string[]): string[] {
 }
 
 /** After slides are removed: actions on other slides that went to them, and tests that asked about them, go too. */
-function dropSlideReferences(course: SlideCourse, gone: Set<string>): number {
-  let dropped = 0;
+function dropSlideReferences(course: SlideCourse, gone: Set<string>): Dropped {
+  const dropped: Dropped = { actions: 0, rules: 0 };
   course.sections.forEach(section => section.slides.forEach((slide, i) => {
     const copy = structuredClone(slide);
     const count = dropActions(everyObject(copy), action => action.do === "go-to" && action.slide !== undefined && gone.has(action.slide), test => "slide" in test && gone.has(test.slide));
-    if (count || JSON.stringify(copy) !== JSON.stringify(slide)) section.slides[i] = copy;
-    dropped += count;
+    if (JSON.stringify(copy) !== JSON.stringify(slide)) section.slides[i] = copy;
+    dropped.actions += count.actions;
+    dropped.rules += count.rules;
   }));
   return dropped;
 }

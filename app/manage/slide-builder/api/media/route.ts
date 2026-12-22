@@ -10,14 +10,14 @@ import { storeUpload, uploadsConfigured } from "@/lib/slides/server/uploads";
  * POST takes an upload (a form with one "file"), or { site: "/path" } for one of the served files, and answers with
  * the media item to add to the course.
  */
-export async function GET() {
-  const stop = await ownerRequest();
+export async function GET(request: Request) {
+  const stop = await ownerRequest(request);
   if (stop) return stop;
   return answer({ uploads: uploadsConfigured() && databaseConfigured(), files: siteFiles() });
 }
 
 export async function POST(request: Request) {
-  const stop = await ownerRequest();
+  const stop = await ownerRequest(request);
   if (stop) return stop;
   const type = request.headers.get("content-type") ?? "";
   if (type.startsWith("application/json")) {

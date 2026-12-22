@@ -58,7 +58,9 @@ function drawRuns(runs: readonly Run[], context: DrawContext): Node[] {
   return runs.map(run => {
     let node: Node = document.createTextNode(run.text);
     if (run.value) {
-      node = make('span', { 'data-value': run.value }, valueWords(valueOf(context.visit, run.value, context.place)) || run.text);
+      // A value with no data yet (a built-in value off the slides) shows its name; an empty text shows nothing.
+      const data = valueOf(context.visit, run.value, context.place);
+      node = make('span', { 'data-value': run.value }, data === undefined ? run.text : valueWords(data));
     }
     if (run.em) node = make('em', {}, node);
     if (run.strong) node = make('strong', {}, node);
@@ -281,6 +283,8 @@ function drawPanel(panel: LearnerPanel, context: DrawContext, reached: readonly 
   if (panel.narration) {
     node.append(make('div', { class: 'panel-foot' }, make('button', { type: 'button', class: 'button secondary panel-play', 'data-panel-play': panel.id }, WORDS.panelNarration)));
   }
+  // While a modal panel is open, screen readers hear only it: the player's announcements go here then.
+  if (panel.kind === 'dialog') node.append(make('p', { class: 'sr-only dialog-status', role: 'status' }));
   return node;
 }
 
@@ -416,7 +420,18 @@ function startPlayer(): void {
   const notice = document.getElementById('copy-notice');
   const exitButton = document.getElementById('exit-course') as HTMLButtonElement | null;
   const status = make('p', { class: 'sr-only', role: 'status', id: 'player-status' });
-  const say = (words: string) => { status.textContent = ''; window.setTimeout(() => { status.textContent = words; }, 50); };
+  /**
+   * Says words to screen readers: in the player's status line, or, while a modal dialog is open (where screen readers
+   * hear only the dialog), in that dialog's own status line.
+   */
+  const say = (words: string) => {
+    const modal = [...document.querySelectorAll<HTMLDialogElement>('dialog[open]')].reverse().find(node => {
+      try { return node.matches(':modal'); } catch { return false; }
+    });
+    const region = modal?.querySelector<HTMLElement>('.dialog-status') ?? status;
+    region.textContent = '';
+    window.setTimeout(() => { region.textContent = words; }, 50);
+  };
 
   const button = (label: string, attributes: Attributes = {}) => make('button', { type: 'button', class: 'button secondary', ...attributes }, label);
   const contentsButton = button(WORDS.contents, { id: 'open-contents', 'aria-haspopup': 'dialog' });
@@ -462,7 +477,7 @@ function startPlayer(): void {
     const body = make('div', { class: 'dialog-body' });
     const node = make('dialog', { class: 'player-dialog', id, 'aria-labelledby': `${id}-heading` },
       make('div', { class: 'dialog-head' }, heading, make('button', { type: 'button', class: 'button secondary dialog-close' }, WORDS.close)),
-      body);
+      body, make('p', { class: 'sr-only dialog-status', role: 'status' }));
     node.querySelector('.dialog-close')!.addEventListener('click', () => node.close());
     document.body.append(node);
     dialogs.set(id, { node, body, heading });
@@ -737,6 +752,20 @@ function startPlayer(): void {
     void narrator.play();
   }
 
+  /** "Play narration" on a button: the narration of the panel the button is in, when it has one, or else the slide's. */
+  function playNarrationFor(node: HTMLElement): void {
+    const panelId = node.closest<HTMLElement>('.panel')?.dataset.panel;
+    const panel = panelId ? slideNow().panels.find(entry => entry.id === panelId) : undefined;
+    if (panel?.narration) {
+      if (narrating.kind === 'panel' && narrating.panel === panel.id) { void narrator.play(); return; }
+      playPanelNarration(panel.id);
+      return;
+    }
+    narrationChosen = true;
+    if (narrating.kind !== 'slide') loadNarration();
+    void narrator.play();
+  }
+
   // ----- Panels and dialogs on the slide -----
 
   const objectOnSlide = (id: string): SlideObject | undefined => {
@@ -811,6 +840,11 @@ function startPlayer(): void {
     if (returnFocus && opener?.isConnected) opener.focus();
   }
 
+  /** The panels and dialogs open on the slide now. A closed dialog has no hidden attribute, so each is asked. */
+  function openPanels(): HTMLElement[] {
+    return stage ? [...stage.querySelectorAll<HTMLElement>('.panel')].filter(node => (node instanceof HTMLDialogElement ? node.open : !node.hidden)) : [];
+  }
+
   function closeAllPanels(returnFocus: boolean, except?: string): void {
     if (!stage) return;
     for (const node of stage.querySelectorAll<HTMLElement>('.panel')) {
@@ -835,7 +869,8 @@ function startPlayer(): void {
   function redrawValues(): void {
     if (!stage) return;
     for (const node of stage.querySelectorAll<HTMLElement>('[data-value]')) {
-      node.textContent = valueWords(valueOf(visit, node.dataset.value ?? '', place())) || node.textContent;
+      const data = valueOf(visit, node.dataset.value ?? '', place());
+      if (data !== undefined) node.textContent = valueWords(data);
     }
   }
 
@@ -851,13 +886,13 @@ function startPlayer(): void {
     for (const effect of effects) {
       switch (effect.kind) {
         case 'open-panel': openPanel(effect.panel, node); break;
-        case 'close-panel': { const panel = node.closest<HTMLElement>('.panel') ?? stage?.querySelector<HTMLElement>('.panel:not([hidden])'); if (panel) closePanel(panel); break; }
+        case 'close-panel': { const panel = node.closest<HTMLElement>('.panel') ?? openPanels()[0]; if (panel) closePanel(panel); break; }
         case 'go-to': returnButton = { slide: slideNow().id, button: object.id }; goTo(effect.slide, slideNow().id); return;
         case 'end': showEnd(); return;
         case 'show': { const shown = stage?.querySelector<HTMLElement>(`[data-object="${effect.object}"]`); if (shown) shown.hidden = false; break; }
         case 'look': redrawObject(effect.object); break;
         case 'value': redrawValues(); break;
-        case 'play-narration': narrationChosen = true; if (narrating.kind !== 'slide') loadNarration(); void narrator.play(); break;
+        case 'play-narration': playNarrationFor(node); break;
       }
     }
     window.requestAnimationFrame(checkFit);
@@ -1041,6 +1076,8 @@ function startPlayer(): void {
   dialogs.get('contents')!.body.addEventListener('click', event => {
     const target = (event.target as HTMLElement).closest<HTMLElement>('[data-contents]');
     if (!target) return;
+    // The slide chosen takes focus (its title), not the Contents button.
+    dialogOpener = null;
     dialogs.get('contents')!.node.close();
     goTo(target.dataset.contents ?? '');
   });

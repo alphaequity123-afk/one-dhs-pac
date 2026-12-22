@@ -192,9 +192,11 @@ function CardsKind({ api, object, edit }: { api: EditorApi; object: Extract<Slid
       <TextField label={WORDS.properties.front} value={card.front} field={`card-front:${card.id}`} onType={front => typed({ do: "edit-card", ...at, card: card.id, front }, `card-front:${card.id}`)} onDone={done} />
       <TextField label={WORDS.properties.back} value={card.back} multiline rows={2} field={`card-back:${card.id}`} onType={back => typed({ do: "edit-card", ...at, card: card.id, back }, `card-back:${card.id}`)} onDone={done} />
       <div className="sb-row">
-        <button type="button" className="sb-button" disabled={index === 0} onClick={() => change({ do: "move-card", ...at, card: card.id, by: -1 })}>{WORDS.properties.moveUp}</button>
-        <button type="button" className="sb-button" disabled={index === object.cards.length - 1} onClick={() => change({ do: "move-card", ...at, card: card.id, by: 1 })}>{WORDS.properties.moveDown}</button>
-        <button type="button" className="sb-button" onClick={() => change({ do: "remove-card", ...at, card: card.id })}>{WORDS.properties.remove}</button>
+        <button type="button" className="sb-button" aria-disabled={index === 0 || undefined} aria-label={`${WORDS.properties.moveUp}: ${WORDS.properties.card(index + 1)}`}
+          onClick={() => { if (index > 0) change({ do: "move-card", ...at, card: card.id, by: -1 }); }}>{WORDS.properties.moveUp}</button>
+        <button type="button" className="sb-button" aria-disabled={index === object.cards.length - 1 || undefined} aria-label={`${WORDS.properties.moveDown}: ${WORDS.properties.card(index + 1)}`}
+          onClick={() => { if (index < object.cards.length - 1) change({ do: "move-card", ...at, card: card.id, by: 1 }); }}>{WORDS.properties.moveDown}</button>
+        <button type="button" className="sb-button" aria-label={`${WORDS.properties.remove}: ${WORDS.properties.card(index + 1)}`} onClick={() => change({ do: "remove-card", ...at, card: card.id })}>{WORDS.properties.remove}</button>
       </div>
     </fieldset>)}
     <button type="button" className="sb-button" onClick={() => change({ do: "add-card", ...at })}>{WORDS.properties.addCard}</button>

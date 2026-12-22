@@ -37,28 +37,38 @@ const base = "http://test.local/manage/slide-builder";
 const courseParams = { params: Promise.resolve({ courseId: "abcdefghij" }) };
 const fileParams = { params: Promise.resolve({ file: `${"a".repeat(64)}.png` }) };
 const versionParams = (kind: string) => ({ params: Promise.resolve({ courseId: "abcdefghij", number: "1", kind }) });
-const json = (method: string, body: unknown) => new Request(`${base}/api/courses`, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+/** Where a request came from: the builder's own page, another site, or a browser that names neither (a link or a form). */
+type From = "same" | "other" | "none";
+const ORIGIN: Record<From, Record<string, string>> = {
+  same: { Origin: "http://test.local", Host: "test.local" },
+  other: { Origin: "https://elsewhere.example", Host: "test.local", "Sec-Fetch-Site": "cross-site" },
+  none: { Host: "test.local" },
+};
+const json = (method: string, body: unknown, from: From = "same") => new Request(`${base}/api/courses`, { method, headers: { "Content-Type": "application/json", ...ORIGIN[from] }, body: JSON.stringify(body) });
+const bare = (path: string, method: string, from: From = "same") => new Request(`${base}${path}`, { method, headers: ORIGIN[from] });
+const get = (path: string) => new Request(`${base}${path}`);
 
-/** Every route handler of the Slide builder, called as Next.js calls it. */
-const handlers: [string, () => Promise<Response>][] = [
-  ["GET courses", () => courses.GET()],
-  ["POST courses", () => courses.POST(json("POST", { start: "new", title: "A course" }))],
-  ["GET course", () => course.GET(new Request(`${base}/api/courses/abcdefghij`), courseParams)],
-  ["PUT course", () => course.PUT(json("PUT", { file: "{}", revision: 1 }), courseParams)],
-  ["DELETE course", () => course.DELETE(new Request(`${base}/api/courses/abcdefghij`, { method: "DELETE" }), courseParams)],
-  ["POST restore", () => restore.POST(new Request(`${base}/api/courses/abcdefghij/restore`, { method: "POST" }), courseParams)],
-  ["GET media", () => media.GET()],
-  ["POST media", () => media.POST(json("POST", { site: "/images/dhs-logo.png" }))],
-  ["GET media file", () => mediaFile.GET(new Request(`${base}/api/media/x`), fileParams)],
-  ["GET canvas", () => canvas.GET()],
-  ["GET preview", () => preview.GET(new Request(`${base}/api/courses/abcdefghij/preview?start=slideone01&view=reading`), courseParams)],
-  ["GET versions", () => versions.GET(new Request(`${base}/api/courses/abcdefghij/versions`), courseParams)],
-  ["POST versions", () => versions.POST(json("POST", { revision: 1 }), courseParams)],
-  ["GET web copy", () => download.GET(new Request(`${base}/api/courses/abcdefghij/versions/1/web.zip`), versionParams("web.zip"))],
-  ["GET TrainLink file", () => download.GET(new Request(`${base}/api/courses/abcdefghij/versions/1/scorm12.zip`), versionParams("scorm12.zip"))],
-  ["PUT shown", () => shown.PUT(json("PUT", { version: 1 }), courseParams)],
-  ["DELETE shown", () => shown.DELETE(new Request(`${base}/api/courses/abcdefghij/shown`, { method: "DELETE" }), courseParams)],
+/** Every route handler of the Slide builder, called as Next.js calls it. Those that change something take `from`. */
+const handlers: [string, (from?: From) => Promise<Response>][] = [
+  ["GET courses", () => courses.GET(get("/api/courses"))],
+  ["POST courses", from => courses.POST(json("POST", { start: "new", title: "A course" }, from))],
+  ["GET course", () => course.GET(get("/api/courses/abcdefghij"), courseParams)],
+  ["PUT course", from => course.PUT(json("PUT", { file: "{}", revision: 1 }, from), courseParams)],
+  ["DELETE course", from => course.DELETE(bare("/api/courses/abcdefghij", "DELETE", from), courseParams)],
+  ["POST restore", from => restore.POST(bare("/api/courses/abcdefghij/restore", "POST", from), courseParams)],
+  ["GET media", () => media.GET(get("/api/media"))],
+  ["POST media", from => media.POST(json("POST", { site: "/images/dhs-logo.png" }, from))],
+  ["GET media file", () => mediaFile.GET(get("/api/media/x"), fileParams)],
+  ["GET canvas", () => canvas.GET(get("/api/canvas"))],
+  ["GET preview", () => preview.GET(get("/api/courses/abcdefghij/preview?start=slideone01&view=reading"), courseParams)],
+  ["GET versions", () => versions.GET(get("/api/courses/abcdefghij/versions"), courseParams)],
+  ["POST versions", from => versions.POST(json("POST", { revision: 1 }, from), courseParams)],
+  ["GET web copy", () => download.GET(get("/api/courses/abcdefghij/versions/1/web.zip"), versionParams("web.zip"))],
+  ["GET TrainLink file", () => download.GET(get("/api/courses/abcdefghij/versions/1/scorm12.zip"), versionParams("scorm12.zip"))],
+  ["PUT shown", from => shown.PUT(json("PUT", { version: 1 }, from), courseParams)],
+  ["DELETE shown", from => shown.DELETE(bare("/api/courses/abcdefghij/shown", "DELETE", from), courseParams)],
 ];
+const changing = handlers.filter(([name]) => !name.startsWith("GET "));
 const pages: [string, () => Promise<unknown>][] = [
   ["course list", () => ListPage()],
   ["editor", () => EditorPage(courseParams)],
@@ -97,7 +107,7 @@ describe("Slide builder on One DSD, signed out", () => {
     expect(await signal(render)).toMatch(/^NEXT_REDIRECT;[a-z]+;\/manage\/login;/);
   });
   it.each(handlers)("%s answers 401 with no data", async (_name, call) => {
-    const response = await call();
+    const response = await call("other");
     expect(response.status).toBe(401);
     expect(await response.text()).toBe("");
     expect(response.headers.get("cache-control")).toContain("no-store");
@@ -107,13 +117,36 @@ describe("Slide builder on One DSD, signed out", () => {
 
 describe("Slide builder on One DSD, signed in", () => {
   beforeEach(() => { vi.stubEnv("PAC_UNIT", "dsd"); owner.name = "owner"; });
+  it.each(changing)("%s from another site answers 403 with no body, before anything is read", async (_name, call) => {
+    for (const from of ["other", "none"] as const) {
+      const response = await call(from);
+      expect(response.status, from).toBe(403);
+      expect(await response.text()).toBe("");
+      expect(response.headers.get("cache-control")).toContain("no-store");
+    }
+  });
+  it.each(changing)("%s from the builder's own page goes on past the checks", async (_name, call) => {
+    // The stand-in database is not set up, so a request that passes every check gets the plain "not set up" answer
+    // (choosing a file the site already serves needs no database, so that one answers with the file).
+    const response = await call("same");
+    expect([200, 503]).toContain(response.status);
+  });
+  it("accepts a same-site request that names no Origin when the browser says it is same-origin", async () => {
+    const response = await course.DELETE(new Request(`${base}/api/courses/abcdefghij`, { method: "DELETE", headers: { "Sec-Fetch-Site": "same-origin" } }), courseParams);
+    expect(response.status).toBe(503);
+  });
+  it("compares the Origin with the address the proxy forwarded", async () => {
+    const through = (origin: string) => course.DELETE(new Request(`${base}/api/courses/abcdefghij`, { method: "DELETE", headers: { Origin: origin, Host: "internal:8080", "X-Forwarded-Host": "dsd.example.org" } }), courseParams);
+    expect((await through("https://dsd.example.org")).status).toBe(503);
+    expect((await through("http://internal:8080")).status).toBe(403);
+  });
   it("says plainly when the course store is not set up, rather than failing", async () => {
-    const response = await courses.GET();
+    const response = await courses.GET(get("/api/courses"));
     expect(response.status).toBe(503);
     expect((await response.json()).problems[0]).toMatch(/\S/);
   });
   it("draws the canvas page for the editor, kept out of search and caches", async () => {
-    const response = await canvas.GET();
+    const response = await canvas.GET(get("/api/canvas"));
     expect(response.status).toBe(200);
     const html = await response.text();
     expect(html).toContain('<meta name="robots" content="noindex, nofollow">');
@@ -134,7 +167,7 @@ describe("Slide builder pages", () => {
     expect(files.length).toBe(10);
     for (const file of files) {
       const text = readFileSync(file, "utf8");
-      const exported = text.match(/export async function (GET|POST|PUT|DELETE)\b[^{]*\{[^\n]*\n\s*const stop = await ownerRequest\(\);\n\s*if \(stop\) return stop;/g) ?? [];
+      const exported = text.match(/export async function (GET|POST|PUT|DELETE)\b[^{]*\{[^\n]*\n\s*const stop = await ownerRequest\(request\);\n\s*if \(stop\) return stop;/g) ?? [];
       const all = text.match(/export async function (GET|POST|PUT|DELETE)\b/g) ?? [];
       expect(exported.length, relative(folder, file)).toBe(all.length);
     }

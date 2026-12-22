@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState, type FormEvent } from "react";
 import { WORDS } from "@/lib/slides/builder-words";
+import { firstUsable, useFocusKeeper } from "./focus";
 
 export type ListedCourse = { id: string; slug: string; title: string; revision: number; updatedAt: string; deletedAt: string | null; shownVersion: number | null };
 
@@ -23,6 +24,13 @@ export function CourseList({ initialCourses, initialDeleted }: { initialCourses:
   const titleId = useId(), scriptId = useId(), fileId = useId(), problemsId = useId();
   const scriptInput = useRef<HTMLInputElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useFocusKeeper(rootRef);
+  /** After a course moves between the lists, focus follows it: to the button that moves it back. */
+  const focusSoon = (selector: string, fallback: string) => window.setTimeout(() => {
+    const target = document.querySelector<HTMLElement>(selector) ?? (rootRef.current?.querySelector(fallback) ? firstUsable(rootRef.current.querySelector(fallback)!) : null);
+    target?.focus();
+  }, 30);
 
   const say = (text: string) => { setMessage(""); window.setTimeout(() => setMessage(text), 30); };
   const refresh = async () => {
@@ -87,15 +95,17 @@ export function CourseList({ initialCourses, initialDeleted }: { initialCourses:
     if (!response.ok) { say(WORDS.list.failed); return; }
     say(WORDS.list.deleted(course.title));
     await refresh();
+    focusSoon(`[data-restore="${course.id}"]`, "[data-course-table]");
   };
   const restore = async (course: ListedCourse) => {
     const response = await fetch(`/manage/slide-builder/api/courses/${course.id}/restore`, { method: "POST" });
     if (!response.ok) { say(WORDS.list.failed); return; }
     say(WORDS.list.restored(course.title));
     await refresh();
+    focusSoon(`[data-course-link="${course.id}"]`, "[data-deleted-list]");
   };
 
-  return <div id="slide-builder" className="sb-root sb-list">
+  return <div id="slide-builder" ref={rootRef} className="sb-root sb-list">
     <h1>{WORDS.list.title}</h1>
     <p>{WORDS.list.lead}</p>
 
@@ -133,7 +143,7 @@ export function CourseList({ initialCourses, initialDeleted }: { initialCourses:
     </div> : null}
 
     <h2>{WORDS.list.title}</h2>
-    {!courses.length ? <p>{WORDS.list.empty}</p> : <table className="sb-table">
+    {!courses.length ? <p>{WORDS.list.empty}</p> : <table className="sb-table" data-course-table>
       <caption>{WORDS.list.caption}</caption>
       <thead><tr>
         <th scope="col">{WORDS.list.columns.title}</th>
@@ -142,7 +152,7 @@ export function CourseList({ initialCourses, initialDeleted }: { initialCourses:
         <th scope="col">{WORDS.list.columns.actions}</th>
       </tr></thead>
       <tbody>{courses.map(course => <tr key={course.id}>
-        <th scope="row"><Link href={`/manage/slide-builder/${course.id}`}>{course.title}</Link></th>
+        <th scope="row"><Link href={`/manage/slide-builder/${course.id}`} data-course-link={course.id}>{course.title}</Link></th>
         <td>{when(course.updatedAt)}</td>
         <td>{course.shownVersion ?? WORDS.list.notPublished}</td>
         <td><div className="sb-row">
@@ -154,10 +164,10 @@ export function CourseList({ initialCourses, initialDeleted }: { initialCourses:
 
     <h2>{WORDS.list.deletedTitle}</h2>
     <p className="sb-help">{WORDS.list.deletedLead}</p>
-    {!deleted.length ? <p>{WORDS.list.noDeleted}</p> : <ul className="sb-deleted">
+    {!deleted.length ? <p>{WORDS.list.noDeleted}</p> : <ul className="sb-deleted" data-deleted-list>
       {deleted.map(course => <li key={course.id}>
         <span>{course.title}</span>{" "}
-        <button type="button" className="sb-button" onClick={() => { void restore(course); }}>{WORDS.list.restore}<span className="sr-only">: {course.title}</span></button>
+        <button type="button" className="sb-button" data-restore={course.id} onClick={() => { void restore(course); }}>{WORDS.list.restore}<span className="sr-only">: {course.title}</span></button>
       </li>)}
     </ul>}
 

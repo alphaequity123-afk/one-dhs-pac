@@ -12,8 +12,8 @@ const KINDS = { "web.zip": "web", "scorm12.zip": "scorm" } as const;
  * A published version's web copy (…/web.zip) or SCORM 1.2 package (…/scorm12.zip), for the owner to download. Made
  * from the version, which never changes, so the same version gives the same bytes each time.
  */
-export async function GET(_request: Request, { params }: Context) {
-  const stop = await ownerRequest();
+export async function GET(request: Request, { params }: Context) {
+  const stop = await ownerRequest(request);
   if (stop) return stop;
   const none = new Response(null, { status: 404, headers: NO_STORE });
   if (!databaseConfigured()) return none;

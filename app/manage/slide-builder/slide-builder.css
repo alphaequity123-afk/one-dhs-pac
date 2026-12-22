@@ -59,6 +59,9 @@
 .sb-menu-list button:hover, .sb-menu-list button:focus-visible { background: var(--sb-blue); }
 .sb-menu-list button[aria-disabled="true"] { color: #5d6b78; cursor: default; }
 .sb-dialog { max-width: min(32rem, calc(100vw - 32px)); padding: 20px 24px; border: 1px solid var(--sb-navy); border-radius: 8px; color: #12283a; }
+/* The site's theme pins dialogs to the top left; a builder dialog sits in the middle of the screen, as home.css does for
+   the introduction, and scrolls inside itself when the screen is short or the text is large. */
+.sb-dialog { position: fixed !important; inset: 0 !important; margin: auto !important; height: fit-content; max-height: calc(100svh - 32px); overflow: auto; }
 .sb-dialog::backdrop { background: rgb(0 25 50 / 45%); }
 .sb-dialog h2 { color: #003865; font-size: 1.2rem; margin: 0 0 12px; }
 .sb-dialog :focus-visible { outline: 3px solid #003865; outline-offset: 2px; }
@@ -89,7 +92,7 @@
 }
 
 /* The editor: course map, slide, details. */
-.sb-editor { padding: 12px clamp(8px, 2vw, 24px) 40px; }
+.sb-editor, .sb-preview { padding: 12px clamp(8px, 2vw, 24px) 40px; }
 .sb-topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 0 0 12px; border-bottom: 1px solid var(--sb-line); }
 .sb-back { margin: 0 !important; }
 .sb-course-title { flex: 1 1 16rem; margin: 0 !important; overflow-wrap: anywhere; }

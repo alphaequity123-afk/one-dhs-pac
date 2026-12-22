@@ -14,8 +14,8 @@ const PAGE = `<!doctype html>
 <script src="/slide-player/wording.js"></script><script src="/slide-player/engine.js"></script><script src="/slide-player/saving.js"></script><script src="/slide-player/media.js"></script><script src="/slide-player/app.js"></script>
 </body></html>`;
 
-export async function GET() {
-  const stop = await ownerRequest();
+export async function GET(request: Request) {
+  const stop = await ownerRequest(request);
   if (stop) return stop;
   return new Response(PAGE, { headers: { ...NO_STORE, "Content-Type": "text/html; charset=utf-8", "X-Frame-Options": "SAMEORIGIN" } });
 }

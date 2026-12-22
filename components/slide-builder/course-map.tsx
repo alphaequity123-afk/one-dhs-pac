@@ -94,7 +94,7 @@ export function CourseMap({ api, slideId }: { api: EditorApi; slideId: string })
         <button type="button" className="sb-button" onClick={() => change({ do: "duplicate-slides", slides: stillChecked })}>{WORDS.map.duplicate}</button>
         <button type="button" className="sb-button" onClick={() => change({ do: "move-slides", slides: stillChecked, by: -1 })}>{WORDS.map.moveUp}</button>
         <button type="button" className="sb-button" onClick={() => change({ do: "move-slides", slides: stillChecked, by: 1 })}>{WORDS.map.moveDown}</button>
-        <button type="button" className="sb-button" onClick={() => ask({ what: "move", slides: stillChecked })} disabled={course.sections.length < 2}>{WORDS.map.moveToSection}</button>
+        <button type="button" className="sb-button" aria-disabled={course.sections.length < 2 || undefined} onClick={() => { if (course.sections.length > 1) ask({ what: "move", slides: stillChecked }); }}>{WORDS.map.moveToSection}</button>
         <button type="button" className="sb-button" onClick={() => ask({ what: "design", slides: stillChecked })}>{WORDS.map.changeDesign}</button>
         <button type="button" className="sb-button" onClick={() => { if (!change({ do: "delete-slides", slides: stillChecked })) setChecked([]); }}>{WORDS.map.delete}</button>
         <button type="button" className="sb-button" onClick={() => setChecked([])}>{WORDS.map.clearSelection}</button>
@@ -104,7 +104,7 @@ export function CourseMap({ api, slideId }: { api: EditorApi; slideId: string })
     {course.sections.map((section, s) => <div className="sb-section" key={section.id}>
       <div className="sb-section-head">
         <h3 id={`sb-section-${section.id}`}>{section.title}</h3>
-        <MenuButton label={WORDS.map.sectionMenu(section.title)} items={[
+        <MenuButton label={WORDS.map.sectionMenu(section.title)} focusKey={`section-menu:${section.id}`} items={[
           { label: WORDS.map.renameSection, onSelect: () => ask({ what: "rename-section", section: section.id }) },
           { label: WORDS.map.moveUp, onSelect: () => change({ do: "move-section", section: section.id, by: -1 }), disabled: s === 0 },
           { label: WORDS.map.moveDown, onSelect: () => change({ do: "move-section", section: section.id, by: 1 }), disabled: s === course.sections.length - 1 },
@@ -118,7 +118,7 @@ export function CourseMap({ api, slideId }: { api: EditorApi; slideId: string })
             <input type="checkbox" id={`sb-check-${slide.id}`} checked={stillChecked.includes(slide.id)}
               onChange={event => setChecked(list => event.target.checked ? [...list, slide.id] : list.filter(id => id !== slide.id))} />
             <label htmlFor={`sb-check-${slide.id}`} className="sr-only">{WORDS.map.select(slide.title)}</label>
-            <button type="button" className="sb-slide-button" aria-current={open ? "true" : undefined} onClick={() => openSlide(slide.id)} data-slide-button={slide.id}>
+            <button type="button" className="sb-slide-button" aria-current={open ? "true" : undefined} onClick={() => openSlide(slide.id)} data-slide-button={slide.id} data-focus-first data-focus-key={`slide:${slide.id}`}>
               <Thumbnail slide={slide} />
               <span className="sb-slide-words">
                 <span className="sb-slide-title">{slide.number}. {slide.title}</span>
@@ -127,7 +127,7 @@ export function CourseMap({ api, slideId }: { api: EditorApi; slideId: string })
                 {goesTo(slide).map(id => findSlide(course, id)?.slide).filter(Boolean).map(target => <span className="sb-slide-goes" key={target!.id}>{WORDS.map.goesTo(target!.title)}</span>)}
               </span>
             </button>
-            <MenuButton label={WORDS.map.slideMenu(slide.title)} items={slideMenu(slide)} />
+            <MenuButton label={WORDS.map.slideMenu(slide.title)} focusKey={`slide-menu:${slide.id}`} items={slideMenu(slide)} />
           </li>;
         })}
       </ol>

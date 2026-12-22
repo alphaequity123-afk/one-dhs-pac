@@ -8,8 +8,8 @@ import { readCourse, saveDraft, setDeleted } from "@/lib/slides/server/store";
 type Context = { params: Promise<{ courseId: string }> };
 
 /** One course's draft: read it (GET), save it (PUT, naming the revision it started from), or delete it (DELETE). */
-export async function GET(_request: Request, { params }: Context) {
-  const stop = await ownerRequest();
+export async function GET(request: Request, { params }: Context) {
+  const stop = await ownerRequest(request);
   if (stop) return stop;
   if (!databaseConfigured()) return answer({ problems: [WORDS.list.unavailable] }, 503);
   const { courseId } = await params;
@@ -21,7 +21,7 @@ export async function GET(_request: Request, { params }: Context) {
 }
 
 export async function PUT(request: Request, { params }: Context) {
-  const stop = await ownerRequest();
+  const stop = await ownerRequest(request);
   if (stop) return stop;
   if (!databaseConfigured()) return answer({ problems: [WORDS.list.unavailable] }, 503);
   const { courseId } = await params;
@@ -34,12 +34,12 @@ export async function PUT(request: Request, { params }: Context) {
   const saved = await saveDraft(courseId, opened.course, body.revision as number);
   if (saved.ok) return answer({ revision: saved.revision, updatedAt: new Date(saved.updated_at).toISOString() });
   if (saved.why === "conflict") return answer({ revision: saved.revision, updatedAt: new Date(saved.updated_at).toISOString(), conflict: true }, 409);
-  if (saved.why === "slug") return answer({ problems: ["Another course already uses this short name. Choose another one."] }, 422);
+  if (saved.why === "slug") return answer({ problems: [WORDS.editor.slugTaken] }, 422);
   return answer({ problems: [WORDS.refused.notFound] }, 404);
 }
 
-export async function DELETE(_request: Request, { params }: Context) {
-  const stop = await ownerRequest();
+export async function DELETE(request: Request, { params }: Context) {
+  const stop = await ownerRequest(request);
   if (stop) return stop;
   if (!databaseConfigured()) return answer({ problems: [WORDS.list.unavailable] }, 503);
   const { courseId } = await params;
