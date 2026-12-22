@@ -13,6 +13,7 @@ html {
   --dhs-green: #a2dc51;
   --dhs-gold: #b88a35;
   --dhs-divider: #6791ad;
+  --dhs-light: #d3e5f3;
 }
 
 /* Header above, course below. The course fills whatever height is left. */
@@ -85,6 +86,98 @@ html body > #app {
   height: 5px;
   margin-top: 24px;
   background: var(--dhs-green);
+}
+
+/* Everything on a page is there from the start. Rise would otherwise fade sections in as the learner scrolls. */
+#app .scroll-animation > * {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* Headings, questions and the names of panels, tabs and cards are navy, as in the application. */
+#app .block-text:not(.bg--range-dark) .block-text__heading .fr-view,
+#app .blocks-accordion__title .fr-view,
+#app .blocks-accordion__toggler,
+#app .blocks-tabs__header-item .fr-view,
+#app .block-process-card__title,
+#app .block-process-card__title .fr-view,
+#app .quiz-card__title .fr-view,
+#app .flashcard-side .fr-view {
+  color: var(--dhs-navy);
+}
+#app .quiz-card__title .fr-view {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/* Narration: a round navy play button that is easy to find. */
+#app .audio-player__play {
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 50%;
+  background: var(--dhs-navy);
+  color: #fff;
+}
+#app .audio-player__play:hover {
+  background: #00507f;
+}
+
+/* Key messages: the short bar is the same green as the title bar, and lists line up on the left. */
+#app .block-statement__divider-top {
+  background: var(--dhs-green);
+}
+#app .block-statement__quote :is(ul, ol) {
+  display: inline-block;
+  text-align: start;
+}
+
+/* Flip cards: light blue in front, white behind. */
+#app .flashcard-side--front {
+  background: var(--dhs-light);
+}
+#app .flashcard-side--front .fr-view {
+  font-weight: 700;
+}
+#app .flashcard-side--back {
+  background: #fff;
+}
+
+/* Panels: the open one is marked in light blue. */
+#app .blocks-accordion__header[aria-expanded="true"] {
+  background: var(--dhs-light);
+}
+
+/* Step by step: navy arrows. */
+#app .block-process-carousel .carousel-controls-next-icon,
+#app .block-process-carousel .carousel-controls-prev-icon {
+  background: var(--dhs-navy);
+  color: #fff;
+}
+
+/* Sorting: solid navy places to drop a card, with a green edge while a card is over them. */
+#app .pile__wrap {
+  border: 0;
+  background: var(--dhs-navy);
+}
+#app .pile__background {
+  background: none;
+}
+#app .pile__title {
+  color: #fff;
+}
+#app .pile__content.drop-target {
+  border-radius: 0.4rem;
+  box-shadow: inset 0 0 0 5px var(--dhs-green);
+}
+
+/* The way to the next lesson is a full navy bar. */
+#app .lesson-nav--full {
+  --color-background: var(--dhs-navy);
+  --color-button-contrast: #fff;
+  --button-text-hover-color: #fff;
+  --button-background-hover-color: #00507f;
+  --button-background-selected-color: #00294a;
 }
 
 /* Cover photo: show the presenter and the whole message on the whiteboard at every width. */

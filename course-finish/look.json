@@ -1,8 +1,24 @@
 {
   "note": "Background colour for each kind of block. A block that was given its own colour in Rise keeps it.",
-  "band": { "backgroundType": "ACCENT", "paddingTop": 3, "paddingBottom": 3 },
-  "soft": { "backgroundType": "COLOR", "backgroundColor": "#d3e5f3", "paddingTop": 3, "paddingBottom": 3 },
+  "band": {
+    "backgroundType": "ACCENT",
+    "paddingTop": 3,
+    "paddingBottom": 3
+  },
+  "soft": {
+    "backgroundType": "COLOR",
+    "backgroundColor": "#d3e5f3",
+    "paddingTop": 3,
+    "paddingBottom": 3
+  },
+  "listen": {
+    "backgroundType": "COLOR",
+    "backgroundColor": "#d3e5f3",
+    "paddingTop": 1.5,
+    "paddingBottom": 1.5
+  },
   "blocks": {
+    "multimedia/audio": "listen",
     "impact/b": "band",
     "flashcard/flashcard": "band",
     "interactive-fullscreen/process": "soft",

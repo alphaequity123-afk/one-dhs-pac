@@ -56,6 +56,8 @@ try {
       foreach ($key in "markerColorContrast", "snippetColorContrast") { if (-not $settings.ContainsKey($key)) { $settings[$key] = "AUTO" } }
     }
   }
+  # Rise writes the account holder's name into every download, even when the course shows no author. Take it out.
+  foreach ($person in $course["course"]["authors"]) { $person["authorName"] = ""; $person["avatar"] = "" }
   $packed = [Convert]::ToBase64String($utf8.GetBytes($json.Serialize($course)))
   $text = $text.Remove($found.Groups[1].Index, $found.Groups[1].Length).Insert($found.Groups[1].Index, $packed)
   $dataName = $data.FullName; $data.Delete()
