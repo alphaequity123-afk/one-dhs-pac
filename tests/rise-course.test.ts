@@ -745,8 +745,18 @@ describe("a lesson page and the cover, as rise.ts draws them", () => {
     expect(route).toContain("skipTarget().focus({preventScroll:true});");
     expect(route).not.toContain("$('#main').focus(");
     // Opened afresh, the header shows no mark until the focus moves; moved there from the keyboard later, it does.
-    expect(app).toMatch(/\nroute\(\);\n(?:\/\/[^\n]*\n)*\{const to=skipTarget\(\);to\.classList\.add\('rz-landed'\);to\.addEventListener\('blur',\(\)=>to\.classList\.remove\('rz-landed'\),\{once:true\}\)\}/);
+    const landed = /\nroute\(\);\n(?:\/\/[^\n]*\n)*(if\(window\.RISE_COURSE\)\{const to=skipTarget\(\);to\.classList\.add\('rz-landed'\);to\.addEventListener\('blur',\(\)=>to\.classList\.remove\('rz-landed'\),\{once:true\}\)\})\n/.exec(app)?.[1] ?? "";
+    expect(landed).not.toBe("");
     expect(look).toMatch(/html\.rise \.rz-head\.rz-landed:focus-visible \{ outline: 0; \}/);
+    // Only One DSD marks the element: on One DHS skipTarget() is #main, and its page stays exactly as it was (no class).
+    const mark = (riseCourse: unknown) => {
+      const classes: string[] = [];
+      const to = { classList: { add: (c: string) => classes.push(c), remove() {} }, addEventListener() {} };
+      new Function("window", "skipTarget", landed)({ RISE_COURSE: riseCourse }, () => to);
+      return classes;
+    };
+    expect(mark(undefined)).toEqual([]);
+    expect(mark({ lessons: [] })).toEqual(["rz-landed"]);
     // Only the Rise copy draws #rz-lesson; One DHS's player has no element with that id.
     expect(app.match(/rz-lesson/g)).toHaveLength(1);
     expect(readFileSync("public/equity-toolkit-player/index.html", "utf8")).not.toContain("rz-lesson");

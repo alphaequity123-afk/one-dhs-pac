@@ -295,7 +295,8 @@ route();
 // Opened afresh on a lesson (a reload or a saved address), the page has put the focus on the lesson's header, for
 // screen readers and the next Tab, but shows no mark round it until the focus moves (rise.css): browsers mark any focus
 // a script moves before the first click or key. Moved there from the keyboard later, by a link or the skip link, it is marked.
-{const to=skipTarget();to.classList.add('rz-landed');to.addEventListener('blur',()=>to.classList.remove('rz-landed'),{once:true})}
+// One DSD only: rise.css is the only reader of the class, and One DHS's page stays exactly as it was.
+if(window.RISE_COURSE){const to=skipTarget();to.classList.add('rz-landed');to.addEventListener('blur',()=>to.classList.remove('rz-landed'),{once:true})}
 
 function introduction(b: Brief){
  const item=(window.INTRODUCTIONS||{})[b.slug];if(!item)return '';
