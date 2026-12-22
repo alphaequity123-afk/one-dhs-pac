@@ -882,7 +882,7 @@ function startPlayer(): void {
     if (!node) return;
     node.replaceChildren(...(verdict ? [make('strong', {}, `${verdict}.`), ' '] : []), words ?? '');
     node.hidden = !verdict && !words;
-    if (label && (verdict || words)) spoken.push(`${label}: ${verdict ? `${verdict}. ` : ''}${words ?? ''}`.trim());
+    if (label && (verdict || words)) spoken.push(`${label.trim().replace(/[.!?]+$/, '')}: ${verdict ? `${verdict}. ` : ''}${words ?? ''}`.trim());
   }
 
   /** Feedback in place, nothing scored: each answer says whether it fits and why. */

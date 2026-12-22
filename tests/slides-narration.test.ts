@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import { CAPTION_LINE, captionsFromScript, readVtt, sentenceStarts, splitSentences, srtToVtt, writeVtt, type Cue } from "../lib/slides/captions";
 import { apply, findSlide, locate, spokenSeconds, type Applied, type Change } from "../lib/slides/draft";
 import { learnerCourse } from "../lib/slides/learner";
+import { captionsToCheck } from "../lib/slides/checks";
 import { checkSlideCourse, type MediaItem, type SlideCourse } from "../lib/slides/schema";
 import { exampleCourse } from "./slides-player-scripts";
 
@@ -36,6 +37,8 @@ const narrationOf = (course: SlideCourse, panel?: string) => {
 };
 const captionsOf = (course: SlideCourse, panel?: string): MediaItem => course.media.find(item => item.id === narrationOf(course, panel)!.captions)!;
 const RECORDING: Omit<MediaItem, "id"> = { kind: "audio", src: "/audio/example-narration.mp3", type: "audio/mpeg", bytes: 120_000, seconds: 18.4, title: "example-narration.mp3" };
+
+const order = (course: SlideCourse, id: string) => course.sections.flatMap(section => section.slides).findIndex(entry => entry.id === id);
 
 function withNarration() {
   let course = ok(apply(exampleCourse(), { do: "narration", slide: SLIDE, script: SCRIPT }, options())).course;
@@ -201,5 +204,27 @@ describe("timing objects to sentences", () => {
       expect(starts[i]).toBeGreaterThan(starts[i - 1]);
       expect(cues.some(cue => cue.start === starts[i])).toBe(true);
     }
+  });
+});
+
+describe("captions still to check", () => {
+  it("lists every narration whose captions are not marked as checked, and drops it once checked", () => {
+    let { course } = withNarration();
+    const before = captionsToCheck(course);
+    course = ok(apply(course, { do: "captions-from-script", slide: SLIDE }, options())).course;
+    const n = course.sections.flatMap(section => section.slides).findIndex(entry => entry.id === SLIDE) + 1;
+    const title = findSlide(course, SLIDE)!.slide.title;
+    expect(captionsToCheck(course)).toEqual([...before, { slide: SLIDE, words: `Slide ${n}, “${title}”: the slide` }].sort((a, b) => order(course, a.slide) - order(course, b.slide)));
+    course = ok(apply(course, { do: "narration", slide: SLIDE, captionsChecked: true }, options())).course;
+    expect(captionsToCheck(course).filter(item => item.slide === SLIDE)).toEqual([]);
+  });
+
+  it("names a panel's narration by the panel", () => {
+    let course = exampleCourse();
+    const slide = course.sections.flatMap(section => section.slides).find(entry => entry.panels.length)!;
+    const panel = slide.panels[0];
+    course = ok(apply(course, { do: "narration", slide: slide.id, panel: panel.id, script: "A short note. It has two sentences." }, options())).course;
+    course = ok(apply(course, { do: "captions-from-script", slide: slide.id, panel: panel.id }, options())).course;
+    expect(captionsToCheck(course).find(item => item.panel === panel.id)?.words).toMatch(new RegExp(`: ${panel.name}$`));
   });
 });
