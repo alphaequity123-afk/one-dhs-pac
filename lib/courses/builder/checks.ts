@@ -27,7 +27,8 @@ export type ContrastFinding = { block: number; text: string; ratio: number; need
  * computer, by its name in the course; the names that a kept version of the course still uses; and the names that
  * Undo or Redo can bring back while the page is open (history.ts, historyFiles).
  */
-export type CourseFiles = { files: Record<string, { type: string; name: string }>; inVersions?: Set<string>; inHistory?: Set<string> };
+/** `inVersions` is null while the files the kept versions use are not known: then no file is taken to be unused. */
+export type CourseFiles = { files: Record<string, { type: string; name: string }>; inVersions?: Set<string> | null; inHistory?: Set<string> };
 
 export type Rule = "file" | "ids" | "outline" | "description" | "transcript" | "download" | "empty" | "headings" | "contrast" | "title" | "table" | "unused" | "tables" | "charts" | "conversations";
 export type Check = {
@@ -278,7 +279,7 @@ export function placesOf(draft: Draft): Map<string, Place[]> {
 
 /** Files kept with the course that neither the course, nor any kept version of it, nor Undo or Redo can bring back. */
 export function unusedFiles(draft: Draft, kept?: CourseFiles): string[] {
-  if (!kept) return [];
+  if (!kept || kept.inVersions === null) return [];
   const used = new Set(usedNames(toCourse(draft)));
   return Object.keys(kept.files).filter(name => !used.has(name) && !kept.inVersions?.has(name) && !kept.inHistory?.has(name)).sort();
 }

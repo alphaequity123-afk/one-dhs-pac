@@ -311,6 +311,9 @@ export const toolkitCourse = z.strictObject({
   mapping: z.array(z.int().positive()),
 }).superRefine(checkCourse);
 
+/** The three parts the Equity Analysis Toolkit course carries beside a course, on their own. */
+export const toolkitParts = z.strictObject({ full: instrument, scan: instrument, mapping: z.array(z.int().positive()) });
+
 /**
  * The format a course is checked against before it is packaged: the Equity Analysis Toolkit's, when the course carries
  * the analysis tool's worksheets, otherwise the general one. The command line (scripts/courses/export.ts) and the

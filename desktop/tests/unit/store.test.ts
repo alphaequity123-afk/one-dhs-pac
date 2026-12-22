@@ -64,6 +64,22 @@ describe.each(KINDS)("a store %s", (_kind, make) => {
     expect(versions[0].time).toBe(day + 10 + AUTOMATIC_LIMIT + 4);
   });
 
+  it("never removes the version just kept to make room, even when the computer's clock is earlier than every other version", async () => {
+    const store = make();
+    const record = await addCourse(store, newCourse("Meeting a new colleague"), "course-a", day);
+    for (let n = 0; n < AUTOMATIC_LIMIT; n++) await keepVersion(store, record, { reason: "daily" }, day + 10 + n);
+    const named = await keepVersion(store, record, { name: "Before the rewrite" }, day + 5);
+    // A flat clock battery: the computer says it is years ago, so the course as it was before the restore reads as the oldest version.
+    const long = Date.UTC(2019, 0, 1);
+    const { before } = await restoreVersion(store, record.id, named.time, long);
+    expect(before.time).toBe(long);
+    const versions = await store.listVersions(record.id);
+    expect(versions.filter(version => version.reason === "restore").map(version => version.time)).toEqual([long]);
+    expect(versions.filter(version => version.reason && !version.name)).toHaveLength(AUTOMATIC_LIMIT);
+    // After the Versions window is closed and opened again, Undo the restore still has the copy to bring back.
+    expect((await undoRestore(store, versions.find(version => version.time === long)!, long + 1)).title).toBe("Meeting a new colleague");
+  });
+
   it("keeps the course as it is before a restore, so Undo brings it back", async () => {
     const store = make();
     const start = await addCourse(store, newCourse("Meeting a new colleague"), "course-a", day);
@@ -241,7 +257,7 @@ describe("a stop in the middle of keeping", () => {
     // The power goes while the next keep is being written: the new copy is on the disk, and never put in place.
     const path = join(root, "Courses", "course-a", "course.json");
     const stopping = joined(root, { fs: filesWith({ rename: async (from, to) => { if (String(to) === path) throw failure("EIO"); await disk.rename(from, to); }, unlink: async at => { if (String(at).endsWith(".tmp")) return; await disk.unlink(at); } }) });
-    await expect(keepCourse(stopping.store, "course-a", retitle(draftOf(record)!, "Never kept"), day + 1)).rejects.toThrow("Course Builder could not finish that. Try again.");
+    await expect(keepCourse(stopping.store, "course-a", retitle(draftOf(record)!, "Never kept"), day + 1)).rejects.toThrow(/^The disk could not give or take one of the course's files\./);
     const left = readdirSync(join(root, "Courses", "course-a")).filter(name => name.endsWith(".tmp"));
     expect(left).toHaveLength(1);
     // The application starts again.
@@ -277,8 +293,8 @@ describe("a stop in the middle of keeping", () => {
     const record = await addCourse(first.store, newCourse("Going"), "course-going", day, { "notes-7b3f9a10.txt": { type: "text/plain", name: "Notes.txt", data: bytes("Notes") } });
     await keepVersion(first.store, record, { name: "First draft" }, day);
     await addCourse(first.store, newCourse("Staying"), "course-staying", day);
-    // The stop comes after the course is marked for deleting and before its files are gone.
-    const stopping = joined(root, { fs: filesWith({ unlink: async () => { throw failure("EIO"); }, rm: async () => { throw failure("EIO"); } }) });
+    // The stop comes after the course itself is taken away and before the rest of its folder is gone.
+    const stopping = joined(root, { fs: filesWith({ rm: async () => { throw failure("EIO"); } }) });
     await expect(stopping.store.remove("course-going")).rejects.toThrow();
     expect(existsSync(join(root, "Courses", "course-going", "removing"))).toBe(true);
     const again = joined(root);

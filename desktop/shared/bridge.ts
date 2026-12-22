@@ -9,7 +9,20 @@
  */
 export type KeptAbout = { course: string; file: string; type: string; name: string; print: string; size: number };
 export type Granted = { grant: string; path: string };
-export type MoveOffer = Granted & { from: string; to: string; courses: number; there: number; problem: string };
+export type MoveOffer = Granted & { from: string; to: string; courses: number; there: number; problem: string; unfinished: boolean; stuck: boolean };
+/** A file in the courses folder that could not be used, or (`copy`) another copy of a course found beside it. `why` is in plain words. */
+export type FolderNote = { part: "course" | "version" | "copy"; file: string; why: string };
+/** Another copy of a course, or of a version, that a sync program left beside the real one. */
+export type FoundCopy = { where: "course" | "versions"; name: string; changed: number; title: string };
+/**
+ * Why the courses folder was not opened: it is `missing` where it was last time; courses are `elsewhere` (the usual
+ * place is new and empty, and the folder used last time still holds courses); it is `closed` (it cannot be read or
+ * written); it is inside the `program` itself; or a move into it is `unfinished`. `last` is the folder used last time,
+ * or, for an unfinished move, the folder the courses were coming from.
+ */
+export type Trouble = { kind: "missing" | "elsewhere" | "closed" | "program" | "unfinished"; path: string; usual: boolean; usualPath: string; last: string };
+/** A course that could not be kept in the courses folder, put aside in the application's own data folder. */
+export type Aside = { id: string; text: string };
 
 export interface Bridge {
   // Courses, their versions and their own files, in the courses folder.
@@ -28,6 +41,24 @@ export interface Bridge {
   room(): Promise<{ short: boolean }>;
   /** What opening the courses folder found and put right, in words; empty when there was nothing. */
   opened(): Promise<string>;
+  /** What the last list could not read, with other copies found beside a course; or, for one course, its versions that cannot be read now. */
+  unread(id?: string): Promise<FolderNote[]>;
+  /** Other copies of a course or its versions that a sync program left beside the real ones. */
+  copies(id: string): Promise<FoundCopy[]>;
+  /** Keeps one of those copies as a version of the course, and takes the copy's file away. */
+  keepCopy(id: string, where: string, name: string): Promise<void>;
+  /** Why the courses folder is not open, or null when it is. Nothing is made or changed by asking. */
+  trouble(): Promise<Trouble | null>;
+  /** The person agrees to start an empty courses folder where the old one is missing. */
+  startEmpty(): Promise<void>;
+  /** Keeps courses in the usual place again (the Course Builder folder in Documents), moving nothing. */
+  useUsual(): Promise<void>;
+  /** Keeps courses in the folder `trouble` names as `last`, moving nothing. */
+  useLast(): Promise<void>;
+  /** Puts a course that could not be kept aside, in the application's own data folder; lists what is there; clears one. */
+  asidePut(id: string, text: string): Promise<void>;
+  asideList(): Promise<Aside[]>;
+  asideClear(id: string): Promise<void>;
   // Files that leave the courses folder.
   /** Shows the system's Save window. Null when the person chose nowhere. */
   chooseSave(name: string): Promise<Granted | null>;
@@ -39,6 +70,11 @@ export interface Bridge {
   /** Puts the finished file in place in one step, and gives back where it is. */
   writeEnd(writer: string): Promise<string>;
   writeCancel(writer: string): Promise<void>;
+  /**
+   * Whose course file is already in a published folder under `name`: that course's id, an empty word when the file
+   * names no course, null when no such file is there. Only the first lines of the file are read.
+   */
+  publishedId(grant: string, name: string): Promise<string | null>;
   // The courses folder itself.
   where(): Promise<{ path: string; usual: boolean }>;
   /** Shows the courses folder, or a published folder a grant stands for, in the system's file window. */
@@ -48,21 +84,28 @@ export interface Bridge {
   /** Moves the courses to a planned folder, or uses it as it is. `left` is true when old copies could not be removed. */
   move(grant: string, how: "move" | "use"): Promise<{ path: string; left: boolean }>;
   about(): Promise<{ name: string; version: string; parts: string[] }>;
-  /** The page says the open course is kept, so the window can close. */
+  /** The page says the open course is kept (or the person chose to close without it), so the window can close. */
   closeReady(): Promise<void>;
+  /** The page says the open course could not be kept and it is asking the person what to do: the window stays open. */
+  closeHeld(): Promise<void>;
 }
 
 /** The calls, by name: the preload script offers exactly these, and the main process answers exactly these. */
 export const CALLS = [
   "list", "get", "put", "remove", "listVersions", "putVersion", "removeVersion", "listFiles", "putFile", "removeFile", "room", "opened",
-  "chooseSave", "choosePublish", "writeBegin", "writeChunk", "writeEnd", "writeCancel",
-  "where", "openFolder", "planMove", "move", "about", "closeReady",
+  "unread", "copies", "keepCopy", "trouble", "startEmpty", "useUsual", "useLast", "asidePut", "asideList", "asideClear",
+  "chooseSave", "choosePublish", "writeBegin", "writeChunk", "writeEnd", "writeCancel", "publishedId",
+  "where", "openFolder", "planMove", "move", "about", "closeReady", "closeHeld",
 ] as const satisfies readonly (keyof Bridge)[];
 
-/** What the main process tells the page: a choice from the menu, a course file chosen there, or that the window is closing. */
+/**
+ * What the main process tells the page: a choice from the menu, a course file chosen there, that the window is
+ * closing, or a plain line to show (`said`) when something the menu asked for could not be done.
+ */
 export type BridgeEvent =
   | { type: "new-course" | "where-kept" | "about" | "closing" }
-  | { type: "course-file"; token: string; name: string };
+  | { type: "course-file"; token: string; name: string }
+  | { type: "said"; words: string };
 
 export const CHANNEL = "course-builder";
 export const EVENTS = "course-builder:event";

@@ -15,6 +15,7 @@ import { createReadStream } from "node:fs";
 import { realpath, stat } from "node:fs/promises";
 import { extname, isAbsolute, relative, resolve, sep } from "node:path";
 import { Readable } from "node:stream";
+import { FILE_TYPES } from "../../lib/courses/builder/in-file";
 import { COURSE_ID } from "./names";
 
 export const SCHEME = "course-builder";
@@ -23,11 +24,34 @@ export const ORIGIN = `${SCHEME}://app`;
 /** What the builder's page may load: its own files only. No inline script, no address outside the application. */
 export const PAGE_POLICY = "default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; font-src 'self'; connect-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; worker-src 'none'";
 /**
- * The preview is the course player's own page, which is written with scripts and handlers inside the page (the same
- * page the websites and the packages use), so it alone allows them. It still loads nothing from outside the application.
+ * The preview is the course player's own page, framed by the builder's page. Its scripts and styles are files of the
+ * application like any other (the build writes the preview's two scripts and its style as files beside it), so it
+ * allows no script or style written inside the page, and no handler written on a tag: words an author typed, or a
+ * course file brought, can never run as script there. The player sets a few styles on single tags (where a photograph
+ * is cropped), which is all `style-src-attr` allows. It loads nothing from outside the application.
  */
-export const PREVIEW_POLICY = "default-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'";
+export const PREVIEW_POLICY = "default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; worker-src 'none'";
+/**
+ * A file an author added, or a course file the person chose: only ever data. If one were opened as a page it could do
+ * nothing: no script, no style, no address of any kind, and no origin of its own (sandbox).
+ */
+export const FILE_POLICY = "default-src 'none'; sandbox";
 export const policyFor = (file: string) => file === "preview.html" ? PREVIEW_POLICY : PAGE_POLICY;
+
+/** The pages the window itself may show: the builder's page, and during a self-check the page that check runs. */
+const TOP_PAGES = ["/", "/index.html"];
+/**
+ * Whether a frame may go to an address. The window itself stays on the builder's page; a frame inside it shows the
+ * preview, or a file of this page's own making (blob:), and nothing else. No other address of the application is a
+ * page: a file an author added is data, read by the builder's page, never shown as a page of its own.
+ */
+export function mayShow(address: string, top: boolean, alsoTop: string[] = []): boolean {
+  if (!top && (address === "about:blank" || address === "about:srcdoc" || address.startsWith(`blob:${ORIGIN}/`))) return true;
+  let url: URL;
+  try { url = new URL(address); } catch { return false; }
+  if (url.protocol !== `${SCHEME}:` || url.hostname !== "app" || url.port || url.username || url.password) return false;
+  return top ? [...TOP_PAGES, ...alsoTop].includes(url.pathname) : url.pathname === "/preview.html";
+}
 
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
@@ -38,6 +62,9 @@ const TYPES: Record<string, string> = {
   ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
 };
 export const typeOf = (name: string) => TYPES[extname(name).toLowerCase()] ?? "application/octet-stream";
+/** The kinds of file a course can hold, by the ending of the name: the only files served from the courses folder, each as its own type. */
+const KEPT_TYPES: Record<string, string> = Object.fromEntries(Object.entries(FILE_TYPES).map(([type, { ending }]) => [ending, type]));
+export const keptType = (name: string): string | undefined => KEPT_TYPES[name.split(".").pop() ?? ""];
 
 export type Located =
   | { status: 400 | 404 | 405 }
@@ -62,7 +89,8 @@ export function locate(address: string, method = "GET"): Located {
   const parts = path.split("/").slice(1);
   if (parts.length === 1 && parts[0] === "") return { kind: "app", file: "index.html" };
   if (parts.some(part => !part || part === "." || part === ".." || part.startsWith(".") || /[. ]$/.test(part) || !PART.test(part))) return { status: 400 };
-  if (parts[0] === "kept") return parts.length === 3 && COURSE_ID.test(parts[1]) && OWN_NAME.test(parts[2]) ? { kind: "kept", course: parts[1], file: parts[2] } : { status: 404 };
+  // A file an author added: only a name the builder gives, with an ending a course can hold. Never a page, a script or a drawing that can hold script.
+  if (parts[0] === "kept") return parts.length === 3 && COURSE_ID.test(parts[1]) && OWN_NAME.test(parts[2]) && keptType(parts[2]) ? { kind: "kept", course: parts[1], file: parts[2] } : { status: 404 };
   if (parts[0] === "chosen") return parts.length === 2 && /^[a-f0-9]{32}$/.test(parts[1]) ? { kind: "chosen", token: parts[1] } : { status: 404 };
   return { kind: "app", file: parts.join("/") };
 }
@@ -80,10 +108,10 @@ export async function within(root: string, file: string): Promise<string | undef
 const plain = (status: number, words: string) => new Response(words, { status, headers: { "content-type": "text/plain; charset=utf-8", "content-security-policy": "default-src 'none'", "x-content-type-options": "nosniff" } });
 
 /** A file as a response, whole or the part a recording's player asks for. */
-export async function fileResponse(path: string, request: { method: string; headers: Headers }, name = path, policy = PAGE_POLICY): Promise<Response> {
+export async function fileResponse(path: string, request: { method: string; headers: Headers }, name = path, policy = PAGE_POLICY, type = typeOf(name)): Promise<Response> {
   let size: number;
   try { const found = await stat(path); if (!found.isFile()) return plain(404, "Not found."); size = found.size; } catch { return plain(404, "Not found."); }
-  const headers: Record<string, string> = { "content-type": typeOf(name), "accept-ranges": "bytes", "x-content-type-options": "nosniff", "cache-control": "no-cache", "content-security-policy": policy };
+  const headers: Record<string, string> = { "content-type": type, "accept-ranges": "bytes", "x-content-type-options": "nosniff", "cache-control": "no-cache", "content-security-policy": policy };
   const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("range") ?? "");
   let from = 0, to = size - 1, status = 200;
   if (range && (range[1] || range[2])) {
@@ -100,8 +128,8 @@ export async function fileResponse(path: string, request: { method: string; head
 export type Places = {
   /** The folder of the application's own files. */
   app: string;
-  /** Where a file an author added is, when the course and the name are ones the courses folder can hold. */
-  kept(course: string, file: string): string | undefined;
+  /** Where a file an author added really is, when it lies inside the courses folder (a link that leads out of it gives nothing). */
+  kept(course: string, file: string): string | undefined | Promise<string | undefined>;
   /** The course file a token stands for, handed over once. */
   chosen(token: string): { path: string; name: string } | undefined;
 };
@@ -111,12 +139,12 @@ export async function respond(request: { url: string; method: string; headers: H
   const located = locate(request.url, request.method);
   if ("status" in located) return plain(located.status, located.status === 405 ? "Only reading is allowed." : "Not found.");
   if (located.kind === "kept") {
-    const path = places.kept(located.course, located.file);
-    return path ? fileResponse(path, request, located.file) : plain(404, "Not found.");
+    const path = await places.kept(located.course, located.file);
+    return path ? fileResponse(path, request, located.file, FILE_POLICY, keptType(located.file)) : plain(404, "Not found.");
   }
   if (located.kind === "chosen") {
     const file = places.chosen(located.token);
-    return file ? fileResponse(file.path, request, "course.json") : plain(404, "Not found.");
+    return file ? fileResponse(file.path, request, "course.json", FILE_POLICY) : plain(404, "Not found.");
   }
   const path = await within(places.app, located.file);
   return path ? fileResponse(path, request, located.file, policyFor(located.file)) : plain(404, "Not found.");

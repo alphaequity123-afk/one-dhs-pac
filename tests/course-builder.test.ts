@@ -7,7 +7,7 @@ import { EVERY_KIND, GROUPS, KINDS, kindEntry, type Field } from "@/lib/courses/
 import { checks, headingLevels, RULE_NAME, titleNotes } from "@/lib/courses/builder/checks";
 import { manifest, TITLE_LIMIT } from "@/scripts/courses/package/manifest";
 import { BACKGROUND, backgroundCss, contrast } from "@/lib/courses/builder/look";
-import { previewDocument } from "@/lib/courses/builder/preview";
+import { PREVIEW_FILES, previewDocument, previewFiles } from "@/lib/courses/builder/preview";
 import { readMedia } from "@/lib/courses/builder/media";
 
 const toolkitText = readFileSync("data/courses/equity-analysis-toolkit.json", "utf8");
@@ -473,18 +473,37 @@ describe("The look and the preview", () => {
   });
 
   it("draws the preview with the application's own player, given the course being written", () => {
-    const page = previewDocument(readFileSync("public/equity-toolkit-player/index.html", "utf8"));
+    const page = previewDocument(readFileSync("public/equity-toolkit-player/index.html", "utf8")), files = previewFiles();
+    const before = files[PREVIEW_FILES.before], after = files[PREVIEW_FILES.after];
     expect(page).toContain('href="/equity-toolkit-player/style.css"');
-    expect(page).toContain('s.src="/equity-toolkit-player/app.js"');
+    expect(before).toContain('s.src="/equity-toolkit-player/app.js"');
     expect(page).not.toContain("course-data.js");
-    expect(page).toContain("window.parent.courseBuilderPreview()");
+    expect(before).toContain("window.parent.courseBuilderPreview()");
     // Previewing never writes to a person's own place in the published course.
-    expect(page).toContain('const KEY="dhs-toolkit-player-v1"');
+    expect(before).toContain('const KEY="dhs-toolkit-player-v1"');
     expect(readFileSync("browser/equity-toolkit-player/app.ts", "utf8")).toContain('key="dhs-toolkit-player-v1"');
     expect(page).toContain('<main id="main" tabindex="-1"><div id="view"></div></main>');
     // Drawing the preview, or measuring contrast off screen, never takes focus from the author's typing.
-    expect(page).toContain("HTMLElement.prototype.focus=function(o){if(used)focus.call(this,o)}");
+    expect(before).toContain("HTMLElement.prototype.focus=function(o){if(used)focus.call(this,o)}");
     expect(() => previewDocument("<html></html>")).toThrow(/player's page has changed/);
+    // A download link in the preview says where it works, since the application saves nothing by the engine's own downloader.
+    expect(after).toContain('closest("a[download]")');
+    expect(after).toContain("A download link saves its file in the published course. The preview does not save files.");
+  });
+
+  it("writes no script, style or handler into the preview page: its scripts and its style are files beside it", () => {
+    const page = previewDocument(readFileSync("public/equity-toolkit-player/index.html", "utf8")), files = previewFiles();
+    // Every script tag names a file and holds nothing; there is no style tag, no style or handler on a tag, no script address.
+    const scripts = [...page.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)];
+    expect(scripts.map(([, attributes, inside]) => [attributes.trim(), inside])).toEqual([[`src="/${PREVIEW_FILES.before}"`, ""], [`src="/${PREVIEW_FILES.after}"`, ""]]);
+    expect(page).not.toMatch(/<style\b/i);
+    expect(page).not.toMatch(/\sstyle\s*=/i);
+    expect(page).not.toMatch(/\son[a-z]+\s*=/i);
+    expect(page).not.toMatch(/javascript:/i);
+    expect(page).toContain(`<link rel="stylesheet" href="/${PREVIEW_FILES.style}">`);
+    expect(Object.keys(files).sort()).toEqual(["preview-after.js", "preview-before.js", "preview.css"]);
+    for (const name of [PREVIEW_FILES.before, PREVIEW_FILES.after]) expect(() => new Function(files[name])).not.toThrow();
+    expect(files[PREVIEW_FILES.style]).toContain(".preview-note{");
   });
 });
 

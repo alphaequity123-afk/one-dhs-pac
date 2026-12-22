@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { newCourse, toCourse, toFile, apply, openFile } from "@/lib/courses/builder/draft";
-import { previewDocument } from "@/lib/courses/builder/preview";
+import { previewFiles } from "@/lib/courses/builder/preview";
 import { DHS_CLOUD_ORIGINS } from "@/lib/culture-navigation/cors";
 import { APPLICATIONS, applicationOf, packages } from "@/lib/courses/engine/packages";
 import { course as courseSchema } from "@/lib/courses/schema";
@@ -64,7 +64,7 @@ describe("the application a course is for", () => {
   });
 
   it("is followed by the preview, which says which application the learner is in", () => {
-    const preview = previewDocument(readFileSync("public/equity-toolkit-player/index.html", "utf8"));
+    const preview = Object.values(previewFiles()).join("\n");
     expect(preview).toContain("window.COURSE_SITE=give.site;");
     expect(preview).toContain('"As a learner sees it, for "+(course.application==="dhs"?"One DHS":"One DSD")');
   });

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { COURSE_PATTERNS, type CoursePattern } from "@/lib/courses/builder/patterns";
 import { changedSinceDownload, CHANGED_MESSAGE, ONE_COURSE_MESSAGE, ROOM_MESSAGE, type CourseRecord, type VersionRecord } from "@/lib/courses/builder/store";
+import type { FolderNote, FoundCopy } from "@/lib/courses/builder/host";
 import { Panel } from "./dialogs";
 
 /** When something was kept or changed, as a person reads it. */
@@ -107,6 +108,11 @@ export type VersionsProps = {
   /** The version kept just before the last restore, while that restore can be undone. */
   undo: VersionRecord | null;
   status: string;
+  /** Other copies of the course that a sync program left beside it: each can be kept as a version. */
+  copies?: FoundCopy[];
+  /** Kept versions that cannot be read just now, each with where it is and why. */
+  unread?: FolderNote[];
+  onKeepCopy?: (copy: FoundCopy) => void;
   onClose: () => void;
   onKeep: (name: string) => void;
   onRestore: (version: VersionRecord) => void;
@@ -116,7 +122,7 @@ export type VersionsProps = {
 };
 
 /** A course's versions: keep one now, and restore, download or delete an earlier one. */
-export function Versions({ course, versions, undo, status, onClose, onKeep, onRestore, onUndo, onDownload, onDelete }: VersionsProps) {
+export function Versions({ course, versions, undo, status, copies = [], unread = [], onKeepCopy, onClose, onKeep, onRestore, onUndo, onDownload, onDelete }: VersionsProps) {
   const [name, setName] = useState("");
   return <Panel open={Boolean(course)} id="cb-versions-title" title={course ? `Versions of “${course.title}”` : "Versions"} onClose={() => { setName(""); onClose(); }} status={status} first="#cb-version-name">
     <p className="cb-help">A version is the course as it was at one time. Versions are also kept automatically: before a restore, before a course file takes the course’s place, and once a day while the course is written. Up to 20 of those are kept; versions you name stay until you delete them.</p>
@@ -125,6 +131,21 @@ export function Versions({ course, versions, undo, status, onClose, onKeep, onRe
       <button type="submit" className="cb-small cb-strong">Keep this version</button>
     </form>
     {undo ? <div className="cb-row"><button type="button" className="cb-small" data-tool="undo-restore" onClick={onUndo}>Undo the restore</button></div> : null}
+    {copies.length ? <section className="cb-note" aria-labelledby="cb-copies-title">
+      <h3 id="cb-copies-title">{copies.length === 1 ? "Another copy of this course was found" : `${copies.length} other copies of this course were found`}</h3>
+      <p>A sync program such as OneDrive makes a second copy when a course is changed on two computers at once. Course Builder opens only one. Keep the other as a version, so nothing written in it is lost; you can then restore it or download it.</p>
+      <ul className="cb-versions">
+        {copies.map(copy => <li key={`${copy.where}/${copy.name}`} className="cb-version">
+          <p className="cb-version-name"><strong>{copy.title || "A copy with no title"}</strong></p>
+          <p className="cb-course-facts">{copy.where === "course" ? "A copy of the course" : "A copy of a kept version"}{copy.changed ? `, changed ${when(copy.changed)}` : ""}. File: {copy.name}</p>
+          <div className="cb-row"><button type="button" className="cb-small" data-tool="keep-copy" onClick={() => onKeepCopy?.(copy)}>Keep as a version{about(`: ${copy.title || copy.name}`)}</button></div>
+        </li>)}
+      </ul>
+    </section> : null}
+    {unread.length ? <section className="cb-note" aria-labelledby="cb-unread-versions">
+      <h3 id="cb-unread-versions">{unread.length === 1 ? "One kept version could not be read just now" : `${unread.length} kept versions could not be read just now`}</h3>
+      <ul>{unread.map(note => <li key={note.file}><span className="cb-path">{note.file}</span> {note.why}</li>)}</ul>
+    </section> : null}
     <h3>Kept versions ({versions.length})</h3>
     {versions.length ? <ul className="cb-versions">
       {versions.map(version => {

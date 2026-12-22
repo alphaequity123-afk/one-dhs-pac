@@ -1,4 +1,4 @@
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { pieces, plain } from "../../renderer/host";
@@ -52,7 +52,9 @@ describe("the host the builder is given", () => {
     const link = joined(folder());
     const opened = await link.host.open();
     expect(opened.mode).toBe("kept");
-    expect(opened.message).toBe("");
+    // A folder that had to be made is said, with where it is; opening it again says nothing.
+    expect(opened.message).toBe(`Your courses are kept in a new folder: ${link.place().path}`);
+    expect((await joined(link.place().path).host.open()).message).toBe("");
     expect([opened.store.capacity, opened.store.keepsFiles]).toEqual([Infinity, true]);
     expect(link.host.preview).toBe("/preview.html");
   });
@@ -94,11 +96,11 @@ describe("the host the builder is given", () => {
     const root = folder(), link = joined(root);
     writeFileSync(join(root, "chosen.course.json"), '{"course":{"title":"Chosen"}}');
     const heard: string[] = [];
-    let kept: () => void = () => undefined;
+    let kept: (kept: boolean) => void = () => undefined;
     const stop = link.host.listen({
-      newCourse: () => heard.push("new"), whereKept: () => heard.push("where"), about: () => heard.push("about"),
+      newCourse: () => heard.push("new"), whereKept: () => heard.push("where"), about: () => heard.push("about"), said: words => heard.push(`said ${words}`),
       courseFile: file => { void file.text().then(text => heard.push(`file ${file.name} ${file.type} ${text}`)); },
-      closing: () => new Promise<void>(done => { heard.push("closing"); kept = done; }),
+      closing: () => new Promise<boolean>(done => { heard.push("closing"); kept = done; }),
     });
     link.send({ type: "new-course" });
     link.send({ type: "where-kept" });
@@ -112,17 +114,61 @@ describe("the host the builder is given", () => {
     link.send({ type: "closing" });
     expect(heard.at(-1)).toBe("closing");
     expect(link.closed()).toBe(0);
-    kept();
+    kept(true);
     await expect.poll(() => link.closed()).toBe(1);
+    expect(link.held()).toBe(0);
     stop();
     link.send({ type: "about" });
     expect(heard.filter(word => word === "about")).toHaveLength(1);
   });
 
-  it("lets the window close even when keeping the open course fails", async () => {
+  const quiet = { newCourse() { /* not used */ }, whereKept() { /* not used */ }, about() { /* not used */ }, courseFile() { /* not used */ }, said() { /* not used */ } };
+
+  it("never lets the window close on a course that could not be kept: it is held open, and the builder asks", async () => {
+    // The builder answers that the open course is not kept.
     const link = joined(folder());
-    link.host.listen({ newCourse() { /* not used */ }, whereKept() { /* not used */ }, about() { /* not used */ }, courseFile() { /* not used */ }, closing: async () => { throw new Error("could not be kept"); } });
+    link.host.listen({ ...quiet, closing: async () => false });
     link.send({ type: "closing" });
-    await expect.poll(() => link.closed()).toBe(1);
+    await expect.poll(() => link.held()).toBe(1);
+    expect(link.closed()).toBe(0);
+    // Keeping it threw: that is not kept either.
+    const failing = joined(folder());
+    failing.host.listen({ ...quiet, closing: async () => { throw new Error("could not be kept"); } });
+    failing.send({ type: "closing" });
+    await expect.poll(() => failing.held()).toBe(1);
+    expect(failing.closed()).toBe(0);
+    // The person then chooses to close without the changes: only that closes the window.
+    await failing.host.closeNow!();
+    expect(failing.closed()).toBe(1);
+  });
+
+  it("says so on the page when a course file chosen from the menu cannot be read, and when the menu's own command fails", async () => {
+    const link = joined(folder());
+    const heard: string[] = [];
+    link.host.listen({ ...quiet, said: words => heard.push(words), courseFile: () => heard.push("opened"), closing: async () => true });
+    // The token names nothing: the file cannot be read.
+    link.send({ type: "course-file", token: "ffffffffffffffffffffffffffffffff", name: "Gone.course.json" });
+    await expect.poll(() => heard).toEqual(["Gone.course.json could not be read. Choose it again."]);
+    link.send({ type: "said", words: "The courses folder could not be opened." });
+    expect(heard.at(-1)).toBe("The courses folder could not be opened.");
+  });
+
+  it("sets a course that could not be kept aside in the application's own data, lists it, and clears it", async () => {
+    const root = folder(), aside = join(folder(), "Courses not kept"), link = joined(root, { aside });
+    expect(await link.host.aside!.list()).toEqual([]);
+    await link.host.aside!.put("course-a", '{"format":"course-builder","version":2,"id":"course-a","course":{"title":"Not kept"}}');
+    // It is a file in the application's own data, away from the courses folder.
+    expect(readdirSync(aside)).toEqual(["course-a.json"]);
+    expect(existsSync(join(root, "Courses", "course-a"))).toBe(false);
+    expect(await link.host.aside!.list()).toEqual([{ id: "course-a", text: '{"format":"course-builder","version":2,"id":"course-a","course":{"title":"Not kept"}}' }]);
+    // Only a course's id names one: nothing is written or removed anywhere else.
+    await expect(link.host.aside!.put("../outside", "{}")).rejects.toThrow();
+    await expect(link.host.aside!.clear("../outside")).rejects.toThrow();
+    writeFileSync(join(aside, "Someone's notes.txt"), "x");
+    expect((await link.host.aside!.list()).map(item => item.id)).toEqual(["course-a"]);
+    await link.host.aside!.clear("course-a");
+    expect(readdirSync(aside)).toEqual(["Someone's notes.txt"]);
+    // Without a place to set courses aside, there is none: it is refused, never written into the courses folder.
+    await expect(joined(folder()).host.aside!.put("course-a", "{}")).rejects.toThrow();
   });
 });

@@ -11,7 +11,7 @@
  * course and saving it again changes nothing. See docs/COURSE-BUILDER-REFERENCE.md.
  */
 import { z } from "zod";
-import { countedPhoto, course as courseSchema, photo as photoSchema, schemaFor, picture as pictureSchema, pictureAddress, type Block, type Course, type Cover, type DocumentType, type Lesson, type Recording } from "@/lib/courses/schema";
+import { countedPhoto, course as courseSchema, photo as photoSchema, schemaFor, toolkitParts, picture as pictureSchema, pictureAddress, type Block, type Course, type Cover, type DocumentType, type Lesson, type Recording } from "@/lib/courses/schema";
 import { fileEntries, missingProblem, usedNames, type FileEntry, type InFile } from "./in-file";
 import { FILE_FORMAT, FILE_VERSION, readCourseFile, type Background, type Look } from "./look";
 import { copyNote, NOTE_LIMIT, readNotes, readReview, writeNotes, type Note, type Notes, type Review } from "./notes";
@@ -363,6 +363,18 @@ const CARRIED_NAME: Record<string, string> = {
 };
 export const carriedName = (part: string) => CARRIED_NAME[part] ?? `“${part}”`;
 
+/**
+ * The course as the preview is given it: the fields the format describes, and the Equity Analysis Toolkit's three
+ * parts only when they have the Toolkit's own form. Any other part at the top of a course file is carried and saved,
+ * and is never handed to the page that draws the course: a file from someone else is drawn only from parts that
+ * have been checked.
+ */
+export function forPreview<T extends object>(course: T): T {
+  const { full, scan, mapping } = course as Record<string, unknown>;
+  const toolkit = toolkitParts.safeParse({ full, scan, mapping });
+  return { ...knownFields(course as Record<string, unknown>), ...(toolkit.success ? toolkit.data : {}) } as T;
+}
+
 /** The course without the parts the builder carries but does not edit, as a copy of it starts. */
 export function withoutCarried(draft: Draft): Draft {
   const carried = new Set(carriedParts(draft));
@@ -381,6 +393,7 @@ export type Opened = { ok: true; draft: Draft; files: Record<string, InFile>; ab
 export function openFile(value: unknown, { kept = false }: { kept?: boolean } = {}): Opened {
   const file = readCourseFile(value);
   if (!file) return { ok: false, problem: "This file does not hold a course." };
+  if (file.newer) return { ok: false, problem: `This course file was written by a newer Course Builder than this one (the file is of form ${file.newer}; this Course Builder reads up to form ${FILE_VERSION}). Opening it here could leave parts of the course out, so it is not opened. Install the current Course Builder, then open the file again. The file itself is not changed.` };
   const source = file.course;
   if (file.filesProblem) return { ok: false, problem: file.filesProblem };
   const missing = kept ? "" : missingProblem(source, file.files, file.absent);

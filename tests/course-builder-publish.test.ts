@@ -89,7 +89,7 @@ describe("publishing a course into a folder", () => {
     expect(done.files.map(file => file.use)).toEqual([
       "The web copy. Unzip it and open index.html to see the course in a browser, or put its files on any web server.",
       "The TrainLink file (SCORM 1.2). Add it to a learning system such as TrainLink as it is, without unzipping it.",
-      "The course file. It is what One DSD takes in, and it opens in Course Builder again at any time.",
+      "The course file. Keep it: it opens in Course Builder again at any time, with everything in the course. One DSD cannot show a course from this file as a page yet.",
     ]);
     expect(done.absent).toEqual([]);
     // Each package is a whole one, with the author's own photograph inside it.
@@ -111,7 +111,7 @@ describe("publishing a course into a folder", () => {
     const draft = must(withPhoto(), { type: "set", target: { at: "course" }, path: ["application"], value: "dhs" });
     const { store, id } = await kept(draft), { into } = folder();
     const done = await publishInto(ready(draft), { id, store, into, fetch: fromPublic });
-    expect(done.ok && done.files[2].use).toBe("The course file. It is what One DHS takes in, and it opens in Course Builder again at any time.");
+    expect(done.ok && done.files[2].use).toBe("The course file. Keep it: it opens in Course Builder again at any time, with everything in the course. One DHS cannot show a course from this file as a page yet.");
   }, 60_000);
 
   it("makes nothing when a photograph the course names is not kept with it, and the window can say so in plain words", async () => {

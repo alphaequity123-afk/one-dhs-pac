@@ -13,8 +13,9 @@ import type { Files } from "../../main/atomic";
 
 export type Joined = ReturnType<typeof joined>;
 
-export function joined(root: string, options: { windows?: Partial<Windows>; fs?: Files; app?: string } = {}) {
-  let place = { path: root, usual: true };
+export function joined(root: string, options: { windows?: Partial<Windows>; fs?: Files; app?: string; own?: string[]; aside?: string; last?: string; usual?: string } = {}) {
+  const usual = options.usual ?? root;
+  let place = { path: root, usual: root === usual }, last = options.last, held = 0;
   const shown: string[] = [], asked: string[] = [];
   const answers: { save?: string; folder?: string } = {};
   const windows: Windows = {
@@ -27,9 +28,14 @@ export function joined(root: string, options: { windows?: Partial<Windows>; fs?:
   const deps: Deps = {
     windows, fs: options.fs,
     place: () => place,
-    setPlace: async path => { place = { path, usual: false }; },
+    setPlace: async path => { place = { path, usual: path === usual }; },
+    usualPath: () => usual,
+    last: () => last,
+    remember: async path => { last = path; },
+    own: options.own, aside: options.aside,
     about: { name: "Course Builder", version: "0.1.0", parts: ["Electron 0", "Chromium 0"] },
     closeReady: () => { closed++; },
+    closeHeld: () => { held++; },
   };
   const main = bridge(deps);
   const hearers = new Set<(event: BridgeEvent) => void>();
@@ -52,6 +58,8 @@ export function joined(root: string, options: { windows?: Partial<Windows>; fs?:
     host: desktopHost(bridgeOnPage, read),
     place: () => place,
     closed: () => closed,
+    held: () => held,
+    last: () => last,
     send: (event: BridgeEvent) => { for (const hear of hearers) hear(event); },
   };
 }

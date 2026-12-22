@@ -15,7 +15,7 @@ import * as nodeFs from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 
 /** The file system, as this module uses it. The tests hand over one that fails or stops where they choose. */
-export type Files = Pick<typeof nodeFs, "open" | "rename" | "unlink" | "readFile" | "readdir" | "mkdir" | "rm" | "stat" | "copyFile" | "rmdir">;
+export type Files = Pick<typeof nodeFs, "open" | "rename" | "unlink" | "readFile" | "readdir" | "mkdir" | "rm" | "stat" | "copyFile" | "rmdir" | "realpath" | "appendFile">;
 export const disk: Files = nodeFs;
 
 const BUSY = new Set(["EBUSY", "EPERM", "EACCES", "EMFILE", "ENFILE", "ENOTEMPTY", "EAGAIN"]);
@@ -37,6 +37,8 @@ export async function polite<T>(act: () => Promise<T>, waits: number[] = WAITS):
 
 export type Data = string | Uint8Array | (string | Uint8Array)[];
 const tmpName = (path: string) => join(dirname(path), `${basename(path)}.${randomBytes(6).toString("hex")}.tmp`);
+/** The name of a file this module's writer leaves while it writes: the real name, twelve letters and digits of its own, then .tmp. */
+export const UNFINISHED = /^.+\.[0-9a-f]{12}\.tmp$/;
 
 /** A file being written a part at a time. Nothing replaces the old file until `end`. */
 export type Writer = { write(part: string | Uint8Array): Promise<void>; end(): Promise<void>; cancel(): Promise<void>; readonly written: number };
@@ -52,7 +54,17 @@ export async function writer(path: string, fs: Files = disk, waits: number[] = W
     get written() { return written; },
     async write(part) {
       const bytes = typeof part === "string" ? Buffer.from(part, "utf8") : part;
-      try { await handle.write(bytes, 0, bytes.length, null); written += bytes.length; } catch (error) { await drop(); throw error; }
+      try {
+        // A disk may take only part of what it is given (it says how much): the rest is given again, as a part of
+        // its own, until all of it is written.
+        for (let at = 0; at < bytes.length;) {
+          const rest = bytes.subarray(at);
+          const { bytesWritten } = await handle.write(rest, 0, rest.length, null);
+          if (!(bytesWritten > 0)) throw Object.assign(new Error("The disk took none of what was written."), { code: "EIO" });
+          at += bytesWritten;
+        }
+        written += bytes.length;
+      } catch (error) { await drop(); throw error; }
     },
     async end() {
       try {
@@ -60,6 +72,9 @@ export async function writer(path: string, fs: Files = disk, waits: number[] = W
         await handle.sync();
         closed = true;
         await handle.close();
+        // The file on the disk must be as long as what was written: one that is not never takes the old file's place.
+        const { size } = await fs.stat(tmp);
+        if (size !== written) throw Object.assign(new Error(`The file on the disk holds ${size} bytes of the ${written} that were written.`), { code: "EIO" });
         await polite(() => fs.rename(tmp, path), waits);
       } catch (error) { await drop(); throw error; }
       // The folder's own record of the new name is flushed too, where the system allows a folder to be opened (not Windows).
@@ -101,11 +116,14 @@ export async function namesIn(folder: string, fs: Files = disk): Promise<string[
 /** Unfinished writes older than this are from a run that stopped part-way. A write in progress is younger. */
 export const STALE = 10 * 60 * 1000;
 
-/** Removes unfinished .tmp files a stopped run left in a folder. Gives back how many it removed. */
+/**
+ * Removes the unfinished files a stopped run of this application left in a folder: only names its own writer makes
+ * (`UNFINISHED`). Any other file is somebody else's, whatever its ending, and is left. Gives back how many it removed.
+ */
 export async function sweep(folder: string, fs: Files = disk, now = Date.now(), stale = STALE): Promise<number> {
   let removed = 0;
   for (const name of await namesIn(folder, fs)) {
-    if (!name.endsWith(".tmp")) continue;
+    if (!UNFINISHED.test(name)) continue;
     const path = join(folder, name);
     try {
       const { mtimeMs } = await fs.stat(path);

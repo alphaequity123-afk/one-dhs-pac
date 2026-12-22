@@ -77,6 +77,8 @@ export type CourseFileParts = {
   files: Record<string, InFile>;
   /** What is wrong with those files: one not in the form the builder saves, or of a kind a course cannot hold. */
   filesProblem?: string;
+  /** The number of the file's form, when it is later than the one this Course Builder writes: the file is not opened. */
+  newer?: number;
   /**
    * Files the course names that the builder knew it did not have when it wrote the file (`absent`): they were not kept
    * in that browser. A file with such a list opens, and the checks name each one so it can be added again.
@@ -97,6 +99,8 @@ export function readCourseFile(value: unknown): CourseFileParts | null {
   const course = wrapped ? value.course : value;
   if (!isRecord(course)) return null;
   if (!wrapped) return { course, look: { backgrounds: {} }, wrapped, files: {}, absent: [] };
+  // A file written by a later Course Builder may hold parts this one does not know, and would drop: it is named, not read.
+  if (typeof value.version === "number" && value.version > FILE_VERSION) return { course, look: { backgrounds: {} }, wrapped, files: {}, absent: [], newer: value.version };
   const { files, problem: filesProblem } = readFiles(value.media);
   const absent = Array.isArray(value.absent) ? value.absent.filter((name): name is string => typeof name === "string") : [];
   const read = { files, absent, ...(filesProblem ? { filesProblem } : {}) };

@@ -33,7 +33,9 @@ cannot see it.
 
 While you write:
 
-- **Preview** shows the course exactly as a learner sees it, at desktop, tablet and phone width.
+- **Preview** shows the course as a learner sees it, at desktop, tablet and phone width. Recordings, cards and
+  questions work there as they do for a learner. A download link saves its file only in the published course; in the
+  preview it says so.
 - **Checks** lists anything to put right, and takes you to each place.
 - **Undo** and **Redo** step back and forward through your changes.
 - **Versions** keeps the course as it is now, so you can return to it later. Versions are also kept for you before a
@@ -44,6 +46,16 @@ While you write:
 
 You do not save. Each change is kept a moment after you make it, when you close the course, and before the window
 closes.
+
+If a change cannot be kept, for example because the disk is full or the courses folder cannot be reached, Course
+Builder says so at once under the course's title: "The changes to this course are not kept yet". It never says a
+course is kept when it is not. While that line shows:
+
+- Course Builder keeps trying, and the line goes away when the course is kept.
+- The course stays open. **Close this course** does not close it, so nothing you wrote is put away unkept.
+- **Download the course file** saves the course somewhere else of your choosing, for example on another drive.
+- If you close Course Builder anyway, it asks first. It sets a copy of the course aside on the computer, and offers
+  that copy back at the top of **Your courses** the next time it opens.
 
 ## Where your courses are kept
 
@@ -62,9 +74,24 @@ They are ordinary files. To back your courses up, copy the `Course Builder` fold
 computer, use **Download the course file** and open that file in Course Builder there.
 
 If your Documents folder is inside OneDrive, that is fine. Each file is written whole or not at all, so a crash or a
-power cut leaves the last good copy of your course, never half of one.
+power cut leaves the last good copy of your course, never half of one. Two things help with OneDrive:
 
-Installing, updating and removing Course Builder never touch this folder.
+- In File Explorer, right-click the `Course Builder` folder and choose **Always keep on this device**. OneDrive can
+  otherwise keep a file online only, and a course kept that way cannot be opened while the computer is offline.
+  Course Builder then lists it as a course that could not be read just now, leaves its file exactly as it is, and
+  offers **Try again**. It never shows such a course as empty.
+- If OneDrive makes a second copy of a course's file (a "conflicted copy"), Course Builder finds it, says so on
+  **Your courses** and in the course's **Versions**, and can keep it there as a version, so neither copy is lost.
+
+If the folder is not where it was when Course Builder starts, for example on a drive that is not connected, Course
+Builder does not make a new, empty one in its place. It says where your courses were kept and asks: look again once
+the drive is back, choose the folder your courses are in now, or start with an empty folder. The same happens if
+Windows moves your Documents folder, for example when OneDrive starts keeping it: Course Builder offers to go on
+using the folder it used last time.
+
+Installing, updating and removing Course Builder never touch this folder. Do not keep courses inside the folder
+Course Builder itself is installed in: an update replaces everything there. Course Builder does not let you choose
+that folder, and the installer stops, changing nothing, if it finds courses in it.
 
 ## Publishing, and what each file is for
 
@@ -77,7 +104,7 @@ folder** shows them.
 | --- | --- | --- |
 | `<name>-web.zip` | The web copy: the whole course as a small website. | Unzip it and open `index.html` in a browser to read the course. To share it, put the unzipped files on any web server or shared drive. |
 | `<name>-scorm12.zip` | The TrainLink file (SCORM 1.2). | Add it to a learning system such as TrainLink as it is. Do not unzip it. |
-| `<name>.course.json` | The course file: the whole course, with your own photographs, recordings and documents inside it. | Keep it. It opens in Course Builder again on any computer, and it is the file One DSD or One DHS takes in. |
+| `<name>.course.json` | The course file: the whole course, with your own photographs, recordings and documents inside it. | Keep it. It opens in Course Builder again on any computer, with everything in the course. One DSD and One DHS cannot show a course from this file as a page yet (see the next section). |
 
 In a learning system, the course reports that a person has completed it when they have finished every lesson. No
 score is sent. In TrainLink, set the course to be complete when its status is completed, with no mastery score.
@@ -119,7 +146,7 @@ Course Builder arrives as a folder of five files:
 | File | What it is |
 | --- | --- |
 | `course-builder-app-<version>.zip` | Course Builder itself. |
-| `course-builder-app-<version>.zip.sha256` | A fingerprint of that file, so the installer can tell it arrived whole. |
+| `course-builder-app-<version>.zip.sha256` | A fingerprint (SHA-256) of that file, for a check that it is not damaged. |
 | `install-course-builder.ps1` | The installer. It also updates. |
 | `uninstall-course-builder.ps1` | Removes Course Builder. |
 | `INSTALL.txt` | The steps below, with the exact line to paste for this version. |
@@ -138,6 +165,15 @@ Steps:
 
 4. Read what it prints. It ends by saying that Course Builder is installed, and where.
 5. Start Course Builder from its shortcut on the Desktop or in the Start menu.
+
+The long row of letters and numbers at the end of the install line is the fingerprint of the application's file. The
+installer checks the file against it before it installs anything, and installs nothing without it. Use the line as
+it is written in the `INSTALL.txt` you were given. If you were also told the fingerprint another way, for example
+read out or in a separate message, compare the two: that is what shows the files are the ones meant for you.
+
+If an install or an update is interrupted, for example the window is closed or the computer goes to sleep, the
+shortcuts can stop opening Course Builder. Nothing is lost. Run the install line again: it puts back the copy you
+had, says so, and then installs.
 
 What the installer does, and all it does:
 
@@ -183,15 +219,18 @@ It leaves two things alone, and says so:
 - **Your courses.** They stay in `Documents\Course Builder`, or wherever you moved them. Delete that folder yourself
   only if you no longer want the courses.
 - **Course Builder's own settings**, in `%APPDATA%\Course Builder`: the size of its window, the text size, and where
-  your courses are kept. It holds no course, and you can delete it yourself.
+  your courses are kept. It holds a course only if Course Builder could not keep one when it last closed: that copy
+  is in a folder named `Courses not kept` there, and the removal says so when it finds one. Otherwise you can delete
+  the folder yourself.
 
 If you installed into another folder with `-InstallTo`, give the same `-InstallTo` when you remove it.
 
 ## What Course Builder does not do
 
 - It does not put a course on One DSD or One DHS by itself (see above).
-- It does not answer learners' questions inside a course. No helper of that kind is built into Course Builder or into
-  the courses it publishes.
+- It does not answer learners' questions inside a course. No helper of that kind (an AI tutor) is built into Course
+  Builder or into the courses it publishes, and there is no setting for one. It has not been built; it needs
+  decisions first about what it would answer from and how it would be run.
 - It has one look for each of the two applications, One DSD and One DHS, and no third look for a course that is for
   neither.
 

@@ -1,10 +1,10 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { addCourse, keepVersion } from "@/lib/courses/builder/store";
 import { newCourse } from "@/lib/courses/builder/draft";
 import { disk } from "../../main/atomic";
-import { moveCourses, planMove, targetFor } from "../../main/move";
+import { clearUnfinished, isInside, moveCourses, planMove, PROGRAM_PROBLEM, readUnfinished, targetFor, UNFINISHED_MOVE } from "../../main/move";
 import { failure, filesWith, scratch } from "./help";
 import { joined } from "./joined";
 
@@ -25,19 +25,31 @@ const filled = async (root: string) => {
 const tree = (root: string, at = ""): string[] => existsSync(join(root, at)) ? readdirSync(join(root, at), { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? tree(root, join(at, entry.name)) : [join(at, entry.name)]).sort() : [];
 
 describe("the folder courses would be kept in", () => {
-  it("is the chosen folder when it is empty, is named Course Builder, or holds courses already; otherwise a Course Builder folder inside it", async () => {
+  it("is the chosen folder when it is empty, holds courses already, or is named Course Builder and holds nothing else; otherwise a Course Builder folder inside it", async () => {
     const empty = folder();
     expect(await targetFor(empty)).toBe(empty);
-    const named = join(folder(), "course builder");
-    mkdirSync(named);
-    writeFileSync(join(named, "something.txt"), "x");
-    expect(await targetFor(named)).toBe(named);
     const holds = folder();
-    mkdirSync(join(holds, "Courses"));
+    await filled(holds);
     expect(await targetFor(holds)).toBe(holds);
+    const named = join(folder(), "course builder");
+    mkdirSync(join(named, "Courses"), { recursive: true });
+    expect(await targetFor(named)).toBe(named);
     const documents = folder();
     writeFileSync(join(documents, "Letter.docx"), "x");
     expect(await targetFor(documents)).toBe(join(documents, "Course Builder"));
+  });
+
+  it("is never a folder that only looks like one: something named Courses in it, or the name Course Builder on a folder of other things", async () => {
+    // A person's own folder that happens to hold a folder named Courses is not a courses folder.
+    const school = folder();
+    mkdirSync(join(school, "Courses", "Biology 101"), { recursive: true });
+    writeFileSync(join(school, "Courses", "Biology 101", "syllabus.docx"), "x");
+    expect(await targetFor(school)).toBe(join(school, "Course Builder"));
+    // A folder named Course Builder that holds other things (the installed program's folder is one) is not used as it is.
+    const program = join(folder(), "Course Builder");
+    mkdirSync(join(program, "resources"), { recursive: true });
+    writeFileSync(join(program, "Course Builder.exe"), "x");
+    expect(await targetFor(program)).toBe(join(program, "Course Builder"));
   });
 });
 
@@ -46,7 +58,7 @@ describe("what a move would do", () => {
     const from = folder(), to = folder();
     await filled(from);
     const plan = await planMove(from, to);
-    expect(plan).toEqual({ from, to, courses: 2, there: 0, problem: "" });
+    expect(plan).toEqual({ from, to, courses: 2, there: 0, problem: "", unfinished: false, stuck: false });
     expect(tree(to)).toEqual([]);
     const other = folder();
     await filled(other);
@@ -82,8 +94,8 @@ describe("moving the courses", () => {
     const before = tree(from).filter(path => path !== "My own file.txt");
     const contents = Object.fromEntries(before.map(path => [path, readFileSync(join(from, path))]));
     const steps: string[] = [];
-    const result = await moveCourses(from, to, async () => { steps.push(`use (old still whole: ${tree(from).length === before.length + 1}; new whole: ${tree(to).length === before.length})`); });
-    expect(steps).toEqual(["use (old still whole: true; new whole: true)"]);
+    const result = await moveCourses(from, to, async () => { steps.push(`use (old still whole: ${tree(from).length === before.length + 1}; new whole: ${tree(to).filter(path => path !== UNFINISHED_MOVE).length === before.length}; still marked as unfinished: ${existsSync(join(to, UNFINISHED_MOVE))})`); });
+    expect(steps).toEqual(["use (old still whole: true; new whole: true; still marked as unfinished: true)"]);
     expect(result).toEqual({ files: before.length, cleared: true });
     expect(tree(to)).toEqual(before);
     for (const path of before) expect(readFileSync(join(to, path)).equals(contents[path]), path).toBe(true);
@@ -201,5 +213,160 @@ describe("moving the courses", () => {
     expect(result.cleared).toBe(false);
     expect(tree(to).length).toBe(result.files);
     expect(existsSync(join(from, "Courses", "course-a", "course.json"))).toBe(true);
+  });
+});
+
+describe("a folder reached by a link", () => {
+  it("is the folder the link leads to: inside is told by where files really go, not by how a path is spelled", async () => {
+    const real = folder(), elsewhere = folder();
+    mkdirSync(join(real, "Courses"));
+    // A link in another place that leads into the courses folder, as a junction on Windows or a mapped folder does.
+    symlinkSync(join(real, "Courses"), join(elsewhere, "A shortcut to my courses"), "dir");
+    expect(await isInside(join(elsewhere, "A shortcut to my courses"), real)).toBe(true);
+    expect(await isInside(join(elsewhere, "A shortcut to my courses", "not made yet", "deeper"), real)).toBe(true);
+    expect(await isInside(real, join(elsewhere, "A shortcut to my courses"))).toBe(false);
+    expect(await isInside(elsewhere, real)).toBe(false);
+    // A folder beside another whose name begins the same way is not inside it.
+    expect(await isInside(`${real}-other`, real)).toBe(false);
+  });
+
+  it("is refused as the place to move the courses to when it leads back into the folder they are in now", async () => {
+    const from = folder(), elsewhere = folder();
+    await filled(from);
+    const before = tree(from);
+    mkdirSync(join(from, "Inside"));
+    symlinkSync(join(from, "Inside"), join(elsewhere, "Looks like another place"), "dir");
+    const plan = await planMove(from, join(elsewhere, "Looks like another place"));
+    expect(plan.problem).toBe("That folder is inside the folder your courses are kept in now. Choose a folder somewhere else.");
+    // Asked for all the same, the move copies nothing into the folder it is copying from.
+    await expect(moveCourses(from, join(elsewhere, "Looks like another place"), async () => undefined)).rejects.toThrow("One of those folders is inside the other, so nothing was moved.");
+    expect(tree(from)).toEqual(before);
+  });
+});
+
+describe("the folder the program runs from", () => {
+  it("is never offered as the place to keep courses: not itself, not a folder inside it, not by the name Course Builder, not by a link", async () => {
+    const from = folder(), programs = folder(), installed = join(programs, "Course Builder");
+    mkdirSync(join(installed, "resources", "app"), { recursive: true });
+    writeFileSync(join(installed, "Course Builder.exe"), "the program");
+    await filled(from);
+    const own = [installed, join(installed, "resources", "app")];
+    // The install folder is named Course Builder, the name a courses folder has: it is refused all the same.
+    expect((await planMove(from, installed, disk, { own })).problem).toBe(PROGRAM_PROBLEM);
+    expect((await planMove(from, join(installed, "resources"), disk, { own })).problem).toBe(PROGRAM_PROBLEM);
+    // Its parent holds other things, so courses would go into "Course Builder" inside it: the install folder again.
+    expect(await targetFor(programs)).toBe(installed);
+    expect((await planMove(from, programs, disk, { own })).problem).toBe(PROGRAM_PROBLEM);
+    const elsewhere = folder();
+    symlinkSync(installed, join(elsewhere, "Somewhere else"), "dir");
+    expect((await planMove(from, join(elsewhere, "Somewhere else"), disk, { own })).problem).toBe(PROGRAM_PROBLEM);
+    // Nothing was written there to try it.
+    expect(tree(installed)).toEqual(["Course Builder.exe"]);
+    expect(PROGRAM_PROBLEM).toContain("Updating or removing Course Builder replaces everything in it");
+    // A folder beside it is offered as any other.
+    expect((await planMove(from, join(programs, "My courses"), disk, { own })).problem).toBe("");
+  });
+
+  it("through the application: the plan says why, offers no move, and the courses stay where they are", async () => {
+    const from = folder(), programs = folder(), installed = join(programs, "Course Builder");
+    mkdirSync(installed);
+    writeFileSync(join(installed, "Course Builder.exe"), "the program");
+    const link = joined(from, { own: [installed] });
+    await addCourse(link.store, newCourse("Meeting a new colleague"), "course-a", day);
+    for (const chosen of [installed, programs]) {
+      link.answers.folder = chosen;
+      const plan = (await link.host.planMove())!;
+      expect(plan.problem).toBe(PROGRAM_PROBLEM);
+      await expect(plan.move()).rejects.toThrow();
+      await expect(plan.use()).rejects.toThrow();
+    }
+    expect(link.place().path).toBe(from);
+    expect(tree(installed)).toEqual(["Course Builder.exe"]);
+    expect((await link.store.list()).length).toBe(1);
+  });
+});
+
+describe("a move that was stopped part-way", () => {
+  /** A move cut off by a power cut after `copies` files: the copy that would be next never ends, and nothing is tidied. */
+  const cutShort = async (from: string, to: string, copies: number) => {
+    let copied = 0;
+    const stop = filesWith({ copyFile: async (source, target, mode) => { if (copied === copies) throw failure("EIO"); copied++; await disk.copyFile(source, target, mode); }, unlink: async () => { throw failure("EIO"); } });
+    await expect(moveCourses(from, to, async () => undefined, stop, [0])).rejects.toThrow("Some of the copies made in the folder you chose could not be removed just now.");
+  };
+
+  it("leaves the new folder marked, with the courses still whole where they were", async () => {
+    const from = folder(), to = folder();
+    await filled(from);
+    const before = tree(from);
+    await cutShort(from, to, 3);
+    expect(tree(from)).toEqual(before);
+    expect(tree(to)).toContain(UNFINISHED_MOVE);
+    expect(tree(to).length).toBe(4);
+    const left = (await readUnfinished(to))!;
+    expect(left.from).toBe(from);
+    expect(left.complete).toBe(false);
+    // The list names the copies made, and the one that was being made when the move stopped.
+    expect(left.copied.length).toBe(4);
+    // The note is plain words a person can read in the folder.
+    expect(readFileSync(join(to, UNFINISHED_MOVE), "utf8")).toContain("Course Builder was moving courses into this folder and has not finished.");
+  });
+
+  it("is said in the plan when that folder is chosen again, and moving again clears those copies and finishes the move", async () => {
+    const from = folder(), to = folder();
+    const link = await filled(from);
+    const before = tree(from).filter(path => path !== "My own file.txt");
+    await cutShort(from, to, 4);
+    // Something of the person's own, put in that folder since: it is not on the move's list, so it is never cleared away.
+    writeFileSync(join(to, "Mine.txt"), "mine");
+    link.answers.folder = to;
+    const plan = (await link.host.planMove())!;
+    expect(plan).toMatchObject({ to, problem: "", unfinished: true });
+    // Using the folder as it is would switch to an incomplete set of courses: that is refused.
+    await expect(plan.use()).rejects.toThrow("An earlier move of courses into that folder did not finish, so what is there is not complete. Move the courses there again instead.");
+    expect(link.place().path).toBe(from);
+    const again = (await link.host.planMove())!;
+    expect(await again.move()).toEqual({ path: to, left: false });
+    expect(link.place().path).toBe(to);
+    expect(tree(to)).toEqual([...before, "Mine.txt"].sort());
+    expect((await link.store.list()).map(record => record.title)).toEqual(["Another course", "Meeting a new colleague"]);
+    expect((await link.store.listVersions("course-a")).map(version => version.name)).toEqual(["First draft"]);
+    expect(existsSync(join(from, "Courses"))).toBe(false);
+  });
+
+  it("clears only the files the move's own list names, and never a file that was there before the move", async () => {
+    const from = folder(), to = folder();
+    await filled(from);
+    // A file already in the new place under a name the move would write: the move stops there, and the file is not on its list.
+    mkdirSync(join(to, "Courses", "course-b"), { recursive: true });
+    writeFileSync(join(to, "Courses", "course-b", "course.json"), "someone else's file");
+    const stuck = filesWith({ unlink: async () => { throw failure("EIO"); } });
+    await expect(moveCourses(from, to, async () => undefined, stuck, [0])).rejects.toThrow("The folder you chose already holds some of these files, so nothing was moved.");
+    const left = (await readUnfinished(to))!;
+    expect(left.copied).not.toContain("Courses/course-b/course.json");
+    expect(await clearUnfinished(to)).toBe(true);
+    expect(tree(to)).toEqual([join("Courses", "course-b", "course.json")]);
+    expect(readFileSync(join(to, "Courses", "course-b", "course.json"), "utf8")).toBe("someone else's file");
+    // A list that names a place outside the folder, or outside Courses and Published, is not followed.
+    writeFileSync(join(to, "Mine.txt"), "mine");
+    writeFileSync(join(to, UNFINISHED_MOVE), `Course Builder was moving courses into this folder and has not finished.\nThe courses are still whole in the folder they came from:\n${from}\nFiles copied so far:\n../outside.txt\nMine.txt\nCourses/../Mine.txt\n/etc/passwd\nCourses/course-b/course.json\n`);
+    expect((await readUnfinished(to))!.copied).toEqual(["Courses/course-b/course.json"]);
+  });
+
+  it("that had copied and checked everything is finished at the next start: the new folder is whole, and is used", async () => {
+    const from = folder(), to = folder();
+    await filled(from);
+    // The power went after every file was copied and checked and the application was told to use the new place.
+    const stop = filesWith({ rm: async () => { throw failure("EIO"); } });
+    let used = "";
+    await moveCourses(from, to, async () => { used = to; }, stop, [0]).catch(() => undefined);
+    expect(used).toBe(to);
+    writeFileSync(join(to, UNFINISHED_MOVE), `Course Builder was moving courses into this folder and has not finished.\nThe courses are still whole in the folder they came from:\n${from}\nFiles copied so far:\nCourses/course-a/course.json\nEvery file was copied and checked.\n`);
+    expect((await readUnfinished(to))!.complete).toBe(true);
+    const link = joined(to);
+    const opened = await link.host.open();
+    expect(opened.trouble).toBeUndefined();
+    expect(opened.message).toContain("The move of your courses to this folder had finished when Course Builder last stopped.");
+    expect(existsSync(join(to, UNFINISHED_MOVE))).toBe(false);
+    expect((await link.store.list()).length).toBe(2);
   });
 });

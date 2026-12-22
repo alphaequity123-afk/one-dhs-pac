@@ -7,7 +7,7 @@
  * the courses folder (desktop/main/store.ts, reached through desktop/renderer/host.ts). The stores here are the ones a
  * web page can use: one kept by a browser between visits (IndexedDB), one in memory, for the tests, and one that keeps
  * a single draft where a browser has no IndexedDB (`course-builder-draft-v1`). No page mounts the browser stores now;
- * the file store is tested against them, so the three behave alike (desktop/tests/store-parity.test.ts).
+ * the file store is tested against them, so the three behave alike (desktop/tests/unit/store.test.ts).
  */
 import { carriedName, carriedParts, openFile, toFile, withoutCarried, type CourseFile, type Draft } from "./draft";
 import { toBase64, usedNames, type FileEntry, type InFile } from "./in-file";
@@ -297,9 +297,14 @@ export async function bytesPrint(bytes: Uint8Array): Promise<string> {
   return `${hash.toString(16).padStart(8, "0")}${bytes.length.toString(16)}`;
 }
 
-/** The name a downloaded course file is given. */
-export const fileName = (title: string) => {
-  const stem = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80).replace(/-+$/, "") || "course";
+/**
+ * The name a downloaded course file is given: the title in plain letters, an accented letter as its plain one. A title
+ * with no such letter at all (one written in Japanese, Russian or Arabic, say) gives the course's id as the name, so
+ * two such courses never share a file name.
+ */
+export const fileName = (title: string, id?: string) => {
+  const plain = (words: string) => words.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80).replace(/-+$/, "");
+  const stem = plain(title) || (id ? plain(id) : "") || "course";
   // Windows keeps a few names for devices ("con", "nul", "com1"): a file cannot have one, whatever its ending.
   return `${/^(con|prn|aux|nul|com[0-9]|lpt[0-9])$/.test(stem) ? `course-${stem}` : stem}.course.json`;
 };
@@ -424,11 +429,13 @@ export async function keepVersion(store: CourseStore, record: CourseRecord, how:
   };
   await store.putVersion(version);
   if (version.reason) {
-    // The oldest go first, never the one just kept, and never a version the author is restoring (`protect`).
+    // The oldest go first, never the one just kept, and never a version the author is restoring (`protect`). The one
+    // just kept is named, not taken to be the newest: with the computer's clock set back it reads as the oldest.
+    const stay = [...protect, version.time];
     const automatic = (await store.listVersions(record.id)).filter(item => item.reason && !item.name);
-    const held = automatic.filter(item => protect.includes(item.time)).length;
-    const removable = automatic.filter(item => !protect.includes(item.time));
-    for (const old of removable.slice(Math.max(1, AUTOMATIC_LIMIT - held))) await store.removeVersion(record.id, old.time);
+    const held = automatic.filter(item => stay.includes(item.time)).length;
+    const removable = automatic.filter(item => !stay.includes(item.time));
+    for (const old of removable.slice(Math.max(0, AUTOMATIC_LIMIT - held))) await store.removeVersion(record.id, old.time);
   }
   return version;
 }

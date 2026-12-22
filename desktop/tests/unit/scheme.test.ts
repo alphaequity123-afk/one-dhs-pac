@@ -1,7 +1,7 @@
 import { mkdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { fileResponse, locate, ORIGIN, PAGE_POLICY, PREVIEW_POLICY, respond, typeOf, within, type Places } from "../../main/scheme";
+import { FILE_POLICY, fileResponse, keptType, locate, mayShow, ORIGIN, PAGE_POLICY, PREVIEW_POLICY, respond, typeOf, within, type Places } from "../../main/scheme";
 import { scratch } from "./help";
 
 // Every page, script, photograph and recording the window shows comes through one handler, at course-builder://app/.
@@ -166,6 +166,36 @@ describe("what the application answers", () => {
     expect((await get("/chosen/ffffffffffffffffffffffffffffffff")).status).toBe(404);
   });
 
+  it("lets the preview run no script or style written inside the page, and no handler written on a tag", () => {
+    // The preview draws words an author typed and course files brought from elsewhere: none of them can run as script.
+    const part = (name: string) => PREVIEW_POLICY.split(";").map(one => one.trim()).find(one => one.startsWith(`${name} `));
+    expect(part("script-src")).toBe("script-src 'self'");
+    expect(part("style-src")).toBe("style-src 'self'");
+    expect(part("connect-src")).toBe("connect-src 'none'");
+    expect(PREVIEW_POLICY).not.toMatch(/script-src[^;]*unsafe|style-src [^;]*unsafe|script-src-attr|script-src-elem/);
+  });
+
+  it("serves from a course only the kinds of file a course can hold, each as its own type and as data that can do nothing", async () => {
+    const { root, get } = site();
+    // A file under a course's files folder that is a page, a script or a drawing with script in it is never served.
+    for (const name of ["page-5a1e0c2d.html", "code-5a1e0c2d.js", "drawing-5a1e0c2d.svg", "sheet-5a1e0c2d.css", "page-5a1e0c2d.htm", "page-5a1e0c2d.xml"]) {
+      writeFileSync(join(root, "courses", "course-a", "files", name), "<script>parent.courseBuilderDesktop.remove('course-a')</script>");
+      expect(locate(`${ORIGIN}/kept/course-a/${name}`), name).toEqual({ status: 404 });
+      expect((await get(`/kept/course-a/${name}`)).status, name).toBe(404);
+      expect(keptType(name), name).toBeUndefined();
+    }
+    // What is served says its own type whatever the file holds, may not be read as another, and carries the policy of a file.
+    writeFileSync(join(root, "courses", "course-a", "files", "notes-5a1e0c2d.txt"), "<script>alert(1)</script>");
+    for (const [name, type] of [["team-photo-5a1e0c2d.png", "image/png"], ["notes-5a1e0c2d.txt", "text/plain"]]) {
+      const kept = await get(`/kept/course-a/${name}`);
+      expect([kept.status, kept.headers.get("content-type"), kept.headers.get("x-content-type-options"), kept.headers.get("content-security-policy")], name).toEqual([200, type, "nosniff", FILE_POLICY]);
+    }
+    expect(FILE_POLICY).toBe("default-src 'none'; sandbox");
+    // A course file the person chose is data too.
+    const chosen = await get("/chosen/0123456789abcdef0123456789abcdef");
+    expect(chosen.headers.get("content-security-policy")).toBe(FILE_POLICY);
+  });
+
   it("names what each file is, and treats an unknown ending as plain bytes", async () => {
     expect(typeOf("a.AVIF")).toBe("image/avif");
     expect(typeOf("captions.vtt")).toBe("text/vtt; charset=utf-8");
@@ -173,5 +203,29 @@ describe("what the application answers", () => {
     expect(typeOf("thing.exe")).toBe("application/octet-stream");
     const { root } = site();
     expect((await fileResponse(join(root, "app"), { method: "GET", headers: new Headers() })).status).toBe(404);
+  });
+});
+
+describe("where a frame may go", () => {
+  it("keeps the window on the builder's own page", () => {
+    expect(mayShow(`${ORIGIN}/`, true)).toBe(true);
+    expect(mayShow(`${ORIGIN}/index.html`, true)).toBe(true);
+    for (const address of [`${ORIGIN}/preview.html`, `${ORIGIN}/kept/course-a/team-photo-5a1e0c2d.png`, `${ORIGIN}/kept/course-a/page-5a1e0c2d.html`, `${ORIGIN}/chosen/0123456789abcdef0123456789abcdef`,
+      `${ORIGIN}/builder.js`, `${ORIGIN}/self-check.html`, `blob:${ORIGIN}/0b1c`, "about:blank", "https://example.com/", "file:///etc/passwd", "course-builder://other/", "javascript:alert(1)", "not an address"]) {
+      expect(mayShow(address, true), address).toBe(false);
+    }
+    // During a self-check the page that check runs is a page of the window too, and only then.
+    expect(mayShow(`${ORIGIN}/self-check.html`, true, ["/self-check.html"])).toBe(true);
+  });
+
+  it("lets a frame inside it show the preview, or a file of the page's own making, and nothing else", () => {
+    expect(mayShow(`${ORIGIN}/preview.html?v=3#lesson-1`, false)).toBe(true);
+    expect(mayShow(`blob:${ORIGIN}/2f6c1a8e`, false)).toBe(true);
+    expect(mayShow("about:blank", false)).toBe(true);
+    // A file an author added is data the builder's page reads. It is never a page in a frame, where it would share the page's origin.
+    for (const address of [`${ORIGIN}/kept/course-a/page-5a1e0c2d.html`, `${ORIGIN}/kept/course-a/notes-5a1e0c2d.txt`, `${ORIGIN}/chosen/0123456789abcdef0123456789abcdef`, `${ORIGIN}/`, `${ORIGIN}/index.html`,
+      "https://example.com/", "blob:https://example.com/2f6c1a8e", "data:text/html,<script>1</script>", "file:///etc/passwd", `${ORIGIN}:8080/preview.html`, "course-builder://user@app/preview.html"]) {
+      expect(mayShow(address, false), address).toBe(false);
+    }
   });
 });

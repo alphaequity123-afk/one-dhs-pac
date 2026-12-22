@@ -50,14 +50,15 @@ npm run desktop:package      # builds, then writes the Windows delivery into des
 
 `desktop/dist/` is what an installed copy runs from. It holds `main.cjs`, `preload.cjs`, `package.json`, `icon.png`,
 `icon.ico`, `dictionaries/` and `app/`, the pages. `app/` is the whole of what a page can load: `index.html`,
-`builder.js`, `builder.css`, `self-check.html`, `self-check.js`, `preview.html`, `media.json`, `toolkit-course.json`,
+`builder.js`, `builder.css`, `self-check.html`, `self-check.js`, `preview.html` with `preview-before.js`,
+`preview-after.js` and `preview.css`, `media.json`, `toolkit-course.json`,
 and the course player's fixed files (`equity-toolkit-player/`, `equity-toolkit-additions/`, `course-copy/` and the
 Toolkit course's own media). Nothing in `dist/` or `out/` is kept in git.
 
 Only what the application reads is copied in. `desktop/scripts/build.mjs` works out the list: the files every package
 holds (`KIT`), each photograph, recording, portrait and document `media.json` offers, and every file the Toolkit course
 names. The build stops if one of them is missing. The websites' other pages and their media are left out, which is
-what keeps `dist/` to 186 files and about 32 MB. The end-to-end run fails if a page asks the application for a file
+what keeps `dist/` to 189 files and about 32 MB. The end-to-end run fails if a page asks the application for a file
 that is not there.
 
 `dist/package.json` is written by the build and holds five things: the name, `productName` (Course Builder, which
@@ -69,7 +70,8 @@ On Linux with no screen it runs under `xvfb-run`. As root, which is how a contai
 cannot start, so the run passes `--no-sandbox` for that run only; the application itself never does. `SHOTS=/folder`
 keeps a picture of each screen, and `KEEP=/folder` keeps the three files the run published.
 
-Each step of the run has four minutes. A step that takes longer fails and says what the application was doing (its
+Each step of the run has four minutes, and the few that draw every lesson of a long course, publish it or take it
+through the package checker say how much longer they have. A step that takes longer fails and says what the application was doing (its
 window, its page's address, whether the page still answers), and the run then closes the application by its process
 id if it will not close by itself. This is there because one run, on a computer with no graphics card, stopped
 answering in the middle of the larger-text step and would otherwise have waited forever. The cause was not found, and
@@ -102,14 +104,33 @@ which the builder uses for fingerprints, for the author's own files and for zipp
 - The path is refused if it spells a slash, a backslash, a dot or a percent sign in percent form, or holds a hidden
   name, a name ending in a dot or a space, or a character Windows forbids.
 - The file is found under `desktop/dist/app` and its real path, links followed, must still be inside that folder.
-- `/kept/<course>/<file>` reads an author's own file from the courses folder, by the same rules.
+- `/kept/<course>/<file>` reads an author's own file from the courses folder, by the same rules. Only the kinds of
+  file a course can hold are served (a photograph, a recording, a PDF, a Word, Excel or PowerPoint file, plain text),
+  each as its own type. A page or a script that someone put among a course's files is not served at all.
 - `/chosen/<token>` reads, once, the course file a person just chose in the system's Open window.
-- Every answer carries the Content-Security-Policy, `X-Content-Type-Options: nosniff` and no caching.
+- Every answer carries a Content-Security-Policy, `X-Content-Type-Options: nosniff` and no caching.
 
-The builder's page may load scripts and styles only from the application itself, with no inline script and no `eval`;
-pictures and sound from the application, `blob:` and `data:`; and may connect only to the application. The preview page
-(`preview.html`) is the course player, whose page uses inline script and style, so its policy allows those and still
-allows nothing from outside.
+There are three policies (`PAGE_POLICY`, `PREVIEW_POLICY` and `FILE_POLICY` in `desktop/main/scheme.ts`):
+
+- **The builder's page** may load scripts and styles only from the application itself, with no script written into
+  the page and no `eval`; pictures and sound from the application, `blob:` and `data:`; and may connect only to the
+  application.
+- **The preview page** (`preview.html`) is the course player. Everything it runs is a file of the application: the
+  player's own script and style, and the two scripts and one style the builder adds for the preview
+  (`preview-before.js`, `preview-after.js` and `preview.css`, written by the build from
+  `lib/courses/builder/preview.ts`). Its policy is `script-src 'self'; style-src 'self'`: no script or style written
+  into the page, no handler written on a tag, no `eval`, and `connect-src 'none'`. The one allowance is
+  `style-src-attr 'unsafe-inline'`, because the player sets a style on single tags where a photograph is cropped. So
+  words an author typed, or a course file someone else sent, cannot run as script in the preview. The course is
+  handed to the preview by the builder's page, and only the parts of it the course format describes are handed over
+  (`forPreview` in `lib/courses/builder/draft.ts`).
+- **A file kept with a course, and a course file that was chosen**, are only ever data: `default-src 'none'; sandbox`.
+  If one were opened as a page it could run nothing, load nothing, and would have no origin of its own.
+
+A further step was weighed and not taken: drawing the preview in a frame with the `sandbox` attribute and no origin,
+talking to the builder only by messages. The preview shows the author's own photographs and recordings by `blob:`
+addresses the builder's page makes, and a frame with no origin cannot read those. It would need the files to be
+handed over another way. With no script written into the page able to run, the frame of the same origin was kept.
 
 ## The session's rules
 
@@ -118,11 +139,15 @@ Set in `desktop/main/main.ts`, and checked by the end-to-end run in the real win
 - Context isolation on, the renderer sandbox on, no Node integration in any page, frame or worker, web security on,
   no `<webview>`.
 - Every request that is not the application's own scheme, `blob:`, `data:` or the developer tools is cancelled before
-  it starts. Developer tools exist only in a build that is not packaged.
-- The window cannot be navigated away. A link to somewhere else opens in the person's own browser, and only when its
-  address is `http` or `https`. No new window opens.
+  it starts. The window's own developer tools are off in a packaged copy (`devTools: !app.isPackaged`); see "The
+  Electron program is left as it ships" below for what that does not cover.
+- The window stays on the builder's page, and a frame inside it may show only the preview or a file the page itself
+  made (`blob:`): `mayShow` in `desktop/main/scheme.ts`, asked on `will-navigate` and `will-frame-navigate`. No
+  address under `/kept/` or `/chosen/` can be opened as a page, in the window or in a frame. A link to somewhere else
+  opens in the person's own browser, and only when its address is `http` or `https`. No new window opens.
 - Permissions are refused, except reading and writing the clipboard on the application's own pages. Downloads by the
-  browser engine are refused: files are written through the bridge.
+  browser engine are refused: files are written through the bridge. A download link in the preview therefore saves
+  nothing; the preview and the builder's status line both say that it works in the published course.
 - Spell check uses the US English dictionary shipped in `desktop/assets/dictionaries/`, placed in the application's
   data folder before start, so the engine never fetches one. The file's name is tied to the Chromium version: see the
   README beside it when Electron is updated.
@@ -141,10 +166,14 @@ functions and nothing else: each sends one named call to the main process and re
 | `listVersions`, `putVersion`, `removeVersion` | A course's kept versions |
 | `listFiles`, `putFile`, `removeFile` | An author's own photographs, recordings and documents |
 | `room`, `opened` | Room left on the disk; what was tidied when the folder was opened |
+| `unread`, `copies`, `keepCopy` | Files in the courses folder that could not be read just now; other copies of a course found beside it, and keeping one as a version |
+| `trouble`, `startEmpty`, `useUsual`, `useLast` | Why the courses folder was not opened, and the ways on the person can choose |
+| `asidePut`, `asideList`, `asideClear` | A copy of a course that could not be kept, set aside in the application's own data |
 | `chooseSave`, `choosePublish` | The system's Save window, or the publish folder; each gives back a grant |
 | `writeBegin`, `writeChunk`, `writeEnd`, `writeCancel` | Writing one file into a grant, in pieces |
-| `where`, `openFolder`, `planMove`, `move` | The courses folder: show it, plan a move, do it |
-| `about`, `closeReady` | Name and version; "the open course is kept, the window may close" |
+| `publishedId` | Which course the files in a publish folder belong to, so another course's files are not replaced unasked |
+| `where`, `openFolder`, `planMove`, `move` | The courses folder: show it, plan a move, do it, or use a folder that already holds courses |
+| `about`, `closeReady`, `closeHeld` | Name and version; "the open course is kept, the window may close"; "it is not kept, keep the window open" |
 
 In the main process every call is accepted only from the window's own top frame at the application's origin, and every
 argument is checked in `desktop/main/validate.ts` before anything is done: course ids, version times, file names,
@@ -161,7 +190,8 @@ operating system. A full disk reaches the builder as the same "no room" message 
 ## The courses folder
 
 By default it is `Course Builder` inside the person's Documents folder. Its place is kept in `settings.json` in the
-application's data folder, with the window's size and the text size.
+application's data folder, with the window's size and the text size, and with the folder that was last opened
+(`lastFolder`), so a folder that has gone missing is noticed.
 
 ```
 Course Builder/
@@ -182,16 +212,71 @@ They are ordinary files. A person can back the folder up, or look inside it, wit
 
 Every write goes to a new temporary file beside the real one (`<name>.<12 characters>.tmp`), is flushed to the disk, and
 is then renamed over the real file (`writeAtomic` in `desktop/main/atomic.ts`). The rename either happens or does not.
+A disk that takes only part of what it is handed is handed the rest until all of it is written, and before the rename
+the temporary file's size is read back and must be what was written: a file that is short never takes the place of
+the last good copy, and the save is refused.
 So after a crash or a power cut the real file is the last good copy, whole, and at worst a temporary file is left
 over. On the next start, temporary files more than ten minutes old are cleared away and the application says so.
 
-Deleting a course writes a marker first, then removes the folder; a delete cut short is finished on the next start.
+The end-to-end run stops the real application with SIGKILL twenty times while it is saving (typing, a photograph, a
+version), at the moment a temporary file appears or at a moment chosen by chance, and reads the disk itself after
+each: `course.json` is a whole course, every file kept with the course has its bytes and its description, and every
+version reads. A photograph placed and kept between two stops is still in the course after the stops that follow. The
+half-made files the stops leave are cleared away at a later start, and the course is then exactly as it was.
+
+Deleting a course writes a marker (`removing`), takes `course.json` away, then removes the folder. On the next start a
+delete that was cut short is finished only when the course itself is already gone and the folder holds nothing but
+the store's own files. A marker beside a course that still reads is a delete that did not happen: the marker is taken
+off and the course stays. Keeping the course or a version takes the marker off too.
 
 Documents is often inside OneDrive, which holds a file for a moment while it copies it. A write, rename or delete
 that is refused for that reason is tried again a few times with a short wait (`polite`), and if it still cannot be
 done the person is told to wait a moment and try again. Nothing is half-written in the meantime.
 
-Changes to one course are made one at a time, in order, so two saves of the same course cannot cross.
+Changes to one course are made one at a time, in order, so two saves of the same course cannot cross. When the kept
+versions are thinned to make room, the version just written is never one of those removed, whatever the computer's
+clock says.
+
+### A save that fails is never shown as kept
+
+Keeping the open course answers whether it was kept (`keepNow` in `components/course-builder/builder.tsx`), and
+nothing that puts the working copy away goes ahead on a keep that failed.
+
+- The line under the title says "The changes to this course are not kept yet", with the reason, as an alert. It
+  never says "Draft kept" for a write that did not happen.
+- The application tries again every fifteen seconds for as long as the course is open.
+- **Close this course**, starting another course and opening a course file all stop, and say why. The course stays
+  open, and the keyboard is put on **Download the course file**.
+- At once, a copy of the course as it is now is set aside in the application's own data folder, away from the courses
+  folder: `Courses not kept\<course id>.json` (`asidePut`). It is cleared when the course is kept after all.
+- Closing the window or quitting asks first (`leave`). The main process sends `closing` and closes the window only
+  when the page answers `closeReady`; the page answers `closeHeld` when the course is not kept, and the window stays.
+  The question offers **Stay in Course Builder** (where the keyboard starts), **Try to keep it again**, and
+  **Close Course Builder**, which is worded **Close and lose the changes** if the copy could not be set aside either.
+  A page that does not answer at all does not hold the window for ever: it has eight seconds in which no call of its
+  own is at work, and a file being written is never cut short by that wait.
+- At the next start a copy that was set aside is offered back at the top of Your courses: put it back (the course as
+  it was kept before becomes a version), save it as a course file, or remove it.
+
+### When the courses folder is not there
+
+The folder is looked at before anything is made in it (`lookAt` in `desktop/main/bridge.ts`). It is made new only
+when it never existed, or when the person says so. Otherwise the courses screen shows what happened and the ways on,
+and no call that reads or writes courses is answered until one is chosen:
+
+| What was found | What the person is offered |
+| --- | --- |
+| The folder used last time is not there (a drive not connected, a folder renamed or still syncing) | Look again; choose the folder the courses are in; start with an empty folder there |
+| The usual folder is new and empty, and the folder used last time still holds courses (Windows moved Documents, for example into or out of OneDrive) | Keep using the folder used last time; choose a folder; start empty |
+| The folder cannot be opened | Try again; choose a folder |
+| The folder is inside the folder Course Builder is installed in | Choose a folder (courses are never kept there: an update replaces that folder) |
+| A move into the folder did not finish | Keep using the folder the courses were being moved from; choose a folder |
+
+A course whose file cannot be read just now, for example one OneDrive keeps online only while the computer is
+offline, is left exactly as it is and named above the list of courses with the reason and **Try again**. It is never
+shown as missing or empty, and nothing is written over it. The same holds for a version, and for a list that could
+not be read at all. A second copy of a course's file that a sync program left beside it (a "conflicted copy") is
+found, named, and can be kept as a version.
 
 ### Names that are safe on Windows
 
@@ -206,9 +291,20 @@ in a sentence, when files inside it would have a path longer than other programs
 **Where courses are kept** shows the folder and offers to open it or to move the courses. Nothing moves until the
 person has chosen a folder in the system's window, read what will happen, and pressed **Move the courses there**. Each
 file is copied, then compared with the original by SHA-256; only when every file has passed does the application
-switch to the new folder and remove the old copies. If anything fails, what was copied is removed and the courses stay
-where they were. If the chosen folder already holds courses, the application offers to use that folder and moves
-nothing.
+switch to the new folder and remove the old copies. If the chosen folder already holds courses, the application offers
+to use that folder and moves nothing.
+
+A move writes a small file first, `Move not finished.txt`, in the folder it is moving into: where the courses are
+coming from, and then the name of each file as it is copied. A file that was already in the chosen folder is never
+copied over and never listed. If anything fails, only the files on that list are removed, and the courses stay where
+they were. If the application is stopped part-way, the next start finds the file: the courses are still whole in the
+folder they came from, and the person is told so and goes on from there. Choosing that folder again offers to clear
+the listed copies and move again.
+
+The folder chosen is refused, in a sentence, when it is inside the courses folder, holds it, or is the same folder
+reached another way. Links are followed first (`realpath`), so a link or a junction that leads back into the courses
+folder is seen for what it is. The folder Course Builder is installed in, and any folder inside it, is refused as a
+place for courses.
 
 ## Opening, saving and publishing
 
@@ -219,9 +315,16 @@ nothing.
 
 - `<name>-web.zip`, the web copy: unzip it and open `index.html`, or put its files on any web server.
 - `<name>-scorm12.zip`, the TrainLink file (SCORM 1.2): add it to a learning system as it is.
-- `<name>.course.json`, the course file: what One DSD or One DHS takes in, and what opens in Course Builder again.
+- `<name>.course.json`, the course file: what opens in Course Builder again, with everything in the course. The
+  Publish window says plainly that One DSD or One DHS cannot show a course from this file as a page yet (see
+  "Bringing a course into a website").
 
 **Open the folder** shows them in the file manager.
+
+The three files are named from the course's title, with accented letters folded to plain ones; a title with no plain
+letter or number in it uses the course's id. A publish folder remembers which course its files belong to
+(`published.json`). When the folder that would be written to holds another course's files under the same name, the
+application asks before anything is replaced.
 
 ### Where the player's fixed files come from
 
@@ -299,8 +402,9 @@ when the Tab key lands on it.
 | Help | About Course Builder |
 
 Each menu opens with Alt and its first letter, and each command in File, View and Help has a letter of its own. The
-text size is remembered, and so are the window's size and
-place. Quitting with a course open keeps it first.
+text size is remembered, and so are the window's size and place. Quitting with a course open keeps it first, and
+asks before closing when it could not be kept (see "A save that fails is never shown as kept"). A command from the
+menu that cannot be done, such as a course file that cannot be read, says so on the page in a plain line.
 
 ## The check of itself
 
@@ -347,8 +451,8 @@ when a step failed; with 2 when `--self-check` was given no folder. The whole ch
 
 | File | What it is |
 | --- | --- |
-| `course-builder-app-<version>.zip` | The payload: `desktop/dist/` as a zip, to be unpacked as `resources\app`. 186 files, about 30 MB. |
-| `course-builder-app-<version>.zip.sha256` | Its SHA-256. |
+| `course-builder-app-<version>.zip` | The payload: `desktop/dist/` as a zip, to be unpacked as `resources\app`. 189 files, about 30 MB. |
+| `course-builder-app-<version>.zip.sha256` | Its SHA-256, for a check that the payload is not damaged. |
 | `install-course-builder.ps1` | Installs or updates. |
 | `uninstall-course-builder.ps1` | Removes. |
 | `INSTALL.txt` | The steps in plain words, with this payload's SHA-256 in the install line. |
@@ -367,13 +471,19 @@ together:** the version in `desktop/package.json`, the version and SHA-256 in th
 
 ### What the installer does
 
-`install-course-builder.ps1 -Payload <zip> [-PayloadSha256 <hex>] [-InstallTo <folder>] [-Runtime <zip>] [-NoShortcuts]`.
+`install-course-builder.ps1 -Payload <zip> -PayloadSha256 <hex> [-InstallTo <folder>] [-Runtime <zip>] [-NoShortcuts]`.
 It is plain ASCII and uses nothing newer than Windows PowerShell 5.1. It needs no administrator rights.
 
-1. It stops, changing nothing, if a program named Course Builder is running.
-2. It checks the payload before anything is written or downloaded: its SHA-256 against `-PayloadSha256`, or against
-   the `.sha256` file beside it; that it is a whole zip; that no name in it points outside the folder it is unpacked
-   into; that it holds the application's starting files.
+1. It stops, changing nothing, if a program named Course Builder is running. It also stops, changing nothing, when
+   the install folder is the folder courses are kept in (`Documents\Course Builder`) or inside it, or when the install
+   folder holds a folder named `Courses` or `Published`: it names those folders and says to move them first. It never
+   moves, reads or removes them itself.
+2. It checks the payload before anything is written or downloaded: its SHA-256 against `-PayloadSha256`; that it is a
+   whole zip; that no name in it points outside the folder it is unpacked into; that it holds the application's
+   starting files. A payload is not installed without a SHA-256 given on the command line: the `.sha256` file beside
+   the payload arrives with it, so it can show damage and nothing more. `-PayloadNotChecked` is for a payload built
+   on the same computer; with it the installer says in so many words that the payload was not checked against a
+   SHA-256 of the person's own, and prints the payload's SHA-256.
 3. It gets the runtime: the copy kept from last time, or the file given with `-Runtime`, or a download. Whichever it
    is, its SHA-256 must be the one written in the installer. The file is kept in `<install folder> runtime`, so an
    update needs no download.
@@ -383,7 +493,8 @@ It is plain ASCII and uses nothing newer than Windows PowerShell 5.1. It needs n
 5. Only then does it swap: the installed copy is renamed aside, the new one is renamed into place, and the old one is
    removed. A rename either happens or does not, so at every moment there is one whole copy. If the second rename
    fails, the first is undone. A run that is cut short between the two is put right by the next run, which puts the
-   earlier copy back before it does anything else.
+   earlier copy back before it does anything else and says that it did. `INSTALL.txt` tells the person the same: if
+   an install was interrupted, run the install line again.
 6. It makes two shortcuts named Course Builder, on the Desktop and in the Start menu, with the application's `.ico`.
    It asks Windows where both folders are (`[Environment]::GetFolderPath`), because the Desktop is often inside
    OneDrive. A shortcut of that name that opens something else is left alone.
@@ -391,15 +502,37 @@ It is plain ASCII and uses nothing newer than Windows PowerShell 5.1. It needs n
 It writes only to the install folder, to folders beside it whose names begin with the install folder's name
 (`… runtime`, `… new …`, `… old …`), and to the two shortcuts. It replaces or clears away a folder only when the folder
 carries a small file the installer itself left there (`course-builder-install.json` in an install,
-`course-builder-installing.txt` in one being built). It never reads or writes the courses folder. The default install
-folder is `Programs\Course Builder` under the person's local application data folder, which is not inside OneDrive.
-
-Being named `Course Builder.exe` and not `electron.exe` is also what makes Electron treat the copy as packaged
-(`app.isPackaged`), so the developer tools are off in an installed copy.
+`course-builder-installing.txt` in one being built). A folder an earlier install left behind is left exactly as it is
+when it holds a folder named `Courses` or `Published`. It never reads or writes the courses folder. The default
+install folder is `Programs\Course Builder` under the person's local application data folder, which is not inside
+OneDrive.
 
 `uninstall-course-builder.ps1 [-InstallTo <folder>]` removes the install folder (only when it carries the installer's
-file), the kept runtime, folders an install left unfinished, and the two shortcuts when they open that copy. It leaves
-the courses folder and the application's data folder (`%APPDATA%\Course Builder`) alone and says so.
+file), the kept runtime, folders an install left unfinished, and the two shortcuts when they open that copy. It stops,
+removing nothing, when the install folder holds a folder named `Courses` or `Published`. It leaves the courses folder
+and the application's data folder (`%APPDATA%\Course Builder`) alone and says so; when that folder holds a copy of a
+course that could not be kept (`Courses not kept`), it says that too.
+
+### The Electron program is left as it ships
+
+The installed program is Electron's own program file under another name, and the application is a plain folder,
+`resources\app`, that the person's own account can write.
+
+- Being named `Course Builder.exe` and not `electron.exe` is what makes Electron treat the copy as packaged
+  (`app.isPackaged`), so the window's developer tools cannot be opened in an installed copy.
+- That is not the same as "no debugger can attach". Electron's fuses are left at their defaults: `runAsNode`,
+  `nodeOptions` and `nodeCliInspect` are on, `onlyLoadAppFromAsar` and `embeddedAsarIntegrityValidation` are off. So a
+  program already running as the same person can start `Course Builder.exe` as plain Node (`ELECTRON_RUN_AS_NODE`),
+  hand it Node options (`NODE_OPTIONS`), or start it with `--inspect` and attach to the main process; and nothing
+  checks the files in `resources\app` before they are loaded.
+- None of that can be reached from a page, from a course file, or from the network. It matters only to a program that
+  already runs as that person, which could change the files in `resources\app` just as well.
+
+**Decision:** the defaults are accepted for this delivery. Turning the three fuses off means changing bytes inside the
+program file during the install, by a script that cannot be tried on Windows here, and it would not stop a program
+that can already write to the install folder. It is worth doing together with the things that would make it mean
+something: the application in an `app.asar` with integrity checking, and a signed program. Those are listed under
+"Not in this application".
 
 ### What was tested, and how
 
@@ -413,9 +546,13 @@ There was no Windows computer to test on. What stands in for one:
   small stand-in for the Electron zip and with every path holding spaces: a first install, an update from the kept
   runtime, a removal, the default install folder, ten refusals that each leave the installed copy byte for byte as
   it was (wrong SHA-256, missing file, a payload that is not Course Builder or is for another Electron, half a zip, a
-  zip that names `..\outside.txt`, the wrong runtime), a folder that holds something else, an install cut short and
-  put right, a shortcut that cannot be made, and both scripts refusing while a program named Course Builder runs.
-  Things beside the install folder that are not Course Builder's are compared before and after, and never change.
+  zip that names `..\outside.txt`, the wrong runtime), a payload given with no SHA-256 (refused, and what
+  `-PayloadNotChecked` says), a folder that holds something else, an install folder and a left-behind folder that
+  hold courses (refused or left alone, every course file byte for byte as it was, by both scripts), an install into
+  the courses folder (refused), an install cut short and put right with the words that say so, a shortcut that cannot
+  be made, the removal naming a course that is waiting in `Courses not kept`, and both scripts refusing while a
+  program named Course Builder runs. Things beside the install folder that are not Course Builder's are compared
+  before and after, and never change.
 - **The real files, once by hand on Linux with PowerShell 7.4**: the installer as it is, with the real
   `electron-v45.8.2-win32-x64.zip` and the real payload, installed, removed, and installed again with the download
   done by Linux `curl` under the name `curl.exe`.
@@ -431,31 +568,59 @@ What none of that reaches, and must be seen on a Windows computer:
 - A file held open by a running copy or by a virus checker when the folders are swapped.
 - Course Builder itself on Windows: the window, the menu and its Alt letters, the icon in the taskbar, spell check,
   the system's Open and Save windows, Documents inside OneDrive, and `--self-check` from the installed copy.
+- Closing and quitting on Windows while a course cannot be kept, and while a large file is still being written.
+- That the folder Course Builder is installed in is recognized from the real program's path (`app.getPath("exe")`),
+  so it is refused as a place for courses.
+- A courses folder on a drive that is unplugged, and a course file OneDrive keeps online only while the computer is
+  offline: the tests stand in for both with a folder that is renamed and a file that cannot be read.
 - Whether Windows shows a warning the first time the program is started.
 
 ## What the tests show
 
 - Unit tests (`desktop/tests/unit/`): writing a file whole or not at all, starting again after a crash, safe names, two
-  writers, the folder store against the memory store, the scheme's answers, every bridge call's checks, moving the
-  folder, settings, the page's side of the bridge, the preload, the self-check's reading of the disk and the network
-  record, and the Windows scripts.
+  writers, the folder store against the memory store, the scheme's answers and its three policies, where a frame may
+  go, every bridge call's checks, moving the folder (links, the program's own folder, a move stopped part-way),
+  settings, the page's side of the bridge, the preload, the self-check's reading of the disk and the network record,
+  and the Windows scripts. `kept-safely.test.ts` and `where-courses-are.test.ts` hold what must never happen to a
+  person's work: a delete that was cut short taking a course with it, a file that cannot be read being shown as
+  missing, a second copy being lost, a folder that has gone being made again empty, and a window closing on a course
+  that is not kept.
+- The builder's own rules for the same, in the repository's tests (`tests/course-builder-kept-safely.test.ts`): the
+  version just written is never thinned away, file names from titles with no plain letters, a course file from a
+  newer Course Builder is refused, what the preview is handed, and what the Publish window says the course file is
+  for.
 - Publishing, in the repository's own tests (`tests/course-builder-publish.test.ts`): `readyToPublish` and
   `publishInto`, the one path the Publish dialog and the self-check both take.
 - The end-to-end run: a course written by keyboard alone with the author's own photograph and recording; a version
-  kept and restored; a crash in the middle of a save; quitting and starting again; the preview at desktop and phone
-  width; publishing for One DSD and for One DHS; both packages taken from start to end by
+  kept and restored; a crash just after a save, with a half-written file beside the course; quitting and starting
+  again; the preview at desktop and phone width; the preview refusing a script, a style and a handler written into
+  its page; a file kept with a course refused as a page, in a frame and in the window; one replacement and one note
+  for authors, by keyboard; publishing for One DSD and for One DHS; both packages taken from start to end by
   `scripts/courses/check-packages.mjs`, the TrainLink file in its stand-in learning system; the menu and its keys;
   moving the folder; every screen in a window of 1280 by 720 at 200% text; a second start; `--self-check` beside the
   open application, its packages through the package checker, and its refusals; the delivery, unpacked as an
   installed copy and checking itself; and axe (WCAG 2.1 A and AA) on every screen.
+- The same run, in runs of the application with folders of their own: a courses folder that is not where it was; a
+  course that cannot be kept, kept by the application's own next try once the disk takes files again, and otherwise
+  followed through closing, quitting and the next start; a course whose file was cut short, named
+  on the page beside the courses that read, and a second copy of a course kept as a version; the application stopped
+  with SIGKILL twenty times in the middle of saving; and two courses that between them hold every one of the 28
+  kinds of block (the Equity Analysis Toolkit course, and a sample course opened from a file), each lesson drawn in
+  the preview at desktop and at phone width, then published and taken through the package checker.
 - No request leaves: the run starts the application behind a proxy that refuses and counts everything, and reads the
   browser engine's own network record for each run. Both must show nothing. One request made on purpose, outside the
-  application's rules, proves that the watch would have seen one.
+  application's rules, proves that the watch would have seen one. The record of a run that was stopped dead ends
+  part-way through an entry; it is read up to its last whole entry (`desktop/main/net-record.ts`).
 
 ## Not in this application
 
-- An installer made with a packaging tool, a signed program, or an entry in Windows' list of installed programs. The
-  two scripts above are the whole of installing and removing.
-- A helper for learners that answers questions inside a course. None is built here and no setting for one exists.
+- An installer made with a packaging tool, a signed program, the application in an `app.asar` with integrity
+  checking and Electron's fuses turned off, or an entry in Windows' list of installed programs. The two scripts above
+  are the whole of installing and removing.
+- A helper for learners that answers questions inside a course (an AI tutor). None is built here: there is no code
+  for one in the application or in the courses it publishes, and no setting for one exists. It needs the owner's
+  choices first: what it may answer from, which service would answer and who pays for it, and how that sits with an
+  application that makes no network request and courses that keep nothing about learners.
+- A preview drawn in a frame with no origin of its own (see "How pages are served").
 - A look for a course that is for neither One DSD nor One DHS. That needs decisions first: the name and second line in
   the header, a logo, the public address its links open, and what the link back to "the application" should say.

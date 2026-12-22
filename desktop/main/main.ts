@@ -6,13 +6,13 @@
 import { app, BrowserWindow, dialog, ipcMain, Menu, netLog, protocol, screen, session, shell, type MenuItemConstructorOptions } from "electron";
 import { randomBytes } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
-import { basename, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { CALLS, CHANNEL, EVENTS, type BridgeEvent } from "../shared/bridge";
 import { PAGE, RUN, type PageResult, type Step } from "../shared/self-check";
 import { bridge } from "./bridge";
 import { FOLDER_NAME } from "./move";
 import { readNetRecord, type NetRecord } from "./net-record";
-import { ORIGIN, respond, SCHEME } from "./scheme";
+import { mayShow, ORIGIN, respond, SCHEME } from "./scheme";
 import { checkOnDisk, makeReport, networkStep, placesIn, readPageResult, readyFolder, selfCheckAsked, TIME_LIMIT, writeReport, type Places } from "./self-check";
 import { settingsFile, type WindowPlace } from "./settings";
 
@@ -44,6 +44,10 @@ function placeDictionaries() {
 let window: BrowserWindow | null = null;
 const unseen = async (): Promise<never> => { throw new Error("Refused: the self-check opens no window."); };
 const ZOOMS = [0.75, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3];
+/** How long a page that does not answer is waited for before the window closes, counted only while no call is at work. */
+const CLOSE_WAIT = 8000;
+/** The longest the application waits, after its window has closed, for a call that is still at work. */
+const QUIT_WAIT = 60_000;
 
 /**
  * "Course Builder.exe" --self-check <folder>: the application checks itself and ends (self-check.ts). It keeps its
@@ -95,14 +99,26 @@ async function start() {
 
   // Course files chosen from the menu's Open window: each is read once, through the application's address, by a random word.
   const chosen = new Map<string, { path: string; name: string; until: number }>();
-  let mayClose = false, closing: NodeJS.Timeout | undefined;
-  const finishClosing = () => { clearTimeout(closing); mayClose = true; if (window && !window.isDestroyed()) window.close(); };
+  // Closing: the page is asked to keep the open course, and answers that it is kept (the window closes) or that it
+  // could not be kept (the window stays open and the page asks the person what to do).
+  let mayClose = false, askedToClose = false, closing: NodeJS.Timeout | undefined;
+  const finishClosing = () => { clearInterval(closing); closing = undefined; askedToClose = false; mayClose = true; if (window && !window.isDestroyed()) window.close(); };
+  const holdOpen = () => { clearInterval(closing); closing = undefined; askedToClose = false; };
 
   const link = bridge({
     place,
     setPlace: path => settings.set({ coursesFolder: path === usual ? undefined : path }),
+    usualPath: () => usual,
+    // The folder courses were last opened in is remembered, also when it is the usual one: Windows can move Documents.
+    last: () => settings.get().lastFolder,
+    remember: path => settings.set({ lastFolder: path }),
+    // Courses are never kept inside the folder the program runs from: an update or a removal replaces everything in it.
+    own: [dirname(app.getPath("exe")), __dirname],
+    // A course that could not be kept in the courses folder is set aside here, in the application's own data.
+    aside: join(app.getPath("userData"), "Courses not kept"),
     about: { name: app.getName(), version: app.getVersion(), parts: [`Electron ${process.versions.electron}`, `Chromium ${process.versions.chrome}`] },
     closeReady: finishClosing,
+    closeHeld: holdOpen,
     // A self-check shows nothing, so a call that would open one of the system's windows is refused instead.
     windows: check ? { save: unseen, folder: unseen, show: unseen } : {
       async save(name) {
@@ -150,8 +166,11 @@ async function start() {
       try { const to = new URL(url); if (to.protocol === "https:" || to.protocol === "http:") setImmediate(() => void shell.openExternal(to.href)); } catch { /* Not an address. */ }
       return { action: "deny" };
     });
-    contents.on("will-navigate", event => { if (!ours(event.url)) event.preventDefault(); });
-    contents.on("will-frame-navigate", event => { if (!ours(event.url)) event.preventDefault(); });
+    // The window stays on the builder's own page, and a frame in it shows only the preview (scheme.ts, mayShow): a file
+    // an author added, or any other address of the application, is never opened as a page.
+    const alsoTop = check ? [`/${PAGE}`] : [];
+    contents.on("will-navigate", event => { if (!mayShow(event.url, true, alsoTop)) event.preventDefault(); });
+    contents.on("will-frame-navigate", event => { if (!mayShow(event.url, event.isMainFrame, alsoTop)) event.preventDefault(); });
     contents.on("will-redirect", event => { if (!ours(event.url)) event.preventDefault(); });
     contents.on("will-attach-webview", event => event.preventDefault());
   });
@@ -179,17 +198,22 @@ async function start() {
   const keepPlace = () => { if (own.isDestroyed() || own.isMinimized() || own.isFullScreen()) return; const { x, y, width, height } = own.getNormalBounds(); void settings.set({ window: { x, y, width, height, ...(own.isMaximized() ? { maximized: true } : {}) } }); };
   let placing: NodeJS.Timeout | undefined;
   for (const change of ["resize", "move", "maximize", "unmaximize"] as const) own.on(change as "resize", () => { clearTimeout(placing); placing = setTimeout(keepPlace, 400); });
-  // Closing waits for the page to keep the open course. A page that does not answer does not hold the window open for ever.
+  // Closing waits for the page to keep the open course. A page that does not answer does not hold the window open for
+  // ever: it is given eight seconds in which no call of its own is at work. A course being written to the disk is
+  // never cut short by this: while a call is at work the window waits, however long the disk takes.
   own.on("close", event => {
     if (mayClose) { clearTimeout(placing); keepPlace(); return; }
     event.preventDefault();
-    if (closing) return;
+    if (askedToClose) return;
+    askedToClose = true;
     send({ type: "closing" });
-    closing = setTimeout(finishClosing, 8000);
+    let quiet = Date.now();
+    closing = setInterval(() => { if (link.busy()) quiet = Date.now(); else if (Date.now() - quiet >= CLOSE_WAIT) finishClosing(); }, 250);
   });
   own.webContents.on("render-process-gone", () => { mayClose = true; });
   own.on("closed", () => { window = null; });
-  app.on("window-all-closed", () => { void link.stop().finally(() => app.quit()); });
+  // The application ends only when every call still at work has finished, so a file being written is whole.
+  app.on("window-all-closed", () => { void Promise.race([link.idle(), new Promise(done => setTimeout(done, QUIT_WAIT))]).then(() => link.stop()).finally(() => app.quit()); });
 
   const openCourseFile = async () => {
     const result = await dialog.showOpenDialog(own, { title: "Open a course file", buttonLabel: "Open", properties: ["openFile"], filters: [{ name: "Course files", extensions: ["json"] }] });
@@ -198,12 +222,13 @@ async function start() {
     chosen.set(token, { path: result.filePaths[0], name: basename(result.filePaths[0]), until: Date.now() + 5 * 60 * 1000 });
     send({ type: "course-file", token, name: basename(result.filePaths[0]) });
   };
+  const openFile = () => void openCourseFile().catch(() => send({ type: "said", words: "The Open window could not be shown. Try again." }));
   const menu: MenuItemConstructorOptions[] = [
     { label: "&File", submenu: [
       { label: "&New course", accelerator: "CmdOrCtrl+N", click: () => send({ type: "new-course" }) },
-      { label: "&Open a course file…", accelerator: "CmdOrCtrl+O", click: () => void openCourseFile() },
+      { label: "&Open a course file…", accelerator: "CmdOrCtrl+O", click: openFile },
       { type: "separator" },
-      { label: "Open the &courses folder", click: () => void link.calls.openFolder().catch(() => undefined) },
+      { label: "Open the &courses folder", click: () => void link.calls.openFolder().catch((error: unknown) => send({ type: "said", words: error instanceof Error && error.message ? error.message : "The courses folder could not be opened." })) },
       { label: "&Where courses are kept", click: () => send({ type: "where-kept" }) },
       { type: "separator" },
       { label: "&Quit", accelerator: "CmdOrCtrl+Q", click: () => own.close() },

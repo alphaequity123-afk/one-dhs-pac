@@ -94,7 +94,8 @@ function Uses({ places, name, onGo }: { places: Place[]; name: string; onGo: (pl
 export type FilesProps = {
   media: Media;
   places: Map<string, Place[]>;
-  inVersions: Set<string>;
+  /** The files kept versions of the course use. Null while they are not known: then no file is offered for removal. */
+  inVersions: Set<string> | null;
   /** Files Undo or Redo can bring back while the page is open: not offered for removal. */
   inHistory: Set<string>;
   /** True where files are kept only while the application is open. */
@@ -117,7 +118,8 @@ export function FilesView({ media, places, inVersions, inHistory, visit, others,
   const id = useId();
   const own = Object.values(files).sort((a, b) => a.name.localeCompare(b.name));
   const total = own.reduce((sum, file) => sum + file.size, 0);
-  const unused = own.filter(file => !places.has(inFileAddress(file.file)) && !inVersions.has(file.file) && !inHistory.has(file.file));
+  // A file is unused only when the kept versions of this course have been listed and none of them uses it.
+  const unused = inVersions ? own.filter(file => !places.has(inFileAddress(file.file)) && !inVersions.has(file.file) && !inHistory.has(file.file)) : [];
   const note = sizeNote(total);
   const prints = new Set(own.map(file => file.file));
   return <section className="cb-files" aria-labelledby="cb-files-title">
@@ -142,10 +144,10 @@ export function FilesView({ media, places, inVersions, inHistory, visit, others,
               <h4>{file.name}</h4>
               <p className="cb-help">{labelOf(file.type)}, {sizeOf(file.size)}</p>
               {used.length ? <Uses places={used} name={file.name} onGo={onGo} />
-                : <p>{inVersions.has(file.file) ? "A kept version of this course uses it." : inHistory.has(file.file) ? "Nothing in the course uses it now. Undo can bring back a place that used it, so it stays while this page is open." : "Nothing in the course uses it."}</p>}
+                : <p>{!inVersions ? "Nothing in the course uses it now. Course Builder has not been able to read the course’s kept versions yet, so it cannot tell whether one of them uses it: it stays." : inVersions.has(file.file) ? "A kept version of this course uses it." : inHistory.has(file.file) ? "Nothing in the course uses it now. Undo can bring back a place that used it, so it stays while this page is open." : "Nothing in the course uses it."}</p>}
               <div className="cb-row">
                 {used.length ? <OwnFileInput kind={kind} label="Replace" extra={file.name} onAdded={added => onReplace(file.file, added)} /> : null}
-                {!used.length && !inVersions.has(file.file) && !inHistory.has(file.file) ? <button type="button" className="cb-small" onClick={() => onRemove(file)}>Remove<span className="cb-visually-hidden"> {file.name}</span></button> : null}
+                {!used.length && inVersions && !inVersions.has(file.file) && !inHistory.has(file.file) ? <button type="button" className="cb-small" onClick={() => onRemove(file)}>Remove<span className="cb-visually-hidden"> {file.name}</span></button> : null}
               </div>
             </div>
           </li>;

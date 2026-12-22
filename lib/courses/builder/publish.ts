@@ -116,11 +116,12 @@ export type Ready = { course: Course; file: CourseFile; names: { web: string; sc
  * The course as it will be published, or why it cannot be. It is checked as the command line checks it: the Toolkit
  * course with its worksheets, any other course on its own.
  */
-export function readyToPublish(draft: Draft): ({ ok: true } & Ready) | { ok: false; problem: string } {
+export function readyToPublish(draft: Draft, id?: string): ({ ok: true } & Ready) | { ok: false; problem: string } {
   const checked = forPackages(draft);
   if (!checked.ok) return checked;
   const file = toFile(draft);
-  const course = fileName(file.course.title), name = packageId(course);
+  // The course's id names the files when its title has no plain letter to name them by.
+  const course = fileName(file.course.title, id), name = packageId(course);
   return { ok: true, course: checked.course, file, names: { web: `${name}-web.zip`, scorm: `${name}-scorm12.zip`, course } };
 }
 
@@ -160,7 +161,7 @@ export async function publishInto(ready: Ready, { id, store, into, fetch: get, p
     return { ok: true, absent: parts.absent, files: [
       { kind: "web", name: ready.names.web, bytes: made.web.length, use: "The web copy. Unzip it and open index.html to see the course in a browser, or put its files on any web server." },
       { kind: "scorm", name: ready.names.scorm, bytes: made.scorm.length, use: "The TrainLink file (SCORM 1.2). Add it to a learning system such as TrainLink as it is, without unzipping it." },
-      { kind: "course", name: ready.names.course, bytes: parts.size, use: `The course file. It is what ${application} takes in, and it opens in Course Builder again at any time.` },
+      { kind: "course", name: ready.names.course, bytes: parts.size, use: `The course file. Keep it: it opens in Course Builder again at any time, with everything in the course. ${application} cannot show a course from this file as a page yet.` },
     ] };
   } catch (error) { return { ok: false, stage: "write", error }; }
 }

@@ -31,6 +31,11 @@ export const token = (value: unknown): string => typeof value === "string" && /^
 export const how = (value: unknown): "move" | "use" => value === "move" || value === "use" ? value : refuse();
 export const flag = (value: unknown): boolean => typeof value === "boolean" ? value : refuse();
 export const nothing = (value: unknown): undefined => value === undefined ? undefined : refuse();
+/** Where another copy of a course was found, and its name: a plain .json file name, never a path. */
+export const copyWhere = (value: unknown): "course" | "versions" => value === "course" || value === "versions" ? value : refuse();
+export const copyName = (value: unknown): string => typeof value === "string" && value.length <= 200 && /\.json$/i.test(value) && isSafeName(value) ? value : refuse();
+/** A course put aside as text: the words of a course file, no larger than a course's words can be. */
+export const asideText = (value: unknown): string => str(value, RECORD_LIMIT);
 
 /** The name of a file an author added, as the builder gives one, with a type a course can hold. */
 export function ownFile(name: unknown, type: unknown): { file: string; type: string } {

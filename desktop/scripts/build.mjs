@@ -4,6 +4,7 @@
 //     index.html, builder.js, builder.css   the builder's page: the same components the tests draw, bundled
 //     self-check.html, self-check.js        the page the application's check of itself runs (--self-check)
 //     preview.html                          the preview, made from the course player's own page (lib/courses/builder/preview.ts)
+//     preview-before.js, preview-after.js, preview.css   the two scripts and the style the preview adds, as files
 //     media.json, toolkit-course.json       the program's own media, listed, and the Equity Analysis Toolkit course
 //     equity-toolkit-player/, equity-toolkit-additions/, course-copy/   the player's fixed files and the media the
 //                                           builder offers, at the addresses they have in the websites, so packages
@@ -48,10 +49,10 @@ await build({
 // The pages. The preview is made from the player's own page by the same function the tests check.
 const helpers = join(dist, "build-helpers.mjs");
 await build({
-  stdin: { contents: 'export { previewDocument } from "@/lib/courses/builder/preview"; export { readMedia } from "@/lib/courses/builder/media"; export { courseFiles, KIT } from "@/lib/courses/engine/packages"; export { castAddress } from "@/lib/courses/schema"; export { openFile, toFile } from "@/lib/courses/builder/draft";', resolveDir: root, loader: "ts" },
+  stdin: { contents: 'export { previewDocument, previewFiles } from "@/lib/courses/builder/preview"; export { readMedia } from "@/lib/courses/builder/media"; export { courseFiles, KIT } from "@/lib/courses/engine/packages"; export { castAddress } from "@/lib/courses/schema"; export { openFile, toFile } from "@/lib/courses/builder/draft";', resolveDir: root, loader: "ts" },
   outfile: helpers, bundle: true, platform: "node", format: "esm", alias, logLevel: "warning",
 });
-const { previewDocument, readMedia, courseFiles, KIT, castAddress, openFile, toFile } = await import(pathToFileURL(helpers).href);
+const { previewDocument, previewFiles, readMedia, courseFiles, KIT, castAddress, openFile, toFile } = await import(pathToFileURL(helpers).href);
 rmSync(helpers);
 writeFileSync(join(app, "index.html"), `<!doctype html>
 <html lang="en">
@@ -80,6 +81,8 @@ writeFileSync(join(app, "self-check.html"), `<!doctype html>
 </html>
 `);
 writeFileSync(join(app, "preview.html"), previewDocument(readFileSync(join(root, "public/equity-toolkit-player/index.html"), "utf8")));
+// The preview's two scripts and its style are files beside it, so the page is served with a policy that runs no script written into a page.
+for (const [name, words] of Object.entries(previewFiles())) writeFileSync(join(app, name), words);
 const media = readMedia(root);
 writeFileSync(join(app, "media.json"), JSON.stringify(media));
 const toolkit = readFileSync(join(root, "data/courses/equity-analysis-toolkit.json"), "utf8");
