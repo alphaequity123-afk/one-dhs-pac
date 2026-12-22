@@ -837,7 +837,15 @@ function startPlayer(): void {
     if (opener && !opener.hasAttribute('aria-haspopup') && opener.getAttribute('aria-expanded') === '') opener.removeAttribute('aria-expanded');
     if (narrating.kind === 'panel' && narrating.panel === panelId) loadNarration();
     refreshPanels();
-    if (returnFocus && opener?.isConnected) opener.focus();
+    // A panel opened from a button inside another panel: that panel closed when this one opened, so its button cannot
+    // take the focus. Go back along the chain to the control that is still on the slide.
+    let back = opener;
+    for (let hops = 0; back && hops < 8; hops++) {
+      const within = back.closest<HTMLElement>('.panel');
+      if (!within || !(within instanceof HTMLDialogElement ? !within.open : within.hidden)) break;
+      back = openers.get(within.dataset.panel ?? '');
+    }
+    if (returnFocus && back?.isConnected) back.focus();
   }
 
   /** The panels and dialogs open on the slide now. A closed dialog has no hidden attribute, so each is asked. */

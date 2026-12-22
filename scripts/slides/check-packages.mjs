@@ -203,7 +203,8 @@ async function scormWalk() {
   same((await kept())["cmi.core.lesson_status"], "incomplete", "SCORM: incomplete at launch");
   await frame.locator("#slide-title").focus();
   await beginByKeyboard(page, frame, "SCORM");
-  const half = Math.max(1, Math.floor(slides.length / 2));
+  // Stop partway, before the last slide that counts: a course whose optional slides come last is complete well before its middle.
+  const half = Math.max(1, Math.min(Math.floor(slides.length / 2), slides.findLastIndex(slide => !slide.extra) - 1));
   await keyboardTo(page, frame, 0, half, "SCORM");
   await frame.locator(`.stage[data-slide="${slides[half].id}"]`).waitFor();
   same((await kept())["cmi.core.lesson_location"], slides[half].id, "SCORM: the place is the slide on screen");
