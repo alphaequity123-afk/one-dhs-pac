@@ -1,0 +1,113 @@
+import "server-only";
+import { sql } from "@/lib/db";
+import { newId } from "@/lib/slides/ids";
+import type { SlideCourse } from "@/lib/slides/schema";
+
+/**
+ * The course store for slide courses: platform_courses (supabase/migrations/0024_course_platform.sql). Every query
+ * reads and writes only One DSD's rows and only slide courses. A save names the revision it started from; when another
+ * window has saved since, nothing is written and the newer revision comes back, so the owner can choose.
+ */
+
+export type CourseRow = {
+  id: string;
+  slug: string;
+  title: string;
+  revision: number;
+  updated_at: Date;
+  deleted_at: Date | null;
+  shown_version: number | null;
+};
+
+const UNIT = "dsd";
+const KIND = "slides";
+
+export async function listCourses(): Promise<CourseRow[]> {
+  return sql()<CourseRow[]>`select id, slug, title, revision, updated_at, deleted_at, shown_version from platform_courses
+    where unit = ${UNIT} and kind = ${KIND} order by updated_at desc limit 500`;
+}
+
+export async function readCourse(id: string): Promise<{ row: CourseRow; draft: unknown } | null> {
+  const [row] = await sql()<(CourseRow & { draft: unknown })[]>`select id, slug, title, revision, updated_at, deleted_at, shown_version, draft
+    from platform_courses where unit = ${UNIT} and kind = ${KIND} and id = ${id} and deleted_at is null`;
+  if (!row) return null;
+  const { draft, ...rest } = row;
+  return { row: rest, draft };
+}
+
+/** A slug no other course has: the one asked for, or it with -2, -3 and so on. */
+async function freeSlug(slug: string): Promise<string> {
+  const taken = new Set((await sql()<{ slug: string }[]>`select slug from platform_courses where unit = ${UNIT} and (slug = ${slug} or slug like ${slug.slice(0, 56) + "-%"})`).map(row => row.slug));
+  if (!taken.has(slug)) return slug;
+  for (let n = 2; n < 1000; n++) {
+    const next = `${slug.slice(0, 60 - String(n).length - 1)}-${n}`;
+    if (!taken.has(next)) return next;
+  }
+  return `${slug.slice(0, 49)}-${Date.now().toString(36)}`;
+}
+
+/**
+ * Keeps a new course. Its id and slug are changed when another course already has them, so a file opened twice, or a
+ * script brought in twice, becomes a second course rather than replacing the first.
+ */
+export async function createCourse(course: SlideCourse): Promise<{ row: CourseRow; course: SlideCourse }> {
+  let id = course.id;
+  const [existing] = await sql()<{ id: string }[]>`select id from platform_courses where id = ${id}`;
+  if (existing) {
+    const used = new Set((await sql()<{ id: string }[]>`select id from platform_courses`).map(row => row.id));
+    id = newId(used);
+  }
+  const slug = await freeSlug(course.slug);
+  const kept: SlideCourse = { ...course, id, slug };
+  const [row] = await sql()<CourseRow[]>`insert into platform_courses (id, unit, kind, slug, title, draft)
+    values (${id}, ${UNIT}, ${KIND}, ${slug}, ${kept.title}, ${sql().json(kept as never)})
+    returning id, slug, title, revision, updated_at, deleted_at, shown_version`;
+  return { row, course: kept };
+}
+
+export type Saved =
+  | { ok: true; revision: number; updated_at: Date }
+  | { ok: false; why: "conflict"; revision: number; updated_at: Date }
+  | { ok: false; why: "missing" }
+  | { ok: false; why: "slug" };
+
+/** Saves the draft when the stored revision is still the one the editor started from. */
+export async function saveDraft(id: string, course: SlideCourse, revision: number): Promise<Saved> {
+  try {
+    const [row] = await sql()<{ revision: number; updated_at: Date }[]>`update platform_courses
+      set draft = ${sql().json(course as never)}, title = ${course.title}, slug = ${course.slug}, revision = revision + 1, updated_at = now()
+      where unit = ${UNIT} and kind = ${KIND} and id = ${id} and deleted_at is null and revision = ${revision}
+      returning revision, updated_at`;
+    if (row) return { ok: true, revision: row.revision, updated_at: row.updated_at };
+  } catch (error) {
+    if ((error as { code?: string }).code === "23505") return { ok: false, why: "slug" };
+    throw error;
+  }
+  const [current] = await sql()<{ revision: number; updated_at: Date }[]>`select revision, updated_at from platform_courses
+    where unit = ${UNIT} and kind = ${KIND} and id = ${id} and deleted_at is null`;
+  return current ? { ok: false, why: "conflict", revision: current.revision, updated_at: current.updated_at } : { ok: false, why: "missing" };
+}
+
+/** Deletes a course (it can be restored), or restores it. */
+export async function setDeleted(id: string, deleted: boolean): Promise<CourseRow | null> {
+  const [row] = await sql()<CourseRow[]>`update platform_courses set deleted_at = case when ${deleted}::boolean then now() else null end
+    where unit = ${UNIT} and kind = ${KIND} and id = ${id} and (deleted_at is null) = ${deleted}
+    returning id, slug, title, revision, updated_at, deleted_at, shown_version`;
+  return row ?? null;
+}
+
+export type MediaRow = { sha256: string; kind: string; type: string; bytes: number; width: number | null; height: number | null; seconds: number | null; name: string; alt: string | null };
+
+/** Records an uploaded file once; the same file uploaded again keeps its first record. */
+export async function recordMedia(entry: Omit<MediaRow, "alt">): Promise<MediaRow> {
+  await sql()`insert into platform_media (unit, sha256, kind, type, bytes, width, height, seconds, name)
+    values (${UNIT}, ${entry.sha256}, ${entry.kind}, ${entry.type}, ${entry.bytes}, ${entry.width}, ${entry.height}, ${entry.seconds}, ${entry.name})
+    on conflict (unit, sha256) do nothing`;
+  const [row] = await sql()<MediaRow[]>`select sha256, kind, type, bytes::float8 as bytes, width, height, seconds, name, alt from platform_media where unit = ${UNIT} and sha256 = ${entry.sha256}`;
+  return row;
+}
+
+export async function mediaRecord(sha256: string): Promise<MediaRow | null> {
+  const [row] = await sql()<MediaRow[]>`select sha256, kind, type, bytes::float8 as bytes, width, height, seconds, name, alt from platform_media where unit = ${UNIT} and sha256 = ${sha256}`;
+  return row ?? null;
+}

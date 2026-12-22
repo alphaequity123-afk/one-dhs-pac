@@ -118,7 +118,9 @@ function publicBase(request: NextRequest) {
   return `${proto}://${host}`;
 }
 
-export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"] };
+// The Slide builder's upload handler is left out: the proxy holds at most 10 MB of a request body, and a recording
+// may be 60 MB. That handler checks its owner itself and answers with JSON only (lib/slides/server/guard.ts).
+export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico|manage/slide-builder/api/media$).*)"] };
 
 /**
  * A browser asking for a page to show, rather than the in-app router asking for a page's data. Next.js takes its own

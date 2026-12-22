@@ -57,6 +57,8 @@ export const WORDS = {
     create: "Create course",
     fromScript: "Start from a slide script",
     fromScriptHelp: "Choose one or more lesson files from a slide-by-slide script. Each lesson becomes a section, and each script slide one slide.",
+    scriptFiles: "Lesson files from the slide script",
+    courseFile: "Course file",
     openFile: "Open a course file",
     openFileHelp: "Choose a .slides.json file saved from the Slide builder.",
     empty: "There are no slide courses yet. Start a new course, or start from a slide script.",
