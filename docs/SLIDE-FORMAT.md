@@ -1,0 +1,350 @@
+# The slide course format
+
+A slide course is one JSON document: a course of sections, each section a run of slides, each slide a set of objects
+placed on a fixed stage, with panels that open over it. The same file feeds the learner player, the web copy, the
+SCORM package and, later, the slide editor. This page describes every field, the rules the checks hold, the player and
+how progress is kept. The plan for the whole course platform is in [COURSE-PLATFORM.md](COURSE-PLATFORM.md).
+
+| Part | Where |
+| --- | --- |
+| The format, and the checks that reach across a course | `lib/slides/schema.ts` |
+| Ids, the built-in values and slide numbers | `lib/slides/ids.ts` |
+| Opening files saved by an earlier version | `lib/slides/migrate.ts` |
+| The look: stage, text sizes, colours, the player's style sheet values | `lib/slides/look.ts` |
+| The eight designs and their placeholders | `lib/slides/designs.ts` |
+| Reading order | `lib/slides/reading-order.ts` |
+| Captions, sentences and timing | `lib/slides/captions.ts` |
+| Words inside a paragraph (bold, italic, links, values) | `lib/slides/inline.ts` |
+| The learner's copy of a course | `lib/slides/learner.ts` |
+| The player | `browser/slide-player/` (`app.ts`, `engine.ts`, `media.ts`, `saving.ts`, `wording.ts`) and `public/slide-player/style.css` |
+| The page, the web copy and the SCORM package | `scripts/slides/page.ts` |
+| Turning a slide-by-slide script into a course | `scripts/slides/import-script.ts` |
+| The example course and the courses the checks refuse | `tests/fixtures/slides/` |
+| Tests | `tests/slides-*.test.ts` |
+| The player in a browser: keyboard, reading view, axe, narration, SCORM | `node scripts/slides/check-player.mjs` |
+
+Every file in `lib/slides/` imports its neighbours with relative `.ts` paths, so scripts run them with Node as they are.
+
+## Working with a course file
+
+- **Check:** `checkSlideFile(value)` returns the file, or one plain message for each problem. Each message starts
+  with where the problem is: `Section 2 "Practice", slide 3 "Sort into groups", object "Practice question"
+  (q8sort0001): ...`. `checkSlideCourse(course)` checks a course on its own, as the editor holds it.
+- **Open:** `openSlideFile(value)` brings a file saved by an earlier version up to date, then checks it.
+- **Package:** `node scripts/slides/page.ts <course.slides.json> <folder>` writes a web copy;
+  `--scorm` writes a SCORM 1.2 package; `--scorm --stand-in` puts the package in `<folder>/course/` beside the
+  stand-in learning system the lesson courses use, so it can be opened and tried.
+- **Import:** see "Importing a script" below.
+
+## The file
+
+```json
+{ "format": "slide-course", "version": 1, "course": { ... } }
+```
+
+Every object in the format is strict: a field the format does not have is an error, not something quietly kept.
+
+## The course
+
+| Field | What it holds |
+| --- | --- |
+| `id` | Permanent. The SCORM manifest's identifier is `course-<id>`, and the browser keeps progress under it. |
+| `slug` | 3 to 60 small letters, numbers and hyphens. Names the packages and the One DSD address. May change. |
+| `title`, `shortTitle` | The course's name, and an optional shorter one for the player bar. |
+| `summary` | One or two sentences for the start slide (at most 300 characters). |
+| `minutes` | Optional: about how long the course takes. Shown on the start slide. |
+| `language` | `"en"`. |
+| `cover` | Optional picture for the start slide: `media`, and `alt` when the media item's own description does not fit. |
+| `look` | `"dhs-1"`, the one look (navy, green title bars, the DSD sans font). |
+| `resume` | `"offer"` (the start slide offers to continue where the learner stopped) or `"start-over"`. |
+| `nextNumber` | The next permanent slide number to give out. Every slide's number is below it. |
+| `values` | The course's values (see "Values"). |
+| `sections` | At least one section. |
+| `downloads` | Files offered under More: `id`, `title`, `media`. |
+| `media` | Every picture, recording, video, captions file and document the course uses (see "Media"). |
+
+## Sections and slides
+
+A section has an `id`, a `title` (shown in Contents) and at least one slide.
+
+| Slide field | What it holds |
+| --- | --- |
+| `id` | The slide's id. SCORM keeps it as the learner's place. |
+| `number` | Permanent and unique, below `nextNumber`. Saved progress counts viewed slides by this number, so it never changes once given, even when slides move. |
+| `title` | The slide's heading (its `h1`), its Contents entry and part of the window title. |
+| `design` | One of the eight designs. |
+| `background` | `white`, `light` or `navy`. |
+| `extra` | A "go deeper" slide: listed and reachable, but not needed to complete the course. At least one slide is on the main path. |
+| `objects` | The slide's objects, back to front. |
+| `panels` | Panels and dialogs that open over the slide. |
+| `narration` | Optional narration (see "Narration"). |
+| `readingOrder` | Only when the author changed the automatic order (see "Reading order"). |
+| `authorNote` | Design notes and source references. Never given to the player and never exported. |
+
+## The stage
+
+Slides are laid out on a stage 1280 units wide and 720 tall (16:9). Every box is `{ x, y, w, h }` in whole units and
+sits inside the stage. The player draws the stage at most 1024 CSS pixels wide, and every size is in container units,
+so a slide keeps its layout at any width the slide view uses.
+
+Text sizes in units: title 56, heading 48, subheading 36, large 32, body 28, and never below 24. Buttons are at least
+66 units tall, which keeps them at least 44 pixels high on the smallest slide view.
+
+## Designs
+
+A design names a slide's background, how its title is drawn, and its placeholders: where the title, words, picture,
+caption or question sit, by role. "Change design" in the editor moves objects to the new design's placeholders by
+role; objects with no matching role stay where they are.
+
+| Design | Background | Title | Placeholders |
+| --- | --- | --- | --- |
+| `title` | navy | large | title, subtitle |
+| `title-and-text` | white | green bar | title, body |
+| `text-and-picture` | white | green bar | title, body (left), picture (right) |
+| `picture-with-caption` | white | green bar | title, picture, caption |
+| `two-columns` | white | green bar | title, body, second |
+| `practice` | white | green bar | title, question; the player adds "Practice (optional)" |
+| `summary` | light | navy bar with a lime rule | title, body |
+| `blank` | white | hidden (the heading is still there for screen readers) | none |
+
+## Objects
+
+Every object has:
+
+| Field | What it holds |
+| --- | --- |
+| `id`, `name` | Its id, and the name the editor and the checks call it by. |
+| `kind` | One of the kinds below. |
+| `box` | Where it sits. Objects in a panel sit inside the panel's `area`. |
+| `role` | Optional placeholder role, when it fills one. |
+| `startHidden` | Hidden when the slide opens, until an action shows it. |
+| `reading` | `"skip"`: left out of reading order, reading view and screen readers. |
+| `locked` | The editor does not move it by accident. |
+| `cue` | Appears at sentence n of the slide's narration, only while narration plays in slide view. |
+| `looks` | Custom looks an action can change it to (see "Looks"). |
+
+The kinds:
+
+- **`title`**: draws `slide.title` as the slide's `h1`. At most one on a slide, never in a panel. A slide with no
+  title object still has its heading: it is visually hidden in slide view and shown in reading view.
+- **`text`**: `paragraphs`, with `size` (`body`, `large`, or a number from 24 to 96) and `align` (`start` or `center`).
+- **`shape`**: `shape` (`rectangle`, `rounded`, `circle`, `line`, `arrow`), `fill` and `outline` from the swatches,
+  `description`, and optional `paragraphs`. A shape with no words and no description is decorative.
+- **`picture`**: `media`, `fit` (`fill` or `fit`), `focus` (the part kept in view when trimmed, such as `"50% 20%"`),
+  `alt`, or `decorative`. Without its own `alt`, a picture uses its media item's description.
+- **`button`**: `label`, `style` (`primary` or `secondary`), and `when`, its action rules.
+- **`cards`**: reveal cards. `prompt` and two to eight `cards`, each with a `front` and a `back`. Each card is a button
+  that shows its back in place and can be turned back.
+- **`question`**: a practice question (see "Practice").
+- **`video`**: `media`, and an optional `poster` picture. Its captions come from the media item.
+
+### Paragraphs and words
+
+A paragraph has a `style` (`heading`, `subheading`, `body`, `list`, `numbered`, `quote`) and `runs`. Paragraphs that
+follow one another in a list or numbered style make one list. A run is `text`, with `strong`, `em`, `href` (an `https:`
+address, or an address on this site that starts with `/`) or `value` (shows that value's current words in place of
+`text`). Authors type three marks, `**bold**`, `*italic*` and `[words](address)`; `parseMarks` and `writeMarks` turn
+them into runs and back. The player draws every run as text, never as markup. Links open in a new tab and say so.
+
+## Panels and dialogs
+
+A panel has `id`, `name`, `kind` (`panel` or `dialog`), `heading` (its `h2`), `area`, `objects` and optional
+`narration`. A button opens it with the `show-panel` action.
+
+- A **panel** opens beside the button that opened it. In reading view it sits directly after that button.
+- A **dialog** is modal in slide view: the rest of the page cannot be reached while it is open. In reading view it
+  opens in place, like a panel.
+- When either opens, the focus moves to its heading. Close, or Esc, closes it and returns the focus to the button.
+- A panel with narration offers "Play narration for this part". Objects in a panel cannot be timed.
+
+## Buttons and actions
+
+A button's `when` is a list of rules. Each rule has `then`, a list of actions run in order; `onlyIf`, a condition;
+and `otherwise`, the actions run when the condition does not hold. Conditions are read before any action runs, so a
+button's own actions never change which rule applies.
+
+| Action | Does |
+| --- | --- |
+| `show-panel` `panel` | Opens a panel or dialog on this slide. |
+| `close-panel` | Closes the open panel. |
+| `go-to` `slide` | Goes to `next`, `previous` or a slide's id. A jump offers "Back to" the slide it came from. `previous` means the slide the learner came from. |
+| `show` `object` | Shows an object that started hidden. |
+| `change-look` `object` `look` | Changes an object to one of its looks, or back to `normal`. |
+| `set-value` `value` `to` | Sets a value. |
+| `add-to-value` `value` `amount` | Adds to a number value. |
+| `switch-value` `value` | Turns a yes-no value over. |
+| `play-narration` | Plays the slide's narration. |
+
+A condition is `{ "all": [...] }` or `{ "any": [...] }` of tests:
+
+- `{ "value": id, "is": "equal" | "not-equal" | "at-least" | "at-most", "to": ... }`
+- `{ "object": id, "was": "selected" }`, `{ "panel": id, "was": "opened" }`, `{ "slide": id, "was": "viewed" }`
+
+A button whose rules open a panel, show an object or go to a slide shows "Viewed", in words, once used. A reveal card
+shows "Viewed" once turned.
+
+### Values
+
+A value has `id`, `name`, `type` (`yes-no`, `number`, `text`) and `start`. Values last for one visit only: they are
+never saved, so a learner who comes back starts from the values' start. Three values are built in and need no entry:
+`slidenumber`, `slidecount` and `slidesviewed`.
+
+### Looks
+
+A look has `id` and `name`, and one of: `label` (a button), `paragraphs` (a text or shape), or `media` and `alt` (a
+picture). An action changes an object's look; the look lasts for the visit.
+
+## Practice
+
+Practice is always optional. Nothing is scored, nothing is locked, and Next is always there.
+
+- `choose-one`: `prompt`, two to eight `choices`, at most one marked `fits`, each with its `feedback`.
+- `choose-all`: the same, with any number that fit; `sayHowMany` adds "Choose two.", and so on.
+- `sort`: `prompt`, two to four `groups`, and two to twelve `items`, each with its `group` and optional `feedback`.
+
+"Check my answer" shows each choice's feedback in place, under the choice. "Show the answer" shows what fits. The
+learner's answers are never saved and never sent.
+
+## Narration
+
+| Field | What it holds |
+| --- | --- |
+| `media` | The recording (MP3 or M4A). Absent while it is still to be recorded. |
+| `script` | The exact words spoken, paragraphs separated by a blank line. It is also the transcript, under "Slide text". |
+| `sayAs` | How to say it, for narration made by a speech service. Never shown. |
+| `captions` | A captions media item: a WebVTT file, or cues kept in the course. |
+| `captionsChecked` | The author listened and checked the captions against the recording. |
+| `note` | What a transcript reader should know that is not speech, such as music. |
+
+The script is split into sentences (`splitSentences`). `captionsFromScript` makes cues from a script and the
+recording's length, spread by characters, two lines of at most 42 characters. `sentenceStarts` finds when each
+sentence starts, from the captions when they are there. An object with `cue: n` appears when sentence n starts, while
+the narration plays in slide view; paused, never played, or in reading view, every object shows.
+
+Narration never plays until the learner chooses it: "Begin with narration" on the start slide, Play, or the setting
+"Play narration when each slide opens".
+
+## Media
+
+| Field | What it holds |
+| --- | --- |
+| `id`, `kind` | `picture`, `audio`, `video`, `captions` or `document`. |
+| `src` | `/path` (a file the application serves) or `bucket:<sha256>.<ext>` (an uploaded file). Captions kept as cues need none. |
+| `type`, `bytes` | The file's type, such as `audio/mpeg`, and its size. |
+| `width`, `height`, `seconds` | Pictures' and videos' size; recordings' length. |
+| `alt`, `decorative` | A picture's description, which every use starts from, or that it is decorative. |
+| `transcript` | Audio or video used outside narration: its words, one entry for each paragraph. |
+| `captions` | A video's captions. |
+| `title`, `credit` | A document's title ("Planning sheet"), and a credit line. |
+| `cues` | Captions kept in the course: `start`, `end`, `text`. |
+
+The learner's copy carries every captions file as cues, so captions work when a web copy is opened from a folder,
+where browsers refuse to load caption files.
+
+## Reading order and accessibility
+
+Reading order is the one order in which the keyboard, screen readers, reading view and "Slide text" meet a slide's
+objects. The player puts objects in the page in that order, so tab order and visual order stay matched.
+
+- The automatic order runs top to bottom, then left to right; tops within 24 units count as one row.
+- A panel's objects come directly after the first button that opens it.
+- Decorative pictures and shapes, and objects marked `"reading": "skip"`, are left out and hidden from screen readers.
+- An author's own `readingOrder` must list every object that is read on the slide, including objects in panels,
+  exactly once. The check names what is missing, extra or repeated.
+
+Every slide has one `h1`; panels have `h2`. Every colour pair the look puts words on meets WCAG 2.1 AA, and a test
+holds it to that.
+
+## The rules the checks hold
+
+Beyond the shape of each field, `checkSlideFile` refuses a course when:
+
+- an id is used twice, does not fit the pattern (8 to 16 small letters and numbers, starting with a letter), or is one
+  the player keeps for itself (`previous` and the built-in values);
+- a box reaches outside the stage, or an object in a panel reaches outside its panel's area;
+- a slide has more than one title object, or a title object sits in a panel;
+- an action or condition names a panel, object, slide or value that is not there, or a value of the wrong type;
+- a choose-one question has more than one choice that fits, or a sort item names a group the question does not have;
+- a media item is missing, is the wrong kind for its use, or has no file; cues are kept by anything but captions;
+- narration's captions are marked checked when there are none, or an object's cue is beyond the script's sentences or
+  on a slide with no narration;
+- two slides share a number, a number is not below `nextNumber`, or every slide is extra;
+- a button is less than 66 units tall, or text is set below 24 units;
+- a custom reading order is incomplete.
+
+`tests/fixtures/slides/invalid/` holds one course for each rule, and `expected.json` the words each message holds.
+
+## Versions
+
+`format` is always `"slide-course"` and `version` is 1. When a later version changes the format in a way older files
+do not fit, it raises `VERSION` in `schema.ts` and adds one step to `UPGRADES` in `migrate.ts`. Files are brought up
+to date one step at a time when opened, then checked.
+
+## The player
+
+One page draws one slide at a time, from `window.SLIDE_COURSE` (the learner's copy: no author notes, no "say as"
+words, every file's address the one the page can load). The same page and the same objects serve two views:
+
+- **Slide view:** the 16:9 stage, at most 1024 CSS pixels wide.
+- **Reading view:** one column, objects in reading order, text at least 16 pixels. It opens when the space is
+  narrower than 854 pixels, when the learner chooses it, when text is set above 100% in Settings, or when a slide's
+  words would not fit the stage.
+
+Around the slide: Contents (every slide, by section, with "Viewed"), Settings (text size, reading view, narration on
+each slide, captions and their size, less motion), More (downloads and links, and the narration of every slide as
+text), and Slide text (this slide's script). Previous, Next and Contents are always there and never disabled.
+
+The start slide shows the course's title, summary and time, offers to begin with or without narration, and, when there
+is saved progress, "Welcome back. Continue at slide n, title." with "Continue" and "Start from the beginning". After the
+last slide, the end page says the learner has reached the end, lists any main-path slides not yet opened, and offers
+"Back to the last slide".
+
+Narration: Play or Pause, Restart, a Position slider that is read as times, and the caption band under the slide.
+"Show everything now" shows any timed object at once.
+
+`SlidePlayer.drawSlide(container, slide, options)` draws one slide on its own into a container, for the slide
+editor's preview; `SlidePlayer.newVisit(course)` gives it a fresh visit to draw against.
+
+## Keeping progress
+
+What is kept is small and says nothing about answers or values: the slide the learner is on, which slides they have
+viewed, which buttons and cards show "Viewed", and where they stopped in recordings.
+
+- **Web copy and the One DSD page:** this browser's storage, under `slides:<course id>`.
+- **SCORM 1.2:** through `browser/course-copy/scorm.ts`, the same layer the lesson courses use, unchanged.
+  `cmi.core.lesson_location` is the slide's id. `cmi.suspend_data` is `{"v":1,"seen":...,"marks":...,"places":...}`:
+  `seen` is a bit list of viewed slides by permanent number, six to a character, always kept; `marks` and `places`
+  are added only while the whole stays under 4,096 characters. A course of 600 slides needs about 120 characters.
+- The course is **completed** once every slide on the main path has been viewed. Extra slides are not needed. No
+  score, interactions or objectives are ever sent.
+- In a learning system, the header has "Exit course"; leaving keeps the learner's place. When the package is opened
+  outside a learning system, a notice says the learning system is not recording progress.
+
+## Importing a script
+
+`node scripts/slides/import-script.ts <lesson.json>... --out <course.slides.json> --report <report.md>` turns a
+slide-by-slide script, in the shape the Equity Analysis Toolkit's slide version was written in, into a course:
+
+- one section for each lesson, one slide for each script slide, in order;
+- `narration` becomes the script, word for word, and `say_as` becomes `sayAs`;
+- kinds take designs: `title` → Title, `content` → Title and text, `photo` → Text and picture (with a place for the
+  picture), `summary` → Summary, `practice` → Practice; any other kind → Title and text, noted in the report;
+- the short `on_screen` lines become the slide's words, leaving out the title and "Optional practice"; lines starting
+  "1." become a numbered list;
+- multiple choice becomes a question (the answer that fits is read from feedback starting "Right", "Correct", "Yes" or
+  "Exactly", or from the script's note), sorting becomes a sort question, and flip cards become reveal cards;
+- a recording named in `reuse_audio` is used when the file is in `public/`, with captions made from the script;
+- every field with no place on a slide (`visual`, `note`, `source_blocks`, practice that cannot be placed, a recording
+  not found, and anything else) is kept word for word in the slide's author note and listed in the report.
+
+## Adding a kind of object
+
+1. Describe it in `slideObject` in `lib/slides/schema.ts`, with `...common`, and add its name to `OBJECT_KINDS`. Add
+   any rule that reaches across the course to `placeObject` in `checkCourse`.
+2. Say whether it is read in `isReachable` (`lib/slides/reading-order.ts`).
+3. Draw it in `fillObject` in `browser/slide-player/app.ts`, with its reading-view rules in
+   `public/slide-player/style.css`. Put any words the player adds in `wording.ts`.
+4. Add it to the example course (`tests/fixtures/slides/example.slides.json`) and add a course the checks refuse to
+   `tests/fixtures/slides/invalid/`. The format test fails until the example uses every kind.
+5. Run `npx tsc --noEmit`, `node scripts/browser/build.mjs --typecheck`, `npx vitest run tests/slides-*.test.ts` and
+   `node scripts/slides/check-player.mjs`.
