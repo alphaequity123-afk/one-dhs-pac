@@ -22,10 +22,22 @@ const ours = (address: string) => address.startsWith(`${ORIGIN}/`) || address.st
 // The application's own address: standard and secure, so its pages have an origin and the features a secure page has.
 protocol.registerSchemesAsPrivileged([{ scheme: SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true, codeCache: true } }]);
 
-// Nothing leaves the computer. These stop the browser engine's own background requests (its updates of parts, its
-// reports); the session below refuses every address that is not the application's own.
+// Nothing leaves the computer, and the browser engine asks the network for nothing either. These are set here, before
+// the engine starts its network part, because that is when it reads them.
+//
+// These stop the engine's own background requests (its updates of parts, its reports); the session below refuses
+// every address that is not the application's own.
 for (const off of ["disable-background-networking", "disable-component-update", "disable-domain-reliability", "disable-client-side-phishing-detection", "disable-sync", "no-pings", "disable-breakpad"]) app.commandLine.appendSwitch(off);
 app.commandLine.appendSwitch("disable-features", "MediaRouter,OptimizationHints,Translate,AutofillServerCommunication,CertificateTransparencyComponentUpdater,InterestFeedContentSuggestions,NetworkTimeServiceQuerying");
+// No proxy is looked for or used. Windows tells every program to "detect proxy settings automatically" unless a person
+// has turned that off, and an engine left to that goes looking as soon as it starts: it asks the network's address
+// service for a proxy script, then looks up the name "wpad". With this switch the engine connects directly whatever
+// the computer's settings, or any other switch, say; it is set for the engine's own part and for every session.
+app.commandLine.appendSwitch("no-proxy-server");
+// No name is looked up. Every name is answered "not found" before the engine's resolver or the computer's is asked,
+// so nothing in the engine and nothing a page holds can send a name to the network. The application's own address
+// needs no lookup: scheme.ts serves it. (^NOTFOUND is the word this engine reads: net/dns/mapped_host_resolver.cc.)
+app.commandLine.appendSwitch("host-resolver-rules", "MAP * ^NOTFOUND");
 
 /**
  * Spell check uses a dictionary that comes with the application, copied into the place the browser engine looks before
@@ -90,6 +102,10 @@ else if (!app.requestSingleInstanceLock()) app.quit(); else {
 async function start() {
   // The self-check's record of the engine's own network use starts before anything else does.
   const recording = check ? await netLog.startLogging(check.places.record, { captureMode: "default" }).then(() => true, () => false) : false;
+  // Names are never looked up over a secure channel to a public name service, nor by the engine's own resolver. The
+  // rule set above already answers every name itself; this holds the engine's own settings to the same, whatever a
+  // later engine takes as its usual settings. It can only be set once the application is ready.
+  app.configureHostResolver({ secureDnsMode: "off", enableBuiltInResolver: false });
   const settings = settingsFile(app.getPath("userData"));
   await settings.load();
   // In a self-check the courses folder is the check's own, and the person's Documents folder is not asked for.

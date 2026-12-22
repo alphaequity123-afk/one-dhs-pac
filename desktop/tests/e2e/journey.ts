@@ -10,7 +10,7 @@ import { dirname, join } from "node:path";
 import { zipFile, zipFiles } from "../../main/zip-read.ts";
 import { sampleFile } from "../../../tests/course-sample.ts";
 import {
-  answer, axe, axePath, axeResults, controls, desktop, electronPath, fitsItsWindow, focus, heading, keys, makePhotograph, menu, notFound, ok, quit, readNetLog, refusingProxy, repo, report, run, same, start,
+  answer, axe, axePath, axeResults, controls, desktop, electronPath, fitsItsWindow, focus, heading, keys, makePhotograph, menu, netLogEntries, notFound, ok, quit, readNetLog, refusingProxy, repo, report, run, same, start,
   stateOf, status, step, stepCount, system, until, within, type Places, type Running,
 } from "./harness.ts";
 
@@ -41,9 +41,11 @@ const watch = await refusingProxy();
 let app: Running | undefined;
 let failed: unknown;
 let launched = 0;
+/** What the last step counted in every run's network record, with what the proxy was asked for. Not known until that step has run. */
+let outbound: number | undefined;
 const begin = async () => { launched++; return start(places, watch); };
 /** A run of the application with folders of its own, beside the main run's: its network record is read with the others. */
-const beginIn = async (own: Places) => { launched++; return start(own, watch); };
+const beginIn = async (own: Places, more: string[] = []) => { launched++; return start(own, watch, more); };
 const placesFor = (name: string, courses = join(work, name, "Documents", "Course Builder")): Places => {
   const own: Places = { work, data: join(work, name, "application data"), courses };
   mkdirSync(own.data, { recursive: true });
@@ -914,7 +916,7 @@ try {
       "The web copy is a zip file that holds index.html", "The TrainLink file (SCORM 1.2) holds imsmanifest.xml and the page it starts", "The course is closed, opened again from the disk, and is the same", "Nothing was sent or fetched over the network", "No window was shown"])
       ok(made.steps.some(one => one.step === words), `the report has the step “${words}”`);
     console.log(`      ${made.steps.length} steps passed in ${made.milliseconds} ms; Electron ${made.electron} on ${made.platform}`);
-    // Seen from outside: a record kept from the very start of that run, and the proxy.
+    // Seen from outside: a record kept from the very start of that run, and the proxy it was told to use.
     const seen = readNetLog(outside);
     same([seen.network, seen.addresses], [[], []], "the engine's record of the whole run, from its start, holds no request and no address");
     same(watch.asked, [], "and nothing asked the proxy for anything");
@@ -1461,18 +1463,46 @@ try {
     same(offered.filter(kind => !kindsShown.has(kind)), [], "each of them was in a course this run previewed lesson by lesson and published");
     console.log(`      ${kindsShown.size} kinds: ${[...kindsShown].sort().join(", ")}`);
   });
-  await step("the watch is a real one: a request made on purpose, outside the application's own rules, is seen by it", async () => {
-    // A run of its own, with its own folders. The request goes to a name that does not exist, by way of the refusing proxy.
+  await step("told to find a proxy, as Windows tells every program unless a person has turned that off, the engine looks for none: no proxy script is asked for and no name is looked up, in the application and in its self-check", async () => {
+    // A run with folders of its own, started with the switch that tells the engine to detect a proxy. On Windows that
+    // setting comes from the computer and reaches the engine a moment after it starts; here it is given at the start,
+    // and the engine acts on it when it is first asked which proxy an address would go through. Asking sends nothing.
+    const own = placesFor("told-to-find-a-proxy");
+    const running = await beginIn(own, ["--proxy-auto-detect"]);
+    same(await running.app.evaluate(({ app }) => app.commandLine.hasSwitch("proxy-auto-detect")), true, "the run was started with the switch that tells the engine to detect a proxy");
+    same(await running.app.evaluate(({ session }) => session.defaultSession.resolveProxy("https://course-builder-e2e.invalid/")), "DIRECT", "asked which proxy an address would go through, the session answers none");
+    await quit(running);
+    const seen = readNetLog(running.netLog);
+    same(seen.network, [], "the engine's record holds no search for a proxy, no name looked up and no socket");
+    same(seen.addresses, [], "and names no address (a search looks up the name wpad)");
+    same(netLogEntries(running.netLog, "PROXY_CONFIG_CHANGED").map(entry => JSON.stringify(entry.new_config)), ["{}"], "the engine noted its proxy settings once, and they say to connect directly");
+    for (const settings of netLogEntries(running.netLog, "DNS_CONFIG_CHANGED")) same([settings.secure_dns_mode, (settings.doh_config as { servers: unknown[] }).servers], [0, []], "names are not looked up over a secure channel to a name service");
+    // The self-check, told the same thing: its own record, and a record kept from the very start of its run.
+    const folder = join(work, "self check told to find a proxy"), outside = join(work, "self-check-told-to-find-a-proxy.json");
+    const done = await selfCheck(folder, ["--proxy-auto-detect", `--log-net-log=${outside}`, "--net-log-capture-mode=Everything"]);
+    same([done.code, done.report?.passed, done.report?.outboundRequests], [0, true, 0], `the self-check passes with no outbound request:\n${done.out.slice(-2000)}`);
+    const network = done.report!.steps.find(one => one.step === "Nothing was sent or fetched over the network");
+    ok(network?.result === "pass" && network.reason.includes("no search for a proxy, no name looked up and no connection"), `its network step says what it found: ${network?.reason}`);
+    const whole = readNetLog(outside);
+    same([whole.network, whole.addresses], [[], []], "the record of that whole run, from its start, holds no search for a proxy and no address");
+    same(watch.asked, [], "and the proxy every run is told to use was asked for nothing");
+    console.log(`      told to detect a proxy: ${seen.events} entries in the application's record and ${whole.events} in the self-check's, none of them a search for a proxy, a lookup or a socket; ${done.report!.steps.length} self-check steps passed`);
+  });
+  await step("the watch is a real one: a request made on purpose, outside the application's own rules, is in the engine's record; even then its name is not looked up, and the proxy the run was told to use is not asked", async () => {
+    // A run of its own, with its own folders, whose record is not read with the others. The request is made from the
+    // main process, in a session of its own, to a name that does not exist.
     const control: Places = { work: join(work, "control"), data: join(work, "control", "application data"), courses: join(work, "control", "courses") };
     mkdirSync(control.data, { recursive: true });
     writeFileSync(join(control.data, "settings.json"), JSON.stringify({ coursesFolder: control.courses }));
     const running = await start(control, watch);
-    await running.app.evaluate(async ({ session }) => { await session.fromPartition("e2e-control").fetch("http://course-builder-e2e.invalid/control").catch(() => undefined); });
-    await until(() => watch.asked, asked => asked.length === 1, "the proxy saw the request made on purpose");
+    const answer = await running.app.evaluate(async ({ session }) => { try { return `answered ${(await session.fromPartition("e2e-control").fetch("http://course-builder-e2e.invalid/control")).status}`; } catch (error) { return String(error); } });
     await quit(running);
     const seen = readNetLog(running.netLog);
     ok(seen.network.some(name => name.startsWith("URL_REQUEST")) && seen.addresses.some(address => address.includes("course-builder-e2e.invalid")), `the net log recorded it: ${seen.network.slice(0, 6).join(", ")}`);
-    same(watch.asked.splice(0), ["GET http://course-builder-e2e.invalid/control"], "and that was the only thing the proxy was asked for, in every run");
+    ok(answer.includes("ERR_NAME_NOT_RESOLVED"), `the request ended with its name not found: ${answer}`);
+    same(seen.network.filter(name => /HOST_RESOLVER|DNS_|UDP_|SOCKET_ALIVE|SOCKET_OPEN|PAC_|WPAD/.test(name)), [], "the name was answered by the application's own rule: the record holds no lookup, no socket and no search for a proxy");
+    same(netLogEntries(running.netLog, "PROXY_CONFIG_CHANGED").map(entry => JSON.stringify(entry.new_config)), ["{}"], "the engine's proxy settings say to connect directly");
+    same(watch.asked, [], "and the proxy the run was told to use was asked for nothing: the application uses no proxy");
   });
   await step("no network request left the application in any of its runs", async () => {
     const logs = readdirSync(work).filter(name => /^net-log-\d+\.json$/.test(name));
@@ -1480,10 +1510,11 @@ try {
     const network: string[] = [], addresses: string[] = [];
     let events = 0;
     for (const log of logs) { const seen = readNetLog(join(work, log)); events += seen.events; network.push(...seen.network); addresses.push(...seen.addresses); }
-    console.log(`      ${logs.length} runs of the application, ${events} entries in the engine's network record, ${network.length} of them a request, a lookup or a connection; ${watch.asked.length} requests reached the proxy`);
-    same(network, [], "the network record holds no request, no name looked up and no connection");
+    console.log(`      ${logs.length} runs of the application, ${events} entries in the engine's network record, ${network.length} of them a request, a search for a proxy, a lookup or a connection; the proxy every run was told to use was asked for ${watch.asked.length} things`);
+    same(network, [], "the network record holds no request, no search for a proxy, no name looked up and no connection");
     same(addresses, [], "and no address");
     same(watch.asked, [], "nothing asked the proxy for anything");
+    outbound = network.length + watch.asked.length;
   });
 } catch (error) {
   failed = error;
@@ -1513,5 +1544,5 @@ if (!failed && !process.env.KEEP_WORK) rmSync(work, { recursive: true, force: tr
 const violations = axeResults.reduce((sum, one) => sum + one.violations, 0);
 console.log(`\naxe (wcag2a, wcag2aa, wcag21a, wcag21aa), ${axeResults.length} screens:`);
 for (const one of axeResults) console.log(`  ${one.violations} violations  ${one.screen}${one.rules.length ? `  (${one.rules.join(", ")})` : ""}`);
-console.log(`\n${stepCount()} steps, ${report().failures.length} failed. axe violations: ${violations} on ${axeResults.length} screens. Outbound requests from the application: ${watch.asked.length}.`);
+console.log(`\n${stepCount()} steps, ${report().failures.length} failed. axe violations: ${violations} on ${axeResults.length} screens. Network use by the application, in the engine's record of every run: ${outbound ?? "not counted, the run stopped before its last step"}.`);
 process.exit(failed ? 1 : 0);

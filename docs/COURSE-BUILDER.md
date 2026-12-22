@@ -196,7 +196,7 @@ Course Builder can check itself. It writes a small course, keeps a version, chan
 publishes the three files, opens the course again from disk and compares it. It does this in a new folder of its own,
 shows no window, and does not touch your courses. `INSTALL.txt` has the three lines to paste. The check ends with code
 0 when every step passed and writes a report, `self-check.json`, that lists each step with a plain reason, the versions
-it ran on, how long it took, and how many requests it made to the network, which must be 0.
+it ran on, how long it took, and how many times it used or asked the network, which must be 0.
 
 ## Updating
 

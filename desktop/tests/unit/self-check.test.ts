@@ -204,7 +204,7 @@ describe("what the page gives back", () => {
 
 /** A net log as the engine writes one, with the names this check goes by. */
 const netLog = (events: { type: number; source: number; params?: Record<string, unknown> }[], whole = true) => {
-  const start = `{"constants":{"logEventTypes":{"REQUEST_ALIVE":1,"URL_REQUEST_START_JOB":2,"HOST_RESOLVER_MANAGER_REQUEST":3,"COOKIE_STORE_ALIVE":4,"TCP_CONNECT":5},"logSourceType":{"NONE":0,"URL_REQUEST":1,"COOKIE_STORE":2,"SOCKET":3}},\n"events":[\n`;
+  const start = `{"constants":{"logEventTypes":{"REQUEST_ALIVE":1,"URL_REQUEST_START_JOB":2,"HOST_RESOLVER_MANAGER_REQUEST":3,"COOKIE_STORE_ALIVE":4,"TCP_CONNECT":5,"PROXY_CONFIG_CHANGED":6,"WPAD_DHCP_WIN_FETCH":7,"PAC_FILE_DECIDER_FETCH_PAC_SCRIPT":8,"UDP_CONNECT":9},"logSourceType":{"NONE":0,"URL_REQUEST":1,"COOKIE_STORE":2,"SOCKET":3,"PAC_FILE_DECIDER":4,"UDP_SOCKET":5}},\n"events":[\n`;
   const lines = events.map(event => JSON.stringify({ type: event.type, source: { type: event.source, id: 1 }, phase: 0, time: "1", ...(event.params ? { params: event.params } : {}) }));
   return whole ? `${start}${lines.join(",\n")}]}` : `${start}${lines.map(line => `${line},\n`).join("")}`;
 };
@@ -225,6 +225,47 @@ describe("the engine's own record of its network use", () => {
     expect(seen.events).toBe(4);
     expect(seen.network).toEqual(["URL_REQUEST_START_JOB (URL_REQUEST)", "HOST_RESOLVER_MANAGER_REQUEST (NONE)", "TCP_CONNECT (SOCKET)"]);
     expect(seen.addresses).toEqual(["https://example.org/update", "example.org:443", "203.0.113.5:443"]);
+  });
+
+  it("counts the engine's note of its proxy settings only when the settings are anything but a direct connection", () => {
+    // Nothing is sent when the engine notes its settings. Settings that say to connect directly ask nothing of the network.
+    const direct = parseNetRecord(netLog([{ type: 6, source: 0, params: { new_config: {} } }, { type: 6, source: 0, params: { old_config: { auto_detect: true }, new_config: { from_system: true } } }]));
+    expect(direct).toEqual({ events: 2, network: [], addresses: [] });
+    // Any other settings are what send the engine looking for a proxy, and a note with no settings in it proves nothing.
+    const looking = parseNetRecord(netLog([
+      { type: 6, source: 0, params: { new_config: { auto_detect: true } } },
+      { type: 6, source: 0, params: { new_config: { pac_url: "http://wpad/wpad.dat", from_system: true } } },
+      { type: 6, source: 0, params: { new_config: { single_proxy: ["proxy.example.org:8080"] } } },
+      { type: 6, source: 0, params: { new_config: [] } },
+      { type: 6, source: 0 },
+    ]));
+    expect(looking.network).toEqual([
+      'PROXY_CONFIG_CHANGED (NONE): the settings were {"auto_detect":true}',
+      'PROXY_CONFIG_CHANGED (NONE): the settings were {"pac_url":"http://wpad/wpad.dat","from_system":true}',
+      'PROXY_CONFIG_CHANGED (NONE): the settings were {"single_proxy":["proxy.example.org:8080"]}',
+      "PROXY_CONFIG_CHANGED (NONE): the settings were []",
+      "PROXY_CONFIG_CHANGED (NONE): the settings were not written down",
+    ]);
+  });
+
+  it("counts every step of a search for a proxy, as the first run on Windows recorded one", () => {
+    const seen = parseNetRecord(netLog([
+      { type: 6, source: 0, params: { new_config: { auto_detect: true, from_system: true } } },
+      { type: 7, source: 4 },
+      { type: 7, source: 0 },
+      { type: 8, source: 4, params: { source: "WPAD DNS" } },
+      { type: 3, source: 4, params: { host: "wpad:80" } },
+      { type: 9, source: 5, params: { address: "[2001:4860:4860::8888]:443" } },
+    ]));
+    expect(seen.network).toEqual([
+      'PROXY_CONFIG_CHANGED (NONE): the settings were {"auto_detect":true,"from_system":true}',
+      "WPAD_DHCP_WIN_FETCH (PAC_FILE_DECIDER)",
+      "WPAD_DHCP_WIN_FETCH (NONE)",
+      "PAC_FILE_DECIDER_FETCH_PAC_SCRIPT (PAC_FILE_DECIDER)",
+      "HOST_RESOLVER_MANAGER_REQUEST (PAC_FILE_DECIDER)",
+      "UDP_CONNECT (UDP_SOCKET)",
+    ]);
+    expect(seen.addresses).toEqual(["wpad:80", "[2001:4860:4860::8888]:443"]);
   });
 
   it("reads a record the engine did not get to finish", () => {
@@ -280,10 +321,21 @@ describe("the network step and the report", () => {
     expect(networkStep([], quiet)).toMatchObject({ outbound: 0, step: { result: "pass" } });
     const refused = networkStep(["https://example.org/a"], quiet);
     expect(refused.outbound).toBe(1);
-    expect(refused.step).toMatchObject({ result: "fail", reason: "1 request was seen: refused by the application: https://example.org/a." });
+    expect(refused.step).toMatchObject({ result: "fail", reason: "The application refused 1 request to other addresses, and the engine's own network record holds 0 entries of the network being used or asked. Refused: https://example.org/a." });
     const recorded = networkStep([], { events: 9, network: ["URL_REQUEST_START_JOB (URL_REQUEST)", "TCP_CONNECT (SOCKET)"], addresses: ["https://example.org/"] });
     expect([recorded.outbound, recorded.step.result]).toEqual([2, "fail"]);
-    expect(recorded.step.reason).toContain("2 requests were seen");
+    expect(recorded.step.reason).toBe("The application refused 0 requests to other addresses, and the engine's own network record holds 2 entries of the network being used or asked. In the record: URL_REQUEST_START_JOB (URL_REQUEST); TCP_CONNECT (SOCKET). Addresses named there: https://example.org/.");
+  });
+
+  it("says what was counted: entries of the record, not requests, and the first ten of a long list", () => {
+    const many = Array.from({ length: 54 }, (_, at) => `PAC_FILE_DECIDER (PAC_FILE_DECIDER) ${at + 1}`);
+    const searched = networkStep([], { events: 80, network: many, addresses: ["wpad:80"] });
+    expect(searched.outbound).toBe(54);
+    expect(searched.step.reason).toContain("holds 54 entries of the network being used or asked. In the record, the first 10 of 54: PAC_FILE_DECIDER (PAC_FILE_DECIDER) 1; ");
+    expect(searched.step.reason).not.toContain("PAC_FILE_DECIDER (PAC_FILE_DECIDER) 11");
+    expect(searched.step.reason).not.toContain("requests were seen");
+    expect(searched.step.reason.endsWith("Addresses named there: wpad:80.")).toBe(true);
+    expect(networkStep([], { events: 3, network: [], addresses: [] }).step.reason).toBe("The application refused 0 requests to other addresses, and the engine's own network record (3 entries) holds no request, no search for a proxy, no name looked up and no connection.");
   });
 
   it("does not pass when the record could not be read, because nothing was proved", () => {

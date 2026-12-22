@@ -153,6 +153,24 @@ Set in `desktop/main/main.ts`, and checked by the end-to-end run in the real win
   README beside it when Electron is updated.
 - Background networking, component updates and reporting are turned off on the command line. There is no automatic
   update and no telemetry.
+- The browser engine asks the network for nothing of its own either. Three settings in `desktop/main/main.ts` see to
+  that; the first two are read before the engine starts.
+  - `no-proxy-server`: no proxy is looked for or used. Windows tells every program to "detect proxy settings
+    automatically" unless a person has turned that off, and an engine left to that goes looking as soon as it starts:
+    it asks the network's address service for a proxy script, then looks up the name `wpad`. With the switch the
+    engine connects directly, whatever the computer's settings or another switch say. Electron applies it to the
+    engine's own part and to every session.
+  - `host-resolver-rules` set to `MAP * ^NOTFOUND`: no name is looked up. Every name is answered "not found" before
+    the engine's resolver or the computer's is asked, so nothing in the engine and nothing a page holds can send a
+    name to the network. The application's own address needs no lookup.
+  - `app.configureHostResolver({ secureDnsMode: "off", enableBuiltInResolver: false })`, once the application is
+    ready: names are never looked up over a secure channel to a public name service, nor by the engine's own resolver.
+    The rule above already answers every name; this holds the engine's settings to the same. In Electron 45.8.2 the
+    first is already off when the engine starts; the second was found on, in the Linux build, when it was measured.
+
+  `^NOTFOUND` is the word Chromium 156 reads (`net/dns/mapped_host_resolver.cc`). A word the engine does not know is
+  taken as a name to send every lookup to, so the end-to-end run proves that a name is not looked up; that step is
+  the one to watch when Electron is updated.
 - A second start does not open the folder twice: it ends, and the first window comes to the front.
 
 ## The bridge
@@ -430,8 +448,13 @@ courses or their screen. `--self-check=<folder>` is read the same way.
   the TrainLink file holds `imsmanifest.xml` and the page it starts; the course in the courses folder is the course in
   the published course file, photograph bytes included; no temporary file is left.
 - The network: every request the session refused is counted, and the engine's own network record (`netLog`, kept in
-  `<folder>/network-record.json` from before the page loads) must hold no request, no name looked up and no
-  connection.
+  `<folder>/network-record.json` from before the page loads) must hold no request, no search for a proxy, no name
+  looked up and no connection. `desktop/main/net-record.ts` says which entries count: every entry whose name, or the
+  name of what made it, is that of a request, a search for a proxy, a lookup, a socket or a connection. One entry is
+  read by what it holds: the engine's note of the proxy settings it was given (`PROXY_CONFIG_CHANGED`). Nothing is
+  sent when that note is written, so it does not count when the settings say to connect directly, and it counts when
+  they say anything else. When the step fails, its reason gives the number of entries, the first ten, and the
+  addresses they name. An entry is not a request: one search for a proxy writes dozens.
 
 `<folder>/self-check.json` is written last, whole or not at all:
 
@@ -442,7 +465,8 @@ courses or their screen. `--self-check=<folder>` is read the same way.
   "steps": [{ "step": "A course is created and kept", "result": "pass", "reason": "…" }] }
 ```
 
-The application ends with code 0 only when every step passed, no request was seen and no window was shown; with 1
+The application ends with code 0 only when every step passed, the network was not used or asked and no window was
+shown (`outboundRequests` is the count the network step gives, and must be 0); with 1
 when a step failed; with 2 when `--self-check` was given no folder. The whole check has four minutes.
 
 ## The Windows delivery
@@ -536,7 +560,7 @@ something: the application in an `app.asar` with integrity checking, and a signe
 
 ### What was tested, and how
 
-There was no Windows computer to test on. What stands in for one:
+Nearly all of the testing was done with no Windows computer. What stands in for one:
 
 - **The scripts, as text** (`desktop/tests/unit/windows-scripts.test.ts`, always): plain ASCII; no `&&`, `||`, `?:`,
   `??` or `?.`; the pinned Electron is the one in `desktop/package.json`; TLS 1.2 is set; every path is given with
@@ -560,14 +584,34 @@ There was no Windows computer to test on. What stands in for one:
   unpacked into `resources/app` under this computer's Electron renamed to `Course Builder`, and that copy's
   `--self-check` must pass with `packaged` true. So a file missing from the zip fails here.
 
+**Tried on a Windows 11 computer**, once, with the delivery as it was before the three network settings in "The
+session's rules" were added (Windows 10.0.26300, Electron 45.8.2):
+
+- The install by script works: it ended with code 0 in 9 seconds.
+- The installed copy starts.
+- `--self-check` from the installed copy ran with `packaged` true, and 17 of its 18 steps passed. Documents inside
+  OneDrive was not involved: the check uses its own folder.
+- The step that did not pass was "Nothing was sent or fetched over the network". The engine's record held 54 entries
+  of one search for a proxy and named three addresses. Windows had told the engine to detect a proxy, so it asked the
+  network's address service for a proxy script (`WPAD_DHCP_WIN_FETCH`) and, when that gave none, looked up the name
+  `wpad`. The other two addresses belong to that lookup: before a lookup the engine points a socket at a public IPv6
+  address to learn whether the computer can reach IPv6 at all, which sends nothing, and the third is the computer's
+  own end of that socket. No address of a page or a file was named. The three settings were
+  added because of this run, and the end-to-end run now makes the same search happen on Linux and fails without
+  them. The self-check has not been run on Windows since.
+
 What none of that reaches, and must be seen on a Windows computer:
+
+- `--self-check` from an installed copy that has the three network settings: all 18 steps, the network step among
+  them. On Windows the proxy setting comes from the computer a moment after the engine has started, which Linux
+  cannot reproduce.
 
 - Windows PowerShell 5.1 itself running the scripts (PowerShell 7 on Linux read and ran them).
 - `curl.exe` as Windows ships it, on the person's own network.
 - The two shortcuts: making them, their icon, removing them, and the Desktop inside OneDrive.
 - A file held open by a running copy or by a virus checker when the folders are swapped.
-- Course Builder itself on Windows: the window, the menu and its Alt letters, the icon in the taskbar, spell check,
-  the system's Open and Save windows, Documents inside OneDrive, and `--self-check` from the installed copy.
+- Course Builder itself on Windows, beyond starting: the window, the menu and its Alt letters, the icon in the
+  taskbar, spell check, the system's Open and Save windows, and Documents inside OneDrive.
 - Closing and quitting on Windows while a course cannot be kept, and while a large file is still being written.
 - That the folder Course Builder is installed in is recognized from the real program's path (`app.getPath("exe")`),
   so it is refused as a place for courses.
@@ -607,10 +651,24 @@ What none of that reaches, and must be seen on a Windows computer:
   with SIGKILL twenty times in the middle of saving; and two courses that between them hold every one of the 28
   kinds of block (the Equity Analysis Toolkit course, and a sample course opened from a file), each lesson drawn in
   the preview at desktop and at phone width, then published and taken through the package checker.
-- No request leaves: the run starts the application behind a proxy that refuses and counts everything, and reads the
-  browser engine's own network record for each run. Both must show nothing. One request made on purpose, outside the
-  application's rules, proves that the watch would have seen one. The record of a run that was stopped dead ends
-  part-way through an entry; it is read up to its last whole entry (`desktop/main/net-record.ts`).
+- Nothing is asked of the network: the run reads the browser engine's own network record for every run it starts,
+  and each must hold no request, no search for a proxy, no name looked up and no connection. Every run is also told
+  on its command line to use a proxy that refuses and writes down what it is asked; the application uses no proxy, so
+  that proxy must be asked for nothing.
+  - One run is told to detect a proxy (`--proxy-auto-detect`, which is what Windows tells every program unless a
+    person has turned it off) and is then asked which proxy an address would go through. The answer is none and the
+    record holds no search; the self-check, told the same, passes. Without `no-proxy-server` this step fails with
+    the entries the first run on Windows recorded: the note of settings that say to detect, the search, and the
+    lookup of `wpad`.
+  - One request made on purpose, outside the application's rules, proves that the record would have shown one. It is
+    in the record; even so its name is not looked up, and the proxy is not asked. Without the name rule this step
+    fails with the lookup in the record.
+  - The record of a run that was stopped dead is not whole. It is read a line at a time: every whole entry is
+    counted, and only a last entry that was cut off part-way is left out (`desktop/main/net-record.ts`).
+
+  Linux cannot give the engine its proxy settings the way Windows does, a moment after it has started, so the step
+  above gives them at the start and makes the engine act on them. The settings that prevent the search are read
+  before the engine starts, on any system.
 
 ## Not in this application
 

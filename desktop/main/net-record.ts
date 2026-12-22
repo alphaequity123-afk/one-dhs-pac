@@ -1,7 +1,7 @@
 /**
  * Reading the browser engine's own record of its network use (a net log). The self-check reads the record of its own
  * run (self-check.ts), and the end-to-end run reads the record of every run it starts (tests/e2e/harness.ts). Both must
- * find no request, no name looked up and no connection.
+ * find no request, no search for a proxy, no name looked up and no connection.
  *
  * Imports here carry their endings, so the end-to-end run can load this file with Node as it is.
  */
@@ -10,14 +10,29 @@ import { existsSync, readFileSync } from "node:fs";
 export type NetRecord = {
   /** Every entry in the record. */
   events: number;
-  /** The entries that are a request, a name looked up or a connection. */
+  /** The entries that show the network was used or asked: a request, a search for a proxy, a name looked up, a connection. */
   network: string[];
   /** Every address an entry names. */
   addresses: string[];
 };
 
-/** What an entry's name looks like when it means the network was used; anything else is the engine's housekeeping. */
-const NETWORK = /URL_REQUEST|REQUEST_ALIVE|HOST_RESOLVER|DNS_TRANSACTION|DNS_OVER|SOCKET|CONNECT_JOB|TRANSPORT_CONNECT|SSL|TCP_|UDP_|HTTP_STREAM|HTTP_TRANSACTION|HTTP2_SESSION|QUIC_SESSION(?!_POOL)|PROXY|PAC_|WEBSOCKET|WEB_TRANSPORT|CERT_VERIFIER|NETWORK_QUALITY|DOWNLOAD/;
+/**
+ * What an entry's name, or the name of what made it, looks like when it means the network was used or asked: a
+ * request, a search for a proxy (the engine asking the network's address service or looking up the name "wpad"), a
+ * name looked up, a socket or a connection. Anything else is the engine's housekeeping.
+ */
+const NETWORK = /URL_REQUEST|REQUEST_ALIVE|HOST_RESOLVER|DNS_TRANSACTION|DNS_OVER|SOCKET|CONNECT_JOB|TRANSPORT_CONNECT|SSL|TCP_|UDP_|HTTP_STREAM|HTTP_TRANSACTION|HTTP2_SESSION|QUIC_SESSION(?!_POOL)|PROXY|PAC_|WPAD|WEBSOCKET|WEB_TRANSPORT|CERT_VERIFIER|NETWORK_QUALITY|DOWNLOAD/;
+
+/**
+ * One entry is read by what it holds and not by its name: the engine's note of the proxy settings it was given.
+ * Nothing is sent when that note is written. Settings that say to connect directly ask nothing of the network, so
+ * that note is housekeeping. Any other settings (find a proxy, fetch a proxy script, use a proxy server) are what
+ * send the engine looking, so that note counts, and the entry says what the settings were. A note with no settings
+ * written in it proves nothing, so it counts too.
+ */
+const SETTINGS_NOTE = "PROXY_CONFIG_CHANGED";
+/** Whether proxy settings say to connect directly. The engine writes nothing for that, or only where they came from. */
+const direct = (settings: unknown) => !!settings && typeof settings === "object" && !Array.isArray(settings) && Object.keys(settings).every(key => key === "from_system");
 
 type Log = {
   constants: { logEventTypes: Record<string, number>; logSourceType: Record<string, number> };
@@ -55,8 +70,9 @@ function whole(text: string): Log {
 }
 
 /**
- * What a net log's text holds. `network` is every event that is a request, a name looked up or a connection; what is
- * left is housekeeping the engine does with no network at all, such as noting that its cookie store exists.
+ * What a net log's text holds. `network` is every entry that shows the network was used or asked (see NETWORK and
+ * SETTINGS_NOTE above); what is left is housekeeping the engine does with no network at all, such as noting that its
+ * cookie store exists or that it read the computer's list of name servers.
  */
 export function parseNetRecord(written: string): NetRecord {
   const log = whole(written.trim());
@@ -64,11 +80,22 @@ export function parseNetRecord(written: string): NetRecord {
   const sources = Object.fromEntries(Object.entries(log.constants.logSourceType).map(([name, id]) => [id, name]));
   const network: string[] = [], addresses = new Set<string>();
   for (const event of log.events ?? []) {
-    const name = `${names[event.type] ?? event.type} (${sources[event.source?.type ?? -1] ?? "?"})`;
-    if (NETWORK.test(name)) network.push(name);
+    const kind = String(names[event.type] ?? event.type), name = `${kind} (${sources[event.source?.type ?? -1] ?? "?"})`;
+    if (kind === SETTINGS_NOTE) {
+      const settings = event.params?.new_config;
+      if (!direct(settings)) network.push(`${name}: the settings were ${settings === undefined ? "not written down" : JSON.stringify(settings).slice(0, 300)}`);
+    } else if (NETWORK.test(name)) network.push(name);
     for (const key of ["url", "host", "original_url", "group_id", "address"]) { const value = event.params?.[key]; if (typeof value === "string") addresses.add(value); }
   }
   return { events: (log.events ?? []).length, network, addresses: [...addresses] };
+}
+
+/** What each entry of one kind in the net log at `path` holds, in the order they were written. */
+export function netRecordEntries(path: string, kind: string): Record<string, unknown>[] {
+  if (!existsSync(path)) throw new Error(`No net log was written at ${path}.`);
+  const log = whole(readFileSync(path, "utf8").trim());
+  const id = log.constants.logEventTypes[kind];
+  return (log.events ?? []).filter(event => event.type === id).map(event => event.params ?? {});
 }
 
 /** The net log at `path`, read. */

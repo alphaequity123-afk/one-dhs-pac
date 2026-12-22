@@ -154,13 +154,23 @@ export function checkOnDisk(places: Places, page: PageResult): Step[] {
   return steps;
 }
 
-/** What the session and the engine's own network record saw. Both must show nothing. */
+/**
+ * What the session and the engine's own network record saw. Both must show nothing. The number is of two things added
+ * together: requests to other addresses that the application refused, and entries in the engine's record that show the
+ * network was used or asked (net-record.ts says which entries those are). An entry is not a request: one search for a
+ * proxy writes dozens.
+ */
 export function networkStep(refused: string[], record: NetRecord | { problem: string }): { step: Step; outbound: number } {
   const step = "Nothing was sent or fetched over the network";
   if ("problem" in record) return { step: { step, result: "fail", reason: `The engine's network record could not be read, so this could not be proved: ${record.problem}` }, outbound: refused.length };
   const outbound = refused.length + record.network.length;
-  if (outbound) return { step: { step, result: "fail", reason: `${outbound} ${outbound === 1 ? "request was" : "requests were"} seen: ${[...refused.map(address => `refused by the application: ${address}`), ...record.network.slice(0, 10), ...record.addresses.slice(0, 10)].join("; ")}.` }, outbound };
-  return { step: { step, result: "pass", reason: `The application refused 0 requests to other addresses, and the engine's own network record (${record.events} entries) holds no request, no name looked up and no connection.` }, outbound: 0 };
+  const refusedWords = `The application refused ${refused.length} ${refused.length === 1 ? "request" : "requests"} to other addresses`;
+  if (outbound) {
+    const listed = (label: string, list: string[]) => list.length ? ` ${label}${list.length > 10 ? `, the first 10 of ${list.length}` : ""}: ${list.slice(0, 10).join("; ")}.` : "";
+    const entries = `${record.network.length} ${record.network.length === 1 ? "entry" : "entries"}`;
+    return { step: { step, result: "fail", reason: `${refusedWords}, and the engine's own network record holds ${entries} of the network being used or asked.${listed("Refused", refused)}${listed("In the record", record.network)}${listed("Addresses named there", record.addresses)}` }, outbound };
+  }
+  return { step: { step, result: "pass", reason: `${refusedWords}, and the engine's own network record (${record.events} entries) holds no request, no search for a proxy, no name looked up and no connection.` }, outbound: 0 };
 }
 
 export type About = { name: string; version: string; electron: string; chromium: string; node: string; platform: string; arch: string; system: string; packaged: boolean };

@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { deflateSync } from "node:zlib";
 import type { ElectronApplication, FileChooser, Frame, Page } from "playwright";
-import { readNetRecord } from "../../main/net-record.ts";
+import { netRecordEntries, readNetRecord } from "../../main/net-record.ts";
 
 export const desktop = join(dirname(fileURLToPath(import.meta.url)), "../..");
 export const repo = join(desktop, "..");
@@ -71,6 +71,8 @@ export async function until<T>(read: () => Promise<T> | T, good: (value: T) => b
 }
 
 // ---- A proxy that refuses everything and writes down what asked ---------------------------------------------------
+// Every run is told on its command line to use this proxy. The application uses no proxy at all (main.ts sets that
+// before the engine starts), so it must be asked for nothing: a run that did use a proxy would be written down here.
 export type Watch = { port: number; asked: string[]; stop(): Promise<void> };
 export async function refusingProxy(): Promise<Watch> {
   const asked: string[] = [];
@@ -84,6 +86,8 @@ export async function refusingProxy(): Promise<Watch> {
 
 /** The browser engine's own record of its network use, read by the same code the application's self-check uses. */
 export const readNetLog = readNetRecord;
+/** What each entry of one kind in a net log holds. */
+export const netLogEntries = netRecordEntries;
 
 // ---- The application ----------------------------------------------------------------------------------------------
 export type Running = { app: ElectronApplication; page: Page; pid: number; errors: string[]; netLog: string };
@@ -95,7 +99,7 @@ export const notFound: string[] = [];
 export type Places = { data: string; courses: string; work: string };
 let launches = 0;
 
-/** Starts the built application with its own data folder, behind the refusing proxy, with a net log. */
+/** Starts the built application with its own data folder and a net log, told on its command line to use the refusing proxy. */
 export async function start(places: Places, watch: Watch, more: string[] = []): Promise<Running> {
   const netLog = join(places.work, `net-log-${++launches}.json`);
   const app = await _electron.launch({
