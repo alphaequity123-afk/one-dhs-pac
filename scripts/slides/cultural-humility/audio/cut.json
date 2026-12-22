@@ -1,0 +1,28 @@
+{
+ "host1_lowest": 0.9806,
+ "host2_highest": 0.9261,
+ "host1_is_kelly": true,
+ "cut": [
+  "scene-assume-learned",
+  "scene-assume-meaning-preference",
+  "scene-assume-observation",
+  "scene-assume-rewrite",
+  "scene-assume-self-critique",
+  "scene-closing",
+  "scene-is-competence",
+  "scene-is-ongoing",
+  "scene-practice-disclosure",
+  "scene-welcome-entrance",
+  "scene-welcome-open",
+  "scene-welcome-path",
+  "scene-welcome-research",
+  "scene-wrong-comfort",
+  "scene-wrong-correction",
+  "scene-wrong-downstream",
+  "scene-wrong-formal",
+  "scene-wrong-will-happen"
+ ],
+ "remade": {
+  "scene-wrong-sideways": "The recording on the page today says “you're still caring or fair” where the words are “you are still caring or fair” (two listeners heard it), so this scene is recorded again."
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "welcome-open": {
+  "host": "host1",
+  "scores": [
+   0.9832
+  ]
+ },
+ "welcome-entrance": {
+  "host": "host1",
+  "scores": [
+   0.9816
+  ]
+ },
+ "welcome-research": {
+  "host": "host1",
+  "scores": [
+   0.9835
+  ]
+ },
+ "welcome-path": {
+  "host": "host1",
+  "scores": [
+   0.9823
+  ]
+ },
+ "is-origins": {
+  "host": "host2",
+  "scores": [
+   0.9248
+  ]
+ },
+ "is-ongoing": {
+  "host": "host1",
+  "scores": [
+   0.9841
+  ]
+ },
+ "is-competence": {
+  "host": "host1",
+  "scores": [
+   0.9826
+  ]
+ },
+ "assume-observation": {
+  "host": "host1",
+  "scores": [
+   0.9818
+  ]
+ },
+ "assume-counter": {
+  "host": "host2",
+  "scores": [
+   0.9261
+  ]
+ },
+ "assume-learned": {
+  "host": "host1",
+  "scores": [
+   0.9806
+  ]
+ },
+ "assume-self-critique": {
+  "host": "host1",
+  "scores": [
+   0.9846
+  ]
+ },
+ "assume-meaning-preference": {
+  "host": "host1",
+  "scores": [
+   0.9824
+  ]
+ },
+ "assume-rewrite": {
+  "host": "host1",
+  "scores": [
+   0.9837
+  ]
+ },
+ "practice-disclosure": {
+  "host": "host1",
+  "scores": [
+   0.9834
+  ]
+ },
+ "practice-opportunities": {
+  "host": "host2",
+  "scores": [
+   0.9203
+  ]
+ },
+ "wrong-will-happen": {
+  "host": "host1",
+  "scores": [
+   0.9828
+  ]
+ },
+ "wrong-correction": {
+  "host": "host1",
+  "scores": [
+   0.984
+  ]
+ },
+ "wrong-sideways": {
+  "host": "host1",
+  "scores": [
+   0.9825
+  ]
+ },
+ "wrong-downstream": {
+  "host": "host1",
+  "scores": [
+   0.9812
+  ]
+ },
+ "wrong-formal": {
+  "host": "host1",
+  "scores": [
+   0.9831
+  ]
+ },
+ "wrong-comfort": {
+  "host": "host1",
+  "scores": [
+   0.9819
+  ]
+ },
+ "work-both-true": {
+  "host": "host2",
+  "scores": [
+   0.9229
+  ]
+ },
+ "work-capacity": {
+  "host": "host2",
+  "scores": [
+   0.9255
+  ]
+ },
+ "closing": {
+  "host": "host1",
+  "scores": [
+   0.9818
+  ]
+ }
+}
