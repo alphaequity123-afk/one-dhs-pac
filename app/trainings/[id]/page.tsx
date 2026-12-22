@@ -37,6 +37,7 @@ export default async function TrainingPage({ params, searchParams }: { params: P
     <p className="crumbs"><Link href="/learn">Learn</Link></p>
     <h1>{t.title}</h1>
     <p className="lede-text">{t.subtitle}</p>
+    {t.id === "cultural-humility" ? <p><Link className="button" href="/learn/cultural-humility">Take the narrated course</Link></p> : null}
     {/* Media sits right under the title. Before the video is ready, the topic's hero image stands in its place. */}
     {media.length ? <CoursePlayer parts={media.map(p => ({ ...p, title: p.title ?? p.chapters[0]?.title ?? t.title }))} />
       : <Image className="training-hero" src={heroImage4k(t.hero.src)} width={t.hero.width} height={t.hero.height} alt={t.hero.alt} priority sizes="(max-width: 1100px) 100vw, 1040px" />}

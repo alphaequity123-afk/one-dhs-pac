@@ -30,6 +30,7 @@ describe("browser scripts in TypeScript", () => {
       "/equity-toolkit-player/rise.js",
       "/essentials/app.js",
       "/essentials/guides.js",
+      "/slide-courses/shell.js",
     ]);
     const pages = [
       readFileSync("public/equity-analysis/index.html", "utf8"),
@@ -37,6 +38,7 @@ describe("browser scripts in TypeScript", () => {
       // One DSD's Rise copy of the course adds its script when it serves the player page.
       readFileSync("app/learn/equity-toolkit/route.ts", "utf8"),
       readFileSync("lib/essentials/render.ts", "utf8"),
+      readFileSync("public/slide-courses/cultural-humility/page.html", "utf8"),
       readFileSync("components/ask-voice.tsx", "utf8"),
     ].join("\n");
     for (const path of served) expect(pages, path).toContain(`"${path}"`);

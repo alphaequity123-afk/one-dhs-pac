@@ -1,0 +1,8 @@
+/* The application's own links on the narrated slide courses. The course's look is in player.css. */
+.site-links{display:flex;align-items:center;gap:1.35rem;margin-left:.6rem}
+.site-links a,.menu-links a{color:var(--blue);font-size:.98rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.site-links a{padding-block:.6rem}
+.site-links a:hover,.menu-links a:hover{text-decoration:underline;text-underline-offset:.25em}
+.menu-links{display:none;flex-wrap:wrap;gap:.2rem 1.4rem;border-top:1px solid var(--line);padding:.8rem 1.65rem 1.1rem}
+.menu-links a{padding-block:.65rem}
+@media(max-width:1180px){.site-links{display:none}.menu-links{display:flex}}
