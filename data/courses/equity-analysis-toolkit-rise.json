@@ -689,7 +689,7 @@
      "kind": "sorting",
      "piles": [
       "Strong preparation",
-      "Gaps"
+      "Shows a gap"
      ],
      "cards": [
       {
@@ -1781,8 +1781,8 @@
      "kind": "sorting",
      "piles": [
       "Real change",
-      "Burden",
-      "Promise to monitor"
+      "Promise to monitor",
+      "Burden"
      ],
      "cards": [
       {
@@ -1791,19 +1791,19 @@
       },
       {
        "text": "Monitor for problems and add the phone back next year if needed.",
-       "pile": 2
-      },
-      {
-       "text": "Families in the lobby lose their way in if the phone line goes.",
        "pile": 1
       },
       {
-       "text": "Launch online and monitor for problems.",
+       "text": "Families in the lobby lose their way in if the phone line goes.",
        "pile": 2
       },
       {
+       "text": "Launch online and monitor for problems.",
+       "pile": 1
+      },
+      {
        "text": "Add an equity sentence to the launch announcement.",
-       "pile": 2
+       "pile": 1
       }
      ]
     },
@@ -2328,29 +2328,29 @@
     {
      "kind": "sorting",
      "piles": [
-      "Real plan",
-      "Not a real plan"
+      "Not a real plan",
+      "Real plan"
      ],
      "cards": [
       {
        "text": "Actions are listed, but no one is assigned responsibility.",
-       "pile": 1
+       "pile": 0
       },
       {
        "text": "Each action has a responsible role and a deadline.",
-       "pile": 0
+       "pile": 1
       },
       {
        "text": "Strategy is described, but resources are not identified.",
-       "pile": 1
-      },
-      {
-       "text": "Resources and budget are allocated for each step.",
        "pile": 0
       },
       {
-       "text": "No dates are set for when actions must be completed.",
+       "text": "Resources and budget are allocated for each step.",
        "pile": 1
+      },
+      {
+       "text": "No dates are set for when actions must be completed.",
+       "pile": 0
       }
      ]
     },
@@ -2631,7 +2631,7 @@
      "kind": "sorting",
      "piles": [
       "Real alignment",
-      "Just compliance"
+      "Compliance only"
      ],
      "cards": [
       {

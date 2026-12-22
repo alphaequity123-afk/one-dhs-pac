@@ -149,31 +149,30 @@ describe("One DSD's Rise copy of the Equity Analysis Toolkit course", () => {
     expect(lesson12).toContain("Assigning a specific staff member to report back to the lobby sessions in January.");
   });
 
-  it("names each pile in Rise's own words, and sorts the cards Rise's way where a source says how", () => {
-    // Rise's text export lists only the cards of a sorting activity, not its piles or which pile each card belongs
-    // in. Each pile is named with the words Rise itself uses to introduce the activity, in the heading and paragraph
-    // just above it ("Sorting Activity: Real Accountability vs. Vague Promise"). Lessons 2, 4 and 8 were written
-    // from an authoring document that names the piles and places every card; those are kept exactly as it has them.
-    const AUTHORED: Record<number, { piles: string[]; answers: number[] }> = {
+  it("names, orders and answers each sorting activity exactly as the Rise course file has it", () => {
+    // Rise's text export lists only the cards of a sorting activity. The piles, their order and the pile each card
+    // belongs in come from the published Rise course's own data (its course file), read for each of the 10 activities.
+    const RISE_FILE: Record<number, { piles: string[]; answers: number[] }> = {
       2: { piles: ["The slogan", "The blended number", "Monitor later"], answers: [0, 1, 2, 0, 2, 1] },
+      3: { piles: ["Strong preparation", "Shows a gap"], answers: [0, 0, 0, 1, 1] },
       4: { piles: ["Community result", "Organizational outcome", "A miss"], answers: [0, 1, 2, 0, 1] },
+      6: { piles: ["Authentic engagement", "Compliance-only approach"], answers: [0, 1, 0, 1, 0] },
+      7: { piles: ["Real change", "Promise to monitor", "Burden"], answers: [0, 1, 2, 1, 1] },
       8: { piles: ["Specific to this work", "Could fit any project"], answers: [0, 0, 1, 1] },
+      9: { piles: ["Not a real plan", "Real plan"], answers: [0, 1, 0, 1, 0] },
+      10: { piles: ["Real alignment", "Compliance only"], answers: [0, 1, 0, 1, 0] },
+      12: { piles: ["Real accountability", "Vague promise"], answers: [0, 1, 1, 0, 0] },
+      13: { piles: ["Strong conclusion", "Weak conclusion"], answers: [0, 0, 0, 1, 1] },
     };
     let checked = 0;
     for (const [n, lesson] of course.lessons.entries()) {
-      for (const [b, block] of lesson.blocks.entries()) {
+      for (const block of lesson.blocks) {
         if (block.kind !== "sorting") continue;
         checked++;
-        const authored = AUTHORED[n + 1];
-        if (authored) {
-          expect(block.piles, lesson.title).toEqual(authored.piles);
-          expect(block.cards.map(c => c.pile), lesson.title).toEqual(authored.answers);
-          continue;
-        }
-        const before = exported.lessons[n].blocks[b - 1];
-        expect(before.type, lesson.title).toBe("text/heading paragraph");
-        const words = before.fields.map(([, value]) => value).join(" ").toLowerCase();
-        for (const pile of block.piles) expect(words, `${lesson.title}: ${pile}`).toContain(pile.toLowerCase());
+        const rise = RISE_FILE[n + 1];
+        expect(rise, lesson.title).toBeDefined();
+        expect(block.piles, lesson.title).toEqual(rise.piles);
+        expect(block.cards.map(c => c.pile), lesson.title).toEqual(rise.answers);
       }
     }
     expect(checked).toBe(10);
@@ -552,24 +551,24 @@ describe("sorting: a card goes on a pile by the pile's button or by dragging it 
 
   it("puts a dragged card on the pile it is let go over, with the same words as that pile's button", () => {
     const { block } = sorts.find(s => s.title === "Step 5: Implementation")!;
-    expect(block.piles).toEqual(["Real plan", "Not a real plan"]);
+    expect(block.piles).toEqual(["Not a real plan", "Real plan"]);
     const byDrag = page(block), byButton = page(block);
-    // Card 1 ("Actions are listed, but no one is assigned responsibility.") belongs in "Not a real plan" (pile 2).
-    const first = byDrag.drag(290, 380);
-    expect(first.moved).toBe("translate(190px,280px)");
-    expect(first.over).toEqual([false, true]);
+    // Card 1 ("Actions are listed, but no one is assigned responsibility.") belongs in "Not a real plan" (pile 1).
+    const first = byDrag.drag(90, 380);
+    expect(first.moved).toBe("translate(-10px,280px)");
+    expect(first.over).toEqual([true, false]);
     expect(byDrag.box.dataset.at).toBe("1");
-    expect(byDrag.lists[1].items).toEqual(["<li>Actions are listed, but no one is assigned responsibility.</li>"]);
+    expect(byDrag.lists[0].items).toEqual(["<li>Actions are listed, but no one is assigned responsibility.</li>"]);
     expect(byDrag.card.style.transform).toBe("");
     expect(byDrag.card.classList.contains("rz-return")).toBe(false);
     expect(byDrag.piles.some(p => p.classList.contains("rz-over"))).toBe(false);
     expect(byDrag.captured.size).toBe(0);
-    byButton.player.riseSortChoose(byButton.box, 1);
+    byButton.player.riseSortChoose(byButton.box, 0);
     expect(byDrag.said.innerHTML).toBe(byButton.said.innerHTML);
     expect(byDrag.said.innerHTML).toBe('Sorted.<span class="rz-hidden"> Card 2 of 5: Each action has a responsible role and a deadline.</span>');
     // Card 2 belongs in "Real plan": let go over the other pile, it comes back with the button's words.
-    byDrag.drag(290, 380);
-    byButton.player.riseSortChoose(byButton.box, 1);
+    byDrag.drag(90, 380);
+    byButton.player.riseSortChoose(byButton.box, 0);
     expect(byDrag.box.dataset.at).toBe("1");
     expect(byDrag.said.innerHTML).toBe("This card goes in another pile.");
     expect(byDrag.said.innerHTML).toBe(byButton.said.innerHTML);
@@ -586,7 +585,7 @@ describe("sorting: a card goes on a pile by the pile's button or by dragging it 
     // The rest, dragged onto their own piles, finish the activity.
     for (const card of block.cards.slice(1)) byDrag.drag(card.pile * 200 + 90, 380);
     expect(byDrag.sorted.hidden).toBe(false);
-    expect(byDrag.lists.map(l => l.items.length)).toEqual([2, 3]);
+    expect(byDrag.lists.map(l => l.items.length)).toEqual([3, 2]);
     expect(byDrag.said.innerHTML).toBe("");
   });
 });
