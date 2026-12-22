@@ -150,15 +150,22 @@ html.rise .rz-tabs [role="tab"][aria-selected="true"] { background: #fff; border
 .rz-tabs [role="tabpanel"] { padding: 30px 34px; background: #fff; font-size: 17px; }
 html.rise .rz-tabs [role="tabpanel"]:focus-visible { outline-offset: -3px; box-shadow: none; }
 
-/* Flip cards on navy: light blue in front, white behind. */
+/* Flip cards on navy: light blue in front, white behind. Each is square, and grows taller when its words need more
+   room (long words, larger text, wider spacing), so nothing spills out of it: no fixed height. */
 .rz-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 28px; list-style: none; margin: 14px 0; padding: 0; }
 html.rise .rz-cards li { margin: 0; }
-html.rise .rz-card { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; width: 100%; aspect-ratio: 1; min-height: 220px; padding: 26px 22px; border: 0; border-radius: 0; background: var(--dhs-light); color: var(--dhs-navy); text-align: center; line-height: 1.3; }
-html.rise .rz-card:hover { background: #e3eef7; }
-.rz-front { font-size: clamp(21px, 2.6cqi, 26px); font-weight: 700; }
-.rz-back { font-size: 17px; font-weight: 500; line-height: 1.5; color: var(--rz-text); }
-html.rise .rz-card[aria-pressed="true"] { background: #fff; }
-.rz-turn { font-size: 14px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+.rz-card { position: relative; display: flex; flex-direction: column; justify-content: center; justify-content: safe center; align-items: center; gap: 14px; aspect-ratio: 1; padding: 26px 22px; background: var(--dhs-light); color: var(--dhs-navy); text-align: center; line-height: 1.3; overflow-wrap: break-word; hyphens: auto; }
+.rz-card:hover { background: #e3eef7; }
+.rz-card.rz-turned { background: #fff; }
+html.rise .rz-card p { margin: 0; }
+.rz-front { font-size: clamp(20px, 2.2cqi, 22px); font-weight: 700; }
+/* The back follows the button in reading order, and is shown where the front was. */
+.rz-back { order: -1; font-size: 17px; font-weight: 500; line-height: 1.5; color: var(--rz-text); }
+html.rise .rz-turn { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font-size: 14px; font-weight: 650; line-height: 1.5; text-decoration: underline; text-underline-offset: 4px; }
+html.rise .rz-turn:hover { background: none; }
+.rz-turn::after { content: ""; position: absolute; inset: 0; }
+html.rise .rz-turn:focus-visible { outline: 0; box-shadow: none; }
+html.rise .rz-turn:focus-visible::after { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px var(--dhs-navy); }
 
 /* Step by step: one white card at a time, Previous and Next beside it, the cards' numbers under it. */
 .rz-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px; }

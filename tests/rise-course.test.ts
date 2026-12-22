@@ -384,6 +384,28 @@ describe("what a reader sees in each Rise block, as rise.ts draws it", () => {
     expect(look).toMatch(/html\.rise \.rz-captioned \.rec-head \{[^}]*position: absolute;[^}]*clip-path: inset\(50%\)/);
   });
 
+  it("turns flip cards with a button whose name stays the same, on cards that grow with their words", () => {
+    const cards = course.lessons.flatMap((lesson, n) => lesson.blocks.flatMap((block, b) => block.kind === "flashcards" ? [drawn[n][b]] : []));
+    expect(cards).toHaveLength(12);
+    for (const html of cards) {
+      // Front, then the button (named "Turn card", described by the front, saying whether the back shows), then the back.
+      const each = html.match(/<div class="rz-card">[\s\S]*?<\/div>/g) ?? [];
+      expect(each.length).toBeGreaterThan(1);
+      for (const card of each) {
+        expect(card).toMatch(/^<div class="rz-card"><p class="rz-front" id="([\w-]+-front-\d+)">[^]*<\/p><button class="rz-turn" aria-expanded="false" aria-controls="([\w-]+-back-\d+)" aria-describedby="\1">Turn card<\/button><p class="rz-back" id="\2" hidden>[^]*<\/p><\/div>$/);
+      }
+    }
+    // Turning a card changes what shows and aria-expanded, never the button's words.
+    expect(script).not.toMatch(/Turn back|rz-turn['"][^;]*\.textContent=/);
+    expect(script).toMatch(/btn\.setAttribute\('aria-expanded',turned\)/);
+    // Square, with no fixed height: a card with long words or larger text grows instead of spilling onto the navy.
+    const rule = /\n\.rz-card \{([^}]*)\}/.exec(look)?.[1] ?? "";
+    expect(rule).toContain("aspect-ratio: 1;");
+    expect(rule).toContain("justify-content: safe center;");
+    expect(rule).not.toMatch(/(?:^|[ ;])(?:min-)?height:/);
+    expect(look).not.toMatch(/\.rz-card\b[^{]*\{[^}]*(?:^|[ ;])(?:min-)?height:/m);
+  });
+
   it("draws nothing in a Rise block that Rise does not have, apart from the player's own controls", () => {
     const added: string[] = [];
     for (const [n, lesson] of course.lessons.entries()) {

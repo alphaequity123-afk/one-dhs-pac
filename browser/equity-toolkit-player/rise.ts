@@ -38,7 +38,9 @@ function riseBlock(b: RiseBlock,id: string,l: RiseLesson){
  case 'impact':return `<div class="rz-impact">${riseBody(b.body)}</div>`;
  case 'accordion':return `<div class="rz-accordion">${b.items.map(x=>`<details><summary>${riseInline(x.title)}</summary><div class="rz-panel">${riseBody(x.body)}</div></details>`).join('')}</div>`;
  case 'tabs':return `<div class="rz-tabs"><div role="tablist">${b.items.map((x,k)=>`<button role="tab" id="${id}-tab-${k}" aria-controls="${id}-panel-${k}" aria-selected="${!k}" tabindex="${k?-1:0}">${riseInline(x.title)}</button>`).join('')}</div>${b.items.map((x,k)=>`<div role="tabpanel" id="${id}-panel-${k}" aria-labelledby="${id}-tab-${k}" tabindex="0" ${k?'hidden':''}>${riseBody(x.body)}</div>`).join('')}</div>`;
- case 'flashcards':return `<ul class="rz-cards">${b.cards.map(x=>`<li><button class="rz-card" aria-pressed="false"><span class="rz-front">${riseInline(x.front)}</span><span class="rz-back" hidden>${riseInline(x.back)}</span><span class="rz-turn">Turn card</span></button></li>`).join('')}</ul>`;
+ // A flip card: the front, a "Turn card" button whose name never changes (it says whether the back is showing), and
+ // the back it shows in place of the front. The button covers the card, so the whole card turns it, as in Rise.
+ case 'flashcards':return `<ul class="rz-cards">${b.cards.map((x,k)=>`<li><div class="rz-card"><p class="rz-front" id="${id}-front-${k}">${riseInline(x.front)}</p><button class="rz-turn" aria-expanded="false" aria-controls="${id}-back-${k}" aria-describedby="${id}-front-${k}">Turn card</button><p class="rz-back" id="${id}-back-${k}" hidden>${riseInline(x.back)}</p></div></li>`).join('')}</ul>`;
  case 'process':{
  const cards=[b.intro,...b.steps,b.summary],last=cards.length-1;
  const name=(k: number)=>k===0?'Intro':k===last?'Summary':String(k);
@@ -148,9 +150,10 @@ function riseSortChoose(box: HTMLElement,pile: number){
 function riseWire(view: HTMLElement){
  view.addEventListener('click',e=>{
  const btn=(e.target as Element).closest<HTMLButtonElement>('button');if(!btn)return;
- if(btn.matches('.rz-card')){
- const turned=btn.getAttribute('aria-pressed')==='true';btn.setAttribute('aria-pressed',!turned);
- $('.rz-front',btn).hidden=!turned;$('.rz-back',btn).hidden=turned;$('.rz-turn',btn).textContent=turned?'Turn card':'Turn back';
+ if(btn.matches('.rz-turn')){
+ const card=btn.closest<HTMLElement>('.rz-card')!,turned=btn.getAttribute('aria-expanded')!=='true';
+ btn.setAttribute('aria-expanded',turned);card.classList.toggle('rz-turned',turned);
+ $('.rz-front',card).hidden=turned;$('.rz-back',card).hidden=!turned;
  }else if(btn.matches('[role=tab]'))riseTab(btn,false);
  else if(btn.closest('.rz-process')){
  const box=btn.closest<HTMLElement>('.rz-process')!,at=Number(box.dataset.at);
