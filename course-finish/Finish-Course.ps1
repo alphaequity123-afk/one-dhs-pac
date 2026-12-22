@@ -60,7 +60,7 @@ try {
   foreach ($person in $course["course"]["authors"]) { $person["authorName"] = ""; $person["avatar"] = "" }
   # Wording safety net: phrases in look.json "words" are replaced wherever they still appear.
   $written = $json.Serialize($course); $reworded = 0
-  foreach ($word in $look.words.PSObject.Properties) { $reworded += ([regex]::Matches($written, [regex]::Escape($word.Name))).Count; $written = $written.Replace($word.Name, $word.Value) }
+  foreach ($word in $look.words) { $reworded += ([regex]::Matches($written, [regex]::Escape($word.from))).Count; $written = $written.Replace($word.from, $word.to) }
   $packed = [Convert]::ToBase64String($utf8.GetBytes($written))
   $text = $text.Remove($found.Groups[1].Index, $found.Groups[1].Length).Insert($found.Groups[1].Index, $packed)
   $dataName = $data.FullName; $data.Delete()

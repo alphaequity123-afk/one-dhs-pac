@@ -26,9 +26,18 @@
     "interactive/tabs": "soft",
     "knowledgeCheck/multiple choice": "soft"
   },
-  "words": {
-    "equity director": "equity professional",
-    "Equity director": "Equity professional",
-    "Equity Director": "Equity Professional"
-  }
+  "words": [
+    {
+      "from": "equity director",
+      "to": "equity professional"
+    },
+    {
+      "from": "Equity director",
+      "to": "Equity professional"
+    },
+    {
+      "from": "Equity Director",
+      "to": "Equity Professional"
+    }
+  ]
 }
