@@ -89,7 +89,7 @@
               { "id": "h2quote001", "name": "Quote and place", "kind": "text", "cue": 3, "box": { "x": 680, "y": 416, "w": 520, "h": 272 },
                 "paragraphs": [
                   { "style": "quote", "runs": [{ "text": "Learning for the work you do." }] },
-                  { "style": "body", "runs": [{ "text": "This is slide " }, { "text": "2", "value": "slidenumber" }, { "text": " of " }, { "text": "10", "value": "slidecount" }, { "text": ". The " }, { "text": "DHS website", "href": "https://mn.gov/dhs/" }, { "text": " opens in this window." }] }
+                  { "style": "body", "runs": [{ "text": "This is slide " }, { "text": "2", "value": "slidenumber" }, { "text": " of " }, { "text": "10", "value": "slidecount" }, { "text": ". The " }, { "text": "DHS website", "href": "https://mn.gov/dhs/" }, { "text": " opens in a new tab." }] }
                 ] }
             ],
             "panels": [],

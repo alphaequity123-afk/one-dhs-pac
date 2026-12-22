@@ -6,7 +6,7 @@ import { DESIGN_IDS, DESIGNS } from "../lib/slides/designs";
 import { collectIds, ID_PATTERN, isId, newId, takeSlideNumber } from "../lib/slides/ids";
 import { isAllowedLink, parseMarks, runsText, writeMarks } from "../lib/slides/inline";
 import { learnerCourse } from "../lib/slides/learner";
-import { contrast, STAGE, SWATCH, textPairs, TITLE_BAR } from "../lib/slides/look";
+import { contrast, lookCss, STAGE, SWATCH, textPairs, TITLE_BAR } from "../lib/slides/look";
 import { openSlideFile, upgradeSlideFile } from "../lib/slides/migrate";
 import { ACTIONS, checkSlideCourse, checkSlideFile, MEDIA_KINDS, OBJECT_KINDS, type SlideCourse, type SlideObject } from "../lib/slides/schema";
 
@@ -141,6 +141,11 @@ describe("the course look", () => {
     for (const pair of textPairs()) expect(pair.ratio, pair.where).toBeGreaterThanOrEqual(pair.where.includes("lime rule") ? 3 : 4.5);
     expect(contrast(TITLE_BAR.green.text, TITLE_BAR.green.fill)).toBeCloseTo(6.61, 1);
     expect(contrast(TITLE_BAR.navy.rule, SWATCH.navy.hex)).toBeCloseTo(5.24, 1);
+  });
+
+  it("gives the player its colours and sizes from the same table", () => {
+    const css = readFileSync("public/slide-player/style.css", "utf8");
+    expect(css.split("\n").find(line => line.startsWith(":root{--sw-"))).toBe(lookCss());
   });
 
   it("keeps every design's placeholders on the stage, with a title wherever the title shows", () => {

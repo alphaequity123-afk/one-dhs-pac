@@ -11,6 +11,7 @@
  * Imports here are relative, so scripts can load this file with Node as it is.
  */
 import { sentenceStarts, splitSentences } from "./captions.ts";
+import { type Design, designOf } from "./designs.ts";
 import { effectiveOrder } from "./reading-order.ts";
 import type { Cue, MediaItem, Narration, Panel, Section, Slide, SlideCourse } from "./schema.ts";
 
@@ -27,6 +28,8 @@ export type LearnerSlide = Omit<Slide, "authorNote" | "narration" | "panels" | "
   panels: LearnerPanel[];
   /** Every object the keyboard and screen readers reach, in order. Objects not listed are decorative. */
   order: string[];
+  /** How the design shows the title: in a green or navy bar, large on its own, or not at all. */
+  titleBar: Design["title"];
 };
 export type LearnerSection = Omit<Section, "slides"> & { slides: LearnerSlide[] };
 export type LearnerCourse = Omit<SlideCourse, "sections" | "media"> & { sections: LearnerSection[]; media: LearnerMedia[] };
@@ -67,7 +70,7 @@ export function learnerCourse(course: SlideCourse, files: LearnerFiles): Learner
       return { ...panel, ...(said ? { narration: said } : {}) };
     });
     const said = narration(spoken);
-    return { ...rest, panels: learnerPanels, ...(said ? { narration: said } : {}), order };
+    return { ...rest, panels: learnerPanels, ...(said ? { narration: said } : {}), order, titleBar: designOf(item.design).title };
   };
 
   return { ...course, media, sections: course.sections.map(entry => ({ ...entry, slides: entry.slides.map(slide) })) };

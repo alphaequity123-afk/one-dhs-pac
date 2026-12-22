@@ -1,0 +1,1092 @@
+'use strict';
+// The slide player. One page holds the course: a start slide, the slides, and an end page. Each slide is drawn once,
+// in reading order, and shown two ways from the same elements: on a 16:9 stage (slide view) or as one column of text
+// (reading view). Reading view is used below 854 pixels of width, when the learner asks for it, when the text is
+// larger than 100%, and when a slide's words do not fit. Nothing is ever locked or scored. See docs/SLIDE-FORMAT.md.
+//
+// SlidePlayer.drawSlide() is the same drawing the editor's canvas uses.
+
+const STAGE_UNITS = { width: 1280, height: 720 };
+/** Below this width the slide's smallest text would be under 16 pixels, so the slide is read as a column. */
+const READING_BELOW = 854;
+const SETTINGS_KEY = 'slide-player:settings';
+const DEFAULT_SETTINGS: PlayerSettings = { textSize: 100, reading: 'auto', narrateEach: true, captions: true, captionSize: 'normal', reduceMotion: false };
+
+type Attributes = Record<string, string | boolean | undefined>;
+
+/** An element with attributes (true: present; false or undefined: absent) and children. */
+function make<K extends keyof HTMLElementTagNameMap>(tag: K, attributes: Attributes = {}, ...children: (Node | string | null | undefined | false)[]): HTMLElementTagNameMap[K] {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes)) {
+    if (value === true) node.setAttribute(name, '');
+    else if (typeof value === 'string') node.setAttribute(name, value);
+  }
+  for (const child of children) if (child !== null && child !== undefined && child !== false) node.append(child);
+  return node;
+}
+
+/** Hidden from sight, read by screen readers. */
+const hiddenWords = (text: string) => make('span', { class: 'sr-only' }, text);
+
+// ---------------------------------------------------------------------------------------------------------------
+// Drawing a slide
+
+interface DrawContext {
+  course: LearnerCourse;
+  slide: LearnerSlide;
+  visit: Visit;
+  place: Place | undefined;
+  marks: ReadonlySet<string>;
+  media: Map<string, LearnerMedia>;
+  site: string;
+  inert: boolean;
+}
+
+/** Positions an element on the stage, in stage units, relative to `origin` (a panel's area). */
+function placeBox(node: HTMLElement, box: { x: number; y: number; w: number; h: number }, origin = { x: 0, y: 0 }): void {
+  node.style.setProperty('--x', String(box.x - origin.x));
+  node.style.setProperty('--y', String(box.y - origin.y));
+  node.style.setProperty('--w', String(box.w));
+  node.style.setProperty('--h', String(box.h));
+}
+
+function linkAddress(href: string, site: string): string {
+  return href.startsWith('/') && site ? site.replace(/\/$/, '') + href : href;
+}
+
+function drawRuns(runs: readonly Run[], context: DrawContext): Node[] {
+  return runs.map(run => {
+    let node: Node = document.createTextNode(run.text);
+    if (run.value) {
+      node = make('span', { 'data-value': run.value }, valueWords(valueOf(context.visit, run.value, context.place)) || run.text);
+    }
+    if (run.em) node = make('em', {}, node);
+    if (run.strong) node = make('strong', {}, node);
+    if (run.href) {
+      node = make('a', { href: linkAddress(run.href, context.site), target: '_blank', rel: 'noopener' }, node, hiddenWords(` ${WORDS.newTab}`));
+    }
+    return node;
+  });
+}
+
+/** Paragraphs as HTML: lists grouped, headings at the level below their container's own heading. */
+function drawParagraphs(paragraphs: readonly Paragraph[], context: DrawContext, level: number): Node[] {
+  const nodes: Node[] = [];
+  let list: HTMLElement | null = null;
+  for (const paragraph of paragraphs) {
+    const runs = drawRuns(paragraph.runs, context);
+    if (paragraph.style === 'list' || paragraph.style === 'numbered') {
+      const tag = paragraph.style === 'list' ? 'ul' : 'ol';
+      if (!list || list.tagName.toLowerCase() !== tag) { list = make(tag); nodes.push(list); }
+      list.append(make('li', {}, ...runs));
+      continue;
+    }
+    list = null;
+    if (paragraph.style === 'heading') nodes.push(make(`h${Math.min(6, level)}` as 'h2', { class: 'p-heading' }, ...runs));
+    else if (paragraph.style === 'subheading') nodes.push(make(`h${Math.min(6, level + 1)}` as 'h3', { class: 'p-subheading' }, ...runs));
+    else if (paragraph.style === 'quote') nodes.push(make('blockquote', {}, make('p', {}, ...runs)));
+    else nodes.push(make('p', {}, ...runs));
+  }
+  return nodes;
+}
+
+function mediaAlt(object: { alt?: string; decorative?: true }, item: LearnerMedia | undefined, look: ObjectLook | undefined): string {
+  if (object.decorative) return '';
+  return look?.alt ?? object.alt ?? item?.alt ?? '';
+}
+
+/** Fills an object with its words or picture for the look it has now. Run again when its look changes. */
+function fillObject(node: HTMLElement, object: SlideObject, context: DrawContext, level: number): void {
+  const look = currentLook(object, context.visit);
+  switch (object.kind) {
+    case 'title':
+      node.textContent = context.slide.title;
+      return;
+    case 'text':
+      node.replaceChildren(...drawParagraphs(look?.paragraphs ?? object.paragraphs, context, level));
+      return;
+    case 'shape': {
+      const paragraphs = look?.paragraphs ?? object.paragraphs;
+      node.replaceChildren(...(paragraphs ? drawParagraphs(paragraphs, context, level) : []));
+      return;
+    }
+    case 'picture': {
+      const item = context.media.get(look?.media ?? object.media);
+      const image = node as HTMLImageElement;
+      image.src = item?.src ?? '';
+      image.alt = mediaAlt(object, item, look);
+      if (item?.width && item.height) { image.width = item.width; image.height = item.height; }
+      return;
+    }
+    case 'button': {
+      const marked = context.marks.has(object.id);
+      node.replaceChildren(make('span', { class: 'label' }, look?.label ?? object.label), marked ? make('span', { class: 'viewed-mark' }, WORDS.viewed) : '');
+      node.classList.toggle('is-viewed', marked);
+      return;
+    }
+    default:
+      return;
+  }
+}
+
+function drawCards(object: Extract<SlideObject, { kind: 'cards' }>, context: DrawContext): HTMLElement {
+  const node = make('div', { class: 'o o-cards' });
+  if (object.prompt) node.append(make('p', { class: 'cards-prompt' }, object.prompt));
+  const list = make('ul', { class: 'cards', role: 'list' });
+  for (const card of object.cards) {
+    const backId = `back-${card.id}`;
+    const marked = context.marks.has(card.id);
+    list.append(make('li', { class: 'card' },
+      make('button', { type: 'button', class: `card-front${marked ? ' is-viewed' : ''}`, 'aria-expanded': 'false', 'aria-controls': backId, 'data-card': card.id },
+        make('span', { class: 'label' }, card.front), marked ? make('span', { class: 'viewed-mark' }, WORDS.viewed) : ''),
+      make('p', { class: 'card-back', id: backId, hidden: true }, card.back)));
+  }
+  node.append(list);
+  return node;
+}
+
+function drawQuestion(object: Extract<SlideObject, { kind: 'question' }>, level: number): HTMLElement {
+  const question = object.question;
+  const node = make('div', { class: 'o o-question', 'data-question': object.id });
+  const promptId = `prompt-${object.id}`;
+  const fieldset = make('fieldset', { class: 'q-set' },
+    make('legend', { class: 'q-legend' },
+      make('span', { class: 'q-label' }, WORDS.practice),
+      make('span', { class: 'q-prompt', id: promptId }, question.prompt)));
+  if (question.type === 'choose-one' || question.type === 'choose-all') {
+    const fits = question.choices.filter(choice => choice.fits).length;
+    if (question.type === 'choose-all' && question.sayHowMany) fieldset.append(make('p', { class: 'q-how-many' }, WORDS.chooseHowMany(fits)));
+    const list = make('ul', { class: 'q-choices', role: 'list' });
+    for (const choice of question.choices) {
+      const inputId = `choice-${choice.id}`;
+      list.append(make('li', { class: 'q-choice', 'data-choice': choice.id },
+        make('input', { type: question.type === 'choose-one' ? 'radio' : 'checkbox', id: inputId, name: `q-${object.id}`, value: choice.id }),
+        make('label', { for: inputId }, choice.text),
+        make('p', { class: 'q-feedback', id: `feedback-${choice.id}`, hidden: true })));
+    }
+    fieldset.append(list);
+  } else {
+    const list = make('ul', { class: 'q-items', role: 'list' });
+    for (const item of question.items) {
+      const selectId = `item-${item.id}`;
+      const select = make('select', { id: selectId, 'data-item': item.id },
+        make('option', { value: '' }, WORDS.chooseGroup),
+        ...question.groups.map(group => make('option', { value: group.id }, group.name)));
+      list.append(make('li', { class: 'q-item', 'data-item': item.id },
+        make('label', { for: selectId }, make('span', { class: 'q-item-text' }, item.text), make('span', { class: 'sr-only' }, ` ${WORDS.putInGroup}`)),
+        select,
+        make('p', { class: 'q-feedback', id: `feedback-${item.id}`, hidden: true })));
+    }
+    fieldset.append(list);
+  }
+  node.append(fieldset, make('div', { class: 'q-actions' },
+    make('button', { type: 'button', class: 'button primary q-check' }, WORDS.check),
+    make('button', { type: 'button', class: 'button secondary q-show', hidden: true }, WORDS.showAnswer)),
+    make('p', { class: 'q-note', hidden: true }));
+  void level;
+  return node;
+}
+
+function drawVideo(object: Extract<SlideObject, { kind: 'video' }>, context: DrawContext): HTMLElement {
+  const item = context.media.get(object.media);
+  const poster = object.poster ? context.media.get(object.poster)?.src : undefined;
+  const video = make('video', { controls: true, preload: 'metadata', playsinline: true, src: item?.src, poster, 'aria-label': item?.title ?? object.name });
+  const node = make('div', { class: 'o o-video' }, video);
+  if (item?.transcript?.length) {
+    node.append(make('details', { class: 'video-words' }, make('summary', {}, WORDS.clipWords), ...item.transcript.map(text => make('p', {}, text))));
+  }
+  return node;
+}
+
+/** One object. `level` is the heading level its own headings start at. */
+function drawObject(object: SlideObject, context: DrawContext, level: number, origin?: { x: number; y: number }): HTMLElement {
+  let node: HTMLElement;
+  switch (object.kind) {
+    case 'title':
+      node = make('h1', { class: 'o o-title', tabindex: '-1', id: 'slide-title' });
+      break;
+    case 'text':
+      node = make('div', { class: `o o-text${typeof object.size === 'string' ? ` size-${object.size}` : ''}${object.align === 'center' ? ' align-center' : ''}` });
+      if (typeof object.size === 'number') node.style.setProperty('--size', String(object.size));
+      break;
+    case 'shape': {
+      const described = !object.paragraphs && object.description;
+      node = make('div', { class: `o o-shape shape-${object.shape}`, role: described ? 'img' : undefined, 'aria-label': described ? object.description : undefined });
+      if (object.fill) { node.style.setProperty('--fill', `var(--sw-${object.fill})`); node.style.setProperty('--on-fill', `var(--sw-${object.fill}-text)`); }
+      if (object.outline) node.style.setProperty('--shape-outline', `var(--sw-${object.outline})`);
+      break;
+    }
+    case 'picture':
+      node = make('img', { class: `o o-picture fit-${object.fit}`, decoding: 'async' });
+      if (object.focus) node.style.objectPosition = object.focus;
+      break;
+    case 'button': {
+      const opens = object.when.flatMap(rule => [...rule.then, ...(rule.otherwise ?? [])]).find(action => action.do === 'show-panel');
+      const panel = opens && opens.do === 'show-panel' ? context.slide.panels.find(entry => entry.id === opens.panel) : undefined;
+      node = make('button', {
+        type: 'button', class: `o o-button button ${object.style}`, 'data-button': object.id,
+        'aria-controls': panel ? `panel-${panel.id}` : undefined,
+        'aria-expanded': panel?.kind === 'panel' ? 'false' : undefined,
+        'aria-haspopup': panel?.kind === 'dialog' ? 'dialog' : undefined,
+      });
+      break;
+    }
+    case 'cards':
+      node = drawCards(object, context);
+      break;
+    case 'question':
+      node = drawQuestion(object, level);
+      break;
+    case 'video':
+      node = drawVideo(object, context);
+      break;
+  }
+  node.dataset.object = object.id;
+  node.dataset.kind = object.kind;
+  placeBox(node, object.box, origin);
+  if (object.cue) node.dataset.cue = String(object.cue);
+  if (!isShown(object, context.visit)) node.hidden = true;
+  fillObject(node, object, context, level);
+  return node;
+}
+
+function drawPanel(panel: LearnerPanel, context: DrawContext, reached: readonly string[]): HTMLElement {
+  const headingId = `panel-heading-${panel.id}`;
+  const node = panel.kind === 'dialog'
+    ? make('dialog', { class: 'panel is-dialog', id: `panel-${panel.id}`, 'aria-labelledby': headingId, 'data-panel': panel.id })
+    : make('div', { class: 'panel', id: `panel-${panel.id}`, role: 'region', 'aria-labelledby': headingId, 'data-panel': panel.id, hidden: true });
+  placeBox(node, panel.area);
+  const origin = { x: panel.area.x, y: panel.area.y };
+  // The heading and Close come first, so the learner hears what opened and can leave at once.
+  node.append(make('div', { class: 'panel-head' },
+    make('h2', { class: 'panel-heading', id: headingId, tabindex: '-1' }, panel.heading),
+    make('button', { type: 'button', class: 'button secondary panel-close', 'data-close': panel.id }, WORDS.close)));
+  const objects = new Map(panel.objects.map(object => [object.id, object]));
+  for (const object of panel.objects) if (!reached.includes(object.id)) node.append(decorative(drawObject(object, context, 3, origin)));
+  for (const id of reached) {
+    const object = objects.get(id);
+    if (object) node.append(drawObject(object, context, 3, origin));
+  }
+  if (panel.narration) {
+    node.append(make('div', { class: 'panel-foot' }, make('button', { type: 'button', class: 'button secondary panel-play', 'data-panel-play': panel.id }, WORDS.panelNarration)));
+  }
+  return node;
+}
+
+/** Shown on the stage, left out of the reading order and of reading view. */
+function decorative(node: HTMLElement): HTMLElement {
+  node.classList.add('decor');
+  node.setAttribute('aria-hidden', 'true');
+  if (node instanceof HTMLImageElement) node.alt = '';
+  for (const control of node.querySelectorAll('a,button,input,select,video')) control.setAttribute('tabindex', '-1');
+  return node;
+}
+
+/**
+ * Draws one slide into `container` and returns its stage. Objects are drawn in reading order, decorative ones first;
+ * a panel's objects come straight after the button that opens it. A slide whose design shows no title still has its
+ * title as a heading, read by screen readers and shown in reading view.
+ */
+function drawSlide(container: HTMLElement, slide: LearnerSlide, options: DrawOptions = {}): HTMLElement {
+  const course = options.course ?? window.SLIDE_COURSE;
+  const context: DrawContext = {
+    course, slide,
+    visit: options.visit ?? newVisit(course),
+    place: options.place,
+    marks: options.marks ?? new Set(),
+    media: new Map(course.media.map(item => [item.id, item])),
+    site: options.site ?? '',
+    inert: Boolean(options.inert),
+  };
+  const stage = make('section', {
+    class: `stage bg-${slide.background} title-${slide.titleBar}${options.view === 'reading' ? ' is-reading' : ''}`,
+    'data-slide': slide.id, 'data-design': slide.design, 'aria-labelledby': 'slide-title',
+  });
+  const order = new Set(slide.order);
+  const panelOf = new Map<string, LearnerPanel>();
+  for (const panel of slide.panels) for (const object of panel.objects) panelOf.set(object.id, panel);
+
+  for (const object of slide.objects) if (!order.has(object.id)) stage.append(decorative(drawObject(object, context, 2)));
+  if (!slide.objects.some(object => object.kind === 'title' && order.has(object.id))) {
+    stage.append(make('h1', { class: 'o o-title is-unseen', tabindex: '-1', id: 'slide-title' }, slide.title));
+  }
+  const drawn = new Set<string>();
+  const base = new Map(slide.objects.map(object => [object.id, object]));
+  for (const id of slide.order) {
+    const object = base.get(id);
+    if (object) { stage.append(drawObject(object, context, 2)); continue; }
+    const panel = panelOf.get(id);
+    if (panel && !drawn.has(panel.id)) {
+      drawn.add(panel.id);
+      stage.append(drawPanel(panel, context, slide.order.filter(entry => panelOf.get(entry) === panel)));
+    }
+  }
+  for (const panel of slide.panels) if (!drawn.has(panel.id)) stage.append(drawPanel(panel, context, slide.order.filter(entry => panelOf.get(entry) === panel)));
+  if (context.inert) stage.inert = true;
+  container.replaceChildren(stage);
+  return stage;
+}
+
+window.SlidePlayer = { drawSlide, newVisit };
+
+// ---------------------------------------------------------------------------------------------------------------
+// The player
+
+function readSettings(storage: Storage | null): PlayerSettings {
+  try {
+    const saved = JSON.parse(storage?.getItem(SETTINGS_KEY) ?? '{}') as Partial<PlayerSettings>;
+    const settings = { ...DEFAULT_SETTINGS };
+    if ([100, 125, 150, 200].includes(Number(saved.textSize))) settings.textSize = Number(saved.textSize) as PlayerSettings['textSize'];
+    if (saved.reading === 'auto' || saved.reading === 'on') settings.reading = saved.reading;
+    for (const key of ['narrateEach', 'captions', 'reduceMotion'] as const) if (typeof saved[key] === 'boolean') settings[key] = saved[key];
+    if (saved.captionSize === 'normal' || saved.captionSize === 'large' || saved.captionSize === 'larger') settings.captionSize = saved.captionSize;
+    return settings;
+  } catch {
+    return { ...DEFAULT_SETTINGS };
+  }
+}
+
+function startPlayer(): void {
+  const course = window.SLIDE_COURSE;
+  const root = document.documentElement;
+  const site = root.dataset.site ?? '';
+  let storage: Storage | null = null;
+  try { storage = window.localStorage; } catch { storage = null; }
+
+  const order = courseOrder(course);
+  const entries: { slide: LearnerSlide; section: LearnerSection }[] = [];
+  for (const section of course.sections) for (const slide of section.slides) entries.push({ slide, section });
+  const media = new Map(course.media.map(item => [item.id, item]));
+  const index = courseIndex(course);
+  const { store, notRecording } = openStore(window, course.id);
+  const progress = readProgress(store, course, index);
+  const settings = readSettings(storage);
+  const visit = newVisit(course);
+  for (const id of progress.viewed) visit.viewed.add(id);
+
+  let screen: 'start' | 'slide' | 'end' = 'start';
+  let current = 0;
+  let returnTo: string | null = null;
+  let narrationChosen = false;
+  let revealAll = false;
+  let overflowing = false;
+  let stage: HTMLElement | null = null;
+  let narrating: { kind: 'slide' } | { kind: 'panel'; panel: string } = { kind: 'slide' };
+  const openers = new Map<string, HTMLElement>();
+  const inertUnder = new Map<string, HTMLElement[]>();
+  let finished = false;
+
+  // The page: header (written by scripts/slides/page.ts), the course bar, the slide, captions and controls.
+  const main = document.getElementById('main') as HTMLElement;
+  const notice = document.getElementById('copy-notice');
+  const exitButton = document.getElementById('exit-course') as HTMLButtonElement | null;
+  const status = make('p', { class: 'sr-only', role: 'status', id: 'player-status' });
+  const say = (words: string) => { status.textContent = ''; window.setTimeout(() => { status.textContent = words; }, 50); };
+
+  const button = (label: string, attributes: Attributes = {}) => make('button', { type: 'button', class: 'button secondary', ...attributes }, label);
+  const contentsButton = button(WORDS.contents, { id: 'open-contents', 'aria-haspopup': 'dialog' });
+  const settingsButton = button(WORDS.settings, { id: 'open-settings', 'aria-haspopup': 'dialog' });
+  const moreButton = button(WORDS.more, { id: 'open-more', 'aria-haspopup': 'dialog' });
+  const bar = make('div', { class: 'player-bar' },
+    make('p', { class: 'player-course' }, course.shortTitle ?? course.title),
+    make('div', { class: 'player-tools' }, contentsButton, settingsButton, moreButton));
+
+  const area = make('div', { class: 'slide-area', id: 'slide-area' });
+  const frame = make('div', { class: 'frame' });
+  area.append(frame);
+  const captionBand = make('div', { class: `caption-band size-${settings.captionSize}`, id: 'caption-band', hidden: true });
+
+  const previousButton = button(WORDS.previous, { id: 'previous' });
+  const nextButton = button(WORDS.next, { id: 'next', class: 'button primary' });
+  const counter = make('p', { class: 'slide-count', id: 'slide-count' });
+  const backButton = button('', { id: 'back-to', hidden: true });
+  const playButton = button(WORDS.play, { id: 'play' });
+  const restartButton = button(WORDS.restart, { id: 'restart' });
+  const position = make('input', { type: 'range', id: 'position', min: '0', max: '1', step: '1', value: '0' });
+  const timeText = make('span', { class: 'time', 'aria-hidden': 'true' });
+  const captionsButton = button(WORDS.captions, { id: 'captions-toggle', 'aria-pressed': String(settings.captions) });
+  const slideTextButton = button(WORDS.slideText, { id: 'open-slide-text', 'aria-haspopup': 'dialog' });
+  const viewButton = button(WORDS.readingView, { id: 'view-toggle' });
+  const everythingButton = button(WORDS.showEverything, { id: 'show-everything', hidden: true });
+  const narrationRow = make('div', { class: 'controls-row narration-row', hidden: true },
+    playButton, restartButton,
+    make('span', { class: 'position' }, make('label', { for: 'position' }, WORDS.position), position, timeText),
+    captionsButton);
+  const controls = make('div', { class: 'controls', role: 'group', 'aria-label': WORDS.slideControls },
+    make('div', { class: 'controls-row nav-row' }, previousButton, counter, backButton, nextButton),
+    narrationRow,
+    make('div', { class: 'controls-row tools-row' }, slideTextButton, viewButton, everythingButton));
+  const audio = make('audio', { preload: 'none' });
+  main.replaceChildren(bar, area, captionBand, controls, status, audio);
+  const narrator = makeNarrator(audio);
+
+  // Dialogs: Contents, Settings, More and Slide text. Focus goes to the heading and back to the opener on close.
+  const dialogs = new Map<string, { node: HTMLDialogElement; body: HTMLElement; heading: HTMLElement }>();
+  const dialog = (id: string, title: string) => {
+    const heading = make('h2', { id: `${id}-heading`, tabindex: '-1' }, title);
+    const body = make('div', { class: 'dialog-body' });
+    const node = make('dialog', { class: 'player-dialog', id, 'aria-labelledby': `${id}-heading` },
+      make('div', { class: 'dialog-head' }, heading, make('button', { type: 'button', class: 'button secondary dialog-close' }, WORDS.close)),
+      body);
+    node.querySelector('.dialog-close')!.addEventListener('click', () => node.close());
+    document.body.append(node);
+    dialogs.set(id, { node, body, heading });
+    return { node, body, heading };
+  };
+  let dialogOpener: HTMLElement | null = null;
+  const openDialog = (id: string, opener: HTMLElement) => {
+    const entry = dialogs.get(id)!;
+    dialogOpener = opener;
+    entry.node.showModal();
+    entry.heading.focus();
+  };
+  for (const [, entry] of [['', dialog('contents', WORDS.contents)], ['', dialog('settings', WORDS.settings)], ['', dialog('more', WORDS.more)], ['', dialog('slide-text', WORDS.slideText)]] as const) {
+    entry.node.addEventListener('close', () => { if (dialogOpener?.isConnected) dialogOpener.focus(); dialogOpener = null; });
+  }
+
+  // ----- Views -----
+
+  const textLarger = () => settings.textSize > 100;
+  /** The width the stage could have: the page's column, whichever view is showing. */
+  const available = () => {
+    const style = getComputedStyle(main);
+    return main.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  };
+  const narrow = () => available() > 0 && available() < READING_BELOW;
+  const readingWanted = () => settings.reading === 'on' || textLarger() || narrow() || overflowing;
+
+  function applySettings(): void {
+    root.style.fontSize = settings.textSize === 100 ? '' : `${settings.textSize}%`;
+    root.classList.toggle('reduce-motion', settings.reduceMotion);
+    captionBand.className = `caption-band size-${settings.captionSize}`;
+    captionsButton.setAttribute('aria-pressed', String(settings.captions));
+    try { storage?.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* kept for this visit */ }
+  }
+
+  /** Puts the stage in the view it should have now. Returns true when the view changed. */
+  function applyView(): boolean {
+    if (!stage) return false;
+    const reading = readingWanted();
+    const changed = stage.classList.contains('is-reading') !== reading;
+    stage.classList.toggle('is-reading', reading);
+    document.body.classList.toggle('reading', reading);
+    // Slide view is only offered where it can be shown.
+    viewButton.hidden = !reading ? false : (textLarger() || narrow() || overflowing) && settings.reading !== 'on';
+    viewButton.textContent = reading ? WORDS.slideView : WORDS.readingView;
+    if (changed) refreshPanels();
+    return changed;
+  }
+
+  /** In slide view, objects whose words run past their box send the slide to reading view. */
+  function checkFit(): void {
+    if (!stage || screen !== 'slide' || settings.reading === 'on' || textLarger() || narrow()) return;
+    if (overflowing) return;
+    // Titles are left out: a title's box is drawn by its design, and a long title shows in full in reading view.
+    const over = [...stage.querySelectorAll<HTMLElement>('.o:not(.decor):not([hidden]):not(.o-title)')].some(node =>
+      node.scrollHeight > node.clientHeight + 2 || node.scrollWidth > node.clientWidth + 2);
+    if (over) {
+      overflowing = true;
+      if (applyView()) say(WORDS.readingFits);
+    }
+  }
+
+  new ResizeObserver(() => { if (applyView()) say(stage?.classList.contains('is-reading') ? WORDS.readingOn : WORDS.slideOn); }).observe(main);
+
+  // ----- Drawing a screen -----
+
+  const place = (): Place => ({ slides: order.slides, index: current, cameFrom: returnTo });
+  const slideNow = () => entries[current]?.slide;
+
+  function drawCurrent(): void {
+    const slide = slideNow();
+    overflowing = false;
+    revealAll = false;
+    openers.clear();
+    inertUnder.clear();
+    stage = drawSlide(frame, slide, { course, visit, place: place(), marks: progress.marks, site, view: readingWanted() ? 'reading' : 'slide' });
+    for (const video of stage.querySelectorAll<HTMLVideoElement>('video')) {
+      const object = slide.objects.find(entry => entry.id === video.parentElement?.dataset.object);
+      const item = object?.kind === 'video' ? media.get(object.media) : undefined;
+      const captions = item?.captions ? media.get(item.captions)?.cues : undefined;
+      if (captions) addVideoCaptions(video, captions, settings.captions);
+    }
+    applyView();
+    window.requestAnimationFrame(checkFit);
+  }
+
+  function updateCounter(): void {
+    const onSlide = screen === 'slide';
+    counter.textContent = onSlide ? WORDS.slideOf(current + 1, entries.length) : '';
+    counter.hidden = !onSlide;
+    previousButton.hidden = screen === 'start';
+    nextButton.hidden = screen === 'end';
+    nextButton.textContent = screen === 'start' ? WORDS.begin : current === entries.length - 1 ? WORDS.finish : WORDS.next;
+    const back = returnTo ? entries.find(entry => entry.slide.id === returnTo) : undefined;
+    backButton.hidden = !(onSlide && back);
+    if (back) backButton.textContent = WORDS.backTo(back.slide.title);
+    slideTextButton.hidden = !onSlide;
+    viewButton.hidden = viewButton.hidden || !onSlide;
+  }
+
+  function save(): boolean {
+    if (finished) return false;
+    const narration = narrating.kind === 'slide' ? narrator.state() : null;
+    const slide = slideNow();
+    if (screen === 'slide' && slide && narration?.ready) {
+      if (narration.time > 0.5 && narration.time < narration.duration - 1) progress.places.set(slide.id, narration.time);
+      else progress.places.delete(slide.id);
+    }
+    progress.at = screen === 'slide' ? slide.id : '';
+    for (const id of visit.viewed) progress.viewed.add(id);
+    return store.write(progress.at, packProgress(progress, index), allViewed(order.main, progress.viewed));
+  }
+
+  function showSlide(target: number, options: { from?: string | null; focus?: boolean } = {}): void {
+    if (screen === 'slide') save();
+    closeAllPanels(false);
+    screen = 'slide';
+    current = Math.max(0, Math.min(entries.length - 1, target));
+    returnTo = options.from ?? null;
+    const slide = slideNow();
+    visit.viewed.add(slide.id);
+    document.body.dataset.screen = 'slide';
+    document.title = `${slide.title} - ${course.title}`;
+    drawCurrent();
+    loadNarration();
+    updateCounter();
+    save();
+    if (options.focus !== false) (stage?.querySelector<HTMLElement>('#slide-title'))?.focus();
+    if (narrationChosen && settings.narrateEach) void narrator.play();
+  }
+
+  function showStart(): void {
+    if (screen === 'slide') save();
+    closeAllPanels(false);
+    narrator.load(undefined, undefined, undefined);
+    screen = 'start';
+    stage = null;
+    document.body.dataset.screen = 'start';
+    document.body.classList.remove('reading');
+    document.title = course.title;
+    const cover = course.cover ? media.get(course.cover.media) : undefined;
+    const anyRecording = course.sections.some(section => section.slides.some(slide => slide.narration?.media));
+    const page = make('section', { class: 'page start-page', 'aria-labelledby': 'slide-title' });
+    const savedAt = course.resume === 'offer' && progress.at ? entries.findIndex(entry => entry.slide.id === progress.at) : -1;
+    if (savedAt >= 0) {
+      const banner = make('div', { class: 'resume' },
+        make('p', {}, WORDS.welcomeBack(savedAt + 1, entries[savedAt].slide.title)),
+        make('div', { class: 'button-row' },
+          button(WORDS.continue, { class: 'button primary', 'data-start': 'continue' }),
+          button(WORDS.startOver, { 'data-start': 'over' })));
+      page.append(banner);
+    }
+    if (cover?.src) page.append(make('img', { class: 'cover', src: cover.src, alt: course.cover?.alt ?? cover.alt ?? '', width: cover.width ? String(cover.width) : undefined, height: cover.height ? String(cover.height) : undefined }));
+    page.append(make('h1', { id: 'slide-title', tabindex: '-1' }, course.title), make('p', { class: 'summary' }, course.summary));
+    if (course.minutes) page.append(make('p', { class: 'minutes' }, WORDS.minutes(course.minutes)));
+    page.append(make('div', { class: 'button-row begin' },
+      ...(anyRecording
+        ? [button(WORDS.beginNarration, { class: 'button primary', 'data-start': 'narration' }), button(WORDS.beginQuiet, { 'data-start': 'quiet' })]
+        : [button(WORDS.begin, { class: 'button primary', 'data-start': 'quiet' })])));
+    frame.replaceChildren(page);
+    narrationRow.hidden = true;
+    captionBand.hidden = true;
+    everythingButton.hidden = true;
+    updateCounter();
+    page.querySelector<HTMLElement>('h1')!.focus();
+  }
+
+  function showEnd(): void {
+    save();
+    closeAllPanels(false);
+    narrator.load(undefined, undefined, undefined);
+    screen = 'end';
+    stage = null;
+    returnTo = null;
+    document.body.dataset.screen = 'end';
+    document.body.classList.remove('reading');
+    document.title = `${WORDS.endTitle} - ${course.title}`;
+    const page = make('section', { class: 'page end-page', 'aria-labelledby': 'slide-title' },
+      make('h1', { id: 'slide-title', tabindex: '-1' }, WORDS.endTitle),
+      make('p', {}, WORDS.endText));
+    const missing = entries.filter(entry => !entry.slide.extra && !visit.viewed.has(entry.slide.id));
+    if (missing.length) {
+      page.append(make('p', {}, WORDS.notOpened), make('ul', { class: 'not-opened' },
+        ...missing.map(entry => make('li', {}, button(entry.slide.title, { class: 'button link', 'data-go': entry.slide.id })))));
+    }
+    page.append(make('div', { class: 'button-row' }, button(WORDS.lastSlide, { 'data-go': entries[entries.length - 1].slide.id })));
+    frame.replaceChildren(page);
+    narrationRow.hidden = true;
+    captionBand.hidden = true;
+    everythingButton.hidden = true;
+    updateCounter();
+    page.querySelector<HTMLElement>('h1')!.focus();
+  }
+
+  const goTo = (id: string, from: string | null = null) => {
+    const target = entries.findIndex(entry => entry.slide.id === id);
+    if (target >= 0) showSlide(target, { from });
+  };
+
+  // ----- Narration -----
+
+  function captionsFor(narration: LearnerNarration | undefined): readonly Cue[] | undefined {
+    return narration?.captions ? media.get(narration.captions)?.cues : undefined;
+  }
+
+  function loadNarration(): void {
+    const slide = slideNow();
+    narrating = { kind: 'slide' };
+    const narration = slide.narration;
+    const recording = narration?.media ? media.get(narration.media) : undefined;
+    narrator.load(narration, recording, captionsFor(narration), progress.places.get(slide.id) ?? 0);
+    narrationRow.hidden = !recording?.src;
+    showNarration(narrator.state());
+  }
+
+  function timedObjects(): HTMLElement[] {
+    return stage ? [...stage.querySelectorAll<HTMLElement>('[data-cue]')] : [];
+  }
+
+  /** Captions, controls and timed objects follow the recording. Timed objects wait for their sentence only while it plays. */
+  function showNarration(state: NarrationState): void {
+    if (screen !== 'slide') return;
+    playButton.textContent = state.playing ? (narrating.kind === 'panel' ? WORDS.pausePanelNarration : WORDS.pause) : WORDS.play;
+    const duration = Math.max(1, Math.ceil(state.duration));
+    position.max = String(duration);
+    position.value = String(Math.floor(state.time));
+    const valueText = WORDS.positionText(clock(state.time), clock(state.duration));
+    position.setAttribute('aria-valuetext', valueText);
+    timeText.textContent = valueText;
+    const narration = narrating.kind === 'slide' ? slideNow().narration : slideNow().panels.find(panel => narrating.kind === 'panel' && panel.id === narrating.panel)?.narration;
+    const cues = captionsFor(narration);
+    captionBand.hidden = !(settings.captions && state.ready && cues?.length);
+    // A caption shows once the recording has started, and stays while it is paused.
+    const text = state.playing || state.time > 0 ? state.cue?.text ?? '' : '';
+    if (captionBand.dataset.text !== text) {
+      captionBand.dataset.text = text;
+      captionBand.replaceChildren(...text.split('\n').flatMap((line, i) => (i ? [make('br'), line] : [line])));
+    }
+    let waiting = 0;
+    const following = state.playing && narrating.kind === 'slide' && !revealAll && !stage?.classList.contains('is-reading');
+    for (const node of timedObjects()) {
+      const wait = following && Number(node.dataset.cue) - 1 > state.sentence;
+      node.classList.toggle('is-waiting', wait);
+      if (wait) waiting++;
+    }
+    everythingButton.hidden = waiting === 0;
+    if (state.failed) say(WORDS.narrationUnavailable);
+  }
+  narrator.onChange(showNarration);
+
+  async function playOrPause(): Promise<void> {
+    const state = narrator.state();
+    if (state.playing) {
+      narrator.pause();
+      if (narrating.kind === 'slide') narrationChosen = false;
+      return;
+    }
+    narrationChosen = true;
+    await narrator.play();
+  }
+
+  function playPanelNarration(panelId: string): void {
+    const panel = slideNow().panels.find(entry => entry.id === panelId);
+    const narration = panel?.narration;
+    const recording = narration?.media ? media.get(narration.media) : undefined;
+    if (!panel || !recording) { say(WORDS.noRecording); return; }
+    if (narrating.kind === 'panel' && narrating.panel === panelId && narrator.state().playing) { narrator.pause(); return; }
+    save();
+    narrating = { kind: 'panel', panel: panelId };
+    narrator.load(narration, recording, captionsFor(narration));
+    narrationRow.hidden = false;
+    void narrator.play();
+  }
+
+  // ----- Panels and dialogs on the slide -----
+
+  const objectOnSlide = (id: string): SlideObject | undefined => {
+    const slide = slideNow();
+    return slide.objects.find(object => object.id === id) ?? slide.panels.flatMap(panel => panel.objects).find(object => object.id === id);
+  };
+
+  function boxesMeet(a: { x: number; y: number; w: number; h: number }, b: { x: number; y: number; w: number; h: number }): boolean {
+    return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  }
+
+  /** A panel open on the stage covers the objects beneath it; they are set aside until it closes. */
+  function refreshPanels(): void {
+    if (!stage) return;
+    const reading = stage.classList.contains('is-reading');
+    for (const nodes of inertUnder.values()) for (const node of nodes) node.inert = false;
+    inertUnder.clear();
+    const unit = frame.clientWidth / STAGE_UNITS.width;
+    for (const node of stage.querySelectorAll<HTMLElement>('.panel')) {
+      const panel = slideNow().panels.find(entry => entry.id === node.dataset.panel);
+      if (!panel) continue;
+      const open = node instanceof HTMLDialogElement ? node.open : !node.hidden;
+      if (node instanceof HTMLDialogElement && node.open) {
+        // A dialog's size follows the stage it belongs to, in pixels, since it is drawn above the page.
+        node.style.setProperty('--unit', `${unit}px`);
+        const modal = node.matches(':modal');
+        if (reading === modal) {
+          // The view changed while it was open: open it again the way this view shows it.
+          node.close();
+          if (reading) node.show(); else node.showModal();
+          node.querySelector<HTMLElement>('.panel-heading')?.focus();
+        }
+      }
+      if (!open || reading || node instanceof HTMLDialogElement) continue;
+      const covered = [...stage.children].filter((child): child is HTMLElement => {
+        if (!(child instanceof HTMLElement) || child === node || child.classList.contains('panel') || child === openers.get(panel.id)) return false;
+        const object = objectOnSlide(child.dataset.object ?? '');
+        return Boolean(object && boxesMeet(object.box, panel.area));
+      });
+      for (const child of covered) child.inert = true;
+      inertUnder.set(panel.id, covered);
+    }
+  }
+
+  function openPanel(panelId: string, opener: HTMLElement): void {
+    if (!stage) return;
+    const node = stage.querySelector<HTMLElement>(`[data-panel="${panelId}"]`);
+    if (!node) return;
+    closeAllPanels(false, panelId);
+    openers.set(panelId, opener);
+    if (node instanceof HTMLDialogElement) {
+      node.style.setProperty('--unit', `${frame.clientWidth / STAGE_UNITS.width}px`);
+      if (stage.classList.contains('is-reading')) node.show(); else node.showModal();
+    } else {
+      node.hidden = false;
+      opener.setAttribute('aria-expanded', 'true');
+    }
+    refreshPanels();
+    node.querySelector<HTMLElement>('.panel-heading')?.focus();
+    window.requestAnimationFrame(checkFit);
+  }
+
+  function closePanel(node: HTMLElement, returnFocus = true): void {
+    const panelId = node.dataset.panel ?? '';
+    if (node instanceof HTMLDialogElement) { if (node.open) node.close(); }
+    else node.hidden = true;
+    const opener = openers.get(panelId);
+    opener?.setAttribute('aria-expanded', opener.hasAttribute('aria-expanded') ? 'false' : '');
+    if (opener && !opener.hasAttribute('aria-haspopup') && opener.getAttribute('aria-expanded') === '') opener.removeAttribute('aria-expanded');
+    if (narrating.kind === 'panel' && narrating.panel === panelId) loadNarration();
+    refreshPanels();
+    if (returnFocus && opener?.isConnected) opener.focus();
+  }
+
+  function closeAllPanels(returnFocus: boolean, except?: string): void {
+    if (!stage) return;
+    for (const node of stage.querySelectorAll<HTMLElement>('.panel')) {
+      if (node.dataset.panel === except) continue;
+      const open = node instanceof HTMLDialogElement ? node.open : !node.hidden;
+      if (open) closePanel(node, returnFocus);
+    }
+  }
+
+  // ----- What the learner does on a slide -----
+
+  function redrawObject(id: string): void {
+    if (!stage) return;
+    const node = stage.querySelector<HTMLElement>(`[data-object="${id}"]`);
+    const object = objectOnSlide(id);
+    if (!node || !object) return;
+    const inPanel = Boolean(node.closest('.panel'));
+    const context: DrawContext = { course, slide: slideNow(), visit, place: place(), marks: progress.marks, media, site, inert: false };
+    fillObject(node, object, context, inPanel ? 3 : 2);
+  }
+
+  function redrawValues(): void {
+    if (!stage) return;
+    for (const node of stage.querySelectorAll<HTMLElement>('[data-value]')) {
+      node.textContent = valueWords(valueOf(visit, node.dataset.value ?? '', place())) || node.textContent;
+    }
+  }
+
+  function selectObjectButton(node: HTMLElement): void {
+    const object = objectOnSlide(node.dataset.button ?? '');
+    if (!object || object.kind !== 'button') return;
+    const effects = selectButton(object, visit, place());
+    if (marksViewed(object) && !progress.marks.has(object.id)) {
+      progress.marks.add(object.id);
+      redrawObject(object.id);
+      save();
+    }
+    for (const effect of effects) {
+      switch (effect.kind) {
+        case 'open-panel': openPanel(effect.panel, node); break;
+        case 'close-panel': { const panel = node.closest<HTMLElement>('.panel') ?? stage?.querySelector<HTMLElement>('.panel:not([hidden])'); if (panel) closePanel(panel); break; }
+        case 'go-to': goTo(effect.slide, slideNow().id); return;
+        case 'end': showEnd(); return;
+        case 'show': { const shown = stage?.querySelector<HTMLElement>(`[data-object="${effect.object}"]`); if (shown) shown.hidden = false; break; }
+        case 'look': redrawObject(effect.object); break;
+        case 'value': redrawValues(); break;
+        case 'play-narration': narrationChosen = true; if (narrating.kind !== 'slide') loadNarration(); void narrator.play(); break;
+      }
+    }
+    window.requestAnimationFrame(checkFit);
+  }
+
+  function turnCard(node: HTMLButtonElement): void {
+    const back = document.getElementById(node.getAttribute('aria-controls') ?? '');
+    if (!back) return;
+    const open = node.getAttribute('aria-expanded') !== 'true';
+    node.setAttribute('aria-expanded', String(open));
+    back.hidden = !open;
+    const id = node.dataset.card ?? '';
+    if (open && !progress.marks.has(id)) {
+      progress.marks.add(id);
+      node.classList.add('is-viewed');
+      node.append(make('span', { class: 'viewed-mark' }, WORDS.viewed));
+      save();
+    }
+    window.requestAnimationFrame(checkFit);
+  }
+
+  function setFeedback(id: string, verdict: string, words: string | undefined): void {
+    const node = document.getElementById(`feedback-${id}`);
+    if (!node) return;
+    node.replaceChildren(...(verdict ? [make('strong', {}, `${verdict}.`), ' '] : []), words ?? '');
+    node.hidden = !verdict && !words;
+  }
+
+  /** Feedback in place, nothing scored: each answer says whether it fits and why. */
+  function checkQuestion(node: HTMLElement, showAll: boolean): void {
+    const object = objectOnSlide(node.dataset.question ?? '');
+    if (!object || object.kind !== 'question') return;
+    const question = object.question;
+    const note = node.querySelector<HTMLElement>('.q-note')!;
+    const showButton = node.querySelector<HTMLElement>('.q-show')!;
+    let message = '';
+    if (question.type === 'sort') {
+      const answers = question.items.map(item => ({ item, group: node.querySelector<HTMLSelectElement>(`select[data-item="${item.id}"]`)?.value ?? '' }));
+      if (!showAll && answers.every(answer => !answer.group)) { message = WORDS.sortFirst; }
+      else {
+        for (const { item, group } of answers) {
+          const right = question.groups.find(entry => entry.id === item.group)?.name ?? '';
+          if (showAll) {
+            const select = node.querySelector<HTMLSelectElement>(`select[data-item="${item.id}"]`);
+            if (select) select.value = item.group;
+            setFeedback(item.id, WORDS.fits, [WORDS.belongsIn(right), item.feedback].filter(Boolean).join(' '));
+          } else if (group) {
+            setFeedback(item.id, group === item.group ? WORDS.fits : WORDS.notFit, group === item.group ? item.feedback : [WORDS.belongsIn(right), item.feedback].filter(Boolean).join(' '));
+          } else setFeedback(item.id, '', undefined);
+        }
+        showButton.hidden = showAll || answers.every(answer => answer.group === answer.item.group);
+      }
+    } else {
+      const chosen = question.choices.filter(choice => node.querySelector<HTMLInputElement>(`input[value="${choice.id}"]`)?.checked);
+      const anyFit = question.choices.some(choice => choice.fits);
+      if (!showAll && !chosen.length) { message = WORDS.chooseFirst; }
+      else {
+        for (const choice of question.choices) {
+          const picked = chosen.includes(choice);
+          if (showAll && choice.fits) {
+            const input = node.querySelector<HTMLInputElement>(`input[value="${choice.id}"]`);
+            if (input) input.checked = true;
+            setFeedback(choice.id, WORDS.fits, choice.feedback);
+          } else if (picked) setFeedback(choice.id, anyFit ? (choice.fits ? WORDS.fits : WORDS.notFit) : '', choice.feedback);
+          else if (!showAll) setFeedback(choice.id, '', undefined);
+        }
+        const missed = question.choices.some(choice => choice.fits && !chosen.includes(choice));
+        showButton.hidden = showAll || !anyFit || !missed;
+        if (!showAll && question.type === 'choose-all' && missed && chosen.some(choice => choice.fits)) message = WORDS.alsoFits;
+      }
+    }
+    note.textContent = message;
+    note.hidden = !message;
+    say(message || (showAll ? WORDS.theAnswer : WORDS.check));
+    if (showAll) node.querySelector<HTMLElement>('input,select')?.focus();
+    window.requestAnimationFrame(checkFit);
+  }
+
+  area.addEventListener('click', event => {
+    const target = (event.target as HTMLElement).closest<HTMLElement>('button');
+    if (!target || !area.contains(target)) return;
+    if (target.dataset.start) {
+      const choice = target.dataset.start;
+      if (choice === 'narration') narrationChosen = true;
+      if (choice === 'over') { progress.at = ''; showSlide(0); return; }
+      if (choice === 'continue') { const saved = entries.findIndex(entry => entry.slide.id === progress.at); showSlide(Math.max(0, saved)); return; }
+      showSlide(0);
+      return;
+    }
+    if (target.dataset.go) { goTo(target.dataset.go); return; }
+    if (target.dataset.button) { selectObjectButton(target); return; }
+    if (target.dataset.card) { turnCard(target as HTMLButtonElement); return; }
+    if (target.dataset.close) { const panel = target.closest<HTMLElement>('.panel'); if (panel) closePanel(panel); return; }
+    if (target.dataset.panelPlay) { playPanelNarration(target.dataset.panelPlay); return; }
+    if (target.classList.contains('q-check')) { checkQuestion(target.closest<HTMLElement>('.o-question')!, false); return; }
+    if (target.classList.contains('q-show')) { checkQuestion(target.closest<HTMLElement>('.o-question')!, true); return; }
+  });
+
+  // Esc closes the panel the focus is in, and a dialog's own Esc returns focus to its opener.
+  area.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const panel = (event.target as HTMLElement).closest<HTMLElement>('.panel');
+    if (!panel) return;
+    event.preventDefault();
+    closePanel(panel);
+  });
+  area.addEventListener('cancel', event => {
+    const panel = (event.target as HTMLElement).closest?.('.panel') as HTMLElement | null;
+    if (!panel) return;
+    event.preventDefault();
+    closePanel(panel);
+  }, true);
+
+  // ----- Controls -----
+
+  previousButton.addEventListener('click', () => {
+    if (screen === 'end') { showSlide(entries.length - 1); return; }
+    if (screen === 'slide' && current === 0) { showStart(); return; }
+    showSlide(current - 1);
+  });
+  nextButton.addEventListener('click', () => {
+    if (screen === 'start') { showSlide(0); return; }
+    if (current >= entries.length - 1) { showEnd(); return; }
+    showSlide(current + 1);
+  });
+  backButton.addEventListener('click', () => { if (returnTo) goTo(returnTo); });
+  playButton.addEventListener('click', () => { void playOrPause(); });
+  restartButton.addEventListener('click', () => { narrationChosen = true; narrator.restart(); });
+  position.addEventListener('input', () => narrator.seek(Number(position.value)));
+  captionsButton.addEventListener('click', () => {
+    settings.captions = !settings.captions;
+    applySettings();
+    for (const video of stage?.querySelectorAll('video') ?? []) for (const track of video.textTracks) track.mode = settings.captions ? 'showing' : 'hidden';
+    showNarration(narrator.state());
+    say(settings.captions ? WORDS.captionsOn : WORDS.captionsOff);
+  });
+  everythingButton.addEventListener('click', () => {
+    revealAll = true;
+    showNarration(narrator.state());
+    stage?.querySelector<HTMLElement>('#slide-title')?.focus();
+  });
+  viewButton.addEventListener('click', () => {
+    const reading = stage?.classList.contains('is-reading');
+    settings.reading = reading ? 'auto' : 'on';
+    if (reading) overflowing = false;
+    applySettings();
+    applyView();
+    say(stage?.classList.contains('is-reading') ? WORDS.readingOn : WORDS.slideOn);
+    window.requestAnimationFrame(checkFit);
+  });
+
+  // Contents: every slide by section, the current one marked, viewed ones saying so.
+  contentsButton.addEventListener('click', () => {
+    const { body } = dialogs.get('contents')!;
+    const nav = make('nav', { 'aria-label': WORDS.contents });
+    for (const section of course.sections) {
+      nav.append(make('h3', {}, section.title), make('ol', { class: 'contents-list' }, ...section.slides.map(slide => {
+        const at = entries.findIndex(entry => entry.slide === slide);
+        const here = screen === 'slide' && at === current;
+        return make('li', {}, make('button', { type: 'button', class: 'contents-item', 'data-contents': slide.id, 'aria-current': here ? 'page' : undefined },
+          make('span', { class: 'contents-number' }, `${at + 1}.`), ' ', make('span', {}, slide.title),
+          visit.viewed.has(slide.id) ? make('span', { class: 'viewed-mark' }, WORDS.viewed) : ''));
+      })));
+    }
+    body.replaceChildren(nav);
+    openDialog('contents', contentsButton);
+  });
+  dialogs.get('contents')!.body.addEventListener('click', event => {
+    const target = (event.target as HTMLElement).closest<HTMLElement>('[data-contents]');
+    if (!target) return;
+    dialogs.get('contents')!.node.close();
+    goTo(target.dataset.contents ?? '');
+  });
+
+  // Settings: changes apply at once and are kept in this browser.
+  settingsButton.addEventListener('click', () => {
+    const { body } = dialogs.get('settings')!;
+    const radios = (name: string, legend: string, options: [string, string][], current: string, hint?: string) => make('fieldset', { class: 'setting' },
+      make('legend', {}, legend),
+      hint ? make('p', { class: 'hint', id: `${name}-hint` }, hint) : '',
+      ...options.map(([value, label]) => make('div', { class: 'choice' },
+        make('input', { type: 'radio', name, id: `${name}-${value}`, value, checked: value === current, 'aria-describedby': hint ? `${name}-hint` : undefined }),
+        make('label', { for: `${name}-${value}` }, label))));
+    const box = (name: keyof PlayerSettings, label: string) => make('div', { class: 'choice' },
+      make('input', { type: 'checkbox', id: `setting-${name}`, name, checked: Boolean(settings[name]) }),
+      make('label', { for: `setting-${name}` }, label));
+    body.replaceChildren(make('form', { class: 'settings-form' },
+      radios('textSize', WORDS.textSize, [['100', '100%'], ['125', '125%'], ['150', '150%'], ['200', '200%']], String(settings.textSize), WORDS.textSizeHint),
+      radios('reading', WORDS.readingSetting, [['auto', WORDS.automatic], ['on', WORDS.on]], settings.reading),
+      make('fieldset', { class: 'setting' }, make('legend', {}, WORDS.narration), box('narrateEach', WORDS.narrateEach), box('captions', WORDS.captionsSetting), box('reduceMotion', WORDS.reduceMotion)),
+      radios('captionSize', WORDS.captionSize, (['normal', 'large', 'larger'] as const).map(size => [size, WORDS.captionSizes[size]]), settings.captionSize)));
+    openDialog('settings', settingsButton);
+  });
+  dialogs.get('settings')!.body.addEventListener('change', event => {
+    const input = event.target as HTMLInputElement;
+    if (input.name === 'textSize') settings.textSize = Number(input.value) as PlayerSettings['textSize'];
+    else if (input.name === 'reading') settings.reading = input.value === 'on' ? 'on' : 'auto';
+    else if (input.name === 'captionSize') settings.captionSize = input.value as PlayerSettings['captionSize'];
+    else if (input.name === 'narrateEach' || input.name === 'captions' || input.name === 'reduceMotion') settings[input.name] = input.checked;
+    applySettings();
+    overflowing = false;
+    if (applyView()) say(stage?.classList.contains('is-reading') ? WORDS.readingOn : WORDS.slideOn);
+    if (input.name === 'captions') showNarration(narrator.state());
+    window.requestAnimationFrame(checkFit);
+  });
+
+  // More: downloads, and every slide's narration as text.
+  moreButton.addEventListener('click', () => {
+    const { body } = dialogs.get('more')!;
+    const downloads = course.downloads.map(download => {
+      const item = media.get(download.media);
+      const kind = item ? WORDS.fileKinds[item.type] ?? '' : '';
+      return make('li', {}, make('a', { href: item?.src ?? '', download: true }, download.title), item ? ` (${[kind, WORDS.fileSize(item.bytes)].filter(Boolean).join(', ')})` : '');
+    });
+    const transcripts = make('details', { class: 'transcripts' }, make('summary', {}, WORDS.transcripts),
+      ...course.sections.flatMap(section => [make('h4', {}, section.title), ...section.slides.filter(slide => slide.narration).map(slide =>
+        make('div', { class: 'transcript' }, make('h5', {}, slide.title), ...slide.narration!.script.split(/\n\s*\n/).map(text => make('p', {}, text))))]));
+    body.replaceChildren(
+      make('h3', {}, WORDS.downloads),
+      downloads.length ? make('ul', { class: 'downloads' }, ...downloads) : make('p', {}, WORDS.noDownloads),
+      transcripts);
+    openDialog('more', moreButton);
+  });
+
+  // Slide text: the whole narration script for this slide, its panels and its clips.
+  slideTextButton.addEventListener('click', () => {
+    const { body, heading } = dialogs.get('slide-text')!;
+    const slide = slideNow();
+    heading.textContent = WORDS.slideTextOf(slide.title);
+    const paragraphs = (script: string) => script.split(/\n\s*\n/).map(text => make('p', {}, text));
+    const parts: Node[] = [];
+    if (slide.narration) parts.push(...paragraphs(slide.narration.script), ...(slide.narration.note ? [make('p', { class: 'note' }, slide.narration.note)] : []));
+    for (const panel of slide.panels) if (panel.narration) parts.push(make('h3', {}, panel.heading), ...paragraphs(panel.narration.script));
+    for (const object of slide.objects) {
+      const item = object.kind === 'video' ? media.get(object.media) : undefined;
+      if (item?.transcript) parts.push(make('h3', {}, WORDS.clipWords), ...item.transcript.map(text => make('p', {}, text)));
+    }
+    body.replaceChildren(...(parts.length ? parts : [make('p', {}, WORDS.wordsForSlide)]));
+    openDialog('slide-text', slideTextButton);
+  });
+
+  // ----- Leaving -----
+
+  if (notRecording && notice) { notice.textContent = WORDS.notRecording; notice.hidden = false; }
+  if (exitButton && store.kind === 'learning-system') {
+    exitButton.hidden = false;
+    exitButton.addEventListener('click', () => {
+      narrator.pause();
+      save();
+      const confirmed = store.finish();
+      finished = true;
+      exitButton.hidden = true;
+      for (const [, entry] of dialogs) if (entry.node.open) entry.node.close();
+      main.replaceChildren(make('section', { class: 'page exit-page', 'aria-labelledby': 'exit-heading' },
+        make('h1', { id: 'exit-heading', tabindex: '-1' }, confirmed ? WORDS.savedTitle : WORDS.unsavedTitle),
+        make('p', {}, confirmed ? WORDS.savedText : WORDS.unsavedText)));
+      main.querySelector<HTMLElement>('h1')!.focus();
+    });
+  }
+  window.addEventListener('pagehide', () => { save(); if (!finished && store.kind === 'learning-system') { finished = true; store.finish(); } });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); });
+
+  applySettings();
+  showStart();
+}
+
+if (document.body?.hasAttribute('data-slide-player') && window.SLIDE_COURSE) startPlayer();

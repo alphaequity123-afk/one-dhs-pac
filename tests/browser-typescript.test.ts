@@ -32,6 +32,11 @@ describe("browser scripts in TypeScript", () => {
       "/equity-toolkit-player/brief-pages.js",
       "/essentials/app.js",
       "/essentials/guides.js",
+      "/slide-player/app.js",
+      "/slide-player/engine.js",
+      "/slide-player/media.js",
+      "/slide-player/saving.js",
+      "/slide-player/wording.js",
     ]);
     const pages = [
       readFileSync("public/equity-analysis/index.html", "utf8"),
@@ -40,6 +45,8 @@ describe("browser scripts in TypeScript", () => {
       readFileSync("components/ask-voice.tsx", "utf8"),
       // A copied course loads its scripts from beside its page (scripts/courses/package/page.ts).
       readFileSync("scripts/courses/package/page.ts", "utf8").replaceAll('"course-copy/', '"/course-copy/'),
+      // So does a slide course (scripts/slides/page.ts).
+      readFileSync("scripts/slides/page.ts", "utf8").replaceAll('"slide-player/', '"/slide-player/'),
     ].join("\n");
     for (const path of served) expect(pages, path).toContain(`"${path}"`);
   });
