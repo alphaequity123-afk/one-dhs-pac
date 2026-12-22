@@ -18,10 +18,12 @@ describe("browser scripts in TypeScript", () => {
       "/equity-toolkit-player/app.js",
       "/essentials/app.js",
       "/essentials/guides.js",
+      "/slide-courses/shell.js",
     ]);
     const pages = [
       readFileSync("public/equity-toolkit-player/index.html", "utf8"),
       readFileSync("lib/essentials/render.ts", "utf8"),
+      readFileSync("public/slide-courses/cultural-humility/page.html", "utf8"),
       readFileSync("components/ask-voice.tsx", "utf8"),
     ].join("\n");
     for (const path of served) expect(pages, path).toContain(`"${path}"`);

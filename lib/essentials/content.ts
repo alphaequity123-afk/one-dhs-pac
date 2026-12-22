@@ -26,6 +26,8 @@ export const navigation: [View, string][] = [
 export const recordings = [
   ["Watch the step-by-step demonstrations", "/user-guide#demonstrations-title"],
   ["Audio library and podcasts", "/audio-library"],
+  ["Cultural Humility course", "/learn/cultural-humility"],
+  ["DHS Equity Analysis Toolkit course", "/learn/equity-toolkit/course"],
   ["Assertive communication", "/trainings/assertive-communication"],
   ["Cultural humility", "/trainings/cultural-humility"],
   ["Psychological safety", "/trainings/psychological-safety"],

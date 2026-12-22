@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { SLIDE_COURSES } from "@/lib/courses/slides";
 import { currentUnit } from "@/lib/unit";
 
 // The owner's DHS Equity Analysis Toolkit player (course, cultural briefs and the six-step analysis tool) replaced the
@@ -42,6 +43,18 @@ addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&toAsk(e.target
 const START_LINK = '<a href="/work#start-decision">Find your starting point</a>';
 const TRACKS = new Set(["full", "scan"]);
 const PLAYER_SCRIPT = '<script src="/equity-toolkit-player/app.js"></script>';
+
+/**
+ * The course is the narrated slide course (owner, 2026-12-22; lib/courses/slides.ts). The analysis tool and the
+ * cultural briefs stay on this page; its course addresses (no step, #overview, #lesson-6) open the slides instead.
+ */
+const COURSE = SLIDE_COURSES.toolkit.path;
+const COURSE_TAB = '<a id="course-tab" href="#overview">Course</a>';
+const TO_COURSE = `<script>(()=>{"use strict";
+const lesson=()=>/^(#overview|#lesson-\\d+)?$/.test(location.hash),open=()=>location.replace("${COURSE}"+(location.hash==="#overview"?"":location.hash));
+if(lesson()){document.documentElement.hidden=true;open()}
+addEventListener("hashchange",e=>{if(lesson()){e.stopImmediatePropagation();open()}});})();</script>`;
+
 const trackScript = (track: "full" | "scan") => `<script>try{const k="dhs-toolkit-player-v1",s=JSON.parse(localStorage.getItem(k)||"{}");s.mode="${track}";localStorage.setItem(k,JSON.stringify(s))}catch{}</script>`;
 
 export async function GET(request?: Request) {
@@ -53,7 +66,8 @@ export async function GET(request?: Request) {
     .replace(PRIVATE_BADGE, `<a class="private" href="/learn" aria-label="Back to ${unit.short} Learn">${unit.short} · Learn</a>`)
     .replace('<meta name="robots" content="noindex,nofollow">', "")
     .replace(NAV_END, NAV_END.replace("</nav>", `<a href="/ask">Ask</a>${START_LINK}</nav>`))
-    .replace(PLAYER_SCRIPT, track ? trackScript(track) + PLAYER_SCRIPT : PLAYER_SCRIPT)
+    .replace(COURSE_TAB, COURSE_TAB.replace("#overview", COURSE))
+    .replace(PLAYER_SCRIPT, TO_COURSE + (track ? trackScript(track) : "") + PLAYER_SCRIPT)
     .replace("</body>", `${ASK_HANDOFF}</body>`);
   return new Response(html, {
     headers: {

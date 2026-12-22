@@ -1,0 +1,40 @@
+/*
+ * What the application adds round a narrated slide course (lib/courses/slides.ts): an address for each lesson, the
+ * analysis step that goes with the lesson on screen, and the page for Ask. The course itself is player.js.
+ */
+(() => {
+"use strict";
+const {go, cur} = window.PLAYER, lessons = window.COURSE.lessons;
+/** The step of the analysis tool each Toolkit lesson is about, as the lessons before these slides linked them. */
+const STEP = [1, 1, 1, 1, 2, 3, 4, 4, 5, 5, 5, 6, 6, 1];
+
+function open() {
+  const n = Number(/^#lesson-(\d+)$/.exec(location.hash)?.[1]);
+  if (!n) return;
+  const lesson = lessons[Math.min(lessons.length, n) - 1];
+  if (cur().L !== lesson) go(lesson.start);
+}
+function follow() {
+  const at = lessons.findIndex(l => l === cur().L), hash = at < 0 ? "" : `#lesson-${at + 1}`;
+  if (location.hash !== hash) history.replaceState(null, "", location.pathname + location.search + hash);
+  for (const a of document.querySelectorAll<HTMLAnchorElement>("[data-analysis]")) a.href = `/learn/equity-toolkit#analysis-${STEP[at] ?? 1}`;
+}
+open();
+follow();
+addEventListener("hashchange", open);
+new MutationObserver(follow).observe(document.getElementById("stage")!, {childList: true});
+
+/** Keeps the slide on screen for the Ask page, as lib/ask/screen-context.ts does elsewhere: this tab only, never anything typed. */
+const ID = /\b\d{3}-\d{2}-\d{4}\b|\b(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b|[\w.+-]+@[\w-]+\.[\w.]+/;
+const clean = (t: string | null | undefined, m: number) => (t || "").replace(/\s+/g, " ").trim().slice(0, m);
+function keep() {
+  const copy = document.querySelector("#slide .layout")!.cloneNode(true) as HTMLElement;
+  copy.querySelectorAll("input,textarea,select,button,[hidden],[aria-hidden='true']").forEach(n => n.remove());
+  copy.querySelectorAll("p,li,h1,h2,h3,div,section,span").forEach(n => n.after(" "));
+  const lesson = cur().L?.title;
+  const screen = {path: location.pathname, title: clean((lesson ? lesson + " · " : "") + document.title, 300), text: clean(copy.textContent, 24000) || undefined};
+  if (ID.test(screen.title + "\n" + (screen.text || ""))) return;
+  try { sessionStorage.setItem("ask-last-screen", JSON.stringify({at: Date.now(), screen})); } catch {}
+}
+for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href="/ask"]')) a.addEventListener("click", keep);
+})();

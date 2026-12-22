@@ -22,7 +22,7 @@ export type StaticCacheRule = { source: string; value: string };
 export const STATIC_CACHE_RULES: StaticCacheRule[] = [
   { source: "/:file((?:fonts/.*|(?:essentials|equity-analysis)/.*\\.woff2?))", value: FONT },
   { source: "/:file((?:images|videos|brief-video|guide-videos|ask-voice|learning-media|captions)/.*)", value: MEDIA },
-  { source: `/:file((?:essentials|equity-analysis|learning|learning-pilots|audio)/.*\\.${MEDIA_FILE})`, value: MEDIA },
+  { source: `/:file((?:essentials|equity-analysis|learning|learning-pilots|audio|slide-courses)/.*\\.${MEDIA_FILE})`, value: MEDIA },
   { source: "/favicon.ico", value: MEDIA },
   { source: "/:file((?:essentials|equity-analysis)/.*\\.(?:css|js))", value: CODE },
 ];
