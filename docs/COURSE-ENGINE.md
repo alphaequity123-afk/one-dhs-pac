@@ -89,8 +89,9 @@ In TrainLink, set the course to be complete when its status is completed, with n
 
 ## Writing a course
 
-Courses are written in the course builder, `/learn/course-builder` ([COURSE-BUILDER.md](COURSE-BUILDER.md)). It saves a
-course file, and the export takes that file as it is (above).
+Courses are written in the course builder, `/learn/course-builder` ([COURSE-BUILDER.md](COURSE-BUILDER.md)). It keeps
+several courses and their versions in the author's browser, and saves each as a course file; the export takes that file
+as it is (above).
 
 Still to decide:
 
