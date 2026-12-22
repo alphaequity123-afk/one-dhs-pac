@@ -61,7 +61,7 @@ function BlockCard({ lesson, entry, index, count, onDelete }: { lesson: DraftLes
   }
   function duplicate() {
     const result = edit({ type: "duplicateBlock", lesson: lesson.id, block: entry.key });
-    say(result.ok ? `${kind.name} duplicated. The copy is block ${number + 1}.` : result.message);
+    say(result.ok ? `${kind.name} duplicated. The copy is block ${number + 1}.${entry.block.kind === "image" ? " Choose a photograph for it: each can be used once in a course." : ""}` : result.message);
     const copy = result.ok ? result.draft.course.lessons.find(l => l.id === lesson.id)?.blocks[index + 1] : undefined;
     if (copy) focusSoon(`#${blockId(copy.key)}`);
   }

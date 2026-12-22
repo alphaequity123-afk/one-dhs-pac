@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import type { Target } from "@/lib/courses/builder/draft";
-import { carriedParts } from "@/lib/courses/builder/draft";
+import { carriedParts, STARTER } from "@/lib/courses/builder/draft";
 import { focusSoon, useBuilder } from "./context";
 import { Count, Items, Parts, PhotoField, Words } from "./fields";
 import type { Field } from "@/lib/courses/builder/kinds";
@@ -10,7 +10,7 @@ import type { Field } from "@/lib/courses/builder/kinds";
 const COURSE: Target = { at: "course" };
 const SOURCES: Field[] = [{
   type: "list", key: "sources", label: "Sources and further reading", item: "Source", min: 0,
-  starter: () => ({ title: "Name of the source", href: "https://", note: "Say what a person will find there." }),
+  starter: () => ({ title: STARTER.sourceTitle, href: "/learn", note: STARTER.sourceNote }),
   fields: [
     { type: "line", key: "title", label: "Name of the source" },
     { type: "address", key: "href", label: "Address", help: "An address on this site, starting with /, or a full address starting with https://." },

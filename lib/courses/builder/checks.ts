@@ -58,7 +58,7 @@ export function checks(draft: Draft, media?: Media, measured: Record<string, Con
   const add = (rule: Rule, message: string, where: string, lesson?: string, block?: string) =>
     found.push({ id: `${rule}:${lesson ?? "course"}:${block ?? ""}:${found.length}`, rule, message, where, lesson, block });
 
-  if ([course.summary, ...course.description, ...course.outcomes].some(isStarter)) add("empty", "The course details still have starter words.", "Course details");
+  if ([course.summary, ...course.description, ...course.outcomes, ...course.sources.flatMap(source => [source.title, source.note])].some(isStarter)) add("empty", "The course details still have starter words.", "Course details");
   if (draft.cover && (isStarter(draft.cover.alt) || draft.cover.alt.trim().length < 12)) add("description", "The cover photograph needs a description of what it shows.", "Course details");
   if (draft.cover && known && !known.photos.has(draft.cover.base)) add("file", "The cover photograph's file is not in the application yet.", "Course details");
 

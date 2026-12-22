@@ -90,12 +90,13 @@ function Preview({ draft, place, version }: { draft: Draft; place: Place; versio
 }
 
 /** The checks, as a plain list. Each one goes to the place it is about. */
-function Checks({ list, measuring, onGo }: { list: Check[]; measuring: boolean; onGo: (check: Check) => void }) {
+function Checks({ list, measuring, unmeasured, onGo }: { list: Check[]; measuring: boolean; unmeasured: string[]; onGo: (check: Check) => void }) {
   const rules = [...new Set(list.map(item => item.rule))] as Rule[];
   return <section className="cb-checks" aria-labelledby="cb-checks-title">
     <h2 id="cb-checks-title">Checks</h2>
-    <p>{summary(list)} The course can be saved at any time; these are the gaps a learner would meet.</p>
+    <p>{list.length || !(measuring || unmeasured.length) ? summary(list) : "Nothing else to look at so far."} The course can be saved at any time; these are the gaps a learner would meet.</p>
     {measuring ? <p className="cb-help" role="status">Measuring the contrast of blocks with a coloured background…</p> : null}
+    {unmeasured.length ? <p>Contrast could not be measured in {unmeasured.join("; ")}. Open another view and come back here to try again.</p> : null}
     {rules.map(rule => <section key={rule} aria-labelledby={`cb-rule-${rule}`}>
       <h3 id={`cb-rule-${rule}`}>{RULE_NAME[rule]} ({list.filter(item => item.rule === rule).length})</h3>
       <ul>
@@ -123,7 +124,7 @@ export function CourseBuilder({ media }: { media: Media }) {
   const [publishing, setPublishing] = useState(false);
   const [newTitle, setNewTitle] = useState("");
   const [version, setVersion] = useState(0);
-  const [measured, setMeasured] = useState<Record<string, { signature: string; failures: ContrastFinding[] }>>({});
+  const [measured, setMeasured] = useState<Record<string, { signature: string; failures: ContrastFinding[]; failed?: boolean }>>({});
   const [measure, setMeasure] = useState<{ lesson: string; index: number; token: number; signature: string } | null>(null);
   const latest = useRef<History | null>(null);
   const publish = useRef<HTMLDialogElement>(null);
@@ -160,13 +161,16 @@ export function CourseBuilder({ media }: { media: Media }) {
   // Keep the draft in this browser a moment after each change.
   useEffect(() => {
     if (!ready || !draft) return;
-    const timer = setTimeout(() => {
+    const keep = () => {
       try {
         storage.setItem(KEY, JSON.stringify({ file: toFile(draft), openedOrder: draft.openedOrder }));
         setSaved(storage.shared ? "This device does not keep drafts between visits. Download the course file to keep your work." : `Draft kept in this browser at ${clock()}.`);
       } catch { setSaved("This browser could not keep the draft. Download the course file to keep your work."); }
-    }, 400);
-    return () => clearTimeout(timer);
+    };
+    const timer = setTimeout(keep, 400);
+    // Leaving the page straight after a change keeps it too.
+    window.addEventListener("pagehide", keep);
+    return () => { clearTimeout(timer); window.removeEventListener("pagehide", keep); };
   }, [draft, ready, storage]);
 
   // The preview asks this page for the course when it loads (lib/courses/builder/preview.ts).
@@ -181,7 +185,7 @@ export function CourseBuilder({ media }: { media: Media }) {
     const result = apply(now.draft, action);
     if (result.refused) return { ok: false, message: result.refused, draft: now.draft };
     // Typing in one place is one step to undo, not one for every letter.
-    const merge = action.type === "set" || action.type === "renameSection" ? JSON.stringify([action.type, "target" in action ? action.target : "", "path" in action ? action.path : action.index]) : "";
+    const merge = action.type === "cover" ? JSON.stringify(["cover", action.photo?.base, action.photo?.focus]) : action.type === "set" || action.type === "renameSection" ? JSON.stringify([action.type, "target" in action ? action.target : "", "path" in action ? action.path : action.index]) : "";
     const time = Date.now();
     const joins = merge !== "" && merge === now.merge && time - now.at < 3000;
     const next: History = { draft: result.draft, past: joins ? now.past : [...now.past.slice(-49), now.draft], future: [], merge, at: time };
@@ -201,6 +205,8 @@ export function CourseBuilder({ media }: { media: Media }) {
       : { draft: target, past: [...now.past, now.draft], future: now.future.slice(0, -1), merge: "", at: 0 };
     latest.current = next; setHistory(next);
     if (place !== "course" && !target.course.lessons.some(lesson => lesson.id === place)) setPlace("course");
+    // The preview draws the course once, when it opens, so it starts again to show the change.
+    if (view === "preview") setVersion(n => n + 1);
     say(back ? "Undone." : "Redone.");
   }
 
@@ -224,14 +230,14 @@ export function CourseBuilder({ media }: { media: Media }) {
   }, [draft, measured, measure]);
   useEffect(() => {
     if (!measure) return;
-    const done = (failures: ContrastFinding[]) => { setMeasured(all => ({ ...all, [measure.lesson]: { signature: measure.signature, failures } })); setMeasure(null); };
+    const done = (failures: ContrastFinding[], failed = false) => { setMeasured(all => ({ ...all, [measure.lesson]: { signature: measure.signature, failures, failed } })); setMeasure(null); };
     const hear = (event: MessageEvent) => {
       const data = event.data as { type?: string; token?: string; failures?: ContrastFinding[] } | null;
       if (event.origin === location.origin && data?.type === "course-builder-contrast" && data.token === String(measure.token)) done(data.failures ?? []);
     };
     window.addEventListener("message", hear);
-    // A lesson that cannot be measured is left without findings instead of holding the rest up.
-    const timer = setTimeout(() => done([]), 12000);
+    // A lesson that cannot be measured is named in the checks list as not measured, and does not hold the rest up.
+    const timer = setTimeout(() => done([], true), 12000);
     return () => { window.removeEventListener("message", hear); clearTimeout(timer); };
   }, [measure]);
 
@@ -245,6 +251,7 @@ export function CourseBuilder({ media }: { media: Media }) {
   function go(next: Place) { setPlace(next); setView("write"); focusSoon(next === "course" ? "#cb-main" : "#cb-main"); }
   function show(next: View) {
     if (next === "preview") setVersion(n => n + 1);
+    if (next === "checks") setMeasured(all => Object.fromEntries(Object.entries(all).filter(([, item]) => !item.failed)));
     setView(next);
     focusSoon("#cb-main");
   }
@@ -326,6 +333,8 @@ export function CourseBuilder({ media }: { media: Media }) {
   </div>;
 
   const lessons = draft.course.lessons;
+  const waiting = lessons.some(lesson => lesson.blocks.some(entry => entry.background !== "white") && measured[lesson.id]?.signature !== JSON.stringify(lesson.blocks));
+  const unmeasured = lessons.flatMap((lesson, i) => measured[lesson.id]?.failed ? [`lesson ${i + 1}, ${lesson.title}`] : []);
   const lessonIndex = lessons.findIndex(lesson => lesson.id === place);
   const current = lessonIndex >= 0 ? lessons[lessonIndex] : null;
   const views: { id: View; name: string }[] = [{ id: "write", name: "Write" }, { id: "preview", name: "Preview" }, { id: "checks", name: `Checks (${list.length})` }];
@@ -371,7 +380,7 @@ export function CourseBuilder({ media }: { media: Media }) {
           {view === "write" && !current ? <Outline onOpen={go} onDelete={deleteLesson} /> : null}
           {view === "write" && current ? <LessonEditor key={current.id} lesson={current} number={lessonIndex + 1} total={lessons.length} /> : null}
           {view === "preview" ? <Preview draft={draft} place={place} version={version} /> : null}
-          {view === "checks" ? <Checks list={list} measuring={Boolean(measure)} onGo={goToCheck} /> : null}
+          {view === "checks" ? <Checks list={list} measuring={waiting} unmeasured={unmeasured} onGo={goToCheck} /> : null}
         </div>
       </div>
 
@@ -380,7 +389,7 @@ export function CourseBuilder({ media }: { media: Media }) {
       <dialog ref={publish} className="cb-dialog" aria-labelledby="cb-publish-title" onClose={() => setPublishing(false)}>
         <h2 id="cb-publish-title">Publish</h2>
         <p>Publishing makes two things from a finished course: a web copy that opens in a browser, and a SCORM file for a learning management system. Both come from the export step, which is being built separately and is not part of the builder yet.</p>
-        <p>What the builder gives that step is the course file. {list.length ? `The checks list has ${list.length} ${list.length === 1 ? "thing" : "things"} to look at first.` : "Every check passes."}</p>
+        <p>What the builder gives that step is the course file. {list.length ? `The checks list has ${list.length} ${list.length === 1 ? "thing" : "things"} to look at first.` : waiting || unmeasured.length ? "Open the checks first: contrast is still to be measured." : "Every check passes."}</p>
         <div className="cb-row">
           <button type="button" className="cb-small cb-strong" onClick={() => { download(); setPublishing(false); }}>Download the course file</button>
           <button type="button" className="cb-small" onClick={() => { setPublishing(false); show("checks"); }}>Open the checks</button>

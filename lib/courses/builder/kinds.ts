@@ -89,7 +89,7 @@ export const KINDS: KindEntry[] = [
     { type: "line", key: "step", label: "Heading", look: "heading" }, { type: "area", key: "text", label: "What to do there" },
     { type: "line", key: "tool", label: "Name of the tool" }, { type: "number", key: "toolStep", label: "Step of the tool it opens (1 to 6)", min: 1, max: 6 },
     { type: "address", key: "href", label: "Address of the tool", help: ANY },
-    { type: "list", key: "also", label: "Other links", item: "Link", min: 0, starter: () => ({ label: "Name of the link", href: "/learn" }), fields: [
+    { type: "list", key: "also", label: "Other links", item: "Link", min: 0, starter: () => ({ label: STARTER.linkLabel, href: "/learn" }), fields: [
       { type: "line", key: "label", label: "Words of the link" }, { type: "address", key: "href", label: "Address", help: ANY }] }] },
   { kind: "credit", name: "Credit line", about: "A line that credits someone else's work, with links.", group: "Moving on", fields: [
     { type: "list", key: "parts", label: "Parts of the line, in order", item: "Part", min: 1, starter: () => ({ text: STARTER.credit }), fields: [

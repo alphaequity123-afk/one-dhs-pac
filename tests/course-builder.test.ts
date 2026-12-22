@@ -157,6 +157,23 @@ describe("Writing a course in the builder", () => {
     expect(BACKGROUNDS).toEqual(["white", "blue", "navy"]);
   });
 
+  it("duplicates a photograph block without using the photograph twice, and gives a recording still to be made its own address", () => {
+    let draft = everyKind();
+    const lesson = draft.course.lessons[0];
+    const of = (kind: Kind) => lesson.blocks.find(entry => entry.block.kind === kind)!;
+    const chosen = { base: "/equity-toolkit-player/photos/lesson-01", alt: "A team reviews a proposal together.", width: 3840, height: 2560 };
+    draft = must(draft, { type: "set", target: { at: "block", lesson: lesson.id, block: of("image").key }, path: ["photo"], value: chosen });
+    draft = must(draft, { type: "duplicateBlock", lesson: lesson.id, block: of("image").key });
+    draft = must(draft, { type: "duplicateBlock", lesson: lesson.id, block: of("recording").key });
+    const blocks = draft.course.lessons[0].blocks.map(entry => entry.block);
+    const [photo, copy] = blocks.filter(block => block.kind === "image");
+    expect(photo.photo).toEqual(chosen);
+    expect(isToAdd(copy.photo.base)).toBe(true);
+    const sounds = blocks.filter(block => block.kind === "recording").map(block => block.recording.src);
+    expect(sounds).toHaveLength(2);
+    expect(new Set(sounds).size).toBe(2);
+  });
+
   it("refuses any change that would leave the course outside the format, and changes nothing", () => {
     const draft = everyKind();
     const lesson = draft.course.lessons[0];
@@ -167,7 +184,6 @@ describe("Writing a course in the builder", () => {
     expect(refused(draft, { type: "set", target: of("text"), path: ["kind"], value: "statement" })).toBeTruthy();
     expect(refused(draft, { type: "set", target: of("downloads"), path: ["items", 0, "href"], value: "planning sheet.pdf" })).toMatch(/address/);
     expect(refused(draft, { type: "set", target: of("downloads"), path: ["items", 0, "pages"], value: 0 })).toMatch(/whole number/);
-    expect(refused(draft, { type: "duplicateBlock", lesson: lesson.id, block: lesson.blocks.find(entry => entry.block.kind === "image")!.key })).toMatch(/used once/);
     expect(refused(draft, { type: "mark", target: of("scenario"), path: ["options"], index: 0, flag: "best", on: false, only: false })).toMatch(/works best/);
     expect(refused(draft, { type: "set", target: { at: "lesson", lesson: lesson.id }, path: ["section"], value: "Nowhere" })).toBeTruthy();
     expect(refused(draft, { type: "set", target: { at: "course" }, path: ["lessons"], value: [] })).toBeTruthy();
@@ -379,9 +395,8 @@ describe("The look and the preview", () => {
 });
 
 describe("The builder's words and place in the application", () => {
-  const sources = ["components/course-builder", "lib/courses/builder", "app/learn/course-builder"].flatMap(function files(folder: string): string[] {
-    return readdirSync(folder).flatMap(name => statSync(join(folder, name)).isDirectory() ? files(join(folder, name)) : [join(folder, name)]);
-  }).concat("docs/COURSE-BUILDER.md");
+  const filesIn = (folder: string): string[] => readdirSync(folder).flatMap(name => statSync(join(folder, name)).isDirectory() ? filesIn(join(folder, name)) : [join(folder, name)]);
+  const sources = ["components/course-builder", "lib/courses/builder", "app/learn/course-builder"].flatMap(filesIn).concat("docs/COURSE-BUILDER.md");
   const read = (file: string) => readFileSync(file, "utf8");
 
   it("is called Course builder, and names no other product", () => {
@@ -403,13 +418,8 @@ describe("The builder's words and place in the application", () => {
   });
 
   it("is not linked from the application's menus or pages", () => {
-    const elsewhere = ["app", "components", "lib", "public/essentials", "browser"].flatMap(function files(folder: string): string[] {
-      return readdirSync(folder).flatMap(name => {
-        const path = join(folder, name);
-        if (statSync(path).isDirectory()) return files(path);
-        return /\.(tsx?|mjs|js|json|html|md)$/.test(name) && statSync(path).size < 2_000_000 ? [path] : [];
-      });
-    }).filter(file => !sources.includes(file));
+    const elsewhere = ["app", "components", "lib", "public/essentials", "browser"].flatMap(filesIn)
+      .filter(file => !sources.includes(file) && /\.(tsx?|mjs|js|json|html|md)$/.test(file) && statSync(file).size < 2_000_000);
     for (const file of elsewhere) expect(read(file).includes("course-builder"), file).toBe(false);
   });
 });

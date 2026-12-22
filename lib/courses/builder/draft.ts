@@ -78,6 +78,9 @@ export const STARTER = {
   credit: "Write the credit line.",
   useStep: "Name the step of the analysis tool",
   useText: "Say what to do in the analysis tool.",
+  linkLabel: "Name of the link",
+  sourceTitle: "Name of the source",
+  sourceNote: "Say what a person will find there.",
 } as const;
 const STARTERS = new Set<string>(Object.values(STARTER));
 export const isStarter = (value: unknown) => typeof value === "string" && STARTERS.has(value.trim());
@@ -389,7 +392,12 @@ function change(draft: Draft, action: Action): Draft | null | string {
         const at = blocks.findIndex(b => b.key === action.block);
         if (at < 0) return null;
         const copy = [...blocks];
-        copy.splice(at + 1, 0, { ...blocks[at], key: nextKey(draft), block: structuredClone(blocks[at].block) });
+        const key = nextKey(draft);
+        const block = structuredClone(blocks[at].block);
+        // A photograph is used once in a course, so the copy waits for one of its own. A recording still to be made gets its own address.
+        if (block.kind === "image") block.photo = (starterBlock("image", `${action.lesson}-${key}`) as Extract<Block, { kind: "image" }>).photo;
+        if (block.kind === "recording" && isToAdd(block.recording.src)) block.recording.src = `${TO_ADD}audio/${action.lesson}-${key}.mp3`;
+        copy.splice(at + 1, 0, { ...blocks[at], key, block });
         return copy;
       });
     case "deleteBlock": {
