@@ -32,6 +32,14 @@ mkdirSync(target, { recursive: true });
 for (const folder of ["images", "media", "people"]) cpSync(join(source, folder), join(target, folder), { recursive: true });
 for (const file of ["sans.woff2", "logo-3x.webp", "briefs.js", "readings.js", "topics.js"]) cpSync(join(source, file), join(target, file));
 RERECORDED.forEach((item, index) => writeFileSync(join(target, "media", item.file), recorded[index]));
+// Owner, 2026-12-22: the same wording in the one reading that had it (the brief for Deaf, DeafBlind and hard of hearing
+// Minnesotans, "Who to involve"). The readings are text only; no recording says these words.
+{
+  const readings = readFileSync(join(target, "readings.js"), "utf8");
+  const find = "Equity Director or administration steward.";
+  if (readings.split(find).length !== 2) throw new Error(`Expected 1 of ${find} in readings.js. The player changed; review this script.`);
+  writeFileSync(join(target, "readings.js"), readings.replace(find, "Equity professional or administration steward."));
+}
 // Owner, 2026-12-22: no standing figures of people beside the lines of the team example. The player's seven figure
 // pictures are left out; the lesson photographs and the cover stay. The drawing and the course data follow below.
 const FIGURES = ["C1.webp", "C2.webp", "C4.webp", "C5.webp", "C6.webp", "C7.webp", "C8.webp"];
@@ -196,8 +204,10 @@ for (const file of ["index.html", "app.js", "style.css", "course-data.js", "brie
 // Last check for the owner's decisions of 2026-12-22: neither earlier wording in the course, and no figure anywhere.
 {
   const text = readFileSync(join(target, "course-data.js"), "utf8");
-  const wording = text.match(/(?:equity|division)\s+directors?|senior\s+managers?/i);
-  if (wording) throw new Error(`course-data.js still says "${wording[0]}".`);
+  for (const file of ["course-data.js", "readings.js", "briefs.js", "topics.js", "index.html"]) {
+    const wording = readFileSync(join(target, file), "utf8").match(/(?:equity|division)\s+directors?|senior\s+managers?/i);
+    if (wording) throw new Error(`${file} still says "${wording[0]}".`);
+  }
   for (const file of ["course-data.js", "app.js"]) {
     const written = file === "app.js" ? readFileSync(appSource, "utf8") : text;
     for (const mark of ["images/C", "/images/cast/", ".cast", '"cast"', '"character"']) if (written.includes(mark)) throw new Error(`${file} still refers to a standing figure (${mark}).`);

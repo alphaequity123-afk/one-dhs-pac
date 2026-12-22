@@ -46,6 +46,13 @@ describe("the Equity Analysis Toolkit course on One DHS: wording", () => {
     for (const [where, text] of everyString(COURSE)) expect(text, where).not.toMatch(RETIRED);
   });
 
+  it("keeps both wordings out of the rest of the player: the briefs, their readings, the topics and the page", () => {
+    for (const file of ["readings.js", "briefs.js", "topics.js", "index.html", "style.css"]) expect(readFileSync(`${FOLDER}/${file}`, "utf8"), file).not.toMatch(RETIRED);
+    expect(readFileSync("browser/equity-toolkit-player/app.ts", "utf8")).not.toMatch(RETIRED);
+    for (const file of readdirSync("public/equity-toolkit-additions").filter(name => /\.(js|css)$/.test(name))) expect(readFileSync(`public/equity-toolkit-additions/${file}`, "utf8"), file).not.toMatch(RETIRED);
+    expect(readFileSync(`${FOLDER}/readings.js`, "utf8")).toContain("Equity professional or administration steward.");
+  });
+
   it("keeps both wordings out of every recording transcript", () => {
     for (const lesson of COURSE.lessons) for (const clip of lesson.clips) expect(clip.transcript, `${lesson.id} ${clip.id}`).not.toMatch(RETIRED);
   });
