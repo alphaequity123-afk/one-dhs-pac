@@ -80,7 +80,7 @@ describe("The Equity Analysis Toolkit course", () => {
       expect(source).not.toMatch(/equity directors?/i);
       expect(source).not.toMatch(/knowledge check|passing score|pass mark|fictional/i);
     }
-    expect(text).not.toMatch(/\bKelly\b|\bpilot\b|sign[- ]in\b/i);
+    expect(text).not.toMatch(/\bKelly\b|\bpilot|sign[- ]in\b/i);
     expect(course.lessons[9].title).toBe("Align with your equity professional, before the decision");
   });
 

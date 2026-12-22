@@ -39,3 +39,9 @@ A photograph is named once, by `photo.base`; the player asks for the size that s
 (`<base>-<width>.avif`, with WebP for older browsers). `photo.focus` keeps faces in view when a wide screen trims the
 picture. Recordings, photographs and downloads for this course are in the repository beside the player, as its earlier
 recordings are; nothing needs the media bucket.
+
+## Color
+
+Color follows the kind of block, from `public/equity-toolkit-player/style.css`, so a lesson needs no styling of its own.
+Key messages (`statement`, `quote`) are full-width navy bands with white text. Activities (`tabs`, `process`,
+`sorting`, `scenario`, `check`) sit on full-width light blue. Flip cards are navy with white text.
