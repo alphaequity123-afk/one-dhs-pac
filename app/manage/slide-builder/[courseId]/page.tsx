@@ -7,7 +7,7 @@ import { draftFile } from "@/lib/slides/server/courses";
 import { ownerPage } from "@/lib/slides/server/guard";
 import { readCourse } from "@/lib/slides/server/store";
 import { uploadsConfigured } from "@/lib/slides/server/uploads";
-import "../slide-builder.css";
+import "@/components/slide-builder/slide-builder.css";
 import { WebSlideEditor } from "../web";
 
 /** The Slide builder's editor for one course. One DSD only, owner only, and in no menu. */

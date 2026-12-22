@@ -7,7 +7,7 @@ import { allSlides } from "@/lib/slides/draft";
 import { draftFile } from "@/lib/slides/server/courses";
 import { ownerPage } from "@/lib/slides/server/guard";
 import { readCourse } from "@/lib/slides/server/store";
-import "../../slide-builder.css";
+import "@/components/slide-builder/slide-builder.css";
 import { WebSlidePreview } from "../../web";
 
 /** The owner's preview of a course: the learner player with the saved draft, at a chosen size, slide and view. */

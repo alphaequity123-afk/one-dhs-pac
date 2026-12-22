@@ -9,9 +9,10 @@ Preview, Check and Publish are package d.
 
 | Part | Where |
 | --- | --- |
-| The pages | `app/manage/slide-builder/page.tsx` (the course list), `app/manage/slide-builder/[courseId]/page.tsx` (the editor), `slide-builder.css`, and `web.tsx`, which gives each screen the website's host |
+| The pages | `app/manage/slide-builder/page.tsx` (the course list), `app/manage/slide-builder/[courseId]/page.tsx` (the editor), and `web.tsx`, which gives each screen the website's host |
 | The route handlers | `app/manage/slide-builder/api/` (see "Handlers" below) |
 | The screens | `components/slide-builder/` (`course-list.tsx`, `editor.tsx`, `course-map.tsx`, `canvas.tsx`, `side.tsx`, `properties.tsx`, `actions.tsx`, `practice.tsx`, `values.tsx`, `narration.tsx`, `fields.tsx`, `context.ts`; `check.tsx`, `publish.tsx`, `preview.tsx`; `saver.ts`, which keeps the open course; `nav.tsx`, the way from one screen to another; `app.tsx`, every screen in one page) |
+| The style sheet | `components/slide-builder/slide-builder.css` (see "The style sheet" below) |
 | What the screens ask of wherever they run | `lib/slides/host.ts` (see "The host" below); the website's host `lib/slides/web-host.ts`; the host that keeps everything in memory `lib/slides/memory-host.ts`; `lib/slides/page-files.ts` |
 | The preview page | `app/manage/slide-builder/[courseId]/preview/page.tsx` |
 | The check before publishing | `lib/slides/checks.ts`, words the program avoids in `lib/slides/wording.ts` |
@@ -27,7 +28,7 @@ Preview, Check and Publish are package d.
 | Uploads to the media bucket | `lib/slides/server/uploads.ts` |
 | Files the site already serves, to choose from | `lib/slides/server/site-files.ts` |
 | Tables | `supabase/migrations/0024_course_platform.sql`, rollback `supabase/rollback/0024_course_platform.sql` |
-| Tests and checks | `tests/slides-draft.test.ts`, `tests/slides-actions.test.ts`, `tests/slides-narration.test.ts`, `tests/slides-file-types.test.ts`, `tests/slides-routes.test.ts`, `tests/slides-saver.test.ts`, `tests/slides-web-host.test.ts`, `tests/slides-memory-host.test.ts`, `tests/slides-screens.test.tsx`, `tests/slides-browser-safe.test.ts`, `tests/slides-migration.test.ts`, `tests/slides-checks.test.ts` (with `tests/fixtures/slides/check-courses.ts`), `tests/slides-package.test.ts`, `tests/slides-numbers-rules.test.ts`, `tests/slides-format.test.ts`, `scripts/slides/check-migration.mjs`, `scripts/slides/check-builder.mjs`, `scripts/slides/check-player.mjs`, `scripts/slides/check-publishing.mjs`, `scripts/slides/check-packages.mjs`, `scripts/slides/check-walk.mjs` (the builder, publishing and walk checks start the application with `scripts/slides/check-app.mjs`) |
+| Tests and checks | `tests/slides-draft.test.ts`, `tests/slides-actions.test.ts`, `tests/slides-narration.test.ts`, `tests/slides-file-types.test.ts`, `tests/slides-routes.test.ts`, `tests/slides-saver.test.ts`, `tests/slides-web-host.test.ts`, `tests/slides-memory-host.test.ts`, `tests/slides-screens.test.tsx`, `tests/slides-browser-safe.test.ts`, `tests/slides-plain-page.test.ts`, `tests/slides-migration.test.ts`, `tests/slides-checks.test.ts` (with `tests/fixtures/slides/check-courses.ts`), `tests/slides-package.test.ts`, `tests/slides-numbers-rules.test.ts`, `tests/slides-format.test.ts`, `scripts/slides/check-migration.mjs`, `scripts/slides/check-builder.mjs`, `scripts/slides/check-player.mjs`, `scripts/slides/check-publishing.mjs`, `scripts/slides/check-packages.mjs`, `scripts/slides/check-walk.mjs` (the builder, publishing and walk checks start the application with `scripts/slides/check-app.mjs`), `scripts/slides/check-plain.mjs` (with the plain page in `scripts/slides/plain/`) |
 
 ## The host
 
@@ -66,6 +67,45 @@ shown as "Saved" (`components/slide-builder/saver.ts`, `tests/slides-saver.test.
 
 `tests/slides-browser-safe.test.ts` reads every screen and every file it imports: none may need Node, Next.js or a
 server, and no screen may do a host's work itself.
+
+## The style sheet
+
+`components/slide-builder/slide-builder.css` is the builder's one style sheet. It lives beside the screens and
+**stands alone**: it asks nothing of the page it is in, so the builder looks and measures the same on the website, in
+a plain page and in the desktop application. The website's three pages import it from there.
+
+- **What it sets for itself.** `.sb-root` sets the typeface, the text size, the line height and the color, and holds
+  every value the sheet uses (`--sb-navy`, `--sb-link` and the rest). Below it the sheet starts every element from
+  nothing (box, border, margin, padding, lists, form controls) and then writes what the websites' own sheets give
+  every page: round raised buttons 44 pixels high, the green button that sends a form, fields with an edge, drawn check
+  boxes and radio buttons, the headings, the lead paragraph after a heading, links, cards, the focus outline, and
+  words for screen readers alone (`.sr-only`).
+- **`:where()`.** A rule that only repeats what the websites give every element is written with `:where(.sb-root)`,
+  which adds no weight. On the website the site's own rule still decides, so nothing there changes; in a plain page
+  the builder's rule does.
+- **Nothing reaches out.** Every selector names one of the builder's classes or `#slide-builder`, so the sheet cannot
+  restyle the page around it.
+- **What the page gives.** One thing: the typeface's file. The page declares `@font-face` for "Google Sans Flex"
+  (the websites do in `app/recovered-theme.css`; the plain page does in its `page.css`). Without it the sheet's next
+  typeface is used. A page that gives the builder the whole window also takes the browser's margin off `body`.
+- **The page to itself.** `SlideBuilderApp` (`app.tsx`) wraps the screens in `.sb-app` (the websites' soft ground,
+  the whole height of the window) and gives the list `.sb-shell` (the websites' column, 1180 pixels at most).
+- **Text size and motion.** The widths at which the layout changes are measured in the size of the text (`em`), so
+  the three columns of the editor stack in a narrow window, at 200% zoom and when a person has set larger text in the
+  browser. Under "reduce motion" no button, field or mark slides or lifts.
+- **The button that stands for a link.** Where one page shows every screen, `PlaceLink` (`nav.tsx`) is a button with
+  the classes `sb-link-button sb-place`; it is drawn as the websites draw a link.
+
+`tests/slides-plain-page.test.ts` holds the sheet to these rules, and builds the plain page.
+
+**The plain page.** `scripts/slides/plain/` is the whole builder in a page with no website around it: `main.tsx`
+mounts `SlideBuilderApp` on the host in memory with the example course, and `build.mjs` bundles it with the builder's
+sheet and writes the two pages the host's `frames` name: `slide-canvas.html` (the player's style and scripts with the
+canvas page's own rules, taken from the website's canvas route) and `slide-preview.html` (the player, which asks the
+builder page for the course through `window.slideBuilderPreview()`). It is for tests only and is part of no
+application. To look at it: `node scripts/slides/plain/build.mjs` prints an address on this computer. The address can
+ask the host to behave differently (`?courses=none`, `?put=failed`, `?put=refused`, `?adding=window`, `?adding=none`,
+`?deleting=asked`), so each case can be seen.
 
 ## Who can open it
 
@@ -248,7 +288,25 @@ PLAYWRIGHT=<path to playwright> AXE=<path to axe.min.js> node scripts/slides/che
 PLAYWRIGHT=<path to playwright> AXE=<path to axe.min.js> node scripts/slides/check-player.mjs
 PLAYWRIGHT=<path to playwright> AXE=<path to axe.min.js> node scripts/slides/check-packages.mjs
 PLAYWRIGHT=<path to playwright> AXE=<path to axe.min.js> [SHOTS=<folder>] node scripts/slides/check-walk.mjs
+PLAYWRIGHT=<path to playwright> AXE=<path to axe.min.js> [SHOTS=<folder>] node scripts/slides/check-plain.mjs
 ```
+
+`check-plain.mjs` needs no database and no server. It builds the plain page (see "The style sheet") into a folder of
+its own, serves it on this computer only, and at 1440 by 900:
+
+1. checks the page has the builder's sheet and no other, the typeface is loaded, and a heading, a button, the green
+   button, a field, the link between screens and the words for screen readers alone are drawn as on the websites; the
+   editor's columns and the canvas measure as they do there;
+2. opens every screen (the list, the editor with each of its eight tabs, a chosen object, a menu, Check, Publish and
+   Preview) and at each one runs axe (WCAG 2.0 and 2.1, A and AA), checks nothing scrolls sideways and no words are
+   cut off; the page reports nothing wrong and no file it asks for is missing;
+3. does the same at 200% zoom and with the browser's own text size set to twice the usual;
+4. changes a slide and checks "Saved" is shown only once the host kept the course; with a host that keeps nothing,
+   "Saved" is never shown, however often the save is tried again; a refused save says why, in the warning color;
+5. checks an empty list, a host that adds files through its own window, a host that adds none, a host that deletes
+   for good after asking, a course that cannot be opened, and that nothing slides under "reduce motion".
+
+With `SHOTS=<folder>` it keeps a picture of each screen.
 
 `check-builder.mjs` starts a throwaway PostgreSQL 16 cluster, applies the migrations, starts a stand-in media bucket and
 `next dev` with `PAC_UNIT=dsd`, then:

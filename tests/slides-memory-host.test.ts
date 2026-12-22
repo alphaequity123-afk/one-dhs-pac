@@ -112,18 +112,18 @@ describe("The courses kept in memory", () => {
     if (!started.ok) throw new Error(started.problems.join(" "));
     expect(started.course.title).toBe(WORDS.starter.copy(course.title));
     expect(kept(host, started.course.id).slug).toBe(`${course.slug}-copy`);
-    expect(await host.courses.start({ start: "copy", id: "nothing000" })).toEqual({ ok: false, problems: [WORDS.refused.notFound] });
+    expect(await host.courses.start({ start: "copy", id: "nothing000" })).toEqual({ ok: false, problems: [WORDS.shell.courseGone] });
   });
 
   it("deletes a course into the deleted list, and restores it", async () => {
     const host = memoryHost({ courses: [toFile(course)] });
     expect(await host.courses.remove(course.id)).toEqual({ ok: true });
     expect(await host.courses.list()).toMatchObject({ courses: [], deleted: [{ id: course.id }] });
-    expect(await host.open(course.id)).toEqual({ ok: false, problems: [WORDS.refused.notFound] });
-    expect(await host.courses.remove(course.id)).toEqual({ ok: false, problem: WORDS.refused.notFound });
+    expect(await host.open(course.id)).toEqual({ ok: false, problems: [WORDS.shell.courseGone] });
+    expect(await host.courses.remove(course.id)).toEqual({ ok: false, problem: WORDS.shell.courseGone });
     expect(await host.courses.restore?.(course.id)).toEqual({ ok: true });
     expect(await host.courses.list()).toMatchObject({ courses: [{ id: course.id }], deleted: [] });
-    expect(await host.courses.restore?.("nothing000")).toEqual({ ok: false, problem: WORDS.refused.notFound });
+    expect(await host.courses.restore?.("nothing000")).toEqual({ ok: false, problem: WORDS.shell.courseGone });
   });
 
   it("can delete for good instead, once the person has said yes, and then offers no way back", async () => {
@@ -137,11 +137,11 @@ describe("The courses kept in memory", () => {
     expect(asked).toEqual([course.title, course.title]);
     expect(await host.courses.list()).toEqual({ ok: true, courses: [], deleted: [] });
     expect(host.kept(course.id)).toBeUndefined();
-    expect(await host.courses.remove(course.id)).toEqual({ ok: false, problem: WORDS.refused.notFound });
+    expect(await host.courses.remove(course.id)).toEqual({ ok: false, problem: WORDS.shell.courseGone });
   });
 
   it("opens nothing for an id it does not have", async () => {
-    expect(await memoryHost().open("nothing000")).toEqual({ ok: false, problems: [WORDS.refused.notFound] });
+    expect(await memoryHost().open("nothing000")).toEqual({ ok: false, problems: [WORDS.shell.courseGone] });
   });
 });
 

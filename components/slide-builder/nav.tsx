@@ -27,5 +27,5 @@ export function PlaceLink({ host, place, before, className, children, ...rest }:
   };
   return address
     ? <a href={address} className={className} onClick={event => { void go(event); }} {...rest}>{children}</a>
-    : <button type="button" className={className ?? "sb-link-button"} onClick={event => { void go(event); }} {...rest}>{children}</button>;
+    : <button type="button" className={className ?? "sb-link-button sb-place"} onClick={event => { void go(event); }} {...rest}>{children}</button>;
 }

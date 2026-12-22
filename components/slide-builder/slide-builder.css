@@ -1,44 +1,125 @@
 /* The Slide builder (components/slide-builder/). The application's own palette: navy, light blue, and green only as an
-   accent. Every rule is under .sb-root so nothing here reaches another page. Panels stack below 1100 pixels of width
-   and at 200% zoom; nothing needs scrolling sideways. */
+   accent. Every rule names one of the builder's own classes, so nothing here reaches another page. Panels stack in a
+   narrow window, at 200% zoom and with large text; nothing needs scrolling sideways.
+
+   The sheet stands alone: it asks nothing of the page it is in, so the builder looks and measures the same in a
+   website, in a plain page and in a desktop application. What the websites' own sheets give every page (one typeface
+   and one text size, the look of buttons, fields, check boxes, headings and links) is written here as well. Where a
+   rule only repeats what the websites give every element, it is written with :where(), which adds no weight: on a
+   website the site's own rule still decides, and in a plain page this one does.
+
+   The one thing a page gives is the typeface's file: it declares @font-face "Google Sans Flex". Without it the next
+   typeface named here is used. */
 .sb-root {
-  --sb-navy: #003865; --sb-blue: #D3E5F3; --sb-green: #78BE21; --sb-ink: #12283a; --sb-muted: #44586a; --sb-line: #b9c9d6; --sb-soft: #f4f8fb; --sb-warn: #8b1c1c;
-  color: var(--sb-ink); font-size: 1rem; line-height: 1.5;
+  --sb-navy: #003865; --sb-deep: #00263e; --sb-blue: #D3E5F3; --sb-green: #78BE21; --sb-action: #386716; --sb-link: #005a8b; --sb-ink: #12283a; --sb-muted: #44586a;
+  --sb-line: #b9c9d6; --sb-field: #6b7f8f; --sb-soft: #f4f8fb; --sb-warn: #8b1c1c;
+  --sb-edge: color-mix(in srgb, #003865 26%, #fff);
+  --sb-press: 0 1px 2px rgb(11 42 74 / 12%), 0 9px 18px -10px rgb(11 42 74 / 50%);
+  --sb-inset: inset 0 1px 2px rgb(11 42 74 / 6%);
+  color: var(--sb-ink); font-family: "Google Sans Flex", "Segoe UI", system-ui, sans-serif; font-size: 1rem; line-height: 1.55; letter-spacing: 0;
+  font-optical-sizing: auto; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; -webkit-text-size-adjust: 100%; tab-size: 4;
 }
-.sb-root *, .sb-root *::before, .sb-root *::after { box-sizing: border-box; }
-.sb-root :is(h1, h2, h3, h4) { color: var(--sb-navy); margin: 0 0 10px; letter-spacing: -.01em; line-height: 1.25; }
-.sb-root h1 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
-.sb-root h2 { font-size: 1.25rem; }
-.sb-root h3 { font-size: 1.1rem; }
-.sb-root h4 { font-size: 1rem; margin-top: 16px; }
-.sb-root p { margin: 0 0 10px; }
+
+/* The page around the builder where it has a page to itself (app.tsx): the soft ground the websites have behind
+   every page, and the websites' column for the list of courses. */
+.sb-app {
+  min-height: 100vh; padding-bottom: 4.5rem; background-color: #f1f4f8; background-attachment: fixed;
+  background-image: radial-gradient(1200px 600px at 15% -10%, rgb(255 255 255 / 95%), rgb(255 255 255 / 0%) 60%), radial-gradient(900px 500px at 100% 20%, rgb(214 226 238 / 55%), rgb(214 226 238 / 0%) 65%), linear-gradient(165deg, #f7f9fc 0%, #eef2f7 38%, #f6f8fb 62%, #ebeff5 100%);
+}
+.sb-shell { box-sizing: border-box; max-width: 1180px; margin: 0 auto; padding: 28px 24px 0; }
+@media (max-width: 50em) { .sb-shell { padding-inline: 16px; } }
+
+/* Every element starts from nothing, as the websites have it. */
+:where(.sb-root), :where(.sb-root) *, :where(.sb-root) ::before, :where(.sb-root) ::after, :where(.sb-root) ::backdrop { box-sizing: border-box; border: 0 solid; margin: 0; padding: 0; }
+:where(.sb-root) :is(h1, h2, h3, h4, h5, h6) { font-size: inherit; font-weight: inherit; }
+:where(.sb-root) :is(ol, ul, menu) { list-style: none; }
+:where(.sb-root) :is(img, svg, video, canvas, audio, iframe, embed, object) { display: block; vertical-align: middle; }
+:where(.sb-root) :is(b, strong) { font-weight: bolder; }
+:where(.sb-root) table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
+:where(.sb-root) :is(button, input, select, optgroup, textarea) { font: inherit; font-feature-settings: inherit; font-variation-settings: inherit; letter-spacing: inherit; color: inherit; opacity: 1; background-color: transparent; border-radius: 0; min-width: 0; }
+:where(.sb-root) :is(button, input[type="button"], input[type="reset"], input[type="submit"]) { appearance: button; }
+:where(.sb-root) button { overflow-wrap: anywhere; }
+:where(.sb-root) option { padding: 0; line-height: 1.55; }
+:where(.sb-root) textarea { resize: vertical; }
+:where(.sb-root) summary { display: list-item; }
+
+/* Text. */
+.sb-root :is(h1, h2, h3, h4) { color: var(--sb-navy); margin: 0 0 10px; font-weight: 600; line-height: 1.2; }
+.sb-root h1 { color: var(--sb-deep); margin: 0 0 20px; font-size: clamp(2rem, 3.3vw, 2.97rem); line-height: 1.1; }
+.sb-root h1::before { content: ""; display: block; width: 64px; height: 7px; min-height: 7px; margin: 0 0 18px; border-radius: 9px; background: #78be21; }
+.sb-root h2 { font-size: clamp(1.6rem, 2.2vw, 2rem); }
+.sb-root h3 { margin-top: 18px; font-size: 1.3rem; }
+.sb-root h4 { font-size: 1.1rem; margin-top: 16px; line-height: 1.3; }
+.sb-root p { max-width: 84ch; margin: .8rem 0 1.2rem; }
+.sb-root p:first-child { margin-top: 0; }
+.sb-root p:last-child { margin-bottom: 0; }
+/* The line under a screen's heading. */
+.sb-root h1 + p { padding-bottom: 28px; border-bottom-style: none; color: #43566a; font-size: 1.18rem; line-height: 1.5; }
+.sb-root h3.sr-only { margin-top: 18px; }
+.sb-root :is(ul, ol) > li { margin-block: .45rem; }
+:where(.sb-root) :is(strong, b, dt, th, legend, summary, label, h4, h5, h6) { color: var(--sb-navy); }
+:where(.sb-root) a { color: var(--sb-link); text-decoration: underline 2px #4b8617; text-underline-offset: .18em; }
+:where(.sb-root) a:hover { color: var(--sb-navy); }
+/* Focus put on a heading or a region by the builder itself shows too, a little wider. */
+:where(.sb-root) [tabindex="-1"]:focus { outline: 3px solid var(--sb-navy); outline-offset: 4px; }
 .sb-root :focus-visible { outline: 3px solid var(--sb-navy); outline-offset: 2px; box-shadow: 0 0 0 5px #fff; }
 .sb-root .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
 /* Buttons and fields. */
+/* Buttons are round and a little raised, as the websites have them. A button that reads as a link is not (class
+   names with "link" in them), nor are the rows, tabs and menu items further down. */
+.sb-root :is(button, a.sb-button):not([class*="link"]) {
+  min-height: 44px; padding-inline: 20px; border: 1px solid var(--sb-edge); border-radius: 999px; box-shadow: var(--sb-press); font-weight: 600;
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.sb-root :is(button, a.sb-button):not([class*="link"]):hover:not(:disabled) { transform: translateY(-1px); }
 .sb-root :is(.sb-button, .sb-menu-button) {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; margin: 0; border: 1px solid var(--sb-navy); border-radius: 6px;
-  background: #fff; color: var(--sb-navy); font: inherit; font-weight: 600; line-height: 1.2; cursor: pointer; text-align: center;
+  display: inline-flex; align-items: center; justify-content: center; padding-block: 8px; margin: 0;
+  background: #fff; color: var(--sb-navy); cursor: pointer; text-align: center;
 }
 .sb-root :is(.sb-button, .sb-menu-button):hover { background: var(--sb-blue); }
 .sb-root .sb-button.is-primary { background: var(--sb-navy); color: #fff; }
 .sb-root .sb-button.is-primary:hover { background: #0a4a7d; }
-.sb-root .sb-button.sb-small { min-height: 44px; padding: 6px 10px; font-size: .95rem; }
+/* The button that sends a form is the websites' green. */
+.sb-root button.sb-button[type="submit"], .sb-root button.sb-button[type="submit"]:hover { border-color: var(--sb-action); background: var(--sb-action); color: #fff; }
+.sb-root .sb-button.sb-small { padding-block: 6px; }
 .sb-root :is(.sb-button, button)[aria-pressed="true"] { background: var(--sb-navy); color: #fff; }
-.sb-root :is(.sb-button)[aria-disabled="true"], .sb-root .sb-button:disabled { border-color: #8c9aa6; color: #5d6b78; background: #f1f3f5; cursor: default; }
+.sb-root :is(.sb-button)[aria-disabled="true"], .sb-root .sb-button:disabled { color: #5d6b78; background: #f1f3f5; cursor: default; }
 .sb-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
 .sb-field { display: flex; flex-direction: column; gap: 4px; margin: 0 0 12px; min-width: 0; }
+:where(.sb-root) label { display: block; margin: .9rem 0 .3rem; font-weight: 600; }
 .sb-field label, .sb-root legend { font-weight: 600; color: var(--sb-ink); }
 .sb-root :is(input[type="text"], input[type="search"], input:not([type]), select, textarea) {
-  width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid #5d6b78; border-radius: 4px; background: #fff; color: var(--sb-ink); font: inherit;
+  width: 100%; min-height: 44px; padding: .55rem .7rem; border: 1px solid var(--sb-field); background: #fff; color: var(--sb-ink);
+  box-shadow: var(--sb-inset), 0 1px 0 rgb(255 255 255 / 90%); transition: border-color .12s ease, box-shadow .12s ease;
 }
-.sb-root textarea { min-height: 72px; resize: vertical; }
+.sb-root :is(input[type="text"], input[type="search"], input:not([type]), select, textarea):focus-visible { border-color: var(--sb-action); box-shadow: var(--sb-inset), 0 0 0 3px rgb(56 103 22 / 14%); }
+.sb-root :is(input[type="text"], input[type="search"], input:not([type]), select) { border-radius: 999px; }
+.sb-root textarea { min-height: 72px; border-radius: 16px; resize: vertical; }
+/* Check boxes and the round choices are drawn here, as the websites draw them: a green mark on white. */
+.sb-root :is(input[type="checkbox"], input[type="radio"]) {
+  appearance: none; display: inline-grid; place-content: center; flex: none; width: 1.15rem; height: 1.15rem; border: 2px solid var(--sb-field); border-radius: 4px;
+  background: #fff; vertical-align: -.2em; cursor: pointer; accent-color: var(--sb-action); transition: border-color .12s ease, box-shadow .12s ease;
+}
+.sb-root input[type="radio"] { border-radius: 50%; }
+.sb-root :is(input[type="checkbox"], input[type="radio"])::before { content: ""; transform: scale(0); transition: transform .12s ease; background: var(--sb-action); }
+.sb-root input[type="checkbox"]::before { width: .65rem; height: .65rem; clip-path: polygon(14% 44%, 0 58%, 40% 100%, 100% 16%, 86% 2%, 38% 70%); }
+.sb-root input[type="radio"]::before { width: .575rem; height: .575rem; border-radius: 50%; }
+.sb-root :is(input[type="checkbox"], input[type="radio"]):checked { border-color: var(--sb-action); box-shadow: 0 0 0 3px rgb(56 103 22 / 14%); }
+.sb-root :is(input[type="checkbox"], input[type="radio"]):checked::before { transform: scale(1); }
+.sb-root :is(input[type="checkbox"], input[type="radio"]):hover { border-color: var(--sb-action); }
+.sb-root :is(input[type="checkbox"], input[type="radio"]):focus-visible { outline: 3px solid var(--sb-navy); outline-offset: 3px; }
+@media (max-width: 48rem) {
+  .sb-root :is(input[type="checkbox"], input[type="radio"]) { width: 1.5rem; height: 1.5rem; }
+  .sb-root input[type="checkbox"]::before { width: .85rem; height: .85rem; }
+  .sb-root input[type="radio"]::before { width: .75rem; height: .75rem; }
+}
 .sb-root input[type="file"] { font: inherit; max-width: 100%; }
 .sb-root [aria-invalid="true"] { border-color: var(--sb-warn); border-width: 2px; }
-.sb-help { color: var(--sb-muted); font-size: .95rem; }
-.sb-problem { color: var(--sb-warn); font-weight: 600; margin: 4px 0 0 !important; }
+.sb-help { color: var(--sb-muted); }
+.sb-problem { color: var(--sb-warn); font-weight: 600; }
 .sb-check { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: center; margin: 0 0 10px; }
-.sb-check input { width: 24px; height: 24px; margin: 0; accent-color: var(--sb-navy); }
+.sb-check input { margin: 0; accent-color: var(--sb-navy); }
 .sb-check :is(.sb-help, .sb-problem) { grid-column: 2; }
 .sb-group { border: 1px solid var(--sb-line); border-radius: 6px; padding: 10px 12px 4px; margin: 0 0 14px; min-width: 0; }
 .sb-group > legend { padding: 0 6px; }
@@ -50,7 +131,7 @@
 .sb-swatch label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 10px; border: 1px solid var(--sb-line); border-radius: 6px; cursor: pointer; font-weight: 400; }
 .sb-swatch input:checked + label { border: 3px solid var(--sb-navy); font-weight: 700; }
 .sb-swatch input:focus-visible + label { outline: 3px solid var(--sb-navy); outline-offset: 2px; }
-.sb-swatch-chip { width: 22px; height: 22px; border-radius: 4px; border: 1px solid #5d6b78; }
+.sb-swatch-chip { width: 22px; height: 22px; border-radius: 999px; border: 1px solid #5d6b78; }
 
 /* Menus and dialogs. */
 .sb-menu { position: relative; display: inline-block; }
@@ -63,9 +144,9 @@
    the introduction, and scrolls inside itself when the screen is short or the text is large. */
 .sb-dialog { position: fixed !important; inset: 0 !important; margin: auto !important; height: fit-content; max-height: calc(100svh - 32px); overflow: auto; }
 .sb-dialog::backdrop { background: rgb(0 25 50 / 45%); }
-.sb-dialog h2 { color: #003865; font-size: 1.2rem; margin: 0 0 12px; }
+.sb-dialog h2 { color: #003865; margin: 0 0 12px; }
 .sb-dialog :focus-visible { outline: 3px solid #003865; outline-offset: 2px; }
-.sb-dialog :is(input[type="text"], select) { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid #5d6b78; border-radius: 4px; font: inherit; }
+.sb-dialog :is(input[type="text"], select) { width: 100%; min-height: 44px; }
 .sb-dialog .sb-field { display: flex; flex-direction: column; gap: 4px; margin: 0 0 12px; }
 .sb-dialog .sb-field label { font-weight: 600; }
 .sb-dialog .sb-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -77,14 +158,17 @@
 .sb-list { padding: 24px 0 48px; }
 .sb-starts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 16px; margin: 20px 0; }
 .sb-card { border: 1px solid var(--sb-line); border-top: 4px solid var(--sb-navy); border-radius: 6px; padding: 14px 16px; background: #fff; }
+/* A card that is not a form has the websites' card look: a soft face, a green-gray edge and a little shadow. */
+div.sb-card { border: 1px solid #b5c9a6; border-radius: 8px; background: linear-gradient(180deg, #fff 0%, #fbfcfe 55%, #f5f8fb 100%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 95%), 0 1px 2px rgb(11 42 74 / 6%), 0 4px 10px -4px rgb(11 42 74 / 12%); }
+.sb-card h2 { font-size: 1.25rem; }
 .sb-problems { border-left: 4px solid var(--sb-warn); padding: 8px 14px; margin: 0 0 16px; background: #fdf3f3; }
-.sb-table { width: 100%; border-collapse: collapse; margin: 0 0 24px; }
+.sb-table { width: 100%; border-collapse: collapse; margin: 0 0 24px; border-radius: 16px; overflow: hidden; }
 .sb-table caption { text-align: left; color: var(--sb-muted); padding: 0 0 6px; }
 .sb-table :is(th, td) { padding: 10px 8px; border-bottom: 1px solid var(--sb-line); text-align: left; vertical-align: top; }
 .sb-table thead th { color: var(--sb-navy); }
 .sb-deleted { padding-left: 1.2em; }
 .sb-deleted li { margin: 0 0 8px; }
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .sb-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .sb-table, .sb-table tbody, .sb-table tr, .sb-table :is(th, td) { display: block; }
   .sb-table tr { border-bottom: 1px solid var(--sb-line); padding: 8px 0; }
@@ -94,10 +178,9 @@
 /* The editor: course map, slide, details. */
 .sb-editor, .sb-preview { padding: 12px clamp(8px, 2vw, 24px) 40px; }
 .sb-topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 0 0 12px; border-bottom: 1px solid var(--sb-line); }
-.sb-back { margin: 0 !important; }
-.sb-course-title { flex: 1 1 16rem; margin: 0 !important; overflow-wrap: anywhere; }
-.sb-save { margin: 0 !important; color: var(--sb-muted); font-weight: 600; min-width: 8rem; }
-.sb-save.is-error, .sb-save.is-conflict { color: var(--sb-warn); }
+.sb-course-title { flex: 1 1 16rem; overflow-wrap: anywhere; }
+.sb-save { color: var(--sb-muted); font-weight: 600; min-width: 8rem; }
+.sb-save:is(.is-error, .is-refused, .is-conflict) { color: var(--sb-warn); }
 .sb-tools { display: flex; flex-wrap: wrap; gap: 8px; }
 .sb-work { display: grid; grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr) minmax(19rem, 25rem); gap: 16px; align-items: start; margin-top: 16px; }
 .sb-map, .sb-side { min-width: 0; border: 1px solid var(--sb-line); border-radius: 6px; padding: 12px; background: #fff; }
@@ -105,7 +188,10 @@
 .sb-side { max-height: calc(100vh - 140px); overflow: auto; }
 .sb-main { min-width: 0; }
 .sb-slide-heading { font-size: 1.05rem; overflow-wrap: anywhere; }
-@media (max-width: 1100px) {
+/* The widths at which the layout changes are measured in the text's own size (em), not in pixels: a person who set
+   a larger text size in the browser gets the narrow layout sooner, as with zoom. 68.75em is 1100 pixels at the usual
+   text size, 50em is 800 and 43.75em is 700. */
+@media (max-width: 68.75em) {
   .sb-work { grid-template-columns: minmax(0, 1fr); }
   .sb-map, .sb-side { max-height: none; overflow: visible; }
   .sb-main { order: -1; }
@@ -116,17 +202,17 @@
 .sb-bulk { border: 2px solid var(--sb-navy); border-radius: 6px; padding: 8px 10px; margin: 0 0 12px; background: var(--sb-soft); }
 .sb-section { margin: 0 0 14px; }
 .sb-section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 3px solid var(--sb-green); padding-bottom: 4px; margin-bottom: 6px; }
-.sb-section-head h3 { margin: 0; overflow-wrap: anywhere; }
+.sb-section-head h3 { margin-bottom: 0; overflow-wrap: anywhere; }
 .sb-slides { list-style: none; margin: 0; padding: 0; }
 .sb-slide-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; align-items: center; padding: 4px; border-radius: 6px; }
-.sb-slide-row input[type="checkbox"] { width: 24px; height: 24px; margin: 0; accent-color: var(--sb-navy); }
+.sb-slide-row input[type="checkbox"] { margin: 0; accent-color: var(--sb-navy); }
 .sb-slide-row.is-open { background: var(--sb-blue); }
 .sb-slide-button { display: flex; gap: 8px; align-items: center; min-height: 44px; width: 100%; padding: 4px 6px; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--sb-ink); font: inherit; text-align: left; cursor: pointer; }
 .sb-slide-button:hover { border-color: var(--sb-navy); }
 .sb-slide-button[aria-current="true"] { border-color: var(--sb-navy); background: #fff; }
 .sb-slide-words { display: flex; flex-direction: column; min-width: 0; }
 .sb-slide-title { font-weight: 600; overflow-wrap: break-word; }
-.sb-slide-design { color: var(--sb-muted); font-size: .9rem; }
+.sb-slide-design { color: var(--sb-muted); }
 .sb-thumb { position: relative; flex: 0 0 auto; width: 64px; aspect-ratio: 16 / 9; border: 1px solid #5d6b78; border-radius: 2px; overflow: hidden; background: #fff; }
 .sb-thumb.bg-navy { background: #003865; }
 .sb-thumb.bg-light { background: #D3E5F3; }
@@ -150,8 +236,7 @@
 .sb-guide-x { top: 0; bottom: 0; width: 1px; }
 .sb-guide-y { left: 0; right: 0; height: 1px; }
 .sb-panel-area { position: absolute; border: 2px dashed #003865; pointer-events: none; }
-.sb-number-badge { position: absolute; transform: translate(-4px, -4px); min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px; background: #003865; color: #fff; font-weight: 700; font-size: .9rem; line-height: 26px; text-align: center; box-shadow: 0 0 0 2px #fff; pointer-events: none; }
-.sb-canvas .sb-help { margin-top: 8px; }
+.sb-number-badge { position: absolute; transform: translate(-4px, -4px); min-width: 26px; height: 26px; padding: 0 6px; border-radius: 999px; background: #003865; color: #fff; font-weight: 700; text-align: center; box-shadow: 0 0 0 2px #fff; pointer-events: none; }
 
 /* Slide details. */
 .sb-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid var(--sb-navy); margin: 0 0 12px; }
@@ -191,7 +276,7 @@
 #slide-builder .sb-slide-row .sb-thumb { width: 56px; }
 
 /* Actions, values and narration (package c). Rules read as sentences; each action and test is its own group. */
-.sb-in-words { margin: 0 0 12px !important; padding: 8px 10px; border-left: 4px solid var(--sb-navy); background: var(--sb-soft); overflow-wrap: anywhere; }
+.sb-in-words { padding: 8px 10px; border-left: 4px solid var(--sb-navy); background: var(--sb-soft); overflow-wrap: anywhere; }
 .sb-rule { border-color: var(--sb-navy); padding: 8px 10px 4px; }
 /* Fewer frames inside frames: the actions heading and each branch are groups without a border of their own. */
 .sb-actions, .sb-branch { border: 0; padding: 0; margin: 0 0 10px; }
@@ -205,10 +290,14 @@
 .sb-insert { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: flex-end; margin: 0 0 8px; }
 .sb-insert .sb-field { flex: 1 1 12rem; margin-bottom: 4px; }
 .sb-insert .sb-button { margin-bottom: 12px; }
-.sb-slide-extra, .sb-slide-goes { color: var(--sb-muted); font-size: .9rem; overflow-wrap: anywhere; }
+.sb-slide-extra, .sb-slide-goes { color: var(--sb-muted); overflow-wrap: anywhere; }
 .sb-slide-extra { font-weight: 600; color: var(--sb-navy); }
 .sb-root .sb-link-button { display: inline; min-height: 44px; padding: 10px 0; border: 0; background: none; color: #005b90; font: inherit; text-align: left; text-decoration: underline; cursor: pointer; }
 #slide-builder .sb-link-button { border: 0 !important; background: none !important; box-shadow: none !important; padding: 10px 0 !important; border-radius: 0 !important; color: #005b90 !important; transform: none !important; }
+/* Where one page shows every screen, the way to another screen is a button (nav.tsx). It reads as the link it is on
+   a website: the websites' link color and their green line under it. */
+.sb-root .sb-link-button.sb-place, #slide-builder .sb-link-button.sb-place { color: var(--sb-link) !important; text-decoration: underline 2px #4b8617; text-underline-offset: .18em; }
+.sb-root .sb-link-button.sb-place:hover, #slide-builder .sb-link-button.sb-place:hover { color: var(--sb-navy) !important; }
 
 /* The check before publishing, the Publish dialog and the preview (components/slide-builder/check.tsx, publish.tsx,
    preview.tsx). */
@@ -218,6 +307,10 @@
 .sb-checks-list { list-style: none; padding-left: 0; }
 .sb-checks-where { font-weight: 700; }
 .sb-checks-stops { color: var(--sb-warn); }
+/* What opens and closes has the websites' look for it: an edge, a soft face and a shadow. */
+.sb-root details { padding-inline: 16px; border: 1px solid #b5c9a6; border-radius: 8px; background: linear-gradient(180deg, #fff 0%, #fbfcfe 55%, #f5f8fb 100%); overflow: hidden;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 95%), inset 0 -1px 0 rgb(11 42 74 / 4%), 0 1px 2px rgb(11 42 74 / 6%), 0 4px 8px -2px rgb(11 42 74 / 7%), 0 18px 36px -18px rgb(11 42 74 / 28%); }
+.sb-root summary { min-height: 44px; padding-block: 10px; align-content: center; }
 .sb-checks-advice summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 600; color: var(--sb-navy); }
 .sb-measure { position: fixed; left: -20000px; top: 0; border: 0; visibility: hidden; pointer-events: none; }
 .sb-dialog:has(.sb-publish) { max-width: min(46rem, calc(100vw - 32px)); }
@@ -229,6 +322,13 @@
 .sb-preview-controls { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: flex-start; margin: 0 0 12px; }
 .sb-preview-controls fieldset { border: 1px solid var(--sb-line); border-radius: 6px; padding: 8px 12px; margin: 0; min-width: 0; }
 .sb-preview-controls .sb-radio { display: flex; align-items: center; gap: 8px; min-height: 44px; }
-.sb-preview-controls .sb-radio input { width: 22px; height: 22px; margin: 0; accent-color: var(--sb-navy); }
+.sb-preview-controls .sb-radio input { margin: 0; accent-color: var(--sb-navy); }
 .sb-preview-area { overflow: auto; max-width: 100%; padding: 12px; border: 1px solid var(--sb-line); border-radius: 6px; background: #e9eef2; }
 .sb-preview-area iframe { display: block; border: 1px solid #5d6b78; background: #fff; }
+
+/* For a person who asked for less motion: nothing slides or lifts. Marked important so it holds over the rules above
+   and over a website's own. */
+@media (prefers-reduced-motion: reduce) {
+  .sb-root *, .sb-root *::before, .sb-root *::after { transition: none !important; }
+  .sb-root :is(button, a.sb-button):hover { transform: none !important; }
+}

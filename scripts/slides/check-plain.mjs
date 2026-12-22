@@ -1,0 +1,340 @@
+/**
+ * Opens the slide builder in a plain page, with no website around it and no style sheet but its own
+ * (scripts/slides/plain/), and checks what a person would meet there: that it is drawn with its own typeface, round
+ * buttons and fields, that every screen opens, that a course that is not kept is never shown as saved, that a host
+ * which adds files through its own window or deletes for good is served, and that axe finds nothing on any screen,
+ * at the usual size, at 200% zoom and with the browser's text size set twice as large. Every check names what it looks for; the first
+ * one that fails stops the run.
+ *
+ * Usage: node scripts/slides/check-plain.mjs
+ *
+ * It needs no database and no server: it builds the page into a folder of its own, serves it on this computer only,
+ * and removes the folder afterwards. Playwright and axe-core are not part of the application. Give their places when
+ * they are not found:
+ *   PLAYWRIGHT=/path/to/node_modules/playwright AXE=/path/to/axe.min.js SHOTS=/folder/for/pictures
+ */
+import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { buildPlain, servePlain } from "./plain/build.mjs";
+
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
+const axe = readFileSync(process.env.AXE || require.resolve("axe-core/axe.min.js"), "utf8");
+const shots = process.env.SHOTS;
+if (shots) mkdirSync(shots, { recursive: true });
+
+let checks = 0;
+const ok = (value, message) => { checks++; assert.ok(value, message); };
+const same = (value, expected, message) => { checks++; assert.deepEqual(value, expected, message); };
+const log = text => console.log(`  ${text}`);
+const TABS = ["properties", "objects", "panels", "reading", "narration", "values", "media", "course"];
+const TITLE = "An example slide course";
+
+const cleanups = [];
+async function cleanUp() { for (const step of cleanups.reverse()) { try { await step(); } catch { /* keep going */ } } }
+process.on("SIGINT", () => { void cleanUp().then(() => process.exit(130)); });
+
+try {
+const out = mkdtempSync(join(tmpdir(), "slide-builder-plain-"));
+cleanups.push(() => rmSync(out, { recursive: true, force: true }));
+await buildPlain(out);
+const served = await servePlain(out);
+cleanups.push(() => served.stop());
+const browser = await chromium.launch();
+cleanups.push(() => browser.close());
+
+// ---------------------------------------------------------------------------------------------------------------
+// Helpers
+
+/** A page of the plain builder. Anything the page reports as wrong, and any file it asks for and does not get, is kept. */
+async function open(query = "", { width = 1440, height = 900, scale = 1, motion = "no-preference", text = 16 } = {}) {
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, reducedMotion: motion, acceptDownloads: true });
+  const page = await context.newPage();
+  // The browser's own setting for the size of text, which a page's rem and em follow. 16 is the usual size.
+  if (text !== 16) await (await context.newCDPSession(page)).send("Page.setFontSizes", { fontSizes: { standard: text, fixed: Math.round(text * 13 / 16) } });
+  const problems = [];
+  page.on("pageerror", error => problems.push(`page error: ${error.message}`));
+  page.on("console", message => { if (message.type() === "error") problems.push(`console: ${message.text()}`); });
+  page.on("response", response => { if (response.status() >= 400) problems.push(`${response.status()} ${new URL(response.url()).pathname}`); });
+  await page.goto(`${served.url}${query}`);
+  await page.locator("#slide-builder").waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  return { context, page, problems };
+}
+
+async function runAxe(page, where) {
+  if (!(await page.evaluate(() => "axe" in window))) await page.addScriptTag({ content: axe });
+  const result = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] })).violations.map(v => `${v.id}: ${v.nodes.slice(0, 3).map(n => n.target.join(" ")).join(" | ")}`));
+  same(result, [], `axe finds nothing on ${where}`);
+}
+
+/** Nothing scrolls sideways, and no words are cut off by the box they are in. */
+async function fits(page, where) {
+  same(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, `nothing scrolls sideways on ${where}`);
+  const cut = await page.evaluate(() => [...document.querySelectorAll("#slide-builder *, dialog.sb-dialog[open] *")].filter(node => {
+    if (!(node instanceof HTMLElement) || node.matches(".sr-only, .sr-only *, .sb-measure, option, .sb-thumb, .sb-thumb *, iframe")) return false;
+    const words = [...node.childNodes].some(child => child.nodeType === 3 && child.textContent.trim());
+    if (!words || node.getClientRects().length === 0) return false;
+    const style = getComputedStyle(node);
+    const clips = value => value === "hidden" || value === "clip";
+    return (clips(style.overflowX) && node.scrollWidth > node.clientWidth + 1) || (clips(style.overflowY) && node.scrollHeight > node.clientHeight + 1);
+  }).map(node => `<${node.tagName.toLowerCase()} class="${node.className}"> ${node.textContent.trim().slice(0, 30)}`));
+  same(cut, [], `no words are cut off on ${where}`);
+}
+
+async function shot(page, name) { if (shots) await page.screenshot({ path: join(shots, `${name}.png`) }); }
+
+const saveState = page => page.locator("[data-save]").getAttribute("data-save");
+const kept = (page, id) => page.evaluate(course => window.plainHost.kept(course), id);
+const courseId = page => page.evaluate(() => { const place = window.plainHost.nav.place(); return place.screen === "list" ? null : place.course; });
+
+async function openEditor(page) {
+  await page.locator("[data-course-link]").first().click();
+  await page.locator(".sb-editor").waitFor();
+  await page.locator(".sb-canvas-stage iframe").waitFor();
+  await page.waitForFunction(() => document.querySelector(".sb-canvas-stage iframe")?.contentDocument?.querySelector("#frame *") !== null, undefined, { timeout: 30000 });
+  await page.mouse.move(0, 0);
+}
+
+/** Every screen of the builder in turn. `seen(name)` runs at each. */
+async function everyScreen(page, seen) {
+  await seen("list");
+  await openEditor(page);
+  await seen("editor");
+  for (const tab of TABS) {
+    await page.locator(`#sb-tab-${tab}`).click();
+    await seen(`editor-${tab}`);
+  }
+  await page.locator("#sb-tab-objects").click();
+  await page.locator("[data-object-button]").first().click();
+  await page.locator("#sb-tab-properties").click();
+  await seen("editor-object");
+  await page.locator(".sb-map .sb-menu-button").first().click();
+  await page.locator(".sb-menu-list").waitFor();
+  await seen("editor-menu");
+  await page.keyboard.press("Escape");
+  await page.locator("[data-check-open]").click();
+  await page.locator("#sb-check-panel").waitFor();
+  await page.waitForFunction(() => !document.querySelector("#sb-check-panel [aria-busy='true']"));
+  await seen("editor-check");
+  await page.locator("[data-check-open]").click();
+  await page.locator("[data-publish-open]").click();
+  await page.locator("dialog.sb-dialog[open]").waitFor();
+  await page.waitForTimeout(1200);
+  await seen("publish");
+  await page.keyboard.press("Escape");
+  await page.locator("dialog.sb-dialog[open]").waitFor({ state: "detached" }).catch(() => {});
+  await page.locator("[data-preview-link]").click();
+  await page.locator(".sb-preview").waitFor();
+  await page.frameLocator(".sb-preview-area iframe").locator("main h1, main h2").first().waitFor({ timeout: 30000 });
+  await seen("preview");
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+console.log("The builder's own look, with no other style sheet");
+{
+  const { context, page, problems } = await open();
+  const sheets = await page.evaluate(() => [...document.styleSheets].map(sheet => new URL(sheet.href).pathname));
+  same(sheets, ["/page.css", "/plain.css"], "the page has the builder's sheet and the page's own two lines, and no other");
+  same(await page.evaluate(() => document.fonts.check('16px "Google Sans Flex"')), true, "the typeface the page declares is loaded");
+  const look = await page.evaluate(() => {
+    const of = (selector, names) => { const style = getComputedStyle(document.querySelector(selector)); return Object.fromEntries(names.map(name => [name, style.getPropertyValue(name)])); };
+    return {
+      root: of("#slide-builder", ["font-family", "font-size", "line-height", "color"]),
+      heading: of("#slide-builder h1", ["font-size", "font-weight", "color"]),
+      button: of("#slide-builder .sb-card .sb-button:not([type=submit])", ["border-top-left-radius", "min-height", "font-weight", "font-family", "font-size", "cursor"]),
+      send: of('#slide-builder button[type="submit"]', ["background-color", "color"]),
+      field: of('#slide-builder input[type="text"]', ["border-top-left-radius", "min-height", "border-top-width", "background-color", "font-size"]),
+      link: of("#slide-builder [data-course-link]", ["color", "text-decoration-line", "min-height"]),
+      hidden: of("#slide-builder .sr-only", ["position", "width", "height", "overflow-x"]),
+      page: getComputedStyle(document.body).margin,
+    };
+  });
+  same(look.root, { "font-family": '"Google Sans Flex", "Segoe UI", system-ui, sans-serif', "font-size": "16px", "line-height": "24.8px", color: "rgb(18, 40, 58)" }, "the builder sets its own typeface, text size and color");
+  same(look.heading, { "font-size": "47.52px", "font-weight": "600", color: "rgb(0, 38, 62)" }, "a screen's heading is drawn as the websites draw it");
+  same(look.button, { "border-top-left-radius": "999px", "min-height": "44px", "font-weight": "600", "font-family": look.root["font-family"], "font-size": "16px", cursor: "pointer" }, "a button is round, 44 pixels high, in the builder's typeface");
+  same(look.send, { "background-color": "rgb(56, 103, 22)", color: "rgb(255, 255, 255)" }, "the button that sends a form is green with white words");
+  same(look.field, { "border-top-left-radius": "999px", "min-height": "44px", "border-top-width": "1px", "background-color": "rgb(255, 255, 255)", "font-size": "16px" }, "a field has an edge, a white face and the builder's text size");
+  same(look.link, { color: "rgb(0, 90, 139)", "text-decoration-line": "underline", "min-height": "44px" }, "the way to another screen reads as a link and is 44 pixels high");
+  same(look.hidden, { position: "absolute", width: "1px", height: "1px", "overflow-x": "hidden" }, "words for screen readers alone take no room");
+  same(look.page, "0px", "the page has no margin of its own");
+  same(await page.evaluate(() => { const app = document.querySelector(".sb-app"); return [app.getBoundingClientRect().width, getComputedStyle(app).backgroundColor]; }), [1440, "rgb(241, 244, 248)"], "the builder fills the window, on the websites' soft ground");
+  same(await page.evaluate(() => document.querySelector("#slide-builder").getBoundingClientRect().width), 1132, "the list of courses keeps to the websites' column");
+  await openEditor(page);
+  const drawn = await page.evaluate(() => {
+    const box = selector => { const b = document.querySelector(selector).getBoundingClientRect(); return [Math.round(b.width), Math.round(b.height)]; };
+    return { editor: box("#slide-builder")[0], map: box(".sb-map")[0], side: box(".sb-side")[0], stage: box(".sb-canvas-stage"), check: box('.sb-slide-row input[type="checkbox"]') };
+  });
+  same(drawn, { editor: 1440, map: 304, side: 400, stage: [656, 369], check: [18, 18] }, "the editor measures as it does on the websites at 1440 wide");
+  ok(await page.frameLocator(".sb-canvas-stage iframe").locator("#frame").getByText("Welcome to the example course").count(), "the canvas draws the slide as learners see it");
+  same(problems, [], "the page reports nothing wrong and every file it asks for is there");
+  await context.close();
+  log("typeface, text, buttons, fields, links and measures");
+}
+
+console.log("Every screen, at the usual size");
+{
+  const { context, page, problems } = await open();
+  const titles = [];
+  await everyScreen(page, async name => {
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(300);
+    await shot(page, name);
+    await runAxe(page, name);
+    await fits(page, name);
+    if (["list", "editor", "preview"].includes(name)) titles.push(await page.title());
+    if (name === "editor") same(await page.evaluate(() => [document.activeElement?.tagName, document.activeElement?.textContent]), ["H1", "Course: An example slide course"], "on a new screen, focus is on its heading");
+  });
+  same(titles, ["Slide builder", `${TITLE} - Slide builder`, `Preview: ${TITLE} - Slide builder`], "the page's title names the screen");
+  ok(await page.frameLocator(".sb-preview-area iframe").locator("main").getByText("Welcome to the example course").count(), "the preview plays the course from its first slide");
+  same(problems, [], "the page reports nothing wrong on any screen");
+  await context.close();
+  log(`${TABS.length + 6} screens: axe finds nothing, nothing scrolls sideways, no words cut off`);
+}
+
+console.log("Every screen at 200% zoom, and with text alone twice as large");
+{
+  const zoomed = await open("", { width: 720, height: 450, scale: 2 });
+  await everyScreen(zoomed.page, async name => {
+    await zoomed.page.mouse.move(0, 0);
+    await zoomed.page.waitForTimeout(300);
+    if (["list", "editor", "editor-narration", "publish", "preview"].includes(name)) await shot(zoomed.page, `zoom200-${name}`);
+    await runAxe(zoomed.page, `${name} at 200% zoom`);
+    await fits(zoomed.page, `${name} at 200% zoom`);
+  });
+  same(zoomed.problems, [], "the page reports nothing wrong at 200% zoom");
+  await zoomed.context.close();
+
+  const large = await open("", { text: 32 });
+  same(await large.page.evaluate(() => getComputedStyle(document.querySelector("#slide-builder p")).fontSize), "37.76px", "text follows the size the person set in the browser");
+  await everyScreen(large.page, async name => {
+    await large.page.mouse.move(0, 0);
+    await large.page.waitForTimeout(300);
+    if (["list", "editor", "editor-narration", "publish", "preview"].includes(name)) await shot(large.page, `text200-${name}`);
+    await runAxe(large.page, `${name} with text at 200%`);
+    await fits(large.page, `${name} with text at 200%`);
+  });
+  same(large.problems, [], "the page reports nothing wrong with text at 200%");
+  await large.context.close();
+  log("axe finds nothing, nothing scrolls sideways, no words cut off");
+}
+
+console.log("Saving: kept, not kept, refused");
+{
+  const { context, page } = await open();
+  await openEditor(page);
+  const id = await courseId(page);
+  const field = page.locator('.sb-side [data-field="title"], .sb-side input[type="text"]').first();
+  await field.fill("Welcome, changed");
+  await field.press("Tab");
+  await page.waitForFunction(() => document.querySelector("[data-save]")?.getAttribute("data-save") === "saved");
+  ok((await kept(page, id)).includes("Welcome, changed"), "a change is kept by the host, and only then shown as Saved");
+  same(await page.locator("[data-save]").innerText(), "Saved", "the words say Saved");
+  await shot(page, "saved");
+  await context.close();
+
+  const failing = await open("?put=failed");
+  await openEditor(failing.page);
+  const failingId = await courseId(failing.page);
+  const before = await kept(failing.page, failingId);
+  const states = [];
+  await failing.page.exposeFunction("sawSaveState", state => { states.push(state); });
+  await failing.page.evaluate(() => { const node = document.querySelector("[data-save]"); new MutationObserver(() => window.sawSaveState(node.getAttribute("data-save"))).observe(node, { attributes: true }); });
+  const failingField = failing.page.locator('.sb-side input[type="text"]').first();
+  await failingField.fill("Never kept");
+  await failingField.press("Tab");
+  await failing.page.waitForFunction(() => document.querySelector("[data-save]")?.getAttribute("data-save") === "error", undefined, { timeout: 15000 });
+  same(await failing.page.locator("[data-save]").innerText(), "Not saved yet. Trying again.", "a course that was not kept is shown as not saved");
+  await failing.page.waitForTimeout(6000);
+  same(states.includes("saved"), false, "and is never shown as Saved, however often it is tried again");
+  same(await kept(failing.page, failingId), before, "the host kept nothing");
+  same(await failing.page.evaluate(() => window.plainHost.work.unkept()), true, "the host is told there is work that is not kept");
+  await shot(failing.page, "not-saved");
+  await runAxe(failing.page, "the editor with a course that is not saved");
+  await failing.context.close();
+
+  const refusing = await open("?put=refused");
+  await openEditor(refusing.page);
+  const refusingField = refusing.page.locator('.sb-side input[type="text"]').first();
+  await refusingField.fill("Refused");
+  await refusingField.press("Tab");
+  await refusing.page.waitForFunction(() => /^Not saved: /.test(document.querySelector("[data-save]")?.textContent ?? ""), undefined, { timeout: 15000 });
+  same(await refusing.page.locator("[data-save]").innerText(), "Not saved: This page keeps nothing.", "a refused save says why");
+  same([await saveState(refusing.page), await refusing.page.evaluate(() => getComputedStyle(document.querySelector("[data-save]")).color)], ["refused", "rgb(139, 28, 28)"], "and is shown as a problem, not as Saved");
+  await shot(refusing.page, "save-refused");
+  await refusing.context.close();
+  log("kept, failed and refused");
+}
+
+console.log("What a host can do differently");
+{
+  const empty = await open("?courses=none");
+  same(await empty.page.locator("[data-course-link]").count(), 0, "with no course kept, the list has no course");
+  ok(await empty.page.getByText("There are no slide courses yet.").count(), "and says so");
+  await shot(empty.page, "list-empty");
+  await runAxe(empty.page, "the empty list");
+  await empty.page.getByLabel("Title of the new course").fill("A course made here");
+  await empty.page.getByRole("button", { name: "Create course" }).click();
+  await empty.page.locator(".sb-editor").waitFor();
+  same(await empty.page.locator("h1").evaluate(node => node.textContent), "Course: A course made here", "a new course opens in the editor");
+  await empty.context.close();
+
+  const windowed = await open("?adding=window");
+  await openEditor(windowed.page);
+  await windowed.page.locator("#sb-tab-media").click();
+  same(await windowed.page.locator('.sb-side input[type="file"]').count(), 0, "a host with its own window for files gets no file field");
+  const had = await windowed.page.locator("[data-media]").count();
+  await windowed.page.locator("[data-choose-file]").click();
+  await windowed.page.waitForFunction(count => document.querySelectorAll("[data-media]").length === count + 1, had);
+  ok(await windowed.page.locator("[data-media]").filter({ hasText: "chosen.vtt" }).count(), "the file the host's window gave is in the course's media");
+  await shot(windowed.page, "media-host-window");
+  await runAxe(windowed.page, "the media list with the host's own window");
+  await windowed.context.close();
+
+  const none = await open("?adding=none");
+  await openEditor(none.page);
+  await none.page.locator("#sb-tab-media").click();
+  same(await none.page.locator('.sb-side input[type="file"], [data-choose-file]').count(), 0, "a host that adds no files gets neither a field nor a button");
+  await runAxe(none.page, "the media list with no way to add a file");
+  await none.context.close();
+
+  const asking = await open("?deleting=asked");
+  same(await asking.page.locator("[data-deleted-list], [data-restore]").count(), 0, "a host that deletes for good shows no list of deleted courses");
+  const questions = [];
+  asking.page.on("dialog", dialog => { questions.push(dialog.message()); void dialog.accept(); });
+  await asking.page.getByRole("button", { name: new RegExp(`^Delete\\s*: ${TITLE}$`) }).click();
+  await asking.page.waitForFunction(() => document.querySelectorAll("[data-course-link]").length === 0);
+  same(questions, [`Delete "${TITLE}" for good?`], "the host asks before it deletes for good");
+  await shot(asking.page, "list-deleted-for-good");
+  await runAxe(asking.page, "the list after a course is deleted for good");
+  await asking.context.close();
+
+  const lost = await open();
+  await lost.page.evaluate(() => window.plainHost.nav.go({ screen: "editor", course: "no-such-course" }));
+  await lost.page.locator("[data-not-opened]").waitFor();
+  same(await lost.page.locator("[data-not-opened] .sb-problems :is(p, li)").allInnerTexts(), ["This course could not be opened.", "That course is no longer in your list."], "a course that cannot be opened says why");
+  same(await lost.page.evaluate(() => getComputedStyle(document.querySelector("[data-not-opened] .sb-back button")).textDecorationThickness), "2px", "its way back to the list reads as a link");
+  same(await lost.page.locator("[data-not-opened] button").allInnerTexts(), ["Your slide courses", "Try again"], "with the way back to the list and a way to try again");
+  await shot(lost.page, "not-opened");
+  await runAxe(lost.page, "the screen for a course that cannot be opened");
+  await fits(lost.page, "the screen for a course that cannot be opened");
+  await lost.page.getByRole("button", { name: "Your slide courses" }).click();
+  await lost.page.locator("[data-course-link]").first().waitFor();
+  await lost.context.close();
+
+  const still = await open("", { motion: "reduce" });
+  same(await still.page.evaluate(() => getComputedStyle(document.querySelector("#slide-builder .sb-button")).transitionProperty), "none", "for a person who asked for less motion, a button does not slide");
+  await still.context.close();
+  log("no courses, the host's own window for files, no files, deleting for good, a course that cannot be opened, less motion");
+}
+
+console.log(`${checks} checks passed`);
+} catch (error) {
+  console.error(error.stack ?? error);
+  process.exitCode = 1;
+} finally {
+  await cleanUp();
+}

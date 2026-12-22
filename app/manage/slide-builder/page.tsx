@@ -5,7 +5,7 @@ import { WORDS } from "@/lib/slides/builder-words";
 import { listed } from "@/lib/slides/server/courses";
 import { ownerPage } from "@/lib/slides/server/guard";
 import { listCourses } from "@/lib/slides/server/store";
-import "./slide-builder.css";
+import "@/components/slide-builder/slide-builder.css";
 import { WebCourseList } from "./web";
 
 /** The owner's slide courses. One DSD only, owner only, and in no menu (docs/SLIDE-BUILDER.md). */

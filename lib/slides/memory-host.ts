@@ -138,7 +138,7 @@ export function memoryHost(options: MemoryOptions = {}): MemoryHost {
       case "copy": {
         const source = courses.get(how.id);
         const opened = source && !source.deletedAt ? openCourse(source.file) : null;
-        if (!opened) return { ok: false, problems: [WORDS.refused.notFound] };
+        if (!opened) return { ok: false, problems: [WORDS.shell.courseGone] };
         if (!opened.ok) return { ok: false, problems: opened.problems };
         const course = { ...opened.course, title: WORDS.starter.copy(opened.course.title).slice(0, 120) };
         return made({ ...course, slug: `${course.slug.slice(0, 55)}-copy` });
@@ -150,7 +150,7 @@ export function memoryHost(options: MemoryOptions = {}): MemoryHost {
 
   const setDeleted = (id: string, deleted: boolean) => {
     const course = courses.get(id);
-    if (!course || Boolean(course.deletedAt) === deleted) return { ok: false as const, problem: WORDS.refused.notFound };
+    if (!course || Boolean(course.deletedAt) === deleted) return { ok: false as const, problem: WORDS.shell.courseGone };
     course.deletedAt = deleted ? now() : null;
     return { ok: true as const };
   };
@@ -228,7 +228,7 @@ export function memoryHost(options: MemoryOptions = {}): MemoryHost {
     async put(file): Promise<Kept> {
       const instead = await options.put?.(file, id);
       if (instead) return instead;
-      if (!courses.has(id) || course.deletedAt) return { kept: false, why: "refused", problem: WORDS.editor.refusedSave(WORDS.refused.notFound) };
+      if (!courses.has(id) || course.deletedAt) return { kept: false, why: "refused", problem: WORDS.editor.refusedSave(WORDS.shell.courseGone) };
       const opened = openCourse(file);
       if (!opened.ok) return { kept: false, why: "refused", problem: WORDS.editor.refusedSave(opened.problems[0] ?? WORDS.list.failed) };
       if (opened.course.id !== id) return { kept: false, why: "refused", problem: WORDS.editor.refusedSave(WORDS.list.unreadable) };
@@ -280,7 +280,7 @@ export function memoryHost(options: MemoryOptions = {}): MemoryHost {
         const forGood = options.deleting !== undefined && options.deleting !== "restorable" ? options.deleting : null;
         if (!forGood) return setDeleted(id, true);
         const course = courses.get(id);
-        if (!course) return { ok: false, problem: WORDS.refused.notFound };
+        if (!course) return { ok: false, problem: WORDS.shell.courseGone };
         if (!(await forGood.ask(course.title))) return { ok: false, canceled: true };
         courses.delete(id);
         return { ok: true };
@@ -289,7 +289,7 @@ export function memoryHost(options: MemoryOptions = {}): MemoryHost {
     },
     async open(id): Promise<Opened> {
       const course = courses.get(id);
-      if (!course || course.deletedAt) return { ok: false, problems: [WORDS.refused.notFound] };
+      if (!course || course.deletedAt) return { ok: false, problems: [WORDS.shell.courseGone] };
       return { ok: true, store: store(id, course) };
     },
     frames: {

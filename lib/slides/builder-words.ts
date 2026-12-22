@@ -115,6 +115,8 @@ export const WORDS = {
     tryAgain: "Try again",
     opening: "Opening the course…",
     notOpened: "This course could not be opened.",
+    // A course that was asked for and is not kept here: deleted, or never here.
+    courseGone: "That course is no longer in your list.",
     // Where work is kept on the computer in front of the person, and not on a server.
     keptAgain: "Saved. Your changes are kept again.",
     asideBody: "Changes to this course from your last visit were not saved. Use them, or keep the saved course.",

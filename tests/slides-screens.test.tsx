@@ -48,7 +48,7 @@ describe("The list of courses", () => {
 
   it("opens each course with a button where no screen has an address, and names no address", () => {
     const html = renderToStaticMarkup(<CourseList host={memoryHost()} initial={{ courses: listed, deleted: [] }} />);
-    expect(tag(html, /<button [^>]*data-course-link[^>]*>/)).toBe(`<button type="button" class="sb-link-button" data-course-link="${course.id}">`);
+    expect(tag(html, /<button [^>]*data-course-link[^>]*>/)).toBe(`<button type="button" class="sb-link-button sb-place" data-course-link="${course.id}">`);
     expect(html).not.toMatch(/<a /);
     expect(html).not.toMatch(SITE);
   });
@@ -93,7 +93,7 @@ describe("The editor", () => {
   it("with no website shows buttons for the list and the preview, and draws its canvas from the host's page", async () => {
     const { host, store } = await inMemory({ canvas: "canvas.html" });
     const html = renderToStaticMarkup(<SlideEditor host={host} store={store} />);
-    expect(tag(html, /<p class="sb-back">.*?<\/p>/)).toBe(`<p class="sb-back"><button type="button" class="sb-link-button">${WORDS.editor.backToList}</button></p>`);
+    expect(tag(html, /<p class="sb-back">.*?<\/p>/)).toBe(`<p class="sb-back"><button type="button" class="sb-link-button sb-place">${WORDS.editor.backToList}</button></p>`);
     expect(tag(html, /<button [^>]*data-preview-link[^>]*>/)).toBe(`<button type="button" class="sb-button" data-preview-link="">`);
     expect(html).toContain(`<iframe src="canvas.html"`);
     expect(html).not.toMatch(SITE);
@@ -200,7 +200,7 @@ describe("The preview", () => {
   it("with no website shows a button back, and frames the host's own page", () => {
     const host = memoryHost({ preview: at => `preview.html#${at.start}/${at.view}` });
     const html = renderToStaticMarkup(<SlidePreview host={host} course={{ id: course.id, title: course.title, slides }} start={slides[0].id} />);
-    expect(tag(html, /<p class="sb-back">.*?<\/p>/)).toBe(`<p class="sb-back"><button type="button" class="sb-link-button">${WORDS.preview.back}</button></p>`);
+    expect(tag(html, /<p class="sb-back">.*?<\/p>/)).toBe(`<p class="sb-back"><button type="button" class="sb-link-button sb-place">${WORDS.preview.back}</button></p>`);
     expect(tag(html, /<iframe [^>]*>/)).toContain(`src="preview.html#${slides[0].id}/slide"`);
     expect(html).not.toMatch(SITE);
   });
