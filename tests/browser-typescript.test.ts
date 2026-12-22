@@ -45,8 +45,8 @@ describe("browser scripts in TypeScript", () => {
       readFileSync("components/ask-voice.tsx", "utf8"),
       // A copied course loads its scripts from beside its page (scripts/courses/package/page.ts).
       readFileSync("scripts/courses/package/page.ts", "utf8").replaceAll('"course-copy/', '"/course-copy/'),
-      // So does a slide course (scripts/slides/page.ts).
-      readFileSync("scripts/slides/page.ts", "utf8").replaceAll('"slide-player/', '"/slide-player/'),
+      // So does a slide course; the application serves the same files at these addresses (scripts/courses/package/slides.ts).
+      readFileSync("scripts/courses/package/slides.ts", "utf8"),
     ].join("\n");
     for (const path of served) expect(pages, path).toContain(`"${path}"`);
   });

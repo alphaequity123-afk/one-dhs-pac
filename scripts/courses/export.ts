@@ -4,6 +4,12 @@
  * <course> is the name of its file in data/courses/, without .json, or the path of a course file the course builder
  * saved (<name>.course.json), whose look (block backgrounds) and own files (photographs, recordings and documents
  * under /course-media/in-file/) the packages keep. See docs/COURSE-ENGINE.md.
+ *
+ * A slide course (the second kind, from the Slide builder) is exported the same way:
+ *   npm run course:export -- <file>.slides.json [--media <folder>]...
+ *   npm run course:export -- store:<course id>[@<version>]       a published version from the course store
+ * writes dist/courses/<short name>-web.zip and <short name>-scorm12.zip. Its files are read from each --media folder,
+ * then public/, then the media bucket (MEDIA_BUCKET_*), where an upload is kept as platform/<sha256>.<ext>.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
@@ -18,6 +24,12 @@ import { DSD_PUBLIC_ADDRESS } from "../../lib/site-origins.ts";
 import { compileSource } from "../browser/build.mjs";
 import { COURSES } from "./build.ts";
 import { zip, type ZipTools } from "./package/zip.ts";
+import { bucketConfig } from "../../lib/media/bucket.ts";
+import { readCourseMedia } from "../../lib/slides/media-files.ts";
+import { openSlideFile } from "../../lib/slides/migrate.ts";
+import type { SlideCourseFile } from "../../lib/slides/schema.ts";
+import { readSlideFile, SITE, slideKitFiles } from "../slides/page.ts";
+import { packageNames, slidePackages } from "./package/slides.ts";
 
 export { courseFiles } from "../../lib/courses/engine/packages.ts";
 
@@ -132,11 +144,89 @@ export function exportCourse(name: string, { base = root, out = join(root, "dist
   });
 }
 
+/** Whether a name on the command line is a slide course: a .slides.json file, or a version in the course store. */
+export const isSlideSource = (name: string) => name.endsWith(".slides.json") || name.startsWith("store:");
+
+/** "store:<course id>" or "store:<course id>@<version>". */
+const STORE = /^store:([a-z0-9]{10})(?:@([1-9][0-9]{0,5}))?$/;
+
+/**
+ * A slide course, checked against the format: from a .slides.json file, or a published version in the course store
+ * (the latest when no number is given). A version is kept exactly as it was published and is never changed.
+ */
+export async function readSlideSource(name: string, env: NodeJS.ProcessEnv = process.env): Promise<{ source: string; file: SlideCourseFile }> {
+  if (!name.startsWith("store:")) {
+    if (!existsSync(resolve(name))) throw new Error(`There is no slide course file at ${name}.`);
+    return { source: name, file: readSlideFile(resolve(name)) };
+  }
+  const found = STORE.exec(name);
+  if (!found) throw new Error(`Name a version in the course store as store:<course id> or store:<course id>@<version>, such as store:abcdefghij@2.`);
+  if (!env.DATABASE_URL) throw new Error("Set DATABASE_URL to read a version from the course store.");
+  const { default: postgres } = await import("postgres");
+  const db = postgres(env.DATABASE_URL, { max: 1, prepare: false, ssl: /localhost|127\.0\.0\.1|host=\/|sslmode=disable/.test(env.DATABASE_URL) ? false : "require", onnotice: () => {} });
+  try {
+    const number = found[2] ? Number(found[2]) : null;
+    const [row] = await db<{ number: number; document: unknown }[]>`select v.number, v.document from platform_course_versions v
+      join platform_courses c on c.id = v.course_id
+      where c.unit = 'dsd' and c.kind = 'slides' and v.course_id = ${found[1]} and v.purpose = 'published'
+        and (${number}::int is null or v.number = ${number}::int)
+      order by v.number desc limit 1`;
+    if (!row) throw new Error(number ? `The course store has no version ${number} of ${found[1]}.` : `The course store has no published version of ${found[1]}.`);
+    const opened = openSlideFile(row.document);
+    if (!opened.ok) throw new Error(`Version ${row.number} of ${found[1]} does not fit the format:\n${opened.problems.map(problem => `  ${problem}`).join("\n")}`);
+    return { source: `${found[1]} version ${row.number}`, file: opened.file };
+  } finally {
+    await db.end({ timeout: 5 });
+  }
+}
+
+export type SlideExport = { base?: string; out?: string; media?: string[]; env?: NodeJS.ProcessEnv; send?: typeof fetch };
+
+/** Both packages of a slide course, as the files each one holds. */
+export async function slideCoursePackages(file: SlideCourseFile, { base = root, media: folders = [], env = process.env, send = fetch }: SlideExport = {}) {
+  const found = await readCourseMedia(file.course, { folders, publicFolder: join(base, "public"), bucket: bucketConfig(env), send });
+  if (found.missing.length) {
+    throw new Error(`The course names ${found.missing.length === 1 ? "a file that is" : "files that are"} not in ${folders.length ? "the --media folders, " : ""}public/ or the media bucket:\n${found.missing.map(src => `  ${src}`).join("\n")}`);
+  }
+  return slidePackages({ file, media: found.media, kit: slideKitFiles(base), site: SITE });
+}
+
+/** Writes <short name>-web.zip and <short name>-scorm12.zip for a slide course. */
+export async function exportSlides(name: string, options: SlideExport = {}): Promise<{ path: string; bytes: number; files: number }[]> {
+  const { file } = await readSlideSource(name, options.env);
+  const { web, scorm } = await slideCoursePackages(file, options);
+  const out = options.out ?? join(root, "dist/courses");
+  const names = packageNames(file.course);
+  mkdirSync(out, { recursive: true });
+  return ([[names.web, web], [names.scorm, scorm]] as const).map(([zipName, entries]) => {
+    const path = join(out, zipName), data = zip([...entries], NODE_ZIP);
+    writeFileSync(path, data);
+    return { path, bytes: data.length, files: entries.length };
+  });
+}
+
+/** The command line: the course's name, and for a slide course any --media folders. */
+export function readArguments(args: string[]): { name?: string; media: string[] } {
+  const media: string[] = [];
+  let name: string | undefined;
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === "--media") {
+      const folder = args[++i];
+      if (!folder) throw new Error("Name a folder after --media.");
+      media.push(resolve(folder));
+    } else if (!name) name = args[i];
+    else throw new Error(`Export one course at a time; "${args[i]}" was not expected.`);
+  }
+  return { name, media };
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   try {
-    const name = process.argv[2];
-    if (!name) throw new Error("Name the course to export: npm run course:export -- <course>, or give the path of a course file.");
-    for (const { path, bytes, files } of exportCourse(name)) console.log(`${path}  ${(bytes / 1e6).toFixed(1)} MB, ${files} files`);
+    const { name, media } = readArguments(process.argv.slice(2));
+    if (!name) throw new Error("Name the course to export: npm run course:export -- <course>, or give the path of a course file (.course.json or .slides.json).");
+    if (!isSlideSource(name) && media.length) throw new Error("--media is for slide courses (.slides.json) only.");
+    const written = isSlideSource(name) ? await exportSlides(name, { media }) : exportCourse(name);
+    for (const { path, bytes, files } of written) console.log(`${path}  ${(bytes / 1e6).toFixed(1)} MB, ${files} files`);
   } catch (error) {
     console.error((error as Error).message);
     process.exitCode = 1;

@@ -1,0 +1,174 @@
+/**
+ * The two packages a slide course is made into, through the course engine's one packager: a web copy anyone can open by
+ * double-clicking index.html, and a SCORM 1.2 file for TrainLink. The zips are written by package/zip.ts, the manifest
+ * by package/manifest.ts with the same three definition files, and the SCORM runtime is browser/course-copy/scorm.ts,
+ * unchanged. See docs/COURSE-ENGINE.md ("A second kind of course") and docs/SLIDE-BUILDER.md.
+ *
+ * Nothing here needs Node: whoever calls it hands over the course file, the bytes of each media file (by media id) and
+ * the fixed files every package holds. The command line (scripts/courses/export.ts) compiles the player from browser/
+ * and reads media from public/, a folder or the media bucket; the application (lib/slides/server/publish.ts) reads the
+ * same files from public/ and the bucket. So both places make the same packages, byte for byte.
+ *
+ * - Author notes and "say as" words are left out (lib/slides/learner.ts), so no author note reaches a package.
+ * - Captions kept in files travel inside the course data as cues, so they work from a folder.
+ * - The manifest's identifier is "course-<permanent id>", so it stays the same when slides are added or moved.
+ *
+ * Imports here are relative, so scripts can load this file with Node as it is.
+ */
+import { readVtt } from "../../../lib/slides/captions.ts";
+import { learnerCourse, type LearnerCourse } from "../../../lib/slides/learner.ts";
+import type { MediaItem, SlideCourse, SlideCourseFile } from "../../../lib/slides/schema.ts";
+import { escapeXml as esc, manifest, SCORM_DEFINITIONS } from "./manifest.ts";
+import type { CourseSite } from "./page.ts";
+import type { ZipEntry } from "./zip.ts";
+
+export type { ZipEntry } from "./zip.ts";
+
+/** The player's scripts, in the order the page loads them. The SCORM runtime comes before them in a package. */
+export const PLAYER_SCRIPTS = ["slide-player/wording.js", "slide-player/engine.js", "slide-player/saving.js", "slide-player/media.js", "slide-player/app.js"] as const;
+
+/**
+ * The files every slide package holds beside the course, by their name in the package, with the address the
+ * application serves each one at. The scripts are compiled from browser/ (scripts/browser/build.mjs); the rest are kept
+ * in public/.
+ */
+export const SLIDE_KIT = {
+  "slide-player/wording.js": "/slide-player/wording.js",
+  "slide-player/engine.js": "/slide-player/engine.js",
+  "slide-player/saving.js": "/slide-player/saving.js",
+  "slide-player/media.js": "/slide-player/media.js",
+  "slide-player/app.js": "/slide-player/app.js",
+  "slide-player/style.css": "/slide-player/style.css",
+  "course-copy/copy.css": "/course-copy/copy.css",
+  "course-copy/scorm.js": "/course-copy/scorm.js",
+  "equity-toolkit-player/sans.woff2": "/equity-toolkit-player/sans.woff2",
+  "equity-toolkit-player/logo-3x.webp": "/equity-toolkit-player/logo-3x.webp",
+  ...Object.fromEntries(SCORM_DEFINITIONS.map(name => [name, `/course-copy/scorm12/${name}`])) as Record<(typeof SCORM_DEFINITIONS)[number], string>,
+} as const;
+export type SlideKitName = keyof typeof SLIDE_KIT;
+export type SlideKit = Record<SlideKitName, Uint8Array>;
+
+/** A file's ending, from its address or bucket name: ".mp3". */
+export const ending = (src: string) => /\.[a-z0-9]{1,5}$/i.exec(src)?.[0].toLowerCase() ?? "";
+
+/** The address a media item has in a package: media/<id>.<ext>. */
+export const packagedName = (item: MediaItem) => `media/${item.id}${ending(item.src ?? "")}`;
+
+/** Every media item that has a file, in the course's order. */
+export const mediaWithFiles = (course: SlideCourse) => course.media.filter(item => item.src);
+
+const decoder = new TextDecoder();
+
+/**
+ * The learner's copy of a course: author notes left out, each file at `src(item)`, and the cues of captions kept in a
+ * file read from that file's bytes.
+ */
+export function learnerCopy(course: SlideCourse, bytes: (item: MediaItem) => Uint8Array | undefined, src: (item: MediaItem) => string = packagedName): LearnerCourse {
+  return learnerCourse(course, {
+    src,
+    cues: item => {
+      const data = bytes(item);
+      if (!data) throw new Error(`The captions file ${item.src} for ${item.id} is not there.`);
+      try {
+        return readVtt(decoder.decode(data));
+      } catch (error) {
+        throw new Error(`The captions file ${item.src} for ${item.id} could not be read. ${(error as Error).message}`);
+      }
+    },
+  });
+}
+
+/** window.SLIDE_COURSE, as a plain script's text. */
+export function courseData(course: LearnerCourse): string {
+  return `window.SLIDE_COURSE = ${JSON.stringify(course).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029")};\n`;
+}
+
+export type PageOptions = {
+  course: Pick<LearnerCourse, "id" | "title">;
+  /** Whose course it is, and where its site addresses ("/learn") open: the site's own address, or '' inside it. */
+  site: CourseSite;
+  scorm: boolean;
+  /** Where the fixed files are: '' beside the page in a package, '/' in the application. */
+  assets?: string;
+  /** The course data as a script of its own beside the page (a package), or written into the page (the application). */
+  data?: { inline: string };
+  /** The owner's preview: the player keeps nothing, and opens at a slide in a view. */
+  preview?: { start?: string; view?: "slide" | "reading" };
+};
+
+/** The player's page. */
+export function playerPage({ course, site, scorm, assets = "", data, preview }: PageOptions): string {
+  const at = (name: string) => `${assets}${name}`;
+  // Ordinary scripts in order, not modules: a browser refuses modules when a page is opened by double-clicking it.
+  const scripts = [
+    data ? `<script>${data.inline}</script>` : `<script src="${at("slide-player/course-data.js")}"></script>`,
+    ...(scorm ? [`<script src="${at("course-copy/scorm.js")}"></script>`] : []),
+    ...PLAYER_SCRIPTS.map(src => `<script src="${at(src)}"></script>`),
+  ];
+  const previewAttributes = preview
+    ? ` data-preview=""${preview.start ? ` data-start="${esc(preview.start)}"` : ""}${preview.view ? ` data-view="${preview.view}"` : ""}`
+    : "";
+  return `<!doctype html>
+<html lang="en" data-course="${esc(course.id)}" data-site="${esc(site.address)}"${previewAttributes}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#003865">
+<title>${esc(course.title)}</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="${at("slide-player/style.css")}">
+<link rel="stylesheet" href="${at("course-copy/copy.css")}">
+</head>
+<body data-slide-player>
+<a href="#main" class="skip">Skip to the slide</a>
+<header class="dhs-header"><div class="dhs-header__row"><img class="dhs-header__logo" src="${at("equity-toolkit-player/logo-3x.webp")}" width="340" height="72" alt="Minnesota Department of Human Services"><p class="dhs-header__name"><strong>${esc(site.name)}</strong> ${esc(site.organization)}</p>${scorm ? '<button id="exit-course" class="button" hidden>Exit course</button>' : ""}</div></header>
+<p id="copy-notice" role="alert" hidden></p>
+<main id="main" tabindex="-1"><noscript>Please turn on JavaScript to open the course.</noscript></main>
+${scripts.join("\n")}
+</body>
+</html>
+`;
+}
+
+export type SlidePackageInput = {
+  file: SlideCourseFile;
+  /** The bytes of each media item's file, by media id. */
+  media: ReadonlyMap<string, Uint8Array>;
+  kit: SlideKit;
+  site: CourseSite;
+};
+
+const encoder = new TextEncoder();
+const bytes = (text: string) => encoder.encode(text);
+
+/** The media a course names whose files were not handed over, as their addresses. */
+export function missingMedia(course: SlideCourse, media: ReadonlyMap<string, Uint8Array>): string[] {
+  return mediaWithFiles(course).filter(item => !media.has(item.id)).map(item => item.src!);
+}
+
+/** Both packages, as the files each one holds, in the order they are zipped. */
+export function slidePackages({ file, media, kit, site }: SlidePackageInput): { web: ZipEntry[]; scorm: ZipEntry[] } {
+  const course = file.course;
+  const missing = missingMedia(course, media);
+  if (missing.length) throw new Error(`The course names ${missing.length === 1 ? "a file that is" : "files that are"} not there:\n${missing.map(src => `  ${src}`).join("\n")}`);
+  const learner = learnerCopy(course, item => media.get(item.id));
+  const fixed = (name: SlideKitName): ZipEntry => ({ name, data: kit[name] });
+  const page = (scorm: boolean): ZipEntry => ({ name: "index.html", data: bytes(playerPage({ course: learner, site, scorm })) });
+  const player: ZipEntry[] = [
+    ...PLAYER_SCRIPTS.map(fixed),
+    fixed("slide-player/style.css"),
+    fixed("course-copy/copy.css"),
+    fixed("equity-toolkit-player/sans.woff2"),
+    fixed("equity-toolkit-player/logo-3x.webp"),
+  ];
+  const files: ZipEntry[] = mediaWithFiles(course).map(item => ({ name: packagedName(item), data: media.get(item.id)! }));
+  const data: ZipEntry = { name: "slide-player/course-data.js", data: bytes(courseData(learner)) };
+  const scorm: ZipEntry[] = [page(true), data, fixed("course-copy/scorm.js"), ...player, ...files, ...SCORM_DEFINITIONS.map(fixed)];
+  return {
+    web: [page(false), data, ...player, ...files],
+    scorm: [{ name: "imsmanifest.xml", data: bytes(manifest({ id: course.id, title: course.title, files: scorm.map(entry => entry.name) })) }, ...scorm],
+  };
+}
+
+/** The packages' names: "<short name>-web.zip" and "<short name>-scorm12.zip". */
+export const packageNames = (course: Pick<SlideCourse, "slug">) => ({ web: `${course.slug}-web.zip`, scorm: `${course.slug}-scorm12.zip` });
