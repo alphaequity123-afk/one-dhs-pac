@@ -27,6 +27,7 @@ describe("browser scripts in TypeScript", () => {
       "/equity-analysis/stories.js",
       "/equity-analysis/workspace.js",
       "/equity-toolkit-player/app.js",
+      "/equity-toolkit-player/brief-pages.js",
       "/essentials/app.js",
       "/essentials/guides.js",
     ]);

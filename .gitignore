@@ -10,6 +10,8 @@ public/media/
 public/audio/dhs-equity-policy-and-toolkit.mp3
 data/workforce/work/
 output/
+# Course packages written by npm run course:export.
+dist/
 # Compiled from browser/ by scripts/browser/build.mjs (npm prebuild, predev and the tests). Edit the TypeScript there.
 public/ask-voice/capture-worklet.js
 public/ask-voice/playback-worklet.js
@@ -25,5 +27,6 @@ public/equity-analysis/safety.js
 public/equity-analysis/stories.js
 public/equity-analysis/workspace.js
 public/equity-toolkit-player/app.js
+public/equity-toolkit-player/brief-pages.js
 public/essentials/app.js
 public/essentials/guides.js

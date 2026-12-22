@@ -107,7 +107,7 @@ describe("pages moved from the original One DSD app (zone retirement phase 1)", 
       expect(served, unit).not.toContain("<svg");
       expect(served, unit).not.toMatch(pictograph);
     }
-    for (const name of ["index.html", "app.js", "style.css", "course-data.js", "briefs.js", "readings.js", "topics.js"]) {
+    for (const name of ["index.html", "app.js", "brief-pages.js", "style.css", "course-data.js", "briefs.js", "readings.js", "topics.js"]) {
       expect(file(name), name).not.toContain("<svg");
       expect(file(name), name).not.toMatch(pictograph);
     }
@@ -116,7 +116,7 @@ describe("pages moved from the original One DSD app (zone retirement phase 1)", 
       expect(addition, name).not.toMatch(/<svg|background-image|mask/);
       expect(addition, name).not.toMatch(pictograph);
     }
-    const app = file("app.js");
+    const app = file("app.js") + file("brief-pages.js");
     for (const removed of ["icon(", "${tick}", "${play}", "${expand}", "${searchIcon}"]) expect(app, removed).not.toContain(removed);
     // The words that stand where the icons were.
     expect(app).toContain('aria-expanded="true">Lessons</button>');
