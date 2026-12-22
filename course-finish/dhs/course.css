@@ -1,0 +1,128 @@
+/* DHS look for a course exported from Rise.
+   The header matches the One DSD application: navy band, white logo box at the top left, thin divider, name, gold line.
+   Every rule starts with "html body" because Rise adds its own styles after this file loads. */
+@font-face {
+  font-family: "DHS Header Sans";
+  src: url("sans.woff2") format("woff2");
+  font-weight: 400 750;
+  font-display: swap;
+}
+
+html {
+  --dhs-navy: #003865;
+  --dhs-green: #a2dc51;
+  --dhs-gold: #b88a35;
+  --dhs-divider: #6791ad;
+}
+
+/* Header above, course below. The course fills whatever height is left. */
+html body {
+  display: flex;
+  flex-direction: column;
+}
+html body > #app {
+  flex: 1 1 0%;
+  height: auto;
+  min-height: 0;
+  position: relative;
+}
+html body .course-navigation__sidebar,
+html body .course-navigation__sidebar > div,
+html body .course-navigation__lessonNav,
+html body .course-navigation__lessonNav > div,
+html body .lessonNavigation__wrapper,
+html body .nav-sidebar__content {
+  height: 100%;
+}
+
+.dhs-header {
+  flex: none;
+  background: var(--dhs-navy);
+  color: #fff;
+  border-bottom: 3px solid var(--dhs-gold);
+  font: 400 15.4px/1.3 "DHS Header Sans", "Google Sans", Arial, sans-serif;
+}
+.dhs-header__row {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  padding: 16px 20px;
+}
+.dhs-header__logo {
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  width: 170px;
+  height: auto;
+  padding: 7px 13px;
+  background: #fff;
+  border-radius: 8px;
+}
+.dhs-header__name {
+  margin: 0;
+  padding-left: 21px;
+  border-left: 1px solid var(--dhs-divider);
+}
+.dhs-header__name strong {
+  display: block;
+  font-size: 21.6px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* The bar under every title is the green of the application's header. */
+html body .lesson-header-wrap {
+  --color-header-bar: var(--dhs-green);
+}
+html body .cover__header-content-title::after {
+  content: "";
+  display: block;
+  width: 160px;
+  height: 5px;
+  margin-top: 24px;
+  background: var(--dhs-green);
+}
+
+/* Cover photo: show the right side of the picture, so the words on the whiteboard are whole and no old text shows. */
+html body .cover__header-graphic {
+  background-position: 100% 50%;
+}
+
+@media (max-width: 767px) {
+  .dhs-header {
+    font-size: 14px;
+  }
+  .dhs-header__row {
+    gap: 12px;
+    padding: 12px 16px;
+  }
+  .dhs-header__logo {
+    width: 126px;
+    padding: 5px 9px;
+    border-radius: 6px;
+  }
+  .dhs-header__name {
+    padding-left: 12px;
+  }
+  .dhs-header__name strong {
+    font-size: 18px;
+  }
+  html body .cover__header-content-title::after {
+    width: 40px;
+    height: 4px;
+    margin-top: 16px;
+  }
+}
+
+/* Very short windows, such as a phone on its side or a page zoomed to 400 percent. */
+@media (max-height: 480px) {
+  .dhs-header__row {
+    padding-block: 5px;
+  }
+  .dhs-header__logo {
+    width: 104px;
+  }
+  .dhs-header__name strong {
+    font-size: 16px;
+  }
+}
