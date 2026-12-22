@@ -118,9 +118,9 @@
                     "then": [{ "do": "change-look", "object": "l3found001", "look": "l3lookfnd1" }, { "do": "change-look", "object": "l3findbtn1", "look": "l3lookagn1" }],
                     "otherwise": [{ "do": "change-look", "object": "l3found001", "look": "l3looknot1" }] }
                 ] },
-              { "id": "l3openpnl1", "name": "Open the panel", "kind": "button", "label": "Open the panel", "style": "primary", "box": { "x": 88, "y": 592, "w": 264, "h": 80 },
+              { "id": "l3openpnl1", "name": "Open a panel", "kind": "button", "label": "Open a panel", "style": "primary", "box": { "x": 88, "y": 584, "w": 256, "h": 96 },
                 "when": [{ "then": [{ "do": "show-panel", "panel": "l3panel001" }] }] },
-              { "id": "l3opendlg1", "name": "Open the dialog", "kind": "button", "label": "Open the dialog", "style": "secondary", "box": { "x": 368, "y": 592, "w": 264, "h": 80 },
+              { "id": "l3opendlg1", "name": "Open a dialog", "kind": "button", "label": "Open a dialog", "style": "secondary", "box": { "x": 360, "y": 584, "w": 272, "h": 96 },
                 "when": [{ "then": [{ "do": "show-panel", "panel": "l3dialog01" }] }] },
               { "id": "l3found001", "name": "What you found", "kind": "text", "box": { "x": 688, "y": 600, "w": 512, "h": 96 },
                 "paragraphs": [{ "style": "body", "runs": [{ "text": "Your answer will show here." }] }],

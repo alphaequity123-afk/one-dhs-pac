@@ -1,0 +1,413 @@
+/**
+ * Opens a slide course in a browser and uses it as learners do: by keyboard alone, in slide view and in reading view,
+ * with narration, from a web server and from a file:// address, and inside a stand-in learning system. Every check
+ * names what it looks for; the first one that fails stops the run.
+ *
+ * Usage: node scripts/slides/check-player.mjs [course.slides.json]     (default: the example course in tests/fixtures/slides/)
+ *
+ * The SCORM package is opened by the same small stand-in the lesson courses use (scripts/courses/package/stand-in.html),
+ * never a real learning system. Playwright and axe-core are not part of the application. Give their places when they
+ * are not found:   PLAYWRIGHT=/path/to/node_modules/playwright AXE=/path/to/axe.min.js SHOTS=/folder/for/pictures
+ */
+import assert from "node:assert/strict";
+import { createReadStream, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { createServer } from "node:http";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { dirname, extname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { packagedCourse, playerEntries, readSlideFile, writeEntries } from "./page.ts";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
+const source = process.argv[2] ?? join(root, "tests/fixtures/slides/example.slides.json");
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || "playwright");
+const axe = readFileSync(process.env.AXE || createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
+const shots = process.env.SHOTS;
+if (shots) mkdirSync(shots, { recursive: true });
+
+// The web copy and the SCORM package, each in its own new folder.
+const file = readSlideFile(source);
+const course = packagedCourse(file);
+const work = mkdtempSync(join(tmpdir(), "slide-check-"));
+writeEntries(playerEntries(file, { scorm: false }), join(work, "web"));
+writeEntries(playerEntries(file, { scorm: true }), join(work, "lms/course"));
+writeFileSync(join(work, "lms/index.html"), readFileSync(join(root, "scripts/courses/package/stand-in.html")));
+
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".xml": "text/xml", ".webp": "image/webp", ".mp3": "audio/mpeg", ".mp4": "video/mp4", ".vtt": "text/vtt", ".woff2": "font/woff2", ".pdf": "application/pdf" };
+const server = createServer((request, response) => {
+  const path = join(work, decodeURIComponent(new URL(request.url, "http://x").pathname));
+  if (!path.startsWith(work) || !existsSync(path) || statSync(path).isDirectory()) return response.writeHead(404).end();
+  const { size } = statSync(path), range = /^bytes=(\d+)-(\d*)$/.exec(request.headers.range ?? "");
+  const from = range ? Number(range[1]) : 0, to = range?.[2] ? Number(range[2]) : size - 1;
+  response.writeHead(range ? 206 : 200, { "Content-Type": TYPES[extname(path)] ?? "application/octet-stream", "Accept-Ranges": "bytes", "Content-Length": to - from + 1, ...(range ? { "Content-Range": `bytes ${from}-${to}/${size}` } : {}) });
+  createReadStream(path, { start: from, end: to }).pipe(response);
+});
+await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+const http = `http://127.0.0.1:${server.address().port}`;
+const fileUrl = pathToFileURL(work).href;
+const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
+
+const slides = course.sections.flatMap(section => section.slides);
+const main = slides.filter(slide => !slide.extra);
+const at = id => slides.findIndex(slide => slide.id === id);
+let checks = 0;
+const ok = (value, message) => { checks++; assert.ok(value, message); };
+const same = (value, expected, message) => { checks++; assert.deepEqual(value, expected, message); };
+
+/** A page that keeps every error and every request that leaves the course's folder. */
+async function open(options = {}) {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce", ...options });
+  const page = await context.newPage(), problems = [];
+  page.setDefaultTimeout(15000);
+  page.on("pageerror", error => problems.push(error.message));
+  page.on("console", message => { if (message.type() === "error") problems.push(message.text()); });
+  context.on("request", request => { if (!request.url().startsWith(http) && !request.url().startsWith(fileUrl) && !/^(data|blob):/.test(request.url())) problems.push(`outside: ${request.url()}`); });
+  return { context, page, problems };
+}
+
+async function snap(page, name) {
+  if (shots) await page.screenshot({ path: join(shots, `${name}.png`), fullPage: true });
+}
+
+/** Runs axe on what is on screen now. Only "Viewed" marks and focus rings are left to people to judge. */
+async function noViolations(view, what) {
+  await view.locator("body").evaluate((_, source) => { if (!window.axe) (0, eval)(source); }, axe);
+  const result = await view.locator("body").evaluate(() => window.axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"] } }));
+  const violations = result.violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(" ")).slice(0, 4).join(", ")}`);
+  same(violations, [], `${what}: axe finds nothing`);
+}
+
+const focused = view => view.locator("body").evaluate(() => {
+  const node = document.activeElement;
+  return node ? { id: node.id, tag: node.tagName.toLowerCase(), text: node.textContent.trim().replace(/\s+/g, " "), object: node.dataset.object ?? node.closest("[data-object]")?.dataset.object ?? "", panel: node.closest(".panel")?.dataset.panel ?? "" } : null;
+});
+
+/** Presses Tab until the focus is on what `matches` looks for. */
+async function tabTo(page, view, matches, what, most = 80) {
+  for (let n = 0; n < most; n++) {
+    await page.keyboard.press("Tab");
+    const now = await focused(view);
+    if (now && matches(now)) return now;
+  }
+  throw new Error(`Tab never reached ${what}`);
+}
+
+/** Every slide by Tab and Enter alone, from the start slide to the end page. */
+async function keyboardWalk(page, view, where) {
+  await view.locator("#slide-title").waitFor();
+  same((await focused(view))?.id, "slide-title", `${where}: the start slide's heading has the focus`);
+  await tabTo(page, view, f => f.text === "Begin without sound" || f.text === "Begin", "Begin");
+  await page.keyboard.press("Enter");
+  for (const [n, slide] of slides.entries()) {
+    await view.locator(`.stage[data-slide="${slide.id}"]`).waitFor();
+    const now = await focused(view);
+    same([now?.id, now?.tag, now?.text], ["slide-title", "h1", slide.title], `${where}: slide ${n + 1} opens with the focus on its heading`);
+    same(await view.locator("#slide-count").innerText(), `Slide ${n + 1} of ${slides.length}`, `${where}: slide ${n + 1} says where it is`);
+    for (const id of ["previous", "next", "open-contents"]) {
+      ok(await view.locator(`#${id}`).isVisible() && !(await view.locator(`#${id}`).isDisabled()), `${where}: slide ${n + 1}: ${id} can be used`);
+    }
+    // Practice is never needed: the walk goes straight past it.
+    await tabTo(page, view, f => f.id === "next", "Next");
+    await page.keyboard.press("Enter");
+  }
+  await view.locator("h1", { hasText: "You have reached the end" }).waitFor();
+  same((await focused(view))?.text, "You have reached the end", `${where}: the end page's heading has the focus`);
+}
+
+/** Goes to a slide through Contents, as a learner can at any time. */
+async function goTo(view, slideId) {
+  await view.locator("#open-contents").click();
+  await view.locator(`#contents [data-contents="${slideId}"]`).click();
+  await view.locator(`.stage[data-slide="${slideId}"]`).waitFor();
+}
+
+async function begin(view, choice = "Begin without sound") {
+  await view.getByRole("button", { name: choice, exact: true }).click();
+  await view.locator(".stage").waitFor();
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+
+async function keyboardChecks(name, address) {
+  const { context, page, problems } = await open();
+  await page.goto(address);
+  await keyboardWalk(page, page, name);
+
+  // Panels: Enter opens, the focus goes to the heading, and Esc or Close returns it to the button that opened it.
+  await page.goto(address);
+  await begin(page);
+  await goTo(page, "slidelook1");
+  await page.locator("#slide-title").focus();
+  await tabTo(page, page, f => f.object === "l3openpnl1", "Open the panel");
+  await page.keyboard.press("Enter");
+  same(await focused(page).then(f => [f.tag, f.text, f.panel]), ["h2", "A closer look", "l3panel001"], `${name}: the panel opens with the focus on its heading`);
+  same(await page.locator("[data-object=l3openpnl1]").getAttribute("aria-expanded"), "true", `${name}: the button says the panel is open`);
+  await page.keyboard.press("Escape");
+  same((await focused(page)).object, "l3openpnl1", `${name}: Esc returns the focus to the button`);
+  ok(await page.locator("[data-panel=l3panel001]").isHidden(), `${name}: Esc closes the panel`);
+  await page.keyboard.press("Enter");
+  await tabTo(page, page, f => f.text === "Close" && f.panel === "l3panel001", "Close");
+  await page.keyboard.press("Enter");
+  same((await focused(page)).object, "l3openpnl1", `${name}: Close returns the focus to the button`);
+  ok((await page.locator("[data-object=l3openpnl1]").innerText()).includes("Viewed"), `${name}: the button shows "Viewed" in words`);
+
+  // A dialog: the rest of the page cannot be reached while it is open.
+  await tabTo(page, page, f => f.object === "l3opendlg1", "Open the dialog");
+  await page.keyboard.press("Enter");
+  same(await focused(page).then(f => [f.tag, f.text, f.panel]), ["h2", "A word on timing", "l3dialog01"], `${name}: the dialog opens with the focus on its heading`);
+  ok(await page.locator("dialog[data-panel=l3dialog01]").evaluate(d => d.matches(":modal")), `${name}: the dialog is modal`);
+  ok(await page.locator("#next").evaluate(b => { b.focus(); return document.activeElement !== b; }), `${name}: the rest of the page is inert`);
+  // Tab moves through the dialog and out to the browser's own controls, never to the page behind it.
+  for (let n = 0; n < 6; n++) { await page.keyboard.press("Tab"); const now = await focused(page); ok(now.panel === "l3dialog01" || now.tag === "body", `${name}: Tab never reaches the page behind the dialog`); }
+  await page.keyboard.press("Escape");
+  same((await focused(page)).object, "l3opendlg1", `${name}: Esc closes the dialog and returns the focus`);
+
+  // What a button does: an object hidden at the start appears, and a value condition picks the right words.
+  await goTo(page, "slidecard1");
+  ok(await page.locator("[data-object=c4hidden01]").isHidden(), `${name}: the note starts hidden`);
+  await page.locator("[data-object=c4pathbtn1]").click();
+  ok((await page.locator("[data-object=c4pathtxt1]").innerText()).startsWith("Show the hidden note first"), `${name}: the condition fails before the note is shown`);
+  await page.locator("[data-object=c4showbtn1]").focus();
+  await page.keyboard.press("Enter");
+  ok(await page.locator("[data-object=c4hidden01]").isVisible(), `${name}: the note appears after the button`);
+  ok((await page.locator("[data-object=c4showbtn1]").innerText()).includes("Viewed"), `${name}: the button shows "Viewed" in words`);
+  same(await page.locator("[data-object=c4words001] [data-value]").allInnerTexts(), ["Yes", "1"], `${name}: values show on the slide`);
+  await page.locator("[data-object=c4pathbtn1]").click();
+  ok((await page.locator("[data-object=c4pathtxt1]").innerText()).startsWith("You are ready to try it"), `${name}: the condition picks the right words`);
+  await page.locator(".card-front").first().click();
+  ok(await page.locator(".card-back").first().isVisible(), `${name}: a reveal card turns`);
+  await page.locator("[data-object=c4deepbtn1]").click();
+  await page.locator('.stage[data-slide="slidedeep1"]').waitFor();
+  same(await page.locator("#back-to").innerText(), "Back to Reveal and remember", `${name}: a jump offers the way back`);
+  await page.locator("#back-to").click();
+  await page.locator('.stage[data-slide="slidecard1"]').waitFor();
+  same(problems, [], `${name}: no errors and no outside requests`);
+  await context.close();
+}
+
+/** Reading view at small widths: no sideways scrolling, reading order, panels after their buttons, readable text. */
+async function readingChecks(width, address) {
+  const { context, page, problems } = await open({ viewport: { width, height: 800 } });
+  await page.goto(address);
+  const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  same(await overflow(), 0, `${width}px: the start slide does not scroll sideways`);
+  await begin(page);
+  for (const [n, slide] of slides.entries()) {
+    await page.locator(`.stage[data-slide="${slide.id}"]`).waitFor();
+    ok(await page.locator(".stage").evaluate(s => s.classList.contains("is-reading")), `${width}px: slide ${n + 1} is in reading view`);
+    same(await page.locator(".stage [data-object]:not(.decor)").evaluateAll(nodes => nodes.map(node => node.dataset.object)), slide.order, `${width}px: slide ${n + 1} is in reading order`);
+    same(await page.locator(".stage .decor").evaluateAll(nodes => nodes.filter(node => getComputedStyle(node).display !== "none").length), 0, `${width}px: slide ${n + 1}: decorative objects are left out`);
+    const small = await page.locator(".stage :is(p,li,label,button,legend,summary,select)").evaluateAll(nodes => nodes.filter(node => node.getClientRects().length && !node.closest(".sr-only,.viewed-mark") && parseFloat(getComputedStyle(node).fontSize) < 16).map(node => node.textContent.slice(0, 30)));
+    same(small, [], `${width}px: slide ${n + 1}: text is at least 16 pixels`);
+    for (const panel of slide.panels) {
+      const opener = slide.objects.find(object => object.kind === "button" && object.when.some(rule => rule.then.some(action => action.do === "show-panel" && action.panel === panel.id)));
+      await page.locator(`[data-object="${opener.id}"]`).click();
+      ok(await page.locator(`[data-object="${opener.id}"]`).evaluate((button, id) => button.nextElementSibling?.dataset.panel === id, panel.id), `${width}px: ${panel.name} comes straight after its button`);
+      same(await overflow(), 0, `${width}px: ${panel.name} open does not scroll sideways`);
+      await page.keyboard.press("Escape");
+    }
+    for (const question of await page.locator(".o-question").all()) {
+      await question.locator(".q-show").evaluate(b => b.hidden = false);
+      await question.locator(".q-show").click();
+    }
+    for (const card of await page.locator(".card-front").all()) await card.click();
+    same(await overflow(), 0, `${width}px: slide ${n + 1} does not scroll sideways, with everything open`);
+    await snap(page, `reading-${width}-${n + 1}`);
+    await page.locator("#next").click();
+  }
+  same(await overflow(), 0, `${width}px: the end page does not scroll sideways`);
+  same(problems, [], `${width}px: no errors`);
+  await context.close();
+}
+
+/** Larger text in Settings opens reading view, at any width. */
+async function textSizeCheck(address) {
+  const { context, page } = await open();
+  await page.goto(address);
+  await begin(page);
+  ok(!(await page.locator(".stage").evaluate(s => s.classList.contains("is-reading"))), "1440px: slide view at 100%");
+  await page.locator("#open-settings").click();
+  await page.getByLabel("200%").check();
+  await page.locator("#settings .dialog-close").click();
+  ok(await page.locator(".stage").evaluate(s => s.classList.contains("is-reading")), "200% text opens reading view");
+  same(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, "200% text does not scroll sideways");
+  // Kept in this browser for the next visit.
+  await page.reload();
+  await begin(page);
+  ok(await page.locator(".stage").evaluate(s => s.classList.contains("is-reading")), "the text size is kept");
+  await context.close();
+}
+
+/** axe on each kind of screen, in slide view and in reading view. */
+async function accessibilityChecks(address) {
+  for (const [view, viewport] of [["slide view", { width: 1440, height: 900 }], ["reading view", { width: 390, height: 844 }]]) {
+    const { context, page } = await open({ viewport });
+    await page.goto(address);
+    await noViolations(page, `${view}: start slide`);
+    await begin(page);
+    await goTo(page, "slidehow01");
+    await noViolations(page, `${view}: content slide`);
+    await goTo(page, "slidelook1");
+    await page.locator("[data-object=l3openpnl1]").click();
+    await noViolations(page, `${view}: open panel`);
+    await page.keyboard.press("Escape");
+    await page.locator("[data-object=l3opendlg1]").click();
+    await noViolations(page, `${view}: open dialog`);
+    await page.keyboard.press("Escape");
+    for (const slideId of ["slidechoo1", "slidechal1", "slidesort1"]) {
+      await goTo(page, slideId);
+      const question = page.locator(".o-question");
+      if (await question.locator("select").count()) await question.locator("select").first().selectOption({ index: 2 });
+      else await question.locator("input").first().check();
+      await question.locator(".q-check").click();
+      ok(await question.locator(".q-feedback:not([hidden])").count() > 0, `${view}: ${slideId}: feedback shows in place`);
+      await noViolations(page, `${view}: practice after "Check my answer" (${slideId})`);
+      await snap(page, `practice-${viewport.width}-${slideId}`);
+    }
+    await goTo(page, "slideclip1");
+    await noViolations(page, `${view}: video slide`);
+    await page.locator("#open-contents").click();
+    await noViolations(page, `${view}: Contents`);
+    await page.keyboard.press("Escape");
+    for (const id of ["open-settings", "open-more", "open-slide-text"]) {
+      await page.locator(`#${id}`).click();
+      await noViolations(page, `${view}: ${id.replace("open-", "")}`);
+      await page.keyboard.press("Escape");
+    }
+    await page.locator("#next").click();
+    await page.locator("#next").click();
+    await noViolations(page, `${view}: end page`);
+    await context.close();
+  }
+}
+
+/** Narration: no sound until the learner chooses it; captions under the slide; timed objects follow the sentences. */
+async function narrationChecks(name, address) {
+  const { context, page, problems } = await open();
+  await page.goto(address);
+  await page.evaluate(() => { window.played = 0; document.addEventListener("play", () => window.played++, true); });
+  await begin(page);
+  await page.waitForTimeout(800);
+  same(await page.evaluate(() => [window.played, document.querySelector("audio").paused]), [0, true], `${name}: no sound until the learner chooses it`);
+  same(await page.locator("#caption-band").innerText(), "", `${name}: no caption before the recording starts`);
+  await goTo(page, "slidehow01");
+  same(await page.locator(".is-waiting").count(), 0, `${name}: every object shows when narration has not played`);
+  await page.locator("#play").click();
+  await page.waitForFunction(() => document.querySelector("audio").currentTime > 0.3);
+  same(await page.locator("[data-cue].is-waiting").evaluateAll(nodes => nodes.map(node => node.dataset.object)), ["h2numbers1", "h2quote001"], `${name}: timed objects wait for their sentence`);
+  ok(await page.locator("#show-everything").isVisible(), `${name}: Show everything now is offered`);
+  ok((await page.locator("#caption-band").innerText()).startsWith("Each slide shows one idea"), `${name}: the caption under the slide follows the recording`);
+  await page.locator("#play").click();
+  await page.waitForFunction(() => document.querySelector("audio").paused);
+  await page.waitForTimeout(100);
+  same(await page.locator(".is-waiting").count(), 0, `${name}: every object shows when narration is paused`);
+  await page.locator("#position").evaluate(input => { input.value = "4"; input.dispatchEvent(new Event("input", { bubbles: true })); });
+  await page.locator("#play").click();
+  await page.waitForFunction(() => document.querySelector("audio").currentTime > 4.2);
+  same(await page.locator("[data-cue].is-waiting").evaluateAll(nodes => nodes.map(node => node.dataset.object)), ["h2quote001"], `${name}: the second sentence brings its object`);
+  ok((await page.locator("#caption-band").innerText()).startsWith("Use Next and Previous"), `${name}: the caption moves with the recording`);
+  ok(/^0:0\d of 0:1\d$/.test(await page.locator("#position").getAttribute("aria-valuetext")), `${name}: the position is read as times`);
+  await page.locator("#show-everything").click();
+  await page.waitForTimeout(100);
+  same(await page.locator(".is-waiting").count(), 0, `${name}: Show everything now shows everything`);
+  await page.locator("#play").click();
+  await page.locator("#open-slide-text").click();
+  const { script, note = "" } = file.course.sections[0].slides[1].narration;
+  same(await page.locator("#slide-text .dialog-body").innerText().then(text => text.replace(/\s+/g, " ").trim()), `${script} ${note}`.replace(/\s+/g, " ").trim(), `${name}: Slide text shows the whole script and its note`);
+  await page.keyboard.press("Escape");
+  same(problems, [], `${name}: no errors`);
+  await context.close();
+
+  // Begin with narration: the first slide speaks at once.
+  const second = await open();
+  await second.page.goto(address);
+  await begin(second.page, "Begin with narration");
+  await second.page.waitForFunction(() => document.querySelector("audio").currentTime > 0.2);
+  ok(await second.page.locator("#play").innerText() === "Pause narration", `${name}: Begin with narration plays the first slide`);
+  await second.context.close();
+}
+
+/** A web copy keeps the learner's place and viewed slides in the browser. */
+async function webSavingCheck(address) {
+  const { context, page } = await open();
+  await page.goto(address);
+  await begin(page);
+  for (let n = 1; n < 4; n++) await page.locator("#next").click();
+  await page.locator(`.stage[data-slide="${slides[3].id}"]`).waitFor();
+  await page.reload();
+  same(await page.locator(".resume p").innerText(), `Welcome back. Continue at slide 4, ${slides[3].title}.`, "a web copy offers to continue");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.locator(`.stage[data-slide="${slides[3].id}"]`).waitFor();
+  await page.locator("#open-contents").click();
+  same(await page.locator("#contents .contents-item").evaluateAll(items => items.map(item => item.textContent.includes("Viewed"))), slides.map((_, n) => n < 4), "Contents shows the viewed slides");
+  same(await page.locator('#contents [aria-current="page"]').getAttribute("data-contents"), slides[3].id, "Contents marks the current slide");
+  await context.close();
+}
+
+/** The SCORM package in the stand-in learning system. */
+async function scormChecks() {
+  const { context, page, problems } = await open();
+  await page.addInitScript(() => {
+    if (window !== window.top || location.protocol === "about:") return;
+    let real;
+    const calls = JSON.parse(sessionStorage.getItem("calls") || "[]");
+    Object.defineProperty(window, "API", { get: () => real, set: api => {
+      real = Object.fromEntries(Object.entries(api).map(([name, f]) => [name, (...args) => { calls.push([name, ...args]); sessionStorage.setItem("calls", JSON.stringify(calls)); return f(...args); }]));
+    } });
+  });
+  const frame = () => page.frameLocator("#sco");
+  const kept = () => page.evaluate(() => JSON.parse(localStorage.getItem("cmi12")));
+  await page.goto(`${http}/lms/index.html?strict=1`);
+  await frame().locator("#exit-course").waitFor();
+  same((await kept())["cmi.core.lesson_status"], "incomplete", "SCORM: incomplete at launch");
+  await begin(frame());
+  // Every main slide except the last, through Contents, never the extra slide.
+  for (const slide of main.slice(0, -1)) {
+    await goTo(frame(), slide.id);
+    same((await kept())["cmi.core.lesson_location"], slide.id, `SCORM: the place is the slide's id (${slide.id})`);
+    same((await kept())["cmi.core.lesson_status"], "incomplete", `SCORM: still incomplete at ${slide.id}`);
+  }
+  // Leave by the button, come back to the same place.
+  await frame().getByRole("button", { name: "Exit course" }).click();
+  await frame().getByRole("heading", { name: "Your progress is saved" }).waitFor();
+  same((await kept())["cmi.core.exit"], "suspend", "SCORM: kept on leaving");
+  await page.reload();
+  const last = main.at(-2);
+  same(await frame().locator(".resume p").innerText(), `Welcome back. Continue at slide ${at(last.id) + 1}, ${last.title}.`, "SCORM: offers to continue");
+  await frame().getByRole("button", { name: "Continue" }).click();
+  await goTo(frame(), main.at(-1).id);
+  same((await kept())["cmi.core.lesson_status"], "completed", "SCORM: completed with the last main slide, without the extra slide");
+  const record = await kept();
+  const data = record["cmi.suspend_data"];
+  ok(data.length < 4096, "SCORM: the kept data is under 4,096 characters");
+  same(Object.keys(JSON.parse(data)).filter(key => !["v", "seen", "marks", "places"].includes(key)), [], "SCORM: only viewed slides, marks and places are kept");
+  for (const id of [...file.course.values.map(value => value.id), "q6choicea1", "q6choiceb1"]) ok(!data.includes(id), `SCORM: ${id} is not kept`);
+  const calls = await page.evaluate(() => JSON.parse(sessionStorage.getItem("calls") || "[]"));
+  same(calls.filter(([, name]) => /cmi\.core\.score|cmi\.interactions|cmi\.objectives/.test(name ?? "")), [], "SCORM: no score, interactions or objectives");
+  same(problems, [], "SCORM: no errors and no outside requests");
+  await context.close();
+
+  // A course opened outside a learning system says nothing is being recorded.
+  const lone = await open();
+  await lone.page.goto(`${http}/lms/course/index.html`);
+  await lone.page.locator("#copy-notice").waitFor();
+  ok((await lone.page.locator("#copy-notice").innerText()).startsWith("The learning system is not recording your progress"), "SCORM: the notice shows when no learning system answers");
+  await lone.context.close();
+}
+
+try {
+  await keyboardChecks("file", `${fileUrl}/web/index.html`);
+  await keyboardChecks("http", `${http}/web/index.html`);
+  for (const width of [320, 390, 640]) await readingChecks(width, `${http}/web/index.html`);
+  await textSizeCheck(`${http}/web/index.html`);
+  await accessibilityChecks(`${http}/web/index.html`);
+  await narrationChecks("file", `${fileUrl}/web/index.html`);
+  await narrationChecks("http", `${http}/web/index.html`);
+  await webSavingCheck(`${http}/web/index.html`);
+  await scormChecks();
+  console.log(`Slide player: ${checks} checks passed for ${file.course.title} (${slides.length} slides).`);
+} finally {
+  await browser.close();
+  server.close();
+  rmSync(work, { recursive: true, force: true });
+}

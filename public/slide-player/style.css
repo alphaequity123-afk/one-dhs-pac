@@ -59,6 +59,7 @@ body.reading .frame,body.reading .slide-area{max-width:46rem}
 .o-text.align-center{text-align:center}
 .o :is(p,ul,ol,blockquote){margin:0 0 .5em}
 .o :is(ul,ol){padding-left:1.3em}
+.o :is(.q-choices,.q-items,.cards){padding:0;margin:0}
 .o li{margin:0 0 .25em}
 .o .p-heading{font-size:calc(var(--u-heading) * var(--unit))}
 .o .p-subheading{font-size:calc(var(--u-subheading) * var(--unit))}
@@ -79,9 +80,11 @@ body.reading .frame,body.reading .slide-area{max-width:46rem}
 
 /* Buttons on a slide. */
 .o-button{font-size:calc(var(--u-body) * var(--unit));min-height:calc(var(--button-min) * var(--unit));border-width:calc(3 * var(--unit));border-radius:calc(8 * var(--unit));padding:0 calc(24 * var(--unit))}
+/* A "Viewed" mark takes its own line inside the button, so a selected button keeps its size. */
+.stage:not(.is-reading) .o-button,.stage:not(.is-reading) .card-front{flex-wrap:wrap;row-gap:0;line-height:1.05}
+.stage:not(.is-reading) .viewed-mark{margin-left:.4em;font-size:calc(var(--u-minimum) * var(--unit));line-height:1.1;border-width:max(1px,calc(2 * var(--unit)))}
 .stage .button.primary{background:var(--primary);border-color:var(--primary);color:var(--primary-text)}
 .stage .button.secondary{background:var(--secondary);border-color:var(--outline);color:var(--secondary-text)}
-.o-button.is-viewed .viewed-mark{font-size:.75em}
 
 /* Reveal cards. */
 .o-cards{display:flex;flex-direction:column;gap:calc(16 * var(--unit))}
@@ -142,7 +145,7 @@ dialog.panel::backdrop{background:rgb(0 25 50 / 55%)}
 .stage.is-reading .o-shape.shape-arrow,.stage.is-reading .o-shape.shape-line{width:8rem;height:2.5rem}
 .stage.is-reading .o-picture{max-width:100%;height:auto;max-height:70vh}
 .stage.is-reading .o-video video{height:auto;aspect-ratio:16/9}
-.stage.is-reading .o-button{min-height:44px;padding:.5em 1.1em;border-width:2px;border-radius:6px;max-width:100%}
+.stage.is-reading .o-button{display:flex;width:fit-content;min-height:44px;padding:.5em 1.1em;border-width:2px;border-radius:6px;max-width:100%}
 .stage.is-reading .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem}
 .stage.is-reading .card-front{min-height:44px;padding:.6em .8em;border-width:2px;border-radius:6px}
 .stage.is-reading .card-back,.stage.is-reading .q-feedback,.stage.is-reading .q-label{font-size:1rem}
