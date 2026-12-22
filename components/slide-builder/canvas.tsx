@@ -25,6 +25,8 @@ type Drag =
   | { mode: "resize"; pointer: number; startX: number; startY: number; id: string; handle: Handle; start: Box; moved: boolean; boxes?: Record<string, Box> };
 
 export type CanvasProps = {
+  /** The host's canvas page: the learner player, drawn in a frame under the canvas. */
+  page: string;
   learner: LearnerCourse;
   learnerSlide: LearnerSlide;
   slide: Slide;
@@ -49,7 +51,7 @@ function hitOrder(slide: Slide, editingPanel: string | null): { object: SlideObj
 const inside = (box: Box, x: number, y: number) => x >= box.x && x <= box.x + box.w && y >= box.y && y <= box.y + box.h;
 
 export function Canvas(props: CanvasProps) {
-  const { learner, learnerSlide, slide, editingPanel, selection, hiddenWhileEditing, numbers, select, change, announce, onEscape, onEnter } = props;
+  const { page, learner, learnerSlide, slide, editingPanel, selection, hiddenWhileEditing, numbers, select, change, announce, onEscape, onEnter } = props;
   const frame = useRef<HTMLIFrameElement>(null);
   const layer = useRef<HTMLDivElement>(null);
   const helpId = useId();
@@ -237,7 +239,7 @@ export function Canvas(props: CanvasProps) {
 
   return <div className="sb-canvas">
     <div className="sb-canvas-stage">
-      <iframe ref={frame} src="/manage/slide-builder/api/canvas" title={WORDS.canvas.picture} aria-hidden="true" tabIndex={-1} />
+      <iframe ref={frame} src={page} title={WORDS.canvas.picture} aria-hidden="true" tabIndex={-1} />
       <div ref={layer} className="sb-canvas-layer" role="application" tabIndex={0} aria-label={`${WORDS.canvas.label}: ${slide.title}`}
         aria-describedby={helpId} aria-roledescription={WORDS.canvas.label}
         onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onKeyDown={onKeyDown}>

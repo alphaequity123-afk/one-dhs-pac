@@ -11,6 +11,7 @@ import { WORDS } from "@/lib/slides/builder-words";
 import { clockTime, splitSentences, writeVtt, type Cue } from "@/lib/slides/captions";
 import { captionsToCheck } from "@/lib/slides/checks";
 import { mediaName } from "@/lib/slides/draft";
+import type { Added, SlideHost } from "@/lib/slides/host";
 import type { MediaItem, Narration } from "@/lib/slides/schema";
 import type { EditorApi } from "./context";
 import { CheckField, NumberField, Problem, SelectField, TextField } from "./fields";
@@ -59,7 +60,7 @@ function ToCheck({ api, onOpen }: { api: EditorApi; onOpen: (panel?: string) => 
 type At = { slide: string; panel?: string };
 
 function NarrationFields({ api, narration, at }: { api: EditorApi; narration: Narration; at: At }) {
-  const { course, change, typed, done, announce, uploads, mediaAddress } = api;
+  const { course, change, typed, done, announce, host, media } = api;
   const audio = useRef<HTMLAudioElement>(null);
   const [audioProblem, setAudioProblem] = useState<string | null>(null);
   const audioProblemId = useId();
@@ -75,18 +76,18 @@ function NarrationFields({ api, narration, at }: { api: EditorApi; narration: Na
 
     <fieldset className="sb-group">
       <legend>{N.recording}</legend>
-      <SelectField label={N.recording} value={recording?.id ?? ""} help={N.recordingHelp} field="recording"
+      <SelectField label={N.recording} value={recording?.id ?? ""} help={media.adding === "window" ? N.recordingHelpChoose : N.recordingHelp} field="recording"
         options={[{ value: "", label: N.noRecording }, ...recordings.map(item => ({ value: item.id, label: mediaName(item) }))]}
         onChoose={media => change({ do: "narration", ...at, media: media || null })} />
       {recording ? <>
         <p>{recording.seconds ? N.length(clockTime(recording.seconds)) : N.lengthUnknown}</p>
         {/* The owner's own check of the recording; learners hear it in the player with captions. */}
-        <audio ref={audio} controls preload="metadata" src={mediaAddress(recording.src ?? "")} aria-label={N.listen} className="sb-audio"
+        <audio ref={audio} controls preload="metadata" src={media.address(recording.src ?? "")} aria-label={N.listen} className="sb-audio"
           aria-describedby={audioProblem ? audioProblemId : undefined}
           onError={() => { setAudioProblem(N.notLoaded); announce(N.notLoaded); }} onLoadedMetadata={() => setAudioProblem(null)} />
         <Problem id={audioProblemId} text={audioProblem} />
       </> : null}
-      {uploads ? <UploadRecording api={api} at={at} /> : null}
+      {media.adding ? <UploadRecording api={api} at={at} /> : null}
     </fieldset>
 
     <fieldset className="sb-group">
@@ -101,7 +102,7 @@ function NarrationFields({ api, narration, at }: { api: EditorApi; narration: Na
         onToggle={checked => change({ do: "narration", ...at, captionsChecked: checked })} /> : null}
       {captions?.cues ? <>
         <div className="sb-row">
-          <button type="button" className="sb-button" onClick={() => download(captions, captions.cues!)}>{N.exportCaptions}</button>
+          <button type="button" className="sb-button" onClick={() => { void download(host, captions, captions.cues!, announce); }}>{N.exportCaptions}</button>
         </div>
         <CueList api={api} at={at} cues={captions.cues} audio={audio} hasRecording={Boolean(recording)} announce={announce} />
       </> : captions ? <p className="sb-help">{N.inFile}</p> : null}
@@ -113,15 +114,11 @@ function NarrationFields({ api, narration, at }: { api: EditorApi; narration: Na
   </>;
 }
 
-/** Saves the captions as a WebVTT file on the owner's computer. */
-function download(item: MediaItem, cues: Cue[]) {
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(new Blob([writeVtt(cues)], { type: "text/vtt" }));
-  link.download = `${(item.title ?? "captions").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase() || "captions"}.vtt`;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+/** Saves the captions as a WebVTT file on the owner's computer, through the host. */
+async function download(host: SlideHost, item: MediaItem, cues: Cue[], announce: (text: string) => void) {
+  const name = `${(item.title ?? "captions").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase() || "captions"}.vtt`;
+  const saved = await host.save(name, "text/vtt", () => writeVtt(cues));
+  if (!saved.saved && saved.why === "failed") announce(WORDS.publish.fileNotSaved(saved.problem));
 }
 
 function ImportCaptions({ api, at }: { api: EditorApi; at: At }) {
@@ -152,7 +149,8 @@ function UploadRecording({ api, at }: { api: EditorApi; at: At }) {
   const [problem, setProblem] = useState<string | null>(null);
   // The uploaded file, until it is in the course media and the narration can use it.
   const [pending, setPending] = useState("");
-  const { course, change } = api;
+  const { course, change, media } = api;
+  const choosing = media.adding === "window";
   useEffect(() => {
     if (!pending) return;
     const item = course.media.find(entry => entry.src === pending);
@@ -160,27 +158,38 @@ function UploadRecording({ api, at }: { api: EditorApi; at: At }) {
     setPending("");
     change({ do: "narration", ...at, media: item.id });
   }, [pending, course, change, at]);
+  /** Adds a recording of the owner's own: the one chosen in the field, or one chosen in the host's own window. */
   const send = async () => {
-    const file = input.current?.files?.[0];
-    if (!file) { setProblem(WORDS.uploads.noFile); api.announce(WORDS.uploads.noFile); return; }
+    const file = choosing ? null : input.current?.files?.[0] ?? null;
+    if (!choosing && !file) { setProblem(WORDS.uploads.noFile); api.announce(WORDS.uploads.noFile); return; }
     setBusy(true); setProblem(null);
     try {
-      const form = new FormData();
-      form.append("file", file);
-      const response = await fetch("/manage/slide-builder/api/media", { method: "POST", body: form });
-      const body = await response.json().catch(() => ({ problems: [WORDS.uploads.failed] })) as { item?: Omit<MediaItem, "id">; problems?: string[] };
-      if (!response.ok || !body.item) { const text = body.problems?.join(" ") ?? WORDS.uploads.failed; setProblem(text); api.announce(text); return; }
-      if (body.item.kind !== "audio") { setProblem(WORDS.uploads.refusedType); api.announce(WORDS.uploads.refusedType); return; }
-      const tried = course.media.some(entry => entry.src === body.item!.src) ? null : change({ do: "add-media", item: body.item });
+      let result: Added;
+      try { result = await media.add(file, ["audio"]); } catch { result = { ok: false, why: "refused", problems: [WORDS.uploads.failed] }; }
+      if (!result.ok) {
+        if (result.why === "canceled") return;
+        const text = result.problems.join(" ") || WORDS.uploads.failed;
+        setProblem(text); api.announce(text);
+        return;
+      }
+      const item = result.item;
+      if (item.kind !== "audio") { setProblem(WORDS.uploads.refusedType); api.announce(WORDS.uploads.refusedType); return; }
+      const tried = course.media.some(entry => entry.src === item.src) ? null : change({ do: "add-media", item });
       if (tried) { setProblem(tried); return; }
-      setPending(body.item.src ?? "");
+      setPending(item.src ?? "");
       if (input.current) input.current.value = "";
-    } catch {
-      setProblem(WORDS.uploads.failed); api.announce(WORDS.uploads.failed);
     } finally {
       setBusy(false);
     }
   };
+  if (choosing) {
+    // The host opens the system's own window: the page never holds the recording or learns where it was.
+    return <div className="sb-field">
+      <div className="sb-row"><button type="button" className="sb-button" data-choose-recording="" aria-disabled={busy || undefined} aria-describedby={problem ? `${id}-problem` : undefined}
+        onClick={() => { if (!busy) void send(); }}>{busy ? N.choosing : N.choose}</button></div>
+      <Problem id={`${id}-problem`} text={problem} />
+    </div>;
+  }
   return <div className="sb-field">
     <label htmlFor={id}>{N.upload}</label>
     <input ref={input} id={id} type="file" accept=".mp3,.m4a,audio/mpeg,audio/mp4" aria-describedby={problem ? `${id}-problem` : undefined} />

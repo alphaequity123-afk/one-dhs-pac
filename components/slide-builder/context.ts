@@ -3,6 +3,7 @@
  * one way to change anything (each change goes through lib/slides/draft.ts and into Undo).
  */
 import type { Change } from "@/lib/slides/draft";
+import type { SlideHost, SlideMedia } from "@/lib/slides/host";
 import type { SlideCourse, Slide } from "@/lib/slides/schema";
 import type { Tried } from "./fields";
 
@@ -25,9 +26,10 @@ export type EditorApi = {
   done: () => void;
   announce: (text: string) => void;
   openSlide: (id: string) => void;
-  uploads: boolean;
-  /** Where the owner's browser fetches a media item's file. */
-  mediaAddress: (src: string) => string;
+  /** Where the editor runs: it saves files and makes the frames' pages (lib/slides/host.ts). */
+  host: SlideHost;
+  /** The open course's files: where each loads from, and how one is added. */
+  media: SlideMedia;
   numbers: boolean;
   setNumbers: (on: boolean) => void;
   /** Whose narration the Narration tab shows: "" for the slide's, or a panel's id. */

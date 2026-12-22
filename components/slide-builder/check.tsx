@@ -18,9 +18,9 @@ type PlayerWindow = Window & { SlidePlayer?: { drawSlide(container: HTMLElement,
 
 /**
  * Measures, slide by slide, the objects whose words run past their box. `run` starts a measurement of the course as it
- * is; the answer comes back through `overflow` (null while measuring).
+ * is; the answer comes back through `overflow` (null while measuring). `page` is the host's canvas page.
  */
-export function useOverflow(learner: LearnerCourse) {
+export function useOverflow(learner: LearnerCourse, page: string) {
   const [overflow, setOverflow] = useState<Overflow[] | null>(null);
   const [frame, setFrame] = useState<HTMLIFrameElement | null>(null);
   const [asked, setAsked] = useState(0);
@@ -58,7 +58,7 @@ export function useOverflow(learner: LearnerCourse) {
 
   // The hidden page the slides are measured in: full stage size, off screen, out of the Tab order and away from
   // assistive technology.
-  const measurer = asked ? <iframe ref={setFrame} src="/manage/slide-builder/api/canvas" title={C.measuring} aria-hidden="true" tabIndex={-1}
+  const measurer = asked ? <iframe ref={setFrame} src={page} title={C.measuring} aria-hidden="true" tabIndex={-1}
     className="sb-measure" width={STAGE.width} height={STAGE.height} /> : null;
   return { overflow, run, measurer, measuring: asked > 0 && overflow === null };
 }

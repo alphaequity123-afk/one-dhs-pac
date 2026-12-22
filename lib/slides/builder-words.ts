@@ -108,6 +108,18 @@ export const WORDS = {
     item: (n: number) => `Statement ${n}`,
   },
 
+  // One page that shows every screen (components/slide-builder/app.tsx), where a website has a page for each.
+  shell: {
+    loading: "Loading your slide courses…",
+    listFailed: "Your slide courses could not be listed.",
+    tryAgain: "Try again",
+    opening: "Opening the course…",
+    notOpened: "This course could not be opened.",
+    // Where work is kept on the computer in front of the person, and not on a server.
+    keptAgain: "Saved. Your changes are kept again.",
+    asideBody: "Changes to this course from your last visit were not saved. Use them, or keep the saved course.",
+  },
+
   list: {
     title: "Your slide courses",
     lead: "Write courses made of slides here. Each course is saved as you work.",
@@ -135,6 +147,8 @@ export const WORDS = {
     created: (title: string) => `${quoted(title)} is ready. Opening it now.`,
     duplicated: (title: string) => `Made a copy: ${quoted(title)}.`,
     deleted: (title: string) => `Deleted ${quoted(title)}. You can restore it from Deleted courses.`,
+    // Where a deleted course cannot be brought back.
+    deletedForGood: (title: string) => `Deleted ${quoted(title)}.`,
     restored: (title: string) => `Restored ${quoted(title)}.`,
     imported: (slides: number, sections: number, notes: number) => `Brought in ${plural(slides, "slide")} in ${plural(sections, "section")}. ${notes ? `${plural(notes, "note")} for you in the slides' author notes.` : ""}`.trim(),
     failed: "That did not work. Check the connection and try again.",
@@ -151,6 +165,9 @@ export const WORDS = {
     notSaved: "Not saved yet. Trying again.",
     unsaved: "Changes not saved yet",
     savedAgain: "Saved. Your changes are on the server again.",
+    /** A save that failed for a reason the host can name. It is tried again by itself. */
+    notSavedBecause: (problem: string) => `Not saved yet. ${problem} Trying again.`,
+    notDownloaded: (problem: string) => `The course file was not saved. ${problem}`,
     /** A save the server refused for a reason the owner can fix. The next change saves again. */
     refusedSave: (problem: string) => `Not saved: ${problem}`,
     signedOut: "You are signed out, so nothing can be saved. Sign in again in another tab, then make any change here to save.",
@@ -457,6 +474,10 @@ export const WORDS = {
     lengthUnknown: "Length not known yet.",
     upload: "Upload a recording",
     uploadButton: "Upload and use",
+    // Where the host opens the system's own window for choosing a file.
+    recordingHelpChoose: "MP3 or M4A. Choose one here, or in Course media.",
+    choose: "Choose a recording",
+    choosing: "Adding the recording…",
     listen: "Listen to the recording",
     notLoaded: "The recording could not be loaded. Check the file in Course media, or choose another recording.",
     captions: "Captions",
@@ -594,6 +615,9 @@ export const WORDS = {
     web: (n: number) => `Download the web copy of version ${n}`,
     scorm: (n: number) => `Download the TrainLink file (SCORM 1.2) of version ${n}`,
     downloadHelp: "The web copy opens from a folder or a web server. The TrainLink file is a SCORM 1.2 package.",
+    // Where the host writes a package through its own Save window.
+    fileSaved: (name: string) => `Saved ${name}.`,
+    fileNotSaved: (problem: string) => `The file was not saved. ${problem}`,
     show: (n: number) => `Show version ${n} in One DSD`,
     showing: (n: number) => `Version ${n} shows in One DSD.`,
     notShowing: "Not shown in One DSD.",
@@ -680,6 +704,10 @@ export const WORDS = {
     uploading: "Uploading…",
     uploaded: (name: string) => `Added ${name} to the course media.`,
     noBucket: "Uploading is not set up here yet. Choose one of the files the application already serves.",
+    // Where the host opens the system's own window for choosing a file.
+    add: "Add a file",
+    chooseFile: "Choose a file",
+    adding: "Adding the file…",
     siteFiles: "Files the application already serves",
     siteFilter: "Find a file by name",
     siteCount: (n: number) => `${plural(n, "file")} found`,

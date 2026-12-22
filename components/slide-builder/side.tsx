@@ -8,6 +8,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { WORDS, KIND_NAMES, MEDIA_KIND_NAMES } from "@/lib/slides/builder-words";
 import { ADD_KINDS, addKindName, locate, mediaName, mediaUse, type AddKind } from "@/lib/slides/draft";
+import type { Added, LibraryFile } from "@/lib/slides/host";
 import { automaticOrder, panelsOpenedBy } from "@/lib/slides/reading-order";
 import type { MediaItem, Panel, SlideObject } from "@/lib/slides/schema";
 import type { EditorApi, TabId } from "./context";
@@ -244,11 +245,9 @@ function Reading({ api, order }: { api: EditorApi; order: string[] }) {
 // ---------------------------------------------------------------------------------------------------------------
 // Course media
 
-type SiteFile = { src: string; kind: string; bytes: number };
-
 function Media({ api }: { api: EditorApi }) {
-  const { course, change, typed, done, announce, uploads } = api;
-  const [files, setFiles] = useState<SiteFile[] | null>(null);
+  const { course, change, typed, done, announce, media } = api;
+  const [files, setFiles] = useState<LibraryFile[] | null>(null);
   const [filter, setFilter] = useState("");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -256,9 +255,9 @@ function Media({ api }: { api: EditorApi }) {
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
     let live = true;
-    fetch("/manage/slide-builder/api/media").then(response => response.ok ? response.json() : { files: [] }).then((body: { files: SiteFile[] }) => { if (live) setFiles(body.files); }).catch(() => { if (live) setFiles([]); });
+    media.library().then(found => { if (live) setFiles(found); }).catch(() => { if (live) setFiles([]); });
     return () => { live = false; };
-  }, []);
+  }, [media]);
   const matches = useMemo(() => {
     const words = filter.trim().toLowerCase();
     return (files ?? []).filter(file => !words || file.src.toLowerCase().includes(words)).slice(0, 40);
@@ -269,31 +268,32 @@ function Media({ api }: { api: EditorApi }) {
     if (!tried) announce(WORDS.media.added(mediaName({ ...item })));
     return tried;
   };
+  /** Adds a file of the owner's own: the one chosen in the field, or one chosen in the host's own window. */
   const upload = async () => {
-    const file = input.current?.files?.[0];
-    if (!file) { setProblem(WORDS.uploads.noFile); announce(WORDS.uploads.noFile); return; }
+    if (busy) return;
+    const file = media.adding === "field" ? input.current?.files?.[0] ?? null : null;
+    if (media.adding === "field" && !file) { setProblem(WORDS.uploads.noFile); announce(WORDS.uploads.noFile); return; }
     setBusy(true); setProblem(null);
     try {
-      const form = new FormData();
-      form.append("file", file);
-      const response = await fetch("/manage/slide-builder/api/media", { method: "POST", body: form });
-      const body = await response.json().catch(() => ({ problems: [WORDS.uploads.failed] })) as { item?: Omit<MediaItem, "id">; problems?: string[] };
-      if (!response.ok || !body.item) { const text = body.problems?.join(" ") ?? WORDS.uploads.failed; setProblem(text); announce(text); return; }
-      added(body.item);
+      let result: Added;
+      try { result = await media.add(file); } catch { result = { ok: false, why: "refused", problems: [WORDS.uploads.failed] }; }
+      if (!result.ok) {
+        if (result.why === "canceled") return;
+        const text = result.problems.join(" ") || WORDS.uploads.failed;
+        setProblem(text); announce(text);
+        return;
+      }
+      added(result.item);
       if (input.current) input.current.value = "";
-    } catch {
-      setProblem(WORDS.uploads.failed); announce(WORDS.uploads.failed);
     } finally {
       setBusy(false);
     }
   };
   const useSiteFile = async (src: string) => {
-    try {
-      const response = await fetch("/manage/slide-builder/api/media", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ site: src }) });
-      const body = await response.json() as { item?: Omit<MediaItem, "id">; problems?: string[] };
-      if (!response.ok || !body.item) { announce(body.problems?.join(" ") ?? WORDS.uploads.notSiteFile); return; }
-      added(body.item);
-    } catch { announce(WORDS.uploads.failed); }
+    let result: Added;
+    try { result = await media.fromLibrary(src); } catch { result = { ok: false, why: "refused", problems: [WORDS.uploads.failed] }; }
+    if (result.ok) added(result.item);
+    else if (result.why === "refused") announce(result.problems.join(" ") || WORDS.uploads.notSiteFile);
   };
 
   return <div>
@@ -326,8 +326,8 @@ function Media({ api }: { api: EditorApi }) {
       })}
     </ul>
 
-    <h4>{WORDS.media.upload}</h4>
-    {uploads ? <div className="sb-upload">
+    <h4>{media.adding === "window" ? WORDS.media.add : WORDS.media.upload}</h4>
+    {media.adding === "field" ? <div className="sb-upload">
       <div className="sb-field">
         <label htmlFor={fileId}>{WORDS.media.upload}</label>
         <input id={fileId} ref={input} type="file" aria-describedby={`${fileId}-help${problem ? ` ${fileId}-problem` : ""}`}
@@ -336,20 +336,29 @@ function Media({ api }: { api: EditorApi }) {
         {problem ? <p className="sb-problem" id={`${fileId}-problem`}>{problem}</p> : null}
       </div>
       <button type="button" className="sb-button is-primary" onClick={() => { void upload(); }} aria-disabled={busy || undefined}>{busy ? WORDS.media.uploading : WORDS.media.upload}</button>
+    </div> : media.adding === "window" ? <div className="sb-upload">
+      {/* The host opens the system's own window: the page never holds the file or learns where it was. */}
+      <p className="sb-help" id={`${fileId}-help`}>{WORDS.media.uploadHelp}</p>
+      <button type="button" className="sb-button is-primary" data-choose-file="" aria-describedby={`${fileId}-help${problem ? ` ${fileId}-problem` : ""}`}
+        onClick={() => { void upload(); }} aria-disabled={busy || undefined}>{busy ? WORDS.media.adding : WORDS.media.chooseFile}</button>
+      {problem ? <p className="sb-problem" id={`${fileId}-problem`}>{problem}</p> : null}
     </div> : <p>{WORDS.media.noBucket}</p>}
 
-    <h4>{WORDS.media.siteFiles}</h4>
-    <div className="sb-field">
-      <label htmlFor={filterId}>{WORDS.media.siteFilter}</label>
-      <input id={filterId} type="search" value={filter} onChange={event => setFilter(event.target.value)} aria-describedby={`${filterId}-count`} />
-      <p className="sb-help" id={`${filterId}-count`} aria-live="polite">{files ? WORDS.media.siteCount(matches.length) : ""}</p>
-    </div>
-    <ul className="sb-site-files">
-      {matches.map(file => <li key={file.src}>
-        <span className="sb-site-file">{file.src}</span>
-        <button type="button" className="sb-button sb-small" onClick={() => { void useSiteFile(file.src); }}>{WORDS.media.choose}<span className="sr-only">: {file.src}</span></button>
-      </li>)}
-    </ul>
+    {/* The files the host already has. A host with none shows nothing here. */}
+    {files === null || files.length ? <>
+      <h4>{WORDS.media.siteFiles}</h4>
+      <div className="sb-field">
+        <label htmlFor={filterId}>{WORDS.media.siteFilter}</label>
+        <input id={filterId} type="search" value={filter} onChange={event => setFilter(event.target.value)} aria-describedby={`${filterId}-count`} />
+        <p className="sb-help" id={`${filterId}-count`} aria-live="polite">{files ? WORDS.media.siteCount(matches.length) : ""}</p>
+      </div>
+      <ul className="sb-site-files" data-library="">
+        {matches.map(file => <li key={file.src}>
+          <span className="sb-site-file">{file.src}</span>
+          <button type="button" className="sb-button sb-small" onClick={() => { void useSiteFile(file.src); }}>{WORDS.media.choose}<span className="sr-only">: {file.src}</span></button>
+        </li>)}
+      </ul>
+    </> : null}
   </div>;
 }
 

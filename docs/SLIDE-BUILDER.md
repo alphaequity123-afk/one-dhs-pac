@@ -9,9 +9,10 @@ Preview, Check and Publish are package d.
 
 | Part | Where |
 | --- | --- |
-| The pages | `app/manage/slide-builder/page.tsx` (the course list), `app/manage/slide-builder/[courseId]/page.tsx` (the editor), `slide-builder.css` |
+| The pages | `app/manage/slide-builder/page.tsx` (the course list), `app/manage/slide-builder/[courseId]/page.tsx` (the editor), `slide-builder.css`, and `web.tsx`, which gives each screen the website's host |
 | The route handlers | `app/manage/slide-builder/api/` (see "Handlers" below) |
-| The screens | `components/slide-builder/` (`course-list.tsx`, `editor.tsx`, `course-map.tsx`, `canvas.tsx`, `side.tsx`, `properties.tsx`, `actions.tsx`, `practice.tsx`, `values.tsx`, `narration.tsx`, `fields.tsx`, `context.ts`; `check.tsx`, `publish.tsx`, `preview.tsx`) |
+| The screens | `components/slide-builder/` (`course-list.tsx`, `editor.tsx`, `course-map.tsx`, `canvas.tsx`, `side.tsx`, `properties.tsx`, `actions.tsx`, `practice.tsx`, `values.tsx`, `narration.tsx`, `fields.tsx`, `context.ts`; `check.tsx`, `publish.tsx`, `preview.tsx`; `saver.ts`, which keeps the open course; `nav.tsx`, the way from one screen to another; `app.tsx`, every screen in one page) |
+| What the screens ask of wherever they run | `lib/slides/host.ts` (see "The host" below); the website's host `lib/slides/web-host.ts`; the host that keeps everything in memory `lib/slides/memory-host.ts`; `lib/slides/page-files.ts` |
 | The preview page | `app/manage/slide-builder/[courseId]/preview/page.tsx` |
 | The check before publishing | `lib/slides/checks.ts`, words the program avoids in `lib/slides/wording.ts` |
 | Published versions, their packages and the page learners open | `lib/slides/server/store.ts`, `lib/slides/server/packages.ts`, `lib/slides/server/served.ts`, `app/learn/course/[slug]/` |
@@ -26,7 +27,45 @@ Preview, Check and Publish are package d.
 | Uploads to the media bucket | `lib/slides/server/uploads.ts` |
 | Files the site already serves, to choose from | `lib/slides/server/site-files.ts` |
 | Tables | `supabase/migrations/0024_course_platform.sql`, rollback `supabase/rollback/0024_course_platform.sql` |
-| Tests and checks | `tests/slides-draft.test.ts`, `tests/slides-actions.test.ts`, `tests/slides-narration.test.ts`, `tests/slides-file-types.test.ts`, `tests/slides-routes.test.ts`, `tests/slides-migration.test.ts`, `tests/slides-checks.test.ts` (with `tests/fixtures/slides/check-courses.ts`), `tests/slides-package.test.ts`, `tests/slides-numbers-rules.test.ts`, `tests/slides-format.test.ts`, `scripts/slides/check-migration.mjs`, `scripts/slides/check-builder.mjs`, `scripts/slides/check-player.mjs`, `scripts/slides/check-publishing.mjs`, `scripts/slides/check-packages.mjs`, `scripts/slides/check-walk.mjs` (the builder, publishing and walk checks start the application with `scripts/slides/check-app.mjs`) |
+| Tests and checks | `tests/slides-draft.test.ts`, `tests/slides-actions.test.ts`, `tests/slides-narration.test.ts`, `tests/slides-file-types.test.ts`, `tests/slides-routes.test.ts`, `tests/slides-saver.test.ts`, `tests/slides-web-host.test.ts`, `tests/slides-memory-host.test.ts`, `tests/slides-screens.test.tsx`, `tests/slides-browser-safe.test.ts`, `tests/slides-migration.test.ts`, `tests/slides-checks.test.ts` (with `tests/fixtures/slides/check-courses.ts`), `tests/slides-package.test.ts`, `tests/slides-numbers-rules.test.ts`, `tests/slides-format.test.ts`, `scripts/slides/check-migration.mjs`, `scripts/slides/check-builder.mjs`, `scripts/slides/check-player.mjs`, `scripts/slides/check-publishing.mjs`, `scripts/slides/check-packages.mjs`, `scripts/slides/check-walk.mjs` (the builder, publishing and walk checks start the application with `scripts/slides/check-app.mjs`) |
+
+## The host
+
+The screens in `components/slide-builder/` are written once and run in three places: on the website, in a plain page
+with no website around it, and in the desktop application. They import nothing from Next.js, name no address, send no
+request, keep nothing in the browser and change no page themselves. Each of those is asked of a **host**
+(`SlideHost` in `lib/slides/host.ts`), which the page that shows a screen hands to it.
+
+| Asked of the host | What it is for |
+| --- | --- |
+| `nav.address(place)`, `nav.go(place)` | The way to the list, a course's editor or its preview. Where each screen has an address the screens show a link; where one page shows every screen (`address` answers null) they show a button |
+| `courses.list()`, `start(how)`, `remove(id)`, `restore(id)` | The list of courses, and the four ways a course starts: new, from a course file, from a slide script, as a copy |
+| `open(id)` | Opens a course: its **store** |
+| `store.put(file)` | Keeps the course. Only `{ kept: true }` means it is kept; "failed", "refused" (with the sentence to show) and "newer" (another window kept newer work) are each shown as not saved |
+| `store.aside` | The copy of changes not kept yet, put aside and offered back the next time |
+| `store.media` | A course's files: the address each loads from, how one is added ("field": a file field in the page; "window": the host opens the system's own window; null: not here), the files the host already has, and a captions file's text |
+| `store.publishing` | The published versions and Publish; where the host has them, a version's two packages (addresses to download, or files the host saves) and showing a version to learners |
+| `frames.canvas`, `frames.preview(at)` | The page the canvas draws in, and the page that plays a preview |
+| `save(name, type, data)` | Saves a file on the person's computer: the course file, a captions file |
+| `leaving(work)` | Told while a course is open, so the host can ask before a page or window goes away with changes that are not kept |
+
+Three rules shape every call. No call takes or gives a place on disk. A large file never has to pass whole through
+the page: a recording plays from an address, and a file from the page is handed over as it is, to be read in pieces.
+And a course is kept only when `put` says so: a `put` that fails, refuses, throws or answers anything else is never
+shown as "Saved" (`components/slide-builder/saver.ts`, `tests/slides-saver.test.ts`).
+
+- **The website's host** (`lib/slides/web-host.ts`) is the addresses under `/manage/slide-builder`, asked for exactly
+  as the screens used to ask: the handlers below, the revision with each save, the safety copy in the browser, a
+  download link for a file, and the browser's own question before a page with unsaved changes goes away.
+  `app/manage/slide-builder/web.tsx` makes it with the site's router and hands it to the screens; the three pages read
+  their course on the server as before. `tests/slides-web-host.test.ts` holds every address, method and body.
+- **The host in memory** (`lib/slides/memory-host.ts`) keeps courses, files, versions and copies put aside in memory,
+  by the builder's own rules. It is what the screens' tests run on, and with `SlideBuilderApp`
+  (`components/slide-builder/app.tsx`) it is the whole builder in one plain page. It makes no packages.
+- **The desktop application's host** is written against a folder on the person's computer.
+
+`tests/slides-browser-safe.test.ts` reads every screen and every file it imports: none may need Node, Next.js or a
+server, and no screen may do a host's work itself.
 
 ## Who can open it
 
@@ -74,7 +113,9 @@ the course still fits the format; otherwise nothing changes and the owner is tol
 
 ## Saving
 
-- The editor saves the draft a moment (0.7 s) after each change, with the revision it was opened at.
+- The editor keeps the course through its host's store a moment (0.7 s) after each change
+  (`components/slide-builder/saver.ts`). On the website that is a save with the revision the course was opened at,
+  and what follows is what the website's host answers.
 - **When a save fails.** A network or server problem shows "Not saved yet. Trying again.", says so once, and tries
   every 5 seconds until it works ("Saved. Your changes are on the server again." is then announced). When the server refuses the draft (a short name
   another course uses, a course it cannot read, or a sign-in that has ended) the top bar and the announcement say why
@@ -276,6 +317,9 @@ score on the page, in the browser's storage or sent to the learning system.
 **Preview** above the editor saves any changes and opens `/manage/slide-builder/<id>/preview?slide=<slide id>`, at the
 slide being edited. The page frames the real learner player with the saved draft
 (`api/courses/<id>/preview`), so the course plays as learners will see it, narration, panels and practice included.
+The framed page is the host's (`frames.preview`). Where it is one fixed page and not one a server makes for the
+course, it asks the page that frames it for the course: the preview screen offers the learner's copy, the slide and
+the view as `window.slideBuilderPreview()` whenever it is given them (`PreviewGive` in `lib/slides/host.ts`).
 
 - **Size:** Wide (1280 by 800), Tablet (820 by 1180), Phone (390 by 844), 200% text (640 wide, the layout at 200%
   zoom) and Narrow (320 wide). A frame wider than the screen scrolls inside its own area.

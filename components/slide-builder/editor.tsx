@@ -4,15 +4,18 @@
  * The Slide builder's editor: the course map, the slide canvas and the slide details, around one working copy of the
  * course. Every change goes through lib/slides/draft.ts, so the course is always valid, and into Undo and Redo.
  *
- * The draft is saved to the server a moment after each change, naming the revision it started from. When another
- * window saved first, the owner chooses: open the newer copy, or keep this one. Until a change is saved, this browser
- * keeps a safety copy, offered back on the next visit.
+ * The course is kept through the host's store a moment after each change (lib/slides/host.ts, saver.ts). When newer
+ * work was kept from somewhere else first, the owner chooses: open the newer copy, or keep this one. Until a change is
+ * kept, a copy of it is put aside through the store, and offered back the next time the course opens.
+ *
+ * The editor names no address and keeps nothing itself: the course, its files, the pages in its frames, the file it
+ * downloads and the way to the other screens all come from the host.
  */
-import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { WORDS } from "@/lib/slides/builder-words";
-import { allSlides, apply, fileText, findSlide, locate, openCourse, record, redo, seal, startHistory, toFile, undo, type Change, type History } from "@/lib/slides/draft";
+import { allSlides, apply, fileText, findSlide, locate, openCourse, record, redo, seal, startHistory, undo, type Change, type History } from "@/lib/slides/draft";
 import { packageBytes, runChecks, type CheckItem } from "@/lib/slides/checks";
+import type { SlideHost, SlideStore } from "@/lib/slides/host";
 import { learnerCourse } from "@/lib/slides/learner";
 import { effectiveOrder } from "@/lib/slides/reading-order";
 import type { SlideCourse } from "@/lib/slides/schema";
@@ -22,23 +25,19 @@ import type { EditorApi, TabId } from "./context";
 import { CourseMap } from "./course-map";
 import { AnnounceContext, Dialog, type Tried } from "./fields";
 import { sayInDialog, useFocusKeeper } from "./focus";
+import { PlaceLink } from "./nav";
 import { PublishDialog } from "./publish";
+import { createSaver, saveWords, type Saver, type SaveView } from "./saver";
 import { SidePanel } from "./side";
 
-/** What saving before the preview or publishing came to: the revision the server has, or why it could not save. */
-export type Saving = { revision: number } | { problem: string };
+export type { Saving } from "./saver";
 
-type SaveState = "saved" | "waiting" | "saving" | "error" | "refused" | "conflict";
-
-const safetyKey = (id: string) => `slide-builder-safety:${id}`;
-const mediaAddress = (src: string) => (src.startsWith("bucket:") ? `/manage/slide-builder/api/media/${src.slice("bucket:".length)}` : src);
-
-export function SlideEditor({ courseId, initialFile, initialRevision, uploads }: { courseId: string; initialFile: string; initialRevision: number; uploads: boolean }) {
+export function SlideEditor({ host, store }: { host: SlideHost; store: SlideStore }) {
   const initial = useMemo(() => {
-    const opened = openCourse(initialFile);
+    const opened = openCourse(store.file);
     if (!opened.ok) throw new Error(opened.problems.join("\n"));
     return opened.course;
-  }, [initialFile]);
+  }, [store]);
 
   const [history, setHistoryState] = useState<History>(() => startHistory(initial));
   const historyRef = useRef(history);
@@ -55,8 +54,7 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
   const [publishOpen, setPublishOpen] = useState(false);
   const [numbers, setNumbers] = useState(false);
   const [live, setLive] = useState("");
-  const [saveState, setSaveState] = useState<SaveState>("saved");
-  const [conflict, setConflict] = useState<number | null>(null);
+  const [saveView, setSaveView] = useState<SaveView>({ state: "saved", said: null });
   const [safety, setSafety] = useState<SlideCourse | null>(null);
   const used = useRef(new Set<string>());
   const lastProblem = useRef<string | null>(null);
@@ -150,150 +148,48 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
   // ---------------------------------------------------------------------------------------------------------------
   // Saving
 
-  const revision = useRef(initialRevision);
-  // The course as the server has it. Set from the history once mounted, so a second render in development (which
+  // The saver is made once for this editor. It reads the course as it is now, so a save sends the latest.
+  const saverRef = useRef<Saver | null>(null);
+  saverRef.current ??= createSaver({ store, course: () => historyRef.current.course, show: setSaveView, announce, keptAgain: host.words?.keptAgain });
+  const saver = saverRef.current;
+
+  // The course as the store has it is the one opened. Told once mounted, so a second render in development (which
   // makes the course afresh) is not taken for a change.
-  const saved = useRef<SlideCourse | null>(null);
-  useEffect(() => { saved.current ??= historyRef.current.course; }, []);
-  const saving = useRef(false);
-  const timer = useRef<number | undefined>(undefined);
-  const holding = useRef(false);
+  useEffect(() => { saver.start(historyRef.current.course); }, [saver]);
+  useEffect(() => { saver.changed(course); }, [course, saver]);
 
-  // Why the server last refused to save (a short name another course uses, or signed out), and the course it refused.
-  // A refused course is not sent again; the next change is.
-  const [refusal, setRefusal] = useState<string | null>(null);
-  const refused = useRef<SlideCourse | null>(null);
-  // What the last failure said, so a failure is announced once and its end once.
-  const failure = useRef<string | null>(null);
-  const keepSafety = useCallback((kept: SlideCourse) => {
-    try { window.localStorage.setItem(safetyKey(courseId), JSON.stringify({ revision: revision.current, file: fileText(kept) })); } catch { /* storage full or off */ }
-  }, [courseId]);
+  // While the course is open the host may ask whether it has changes that are not kept (a page or window going away).
+  useEffect(() => host.leaving({ unkept: saver.unkept, keep: async () => "kept" in await saver.saveFirst() }), [host, saver]);
+  // Leaving the editor: one last try at keeping what is not kept, and no more tries after it.
+  useEffect(() => () => { void saver.flush().finally(saver.stop); }, [saver]);
 
-  const save = useCallback(async (overRevision?: number) => {
-    if (saving.current || (holding.current && overRevision === undefined)) return;
-    const sending = historyRef.current.course;
-    if (sending === saved.current && overRevision === undefined) { setSaveState("saved"); return; }
-    if (sending === refused.current && overRevision === undefined) return;
-    saving.current = true;
-    setSaveState("saving");
-    let again = false;
-    try {
-      const response = await fetch(`/manage/slide-builder/api/courses/${encodeURIComponent(courseId)}`, {
-        method: "PUT", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ file: toFile(sending), revision: overRevision ?? revision.current }),
-      });
-      if (response.status === 409) {
-        const body = await response.json() as { revision: number };
-        holding.current = true;
-        setConflict(body.revision);
-        setSaveState("conflict");
-        return;
-      }
-      if (response.status >= 400 && response.status < 500) {
-        // Sending the same course again would be refused again: say why, and wait for a change.
-        const body = await response.json().catch(() => ({})) as { problems?: string[] };
-        const reason = response.status === 401 ? WORDS.editor.signedOut : WORDS.editor.refusedSave(body.problems?.[0] ?? WORDS.list.failed);
-        refused.current = sending;
-        setRefusal(reason);
-        setSaveState("refused");
-        if (failure.current !== reason) announce(reason);
-        failure.current = reason;
-        return;
-      }
-      if (!response.ok) throw new Error(String(response.status));
-      const body = await response.json() as { revision: number };
-      revision.current = body.revision;
-      saved.current = sending;
-      refused.current = null;
-      setRefusal(null);
-      if (failure.current) { failure.current = null; announce(WORDS.editor.savedAgain); }
-      if (historyRef.current.course === sending) {
-        window.localStorage.removeItem(safetyKey(courseId));
-        setSaveState("saved");
-      } else {
-        // The course moved on while this was saving: the safety copy now names the revision just saved.
-        keepSafety(historyRef.current.course);
-        again = true;
-      }
-    } catch {
-      setSaveState("error");
-      if (failure.current !== WORDS.editor.notSaved) announce(WORDS.editor.notSaved);
-      failure.current = WORDS.editor.notSaved;
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => { void save(); }, 5000);
-    } finally {
-      saving.current = false;
-    }
-    if (again) void save();
-  }, [courseId, announce, keepSafety]);
-
+  // Changes from an earlier visit that were never kept, put aside then.
   useEffect(() => {
-    if (course === saved.current) return;
-    keepSafety(course);
-    if (holding.current) return;
-    setSaveState("waiting");
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => { void save(); }, 700);
-  }, [course, keepSafety, save]);
-
-  useEffect(() => {
-    const leaving = (event: BeforeUnloadEvent) => { if (historyRef.current.course !== saved.current) event.preventDefault(); };
-    window.addEventListener("beforeunload", leaving);
-    return () => window.removeEventListener("beforeunload", leaving);
-  }, []);
-
-  // A safety copy from an earlier visit that never reached the server.
-  useEffect(() => {
-    try {
-      const kept = JSON.parse(window.localStorage.getItem(safetyKey(courseId)) ?? "null") as { revision: number; file: string } | null;
-      if (!kept) return;
-      const opened = openCourse(kept.file);
-      if (kept.revision === initialRevision && opened.ok && kept.file !== initialFile) setSafety(opened.course);
-      else window.localStorage.removeItem(safetyKey(courseId));
-    } catch { /* nothing kept */ }
-  }, [courseId, initialFile, initialRevision]);
+    let live = true;
+    void store.aside.get().then(kept => {
+      if (!live || kept === null) return;
+      const opened = openCourse(kept);
+      if (opened.ok && kept !== store.file) setSafety(opened.course);
+      else void store.aside.clear().catch(() => { /* nothing to clear */ });
+    }).catch(() => { /* nothing put aside */ });
+    return () => { live = false; };
+  }, [store]);
 
   const openNewer = async () => {
-    try {
-      const response = await fetch(`/manage/slide-builder/api/courses/${encodeURIComponent(courseId)}`, { headers: { accept: "application/json" } });
-      if (!response.ok) throw new Error(String(response.status));
-      const body = await response.json() as { file: string; revision: number };
-      const opened = openCourse(body.file);
-      if (!opened.ok) throw new Error(opened.problems.join(" "));
-      revision.current = body.revision;
-      saved.current = opened.course;
-      raise(opened.course);
-      setHistory(record(seal(historyRef.current), opened.course, WORDS.editor.conflict.openedNewer));
-      holding.current = false;
-      setConflict(null);
-      setSaveState("saved");
-      window.localStorage.removeItem(safetyKey(courseId));
-      announce(WORDS.editor.conflict.openedNewer);
-    } catch {
-      announce(WORDS.list.failed);
-    }
-  };
-  const keepThis = async () => {
-    const over = conflict;
-    holding.current = false;
-    setConflict(null);
-    if (over !== null) await save(over);
-    announce(WORDS.editor.conflict.kept);
+    const newer = await saver.openNewer();
+    if (!newer) return;
+    raise(newer);
+    setHistory(record(seal(historyRef.current), newer, WORDS.editor.conflict.openedNewer));
+    announce(WORDS.editor.conflict.openedNewer);
   };
 
   // ---------------------------------------------------------------------------------------------------------------
   // Files
 
   const fileInput = useRef<HTMLInputElement>(null);
-  const download = () => {
-    const blob = new Blob([fileText(course)], { type: "application/json" });
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = `${course.slug}.slides.json`;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  const download = async () => {
+    const saved = await host.save(`${course.slug}.slides.json`, "application/json", () => fileText(course));
+    if (!saved.saved && saved.why === "failed") announce(WORDS.editor.notDownloaded(saved.problem));
   };
   const openFile = async (file: File | undefined) => {
     if (!file) return;
@@ -332,7 +228,8 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
 
   const focusLater = (selector: string) => window.setTimeout(() => document.querySelector<HTMLElement>(selector)?.focus(), 40);
 
-  const learner = useMemo(() => learnerCourse(course, { src: item => mediaAddress(item.src ?? ""), cues: () => undefined }), [course]);
+  const media = store.media;
+  const learner = useMemo(() => learnerCourse(course, { src: item => media.address(item.src ?? ""), cues: () => undefined }), [course, media]);
   const learnerSlide = useMemo(() => learner.sections.flatMap(section => section.slides).find(entry => entry.id === slide.id)!, [learner, slide.id]);
   const mediaLookup = useCallback((id: string) => course.media.find(item => item.id === id) as { decorative?: true; alt?: string } | undefined, [course.media]);
   const order = useMemo(() => effectiveOrder(slide, mediaLookup), [slide, mediaLookup]);
@@ -340,13 +237,13 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
   const api: EditorApi = {
     course, slide, selection, select: setSelection, editingPanel, setEditingPanel,
     hiddenWhileEditing, toggleHidden: id => setHidden(set => { const next = new Set(set); if (next.has(id)) next.delete(id); else next.add(id); return next; }),
-    change, typed, done, announce, openSlide, uploads, mediaAddress, numbers, setNumbers, narrationTarget, setNarrationTarget,
+    change, typed, done, announce, openSlide, host, media, numbers, setNumbers, narrationTarget, setNarrationTarget,
   };
 
   // ---------------------------------------------------------------------------------------------------------------
   // The check, the preview and publishing
 
-  const { overflow, run: measure, measurer, measuring } = useOverflow(learner);
+  const { overflow, run: measure, measurer, measuring } = useOverflow(learner, host.frames.canvas);
   const checks = useMemo(() => runChecks(course, { overflow: overflow ?? [] }), [course, overflow]);
 
   /** Opens an item's slide, tab and field, and moves the focus to the field. */
@@ -372,49 +269,35 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
     window.setTimeout(() => focus(0), 30);
   };
 
-  /** Saves any changes now. Answers the revision the server has, or why the course could not be saved. */
-  const saveFirst = useCallback(async (): Promise<Saving> => {
-    for (let tries = 0; tries < 50; tries++) {
-      if (holding.current) return { problem: WORDS.editor.conflict.body };
-      if (historyRef.current.course === saved.current && !saving.current) return { revision: revision.current };
-      if (historyRef.current.course === refused.current && !saving.current) return { problem: failure.current ?? WORDS.publish.notSaved };
-      window.clearTimeout(timer.current);
-      if (!saving.current) await save();
-      await new Promise(resolve => window.setTimeout(resolve, 100));
-    }
-    return { problem: WORDS.publish.notSaved };
-  }, [save]);
-
-  const previewAddress = `/manage/slide-builder/${encodeURIComponent(courseId)}/preview?slide=${encodeURIComponent(slide.id)}`;
-  const openPreview = async (event: MouseEvent<HTMLAnchorElement>) => {
-    if (historyRef.current.course === saved.current) return;
-    event.preventDefault();
+  /** Keeps any changes before the preview opens. When they cannot be kept, says why and stays here. */
+  const keepBeforePreview = async () => {
+    if (!saver.unkept()) return true;
     announce(WORDS.preview.saving);
-    const result = await saveFirst();
-    if ("revision" in result) window.location.assign(previewAddress);
-    else announce(result.problem);
+    const result = await saver.saveFirst();
+    if ("kept" in result) return true;
+    announce(result.problem);
+    return false;
   };
 
-  const saveWords = saveState === "saved" ? WORDS.editor.saved : saveState === "saving" ? WORDS.editor.saving : saveState === "error" ? WORDS.editor.notSaved
-    : saveState === "refused" && refusal ? refusal : WORDS.editor.unsaved;
+  const saveState = saveView.state;
   const nextUndo = history.past.at(-1)?.label, nextRedo = history.future[0]?.label;
 
   return <AnnounceContext.Provider value={announce}><div id="slide-builder" ref={rootRef} className="sb-root sb-editor" onKeyDown={onKeyDown}>
     <div className="sb-topbar">
-      <p className="sb-back"><Link href="/manage/slide-builder">{WORDS.editor.backToList}</Link></p>
+      <p className="sb-back"><PlaceLink host={host} place={{ screen: "list" }} before={async () => { await saver.flush(); return true; }}>{WORDS.editor.backToList}</PlaceLink></p>
       <h1 className="sb-course-title"><span className="sr-only">{WORDS.editor.courseLabel}: </span>{course.title}</h1>
-      <p className={`sb-save is-${saveState}`} data-save={saveState}>{saveWords}</p>
+      <p className={`sb-save is-${saveState}`} data-save={saveState}>{saveWords(saveView)}</p>
       <div className="sb-tools" role="group" aria-label={WORDS.product}>
         <button type="button" className="sb-button" onClick={undoNow} aria-disabled={!nextUndo || undefined} title={nextUndo}>{WORDS.editor.undo}</button>
         <button type="button" className="sb-button" onClick={redoNow} aria-disabled={!nextRedo || undefined} title={nextRedo}>{WORDS.editor.redo}</button>
-        <a className="sb-button" href={previewAddress} onClick={event => { void openPreview(event); }} data-preview-link>{WORDS.preview.open}</a>
+        <PlaceLink host={host} place={{ screen: "preview", course: store.id, slide: slide.id }} before={keepBeforePreview} className="sb-button" data-preview-link="">{WORDS.preview.open}</PlaceLink>
         <button type="button" className="sb-button" aria-expanded={checkOpen} aria-controls={checkOpen ? "sb-check-panel" : undefined} data-check-open
           onClick={() => {
             if (!checkOpen) { measure(); window.setTimeout(() => document.querySelector<HTMLElement>("#sb-check-panel h2")?.focus(), 60); }
             setCheckOpen(!checkOpen);
           }}>{WORDS.check.open}</button>
         <button type="button" className="sb-button is-primary" aria-haspopup="dialog" data-publish-open onClick={() => { measure(); setPublishOpen(true); }}>{WORDS.publish.open}</button>
-        <button type="button" className="sb-button" onClick={download}>{WORDS.editor.download}</button>
+        <button type="button" className="sb-button" onClick={() => { void download(); }}>{WORDS.editor.download}</button>
         <button type="button" className="sb-button" onClick={() => fileInput.current?.click()}>{WORDS.editor.openFile}</button>
         <input ref={fileInput} type="file" accept=".json,application/json" className="sr-only" tabIndex={-1} aria-hidden="true"
           onChange={event => { void openFile(event.target.files?.[0]); event.target.value = ""; }} />
@@ -432,7 +315,7 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
 
       <section className="sb-main" aria-labelledby="sb-slide-heading">
         <h2 id="sb-slide-heading" className="sb-slide-heading">{WORDS.editor.regions.canvas}: {slide.title}</h2>
-        <Canvas learner={learner} learnerSlide={learnerSlide} slide={slide} editingPanel={editingPanel} selection={selection}
+        <Canvas page={host.frames.canvas} learner={learner} learnerSlide={learnerSlide} slide={slide} editingPanel={editingPanel} selection={selection}
           hiddenWhileEditing={hiddenWhileEditing} numbers={numbers || tab === "reading" ? order : null}
           select={setSelection} change={change} announce={announce}
           onEscape={() => {
@@ -452,25 +335,25 @@ export function SlideEditor({ courseId, initialFile, initialRevision, uploads }:
 
     <div className="sr-only" aria-live="polite" aria-atomic="true" data-live>{live}</div>
 
-    <PublishDialog open={publishOpen} onClose={() => setPublishOpen(false)} courseId={courseId} items={checks} measuring={measuring}
-      bytes={packageBytes(course)} saveFirst={saveFirst} onGo={goTo} announce={announce} />
+    <PublishDialog open={publishOpen} onClose={() => setPublishOpen(false)} publishing={store.publishing} items={checks} measuring={measuring}
+      bytes={packageBytes(course)} saveFirst={saver.saveFirst} onGo={goTo} announce={announce} />
 
-    <Dialog open={conflict !== null} title={WORDS.editor.conflict.title} onClose={() => { /* a choice is needed */ }} describedBy="sb-conflict-body">
+    <Dialog open={saveState === "conflict"} title={WORDS.editor.conflict.title} onClose={() => { /* a choice is needed */ }} describedBy="sb-conflict-body">
       <p id="sb-conflict-body">{WORDS.editor.conflict.body}</p>
       <div className="sb-row">
         <button type="button" className="sb-button is-primary" onClick={() => { void openNewer(); }}>{WORDS.editor.conflict.newer}</button>
-        <button type="button" className="sb-button" onClick={() => { void keepThis(); }}>{WORDS.editor.conflict.keep}</button>
+        <button type="button" className="sb-button" onClick={() => { void saver.keepThis(); }}>{WORDS.editor.conflict.keep}</button>
       </div>
     </Dialog>
 
     <Dialog open={safety !== null} title={WORDS.editor.safety.title} onClose={() => setSafety(null)} describedBy="sb-safety-body">
-      <p id="sb-safety-body">{WORDS.editor.safety.body}</p>
+      <p id="sb-safety-body">{host.words?.asideBody ?? WORDS.editor.safety.body}</p>
       <div className="sb-row">
         <button type="button" className="sb-button is-primary" onClick={() => {
           if (safety) { raise(safety); setHistory(record(seal(historyRef.current), safety, WORDS.editor.safety.use)); }
           setSafety(null);
         }}>{WORDS.editor.safety.use}</button>
-        <button type="button" className="sb-button" onClick={() => { window.localStorage.removeItem(safetyKey(courseId)); setSafety(null); }}>{WORDS.editor.safety.leave}</button>
+        <button type="button" className="sb-button" onClick={() => { void store.aside.clear().catch(() => { /* nothing to clear */ }); setSafety(null); }}>{WORDS.editor.safety.leave}</button>
       </div>
     </Dialog>
   </div></AnnounceContext.Provider>;

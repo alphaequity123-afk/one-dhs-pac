@@ -3,29 +3,31 @@
 /**
  * The Publish dialog. The check comes first: items that stop publishing keep the Publish button from working, and
  * nothing else does. Publishing keeps the saved course as the next numbered version, which never changes. Each version
- * then offers its web copy, its TrainLink file (SCORM 1.2) and "Show in One DSD", which puts it at
- * /learn/course/<short name>; the owner can stop showing it at any time.
+ * then offers what the host has for it (lib/slides/host.ts): its web copy and its TrainLink file (SCORM 1.2), as links
+ * to download or as files the host saves, and, on the website, "Show in One DSD", which puts it at an address
+ * learners open; the owner can stop showing it at any time.
  */
 import { useCallback, useEffect, useId, useState } from "react";
 import { WORDS } from "@/lib/slides/builder-words";
 import { PACKAGE_WARNING_BYTES, type CheckItem } from "@/lib/slides/checks";
+import type { PackageKind, Published, PublishedVersion as Version, SlidePublishing } from "@/lib/slides/host";
 import { CheckList } from "./check";
-import type { Saving } from "./editor";
 import { Dialog } from "./fields";
+import type { Saving } from "./saver";
 
 const P = WORDS.publish;
 
-type Version = { number: number; createdAt: string; title: string; slug: string; slides: number };
-
 const when = (iso: string) => new Date(iso).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
 
-export function PublishDialog({ open, onClose, courseId, items, measuring, bytes, saveFirst, onGo, announce }: {
-  open: boolean; onClose: () => void; courseId: string; items: CheckItem[]; measuring: boolean; bytes: number;
-  /** Saves any changes, then answers the revision the server has, or why it could not. */
+export function PublishDialog({ open, onClose, publishing, items, measuring, bytes, saveFirst, onGo, announce }: {
+  open: boolean; onClose: () => void;
+  /** The open course's published versions, from the host. */
+  publishing: SlidePublishing;
+  items: CheckItem[]; measuring: boolean; bytes: number;
+  /** Keeps any changes, then answers that the course is kept, or why it is not. */
   saveFirst: () => Promise<Saving>;
   onGo: (item: CheckItem) => void; announce: (text: string) => void;
 }) {
-  const base = `/manage/slide-builder/api/courses/${encodeURIComponent(courseId)}`;
   const [versions, setVersions] = useState<Version[] | null>(null);
   const [shown, setShown] = useState<number | null>(null);
   const [busy, setBusy] = useState<"saving" | "publishing" | null>(null);
@@ -36,13 +38,11 @@ export function PublishDialog({ open, onClose, courseId, items, measuring, bytes
 
   const load = useCallback(async () => {
     try {
-      const response = await fetch(`${base}/versions`, { headers: { accept: "application/json" } });
-      if (!response.ok) throw new Error(String(response.status));
-      const body = await response.json() as { versions: Version[]; shown: number | null };
+      const body = await publishing.versions();
       setVersions(body.versions);
       setShown(body.shown);
     } catch { setVersions([]); }
-  }, [base]);
+  }, [publishing]);
   useEffect(() => { if (open) { setMessage(""); setProblems([]); void load(); } }, [open, load]);
 
   const say = (text: string) => { setMessage(text); announce(text); };
@@ -52,31 +52,27 @@ export function PublishDialog({ open, onClose, courseId, items, measuring, bytes
     setProblems([]);
     setBusy("saving");
     const saving = await saveFirst();
-    if (!("revision" in saving)) { setBusy(null); say(saving.problem); return; }
-    const revision = saving.revision;
+    if (!("kept" in saving)) { setBusy(null); say(saving.problem); return; }
     setBusy("publishing");
     try {
-      const response = await fetch(`${base}/versions`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ revision }) });
-      const body = await response.json().catch(() => ({})) as { version?: Version; versions?: Version[]; problems?: string[]; renumbered?: number };
-      if (!response.ok || !body.version) { setProblems(body.problems ?? []); say(response.status === 409 ? P.notSaved : P.failed); return; }
-      setVersions(body.versions ?? []);
+      let body: Published;
+      try { body = await publishing.publish(); } catch { body = { ok: false, why: "failed", problems: [] }; }
+      if (!body.ok) { setProblems(body.problems); say(body.why === "not-kept" ? P.notSaved : P.failed); return; }
+      setVersions(body.versions);
       say(body.renumbered ? `${P.published(body.version.number)} ${P.renumbered(body.renumbered)}` : P.published(body.version.number));
-    } catch {
-      say(P.failed);
     } finally {
       setBusy(null);
     }
   };
 
+  const showing = publishing.showing;
   const showVersion = async (number: number | null) => {
+    if (!showing) return;
     const was = shown;
     try {
-      const response = await fetch(`${base}/shown`, number === null
-        ? { method: "DELETE" }
-        : { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ version: number }) });
-      const body = await response.json().catch(() => ({})) as { course?: { shownVersion: number | null }; problems?: string[] };
-      if (!response.ok || !body.course) { say(body.problems?.[0] ?? P.failed); return; }
-      setShown(body.course.shownVersion);
+      const body = await showing.set(number);
+      if (!body.ok) { say(body.problem); return; }
+      setShown(body.shown);
       say(number === null ? P.stopped : P.shownNow(number));
       // The button pressed goes away: focus goes to the one that undoes it.
       window.setTimeout(() => {
@@ -86,7 +82,22 @@ export function PublishDialog({ open, onClose, courseId, items, measuring, bytes
     } catch { say(P.failed); }
   };
 
-  const shownVersion = versions?.find(version => version.number === shown);
+  // A version's packages: links to download where the host serves them at addresses, buttons where the host saves them.
+  const packages = publishing.packages;
+  const fileName = (version: Version, kind: PackageKind) => `${version.slug}-${kind}.zip`;
+  const savePackage = async (version: Version, kind: PackageKind) => {
+    if (!packages || !("save" in packages)) return;
+    try {
+      const saved = await packages.save(version.number, kind);
+      if (saved.saved) say(P.fileSaved(fileName(version, kind)));
+      else if (saved.why === "failed") say(P.fileNotSaved(saved.problem));
+    } catch { say(P.failed); }
+  };
+  const packageLink = (version: Version, kind: PackageKind, words: string) => !packages ? null
+    : "address" in packages ? <a className="sb-button" href={packages.address(version.number, kind)} download data-download={kind === "web" ? "web" : "scorm"}>{words}</a>
+    : <button type="button" className="sb-button" data-download={kind === "web" ? "web" : "scorm"} onClick={() => { void savePackage(version, kind); }}>{words}</button>;
+
+  const shownVersion = showing ? versions?.find(version => version.number === shown) : undefined;
   return <Dialog open={open} title={P.title} onClose={onClose} describedBy={statusId} live={false}>
     <div className="sb-publish">
       <p className="sb-help">{P.checkLead}</p>
@@ -102,20 +113,20 @@ export function PublishDialog({ open, onClose, courseId, items, measuring, bytes
       </div>
 
       <h3 id={versionsId}>{P.versions}</h3>
-      <p>{shownVersion ? P.showing(shownVersion.number) : P.notShowing}</p>
-      {shownVersion ? <p>{P.address}: <a href={`/learn/course/${shownVersion.slug}`} data-shown-link>{`/learn/course/${shownVersion.slug}`}</a></p> : null}
-      {shownVersion ? <div className="sb-row"><button type="button" className="sb-button" data-stop-showing onClick={() => { void showVersion(null); }}>{P.stopShowing}</button></div> : null}
+      {showing ? <p>{shownVersion ? P.showing(shownVersion.number) : P.notShowing}</p> : null}
+      {showing && shownVersion ? <p>{P.address}: <a href={showing.address(shownVersion.slug)} data-shown-link>{showing.address(shownVersion.slug)}</a></p> : null}
+      {showing && shownVersion ? <div className="sb-row"><button type="button" className="sb-button" data-stop-showing onClick={() => { void showVersion(null); }}>{P.stopShowing}</button></div> : null}
       {versions && !versions.length ? <p>{P.none}</p> : null}
       {versions?.length ? <>
-        <p className="sb-help">{P.downloadHelp}</p>
+        {packages ? <p className="sb-help">{P.downloadHelp}</p> : null}
         <ol className="sb-plain-list sb-versions" aria-labelledby={versionsId} reversed>
           {versions.map(version => <li key={version.number} data-version={version.number}>
             <p>{P.version(version.number, version.slides, when(version.createdAt))}</p>
-            <div className="sb-row">
-              <a className="sb-button" href={`${base}/versions/${version.number}/web.zip`} download data-download="web">{P.web(version.number)}</a>
-              <a className="sb-button" href={`${base}/versions/${version.number}/scorm12.zip`} download data-download="scorm">{P.scorm(version.number)}</a>
-              {shown !== version.number ? <button type="button" className="sb-button" data-show={version.number} onClick={() => { void showVersion(version.number); }}>{P.show(version.number)}</button> : null}
-            </div>
+            {packages || (showing && shown !== version.number) ? <div className="sb-row">
+              {packageLink(version, "web", P.web(version.number))}
+              {packageLink(version, "scorm12", P.scorm(version.number))}
+              {showing && shown !== version.number ? <button type="button" className="sb-button" data-show={version.number} onClick={() => { void showVersion(version.number); }}>{P.show(version.number)}</button> : null}
+            </div> : null}
           </li>)}
         </ol>
       </> : null}

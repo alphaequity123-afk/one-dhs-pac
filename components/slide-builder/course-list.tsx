@@ -3,21 +3,25 @@
 /**
  * The owner's slide courses: start a new course, start from a slide script, open a course file, and open, duplicate,
  * delete or restore a course. Each action says what happened in a polite announcement.
+ *
+ * The courses are the host's (lib/slides/host.ts). A page whose server has already read the list hands it over as
+ * `initial`; without it the list is asked for once the screen is shown.
  */
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { WORDS } from "@/lib/slides/builder-words";
+import type { ListedCourse, SlideHost, Start } from "@/lib/slides/host";
 import { firstUsable, useFocusKeeper } from "./focus";
+import { PlaceLink } from "./nav";
 
-export type ListedCourse = { id: string; slug: string; title: string; revision: number; updatedAt: string; deletedAt: string | null; shownVersion: number | null };
+export type { ListedCourse } from "@/lib/slides/host";
 
 const when = (iso: string) => new Date(iso).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
 
-export function CourseList({ initialCourses, initialDeleted }: { initialCourses: ListedCourse[]; initialDeleted: ListedCourse[] }) {
-  const router = useRouter();
-  const [courses, setCourses] = useState(initialCourses);
-  const [deleted, setDeleted] = useState(initialDeleted);
+export function CourseList({ host, initial }: { host: SlideHost; initial?: { courses: ListedCourse[]; deleted: ListedCourse[] } }) {
+  const [courses, setCourses] = useState(initial?.courses ?? []);
+  const [deleted, setDeleted] = useState(initial?.deleted ?? []);
+  // Whether the list is here: handed over, asked for and answered, or asked for and not answered.
+  const [listed, setListed] = useState<"yes" | "asking" | "failed">(initial ? "yes" : "asking");
   const [message, setMessage] = useState("");
   const [problems, setProblems] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
@@ -29,34 +33,42 @@ export function CourseList({ initialCourses, initialDeleted }: { initialCourses:
   /** After a course moves between the lists, focus follows it: to the button that moves it back. */
   const focusSoon = (selector: string, fallback: string) => window.setTimeout(() => {
     const target = document.querySelector<HTMLElement>(selector) ?? (rootRef.current?.querySelector(fallback) ? firstUsable(rootRef.current.querySelector(fallback)!) : null);
-    target?.focus();
+    // Neither is there (the last course was deleted for good): the heading of the list, so focus is not lost.
+    (target ?? rootRef.current?.querySelector<HTMLElement>("[data-list-heading]"))?.focus();
   }, 30);
+  // Whether a deleted course can be brought back here. Where it cannot, no list of deleted courses is shown.
+  const restorable = Boolean(host.courses.restore);
 
   const say = (text: string) => { setMessage(""); window.setTimeout(() => setMessage(text), 30); };
-  const refresh = async () => {
-    const response = await fetch("/manage/slide-builder/api/courses");
-    if (!response.ok) return;
-    const body = await response.json() as { courses: ListedCourse[]; deleted: ListedCourse[] };
+  const refresh = useCallback(async () => {
+    const body = await host.courses.list().catch(() => null);
+    if (!body?.ok) return false;
     setCourses(body.courses);
     setDeleted(body.deleted);
-  };
+    return true;
+  }, [host]);
+  const ask = useCallback(async () => {
+    setListed("asking");
+    setListed(await refresh() ? "yes" : "failed");
+  }, [refresh]);
+  useEffect(() => { if (!initial) void ask(); }, [initial, ask]);
 
-  const start = async (body: Record<string, unknown>, open = true) => {
+  const start = async (body: Start, open = true) => {
     setBusy(true);
     setProblems([]);
     say(WORDS.list.working);
     try {
-      const response = await fetch("/manage/slide-builder/api/courses", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-      const answer = await response.json().catch(() => ({ problems: [WORDS.list.failed] })) as { course?: ListedCourse; problems?: string[]; slides?: number; sections?: number; notes?: number };
-      if (!response.ok || !answer.course) {
-        setProblems(answer.problems ?? [WORDS.list.failed]);
-        say((answer.problems ?? [WORDS.list.failed]).slice(0, 3).join(" "));
+      const answer = await host.courses.start(body);
+      if (!answer.ok) {
+        const said = answer.problems.length ? answer.problems : [WORDS.list.failed];
+        setProblems(said);
+        say(said.slice(0, 3).join(" "));
         return;
       }
       if (body.start === "copy") { say(WORDS.list.duplicated(answer.course.title)); await refresh(); return; }
       const brought = body.start === "script" ? `${WORDS.list.imported(answer.slides ?? 0, answer.sections ?? 0, answer.notes ?? 0)} ` : "";
       say(`${brought}${WORDS.list.created(answer.course.title)}`);
-      if (open) router.push(`/manage/slide-builder/${answer.course.id}`);
+      if (open) host.nav.go({ screen: "editor", course: answer.course.id });
     } catch {
       setProblems([WORDS.list.failed]);
       say(WORDS.list.failed);
@@ -91,15 +103,17 @@ export function CourseList({ initialCourses, initialDeleted }: { initialCourses:
     }
   };
   const remove = async (course: ListedCourse) => {
-    const response = await fetch(`/manage/slide-builder/api/courses/${course.id}`, { method: "DELETE" });
-    if (!response.ok) { say(WORDS.list.failed); return; }
-    say(WORDS.list.deleted(course.title));
+    const done = await host.courses.remove(course.id).catch(() => null);
+    // The host asked, and the person kept the course.
+    if (done && !done.ok && "canceled" in done) return;
+    if (!done?.ok) { say(done?.problem ?? WORDS.list.failed); return; }
+    say(restorable ? WORDS.list.deleted(course.title) : WORDS.list.deletedForGood(course.title));
     await refresh();
     focusSoon(`[data-restore="${course.id}"]`, "[data-course-table]");
   };
   const restore = async (course: ListedCourse) => {
-    const response = await fetch(`/manage/slide-builder/api/courses/${course.id}/restore`, { method: "POST" });
-    if (!response.ok) { say(WORDS.list.failed); return; }
+    const done = await host.courses.restore?.(course.id).catch(() => null);
+    if (!done?.ok) { say(done?.problem ?? WORDS.list.failed); return; }
     say(WORDS.list.restored(course.title));
     await refresh();
     focusSoon(`[data-course-link="${course.id}"]`, "[data-deleted-list]");
@@ -142,8 +156,13 @@ export function CourseList({ initialCourses, initialDeleted }: { initialCourses:
       <ul>{problems.slice(0, 12).map((problem, index) => <li key={index}>{problem}</li>)}</ul>
     </div> : null}
 
-    <h2>{WORDS.list.title}</h2>
-    {!courses.length ? <p>{WORDS.list.empty}</p> : <table className="sb-table" data-course-table>
+    <h2 data-list-heading="" tabIndex={-1}>{WORDS.list.title}</h2>
+    {listed === "asking" ? <p role="status" data-list-status="asking">{WORDS.shell.loading}</p>
+      : listed === "failed" ? <div className="sb-problems" data-list-status="failed">
+        <p>{WORDS.shell.listFailed}</p>
+        <button type="button" className="sb-button" onClick={() => { void ask(); }}>{WORDS.shell.tryAgain}</button>
+      </div>
+      : !courses.length ? <p>{WORDS.list.empty}</p> : <table className="sb-table" data-course-table>
       <caption>{WORDS.list.caption}</caption>
       <thead><tr>
         <th scope="col">{WORDS.list.columns.title}</th>
@@ -152,7 +171,7 @@ export function CourseList({ initialCourses, initialDeleted }: { initialCourses:
         <th scope="col">{WORDS.list.columns.actions}</th>
       </tr></thead>
       <tbody>{courses.map(course => <tr key={course.id}>
-        <th scope="row"><Link href={`/manage/slide-builder/${course.id}`} data-course-link={course.id}>{course.title}</Link></th>
+        <th scope="row"><PlaceLink host={host} place={{ screen: "editor", course: course.id }} data-course-link={course.id}>{course.title}</PlaceLink></th>
         <td>{when(course.updatedAt)}</td>
         <td>{course.shownVersion ?? WORDS.list.notPublished}</td>
         <td><div className="sb-row">
@@ -162,14 +181,16 @@ export function CourseList({ initialCourses, initialDeleted }: { initialCourses:
       </tr>)}</tbody>
     </table>}
 
-    <h2>{WORDS.list.deletedTitle}</h2>
-    <p className="sb-help">{WORDS.list.deletedLead}</p>
-    {!deleted.length ? <p>{WORDS.list.noDeleted}</p> : <ul className="sb-deleted" data-deleted-list>
-      {deleted.map(course => <li key={course.id}>
-        <span>{course.title}</span>{" "}
-        <button type="button" className="sb-button" data-restore={course.id} onClick={() => { void restore(course); }}>{WORDS.list.restore}<span className="sr-only">: {course.title}</span></button>
-      </li>)}
-    </ul>}
+    {restorable ? <>
+      <h2>{WORDS.list.deletedTitle}</h2>
+      <p className="sb-help">{WORDS.list.deletedLead}</p>
+      {!deleted.length ? <p>{WORDS.list.noDeleted}</p> : <ul className="sb-deleted" data-deleted-list>
+        {deleted.map(course => <li key={course.id}>
+          <span>{course.title}</span>{" "}
+          <button type="button" className="sb-button" data-restore={course.id} onClick={() => { void restore(course); }}>{WORDS.list.restore}<span className="sr-only">: {course.title}</span></button>
+        </li>)}
+      </ul>}
+    </> : null}
 
     <div className="sr-only" aria-live="polite" aria-atomic="true" data-live>{message}</div>
   </div>;

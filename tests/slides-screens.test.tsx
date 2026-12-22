@@ -1,0 +1,224 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { SlideBuilderApp } from "@/components/slide-builder/app";
+import type { EditorApi } from "@/components/slide-builder/context";
+import { CourseList } from "@/components/slide-builder/course-list";
+import { SlideEditor } from "@/components/slide-builder/editor";
+import { NarrationTab } from "@/components/slide-builder/narration";
+import { SlidePreview } from "@/components/slide-builder/preview";
+import { SidePanel } from "@/components/slide-builder/side";
+import { WORDS } from "@/lib/slides/builder-words";
+import { allSlides, fileText, toFile } from "@/lib/slides/draft";
+import type { ListedCourse, SlideHost, SlideStore } from "@/lib/slides/host";
+import { memoryHost, type MemoryOptions } from "@/lib/slides/memory-host";
+import { webHost } from "@/lib/slides/web-host";
+import { exampleCourse } from "./slides-player-scripts";
+
+/**
+ * The slide builder's screens, drawn on the server on two hosts (lib/slides/host.ts). On the website's host they
+ * come out as they always did: links to the builder's pages and frames from its addresses. On a host with no website
+ * the same screens name no address of the website at all: a way to another screen is a button, and the frames are
+ * the host's own pages.
+ */
+
+const course = exampleCourse();
+const text = fileText(course);
+const first = allSlides(course)[0];
+const listed: ListedCourse[] = [{ id: course.id, title: course.title, updatedAt: "2026-01-05T10:00:00.000Z", shownVersion: 2 }];
+const SITE = /\/manage\/|\/learn\/|\/api\//;
+
+/** The website's host. Drawing a screen sends nothing: a request here fails the test. */
+const web = (uploads = true) => webHost({ push: () => undefined, uploads, send: (async () => { throw new Error("a screen sent a request while it was drawn"); }) as typeof fetch });
+async function inMemory(options: MemoryOptions = {}): Promise<{ host: SlideHost; store: SlideStore }> {
+  const host = memoryHost({ courses: [toFile(course)], ...options });
+  const opened = await host.open(course.id);
+  if (!opened.ok) throw new Error(opened.problems.join(" "));
+  return { host, store: opened.store };
+}
+const tag = (html: string, pattern: RegExp) => pattern.exec(html)?.[0] ?? "";
+const words = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/\s+/g, " ").trim();
+
+describe("The list of courses", () => {
+  it("links each course to its page on the website", () => {
+    const html = renderToStaticMarkup(<CourseList host={web()} initial={{ courses: listed, deleted: [] }} />);
+    expect(tag(html, /<a [^>]*data-course-link[^>]*>/)).toBe(`<a href="/manage/slide-builder/${course.id}" data-course-link="${course.id}">`);
+    expect(html).toContain(`data-course-table="true"`);
+    expect(html).not.toContain("data-list-status");
+  });
+
+  it("opens each course with a button where no screen has an address, and names no address", () => {
+    const html = renderToStaticMarkup(<CourseList host={memoryHost()} initial={{ courses: listed, deleted: [] }} />);
+    expect(tag(html, /<button [^>]*data-course-link[^>]*>/)).toBe(`<button type="button" class="sb-link-button" data-course-link="${course.id}">`);
+    expect(html).not.toMatch(/<a /);
+    expect(html).not.toMatch(SITE);
+  });
+
+  it("says it is loading when the list has to be asked for", () => {
+    const html = renderToStaticMarkup(<CourseList host={memoryHost()} />);
+    expect(tag(html, /<p [^>]*data-list-status[^>]*>/)).toBe(`<p role="status" data-list-status="asking">`);
+    expect(words(html)).toContain(WORDS.shell.loading);
+    expect(html).not.toContain("data-course-table");
+    // Not "You have no slide courses yet" before the answer is here.
+    expect(words(html)).not.toContain(WORDS.list.empty);
+  });
+
+  it("lists deleted courses, each with Restore, where the host can bring a course back", () => {
+    const html = renderToStaticMarkup(<CourseList host={web()} initial={{ courses: [], deleted: listed }} />);
+    expect(words(html)).toContain(WORDS.list.deletedTitle);
+    expect(tag(html, /<button [^>]*data-restore[^>]*>/)).toContain(`data-restore="${course.id}"`);
+  });
+
+  it("shows no deleted courses, and no promise of a way back, where a deleted course is gone for good", () => {
+    const html = renderToStaticMarkup(<CourseList host={memoryHost({ deleting: { ask: () => true } })} initial={{ courses: listed, deleted: [] }} />);
+    expect(words(html)).not.toContain(WORDS.list.deletedTitle);
+    expect(words(html)).not.toContain(WORDS.list.deletedLead);
+    expect(html).not.toContain("data-restore");
+  });
+
+  it("says there are none once the list is here and empty", () => {
+    expect(words(renderToStaticMarkup(<CourseList host={memoryHost()} initial={{ courses: [], deleted: [] }} />))).toContain(WORDS.list.empty);
+  });
+});
+
+describe("The editor", () => {
+  it("on the website links to the list and the preview, and draws its canvas from the site's page", () => {
+    const host = web();
+    const html = renderToStaticMarkup(<SlideEditor host={host} store={host.opened(course.id, text, 7)} />);
+    expect(tag(html, /<p class="sb-back">.*?<\/p>/)).toBe(`<p class="sb-back"><a href="/manage/slide-builder">${WORDS.editor.backToList}</a></p>`);
+    expect(tag(html, /<a [^>]*data-preview-link[^>]*>/)).toBe(`<a href="/manage/slide-builder/${course.id}/preview?slide=${first.id}" class="sb-button" data-preview-link="">`);
+    expect(html).toContain(`<iframe src="/manage/slide-builder/api/canvas"`);
+    expect(html).toContain(`id="slide-builder"`);
+  });
+
+  it("with no website shows buttons for the list and the preview, and draws its canvas from the host's page", async () => {
+    const { host, store } = await inMemory({ canvas: "canvas.html" });
+    const html = renderToStaticMarkup(<SlideEditor host={host} store={store} />);
+    expect(tag(html, /<p class="sb-back">.*?<\/p>/)).toBe(`<p class="sb-back"><button type="button" class="sb-link-button">${WORDS.editor.backToList}</button></p>`);
+    expect(tag(html, /<button [^>]*data-preview-link[^>]*>/)).toBe(`<button type="button" class="sb-button" data-preview-link="">`);
+    expect(html).toContain(`<iframe src="canvas.html"`);
+    expect(html).not.toMatch(SITE);
+    expect(html).not.toMatch(/<a [^>]*href="\//);
+  });
+
+  it("opens reading Saved, the state of a course just opened", async () => {
+    const { host, store } = await inMemory();
+    const html = renderToStaticMarkup(<SlideEditor host={host} store={store} />);
+    expect(tag(html, /<p class="sb-save[^>]*>.*?<\/p>/)).toBe(`<p class="sb-save is-saved" data-save="saved">Saved</p>`);
+  });
+
+  it("refuses to open a course file that does not pass the checks", async () => {
+    const { host, store } = await inMemory();
+    expect(() => renderToStaticMarkup(<SlideEditor host={host} store={{ ...store, file: "{}" }} />)).toThrow();
+  });
+});
+
+/** What the editor hands its parts, for drawing one tab by itself. */
+function apiFor(host: SlideHost, store: SlideStore): EditorApi {
+  const nothing = () => undefined;
+  return {
+    course, slide: first, selection: [], select: nothing, editingPanel: null, setEditingPanel: nothing, hiddenWhileEditing: new Set(), toggleHidden: nothing,
+    change: () => null, typed: () => null, done: nothing, announce: nothing, openSlide: nothing, host, media: store.media,
+    numbers: false, setNumbers: nothing, narrationTarget: "", setNarrationTarget: nothing,
+  };
+}
+const mediaTab = (host: SlideHost, store: SlideStore) => renderToStaticMarkup(<SidePanel api={apiFor(host, store)} tab="media" setTab={() => undefined} order={[]} />);
+
+describe("Adding a file in Course media", () => {
+  it("is a file field and an Upload button where the page hands the host the file", () => {
+    const host = web();
+    const html = mediaTab(host, host.opened(course.id, text, 7));
+    expect(html).toMatch(/<input [^>]*type="file"/);
+    expect(words(html)).toContain(WORDS.media.uploadHelp);
+    expect(html).not.toContain("data-choose-file");
+  });
+
+  it("is one button, described by what can be added, where the host opens the system's own window", async () => {
+    const { host, store } = await inMemory({ adding: "window" });
+    const html = mediaTab(host, store);
+    expect(html).not.toMatch(/<input [^>]*type="file"/);
+    const button = tag(html, /<button [^>]*data-choose-file[^>]*>[^<]*<\/button>/);
+    expect(button).toContain(`>${WORDS.media.chooseFile}</button>`);
+    const described = /aria-describedby="([^"]+)"/.exec(button)?.[1] ?? "";
+    expect(html).toContain(`<p class="sb-help" id="${described}">${WORDS.media.uploadHelp}</p>`);
+    expect(words(html)).toContain(WORDS.media.add);
+  });
+
+  it("is a sentence, and no control, where files cannot be added", () => {
+    const host = web(false);
+    const html = mediaTab(host, host.opened(course.id, text, 7));
+    expect(html).not.toMatch(/<input [^>]*type="file"/);
+    expect(html).not.toContain("data-choose-file");
+    expect(words(html)).toContain(WORDS.media.noBucket);
+  });
+});
+
+describe("Adding a recording in the Narration tab", () => {
+  const narrated = allSlides(course).find(slide => slide.narration) ?? first;
+  const tab = (host: SlideHost, store: SlideStore) => renderToStaticMarkup(<NarrationTab api={{ ...apiFor(host, store), slide: narrated }} />);
+
+  it("is a file field where the page hands the host the file", () => {
+    const host = web();
+    const html = tab(host, host.opened(course.id, text, 7));
+    expect(html).toMatch(/<input [^>]*type="file"[^>]*accept="\.mp3,\.m4a/);
+    expect(html).not.toContain("data-choose-recording");
+  });
+
+  it("is a Choose a recording button where the host opens the system's own window", async () => {
+    const { host, store } = await inMemory({ adding: "window" });
+    const html = tab(host, store);
+    expect(html).not.toMatch(/<input [^>]*type="file"[^>]*accept="\.mp3/);
+    expect(tag(html, /<button [^>]*data-choose-recording[^>]*>[^<]*<\/button>/)).toContain(`>${WORDS.narration.choose}</button>`);
+    expect(words(html)).toContain(WORDS.narration.recordingHelpChoose);
+  });
+
+  it("is not offered where files cannot be added", () => {
+    const host = web(false);
+    const html = tab(host, host.opened(course.id, text, 7));
+    expect(html).not.toMatch(/<input [^>]*type="file"[^>]*accept="\.mp3/);
+    expect(html).not.toContain("data-choose-recording");
+  });
+
+  it("plays the slide's recording from the address the host gives for it", async () => {
+    const played = (html: string) => [...html.matchAll(/<audio [^>]*src="([^"]*)"/g)].map(found => found[1]);
+    const site = web();
+    expect(played(tab(site, site.opened(course.id, text, 7)))).toEqual(["/audio/organizational-culture/c1.mp3"]);
+    const { host, store } = await inMemory({ site: "https://example.org" });
+    expect(played(tab(host, store))).toEqual(["https://example.org/audio/organizational-culture/c1.mp3"]);
+  });
+});
+
+describe("The preview", () => {
+  const slides = allSlides(course).map(slide => ({ id: slide.id, title: slide.title }));
+
+  it("on the website links back to the editor and frames the site's preview page for the slide and view", () => {
+    const html = renderToStaticMarkup(<SlidePreview host={web()} course={{ id: course.id, title: course.title, slides }} start={slides[1].id} />);
+    expect(tag(html, /<p class="sb-back">.*?<\/p>/)).toBe(`<p class="sb-back"><a href="/manage/slide-builder/${course.id}">${WORDS.preview.back}</a></p>`);
+    expect(tag(html, /<iframe [^>]*>/)).toContain(`src="/manage/slide-builder/api/courses/${course.id}/preview?start=${slides[1].id}&amp;view=slide"`);
+    expect(tag(html, /<iframe [^>]*>/)).toContain(`width="1280" height="800"`);
+  });
+
+  it("with no website shows a button back, and frames the host's own page", () => {
+    const host = memoryHost({ preview: at => `preview.html#${at.start}/${at.view}` });
+    const html = renderToStaticMarkup(<SlidePreview host={host} course={{ id: course.id, title: course.title, slides }} start={slides[0].id} />);
+    expect(tag(html, /<p class="sb-back">.*?<\/p>/)).toBe(`<p class="sb-back"><button type="button" class="sb-link-button">${WORDS.preview.back}</button></p>`);
+    expect(tag(html, /<iframe [^>]*>/)).toContain(`src="preview.html#${slides[0].id}/slide"`);
+    expect(html).not.toMatch(SITE);
+  });
+});
+
+describe("Every screen in one page", () => {
+  it("opens on the list of courses, asked of the host", () => {
+    const html = renderToStaticMarkup(<SlideBuilderApp host={memoryHost({ courses: [toFile(course)] })} />);
+    expect(html).toContain(`data-screen="list"`);
+    expect(words(html)).toContain(WORDS.list.title);
+    expect(html).not.toMatch(SITE);
+  });
+
+  it("says a course is opening until the host has opened it", () => {
+    const host = memoryHost({ courses: [toFile(course)] });
+    host.nav.go({ screen: "editor", course: course.id });
+    const html = renderToStaticMarkup(<SlideBuilderApp host={host} />);
+    expect(html).toContain(`data-screen="editor"`);
+    expect(tag(html, /<p role="status">.*?<\/p>/)).toBe(`<p role="status">${WORDS.shell.opening}</p>`);
+  });
+});
