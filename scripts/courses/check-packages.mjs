@@ -225,6 +225,8 @@ async function scormWalk() {
     await answer().fill("Kept for one learner");
   }
   await page.goto("about:blank");
+  // A file on the stand-in's own address, where what it kept can be read (about:blank has no storage).
+  await page.goto(`${http}/lms/course/imsmanifest.xml`);
   same(JSON.parse((await kept())["cmi.suspend_data"]).done.length, total - 1, "the undone lesson is kept");
   await page.goto(`${http}/lms/index.html?strict=1`);
   await frame().locator("h1").first().waitFor();
