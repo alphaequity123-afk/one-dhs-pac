@@ -40,3 +40,14 @@ Instruction text used:
 
 ## 7. Delivery
 The owner's choice: finished courses play inside the application. Publish from Rise as Web (or SCORM), then host the export in the application at `/learn/articulate/<course>/`.
+
+## 8. Rise features learned on the Toolkit build (December 21–22)
+- **Manage blocks** (stack icon next to the comments icon in a lesson): lists every block with a drag handle (reorder by dragging), a checkbox per block and "Select all". The bar at the bottom works on all selected blocks at once: **palette** = block style/colors/backgrounds in bulk, **copy** = copy blocks into another lesson, **trash** = delete. Use it to add color and to move or reuse blocks instead of editing one at a time.
+- **Theme > Fonts > More > Manage my custom fonts > Add New Font**: upload WOFF files (no spaces in file names) for Regular, Bold, Italic. Google Sans is loaded as "Google Sans"; it appears under "My Fonts" at the bottom of the font menus. Set both Headings and Body, then Save.
+- **Theme > Lesson Headers**: "Custom" style lets you set the header color (navy #003865 used). Turn **Author Avatar** off here, or every lesson shows an author line.
+- **Theme > Cover Page**: the logo setting puts the logo in the white area under the cover, above the description, never on the colored panel. A logo on the colored panel has to be part of the cover picture itself. **Split left image** keeps the title off the photo. Course image menu has **Overlay** (set 0% to remove darkening).
+- **Upload dialogs**: turn on **Preserve file quality** before choosing a file, or Rise compresses it. Use 4K pictures (3840 px).
+- **Outline order**: Articulate's AI may swap lessons; compare the outline to the application and drag lessons back.
+- **AI Avatars**: Rise offers "Create an avatar video" in the block library (uses credits). Dismissing its notice can open an "Add Credits" tab; close it.
+- **Owner design rules**: approved color is the app's navy with its greens (#003865, #386716, #78be21); do not change the theme color without the owner asking for that exact change. Lesson pictures are photorealistic, 4K, relevant, never repeated. Text size must read comfortably.
+- **Narration**: owner-voice intros per lesson (`intros/lesson-NN-intro.mp3` + `.txt` transcript) go at the top of each lesson in an audio block, with the transcript shown below for accessibility.
