@@ -42,6 +42,22 @@ addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&toAsk(e.target
 const START_LINK = '<a href="/work#start-decision">Find your starting point</a>';
 const TRACKS = new Set(["full", "scan"]);
 const PLAYER_SCRIPT = '<script src="/equity-toolkit-player/app.js"></script>';
+/**
+ * One DSD: the course as it was made in Articulate Rise 360 (owner, 2026-12-22: the same course, the look and
+ * everything, beside the analysis tool). The page keeps the player and its analysis tool and cultural briefs, and adds
+ * the Rise copy of the course (course-data-rise.js, written from data/courses/equity-analysis-toolkit-rise.json), the
+ * script that draws it (rise.js) and its look (rise.css), with the DHS header the Rise course has: the logo in a white
+ * box, then One DSD and the division's name, on navy with a gold line. One DHS is served exactly as before.
+ */
+const HEADER = /<header class="top">[\s\S]*?<\/header>/;
+const ADDITIONS_CSS = '<link rel="stylesheet" href="/equity-toolkit-additions/additions.css">';
+const riseHeader = (nav: string, back: string) => `<header class="top dhs-header"><div class="dhs-header__row">
+<p class="dhs-header__id"><img class="dhs-header__logo" src="/equity-toolkit-player/logo-3x.webp" width="340" height="72" alt="Minnesota Department of Human Services"><span class="dhs-header__name"><strong>One DSD</strong> Disability Services Division</span></p>
+${nav}
+${back}
+</div></header>`;
+const RISE_SCRIPTS = '<script src="/equity-toolkit-player/course-data-rise.js"></script><script src="/equity-toolkit-player/rise.js"></script>';
+
 const trackScript = (track: "full" | "scan") => `<script>try{const k="dhs-toolkit-player-v1",s=JSON.parse(localStorage.getItem(k)||"{}");s.mode="${track}";localStorage.setItem(k,JSON.stringify(s))}catch{}</script>`;
 
 export async function GET(request?: Request) {
@@ -49,12 +65,22 @@ export async function GET(request?: Request) {
   const asked = request ? new URL(request.url).searchParams.get("track") : null;
   const track = asked && TRACKS.has(asked) ? asked as "full" | "scan" : null;
   const template = await readFile(join(process.cwd(), "public/equity-toolkit-player/index.html"), "utf8");
-  const html = template
+  const rise = unit.id === "dsd";
+  let html = template
     .replace(PRIVATE_BADGE, `<a class="private" href="/learn" aria-label="Back to ${unit.short} Learn">${unit.short} · Learn</a>`)
     .replace('<meta name="robots" content="noindex,nofollow">', "")
     .replace(NAV_END, NAV_END.replace("</nav>", `<a href="/ask">Ask</a>${START_LINK}</nav>`))
-    .replace(PLAYER_SCRIPT, track ? trackScript(track) + PLAYER_SCRIPT : PLAYER_SCRIPT)
+    .replace(PLAYER_SCRIPT, (track ? trackScript(track) : "") + (rise ? RISE_SCRIPTS : "") + PLAYER_SCRIPT)
     .replace("</body>", `${ASK_HANDOFF}</body>`);
+  if (rise) {
+    const header = html.match(HEADER)?.[0] ?? "";
+    const nav = header.match(/<nav [\s\S]*?<\/nav>/)?.[0] ?? "";
+    const back = header.match(/<a class="private"[\s\S]*?<\/a>/)?.[0] ?? "";
+    html = html
+      .replace('<html lang="en">', '<html lang="en" class="rise">')
+      .replace(ADDITIONS_CSS, `${ADDITIONS_CSS}<link rel="stylesheet" href="/equity-toolkit-player/rise.css">`)
+      .replace(HEADER, riseHeader(nav, back));
+  }
   return new Response(html, {
     headers: {
       "Content-Type": "text/html; charset=utf-8",

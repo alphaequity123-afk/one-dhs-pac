@@ -27,12 +27,15 @@ describe("browser scripts in TypeScript", () => {
       "/equity-analysis/stories.js",
       "/equity-analysis/workspace.js",
       "/equity-toolkit-player/app.js",
+      "/equity-toolkit-player/rise.js",
       "/essentials/app.js",
       "/essentials/guides.js",
     ]);
     const pages = [
       readFileSync("public/equity-analysis/index.html", "utf8"),
       readFileSync("public/equity-toolkit-player/index.html", "utf8"),
+      // One DSD's Rise copy of the course adds its script when it serves the player page.
+      readFileSync("app/learn/equity-toolkit/route.ts", "utf8"),
       readFileSync("lib/essentials/render.ts", "utf8"),
       readFileSync("components/ask-voice.tsx", "utf8"),
     ].join("\n");

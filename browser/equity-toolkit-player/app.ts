@@ -8,6 +8,8 @@ function persist(){try{localStorage.setItem(key,JSON.stringify(state))}catch{sav
 const esc=(v: unknown)=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x as '&'|'<'|'>'|'"'|"'"]));
 const fmt=(t: number)=>Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
 const lessonURL=(n: number)=>'#lesson-'+n,analysisURL=(n: number)=>'#analysis-'+n;
+/** The lessons a person sees: on One DSD the Rise copy of the course (rise.ts), elsewhere this player's own. */
+const lessonsShown=(): {id: string,title: string}[]=>window.RISE_COURSE?.lessons??L;
 const lengthOf=(t: number)=>{const m=Math.floor(t/60),s=t%60;return [m?m+(m===1?' minute':' minutes'):'',s?s+(s===1?' second':' seconds'):''].filter(Boolean).join(' ')};
 const checked=()=>L.filter(l=>state.completed[l.id]).length;
 const resume=()=>`<a class="primary" href="#lesson-${state.lesson}">${state.started||Object.keys(state.clip).length?'Resume course':'Start course'}</a>`;
@@ -140,7 +142,7 @@ function lesson(n: number){
  $('#complete-next').onclick=()=>{state.completed[l.id]=true;persist();location.hash=n<L.length?lessonURL(n+1):'#overview'};
 }
 function analysis(n: number){
- const inst=state.mode==='scan'?C.scan:C.full,stage=inst.stages[n-1],linked=C.mapping[n-1],l=L[linked-1];
+ const inst=state.mode==='scan'?C.scan:C.full,stage=inst.stages[n-1],linked=C.mapping[n-1],l=lessonsShown()[linked-1],last=lessonsShown().length;
  const questions=(qs: Question[])=>qs.map(q=>`<label class="question">${esc(q.prompt)}${q.help?`<small>${esc(q.help)}</small>`:''}<textarea rows="3" data-question="${esc(q.id)}" placeholder="Enter your practice response">${esc(state.answers[q.id]||'')}</textarea></label>`).join('');
  setView('Six-step equity analysis',`<div class="wrap analysis">
  <div class="mast"><div><div class="eyebrow">Practice worksheet</div><h1>Six-step equity analysis</h1></div>
@@ -152,7 +154,7 @@ function analysis(n: number){
  <h2>Step ${n} · ${esc(stage.title)}</h2>${para(stage.description)}
  ${n===3?'<a href="#briefs">Explore cultural briefs</a>':''}${questions(stage.questions)}
  <p class="muted" id="worksheet-status" role="status">${saveOK?'Responses saved in this browser only.':'Browser storage unavailable. Responses stay in this session.'}</p>
- <div class="row foot">${n>1?`<a href="#analysis-${n-1}">Previous step</a>`:'<span></span>'}${n<6?`<a class="primary" href="#analysis-${n+1}">Next step</a>`:`<a href="#lesson-${L.length}" class="primary">${esc(L[L.length-1].title)}</a>`}</div>
+ <div class="row foot">${n>1?`<a href="#analysis-${n-1}">Previous step</a>`:'<span></span>'}${n<6?`<a class="primary" href="#analysis-${n+1}">Next step</a>`:`<a href="#lesson-${last}" class="primary">${esc(lessonsShown()[last-1].title)}</a>`}</div>
  <p class="muted">${esc(inst.authorityNote)}</p></section></div></div>`);
  $<HTMLSelectElement>('#mode').value=state.mode;
  $('#mode').onchange=e=>{state.mode=(e.target as HTMLSelectElement).value;persist();analysis(n);$('#mode').focus()};
@@ -273,7 +275,8 @@ function route(){
  if(b)brief(b);
  else if(hash==='#briefs')directory();
  else if(match?.[1]==='analysis')analysis(Math.min(6,Math.max(1,+match[2])));
- else if(match?.[1]==='lesson')lesson(Math.min(L.length,Math.max(1,+match[2])));
+ else if(match?.[1]==='lesson'){const n=Math.min(lessonsShown().length,Math.max(1,+match[2]));if(window.RISE_COURSE)riseLesson(n);else lesson(n)}
+ else if(window.RISE_COURSE)riseCover();
  else overview();
  $('#main').focus({preventScroll:true});
  const returning=hash==='#briefs'&&previous.startsWith('#brief/');
@@ -281,6 +284,7 @@ function route(){
  if(returning&&listScroll)$$<HTMLAnchorElement>('.tile').find(x=>x.hash===previous)?.focus({preventScroll:true});
  previous=hash
 }
+if(window.RISE_COURSE)riseWire($('#view'));
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('hashchange',route);window.addEventListener('pagehide',stopAudio);
 route();

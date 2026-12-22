@@ -1,0 +1,208 @@
+import { existsSync, readFileSync } from "node:fs";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { GET } from "@/app/learn/equity-toolkit/route";
+import { riseCourse, type RiseBlock } from "@/lib/courses/rise";
+import { carriesOwnerName } from "@/lib/owner-name";
+import { namesWorkingGroup } from "@/lib/kb/working-group-wording";
+import { mp3Seconds } from "./helpers/mp3";
+
+/**
+ * One DSD serves the Equity Analysis Toolkit course as it was made in Articulate Rise 360 (owner, 2026-12-22: "the
+ * same course, the look and everything", beside the analysis tool). The Rise course's own text export is kept beside
+ * the copy (data/courses/equity-analysis-toolkit-rise-export.txt) so these checks compare the two block for block.
+ * One DHS keeps the player's own course, unchanged.
+ */
+afterEach(() => vi.unstubAllEnvs());
+
+const json = readFileSync("data/courses/equity-analysis-toolkit-rise.json", "utf8");
+const course = riseCourse.parse(JSON.parse(json));
+const script = readFileSync("browser/equity-toolkit-player/rise.ts", "utf8");
+const look = readFileSync("public/equity-toolkit-player/rise.css", "utf8");
+
+/** The Rise export: "=== LESSON n : title", then "  -- block n  type", then "    [field] value" lines. */
+type ExportBlock = { type: string; fields: Array<[string, string]> };
+const exported = (() => {
+  const lessons: Array<{ title: string; blocks: ExportBlock[] }> = [];
+  let description = "";
+  for (const line of readFileSync("data/courses/equity-analysis-toolkit-rise-export.txt", "utf8").split("\n")) {
+    const lesson = /^=== LESSON \d+ : (.*)$/.exec(line);
+    const block = /^ {2}-- block \d+ {2}(.*)$/.exec(line);
+    const field = /^ {4}\[(\S+)\] (.*)$/.exec(line);
+    if (lesson) lessons.push({ title: lesson[1], blocks: [] });
+    else if (block) lessons.at(-1)!.blocks.push({ type: block[1], fields: [] });
+    else if (field && field[1] === "course.description") description = field[2];
+    else if (field) lessons.at(-1)!.blocks.at(-1)!.fields.push([field[1], field[2]]);
+  }
+  return { description, lessons };
+})();
+
+/** Each Rise block type and the kind that reproduces it. */
+const KIND: Record<string, RiseBlock["kind"]> = {
+  "multimedia/audio": "audio",
+  "text/heading paragraph": "heading",
+  "text/paragraph": "paragraph",
+  "image/full": "image",
+  "list/numbered": "numbered",
+  "impact/b": "impact",
+  "interactive/accordion": "accordion",
+  "interactive/tabs": "tabs",
+  "flashcard/flashcard": "flashcards",
+  "interactive-fullscreen/process": "process",
+  "knowledgeCheck/multiple choice": "check",
+  "interactive-fullscreen/sorting": "sorting",
+  "continue/continue": "continue",
+  "multimedia/attachment": "attachment",
+};
+
+/** Words a reader sees in the copy, without the bold marks and with each link as its text. */
+const plain = (value: unknown): string =>
+  JSON.stringify(value).replace(/\\"/g, '"').replace(/\*\*/g, "").replace(/\[([^\][]+)\]\(https:\/\/[^)\s]+\)/g, "$1");
+
+/**
+ * The fields of the export that hold words a reader sees. The recordings' transcripts are left out on purpose: Rise
+ * made its own from the sound, and the copy keeps the narration scripts the recordings were read from.
+ */
+const READ = /^(?:items\[\d+\]\.)?(?:title|paragraph|description|heading|caption|answers\[\d+\]\.(?:title|feedback)|(?:front|back)\.description|media\.image\.alt|feedbackCorrect|feedbackIncorrect)$/;
+/**
+ * Two Rise typing slips, corrected in the copy, and one place where the export runs the end of a list into the next
+ * paragraph.
+ */
+const corrected = (t: string) =>
+  t.replace("ScExampleenario: ", "Example: ").replace("scexampleenario-based", "example-based").replace("as a resultFor each", "as a result / For each");
+
+describe("One DSD's Rise copy of the Equity Analysis Toolkit course", () => {
+  it("has the fourteen lessons of the Rise course, with the same titles in the same order", () => {
+    expect(course.lessons).toHaveLength(14);
+    expect(exported.lessons).toHaveLength(14);
+    expect(course.lessons.map(l => l.title)).toEqual(exported.lessons.map(l => l.title));
+    expect(course.title).toBe("DHS Equity Analysis Toolkit");
+    expect(course.description).toBe(exported.description);
+  });
+
+  it("has every Rise block, of the same kind and in the same place", () => {
+    for (const [n, lesson] of course.lessons.entries()) {
+      const rise = exported.lessons[n].blocks.map(b => KIND[b.type] ?? `unknown Rise block ${b.type}`);
+      expect(lesson.blocks.map(b => b.kind), lesson.title).toEqual(rise);
+    }
+    const count = (kind: string) => course.lessons.flatMap(l => l.blocks).filter(b => b.kind === kind).length;
+    expect(Object.fromEntries(Object.values(KIND).map(k => [k, count(k)]))).toEqual({
+      audio: 15, heading: 70, paragraph: 56, image: 13, numbered: 14, impact: 26, accordion: 30, tabs: 3,
+      flashcards: 12, process: 5, check: 21, sorting: 10, continue: 1, attachment: 2,
+    });
+  });
+
+  it("keeps every word of each Rise block", () => {
+    const missing: string[] = [];
+    for (const [n, lesson] of course.lessons.entries()) {
+      for (const [b, block] of exported.lessons[n].blocks.entries()) {
+        const copy = plain(lesson.blocks[b]);
+        for (const [field, value] of block.fields) {
+          if (!READ.test(field)) continue;
+          // In the export "/" starts a paragraph and "*" a list item; an empty paragraph is dropped.
+          for (const part of corrected(value).split(/(?<=^|\s)[/*](?=\s|$)/).map(p => p.trim()).filter(Boolean)) {
+            if (!copy.includes(part)) missing.push(`lesson ${n + 1} block ${b + 1} ${field}: ${part.slice(0, 80)}`);
+          }
+        }
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it("marks one right answer in each question, with Rise's feedback for every answer", () => {
+    const checks = course.lessons.flatMap(l => l.blocks.flatMap(b => b.kind === "check" ? [b] : []));
+    expect(checks).toHaveLength(21);
+    for (const check of checks) {
+      expect(check.options.filter(o => o.correct), check.question).toHaveLength(1);
+      expect(check.options.every(o => o.feedback) || Boolean(check.right && check.wrong), check.question).toBe(true);
+    }
+  });
+
+  it("puts each sorting card in a pile that exists, and completes the two cards Rise cut short", () => {
+    const sorts = course.lessons.flatMap(l => l.blocks.flatMap(b => b.kind === "sorting" ? [b] : []));
+    expect(sorts).toHaveLength(10);
+    for (const sort of sorts) {
+      for (const card of sort.cards) expect(sort.piles[card.pile], card.text).toBeDefined();
+      for (const pile of sort.piles.keys()) expect(sort.cards.some(c => c.pile === pile), sort.piles[pile]).toBe(true);
+    }
+    const lesson12 = plain(course.lessons[11]);
+    expect(lesson12).toContain("Named roles with dates for reviewing effects and results, a report back to the people who took part, and the open issues listed.");
+    expect(lesson12).toContain("Assigning a specific staff member to report back to the lobby sessions in January.");
+  });
+
+  it("plays the narration recordings, each with its full transcript and its true length", () => {
+    const recordings = course.lessons.flatMap(l => l.blocks.flatMap(b => b.kind === "audio" ? [b.recording] : []));
+    expect(recordings).toHaveLength(15);
+    for (const [n, lesson] of course.lessons.entries()) {
+      const first = lesson.blocks[0];
+      expect(first.kind, lesson.title).toBe("audio");
+      if (first.kind === "audio") expect(first.recording.src).toBe(`/equity-toolkit-player/audio/lesson-${String(n + 1).padStart(2, "0")}-introduction.mp3`);
+    }
+    for (const r of recordings) {
+      expect(r.transcript.join(" ").split(/\s+/).length, r.src).toBeGreaterThan(70);
+      expect(Math.abs(r.seconds - Math.round(mp3Seconds(`public${r.src}`))), r.src).toBeLessThanOrEqual(1);
+    }
+    expect(recordings.at(-1)!.src).toBe("/equity-toolkit-player/audio/course-closing.mp3");
+  });
+
+  it("uses only pictures and files that are served", () => {
+    const photos = [course.cover, ...course.lessons.flatMap(l => l.blocks.flatMap(b => b.kind === "image" ? [b.photo] : []))];
+    for (const photo of photos) expect(existsSync(`public${photo.base}-960.webp`), photo.base).toBe(true);
+    for (const width of [960, 1600, 2100]) for (const type of ["webp", "avif"]) expect(existsSync(`public${course.cover.base}-${width}.${type}`)).toBe(true);
+    for (const file of course.lessons.flatMap(l => l.blocks.flatMap(b => b.kind === "attachment" ? [b] : []))) expect(existsSync(`public${file.href}`), file.href).toBe(true);
+  });
+
+  it("locks nothing: no Continue gate, no score, nothing a reader must finish", () => {
+    // The Rise course's one Continue button (lesson 14) is kept in the record and drawn as nothing.
+    expect(script).toContain("case 'continue':return '';");
+    expect(script).not.toMatch(/\bscore\b|\bpassing\b|must complete|required to continue/i);
+    // Every lesson opens from the side list and the cover, whatever has been done.
+    expect(script).not.toMatch(/disabled[^;]*lesson/i);
+  });
+
+  it("links each lesson to the step of the analysis tool it teaches", () => {
+    expect(script).toContain('href="#analysis-${l.atWork.toolStep}"');
+    const steps = course.lessons.filter(l => /^Step \d:/.test(l.title));
+    expect(steps).toHaveLength(6);
+    for (const lesson of steps) expect(lesson.atWork.toolStep, lesson.title).toBe(Number(lesson.title[5]));
+  });
+
+  it("uses none of the retired words and names no one", () => {
+    for (const [name, source] of [["course", json], ["rise.ts", script], ["rise.css", look]] as const) {
+      expect(source, name).not.toMatch(/equity directors?\b/i);
+      expect(source, name).not.toMatch(/Equity and Inclusion Operations Consultant/i);
+      expect(source, name).not.toMatch(/scenarios?\b|fictional|\bpilot|digital twin/i);
+      // No line about systems, signing in or being tracked. (The course itself speaks of protecting people's privacy
+      // in small-number data, which stays.)
+      expect(source, name).not.toMatch(/\bIT\b/);
+      expect(source, name).not.toMatch(/\bsign(?:ed)?[- ]in\b|\b(?:not|never|is|are|be) tracked\b|\bsystem\b/i);
+      expect(carriesOwnerName(source), name).toBe(false);
+      expect(namesWorkingGroup(source), name).toBe(false);
+      expect(source, name).not.toMatch(/[\u2190-\u21ff\u2300-\u23ff\u25a0-\u27bf\u2900-\u297f\u2b00-\u2bff\u{1f000}-\u{1faff}]|<svg/u);
+    }
+    // The narration is the program owner's voice; no line names whoever reads it.
+    expect(json).not.toMatch(/narrat(?:ed|or) by|read by|voice of/i);
+  });
+});
+
+describe("the toolkit page on each front door", () => {
+  it("serves One DSD the Rise copy with the DHS header, and keeps the analysis tool beside it", async () => {
+    vi.stubEnv("PAC_UNIT", "dsd");
+    const page = await (await GET()).text();
+    expect(page).toContain('<html lang="en" class="rise">');
+    expect(page).toContain('<link rel="stylesheet" href="/equity-toolkit-player/rise.css">');
+    expect(page).toContain('<script src="/equity-toolkit-player/course-data-rise.js"></script><script src="/equity-toolkit-player/rise.js"></script><script src="/equity-toolkit-player/app.js"></script>');
+    expect(page).toContain('<img class="dhs-header__logo" src="/equity-toolkit-player/logo-3x.webp"');
+    expect(page).toContain("<strong>One DSD</strong> Disability Services Division");
+    expect(page).toContain('<a id="tool-tab" href="#analysis-1">Analysis tool</a><a href="/ask">Ask</a>');
+    expect(page).toContain('aria-label="Back to One DSD Learn">One DSD · Learn</a>');
+    expect(page.match(/<header/g)).toHaveLength(1);
+  });
+
+  it("serves One DHS the player exactly as before", async () => {
+    vi.stubEnv("PAC_UNIT", "dhs");
+    const page = await (await GET()).text();
+    for (const rise of ["rise.js", "rise.css", "course-data-rise.js", 'class="rise"', "dhs-header", "One DSD"]) expect(page, rise).not.toContain(rise);
+    expect(page).toContain('<header class="top">');
+    expect(page).toContain('<script src="/equity-toolkit-player/app.js"></script>');
+  });
+});

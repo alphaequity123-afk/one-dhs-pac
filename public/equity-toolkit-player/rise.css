@@ -1,0 +1,290 @@
+/* One DSD: the look of the finished Rise course "DHS Equity Analysis Toolkit" (theme: classic, accent #003865, light
+   sidebar, cover with the title beside the photograph, navy lesson headers). Loaded after style.css on One DSD only
+   (app/learn/equity-toolkit/route.ts), and every rule is under html.rise, so One DHS is unchanged. The colours, the
+   header and the backgrounds of each kind of block come from the Rise course's own finishing files (course.css and
+   look.json): navy for key messages and flip cards, light blue for the recordings and every activity, white for
+   reading. Green is used only for the bars under titles and key messages. The font is the player's own (sans.woff2). */
+html.rise {
+  --dhs-navy: #003865;
+  --dhs-green: #a2dc51;
+  --dhs-gold: #b88a35;
+  --dhs-divider: #6791ad;
+  --dhs-light: #d3e5f3;
+  --rz-text: #1b2530;
+  --rz-line: #c9d3db;
+  --rz-column: 760px;
+  --rz-side: 280px;
+}
+html.rise :is(.rz-shell, .rz-cover) { color: var(--rz-text); font-size: 18px; line-height: 1.8; }
+html.rise :focus-visible { outline: 3px solid #036fa5; outline-offset: 3px; box-shadow: 0 0 0 5px #fff; }
+html.rise :is(.dhs-header, .rz-on-band, .rz-head, .rz-hero-copy, .rz-side-head, .rz-lesson-nav) :focus-visible { outline-color: #fff; box-shadow: 0 0 0 6px var(--dhs-navy); }
+html.rise :is(.rz-shell, .rz-cover) li { padding-left: 0; margin: 8px 0; }
+html.rise :is(.rz-shell, .rz-cover) li::marker { color: inherit; font-weight: inherit; }
+html.rise :is(.rz-shell, .rz-cover) strong { color: inherit; }
+.rz-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The header: navy band, white logo box at the top left, a thin divider, One DSD and the division, a gold line. */
+html.rise .dhs-header { position: relative; z-index: 2; background: var(--dhs-navy); color: #fff; border-bottom: 3px solid var(--dhs-gold); font-size: 15.4px; line-height: 1.3; }
+html.rise .dhs-header__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 16px 20px; max-width: none; }
+html.rise .dhs-header__id { display: flex; align-items: center; gap: 21px; margin: 0 auto 0 0; }
+html.rise .dhs-header__logo { flex: none; box-sizing: border-box; width: 170px; height: auto; padding: 7px 13px; background: #fff; border-radius: 8px; }
+html.rise .dhs-header__name { padding-left: 21px; border-left: 1px solid var(--dhs-divider); }
+html.rise .dhs-header__name strong { display: block; color: #fff; font-size: 21.6px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+html.rise .dhs-header nav { display: flex; flex-wrap: wrap; align-self: stretch; align-items: center; gap: 4px 26px; }
+html.rise .dhs-header nav a { position: relative; display: flex; align-items: center; min-height: 44px; color: #fff; font-size: 16px; font-weight: 600; text-decoration: none; }
+html.rise .dhs-header nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 4px; }
+html.rise .dhs-header nav a[aria-current]::after { background: var(--dhs-green); }
+html.rise .dhs-header nav a:hover::after { background: #fff; }
+html.rise .dhs-header .private { display: flex; align-items: center; min-height: 44px; color: #dbedf9; font-size: 15px; font-weight: 600; }
+
+/* The cover: title, green bar and the way in on navy, the photograph beside it. */
+.rz-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 565px; background: var(--dhs-navy); }
+.rz-hero-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 48px clamp(24px, 8.9vw, 128px); color: #fff; }
+html.rise .rz-hero h1 { max-width: 12em; color: #fff; font-size: clamp(36px, 4.2vw, 60px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+html.rise .rz-hero h1::after { content: ""; display: block; width: 160px; height: 5px; margin-top: 28px; background: var(--dhs-green); }
+.rz-start { display: inline-flex; align-items: center; min-height: 48px; margin-top: 34px; padding: 12px 30px; border-radius: 999px; background: #fff; color: var(--dhs-navy); font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+.rz-start:hover { background: var(--dhs-light); color: var(--dhs-navy); }
+.rz-hero-photo { position: relative; min-height: 0; }
+.rz-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+.rz-cover-body { width: min(700px, 100% - 40px); margin: 0 auto; padding: 50px 0 80px; }
+.rz-logo { width: 240px; margin: 0 0 40px 24px; }
+.rz-description { margin: 0 0 48px; font-size: 18px; line-height: 1.85; }
+.rz-list { list-style: none; margin: 0; padding: 0; }
+html.rise .rz-list li { margin: 0; }
+.rz-list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 8px 12px; color: var(--rz-text); font-size: 16px; font-weight: 600; line-height: 1.4; text-decoration: none; border-radius: 4px; }
+.rz-list a:hover { background: #f1f5f8; color: var(--dhs-navy); text-decoration: underline; }
+.rz-done { flex: none; padding: 2px 10px; border-radius: 99px; background: var(--dhs-navy); color: #fff; font-size: 13px; font-weight: 700; line-height: 1.5; }
+.rz-more { margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--rz-line); }
+html.rise .rz-more h2 { color: var(--dhs-navy); font-size: 26px; margin-bottom: 8px; }
+.rz-links { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+.rz-links a { display: inline-flex; align-items: center; min-height: 44px; }
+html.rise .rz-more details { margin-top: 24px; }
+.rz-progress-line { font-size: 16px; color: #3d4d5a; }
+html.rise .rz-reset { min-height: 44px; padding: 6px 4px; border: 0; background: none; color: #005b90; text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
+
+/* A lesson: the light sidebar with the course's lessons, then the lesson. */
+.rz-shell { background: linear-gradient(to right, #fafafa var(--rz-side), #fff 0); display: grid; grid-template-columns: var(--rz-side) minmax(0, 1fr); align-items: start; }
+.rz-shell.closed { grid-template-columns: minmax(0, 1fr); background: #fff; }
+.rz-shell.closed .rz-side { display: none; }
+.rz-side { position: sticky; top: 0; height: 100dvh; overflow: auto; background: #fafafa; box-shadow: 1px 0 6px #0000001a; scrollbar-width: thin; }
+.rz-side-head { padding: 28px 20px 26px; background: var(--dhs-navy); color: #fff; }
+.rz-side-title { display: block; color: #fff; font-size: 26px; font-weight: 700; line-height: 1.25; text-decoration: none; letter-spacing: -0.01em; }
+.rz-side-title:hover { color: #fff; text-decoration: underline; }
+.rz-pct { margin: 34px 0 8px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.3; }
+html.rise .rz-side progress { height: 3px; border-radius: 0; background: #ffffff59; }
+html.rise .rz-side progress::-webkit-progress-bar { background: #ffffff59; }
+html.rise .rz-side progress::-webkit-progress-value { background: #fff; }
+html.rise .rz-side progress::-moz-progress-bar { background: #fff; }
+.rz-side nav { padding: 14px 0 40px; }
+.rz-side .rz-list a { min-height: 52px; padding: 10px 16px 10px 20px; font-size: 15px; font-weight: 600; border-radius: 0; }
+.rz-side .rz-list a[aria-current] { background: #fff; box-shadow: inset 4px 0 var(--dhs-navy); font-weight: 700; color: var(--dhs-navy); }
+.rz-side .rz-list a:focus-visible { outline-offset: -4px; box-shadow: none; }
+.rz-main { position: relative; min-width: 0; container-type: inline-size; }
+.rz-tools { position: absolute; top: 12px; left: 12px; z-index: 1; }
+html.rise #rz-menu { min-height: 44px; padding: 6px 14px; border: 1px solid #ffffff99; border-radius: 4px; background: #ffffff1f; color: #fff; font-size: 15px; font-weight: 650; }
+html.rise #rz-menu:hover { background: #ffffff33; }
+.rz-inner { width: min(var(--rz-column), 100% - 2 * clamp(20px, 4vw, 48px)); margin-inline: auto; }
+.rz-head { padding: 68px 0 72px; background: var(--dhs-navy); color: #fff; }
+.rz-of { margin: 0 0 14px; font-size: 14px; font-style: italic; font-weight: 600; }
+html.rise .rz-head h1 { color: #fff; font-size: clamp(32px, 4cqi, 44px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+html.rise .rz-head h1::after { content: ""; display: block; width: 160px; height: 5px; margin-top: 36px; background: var(--dhs-green); }
+
+/* Blocks. Reading blocks are white; Rise's backgrounds come from look.json. */
+.rz-block { padding: 30px 0; }
+.rz-on-band { padding: 30px 0 36px; background: var(--dhs-navy); color: #fff; }
+.rz-on-soft { padding: 30px 0; background: var(--dhs-light); }
+.rz-on-listen { padding: 15px 0; background: var(--dhs-light); }
+.rz-on-soft + .rz-on-soft { padding-top: 0; }
+.rz-block { overflow-wrap: break-word; }
+.rz-block a { overflow-wrap: anywhere; }
+.rz-block p { margin: 0 0 1em; }
+.rz-block p:last-child { margin-bottom: 0; }
+html.rise .rz-block h2 { margin: 0 0 8px; color: var(--dhs-navy); font-size: clamp(26px, 3cqi, 32px); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; text-wrap: wrap; }
+html.rise .rz-block :is(ul, ol):not(.rz-numbered, .rz-cards, .rz-list) { margin: 0 0 1em; padding-left: 32px; }
+html.rise .rz-block li :is(ul, ol) { margin: 6px 0 0; }
+
+/* Recordings sit on light blue, as in Rise; the controls and the transcript are the player's own. */
+html.rise .rz-k-audio .rec { padding: 14px 0 0; background: none; border: 0; }
+html.rise .rz-k-audio .rec-play { min-width: 104px; border-radius: 999px; border-color: var(--dhs-navy); background: var(--dhs-navy); color: #fff; }
+html.rise .rz-k-audio .rec-play:hover { background: #00507f; }
+html.rise .rz-k-audio .eyebrow { color: var(--dhs-navy); }
+html.rise .rz-k-audio .rec summary { color: var(--dhs-navy); }
+html.rise .rz-k-audio .rec-words { color: var(--rz-text); }
+.rz-caption { margin: 4px 0 0; padding-bottom: 12px; font-size: 15px; border-bottom: 1px solid #6b7a86; }
+
+/* A photograph across the whole width of the lesson, cut as Rise cut it. */
+.rz-k-image { padding: 30px 0; }
+html.rise .rz-k-image .rz-inner { width: 100%; }
+html.rise .rz-k-image .band { width: 100%; margin: 0; }
+html.rise .rz-k-image .band img { aspect-ratio: 3840 / 1700; object-fit: cover; }
+
+/* Numbered list: navy circles. */
+html.rise .rz-numbered { list-style: none; padding: 0; counter-reset: rz; }
+html.rise .rz-numbered li { position: relative; min-height: 40px; margin: 0 0 20px; padding-left: 100px; counter-increment: rz; line-height: 1.7; padding-top: 4px; }
+.rz-numbered li::before { content: counter(rz); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--dhs-navy); color: #fff; font-size: 17px; font-weight: 600; }
+
+/* Key messages: large white type on navy under a short green bar. */
+.rz-impact { text-align: center; font-size: clamp(22px, 2.7cqi, 30px); line-height: 1.6; letter-spacing: -0.01em; }
+.rz-impact::before { content: ""; display: block; width: 76px; height: 4px; margin: 0 auto 34px; background: var(--dhs-green); }
+html.rise .rz-impact :is(ul, ol) { display: inline-block; text-align: start; margin: 0; }
+html.rise .rz-impact li { margin: 0 0 10px; }
+.rz-impact p { margin: 0 0 0.6em; }
+
+/* Accordion: one box, a line between items, the open item marked in light blue. */
+.rz-accordion { border: 1px solid #d5d5d5; box-shadow: 0 2px 4px #0000000d; }
+html.rise .rz-accordion details { border: 0; border-top: 1px solid #d5d5d5; padding: 0; }
+html.rise .rz-accordion details:first-child { border-top: 0; }
+html.rise .rz-accordion summary { min-height: 64px; padding: 20px 34px; color: var(--dhs-navy); font-size: 17px; font-weight: 700; line-height: 1.4; }
+html.rise .rz-accordion summary:hover { background: #f4f8fb; }
+html.rise .rz-accordion details[open] > summary { background: var(--dhs-light); }
+html.rise .rz-accordion summary::after { color: var(--dhs-navy); }
+html.rise .rz-accordion summary:focus-visible { outline-offset: -4px; box-shadow: none; }
+.rz-panel { padding: 22px 34px 28px; font-size: 17px; }
+
+/* Tabs on light blue. */
+.rz-tabs [role="tablist"] { display: flex; flex-wrap: wrap; gap: 4px; }
+html.rise .rz-tabs [role="tab"] { flex: 1 1 150px; min-height: 56px; padding: 12px 16px; border: 0; border-bottom: 4px solid transparent; border-radius: 4px 4px 0 0; background: #ffffffa6; color: var(--dhs-navy); font-size: 16px; font-weight: 650; line-height: 1.3; }
+html.rise .rz-tabs [role="tab"][aria-selected="true"] { background: #fff; border-bottom-color: var(--dhs-navy); font-weight: 750; }
+.rz-tabs [role="tabpanel"] { padding: 30px 34px; background: #fff; font-size: 17px; }
+html.rise .rz-tabs [role="tabpanel"]:focus-visible { outline-offset: -3px; box-shadow: none; }
+
+/* Flip cards on navy: light blue in front, white behind. */
+.rz-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 28px; list-style: none; margin: 14px 0; padding: 0; }
+html.rise .rz-cards li { margin: 0; }
+html.rise .rz-card { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; width: 100%; aspect-ratio: 1; min-height: 220px; padding: 26px 22px; border: 0; border-radius: 0; background: var(--dhs-light); color: var(--dhs-navy); text-align: center; line-height: 1.3; }
+html.rise .rz-card:hover { background: #e3eef7; }
+.rz-front { font-size: clamp(21px, 2.6cqi, 26px); font-weight: 700; }
+.rz-back { font-size: 17px; font-weight: 500; line-height: 1.5; color: var(--rz-text); }
+html.rise .rz-card[aria-pressed="true"] { background: #fff; }
+.rz-turn { font-size: 14px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Step by step: one white card at a time, Previous and Next beside it, the cards' numbers under it. */
+.rz-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px; }
+@container (min-width: 1000px) { .rz-process .rz-stage { margin-inline: -60px; } }
+.rz-slide { padding: 48px clamp(22px, 5cqi, 48px); background: #fff; box-shadow: 0 4px 16px #00000014; text-align: center; font-size: 16px; }
+html.rise .rz-slide:focus { outline: 0; }
+html.rise .rz-slide:focus-visible { outline: 3px solid #036fa5; outline-offset: 3px; }
+html.rise .rz-slide h3 { margin: 0 0 20px; color: var(--dhs-navy); font-size: clamp(22px, 2.6cqi, 28px); font-weight: 700; line-height: 1.3; }
+.rz-step { margin: 0 0 6px; color: var(--dhs-navy); font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+html.rise :is(.rz-prev, .rz-next, .rz-begin, .rz-submit, .rz-try, .rz-again, .rz-button) { min-height: 44px; padding: 9px 26px; border: 1px solid var(--dhs-navy); border-radius: 999px; background: var(--dhs-navy); color: #fff; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; }
+html.rise :is(.rz-prev, .rz-next, .rz-begin, .rz-submit, .rz-try, .rz-again, .rz-button):hover { background: #00507f; border-color: #00507f; color: #fff; }
+html.rise :is(.rz-prev, .rz-next):disabled { background: #8aa3b7; border-color: #8aa3b7; cursor: default; }
+html.rise .rz-begin { margin-top: 22px; min-width: 170px; }
+.rz-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 18px; }
+html.rise .rz-dots button { min-width: 44px; min-height: 44px; padding: 4px 10px; border: 2px solid transparent; border-radius: 999px; background: none; color: var(--rz-text); font-size: 15px; font-weight: 600; }
+html.rise .rz-dots button[aria-current] { border-color: var(--dhs-navy); color: var(--dhs-navy); font-weight: 750; }
+html.rise .rz-dots button:hover { background: #ffffff8c; }
+
+/* Questions: a white card on light blue, as in Rise. Practice only. */
+.rz-check { padding: 56px clamp(20px, 7.5cqi, 56px); background: #fff; box-shadow: 0 4px 16px #00000014; }
+html.rise .rz-check fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+html.rise .rz-check legend { display: block; width: 100%; margin: 0 0 18px; padding: 0 0 18px; border-bottom: 1px solid #6b7a86; color: var(--dhs-navy); font-size: 18px; font-weight: 700; line-height: 1.45; }
+.rz-option { display: flex; align-items: flex-start; gap: 18px; margin: 0; padding: 14px 20px; border-radius: 4px; color: var(--rz-text); font-size: 16px; font-weight: 450; line-height: 1.5; cursor: pointer; }
+.rz-option:hover { background: #f1f6fa; }
+html.rise .rz-option input { flex: none; width: 22px; height: 22px; min-height: 0; margin: 1px 0 0; padding: 0; accent-color: var(--dhs-navy); cursor: pointer; }
+.rz-option:has(input:checked) { background: #eaf2f8; }
+.rz-option:has(input:disabled) { cursor: default; }
+.rz-choose { margin: 10px 0 0; font-size: 16px; color: #8a3b00; text-align: center; }
+.rz-choose:empty { display: none; }
+html.rise .rz-submit { display: block; min-width: 170px; margin: 30px auto 0; }
+.rz-result { margin-top: 28px; padding: 24px 28px; border-left: 5px solid #b5651d; background: #fdf4ea; font-size: 16px; }
+.rz-result.rz-good { border-left-color: var(--dhs-navy); background: #eaf2f8; }
+html.rise .rz-result:focus { outline: 0; }
+html.rise .rz-result:focus-visible { outline: 3px solid #036fa5; }
+.rz-verdict { font-weight: 750; color: var(--dhs-navy); font-size: 18px; }
+html.rise .rz-try { margin-top: 18px; }
+
+/* Sorting: the card on top, the navy piles under it. A card in the wrong pile comes back. */
+.rz-deck { width: min(380px, 100%); margin: 0 auto 30px; padding: 26px 28px; background: #fff; box-shadow: 0 4px 16px #00000014; text-align: center; }
+.rz-count { margin: 0 0 10px; color: #3d4d5a; font-size: 14px; font-weight: 650; }
+.rz-card-text { margin: 0; color: var(--rz-text); font-size: 17px; font-weight: 600; line-height: 1.5; }
+html.rise .rz-card-text:focus { outline: 0; }
+.rz-how { margin: 14px 0 0; color: #3d4d5a; font-size: 15px; }
+.rz-said { margin: 12px 0 0; color: var(--dhs-navy); font-size: 15px; font-weight: 600; }
+.rz-said:empty { display: none; }
+.rz-piles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 24px; }
+@container (min-width: 1000px) { .rz-piles { margin-inline: -60px; } }
+html.rise .rz-pile button { display: grid; place-items: center; width: 100%; min-height: 160px; padding: 20px; border: 0; border-radius: 0; background: var(--dhs-navy); color: #fff; font-size: 17px; font-weight: 700; line-height: 1.35; text-align: center; box-shadow: 0 4px 16px #00000014; }
+html.rise .rz-pile button:hover:not(:disabled) { box-shadow: inset 0 0 0 5px var(--dhs-green); background: var(--dhs-navy); }
+html.rise .rz-pile button:disabled { cursor: default; }
+html.rise .rz-pile ul { list-style: none; margin: 10px 0 0; padding: 0; }
+html.rise .rz-pile li { margin: 0 0 8px; padding: 10px 12px; background: #fff; font-size: 15px; line-height: 1.45; }
+.rz-sorted { margin-top: 28px; text-align: center; }
+.rz-sorted p { font-size: 18px; font-weight: 700; color: var(--dhs-navy); }
+html.rise .rz-sorted p:focus { outline: 0; }
+html.rise .rz-again { margin-top: 12px; }
+
+/* Files to download. */
+.rz-file { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 20px; align-items: center; padding: 18px 22px; border: 1px solid var(--rz-line); color: var(--rz-text); text-decoration: none; }
+.rz-file:hover { border-color: var(--dhs-navy); background: #f4f8fb; color: var(--rz-text); }
+.rz-file-name { font-weight: 700; color: var(--dhs-navy); overflow-wrap: anywhere; }
+.rz-file-about { grid-column: 1; font-size: 15px; font-weight: 450; color: #3d4d5a; }
+.rz-file-get { grid-column: 2; grid-row: 1 / span 2; padding: 6px 18px; border-radius: 999px; background: var(--dhs-navy); color: #fff; font-size: 15px; font-weight: 700; }
+.rz-k-attachment + .rz-k-attachment { padding-top: 0; }
+
+/* From the lesson to the same step in the analysis tool (this application's addition to the Rise course). */
+.rz-atwork { padding: 36px 0 44px; }
+.rz-atwork .rz-inner { padding: 28px 30px; border-left: 5px solid var(--dhs-green); background: #f1f6fa; }
+.rz-eyebrow { margin: 0 0 4px; color: var(--dhs-navy); font-size: 14px; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; }
+html.rise .rz-atwork h2 { font-size: 24px; }
+html.rise .rz-atwork .rz-links { margin-top: 18px; }
+
+/* The way to the next lesson: a full navy bar. */
+.rz-lesson-nav { display: grid; }
+.rz-lesson-nav a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 26px 20px; text-align: center; text-decoration: none; font-size: 19px; font-weight: 700; line-height: 1.35; }
+.rz-lesson-nav a span { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.rz-prev-lesson { background: #f1f6fa; color: var(--dhs-navy); }
+.rz-prev-lesson:hover { background: var(--dhs-light); color: var(--dhs-navy); }
+.rz-next-lesson { min-height: 120px; justify-content: center; background: var(--dhs-navy); color: #fff; }
+.rz-next-lesson:hover { background: #00507f; color: #fff; }
+html.rise .rz-lesson-nav a:focus-visible { outline-offset: -6px; }
+
+/* Links on navy are white. */
+html.rise :is(.rz-on-band, .rz-impact) a { color: #fff; }
+
+@media (max-width: 960px) {
+  .rz-shell { grid-template-columns: minmax(0, 1fr); }
+  .rz-side { position: static; height: auto; max-height: none; box-shadow: none; border-bottom: 1px solid var(--rz-line); }
+  .rz-tools { position: static; padding: 10px 12px; background: var(--dhs-navy); }
+  .rz-head { padding-top: 30px; }
+}
+@media (max-width: 767px) {
+  html.rise .dhs-header { font-size: 14px; }
+  html.rise .dhs-header__row { gap: 8px 18px; padding: 12px 16px; }
+  html.rise .dhs-header__id { gap: 12px; }
+  html.rise .dhs-header__logo { width: 126px; padding: 5px 9px; border-radius: 6px; }
+  html.rise .dhs-header__name { padding-left: 12px; }
+  html.rise .dhs-header__name strong { font-size: 18px; }
+  html.rise .dhs-header nav { width: 100%; gap: 0 18px; }
+  html.rise .dhs-header nav a { font-size: 15px; }
+  .rz-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .rz-hero-copy { padding: 28px 20px 32px; }
+  html.rise .rz-hero h1::after { width: 40px; height: 4px; margin-top: 16px; }
+  .rz-start { margin-top: 24px; }
+  .rz-hero-photo { aspect-ratio: 33 / 20; }
+  .rz-logo { width: 190px; margin: 0 0 28px; }
+  .rz-cover-body { padding-top: 32px; }
+  html.rise .rz-head h1::after { width: 40px; height: 4px; margin-top: 18px; }
+  .rz-head { padding-bottom: 40px; }
+  .rz-stage { grid-template-columns: 1fr 1fr; }
+  .rz-slides { grid-column: 1 / -1; grid-row: 1; }
+  .rz-prev { grid-row: 2; justify-self: start; }
+  .rz-next { grid-row: 2; justify-self: end; }
+  html.rise .rz-numbered li { padding-left: 60px; }
+  .rz-panel, .rz-tabs [role="tabpanel"] { padding-inline: 20px; }
+  html.rise .rz-accordion summary { padding-inline: 20px; }
+  .rz-file { grid-template-columns: minmax(0, 1fr); }
+  .rz-file-get { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; }
+}
+@media (max-width: 359px) {
+  html.rise .dhs-header__logo { width: 104px; }
+  html.rise .dhs-header__name { padding-left: 10px; }
+  html.rise .dhs-header__name strong { font-size: 16px; }
+  .rz-option { padding-inline: 8px; gap: 12px; }
+}
+@media (max-height: 480px) {
+  .rz-side { position: static; height: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.rise .rz-card { transition: background-color 0.15s; }
+}
