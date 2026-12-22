@@ -1,0 +1,301 @@
+{
+ "format": "slide-course",
+ "version": 1,
+ "course": {
+  "id": "basecourse",
+  "slug": "small-course",
+  "title": "A small course",
+  "summary": "Two sections and three slides.",
+  "language": "en",
+  "look": "dhs-1",
+  "resume": "offer",
+  "nextNumber": 4,
+  "values": [
+   {
+    "id": "valuecount",
+    "name": "Count",
+    "type": "number",
+    "start": 0
+   }
+  ],
+  "downloads": [],
+  "media": [
+   {
+    "id": "mediapict1",
+    "kind": "picture",
+    "src": "/images/welcome/opening-dsd.webp",
+    "type": "image/webp",
+    "bytes": 36784,
+    "alt": "The department's logo above a navy band."
+   },
+   {
+    "id": "mediasnd01",
+    "kind": "audio",
+    "src": "/audio/organizational-culture/c1.mp3",
+    "type": "audio/mpeg",
+    "bytes": 89613,
+    "seconds": 10.416
+   }
+  ],
+  "sections": [
+   {
+    "id": "sectionone",
+    "title": "First steps",
+    "slides": [
+     {
+      "id": "slideone01",
+      "number": 1,
+      "title": "Opening",
+      "design": "title-and-text",
+      "background": "white",
+      "panels": [],
+      "objects": [
+       {
+        "id": "titleobj01",
+        "name": "Title",
+        "kind": "title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 136
+        }
+       },
+       {
+        "id": "Body-1",
+        "name": "Body",
+        "kind": "text",
+        "box": {
+         "x": 80,
+         "y": 184,
+         "w": 1120,
+         "h": 400
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Each slide shows one idea."
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "media": "mediasnd01",
+       "script": "One sentence here. Another sentence there."
+      }
+     }
+    ]
+   },
+   {
+    "id": "sectiontwo",
+    "title": "Looking closer",
+    "slides": [
+     {
+      "id": "slidetwo01",
+      "number": 2,
+      "title": "A panel to open",
+      "design": "text-and-picture",
+      "background": "white",
+      "objects": [
+       {
+        "id": "titleobj02",
+        "name": "Title",
+        "kind": "title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 136
+        }
+       },
+       {
+        "id": "picture001",
+        "name": "Photo",
+        "kind": "picture",
+        "media": "mediapict1",
+        "fit": "fit",
+        "box": {
+         "x": 672,
+         "y": 184,
+         "w": 528,
+         "h": 400
+        }
+       },
+       {
+        "id": "openbtn001",
+        "name": "Open button",
+        "kind": "button",
+        "label": "Open the panel",
+        "style": "primary",
+        "box": {
+         "x": 80,
+         "y": 584,
+         "w": 320,
+         "h": 80
+        },
+        "when": [
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "valuecount",
+             "is": "at-least",
+             "to": 0
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "panelone01"
+           },
+           {
+            "do": "add-to-value",
+            "value": "valuecount",
+            "amount": 1
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "panelone01",
+        "name": "More",
+        "kind": "panel",
+        "heading": "A closer look",
+        "area": {
+         "x": 640,
+         "y": 160,
+         "w": 600,
+         "h": 520
+        },
+        "objects": [
+         {
+          "id": "paneltext1",
+          "name": "Panel words",
+          "kind": "text",
+          "box": {
+           "x": 664,
+           "y": 240,
+           "w": 552,
+           "h": 200
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "More to read."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "readingOrder": [
+       "titleobj02",
+       "openbtn001",
+       "paneltext1",
+       "picture001"
+      ]
+     },
+     {
+      "id": "slidethr01",
+      "number": 3,
+      "title": "Practice",
+      "design": "practice",
+      "background": "white",
+      "panels": [],
+      "objects": [
+       {
+        "id": "titleobj03",
+        "name": "Title",
+        "kind": "title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 136
+        }
+       },
+       {
+        "id": "question01",
+        "name": "Question",
+        "kind": "question",
+        "box": {
+         "x": 80,
+         "y": 168,
+         "w": 1120,
+         "h": 528
+        },
+        "question": {
+         "type": "choose-one",
+         "prompt": "Which fits?",
+         "choices": [
+          {
+           "id": "choiceone1",
+           "text": "This one",
+           "fits": true,
+           "feedback": "It fits."
+          },
+          {
+           "id": "choicetwo1",
+           "text": "That one",
+           "feedback": "It does not fit."
+          }
+         ]
+        }
+       },
+       {
+        "id": "sortqstn01",
+        "name": "Sort",
+        "kind": "question",
+        "box": {
+         "x": 80,
+         "y": 168,
+         "w": 1120,
+         "h": 528
+        },
+        "reading": "skip",
+        "question": {
+         "type": "sort",
+         "prompt": "Sort these.",
+         "groups": [
+          {
+           "id": "groupone01",
+           "name": "One"
+          },
+          {
+           "id": "grouptwo01",
+           "name": "Two"
+          }
+         ],
+         "items": [
+          {
+           "id": "itemone001",
+           "text": "First",
+           "group": "groupone01"
+          },
+          {
+           "id": "itemtwo001",
+           "text": "Second",
+           "group": "grouptwo01"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

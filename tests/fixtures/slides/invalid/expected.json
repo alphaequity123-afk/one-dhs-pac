@@ -1,0 +1,222 @@
+{
+ "duplicate-id": {
+  "says": "used twice",
+  "where": [
+   "Section 1 \"First steps\"",
+   "slide 1 \"Opening\"",
+   "object \"Body\" (titleobj01)"
+  ]
+ },
+ "box-outside-stage": {
+  "says": "inside the 1280 by 720 stage",
+  "where": [
+   "Section 1 \"First steps\"",
+   "slide 1 \"Opening\"",
+   "object \"Body\" (bodytext01)"
+  ]
+ },
+ "action-to-unknown-panel": {
+  "says": "opens panel panelzzz01, which is not on this slide",
+  "where": [
+   "Section 2 \"Looking closer\"",
+   "slide 1 \"A panel to open\"",
+   "object \"Open button\" (openbtn001)"
+  ]
+ },
+ "incomplete-reading-order": {
+  "says": "leaves out \"Photo\" (picture001)",
+  "where": [
+   "Section 2 \"Looking closer\"",
+   "slide 1 \"A panel to open\""
+  ]
+ },
+ "choose-one-two-fit": {
+  "says": "2 choices that fit",
+  "where": [
+   "Section 2 \"Looking closer\"",
+   "slide 2 \"Practice\"",
+   "object \"Question\" (question01)"
+  ]
+ },
+ "text-below-24-units": {
+  "says": "never smaller than 24 units",
+  "where": [
+   "Section 1 \"First steps\"",
+   "slide 1 \"Opening\"",
+   "object \"Body\" (bodytext01)"
+  ]
+ },
+ "unknown-field": {
+  "says": "\"colour\" is not a field",
+  "where": [
+   "Section 1 \"First steps\"",
+   "slide 1 \"Opening\"",
+   "object \"Body\" (bodytext01)"
+  ]
+ },
+ "media-wrong-kind": {
+  "says": "needs a picture file, and media mediasnd01 is an audio file",
+  "where": [
+   "Section 2 \"Looking closer\"",
+   "slide 1 \"A panel to open\"",
+   "object \"Photo\" (picture001)"
+  ]
+ },
+ "slide-number-not-below-next": {
+  "says": "not below the course's next number (4)",
+  "where": [
+   "Section 2 \"Looking closer\"",
+   "slide 2 \"Practice\""
+  ]
+ },
+ "two-title-objects": {
+  "says": "2 title objects",
+  "where": [
+   "Section 1 \"First steps\"",
+   "slide 1 \"Opening\"",
+   "object \"Second title\" (titleobj99)"
+  ]
+ },
+ "duplicate-slide-number": {
+  "says": "Slide number 2 is already used",
+  "where": [
+   "Section 2 \"Looking closer\"",
+   "slide 2 \"Practice\""
+  ]
+ },
+ "panel-object-outside-area": {
+  "says": "inside its panel's area",
+  "where": [
+   "Section 2 \"Looking closer\"",
+   "slide 1 \"A panel to open\"",
+   "object \"Panel words\" (paneltext1)"
+  ]
+ },
+ "missing-media": {
+  "says": "not in the course's media list",
+  "where": [
+   "Section 2 \"Looking closer\"",
+   "slide 1 \"A panel to open\"",
+   "object \"Photo\" (picture001)"
+  ]
+ },
+ "condition-unknown-object": {
+  "says": "asks about object objectzz01, which is not on this slide",
+  "where": [
+   "Section 2 \"Looking closer\"",
+   "slide 1 \"A panel to open\"",
+   "object \"Open button\" (openbtn001)"
+  ]
+ },
+ "go-to-unknown-slide": {
+  "says": "goes to slide slidezzz01, which is not in the course",
+  "where": [
+   "Section 2 \"Looking closer\"",
+   "slide 1 \"A panel to open\"",
+   "object \"Open button\" (openbtn001)"
+  ]
+ },
+ "sort-item-unknown-group": {
+  "says": "sorted into group groupzzz01",
+  "where": [
+   "Section 2 \"Looking closer\"",
+   "slide 2 \"Practice\"",
+   "object \"Sort\" (sortqstn01)"
+  ]
+ },
+ "empty-run-list": {
+  "says": "at least one run",
+  "where": [
+   "Section 1 \"First steps\"",
+   "slide 1 \"Opening\"",
+   "object \"Body\" (bodytext01)"
+  ]
+ },
+ "link-not-https": {
+  "says": "Use an https: address",
+  "where": [
+   "Section 1 \"First steps\"",
+   "slide 1 \"Opening\"",
+   "object \"Body\" (bodytext01)"
+  ]
+ },
+ "no-main-path-slide": {
+  "says": "Every slide is marked extra",
+  "where": [
+   "The course"
+  ]
+ },
+ "cue-without-narration": {
+  "says": "the slide has no narration script",
+  "where": [
+   "Section 2 \"Looking closer\"",
+   "slide 1 \"A panel to open\"",
+   "object \"Photo\" (picture001)"
+  ]
+ },
+ "cue-beyond-script": {
+  "says": "the narration has 2 sentences",
+  "where": [
+   "Section 1 \"First steps\"",
+   "slide 1 \"Opening\"",
+   "object \"Body\" (bodytext01)"
+  ]
+ },
+ "bad-id": {
+  "says": "Use an id of 8 to 16",
+  "where": [
+   "Section 1 \"First steps\"",
+   "slide 1 \"Opening\"",
+   "object \"Body\""
+  ]
+ },
+ "value-type-mismatch": {
+  "says": "is a number value, and \"many\" is not",
+  "where": [
+   "Section 2 \"Looking closer\"",
+   "slide 1 \"A panel to open\"",
+   "object \"Open button\" (openbtn001)"
+  ]
+ },
+ "button-too-short": {
+  "says": "at least 66 units tall",
+  "where": [
+   "Section 2 \"Looking closer\"",
+   "slide 1 \"A panel to open\"",
+   "object \"Open button\" (openbtn001)"
+  ]
+ },
+ "unknown-look": {
+  "says": "has no look lookzzzz01",
+  "where": [
+   "Section 2 \"Looking closer\"",
+   "slide 1 \"A panel to open\"",
+   "object \"Open button\" (openbtn001)"
+  ]
+ },
+ "narration-captions-not-captions": {
+  "says": "needs a captions file, and media mediapict1 is a picture file",
+  "where": [
+   "Section 1 \"First steps\"",
+   "slide 1 \"Opening\""
+  ]
+ },
+ "too-few-cards": {
+  "says": "at least two cards",
+  "where": [
+   "Section 1 \"First steps\"",
+   "slide 1 \"Opening\"",
+   "object \"Cards\" (cardsobj01)"
+  ]
+ },
+ "reserved-id": {
+  "says": "\"slidecount\" is kept for the player",
+  "where": [
+   "value \"Count\""
+  ]
+ },
+ "wrong-format": {
+  "says": "holds \"course-builder\", not a slide course",
+  "where": []
+ }
+}
