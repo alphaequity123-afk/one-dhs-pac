@@ -268,6 +268,9 @@ export const hubs: Record<View, Hub> = {
     action: ["Browse all courses", "/learn?browse=all"],
     group: "Find your next course",
     cards: [
+      // The owner's narrated slide courses (2026-12-22; lib/courses/slides.ts).
+      ["Cultural Humility", "Ask what an experience means to someone, and check your assumptions.", "/learn/cultural-humility", "listen"],
+      ["DHS Equity Analysis Toolkit", "Follow one DHS team through the six steps, then use them yourself.", "/learn/equity-toolkit/course", "team"],
       role,
       [
         "Learn by task",

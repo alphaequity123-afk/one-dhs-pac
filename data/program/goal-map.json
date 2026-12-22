@@ -346,6 +346,19 @@
       "evidence": "BLUEPRINT.md goal 4: Equity in Practice (One DSD course)"
     },
     {
+      "path": "/learn/cultural-humility",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "course",
+      "goals": [
+        "equity-goal-4"
+      ],
+      "basis": "stated",
+      "evidence": "The Cultural Humility training page names Learning and Development, equity goal 4."
+    },
+    {
       "path": "/learn/equity-toolkit",
       "units": [
         "dsd",
