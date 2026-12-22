@@ -11,8 +11,9 @@ import { toolkitCourse } from "../../lib/courses/schema.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 
+/** The courses the application shows: where each one is kept, the script its player loads and the page it is on. */
 export const COURSES = [
-  { source: "data/courses/equity-analysis-toolkit.json", output: "public/equity-toolkit-player/course-data.js", schema: toolkitCourse },
+  { source: "data/courses/equity-analysis-toolkit.json", output: "public/equity-toolkit-player/course-data.js", schema: toolkitCourse, page: "/learn/equity-toolkit" },
 ];
 
 /** The served script for a course: its data, exactly as the schema accepted it. */

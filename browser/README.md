@@ -8,6 +8,7 @@ folder of the same name, at the same address the pages have always loaded:
 | `essentials/app.ts`, `essentials/guides.ts` | `/essentials/app.js`, `/essentials/guides.js` | the compact pages (`lib/essentials/render.ts`) |
 | `equity-analysis/*.ts` | `/equity-analysis/*.js` | community stories (`public/equity-analysis/index.html`, served by `app/learn/community-stories/route.ts`) |
 | `equity-toolkit-player/app.ts`, `equity-toolkit-player/brief-pages.ts` | `/equity-toolkit-player/app.js`, `/equity-toolkit-player/brief-pages.js` | the toolkit player (`public/equity-toolkit-player/index.html`, served by `app/learn/equity-toolkit/route.ts`) |
+| `course-copy/*.ts` | inside each exported course | a copied course (`scripts/courses/package/page.ts`); the application does not load them |
 | `ask-voice/*.ts` | `/ask-voice/*.js` | spoken Ask, as AudioWorklet modules (`components/ask-voice.tsx`) |
 
 **Compiling** (`scripts/browser/build.mjs`) only removes the types: each one is replaced by spaces, so the served

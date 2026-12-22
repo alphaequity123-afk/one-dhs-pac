@@ -26,6 +26,7 @@
     "ask:canonical": "node scripts/eval/canonical-retrieval.ts",
     "ask:external": "node scripts/eval/external-research.ts",
     "quality:compare": "node scripts/eval/compare.ts",
+    "course:export": "node scripts/courses/export.ts",
     "media:check": "node scripts/media/check-releases.ts && node scripts/media/check-guide-videos.ts",
     "workforce:tag": "node --env-file-if-exists=.env.local scripts/workforce/tag.ts"
   },
