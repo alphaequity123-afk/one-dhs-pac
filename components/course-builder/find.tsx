@@ -24,7 +24,7 @@ function groupName(draft: Draft, match: Match): { key: string; lesson: string; b
  * all is one change: Undo puts every match back.
  */
 export function FindView({ onGo }: { onGo: (match: Match) => void }) {
-  const { draft, edit, say } = useBuilder();
+  const { draft, edit } = useBuilder();
   const id = useId();
   const [query, setQuery] = useState("");
   const [replacement, setReplacement] = useState("");
@@ -51,7 +51,8 @@ export function FindView({ onGo }: { onGo: (match: Match) => void }) {
     if (!action) return;
     const result = edit(action);
     const words = result.ok ? `${all ? `Replaced ${count(chosen.length, "match")}` : "Replaced 1 match"}. Undo puts ${all && chosen.length > 1 ? "them" : "it"} back.` : result.message;
-    setDone(words); say(words);
+    // Said once, in this view's own status line.
+    setDone(words);
   }
 
   let lessonShown = "";

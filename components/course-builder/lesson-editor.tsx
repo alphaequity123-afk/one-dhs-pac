@@ -312,7 +312,7 @@ export function LessonEditor({ lesson, number, total }: { lesson: DraftLesson; n
           {draft.course.sections.map(name => <option key={name}>{name}</option>)}
         </select>
       </div>
-      <button type="button" className="cb-small" data-tool="move-section" aria-label={`Move lesson ${number}, ${lesson.title}, into the section chosen`} onClick={moveToSection}>Move into this section</button>
+      <button type="button" className="cb-small" data-tool="move-section" aria-label={`Move into this section: lesson ${number}, ${lesson.title}`} onClick={moveToSection}>Move into this section</button>
     </div>
     <NotesFor lesson={lesson.id} place={`lesson ${number}, ${lesson.title}`} />
 

@@ -503,25 +503,25 @@ export function CourseBuilder({ media, address }: { media: Media; address: strin
     const name = fileName(file.course.title).replace(/\.course\.json$/, "-for-review.course.json");
     save(text, name);
     const message = `A copy for review is downloaded: ${name}. Send it to the person reviewing. They open it in the course builder, add notes and send it back; then choose Bring in notes from a returned copy.`;
-    setNotesStatus(message); say(message);
+    setNotesStatus(message);
   }
   /** Notes from a returned copy, each on its lesson and block. A note whose block has changed goes on its lesson. */
   async function bringInNotes(file: File) {
     if (!latest.current) return;
     let result: ReturnType<typeof openFile>;
     try { result = openFile(JSON.parse(await file.text())); } catch { result = { ok: false, problem: "This file could not be read as a course file." }; }
-    if (!result.ok) { setNotesStatus(result.problem); say(result.problem); return; }
+    if (!result.ok) { setNotesStatus(result.problem); return; }
     const found = bringIn(latest.current.draft, result.draft);
     if (!found.placed.length) {
       const message = found.already ? `Every note in ${file.name} is already here.` : `${file.name} has no notes to bring in.`;
-      setNotesStatus(message); say(message); return;
+      setNotesStatus(message); return;
     }
     const done = edit({ type: "addNotes", notes: found.placed });
     const n = found.placed.length;
     const message = done.ok
       ? `Brought in ${n === 1 ? "1 note" : `${n} notes`} from ${file.name}.${found.moved ? ` ${found.moved === 1 ? "1 was on a block that has changed, so it is" : `${found.moved} were on blocks that have changed, so they are`} on ${found.moved === 1 ? "its lesson" : "their lessons"}.` : ""}${found.already ? ` ${found.already} ${found.already === 1 ? "was" : "were"} already here.` : ""} Undo takes them out again.`
       : done.message;
-    setNotesStatus(message); say(message);
+    setNotesStatus(message);
   }
 
   /** Downloads a course's file: the open course as it is now, or a kept one. Downloading clears the change marker. */
@@ -801,8 +801,8 @@ export function CourseBuilder({ media, address }: { media: Media; address: strin
   const waitingNotes = openNotes(draft);
   const notesName = `Notes (${waitingNotes} open)`;
   const views: { id: View; name: string }[] = review
-    ? [{ id: "write", name: "Read and add notes" }, { id: "preview", name: "Preview" }, { id: "checks", name: `Checks (${list.length})` }, { id: "notes", name: notesName }]
-    : [{ id: "write", name: "Write" }, { id: "preview", name: "Preview" }, { id: "checks", name: `Checks (${list.length})` }, { id: "find", name: "Find and replace" }, { id: "notes", name: notesName }, { id: "files", name: "Files" }];
+    ? [{ id: "write", name: "Read and add notes" }, { id: "preview", name: "Preview" }, { id: "checks", name: `Checks (${list.length})` }, { id: "notes", name: "Notes" }]
+    : [{ id: "write", name: "Write" }, { id: "preview", name: "Preview" }, { id: "checks", name: `Checks (${list.length})` }, { id: "find", name: "Find and replace" }, { id: "notes", name: "Notes" }, { id: "files", name: "Files" }];
   const record = courses.find(item => item.id === openId);
   const changed = record ? changedSinceDownload(record) : false;
   const openInput = <label className="cb-small cb-file">Open a course file<input type="file" accept=".json,application/json" className="cb-visually-hidden" onChange={event => { const file = event.target.files?.[0]; if (file) void readFile(file); event.target.value = ""; }} /></label>;

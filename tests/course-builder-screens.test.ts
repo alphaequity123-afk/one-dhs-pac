@@ -76,9 +76,9 @@ describe("the outline", () => {
     }
     expect(names).toContain("Duplicate: lesson 2, Who to ask");
     expect(names).toContain("Move lesson 1, Lesson 1 to the chosen place");
-    expect(names).toContain("Add a lesson after lesson 1, Lesson 1");
-    expect(names).toContain("Add a section after lesson 1, Lesson 1");
-    expect(names).toContain("Add a lesson at the top of the section “Going further”");
+    expect(names).toContain("Add a lesson here, after lesson 1, Lesson 1");
+    expect(names).toContain("Add a section here, after lesson 1, Lesson 1");
+    expect(names).toContain("Add a lesson here, at the top of the section “Going further”");
     expect(names).toContain("Move up: section 2, Going further, with its lessons");
     expect(names).toContain("Move down: section 1, Lessons, with its lessons");
     expect(names.some(name => /^Notes for authors.*: lesson 2, Who to ask$/.test(name))).toBe(true);
@@ -122,7 +122,7 @@ describe("a lesson", () => {
       "Notes for authors: lesson 1, Lesson 1", "Notes for authors: block 1, Text", "Notes for authors (1 open): block 2, Panels",
     ].map(name => expect.stringContaining(name.split(":")[1].trim())));
     expect(names).toContain("Select blocks");
-    expect(names).toContain("Move lesson 1, Lesson 1, into the section chosen");
+    expect(names).toContain("Move into this section: lesson 1, Lesson 1");
     // The library offers pasted text beside the kinds of block.
     expect(names).toContain("Paste text");
   });

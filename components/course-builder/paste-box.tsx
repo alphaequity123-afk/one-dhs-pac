@@ -69,7 +69,7 @@ export function PasteBox({ onChange, kinds = true }: { onChange: (made: Pasted |
     <div className="cb-paste-result" role="status" aria-live="polite">
       {made ? <>
         <p><strong>It will make:</strong> {made.summary}.</p>
-        {made.pictures.length ? <p>{made.pictures.length === 1 ? "1 picture is" : `${made.pictures.length} pictures are`} not brought in{kinds && kind !== "text" ? "" : ": each has a photograph block waiting for it"}.{made.pictures.some(Boolean) ? ` ${made.pictures.filter(Boolean).map(alt => `“${alt}”`).join(", ")}.` : ""}</p> : null}
+        {made.pictures.length ? <p>{made.pictures.length === 1 ? "1 picture is" : `${made.pictures.length} pictures are`} not brought in{kinds && kind !== "text" ? "" : made.pictures.length === 1 ? ": a photograph block waits for it" : ": each has a photograph block waiting for it"}.{made.pictures.some(Boolean) ? ` ${made.pictures.filter(Boolean).map(alt => `“${alt}”`).join(", ")}.` : ""}</p> : null}
       </> : <p>Nothing pasted yet.</p>}
     </div>
   </div>;

@@ -188,7 +188,7 @@ export function makeBlocks(pieces: Piece[], kind: PasteKind): Made {
       const texts = blocks.filter(block => block.kind === "text"), lists = blocks.filter(block => block.kind === "numbered"), photos = blocks.filter(block => block.kind === "image");
       const headed = texts.filter(block => block.kind === "text" && block.heading).length;
       return made(blocks, and([
-        ...(texts.length ? [`${count(texts.length, "Text block")}${headed === texts.length && headed > 1 ? ", each with a heading" : headed ? `, ${headed} with a heading` : ""}`] : []),
+        ...(texts.length ? [`${count(texts.length, "Text block")}${headed === texts.length ? texts.length > 1 ? ", each with a heading" : " with a heading" : headed ? `, ${headed} with a heading` : ""}`] : []),
         ...(lists.length ? [count(lists.length, "Numbered list")] : []),
         ...(photos.length ? [`${count(photos.length, "photograph")} to add`] : []),
       ]));
