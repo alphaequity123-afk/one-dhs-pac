@@ -100,11 +100,14 @@ function riseLesson(n: number){
  const whole=l.atWork.toolStep===1&&(n<4||n===lessons.length),go=whole?'Open the analysis tool':`Open step ${l.atWork.toolStep} in the analysis tool`;
  const also=(l.atWork.also||[]).map(x=>x.href==='/minnesota-communities'?'<a href="#briefs">Cultural briefs</a>':external(x.label,x.href)).join('');
  const next=n<lessons.length?`<a class="rz-next-lesson" href="#lesson-${n+1}"><span>Next lesson</span>${esc(lessons[n].title)}</a>`:'<a class="rz-next-lesson" href="#overview"><span>This is the last lesson</span>Back to the course overview</a>';
+ // The Lessons button comes just before the list it shows, so the list follows it in the tab order on every screen.
+ // "Skip to content" goes to the lesson's own header (#rz-lesson), past the list of lessons (app.ts).
  setView(l.title,`<div class="rz-shell" id="rz-shell">
+ <div class="rz-tools"><button id="rz-menu" aria-controls="rz-side" aria-expanded="true">Lessons</button></div>
  <aside class="rz-side" id="rz-side" aria-label="Course"><div class="rz-side-head"><a class="rz-side-title" href="#overview">${esc(course.title)}</a><div id="rz-progress">${riseProgress()}</div></div>
  <nav aria-label="Lessons" id="rz-lessons">${riseOutline(n)}</nav></aside>
- <div class="rz-main"><div class="rz-tools"><button id="rz-menu" aria-controls="rz-side" aria-expanded="true">Lessons</button></div>
- <header class="rz-head"><div class="rz-inner"><p class="rz-of">Lesson ${n} of ${lessons.length}</p><h1>${esc(l.title)}</h1></div></header>
+ <div class="rz-main">
+ <header class="rz-head" id="rz-lesson" tabindex="-1"><div class="rz-inner"><p class="rz-of">Lesson ${n} of ${lessons.length}</p><h1>${esc(l.title)}</h1></div></header>
  ${blocks}
  <section class="rz-block rz-atwork" aria-labelledby="rz-atwork"><div class="rz-inner"><p class="rz-eyebrow">Use it on your own work</p><h2 id="rz-atwork">${esc(l.atWork.title)}</h2><p>${esc(l.atWork.text)}</p>
  <p class="rz-links"><a class="rz-button" href="#analysis-${l.atWork.toolStep}">${go}</a>${also}</p></div></section>

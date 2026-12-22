@@ -63,7 +63,7 @@ html.rise .rz-more details { margin-top: 24px; }
 html.rise .rz-reset { min-height: 44px; padding: 6px 4px; border: 0; background: none; color: #005b90; text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
 
 /* A lesson: the light sidebar with the course's lessons, then the lesson. */
-.rz-shell { background: linear-gradient(to right, #fafafa var(--rz-side), #fff 0); display: grid; grid-template-columns: var(--rz-side) minmax(0, 1fr); align-items: start; }
+.rz-shell { position: relative; background: linear-gradient(to right, #fafafa var(--rz-side), #fff 0); display: grid; grid-template-columns: var(--rz-side) minmax(0, 1fr); align-items: start; }
 .rz-shell.closed { grid-template-columns: minmax(0, 1fr); background: #fff; }
 .rz-shell.closed .rz-side { display: none; }
 .rz-side { position: sticky; top: 0; height: 100dvh; overflow: auto; background: #fafafa; box-shadow: 1px 0 6px #0000001a; scrollbar-width: thin; }
@@ -80,12 +80,15 @@ html.rise .rz-side progress::-moz-progress-bar { background: #fff; }
 .rz-side .rz-list a[aria-current] { background: #fff; box-shadow: inset 4px 0 var(--dhs-navy); font-weight: 700; color: var(--dhs-navy); }
 .rz-side .rz-list a:focus-visible { outline-offset: -4px; box-shadow: none; }
 .rz-main { position: relative; min-width: 0; container-type: inline-size; }
-.rz-tools { position: absolute; top: 12px; left: 12px; z-index: 1; }
+/* The Lessons button comes before the sidebar in the page; on a wide screen it sits at the top left of the lesson. */
+.rz-tools { position: absolute; top: 12px; left: calc(var(--rz-side) + 12px); z-index: 1; }
+.rz-shell.closed .rz-tools { left: 12px; }
 html.rise #rz-menu { min-height: 44px; padding: 6px 14px; border: 1px solid #ffffff99; border-radius: 4px; background: #ffffff1f; color: #fff; font-size: 15px; font-weight: 650; }
 html.rise #rz-menu:hover { background: #ffffff33; }
 .rz-inner { width: min(var(--rz-column), 100% - 2 * clamp(20px, 4vw, 48px)); margin-inline: auto; }
 .rz-head { padding: 68px 0 72px; background: var(--dhs-navy); color: #fff; }
 .rz-of { margin: 0 0 14px; font-size: 14px; font-style: italic; font-weight: 600; }
+html.rise .rz-head:focus-visible { outline: 3px solid #fff; outline-offset: -6px; box-shadow: none; }
 html.rise .rz-head h1 { color: #fff; font-size: clamp(32px, 4cqi, 44px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
 html.rise .rz-head h1::after { content: ""; display: block; width: 160px; height: 5px; margin-top: 36px; background: var(--dhs-green); }
 
@@ -256,7 +259,7 @@ html.rise .rz-lesson-nav a:focus-visible { outline-offset: -6px; }
 html.rise :is(.rz-on-band, .rz-impact) a { color: #fff; }
 
 @media (max-width: 960px) {
-  .rz-shell { grid-template-columns: minmax(0, 1fr); }
+  .rz-shell { grid-template-columns: minmax(0, 1fr); background: #fff; }
   .rz-side { position: static; height: auto; max-height: none; box-shadow: none; border-bottom: 1px solid var(--rz-line); }
   .rz-tools { position: static; padding: 10px 12px; background: var(--dhs-navy); }
   .rz-head { padding-top: 30px; }

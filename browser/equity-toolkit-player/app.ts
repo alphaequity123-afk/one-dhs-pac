@@ -241,7 +241,9 @@ function pilot(){
  return `<section class="pilot"><h2>Explore the brief</h2>${topics.map(t=>`<details><summary>${esc(t.name)}</summary><h3>${esc(t.title)}</h3>${para(t.intro)}${t.reading.map(([h,p])=>`<h4>${esc(h)}</h4>${para(p)}`).join('')}<h4>${esc(t.scene)}</h4>${para(t.situation)}${optionPanel(t.question,t.answers.map(([text,feedback],i)=>({text,feedback,best:t.best===i})),o=>o.feedback,o=>o.best)}<h4>Act</h4>${para(t.team)+para(t.service)}<h4>Reflect</h4>${para(t.reflection)+para(t.followup)}<h4>Sources</h4>${t.references.map(idx=>`<p>${external(sources[idx][0],sources[idx][2])}</p>`).join('')}</details>`).join('')}<details><summary>Denise’s conversation guide</summary>${guide.map(([label,txt])=>`<h4>${esc(label)}</h4>${para(txt)}`).join('')}</details></section>`
 }
 
-document.querySelector<HTMLElement>('.skip')!.onclick=e=>{e.preventDefault();$('#main').focus();$('#main').scrollIntoView()};
+/** Where "Skip to content" goes: the main area, or on One DSD's Rise lessons the lesson itself, past the list of lessons. */
+const skipTarget=(): HTMLElement=>document.getElementById('rz-lesson')??$('#main');
+document.querySelector<HTMLElement>('.skip')!.onclick=e=>{e.preventDefault();const to=skipTarget();to.focus();to.scrollIntoView()};
 $('#view').addEventListener('click',e=>{
  const btn=(e.target as Element).closest('button');if(!btn)return;
  if(btn.matches('[data-feedback]')){
@@ -265,7 +267,7 @@ $('#view').addEventListener('change',e=>{
  }});
 let previous='';
 function route(){
- if(location.hash==='#main'){history.replaceState(null,'',previous||'#overview');$('#main').focus();return}
+ if(location.hash==='#main'){history.replaceState(null,'',previous||'#overview');skipTarget().focus();return}
  stopAudio();activeLesson=0;
  if($<HTMLDialogElement>('#photo').open)$<HTMLDialogElement>('#photo').close();
  const hash=location.hash,match=hash.match(/^#(lesson|analysis)-(\d+)$/);

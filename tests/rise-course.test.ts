@@ -591,6 +591,57 @@ describe("sorting: a card goes on a pile by the pile's button or by dragging it 
   });
 });
 
+describe("a lesson page and the cover, as rise.ts draws them", () => {
+  /** rise.ts on a stand-in page that keeps what setView is given and stands in for one element of each kind asked for. */
+  function draw() {
+    const seen: { html: string; focused: string; confirmed: number } = { html: "", focused: "", confirmed: 0 };
+    const elements: Record<string, Record<string, unknown>> = {};
+    const element = (selector: string) => (elements[selector] ??= {
+      onclick: null, innerHTML: "", dataset: {}, hidden: false,
+      classList: { toggle() {}, add() {}, remove() {}, contains: () => false },
+      setAttribute() {}, focus() { seen.focused = selector; },
+    });
+    const player = loadRisePlayer(course, {
+      C: { sources: [] }, activeLesson: 0,
+      setView: (_title: string, html: string) => { seen.html = html; },
+      persist() {}, wirePlayers() {}, fresh: () => ({ lesson: 1, clip: {}, positions: {}, completed: {}, answers: {}, mode: "full", brief: {}, speed: 1 }),
+      confirm: () => { seen.confirmed++; return true; },
+      matchMedia: () => ({ matches: false }), $: element, $$: () => [],
+    });
+    return { player, seen, element };
+  }
+
+  it("puts the Lessons button just before the list it shows, and gives the lesson a place to skip to", () => {
+    const { player, seen } = draw();
+    player.riseLesson(2);
+    const button = '<button id="rz-menu" aria-controls="rz-side" aria-expanded="true">Lessons</button>';
+    const menu = seen.html.indexOf(button);
+    const side = seen.html.indexOf('<aside class="rz-side" id="rz-side"');
+    const lesson = seen.html.indexOf('<header class="rz-head" id="rz-lesson" tabindex="-1">');
+    expect(menu).toBeGreaterThan(0);
+    expect(side).toBeGreaterThan(menu);
+    expect(lesson).toBeGreaterThan(side);
+    // Nothing that can take the focus comes between the button and the list it opens.
+    expect(seen.html.slice(menu + button.length, side)).not.toMatch(/<(?:a|button|input|select|textarea|audio|details)\b|tabindex/);
+    // On a wide screen the button sits over the lesson, beside the list or, with the list closed, at the left.
+    expect(look).toMatch(/\n\.rz-shell \{[^}]*position: relative;/);
+    expect(look).toMatch(/\n\.rz-tools \{[^}]*position: absolute;[^}]*left: calc\(var\(--rz-side\) \+ 12px\);/);
+    expect(look).toMatch(/\n\.rz-shell\.closed \.rz-tools \{ left: 12px; \}/);
+    expect(look).toMatch(/html\.rise \.rz-head:focus-visible \{[^}]*outline:/);
+  });
+
+  it("skips to the lesson itself on One DSD's lessons, and to the main area everywhere else", () => {
+    const app = readFileSync("browser/equity-toolkit-player/app.ts", "utf8");
+    expect(app).toContain("const skipTarget=(): HTMLElement=>document.getElementById('rz-lesson')??$('#main');");
+    expect(app).toMatch(/\.skip'\)!\.onclick=e=>\{e\.preventDefault\(\);const to=skipTarget\(\);to\.focus\(\);to\.scrollIntoView\(\)\}/);
+    expect(app).toMatch(/if\(location\.hash==='#main'\)\{[^}]*skipTarget\(\)\.focus\(\);return\}/);
+    // Only the Rise copy draws #rz-lesson; One DHS's player has no element with that id.
+    expect(app.match(/rz-lesson/g)).toHaveLength(1);
+    expect(readFileSync("public/equity-toolkit-player/index.html", "utf8")).not.toContain("rz-lesson");
+    expect(script.match(/id="rz-lesson"/g)).toHaveLength(1);
+  });
+});
+
 describe("the toolkit page on each front door", () => {
   it("serves One DSD the Rise copy with the DHS header, and keeps the analysis tool beside it", async () => {
     vi.stubEnv("PAC_UNIT", "dsd");
