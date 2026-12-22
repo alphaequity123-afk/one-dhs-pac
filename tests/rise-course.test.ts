@@ -910,6 +910,27 @@ describe("words that fit the page, at any width and with the reader's own spacin
     expect(look).not.toMatch(/hyphens:\s*auto/);
   });
 
+  it("fits the longest word of a \"Use it on your own work\" title on a 320px screen with wider spacing (WCAG 1.4.12)", () => {
+    // At 320px wide with letter spacing 0.12em and word spacing 0.16em, the title of the box at the end of lessons 9 to
+    // 12 broke inside a word ("Implementatio / n", "Accountability / , / communicatio / n"): the box kept 30px at each
+    // side, which left a 215px line for a word about 230px wide at 24px. On narrow screens the box keeps 20px at its
+    // sides, as the accordion and the tabs do, and the word fits. These are the widest words of those titles, measured
+    // in a browser in the course's own font, bold, with letter spacing 0.12em, in em; a longer word needs measuring.
+    const widest: Record<string, number> = { Implementation: 9.56, communication: 9.29, "Accountability,": 9.19 };
+    const words = course.lessons.flatMap(lesson => lesson.atWork.title.split(/\s+/));
+    for (const word of words.filter(w => w.length >= 12)) expect(Object.keys(widest), word).toContain(word);
+    const at320 = { container: 320, viewport: 320 };
+    const column = cssLength(riseRule(".rz-inner").width.replace("var(--rz-column)", riseRule("html.rise")["--rz-column"]).replace("100%", "320px"), at320);
+    const narrow = /@media \(max-width: 767px\) \{([^@]*)\n\}/.exec(look)?.[1] ?? "";
+    const sides = /\n {2}\.rz-atwork \.rz-inner \{ padding-inline: ([^;]+); \}/.exec(narrow)?.[1] ?? "";
+    expect(sides).toBe("20px");
+    const line = column - parseFloat(riseRule(".rz-atwork .rz-inner")["border-left"]) - 2 * cssLength(sides, at320);
+    const size = cssLength(riseRule("html.rise .rz-atwork h2")["font-size"], at320);
+    expect(column).toBe(280);
+    expect(size).toBe(24);
+    expect(Math.max(...Object.values(widest)) * size).toBeLessThanOrEqual(line);
+  });
+
   it("sizes every word of the course in rem, so it grows with the text size a reader sets in the browser", () => {
     // A reader who sets a larger text size in the browser changes the root size; sizes in px stayed as they were. Every
     // font size in rise.css, plain or inside clamp(), is now in rem: at the usual 16px it is the same number of pixels

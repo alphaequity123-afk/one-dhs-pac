@@ -336,8 +336,12 @@ html.rise :is(.rz-on-band, .rz-impact) a { color: #fff; }
   .rz-prev { grid-row: 2; justify-self: start; }
   .rz-next { grid-row: 2; justify-self: end; }
   html.rise .rz-numbered li { padding-left: 3.75rem; }
+  /* On narrow screens the boxes keep 20px at their sides: the accordion, the tabs and "Use it on your own work". The
+     longest words of the last box's titles ("Implementation", "Accountability,") then fit their line at 320px wide
+     with wider letter and word spacing, instead of breaking inside the word. */
   .rz-panel, .rz-tabs [role="tabpanel"] { padding-inline: 20px; }
   html.rise .rz-accordion summary { padding-inline: 20px; }
+  .rz-atwork .rz-inner { padding-inline: 20px; }
   .rz-file { grid-template-columns: minmax(0, 1fr); }
   .rz-file-get { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; }
 }
