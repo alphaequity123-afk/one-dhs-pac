@@ -28,9 +28,9 @@ const MAP = [
   { title: "Across DHS", href: "/across-dhs", what: "A directory of DHS administrations, offices and divisions, with what each one does." },
   { title: "Leadership", href: "/learn/leadership", what: "The sixteen leadership styles, team discussion kits, simulations, and Leading for equity." },
   { title: "Workplace", href: "/one-dsd/workplace", what: "Speaking up, team learning, everyday practice and Amplify Equity." },
-  { title: "Communities", href: "/minnesota-communities", what: "42 community briefs with stories and photographs, a short film on using a brief at work, and Prepare for a conversation." },
+  { title: "Communities", href: "/minnesota-communities", what: "42 community briefs with stories and photographs, a short guide to using a brief at work, and Prepare for a conversation." },
   { title: "Topics A–Z", href: "/topics", what: "Find any topic by name, with its readings, tools and courses." },
-  { title: "Watch and listen, Ask and Search", href: "/audio-library", what: "At the top of every page. Recordings and podcasts, answers with their sources, and a search of everything at once." },
+  { title: "Listen, Ask and Search", href: "/audio-library", what: "At the top of every page. Recordings and podcasts, answers with their sources, and a search of everything at once." },
   { title: "At the bottom of every page", href: "/site-map", what: "The site map, the Audio library, the Culture Calendar, Support and more." },
 ];
 

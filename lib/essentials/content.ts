@@ -26,15 +26,8 @@ export const navigation: [View, string][] = [
 ];
 export const recordings = [
   ["Audio library and podcasts", "/audio-library"],
-  ["Assertive communication", "/trainings/assertive-communication"],
-  ["Cultural humility", "/trainings/cultural-humility"],
-  ["Psychological safety", "/trainings/psychological-safety"],
-  ["Leadership video courses", "/learn/leadership?full=1#style-courses"],
-  ["Equity in practice", "/learn/equity-in-practice"],
-  [
-    "Equity Analysis Toolkit worked example",
-    "/learn/equity-toolkit/practice#worked-example",
-  ],
+  ["Leadership conversations", "/audio-library#leadership-audio"],
+  ["Course conversations", "/audio-library#course-conversations"],
 ] as const;
 
 export const agencyDirectory = "https://dhs.peopleaccessculture.com/areas";
@@ -160,7 +153,7 @@ export const hubs: Record<View, Hub> = {
     cards: [
       ["Your work", "Find practical tools for your role.", paths.work, "plan"],
       ["Learn", "Choose a course or learning pathway.", paths.learn, "learn"],
-      ["Minnesota Communities", "Meet the community briefs, starting with a short film.", paths.communities + "#welcome", "community"],
+      ["Minnesota Communities", "Meet the community briefs, starting with a short guide.", paths.communities + "#welcome", "community"],
     ],
   },
   areas: {

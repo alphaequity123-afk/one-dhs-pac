@@ -4,9 +4,6 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
 import { BranchingSimulation } from "@/components/branching-simulation";
-import { CoursePlayer } from "@/components/course-player";
-import { mediaFor, readyParts } from "@/lib/media/manifest";
-import { introductionFor } from "@/lib/media/training-introductions";
 import { TrainingCheck } from "@/components/training-check";
 import { trainingById, versionFor } from "@/lib/trainings/catalog";
 import { JOB_FAMILIES } from "@/lib/workforce/matrix";
@@ -24,22 +21,18 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 const LEVEL: Record<string, string> = { foundational: "Foundational", intermediate: "Intermediate", advanced: "Advanced" };
 const versionTitle = (v: string) => v === "all-staff" ? "All staff" : JOB_FAMILIES.find(f => f.id === v)?.title ?? v;
 
-/** A narrated training: shared segments, then the simulation for the reader's job family (or all staff). */
+/** A training: shared segments, then the simulation for the reader's job family (or all staff). */
 export default async function TrainingPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ version?: string }> }) {
   const [{ id }, { version: asked }, jar] = await Promise.all([params, searchParams, cookies()]);
   const t = trainingById(id);
   if (!t) notFound();
   const sim = versionFor(t, parseFamily(jar.get(FAMILY_COOKIE)?.value), asked);
-  const media = readyParts(mediaFor(t.id));
-  const introduction = introductionFor(t.id, sim.version, sim.intro, sim.intro_by);
 
   return <div className="shell training article-layout">
     <p className="crumbs"><Link href="/learn">Learn</Link></p>
     <h1>{t.title}</h1>
     <p className="lede-text">{t.subtitle}</p>
-    {/* Media sits right under the title. Before the video is ready, the topic's hero image stands in its place. */}
-    {media.length ? <CoursePlayer parts={media.map(p => ({ ...p, title: p.title ?? p.chapters[0]?.title ?? t.title }))} />
-      : <Image className="training-hero" src={heroImage4k(t.hero.src)} width={t.hero.width} height={t.hero.height} alt={t.hero.alt} priority sizes="(max-width: 1100px) 100vw, 1040px" />}
+    <Image className="training-hero" src={heroImage4k(t.hero.src)} width={t.hero.width} height={t.hero.height} alt={t.hero.alt} priority sizes="(max-width: 1100px) 100vw, 1040px" />
     <p className="meta">{LEVEL[sim.level]} · {versionTitle(sim.version)} · about {t.minutes} minutes</p>
     <ResourceDownloads slug={t.id} title={`${t.title}: ${versionTitle(sim.version)}`} noun="training" download={`/api/downloads/training/${t.id}?version=${sim.version}`} share={`/trainings/${t.id}?version=${sim.version}`} />
 
@@ -65,22 +58,12 @@ export default async function TrainingPage({ params, searchParams }: { params: P
           {scene.on_screen.length ? <ul className="on-screen">{scene.on_screen.map(line => <li key={line}>{line}</li>)}</ul> : null}
           <p>{scene.narration}</p>
         </div>
-        <Image className="slide-figure" loading="eager" src={`/images/learning-guides/${scene.figure}.upscaled-4k.webp`} alt="" width={941} height={1672} sizes="(max-width: 700px) 90px, 160px" />
       </div>)}
       {seg.check ? <TrainingCheck prompt={seg.check.prompt} options={seg.check.options} /> : null}
       {seg.reflection.length ? <div className="reflect"><h3>Reflect</h3><ul>{seg.reflection.map(r => <li key={r}>{r}</li>)}</ul></div> : null}
     </section>)}
 
-    {introduction ? <section className="training-segment" aria-label="About this version">
-      <h2>{versionTitle(sim.version)}</h2>
-      <CoursePlayer key={`${t.id}-${sim.version}`} parts={[{ ...introduction.part, title: "About this version" }]} />
-      <p>{sim.intro}</p>
-    </section> : null}
-    {/* Owner decision, 2026-12-20: no still-portrait role introduction and no text card in its place; every role
-        introduction is unpublished until it is reworked (data/media/training-introductions.json). */}
-    <ul className="cast-strip" aria-label="People in this scenario">{sim.cast.map(c => <li key={c.role}>
-      <Image src={`/images/learning-guides/${c.portrait}.upscaled-4k.webp`} loading="eager" alt="" width={941} height={1672} sizes="64px" /><span>{c.label}</span>
-    </li>)}</ul>
+    <ul className="cast-strip" aria-label="People in this scenario">{sim.cast.map(c => <li key={c.role}><span>{c.label}</span></li>)}</ul>
     <BranchingSimulation sim={sim} />
 
     <section className="reading">

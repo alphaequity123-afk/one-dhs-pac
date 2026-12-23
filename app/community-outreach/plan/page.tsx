@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { PageLink as Link } from "@/components/community-outreach/page-link";
-import { MediaFailure } from "@/components/media-failure";
 import { EngagementPlan } from "@/components/community-outreach/engagement-plan";
 import { PageDownloads } from "@/components/community-outreach/page-downloads";
 import { OutreachPractice } from "@/components/community-outreach/practice";
@@ -12,11 +11,9 @@ export const metadata: Metadata = {
   description: "Questions to answer before you reach out to a community, and a fill-in engagement and report-back plan you can print or copy.",
 };
 
-/** The practice clip keeps the address the original application serves until the media move (plan step 3). */
+/** The practice clip, described in words (owner, 2026-12-23: no recordings over still pictures). */
 const CLIP = {
   title: "Close the loop with participants",
-  source: "/videos/practice/community-follow-up.mp4",
-  poster: "/videos/practice/community-follow-up.jpg",
   description: "A staff member returns to the people who gave input and shows them a written update. In this example, the team added a phone option after hearing from participants. The team is still deciding what hours to offer. The staff member points to the calendar and says when people will hear back: next Friday.",
   prompt: "What changed, what is still open, and when will people hear back?",
 };
@@ -47,20 +44,10 @@ export default function PlanPage() {
       </div>
     </details>
 
-    <details className={`${styles.more} ${styles.video} ${styles.noPrint}`}>
-      <summary aria-label={`Watch: ${CLIP.title}`}>Watch</summary>
-      <p id="practice-video-help">This clip has no audio. Read the description below for the actions and example wording.</p>
-      <MediaFailure message="This clip could not be loaded. Its description is below.">
-        <video aria-label={CLIP.title} aria-describedby="practice-video-help" controls playsInline preload="none" poster={CLIP.poster}>
-          <source src={CLIP.source} type="video/mp4" />
-          <a href={CLIP.source}>Open the video</a>
-        </video>
-      </MediaFailure>
-      <details className={styles.more}>
-        <summary>Read the video description</summary>
-        <p>{CLIP.description}</p>
-        <p>{CLIP.prompt}</p>
-      </details>
+    <details className={`${styles.more} ${styles.noPrint}`}>
+      <summary>{CLIP.title}</summary>
+      <p>{CLIP.description}</p>
+      <p>{CLIP.prompt}</p>
     </details>
 
     <details id="practice-title" className={`${styles.more} ${styles.noPrint}`}>

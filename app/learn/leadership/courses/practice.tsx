@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useId, useState } from "react";
-import Image from "next/image";
 type Choice = { label: string; feedback: string };
 type Decision = {
   decision: string;
@@ -15,11 +14,9 @@ type Decision = {
 export default function Practice({
   course,
   guide,
-  guideNumber,
 }: {
   course: Decision;
   guide: { src: string; name: string };
-  guideNumber: number;
 }) {
   const id = useId();
   const [ready, setReady] = useState(false);
@@ -83,10 +80,9 @@ export default function Practice({
           <h3>Another perspective</h3>
           <p>{course.perspective}</p>
           <aside className="lo-guide">
-            <Image src={guide.src} alt="" width={145} height={180} />
             <div>
               <p className="lo-kicker">
-                Guide {guideNumber} · {guide.name}
+                {guide.name}
               </p>
               <p>{course.reconsider}</p>
             </div>

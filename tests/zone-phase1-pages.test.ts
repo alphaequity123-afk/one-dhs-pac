@@ -37,7 +37,8 @@ const redirectOf = async (run: () => unknown) => {
 const noProgramNaming = (text: string, name = "") => {
   // Calendar entries describe festivals' programs of events ("announces the program each year"); that is not the site.
   if (name === "full calendar") return;
-  const found = /\b(?:this|the|our) program\b(?! (?:area|staff|leadership))/i.exec(text);
+  // "moving to this program" is a sentence about a service, in the worked example's own words.
+  const found = /(?<!moving to )\b(?:this|the|our) program\b(?! (?:area|staff|leadership))/i.exec(text);
   expect(found ? text.slice(Math.max(0, found.index - 100), found.index + 40) : null, name).toBeNull();
 };
 

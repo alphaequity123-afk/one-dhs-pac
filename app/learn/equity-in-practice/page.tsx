@@ -3,7 +3,7 @@ import { currentUnit } from "@/lib/unit";
 import { EQUITY_VIDEOS } from "@/lib/equity-toolkit/media";
 import { DSD_ONLY_LINKS, EQUITY_IN_PRACTICE_EXAMPLES, EQUITY_IN_PRACTICE_POLICY_LINKS, type LearnPageLink } from "@/lib/equity-toolkit/in-practice";
 import { publishedLibraryLinks, type LibraryLink } from "@/lib/equity-toolkit/library-links";
-import { EquityVideo } from "@/components/equity-toolkit/equity-video";
+import { ExplainerWords } from "@/components/explainer-words";
 import { ResourceDownloads } from "@/components/resource-downloads";
 import "@/components/equity-toolkit/equity-toolkit.css";
 
@@ -45,14 +45,14 @@ export default async function EquityInPracticePage() {
       <p className="eyebrow">Part one · Understand the map</p>
       <h2 id="map-title">Equity Outcome Map</h2>
       <p>Explore the shared direction for equity work across the Department of Human Services, the intended outcomes, and why everyday decisions matter.</p>
-      <EquityVideo video={EQUITY_VIDEOS.outcomeMap} />
+      <ExplainerWords id="outcome-map" title="Equity Outcome Map" />
       <p><a href="#put-it-into-practice">Continue to the Disability Services Division example</a></p>
     </section>
     <section id="put-it-into-practice" className="media-panel" aria-labelledby="practice-title">
       <p className="eyebrow">Part two · Put it into practice</p>
       <h2 id="practice-title">{EQUITY_VIDEOS.dsdExample.title}</h2>
       <p>Follow four situations in Disability Services Division work. See how the six Aging and Disability Services Administration goals, policy, learning, and practical tools can help a team examine a decision and its effects.</p>
-      <EquityVideo video={EQUITY_VIDEOS.dsdExample} />
+      <ExplainerWords id="practice-example" title="four situations in Disability Services Division work" />
     </section>
     <ResourceDownloads slug="equity-in-practice" title="People, Access and Culture in Practice" noun="page" download="/api/downloads/page?path=%2Flearn%2Fequity-in-practice" share="/learn/equity-in-practice" />
     <p className="notice">The Outcome Map describes intended outcomes. The six implementation goals belong to the Aging and Disability Services Administration. The Disability Services Division situations are illustrative examples that other teams can adapt to their responsibilities and applicable goals.</p>

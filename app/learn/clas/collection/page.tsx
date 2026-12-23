@@ -8,7 +8,7 @@ import "@/components/clas-curriculum/clas-curriculum.css";
 
 export const metadata = {
   title: "CLAS curriculum collection",
-  description: "Nine connected CLAS lessons, videos, discussion audio, transcripts, practice activities and planning resources in one shareable collection.",
+  description: "Nine connected CLAS lessons, discussion audio, transcripts, practice activities and planning resources in one shareable collection.",
 };
 
 /** The shareable CLAS collection, moved from the original One DSD app on 2026-12-21 (one-codebase plan, step 9). */
@@ -40,7 +40,7 @@ export default function ClasCollectionPage() {
       <p><a href="/">Open the welcome page</a></p>
     </section>
     <section aria-labelledby="collection-lessons"><h2 id="collection-lessons">The nine-part curriculum</h2>
-      <p>Each lesson includes a video, discussion audio, full text, captions and individual practice. Pause and return at your own pace.</p>
+      <p>Each lesson includes discussion audio, full text and individual practice. Pause and return at your own pace.</p>
       <ol className="clas-study-path">{CLAS.modules.map(module => <li key={module.id}>
         <span>Part {Number(module.id)} · Standards {module.standards.join(", ")}</span>
         <h2><a href={`${BASE}/${module.id}`}>{module.title}</a></h2>

@@ -62,8 +62,8 @@ export default function AudioLibraryPage() {
         {course.guidance.map(item => <div key={item.id} style={{ marginTop: "1.25rem" }}>{item.title.trim().toLowerCase() === course.title.trim().toLowerCase() ? null : <h4>{item.title}</h4>}{item.durationSeconds < SHORT_RECORDING_SECONDS ? <p style={{ whiteSpace: "pre-line" }}>{item.text}</p> : <><MediaFailure><audio controls preload="none" src={item.src} aria-label={item.title}>Your browser cannot play this recording.</audio></MediaFailure><details><summary>Read the transcript</summary><p style={{ whiteSpace: "pre-line" }}>{item.text}</p></details></>}</div>)}
       </article>)}</div>
     </section>
-    <section aria-labelledby="course-audio"><h2 id="course-audio">Listen within a course</h2>
-      <p>These courses include audio, video, captions and transcripts where recordings are available.</p>
+    <section aria-labelledby="course-audio"><h2 id="course-audio">Read within a course</h2>
+      <p>These courses have written lessons and transcripts to read at your own pace.</p>
       <ul className="list"><li><Link href="/trainings/assertive-communication">Assertive Communication</Link></li><li><Link href="/trainings/cultural-humility">Cultural Humility</Link></li><li><Link href="/trainings/psychological-safety">Psychological Safety</Link></li></ul>
     </section>
   </div>;

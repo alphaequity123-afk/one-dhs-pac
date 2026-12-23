@@ -148,7 +148,6 @@ export default async function CoursePage({ params }: Props) {
             followup,
           }}
           guide={guide}
-          guideNumber={c.guide}
         />
         <details className="lo-lesson">
           <summary>Consider your role in this decision</summary>

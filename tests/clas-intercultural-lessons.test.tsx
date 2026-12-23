@@ -143,11 +143,11 @@ describe("CLAS and intercultural lessons (plan step 9)", () => {
       for (const module of CLAS.modules) {
         const page = rendered.get(`/learn/clas/curriculum/${module.id}`)!;
         expect(page).toContain(`<h1>${module.title.replace(/'/g, "&#x27;")}</h1>`);
-        expect(sources(page)).toEqual(expect.arrayContaining([module.video, module.captions, module.walkthrough!.audio]));
-        expect(page).toContain(`poster="/learning/clas-curriculum/${module.id}/poster.png"`);
+        expect(sources(page)).toEqual(expect.arrayContaining([module.walkthrough!.audio]));
+        expect(page).not.toContain("<video");
         const text = words(textOf(page));
-        for (const cue of [...cuesFor(module.id).video, ...cuesFor(module.id).walkthrough]) expect(text, `${module.id}: ${cue.text}`).toContain(words(decode(cue.text)));
-        for (const section of module.sections) expect(text).toContain(words(section.title));
+        for (const cue of [...cuesFor(module.id).walkthrough]) expect(text, `${module.id}: ${cue.text}`).toContain(words(decode(cue.text)));
+        for (const section of module.sections) for (const part of [section.title, ...section.paragraphs]) expect(text.replace(/\s+/g, "")).toContain(words(part).replace(/\s+/g, ""));
         expect(page).toContain(`href="/learn/clas/curriculum/${module.id}/job-aid"`);
         expect(textOf(page)).toContain("Guidance for this question");
         const aid = rendered.get(`/learn/clas/curriculum/${module.id}/job-aid`)!;
@@ -155,8 +155,7 @@ describe("CLAS and intercultural lessons (plan step 9)", () => {
       }
       for (const module of INTERCULTURAL.modules) {
         const page = rendered.get(`/learn/intercultural/curriculum/${module.id}`)!;
-        const media = lessonMedia(module.id)!;
-        expect(sources(page)).toEqual(expect.arrayContaining([media.video, media.captions]));
+        expect(page).not.toContain("<video");
         const text = words(textOf(page));
         for (const section of transcriptFor(module.id)) expect(text).toContain(words(section.text));
         for (const resource of resourcesFor(module.id)) expect(hrefs(page)).toContain(resource.href);

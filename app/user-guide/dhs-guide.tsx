@@ -9,7 +9,7 @@ export function DhsGuide() {
     <p className="crumbs"><Link href="/">{unit.short}</Link></p>
     <h1>How to use {unit.short}</h1>
     <p>Start with the work in front of you. {unit.name} brings learning, practical guidance and supporting sources together {unit.id === "dsd" ? "for the division and its work across the agency" : "across the agency"}.</p>
-    <p><a href="#demonstrations-title">Watch a short step-by-step demonstration</a>, or use the guidance below to choose where to begin.</p>
+    <p><a href="#demonstrations-title">Follow a short step-by-step walkthrough</a>, or use the guidance below to choose where to begin.</p>
     <h2>Find a useful starting point</h2>
     <p>Choose a task on the home page, search the <Link href="/library">Library</Link>, or describe your question in <Link href="/ask">Ask</Link>. Follow the linked sources to examine the evidence and the requirements that apply to your decision.</p>
     <h2>Explore through your work</h2>
