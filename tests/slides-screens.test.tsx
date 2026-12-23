@@ -275,12 +275,22 @@ describe("Adding a recording in the Narration tab", () => {
   });
 });
 
+describe("The slide the editor opens at", () => {
+  const at = (start?: string) => { const host = web(); return tag(renderToStaticMarkup(<SlideEditor host={host} store={host.opened(course.id, text, 7)} start={start} />), /<h2 id="sb-slide-heading"[^>]*>.*?<\/h2>/).replace(/<[^>]*>/g, ""); };
+
+  it("is the one asked for, and the first where none is asked for or it is no longer in the course", () => {
+    const slides = allSlides(course);
+    expect(at(slides[2].id)).toBe(`${WORDS.editor.regions.canvas}: ${slides[2].title}`);
+    for (const start of [undefined, "", "nolongerhere"]) expect(at(start)).toBe(`${WORDS.editor.regions.canvas}: ${slides[0].title}`);
+  });
+});
+
 describe("The preview", () => {
   const slides = allSlides(course).map(slide => ({ id: slide.id, title: slide.title }));
 
-  it("on the website links back to the editor and frames the site's preview page for the slide and view", () => {
+  it("on the website links back to the editor at its slide, and frames the site's preview page for the slide and view", () => {
     const html = renderToStaticMarkup(<SlidePreview host={web()} course={{ id: course.id, title: course.title, slides }} start={slides[1].id} />);
-    expect(tag(html, /<p class="sb-back">.*?<\/p>/)).toBe(`<p class="sb-back"><a href="/manage/slide-builder/${course.id}">${WORDS.preview.back}</a></p>`);
+    expect(tag(html, /<p class="sb-back">.*?<\/p>/)).toBe(`<p class="sb-back"><a href="/manage/slide-builder/${course.id}?slide=${slides[1].id}">${WORDS.preview.back}</a></p>`);
     expect(tag(html, /<iframe [^>]*>/)).toContain(`src="/manage/slide-builder/api/courses/${course.id}/preview?start=${slides[1].id}&amp;view=slide"`);
     expect(tag(html, /<iframe [^>]*>/)).toContain(`width="1280" height="800"`);
   });

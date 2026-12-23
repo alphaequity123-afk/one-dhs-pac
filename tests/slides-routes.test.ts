@@ -71,7 +71,7 @@ const handlers: [string, (from?: From) => Promise<Response>][] = [
 const changing = handlers.filter(([name]) => !name.startsWith("GET "));
 const pages: [string, () => Promise<unknown>][] = [
   ["course list", () => ListPage()],
-  ["editor", () => EditorPage(courseParams)],
+  ["editor", () => EditorPage({ ...courseParams, searchParams: Promise.resolve({ slide: "slideone01" }) })],
   ["preview", () => PreviewPage({ ...courseParams, searchParams: Promise.resolve({ slide: "slideone01" }) })],
 ];
 

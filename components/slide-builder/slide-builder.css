@@ -219,26 +219,32 @@ div.sb-card { border: 1px solid #b5c9a6; border-radius: 8px; background: linear-
 }
 
 /* The editor: course map, slide, details. */
-.sb-editor, .sb-preview { padding: 0 var(--sb-gutter) 24px; }
+.sb-editor, .sb-preview { padding: 12px var(--sb-gutter) 40px; }
 /* The bar at the top of the editor and of the preview: the way back, the course, whether the work is saved, and what
-   can be done with the whole course. White words on navy, with the header's thin green line under it. */
-.sb-topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-inline: calc(-1 * var(--sb-gutter)); padding: 8px var(--sb-gutter); border-bottom: 4px solid var(--sb-green); background: var(--sb-navy); color: #fff; }
-.sb-topbar .sb-back { flex: none; margin: 0; }
-.sb-topbar h1.sb-course-title { flex: 1 1 10rem; margin: 0; color: #fff; font-size: 1.25rem; line-height: 1.25; overflow-wrap: anywhere; }
-.sb-topbar h1.sb-course-title::before { content: none; }
-.sb-topbar .sb-save { flex: 0 1 auto; max-width: 28rem; margin: 0; padding: 0; color: var(--sb-blue); font-size: 1rem; font-weight: 600; }
+   can be done with the whole course. On a website it is one more part of the page, under the site's own header. */
+.sb-topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 0 0 12px; border-bottom: 1px solid var(--sb-line); }
+.sb-course-title { flex: 1 1 16rem; overflow-wrap: anywhere; }
+.sb-save { color: var(--sb-muted); font-weight: 600; min-width: 8rem; }
 .sb-save:is(.is-error, .is-refused, .is-conflict) { color: var(--sb-warn); }
-/* Words in the warning color cannot be read on navy: they stand on white. */
-.sb-topbar .sb-save:is(.is-error, .is-refused, .is-conflict) { padding: 4px 14px; border-radius: 14px; background: #fff; color: var(--sb-warn); }
 .sb-tools { display: flex; flex-wrap: wrap; gap: 8px; }
-#slide-builder .sb-topbar .sb-button { padding-inline: 14px; border-color: rgb(255 255 255 / 52%); background: none; box-shadow: none; color: #fff; }
-#slide-builder .sb-topbar .sb-button:hover, #slide-builder .sb-topbar .sb-button[aria-expanded="true"] { border-color: #fff; background: #1b5179; }
-#slide-builder .sb-topbar .sb-button.is-primary { border-color: #fff; background: #fff; color: var(--sb-navy); }
-#slide-builder .sb-topbar .sb-button.is-primary:hover { background: var(--sb-blue); }
-#slide-builder .sb-topbar .sb-button[aria-disabled="true"] { border-color: rgb(255 255 255 / 26%); background: none; color: #b3c8d8; }
-#slide-builder .sb-topbar .sb-back :is(a, .sb-link-button) { color: #fff !important; text-decoration-color: var(--sb-green); }
-#slide-builder .sb-topbar .sb-back :is(a, .sb-link-button):hover { color: var(--sb-blue) !important; }
-#slide-builder .sb-topbar :focus-visible { outline-color: #fff; box-shadow: none; }
+/* In an application's window it is the top of the window: white words on navy, with the header's thin green line under
+   it, on one line where there is room. */
+.sb-app :is(.sb-editor, .sb-preview) { padding: 0 var(--sb-gutter) 24px; }
+.sb-app .sb-topbar { gap: 6px 16px; margin-inline: calc(-1 * var(--sb-gutter)); padding: 8px var(--sb-gutter); border-bottom: 4px solid var(--sb-green); background: var(--sb-navy); color: #fff; }
+.sb-app .sb-topbar .sb-back { flex: none; margin: 0; }
+.sb-app .sb-topbar h1.sb-course-title { flex: 1 1 10rem; margin: 0; color: #fff; font-size: 1.25rem; line-height: 1.25; }
+.sb-app .sb-topbar h1.sb-course-title::before { content: none; }
+.sb-app .sb-topbar .sb-save { flex: 0 1 auto; min-width: 0; max-width: 28rem; margin: 0; padding: 0; color: var(--sb-blue); font-size: 1rem; }
+/* Words in the warning color cannot be read on navy: they stand on white. */
+.sb-app .sb-topbar .sb-save:is(.is-error, .is-refused, .is-conflict) { padding: 4px 14px; border-radius: 14px; background: #fff; color: var(--sb-warn); }
+.sb-app #slide-builder .sb-topbar .sb-button { padding-inline: 14px; border-color: rgb(255 255 255 / 52%); background: none; box-shadow: none; color: #fff; }
+.sb-app #slide-builder .sb-topbar .sb-button:is(:hover, [aria-expanded="true"]) { border-color: #fff; background: #1b5179; }
+.sb-app #slide-builder .sb-topbar .sb-button.is-primary { border-color: #fff; background: #fff; color: var(--sb-navy); }
+.sb-app #slide-builder .sb-topbar .sb-button.is-primary:hover { background: var(--sb-blue); }
+.sb-app #slide-builder .sb-topbar .sb-button[aria-disabled="true"] { border-color: rgb(255 255 255 / 26%); background: none; color: #b3c8d8; }
+.sb-app #slide-builder .sb-topbar .sb-back :is(a, .sb-link-button) { color: #fff !important; text-decoration-color: var(--sb-green); }
+.sb-app #slide-builder .sb-topbar .sb-back :is(a, .sb-link-button):hover { color: var(--sb-blue) !important; }
+.sb-app #slide-builder .sb-topbar :focus-visible { outline-color: #fff; box-shadow: none; }
 
 .sb-work { display: grid; grid-template-columns: clamp(16.5rem, 21vw, 20rem) minmax(0, 1fr) clamp(21.5rem, 25vw, 25rem); gap: 16px; align-items: start; margin-top: 16px; }
 /* The map and the details: what stands at the top of each stays in place, and what is under it scrolls. */

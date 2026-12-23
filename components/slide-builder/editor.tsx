@@ -33,7 +33,11 @@ import { painterFrom, type Painter, type PlayerWindow } from "./thumbnail";
 
 export type { Saving } from "./saver";
 
-export function SlideEditor({ host, store }: { host: SlideHost; store: SlideStore }) {
+export function SlideEditor({ host, store, start }: {
+  host: SlideHost; store: SlideStore;
+  /** The slide to open first, for a person who comes back from the preview. Otherwise the course's first slide. */
+  start?: string;
+}) {
   const initial = useMemo(() => {
     const opened = openCourse(store.file);
     if (!opened.ok) throw new Error(opened.problems.join("\n"));
@@ -45,7 +49,7 @@ export function SlideEditor({ host, store }: { host: SlideHost; store: SlideStor
   const setHistory = useCallback((next: History) => { historyRef.current = next; setHistoryState(next); }, []);
   const course = history.course;
 
-  const [slideId, setSlideId] = useState(() => allSlides(initial)[0].id);
+  const [slideId, setSlideId] = useState(() => (start === undefined ? undefined : findSlide(initial, start)?.slide.id) ?? allSlides(initial)[0].id);
   const [selection, setSelection] = useState<string[]>([]);
   const [editingPanel, setEditingPanel] = useState<string | null>(null);
   const [hiddenWhileEditing, setHidden] = useState<ReadonlySet<string>>(new Set());

@@ -342,8 +342,8 @@ try {
   for (const [size, width, height] of [["wide", 1280, 800], ["tablet", 820, 1180], ["phone", 390, 844], ["zoomed", 640, 400], ["narrow", 320, 256]]) {
     await page.locator(`[data-size="${size}"]`).focus();
     await page.keyboard.press("Space");
-    await page.waitForFunction(([w, h]) => { const f = document.querySelector("[data-preview-frame]"); return f && f.offsetWidth === w && f.offsetHeight === h; }, [width, height]);
-    same(await page.locator("[data-preview-frame]").evaluate(node => [node.offsetWidth, node.offsetHeight]), [width, height], `Preview: the ${size} size is ${width} by ${height}`);
+    await page.waitForFunction(([w, h]) => { const f = document.querySelector("[data-preview-frame]"); return f && f.clientWidth === w && f.clientHeight === h; }, [width, height]);
+    same(await page.locator("[data-preview-frame]").evaluate(node => [node.clientWidth, node.clientHeight]), [width, height], `Preview: the ${size} size is ${width} by ${height}`);
     await frame().locator('[data-slide="slidetitle1"]').first().waitFor();
     ok(true, `Preview at ${width}: the player opens at the chosen slide`);
   }
@@ -352,7 +352,7 @@ try {
   for (const [size, width] of [["narrow", 320], ["phone", 390], ["zoomed", 640]]) {
     await page.locator(`[data-size="${size}"]`).focus();
     await page.keyboard.press("Space");
-    await page.waitForFunction(w => document.querySelector("[data-preview-frame]")?.offsetWidth === w, width);
+    await page.waitForFunction(w => document.querySelector("[data-preview-frame]")?.clientWidth === w, width);
     await frame().locator('[data-slide="slidetitle1"]').first().waitFor();
     await page.waitForTimeout(300);
     const inner = await frameHandle();

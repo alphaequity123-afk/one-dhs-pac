@@ -30,10 +30,10 @@ import type { MediaItem, SlideCourseFile } from "./schema.ts";
 // ---------------------------------------------------------------------------------------------------------------
 // Screens
 
-/** One of the builder's screens: the list of courses, one course's editor, or its preview opened at a slide. */
+/** One of the builder's screens: the list of courses, or one course's editor or preview, each opened at a slide. */
 export type Place =
   | { screen: "list" }
-  | { screen: "editor"; course: string }
+  | { screen: "editor"; course: string; slide?: string }
   | { screen: "preview"; course: string; slide?: string };
 
 export type SlideNav = {

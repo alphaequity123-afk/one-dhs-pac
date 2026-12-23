@@ -3,11 +3,13 @@
  * the REAL Slide Builder, what its page shows and says, whether a screen fits its window, and the ways of acting that
  * its screens need. slides-journey.ts is the run itself.
  */
+import { existsSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import type { Frame, Page } from "playwright";
+import type { NetRecord } from "../../main/net-record.ts";
 import { PROGRAMS } from "../../scripts/programs.ts";
-import { desktop, electronPath, focus, menu, ok, run, until, type Keys, type Places, type Running, type Watch } from "./harness.ts";
+import { desktop, electronPath, focus, menu, ok, readNetLog, run, until, type Keys, type Places, type Running, type Watch } from "./harness.ts";
 
 const { _electron } = createRequire(join(desktop, "package.json"))("playwright") as typeof import("playwright");
 export const program = PROGRAMS["slide-builder"];
@@ -48,6 +50,24 @@ export async function start(places: Places, watch: Watch, more: string[] = []): 
     shell.openExternal = async (url: string) => { state.external.push(url); };
   });
   return { app, page, pid: app.process().pid!, errors, netLog };
+}
+/**
+ * The engine's own record of a run that has ended. The engine writes it from a process of its own, which can still be
+ * at it when the program has just ended: while there is nothing to read in it yet, it is looked at again, for five
+ * seconds. A run that was stopped dead may have left none, or part of one, and what there is of it is all there is.
+ */
+export async function recordOf(record: string, stoppedDead = false): Promise<NetRecord> {
+  const none: NetRecord = { events: 0, network: [], noted: [], addresses: [] };
+  for (let tries = 0; ; tries++) {
+    const size = existsSync(record) ? statSync(record).size : 0, last = stoppedDead || tries >= 50;
+    try {
+      const found = size ? readNetLog(record) : none;
+      if (found.events || last) return found;
+    } catch (error) {
+      if (last) throw new Error(`${record} (${size} bytes): ${error instanceof Error ? error.message : String(error)}`);
+    }
+    await new Promise(done => setTimeout(done, 100));
+  }
 }
 /** When a run has ended. */
 export const gone = (run: Running) => new Promise<void>(done => { if (run.app.process().exitCode !== null) done(); else run.app.process().once("exit", () => done()); });

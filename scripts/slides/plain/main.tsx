@@ -14,7 +14,8 @@
  *   ?list=failed       the list of courses cannot be read the first time it is asked for
  *   ?opening=window    a course file is opened through the host's own window: closed the first time, then a file that is
  *                      refused, one with something to know about it, and one that opens
- *   ?publish=folder    publishing also writes the files into a folder: all of them the first time, not all the next
+ *   ?publish=folder    publishing also writes the files into a folder: all of them the first time, not all the next,
+ *                      and the third time the course is not published, for a reason
  * Every sentence these give back holds markup, as a sentence that quotes a stranger's course can: it is shown as text.
  */
 import { createRoot } from "react-dom/client";
@@ -72,9 +73,10 @@ if (asked.get("publish") === "folder") {
     if (!opened.ok) return opened;
     const publish = opened.store.publishing.publish;
     opened.store.publishing.publish = async () => {
+      if (++times > 2) return { ok: false, why: "failed", problems: ["Slide 3 names the picture <b>harbor.png</b>, which is not there."] };
       const done = await publish();
       if (!done.ok) return done;
-      if (++times > 1) return { ok: false, why: "not-written", problems: ["The disk is full. <b>Free some room</b> & publish again."], version: done.version, versions: done.versions };
+      if (times > 1) return { ok: false, why: "not-written", problems: ["The disk is full. <b>Free some room</b> & publish again."], version: done.version, versions: done.versions };
       return {
         ...done, notes: ["No course file was made: a file named <i>film.mp4</i> cannot go in one."],
         folder: {

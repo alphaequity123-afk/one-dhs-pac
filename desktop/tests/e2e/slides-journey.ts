@@ -14,10 +14,10 @@ import type { SlideCourse } from "../../../lib/slides/schema.ts";
 import { zipFile, zipFiles } from "../../main/zip-read.ts";
 import { CALLS, GLOBAL } from "../../slides/shared/bridge.ts";
 import {
-  answer, axe, axePath, axeResults, controls, desktop, focus, keys, makePhotograph, menu, ok, quit, readNetLog, refusingProxy, repo, report, run, same,
+  answer, axe, axePath, axeResults, controls, desktop, focus, keys, makePhotograph, menu, ok, quit, refusingProxy, repo, report, run, same,
   stateOf, step as numbered, stepCount, system, until, within, type Places, type Running,
 } from "./harness.ts";
-import { allAtOnce, choose, drag, edges, fillDisk, fits, gone, heading, hears, menuDialog, notFound, onSlide, outOfSight, player, program, realKeys, said, saved, saving, start, still, tabInto, toTab, windowOf } from "./slides-harness.ts";
+import { allAtOnce, choose, drag, edges, fillDisk, fits, gone, heading, hears, menuDialog, notFound, onSlide, outOfSight, player, program, realKeys, recordOf, said, saved, saving, start, still, tabInto, toTab, windowOf } from "./slides-harness.ts";
 import { mainSide } from "./slides-main.ts";
 
 const work = mkdtempSync(join(tmpdir(), "slides-e2e-"));
@@ -330,6 +330,7 @@ try {
     await screen("The preview, reading view on a phone", "10-preview-phone");
     await kb.push("Back to the editor", { back: true });
     await until(() => heading(page()), words => words === `Course: ${TITLE}`, "the editor is back");
+    same(await page().locator(".sb-slide-heading").innerText(), "Slide: What would you do?", "at the slide the preview was at");
   });
 
   // ---- Publishing ------------------------------------------------------------------------------------------------------------
@@ -502,6 +503,7 @@ try {
     await kb.push("Open a course file");
     const words = await until(() => page().locator(".sb-problems").innerText(), said => said.length > 0, "the page says why");
     ok(words.includes(mark), `it quotes the file, markup and all: ${words}`);
+    ok(words.endsWith("box.x: This must be at least 0."), `and says in plain words what is wrong: ${words}`);
     same(await page().evaluate(() => [document.querySelectorAll(".sb-problems img, .sb-problems b").length, "marked" in window]), [0, false], "and the markup is words on the page, not a part of it");
     await screen("The list, a course file refused", "14-file-refused");
     await menu(app!, "File", "Open a course file");
@@ -835,7 +837,7 @@ try {
   await step("in every run above, the page had no error of its own, every file it asked for was there, and no network request left the program", async () => {
     same(every.flatMap(running => running.errors), [], "the pages' own errors");
     same(notFound, [], "nothing was asked for that the program does not have");
-    const seen = every.map(running => readNetLog(running.netLog));
+    const seen = await Promise.all(every.map(running => recordOf(running.netLog)));
     same([seen.flatMap(one => one.network), seen.flatMap(one => one.addresses), watch.asked], [[], [], []], "no request, no name looked up, no connection, and nothing asked of the proxy");
     same(seen.filter(one => !one.events).length, 0, "each run's own record has entries in it, so an empty one is not taken for a quiet one");
   });

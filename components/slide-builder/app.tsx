@@ -123,7 +123,7 @@ export function SlideBuilderApp({ host, notes }: { host: PageHost;
     const start = place.slide !== undefined && slides.some(slide => slide.id === place.slide) ? place.slide : slides[0].id;
     screen = <SlidePreview key={here.opening} host={host} course={{ id: here.store.id, title: here.course.title, slides }} start={start} learner={here.learner} />;
   } else {
-    screen = <SlideEditor key={here.opening} host={host} store={here.store} />;
+    screen = <SlideEditor key={here.opening} host={host} store={here.store} start={place.slide} />;
   }
   return <div ref={root} className="sb-app" data-screen={place.screen}>{screen}</div>;
 }

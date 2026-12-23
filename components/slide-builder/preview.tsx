@@ -3,7 +3,7 @@
 /**
  * The owner's preview: the learner player with the kept course in a frame the size of a chosen screen, opened at a
  * chosen slide in slide view or reading view. The player keeps the visit in memory only (data-preview), so nothing a
- * preview does changes a place a learner has saved.
+ * preview does changes a place a learner has saved. The way back opens the editor at the slide chosen here.
  *
  * The framed page is the host's (lib/slides/host.ts). On the website a server makes it for the course. Where the
  * page is one fixed file, it asks the page that frames it for the course: this screen offers the learner's copy as
@@ -85,7 +85,7 @@ export function SlidePreview({ host, course, start, learner }: {
 
   return <div id="slide-builder" className="sb-root sb-preview">
     <div className="sb-topbar">
-      <p className="sb-back"><PlaceLink host={host} place={{ screen: "editor", course: course.id }}>{W.back}</PlaceLink></p>
+      <p className="sb-back"><PlaceLink host={host} place={{ screen: "editor", course: course.id, slide }}>{W.back}</PlaceLink></p>
       <h1 className="sb-course-title">{W.title(course.title)}</h1>
     </div>
     <div className="sb-preview-controls">

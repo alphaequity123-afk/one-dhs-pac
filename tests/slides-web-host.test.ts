@@ -50,6 +50,7 @@ describe("The pages of the website", () => {
   it("each have their address", () => {
     expect(webAddress({ screen: "list" })).toBe("/manage/slide-builder");
     expect(webAddress({ screen: "editor", course: "abc123" })).toBe("/manage/slide-builder/abc123");
+    expect(webAddress({ screen: "editor", course: "abc123", slide: "slide9" })).toBe("/manage/slide-builder/abc123?slide=slide9");
     expect(webAddress({ screen: "preview", course: "abc123" })).toBe("/manage/slide-builder/abc123/preview");
     expect(webAddress({ screen: "preview", course: "abc123", slide: "slide9" })).toBe("/manage/slide-builder/abc123/preview?slide=slide9");
   });

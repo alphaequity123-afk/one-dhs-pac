@@ -14,7 +14,7 @@ import { WebSlideEditor } from "../web";
 export const metadata: Metadata = { title: WORDS.product, robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
-export default async function SlideEditorPage({ params }: { params: Promise<{ courseId: string }> }) {
+export default async function SlideEditorPage({ params, searchParams }: { params: Promise<{ courseId: string }>; searchParams: Promise<{ slide?: string | string[] }> }) {
   await ownerPage();
   if (!databaseConfigured()) return <Unavailable what={WORDS.product} />;
   const { courseId } = await params;
@@ -24,5 +24,6 @@ export default async function SlideEditorPage({ params }: { params: Promise<{ co
   if (!file.ok) {
     return <div className="shell"><h1>{WORDS.product}</h1><p>{WORDS.list.unreadable}</p><ul>{file.problems.slice(0, 10).map(problem => <li key={problem}>{problem}</li>)}</ul></div>;
   }
-  return <WebSlideEditor courseId={found.row.id} file={file.text} revision={found.row.revision} uploads={uploadsConfigured()} />;
+  const { slide } = await searchParams;
+  return <WebSlideEditor courseId={found.row.id} file={file.text} revision={found.row.revision} uploads={uploadsConfigured()} start={typeof slide === "string" ? slide : undefined} />;
 }

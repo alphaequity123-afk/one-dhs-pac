@@ -32,10 +32,10 @@ export function WebCourseList({ courses, deleted }: { courses: ListedCourse[]; d
 }
 
 /** The editor, opened on the course file and the revision the page's server read. */
-export function WebSlideEditor({ courseId, file, revision, uploads }: { courseId: string; file: string; revision: number; uploads: boolean }) {
+export function WebSlideEditor({ courseId, file, revision, uploads, start }: { courseId: string; file: string; revision: number; uploads: boolean; start?: string }) {
   const host = useWebHost(uploads);
   const [store] = useState(() => host.opened(courseId, file, revision));
-  return <SlideEditor host={host} store={store} />;
+  return <SlideEditor host={host} store={store} start={start} />;
 }
 
 export function WebSlidePreview({ course, start }: { course: { id: string; title: string; slides: { id: string; title: string }[] }; start: string }) {

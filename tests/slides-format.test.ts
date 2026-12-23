@@ -81,6 +81,24 @@ describe("slide course format", () => {
     expect(!result.ok && result.problems[0]).toMatch(/^Section 1 "Getting started", slide 1 "Welcome to the example course", object "Subtitle" \(w1subtitl1\): The box reaches 2096 across/);
   });
 
+  it("says what is wrong in plain words, where the format has no sentence of its own for it", () => {
+    const wrong = (change: (course: SlideCourse) => void) => {
+      const course = example().course;
+      change(course);
+      const result = checkSlideCourse(course);
+      return result.ok ? [] : result.problems.map(problem => problem.replace(/^.*?(?=(?:box|title|width|sections|design|kind|align)\b[^:]*: )/, ""));
+    };
+    const title = (course: SlideCourse) => course.sections[0].slides[0].objects[0] as unknown as { box: Record<string, unknown> };
+    expect(wrong(course => { title(course).box.x = -9; })).toEqual(["box.x: This must be at least 0."]);
+    expect(wrong(course => { title(course).box.x = 1.5; })).toEqual(["box.x: This must be a whole number."]);
+    expect(wrong(course => { title(course).box.x = "left"; })).toEqual(["box.x: This must be a number."]);
+    expect(wrong(course => { delete title(course).box.x; })).toEqual(["box.x: This is missing."]);
+    expect(wrong(course => { (course.sections[0].slides[0] as { background: string }).background = "pink"; })[0]).toMatch(/background: This must be one of these: white, /);
+    // None of the checker's own words reach a person, whatever is wrong with the file.
+    const said = names.flatMap(name => { const result = openSlideFile(read(join(fixtures, `invalid/${name}.slides.json`))); return result.ok ? [] : result.problems; });
+    for (const problem of said) expect(problem).not.toMatch(/Invalid input|Too (?:small|big)|expected|received|>=|<=/);
+  });
+
   it("has no fields for scores, pass marks, timers, attempts or locks", () => {
     const text = readFileSync("lib/slides/schema.ts", "utf8");
     for (const word of ["score", "points", "passMark", "timer", "attempts", "disabled", "locked: z.literal(true).optional(),\n  /** Appears"]) {

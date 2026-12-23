@@ -66,7 +66,8 @@ export function PublishDialog({ open, onClose, publishing, items, measuring, byt
       if (!body.ok) {
         setProblems(body.problems);
         if (body.why === "not-written") { setVersions(body.versions); setUnread(false); say(P.notWritten(body.version.number)); return; }
-        say(body.why === "not-kept" ? P.notSaved : P.failed);
+        // Where reasons come with it, the same try would be refused again: they say what there is to do.
+        say(body.why === "not-kept" ? P.notSaved : body.problems.length ? P.refused : P.failed);
         return;
       }
       setVersions(body.versions);
@@ -121,9 +122,11 @@ export function PublishDialog({ open, onClose, publishing, items, measuring, byt
   return <Dialog open={open} title={P.title} onClose={onClose} describedBy={statusId} live={false}>
     <div className="sb-publish">
       <p className="sb-help">{P.checkLead}</p>
-      <p id={statusId} role="status" data-publish-status>{busy === "saving" ? P.saving : busy === "publishing" ? P.publishing
-        : message || (measuring ? WORDS.check.measuring : stops.length ? P.blocked(stops.length) : `${P.ready} ${P.advice(items.length)}`)}</p>
-      {problems.length ? <ul className="sb-problem">{problems.map((problem, index) => <li key={index}>{problem}</li>)}</ul> : null}
+      <div id={statusId} role="status">
+        <p data-publish-status>{busy === "saving" ? P.saving : busy === "publishing" ? P.publishing
+          : message || (measuring ? WORDS.check.measuring : stops.length ? P.blocked(stops.length) : `${P.ready} ${P.advice(items.length)}`)}</p>
+        {problems.length ? <ul className="sb-problem">{problems.map((problem, index) => <li key={index}>{problem}</li>)}</ul> : null}
+      </div>
       {written ? <div className="sb-written" data-published-folder="">
         {written.folder ? <>
           <p>{P.folder(written.number)}</p>

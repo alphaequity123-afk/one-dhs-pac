@@ -23,7 +23,8 @@ import { cleanCourse } from "../../../tests/fixtures/slides/check-courses.ts";
 import { zipFile, zipFiles } from "../../main/zip-read.ts";
 import { about, PROGRAMS } from "../../scripts/programs.ts";
 import { GLOBAL, type PageBridge } from "../../slides/shared/bridge.ts";
-import { desktop, electronPath, makePhotograph, ok, quit, readNetLog, refusingProxy, repo, report, run, same, step, stepCount, until, within, type Running, type Watch } from "./harness.ts";
+import { desktop, electronPath, makePhotograph, ok, quit, refusingProxy, repo, report, run, same, step, stepCount, until, within, type Running, type Watch } from "./harness.ts";
+import { recordOf } from "./slides-harness.ts";
 
 const program = PROGRAMS["slide-builder"];
 const { _electron } = createRequire(join(desktop, "package.json"))("playwright") as typeof import("playwright");
@@ -363,7 +364,7 @@ export async function mainSide({ work, watch }: { work: string; watch: Watch }):
   // Electron's own folder is laid out in this way on Linux, where this run is made; Windows has the installer itself.
   if (process.platform === "linux") await delivery(work, watch, join(added.own.at, "A course from someone else.slide-course.zip"));
   await step("no network request left the program in any of these runs: the proxy they were all given was asked for nothing, and the engine's own record of every run that was left to end holds none", async () => {
-    const seen = records.map(record => ({ record, ...(existsSync(record) ? readNetLog(record) : { events: 0, network: [], addresses: [] }) }));
+    const seen = await Promise.all(records.map(async record => ({ record, ...(await recordOf(record, stopped.has(record))) })));
     same([seen.flatMap(one => one.network), seen.flatMap(one => one.addresses), watch.asked], [[], [], []], "no request, no search for a proxy, no name looked up, no connection, and nothing asked of the proxy");
     // An empty record would pass for a quiet one. Only a run that was stopped dead may leave one, and the proxy alone speaks for it.
     const empty = seen.filter(one => !one.events);

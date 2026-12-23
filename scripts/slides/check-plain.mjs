@@ -154,7 +154,8 @@ console.log("The builder's own look, with no other style sheet");
     };
   });
   same(look.root, { "font-family": '"Google Sans Flex", "Segoe UI", system-ui, sans-serif', "font-size": "16px", "line-height": "24.8px", color: "rgb(18, 40, 58)" }, "the builder sets its own typeface, text size and color");
-  same(look.heading, { "font-size": "47.52px", "font-weight": "600", color: "rgb(0, 38, 62)" }, "a screen's heading is drawn as the websites draw it");
+  same(look.heading, { "font-size": "33.6px", "font-weight": "600", color: "rgb(255, 255, 255)" }, "the list's heading is white, on the bar every screen starts with where the builder has the window to itself");
+  same(await page.evaluate(() => { const bar = getComputedStyle(document.querySelector(".sb-head")); return [bar.borderImageSource.includes("rgb(0, 56, 101)"), bar.borderImageSource.includes("rgb(120, 190, 33)")]; }), [true, true], "that bar is navy with the header's green line under it");
   same(look.button, { "border-top-left-radius": "999px", "min-height": "44px", "font-weight": "600", "font-family": look.root["font-family"], "font-size": "16px", cursor: "pointer" }, "a button is round, 44 pixels high, in the builder's typeface");
   same(look.send, { "background-color": "rgb(56, 103, 22)", color: "rgb(255, 255, 255)" }, "the button that sends a form is green with white words");
   same(look.field, { "border-top-left-radius": "999px", "min-height": "44px", "border-top-width": "1px", "background-color": "rgb(255, 255, 255)", "font-size": "16px" }, "a field has an edge, a white face and the builder's text size");
@@ -168,7 +169,8 @@ console.log("The builder's own look, with no other style sheet");
     const box = selector => { const b = document.querySelector(selector).getBoundingClientRect(); return [Math.round(b.width), Math.round(b.height)]; };
     return { editor: box("#slide-builder")[0], map: box(".sb-map")[0], side: box(".sb-side")[0], stage: box(".sb-canvas-stage"), check: box('.sb-slide-row input[type="checkbox"]') };
   });
-  same(drawn, { editor: 1440, map: 304, side: 400, stage: [656, 369], check: [18, 18] }, "the editor measures as it does on the websites at 1440 wide");
+  same(drawn, { editor: 1440, map: 302, side: 360, stage: [694, 390], check: [24, 24] }, "the slide has nearly half of a window 1440 wide, and a slide's check box is large enough to press");
+  same(await page.evaluate(() => [document.documentElement.scrollHeight, innerHeight]), [900, 900], "the editor takes exactly the window, so the slide stays in sight as the map and the tabs scroll");
   ok(await page.frameLocator(".sb-canvas-stage iframe").locator("#frame").getByText("Welcome to the example course").count(), "the canvas draws the slide as learners see it");
   same(problems, [], "the page reports nothing wrong and every file it asks for is there");
   await context.close();
@@ -241,6 +243,12 @@ console.log("What the marks and the narrow columns leave to be read");
   await page.frameLocator(".sb-preview-area iframe").locator("main h1, main h2").first().waitFor({ timeout: 30000 });
   const top = await page.evaluate(() => Math.round(document.querySelector("[data-preview-frame]").getBoundingClientRect().top + window.scrollY));
   ok(top <= 440, `the course in the preview starts in the upper half of the window (${top} pixels down)`);
+  // Going back does not lose the place: the editor opens at the slide the preview was at.
+  const slide = await page.locator("[data-start] option").nth(2).evaluate(option => ({ id: option.value, title: option.textContent.replace(/^\d+\. /, "") }));
+  await page.locator("[data-start]").selectOption(slide.id);
+  await page.locator(".sb-back .sb-place").click();
+  await page.locator(".sb-editor").waitFor();
+  same([await page.locator(".sb-slide-heading").innerText(), await page.locator('[data-slide-button][aria-current="true"]').getAttribute("data-slide-button")], [`Slide: ${slide.title}`, slide.id], "back from the preview, the editor is at the slide the preview was at");
   await context.close();
 
   // A course with no picture yet says where one is added, and the way there is a button.
@@ -292,7 +300,7 @@ console.log("Every screen at 200% zoom, and with text alone twice as large");
   await zoomed.context.close();
 
   const large = await open("", { text: 32 });
-  same(await large.page.evaluate(() => getComputedStyle(document.querySelector("#slide-builder p")).fontSize), "37.76px", "text follows the size the person set in the browser");
+  same(await large.page.evaluate(() => getComputedStyle(document.querySelector("#slide-builder p")).fontSize), "33.6px", "text follows the size the person set in the browser");
   await everyScreen(large.page, async name => {
     await large.page.mouse.move(0, 0);
     await large.page.waitForTimeout(300);
@@ -526,6 +534,11 @@ console.log("What was done is said in sight");
   same([await folder.page.locator("[data-publish-status]").innerText(), await folder.page.locator(".sb-publish ul.sb-problem li").allInnerTexts(), await folder.page.locator("[data-version]").count(), await folder.page.locator("[data-published-folder]").count()],
     ["Version 2 is kept, but its files could not all be written.", ["The disk is full. <b>Free some room</b> & publish again."], 2, 0], "a version whose files could not all be written is listed, and says what to do");
   await runAxe(folder.page, "the Publish dialog when the files could not all be written");
+  await folder.page.locator("[data-publish]").click();
+  await folder.page.waitForFunction(() => document.querySelector("[data-publish-status]")?.textContent === "The course was not published.");
+  same((await folder.page.locator('.sb-publish [role="status"]').innerText()).replace(/\n+/g, "\n"), "The course was not published.\nSlide 3 names the picture <b>harbor.png</b>, which is not there.", "a course that is not published says why where a screen reader hears it, and not to try the same again");
+  same(await folder.page.locator("[data-version]").count(), 2, "and no version was added");
+  await runAxe(folder.page, "the Publish dialog when the course was not published");
   same(folder.problems, [], "the page reports nothing wrong");
   await folder.context.close();
 

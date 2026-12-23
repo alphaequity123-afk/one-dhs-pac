@@ -34,8 +34,7 @@ export type WebOptions = {
 export function webAddress(place: Place): string {
   if (place.screen === "list") return BASE;
   const course = `${BASE}/${encodeURIComponent(place.course)}`;
-  if (place.screen === "editor") return course;
-  return `${course}/preview${place.slide ? `?slide=${encodeURIComponent(place.slide)}` : ""}`;
+  return `${course}${place.screen === "preview" ? "/preview" : ""}${place.slide ? `?slide=${encodeURIComponent(place.slide)}` : ""}`;
 }
 
 export type WebHost = SlideHost & {

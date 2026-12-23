@@ -396,6 +396,8 @@ the view as `window.slideBuilderPreview()` whenever it is given them (`PreviewGi
   of it, or all of its width where the window is low. The learner's page keeps its 1280 by 800 and is laid out for it.
   Where even its width would come out at under 55 percent, it keeps its size and scrolls inside its own area.
 - **View:** slide view or reading view. **Start at:** any slide.
+- **Back to the editor** opens the slide the preview was opened at, or the one chosen under Start at since
+  (`?slide=<slide id>` on the editor's address).
 - A preview keeps the place and the viewed slides in memory only: nothing is written to the browser's storage, so it
   never changes a learner's saved place or settings, and it never reaches a learning system.
 

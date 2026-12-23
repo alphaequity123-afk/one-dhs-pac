@@ -626,6 +626,8 @@ export const WORDS = {
     publishing: "Publishing…",
     published: (n: number) => `Version ${n} is published. It will not change; publishing again makes a new version.`,
     failed: "The course was not published. Try again in a moment.",
+    /** Followed by the reasons. */
+    refused: "The course was not published.",
     versions: "Published versions",
     none: "No versions yet.",
     version: (n: number, slides: number, when: string) => `Version ${n}: ${slides === 1 ? "1 slide" : `${slides} slides`}, published ${when}`,

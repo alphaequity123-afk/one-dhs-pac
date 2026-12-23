@@ -497,27 +497,46 @@ export function describePath(file: unknown, path: readonly PropertyKey[]): { whe
   return { where: parts.length ? parts.join(", ") : "The course", field: field.join(".") };
 }
 
+const KINDS: Record<string, string> = { string: "words", number: "a number", int: "a whole number", boolean: "true or false", array: "a list", object: "a group of fields" };
+
+/** What is wrong, in a plain sentence, wherever the format above gives no sentence of its own. */
+function plainly(issue: z.core.$ZodRawIssue): string {
+  const count = (n: unknown, one: string, many: string) => `${Number(n).toLocaleString("en-US")} ${Number(n) === 1 ? one : many}`;
+  switch (issue.code) {
+    case "invalid_type": return issue.input === undefined ? "This is missing." : `This must be ${KINDS[issue.expected] ?? "of another kind"}.`;
+    case "too_small":
+      return issue.origin === "string" ? `This needs at least ${count(issue.minimum, "character", "characters")}.`
+        : issue.origin === "array" ? `This needs at least ${count(issue.minimum, "entry", "entries")}.`
+        : `This must be ${issue.inclusive === false ? "more than" : "at least"} ${issue.minimum}.`;
+    case "too_big":
+      return issue.origin === "string" ? `This can have at most ${count(issue.maximum, "character", "characters")}.`
+        : issue.origin === "array" ? `This can have at most ${count(issue.maximum, "entry", "entries")}.`
+        : `This must be ${issue.inclusive === false ? "less than" : "at most"} ${issue.maximum}.`;
+    case "invalid_value": return issue.values.length === 1 ? `This can only be ${String(issue.values[0])}.` : `This must be one of these: ${issue.values.map(String).join(", ")}.`;
+    case "unrecognized_keys": return `${issue.keys.map(key => `"${key}"`).join(", ")} ${issue.keys.length === 1 ? "is not a field" : "are not fields"} of the slide course format.`;
+    case "invalid_union": return "This is not one of the forms the format allows here.";
+    default: return "This does not fit the slide course format.";
+  }
+}
+
 /** One message for each problem. */
 function messages(file: unknown, issues: readonly z.core.$ZodIssue[]): string[] {
   return issues.map(issue => {
     const { where, field } = describePath(file, issue.path);
-    let message = issue.message;
-    if (issue.code === "unrecognized_keys") message = `${issue.keys.map(key => `"${key}"`).join(", ")} ${issue.keys.length === 1 ? "is not a field" : "are not fields"} of the slide course format.`;
-    if (issue.code === "invalid_union" && issue.path.length && issue.path.at(-1) !== undefined) message = `This is not one of the forms the format allows here.`;
-    return `${where}: ${field && issue.code !== "custom" ? `${field}: ` : ""}${message}`;
+    return `${where}: ${field && issue.code !== "custom" ? `${field}: ` : ""}${issue.message}`;
   });
 }
 
 /** Checks a whole slide course file. The file comes back unchanged when it fits; otherwise every problem is listed. */
 export function checkSlideFile(value: unknown): { ok: true; file: SlideCourseFile } | { ok: false; problems: string[] } {
-  const result = slideCourseFile.safeParse(value);
+  const result = slideCourseFile.safeParse(value, { error: plainly });
   if (result.success) return { ok: true, file: result.data as SlideCourseFile };
   return { ok: false, problems: messages(value, result.error.issues) };
 }
 
 /** Checks a course on its own, as the editor holds it. */
 export function checkSlideCourse(value: unknown): { ok: true; course: SlideCourse } | { ok: false; problems: string[] } {
-  const result = slideCourse.safeParse(value);
+  const result = slideCourse.safeParse(value, { error: plainly });
   if (result.success) return { ok: true, course: result.data };
   return { ok: false, problems: messages({ course: value }, result.error.issues.map(issue => ({ ...issue, path: ["course", ...issue.path] }))) };
 }

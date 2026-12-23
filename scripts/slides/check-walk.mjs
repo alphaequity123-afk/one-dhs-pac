@@ -306,7 +306,7 @@ try {
   ok(true, "Preview: opens at the slide being edited");
   await tabTo(page, "[data-size]:checked");
   for (let i = 0; i < 6 && (await page.evaluate(() => document.activeElement?.getAttribute("data-size"))) !== "phone"; i++) await page.keyboard.press("ArrowRight");
-  await page.waitForFunction(() => document.querySelector("[data-preview-frame]")?.offsetWidth === 390);
+  await page.waitForFunction(() => document.querySelector("[data-preview-frame]")?.clientWidth === 390);
   await frame().locator(`[data-slide="${fourth}"]`).first().waitFor();
   ok(true, "Preview: the phone size opens at the same slide");
   await noViolations(page, "the preview page");
@@ -431,7 +431,7 @@ try {
     await editor.waitForTimeout(600);
     await shot(editor, "08-preview-desktop");
     await editor.locator('[data-size="phone"]').check();
-    await editor.waitForFunction(() => document.querySelector("[data-preview-frame]")?.offsetWidth === 390);
+    await editor.waitForFunction(() => document.querySelector("[data-preview-frame]")?.clientWidth === 390);
     await editor.frameLocator("[data-preview-frame]").locator(`[data-slide="${s2.id}"]`).first().waitFor();
     await editor.waitForTimeout(600);
     await shot(editor, "09-preview-phone");
