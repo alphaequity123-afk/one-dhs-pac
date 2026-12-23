@@ -6,6 +6,7 @@ import { unitId } from "@/lib/unit";
 import { zoneIdentityToken } from "./lib/zone-identity";
 import { suppliedByOriginal } from "./lib/dsd-zone";
 import { contentSecurityPolicyReportOnly } from "./lib/security-headers";
+import { originalOrigin, originalPage, wantsOriginalPage } from "./lib/original-pages";
 
 /**
  * Marks every request that passes through this front door. Pages this app does not own are fetched from the
@@ -23,7 +24,7 @@ export async function proxy(request: NextRequest) {
 /** What a review copy (REVIEW_COPY=1, lib/db.ts) may still ask of the original application: Ask's voice and export. */
 const REVIEW_COPY_MAY_SEND = /^\/api\/ask\/(read-aloud|voice|transcribe|export)(\/|$)/;
 
-async function route(request: NextRequest) {
+async function route(request: NextRequest): Promise<Response> {
   // A review copy saves nothing, so it does not pass a submission on to the original application either.
   if (process.env.REVIEW_COPY === "1" && request.method !== "GET" && request.method !== "HEAD"
     && suppliedByOriginal(request.nextUrl.pathname) && !REVIEW_COPY_MAY_SEND.test(request.nextUrl.pathname)) {
@@ -96,6 +97,12 @@ async function route(request: NextRequest) {
   if (process.env.ZONE_AUTH === "google" && process.env.DHS_DSD_ZONE_ORIGIN) {
     headers.delete("x-serverless-authorization");
     headers.set("x-serverless-authorization", `Bearer ${await zoneIdentityToken(process.env.DHS_DSD_ZONE_ORIGIN)}`);
+  }
+  // On a review copy, a page the original application supplies comes back in this copy's look (lib/original-pages.ts).
+  if (process.env.REVIEW_COPY === "1" && wantsOriginalPage(request.method, request.nextUrl.pathname, request.headers)) {
+    const origin = originalOrigin([request.nextUrl.host, headers.get("host"), headers.get("x-forwarded-host")]);
+    const page = origin && await originalPage({ url: new URL(request.nextUrl.href), headers, signal: request.signal }, origin);
+    if (page) return page;
   }
   // Read the division origin at runtime even if the build had no zone rewrites.
   if (request.method === "POST" && request.nextUrl.pathname === "/api/ask/read-aloud" && unitId() === "dsd") {
