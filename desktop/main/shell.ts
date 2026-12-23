@@ -18,7 +18,8 @@ import type { BridgeEvent } from "../shared/bridge";
 import type { PageResult, Step } from "../shared/self-check";
 import { readNetRecord, type NetRecord } from "./net-record";
 import { makeReport, networkStep, placesIn, readPageResult, readyFolder, selfCheckAsked, TIME_LIMIT, writeReport, type Places } from "./self-check";
-import { settingsFile, type WindowPlace } from "./settings";
+import { settingsFile } from "./settings";
+import { placeToAsk, placeToKeep } from "./window-place";
 
 /** The kinds of file a system window offers, as Electron takes them. */
 export type Offered = { name: string; extensions: string[] }[];
@@ -291,11 +292,10 @@ async function start(): Promise<Made | undefined> {
     contents.on("will-attach-webview", event => event.preventDefault());
   });
 
-  // The window, where and as large as it was left, if that place is still on a screen.
-  const kept = settings.get().window;
-  const onScreen = (at: WindowPlace) => at.x !== undefined && at.y !== undefined && screen.getAllDisplays().some(({ workArea }) => at.x! < workArea.x + workArea.width - 80 && at.x! + at.width > workArea.x + 80 && at.y! >= workArea.y - 10 && at.y! < workArea.y + workArea.height - 80);
+  // The window, where and as large as it was left (window-place.ts).
+  const kept = settings.get().window, asked = placeToAsk(kept, screen.getAllDisplays().map(({ workArea }) => workArea), screen.getPrimaryDisplay().workArea);
   window = new BrowserWindow({
-    width: kept?.width ?? 1280, height: kept?.height ?? 860, ...(kept && onScreen(kept) ? { x: kept.x, y: kept.y } : {}),
+    ...asked,
     minWidth: 480, minHeight: 360, show: false, title: program.name, backgroundColor: "#ffffff",
     // Windows draws an .ico best, in the title bar and on the taskbar; the installed program file itself is left as it came.
     icon: join(__dirname, process.platform === "win32" ? "icon.ico" : "icon.png"),
@@ -305,13 +305,16 @@ async function start(): Promise<Made | undefined> {
     },
   });
   const own = window;
+  // A place given to a new window makes it larger than asked where Windows draws at 225 percent; asked again, it is right.
+  own.setBounds(asked);
+  const made = own.getNormalBounds();
   if (kept?.maximized && !check) own.maximize();
   const zoom = (factor: number) => { own.webContents.setZoomFactor(factor); void settings.set({ zoom: factor }); };
   const step = (by: number) => { const now = own.webContents.getZoomFactor(), at = ZOOMS.reduce((best, value, index) => Math.abs(value - now) < Math.abs(ZOOMS[best] - now) ? index : best, 0); zoom(ZOOMS[Math.min(ZOOMS.length - 1, Math.max(0, at + by))]); };
   own.webContents.on("did-finish-load", () => own.webContents.setZoomFactor(settings.get().zoom ?? 1));
   // A self-check never shows the window; if anything showed it, the check says so and does not pass.
   if (check) own.on("show", () => { check.shown = true; }); else own.once("ready-to-show", () => own.show());
-  const keepPlace = () => { if (own.isDestroyed() || own.isMinimized() || own.isFullScreen()) return; const { x, y, width, height } = own.getNormalBounds(); void settings.set({ window: { x, y, width, height, ...(own.isMaximized() ? { maximized: true } : {}) } }); };
+  const keepPlace = () => { if (own.isDestroyed() || own.isMinimized() || own.isFullScreen()) return; void settings.set({ window: { ...placeToKeep(asked, made, own.getNormalBounds()), ...(own.isMaximized() ? { maximized: true } : {}) } }); };
   let placing: NodeJS.Timeout | undefined;
   for (const change of ["resize", "move", "maximize", "unmaximize"] as const) own.on(change as "resize", () => { clearTimeout(placing); placing = setTimeout(keepPlace, 400); });
   // Closing waits for the page to keep the open course. A page that does not answer does not hold the window open for
