@@ -1,0 +1,49 @@
+# Review branch only, never merged: runs both applications on a throwaway database and photographs the changed pages.
+name: Look at the changed pages
+on:
+  push:
+    branches: [claude/lean-look-dhsstyle]
+permissions:
+  contents: read
+jobs:
+  look:
+    strategy:
+      fail-fast: false
+      matrix:
+        unit: [dsd]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env: { POSTGRES_PASSWORD: throwaway, POSTGRES_DB: pac }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      PAC_UNIT: ${{ matrix.unit }}
+      DATABASE_URL: postgres://postgres:throwaway@localhost:5432/pac
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run kb:build
+      - run: npm run build
+      - run: node scripts/essentials/runtime.mjs
+      - name: Prepare the throwaway database as a release does
+        # A new database lacks a few owner-published items, which stops the last step (kb:blocks) after its work is done.
+        run: npm run deploy:prepare || npm run kb:embed -- --check-only || true
+      - run: node scripts/workforce/load.ts || true
+      - run: npm install --no-save playwright-core
+      - name: Start and look
+        run: |
+          export SESSION_SECRET=$(openssl rand -hex 24) OWNER_PASSWORD=$(openssl rand -hex 12)
+          (cd output/runtime && PORT=3000 HOSTNAME=127.0.0.1 REVIEW_COPY=1 node .next/standalone/server.js > ../../server.log 2>&1 &)
+          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:3000/ask && break; sleep 2; done
+          node scripts/look/look.mjs || code=$?
+          tail -c 6000 server.log
+          exit ${code:-0}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "look-${{ matrix.unit }}", path: look, retention-days: 14 }
