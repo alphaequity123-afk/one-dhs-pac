@@ -1,0 +1,18 @@
+{
+  "slides": {
+    "commit": "e76e8dcdfdfee5de1c83c77b176266643a6f76bf",
+    "payload": "slide-builder-app-0.1.0.zip",
+    "payloadHash": "165dbb92862a2f86d3cc69871855c37d575ad56a22c7c2a734470969f6b9b768",
+    "installHash": "4dbf7bb0e198e4af20da89f81492e82acb6c59bed68629db71064c3b7494f769",
+    "uninstallHash": "e57bf347a66eb4f84e4005f2f4d9f1a5ad5ac5c7bb2c0b888a5165444ed6528e",
+    "course": "equity-analysis-toolkit.slide-course.zip",
+    "courseHash": "3d319b9eaea1b7141f4985cbd8694841a1af555b4e4395662bac279fbadd4e3e"
+  },
+  "courses": {
+    "commit": "5cd2ed63fb03b5444dd486eab51cd7a7a1375e01",
+    "payload": "course-builder-app-0.1.0.zip",
+    "payloadHash": "77bbe4e2068eea9bbf32d622925e258e46b7a6cffe0a7e1ed22b49352fbc3f58",
+    "installHash": "68c76cef53bc86bb2a50cfce6a7e551c022256f0daad08f053f04340ce7a0407",
+    "uninstallHash": "e33ee85b382ff905098618a554c15c4ecc7b493720bd04e714e8db49c9392f70"
+  }
+}

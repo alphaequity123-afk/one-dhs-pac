@@ -24,7 +24,7 @@ To install
      A PowerShell window opens in that folder.
   3. Copy this line, paste it into the PowerShell window, and press Enter:
 
-powershell -NoProfile -ExecutionPolicy Bypass -File ".\install-slide-builder.ps1" -Payload ".\slide-builder-app-0.1.0.zip" -PayloadSha256 "d03ea8d337929dc569805e3e839b15008f535ed106daad2c90547fc1c7baaa23"
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\install-slide-builder.ps1" -Payload ".\slide-builder-app-0.1.0.zip" -PayloadSha256 "165dbb92862a2f86d3cc69871855c37d575ad56a22c7c2a734470969f6b9b768"
 
   4. Read what it prints. It ends by saying that Slide Builder 0.1.0 is installed, and where.
   5. Start Slide Builder from its shortcut on the Desktop or in the Start menu.

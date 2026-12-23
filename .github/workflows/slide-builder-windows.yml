@@ -11,7 +11,7 @@ concurrency:
   group: slide-builder-on-windows
   cancel-in-progress: true
 env:
-  SOURCE: d1b58d2d1708b7a6be0117d00835c92d2c31bbbd
+  SOURCE: 4a323fe4e23f3922933f92f9cab271ae0d32f303
 jobs:
   install:
     name: Install, open, update, remove
@@ -28,6 +28,36 @@ jobs:
       - name: The whole install, as on a person's computer
         shell: powershell
         run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\try-install.ps1 -Commit $env:GITHUB_SHA; exit $LASTEXITCODE
+  both:
+    name: Both programs, where the earlier Course Builder is in use
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - name: A screen of a usual size
+        shell: powershell
+        run: |
+          try { Set-DisplayResolution -Width 1920 -Height 1080 -Force -ErrorAction Stop; Start-Sleep -Seconds 2 } catch { "The screen stays as it is: $_" }
+          Get-CimInstance Win32_VideoController | Select-Object CurrentHorizontalResolution, CurrentVerticalResolution | Format-List | Out-String
+      - name: The install and the update, as on a person's computer
+        shell: powershell
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\try-both.ps1; exit $LASTEXITCODE
+  line:
+    name: The one line a person can paste
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - name: A screen of a usual size
+        shell: powershell
+        run: |
+          try { Set-DisplayResolution -Width 1920 -Height 1080 -Force -ErrorAction Stop; Start-Sleep -Seconds 2 } catch { "The screen stays as it is: $_" }
+          Get-CimInstance Win32_VideoController | Select-Object CurrentHorizontalResolution, CurrentVerticalResolution | Format-List | Out-String
+      - name: The line, pasted three times
+        shell: powershell
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\try-line.ps1; exit $LASTEXITCODE
   tests:
     name: ${{ matrix.part }}
     runs-on: windows-latest

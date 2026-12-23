@@ -7,6 +7,7 @@
 #   6 window    Opens Slide Builder the ordinary way, takes a picture of that window only, and closes it the ordinary way.
 #   7 after     Says what is there now, and removes the throwaway folders this script made.
 # -Only before  does the first part and nothing else.
+# -Leave        leaves Slide Builder open at the end, for the person at this computer.
 param(
   [string] $Commit = '',
   [string] $PayloadName = '',
@@ -15,7 +16,8 @@ param(
   [string] $UninstallHash = '',
   [string] $CourseName = '',
   [string] $CourseHash = '',
-  [string] $Only = ''
+  [string] $Only = '',
+  [switch] $Leave
 )
 $ErrorActionPreference = 'Stop'
 $name = 'Slide Builder'
@@ -196,10 +198,13 @@ else {
     $out.Dispose()
     $bmp.Dispose()
   }
-  $win.CloseMainWindow() | Out-Null
-  $gone = $false
-  for ($i = 0; $i -lt 50; $i++) { Start-Sleep -Milliseconds 500; if (-not (Test-Open)) { $gone = $true; break } }
-  "closed the ordinary way, and every process ended: $gone"
+  if ($Leave) { 'left open' }
+  else {
+    $win.CloseMainWindow() | Out-Null
+    $gone = $false
+    for ($i = 0; $i -lt 50; $i++) { Start-Sleep -Milliseconds 500; if (-not (Test-Open)) { $gone = $true; break } }
+    "closed the ordinary way, and every process ended: $gone"
+  }
 }
 
 # ---- 7 after --------------------------------------------------------------------------------------------------------
