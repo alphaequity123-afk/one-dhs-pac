@@ -105,7 +105,9 @@ describe("Slide Builder's Windows scripts, made from Course Builder's", () => {
   it.skipIf(!existsSync(join(slides.folder, "main/main.ts")))("the uninstall script looks for copies put aside where the main process puts them", () => {
     const folder = /\$notKept = Join-Path -Path \$data -ChildPath "([^"]+)"/.exec(read(UNINSTALL))?.[1];
     expect(folder).toBeTruthy();
-    const main = readdirSync(join(slides.folder, "main")).filter(name => name.endsWith(".ts")).map(name => readFileSync(join(slides.folder, "main", name), "utf8")).join("\n");
+    // The folder's name is in Slide Builder's own main process, or in the shell it runs on with Course Builder (main/shell.ts).
+    const named = readdirSync(join(slides.folder, "main")).filter(name => name.endsWith(".ts")).map(name => join(slides.folder, "main", name));
+    const main = [...named, join(desktop, "main/shell.ts")].map(file => readFileSync(file, "utf8")).join("\n");
     expect(main, `Slide Builder's main process must keep copies put aside in "${folder}" in its own data folder, or uninstall-course-builder.ps1's last lines must be changed for Slide Builder (desktop/scripts/windows-made.ts)`).toContain(`"${folder}"`);
   });
 });

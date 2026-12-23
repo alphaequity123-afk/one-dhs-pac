@@ -83,9 +83,18 @@ export type Done = { ok: true } | { ok: false; problem: string };
 /** "canceled": the host asked the person first, and they said no. */
 export type Removed = Done | { ok: false; canceled: true };
 
+/** A course file opened as a new course; why it was not, in plain sentences; or that the person chose no file. */
+export type FileOpened = { ok: true; course: ListedCourse } | { ok: false; problems: string[] } | { ok: false; canceled: true };
+
 export type SlideCourses = {
   list(): Promise<Listed>;
   start(how: Start): Promise<Started>;
+  /**
+   * Opens a course file as a new course, where the host shows the system's own window for choosing it, reads it and
+   * checks it: the page never holds the file. A host without this is handed what a field in the page read
+   * (`start: "file"`).
+   */
+  openFile?(): Promise<FileOpened>;
   /**
    * Deletes a course. Where the host can bring a course back (`restore`), it stays in `deleted` until it is
    * restored, and nothing is asked. Where it cannot, the course is gone for good: the host asks the person first, in
@@ -249,14 +258,16 @@ export type OpenWork = {
 // ---------------------------------------------------------------------------------------------------------------
 
 /**
- * Two sentences that say where work is kept, which a website and an application say differently. A host gives its
- * own where the builder's (written for the website: "on the server", "this browser") would be wrong.
+ * Words a website and an application say differently: where work is kept, and what the builder is called. A host gives
+ * its own where the builder's (written for the website: "on the server", "this browser") would be wrong.
  */
 export type HostWords = {
   /** Announced when keeping works again after it failed. */
   keptAgain?: string;
   /** Said when changes put aside on an earlier visit are offered back. */
   asideBody?: string;
+  /** What the builder is called: at the top of the list, and in the page's title. */
+  product?: string;
 };
 
 export type SlideHost = {
