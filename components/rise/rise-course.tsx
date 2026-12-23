@@ -24,12 +24,12 @@ const tracked = (course: RiseNavCourse) => course.lessons.filter(lesson => lesso
 const minutes = (count: number) => `${count} ${count === 1 ? "minute" : "minutes"}`;
 
 function LessonList({ course, progress, current, detail = false }: { course: RiseNavCourse; progress: RiseProgress; current?: string; detail?: boolean }) {
-  return <ol className="rise-lessons">{course.lessons.map((lesson, index) => <li key={lesson.id}>
+  return <ol className="rise-lessons">{course.lessons.map((lesson, index) => <li key={lesson.id} className={detail && lesson.summary ? "link-detail" : undefined}>
     <Link href={lesson.href} aria-current={lesson.id === current ? "page" : undefined}>
       <span className="rise-lessons-title"><span className="rise-lessons-n">{index + 1}.</span> {lesson.title}</span>
       <span className="rise-state" data-state={lesson.tracked ? lessonState(progress, lesson.id) : "reading"}>{lesson.tracked ? LESSON_STATE_WORDS[lessonState(progress, lesson.id)] : "Reading"}</span>
     </Link>
-    {detail && lesson.summary ? <details className="rise-lessons-more"><summary>About this lesson</summary><p className="rise-lessons-sum">{lesson.summary}</p></details> : null}
+    {detail && lesson.summary ? <details><summary><span className="visually-hidden">More about {lesson.title}</span></summary><p>{lesson.summary}</p></details> : null}
   </li>)}</ol>;
 }
 

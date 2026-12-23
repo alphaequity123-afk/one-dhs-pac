@@ -25,8 +25,8 @@
   --dhs-page-text: #333;
   --dhs-page-rule: #d5dde3;
   --dhs-page-font: "Open Sans", "Segoe UI", Arial, sans-serif;
-  --dhs-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M4 1h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3Zm4.6 4v3.6H5v2.8h3.6V15h2.8v-3.6H15V8.6h-3.6V5Z'/%3E%3C/svg%3E");
-  --dhs-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M4 1h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3Zm1 7.6v2.8h10V8.6Z'/%3E%3C/svg%3E");
+  --dhs-plus: url("/dhs-style/plus.svg");
+  --dhs-minus: url("/dhs-style/minus.svg");
 }
 
 @layer dhs-style {
@@ -40,24 +40,34 @@
       --r-shadow: 0 1px 3px rgba(0, 38, 62, .08) !important;
     }
     body[data-view] { --blue: #003865 !important; }
+    main :is(.equity-zone, .home-zone, .home-equity-bar, .equity-bar), #rz-shell { background: #fff !important; }
+    #rz-side { border-inline-end: 1px solid var(--dhs-page-rule) !important; }
+    /* Page headers keep today's blue button. */
+    body[data-view] :is(.program-hero, .banner) { --blue: #005ea5 !important; }
+    main .ask-panel { border: 1px solid var(--dhs-page-rule) !important; }
 
-    /* Words in Open Sans, as on the DHS page. Headings and page headers keep the One DSD type. */
-    main { font-family: var(--dhs-page-font) !important; }
-    main :is(h1, h2, h3, h4, .eyebrow), main :is(.program-hero, .banner, .pac-band, .cover, .rz-cover-hero, .pac-banner) { font-family: var(--r-font, DSD, "Google Sans Flex", Arial, sans-serif) !important; }
+    /* Words in Open Sans, as on the DHS page. Headings, page headers and the cultural briefs keep the One DSD type. */
+    body { --dhs-heading-font: var(--r-font, DSD, "Google Sans Flex", Arial, sans-serif); }
+    body.pac { --dhs-heading-font: ToolkitSans, Arial, sans-serif; }
+    main:not(:has(.briefhero, .chapters, .pilot)),
+    main:not(:has(.briefhero, .chapters, .pilot)) :is(p, li, dd, dt, td, th, caption, label, legend, summary, button, input, select, textarea, figcaption):not([data-cultural-brief] *) { font-family: var(--dhs-page-font) !important; }
+    main:not(:has(.briefhero, .chapters, .pilot)) :is(h1, h2, h3, h4, .eyebrow, [data-cultural-brief]):not(#a#a),
+    main:not(:has(.briefhero, .chapters, .pilot)) :is(.program-hero, .banner, .pac-band, .cover, .rz-cover-hero, .rz-hero-copy, .pac-banner):not(#a#a),
+    main:not(:has(.briefhero, .chapters, .pilot)) :is(.program-hero, .banner, .pac-band, .cover, .rz-cover-hero, .rz-hero-copy, .pac-banner) :is(p, li, button, summary, a):not(#a#a) { font-family: var(--dhs-heading-font) !important; }
 
     /* ---------- Links ---------- */
-    main :is(p, li, dd, td, .rows, .crumbs, .goal-rows) a:not([class*="button"], .primary, .tool, .chip-button, .rise-pill, .choice, [data-cultural-brief] *) {
+    main :is(p, li, dd, td, .rows, .crumbs, .goal-rows) a:not([class*="button"], .primary, .tool, .chip-button, .rise-pill, .choice, [aria-current], [data-cultural-brief] *, .dhs-menu *) {
       color: var(--dhs-page-navy) !important;
       text-decoration-line: underline !important;
       text-decoration-color: currentColor !important;
       text-decoration-thickness: 1px !important;
       text-underline-offset: .18em !important;
     }
-    main :is(p, li, dd, td, .rows, .crumbs, .goal-rows) a:not([class*="button"], .primary, .tool, .chip-button, .rise-pill, .choice, [data-cultural-brief] *):hover { text-decoration-thickness: 2px !important; }
+    main :is(p, li, dd, td, .rows, .crumbs, .goal-rows) a:not([class*="button"], .primary, .tool, .chip-button, .rise-pill, .choice, [aria-current], [data-cultural-brief] *, .dhs-menu *):hover { text-decoration-thickness: 2px !important; }
     main .primary:hover { background: var(--dhs-page-navy-deep) !important; }
 
     /* ---------- Plus-sign sections ---------- */
-    main details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) {
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) {
       background: #fff !important;
       border: 0 !important;
       border-radius: 0 !important;
@@ -65,7 +75,7 @@
       padding: 0 !important;
       margin-block: .35rem !important;
     }
-    main details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary {
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary {
       display: block !important;
       position: relative !important;
       box-sizing: border-box !important;
@@ -85,10 +95,10 @@
       text-decoration: underline 1px !important;
       text-underline-offset: .18em !important;
     }
-    main details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary::-webkit-details-marker { display: none !important; }
-    main details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary::marker { content: "" !important; }
-    main details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary::after { content: none !important; }
-    main details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary::before {
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary::-webkit-details-marker { display: none !important; }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary::marker { content: "" !important; }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary::after { content: none !important; }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary::before {
       content: "" !important;
       display: block !important;
       position: absolute !important;
@@ -102,23 +112,27 @@
       -webkit-mask: var(--dhs-plus) center / contain no-repeat !important;
       mask: var(--dhs-plus) center / contain no-repeat !important;
     }
-    main details[open]:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary::before { -webkit-mask-image: var(--dhs-minus) !important; mask-image: var(--dhs-minus) !important; }
-    main details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary:hover { text-decoration-thickness: 2px !important; }
-    main details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary :is(h2, h3, h4, strong, span) { color: inherit !important; }
-    main details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary :is(h2, h3, h4) { display: inline !important; margin: 0 !important; padding: 0 !important; border: 0 !important; font-size: 1.1875rem !important; }
-    main details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary)::details-content { box-sizing: border-box; padding-inline-start: 2rem; }
-    main details[open]:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) { padding-bottom: .75rem !important; }
+    :is(main, [aria-label="Improve this application"]) details[open]:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary::before { -webkit-mask-image: var(--dhs-minus) !important; mask-image: var(--dhs-minus) !important; }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary:hover { text-decoration-thickness: 2px !important; }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary :is(h2, h3, h4, strong, span) { color: inherit !important; }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary :is(h2, h3, h4) { display: inline !important; margin: 0 !important; padding: 0 !important; border: 0 !important; font-size: 1.1875rem !important; }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary)::details-content { box-sizing: border-box; padding-inline-start: 2rem; }
+    :is(main, [aria-label="Improve this application"]) details[open]:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) { padding-bottom: .75rem !important; }
 
     /* A link with its description behind a plus sign (components/link-detail.tsx, lib/essentials/goals-band.ts). */
-    main .link-detail { position: relative !important; padding: .55rem .25rem .55rem 2rem !important; border: 0 !important; background: #fff !important; list-style: none !important; }
-    main .link-detail::before, main .link-detail::after { content: none !important; }
-    main .link-detail > a { display: inline-block !important; padding: .15rem 0 !important; min-height: 1.75rem; }
-    main .link-detail > details { margin: 0 !important; padding: 0 !important; }
-    main .link-detail > details > summary { position: absolute !important; inset: .5rem auto auto 0 !important; width: 1.75rem !important; height: 1.9rem !important; min-height: 0 !important; padding: 0 !important; }
-    main .link-detail > details > summary::before { inset: .42rem auto auto .25rem !important; }
-    main .link-detail > details::details-content { padding-inline-start: 0; }
-    main .link-detail > details p { margin: .15rem 0 .35rem !important; padding: 0 !important; max-width: 70ch; color: var(--dhs-page-text) !important; }
-    main .link-detail .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    main .link-detail.link-detail.link-detail { position: relative !important; padding: .55rem .25rem .55rem 2rem !important; border: 0 !important; background: #fff !important; list-style: none !important; }
+    main .link-detail.link-detail.link-detail::before, main .link-detail.link-detail.link-detail::after { content: none !important; }
+    main .link-detail.link-detail.link-detail > a { display: inline-block !important; padding: .15rem 0 !important; min-height: 1.75rem; }
+    main .link-detail.link-detail.link-detail > details { margin: 0 !important; padding: 0 !important; }
+    main .link-detail.link-detail.link-detail > details > summary { position: absolute !important; inset: .5rem auto auto 0 !important; width: 1.75rem !important; height: 1.9rem !important; min-height: 0 !important; padding: 0 !important; }
+    main .link-detail.link-detail.link-detail > details > summary::before { inset: .42rem auto auto .25rem !important; }
+    main .link-detail.link-detail.link-detail > details::details-content { padding-inline-start: 0; }
+    main .link-detail.link-detail.link-detail > details p { margin: .15rem 0 .35rem !important; padding: 0 !important; max-width: 70ch; color: var(--dhs-page-text) !important; }
+    main .rise .rise-lessons li.link-detail > a { display: flex !important; padding: .1rem 0 !important; border: 0 !important; }
+    main .rise-lessons a { text-decoration-line: none !important; }
+    main .rise-lessons a .rise-lessons-title { text-decoration: underline 1px !important; text-underline-offset: .18em; }
+    main .rise-lessons a:hover .rise-lessons-title { text-decoration-thickness: 2px !important; }
+    main .link-detail.link-detail.link-detail .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
     /* ---------- Section menu ---------- */
     .dhs-frame { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); column-gap: 3rem; align-items: start; box-sizing: border-box; width: 100%; max-width: 1180px; margin: 1.75rem auto 0; padding-inline: 24px; }
@@ -134,11 +148,20 @@
     .dhs-menu li a[aria-current="page"] { color: var(--dhs-page-navy) !important; font-weight: 700; box-shadow: inset 4px 0 0 var(--dhs-page-green); }
     .dhs-frame-body > .shell, .dhs-frame-body > * > .shell:first-child { max-width: none !important; margin-inline: 0 !important; padding: 0 !important; }
     .dhs-frame-body > :first-child, .dhs-frame-body > .shell > :first-child { margin-top: 0 !important; }
+    /* The text-only page header keeps its look and starts on the text column. */
+    .dhs-frame-body .pac-band--text-only { width: auto !important; max-width: none !important; margin-inline: 0 !important; padding-inline: 0 !important; left: auto !important; transform: none !important; }
+    .dhs-frame-body .pac-band--text-only .pac-band-text { padding-inline: 0 !important; }
     /* A page whose header holds a photograph, or that has a lesson list of its own, keeps its full width; the menu follows it. */
     .dhs-frame:has(.pac-band:not(.pac-band--text-only), .rise-side, [data-full-width]) { display: block; max-width: none; margin-top: 0; padding-inline: 0; }
     .dhs-frame:has(.pac-band:not(.pac-band--text-only), .rise-side, [data-full-width]) .dhs-frame-body > .shell { max-width: 1180px !important; margin-inline: auto !important; padding: 28px 24px 0 !important; }
     .dhs-frame:has(.pac-band:not(.pac-band--text-only), .rise-side, [data-full-width]) .dhs-menu { max-width: 1132px; margin: 2.5rem auto 0; }
     .dhs-frame:has(.pac-band:not(.pac-band--text-only), .rise-side, [data-full-width]) .dhs-menu ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+    .dhs-menu .dhs-menu-title { max-width: none !important; }
+    @media (max-width: 40rem) {
+      main :is(p, li, a, dd, td, h2, h3, h4) { overflow-wrap: anywhere; }
+      main :is(audio, video, input) { max-width: 100% !important; box-sizing: border-box; }
+      main .button { white-space: normal !important; max-width: 100%; }
+    }
     @media (max-width: 60rem) {
       .dhs-frame { display: block; padding-inline: var(--shell-pad, 16px); }
       .dhs-menu { margin-top: 2.5rem; }
