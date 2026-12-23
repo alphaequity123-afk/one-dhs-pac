@@ -4,6 +4,7 @@ import { recordings } from "./lib/media/protected-recordings";
 import { viewOf } from "./lib/essentials/content";
 import { unitId } from "@/lib/unit";
 import { zoneIdentityToken } from "./lib/zone-identity";
+import { suppliedByOriginal } from "./lib/dsd-zone";
 import { contentSecurityPolicyReportOnly } from "./lib/security-headers";
 
 /**
@@ -19,7 +20,15 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
+/** What a review copy (REVIEW_COPY=1, lib/db.ts) may still ask of the original application: Ask's voice and export. */
+const REVIEW_COPY_MAY_SEND = /^\/api\/ask\/(read-aloud|voice|transcribe|export)(\/|$)/;
+
 async function route(request: NextRequest) {
+  // A review copy saves nothing, so it does not pass a submission on to the original application either.
+  if (process.env.REVIEW_COPY === "1" && request.method !== "GET" && request.method !== "HEAD"
+    && suppliedByOriginal(request.nextUrl.pathname) && !REVIEW_COPY_MAY_SEND.test(request.nextUrl.pathname)) {
+    return NextResponse.json({ error: "This is a review copy, so nothing is saved here." }, { status: 403, headers: { "cache-control": "no-store" } });
+  }
   // One DSD's own address (PAC_FORWARD_ORIGIN): page visits on any other address move to the same page there.
   const forward = forwardDestination({
     method: request.method,
