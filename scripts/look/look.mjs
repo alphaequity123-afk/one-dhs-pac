@@ -5,7 +5,7 @@ mkdirSync("look", { recursive: true });
 const WANT = "Home|Learn|Practice|Your work|Across DHS|Leadership|Workplace|Communities|Topics A–Z";
 const dsd = unit === "dsd";
 const paths = ["/", "/learn", "/learn?browse=all&page=1", "/learn?outcome=team-culture&browse=all", "/work", "/work?role=supervisor", dsd ? "/minnesota-communities" : "/community-briefs", dsd ? "/across-dhs" : "/areas", "/areas/dsd",
-  "/library", "/library?q=get%20an%20interpreter", "/topics", "/topics/disability", "/support", "/support/right-person", "/support/directory/employee-accommodation", "/user-guide", "/about", "/ask", "/start", "/site-map", "/glossary", "/audio-library", "/calendar", "/personal-settings",
+  "/library", "/library?q=get%20an%20interpreter", "/topics", "/topics/disability-and-access", "/support", "/support/right-person", "/support/directory/employee-accommodation", "/user-guide", "/about", "/ask", "/start", "/site-map", "/glossary", "/audio-library", "/calendar", "/personal-settings",
   "/minnesota-communities/calendar?year=2027&month=3&day=9", "/learn/leadership", "/learn/leadership/leading-for-equity", "/learn/leadership/team-kits", "/one-dsd/workplace", "/one-dsd/workplace/practice", "/one-dsd/workplace/practice-together", "/one-dsd/workplace/project-practice",
   "/hcbs", "/hcbs/equity-questions", "/hcbs/waiver-reimagine", "/onboarding", "/research-and-evidence", "/approaches-and-impact", "/dhs-updates", "/equity-review", "/practice/plain-language", "/community-outreach", "/community-outreach/organizations?community=somali",
   "/r/working-with-an-interpreter", "/r/working-with-an-interpreter--who-is-in-the-room", "/r/community-somali", "/r/community-tribal-nations", "/r/community-african-american", "/r/community-access-for-disability-inclusion-waiver-policy-summary", "/r/developmental-disabilities-waiver-policy-summary",
@@ -14,7 +14,7 @@ const shots = { "/r/working-with-an-interpreter": "interpreter", "/r/community-a
 // Scroll bars take up room here, as they do in Windows browsers.
 const browser = await chromium.launch({ channel: "chrome", ignoreDefaultArgs: ["--hide-scrollbars"] });
 const problems = [], status = {}; let measured = 0, bar = 0, banded = new Set();
-for (const width of [1440, 1100, 1024, 850, 800, 768, 700, 620, 600, 500, 480, 390, 330]) {
+for (const width of [1440, 1190, 1100, 850, 800, 760, 700, 620, 600, 560, 500, 480, 390, 330]) {
   const context = await browser.newContext({ viewport: { width, height: 900 } });
   await context.addCookies([{ name: "__session", value: "welcomed=1", url: base }]);
   const page = await context.newPage();
@@ -24,8 +24,8 @@ for (const width of [1440, 1100, 1024, 850, 800, 768, 700, 620, 600, 500, 480, 3
     const s = await page.evaluate(() => {
       const root = document.documentElement, box = e => e?.getBoundingClientRect();
       scrollTo(200, 0); const slid = Math.round(scrollX); scrollTo(0, 0);
-      const name = box(document.querySelector("header .brand-name, header .brand > span")), buttons = [...document.querySelectorAll("header .utilities > *, header .tools > *")].filter(e => e.checkVisibility()).map(box);
-      const under = name && name.width ? Math.max(0, ...buttons.map(b => Math.min(name.bottom, b.bottom) - Math.max(name.top, b.top) > 1 ? Math.min(name.right, b.right) - Math.max(name.left, b.left) : 0)) : 0;
+      const words = [...document.querySelectorAll("header .brand *")].flatMap(e => [...e.childNodes]).filter(n => n.nodeType === 3 && n.data.trim() && n.parentElement.checkVisibility()).flatMap(n => { const r = document.createRange(); r.selectNodeContents(n); return [...r.getClientRects()]; }), buttons = [...document.querySelectorAll("header .utilities > *, header .tools > *")].filter(e => e.checkVisibility()).map(box);
+      const under = Math.max(0, ...words.flatMap(w => buttons.map(b => Math.min(w.bottom, b.bottom) - Math.max(w.top, b.top) > 1 ? Math.min(w.right, b.right) - Math.max(w.left, b.left) : 0)));
       const off = buttons.filter(b => b.right > root.clientWidth + 1 || b.left < -1).length;
       const band = document.querySelector("main .pac-band"), b = box(band), h = box(band?.querySelector("h1")), shell = band?.closest(".shell");
       const text = shell ? box(shell).left + parseFloat(getComputedStyle(shell).paddingLeft) : null;
