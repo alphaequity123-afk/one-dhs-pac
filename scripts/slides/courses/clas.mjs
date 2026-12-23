@@ -58,7 +58,7 @@ modules.forEach((m, i) => {
   expected.push(m.example.title, m.example.situation, m.example.response, m.example.reason);
   quiz(`Part ${i + 1}: Practice with guidance`, [], m.practice);
   p.decisions.forEach((d, k) => { course.prose(`Part ${i + 1}, decision ${k + 1}`, [d.scenario]); quiz(`Part ${i + 1}, decision ${k + 1}: your choice`, d.scenario, d); });
-  const { ordering } = p, names = ["First", "Second", "Third", "Fourth"].slice(0, ordering.steps.length);
+  const { ordering } = p, names = ["1st", "2nd", "3rd", "4th"].slice(0, ordering.steps.length);
   course.slide(`Part ${i + 1}: What would you check first?`, [ordering.scenario, ordering.prompt, ...ordering.steps], (d, s) => layouts.sorting(d, { ...s, on_screen: ["", set(`${ordering.scenario} ${ordering.prompt}`)], practice: { items: set(ordering.steps), categories: names, feedback: ordering.steps.map((_, k) => names[ordering.correctOrder.indexOf(k)]) } }));
   course.prose(`Part ${i + 1}: The order, and why`, [ordering.feedback]);
   expected.push(ordering.scenario, ordering.prompt, ...ordering.steps, ordering.feedback);
