@@ -6,10 +6,12 @@
  *
  * Usage: node scripts/slides/courses/equity-in-practice.mjs
  */
-import { readFileSync, statSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { EQUITY_IN_PRACTICE_COURSE as C } from "../../../lib/elearning/equity-in-practice.ts";
+import { splitSentences, spreadByCharacters, wrapWords } from "../../../lib/slides/captions.ts";
 import { automaticOrder, panelsOpenedBy } from "../../../lib/slides/reading-order.ts";
 import { checkSlideFile } from "../../../lib/slides/schema.ts";
 import goalFile from "../../../data/equity-toolkit/equity-goals.json" with { type: "json" };
@@ -22,6 +24,38 @@ import { PHOTOS, viewOf } from "../toolkit/photos.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 const out = join(root, "docs/slide-courses/equity-in-practice.slides.json");
+/**
+ * Kelly's recordings, one for each slide, with where each piece of the script starts in it. A recording is used only
+ * while its slide's words are the words she read: an edited slide waits for a new recording rather than playing old words.
+ */
+const kellyFile = join(root, "data/slide-courses/equity-in-practice-kelly.json");
+const kelly = existsSync(kellyFile) ? JSON.parse(readFileSync(kellyFile, "utf8")) : {};
+const sha256 = text => createHash("sha256").update(text).digest("hex");
+const ms = seconds => Math.round(seconds * 1000) / 1000;
+/**
+ * Captions for one piece of a recording: each sentence in as few cues as hold it in two lines, its words shared
+ * evenly between them, so no cue is a lone word on screen for a moment. Timing is spread by characters inside the
+ * piece, whose start and length come from the recording itself.
+ */
+function captionsFor(text, seconds) {
+  const cues = [];
+  for (const sentence of splitSentences(text)) {
+    const words = sentence.split(" ");
+    for (let count = 1; ; count++) {
+      const target = sentence.length / count, groups = [[]];
+      let used = 0;
+      for (const word of words) {
+        if (groups.length < count && used + word.length / 2 > target * groups.length && groups.at(-1).length) groups.push([]);
+        groups.at(-1).push(word);
+        used += word.length + 1;
+      }
+      const lines = groups.map(group => wrapWords(group.join(" ")));
+      if (lines.every(entry => entry.length <= 2)) { cues.push(...lines.map(entry => entry.join("\n"))); break; }
+    }
+  }
+  const starts = spreadByCharacters(cues.map(cue => cue.length), seconds);
+  return cues.map((cue, i) => ({ start: starts[i], end: i + 1 < starts.length ? starts[i + 1] : ms(seconds), text: cue }));
+}
 const set = v => (typeof v === "string" ? typeset(v) : Array.isArray(v) ? v.map(set) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, e]) => [k, set(e)])) : v);
 const course = set(C), [foundation, ...goalModules] = course.modules;
 const goals = set(goalFile.goals);
@@ -91,7 +125,7 @@ beside("Decisions you make every week", how.after, ["Agreements, letters, rates,
 
 const why = topic("Why the DHS Equity Policy exists");
 beside("Why the policy exists", [why.title, why.paragraphs[0]], ["It applies to every DHS employee", "Partners take it on through agreements"], pic("documents", "page", "reading", "02"), { side: "right" });
-slide("What the policy sets out", [why.paragraphs[1], why.links[0].label], (d, s, p) => c.besidePhoto(d, s, p, ["Equity committees", "Workforce and contracts", "Community engagement", "CLAS Standards", link(why.links[0].label, why.links[0].href)], { fill: "light", alt: altFor(p, 704, 608), ladder: [40, 36, 32] }), pic("three laptop", "leaflet", "12"));
+slide("What the policy sets out", [why.paragraphs[1]], (d, s, p) => c.besidePhoto(d, s, p, ["Equity committees", "Workforce and contracts", "Community engagement", "CLAS Standards", link(why.links[0].label, why.links[0].href)], { fill: "light", alt: altFor(p, 704, 608), ladder: [40, 36, 32] }), pic("three laptop", "leaflet", "12"));
 bands("Part of daily work", [why.paragraphs[2], ...why.points], [{ fill: "navy", words: "Not a side assignment", bold: true }, { fill: "light", words: "DHS provides the toolkit, education and training" }]);
 const pc1 = topic("Policy check 1");
 quiz(pc1.title, [pc1.statement], "The Toolkit only applies to new statewide legislation and formal rule changes.", ["True", "False"], [full(pc1.wrong), full(pc1.right)], 2);
@@ -105,7 +139,7 @@ thought("Not busywork", barriers.after, ["Not busywork.", "A quick, shared check
 
 const rules = topic("Three rules before you write");
 bands(rules.title, rules.paragraphs.slice(0, 3), [["Rule one", "One clear sentence, and the lock-in date"], ["Rule two", "Full analysis or equity scan?"], ["Rule three", "Start while choices are open"]].map(([head, words], i) => ({ fill: FILLS[i], head, words })));
-halves("Which one do you need?", [rules.paragraphs[3], rules.links[0].label], [{ fill: "navy", head: "Full analysis", items: ["Major policies, new systems, payment formulas, standards"] }, { fill: "light", head: "Equity scan", items: ["Routine procedures, forms, short memos", [link(rules.links[0].label, rules.links[0].href)]] }]);
+halves("Which one do you need?", [rules.paragraphs[3]], [{ fill: "navy", head: "Full analysis", items: ["Major policies, new systems, payment formulas, standards"] }, { fill: "light", head: "Equity scan", items: ["Routine procedures, forms, short memos", [link(rules.links[0].label, rules.links[0].href)]] }]);
 
 const steps = topic("The six core steps");
 const firstStep = lesson.slides.length + 2;
@@ -168,9 +202,9 @@ goalModules.forEach((m, i) => {
   beside(`Goal ${n}: an example`, [goal.example], short.example, asks, { side: "right" });
   bands(`Goal ${n}: questions to ask`, goal.questions, short.questions.map((words, k) => ({ fill: FILLS[k], words, bold: true })));
   beside(`Goal ${n}: at your desk`, [situation.title, ...situation.paragraphs], short.desk, desk);
-  bands(`Goal ${n}: Toolkit steps`, [toolkit.title, ...toolkit.paragraphs, toolkit.links[0].label], [...short.steps.map((words, k) => ({ fill: k ? "blue" : "navy", words, bold: true })), { fill: "light", words: [link(toolkit.links[0].label, toolkit.links[0].href)], h: 136 }]);
+  bands(`Goal ${n}: Toolkit steps`, [toolkit.title, ...toolkit.paragraphs], [...short.steps.map((words, k) => ({ fill: k ? "blue" : "navy", words, bold: true })), { fill: "light", words: [link(toolkit.links[0].label, toolkit.links[0].href)], h: 136 }]);
   quiz(`Goal ${n}: quick check`, [check.title, check.statement], short.myth, ["True", "False"], [full(check.wrong), full(check.right)], 2);
-  slide(`Goal ${n}: your action`, [action.title, ...action.paragraphs, action.links[0].label], (d, s) => c.sideBySide(d, set([{ fill: "navy", head: "Your action", items: [short.action] }, { fill: "light", head: "Then", items: ["Add it to your Three-Goal Work Plan", [link(action.links[0].label, action.links[0].href)]] }]), c.open(d, s, { design: "two-halves" }), { ladder: [44, 40, 36, 32, 30] }));
+  slide(`Goal ${n}: your action`, [action.title, ...action.paragraphs], (d, s) => c.sideBySide(d, set([{ fill: "navy", head: "Your action", items: [short.action] }, { fill: "light", head: "Then", items: ["Add it to your Three-Goal Work Plan", [link(action.links[0].label, action.links[0].href)]] }]), c.open(d, s, { design: "two-halves" }), { ladder: [44, 40, 36, 32, 30] }));
   const after = goalModules[i + 1];
   const done = after ? "You’ve finished this lesson. Continue to the next goal, or return to the course overview to choose another." : "You’ve finished the last goal module. Return to the course overview to revisit any lesson.";
   goOn(`Goal ${n} finished`, [done], after ? "Goal finished." : "That was the last goal.", after ? [[`Next: Goal ${n + 1}, ${after.title}`, idOf(lessonNumber + 1, 1)], ["Course outline", OUTLINE]] : [["Course outline", OUTLINE]]);
@@ -180,7 +214,7 @@ bands("Sources and further reading", course.sources.map(s => s.label), course.so
 // ---------------------------------------------------------------------------------------------------------------
 // Draw them
 
-const failures = [], usedPictures = new Map();
+const failures = [], usedPictures = new Map(), recordings = [], waiting = [];
 let number = 0;
 const sections = lessons.map((entry, l) => {
   const times = new Map();
@@ -201,6 +235,13 @@ const sections = lessons.map((entry, l) => {
 
     const panels = d.panels.map(({ order, ...panel }) => panel);
     const made = { id: d.id, number: ++number, title: spec.title, design: d.design, background: d.background, objects: d.objects, panels, narration: { script: spec.say } };
+    const take = kelly[d.id], base = d.id.slice(0, 6);
+    if (take && take.sha256 === sha256(spec.say)) {
+      Object.assign(made.narration, { media: `${base}au`, captions: `${base}cc` });
+      const cues = take.pieces.flatMap(piece => captionsFor(piece.text, piece.seconds).map(cue => ({ start: ms(piece.start + cue.start), end: ms(Math.min(piece.start + cue.end, take.seconds)), text: cue.text })));
+      recordings.push({ id: `${base}au`, kind: "audio", src: `/slide-courses/equity-in-practice/kelly/${d.id}.mp3`, type: "audio/mpeg", bytes: take.bytes, seconds: take.seconds },
+        { id: `${base}cc`, kind: "captions", type: "text/vtt", bytes: 0, cues });
+    } else waiting.push(spec.title);
     const byId = new Map(d.objects.map(o => [o.id, o])), wanted = [];
     for (const id of d.order) wanted.push(id);
     const automatic = automaticOrder(made, id => usedPictures.get(id));
@@ -216,16 +257,17 @@ const coverMedia = sections[0].slides[0].objects.find(o => o.kind === "picture")
 const file = { format: "slide-course", version: 1, course: {
   id: "equityinpractice", slug: "equity-in-practice", title: course.title, summary: course.summary,
   minutes: course.modules.reduce((n, m) => n + m.minutes, 0), language: "en", cover: { media: coverMedia.media, alt: coverMedia.alt ?? media.find(x => x.id === coverMedia.media).alt },
-  look: "dhs-1", resume: "offer", nextNumber: number + 1, values: [], sections, downloads: [], media,
+  look: "dhs-1", resume: "offer", nextNumber: number + 1, values: [], sections, downloads: [], media: [...media, ...recordings],
 } };
 const checked = checkSlideFile(file);
 if (!checked.ok) { console.error(`${checked.problems.length} problems:\n  ${checked.problems.slice(0, 30).join("\n  ")}`); process.exit(1); }
 writeFileSync(out, `${JSON.stringify(file, null, 1)}\n`);
+console.log(`Kelly's narration: ${recordings.length / 2} of ${number} slides${waiting.length ? `; waiting for a recording: ${waiting.slice(0, 5).join("; ")}${waiting.length > 5 ? " …" : ""}` : ""}.`);
 console.log(`${number} slides in ${sections.length} lessons (${sections.map(s => s.slides.length).join(", ")}); ${media.length} pictures.`);
 
 // Every word the page course shows must be on a slide or in its text.
 const tidy = text => text.replace(/\u00a0/g, " ").replace(/\s+/g, " ").toLowerCase();
-const said = tidy(sections.flatMap(section => section.slides.flatMap(s => [s.title, s.narration.script, ...s.objects.flatMap(o => (o.kind === "question" ? o.question.choices.map(choice => JSON.stringify(choice.feedback)) : []))])).join(" "));
+const said = tidy(sections.flatMap(section => section.slides.flatMap(s => [s.title, s.narration.script, JSON.stringify(s.objects.map(o => o.paragraphs ?? []).flat().map(p => p.runs.map(r => r.text).join(""))), ...s.objects.flatMap(o => (o.kind === "question" ? o.question.choices.map(choice => JSON.stringify(choice.feedback)) : []))])).join(" "));
 const shown = [];
 const walk = (v, k) => { if (typeof v === "string") { if (!["id", "kind", "href", "basePath", "answer", "note"].includes(k)) shown.push(v); } else if (Array.isArray(v)) v.forEach(e => walk(e, k)); else if (v && typeof v === "object") Object.entries(v).forEach(([key, e]) => walk(e, key)); };
 walk({ ...course, note: undefined });
