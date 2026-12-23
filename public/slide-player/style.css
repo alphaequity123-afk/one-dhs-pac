@@ -259,7 +259,9 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 
 /* A wide choice question: the question and the buttons at the left, and beside them the answers, sharing its height.
    When feedback opens in a row, the other rows give it their spare room, so nothing outside them moves. "Check my answer"
-   stands at the panel's foot, and what follows it opens over it, so it stays where it was pressed. */
+   stands at the panel's foot, and what follows it opens over it, so it stays where it was pressed. All of it lies on one
+   white card, with a line between the question and the answers. */
+.stage:not(.is-reading) .o-question.is-wide:not(.is-sort)::before{content:'';position:absolute;inset:calc(12 * var(--unit)) calc((var(--inset-right) - 32) * var(--unit)) calc(12 * var(--unit)) calc((var(--inset-left) - 32) * var(--unit));background:linear-gradient(#6b7a86,#6b7a86) calc(382 * var(--unit)) center / max(1px,calc(2 * var(--unit))) calc(100% - 48 * var(--unit)) no-repeat white}
 .stage:not(.is-reading) .is-wide .q-legend{position:absolute;float:none;top:calc(36 * var(--unit));left:calc(var(--inset-left) * var(--unit));width:calc(320 * var(--unit));padding:0;background:none}
 .stage:not(.is-reading) .is-wide .q-choices{height:calc(var(--h) * var(--unit));padding:calc(28 * var(--unit)) calc(var(--inset-right) * var(--unit)) calc(28 * var(--unit)) calc((var(--inset-left) + 384) * var(--unit))}
 .stage:not(.is-reading) .is-wide .q-choice{flex:1 0 auto}

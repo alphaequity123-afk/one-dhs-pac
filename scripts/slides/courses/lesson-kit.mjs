@@ -7,7 +7,7 @@
  */
 import * as c from "../toolkit/compose.mjs";
 import { RIGHT, W, X } from "../toolkit/compose.mjs";
-import { box, setHeight, STAGE, textWidth } from "../toolkit/kit.mjs";
+import { box, lineCount, setHeight, STAGE, textWidth } from "../toolkit/kit.mjs";
 import { link, sentences, set, SlideCourse } from "./course-kit.mjs";
 import { viewOf } from "../toolkit/photos.mjs";
 
@@ -105,7 +105,7 @@ export class LessonCourse extends SlideCourse {
     const big = (d, s) => {
       const top = c.open(d, s, { background: "navy" });
       const [first, ...rest] = items, under = rest.length ? 96 : 0;
-      d.words("Statement", { x: X, y: top + 40, w: W, h: STAGE.h - top - 40 - under - 148 }, first, { on: "navy", bold: true, ladder: [80, 72, 64, 56, 52, 48], valign: "middle", align: "center", role: "body" });
+      d.words("Statement", { x: X, y: top + 40, w: W, h: STAGE.h - top - 40 - under - 148 }, first, { on: "navy", ladder: [72, 64, 60, 56, 52, 48], valign: "middle", align: "center", role: "body" });
       if (rest.length) d.words("Line 2", { x: X, y: STAGE.h - 132 - under, w: W, h: under }, rest, { on: "navy", ladder: [40, 36, 34, 32], align: "center", role: "second" });
       this.more(d, { x: (STAGE.w - 360) / 2, y: STAGE.h - 108 }, title, parts, "primary");
     };
@@ -117,7 +117,7 @@ export class LessonCourse extends SlideCourse {
   /** Up to eight things to open, each with its own words: a person reads the ones they want. `items`: [label, parts]. */
   explore(title, line, items, say = line) {
     this.slide(title, [say].flat(), (d, s) => {
-      const top = c.open(d, s, { background: "light" }), cols = items.length > 4 ? 2 : 1, rows = Math.ceil(items.length / cols);
+      const top = c.open(d, s, { background: "light" }), long = items.some(([label]) => lineCount([{ text: set(label), strong: true }], 28, 470) > 2), cols = items.length > (long ? 5 : 4) ? 2 : 1, rows = Math.ceil(items.length / cols);
       const first = top + 128, h = Math.min(96, Math.floor((STAGE.h - first - 40 - 20 * (rows - 1)) / rows)), w = cols === 2 ? 548 : W;
       d.words("What to do", { x: X, y: top + 32, w: W, h: 84 }, set(line), { on: "navy", ladder: [36, 34, 32, 30, 28], role: "body" });
       // Drawn down the columns' rows, so the buttons are read in the order they stand.
