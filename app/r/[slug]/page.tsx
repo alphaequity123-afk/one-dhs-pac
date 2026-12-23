@@ -138,7 +138,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       items.push(child);
       groups.set(label, items);
     }
-    return <div className="shell">
+    return <div className="shell" data-cultural-brief="">
       <p className="crumbs"><Link href="/library?collection=minnesota-communities">Minnesota Communities</Link></p>
       <h1>{resource.title}</h1>
       <BriefIntroduction slug={resource.slug} title={resource.title} />
@@ -168,7 +168,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       <WhereThisFits place="community-brief" />
     </div>;
   }
-  return <div className="shell">
+  return <div className="shell" data-cultural-brief={community ? "" : undefined}>
     <p className="crumbs">
       {resource.collection_id ? <Link href={resource.collection_id === "courses" ? "/learn" : `/library?collection=${resource.collection_id}`}>{resource.collection_title}</Link> : null}
       {resource.parent_slug ? <> › <Link href={`/r/${resource.parent_slug}${sequenceQuery}`}>{resource.parent_title}</Link></> : null}
@@ -197,7 +197,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
         : null}
     {riseCourse ? <RiseCourseOverview course={riseCourse} /> : children.length ? <>
       <h2>{resource.kind === "course" ? "Lessons" : "In this resource"}</h2>
-      <ol className="list" style={{ listStyle: "decimal", paddingLeft: "2.75rem" }}>{children.map(child => <li key={child.slug}><Link href={`/r/${child.slug}${sequenceQuery}`}><strong>{sentenceCase(child.title)}</strong></Link><p>{wholeSentences(child.summary.replace(/^\s*[-*•]\s+/, ""))}</p></li>)}</ol>
+      <ol className="list" style={{ listStyle: "decimal", paddingLeft: "2.75rem" }} {...(community ? { "data-cultural-brief": "" } : {})}>{children.map(child => { const about = wholeSentences(child.summary.replace(/^\s*[-*•]\s+/, "")); return <li key={child.slug}><Link href={`/r/${child.slug}${sequenceQuery}`}><strong>{sentenceCase(child.title)}</strong></Link>{community || !about ? <p>{about}</p> : <details><summary>About this {resource.kind === "course" ? "lesson" : "part"}</summary><p>{about}</p></details>}</li>; })}</ol>
     </> : null}
     {riseLesson ? null : paragraphs.length && resource.body.trim() !== resource.summary.trim() ? children.length ? <details className="transcript resource-context" open={Boolean(depthReading)}>
       <summary>{resource.kind === "course" ? "Read the course overview and context" : "Read the full resource and context"}</summary>

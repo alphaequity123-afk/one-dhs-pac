@@ -311,7 +311,7 @@ export function render(view: View, options: Options = {}) {
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
  <title>${view === "home" ? "" : esc(hub.title) + " · "}One DSD People, Access and Culture</title>
  <meta name="description" content="${esc(hub.lead)}"><link rel="canonical" href="${canonical}">
- <link rel="stylesheet" href="/essentials/style.css"><link rel="stylesheet" href="/personal.css"><script src="/essentials/app.js" defer></script><link rel="stylesheet" href="/essentials/guides.css"><script defer src="/essentials/guides.js"></script></head>
+ <link rel="stylesheet" href="/essentials/style.css"><link rel="stylesheet" href="/personal.css"><script src="/essentials/app.js" defer></script><link rel="stylesheet" href="/essentials/guides.css"><link rel="stylesheet" href="/dhs-style/theme.css"><script defer src="/essentials/guides.js"></script></head>
  <body${portable ? " data-preview" : ""} data-program="dsd" data-view="${view}" data-path="${path}">
  <a class="skip" href="#main">Skip to main content</a>
  <header class="mast"><div class="wrap top"><a href="${href("/")}" class="brand">

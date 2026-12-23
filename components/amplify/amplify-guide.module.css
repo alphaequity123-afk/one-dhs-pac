@@ -12,7 +12,7 @@
 .sections p, .sections li { line-height: 1.7; }
 .sections ul { padding-left: 1.25rem; }
 .sections li { margin: .35rem 0; }
-.example { border: 1px solid #c9d2da; border-radius: 10px; padding: 1.1rem 1.2rem; margin: 1rem 0 2rem; background: #f7f9fb; }
+.example { border: 1px solid #c9d2da; border-radius: 10px; padding: 1.1rem 1.2rem; margin: 1rem 0 2rem; background: #fff; }
 .example figcaption h3 { margin: .2rem 0 .4rem; }
 .example table { margin: .8rem 0; }
 .dialogue { list-style: none; padding: 0; margin: .8rem 0; display: grid; gap: .6rem; }

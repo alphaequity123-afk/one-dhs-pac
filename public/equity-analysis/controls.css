@@ -7,7 +7,7 @@
     --navy: #003865;
     --blue: #005ea5;
     --line: #d6e1e9;
-    --tint: #ebf5fb;
+    --tint: #fff;
     accent-color: var(--blue);
   }
 
@@ -103,7 +103,7 @@
   }
   body.pac main .tiletext { padding: 1.1rem 1.15rem 1.25rem; }
   body.pac main .tiletext .muted { color: var(--text); }
-  body.pac main .study { background: #f1f7fb; border-radius: 1rem; }
+  body.pac main .study { background: #fff; border-radius: 1rem; }
   body.pac main :is(.mini-path, .purpose-tip, .resources, .lesson-connection, .tool-banner, .invitation) {
     background: var(--tint);
     border-left-color: var(--blue);

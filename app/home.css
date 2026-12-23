@@ -5,7 +5,7 @@
   --od-muted: #43566a;
   --od-link: #005793;
   --od-line: #cdd7e2;
-  --od-soft: #e5edf6;
+  --od-soft: #fff;
   color: var(--od-ink);
   font-family: inherit;
   font-size: 1rem;
@@ -88,7 +88,7 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 @media (min-width: 760px) { .dsd-home .pilot-pathways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .dsd-home .pilot-pathways { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
-.od.dsd-home{margin-top:0;background:#f3f5f8!important;--collection-surface:#e5edf6;--collection-border:#cdd7e2;--collection-accent:#a9bbce;--od-line:#cdd7e2;--od-soft:#e5edf6;--od-muted:#43566a}
+.od.dsd-home{margin-top:0;background:#fff!important;--collection-surface:#e5edf6;--collection-border:#cdd7e2;--collection-accent:#a9bbce;--od-line:#cdd7e2;--od-soft:#fff;--od-muted:#43566a}
 .od .home-hero{background:inherit}
 .od .home-title{padding-block:28px 22px}
 .od .home-title h1{margin:0 0 6px;font-family:inherit;font-size:clamp(2rem,4.4vw,3rem);font-weight:600;line-height:1.1;letter-spacing:-.02em;color:var(--od-navy)}
@@ -112,7 +112,7 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 
 /* Owner decision 2026-11-22: unified, polished home. One card surface, one section-label pattern,
    one action style (navy + arrow), one row style. The four-color scale appears only in the styles section. */
-.dsd-home { --u-line: #dfe6ee; --u-radius: 20px; --u-radius-sm: 12px; --u-shadow: 0 1px 2px rgba(11,42,74,.04), 0 18px 40px -24px rgba(11,42,74,.22); --u-shadow-sm: 0 1px 2px rgba(11,42,74,.05); --u-navy: #0b2a4a; --u-muted: #5a6b7d; --u-tint: #f3f7fb; --u-accent: #5f9a1a; }
+.dsd-home { --u-line: #dfe6ee; --u-radius: 20px; --u-radius-sm: 12px; --u-shadow: 0 1px 2px rgba(11,42,74,.04), 0 18px 40px -24px rgba(11,42,74,.22); --u-shadow-sm: 0 1px 2px rgba(11,42,74,.05); --u-navy: #0b2a4a; --u-muted: #5a6b7d; --u-tint: #fff; --u-accent: #5f9a1a; }
 
 /* Section labels */
 .dsd-home .pilot-section > h2::before, .dsd-home .pilot-section-heading h2::before, .home-equity-bar h3::before, .home-featured-kicker { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--u-muted); margin: 0 0 6px; }
@@ -182,7 +182,7 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 /* Introduction video under the landing picture. */
 .home-intro{max-width:960px;margin:28px auto;padding:0 20px}
 .home-intro h2{color:var(--r-navy);font-size:1.4rem;margin:0 0 12px}
-.home-intro video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#f3f5f8;border:1px solid #cdd7e2;border-radius:8px}
+.home-intro video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#fff;border:1px solid #cdd7e2;border-radius:8px}
 
 /* Owner-approved landing preview: show the complete hero beside the text at desktop widths. */
 @media (min-width:650px){.od .home-open{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important;align-items:center!important}.od .home-open-picture{min-width:0}.od .home-hero-image{width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important}}
@@ -230,7 +230,7 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 /* Home banner (owner, 2026-12-05): the whole team photo, never cropped, with the title, tagline and introduction beside
    it on soft silver-gray in navy type, centered on the photo's middle. Replaces the 12-04 full-width photo with the title
    over it, which hid the bottom of the picture. Phones stack the photo above the text. */
-.od .pac-fullhero{position:relative;width:100%;margin:0 0 8px;padding:0;background:#eef2f6;border-bottom:0}
+.od .pac-fullhero{position:relative;width:100%;margin:0 0 8px;padding:0;background:#fff;border-bottom:0}
 .od .pac-fullhero-image{display:block;width:100%;max-width:none;height:auto;aspect-ratio:3/2;object-fit:contain}
 .od .pac-fullhero-title{padding:20px 20px 0}
 .od .pac-fullhero-lead{padding:14px 20px 24px}

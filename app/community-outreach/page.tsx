@@ -3,6 +3,7 @@ import { PageLink as Link } from "@/components/community-outreach/page-link";
 import { PageDownloads } from "@/components/community-outreach/page-downloads";
 import { ORGANIZATIONS } from "@/lib/community-outreach/organizations";
 import { HUB_COPY, OUTREACH_TASKS, STEP_COPY, outreachSteps } from "@/lib/community-outreach/outreach";
+import { LinkDetail } from "@/components/link-detail";
 import styles from "./hub.module.css";
 
 export const metadata: Metadata = {
@@ -27,9 +28,7 @@ export default function CommunityOutreachPage() {
     <section className={styles.section} aria-labelledby="tasks-title">
       <h2 id="tasks-title">{HUB_COPY.tasksTitle}</h2>
       <ul className={styles.topics}>
-        {OUTREACH_TASKS.map(task => <li key={task.href}><Link href={task.href}>
-          <strong>{task.title}</strong><span>{task.body}</span>
-        </Link></li>)}
+        {OUTREACH_TASKS.map(task => <LinkDetail key={task.href} href={task.href} about={task.title} detail={task.body}><strong>{task.title}</strong></LinkDetail>)}
       </ul>
     </section>
 

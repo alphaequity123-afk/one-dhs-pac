@@ -40,7 +40,7 @@ html body:not(#ask-x) .ask-chat .ask-send:hover { background: #0b4a80 !important
 /* Send before the page is ready: a solid grey-blue rather than a faded navy, so the white arrow stays legible
    (4.7:1) and the button reads as unavailable, not broken. */
 html body:not(#ask-x) .ask-chat .ask-send:disabled, html body:not(#ask-x) .ask-chat .ask-send[aria-disabled="true"] { opacity: 1; background: #66758a !important; border-color: #66758a !important; }
-html body:not(#ask-x) .ask-attached { display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px 2px 10px; border-radius: 8px; background: #f4f7fa; color: #1f2d3d; min-width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; }
+html body:not(#ask-x) .ask-attached { display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px 2px 10px; border-radius: 8px; background: #fff; color: #1f2d3d; min-width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; }
 html body:not(#ask-x) .ask-attached > svg { flex: none; }
 html body:not(#ask-x) .ask-attached-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 html body:not(#ask-x) .ask-chat .ask-remove { min-height: 24px !important; padding: 0 6px !important; border: 0 !important; background: transparent !important; }
@@ -49,7 +49,7 @@ html body:not(#ask-x) .ask-composer .ask-composer-note { margin: 6px 0 0; font-s
 html body:not(#ask-x) .ask-chat-log { margin-top: 18px; }
 html body:not(#ask-x) .ask-turn { padding: 0 0 20px; margin: 0 0 20px; border-bottom: 1px solid #e6ebf0; }
 html body:not(#ask-x) .ask-turn:last-child { border-bottom: 0; }
-html body:not(#ask-x) .ask-you { margin: 0 0 10px auto; max-width: 80%; width: fit-content; background: #eef3f8; color: #1f2d3d; padding: 9px 14px; border-radius: 14px 14px 4px 14px; white-space: pre-wrap; }
+html body:not(#ask-x) .ask-you { margin: 0 0 10px auto; max-width: 80%; width: fit-content; background: #fff; color: #1f2d3d; padding: 9px 14px; border-radius: 14px 14px 4px 14px; white-space: pre-wrap; }
 html body:not(#ask-x) .ask-you .ask-attached { display: flex; margin: 6px 0 0; background: #fff; max-width: 100%; }
 html body:not(#ask-x) .ask-reply > :first-child { margin-top: 0; }
 html body:not(#ask-x) .ask-thinking, html body:not(#ask-x) .ask-note { color: #4a5a6b; margin: 0; }
@@ -57,7 +57,7 @@ html body:not(#ask-x) .ask-tools { display: flex; flex-wrap: wrap; align-items: 
 html body:not(#ask-x) .ask-tools [role="status"] { color: #4a5a6b; }
 html body:not(#ask-x) .ask-next { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 12px 0 0; }
 html body:not(#ask-x) .ask-next button { text-align: left !important; justify-content: flex-start !important; max-width: 100%; white-space: normal; }
-html body:not(#ask-x) .ask-next .ask-recommended { border-color: var(--r-navy) !important; background: #eef3f9 !important; }
+html body:not(#ask-x) .ask-next .ask-recommended { border-color: var(--r-navy) !important; background: #fff !important; }
 html body:not(#ask-x) .ask-badge { font-weight: 600; color: var(--r-navy); margin-right: 6px; white-space: nowrap; }
 html body:not(#ask-x) .ask-links { margin: 10px 0 0; padding-left: 1.2rem; }
 html body:not(#ask-x) .ask-sources { margin: 8px 0 0; }

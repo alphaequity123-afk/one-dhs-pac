@@ -32,14 +32,14 @@
   --r-green-text: #436e12;
   /* The color of doing something. /learn used it for its primary action
      long before it had a name; now the whole application shares it. */
-  --r-action: #386716;
-  --r-action-hover: #2d5412;
+  --r-action: #003865;
+  --r-action-hover: #00263e;
   --r-ink: #183247;
   --r-muted: #52697b;
   --r-line: #c9d6df;
   --r-field: #6b7f8f;
-  --r-soft: #f2f6f8;
-  --r-softblue: #e8f1f6;
+  --r-soft: #fff;
+  --r-softblue: #fff;
   --r-shadow: 0 3px 12px rgba(0, 38, 62, .05);
   --r-shadow-hover: 0 10px 30px rgba(0, 38, 62, .10);
   --r-site: 1180px;
@@ -628,13 +628,13 @@ html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], 
    white-page rule). Page containers let it show through; cards keep the subtle 3D finish. Titles stay Google Sans Flex,
    one step lighter (semibold) for a more refined, polished look. */
 :root {
-  --sheen-face: linear-gradient(180deg, #ffffff 0%, #fbfcfe 55%, #f5f8fb 100%);
+  --sheen-face: #fff;
   --sheen-line: rgba(205, 217, 229, .9);
   --sheen-shadow: 0 1px 0 rgba(255,255,255,.95) inset, 0 -1px 0 rgba(11,42,74,.04) inset, 0 1px 2px rgba(11,42,74,.06), 0 4px 8px -2px rgba(11,42,74,.07), 0 18px 36px -18px rgba(11,42,74,.28);
-  --sheen-satin: radial-gradient(1200px 600px at 15% -10%, rgba(255,255,255,.95), rgba(255,255,255,0) 60%), radial-gradient(900px 500px at 100% 20%, rgba(214,226,238,.55), rgba(214,226,238,0) 65%), linear-gradient(165deg, #f7f9fc 0%, #eef2f7 38%, #f6f8fb 62%, #ebeff5 100%);
+  --sheen-satin: #fff;
 }
 html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) {
-  background-color: #f1f4f8 !important; background-image: var(--sheen-satin) !important; background-attachment: fixed !important;
+  background-color: #fff !important; background-image: var(--sheen-satin) !important; background-attachment: fixed !important;
 }
 html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, main > div, .internal-page, .editable-surface-region, .community-editorial, .page-intro, .dsd-home, .shell, .leadership-shell, .article-layout, .reading, .standalone-topic):not(.surface-sheet) {
   background-color: transparent !important; background-image: none !important;
@@ -883,10 +883,10 @@ html body .od .home-open,html body .od .landing-actions{background:#fff!importan
 
 /* Approved compact landing links: leadership-style boxes and small green cues. */
 html body:not(#action-a):not(#action-b):not(#action-c):not(#action-d):not(#action-e):not(#action-f):not(#action-g) .od .landing-actions .task-finder-chips{gap:10px 16px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;}
-html body:not(#action-a):not(#action-b):not(#action-c):not(#action-d):not(#action-e):not(#action-f):not(#action-g) .od .landing-actions a.task-chip{display:flex!important;align-items:center!important;gap:8px!important;box-sizing:border-box!important;min-height:44px!important;padding:9px 10px!important;border:1px solid #b5c9a6!important;border-radius:8px!important;background:linear-gradient(180deg,#fff,#f7f9fc)!important;color:#0b2a4a!important;font-size:1rem!important;font-weight:600!important;line-height:1.3!important;text-decoration:none!important;box-shadow:0 1px 3px rgba(11,42,74,.08)!important;}
+html body:not(#action-a):not(#action-b):not(#action-c):not(#action-d):not(#action-e):not(#action-f):not(#action-g) .od .landing-actions a.task-chip{display:flex!important;align-items:center!important;gap:8px!important;box-sizing:border-box!important;min-height:44px!important;padding:9px 10px!important;border:1px solid #c3ced6!important;border-radius:8px!important;background:#fff!important;color:#0b2a4a!important;font-size:1rem!important;font-weight:600!important;line-height:1.3!important;text-decoration:none!important;box-shadow:0 1px 3px rgba(11,42,74,.08)!important;}
 html body:not(#action-a):not(#action-b):not(#action-c):not(#action-d):not(#action-e):not(#action-f):not(#action-g) .od .landing-actions a.task-chip .landing-action-arrow{flex:0 0 8px!important;width:8px!important;min-width:8px!important;height:8px!important;border-radius:50%!important;background:#3f7a0e!important;box-shadow:0 0 0 3px rgba(63,122,14,.18)!important;font-size:0!important;}
 html body:not(#action-a):not(#action-b):not(#action-c):not(#action-d):not(#action-e):not(#action-f):not(#action-g) .od .landing-actions a.task-chip::after{content:'\203A'!important;display:block!important;position:static!important;margin-left:auto!important;flex:none!important;color:#32631d!important;font-size:1.1rem!important;line-height:1!important;}
-html body:not(#action-a):not(#action-b):not(#action-c):not(#action-d):not(#action-e):not(#action-f):not(#action-g) .od .landing-actions a.task-chip:hover,html body:not(#action-a):not(#action-b):not(#action-c):not(#action-d):not(#action-e):not(#action-f):not(#action-g) .od .landing-actions a.task-chip:focus-visible{background:#315d17!important;color:#fff!important;border-color:#315d17!important;}
+html body:not(#action-a):not(#action-b):not(#action-c):not(#action-d):not(#action-e):not(#action-f):not(#action-g) .od .landing-actions a.task-chip:hover,html body:not(#action-a):not(#action-b):not(#action-c):not(#action-d):not(#action-e):not(#action-f):not(#action-g) .od .landing-actions a.task-chip:focus-visible{background:#00263e!important;color:#fff!important;border-color:#00263e!important;}
 html body:not(#action-a):not(#action-b):not(#action-c):not(#action-d):not(#action-e):not(#action-f):not(#action-g) .od .landing-actions a.task-chip:hover .landing-action-arrow,html body:not(#action-a):not(#action-b):not(#action-c):not(#action-d):not(#action-e):not(#action-f):not(#action-g) .od .landing-actions a.task-chip:focus-visible .landing-action-arrow{background:#fff!important;box-shadow:none!important;}
 html body:not(#action-a):not(#action-b):not(#action-c):not(#action-d):not(#action-e):not(#action-f):not(#action-g) .od .landing-actions a.task-chip:hover::after,html body:not(#action-a):not(#action-b):not(#action-c):not(#action-d):not(#action-e):not(#action-f):not(#action-g) .od .landing-actions a.task-chip:focus-visible::after{color:#fff!important;}
 html body:not(#action-a):not(#action-b):not(#action-c):not(#action-d):not(#action-e):not(#action-f):not(#action-g) .od .landing-actions a.task-chip:focus-visible{outline:3px solid #005ea8!important;outline-offset:3px!important;}
@@ -895,7 +895,7 @@ html body:not(#action-a):not(#action-b):not(#action-c):not(#action-d):not(#actio
 
 /* Approved leadership opening: preserve full-size Explore and styles, with a compact navigation bar. */
 html body:not(#lead-a):not(#lead-b):not(#lead-c):not(#lead-d):not(#lead-e):not(#lead-f):not(#lead-g) .od .home-leadership-clean { width:auto!important; max-width:none!important; border:0!important; border-radius:0!important; box-shadow:none!important; background:transparent!important; }
-html body:not(#lead-a):not(#lead-b):not(#lead-c):not(#lead-d):not(#lead-e):not(#lead-f):not(#lead-g) .od .home-leadership-clean > .leadership-continue { display:flex!important; align-items:center!important; justify-content:space-between!important; gap:12px!important; width:100%!important; box-sizing:border-box!important; min-height:44px!important; margin:0!important; padding:10px 18px!important; border:1px solid #b9c9d5!important; border-radius:0!important; box-shadow:none!important; background:#eef3f7!important; color:#003865!important; font-size:1rem!important; line-height:1.4!important; font-weight:600!important; text-decoration:none!important; }
+html body:not(#lead-a):not(#lead-b):not(#lead-c):not(#lead-d):not(#lead-e):not(#lead-f):not(#lead-g) .od .home-leadership-clean > .leadership-continue { display:flex!important; align-items:center!important; justify-content:space-between!important; gap:12px!important; width:100%!important; box-sizing:border-box!important; min-height:44px!important; margin:0!important; padding:10px 18px!important; border:1px solid #b9c9d5!important; border-radius:0!important; box-shadow:none!important; background:#fff!important; color:#003865!important; font-size:1rem!important; line-height:1.4!important; font-weight:600!important; text-decoration:none!important; }
 html body:not(#lead-a):not(#lead-b):not(#lead-c):not(#lead-d):not(#lead-e):not(#lead-f):not(#lead-g) .od .home-leadership-clean > .leadership-continue:hover { background:#e1ebf2!important; text-decoration:underline!important; text-underline-offset:3px!important; }
 html body:not(#lead-a):not(#lead-b):not(#lead-c):not(#lead-d):not(#lead-e):not(#lead-f):not(#lead-g) .od .home-leadership-clean > .leadership-continue:focus-visible { outline:3px solid #005ea8!important; outline-offset:3px!important; text-decoration:underline!important; }
 html body:not(#lead-a):not(#lead-b):not(#lead-c):not(#lead-d):not(#lead-e):not(#lead-f):not(#lead-g) .od .home-leadership-clean > .leadership-continue::before,
@@ -1079,7 +1079,7 @@ html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *):focus-vi
   outline-offset: 3px;
 }
 html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *):disabled {
-  border-color: #b9c4cd; background: #f1f4f8; cursor: not-allowed;
+  border-color: #b9c4cd; background: #fff; cursor: not-allowed;
 }
 @media (forced-colors: active) {
   html body :is(input[type="radio"], input[type="checkbox"]):not(.rise *) { border-color: ButtonText; }

@@ -16,7 +16,7 @@
 .questions { display: grid; gap: .6rem; }
 .questions details { border: 1px solid var(--line); border-radius: 8px; padding: .2rem 1rem; }
 .questions summary { cursor: pointer; padding: .6rem 0; font-weight: 700; }
-.fact { border-left: 4px solid var(--green); background: #f5f7fa; padding: .6rem .9rem; margin: .5rem 0 .8rem; }
+.fact { border-left: 4px solid var(--green); background: #fff; padding: .6rem .9rem; margin: .5rem 0 .8rem; }
 .tableWrap { overflow-x: auto; }
 .table { border-collapse: collapse; width: 100%; max-width: 60rem; }
 .table th, .table td { border-bottom: 1px solid var(--line); padding: .6rem .5rem; text-align: left; vertical-align: top; }

@@ -29,7 +29,7 @@ function LessonList({ course, progress, current, detail = false }: { course: Ris
       <span className="rise-lessons-title"><span className="rise-lessons-n">{index + 1}.</span> {lesson.title}</span>
       <span className="rise-state" data-state={lesson.tracked ? lessonState(progress, lesson.id) : "reading"}>{lesson.tracked ? LESSON_STATE_WORDS[lessonState(progress, lesson.id)] : "Reading"}</span>
     </Link>
-    {detail && lesson.summary ? <p className="rise-lessons-sum">{lesson.summary}</p> : null}
+    {detail && lesson.summary ? <details className="rise-lessons-more"><summary>About this lesson</summary><p className="rise-lessons-sum">{lesson.summary}</p></details> : null}
   </li>)}</ol>;
 }
 

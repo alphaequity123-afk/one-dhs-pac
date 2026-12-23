@@ -1,11 +1,11 @@
 /* Your journal and Your name and privacy: the calm theme's fine green edge, satin surface and green action. */
 .page {
-  --edge: #b5c9a6;
+  --edge: #c3ced6;
   --navy: #003865;
   --ink: #183247;
   --muted: #4c6274;
-  --action: #386716;
-  --wash: #f5f9f1;
+  --action: #003865;
+  --wash: #fff;
   --sheen: 0 1px 0 rgba(255, 255, 255, .95) inset, 0 1px 2px rgba(11, 42, 74, .06), 0 4px 10px -4px rgba(11, 42, 74, .12);
   max-width: 46rem;
   margin: 0 auto;
@@ -103,7 +103,7 @@
   font: inherit;
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: #4b8617;
+  text-decoration-color: currentColor;
   text-decoration-thickness: 2px;
   text-underline-offset: .2em;
   cursor: pointer;

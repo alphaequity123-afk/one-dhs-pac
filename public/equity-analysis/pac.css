@@ -6,7 +6,7 @@
   --text: #324c60;
   --blue: #005ea5;
   --line: #d6e1e9;
-  --sky: #ebf5fb;
+  --sky: #fff;
 }
 .pac { font-family: ToolkitSans, Arial, sans-serif; line-height: 1.5; }
 .pac-width, .pac .wrap, .pac .bottom .row { width: var(--pac-width); margin-inline: auto; }
@@ -56,7 +56,7 @@
 .pac-intro .row { margin-top: 1.5rem; gap: .6rem 1.15rem; }
 .pac-intro button.flat { background: transparent; }
 .pac-photo {
-  position: absolute; inset: 0 min(0px, calc(50% - 50vw)) 0 45%; overflow: hidden; background: #d2eaf7;
+  position: absolute; inset: 0 min(0px, calc(50% - 50vw)) 0 45%; overflow: hidden; background: #fff;
   clip-path: ellipse(100% 133% at 100% 47%);
 }
 .pac-photo::before, .pac-photo img { position: absolute; inset: 0; width: 100%; height: 100%; }

@@ -1,6 +1,6 @@
 /* Welcome and "What's in it for you": shown before the landing page, without the site banner or footer. */
 body:has(.pac-welcome) :is(.site-header, .pac-footer, aside[aria-label="Improve this application"]) { display: none; }
-html body:has(.pac-welcome) main { padding: 0; background: #f3f5f8; }
+html body:has(.pac-welcome) main { padding: 0; background: #fff; }
 .pac-welcome { color: #172b3c; min-height: 100vh; }
 /* "What's in it for you" keeps the navy header it has always had; the welcome page no longer uses it. */
 .pac-welcome-band { background: var(--r-navy); color: #fff; text-align: center; padding: 28px 20px 24px; border-bottom: 3px solid #78BE21; }
@@ -13,7 +13,7 @@ html body .pac-welcome-band h1 { color: #fff; margin: 0 auto 6px; max-width: 20e
 /* The slide ends with its own band of grey, 294 of its 1496 width. Rather than leave that empty and
    start again underneath, the content sits up in it: the page's grey is the same color, so the two
    read as one area and the three, Open and the code begin just under the navy. */
-.pac-welcome-silver { background: #e8e8e8; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 0 20px 34px; margin-top: calc(22px - 19.65vw); }
+.pac-welcome-silver { background: #fff; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 0 20px 34px; margin-top: calc(22px - 19.65vw); }
 /* Owner, 2026-12-01: the three sit high on the silver, close above Open. */
 .pac-welcome-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; width: min(900px, 100%); }
 .pac-welcome-cards li { min-width: 0; }

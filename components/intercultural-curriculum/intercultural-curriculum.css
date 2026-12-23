@@ -1,7 +1,7 @@
 /* Intercultural curriculum (moved from the original application's components/intercultural-curriculum.css on 2026-12-21). */
 .intercultural-study{max-width:1120px;margin:auto;padding:36px 24px 70px;color:var(--r-ink,#183247);overflow-wrap:anywhere}
 .intercultural-study nav{display:flex;flex-wrap:wrap;gap:16px}
-.intercultural-study header{margin:30px 0;padding:36px;background:#eef4f8;border-left:5px solid #008eaa}
+.intercultural-study header{margin:30px 0;padding:36px;background:#fff;border-left:5px solid #008eaa}
 .intercultural-study h1{color:var(--r-navy,#003865);font-size:clamp(30px,4vw,48px);line-height:1.15}
 .intercultural-eyebrow{font-size:12px;letter-spacing:.1em;font-weight:700}
 .intercultural-study section{margin:32px 0;scroll-margin-top:24px}
@@ -17,12 +17,12 @@
 .intercultural-study legend{font-size:20px;font-weight:700;padding:0 8px}
 .intercultural-study fieldset label{display:flex;gap:12px;padding:14px 8px;line-height:1.6;align-items:flex-start;cursor:pointer}
 .intercultural-study input[type=radio]{margin-top:7px;min-width:20px;min-height:20px}
-.intercultural-feedback:has(p){padding:20px;background:#eef4f8;border-left:4px solid #008eaa;margin-top:20px}
+.intercultural-feedback:has(p){padding:20px;background:#fff;border-left:4px solid #008eaa;margin-top:20px}
 .intercultural-study textarea{display:block;width:100%;max-width:800px;box-sizing:border-box;font:inherit;padding:14px;border:1px solid #7893a5;border-radius:4px;margin:8px 0}
 .intercultural-study details>summary{min-height:44px;cursor:pointer;padding:10px 0;font-weight:600;color:var(--r-navy,#003865)}
 .intercultural-study details>summary>h2{display:inline;font-size:inherit}
 .intercultural-study :is(a,button,input,textarea,summary):focus-visible{outline:3px solid #005ea8;outline-offset:4px}
-.intercultural-media-panel{margin:1rem 0 1.75rem;padding:1.25rem 1.5rem 1.5rem;background:#eef4f8;border:2px solid var(--r-navy,#003865);border-top-width:10px;border-radius:10px;box-sizing:border-box;max-width:100%;overflow:hidden;box-shadow:0 2px 10px rgba(0,56,101,.14)}
+.intercultural-media-panel{margin:1rem 0 1.75rem;padding:1.25rem 1.5rem 1.5rem;background:#fff;border:2px solid var(--r-navy,#003865);border-top-width:10px;border-radius:10px;box-sizing:border-box;max-width:100%;overflow:hidden;box-shadow:0 2px 10px rgba(0,56,101,.14)}
 .intercultural-study .intercultural-media-panel>section{margin:.5rem 0 0}
 .intercultural-media-panel h2{margin-top:.25rem}
 .intercultural-study .intercultural-media-panel details button{background:#fff;color:var(--r-navy,#003865)}

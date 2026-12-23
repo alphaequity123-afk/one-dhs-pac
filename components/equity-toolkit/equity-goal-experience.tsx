@@ -32,7 +32,7 @@ const fields: { key: FieldKey; label: string; help: string }[] = [
 const navy = "#173d59";
 const goalAccents = ["#28617b", "#7655a0", "#98601e", "#327253", "#a0485b", "#4667a5"];
 const panel: React.CSSProperties = { border: "1px solid #cbd5e1", borderRadius: 12, padding: "clamp(16px, 3vw, 28px)", background: "#fff", minWidth: 0, boxShadow: "0 3px 12px rgba(24, 47, 65, 0.05)" };
-const button: React.CSSProperties = { minHeight: 44, padding: "10px 16px", border: `1px solid ${navy}`, borderRadius: 6, background: "#e9f2f7", color: navy, font: "inherit", fontWeight: 700, cursor: "pointer" };
+const button: React.CSSProperties = { minHeight: 44, padding: "10px 16px", border: `1px solid ${navy}`, borderRadius: 6, background: "#fff", color: navy, font: "inherit", fontWeight: 700, cursor: "pointer" };
 const heading: React.CSSProperties = { fontSize: "1.45rem", lineHeight: 1.3, fontWeight: 700, margin: "0 0 12px" };
 const paragraph: React.CSSProperties = { margin: "10px 0", maxWidth: "85ch" };
 
@@ -173,7 +173,7 @@ function GoalPlan({ resourceLinks = [], unit, siteName, connections = {}, storag
         <p style={{ ...paragraph, marginBottom: 14 }}>{goal.summary}</p>
         {connections[goal.id] ? <p style={{ ...paragraph, marginTop: 0, color: "#475569", fontSize: "0.95rem" }} data-goal-connection={goal.id}>{connections[goal.id]}</p> : null}
         {/* Pushed to the foot of the card, so "Explore this goal" lines up across a row. */}
-        <details style={{ marginTop: "auto", padding: "4px 12px", borderRadius: 6, background: "#f1f5f8" }}>
+        <details style={{ marginTop: "auto", padding: "4px 12px", borderRadius: 6, background: "#fff" }}>
           <summary style={{ cursor: "pointer", padding: "8px 0", fontWeight: 700 }}>Explore this goal</summary>
           <p style={paragraph}><strong>In practice:</strong> {goal.example}</p>
           <ul style={{ paddingLeft: 24 }}>{goal.questions.map(question => <li key={question} style={{ margin: "8px 0" }}>{question}</li>)}</ul>
@@ -183,7 +183,7 @@ function GoalPlan({ resourceLinks = [], unit, siteName, connections = {}, storag
       </article>)}
     </section>
 
-    <section style={{ ...panel, background: "#f4f8fa", borderLeft: "5px solid #28617b" }} aria-label="Resources connected to the goals">
+    <section style={{ ...panel, background: "#fff", borderLeft: "5px solid #28617b" }} aria-label="Resources connected to the goals">
       <h2 style={heading}>Find resources for a goal</h2>
       <p style={paragraph}>Choose a goal to find related learning and tools.</p>
       <label style={{ display: "grid", gap: 8, maxWidth: 560, fontWeight: 700 }}>Choose a goal
@@ -198,7 +198,7 @@ function GoalPlan({ resourceLinks = [], unit, siteName, connections = {}, storag
       </> : null}
     </section>
 
-    <section style={{ ...panel, background: "#faf7f2", borderLeft: "5px solid #98601e" }} aria-label="Anti-racism and organizational practice">
+    <section style={{ ...panel, background: "#fff", borderLeft: "5px solid #98601e" }} aria-label="Anti-racism and organizational practice">
       <h2 style={heading}>Read, reflect and examine the organization</h2>
       <p style={paragraph}>Anti-racism asks how racial inequities are produced and sustained through decisions, authority, resources and everyday practices. These readings connect the Anti-Racism Resource Guide to the six goals. They are companion learning, not an assessment or a score of staff.</p>
       <details style={{ margin: "16px 0" }}><summary style={{ cursor: "pointer", fontWeight: 700, padding: "8px 0" }}>Institutional structures: look beyond an individual interaction</summary>
@@ -220,11 +220,11 @@ function GoalPlan({ resourceLinks = [], unit, siteName, connections = {}, storag
       <p style={{ ...paragraph, fontSize: "0.9rem" }}><strong>Source attribution:</strong> Adapted for this work context from the <em>Anti-Racism Resource Guide</em>, sections on institutional and structural action, organizational culture, tokenism and the organizational action continuum. The guide cites Ed Schein (2004) on culture and attributes the continuum to Crossroads Ministry, adapted from Bailey Jackson and Rita Hardiman, developed further by Andrea Avazian and Ronice Branding, and adapted by Melia LaCour, PSESD. This is a synthesis of the source guide, not a new DHS policy or a validated organizational finding.</p>
     </section>
 
-    <section ref={planner} tabIndex={-1} id="equity-work-plan" style={{ ...panel, background: "#f5f8fb", borderLeft: "5px solid #4667a5", scrollMarginTop: 24 }} aria-label="Manager and supervisor three-goal planner">
+    <section ref={planner} tabIndex={-1} id="equity-work-plan" style={{ ...panel, background: "#fff", borderLeft: "5px solid #4667a5", scrollMarginTop: 24 }} aria-label="Manager and supervisor three-goal planner">
       <h2 style={heading}>Three-goal work plan</h2>
       <p style={paragraph}>Directors, managers, supervisors, and staff can use this plan together to connect priorities with practical work and the outcomes they seek.</p>
       <p style={paragraph}>Select exactly three focus goals and prepare a practical next step for each. Three priorities help organize agreed work; they do not waive responsibilities under the other goals or applicable policies. Use this working draft to prepare for review; it is not an approved agency work plan.</p>
-      <p style={{ ...paragraph, padding: 14, background: "#edf3f8", borderLeft: `4px solid ${navy}` }}>{storage.shared
+      <p style={{ ...paragraph, padding: 14, background: "#fff", borderLeft: `4px solid ${navy}` }}>{storage.shared
         ? "You can work on your plan here. If you want to keep it, download a copy before leaving this page."
         : "Your plan saves automatically in this browser. Anyone who uses this browser profile may see it. Download a copy to keep or share, and clear your draft when you’re done."} Use role descriptions and aggregate evidence. Leave out private personnel or case details.</p>
       <p role="status">{storage.shared ? "Your plan won’t be saved on this device." : loadedKey !== draftKey ? "Opening your plan…" : saveProblem || "Your plan is saved on this device."}</p>

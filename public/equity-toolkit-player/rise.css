@@ -11,7 +11,7 @@ html.rise {
   --dhs-green: #a2dc51;
   --dhs-gold: #b88a35;
   --dhs-divider: #6791ad;
-  --dhs-light: #d3e5f3;
+  --dhs-light: #fff;
   --rz-text: #1b2530;
   --rz-line: #c9d3db;
   /* Widths that hold words grow with the reader's own text size (rem); at the usual 16px they are 760px and 280px. The
@@ -73,7 +73,7 @@ html.rise .rz-reset { min-height: 44px; padding: 6px 4px; border: 0; background:
 .rz-shell { position: relative; background: linear-gradient(to right, #fafafa var(--rz-side), #fff 0); display: grid; grid-template-columns: var(--rz-side) minmax(0, 1fr); align-items: start; }
 .rz-shell.closed { grid-template-columns: minmax(0, 1fr); background: #fff; }
 .rz-shell.closed .rz-side { display: none; }
-.rz-side { position: sticky; top: 0; height: 100dvh; overflow: auto; background: #fafafa; box-shadow: 1px 0 6px #0000001a; scrollbar-width: thin; }
+.rz-side { position: sticky; top: 0; height: 100dvh; overflow: auto; background: #fff; box-shadow: 1px 0 6px #0000001a; scrollbar-width: thin; }
 .rz-side-head { padding: 28px 20px 26px; background: var(--dhs-navy); color: #fff; }
 .rz-side-title { display: block; color: #fff; font-size: 1.625rem; font-weight: 700; line-height: 1.25; text-decoration: none; letter-spacing: -0.01em; }
 .rz-side-title:hover { color: #fff; text-decoration: underline; }
@@ -231,8 +231,8 @@ html.rise .rz-option input { flex: none; width: 1.375rem; height: 1.375rem; min-
 /* Status lines stay in the page while empty (never display: none), so screen readers read their first message too. */
 .rz-choose:empty { margin: 0; }
 html.rise .rz-submit { display: block; min-width: 170px; margin: 30px auto 0; }
-.rz-result { margin-top: 28px; padding: 24px 28px; border-left: 5px solid #b5651d; background: #fdf4ea; font-size: 1rem; }
-.rz-result.rz-good { border-left-color: var(--dhs-navy); background: #eaf2f8; }
+.rz-result { margin-top: 28px; padding: 24px 28px; border-left: 5px solid #b5651d; background: #fff; font-size: 1rem; }
+.rz-result.rz-good { border-left-color: var(--dhs-navy); background: #fff; }
 html.rise .rz-result:focus { outline: 0; }
 html.rise .rz-result:focus-visible { outline: 3px solid #036fa5; }
 .rz-verdict { font-weight: 750; color: var(--dhs-navy); font-size: 1.125rem; }
@@ -282,7 +282,7 @@ html.rise .rz-again { margin-top: 12px; }
 
 /* From the lesson to the same step in the analysis tool (this application's addition to the Rise course). */
 .rz-atwork { padding: 36px 0 44px; }
-.rz-atwork .rz-inner { padding: 28px 30px; border-left: 5px solid var(--dhs-green); background: #f1f6fa; }
+.rz-atwork .rz-inner { padding: 28px 30px; border-left: 5px solid var(--dhs-green); background: #fff; }
 .rz-eyebrow { margin: 0 0 4px; color: var(--dhs-navy); font-size: 0.875rem; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; }
 html.rise .rz-atwork h2 { font-size: 1.5rem; }
 html.rise .rz-atwork .rz-links { margin-top: 18px; }
@@ -291,7 +291,7 @@ html.rise .rz-atwork .rz-links { margin-top: 18px; }
 .rz-lesson-nav { display: grid; grid-template-columns: minmax(0, 1fr); }
 .rz-lesson-nav a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 26px 20px; text-align: center; text-decoration: none; font-size: 1.1875rem; font-weight: 700; line-height: 1.35; }
 .rz-lesson-nav a span { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.rz-prev-lesson { background: #f1f6fa; color: var(--dhs-navy); }
+.rz-prev-lesson { background: #fff; color: var(--dhs-navy); }
 .rz-prev-lesson:hover { background: var(--dhs-light); color: var(--dhs-navy); }
 .rz-next-lesson { min-height: 120px; justify-content: center; background: var(--dhs-navy); color: #fff; }
 .rz-next-lesson:hover { background: #00507f; color: #fff; }

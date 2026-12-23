@@ -1,7 +1,7 @@
 /* The reference photograph occupies the top 524 pixels of the 1440px wide source. */
-.pac .story-front {background:#f1f5f9;color:#153a55;padding-bottom:2.5rem;overflow-wrap:anywhere}
+.pac .story-front {background:#fff;color:#153a55;padding-bottom:2.5rem;overflow-wrap:anywhere}
 .pac .story-front .pac-width {max-width:70.75rem}
-.pac .story-front .story-photo {position:relative;display:block;overflow:hidden;border:0;padding:0;border-radius:0;margin:0;min-height:0;width:100%;height:clamp(15rem,36.35vw,36rem);background:#dceaf1}
+.pac .story-front .story-photo {position:relative;display:block;overflow:hidden;border:0;padding:0;border-radius:0;margin:0;min-height:0;width:100%;height:clamp(15rem,36.35vw,36rem);background:#fff}
 .pac .story-front .story-photo:focus-visible {outline:4px solid white;outline-offset:-6px}
 .pac .story-front .story-photo img {display:block;width:100%;height:100%;object-position:50% 34%;object-fit:cover;transform:none}
 .pac .story-front .story-photo.with-jo img,.pac .jo-thumb img,#photo.portrait-jo img {position:absolute;inset:0 0 auto auto;display:block;width:100%;max-width:none;height:auto;max-height:none;aspect-ratio:auto;transform:none;object-fit:initial}
@@ -34,7 +34,7 @@
 .pac #story-choice {border:1px solid #b7cbd9;border-radius:1rem;background:white;padding:clamp(1rem,2.25vw,2.2rem)}
 .pac #story-choice .quiz {margin:0;background:transparent;padding:0;border:0}
 .pac #story-choice button.option {font-weight:440;text-align:left;padding:.85rem 1rem;width:100%;line-height:1.5}
-.pac .story-apply,.pac .authority {padding:1.4rem clamp(1rem,2vw,2rem);border-radius:.8rem;background:#e4f2ef}
+.pac .story-apply,.pac .authority {padding:1.4rem clamp(1rem,2vw,2rem);border-radius:.8rem;background:#fff}
 .pac .story-apply a {text-decoration:underline}
 .pac .story-apply h2 {font-size:1.34rem}
 .pac .story-apply .row {gap:.75rem 2rem}

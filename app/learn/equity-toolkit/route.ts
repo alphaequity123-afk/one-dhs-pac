@@ -78,7 +78,7 @@ export async function GET(request?: Request) {
     const back = header.match(/<a class="private"[\s\S]*?<\/a>/)?.[0] ?? "";
     html = html
       .replace('<html lang="en">', '<html lang="en" class="rise">')
-      .replace(ADDITIONS_CSS, `${ADDITIONS_CSS}<link rel="stylesheet" href="/equity-toolkit-player/rise.css">`)
+      .replace(ADDITIONS_CSS, `${ADDITIONS_CSS}<link rel="stylesheet" href="/equity-toolkit-player/rise.css"><link rel="stylesheet" href="/dhs-style/theme.css">`)
       .replace(HEADER, riseHeader(nav, back));
   }
   return new Response(html, {
