@@ -60,7 +60,7 @@ course.quiz("What would you do first?", [`“${person.words}”`], "What would y
 course.parts("Two questions to carry with you", card.questions, card.questions.map((question, i) => [`${i + 1}`, question]));
 for (const slide of plan.welcome) draw(slide);
 const MENU = course.next(), names = [...plan.parts.map(part => part.name), plan.close.name];
-course.menu("Choose where to start", [...names, "Resources"].join("\n\n"), [...names.map((name, i) => [name, course.idOf(2 + i, 1)]), ["Resources", "RESOURCES"]]);
+if (!plan.bare) course.menu("Choose where to start", [...names, "Resources"].join("\n\n"), [...names.map((name, i) => [name, course.idOf(2 + i, 1)]), ["Resources", "RESOURCES"]]);
 
 // ----- The parts -----------------------------------------------------------------------------------------------------
 for (const [i, part] of plan.parts.entries()) {
@@ -95,15 +95,15 @@ for (const [i, part] of plan.parts.entries()) {
 // ----- The close -----------------------------------------------------------------------------------------------------
 course.lesson(plan.close.name);
 for (const slide of plan.close.slides) draw(slide);
-course.explore("Read further", plan.readLine ?? "Always defer to the people in front of you over the page in front of you.", plan.reading.map(([label, key]) => [label, take(key)]));
-course.menu("You’ve reached the end", "You’ve reached the end. Open the Resources, or go back to the list of parts.", [["Resources", "RESOURCES"], ["Return to the list of parts", MENU]]);
+if (plan.reading) course.explore("Read further", plan.readLine ?? "Always defer to the people in front of you over the page in front of you.", plan.reading.map(([label, key]) => [label, take(key)]));
+course.menu("You’ve reached the end", `You’ve reached the end. Open the Resources, or go back to the ${plan.bare ? "first slide" : "list of parts"}.`, [["Resources", "RESOURCES"], plan.bare ? ["Return to the first slide", course.idOf(1, 1)] : ["Return to the list of parts", MENU]]);
 const word = "/equity-toolkit-player/downloads/Equity-Analysis-Planning-Sheet.docx", pdf = word.replace(".docx", ".pdf"), bytes = path => statSync(join(root, "public", path)).size;
-course.file("planningword", "Equity Analysis Planning Sheet", word, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", bytes(word));
-course.file("planningpdf1", "Equity Analysis Planning Sheet", pdf, "application/pdf", bytes(pdf));
+if (!plan.bare) course.file("planningword", "Equity Analysis Planning Sheet", word, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", bytes(word));
+if (!plan.bare) course.file("planningpdf1", "Equity Analysis Planning Sheet", pdf, "application/pdf", bytes(pdf));
 const RESOURCES = course.resources("Resources", [
   { label: "DHS Equity Analysis Toolkit", note: "Work through who a decision affects and how.", href: "/learn/equity-toolkit" },
-  { label: "Equity Analysis Planning Sheet", note: "Fill it in as you plan.", files: [["Word", "planningword"], ["PDF", "planningpdf1"]] },
-  { label: `${card.title}: the full brief`, note: "Every chapter of this brief on one page.", href: `/learn/equity-toolkit#brief/${slug}` },
+  ...(plan.bare ? [] : [{ label: "Equity Analysis Planning Sheet", note: "Fill it in as you plan.", files: [["Word", "planningword"], ["PDF", "planningpdf1"]] }]),
+  { label: plan.bare ? card.title : `${card.title}: the full brief`, note: plan.bare ? "This page in the application." : "Every chapter of this brief on one page.", href: `/learn/equity-toolkit#brief/${slug}` },
   ...(plan.next ?? []).map(([label, note, to]) => ({ label, note, href: `/learn/equity-toolkit#brief/${to}` })),
   ...topical.sources.map(([label, note, href]) => ({ label, note, href })),
 ], { size: 4 });
