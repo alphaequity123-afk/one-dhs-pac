@@ -10,16 +10,17 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { crc32, deflateRawSync } from "node:zlib";
 import { afterAll, describe, expect, it } from "vitest";
-import { COURSE_ENTRY, courseFileName, courseFileSources, ownFiles } from "../lib/slides/course-file";
+import { COURSE_ENTRY, COURSE_ROOM, courseFileName, courseFileSources, ownFiles, tidy } from "../lib/slides/course-file";
 import { fileText, toFile } from "../lib/slides/draft";
 import { COURSE_FILE_LIMITS, openCourseFile, type CourseFileLimits } from "../lib/slides/open-course-file";
 import { courseFile, FILE_USES, publishSlideCourse, type PackageFile, type ReadFile } from "../lib/slides/publish";
 import type { MediaItem, SlideCourse } from "../lib/slides/schema";
 import { exportSlides } from "../scripts/courses/export";
 import { NODE_UNZIP } from "../scripts/courses/package/node-tools";
-import { fromBytes, openZip, UNZIP_LIMITS, type UnzipTools } from "../scripts/courses/package/unzip";
+import { fromBytes, openZip, UNZIP_LIMITS, type ByteSource, type UnzipTools } from "../scripts/courses/package/unzip";
 import { zipStream, type AsyncZipTools } from "../scripts/courses/package/zip";
 import { cleanCourse } from "./fixtures/slides/check-courses";
+import { APPLICATION_FILES, courseReader } from "./slides-course-reader";
 import { rawZip, words, type RawEntry, type RawOptions } from "./zip-raw";
 
 const PUBLIC = join(process.cwd(), "public");
@@ -72,16 +73,12 @@ function ownCourse(files: Partial<typeof OWN> = {}): { course: SlideCourse; own:
   return { course, own, srcOf };
 }
 
-const reader = (own: Map<string, Uint8Array>, asked: string[] = []): ReadFile => async item => {
-  asked.push(item.src!);
-  if (own.has(item.src!)) return own.get(item.src!);
-  const path = join(PUBLIC, item.src!);
-  return item.src!.startsWith("/") && existsSync(path) ? new Uint8Array(readFileSync(path)) : undefined;
-};
+/** Reads a course's files as the application would (tests/slides-course-reader.ts). */
+const reader = courseReader;
 
 /** The course file of a course, as bytes. */
 async function written(course: SlideCourse, own: Map<string, Uint8Array>): Promise<Uint8Array> {
-  const made = await courseFile({ file: toFile(course), read: reader(own), zip: NODE_TOOLS });
+  const made = await courseFile({ file: toFile(course), read: reader(own), zip: NODE_TOOLS, applicationFiles: APPLICATION_FILES });
   if (!made.ok) throw new Error(made.problems.join("\n"));
   return bytesOf(made.file.data());
 }
@@ -101,12 +98,19 @@ function plain(message: string) {
   expect(message, message).not.toMatch(/undefined|NaN|\bnull\b|\bError\b|0x[0-9a-f]|[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]|\bat .*:\d+/);
 }
 
-async function refused(data: Uint8Array, limits: Partial<CourseFileLimits> = {}, tools: UnzipTools = NODE_UNZIP) {
-  const opened = await openCourseFile(fromBytes(data), tools, limits);
+/** The application's own files the example course names. A course may name these, and no other path. */
+const KNOWN = cleanCourse().media.flatMap(item => item.src?.startsWith("/") ? [item.src] : []);
+/** Opens a course file as an application that has those files would. */
+const open = (source: ByteSource | Uint8Array, tools: UnzipTools = NODE_UNZIP, limits: Partial<CourseFileLimits> = {}, applicationFiles: Iterable<string> = KNOWN) =>
+  openCourseFile(source instanceof Uint8Array ? fromBytes(source) : source, tools, { limits, applicationFiles });
+
+async function refused(data: Uint8Array | ByteSource, limits: Partial<CourseFileLimits> = {}, tools: UnzipTools = NODE_UNZIP, applicationFiles: Iterable<string> = KNOWN) {
+  const opened = await open(data, tools, limits, applicationFiles);
   if (opened.ok) throw new Error("The course file was opened, and should not have been.");
   plain(opened.problem);
   expect(opened.problem.startsWith("This course file cannot be opened. "), opened.problem).toBe(true);
   for (const detail of opened.details) expect(detail).not.toMatch(/undefined|NaN|[\u0000-\u001f]/);
+  expect(opened.problem.length, opened.problem).toBeLessThan(700);
   return opened;
 }
 
@@ -123,10 +127,15 @@ describe("the slide course file", () => {
     expect(Buffer.from(await opened.read(COURSE_ENTRY)).toString("utf8")).toBe(fileText(course));
   });
 
+  it("is never given a name Windows keeps for a device", () => {
+    for (const slug of ["nul", "con", "aux", "prn", "com1", "lpt9"]) expect(courseFileName({ slug })).toBe(`course-${slug}.slide-course.zip`);
+    for (const slug of ["null", "console", "com10", "a-nul", "nul-b"]) expect(courseFileName({ slug })).toBe(`${slug}.slide-course.zip`);
+  });
+
   it("comes back as the same course and the same bytes of every file", async () => {
     const { course, own } = ownCourse();
     const zip = await written(course, own);
-    const opened = await openCourseFile(fromBytes(zip), NODE_UNZIP);
+    const opened = await open(zip);
     if (!opened.ok) throw new Error(opened.problem);
     expect(opened.text).toBe(fileText(course));
     expect(opened.file).toEqual(JSON.parse(fileText(course)));
@@ -147,7 +156,7 @@ describe("the slide course file", () => {
 
   it("unzipped, is what the command line takes, and gives the packages Publish gives", async () => {
     const { course, own } = ownCourse();
-    const published = await publishSlideCourse({ course, earlier: [], number: 1, read: reader(own), fixed, zip: NODE_TOOLS });
+    const published = await publishSlideCourse({ course, earlier: [], number: 1, read: reader(own), fixed, zip: NODE_TOOLS, applicationFiles: APPLICATION_FILES });
     if (!published.ok) throw new Error(JSON.stringify(published));
     expect(published.files.map(file => [file.kind, file.name])).toEqual([["web", "planning-a-meeting-web.zip"], ["scorm", "planning-a-meeting-scorm12.zip"], ["course", "planning-a-meeting.slide-course.zip"]]);
     expect(published.files[2].use).toBe(FILE_USES.course);
@@ -173,7 +182,7 @@ describe("the slide course file", () => {
     const asked: string[] = [];
     own.delete(srcOf.pdf);
     own.set(srcOf.mp3, words("ID3 another recording"));
-    const stopped = await courseFile({ file: toFile(course), read: reader(own, asked), zip: NODE_TOOLS });
+    const stopped = await courseFile({ file: toFile(course), read: reader(own, asked), zip: NODE_TOOLS, applicationFiles: APPLICATION_FILES });
     if (stopped.ok || stopped.stage !== "files") throw new Error("expected the files to stop it");
     expect(stopped.missing).toEqual([srcOf.pdf]);
     expect(stopped.changed).toEqual([srcOf.mp3]);
@@ -185,7 +194,7 @@ describe("the slide course file", () => {
     const film = words("a film");
     video.course.media.push({ id: "mownvid001", kind: "video", src: `bucket:${sha(film)}.mp4`, type: "video/mp4", bytes: film.length, transcript: ["Words."] });
     video.own.set(`bucket:${sha(film)}.mp4`, film);
-    const unfit = await courseFile({ file: toFile(video.course), read: reader(video.own), zip: NODE_TOOLS });
+    const unfit = await courseFile({ file: toFile(video.course), read: reader(video.own), zip: NODE_TOOLS, applicationFiles: APPLICATION_FILES });
     if (unfit.ok) throw new Error("expected the kind to stop it");
     expect(unfit.problems).toEqual(["A course file cannot hold a file of this kind yet:", `bucket:${sha(film)}.mp4`]);
     expect(ownFiles(video.course).unfit).toEqual([`bucket:${sha(film)}.mp4`]);
@@ -204,11 +213,11 @@ describe("the slide course file", () => {
 describe("a course file from someone else", () => {
   it("opens when it is a plain course file made by hand the same way", async () => {
     const { course, own } = ownCourse();
-    const opened = await openCourseFile(fromBytes(byHand(course, entries())), NODE_UNZIP);
+    const opened = await open(byHand(course, entries()));
     expect(opened.ok).toBe(true);
     expect(Buffer.from(byHand(course, entries())).equals(Buffer.from(await written(course, own)))).toBe(true);
     // A course with no own files is a course file with the course alone.
-    const bare = await openCourseFile(fromBytes(byHand(cleanCourse(), [])), NODE_UNZIP);
+    const bare = await open(byHand(cleanCourse(), []));
     expect(bare.ok && bare.media).toEqual([]);
   });
 
@@ -230,7 +239,9 @@ describe("a course file from someone else", () => {
       ["a symbolic link", byHand(course, entries().map((item, index) => index === 2 ? { ...item, madeBy: (3 << 8) | 20, external: (0o120777 << 16) >>> 0 } : item)), /is a link to another file/],
       ["headers that disagree", byHand(course, entries().map((item, index) => index === 2 ? { ...item, local: { crc: 5 } } : item)), /in two places, and the two do not agree/],
       ["data after the end", byHand(course, entries(), { after: words("extra") }), /something after its end/],
-      ["a lying size", byHand(course, entries(), { course: { size: 10 } }), /It was not unpacked/],
+      ["a size that is too small", byHand(course, entries(), { course: { size: 10 } }), /is said to be larger packed than a file of its size can be\. It was not opened\./],
+      ["a size that is a little too small", byHand(course, entries(), { course: { size: Buffer.byteLength(fileText(course)) - 3 } }), /It was not unpacked/],
+      ["a size that is too large", byHand(course, entries(), { course: { size: Buffer.byteLength(fileText(course)) + 3 } }), /but it does not unpack to that/],
       ["too many files", rawZip([{ name: COURSE_ENTRY, data: words(fileText(course)), method: 8 }, ...Array.from({ length: 4096 }, (_, index) => ({ name: `media/${index}.png`, data: OWN.png }))]), /holds 4,097 files\. The most that can be opened is 4,096\./],
     ];
     for (const [label, data, sentence] of hostile) {
@@ -269,7 +280,7 @@ describe("a course file from someone else", () => {
     expect(opened.reason).toBe("course-size");
     expect(opened.problem).toMatch(/^This course file cannot be opened\. Its course is \d+ KB\. The most a course can be is 2 KB\.$/);
     expect(inflated).toBe(0);
-    expect(COURSE_FILE_LIMITS.courseBytes).toBe(64 * 1024 * 1024);
+    expect(COURSE_FILE_LIMITS.courseBytes).toBe(8 * 1024 * 1024);
   });
 
   it("is refused when its course cannot be read as a course", async () => {
@@ -385,11 +396,11 @@ describe("a course file from someone else", () => {
     swapped.course.media.find(item => item.id === "maudio0001")!.src = `bucket:${sha(OWN.png)}.png`;
     const first = await refused(byHand(swapped.course, entries().slice(1)));
     expect(first.reason).toBe("kind");
-    expect(first.problem).toMatch(/^This course file cannot be opened\. Its course uses "media\/[a-f0-9]{12}….png" as a recording, but it is a picture\.$/);
+    expect(first.problem).toMatch(/^This course file cannot be opened\. The course uses "media\/[a-f0-9]{12}….png" as a recording, but it is a picture\.$/);
     audio.type = "text/html";
     const second = await refused(byHand(course, entries()));
     expect(second.reason).toBe("kind");
-    expect(second.problem).toMatch(/Its course gives "media\/[a-f0-9]{12}….mp3" the type text\/html, but it is audio\/mpeg\.$/);
+    expect(second.problem).toMatch(/The course gives "media\/[a-f0-9]{12}….mp3" the type text\/html, but it is audio\/mpeg\.$/);
     // A type is the file's own word, and may be any length.
     audio.type = `text/${"a".repeat(5000)}`;
     expect((await refused(byHand(course, entries()))).problem.length).toBeLessThan(400);
@@ -407,7 +418,7 @@ describe("a course file from someone else", () => {
     const heavy = ownCourse({ vtt: long });
     const data = byHand(heavy.course, entries({ vtt: long }));
     const asked: number[] = [];
-    const real = await openCourseFile({ size: data.length, read: (at, length) => { asked.push(length); return data.subarray(at, at + length); } }, NODE_UNZIP);
+    const real = await open({ size: data.length, read: (at, length) => { asked.push(length); return data.subarray(at, at + length); } });
     if (real.ok) throw new Error("expected the size to stop it");
     expect(real.reason).toBe("file-size");
     expect(real.problem).toMatch(/is 1\.5 MB\. The most a captions file may be is 1 MB\.$/);
@@ -420,7 +431,7 @@ describe("a course file from someone else", () => {
     const changed = entries().map((item, index) => index === 3 ? { ...item, data: words("%PDF-1.4 another sheet") } : item);
     const data = byHand(course, changed);
     const asked: number[] = [];
-    const opened = await openCourseFile({ size: data.length, read: (at, length) => { asked.push(at); return data.subarray(at, at + length); } }, NODE_UNZIP);
+    const opened = await open({ size: data.length, read: (at, length) => { asked.push(at); return data.subarray(at, at + length); } });
     expect(opened.ok).toBe(false);
     expect("media" in opened).toBe(false);
   });
@@ -436,7 +447,7 @@ describe("a course file from someone else", () => {
       if (swap && at <= png && png < at + length) part[png - at + 12] ^= 0xff;
       return part;
     } };
-    const opened = await openCourseFile(source, NODE_UNZIP);
+    const opened = await open(source);
     if (!opened.ok) throw new Error(opened.problem);
     swap = true;
     await expect(opened.media[2].read()).rejects.toThrow(/its contents do not match its checksum|was changed or damaged/);
@@ -455,7 +466,7 @@ describe("a course file from someone else", () => {
       if (swap && at <= png && png < at + length) part[png - at + 12] ^= 0xff;
       return part;
     } };
-    const opened = await openCourseFile(source, blind);
+    const opened = await open(source, blind);
     if (!opened.ok) throw new Error(opened.problem);
     swap = true;
     await expect(opened.media[2].read()).rejects.toThrow(/^"media\/[a-f0-9]{12}….png" was changed or damaged after the course file was made: it is not the file the course names\.$/);
@@ -474,6 +485,192 @@ describe("a course file from someone else", () => {
   });
 
   it("states its limits", () => {
-    expect(COURSE_FILE_LIMITS).toEqual({ ...UNZIP_LIMITS, courseBytes: 64 * 1024 * 1024, kindBytes: { picture: 15 * 1024 * 1024, audio: 60 * 1024 * 1024, captions: 1024 * 1024, document: 25 * 1024 * 1024 } });
+    expect(COURSE_ROOM).toEqual({ courseBytes: 8 * 1024 * 1024, textCharacters: 100_000, listItems: 10_000, values: 300_000, depth: 40, kindBytes: { picture: 15 * 1024 * 1024, audio: 60 * 1024 * 1024, captions: 1024 * 1024, document: 25 * 1024 * 1024 } });
+    expect(COURSE_FILE_LIMITS).toEqual({ ...UNZIP_LIMITS, ...COURSE_ROOM });
+  });
+});
+
+/** A course's text packed so that it grows less than 200 times: whoever makes a hostile file chooses how it is packed. */
+const packedLoosely = (text: string) => ({ course: { body: new Uint8Array(deflateRawSync(words(text), { level: 0 })) } });
+/** The own course as text, with one change made to the parsed file before it is written. */
+function changedText(change: (file: { course: SlideCourse & Record<string, unknown> }) => void): string {
+  const file = JSON.parse(fileText(ownCourse().course));
+  change(file);
+  return JSON.stringify(file);
+}
+/** Refused, in a sentence, within a few seconds, without the process growing by hundreds of megabytes. */
+async function turnedAway(text: string, media = entries()) {
+  const zip = byHand(text, media, packedLoosely(text));
+  const before = process.memoryUsage().rss, started = performance.now();
+  const opened = await refused(zip);
+  expect(performance.now() - started, `${Math.round(performance.now() - started)} ms`).toBeLessThan(3000);
+  expect(process.memoryUsage().rss - before).toBeLessThan(400 * 1024 * 1024);
+  return { opened, zip };
+}
+
+describe("a course file made to be slow, large or sly", () => {
+  it("is turned away at once when one script is very long: a 20 KB file must not hold the opener for minutes", async () => {
+    for (const repeats of [100_000, 1_000_000]) {
+      const text = changedText(file => { file.course.sections[0].slides[0].narration!.script = "1. ".repeat(repeats); });
+      const { opened } = await turnedAway(text);
+      expect(opened.reason).toBe("course-shape");
+      expect(opened.problem).toBe(`This course file cannot be opened. One piece of text in the course is ${(repeats * 3).toLocaleString("en-US")} characters long. The most one piece of text can be is 100,000 characters.`);
+    }
+    // Packed as tightly as it can be, the same file is 5 KB, and is refused before it is unpacked.
+    const tight = changedText(file => { file.course.sections[0].slides[0].narration!.script = "1. ".repeat(1_000_000); });
+    expect((await refused(byHand(tight, entries()))).reason).toBe("ratio");
+  });
+
+  it("is turned away before the format is checked when it holds far more than a course does: a 44 KB file must not use up the memory", async () => {
+    const zeros = (count: number) => changedText(() => {}).replace('"media":[', `"media":[${"0,".repeat(count)}`);
+    const long = await turnedAway(zeros(4_200_000));
+    expect(long.zip.length).toBeGreaterThan(8 * 1024 * 1024);
+    expect(long.opened.reason).toBe("course-size");
+    const list = await turnedAway(zeros(1_000_000));
+    expect(list.opened.reason).toBe("course-shape");
+    expect(list.opened.problem).toMatch(/^This course file cannot be opened\. One list in the course has 1,000,0\d\d items\. The most one list can have is 10,000\.$/);
+    expect(list.opened.details).toEqual([]);
+    // No one list is too long, but there are too many values in all.
+    const many = await turnedAway(changedText(file => { file.course.padding = Array.from({ length: 40 }, () => Array.from({ length: 9_000 }, () => 0)); }));
+    expect(many.opened.problem).toBe("This course file cannot be opened. The course holds more than 300,000 separate values (its words, numbers, lists and settings). That is the most a course file can hold.");
+    // Lists inside lists, far deeper than the check could follow.
+    for (const depth of [41, 5_000, 2_000_000]) {
+      const deep = await turnedAway(`{"format":"slide-course","version":1,"course":${"[".repeat(depth)}${"]".repeat(depth)}}`);
+      expect(["course-shape", "course-text"], String(depth)).toContain(deep.opened.reason);
+    }
+    expect((await turnedAway(`{"format":"slide-course","version":1,"course":${"[".repeat(41)}${"]".repeat(41)}}`)).opened.problem).toBe("This course file cannot be opened. The course holds lists inside lists more deeply than a slide course does.");
+    // A part with a great many fields, and one field with a very long name.
+    const fields = await turnedAway(changedText(file => { for (let n = 0; n < 10_001; n++) file.course[`f${n}`] = 0; }));
+    expect(fields.opened.problem).toMatch(/One list in the course has 10,0\d\d items\./);
+    const name = await turnedAway(changedText(file => { file.course["n".repeat(100_001)] = 0; }));
+    expect(name.opened.problem).toMatch(/One name in the course is 100,001 characters long\./);
+  });
+
+  it("is turned away when thousands of media items name one file, and opens at once with as many as a course can have", async () => {
+    const naming = (count: number) => changedText(file => {
+      const first = file.course.media.find(item => item.id === "mownpic001")!;
+      for (let n = 0; n < count; n++) file.course.media.push({ ...first, id: `m${n.toString(36).padStart(9, "0")}` });
+    });
+    const { opened } = await turnedAway(naming(40_000));
+    expect(opened.reason).toBe("course-shape");
+    expect(opened.problem).toMatch(/One list in the course has 40,0\d\d items\./);
+    // Just inside the room: 9,900 items naming one picture. It opens, and quickly.
+    const text = naming(9_900), started = performance.now();
+    const within = await open(byHand(text, entries(), packedLoosely(text)));
+    expect(within.ok && within.media.length).toBe(4);
+    expect(performance.now() - started).toBeLessThan(5000);
+  });
+
+  it("does not let the most a course in the room can ask of the check take more than seconds", async () => {
+    // Every slide's script as long as a piece of text may be, made of list numbers, then of short forms, then of stops.
+    for (const unit of ["1. ", "e.g. ", "a. ", ".\" "]) {
+      const text = changedText(file => {
+        const slide = file.course.sections[0].slides[0];
+        slide.narration!.script = unit.repeat(Math.floor(100_000 / unit.length));
+        for (let n = 0; n < 60; n++) file.course.sections[0].slides.push({ ...structuredClone(slide), id: `slide${String(n).padStart(5, "0")}`, number: 1000 + n });
+        file.course.nextNumber = 2000;
+      });
+      expect(text.length).toBeLessThan(8 * 1024 * 1024);
+      const started = performance.now();
+      const opened = await open(byHand(text, entries(), packedLoosely(text)));
+      expect(opened.ok, opened.ok ? "" : opened.problem).toBe(false);
+      expect(performance.now() - started, unit).toBeLessThan(6000);
+    }
+  });
+
+  it("is refused when its course names a path outside the application's own files, however the path is written", async () => {
+    const naming = (src: string) => changedText(file => { file.course.media.push({ id: "mtravers01", kind: "document", src, type: "application/pdf", bytes: 10, title: "A sheet" }); });
+    const sly = ["/../package.json", "/../../../../Users/someone/Documents/secret.pdf", "/..\\..\\..\\Windows\\win.ini", "/C:/Windows/win.ini", "/%2e%2e/%2e%2e/secret.html", "/a//b.pdf", "/a/./b.pdf", "/a/.hidden", "/a/b.pdf.", "/nul", "/a/COM1.pdf", "/a/b.pdf?x=1", "/a/b.pdf#x", `/${"a".repeat(400)}`, "/a/b\u202e.pdf"];
+    for (const src of sly) {
+      // Refused even when the caller's own list holds the same words: a path that is not plain is never the application's.
+      for (const list of [KNOWN, [...KNOWN, src]]) {
+        const opened = await refused(byHand(naming(src), entries()), {}, NODE_UNZIP, list);
+        expect(opened.reason, src).toBe("path");
+        expect(opened.problem, src).toBe("This course file cannot be opened. Its course names a file that is not one of this application's own files and is not in the course file:");
+        expect(opened.details).toHaveLength(1);
+      }
+    }
+    // A plain path the application does not have is refused; the same path opens once the application lists it.
+    const plainText = naming("/downloads/other/sheet.pdf");
+    const unknown = await refused(byHand(plainText, entries()));
+    expect(unknown.reason).toBe("path");
+    expect(unknown.details).toEqual(["/downloads/other/sheet.pdf"]);
+    expect((await open(byHand(plainText, entries()), NODE_UNZIP, {}, [...KNOWN, "/downloads/other/sheet.pdf"])).ok).toBe(true);
+    // An application that says nothing has no files of its own: a course may then name only what the course file holds.
+    const two = changedText(file => { file.course.media.push({ id: "mother0001", kind: "document", src: "/downloads/other/sheet.pdf", type: "application/pdf", bytes: 10, title: "A sheet" }); });
+    const none = await refused(byHand(two, entries()), {}, NODE_UNZIP, []);
+    expect(none.reason).toBe("path");
+    expect(none.problem).toBe("This course file cannot be opened. Its course names 2 files that are not this application's own files and are not in the course file:");
+    expect(none.details).toEqual(["/images/leading-others/guides/5.webp", "/downloads/other/sheet.pdf"]);
+  });
+
+  it("shows nothing of a hostile course that cannot be seen, turns the text or piles marks on a letter", async () => {
+    const sly = "A\u2028B\u2029C\u{e0041}D\u3164E\u180eF\ufe0fG\ufff9H\ud800I\u00a0J" + "e" + "\u0301".repeat(300);
+    const text = changedText(file => {
+      file.course.sections[0].title = sly;
+      (file.course.sections[0].slides[0] as Record<string, unknown>).unknown = 1;
+      file.course.media[0].type = `text/${"a".repeat(50)}`;
+    });
+    const opened = await refused(byHand(text, entries()));
+    expect(opened.reason).toBe("course-format");
+    // A line end or a space of any kind is one plain space; what cannot be seen is left out.
+    expect(opened.details[0]).toMatch(/^Section 1 "A B CDEFGHI Je\u0301{3}"/);
+    for (const line of [opened.problem, ...opened.details]) {
+      expect(line).not.toMatch(/[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}\p{Default_Ignorable_Code_Point}]|\p{M}{4}/u);
+      expect(line).not.toMatch(/\u00a0/);
+    }
+    // The format's name is the file's own word, and may be markup. It is never repeated.
+    const markup = await refused(byHand(JSON.stringify({ format: "<img src=x onerror=alert(1)>", version: 1, course: {} }), entries()));
+    expect(markup.problem).toBe("This course file cannot be opened. This file does not hold a slide course.");
+  });
+
+  it("keeps the words of every language whole when it makes them safe to show", () => {
+    // A Persian word written with a joiner that keeps two letters apart, a Hindi one with a joiner that binds them,
+    // a family made of four picture characters, and a heart in its color form.
+    for (const words of ["می\u200cخواهم", "क्\u200dष", "\u{1f468}\u200d\u{1f469}\u200d\u{1f467}\u200d\u{1f466}", "\u2764\ufe0f", "Tiếng Việt", "Af-Soomaali", "Hmoob", "ကညီ", "العربية", "计划会议"]) {
+      expect(tidy(`Section ${words} here`), words).toBe(`Section ${words} here`);
+    }
+    // The same joiners where they join nothing are left out, as is everything that turns the text or cannot be seen.
+    expect(tidy("a \u200d b\u200c\u200c\u200cc \u200cd\u200c")).toBe("a bc d");
+    expect(tidy("safe\u202egnp.exe \u2066x\u2069 \u061cy \ufeffz \ufe0fw")).toBe("safegnp.exe x y z w");
+    expect(tidy("a\u0000b\tc\r\nd\u2028e\u3000f")).toBe("a b c d e f");
+    expect(tidy(`e${"\u0301".repeat(300)}`)).toBe("e\u0301\u0301\u0301");
+    expect(tidy("\ud83d \udc00 \uffff\ufdd0 ok")).toBe("ok");
+    expect(tidy("x".repeat(500))).toBe(`${"x".repeat(240)}…`);
+    expect(tidy("\u{1f600}".repeat(300), 10)).toBe(`${"\u{1f600}".repeat(10)}…`);
+    expect(tidy("<b>&amp;</b>")).toBe("<b>&amp;</b>");
+  });
+
+  it("gives back the course's text as a course file is written, not the text the file held", async () => {
+    const real = fileText(ownCourse().course);
+    // The same name twice in one part: the last one is the one that is read, so the first can say anything.
+    const doubled = `{"format":"other","version":7,"course":{"sly":true},${real.trimStart().slice(1)}`;
+    const opened = await open(byHand(doubled, entries()));
+    if (!opened.ok) throw new Error(opened.problem);
+    expect(opened.text).toBe(real);
+    expect(opened.text).not.toContain("sly");
+    expect(fileText(opened.file.course)).toBe(real);
+  });
+
+  it("is refused when its course is text with bytes that are not UTF-8 inside it", async () => {
+    const { course } = ownCourse();
+    const text = Buffer.from(fileText(course), "utf8");
+    const at = text.indexOf(course.title);
+    expect(at).toBeGreaterThan(0);
+    // One byte of the title is no longer text. Read loosely it would become a mark of doubt, and the course would open.
+    text[at + 2] = 0xff;
+    const opened = await refused(byHand(new Uint8Array(text), entries()));
+    expect(opened.reason).toBe("course-text");
+  });
+
+  it("is refused, not thrown, when the bytes cannot be read from the disk", async () => {
+    const data = byHand(ownCourse().course, entries());
+    for (const failAt of [0, 1, 2, 3]) {
+      let reads = 0;
+      const source: ByteSource = { size: data.length, read: (at, length) => { if (reads++ === failAt) throw new Error("EIO: i/o error, read \u0007 C:\\Users\\someone\\course.zip"); return data.subarray(at, at + length); } };
+      const opened = await refused(source);
+      expect(opened.reason, String(failAt)).toBe("read");
+      expect(opened.problem).toBe("This course file cannot be opened. It could not be read from where it is kept. Try again, or copy the file to this computer first.");
+    }
   });
 });

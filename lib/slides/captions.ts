@@ -17,8 +17,14 @@ export const CAPTION_LINE = 42;
 export const CAPTION_LINES = 2;
 
 const SHORT_FORMS = /(?:^|\s)(?:e\.g|i\.e|etc|vs|Dr|Mr|Mrs|Ms|St|No|U\.S)\.$/i;
+/** A short form with its stop is at most four characters; this many are enough to see one, and what comes before it. */
+const SHORT_FORM_TAIL = 8;
+const LIST_NUMBER = /^\(?\d{1,2}[.)]$/;
 
-/** The sentences of a script, each with its words joined by single spaces. */
+/**
+ * The sentences of a script, each with its words joined by single spaces. The work grows with the script's length
+ * and no faster, however many list numbers or short forms it holds: a script can come from someone else's file.
+ */
 export function splitSentences(script: string): string[] {
   const sentences: string[] = [];
   for (const paragraph of script.split(/\n\s*\n/)) {
@@ -29,22 +35,18 @@ export function splitSentences(script: string): string[] {
     const ends = /[.?!]["'\u201d\u2019)\]]*(?=\s)/g;
     for (let match = ends.exec(text); match; match = ends.exec(text)) {
       const end = match.index + match[0].length;
-      const piece = text.slice(start, end).trim();
-      if (SHORT_FORMS.test(piece)) continue;
-      pieces.push(piece);
+      // Only the last few characters can hold a short form, so only those are looked at.
+      if (SHORT_FORMS.test(text.slice(Math.max(start, end - SHORT_FORM_TAIL), end).trimStart())) continue;
+      pieces.push(text.slice(start, end).trim());
       start = end;
     }
     const rest = text.slice(start).trim();
     if (rest) pieces.push(rest);
     // A list number on its own ("1." or "2)") belongs to the sentence after it.
     for (let i = 0; i < pieces.length; i++) {
-      if (/^\(?\d{1,2}[.)]$/.test(pieces[i]) && i + 1 < pieces.length) {
-        pieces[i + 1] = `${pieces[i]} ${pieces[i + 1]}`;
-        pieces.splice(i, 1);
-        i--;
-      }
+      if (LIST_NUMBER.test(pieces[i]) && i + 1 < pieces.length) sentences.push(`${pieces[i]} ${pieces[++i]}`);
+      else sentences.push(pieces[i]);
     }
-    sentences.push(...pieces);
   }
   return sentences;
 }

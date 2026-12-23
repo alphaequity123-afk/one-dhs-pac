@@ -62,7 +62,7 @@ function assemble(entries: Packed[]): Uint8Array {
   for (const entry of entries) {
     offset += 30 + entry.path.length + entry.packed.length;
     directory += 46 + entry.path.length;
-    if (offset > 0xffffffff) throw new Error(TOO_LARGE);
+    if (offset > MOST_BYTES) throw new Error(TOO_LARGE);
   }
   const out = new Uint8Array(offset + directory + 22);
   const view = new DataView(out.buffer);
@@ -89,8 +89,20 @@ function assemble(entries: Packed[]): Uint8Array {
 }
 
 const encoder = new TextEncoder();
-const prepare = (entry: { name: string; stored?: boolean }, data: Uint8Array, crc32: (data: Uint8Array) => number) => ({ path: encoder.encode(entry.name), stored: entry.stored ?? STORED.test(entry.name), size: data.length, crc: crc32(data) >>> 0 });
 const TOO_LARGE = "A course package can be at most 4 GB.";
+/** The largest number a zip of this kind can write for a size or a place. 0xffffffff itself means "look elsewhere" (zip64). */
+const MOST_BYTES = 0xfffffffe;
+
+/**
+ * What the list says of a file, from its bytes. Anything that is not bytes is refused in a sentence: text or a list
+ * of numbers would be written as a zip no reader opens. Bytes made in another window, or by a kind of byte list
+ * built on this one, are still bytes.
+ */
+function prepare(entry: { name: string; stored?: boolean }, data: Uint8Array, crc32: (data: Uint8Array) => number) {
+  if (Object.prototype.toString.call(data) !== "[object Uint8Array]") throw new Error(`The file "${entry.name}" was not given as bytes, so the zip cannot be made.`);
+  if (data.length > MOST_BYTES) throw new Error(TOO_LARGE);
+  return { path: encoder.encode(entry.name), stored: entry.stored ?? STORED.test(entry.name), size: data.length, crc: crc32(data) >>> 0 };
+}
 
 export function zip(entries: ZipEntry[], tools: ZipTools): Uint8Array {
   checkNames(entries);
@@ -138,7 +150,7 @@ export async function* zipStream(entries: Iterable<ZipSource> | AsyncIterable<Zi
     data = undefined;
     const file: Listed & { at: number } = { ...ready, packedSize: packed.length, at: offset };
     offset += 30 + file.path.length + packed.length;
-    if (offset > 0xffffffff) throw new Error(TOO_LARGE);
+    if (offset > MOST_BYTES) throw new Error(TOO_LARGE);
     const header = new Uint8Array(30 + file.path.length);
     header.set([0x50, 0x4b, 0x03, 0x04]);
     fields(new DataView(header.buffer), 4, file);
