@@ -138,7 +138,19 @@ export class SlideCourse {
   }
   /** Labelled parts, one above the other. */
   parts(title, say, rows) {
+    // Numbered parts have their numbers in navy circles, as the finished Toolkit course's lists have.
+    const numbered = rows.every(([head], i) => head === String(i + 1)) && rows.length <= 4;
     this.slide(title, say, [
+      ...(numbered ? [(d, s) => {
+        const top = c.open(d, s), h = (STAGE.h - top) / rows.length, fills = d.inTurn(rows.map(() => "white"));
+        const size = [44, 40, 36, 34, 32, 30, 28].find(step => rows.every(row => setHeight(set(row[1]), step, W - 136) <= h - 56)) ?? tooLong(title);
+        rows.forEach(([head, words], i) => {
+          const y = Math.round(top + i * h), tall = Math.round(top + (i + 1) * h) - y;
+          d.field(`Row ${head}`, box(0, y, STAGE.w, tall), fills[i]);
+          d.mark(`Number ${head}`, box(X, y + Math.round((tall - 80) / 2), 80, 80), [{ style: "body", runs: [{ text: head, strong: true }] }], { fill: "navy", size: 36, read: true });
+          d.words(`Words ${head}`, { x: X + 136, y: y + 24, w: W - 136, h: tall - 48 }, set(words), { on: fills[i], size, valign: "middle", role: i === 0 ? "body" : i === 1 ? "second" : undefined });
+        });
+      }] : []),
       (d, s) => c.stacked(d, rows.map(([head, words], i) => ({ fill: FILLS[i % 4], head: set(head), words: set(words) })), c.open(d, s), { ladder: [40, 38, 36, 34, 32, 30, 28] }),
       (d, s) => c.stacked(d, rows.map(([head, words], i) => ({ fill: FILLS[i % 4], head: set(head), words: set(words) })), c.open(d, s), { headW: 280, headSizes: [36, 34, 32, 30, 28], gap: 40, ladder: [32, 30, 28, 26, 24] }),
       (d, s) => c.stacked(d, rows.map(([head, words], i) => ({ fill: FILLS[i % 4], head: set(head), words: set(words) })), c.open(d, s), { headW: 240, headSizes: [28, 26, 24], gap: 32, ladder: [26, 24] }),

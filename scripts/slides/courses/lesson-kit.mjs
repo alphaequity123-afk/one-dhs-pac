@@ -97,6 +97,8 @@ export class LessonCourse extends SlideCourse {
     const pair = (d, s) => {
       c.thoughts(d, items.map((words, i) => ({ fill: i ? "light" : "navy", words })), c.open(d, s, { design: "two-halves" }), { foot: parts?.length ? foot : STAGE.h, ladder: [52, 48, 44, 40, 38, 36, 34, 32] });
       strip(d);
+      // The second half keeps its light blue down to the slide's foot.
+      if (parts?.length && items.length === 2) d.field("Second half, foot", box(STAGE.w / 2, foot, STAGE.w / 2, STAGE.h - foot), "light");
     };
     const over = (d, s) => {
       c.stacked(d, items.map((words, i) => ({ fill: ["navy", "blue", "light", "navy"][i], words, bold: true })), c.open(d, s), { foot: parts?.length ? foot : STAGE.h, ladder: [52, 48, 44, 40, 38, 36, 34, 32] });
