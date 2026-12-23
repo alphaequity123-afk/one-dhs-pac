@@ -4,7 +4,6 @@ import { bestBets, exactBet, quickEntries } from "@/lib/search/best-bets";
 import { HCBS_PAGES } from "@/lib/hcbs/pages";
 import { coursesBeforeLessons, groupParts, libraryKeywordQuery, pinnedFirst } from "@/lib/kb/library-order";
 import { calendarDate, SEARCH_CALENDAR_YEARS } from "@/lib/search/calendar-date";
-import { CALENDAR_YEARS } from "@/lib/communities/cultural-calendar";
 import { communityTitle } from "@/lib/community-outreach/communities";
 import { ORGANIZATIONS } from "@/lib/community-outreach/organizations";
 import bestBetData from "@/data/search/best-bets.json";
@@ -62,11 +61,11 @@ describe("best bets for common searches", () => {
     expect(first[3]).toBe("/hcbs");
     expect(first[1]).toContain("CADI");
     expect(first[1]).toContain("home and community based services");
-    expect(list).toContain('data-exact="culture calendar|dhs culture calendar|cultural calendar|calendar"><a href="/calendar">DHS Culture Calendar</a>');
+    expect(list).toContain('data-exact="culture calendar|dhs culture calendar|cultural calendar|calendar"><a href="/calendar">Culture Calendar</a>');
     expect(list).toContain('<a href="/learn/leadership?full=1#find-a-style">Find your leadership style</a>');
     // Each page is listed once.
     expect(list.match(/href="\/calendar"/g)).toHaveLength(1);
-    expect(list.match(/href="\/community-briefs"/g)).toHaveLength(1);
+    expect(list.match(/href="\/minnesota-communities"/g)).toHaveLength(1);
     const script = readFileSync("public/essentials/app.js", "utf8");
     expect(script).toContain("li.dataset.exact");
     expect(script).toContain("location.assign(page ? page.href : byId(\"more-search\").href)");
@@ -131,7 +130,9 @@ describe("a date in a search", () => {
     for (const query of ["step 1 may apply", "march on washington", "may 2 people attend", "decision making", "February 30", "March 9 2031", "September", "245D 12 august-like"]) expect(at(query), query).toBeNull();
   });
   it("uses the years the calendar page shows", () => {
-    expect(SEARCH_CALENDAR_YEARS).toEqual(CALENDAR_YEARS);
+    // Read as text: the calendar module is server-only.
+    const years = readFileSync("lib/communities/cultural-calendar.ts", "utf8").match(/export const CALENDAR_YEARS: readonly number\[\] = \[([^\]]+)\]/)![1];
+    expect(SEARCH_CALENDAR_YEARS).toEqual(years.split(",").map(Number));
   });
 });
 
