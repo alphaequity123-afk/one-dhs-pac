@@ -124,6 +124,25 @@ export class SlideCourse {
       (d, s) => c.stacked(d, rows.map(([head, words], i) => ({ fill: FILLS[i % 4], head: set(head), words: set(words) })), c.open(d, s), { headW: 280, headSizes: [36, 34, 32, 30, 28], gap: 40, ladder: [32, 30, 28, 26, 24] }),
     ]);
   }
+  /** Whole points, up to four to a slide, one above the other. */
+  points(title, points, before = []) {
+    const size = points.length === 5 ? 3 : 4;
+    for (let i = 0; i < points.length; i += size) {
+      const some = points.slice(i, i + size);
+      this.slide(points.length > size ? `${title} (${i / size + 1} of ${Math.ceil(points.length / size)})` : title, i ? some : [before, some].flat(), [
+        (d, s) => c.bands(d, set(some), c.open(d, s), { ladder: [44, 40, 38, 36, 34, 32, 30, 28] }),
+        (d, s) => c.bands(d, set(some), c.open(d, s), { ladder: [27, 26, 25, 24] }),
+      ]);
+    }
+  }
+  /** A page's one-page job aid: when to use it, its lists, and who to ask. */
+  jobAid({ title, useWhen, sections, remember, askWho }, expected, name = "Job aid") {
+    this.statement(name, [title, useWhen], [useWhen]);
+    for (const { heading, items } of sections) this.points(`${name}: ${heading}`, items);
+    this.points(`${name}: Remember`, remember);
+    this.points(`${name}: Who to ask`, askWho);
+    expected.push(useWhen, ...sections.flatMap(({ heading, items }) => [heading, ...items]), ...remember, ...askWho);
+  }
   links(title, say, rows) {
     for (let i = 0; i < rows.length; i += 4) {
       const some = rows.slice(i, i + 4);
@@ -204,7 +223,7 @@ export class SlideCourse {
     writeFileSync(path, `${JSON.stringify(file, null, 1)}\n`);
 
     const slides = sections.flatMap(section => section.slides);
-    const said = tidy(slides.flatMap(s => [s.title, s.narration.script, ...s.objects.flatMap(o => (o.kind === "question" ? o.question.choices.map(choice => choice.feedback ?? "") : []))]).join(" "));
+    const said = tidy(slides.flatMap(s => [s.title, s.narration.script, ...s.objects.flatMap(o => (o.kind === "question" ? (o.question.choices?.map(choice => choice.feedback ?? "") ?? o.question.items.map(item => item.text)) : []))]).join(" "));
     const missing = expected.filter(text => !said.includes(tidy(set(text))));
     const found = runChecks(file.course), kinds = {};
     for (const item of found) kinds[item.kind] = (kinds[item.kind] ?? 0) + 1;
