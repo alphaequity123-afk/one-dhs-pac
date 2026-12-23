@@ -145,7 +145,8 @@ export async function planMove(from: string, chosen: string, fs: Files = disk, o
   return plan;
 }
 
-const digest = (path: string) => new Promise<string>((done, fail) => {
+/** The SHA-256 of a file, read a part at a time: the whole file is never held in memory. */
+export const digest = (path: string) => new Promise<string>((done, fail) => {
   const hash = createHash("sha256");
   createReadStream(path).on("data", part => hash.update(part)).on("error", fail).on("end", () => done(hash.digest("hex")));
 });
