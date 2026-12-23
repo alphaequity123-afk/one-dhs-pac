@@ -1,14 +1,11 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { SLIDE_PAGES } from "../../../lib/slides/preview";
-import { mayShow, ORIGIN, PAGE_POLICY, policyFor, PREVIEW_POLICY, respond, type Places } from "../../main/scheme";
-import { isSlideFrame, isSlidePage, SLIDE_PAGE_POLICY, slidePolicy } from "../../main/slide-pages";
-import { scratch } from "./help";
+import { mayShow, ORIGIN, PAGE_POLICY, policyFor, PREVIEW_POLICY } from "../../main/scheme";
+import { isSlideFrame, isSlidePage, SLIDE_PAGE_POLICY, slidePolicy } from "../../slides/main/slide-pages";
 
-// The slide builder shows two pages in frames: the page its canvas draws a slide in, and the owner's preview. They are
-// files of the application, written by the build (lib/slides/preview.ts). slide-pages.ts says which files they are,
-// what policy they are served with, and which addresses a frame may go to.
+// Slide Builder shows two pages in frames: the page its canvas draws a slide in, and the owner's preview. They are
+// files of the program, written by the build (lib/slides/preview.ts). slides/main/slide-pages.ts says which files they
+// are, what policy they are served with, and which addresses a frame may go to. Slide Builder's own handler calls it.
 
 /** A policy as its directives: what each one allows. */
 const directives = (policy: string) => Object.fromEntries(policy.split(";").map(part => part.trim().split(/\s+/)).map(([name, ...allowed]) => [name, allowed]));
@@ -61,7 +58,7 @@ describe("the slide builder's framed pages", () => {
     expect(SLIDE_PAGE_POLICY).not.toMatch(/https?:|wss?:|\*/);
   });
 
-  it("are served with the page-course preview's policy, word for word", () => {
+  it("are served with the policy Course Builder's preview is served with, word for word", () => {
     expect(SLIDE_PAGE_POLICY).toBe(PREVIEW_POLICY);
   });
 
@@ -89,56 +86,12 @@ describe("where a frame of the slide builder may go", () => {
   });
 });
 
-// The application's handler (scheme.ts) calls slide-pages.ts in two places: policyFor() and mayShow(). The lines are in
-// the note at the head of slide-pages.ts. Until they are there these are passed over; once either is there they all run.
-const canvas = `${ORIGIN}/${SLIDE_PAGES.canvas}`, preview = `${ORIGIN}/${SLIDE_PAGES.preview}`;
-const called = policyFor(SLIDE_PAGES.canvas) !== PAGE_POLICY || policyFor(SLIDE_PAGES.preview) !== PAGE_POLICY || mayShow(canvas, false) || mayShow(preview, false);
-const folder = scratch();
-
-describe.skipIf(!called)("once the application's handler calls slide-pages.ts", () => {
-  it("gives the two pages their policy and leaves the others as they were", () => {
-    expect(policyFor(SLIDE_PAGES.canvas)).toBe(SLIDE_PAGE_POLICY);
-    expect(policyFor(SLIDE_PAGES.preview)).toBe(SLIDE_PAGE_POLICY);
-    expect(policyFor("SLIDE-CANVAS.HTML")).toBe(SLIDE_PAGE_POLICY);
-    expect(policyFor("preview.html")).toBe(PREVIEW_POLICY);
-    for (const file of ["index.html", "builder.js", SLIDE_PAGES.canvasStyle, SLIDE_PAGES.previewScript, "slide-player/app.js"]) expect(policyFor(file), file).toBe(PAGE_POLICY);
-  });
-
-  it("lets a frame show the two pages, with the slide and the view the preview is asked for", () => {
-    expect(mayShow(canvas, false)).toBe(true);
-    expect(mayShow(preview, false)).toBe(true);
-    expect(mayShow(`${preview}?start=slide-3&view=reading`, false)).toBe(true);
-    expect(mayShow(`${ORIGIN}/preview.html`, false)).toBe(true);
-  });
-
-  it("never lets the window itself go to them, and lets a frame go nowhere else", () => {
-    expect(mayShow(canvas, true)).toBe(false);
-    expect(mayShow(preview, true)).toBe(false);
-    const tries = [
-      `${ORIGIN}/${SLIDE_PAGES.canvasStyle}`, `${ORIGIN}/${SLIDE_PAGES.previewScript}`, `${ORIGIN}/slide-player/app.js`, `${ORIGIN}/index.html`, `${ORIGIN}/`,
-      `${ORIGIN}/SLIDE-CANVAS.HTML`, `${ORIGIN}/x/slide-canvas.html`, `${ORIGIN}/slide-canvas.html/x`, `${ORIGIN}//slide-canvas.html`,
-      "https://app/slide-canvas.html", "http://localhost/slide-canvas.html", "file:///slide-canvas.html", "course-builder://other/slide-canvas.html",
-      "course-builder://app:8080/slide-canvas.html", "course-builder://someone@app/slide-preview.html", "slide-canvas.html", "javascript:alert(1)", "data:text/html,<p>x</p>",
-    ];
-    for (const address of tries) expect(mayShow(address, false), address).toBe(false);
-  });
-
-  it("serves each page with its policy, and its style and script as files of their own kinds", async () => {
-    const app = join(folder(), "app");
-    mkdirSync(app, { recursive: true });
-    for (const name of Object.values(SLIDE_PAGES)) writeFileSync(join(app, name), `made for ${name}`);
-    const places: Places = { app, kept: () => undefined, chosen: () => undefined };
-    const get = (path: string) => respond(new Request(`${ORIGIN}${path}`), places);
-    for (const name of [SLIDE_PAGES.canvas, SLIDE_PAGES.preview]) {
-      const response = await get(`/${name}`);
-      expect(response.status, name).toBe(200);
-      expect(response.headers.get("content-type"), name).toBe("text/html; charset=utf-8");
-      expect(response.headers.get("content-security-policy"), name).toBe(SLIDE_PAGE_POLICY);
-      expect(response.headers.get("x-content-type-options"), name).toBe("nosniff");
-      expect(await response.text()).toBe(`made for ${name}`);
+describe("Course Builder, which is another program", () => {
+  it("knows nothing of the slide pages: its window frames neither, and gives neither a policy of its own", () => {
+    for (const page of [SLIDE_PAGES.canvas, SLIDE_PAGES.preview]) {
+      expect(mayShow(`${ORIGIN}/${page}`, false), page).toBe(false);
+      expect(mayShow(`${ORIGIN}/${page}`, true), page).toBe(false);
+      expect(policyFor(page), page).toBe(PAGE_POLICY);
     }
-    expect((await get(`/${SLIDE_PAGES.preview}?start=slide-3&view=reading`)).headers.get("content-security-policy")).toBe(SLIDE_PAGE_POLICY);
-    expect((await get(`/${SLIDE_PAGES.canvasStyle}`)).headers.get("content-type")).toBe("text/css; charset=utf-8");
-    expect((await get(`/${SLIDE_PAGES.previewScript}`)).headers.get("content-type")).toBe("text/javascript; charset=utf-8");
   });
 });

@@ -1,5 +1,5 @@
 /**
- * What the slide builder adds to the application's files (scripts/build.mjs calls this):
+ * What Slide Builder's payload holds beside its own page (scripts/build.mjs calls this for Slide Builder only):
  *
  *   slide-canvas.html, slide-canvas.css     the page the editor's canvas draws a slide in
  *   slide-preview.html, slide-preview.js    the owner's preview: the learner player's own page
@@ -9,12 +9,12 @@
  * The player is being worked on, so its files are not listed here one by one. The build brings the player's folder
  * (public/slide-player/) as it finds it, so a file added to the player comes along without a change here. What must
  * be there is said by the code that needs it: every file the packager puts in a published copy (SLIDE_KIT), and every
- * file the two pages load. When one of those is missing the build stops and names it (bringFiles).
+ * file the two pages load. When one of those is missing the build stops and names it (bringFiles, scripts/bring.ts).
  *
  * Imports are relative and name their files, so build.mjs loads this with Node as it is.
  */
-import { cpSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { existsSync, readdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { previewPageOptions, slidePageAddresses, slidePageFiles } from "../../lib/slides/preview.ts";
 import { APPLICATIONS } from "../../lib/slides/publish.ts";
 import { playerPage, SLIDE_KIT } from "../../scripts/courses/package/slides.ts";
@@ -25,7 +25,7 @@ import { playerPage, SLIDE_KIT } from "../../scripts/courses/package/slides.ts";
  */
 export const slidePages = (): Record<string, string> => slidePageFiles(playerPage(previewPageOptions(APPLICATIONS.dsd)));
 
-/** Writes the pages beside the builder's page. Gives the names written. */
+/** Writes the pages into the payload, beside the builder's page. Gives the names written. */
 export function writeSlidePages(app: string): string[] {
   const pages = slidePages();
   for (const [name, words] of Object.entries(pages)) writeFileSync(join(app, name), words);
@@ -59,21 +59,3 @@ export function playerFolder(publicFolder: string): string[] {
 
 /** The addresses to bring for the slide builder: the ones that must be there, then whatever else the player's folder holds. */
 export const slideKit = (publicFolder: string): string[] => [...new Set([...SLIDE_MUST_HAVE, ...playerFolder(publicFolder)])];
-
-/**
- * Copies each wanted address from public/ to the same address in the application's files. Stops when any is not
- * there, naming every one that is missing. Gives the number of files brought.
- */
-export function bringFiles(publicFolder: string, app: string, wanted: Iterable<string>): number {
-  const missing: string[] = [];
-  let brought = 0;
-  for (const address of new Set(wanted)) {
-    const from = join(publicFolder, address), to = join(app, address);
-    if (!statSync(from, { throwIfNoEntry: false })?.isFile()) { missing.push(address); continue; }
-    mkdirSync(dirname(to), { recursive: true });
-    cpSync(from, to);
-    brought++;
-  }
-  if (missing.length) throw new Error(`The application needs files that are not in public/:\n${missing.join("\n")}`);
-  return brought;
-}

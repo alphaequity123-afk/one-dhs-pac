@@ -3,11 +3,13 @@ import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { SLIDE_PAGES, slidePageAddresses } from "../../../lib/slides/preview";
 import { PLAYER_SCRIPTS, SLIDE_KIT } from "../../../scripts/courses/package/slides";
-import { bringFiles, playerFolder, SLIDE_MUST_HAVE, slideKit, slidePages, writeSlidePages } from "../../scripts/slide-kit";
+import { bringFiles } from "../../scripts/bring";
+import { playerFolder, SLIDE_MUST_HAVE, slideKit, slidePages, writeSlidePages } from "../../scripts/slide-kit";
 import { scratch } from "./help";
 
-// What the slide builder adds to the application's files (scripts/slide-kit.ts, called by scripts/build.mjs): the two
-// pages it shows in frames, and the learner player those pages and every published slide course are made of.
+// What Slide Builder's payload holds beside its own page (scripts/slide-kit.ts, called by scripts/build.mjs for Slide
+// Builder only): the two pages it shows in frames, and the learner player those pages and every published slide
+// course are made of.
 const folder = scratch();
 const repo = join(import.meta.dirname, "../../..");
 
@@ -25,7 +27,7 @@ function standIn(more: string[] = []) {
 const filesIn = (root: string) => (readdirSync(root, { recursive: true, withFileTypes: true }))
   .filter(entry => entry.isFile()).map(entry => `/${join(entry.parentPath, entry.name).slice(root.length + 1).split("\\").join("/")}`).sort();
 
-describe("the slide builder's pages in the application's files", () => {
+describe("the two framed pages in Slide Builder's files", () => {
   it("are the four files, made from the learner player's own page", () => {
     const pages = slidePages();
     expect(Object.keys(pages).sort()).toEqual(Object.values(SLIDE_PAGES).sort());
@@ -65,7 +67,7 @@ describe("the files the slide builder must have", () => {
   });
 });
 
-describe("bringing the player into the application's files", () => {
+describe("bringing the player into Slide Builder's files", () => {
   it("takes the player's folder as it is, so a file added to the player comes too", () => {
     const { from, app } = standIn(["/slide-player/motion.js", "/slide-player/icons/next.svg"]);
     expect(playerFolder(from)).toEqual(expect.arrayContaining(["/slide-player/app.js", "/slide-player/style.css", "/slide-player/motion.js", "/slide-player/icons/next.svg"]));
