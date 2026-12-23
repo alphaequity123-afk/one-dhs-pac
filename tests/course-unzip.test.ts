@@ -300,7 +300,8 @@ describe("the limits", () => {
   it("refuse one file over the size limit, and all files over the total", async () => {
     const one = await refused(rawZip([file("media/a.mp3", "x".repeat(2000))]), { entryBytes: 1999 });
     expect(one.reason).toBe("entry-size");
-    expect(one.message).toBe('"media/a.mp3" says it holds 2 KB. The most one file may hold is 2 KB.');
+    // Two sizes that round to the same words are given in bytes, so the sentence does not contradict itself.
+    expect(one.message).toBe('"media/a.mp3" says it holds 2,000 bytes. The most one file may hold is 1,999 bytes.');
     expect((await openZip(fromBytes(rawZip([file("media/a.mp3", "x".repeat(2000))])), NODE_UNZIP, { entryBytes: 2000 })).files.length).toBe(1);
     const all = await refused(rawZip([file("a.mp3", "x".repeat(600)), file("b.mp3", "x".repeat(600))]), { totalBytes: 1199 });
     expect(all.reason).toBe("total");
@@ -317,3 +318,136 @@ describe("the limits", () => {
     expect(error.message).toBe("The zip file is 5 KB. The largest that can be opened is 4 KB.");
   });
 });
+
+describe("what the review found the reader let by", () => {
+  it("refuses a packed file said to be far larger packed than whole, before reading it", async () => {
+    // The list says the course is 1,000 bytes whole and 400,000 packed: a reader would fetch all of the packed bytes.
+    const body = new Uint8Array(400_000);
+    const zipped = rawZip([{ name: "course.slides.json", method: 8, data: words("x".repeat(1000)), body }]);
+    const asked: number[] = [];
+    const source: ByteSource = { size: zipped.length, read: (at, length) => { asked.push(length); return zipped.subarray(at, at + length); } };
+    const error = await openZip(source, NODE_UNZIP).catch(caught => caught) as ZipRefused;
+    expect(error).toBeInstanceOf(ZipRefused);
+    expect(error.reason).toBe("sizes");
+    expect(error.message).toBe('"course.slides.json" is said to be larger packed than a file of its size can be. It was not opened.');
+    expect(Math.max(...asked)).toBeLessThan(70_000);
+    // A file that does not pack at all is a little larger packed, and opens: by any ordinary deflate, at any strength.
+    const noise = new Uint8Array(200_000);
+    for (let i = 0, seed = 7; i < noise.length; i++) noise[i] = (seed = (seed * 1103515245 + 12345) >>> 0) >>> 24;
+    for (const level of [0, 1, 9]) {
+      for (const memLevel of [1, 9]) {
+        for (const strategy of [0, 2, 4]) {
+          const packed = new Uint8Array(deflateRawSync(noise, { level, memLevel, strategy }));
+          const opened = await openZip(fromBytes(rawZip([{ name: "a.bin", method: 8, data: noise, body: packed }])), NODE_UNZIP);
+          expect(Buffer.from(await opened.read("a.bin")).equals(Buffer.from(noise)), `${level}/${memLevel}/${strategy}`).toBe(true);
+        }
+      }
+    }
+    for (const small of ["", "a", "ab"]) expect((await openZip(fromBytes(rawZip([{ name: "a.txt", method: 8, data: words(small) }])), NODE_UNZIP)).files.length).toBe(1);
+  });
+
+  it("says a name is too long, not that the list is damaged, and reads no more of the list than the names allowed could fill", async () => {
+    for (const entries of [[file(`media/${"a".repeat(235)}`)], [course, file(`media/${"a".repeat(235)}`)], [file("a".repeat(5000))]]) {
+      const long = await refused(rawZip(entries));
+      expect(long.reason).toBe("name");
+      expect(long.message).toBe("A file name in the zip is longer than 240 characters.");
+    }
+    expect((await openZip(fromBytes(rawZip([course, file(`media/${"a".repeat(234)}`)])), NODE_UNZIP)).files.length).toBe(2);
+    // A list said to be 30 MB long, for two files: only the part two names could fill is read.
+    const padded = rawZip([course, file("a.txt")], { afterList: new Uint8Array(30 * 1024 * 1024), end: { listSize: 30 * 1024 * 1024 + 46 * 2 + 18 + 5 } });
+    const asked: number[] = [];
+    const source: ByteSource = { size: padded.length, read: (at, length) => { asked.push(length); return padded.subarray(at, at + length); } };
+    const error = await openZip(source, NODE_UNZIP).catch(caught => caught) as ZipRefused;
+    expect(error.reason).toBe("layout");
+    expect(Math.max(...asked)).toBeLessThan(70_000);
+  });
+
+  it("tells two sizes apart in every sentence that gives two", async () => {
+    const one = await refused(rawZip([file("media/a.mp3", "small", { size: 64 * 1024 * 1024 + 1, packed: 64 * 1024 * 1024 + 1 })]));
+    expect(one.message).toBe('"media/a.mp3" says it holds 67,108,865 bytes. The most one file may hold is 67,108,864 bytes.');
+    const whole = await refused(rawZip([file("a.txt", "x".repeat(4097))]), { fileBytes: 4096 + 100 });
+    expect(whole.reason).toBe("file-size");
+    expect(whole.message).toMatch(/^The zip file is 4,\d\d\d bytes\. The largest that can be opened is 4,196 bytes\.$/);
+    const large = await openZip({ size: 0xffffffff + 5, read: () => new Uint8Array() }, NODE_UNZIP).catch(caught => caught) as ZipRefused;
+    expect(large.message).toBe("The zip file is 4,294,967,300 bytes. The largest that can be opened is 4,294,967,295 bytes.");
+  });
+
+  it("refuses folders that differ only by capital letters", async () => {
+    const error = await refused(rawZip([course, file("Media/a.txt"), file("media/b.txt")]));
+    expect(error.reason).toBe("case");
+    expect(error.message).toBe('The folders "Media" and "media" differ only by capital letters, so they would be one folder on Windows.');
+    expect((await refused(rawZip([file("a/Sub/x.txt"), file("a/sub/y.txt")]))).message).toBe('The folders "a/Sub" and "a/sub" differ only by capital letters, so they would be one folder on Windows.');
+    expect((await openZip(fromBytes(rawZip([file("media/a.txt"), file("media/b.txt"), file("other/Media.txt")])), NODE_UNZIP)).files.length).toBe(3);
+  });
+
+  it("refuses a file marked to run as another user, or as a device or a link by Windows' own marks", async () => {
+    const unix = (mode: number) => ({ madeBy: (3 << 8) | 20, external: (mode << 16) >>> 0 });
+    for (const [label, more] of [["setuid", unix(0o104755)], ["setgid", unix(0o102755)], ["sticky", unix(0o101755)], ["a Windows device", { external: 0x40 }], ["a Windows link", { external: 0x400 }], ["a volume label", { external: 0x08 }]] as const) {
+      const error = await refused(rawZip([course, file("media/a.txt", "words", more)]));
+      expect(error.reason, label).toBe("not-file");
+    }
+    // An ordinary file from either system opens: read-only, hidden and archive marks change nothing.
+    for (const more of [unix(0o100644), unix(0o100755), { external: 0x20 }, { external: 0x23 }]) {
+      expect((await openZip(fromBytes(rawZip([course, file("media/a.txt", "words", more)])), NODE_UNZIP)).files.length).toBe(2);
+    }
+  });
+
+  it("refuses, in a sentence, when the bytes cannot be read at all", async () => {
+    const data = rawZip([course, file("media/a.png", "picture")]);
+    for (let failAt = 0; failAt < 4; failAt++) {
+      let reads = 0;
+      const source: ByteSource = { size: data.length, read: (at, length) => { if (reads++ === failAt) throw new Error("EIO: i/o error"); return data.subarray(at, at + length); } };
+      let error: unknown;
+      try {
+        const opened = await openZip(source, NODE_UNZIP);
+        for (const entry of opened.files) await opened.read(entry);
+      } catch (caught) {
+        error = caught;
+      }
+      expect(error, String(failAt)).toBeInstanceOf(ZipRefused);
+      expect((error as ZipRefused).reason).toBe("read");
+      expect((error as ZipRefused).message).toBe("The zip file could not be read from where it is kept.");
+    }
+    const never: ByteSource = { size: data.length, read: () => Promise.reject(new Error("gone")) };
+    expect((await openZip(never, NODE_UNZIP).catch(caught => caught) as ZipRefused).reason).toBe("read");
+  });
+});
+
+describe("checks that nothing else in these tests would miss", () => {
+  it("does not read the list when the end record claims more files than the list could hold", async () => {
+    const data = rawZip([course, file("a.txt")], { end: { count: 9, here: 9 } });
+    const asked: [number, number][] = [];
+    const source: ByteSource = { size: data.length, read: (at, length) => { asked.push([at, length]); return data.subarray(at, at + length); } };
+    const error = await openZip(source, NODE_UNZIP).catch(caught => caught) as ZipRefused;
+    expect(error.reason).toBe("directory");
+    expect(asked).toHaveLength(1);
+  });
+
+  it("calls a zip64 extra field what it is", async () => {
+    const zip64 = new Uint8Array([1, 0, 8, 0, 5, 0, 0, 0, 0, 0, 0, 0]);
+    const error = await refused(rawZip([course, file("a.txt", "words", { extra: zip64 })]));
+    expect(error.reason).toBe("zip64");
+    expect(error.message).toBe('"a.txt" is in the form used for files over 4 GB (zip64), which cannot be opened here.');
+    // Behind another extra field too.
+    const behind = new Uint8Array([0x55, 0x54, 1, 0, 0, ...zip64]);
+    expect((await refused(rawZip([course, file("a.txt", "words", { extra: behind })]))).reason).toBe("zip64");
+    expect((await refused(rawZip([course, file("a.txt", "words", { extra: new Uint8Array([0x55, 0x54, 1, 0, 0]) })]))).reason).toBe("extra");
+  });
+
+  it("refuses bytes left over inside the list of files", async () => {
+    // The end record says the list is six bytes longer than its two entries: everything else adds up.
+    const error = await refused(rawZip([course, file("a.txt")], { afterList: new Uint8Array(6), end: { listSize: 46 * 2 + 18 + 5 + 6 } }));
+    expect(error.reason).toBe("layout");
+    expect(error.message).toBe("The zip file's list of files does not match the files in it.");
+  });
+
+  it("refuses a file whose own header says extra information follows it, when everything else agrees", async () => {
+    const good = rawZip([course, file("a.txt")]);
+    expect((await openZip(fromBytes(good), NODE_UNZIP)).files.length).toBe(2);
+    // Byte 28 of a file's own header is the length of its extra information. Another reader would skip that many
+    // bytes of the file and unpack something else.
+    const error = await refused(patched(good, data => { data[28] = 2; }));
+    expect(error.reason).toBe("disagrees");
+  });
+});
+

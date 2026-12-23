@@ -9,13 +9,19 @@
  * - a list of files that disagrees with the files themselves in any field, or that lists one file's bytes twice;
  * - a name that is not plain: a backslash, a leading slash, a drive letter, "..", a folder entry, a name Windows keeps
  *   for a device, a part ending in a dot or a space, anything but letters, numbers, dot, hyphen and underscore;
- *   two files with the same name, or names that differ only by capital letters; a name used as both file and folder;
+ *   two files with the same name, or names or folders that differ only by capital letters; a name used as both file
+ *   and folder;
  * - a file locked with a password, packed by any method but stored (0) and deflate (8), written without its sizes in
- *   front (a data descriptor), carrying extra fields or a note, or marked as a link or anything but an ordinary file;
- * - more files, a larger file, more bytes in all, or more growth on unpacking than the limits allow (UNZIP_LIMITS).
+ *   front (a data descriptor), carrying extra fields or a note, or marked as a link, a device, a file that runs as
+ *   another user, or anything but an ordinary file;
+ * - more files, a larger file, more bytes in all, or more growth on unpacking than the limits allow (UNZIP_LIMITS),
+ *   and a packed file said to be larger packed than a file of its size can be.
  *
  * A file's bytes are checked when they are read: the size it unpacks to and its checksum must be the ones listed.
  * A name is only ever handed back as text. Nothing here writes a file or uses a name as a path.
+ *
+ * A ByteSource that fails is a refusal too ("read"). One that never answers is not timed out here: whoever gives
+ * the source decides how long to wait.
  *
  * Nothing here needs Node. The bytes come through a ByteSource, so a large file can be read from disk a piece at a
  * time and is never held whole; the inflate and the checksum are handed in (Node's are in package/node-tools.ts).
@@ -60,7 +66,7 @@ export type RefusedReason =
   | "not-zip" | "file-size" | "after-end" | "split" | "zip64" | "too-many" | "directory" | "layout" | "disagrees"
   | "name" | "backslash" | "absolute" | "drive" | "traversal" | "folder" | "device" | "trailing" | "duplicate" | "case" | "clash"
   | "locked" | "method" | "streamed" | "feature" | "extra" | "link" | "not-file"
-  | "sizes" | "entry-size" | "ratio" | "total" | "unpack" | "checksum";
+  | "sizes" | "entry-size" | "ratio" | "total" | "unpack" | "checksum" | "read";
 
 /** A zip that was not opened. The message is a sentence for a person; `reason` is for code. */
 export class ZipRefused extends Error {
@@ -81,6 +87,12 @@ export function sizeWords(bytes: number): string {
   if (bytes >= MB) return `${(Math.round(bytes / MB * 10) / 10).toLocaleString("en-US")} MB`;
   if (bytes >= 1024) return `${Math.round(bytes / 1024)} KB`;
   return `${bytes} ${bytes === 1 ? "byte" : "bytes"}`;
+}
+
+/** Two sizes in words that can be told apart: in bytes when both would round to the same words. */
+export function sizesApart(size: number, most: number): [string, string] {
+  const bytes = (n: number) => `${n.toLocaleString("en-US")} bytes`;
+  return sizeWords(size) === sizeWords(most) ? [bytes(size), bytes(most)] : [sizeWords(size), sizeWords(most)];
 }
 
 /** One file in a zip: its name, its size unpacked and packed, whether it is stored as it is, and its checksum. */
@@ -139,15 +151,25 @@ export async function openZip(source: ByteSource, tools: UnzipTools, given: Part
   const limits: UnzipLimits = { ...UNZIP_LIMITS, ...given };
   const size = source.size;
   const damaged = "The zip file's list of files is damaged.";
+  const read = async (at: number, length: number): Promise<unknown> => {
+    try {
+      return await source.read(at, length);
+    } catch {
+      return refuse("read", "The zip file could not be read from where it is kept.");
+    }
+  };
   const bytes = async (at: number, length: number, why = damaged): Promise<Uint8Array> => {
     if (at < 0 || length < 0 || at + length > size) refuse("directory", why);
-    const data = await source.read(at, length);
+    const data = await read(at, length);
     if (!(data instanceof Uint8Array) || data.length !== length) refuse("directory", why);
     return data;
   };
 
   if (!Number.isSafeInteger(size) || size < 22) refuse("not-zip", "This is not a zip file.");
-  if (size > limits.fileBytes) refuse("file-size", `The zip file is ${sizeWords(size)}. The largest that can be opened is ${sizeWords(limits.fileBytes)}.`);
+  if (size > limits.fileBytes) {
+    const [is, most] = sizesApart(size, limits.fileBytes);
+    refuse("file-size", `The zip file is ${is}. The largest that can be opened is ${most}.`);
+  }
 
   // The end record: the last 22 bytes, with no comment and nothing after it.
   const tail = await bytes(Math.max(0, size - 22 - 0xffff), Math.min(size, 22 + 0xffff), "This is not a zip file.");
@@ -162,13 +184,14 @@ export async function openZip(source: ByteSource, tools: UnzipTools, given: Part
   }
   if (u16(tail, found + 4) !== 0 || u16(tail, found + 6) !== 0 || u16(tail, found + 8) !== count) refuse("split", "The zip file is one part of a set split over several files. Only a whole zip file can be opened.");
   if (count > limits.entries) refuse("too-many", `The zip file holds ${count.toLocaleString("en-US")} files. The most that can be opened is ${limits.entries.toLocaleString("en-US")}.`);
-  if (directoryAt + directorySize !== end || directorySize < count * 46 || directorySize > count * (46 + limits.nameBytes)) refuse("directory", damaged);
+  if (directoryAt + directorySize !== end || directorySize < count * 46) refuse("directory", damaged);
 
   // The list of files. Each file must start where the one before it ended, so no byte of the zip is left over and
-  // no byte belongs to two files.
-  const directory = await bytes(directoryAt, directorySize);
+  // no byte belongs to two files. No more of the list is read than names of the length allowed could fill: a longer
+  // list holds a name that is too long, extra information or bytes that are not the list, and each is refused below.
+  const directory = await bytes(directoryAt, Math.min(directorySize, count * (46 + limits.nameBytes) + 46));
   const places: Place[] = [];
-  const byLower = new Map<string, string>(), folders = new Set<string>();
+  const byLower = new Map<string, string>(), folders = new Map<string, string>();
   let at = 0, expected = 0, total = 0;
   for (let index = 0; index < count; index++) {
     if (at + 46 > directory.length || u32(directory, at) !== CENTRAL) refuse("directory", damaged);
@@ -176,6 +199,7 @@ export async function openZip(source: ByteSource, tools: UnzipTools, given: Part
     const crc = u32(directory, at + 16), packed = u32(directory, at + 20), unpacked = u32(directory, at + 24);
     const nameLength = u16(directory, at + 28), extraLength = u16(directory, at + 30), noteLength = u16(directory, at + 32);
     const external = u32(directory, at + 38), header = u32(directory, at + 42);
+    if (nameLength > limits.nameBytes) refuse("name", `A file name in the zip is longer than ${limits.nameBytes} characters.`);
     if (at + 46 + nameLength + extraLength + noteLength > directory.length) refuse("directory", damaged);
     const name = plainName(directory.subarray(at + 46, at + 46 + nameLength), limits.nameBytes);
     const show = `"${name}"`;
@@ -184,7 +208,11 @@ export async function openZip(source: ByteSource, tools: UnzipTools, given: Part
     if (twin === name) refuse("duplicate", `Two files in the zip are named ${show}.`);
     if (twin !== undefined) refuse("case", `"${twin}" and ${show} differ only by capital letters, so they would be one file on Windows.`);
     byLower.set(lower, name);
-    for (let slash = lower.indexOf("/"); slash >= 0; slash = lower.indexOf("/", slash + 1)) folders.add(lower.slice(0, slash));
+    for (let slash = lower.indexOf("/"); slash >= 0; slash = lower.indexOf("/", slash + 1)) {
+      const folder = name.slice(0, slash), other = folders.get(lower.slice(0, slash));
+      if (other !== undefined && other !== folder) refuse("case", `The folders "${other}" and "${folder}" differ only by capital letters, so they would be one folder on Windows.`);
+      folders.set(lower.slice(0, slash), folder);
+    }
 
     if (flags & 0x2041) refuse("locked", `${show} is locked with a password. A locked file cannot be opened.`);
     if (flags & 0x0008) refuse("streamed", `${show} was written without its size in front of it, a form that cannot be opened here.`);
@@ -198,10 +226,18 @@ export async function openZip(source: ByteSource, tools: UnzipTools, given: Part
     if (u16(directory, at + 34) !== 0) refuse("split", "The zip file is one part of a set split over several files. Only a whole zip file can be opened.");
     const kind = (external >>> 16) & 0o170000;
     if (kind === 0o120000) refuse("link", `${show} is a link to another file, not a file. Links are never opened.`);
-    if ((kind !== 0 && kind !== 0o100000) || external & 0x18) refuse("not-file", `${show} is not an ordinary file. Only ordinary files are opened.`);
+    // Not a file: a folder, a volume label, a device or a link by Windows' marks (0x10, 0x08, 0x40, 0x400), another
+    // kind of thing by its mode, or a file marked to run as another user (setuid, setgid) or kept in memory (sticky).
+    if ((kind !== 0 && kind !== 0o100000) || external & 0x0458 || (external >>> 16) & 0o7000) refuse("not-file", `${show} is not an ordinary file. Only ordinary files are opened.`);
 
     if (method === 0 && packed !== unpacked) refuse("sizes", `${show} is stored as it is, but the zip gives it two different sizes.`);
-    if (unpacked > limits.entryBytes) refuse("entry-size", `${show} says it holds ${sizeWords(unpacked)}. The most one file may hold is ${sizeWords(limits.entryBytes)}.`);
+    if (unpacked > limits.entryBytes) {
+      const [holds, most] = sizesApart(unpacked, limits.entryBytes);
+      refuse("entry-size", `${show} says it holds ${holds}. The most one file may hold is ${most}.`);
+    }
+    // Deflate adds at most an eighth to a file that does not pack, and a few bytes. More packed bytes than that are
+    // not the file: they are something else to be fetched and held.
+    if (method === 8 && packed > unpacked + (unpacked >>> 3) + (unpacked >>> 6) + 64) refuse("sizes", `${show} is said to be larger packed than a file of its size can be. It was not opened.`);
     if (unpacked > packed * limits.ratio) refuse("ratio", `${show} would grow more than ${limits.ratio} times when it is unpacked, which no ordinary file does. It was not unpacked.`);
     total += unpacked;
     if (total > limits.totalBytes) refuse("total", `The files in the zip would take more than ${sizeWords(limits.totalBytes)} once unpacked, which is the most that can be opened.`);
@@ -214,7 +250,7 @@ export async function openZip(source: ByteSource, tools: UnzipTools, given: Part
     places.push({ file: Object.freeze({ name, size: unpacked, packed, stored: method === 0, crc }), header, nameLength, fields });
     at += 46 + nameLength;
   }
-  if (at !== directory.length || expected !== directoryAt) refuse("layout", "The zip file's list of files does not match the files in it.");
+  if (at !== directorySize || expected !== directoryAt) refuse("layout", "The zip file's list of files does not match the files in it.");
   for (const lower of byLower.keys()) if (folders.has(lower)) refuse("clash", `"${byLower.get(lower)}" is both a file and a folder in the zip.`);
 
   // Each file's own header must say what the list says, field for field.
