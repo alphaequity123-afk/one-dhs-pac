@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { bucketConfig, mediaKey, presignGet, TEXT_TYPES } from "@/lib/media/bucket";
+import { unitId } from "@/lib/unit";
 
 export const dynamic = "force-dynamic";
 
@@ -24,8 +25,8 @@ export async function GET(request: Request, ctx: { params: Promise<{ path: strin
   const { path } = await ctx.params;
   const key = mediaKey(path);
   if (!key) return new NextResponse("Not found", { status: 404 });
-  // The retired welcome video itself is refused by mediaKey(); anything kept from it (an audio-only recording) is in its own bucket.
-  const googleBucket = key.startsWith("one-dsd-welcome/")
+  // One DSD: the retired welcome video itself is refused by mediaKey(); anything kept from it (an audio-only recording) is in its own bucket.
+  const googleBucket = unitId() === "dsd" && key.startsWith("one-dsd-welcome/")
     ? process.env.GOOGLE_DSD_WELCOME_BUCKET || process.env.GOOGLE_MEDIA_BUCKET
     : process.env.GOOGLE_MEDIA_BUCKET;
   if (googleBucket) {

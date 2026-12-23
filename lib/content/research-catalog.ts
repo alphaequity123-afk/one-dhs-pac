@@ -4,6 +4,7 @@
  * copied. Built by scripts/research/build_catalog.py, which includes an outside link only after it opens.
  */
 import records from "./research-catalog.json";
+import { byUnit } from "@/lib/unit";
 
 export type ResearchEntry = {
   title: string;
@@ -18,7 +19,14 @@ export type ResearchEntry = {
   cited?: { title: string; href: string }[];
 };
 
-export const RESEARCH_ENTRIES = records as ResearchEntry[];
+/** One study the two applications link to at different addresses of the same repository (docs/ONE-CODEBASE.md, section 7). */
+const CORNELL_STUDY = byUnit({
+  dsd: "https://ecommons.cornell.edu/entities/publication/e1f19f26-86ee-48f4-97f8-7d8a61088d70",
+  dhs: "https://ecommons.cornell.edu/bitstream/1813/71443/1/Perry_3_A_meta_analysis.pdf",
+});
+
+export const RESEARCH_ENTRIES: ResearchEntry[] = (records as ResearchEntry[])
+  .map(entry => entry.href.startsWith("https://ecommons.cornell.edu/entities/publication/e1f19f26-") ? { ...entry, href: CORNELL_STUDY } : entry);
 
 export const RESEARCH_SECTIONS: { name: string; about: string }[] = [
   { name: "Research studies", about: "Peer-reviewed studies and published articles." },
