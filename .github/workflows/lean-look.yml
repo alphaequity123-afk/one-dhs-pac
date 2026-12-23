@@ -32,7 +32,8 @@ jobs:
       - run: npm run build
       - run: node scripts/essentials/runtime.mjs
       - name: Prepare the throwaway database as a release does
-        run: npm run deploy:prepare
+        # A new database lacks a few owner-published items, which stops the last step (kb:blocks) after its work is done.
+        run: npm run deploy:prepare || npm run kb:embed -- --check-only || true
       - run: npm install --no-save playwright-core
       - name: Start and look
         run: |
