@@ -476,7 +476,7 @@ export const SLIDES = {
   "L5-S25": (d, s) => {
     const top = c.open(d, s, { design: "two-halves", room: c.marksRoom(5) });
     part(d, top, [1, 2]);
-    c.sideBySide(d, [{ fill: "navy", w: 608, head: "The story", items: s.on_screen.slice(0, 1) }, { fill: "light", head: "Success", items: s.on_screen.slice(1) }], top, { headSizes: [72], ladder: [44, 40, 38], most: 190 });
+    c.sideBySide(d, [{ fill: "navy", w: 622, head: "The story", items: s.on_screen.slice(0, 1) }, { fill: "light", head: "Success", items: s.on_screen.slice(1) }], top, { headSizes: [72], ladder: [40], most: 190 });
   },
   "L5-S26": (d, s) => {
     const top = c.open(d, s, { room: c.marksRoom(5) });
@@ -1189,7 +1189,7 @@ const guiding = (d, barH, n) => c.marks(d, barH, { count: 4, now: [n - 1], says:
 const fourth = (d, barH, n) => c.marks(d, barH, { count: 3, now: [n - 1], says: `Tip ${n} of 3.` });
 
 /** Three equal fields across the slide. */
-const across3 = fills => fills.map((fill, i) => ({ x: [0, 427, 853][i], w: [427, 426, 427][i], fill }));
+const across3 = fills => fills.map((fill, i) => ({ x: [0, 420, 836][i], w: [420, 416, 444][i], fill }));
 
 /** The six steps of building a plan, in lesson 9. */
 const building = (d, barH, now) => steps(d, barH, now, `Steps ${now.map(i => i + 1).join(", ")} of 6.`);
