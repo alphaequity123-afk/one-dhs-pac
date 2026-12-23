@@ -18,5 +18,6 @@
   /* The comparison fits a phone without scrolling sideways. */
   .step table { width: 100% !important; min-width: 0 !important; table-layout: fixed; font-size: .875rem; }
   .step table :is(th, td) { min-width: 0 !important; padding: .45rem .4rem !important; overflow-wrap: break-word; }
-  .step thead td { width: 32%; }
+  .step thead td { width: 36%; }
+  .step tbody th { overflow-wrap: normal; }
 }
