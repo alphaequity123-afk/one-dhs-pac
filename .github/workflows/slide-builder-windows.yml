@@ -11,7 +11,7 @@ concurrency:
   group: slide-builder-on-windows
   cancel-in-progress: true
 env:
-  SOURCE: 6d8e0dcc5d7f1cd46abcb2e21420ec33e01d6559
+  SOURCE: bfb5b6bea6690b4da7543b0dab548b3d82ff50aa
 jobs:
   install:
     name: Install, open, update, remove
