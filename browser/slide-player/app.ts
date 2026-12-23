@@ -4,9 +4,14 @@
 // (reading view). Reading view is used below 854 pixels of width, when the learner asks for it, when the text is
 // larger than 100%, and when a slide's words do not fit. Nothing is ever locked or scored. See docs/SLIDE-FORMAT.md.
 //
+// In slide view the stage takes the width the window's height leaves for it, so the slide, its captions and its
+// controls show together without scrolling.
+//
 // SlidePlayer.drawSlide() is the same drawing the editor's canvas uses.
 
 const STAGE_UNITS = { width: 1280, height: 720 };
+/** The widest the stage is drawn, in CSS pixels (lib/slides/look.ts, STAGE_MAX_PX). */
+const STAGE_MAX = 1920;
 /** Below this width the slide's smallest text would be under 16 pixels, so the slide is read as a column. */
 const READING_BELOW = 854;
 const SETTINGS_KEY = 'slide-player:settings';
@@ -434,40 +439,47 @@ function startPlayer(): void {
   };
 
   const button = (label: string, attributes: Attributes = {}) => make('button', { type: 'button', class: 'button secondary', ...attributes }, label);
-  const contentsButton = button(WORDS.contents, { id: 'open-contents', 'aria-haspopup': 'dialog' });
-  const settingsButton = button(WORDS.settings, { id: 'open-settings', 'aria-haspopup': 'dialog' });
-  const moreButton = button(WORDS.more, { id: 'open-more', 'aria-haspopup': 'dialog' });
+  const quiet = (label: string, attributes: Attributes = {}) => button(label, { class: 'button quiet', ...attributes });
+  const contentsButton = quiet(WORDS.contents, { id: 'open-contents', 'aria-haspopup': 'dialog' });
+  const slideTextButton = quiet(WORDS.slideText, { id: 'open-slide-text', 'aria-haspopup': 'dialog' });
+  const viewButton = quiet(WORDS.readingView, { id: 'view-toggle' });
+  const settingsButton = quiet(WORDS.settings, { id: 'open-settings', 'aria-haspopup': 'dialog' });
+  const moreButton = quiet(WORDS.more, { id: 'open-more', 'aria-haspopup': 'dialog' });
+  // Above the slide: the course, and what a learner can open at any time.
   const bar = make('div', { class: 'player-bar' },
     make('p', { class: 'player-course' }, course.shortTitle ?? course.title),
-    make('div', { class: 'player-tools' }, contentsButton, settingsButton, moreButton));
+    make('div', { class: 'player-tools' }, contentsButton, slideTextButton, viewButton, settingsButton, moreButton));
 
+  // The slide and, joined to it, one line that says where the learner is. Captions take that line's place while a
+  // recording plays, so nothing under the slide is ever empty and nothing moves when a caption comes.
   const area = make('div', { class: 'slide-area', id: 'slide-area' });
   const frame = make('div', { class: 'frame' });
-  area.append(frame);
+  const sectionName = make('p', { class: 'player-section', id: 'player-section' });
   const captionBand = make('div', { class: `caption-band size-${settings.captionSize}`, id: 'caption-band', hidden: true });
+  const counter = make('p', { class: 'slide-count', id: 'slide-count' });
+  const progressLine = make('span', { class: 'section-progress', 'aria-hidden': 'true' }, make('span', {}));
+  const under = make('div', { class: 'under', hidden: true }, progressLine, sectionName, captionBand, counter);
+  area.append(frame, under);
 
+  // Under the slide: the recording's controls where the slide has one, then Previous and Next.
   const previousButton = button(WORDS.previous, { id: 'previous' });
   const nextButton = button(WORDS.next, { id: 'next', class: 'button primary' });
-  const counter = make('p', { class: 'slide-count', id: 'slide-count' });
   const backButton = button('', { id: 'back-to', hidden: true });
   const playButton = button(WORDS.play, { id: 'play' });
-  const restartButton = button(WORDS.restart, { id: 'restart' });
+  const restartButton = quiet(WORDS.restart, { id: 'restart' });
   const position = make('input', { type: 'range', id: 'position', min: '0', max: '1', step: '1', value: '0' });
   const timeText = make('span', { class: 'time', 'aria-hidden': 'true' });
-  const captionsButton = button(WORDS.captions, { id: 'captions-toggle', 'aria-pressed': String(settings.captions) });
-  const slideTextButton = button(WORDS.slideText, { id: 'open-slide-text', 'aria-haspopup': 'dialog' });
-  const viewButton = button(WORDS.readingView, { id: 'view-toggle' });
+  const captionsButton = quiet(WORDS.captions, { id: 'captions-toggle', 'aria-pressed': String(settings.captions) });
   const everythingButton = button(WORDS.showEverything, { id: 'show-everything', hidden: true });
   const narrationRow = make('div', { class: 'controls-row narration-row', hidden: true },
     playButton, restartButton,
-    make('span', { class: 'position' }, make('label', { for: 'position' }, WORDS.position), position, timeText),
-    captionsButton);
+    make('span', { class: 'position' }, make('label', { class: 'sr-only', for: 'position' }, WORDS.position), position, timeText),
+    captionsButton, everythingButton);
   const controls = make('div', { class: 'controls', role: 'group', 'aria-label': WORDS.slideControls },
-    make('div', { class: 'controls-row nav-row' }, previousButton, counter, backButton, nextButton),
     narrationRow,
-    make('div', { class: 'controls-row tools-row' }, slideTextButton, viewButton, everythingButton));
+    make('div', { class: 'controls-row nav-row' }, backButton, previousButton, nextButton));
   const audio = make('audio', { preload: 'none' });
-  main.replaceChildren(bar, area, captionBand, controls, status, audio);
+  main.replaceChildren(bar, area, controls, status, audio);
   const narrator = makeNarrator(audio);
 
   // Dialogs: Contents, Settings, More and Slide text. Focus goes to the heading and back to the opener on close.
@@ -513,6 +525,26 @@ function startPlayer(): void {
     try { storage?.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* kept for this visit */ }
   }
 
+  /**
+   * Gives the stage its width. In slide view that is the room across or the room the window's height leaves between
+   * the bar above the slide and the controls under it, whichever is less, so the slide and its controls show
+   * together. It is never narrower than the width reading view starts at: a shorter window scrolls instead.
+   */
+  let underRoom = 0;
+  function fitStage(): void {
+    if (screen !== 'slide' || !stage || stage.classList.contains('is-reading')) { main.style.removeProperty('--stage-px'); return; }
+    const across = available();
+    if (!(across > 0)) return;
+    // The line under the slide keeps the most room it has needed on this slide, so a long caption never resizes the slide twice.
+    underRoom = Math.max(underRoom, under.offsetHeight);
+    const top = frame.getBoundingClientRect().top;
+    const below = main.getBoundingClientRect().bottom - under.getBoundingClientRect().bottom + underRoom;
+    const room = window.innerHeight - (top + window.scrollY) - below - 1;
+    const byHeight = Math.floor(room * STAGE_UNITS.width / STAGE_UNITS.height);
+    const width = Math.max(Math.min(across, READING_BELOW), Math.min(across, STAGE_MAX, byHeight));
+    main.style.setProperty('--stage-px', `${Math.floor(width)}px`);
+  }
+
   /** Puts the stage in the view it should have now. Returns true when the view changed. */
   function applyView(): boolean {
     if (!stage) return false;
@@ -523,6 +555,7 @@ function startPlayer(): void {
     // Slide view is only offered where it can be shown.
     viewButton.hidden = !reading ? false : (textLarger() || narrow() || overflowing) && settings.reading !== 'on';
     viewButton.textContent = reading ? WORDS.slideView : WORDS.readingView;
+    fitStage();
     if (changed) refreshPanels();
     return changed;
   }
@@ -541,6 +574,7 @@ function startPlayer(): void {
   }
 
   new ResizeObserver(() => { if (applyView()) say(stage?.classList.contains('is-reading') ? WORDS.readingOn : WORDS.slideOn); }).observe(main);
+  window.addEventListener('resize', fitStage);
 
   // ----- Drawing a screen -----
 
@@ -551,6 +585,7 @@ function startPlayer(): void {
     const slide = slideNow();
     overflowing = false;
     revealAll = false;
+    underRoom = 0;
     openers.clear();
     inertUnder.clear();
     stage = drawSlide(frame, slide, { course, visit, place: place(), marks: progress.marks, site, view: readingWanted() ? 'reading' : 'slide' });
@@ -564,10 +599,23 @@ function startPlayer(): void {
     window.requestAnimationFrame(checkFit);
   }
 
+  /** Where a slide is: its section, its place in the section, and how many slides the section has. */
+  const placeIn = (at: number) => {
+    const section = entries[at].section;
+    return { section, n: section.slides.indexOf(entries[at].slide) + 1, of: section.slides.length };
+  };
+
   function updateCounter(): void {
     const onSlide = screen === 'slide';
-    counter.textContent = onSlide ? WORDS.slideOf(current + 1, entries.length) : '';
+    // A learner reads where they are in the lesson, not in the whole course: "Slide 3 of 16", with the lesson named.
+    const here = onSlide ? placeIn(current) : null;
+    const sections = course.sections.length > 1;
+    counter.textContent = here ? (sections ? WORDS.slideOf(here.n, here.of) : WORDS.slideOf(current + 1, entries.length)) : '';
     counter.hidden = !onSlide;
+    sectionName.textContent = here && sections ? here.section.title : '';
+    (progressLine.firstElementChild as HTMLElement).style.width = here ? `${(sections ? here.n / here.of : (current + 1) / entries.length) * 100}%` : '0';
+    under.hidden = !onSlide;
+    controls.hidden = screen === 'start';
     previousButton.hidden = screen === 'start';
     nextButton.hidden = screen === 'end';
     nextButton.textContent = screen === 'start' ? WORDS.begin : current === entries.length - 1 ? WORDS.finish : WORDS.next;
@@ -604,6 +652,7 @@ function startPlayer(): void {
     drawCurrent();
     loadNarration();
     updateCounter();
+    fitStage();
     save();
     if (options.focus !== false) (stage?.querySelector<HTMLElement>('#slide-title'))?.focus();
     if (narrationChosen && settings.narrateEach) void narrator.play();
@@ -624,24 +673,29 @@ function startPlayer(): void {
     const savedAt = course.resume === 'offer' && progress.at ? entries.findIndex(entry => entry.slide.id === progress.at) : -1;
     if (savedAt >= 0) {
       const banner = make('div', { class: 'resume' },
-        make('p', {}, WORDS.welcomeBack(savedAt + 1, entries[savedAt].slide.title)),
+        make('p', {}, course.sections.length > 1
+          ? WORDS.welcomeBackIn(placeIn(savedAt).section.title, placeIn(savedAt).n, entries[savedAt].slide.title)
+          : WORDS.welcomeBack(savedAt + 1, entries[savedAt].slide.title)),
         make('div', { class: 'button-row' },
           button(WORDS.continue, { class: 'button primary', 'data-start': 'continue' }),
           button(WORDS.startOver, { 'data-start': 'over' })));
       page.append(banner);
     }
     if (cover?.src) page.append(make('img', { class: 'cover', src: cover.src, alt: course.cover?.alt ?? cover.alt ?? '', width: cover.width ? String(cover.width) : undefined, height: cover.height ? String(cover.height) : undefined }));
-    page.append(make('h1', { id: 'slide-title', tabindex: '-1' }, course.title), make('p', { class: 'summary' }, course.summary));
-    if (course.minutes) page.append(make('p', { class: 'minutes' }, WORDS.minutes(course.minutes)));
-    page.append(make('div', { class: 'button-row begin' },
+    const words = make('div', { class: 'start-words' }, make('h1', { id: 'slide-title', tabindex: '-1' }, course.title), make('p', { class: 'summary' }, course.summary));
+    const begin = make('div', { class: 'start-begin' });
+    if (course.minutes) begin.append(make('p', { class: 'minutes' }, WORDS.minutes(course.minutes)));
+    begin.append(make('div', { class: 'button-row begin' },
       ...(anyRecording
         ? [button(WORDS.beginNarration, { class: 'button primary', 'data-start': 'narration' }), button(WORDS.beginQuiet, { 'data-start': 'quiet' })]
         : [button(WORDS.begin, { class: 'button primary', 'data-start': 'quiet' })])));
+    page.append(make('div', { class: 'start-body' }, words, begin));
     frame.replaceChildren(page);
     narrationRow.hidden = true;
     captionBand.hidden = true;
     everythingButton.hidden = true;
     updateCounter();
+    fitStage();
     page.querySelector<HTMLElement>('h1')!.focus();
   }
 
@@ -669,6 +723,7 @@ function startPlayer(): void {
     captionBand.hidden = true;
     everythingButton.hidden = true;
     updateCounter();
+    fitStage();
     page.querySelector<HTMLElement>('h1')!.focus();
   }
 
@@ -710,11 +765,17 @@ function startPlayer(): void {
     const narration = narrating.kind === 'slide' ? slideNow().narration : slideNow().panels.find(panel => narrating.kind === 'panel' && panel.id === narrating.panel)?.narration;
     const cues = captionsFor(narration);
     captionBand.hidden = !(settings.captions && state.ready && cues?.length);
-    // A caption shows once the recording has started, and stays while it is paused.
+    // A caption shows once the recording has started, and stays while it is paused. Until then, and between
+    // captions, the line under the slide says where the learner is.
     const text = state.playing || state.time > 0 ? state.cue?.text ?? '' : '';
     if (captionBand.dataset.text !== text) {
       captionBand.dataset.text = text;
-      captionBand.replaceChildren(...text.split('\n').flatMap((line, i) => (i ? [make('br'), line] : [line])));
+      captionBand.replaceChildren(...text.split('\n').flatMap((line, i) => (i ? [make('span', { class: 'caption-break' }, ' '), line] : [line])));
+    }
+    const captioned = !captionBand.hidden && text !== '';
+    if (under.classList.contains('has-caption') !== captioned) {
+      under.classList.toggle('has-caption', captioned);
+      fitStage();
     }
     let waiting = 0;
     const following = state.playing && narrating.kind === 'slide' && !revealAll && !stage?.classList.contains('is-reading');
@@ -1062,11 +1123,12 @@ function startPlayer(): void {
     const { body } = dialogs.get('contents')!;
     const nav = make('nav', { 'aria-label': WORDS.contents });
     for (const section of course.sections) {
-      nav.append(make('h3', {}, section.title), make('ol', { class: 'contents-list' }, ...section.slides.map(slide => {
+      nav.append(make('h3', {}, section.title), make('ol', { class: 'contents-list' }, ...section.slides.map((slide, n) => {
         const at = entries.findIndex(entry => entry.slide === slide);
         const here = screen === 'slide' && at === current;
+        // Numbered within the section, as the line under the slide counts them.
         return make('li', {}, make('button', { type: 'button', class: 'contents-item', 'data-contents': slide.id, 'aria-current': here ? 'page' : undefined },
-          make('span', { class: 'contents-number' }, `${at + 1}.`), ' ', make('span', {}, slide.title),
+          make('span', { class: 'contents-number' }, `${course.sections.length > 1 ? n + 1 : at + 1}.`), ' ', make('span', {}, slide.title),
           visit.viewed.has(slide.id) ? make('span', { class: 'viewed-mark' }, WORDS.viewed) : ''));
       })));
     }

@@ -13,8 +13,11 @@ export { contrast, luminance } from "../courses/builder/look.ts";
 /** The stage every slide is laid out on, in design units. The player scales it; positions never change. */
 export const STAGE = { width: 1280, height: 720 } as const;
 
-/** The widest the stage is drawn, in CSS pixels. */
-export const STAGE_MAX_PX = 1024;
+/**
+ * The widest the stage is drawn, in CSS pixels. Below this the player gives the stage the width the window's height
+ * leaves for it, so the slide and its controls show together.
+ */
+export const STAGE_MAX_PX = 1920;
 /**
  * Below this stage width, in CSS pixels, the player shows reading view: here the smallest text (24 units) would fall
  * below 16 pixels.
@@ -76,6 +79,8 @@ export const TITLE_BAR = {
 /** The player's own colours around the slide. */
 export const PLAYER = {
   text: "#243f52", heading: "#003865", muted: "#486277", link: "#005b90", line: "#cfdee8", pale: "#f3f8fb",
+  /** The page around the stage: a quiet tint, so the white slide reads as a sheet. */
+  backdrop: "#e9eff4",
   focus: "#036fa5", focusOnDark: "#a2dc51", notice: "#fff6e5",
 } as const;
 
@@ -101,6 +106,9 @@ export function textPairs(): { where: string; text: string; fill: string; ratio:
   pairs.push({ where: "the lime rule on navy", text: TITLE_BAR.navy.rule, fill: TITLE_BAR.navy.fill });
   pairs.push({ where: "muted words in the player", text: PLAYER.muted, fill: "#ffffff" });
   pairs.push({ where: "links in the player", text: PLAYER.link, fill: "#ffffff" });
+  pairs.push({ where: "words on the player's backdrop", text: PLAYER.text, fill: PLAYER.backdrop });
+  pairs.push({ where: "muted words on the player's backdrop", text: PLAYER.muted, fill: PLAYER.backdrop });
+  pairs.push({ where: "links on the player's backdrop", text: PLAYER.link, fill: PLAYER.backdrop });
   return pairs.map(pair => ({ ...pair, ratio: Math.round(contrast(pair.text, pair.fill) * 100) / 100 }));
 }
 

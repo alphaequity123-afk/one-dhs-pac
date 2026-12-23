@@ -1,18 +1,24 @@
-:root{--sw-navy:#003865;--sw-navy-text:#ffffff;--sw-green:#3b6812;--sw-green-text:#ffffff;--sw-blue:#005b90;--sw-blue-text:#ffffff;--sw-ink:#243f52;--sw-ink-text:#ffffff;--sw-light:#d3e5f3;--sw-light-text:#243f52;--sw-pale:#f3f8fb;--sw-pale-text:#243f52;--sw-white:#ffffff;--sw-white-text:#243f52;--sw-line:#cfdee8;--sw-line-text:#243f52;--bg-white:#ffffff;--bg-white-text:#243f52;--bg-white-heading:#003865;--bg-white-link:#005b90;--bg-white-primary:#003865;--bg-white-primary-text:#ffffff;--bg-white-secondary:#ffffff;--bg-white-secondary-text:#005b90;--bg-white-secondary-outline:#5f7f96;--bg-light:#d3e5f3;--bg-light-text:#243f52;--bg-light-heading:#003865;--bg-light-link:#00466f;--bg-light-primary:#003865;--bg-light-primary-text:#ffffff;--bg-light-secondary:#ffffff;--bg-light-secondary-text:#005b90;--bg-light-secondary-outline:#5f7f96;--bg-navy:#003865;--bg-navy-text:#ffffff;--bg-navy-heading:#ffffff;--bg-navy-link:#ffffff;--bg-navy-primary:#ffffff;--bg-navy-primary-text:#003865;--bg-navy-secondary:#003865;--bg-navy-secondary-text:#ffffff;--bg-navy-secondary-outline:#ffffff;--bar-green:#3b6812;--bar-navy:#003865;--bar-rule:#78be20;--p-text:#243f52;--p-heading:#003865;--p-muted:#486277;--p-link:#005b90;--p-line:#cfdee8;--p-pale:#f3f8fb;--p-focus:#036fa5;--p-focus-on-dark:#a2dc51;--p-notice:#fff6e5;--u-title:56;--u-heading:48;--u-subheading:36;--u-large:32;--u-body:28;--u-minimum:24;--u-maximum:96;--r-title:2.25rem;--r-heading:1.75rem;--r-subheading:1.4rem;--r-large:1.25rem;--r-body:1.125rem;--stage-w:1280;--stage-h:720;--stage-max:1024px;--button-min:66}
+:root{--sw-navy:#003865;--sw-navy-text:#ffffff;--sw-green:#3b6812;--sw-green-text:#ffffff;--sw-blue:#005b90;--sw-blue-text:#ffffff;--sw-ink:#243f52;--sw-ink-text:#ffffff;--sw-light:#d3e5f3;--sw-light-text:#243f52;--sw-pale:#f3f8fb;--sw-pale-text:#243f52;--sw-white:#ffffff;--sw-white-text:#243f52;--sw-line:#cfdee8;--sw-line-text:#243f52;--bg-white:#ffffff;--bg-white-text:#243f52;--bg-white-heading:#003865;--bg-white-link:#005b90;--bg-white-primary:#003865;--bg-white-primary-text:#ffffff;--bg-white-secondary:#ffffff;--bg-white-secondary-text:#005b90;--bg-white-secondary-outline:#5f7f96;--bg-light:#d3e5f3;--bg-light-text:#243f52;--bg-light-heading:#003865;--bg-light-link:#00466f;--bg-light-primary:#003865;--bg-light-primary-text:#ffffff;--bg-light-secondary:#ffffff;--bg-light-secondary-text:#005b90;--bg-light-secondary-outline:#5f7f96;--bg-navy:#003865;--bg-navy-text:#ffffff;--bg-navy-heading:#ffffff;--bg-navy-link:#ffffff;--bg-navy-primary:#ffffff;--bg-navy-primary-text:#003865;--bg-navy-secondary:#003865;--bg-navy-secondary-text:#ffffff;--bg-navy-secondary-outline:#ffffff;--bar-green:#3b6812;--bar-navy:#003865;--bar-rule:#78be20;--p-text:#243f52;--p-heading:#003865;--p-muted:#486277;--p-link:#005b90;--p-line:#cfdee8;--p-pale:#f3f8fb;--p-backdrop:#e9eff4;--p-focus:#036fa5;--p-focus-on-dark:#a2dc51;--p-notice:#fff6e5;--u-title:56;--u-heading:48;--u-subheading:36;--u-large:32;--u-body:28;--u-minimum:24;--u-maximum:96;--r-title:2.25rem;--r-heading:1.75rem;--r-subheading:1.4rem;--r-large:1.25rem;--r-body:1.125rem;--stage-w:1280;--stage-h:720;--stage-max:1920px;--button-min:66}
 /* The slide player. The line above is written from lib/slides/look.ts (lookCss) and checked by tests/slides-format.test.ts;
    change colours and sizes there. Slide view sizes everything in stage units: one unit is 1/1280 of the stage's width.
-   Reading view is one column in rem. The DHS header comes from course-copy/copy.css. */
+   Reading view is one column in rem. The DHS header comes from course-copy/copy.css.
+
+   The page is a quiet backdrop and the slide is the one thing lifted off it (--lift, the look's only shadow; open
+   panels and dialogs use it too). The player sets --stage-px on main: the width the window's height leaves the stage. */
 @font-face{font-family:DSD;src:url(../equity-toolkit-player/sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
 :root{--navy:var(--sw-navy);--ink:var(--p-text);--text:var(--p-text)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:white;color:var(--p-text);font:400 1.0625rem/1.55 DSD,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--p-backdrop);color:var(--p-text);font:400 1.0625rem/1.55 DSD,Arial,sans-serif;-webkit-font-smoothing:antialiased;--lift:0 1px 2px rgb(0 40 75 / 10%),0 14px 34px -14px rgb(0 40 75 / 32%)}
 :focus-visible{outline:3px solid var(--p-focus);outline-offset:2px;box-shadow:0 0 0 5px white}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .skip{position:fixed;top:-100vh;left:20px;z-index:30;background:white;color:var(--p-link);padding:16px}
 .skip:focus{top:15px}
 a{color:var(--p-link)}
-main{display:block;padding:0 1rem 2rem}
+main{display:block;padding:0 1rem .875rem;--column:min(100%,var(--stage-px,64rem))}
+body.reading main,body[data-screen="end"] main{--column:46rem}
+/* A heading that takes the focus only when a slide opens is not a control: it shows no ring. */
+#slide-title:focus-visible,.page h1:focus-visible{outline:none;box-shadow:none}
 main:focus{outline:none}
 h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 [hidden]{display:none!important}
@@ -21,20 +27,21 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .button{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:44px;padding:.5em 1.1em;border:2px solid var(--bg-white-secondary-outline);border-radius:6px;background:white;color:var(--p-link);font:inherit;font-weight:600;line-height:1.2;text-align:center;cursor:pointer}
 .button.primary{background:var(--sw-navy);border-color:var(--sw-navy);color:white}
 .button:hover{border-color:var(--sw-navy);text-decoration:underline}
+.button.quiet{border-color:transparent;background:none;padding:.5em .7em}
+.button.quiet:hover{background:white;border-color:var(--p-line)}
 .button.link{border:0;background:none;padding:.25em 0;min-height:44px;text-decoration:underline;justify-content:flex-start;text-align:left}
 .button-row{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.25rem 0}
 .viewed-mark{display:inline-block;margin-left:.5em;padding:0 .45em;border:1px solid currentColor;border-radius:4px;font-size:.8em;font-weight:600;line-height:1.5}
 
-/* The course bar above the slide. */
-.player-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;max-width:1024px;margin:0 auto;padding:.75rem 0}
+/* The course bar above the slide: the course, and what can be opened at any time. */
+.player-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 1rem;max-width:var(--column);margin:0 auto;padding:.25rem 0}
 .player-course{margin:0;font-weight:700;color:var(--p-heading);font-size:1.125rem;min-width:0;overflow-wrap:anywhere}
-.player-tools{display:flex;flex-wrap:wrap;gap:.5rem}
+.player-tools{display:flex;flex-wrap:wrap;gap:0 .125rem;margin-right:-.7em}
 
-/* The stage: a 16:9 box at most 1024 pixels wide, sized in container units. */
-.slide-area{max-width:1024px;margin:0 auto}
+/* The stage: a 16:9 sheet, sized in container units. The line under it belongs to the same sheet. */
+.slide-area{max-width:var(--column);margin:0 auto;background:white;box-shadow:var(--lift)}
 .frame{container-type:inline-size;width:100%;max-width:var(--stage-max);margin:0 auto}
-body.reading .frame,body.reading .slide-area{max-width:46rem}
-.stage{--unit:calc(100cqw / var(--stage-w));position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--p-line);font-size:calc(var(--u-body) * var(--unit));line-height:1.3}
+.stage{--unit:calc(100cqw / var(--stage-w));position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;font-size:calc(var(--u-body) * var(--unit));line-height:1.3}
 .stage.bg-white{background:var(--bg-white);color:var(--bg-white-text);--heading:var(--bg-white-heading);--link:var(--bg-white-link);--primary:var(--bg-white-primary);--primary-text:var(--bg-white-primary-text);--secondary:var(--bg-white-secondary);--secondary-text:var(--bg-white-secondary-text);--outline:var(--bg-white-secondary-outline)}
 .stage.bg-light{background:var(--bg-light);color:var(--bg-light-text);--heading:var(--bg-light-heading);--link:var(--bg-light-link);--primary:var(--bg-light-primary);--primary-text:var(--bg-light-primary-text);--secondary:var(--bg-light-secondary);--secondary-text:var(--bg-light-secondary-text);--outline:var(--bg-light-secondary-outline)}
 .stage.bg-navy{background:var(--bg-navy);color:var(--bg-navy-text);--heading:var(--bg-navy-heading);--link:var(--bg-navy-link);--primary:var(--bg-navy-primary);--primary-text:var(--bg-navy-primary-text);--secondary:var(--bg-navy-secondary);--secondary-text:var(--bg-navy-secondary-text);--outline:var(--bg-navy-secondary-outline)}
@@ -159,37 +166,55 @@ dialog.panel::backdrop{background:rgb(0 25 50 / 55%)}
 .stage.is-reading .video-words{margin-top:.5rem}
 .stage.is-reading .video-words summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--p-link);font-weight:600}
 
-/* Captions, under the slide. */
-.caption-band{max-width:1024px;margin:.5rem auto 0;min-height:calc(2 * 1.4em + 1rem);padding:.5rem 1rem;background:var(--sw-navy);color:white;font-size:1.25rem;line-height:1.4;text-align:center}
+/* The line under the slide: the section and the slide's place in it, with a thin line that fills as the section goes.
+   While a recording plays, its captions take the section's place, so nothing moves and nothing sits empty. */
+.under{position:relative;display:flex;align-items:center;gap:.25rem 1.5rem;min-height:2.875rem;padding:.5rem 1.25rem}
+.section-progress{position:absolute;inset:0 0 auto;height:3px;background:var(--p-line)}
+.section-progress span{display:block;height:100%;background:var(--sw-navy)}
+.player-section{flex:1;min-width:0;margin:0;color:var(--p-heading);font-weight:600;overflow-wrap:anywhere}
+.slide-count{margin:0 0 0 auto;color:var(--p-muted);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.caption-band{flex:1;min-width:0;color:var(--p-text);font-size:1.25rem;line-height:1.35}
 .caption-band.size-large{font-size:1.5rem}
 .caption-band.size-larger{font-size:1.875rem}
-body.reading .caption-band{max-width:46rem}
+.caption-band:empty{display:none}
+.under.has-caption .player-section{display:none}
 
-/* Controls. */
-.controls{max-width:1024px;margin:.75rem auto 0;display:flex;flex-direction:column;gap:.5rem}
-body.reading .controls{max-width:46rem}
-.controls-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem}
-.nav-row #next{margin-left:auto}
-.slide-count{margin:0;font-weight:600;color:var(--p-muted)}
-.position{display:flex;align-items:center;gap:.5rem;flex:1 1 12rem;min-width:0;flex-wrap:wrap}
-.position input{flex:1 1 8rem;min-width:0;min-height:44px;accent-color:var(--sw-navy)}
-.time{color:var(--p-muted);font-variant-numeric:tabular-nums}
-#captions-toggle[aria-pressed="true"]{background:var(--sw-navy);color:white;border-color:var(--sw-navy)}
+/* Controls: the recording's, where the slide has one, then Previous and Next. */
+.controls{max-width:var(--column);margin:.75rem auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem}
+.controls-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.narration-row{flex:1 1 30rem;min-width:0;max-width:52rem}
+.nav-row{margin-left:auto}
+#next{min-width:7.5rem}
+.position{display:flex;align-items:center;gap:.75rem;flex:1 1 10rem;min-width:0}
+.position input{flex:1 1 6rem;min-width:0;min-height:44px;margin:0;accent-color:var(--sw-navy)}
+.time{color:var(--p-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* Captions on or off shows as a box that is filled or open, never by colour alone. */
+#captions-toggle::before{content:'';flex:none;width:.9em;height:.9em;border:2px solid currentColor;border-radius:3px}
+#captions-toggle[aria-pressed="true"]::before{background:currentColor;box-shadow:inset 0 0 0 2px white}
 
 /* Start, end and exit pages. */
-.page{max-width:46rem;margin:0 auto;padding:1rem 0}
-.page h1{font-size:2.25rem}
-.page h1:after{content:'';display:block;width:120px;height:5px;margin-top:18px;background:var(--bar-rule)}
-.page .cover{display:block;width:100%;height:auto;margin:0 0 1.25rem;border:1px solid var(--p-line)}
-.page .summary{font-size:1.125rem}
-.page .minutes{color:var(--p-muted)}
-.resume{margin:0 0 1.5rem;padding:1rem 1.25rem;background:var(--p-pale);border-left:6px solid var(--sw-navy)}
+.page{padding:2rem 2.5rem 2.25rem;background:white}
+main>.page{max-width:46rem;margin:1.5rem auto 0;box-shadow:var(--lift)}
+.page h1{font-size:2.25rem;letter-spacing:-.01em}
+.page h1:after{content:'';display:block;width:4.5rem;height:5px;margin-top:1rem;background:var(--bar-green)}
+.page .summary{font-size:1.125rem;max-width:38rem}
+.page .minutes{margin:0;color:var(--p-muted)}
+/* The start page: the cover whole and wide, then the course's name beside the way in. */
+.start-page{padding:0}
+.start-page .cover{display:block;width:100%;height:auto;max-height:calc(100vh - 21rem);min-height:12rem;object-fit:cover;object-position:50% 25%}
+.start-body{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.25rem 3rem;padding:1.75rem 2.5rem 2rem}
+.start-words{flex:1 1 24rem;min-width:0}
+.start-words h1{margin:0 0 1rem}
+.start-words .summary{margin:0}
+.start-begin{flex:none;max-width:100%}
+.start-begin .button-row{margin:.5rem 0 0}
+.resume{padding:1rem 2.5rem;background:var(--p-pale);border-bottom:1px solid var(--p-line)}
 .resume p{margin:0;font-weight:600}
 .resume .button-row{margin:.75rem 0 0}
 .not-opened{padding-left:1.2em}
 
 /* Player dialogs. */
-.player-dialog{width:min(40rem,calc(100vw - 2rem));max-height:calc(100vh - 2rem);padding:0;border:0;border-radius:8px;color:var(--p-text);box-shadow:0 12px 40px rgb(0 25 50 / 40%)}
+.player-dialog{width:min(40rem,calc(100vw - 2rem));max-height:calc(100vh - 2rem);padding:0;border:0;border-radius:8px;color:var(--p-text);box-shadow:var(--lift)}
 .player-dialog::backdrop{background:rgb(0 25 50 / 55%)}
 .dialog-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;background:white;border-bottom:1px solid var(--p-line)}
 .dialog-head h2{margin:0;font-size:1.4rem;overflow-wrap:anywhere}
@@ -211,5 +236,7 @@ body.reading .controls{max-width:46rem}
 
 .reduce-motion *,.reduce-motion *::before,.reduce-motion *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media (max-width:560px){main{padding:0 .75rem 1.5rem}.stage.is-reading{padding:1rem .75rem}.page h1{font-size:1.75rem}.nav-row #next{margin-left:0}}
-@media (forced-colors:active){.button,.card-front,.o-shape{border:2px solid ButtonText}.viewed-mark{border-color:CanvasText}}
+/* A short window gives the height to the slide: the header and the bar draw closer. */
+@media (max-height:820px){body[data-slide-player] .dhs-header__row{padding-block:7px}body[data-slide-player] .dhs-header__logo{width:150px;padding:6px 11px}}
+@media (max-width:560px){main{padding:0 0 1.25rem}.player-bar{padding:.25rem .75rem}.player-tools{margin:0 -.7em}.controls{padding:0 .75rem}.under{flex-wrap:wrap;padding:.625rem .75rem .5rem}.stage.is-reading{padding:1rem .75rem}.page{padding:1.25rem .75rem 1.5rem}.start-body,.resume{padding-inline:.75rem}.page h1{font-size:1.75rem}#next{min-width:6rem}}
+@media (forced-colors:active){.button,.card-front,.o-shape{border:2px solid ButtonText}.viewed-mark{border-color:CanvasText}.slide-area,main>.page{border:1px solid CanvasText}.section-progress span{background:Highlight}#captions-toggle[aria-pressed="true"]::before{background:ButtonText}}

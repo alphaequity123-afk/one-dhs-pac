@@ -48,6 +48,15 @@ const fileUrl = pathToFileURL(work).href;
 const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
 
 const slides = course.sections.flatMap(section => section.slides);
+// The player says where a slide is in its section: "Slide 3 of 16", with the section named under the slide.
+const placeOf = slide => {
+  const section = course.sections.find(entry => entry.slides.includes(slide));
+  return { section, n: section.slides.indexOf(slide) + 1, of: section.slides.length };
+};
+const slideCount = slide => (course.sections.length > 1 ? `Slide ${placeOf(slide).n} of ${placeOf(slide).of}` : `Slide ${slides.indexOf(slide) + 1} of ${slides.length}`);
+const welcomeBack = slide => (course.sections.length > 1
+  ? `Welcome back. Continue in ${placeOf(slide).section.title}, at slide ${placeOf(slide).n}: ${slide.title}.`
+  : `Welcome back. Continue at slide ${slides.indexOf(slide) + 1}, ${slide.title}.`);
 const main = slides.filter(slide => !slide.extra);
 const at = id => slides.findIndex(slide => slide.id === id);
 let checks = 0;
@@ -102,7 +111,8 @@ async function keyboardWalk(page, view, where) {
     await view.locator(`.stage[data-slide="${slide.id}"]`).waitFor();
     const now = await focused(view);
     same([now?.id, now?.tag, now?.text], ["slide-title", "h1", slide.title], `${where}: slide ${n + 1} opens with the focus on its heading`);
-    same(await view.locator("#slide-count").innerText(), `Slide ${n + 1} of ${slides.length}`, `${where}: slide ${n + 1} says where it is`);
+    same(await view.locator("#slide-count").innerText(), slideCount(slide), `${where}: slide ${n + 1} says where it is in its section`);
+    if (course.sections.length > 1) same(await view.locator("#player-section").innerText(), placeOf(slide).section.title, `${where}: slide ${n + 1} names its section`);
     for (const id of ["previous", "next", "open-contents"]) {
       ok(await view.locator(`#${id}`).isVisible() && !(await view.locator(`#${id}`).isDisabled()), `${where}: slide ${n + 1}: ${id} can be used`);
     }
@@ -308,7 +318,7 @@ async function practiceChecks(address) {
     await goTo(page, "slidechoo1");
     await page.locator("#slide-title").focus();
     const pointer = await page.evaluate(() => { window.__pointer = 0; for (const type of ["pointerdown", "mousedown"]) document.addEventListener(type, event => { if (event.isTrusted) window.__pointer++; }, true); return 0; });
-    ok((await page.locator(".q-label").first().innerText()) === "Practice (optional)", `${view}: practice is labelled as optional`);
+    ok((await page.locator(".q-label").first().innerText()) === "Optional practice", `${view}: practice is labelled as optional`);
     await tabTo(page, page, f => f.id === "choice-q6choicea1", "the first choice");
     await page.keyboard.press("Space");
     await check("choose one");
@@ -427,7 +437,7 @@ async function webSavingCheck(address) {
   for (let n = 1; n < 4; n++) await page.locator("#next").click();
   await page.locator(`.stage[data-slide="${slides[3].id}"]`).waitFor();
   await page.reload();
-  same(await page.locator(".resume p").innerText(), `Welcome back. Continue at slide 4, ${slides[3].title}.`, "a web copy offers to continue");
+  same(await page.locator(".resume p").innerText(), welcomeBack(slides[3]), "a web copy offers to continue");
   await page.getByRole("button", { name: "Continue" }).click();
   await page.locator(`.stage[data-slide="${slides[3].id}"]`).waitFor();
   await page.locator("#open-contents").click();
@@ -465,7 +475,7 @@ async function scormChecks() {
   same((await kept())["cmi.core.exit"], "suspend", "SCORM: kept on leaving");
   await page.reload();
   const last = main.at(-2);
-  same(await frame().locator(".resume p").innerText(), `Welcome back. Continue at slide ${at(last.id) + 1}, ${last.title}.`, "SCORM: offers to continue");
+  same(await frame().locator(".resume p").innerText(), welcomeBack(last), "SCORM: offers to continue");
   await frame().getByRole("button", { name: "Continue" }).click();
   await goTo(frame(), main.at(-1).id);
   same((await kept())["cmi.core.lesson_status"], "completed", "SCORM: completed with the last main slide, without the extra slide");
