@@ -56,6 +56,8 @@ let checks = 0;
 const ok = (value, message) => { checks++; assert.ok(value, message); };
 const same = (value, expected, message) => { checks++; assert.deepEqual(value, expected, message); };
 
+/** What a page may load: its own package, and the PDF viewer built into Chrome and Edge, which no network brings. */
+const OWN = [http, file, "data:", "chrome-extension://mhjfbmdgcfjbbpaeojofohoefgiehjai/"];
 /** A page that keeps every error and every request that leaves the package. */
 async function open(options = {}) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce", ...options });
@@ -64,7 +66,7 @@ async function open(options = {}) {
   page.on("pageerror", error => problems.push(error.message));
   page.on("console", message => { if (message.type() === "error") problems.push(message.text()); });
   page.on("requestfailed", request => { if (!/ERR_ABORTED/.test(request.failure()?.errorText)) problems.push(`failed: ${request.url()}`); });
-  context.on("request", request => { if (!request.url().startsWith(http) && !request.url().startsWith(file) && !request.url().startsWith("data:")) problems.push(`outside: ${request.url()}`); });
+  context.on("request", request => { if (!OWN.some(start => request.url().startsWith(start))) problems.push(`outside: ${request.url()}`); });
   return { context, page, problems };
 }
 
@@ -152,18 +154,19 @@ async function takeLesson(page, view, n) {
   }
   for (const link of await view.locator(".downloads a").all()) {
     const href = await link.getAttribute("href"), size = statSync(join(work, "web", href)).size;
-    // A browser shows a plain text file opened from a folder (file://) in place of saving it; Back returns to the lesson.
-    const shown = page.url().startsWith("file:") && href.endsWith(".txt");
-    if (shown) {
-      const here = page.url();
-      await Promise.all([page.waitForURL(url => url.href.endsWith(href)), link.click()]);
-      same((await page.evaluate(() => document.body.innerText)).trim(), readFileSync(join(work, "web", href), "utf8").trim(), `${at}: plain text opened`);
-      await page.goBack();
-      await page.waitForURL(here);
-      continue;
-    }
-    const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
-    same(statSync(await download.path()).size, size, `${at}: download`);
+    // From a folder (file://) a browser shows plain text in place of saving it, and a PDF too when it has a viewer for
+    // one, as Chrome and Edge do; Back returns to the lesson.
+    const here = page.url(), mayShow = here.startsWith("file:") && /\.(txt|pdf)$/.test(href);
+    const saved = page.waitForEvent("download"), shown = mayShow ? page.waitForURL(url => url.href.endsWith(href), { waitUntil: "commit" }) : saved;
+    // Only one of the two happens: the wait for the other is let go.
+    for (const wait of [saved, shown]) wait.catch(() => {});
+    await link.click();
+    const download = await Promise.any([saved, shown]);
+    if (download) { same(statSync(await download.path()).size, size, `${at}: download`); continue; }
+    if (href.endsWith(".txt")) same((await page.evaluate(() => document.body.innerText)).trim(), readFileSync(join(work, "web", href), "utf8").trim(), `${at}: plain text opened`);
+    else same(await page.evaluate(() => document.contentType), "application/pdf", `${at}: PDF opened`);
+    await page.goBack();
+    await page.waitForURL(here);
   }
 }
 

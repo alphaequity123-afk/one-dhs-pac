@@ -864,6 +864,8 @@ try {
     await until(zoom, factor => factor === 1, "the text is its actual size again");
     await app!.app.evaluate(({ BrowserWindow }, bounds) => { BrowserWindow.getAllWindows()[0].setBounds(bounds); }, was);
     await until(() => app!.app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].getBounds().height), height => height === was.height, "the window is the size it was");
+    // The application writes a new size down a moment later, and a step after this one looks at its settings.
+    await until(() => (JSON.parse(readFileSync(settings, "utf8")) as { window?: { height: number } }).window?.height, height => height === was.height, "and the application remembers that size");
     await kb4.push("Close this course", { back: true });
     await until(() => status(page()), words => words === `“${TITLE}” is kept in Your courses.`, "the course was kept and closed");
   });
