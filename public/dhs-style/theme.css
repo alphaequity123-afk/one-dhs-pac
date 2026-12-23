@@ -138,6 +138,9 @@
     main :is(.teaching-screen, .slide) { grid-template-columns: minmax(0, 1fr) !important; }
     main .cast-strip { gap: .4rem 1.5rem; }
 
+    /* A hub's short example has no box here, so it lines up with the rest of the page. */
+    main .pac-guidance { margin-inline: 0 !important; }
+
     /* ---------- Site header on phones and small tablets ---------- */
     /* The buttons move to their own line when the site's name needs the room, so the name never runs under Ask. */
     @media screen and (min-width: 481px) and (max-width: 760px) {
