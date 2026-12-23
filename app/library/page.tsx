@@ -10,6 +10,7 @@ import "./library.css";
 import { COLLECTION_DESCRIPTIONS, groupLibraryCollections, collectionTitle } from "@/lib/kb/library-groups";
 import { databaseConfigured, sql } from "@/lib/db";
 import { browse } from "@/lib/kb/resources";
+import { groupParts, type HitGroup } from "@/lib/kb/library-order";
 import { searchLibrary } from "@/lib/kb/library-search";
 import { staffVisible } from "@/lib/kb/staff-visibility";
 import { kindLabel, tierLabel } from "@/lib/labels";
@@ -55,7 +56,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
     where ${staffVisible(sql(), "r", includeReferences)}
     group by c.id, c.title order by c.title`.then(list => list.map(c => ({ ...c, title: collectionTitle(c.id, c.title) })));
   const selected = collections.find(c => c.id === collection);
-  const results = query ? await searchLibrary(query, selected?.id, includeReferences) : [];
+  const results = groupParts(query ? await searchLibrary(query, selected?.id, includeReferences) : []);
   const pages = Math.max(1, Math.ceil((selected?.count ?? 0) / PAGE_SIZE));
   const requestedPage = /^\d{1,9}$/.test(single(params.page)) ? Number(params.page) : 1;
   const page = Math.min(Math.max(1, requestedPage), pages);
@@ -98,10 +99,11 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       <h2>{results.length ? `Top matching resources for “${query}”` : `No Library resources matched “${query}”`}</h2>
       {results.length ? <p className="meta">Showing {results.length} top {results.length === 1 ? "match" : "matches"}, up to 20 resources. This is a ranked selection; browse a collection to explore its full list.</p> : null}
       {!results.length ? <p className="reading">Check the spelling, or try a broader topic, a work task or a program name. {selected ? <><Link href={`/library?q=${encodeURIComponent(query)}`}>Search across all collections</Link> to include related material. </> : null}If you have a question in mind, <Link href={`/ask?${new URLSearchParams({ draft: query })}`}>bring it to Ask</Link>.</p> : null}
-      {results.length ? <ul className="list">{results.map(hit => <li key={hit.passageId}>
+      {results.length ? <ul className="list">{results.map(({ lead: hit, parts }) => <li key={hit.passageId}>
         <Link href={`/r/${hit.slug}`}><strong>{hit.parentTitle ? `${hit.parentTitle} › ` : ""}{hit.title}</strong></Link>
         <div><span className="pill">{kindLabel(hit.kind)}</span>{hit.tier ? <span className={`pill ${hit.tier}`}>{tierLabel(hit.tier)}</span> : null}</div>
         <p>{hit.content.slice(0, 280)}…</p>
+        <MatchingParts lead={hit} parts={parts} />
       </li>)}</ul> : null}
     </> : selected ? <section id="collection-results" className="library-results" aria-labelledby="collection-results-title">
       <h2 id="collection-results-title">Resources in this collection</h2>
@@ -130,6 +132,20 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
         <Link href="/learn">Explore Learn</Link>
       </section>
     </>}
+  </div>;
+}
+
+type Part = { passageId: number; slug: string; title: string; kind: string };
+const PARTS_SHOWN = 3;
+
+/** The matching lessons of a course (or sections of a brief, or pages of a guide), under the one entry for the whole. */
+function MatchingParts({ lead, parts }: HitGroup<Part>) {
+  if (!parts.length) return null;
+  const list = (items: Part[]) => <ul className="library-parts">{items.map(part => <li key={part.passageId}><Link href={`/r/${part.slug}`}>{part.title}</Link> <span className="meta">{kindLabel(part.kind)}</span></li>)}</ul>;
+  const more = parts.slice(PARTS_SHOWN);
+  return <div role="group" aria-label={`Matches inside ${lead.title}`}>
+    {list(parts.slice(0, PARTS_SHOWN))}
+    {more.length ? <details><summary>Show {more.length} more in {lead.title}</summary>{list(more)}</details> : null}
   </div>;
 }
 
