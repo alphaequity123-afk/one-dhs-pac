@@ -19,6 +19,8 @@ export async function GET() {
     .replace('data-site="standalone"', `data-site="${unit.id}"`)
     .replace('class="pac-brand" href="#home"', `class="pac-brand" href="/" aria-label="${unit.name} home"`)
     .replace("<b>Equity Analysis Toolkit</b>", `<b>${unit.short}</b>`)
+    // Ask and Search stay in view on a phone, on a second line where they do not fit beside the name.
+    .replace('class="pac-width pac-mast"', 'class="pac-width pac-mast" style="flex-wrap:wrap"')
     .replace("<!-- app-links -->", '<a href="/ask">Ask</a><a href="/library">Search</a>')
     .replace('<nav aria-label="Equity Analysis Toolkit">', menu => `${mainMenu}\n  ${menu}`)
     .replace("<!-- app-resources -->", '<a href="/learn/equity-toolkit/resources">Resources</a>')
