@@ -41,6 +41,7 @@ for (const width of [1440, 1190, 1100, 850, 800, 760, 700, 620, 600, 560, 500, 4
     if (s.short > 1) say(`banner stops ${s.short}px short of the edge`);
     if (s.band && Math.abs(s.title) > 1) say(`title is ${s.title}px off the text below`);
     if (s.menu !== WANT && path !== "/learn/equity-toolkit") say("menu differs");
+    if (shots[path] === "cadi" && width <= 600) console.log("CELL", width, JSON.stringify(await page.evaluate(() => { const out = []; for (const c of document.querySelectorAll("#next-step table :is(th, td)")) for (const n of c.childNodes) if (n.nodeType === 3) for (const m of n.data.matchAll(/[A-Za-z]{6,}/g)) { const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); if (new Set([...r.getClientRects()].map(b => Math.round(b.top))).size > 1) out.push(m[0]); } return { broken: [...new Set(out)], size: getComputedStyle(document.querySelector("#next-step tbody td")).fontSize }; })));
     if (shots[path] && [1440, 600, 500, 390].includes(width)) {
       if (shots[path] === "cadi") await page.evaluate(() => document.querySelector("#next-step")?.scrollIntoView());
       await page.screenshot({ path: `look/${width}-${shots[path]}.jpg`, type: "jpeg", quality: 55 });
