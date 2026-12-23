@@ -1,0 +1,475 @@
+{
+  "lesson": 5,
+  "title": "Step 2: Data",
+  "slides": [
+    {
+      "id": "L5-S01",
+      "kind": "title",
+      "title": "Step 2: Data",
+      "on_screen": [
+        "Lesson 5",
+        "Step 2: Data",
+        "What does the evidence show?"
+      ],
+      "narration": "Step 2 asks what the evidence shows. A single statewide number can hide exactly the people a process was built around. In this lesson, our example team learns that most requests would work online, but in 3 greater Minnesota counties, nearly half still come by phone, and calls with an interpreter take twice as long. You will look at 3 kinds of evidence numbers, experience, and causes. You will also see how to treat small groups with care and what to write when the data you need does not exist. By the end, you will be able to break an average apart and define what success looks like.",
+      "say_as": "Step two asks what the evidence shows. A single statewide number can hide exactly the people a process was built around. In this lesson, our example team learns that most requests would work online, but in three greater Minnesota counties nearly half still come by phone, and calls with an interpreter take twice as long. You will look at three kinds of evidence: numbers, experience and causes. You will also see how to treat small groups with care, and what to write when the data you need does not exist. By the end, you will be able to break an average apart and define what success looks like.",
+      "reuse_audio": "intros/lesson-05-intro.mp3",
+      "visual": "Plain designed title layout: deep navy background, small 'Lesson 5' label above the title in large white type, and a quiet row of thin bar shapes along the lower edge echoing the lesson's charts.",
+      "note": "Plays the owner's recorded lesson introduction (Rise block 1, intros/lesson-05-intro.mp3). Narration is the Rise transcript word for word and is the slide transcript. say_as is the script the recording was read from (intros/lesson-05-intro.txt); it says the numbers as words (\"Step two\", \"three greater Minnesota counties\", \"three kinds of evidence\") and differs from the transcript only in punctuation (no comma after \"counties\", a colon after \"evidence\", no comma before \"and causes\", a comma before \"and what to write\"), so the audio matches the transcript. Review note for the owner: the Rise transcript has no colon after \"3 kinds of evidence\"; it is kept exactly as written.",
+      "source_blocks": [
+        1
+      ]
+    },
+    {
+      "id": "L5-S02",
+      "kind": "photo",
+      "title": "Seeing the Story in the Numbers",
+      "on_screen": [
+        "The numbers you collect, and the gaps you find, tell the real story",
+        "Honest, detailed, broken-down data"
+      ],
+      "narration": "Data is at the heart of equity analysis. The numbers you collect—and the gaps you find—tell the real story of who benefits and who is left out. Honest, detailed, and broken-down data is not just about compliance; it’s the foundation for making changes that truly matter for people and communities.",
+      "visual": "Photo: lesson-images/wide/lesson-05-wide.jpg, full width, with the title and short text on a navy band across the lower third. Alt text: \"A presenter points to bar charts on a screen while two colleagues take notes.\"",
+      "note": "Rise image block (lesson-05-wide.jpg) and its alt text are carried on this slide.",
+      "source_blocks": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "L5-S03",
+      "kind": "content",
+      "title": "In this lesson",
+      "on_screen": [
+        "1. Collect and break down data",
+        "2. Address data gaps and privacy",
+        "3. Define and measure success"
+      ],
+      "narration": "In this lesson, you will learn how to: Collect and break down data. Address data gaps and privacy. Define and measure success.\n\nBy the end, you’ll know how to use data to uncover disparities, protect privacy, and set meaningful goals for different groups.",
+      "visual": "Plain designed layout: three numbered rows, each with a simple line icon (a bar chart split into parts, a padlock beside a dotted gap, a target), on a light background with a navy title.",
+      "note": "In Rise, the closing sentence ('By the end, you’ll know how...') appeared as item 4 of the numbered list; here it is spoken after the three objectives.",
+      "source_blocks": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "L5-S04",
+      "kind": "content",
+      "title": "What Step 2 asks of you",
+      "on_screen": [
+        "Which geographic and program areas are involved",
+        "Who lives and is served there",
+        "What the data says about inequities and their causes",
+        "What information is missing"
+      ],
+      "narration": "Step 2 of the Toolkit asks you to gather evidence about the people and places affected by your proposal. This means looking at which geographic and program areas are involved, who lives and is served there, what the data says about inequities and their causes, and what information is missing. This step is essential for honest analysis and for taking action that addresses real needs.",
+      "visual": "Plain designed layout: four short rows with small line icons (map pin, people, bar chart, dotted outline for missing information).",
+      "source_blocks": [
+        6
+      ]
+    },
+    {
+      "id": "L5-S05",
+      "kind": "content",
+      "title": "What does Step 2 require?",
+      "on_screen": [
+        "Break out data by affected groups",
+        "Tell the story behind the numbers",
+        "Address data gaps and privacy",
+        "Define what success looks like"
+      ],
+      "narration": "What does Step 2 require? Step 2 has several key requirements.",
+      "visual": "Plain designed layout: four numbered tiles in a 2 by 2 grid, one per requirement title; each tile matches the header of the slide that follows it.",
+      "note": "Rise direction kept for the record (it referred to Rise's expandable items; in this version each item follows on its own slide): \"Expand each item below to see what’s involved and why it matters.\"",
+      "source_blocks": [
+        7,
+        8
+      ]
+    },
+    {
+      "id": "L5-S06",
+      "kind": "content",
+      "title": "Break out data by affected groups",
+      "on_screen": [
+        "Don’t rely on statewide or average numbers",
+        "Break down by race, language, disability, county, or other groups",
+        "See who is most affected and where the gaps are"
+      ],
+      "narration": "Disaggregate your data—don’t just use statewide or average numbers. Breaking down data by race, language, disability, county, or other relevant groups reveals disparities that averages can hide.\n\nThis helps you see who is most affected and where the biggest gaps are, so you can target your analysis and solutions.",
+      "visual": "Plain designed layout: small tag 'Requirement 1 of 4' above the title, three short points with simple line icons, lesson accent colour on the tag.",
+      "source_blocks": [
+        8
+      ]
+    },
+    {
+      "id": "L5-S07",
+      "kind": "content",
+      "title": "Tell the story behind the numbers",
+      "on_screen": [
+        "Numbers alone don’t tell the whole story",
+        "Add complaints, appeals, call-backs, case reviews, and engagement",
+        "Together they show what’s happening and why"
+      ],
+      "narration": "Numbers alone don’t tell the whole story. Include qualitative evidence, such as complaints, appeals, call-backs, case reviews, and what people have said in engagement sessions.\n\nCombining quantitative and qualitative data gives a fuller picture of what’s really happening and why.",
+      "visual": "Plain designed layout: small tag 'Requirement 2 of 4' above the title, three short points with simple line icons, lesson accent colour on the tag.",
+      "source_blocks": [
+        8
+      ]
+    },
+    {
+      "id": "L5-S08",
+      "kind": "content",
+      "title": "Address data gaps and privacy",
+      "on_screen": [
+        "Don’t ignore a gap; document it",
+        "Explain how you’ll address it, or the risk if you don’t",
+        "Follow data steward rules"
+      ],
+      "narration": "Sometimes, data is missing or suppressed to protect privacy, especially for small groups. When this happens, don’t ignore the gap—document it and explain how you’ll address it or what the risks are if it remains unaddressed.\n\nAlways follow data steward rules and only use data you are authorized to share.",
+      "visual": "Plain designed layout: small tag 'Requirement 3 of 4' above the title, three short points with simple line icons, lesson accent colour on the tag.",
+      "source_blocks": [
+        8
+      ]
+    },
+    {
+      "id": "L5-S09",
+      "kind": "content",
+      "title": "Define what success looks like",
+      "on_screen": [
+        "Clear, measurable criteria for each group",
+        "Meaningful for everyone, not just the majority",
+        "Use evidence to measure it"
+      ],
+      "narration": "Set clear, measurable criteria for success for each group affected by your proposal. This helps you track progress and ensures that improvements are meaningful for everyone, not just the majority.\n\nBe specific about what success means for different stakeholders, and use evidence to measure it.",
+      "visual": "Plain designed layout: small tag 'Requirement 4 of 4' above the title, three short points with simple line icons, lesson accent colour on the tag.",
+      "source_blocks": [
+        8
+      ]
+    },
+    {
+      "id": "L5-S10",
+      "kind": "content",
+      "title": "What an average can hide",
+      "on_screen": [
+        "A blended number can hide the groups a process was designed for."
+      ],
+      "narration": "A blended statewide number can obscure the specific groups or individuals for whom a process was originally designed.",
+      "visual": "Statement layout: the short on-screen line in large type on a soft tinted band, with a thin accent rule to its left; nothing else on the slide.",
+      "note": "Rise impact statement block. The on-screen line is a shortened form; the full sentence is spoken in the narration and kept in the slide transcript.",
+      "source_blocks": [
+        9
+      ]
+    },
+    {
+      "id": "L5-S11",
+      "kind": "content",
+      "title": "Working with Small Numbers",
+      "on_screen": [
+        "Why privacy matters, and how to still see the barrier",
+        "Why small groups get hidden",
+        "Small doesn't mean unimportant",
+        "Say what you did"
+      ],
+      "narration": "Working with Small Numbers: Why Privacy Matters and How to Still See the Barrier. Small numbers can create privacy risks and make it harder to see disparities.",
+      "visual": "Plain designed layout: subtitle under the title, then three tiles in a row, one per topic on the slides that follow; a small padlock line icon beside the subtitle.",
+      "note": "Full Rise heading: \"Working with Small Numbers: Why Privacy Matters and How to Still See the Barrier\". Rise direction kept for the record (it referred to Rise's expandable items; in this version each item follows on its own slide): \"Expand each heading to learn how to handle these challenges while still uncovering barriers.\"",
+      "source_blocks": [
+        10,
+        11
+      ]
+    },
+    {
+      "id": "L5-S12",
+      "kind": "content",
+      "title": "Why small groups get hidden",
+      "on_screen": [
+        "A small count can identify real people",
+        "Counts under ten are often suppressed",
+        "Differences for small groups get hard to see"
+      ],
+      "narration": "When a group is small, reporting the count can identify real people. To protect privacy, public agencies often suppress small counts—usually anything under ten—and sometimes the surrounding data, so the hidden value can’t be figured out.\n\nThis means that important differences for small groups can be hard to see in published data.",
+      "visual": "Plain designed layout: small tag 'Small numbers 1 of 3' above the title, three short points with simple line icons.",
+      "source_blocks": [
+        11
+      ]
+    },
+    {
+      "id": "L5-S13",
+      "kind": "content",
+      "title": "Small doesn't mean unimportant",
+      "on_screen": [
+        "Still investigate striking differences",
+        "Combine years, use ranges, or look at the process",
+        "Small groups may face the biggest barriers"
+      ],
+      "narration": "Even if the numbers are small, striking differences should still be investigated. You can combine years, use ranges, or look at the process directly instead of dropping the group from your analysis.\n\nSmall groups may face the biggest barriers, so don’t overlook them just because the data is limited.",
+      "visual": "Plain designed layout: small tag 'Small numbers 2 of 3' above the title, three short points with simple line icons.",
+      "source_blocks": [
+        11
+      ]
+    },
+    {
+      "id": "L5-S14",
+      "kind": "content",
+      "title": "Say what you did",
+      "on_screen": [
+        "Write down what you suppressed or combined",
+        "Say what the data can and can’t show",
+        "Follow your data sharing rules and data steward"
+      ],
+      "narration": "If you had to suppress or combine data, write down what you did and explain what the data can and can’t show. This transparency helps others understand the limits of your analysis and builds trust.\n\nAlways follow your role’s data sharing rules and the guidance of your data steward.",
+      "visual": "Plain designed layout: small tag 'Small numbers 3 of 3' above the title, three short points with simple line icons.",
+      "source_blocks": [
+        11
+      ]
+    },
+    {
+      "id": "L5-S15",
+      "kind": "content",
+      "title": "Three Kinds of Evidence to Use in Step 2",
+      "on_screen": [
+        "Numbers",
+        "Experience",
+        "Causes"
+      ],
+      "narration": "Three Kinds of Evidence to Use in Step 2. Each type brings a unique perspective to understanding disparities and their causes.",
+      "visual": "Plain designed layout: three equal columns headed Numbers, Experience and Causes, each with one simple line icon (bar chart, speech bubble, magnifying glass).",
+      "note": "Rise direction kept for the record (it referred to Rise's tabs; in this version each kind of evidence follows on its own slide): \"Expand each tab to explore the different types of evidence you should use in your analysis.\"",
+      "source_blocks": [
+        12,
+        13
+      ]
+    },
+    {
+      "id": "L5-S16",
+      "kind": "content",
+      "title": "Numbers",
+      "on_screen": [
+        "Population and service data, broken out by group",
+        "Race, language, disability, county, and Step 1 groups",
+        "Date each figure and name its source"
+      ],
+      "narration": "Population and service data broken out by group is the backbone of quantitative analysis. This includes data by race, language, disability, county, and any other group identified in Step 1.\n\nAlways date each figure and name its source. This ensures your analysis is current and credible, and allows others to verify or update the information as needed.",
+      "visual": "Plain designed layout: a three-part header strip reading Numbers | Experience | Causes with 'Numbers' highlighted, then three short points.",
+      "source_blocks": [
+        13
+      ]
+    },
+    {
+      "id": "L5-S17",
+      "kind": "content",
+      "title": "Experience",
+      "on_screen": [
+        "Complaints, appeals, call-backs, case reviews",
+        "Feedback from community engagement",
+        "Shows groups the numbers may miss"
+      ],
+      "narration": "Qualitative evidence is just as important as numbers. This includes complaints, appeals, call-backs, case reviews, and feedback from community engagement.\n\nListening to people’s experiences helps you understand the real impact of policies and processes, especially for groups who may not show up clearly in the numbers.",
+      "visual": "Plain designed layout: a three-part header strip reading Numbers | Experience | Causes with 'Experience' highlighted, then three short points.",
+      "source_blocks": [
+        13
+      ]
+    },
+    {
+      "id": "L5-S18",
+      "kind": "content",
+      "title": "Causes",
+      "on_screen": [
+        "Ask why the difference exists",
+        "Separate documented causes from assumptions",
+        "Find the process or barrier behind the gap"
+      ],
+      "narration": "It’s not enough to see a difference in the numbers—you need to understand why it exists. Separate documented causes from assumptions, and look for the specific processes or barriers behind the gap.\n\nDocumenting causes helps you move from identifying disparities to addressing them with targeted solutions.",
+      "visual": "Plain designed layout: a three-part header strip reading Numbers | Experience | Causes with 'Causes' highlighted, then three short points.",
+      "source_blocks": [
+        13
+      ]
+    },
+    {
+      "id": "L5-S19",
+      "kind": "practice",
+      "title": "Test your knowledge: Data challenges and solutions",
+      "on_screen": [
+        "Optional practice",
+        "Review each card"
+      ],
+      "narration": "Test your knowledge: Data challenges and solutions. Review each flashcard to reinforce your understanding of how to handle data challenges in equity analysis. These key points will help you navigate common pitfalls and make your analysis stronger.",
+      "practice": {
+        "type": "flip cards",
+        "prompt": "Review each flashcard to reinforce your understanding of how to handle data challenges in equity analysis. These key points will help you navigate common pitfalls and make your analysis stronger.",
+        "items": [
+          "True or False: Small numbers matter",
+          "Combining or suppressing data",
+          "Difference in numbers vs. causes"
+        ],
+        "feedback": [
+          "False. Small numbers still matter; find another way to see the barrier.",
+          "Document what you did and what the data can and can't show.",
+          "No. Separate documented causes from assumptions."
+        ]
+      },
+      "visual": "Three flip cards side by side; the front text shows first and the back text shows when a card is selected.",
+      "note": "Practice only: no score, never a gate. items[n] is the front of card n and feedback[n] is its back. Review note for the owner: card 1's front reads 'True or False: Small numbers matter' and its back begins 'False.' while saying small numbers still matter; the wording is kept exactly as in the Rise course.",
+      "source_blocks": [
+        14,
+        15
+      ]
+    },
+    {
+      "id": "L5-S20",
+      "kind": "content",
+      "title": "What the call data shows",
+      "on_screen": [
+        "90% of requests could be handled online",
+        "Three greater Minnesota counties: nearly half by phone",
+        "Calls with an interpreter take twice as long"
+      ],
+      "narration": "Now, back to our example team. The management analyst presents call data to the team, revealing that ninety percent of requests could be handled online. However, in the three greater Minnesota counties, nearly half of the requests are made by phone, and calls requiring an interpreter take twice as long.",
+      "visual": "Plain designed data panel using only these figures: a large '90%' labelled 'could be handled online'; beside it a callout card for the three greater Minnesota counties reading 'nearly half by phone'; below, two plain bars where the interpreter-call bar is twice the length of the standard call bar.",
+      "note": "'Now, back to our example team.' is a short spoken lead-in added for this slide; the rest is the Rise wording.",
+      "source_blocks": [
+        16
+      ]
+    },
+    {
+      "id": "L5-S21",
+      "kind": "content",
+      "title": "Who stays on the phone",
+      "on_screen": [
+        "People identified in Step 1 are most likely to stay on the phone",
+        "Deaf callers: too few calls to report publicly",
+        "The analyst notes this and checks with the relay service"
+      ],
+      "narration": "The program manager observes that the individuals identified in Step 1 are most likely to remain on the phone. For Deaf callers, the number of calls is too small to report publicly, so the analyst will make a note of this and consult the relay service to determine how many calls it managed.",
+      "visual": "Plain designed layout: three stacked cards with simple line icons (a phone, a relay/text-telephone icon, a notepad).",
+      "source_blocks": [
+        16
+      ]
+    },
+    {
+      "id": "L5-S22",
+      "kind": "practice",
+      "title": "Practice: Writing Step 2",
+      "on_screen": [
+        "Optional practice",
+        "How should step 2 be written?"
+      ],
+      "narration": "How should step 2 be written?",
+      "practice": {
+        "type": "multiple choice",
+        "prompt": "How should step 2 be written?",
+        "items": [
+          "Report the ninety percent; it's the real overall picture.",
+          "Report the breakouts and the story behind them, note the small-number gap and how it will be filled, and define what success looks like for those groups.",
+          "Leave out Deaf callers because the numbers are too small.",
+          "Only use the statewide average and mention privacy."
+        ],
+        "feedback": [
+          "The average hides the counties and callers most affected. Reporting only the ninety percent does not address disparities.",
+          "Yes. That's honest evidence with its limits stated. This approach acknowledges the data's limitations and addresses disparities.",
+          "Small numbers still matter. Find another way to see the barrier. Excluding groups with small numbers ignores important disparities.",
+          "Using only the average hides disparities and doesn't address privacy correctly. This approach does not provide a complete picture."
+        ]
+      },
+      "visual": "Question at the top, four choice buttons below; selecting a choice shows its feedback text in a panel under the choices. Learners can try any choice and continue at any time.",
+      "note": "Practice only: no score, never a gate. feedback[n] belongs to items[n]. Best answer: choice 2 (its feedback begins 'Yes.').",
+      "source_blocks": [
+        17
+      ]
+    },
+    {
+      "id": "L5-S23",
+      "kind": "practice",
+      "title": "Practice: When the data doesn’t exist",
+      "on_screen": [
+        "Optional practice",
+        "What do you do when the data you need doesn't exist?"
+      ],
+      "narration": "What do you do when the data you need doesn't exist?",
+      "practice": {
+        "type": "multiple choice",
+        "prompt": "What do you do when the data you need doesn't exist?",
+        "items": [
+          "Skip step 2.",
+          "Write that it's missing, how you'll get it, or the risk of deciding without it.",
+          "Use the statewide average instead.",
+          "Substitute with similar data from another state."
+        ],
+        "feedback": [
+          "Skipping or substituting a blended number hides the gap. It's important to acknowledge when data is missing rather than skipping steps.",
+          "Data gaps are part of the analysis. Clearly stating that data is missing and how you plan to address it ensures transparency and better decision-making.",
+          "Skipping or substituting a blended number hides the gap. It's better to name the missing data rather than use averages that may not be representative.",
+          "Skipping or substituting a blended number hides the gap. Using data from another state may not accurately reflect your situation and hides the real data gap."
+        ]
+      },
+      "visual": "Question at the top, four choice buttons below; selecting a choice shows its feedback text in a panel under the choices. Learners can try any choice and continue at any time.",
+      "note": "Practice only: no score, never a gate. feedback[n] belongs to items[n]. Best answer: choice 2 (its feedback confirms that data gaps are part of the analysis; the other three share the line 'Skipping or substituting a blended number hides the gap.').",
+      "source_blocks": [
+        18
+      ]
+    },
+    {
+      "id": "L5-S24",
+      "kind": "content",
+      "title": "Break the average apart",
+      "on_screen": [
+        "Analyze each Step 1 group separately",
+        "Compare groups, not just the overall average",
+        "For example, average scores by subgroup"
+      ],
+      "narration": "To break the average apart by the groups identified in step 1, analyze the data for each group separately rather than looking at the overall average. This allows you to see how each group is performing and whether there are disparities between them. For example, if you are looking at test scores, compare the average scores for each demographic or subgroup.",
+      "visual": "Plain designed layout with a slim five-part strip across the top (Break apart · Story · Success · Privacy · Barrier) with the current part(s) highlighted; below, one simple illustration of a single average bar splitting into several group bars.",
+      "note": "Rise impact block (block 19) is spread across this slide and the next two.",
+      "source_blocks": [
+        19
+      ]
+    },
+    {
+      "id": "L5-S25",
+      "kind": "content",
+      "title": "Tell the story, and define success",
+      "on_screen": [
+        "Consider historical, social, or economic factors",
+        "Set clear, measurable goals for improvement",
+        "Close gaps, meet a standard, or add support"
+      ],
+      "narration": "Tell the story behind the numbers by considering the context for each group. Are there historical, social, or economic factors that might explain differences in outcomes? Use this information to understand the unique challenges each group faces.\n\nDefine what success would look like for the people affected by setting clear, measurable goals for improvement. Success might mean closing the gap between groups, ensuring all groups meet a certain standard, or providing additional support where needed.",
+      "visual": "Plain designed layout with a slim five-part strip across the top (Break apart · Story · Success · Privacy · Barrier) with the current part(s) highlighted; two short columns, 'The story' and 'Success'.",
+      "source_blocks": [
+        19
+      ]
+    },
+    {
+      "id": "L5-S26",
+      "kind": "content",
+      "title": "Protect privacy, and look for the barrier",
+      "on_screen": [
+        "Avoid reporting groups with very few members",
+        "Aggregate data or use ranges",
+        "Look for patterns that explain the gap"
+      ],
+      "narration": "To protect privacy, especially when dealing with small numbers, avoid reporting data for groups with very few members. Instead, aggregate data or use ranges to prevent identification of individuals.\n\nFinally, look for the barrier by identifying patterns or trends that suggest why certain groups are not achieving the same outcomes as others. This could involve examining access to resources, support systems, or other factors that may be hindering success.",
+      "visual": "Plain designed layout with a slim five-part strip across the top (Break apart · Story · Success · Privacy · Barrier) with the current part(s) highlighted; two short columns, 'Privacy' and 'The barrier'.",
+      "source_blocks": [
+        19
+      ]
+    },
+    {
+      "id": "L5-S27",
+      "kind": "summary",
+      "title": "For your own analysis",
+      "on_screen": [
+        "What the data shows, by group",
+        "The story behind it",
+        "What success looks like",
+        "What’s missing"
+      ],
+      "narration": "For your own analysis, record what the data shows by group, the story behind it, what success looks like, and what’s missing. This practice ensures your work is honest, actionable, and focused on real equity outcomes.",
+      "visual": "Summary layout: a four-item checklist on the left; on the right, lesson-images/lesson-05-4k.jpg cropped to a tall panel (same alt text as the lesson photo: \"A presenter points to bar charts on a screen while two colleagues take notes.\").",
+      "source_blocks": [
+        20
+      ]
+    }
+  ]
+}
