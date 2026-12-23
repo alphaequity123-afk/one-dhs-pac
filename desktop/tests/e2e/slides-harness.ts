@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import type { Frame, Page } from "playwright";
 import { PROGRAMS } from "../../scripts/programs.ts";
-import { desktop, electronPath, focus, menu, ok, until, type Keys, type Places, type Running, type Watch } from "./harness.ts";
+import { desktop, electronPath, focus, menu, ok, run, until, type Keys, type Places, type Running, type Watch } from "./harness.ts";
 
 const { _electron } = createRequire(join(desktop, "package.json"))("playwright") as typeof import("playwright");
 export const program = PROGRAMS["slide-builder"];
@@ -49,7 +49,7 @@ export async function start(places: Places, watch: Watch, more: string[] = []): 
   });
   return { app, page, pid: app.process().pid!, errors, netLog };
 }
-/** Whether a run has ended. */
+/** When a run has ended. */
 export const gone = (run: Running) => new Promise<void>(done => { if (run.app.process().exitCode !== null) done(); else run.app.process().once("exit", () => done()); });
 /** Makes the inside of the window this large, in the pixels of a screen at its usual size. */
 export async function windowOf(run: Running, width: number, height: number): Promise<void> {
@@ -168,6 +168,26 @@ export async function toTab(page: Page, kb: Keys, name: string, options: { back?
   ok((await focus(page)).name === name, `the keyboard is on the ${name} tab`);
 }
 
+/** A real key press on the program's window, as from a keyboard (x-keys.py): the way the menu's own keys are reached. */
+export async function realKeys(running: Running, chord: string): Promise<void> {
+  const at = await running.app.evaluate(({ BrowserWindow }) => { const window = BrowserWindow.getAllWindows()[0]; window.focus(); const box = window.getBounds(); return [box.x + Math.round(box.width / 2), box.y + Math.round(box.height / 2)]; });
+  const pressed = await run("python3", [join(desktop, "tests/e2e/x-keys.py"), String(at[0]), String(at[1]), chord]);
+  ok(pressed.code === 0, `The key press could not be made: ${pressed.out}`);
+}
+
+/**
+ * Keys that come faster than the page can draw what they do: one key held down on a slow computer, or words put in by
+ * dictation. All of them are sent at once, so each is waiting for the page when it is done with the one before.
+ */
+export async function allAtOnce(page: Page, sent: { held: "ArrowRight" | "ArrowLeft"; times: number } | { words: string }): Promise<void> {
+  const session = await page.context().newCDPSession(page), send = (event: Record<string, unknown>) => session.send("Input.dispatchKeyEvent", event as Parameters<typeof session.send<"Input.dispatchKeyEvent">>[1]);
+  if ("held" in sent) {
+    const key = { key: sent.held, code: sent.held, windowsVirtualKeyCode: sent.held === "ArrowLeft" ? 37 : 39 };
+    await Promise.all([...Array.from({ length: sent.times }, (_, n) => send({ type: "rawKeyDown", autoRepeat: n > 0, ...key })), send({ type: "keyUp", ...key })]);
+  } else await Promise.all([...sent.words].flatMap(letter => [send({ type: "keyDown", key: letter, text: letter }), send({ type: "keyUp", key: letter })]));
+  await session.detach();
+}
+
 /** Presses Tab until something in the frame has the keyboard and fits, as a learner would. */
 export async function tabInto(kb: Keys, frame: Frame, wanted: string | RegExp, options: { back?: boolean; most?: number } = {}): Promise<string> {
   const seen: string[] = [];
@@ -178,4 +198,23 @@ export async function tabInto(kb: Keys, frame: Frame, wanted: string | RegExp, o
     await kb.press(options.back ? "Shift+Tab" : "Tab");
   }
   throw new Error(`The Tab key never reached ${String(wanted)} in the preview. It passed: ${[...new Set(seen)].slice(0, 60).join(" | ")}`);
+}
+
+// ---- Acting by mouse ---------------------------------------------------------------------------------------------------
+type Point = readonly [x: number, y: number];
+/** Where a place on the slide is in the window. A slide is 1280 units wide on the canvas, whatever its size on the screen. */
+export async function onSlide(page: Page, [x, y]: Point): Promise<Point> {
+  const box = await page.locator(".sb-canvas-layer").boundingBox();
+  ok(box, "the canvas is on the screen");
+  return [box.x + x * box.width / 1280, box.y + y * box.width / 1280];
+}
+/** Drags with the pointer from one place in the window to another, by way of the places between them. With `free`, Alt is held, so nothing on the slide pulls at what is dragged. */
+export async function drag(page: Page, from: Point, to: Point, options: { free?: boolean } = {}): Promise<void> {
+  await page.mouse.move(...from);
+  await page.mouse.down();
+  if (options.free) await page.keyboard.down("Alt");
+  await page.mouse.move((from[0] + to[0]) / 2, (from[1] + to[1]) / 2, { steps: 6 });
+  await page.mouse.move(...to, { steps: 6 });
+  await page.mouse.up();
+  if (options.free) await page.keyboard.up("Alt");
 }

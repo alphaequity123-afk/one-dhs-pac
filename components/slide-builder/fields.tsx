@@ -32,35 +32,30 @@ export function NumberField({ label, value, onCommit, disabled, help, min, max, 
 }) {
   const id = useId();
   const announce = useContext(AnnounceContext);
-  const [text, setText] = useState(String(value));
+  // What is being typed, until it is the course's number. Otherwise the field shows the number the course has.
+  const [draft, setDraft] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
-  const editing = useRef(false);
-  useEffect(() => { if (!editing.current) setText(String(value)); }, [value]);
   const commit = () => {
-    editing.current = false;
-    const trimmed = text.trim();
+    const trimmed = (draft ?? String(value)).trim();
+    setDraft(null);
     if (trimmed === String(value)) { setProblem(null); return; }
     const number = Number(trimmed);
     if (decimal ? !/^-?\d+(?:\.\d+)?$/.test(trimmed) || !Number.isFinite(number) : !/^-?\d+$/.test(trimmed) || !Number.isSafeInteger(number)) {
       const reason = decimal ? WORDS.refused.number : `${WORDS.refused.whole} ${WORDS.refused.nothing}`;
       setProblem(reason);
       announce(`${label}: ${reason}`);
-      setText(String(value));
       return;
     }
-    const tried = onCommit(number);
-    setProblem(tried);
-    if (tried) setText(String(value));
+    setProblem(onCommit(number));
   };
   const describedBy = [problem ? `${id}-problem` : "", help ? `${id}-help` : ""].filter(Boolean).join(" ") || undefined;
   return <div className="sb-field sb-number">
     <label htmlFor={id}>{label}</label>
-    <input id={id} type="text" inputMode={decimal ? "decimal" : "numeric"} value={text} disabled={disabled} aria-invalid={problem ? true : undefined} aria-describedby={describedBy}
+    <input id={id} type="text" inputMode={decimal ? "decimal" : "numeric"} value={draft ?? String(value)} disabled={disabled} aria-invalid={problem ? true : undefined} aria-describedby={describedBy}
       data-min={min} data-max={max} data-field={field}
-      onFocus={() => { editing.current = true; }}
-      onChange={event => { editing.current = true; setText(event.target.value); }}
+      onChange={event => setDraft(event.target.value)}
       onBlur={commit}
-      onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); commit(); editing.current = true; } }} />
+      onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); commit(); } }} />
     {help ? <p className="sb-help" id={`${id}-help`}>{help}</p> : null}
     <Problem id={`${id}-problem`} text={problem} />
   </div>;
@@ -75,22 +70,20 @@ export function TextField({ label, value, onType, onDone, multiline, help, rows,
   field?: string;
 }) {
   const id = useId();
-  const [text, setText] = useState(value);
+  // What the owner has typed in this visit to the field. Between visits the field shows the words the course has.
+  const [draft, setDraft] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
-  const editing = useRef(false);
-  useEffect(() => { if (!editing.current) setText(value); }, [value]);
   const change = (next: string) => {
-    editing.current = true;
-    setText(next);
+    setDraft(next);
     setProblem(onType(next));
   };
   const leave = () => {
-    editing.current = false;
     onDone();
-    if (problem) { setText(value); setProblem(null); }
+    setDraft(null);
+    setProblem(null);
   };
   const describedBy = [problem ? `${id}-problem` : "", help ? `${id}-help` : ""].filter(Boolean).join(" ") || undefined;
-  const common = { id, value: text, disabled, "aria-invalid": problem ? true : undefined, "aria-describedby": describedBy, "aria-required": required || undefined, onBlur: leave, "data-field": field };
+  const common = { id, value: draft ?? value, disabled, "aria-invalid": problem ? true : undefined, "aria-describedby": describedBy, "aria-required": required || undefined, onBlur: leave, "data-field": field };
   return <div className="sb-field">
     <label htmlFor={id}>{label}</label>
     {multiline

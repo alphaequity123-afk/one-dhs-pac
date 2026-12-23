@@ -53,7 +53,10 @@ export type SaverOptions = {
 
 export type Saver = ReturnType<typeof createSaver>;
 
-export function createSaver({ store, course, show, announce, keptAgain = WORDS.editor.savedAgain, newerBody = WORDS.editor.conflict.body }: SaverOptions) {
+export function createSaver({ store, course, show: draw, announce, keptAgain = WORDS.editor.savedAgain, newerBody = WORDS.editor.conflict.body }: SaverOptions) {
+  // What the page shows. It is told only when that changes, not for each of many changes that follow each other.
+  let shown: SaveView = { state: "saved", said: null };
+  const show = (view: SaveView) => { if (view.state !== shown.state || view.said !== shown.said) { shown = view; draw(view); } };
   // The course as the store has it.
   let kept: SlideCourse | null = null;
   let saving = false;
