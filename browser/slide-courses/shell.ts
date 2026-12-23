@@ -4,7 +4,7 @@
  */
 (() => {
 "use strict";
-const {go, cur} = window.PLAYER, lessons = window.COURSE.lessons;
+const {go, cur, S} = window.PLAYER, lessons = window.COURSE.lessons;
 /** The step of the analysis tool each Toolkit lesson is about, as the lessons before these slides linked them. */
 const STEP = [1, 1, 1, 1, 2, 3, 4, 4, 5, 5, 5, 6, 6, 1];
 
@@ -12,10 +12,12 @@ function open() {
   const n = Number(/^#lesson-(\d+)$/.exec(location.hash)?.[1]);
   if (!n) return;
   const lesson = lessons[Math.min(lessons.length, n) - 1];
-  if (cur().L !== lesson) go(lesson.start);
+  // Where a person stopped is kept when it is inside the lesson the address asks for.
+  if (cur().L !== lesson) go(S.place && S.deck[S.place]?.L === lesson ? S.place : lesson.start);
 }
 function follow() {
-  const at = lessons.findIndex(l => l === cur().L), hash = at < 0 ? "" : `#lesson-${at + 1}`;
+  // A title page has no lesson yet, so its address stays as it is.
+  const at = document.body.dataset.page === "title" ? -1 : lessons.findIndex(l => l === cur().L), hash = at < 0 ? "" : `#lesson-${at + 1}`;
   if (location.hash !== hash) history.replaceState(null, "", location.pathname + location.search + hash);
   const tools = document.querySelectorAll<HTMLAnchorElement>("[data-analysis]");
   for (const a of tools) a.href = `/learn/equity-toolkit#analysis-${STEP[at] ?? 1}`;
