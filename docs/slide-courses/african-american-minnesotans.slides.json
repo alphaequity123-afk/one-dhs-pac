@@ -1157,24 +1157,8 @@
       "background": "navy",
       "objects": [
        {
-        "kind": "picture",
-        "id": "l02s01x001",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 252,
-         "w": 1280,
-         "h": 468
-        },
-        "media": "picphoto06c",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 0%",
-        "alt": "Three people at work together."
-       },
-       {
         "kind": "text",
-        "id": "l02s01x002",
+        "id": "l02s01x001",
         "name": "Lesson label",
         "box": {
          "x": 80,
@@ -1196,7 +1180,7 @@
        },
        {
         "kind": "title",
-        "id": "l02s01x003",
+        "id": "l02s01x002",
         "name": "Title",
         "box": {
          "x": 80,
@@ -1208,7 +1192,7 @@
        },
        {
         "kind": "text",
-        "id": "l02s01x004",
+        "id": "l02s01x003",
         "name": "Lesson line 1",
         "box": {
          "x": 80,
@@ -1228,18 +1212,28 @@
         ],
         "role": "subtitle",
         "size": 26
+       },
+       {
+        "kind": "picture",
+        "id": "l02s01x004",
+        "name": "Lesson picture",
+        "box": {
+         "x": 0,
+         "y": 252,
+         "w": 1280,
+         "h": 468
+        },
+        "media": "picphoto06c",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 0%",
+        "alt": "Three people at work together."
        }
       ],
       "panels": [],
       "narration": {
        "script": "Identity and belonging\n\nExplore family histories, migration and the words people choose for themselves.\n\nWhat does a name carry?\n\nThink about a word you use for yourself that someone else might understand differently. When would you want to explain it?"
-      },
-      "readingOrder": [
-       "l02s01x001",
-       "l02s01x002",
-       "l02s01x003",
-       "l02s01x004"
-      ]
+      }
      },
      {
       "id": "l02s02sl",
@@ -3954,24 +3948,8 @@
       "background": "navy",
       "objects": [
        {
-        "kind": "picture",
-        "id": "l03s01x001",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 252,
-         "w": 1280,
-         "h": 468
-        },
-        "media": "picphoto06",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 5%",
-        "alt": "Two people smile and talk in a community kitchen."
-       },
-       {
         "kind": "text",
-        "id": "l03s01x002",
+        "id": "l03s01x001",
         "name": "Lesson label",
         "box": {
          "x": 80,
@@ -3993,7 +3971,7 @@
        },
        {
         "kind": "title",
-        "id": "l03s01x003",
+        "id": "l03s01x002",
         "name": "Title",
         "box": {
          "x": 80,
@@ -4005,7 +3983,7 @@
        },
        {
         "kind": "text",
-        "id": "l03s01x004",
+        "id": "l03s01x003",
         "name": "Lesson line 1",
         "box": {
          "x": 80,
@@ -4025,18 +4003,28 @@
         ],
         "role": "subtitle",
         "size": 26
+       },
+       {
+        "kind": "picture",
+        "id": "l03s01x004",
+        "name": "Lesson picture",
+        "box": {
+         "x": 0,
+         "y": 252,
+         "w": 1280,
+         "h": 468
+        },
+        "media": "picphoto06",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 5%",
+        "alt": "Two people smile and talk in a community kitchen."
        }
       ],
       "panels": [],
       "narration": {
        "script": "Place and memory\n\nTrace Rondo’s history through everyday life and plans for the future.\n\nWhat makes a neighborhood?\n\nStart with a place you could describe without a map. Who would you expect to see there? What would a street address leave out?"
-      },
-      "readingOrder": [
-       "l03s01x001",
-       "l03s01x002",
-       "l03s01x003",
-       "l03s01x004"
-      ]
+      }
      },
      {
       "id": "l03s02sl",
@@ -7123,24 +7111,8 @@
       "background": "navy",
       "objects": [
        {
-        "kind": "picture",
-        "id": "l04s01x001",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 252,
-         "w": 1280,
-         "h": 468
-        },
-        "media": "picphoto12b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 0%",
-        "alt": "Three people at work together."
-       },
-       {
         "kind": "text",
-        "id": "l04s01x002",
+        "id": "l04s01x001",
         "name": "Lesson label",
         "box": {
          "x": 80,
@@ -7162,7 +7134,7 @@
        },
        {
         "kind": "title",
-        "id": "l04s01x003",
+        "id": "l04s01x002",
         "name": "Title",
         "box": {
          "x": 80,
@@ -7174,7 +7146,7 @@
        },
        {
         "kind": "text",
-        "id": "l04s01x004",
+        "id": "l04s01x003",
         "name": "Lesson line 1",
         "box": {
          "x": 80,
@@ -7194,18 +7166,28 @@
         ],
         "role": "subtitle",
         "size": 26
+       },
+       {
+        "kind": "picture",
+        "id": "l04s01x004",
+        "name": "Lesson picture",
+        "box": {
+         "x": 0,
+         "y": 252,
+         "w": 1280,
+         "h": 468
+        },
+        "media": "picphoto12b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 0%",
+        "alt": "Three people at work together."
        }
       ],
       "panels": [],
       "narration": {
        "script": "Family and faith\n\nConsider how gathering places, relationships and personal choices intersect.\n\nWho belongs in the conversation?\n\nThink of someone you trust. Which decisions would you invite them into, and which would you handle yourself?"
-      },
-      "readingOrder": [
-       "l04s01x001",
-       "l04s01x002",
-       "l04s01x003",
-       "l04s01x004"
-      ]
+      }
      },
      {
       "id": "l04s02sl",
@@ -10515,24 +10497,8 @@
       "background": "navy",
       "objects": [
        {
-        "kind": "picture",
-        "id": "l05s01x001",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 252,
-         "w": 1280,
-         "h": 468
-        },
-        "media": "picpeople08",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 16%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "text",
-        "id": "l05s01x002",
+        "id": "l05s01x001",
         "name": "Lesson label",
         "box": {
          "x": 80,
@@ -10554,7 +10520,7 @@
        },
        {
         "kind": "title",
-        "id": "l05s01x003",
+        "id": "l05s01x002",
         "name": "Title",
         "box": {
          "x": 80,
@@ -10566,7 +10532,7 @@
        },
        {
         "kind": "text",
-        "id": "l05s01x004",
+        "id": "l05s01x003",
         "name": "Lesson line 1",
         "box": {
          "x": 80,
@@ -10586,18 +10552,28 @@
         ],
         "role": "subtitle",
         "size": 26
+       },
+       {
+        "kind": "picture",
+        "id": "l05s01x004",
+        "name": "Lesson picture",
+        "box": {
+         "x": 0,
+         "y": 252,
+         "w": 1280,
+         "h": 468
+        },
+        "media": "picpeople08",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 16%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
        "script": "Respect in every meeting\n\nGreetings, names, and the way people talk."
-      },
-      "readingOrder": [
-       "l05s01x001",
-       "l05s01x002",
-       "l05s01x003",
-       "l05s01x004"
-      ]
+      }
      },
      {
       "id": "l05s02sl",
@@ -13995,24 +13971,8 @@
       "background": "navy",
       "objects": [
        {
-        "kind": "picture",
-        "id": "l06s01x001",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 252,
-         "w": 1280,
-         "h": 468
-        },
-        "media": "picpeople15",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 0%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "text",
-        "id": "l06s01x002",
+        "id": "l06s01x001",
         "name": "Lesson label",
         "box": {
          "x": 80,
@@ -14034,7 +13994,7 @@
        },
        {
         "kind": "title",
-        "id": "l06s01x003",
+        "id": "l06s01x002",
         "name": "Title",
         "box": {
          "x": 80,
@@ -14046,7 +14006,7 @@
        },
        {
         "kind": "text",
-        "id": "l06s01x004",
+        "id": "l06s01x003",
         "name": "Lesson line 1",
         "box": {
          "x": 80,
@@ -14066,18 +14026,28 @@
         ],
         "role": "subtitle",
         "size": 26
+       },
+       {
+        "kind": "picture",
+        "id": "l06s01x004",
+        "name": "Lesson picture",
+        "box": {
+         "x": 0,
+         "y": 252,
+         "w": 1280,
+         "h": 468
+        },
+        "media": "picpeople15",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 0%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
        "script": "Voice and storytelling\n\nDiscover Black newspapers and theater, then consider who gets to shape a public story.\n\nWho gets the last word?\n\nRecall a time someone summarized what you said. What did their summary capture? What went missing?"
-      },
-      "readingOrder": [
-       "l06s01x001",
-       "l06s01x002",
-       "l06s01x003",
-       "l06s01x004"
-      ]
+      }
      },
      {
       "id": "l06s02sl",
@@ -17199,24 +17169,8 @@
       "background": "navy",
       "objects": [
        {
-        "kind": "picture",
-        "id": "l07s01x001",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 252,
-         "w": 1280,
-         "h": 468
-        },
-        "media": "picphoto06b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 0%",
-        "alt": "Three people at work together."
-       },
-       {
         "kind": "text",
-        "id": "l07s01x002",
+        "id": "l07s01x001",
         "name": "Lesson label",
         "box": {
          "x": 80,
@@ -17238,7 +17192,7 @@
        },
        {
         "kind": "title",
-        "id": "l07s01x003",
+        "id": "l07s01x002",
         "name": "Title",
         "box": {
          "x": 80,
@@ -17250,7 +17204,7 @@
        },
        {
         "kind": "text",
-        "id": "l07s01x004",
+        "id": "l07s01x003",
         "name": "Lesson line 1",
         "box": {
          "x": 80,
@@ -17270,18 +17224,28 @@
         ],
         "role": "subtitle",
         "size": 26
+       },
+       {
+        "kind": "picture",
+        "id": "l07s01x004",
+        "name": "Lesson picture",
+        "box": {
+         "x": 0,
+         "y": 252,
+         "w": 1280,
+         "h": 468
+        },
+        "media": "picphoto06b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 0%",
+        "alt": "Three people at work together."
        }
       ],
       "panels": [],
       "narration": {
        "script": "Health, work and rights\n\nRacism today, health care, work, and the record people remember."
-      },
-      "readingOrder": [
-       "l07s01x001",
-       "l07s01x002",
-       "l07s01x003",
-       "l07s01x004"
-      ]
+      }
      },
      {
       "id": "l07s02sl",

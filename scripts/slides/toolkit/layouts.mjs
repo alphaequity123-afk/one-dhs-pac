@@ -91,8 +91,7 @@ export function lessonTitle(d, s, lesson, photo, alt) {
   const footH = over + 40 + under + titleH + (lines.length ? 14 + linesH : 0) + foot;
   const top = 720 - footH;
   // The finished Toolkit course opens a lesson with its header, and the photograph under it.
-  if (Draw.paper) placePhoto(d, box(0, footH, 1280, top), photo, { alt, name: "Lesson picture" });
-  else placePhoto(d, box(0, 0, 1280, top), photo, { alt, name: "Lesson picture" });
+  if (!Draw.paper) placePhoto(d, box(0, 0, 1280, top), photo, { alt, name: "Lesson picture" });
   let y = (Draw.paper ? 0 : top) + over;
   d.text("Lesson label", box(X, y + 2, 320, 36), label, { size: 26 });
   if (lesson in STOP_OF) pathOnNavy(d, RIGHT, y, STOP_OF[lesson]);
@@ -100,6 +99,7 @@ export function lessonTitle(d, s, lesson, photo, alt) {
   d.title(box(X, y, W, titleH));
   y += titleH + 14;
   lists.forEach((l, i) => d.text(`Lesson line ${i + 1}`, box(boxes[i].x, y, widths[i], linesH), l, { size: 26, role: i === 0 ? "subtitle" : undefined }));
+  if (Draw.paper) placePhoto(d, box(0, footH, 1280, top), photo, { alt, name: "Lesson picture" });
 }
 
 export function flipCards(d, s) {
