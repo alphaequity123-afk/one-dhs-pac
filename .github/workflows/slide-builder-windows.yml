@@ -11,7 +11,7 @@ concurrency:
   group: slide-builder-on-windows
   cancel-in-progress: true
 env:
-  SOURCE: 44f39817b0cafcb4b252bc29394020bfcc3cba1e
+  SOURCE: 53773246ce08f54f18848a53d733be6651146575
 jobs:
   install:
     name: Install, open, update, remove
@@ -76,9 +76,11 @@ jobs:
         if: matrix.part == 'window'
         working-directory: source/desktop
         run: |
-          for scale in 1 1.5 2.25; do echo "==== the engine told to draw at $scale"; OUT="$RUNNER_TEMP/size-$scale.txt" timeout 120 node_modules/electron/dist/electron.exe ../../check/window-size.cjs --force-device-scale-factor=$scale > /dev/null 2>&1 || echo "ended with $?"; cat "$RUNNER_TEMP/size-$scale.txt"; done
+          engine="$(node -p "require('electron')")"; echo "The engine: $engine"
+          size() { OUT="$RUNNER_TEMP/size-$1.txt"; export OUT; shift; timeout 120 "$engine" ../../check/window-size.cjs "$@" > "$RUNNER_TEMP/said.txt" 2>&1 || { echo "ended with $?"; tail -20 "$RUNNER_TEMP/said.txt"; }; cat "$OUT" || true; }
+          for scale in 1 1.5 2.25; do echo "==== the engine told to draw at $scale"; size "$scale" --force-device-scale-factor=$scale; done
           powershell -NoProfile -Command "New-Item -Force 'HKCU:\Software\Microsoft\Accessibility' | Out-Null; Set-ItemProperty 'HKCU:\Software\Microsoft\Accessibility' TextScaleFactor 150 -Type DWord"
-          echo "==== the computer set to larger text"; OUT="$RUNNER_TEMP/size-text.txt" timeout 120 node_modules/electron/dist/electron.exe ../../check/window-size.cjs > /dev/null 2>&1 || echo "ended with $?"; cat "$RUNNER_TEMP/size-text.txt"
+          echo "==== the computer set to larger text"; size text
       - name: Course Builder's end-to-end run
         if: matrix.part == 'course-journey'
         working-directory: source
