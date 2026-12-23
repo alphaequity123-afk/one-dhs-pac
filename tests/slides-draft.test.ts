@@ -144,7 +144,7 @@ describe("slides and sections", () => {
     const changed = ok(apply(course, { do: "change-design", slides: [slide.id], design: "two-columns" }, options()));
     const after = findSlide(changed.course, slide.id)!.slide;
     expect(after.design).toBe("two-columns");
-    expect(after.objects.find(o => o.role === "body")!.box).toEqual({ x: 80, y: 184, w: 536, h: 480 });
+    expect(after.objects.find(o => o.role === "body")!.box).toEqual({ x: 80, y: 160, w: 536, h: 520 });
     expect(after.objects.some(o => o.role === "second")).toBe(false);
     const reset = ok(apply(changed.course, { do: "reset-design", slide: slide.id }, options()));
     expect(findSlide(reset.course, slide.id)!.slide.objects.some(o => o.role === "second")).toBe(true);

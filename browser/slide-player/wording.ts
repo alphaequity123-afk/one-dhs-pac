@@ -25,6 +25,7 @@ const WORDS = {
   beginQuiet: 'Begin without sound',
   minutes: (n: number) => `About ${n} ${n === 1 ? 'minute' : 'minutes'}`,
   welcomeBack: (n: number, title: string) => `Welcome back. Continue at slide ${n}, ${title}.`,
+  welcomeBackIn: (section: string, n: number, title: string) => `Welcome back. Continue in ${section}, at slide ${n}: ${title}.`,
   continue: 'Continue',
   startOver: 'Start from the beginning',
 
@@ -33,7 +34,7 @@ const WORDS = {
   notOpened: 'These slides have not been opened yet, if you would like to see them:',
   lastSlide: 'Back to the last slide',
 
-  practice: 'Practice (optional)',
+  practice: 'Optional practice',
   check: 'Check my answer',
   showAnswer: 'Show the answer',
   fits: 'Fits',
@@ -43,8 +44,8 @@ const WORDS = {
   chooseHowMany: (n: number) => `Choose ${n === 1 ? 'one' : n === 2 ? 'two' : n === 3 ? 'three' : String(n)}.`,
   alsoFits: 'Another choice fits too. Show the answer to see it.',
   putInGroup: 'Put in group',
-  chooseGroup: 'Choose a group',
   belongsIn: (group: string) => `It belongs in ${group}.`,
+  belongsHere: 'Belongs here',
   theAnswer: 'The answer',
 
   play: 'Play narration',

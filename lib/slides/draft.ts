@@ -18,7 +18,7 @@
 import { APPLICATIONS, type Application } from "./applications.ts";
 import { KIND_NAMES, MEDIA_KIND_NAMES, QUESTION_KIND_NAMES, VALUE_KIND_NAMES, WORDS } from "./builder-words.ts";
 import { captionsFromScript, readVtt, splitSentences, srtToVtt, writeVtt, type Cue } from "./captions.ts";
-import { DESIGNS, type DesignId, type PlaceholderRole } from "./designs.ts";
+import { DESIGNS, type DesignId, type Placeholder, type PlaceholderRole } from "./designs.ts";
 import { BUILT_IN_VALUES, collectIds, newId } from "./ids.ts";
 import { parseMarks, valueMarks } from "./inline.ts";
 import { LOOK_ID, MIN_BUTTON_UNITS, STAGE, type SlideBackground, BACKGROUND } from "./look.ts";
@@ -53,9 +53,17 @@ export type ObjectPatch = {
   startHidden?: boolean;
   size?: "body" | "large" | number | null;
   align?: "start" | "center" | null;
+  /** The rows of a text or a shape with a line between them, the number the first numbered row carries, and open boxes to tick. */
+  ruled?: boolean;
+  start?: number | null;
+  marks?: "box" | null;
   shape?: "rectangle" | "rounded" | "circle" | "line" | "arrow";
   fill?: string | null;
   outline?: string | null;
+  /** How a shape's outline, a line or an arrow is drawn: its thickness in units, dashed or not, and which way an arrow points. */
+  stroke?: number | null;
+  dashed?: boolean;
+  direction?: "right" | "left" | "up" | "down" | null;
   description?: string | null;
   media?: string;
   fit?: "fill" | "fit";
@@ -411,27 +419,50 @@ function placeholderObject(design: DesignId, role: PlaceholderRole, fresh: () =>
   const base = { id: fresh(), name: placeholder.name, role, box: { ...placeholder.box } };
   if (placeholder.kind === "title") return { kind: "title", ...base };
   if (placeholder.kind === "question") return { kind: "question", ...base, question: starterQuestion("choose-one", fresh) };
-  if (placeholder.kind === "text") {
-    return { kind: "text", ...base, paragraphs: [{ style: "body", runs: [{ text: placeholder.starter ?? WORDS.starter.text }] }], ...(design === "title" ? { size: "large" as const } : {}) };
+  if (placeholder.kind === "text" || placeholder.kind === "shape") {
+    const words = {
+      ...base, paragraphs: [{ style: "body" as const, runs: [{ text: placeholder.starter ?? WORDS.starter.text }] }],
+      ...(placeholder.size ? { size: placeholder.size } : design === "title" ? { size: "large" as const } : {}), ...(placeholder.ruled ? { ruled: true as const } : {}),
+    };
+    return placeholder.kind === "text" ? { kind: "text", ...words } : { kind: "shape", ...words, shape: "rectangle", ...(placeholder.fill ? { fill: placeholder.fill } : {}) };
   }
   return null;
 }
 
+/** The fields a shape has and a text does not: they go when a design takes a slide's words off a field of colour. */
+const SHAPE_ONLY = ["shape", "fill", "outline", "stroke", "dashed", "direction", "description"] as const;
+
+/**
+ * An object moved to a design's placeholder. Words move on to a field of colour, or off it, with everything the author
+ * wrote. A size or ruled rows that came with the design before go with it; ones the author chose stay.
+ */
+function fitPlaceholder(object: SlideObject, placeholder: Placeholder, before: Placeholder | undefined): SlideObject {
+  if (object.kind === placeholder.kind && object.kind !== "text" && object.kind !== "shape") return { ...object, box: { ...placeholder.box }, role: placeholder.role };
+  const words = (kind: string) => kind === "text" || kind === "shape";
+  if (!words(object.kind) || !words(placeholder.kind)) return object;
+  const moved: Record<string, unknown> = { ...object, kind: placeholder.kind, box: { ...placeholder.box }, role: placeholder.role };
+  for (const key of ["size", "ruled", "fill"] as const) {
+    if (before?.[key] !== undefined && moved[key] === before[key]) delete moved[key];
+    if (placeholder[key] !== undefined && moved[key] === undefined) moved[key] = placeholder[key];
+  }
+  if (placeholder.kind === "text") for (const key of SHAPE_ONLY) delete moved[key];
+  else moved.shape ??= "rectangle";
+  return moved as unknown as SlideObject;
+}
+
 /** Moves a slide's objects to a design's placeholders by role. `reset` also brings back missing text placeholders. */
 function fitDesign(slide: Slide, design: DesignId, reset: boolean, fresh: () => string): void {
+  const before = DESIGNS[slide.design].placeholders;
   slide.design = design;
   slide.background = DESIGNS[design].background;
   for (const placeholder of DESIGNS[design].placeholders) {
-    const object = slide.objects.find(entry => entry.role === placeholder.role)
-      ?? (placeholder.kind === "title" ? slide.objects.find(entry => entry.kind === "title") : undefined);
-    if (object) {
-      if (object.kind === placeholder.kind || (placeholder.kind === "title" && object.kind === "title")) {
-        object.box = { ...placeholder.box };
-        object.role = placeholder.role;
-      }
+    const at = slide.objects.findIndex(entry => entry.role === placeholder.role);
+    const found = at < 0 && placeholder.kind === "title" ? slide.objects.findIndex(entry => entry.kind === "title") : at;
+    if (found >= 0) {
+      slide.objects[found] = fitPlaceholder(slide.objects[found], placeholder, before.find(entry => entry.role === placeholder.role));
       continue;
     }
-    if (placeholder.kind === "title" || (reset && (placeholder.kind === "text" || placeholder.kind === "question"))) {
+    if (placeholder.kind === "title" || (reset && placeholder.kind !== "picture")) {
       const made = placeholderObject(design, placeholder.role, fresh);
       if (made) slide.objects.push(made);
     }
@@ -1516,8 +1547,8 @@ export const scriptSentences = (script: string) => splitSentences(script);
 const COMMON: (keyof ObjectPatch)[] = ["name", "locked", "skip", "startHidden", "cue"];
 export const PATCH_FIELDS: Record<SlideObject["kind"], (keyof ObjectPatch)[]> = {
   title: [...COMMON],
-  text: [...COMMON, "size", "align"],
-  shape: [...COMMON, "shape", "fill", "outline", "description"],
+  text: [...COMMON, "size", "align", "ruled", "start", "marks"],
+  shape: [...COMMON, "shape", "fill", "outline", "stroke", "dashed", "direction", "size", "align", "ruled", "start", "marks", "description"],
   picture: [...COMMON, "media", "fit", "focus", "alt", "decorative"],
   button: [...COMMON, "label", "style"],
   cards: [...COMMON, "prompt"],

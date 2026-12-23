@@ -1,0 +1,421 @@
+{
+ "lesson": 11,
+ "title": "Make It Last: Funding, Staffing, and Data",
+ "slides": [
+  {
+   "id": "L11-S01",
+   "kind": "title",
+   "title": "Make It Last: Funding, Staffing, and Data",
+   "on_screen": [
+    "Lesson 11",
+    "A change that is not funded or staffed moves no burden."
+   ],
+   "narration": "A change that is not funded or staffed moves no burden. This lesson takes the guide's practical questions seriously. Is the plan realistic? Is it funded and staffed? Can you keep collecting the data you promised, reporting back and engaging? In our example, the phone path needs 2 staff for evening coverage, but there is money for only 1. You will see how the team responds honestly by moving the launch date and finding other coverage for now. By the end you will be able to spot a gap in funding, staffing, or data. Write it down and change the work or the date until the plan is real.",
+   "say_as": "A change that is not funded or staffed moves no burden. This lesson takes the guide's practical questions seriously. Is the plan realistic? Is it funded and staffed? Can you keep collecting the data you promised, reporting back and engaging? In our example, the phone path needs two staff for evening coverage, but there is money for only one. You will see how the team responds honestly, by moving the launch date and finding other coverage for now. By the end, you will be able to spot a gap in funding, staffing or data, write it down, and change the work or the date until the plan is real.",
+   "reuse_audio": "intros/lesson-11-intro.mp3",
+   "visual": "Lesson title layout: course navy background, 'Lesson 11' eyebrow and the lesson title in white on the left; lesson-images/lesson-11-4k.jpg (three colleagues talking at a table with notepads and a laptop) fills the right half. Alt text: \"Three colleagues talk at a table with notepads and a laptop.\"",
+   "note": "Plays the recorded lesson introduction (Rise block 1 audio, intros/lesson-11-intro.mp3). Narration is the Rise transcript word for word and is the slide transcript. say_as is the script the recording was read from (intros/lesson-11-intro.txt); it says the numbers as words (\"two staff\", \"only one\") and differs from the transcript only in punctuation (a comma before \"by moving\" and after \"By the end\", no comma after \"staffing\", and \"write it down\" joined to the sentence before it), so the audio matches the transcript.",
+   "source_blocks": [
+    1
+   ]
+  },
+  {
+   "id": "L11-S02",
+   "kind": "photo",
+   "title": "Making Equity Changes Stick: Funding, Staffing, and Data for the Long Haul",
+   "on_screen": [
+    "Plans need funding, staffing, and ongoing data",
+    "Lasting change takes resources and accountability",
+    "Start strong, and truly last"
+   ],
+   "narration": "Making Equity Changes Stick: Funding, Staffing, and Data for the Long Haul. Even the best equity plans can fall apart if they aren’t properly funded, staffed, or supported by ongoing data collection. Real, lasting change requires more than good intentions—it takes resources, accountability, and a commitment to keep measuring results over time. Equity commitments only matter if they are implemented and sustained in practice. This lesson will help you ensure your equity work doesn’t just start strong, but truly lasts.",
+   "visual": "Full-width photo lesson-images/wide/lesson-11-wide.jpg across the top two-thirds; title and the three points on a white band below. Alt text: \"Three colleagues talk around a table.\"",
+   "note": "Rise block 3 image: lesson-11-wide.jpg, alt text \"Three colleagues talk around a table.\"",
+   "source_blocks": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "L11-S03",
+   "kind": "content",
+   "title": "In This Lesson",
+   "on_screen": [
+    "1. Honestly assess funding and staffing",
+    "2. Build in ongoing data collection",
+    "3. Adapt your plan for resource gaps"
+   ],
+   "narration": "In this lesson, you will learn essential strategies for managing resources effectively in your projects. 1. Honestly assess funding and staffing to understand your project's capabilities and limitations. 2. Build in ongoing data collection to monitor progress and inform decision-making. 3. Adapt your plan for resource gaps to ensure project continuity and success.",
+   "say_as": "In this lesson, you will learn essential strategies for managing resources effectively in your projects. One. Honestly assess funding and staffing to understand your project's capabilities and limitations. Two. Build in ongoing data collection to monitor progress and inform decision-making. Three. Adapt your plan for resource gaps to ensure project continuity and success.",
+   "visual": "Plain designed layout: three numbered rows on a light background, each number in a navy circle, revealed in turn as it is spoken.",
+   "source_blocks": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "L11-S04",
+   "kind": "content",
+   "title": "The Guide’s Resource Questions",
+   "on_screen": [
+    "Realistic? Funded? Staffed? Enforceable?",
+    "Can you keep collecting and reporting data?",
+    "Any answer no? Pause and make changes.",
+    "Sustainability is core, not a last box to check"
+   ],
+   "narration": "The DHS guide asks you to check whether your plan is realistic, funded, staffed, and enforceable—and whether you can keep collecting data and reporting results. If any answer is no, this is the moment to pause and make changes. Otherwise, the burden of gaps or broken promises lands on the very people the Toolkit is meant to protect. Sustainability isn’t a box to check at the end; it’s a core part of making equity real and lasting.",
+   "say_as": "The D H S guide asks you to check whether your plan is realistic, funded, staffed, and enforceable—and whether you can keep collecting data and reporting results. If any answer is no, this is the moment to pause and make changes. Otherwise, the burden of gaps or broken promises lands on the very people the Toolkit is meant to protect. Sustainability isn’t a box to check at the end; it’s a core part of making equity real and lasting.",
+   "visual": "Plain designed layout: a row of four small question chips (Realistic? Funded? Staffed? Enforceable?) with a wider fifth chip beneath for data and reporting; a soft blue (#d3e5f3) pause marker appears beside them as \"pause and make changes\" is spoken.",
+   "source_blocks": [
+    6
+   ]
+  },
+  {
+   "id": "L11-S05",
+   "kind": "content",
+   "title": "What does it take to make your plan sustainable?",
+   "on_screen": [
+    "Five key areas",
+    "Select one to open it."
+   ],
+   "narration": "What does it take to make your plan sustainable? Explore each key area below to understand what’s needed for your plan to last and deliver real equity results. Expand each point for practical guidance.",
+   "visual": "Plain designed layout: five numbered question tiles stacked below the title (Funded? · Staffed? · Enforceable? · Data, reporting and engagement? · If any answer is no?). Each tile can be selected to open its own slide (L11-S06 to L11-S10); Next also goes through them in order. The same five tiles run down the left edge of those slides with the current one highlighted.",
+   "note": "Rise block 8 was an accordion. In the slide version each point opens on its own slide (L11-S06 to L11-S10), and this slide works as the menu for them, so \"Expand each point\" still matches what the learner does.",
+   "source_blocks": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "L11-S06",
+   "kind": "content",
+   "title": "Is the plan funded?",
+   "on_screen": [
+    "A real budget for every action and safeguard",
+    "Hopes for future funding aren’t enough",
+    "Money now and for the future"
+   ],
+   "narration": "Is the plan funded? Every action and safeguard in your plan needs a real budget allocation. Promises or hopes for future funding aren’t enough—without resources, even the best ideas can’t be put into practice. Check that each part of your plan has the money it needs, now and for the future.",
+   "visual": "Five question tiles down the left edge with tile 1 highlighted; the title and points on a white panel to the right, the last point set slightly apart as the takeaway.",
+   "note": "Rise block 8, accordion item 1 of 5.",
+   "source_blocks": [
+    8
+   ]
+  },
+  {
+   "id": "L11-S07",
+   "kind": "content",
+   "title": "Is the plan staffed?",
+   "on_screen": [
+    "A person or role for every action and safeguard",
+    "Missing staff? Address it up front.",
+    "Specific and realistic, not wishful"
+   ],
+   "narration": "Is the plan staffed? Staffing gaps can derail even the strongest plans. Make sure every action and safeguard has a person or role assigned to carry it out. If you’re missing staff, address it up front—don’t assume someone will step in later. Real staffing plans are specific and realistic, not just wishful thinking.",
+   "visual": "Five question tiles down the left edge with tile 2 highlighted; the title and points on a white panel to the right, the last point set slightly apart as the takeaway.",
+   "note": "Rise block 8, accordion item 2 of 5.",
+   "source_blocks": [
+    8
+   ]
+  },
+  {
+   "id": "L11-S08",
+   "kind": "content",
+   "title": "Is it enforceable?",
+   "on_screen": [
+    "Clear owners, deadlines, and progress checks",
+    "Without owners or checks, it won’t last",
+    "Enforceability turns intentions into action."
+   ],
+   "narration": "Is it enforceable? Accountability mechanisms are essential for follow-through. This means having clear owners, deadlines, and ways to check progress. If no one is responsible, or if there’s no way to track results, the plan won’t last. Enforceability turns intentions into action.",
+   "visual": "Five question tiles down the left edge with tile 3 highlighted; the title and points on a white panel to the right, the last point set slightly apart as the takeaway.",
+   "note": "Rise block 8, accordion item 3 of 5.",
+   "source_blocks": [
+    8
+   ]
+  },
+  {
+   "id": "L11-S09",
+   "kind": "content",
+   "title": "Can you keep collecting data, reporting publicly, and engaging the community?",
+   "on_screen": [
+    "Keep measuring results",
+    "Keep reporting them publicly",
+    "Keep involving the community",
+    "Know whether the plan is working"
+   ],
+   "narration": "Can you keep collecting data, reporting publicly, and engaging the community? Ongoing data collection and engagement are what sustain equity over time. Make sure your plan includes how you’ll keep measuring results, reporting them, and involving the community in the process. Without this, it’s impossible to know if your plan is working—or if it needs to change.",
+   "visual": "Five question tiles down the left edge with tile 4 highlighted; the title and points on a white panel to the right, the last point set slightly apart as the takeaway.",
+   "note": "Rise block 8, accordion item 4 of 5.",
+   "source_blocks": [
+    8
+   ]
+  },
+  {
+   "id": "L11-S10",
+   "kind": "content",
+   "title": "What will you do if any answer is no?",
+   "on_screen": [
+    "Don’t move forward on hope alone",
+    "Change the work, the date, or the resources",
+    "No burden on the wrong group"
+   ],
+   "narration": "What will you do if any answer is no? If you find gaps—unfunded actions, missing staff, or data you can’t collect—don’t move forward on hope alone. Change the work, shift the date, or secure the missing resources before you proceed. Honest self-assessment and adaptation are the only way to ensure no burden lands on the wrong group.",
+   "visual": "Five question tiles down the left edge with tile 5 highlighted; the title and points on a white panel to the right, the last point set slightly apart as the takeaway.",
+   "note": "Rise block 8, accordion item 5 of 5.",
+   "source_blocks": [
+    8
+   ]
+  },
+  {
+   "id": "L11-S11",
+   "kind": "content",
+   "title": "Funding Makes a Safeguard Real",
+   "on_screen": [
+    "An unfunded safeguard isn’t a safeguard."
+   ],
+   "narration": "An unfunded safeguard isn’t a safeguard.",
+   "visual": "Statement layout: the sentence in large white type on a full course navy panel, with a thin soft blue (#d3e5f3) rule above it; nothing else on the slide.",
+   "note": "Rise impact statement block; the sentence is shown in full on screen.",
+   "source_blocks": [
+    9
+   ]
+  },
+  {
+   "id": "L11-S12",
+   "kind": "content",
+   "title": "Ensuring Your Plan is Sustainable",
+   "on_screen": [
+    "Five steps to a plan that lasts"
+   ],
+   "narration": "Ensuring Your Plan is Sustainable. Follow these steps to make sure your implementation plan is sustainable and set up for long-term success.",
+   "visual": "Plain designed layout: a horizontal five-step strip (Review funding and staffing · Identify ongoing data needs · Check for gaps · Decide how to address gaps · Document and act) ending in a check-mark circle. The same strip sits at the top of the next six slides with the current step highlighted.",
+   "note": "Rise block 10 was a step-by-step process. Its opening card is this slide, each step has its own slide (L11-S13 to L11-S17), and the closing card is L11-S18. In the course text the closing card (\"Sustainability Check Complete\") is listed second, after the opening card; in Rise it appears last, so it is placed last here.",
+   "source_blocks": [
+    10
+   ]
+  },
+  {
+   "id": "L11-S13",
+   "kind": "content",
+   "title": "Review Funding and Staffing",
+   "on_screen": [
+    "Go through every action and safeguard",
+    "Is it fully funded?",
+    "Who will carry it out?"
+   ],
+   "narration": "Review Funding and Staffing. Go through every action and safeguard in your implementation plan. Ask: Is this fully funded? Is there a person or role assigned to carry it out?",
+   "visual": "Five-step strip across the top with step 1 highlighted; the points below on a light background, each appearing as it is spoken.",
+   "note": "Rise block 10, step 1 of 5.",
+   "source_blocks": [
+    10
+   ]
+  },
+  {
+   "id": "L11-S14",
+   "kind": "content",
+   "title": "Identify Ongoing Data Needs",
+   "on_screen": [
+    "List the data you’ll keep collecting and reporting",
+    "Plan how, and who will do it"
+   ],
+   "narration": "Identify Ongoing Data Needs. List what data you’ll need to keep collecting and reporting. Make sure you have a plan for how and who will do this work.",
+   "visual": "Five-step strip across the top with step 2 highlighted; the points below on a light background, each appearing as it is spoken.",
+   "note": "Rise block 10, step 2 of 5.",
+   "source_blocks": [
+    10
+   ]
+  },
+  {
+   "id": "L11-S15",
+   "kind": "content",
+   "title": "Check for Gaps",
+   "on_screen": [
+    "Unfunded actions",
+    "Unfilled roles",
+    "Missing data collection",
+    "Be honest: gaps won’t fix themselves"
+   ],
+   "narration": "Check for Gaps. Look for any unfunded actions, unassigned roles, or missing data collection. Be honest—don’t assume gaps will fix themselves.",
+   "visual": "Five-step strip across the top with step 3 highlighted; the points below on a light background, each appearing as it is spoken.",
+   "note": "Rise block 10, step 3 of 5.",
+   "source_blocks": [
+    10
+   ]
+  },
+  {
+   "id": "L11-S16",
+   "kind": "content",
+   "title": "Decide How to Address Gaps",
+   "on_screen": [
+    "Change the work",
+    "Shift the date",
+    "Secure the missing resources",
+    "Every gap needs a plan before you move on"
+   ],
+   "narration": "Decide How to Address Gaps. If you find a gap, decide: Will you change the work, shift the date, or secure the missing resources? Don’t move forward until every gap has a plan.",
+   "visual": "Five-step strip across the top with step 4 highlighted; the points below on a light background, each appearing as it is spoken.",
+   "note": "Rise block 10, step 4 of 5.",
+   "source_blocks": [
+    10
+   ]
+  },
+  {
+   "id": "L11-S17",
+   "kind": "content",
+   "title": "Document and Act",
+   "on_screen": [
+    "Write down every gap and your plan",
+    "Do it before moving forward",
+    "Everyone knows what’s needed and who is responsible"
+   ],
+   "narration": "Document and Act. Write down all gaps and your plan to address them before moving forward. This ensures everyone knows what’s needed and who is responsible.",
+   "visual": "Five-step strip across the top with step 5 highlighted; the points below on a light background, each appearing as it is spoken.",
+   "note": "Rise block 10, step 5 of 5.",
+   "source_blocks": [
+    10
+   ]
+  },
+  {
+   "id": "L11-S18",
+   "kind": "content",
+   "title": "Sustainability Check Complete",
+   "on_screen": [
+    "Fully funded",
+    "Fully staffed",
+    "Supported by ongoing data collection",
+    "This is how equity changes last."
+   ],
+   "narration": "Sustainability Check Complete. Only move forward when your plan is fully funded, staffed, and supported by ongoing data collection. This is how equity changes last.",
+   "visual": "Five-step strip across the top with every step ticked and the end circle filled; the points below as a short checklist.",
+   "note": "Closing card of Rise block 10. The card title is spoken first, then the guidance.",
+   "source_blocks": [
+    10
+   ]
+  },
+  {
+   "id": "L11-S19",
+   "kind": "practice",
+   "title": "Test your knowledge: Funding, staffing, and data realities",
+   "on_screen": [
+    "Optional practice",
+    "Select a card to turn it over."
+   ],
+   "narration": "Test your knowledge: Funding, staffing, and data realities. Review these flashcards to reinforce your understanding of key considerations in funding, staffing, and data collection for successful project planning and implementation.",
+   "practice": {
+    "type": "flip cards",
+    "prompt": "Review these flashcards to reinforce your understanding of key considerations in funding, staffing, and data collection for successful project planning and implementation.",
+    "items": [
+     "Funding isn’t guaranteed later",
+     "Promised data collection",
+     "Documenting resource gaps"
+    ],
+    "feedback": [
+     "Hope isn’t funding; change the work or the date until the plan is real.",
+     "If you can’t deliver, say so and either fund the data collection or change what you’ll measure.",
+     "Recording gaps ensures the burden doesn’t land on the people the change is meant to help."
+    ]
+   },
+   "visual": "Three flip cards in a row on a light background; front shows the topic, back shows the reminder.",
+   "note": "Card fronts are in practice.items and card backs in practice.feedback, matched by position. Optional practice: never a gate, no score; learners can move on at any time.",
+   "source_blocks": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "L11-S20",
+   "kind": "photo",
+   "title": "In Our Example: The Phone Path Is Only Partly Funded",
+   "on_screen": [
+    "The budget analyst finds a funding gap",
+    "Move forward as planned, or adjust?",
+    "Unfunded, the safeguard may not be real"
+   ],
+   "narration": "Example: The budget analyst discovers that the phone path in your plan is only partly funded. The team must decide whether to move forward as planned or adjust the proposal. This is a critical moment—moving ahead without full funding means the safeguard may not be real, and the burden could fall on those who need the service most.",
+   "visual": "Photo lesson-images/lesson-11-4k.jpg on the left half (same photo as the lesson opener, closer crop on the three colleagues); title and points on the right. Alt text: \"Three colleagues talk at a table with notepads and a laptop.\"",
+   "source_blocks": [
+    13
+   ]
+  },
+  {
+   "id": "L11-S21",
+   "kind": "practice",
+   "title": "Check Your Understanding",
+   "on_screen": [
+    "Optional practice",
+    "You promised group-level wait times in step 2, but no one can collect them. What should you do?"
+   ],
+   "narration": "Here’s a question to try. You promised group-level wait times in step 2, but no one can collect them. What should you do?",
+   "practice": {
+    "type": "multiple choice",
+    "prompt": "You promised group-level wait times in step 2, but no one can collect them. What should you do?",
+    "items": [
+     "Leave the promise in; someone will figure it out.",
+     "Say so, and either fund the data collection or change what you’ll measure.",
+     "Drop evaluation."
+    ],
+    "feedback": [
+     "Unkept data promises hide whether anyone is better off. Make sure your evaluation measures are realistic and can be collected.",
+     "A measure you can’t collect can’t hold anyone accountable. It’s important to ensure that your evaluation measures are practical and actionable.",
+     "Unkept data promises hide whether anyone is better off. Make sure your evaluation measures are realistic and can be collected."
+    ]
+   },
+   "visual": "Plain designed question layout: the question at the top, three answer buttons stacked below; the feedback for the chosen answer appears in a panel underneath.",
+   "note": "The strongest answer is the second choice. Each choice shows its own feedback, matched by position: the Rise check had one feedback for the strongest answer and one shared feedback for the other two, so that shared text appears for choices 1 and 3. The short lead-in \"Here’s a question to try.\" is the only added spoken line in this lesson. Optional practice: never a gate, no score; learners can move on at any time.",
+   "source_blocks": [
+    14
+   ]
+  },
+  {
+   "id": "L11-S22",
+   "kind": "content",
+   "title": "Tips for Lasting, Sustainable Change",
+   "on_screen": [
+    "Real resources and people behind every action",
+    "Keep collecting the data you promised",
+    "Change the work or the date until it’s real"
+   ],
+   "narration": "Tips for Lasting, Sustainable Change. Review these practical reminders to keep your equity work real and effective over time. Check funding, staffing, and ways to make it happen. Every action and safeguard must have real resources and people behind it. If anything is missing, address it before moving forward. This is the foundation for accountability and follow-through. Make sure you can keep collecting the data you promised. Ongoing measurement is essential for accountability. If you can’t keep collecting the data, adjust your plan or what you measure. Don’t make promises you can’t keep. If it isn’t real yet, change the work or the date. Honest self-assessment is key. If your plan isn’t fully ready, change the work or timeline until it is. This ensures no burden lands on the wrong group.",
+   "visual": "Plain designed layout: three stacked tip rows with simple tick icons on a light background, each row highlighting as its tip is spoken.",
+   "note": "Rise block 16 was an accordion; all three tips are shown and spoken on this one slide.",
+   "source_blocks": [
+    15,
+    16
+   ]
+  },
+  {
+   "id": "L11-S23",
+   "kind": "content",
+   "title": "Make It Last",
+   "on_screen": [
+    "Check funding, staffing, and ways to make it happen",
+    "Keep collecting the data you promised",
+    "Not feasible yet? Adjust the work plan or timeline."
+   ],
+   "narration": "Check funding, staffing, and ways to make your project happen. Ensure you can continue collecting the data you promised. If the project is not yet feasible, adjust the work plan or timeline accordingly.",
+   "visual": "Statement layout: course navy panel with the three points in white, a thin soft blue (#d3e5f3) rule between them.",
+   "note": "Rise impact statement block; the full statement is spoken and kept in the transcript.",
+   "source_blocks": [
+    17
+   ]
+  },
+  {
+   "id": "L11-S24",
+   "kind": "summary",
+   "title": "Your Turn",
+   "on_screen": [
+    "Is every action funded?",
+    "Is each one staffed?",
+    "Can you keep collecting and reporting the data?",
+    "Document any gaps and what you’ll do"
+   ],
+   "narration": "Before moving forward, answer the guide’s resource questions for your own proposal: Is every action funded? Is each one staffed? Can you keep collecting and reporting the data you promised? Clearly document any gaps and what you’ll do about them. Only then can you be sure your equity commitments will last and truly make a difference.",
+   "visual": "Plain designed closing layout: light background, the four points as a short checklist, with a small writing-pad icon beside the title.",
+   "note": "Last slide of Lesson 11.",
+   "source_blocks": [
+    18
+   ]
+  }
+ ]
+}

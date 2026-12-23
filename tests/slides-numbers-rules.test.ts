@@ -38,20 +38,21 @@ describe("slide numbers kept from version to version", () => {
   });
 
   it("gives a new slide a number never used when its draft number belonged to a published slide", () => {
-    // Version 1 had slide 11. The draft was then undone to before that slide and opened again, so the next new slide
-    // in the draft took number 11 too.
+    // Version 1 had one slide more. The draft was then undone to before that slide and opened again, so the next new
+    // slide in the draft took its number too.
+    const next = exampleCourse().nextNumber;
     const published = ok(apply(exampleCourse(), { do: "add-slide", design: "title-and-text" }, options())).course;
     const draft = ok(apply(exampleCourse(), { do: "add-slide", design: "title-and-text" }, options({}, 9))).course;
     const added = allSlides(draft).find(slide => !(slide.id in numbers(exampleCourse())))!;
-    expect(added.number).toBe(11);
+    expect(added.number).toBe(next);
     expect(added.id in numbers(published)).toBe(false);
 
     const kept = keepPublishedNumbers(draft, [published]);
     expect(kept).not.toBe(draft);
     expect(checkSlideCourse(kept).ok).toBe(true);
-    expect(numbers(kept)[added.id]).toBe(12);
+    expect(numbers(kept)[added.id]).toBe(next + 1);
     for (const slide of allSlides(exampleCourse())) expect(numbers(kept)[slide.id]).toBe(slide.number);
-    expect(kept.nextNumber).toBe(13);
+    expect(kept.nextNumber).toBe(next + 2);
   });
 
   it("gives a published slide its earlier number back, wherever it moved, and keeps every number different", () => {
@@ -66,13 +67,13 @@ describe("slide numbers kept from version to version", () => {
 
 describe("slide numbers in one visit to the editor", () => {
   it("does not give the number of a slide Undo took away to the next new slide", () => {
-    const course = exampleCourse();
+    const course = exampleCourse(), next = course.nextNumber;
     const added = ok(apply(course, { do: "add-slide", design: "title-and-text" }, options()));
-    expect(allSlides(added.course).find(slide => slide.id === added.created)!.number).toBe(11);
-    // Undo goes back to `course` (nextNumber 11). The editor keeps its floor at 12.
-    const again = ok(apply(course, { do: "add-slide", design: "title-and-text" }, options({ nextNumber: 12 })));
-    expect(allSlides(again.course).find(slide => slide.id === again.created)!.number).toBe(12);
-    expect(again.course.nextNumber).toBe(13);
+    expect(allSlides(added.course).find(slide => slide.id === added.created)!.number).toBe(next);
+    // Undo goes back to `course`, and to its next number. The editor keeps its floor one higher.
+    const again = ok(apply(course, { do: "add-slide", design: "title-and-text" }, options({ nextNumber: next + 1 })));
+    expect(allSlides(again.course).find(slide => slide.id === again.created)!.number).toBe(next + 1);
+    expect(again.course.nextNumber).toBe(next + 2);
   });
 });
 

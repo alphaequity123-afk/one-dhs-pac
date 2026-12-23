@@ -41,6 +41,13 @@ const mediaFolder = mediaAt >= 0 ? args[mediaAt + 1] : args.some(arg => arg.ends
 const file = JSON.parse(readFileSync(source, "utf8"));
 const course = file.course;
 const slides = course.sections.flatMap(section => section.slides);
+// The player's welcome back names the section and the slide's place in it when the course has more than one section.
+const welcomeBack = slide => {
+  const section = course.sections.find(entry => entry.slides.includes(slide));
+  return course.sections.length > 1
+    ? `Welcome back. Continue in ${section.title}, at slide ${section.slides.indexOf(slide) + 1}: ${slide.title}.`
+    : `Welcome back. Continue at slide ${slides.indexOf(slide) + 1}, ${slide.title}.`;
+};
 const main = slides.filter(slide => !slide.extra);
 
 let checks = 0;
@@ -216,7 +223,7 @@ async function scormWalk() {
   // Relaunch: offered the saved slide, and on by keyboard to the end.
   await page.reload();
   await frame.locator(".resume p").waitFor();
-  same(await frame.locator(".resume p").innerText(), `Welcome back. Continue at slide ${half + 1}, ${slides[half].title}.`, "SCORM: relaunch offers the saved slide");
+  same(await frame.locator(".resume p").innerText(), welcomeBack(slides[half]), "SCORM: relaunch offers the saved slide");
   await frame.locator("#slide-title").focus();
   await tabTo(page, frame, f => f.text === "Continue", "Continue");
   await page.keyboard.press("Enter");

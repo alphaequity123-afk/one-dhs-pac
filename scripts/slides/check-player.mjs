@@ -48,6 +48,15 @@ const fileUrl = pathToFileURL(work).href;
 const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
 
 const slides = course.sections.flatMap(section => section.slides);
+// The player says where a slide is in its section: "Slide 3 of 16", with the section named under the slide.
+const placeOf = slide => {
+  const section = course.sections.find(entry => entry.slides.includes(slide));
+  return { section, n: section.slides.indexOf(slide) + 1, of: section.slides.length };
+};
+const slideCount = slide => (course.sections.length > 1 ? `Slide ${placeOf(slide).n} of ${placeOf(slide).of}` : `Slide ${slides.indexOf(slide) + 1} of ${slides.length}`);
+const welcomeBack = slide => (course.sections.length > 1
+  ? `Welcome back. Continue in ${placeOf(slide).section.title}, at slide ${placeOf(slide).n}: ${slide.title}.`
+  : `Welcome back. Continue at slide ${slides.indexOf(slide) + 1}, ${slide.title}.`);
 const main = slides.filter(slide => !slide.extra);
 const at = id => slides.findIndex(slide => slide.id === id);
 let checks = 0;
@@ -102,7 +111,8 @@ async function keyboardWalk(page, view, where) {
     await view.locator(`.stage[data-slide="${slide.id}"]`).waitFor();
     const now = await focused(view);
     same([now?.id, now?.tag, now?.text], ["slide-title", "h1", slide.title], `${where}: slide ${n + 1} opens with the focus on its heading`);
-    same(await view.locator("#slide-count").innerText(), `Slide ${n + 1} of ${slides.length}`, `${where}: slide ${n + 1} says where it is`);
+    same(await view.locator("#slide-count").innerText(), slideCount(slide), `${where}: slide ${n + 1} says where it is in its section`);
+    if (course.sections.length > 1) same(await view.locator("#player-section").innerText(), placeOf(slide).section.title, `${where}: slide ${n + 1} names its section`);
     for (const id of ["previous", "next", "open-contents"]) {
       ok(await view.locator(`#${id}`).isVisible() && !(await view.locator(`#${id}`).isDisabled()), `${where}: slide ${n + 1}: ${id} can be used`);
     }
@@ -176,6 +186,9 @@ async function keyboardChecks(name, address) {
   ok((await page.locator("[data-object=c4pathtxt1]").innerText()).startsWith("You are ready to try it"), `${name}: the condition picks the right words`);
   await page.locator(".card-front").first().click();
   ok(await page.locator(".card-back").first().isVisible(), `${name}: a reveal card turns`);
+  await page.locator(".card-front").first().focus();
+  await page.keyboard.press("Enter");
+  same([await page.locator(".card-back").first().isVisible(), await page.locator(".card-front").first().getAttribute("aria-expanded")], [false, "false"], `${name}: the same button turns it back`);
   await page.locator("[data-object=c4deepbtn1]").click();
   await page.locator('.stage[data-slide="slidedeep1"]').waitFor();
   same(await page.locator("#back-to").innerText(), "Back to Reveal and remember", `${name}: a jump offers the way back`);
@@ -259,8 +272,7 @@ async function accessibilityChecks(address) {
     for (const slideId of ["slidechoo1", "slidechal1", "slidesort1"]) {
       await goTo(page, slideId);
       const question = page.locator(".o-question");
-      if (await question.locator("select").count()) await question.locator("select").first().selectOption({ index: 2 });
-      else await question.locator("input").first().check();
+      await question.locator("input").first().check();
       await question.locator(".q-check").click();
       ok(await question.locator(".q-feedback:not([hidden])").count() > 0, `${view}: ${slideId}: feedback shows in place`);
       await noViolations(page, `${view}: practice after "Check my answer" (${slideId})`);
@@ -308,7 +320,7 @@ async function practiceChecks(address) {
     await goTo(page, "slidechoo1");
     await page.locator("#slide-title").focus();
     const pointer = await page.evaluate(() => { window.__pointer = 0; for (const type of ["pointerdown", "mousedown"]) document.addEventListener(type, event => { if (event.isTrusted) window.__pointer++; }, true); return 0; });
-    ok((await page.locator(".q-label").first().innerText()) === "Practice (optional)", `${view}: practice is labelled as optional`);
+    ok((await page.locator(".q-label").first().innerText()) === "Optional practice", `${view}: practice is labelled as optional`);
     await tabTo(page, page, f => f.id === "choice-q6choicea1", "the first choice");
     await page.keyboard.press("Space");
     await check("choose one");
@@ -318,7 +330,7 @@ async function practiceChecks(address) {
     await heard("While the plan can still change: Fits. Their ideas can still shape it.", "choose one: showing the answer is said");
     ok((await status()).startsWith("The answer. "), `${view}: choose one: what is said starts with "The answer."`);
     ok(await page.locator("#choice-q6choiceb1").isChecked(), `${view}: choose one: the answer is chosen`);
-    await page.keyboard.press("ArrowDown");
+    same((await focused(page))?.id, "choice-q6choiceb1", `${view}: choose one: the focus is on the answer that was shown`);
     await page.keyboard.press("ArrowDown");
     ok(await page.locator("#choice-q6choicec1").isChecked(), `${view}: choose one: the answer can be changed with arrow keys`);
     await check("choose one, changed");
@@ -344,21 +356,24 @@ async function practiceChecks(address) {
     await tabTo(page, page, f => f.id === "next", "Next");
     await page.keyboard.press("Enter");
     await page.locator('.stage[data-slide="slidesort1"]').waitFor();
-    await tabTo(page, page, f => f.id === "item-q8itemone1", "the first statement's group");
-    await page.keyboard.press("ArrowDown");
-    same(await page.locator("#item-q8itemone1").inputValue(), "q8groupst1", `${view}: sort: a group is chosen with the arrow keys`);
+    await tabTo(page, page, f => f.id === "group-q8itemone1-q8groupst1", "the first statement's groups");
+    const names = await page.locator("#group-q8itemone1-q8groupst1").evaluate(node => [node.closest("[role=radiogroup]")?.getAttribute("aria-labelledby")?.split(" ").map(id => document.getElementById(id)?.textContent).join(" "), node.labels[0]?.textContent]);
+    same(names, ["We wrote down who is missing. Put in group", "Strong preparation"], `${view}: sort: a statement names its set of groups, and each group names itself`);
+    await page.keyboard.press("Space");
+    same(await page.locator("input[name=item-q8itemone1]:checked").inputValue(), "q8groupst1", `${view}: sort: a group is chosen with the keyboard`);
     await check("sort");
     await heard("We wrote down who is missing: Fits. Naming a gap is part of good preparation.", "sort: the verdict and feedback are said");
-    await tabTo(page, page, f => f.id === "item-q8itemone1", "the first statement's group", 20, "Shift+Tab");
+    await tabTo(page, page, f => f.id === "group-q8itemone1-q8groupst1", "the first statement's groups", 20, "Shift+Tab");
     await page.keyboard.press("ArrowDown");
+    same(await page.locator("input[name=item-q8itemone1]:checked").inputValue(), "q8groupgp1", `${view}: sort: the arrow keys move between the groups`);
     await check("sort, changed");
     await heard("We wrote down who is missing: Does not fit. It belongs in Strong preparation.", "sort: the changed answer is checked");
     await reveal();
     await heard("The answer.", "sort: showing the answer is said");
-    same(await page.locator(".o-question select").evaluateAll(nodes => nodes.map(node => node.value)), ["q8groupst1", "q8groupgp1", "q8groupst1"], `${view}: sort: every statement shows its group`);
+    same(await page.locator(".o-question input:checked").evaluateAll(nodes => nodes.map(node => node.value)), ["q8groupst1", "q8groupgp1", "q8groupst1"], `${view}: sort: every statement shows its group`);
     await tabTo(page, page, f => f.id === "next", "Next");
     await page.keyboard.press("Enter");
-    await page.locator('.stage[data-slide="slideclip1"]').waitFor();
+    await page.locator(`.stage[data-slide="${slides[at("slidesort1") + 1].id}"]`).waitFor();
     same(await page.evaluate(() => window.__pointer), pointer, `${view}: practice used no pointer`);
 
     // Nothing scored, shown or kept.
@@ -369,6 +384,513 @@ async function practiceChecks(address) {
     same(problems, [], `${view}: practice: no errors`);
     await context.close();
   }
+}
+
+const near = (a, b) => Math.abs(a - b) < 1.5;
+const NAVY = "rgb(0, 56, 101)", LIME = "rgb(120, 190, 32)", GREEN = "rgb(59, 104, 18)", LIGHT = "rgb(211, 229, 243)", WHITE = "rgb(255, 255, 255)";
+
+/** What a page shows, measured: where things sit on the stage in slide units, their styles, and how close their lines are. */
+function ruler(page) {
+  return {
+    places: selectors => page.locator(".stage").evaluate((stage, wanted) => {
+      const at = stage.getBoundingClientRect(), unit = at.width / 1280;
+      return wanted.map(selector => [...stage.querySelectorAll(selector)].map(node => {
+        const box = node.getBoundingClientRect();
+        return { x: (box.x - at.x) / unit, y: (box.y - at.y) / unit, w: box.width / unit, h: box.height / unit };
+      }));
+    }, selectors),
+    /** How far apart a text's lines are, as a share of its size. */
+    leading: selector => page.locator(selector).first().evaluate(node => { const { lineHeight, fontSize } = getComputedStyle(node); return parseFloat(lineHeight) / parseFloat(fontSize); }),
+    style: (selector, name, part) => page.locator(selector).first().evaluate((node, [name, part]) => getComputedStyle(node, part).getPropertyValue(name), [name, part]),
+    /** The size of a text's letters, in slide units. */
+    size: selector => page.locator(selector).first().evaluate(node => parseFloat(getComputedStyle(node).fontSize) / (node.closest(".stage").getBoundingClientRect().width / 1280)),
+  };
+}
+
+/**
+ * What the designs and the shapes draw, measured on the stage: a photograph across the slide or down one side of it,
+ * a ruled list whose rows share the height, and lines, marks and arrows. In reading view a drawing is its description.
+ */
+async function drawingChecks(address) {
+  const { context, page, problems } = await open();
+  await page.goto(address);
+  await begin(page);
+  const { places, style, leading } = ruler(page);
+
+  await goTo(page, "slideopen1");
+  let [[photo], [title]] = await places([".o-picture", ".o-title"]);
+  ok(near(photo.x, 0) && near(photo.y, 0) && near(photo.w, 1280), "an opening photograph is as wide as the slide");
+  ok(title.y >= photo.y + photo.h, "the title sits under the opening photograph, never over it");
+  same([await style(".stage", "background-color"), await style(".o-title", "background-color", "::after")], [NAVY, LIME], "an opening slide is navy, with a lime rule under its title");
+  await noViolations(page, "slide view: opening photograph");
+  await snap(page, "drawing-opener");
+
+  await goTo(page, "slidephot1");
+  [[photo], [title]] = await places([".o-picture", ".o-title"]);
+  ok(near(photo.y, 0) && near(photo.h, 720) && near(photo.x + photo.w, 1280), "a photograph beside words is as tall as the slide");
+  ok(near(title.x + title.w, photo.x), "the title bar stops where the photograph starts");
+  const [rows, [words]] = await places([".is-ruled li", ".o-text"]);
+  ok(rows.length === 3 && near(rows[0].y, words.y) && near(rows[2].y + rows[2].h, words.y + words.h), "a ruled list fills the height of its box");
+  same([await style(".is-ruled li", "border-top-width"), await style(".is-ruled li + li", "border-top-style"), await style(".is-ruled li", "background-color", "::before")], ["0px", "solid", GREEN], "a ruled list has a line between its rows, none above the first, and a green mark on each");
+  await noViolations(page, "slide view: words beside a photograph");
+  await snap(page, "drawing-photograph");
+
+  await goTo(page, "slidedraw1");
+  const [[mark], [between], [upright], [arrow], numbered, [list]] = await places(["[data-object=d13mark001]", "[data-object=d13line001]", "[data-object=d13upright]", "[data-object=d13arrow01]", "[data-object=d13rows001] li", "[data-object=d13rows001]"]);
+  ok(near(mark.w, 48) && near(mark.h, 48) && near(between.h, 2) && near(upright.w, 2) && near(upright.h, 464), "marks and lines are drawn at the size they are given");
+  same([await style("[data-object=d13mark001]", "border-top-style"), await style("[data-object=d13mark003]", "border-top-style")], ["solid", "dashed"], "a step still to come has a dashed outline");
+  // A browser leaves the angle out when the dashes run downwards, its usual direction.
+  const dashes = [await style("[data-object=d13line002]", "background-image"), await style("[data-object=d13upright]", "background-image")];
+  ok(dashes[0].startsWith("repeating-linear-gradient(90deg") && /^repeating-linear-gradient\((180deg|rgb)/.test(dashes[1]), `a dashed line runs along its own length (${dashes.map(value => value.slice(0, 40)).join(" / ")})`);
+  const middle = await page.locator("[data-object=d13mark002]").evaluate(node => { const box = node.getBoundingClientRect(), words = document.createRange(); words.selectNodeContents(node); const text = words.getBoundingClientRect(); return [text.x + text.width / 2 - box.x - box.width / 2, text.y + text.height / 2 - box.y - box.height / 2]; });
+  ok(middle.every(off => Math.abs(off) < 3), `a mark's words sit in its middle (${middle.map(Math.round)})`);
+  same([await style("[data-object=d13arrow01]", "clip-path"), await style("[data-object=d13arrow01]", "clip-path", "::after")], ["none", "polygon(0px 0px, 100% 0px, 50% 100%)"], "an arrow with a thickness is a thin shaft with a head, pointing the way it is told");
+  ok(near(arrow.w, 48), "an arrow keeps its box");
+  same(await page.locator("[data-object=d13rows001] ol").getAttribute("start"), "2", "a numbered list says the number it starts at");
+  ok(numbered.length === 2 && near(numbered[0].y, list.y) && near(numbered[1].y + numbered[1].h, list.y + list.h), "numbered rows fill the height of their box");
+  same([await style("[data-object=d13figure1]", "color"), await style("[data-object=d13rows001]", "color")], [NAVY, "rgb(36, 63, 82)"], "a large figure takes the colour of headings, and body text does not");
+  ok(await page.locator("[data-object=d13path001] .shape-words").evaluate(node => getComputedStyle(node).display) === "none", "on the slide a drawing's description is not shown beside it");
+  same(await page.locator("[data-object=d13path001]").evaluate(node => [node.getAttribute("role"), node.getAttribute("aria-label").startsWith("Three steps in a row.")]), ["img", true], "a drawing says what it shows to a screen reader");
+  await noViolations(page, "slide view: drawing");
+  await snap(page, "drawing-shapes");
+
+  // Fields of colour: words on them keep to the title's margin, and their rows are ruled in the field's own colours.
+  const wordsAt = selector => page.locator(selector).first().evaluate(node => { const words = document.createRange(); words.selectNodeContents(node); return (words.getBoundingClientRect().x - node.closest(".stage").getBoundingClientRect().x) / (node.closest(".stage").getBoundingClientRect().width / 1280); });
+  await goTo(page, "slidenavy1");
+  const [[field], fieldRows, [beside]] = await places([".o-shape", ".o-shape.is-ruled > p, .o-shape.is-ruled li", ".o-picture"]);
+  ok(near(field.x, 0) && near(field.y, 112) && near(field.h, 608) && near(beside.x, field.w) && near(beside.x + beside.w, 1280), "words on navy and their photograph fill the slide under the title bar");
+  // An outline is drawn in whole pixels, so the words can sit part of a pixel off.
+  const margins = [await wordsAt(".o-title"), await wordsAt(".o-shape > p")];
+  ok(margins.every(at => Math.abs(at - 80) < 2), `words on a field that starts at the slide's edge line up with the title (${margins.map(Math.round)})`);
+  ok(fieldRows.length === 3 && fieldRows.every((row, i) => !i || near(row.y, fieldRows[i - 1].y + fieldRows[i - 1].h)) && fieldRows[0].y - field.y < 40 && field.y + field.h - fieldRows[2].y - fieldRows[2].h < 40, "ruled rows fill the height of their field");
+  same([await style(".o-shape.is-ruled li", "background-color", "::before"), await style(".o-shape.is-ruled li + li", "border-top-color")], [WHITE, "rgba(255, 255, 255, 0.32)"], "on navy the marks and the lines between rows are white");
+  await noViolations(page, "slide view: words on navy");
+  await snap(page, "field-words-on-navy");
+
+  await goTo(page, "slidehow01");
+  same(await page.locator(".p-heading, .p-subheading").evaluateAll(nodes => nodes.map(node => node.tagName)), ["H2", "H3"], "under a heading, a subheading is one level down");
+
+  await goTo(page, "slidelist1");
+  same([await style(".is-ruled li", "background-color", "::before"), await style(".is-ruled li", "border-top-style", "::before")], ["rgba(0, 0, 0, 0)", "solid"], "a list of things to do has an open box before each row");
+  ok((await page.locator(".is-ruled li").first().evaluate(node => parseFloat(getComputedStyle(node, "::before").width) / (node.closest(".stage").getBoundingClientRect().width / 1280))) >= 28, "the box is large enough to read as one to tick");
+  same(await style("[data-object=t15words01]", "color"), NAVY, "words of 36 units or more take the colour of headings");
+  const parted = await page.locator("[data-object=t15words01]").evaluate(node => {
+    const walk = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode() && !walk.currentNode.data.includes("co-worker")) { /* the next piece of text */ }
+    const word = document.createRange(), from = walk.currentNode.data.indexOf("co-worker");
+    word.setStart(walk.currentNode, from);
+    word.setEnd(walk.currentNode, from + "co-worker".length);
+    const at = [], width = node.style.getPropertyValue("--w");
+    for (let w = 704; w >= 300; w -= 6) {
+      node.style.setProperty("--w", String(w));
+      if (new Set([...word.getClientRects()].map(line => Math.round(line.top))).size > 1) at.push(w);
+    }
+    node.style.setProperty("--w", width);
+    return at;
+  });
+  same(parted, [], "a short word with a hyphen in it is never parted at the end of a line");
+  await noViolations(page, "slide view: photograph beside a list");
+  await snap(page, "field-photo-and-list");
+
+  for (const [slide, name] of [["slideacro1", "photo-across"], ["slidehalf1", "two-halves"], ["slidekeyp1", "key-point"], ["slidestat1", "statement"]]) {
+    await goTo(page, slide);
+    if (name === "key-point") ok(Math.abs(await leading("[data-object=k18point01]") - 1.2) < 0.01, "words as large as a heading are set with their lines as close as a heading's");
+    if (name === "statement") ok(Math.abs(await leading("[data-object=s19figur01]") - 1.08) < 0.01, "words of 72 units or more are set closer still");
+    if (name === "two-halves") ok((await places([".o-shape"]))[0].every((half, i) => near(half.x, 640 * i) && near(half.w, 640) && near(half.h, 608)), "two halves fill the slide");
+    if (name === "two-halves") {
+      const [[...halves], [...rows], [...words]] = await places([".o-shape.is-ruled", ".o-shape.is-ruled > *", ".o-shape.is-ruled .row-words"]);
+      ok(halves.length === 2 && words[3].h > words[1].h + 10 && near(rows[0].h, rows[2].h) && near(rows[1].y, rows[3].y) && near(words[0].y, words[2].y) && near(words[1].y, words[3].y), `ruled rows side by side line up: their lines and the first line of their words are at one height, whatever the words take (${words.map(row => `${Math.round(row.y)} and ${Math.round(row.h)} high`)})`);
+    }
+    if (name === "key-point") {
+      const [rows, words] = await places([".o-shape.is-ruled li", ".o-shape.is-ruled .row-words"]);
+      ok(words[1].h > words[0].h + 10 && near(rows[0].h - words[0].h, rows[1].h - words[1].h), `each ruled row keeps the same room around its words, however many lines they take (${rows.map((row, i) => Math.round(row.h - words[i].h))})`);
+    }
+    if (name === "two-halves") same(await page.locator(".p-subheading").evaluateAll(nodes => nodes.map(node => node.tagName)), ["H2", "H2"], "where a slide has no headings, its subheadings are the first level, so no level is skipped");
+    if (name === "key-point") same([await style(".o-shape.is-ruled ol > li", "color", "::before"), await page.locator(".o-shape.is-ruled ol").getAttribute("start")], [NAVY, "2"], "numbers on a light field are navy, and go on from a chosen number");
+    if (name === "statement") ok((await style("[data-object=s19figur01]", "font-size").then(parseFloat)) / (await page.locator(".stage").evaluate(node => node.getBoundingClientRect().width / 1280)) > 239, "a figure can be a third of the slide tall");
+    await noViolations(page, `slide view: ${name}`);
+    await snap(page, `field-${name}`);
+  }
+
+  await goTo(page, "slideclip1");
+  const labels = await page.locator(".o-button").evaluateAll(nodes => nodes.map(node => { const look = getComputedStyle(node); return [node.dataset.object, Math.round(parseFloat(look.fontSize) / (node.closest(".stage").getBoundingClientRect().width / 1280)), look.textAlign]; }));
+  same(labels.filter(([id]) => id !== "v9nextbtn1"), [["v9hearbtn1", 28, "center"], ["v9triedbt1", 40, "left"]], "a button of 110 units or more is a place to press, with its label set large at the left");
+
+  // A practice slide says so in its title bar, for the eye; the question says the same words for everyone.
+  await goTo(page, "slidechoo1");
+  const [[tag], [bar]] = await places([".practice-tag", ".o-title"]);
+  same([await page.locator(".practice-tag").innerText(), await page.locator(".practice-tag").getAttribute("aria-hidden")], ["Optional practice", "true"], "a practice slide is labelled in its title bar");
+  ok(tag.y >= bar.y && tag.y + tag.h <= bar.y + bar.h, "the label stays inside the title bar");
+  ok(await page.locator(".o-title").evaluate((node, left) => { const words = document.createRange(); words.selectNodeContents(node); return words.getBoundingClientRect().right <= left; }, await page.locator(".practice-tag").evaluate(node => node.getBoundingClientRect().left)), "the title keeps clear of the label");
+
+  // The same drawing as words, where the slide is read as a column.
+  await context.close();
+  const narrow = await open({ viewport: { width: 390, height: 844 } });
+  await narrow.page.goto(address);
+  await begin(narrow.page);
+  await goTo(narrow.page, "slidedraw1");
+  same(await narrow.page.locator("[data-object=d13path001]").innerText(), "Three steps in a row. Step 1 is done, step 2 is under way, and step 3 is still to come.", "in reading view a drawing is its description, in words");
+  same(await narrow.page.locator(".stage [data-object]").evaluateAll(nodes => nodes.filter(node => getComputedStyle(node).display !== "none").map(node => node.dataset.object)), ["d13title01", "d13path001", "d13rows001", "d13figure1"], "in reading view a drawing's lines and marks are left out");
+  await noViolations(narrow.page, "reading view: drawing");
+  await goTo(narrow.page, "slidechoo1");
+  ok(await narrow.page.locator(".practice-tag").isHidden(), "in reading view the question alone carries the practice label");
+  same([...problems, ...narrow.problems], [], "drawing: no errors");
+  await narrow.context.close();
+}
+
+/**
+ * Where the lines of a few words break on the slide: into lines about as long as each other, none with a word alone in
+ * the middle, and never between a word and its number.
+ */
+async function lineChecks(address) {
+  const { context, page, problems } = await open();
+  await page.goto(address);
+  await begin(page);
+  const title = "Closing the Loop: Making Equity Accountable and Measurable";
+  const words = [
+    ["Time, money, access, dignity, or risk", 330, 40, ["Time, money,", "access, dignity,", "or risk"]],
+    ["Build in ongoing monitoring and accountability", 400, 40, ["Build in ongoing", "monitoring and", "accountability"]],
+    ["What would remove it?", 440, 48, ["What would", "remove it?"]],
+    ["Does it still fit Step 1?", 440, 48, ["Does it still", "fit Step 1?"]],
+    ["Be specific about who gains and who pays", 460, 40, ["Be specific about", "who gains and who pays"]],
+    ["Collect and break down data", 360, 44, ["Collect and", "break down data"]],
+    ["Not feasible yet? Adjust the work plan or timeline.", 640, 40, ["Not feasible yet?", "Adjust the work plan or timeline."]],
+    ["One plan", 280, 40, ["One plan"]],
+  ];
+  await page.evaluate(([entries, name]) => {
+    const slide = window.SLIDE_COURSE.sections.flatMap(section => section.slides).find(entry => entry.id === "slidelist1");
+    const texts = entries.map(([text, w, size], n) => ({ kind: "text", id: `t15lines${n}`, name: "Words", box: { x: 80 + 580 * (n % 2), y: 160 + 110 * Math.floor(n / 2), w, h: 200 }, size, paragraphs: [{ style: "body", runs: [{ text }] }] }));
+    slide.title = name;
+    const button = { kind: "button", id: "t15button", name: "Question", label: "Does it reach the cause?", style: "secondary", box: { x: 860, y: 580, w: 400, h: 120 }, when: [{ then: [{ do: "go-to", slide: "next" }] }] };
+    slide.objects = [{ ...slide.objects.find(entry => entry.kind === "title"), box: { x: 0, y: 0, w: 1280, h: 152 } }, ...texts, button];
+    slide.order = slide.objects.map(entry => entry.id);
+    const choice = window.SLIDE_COURSE.sections.flatMap(section => section.slides).find(entry => entry.id === "slidechoo1").objects.find(entry => entry.kind === "question");
+    choice.question.choices[0].text = "Say so, and either fund the data collection or change what you’ll measure.";
+  }, [words, title]);
+  await goTo(page, "slidelist1");
+  const drawn = (which = ".title-words,.o-text p") => page.locator(which).evaluateAll(nodes => nodes.map(node => {
+    const lines = [], range = document.createRange(), texts = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) for (const word of texts.currentNode.data.matchAll(/\S+/g)) {
+      range.setStart(texts.currentNode, word.index);
+      range.setEnd(texts.currentNode, word.index + word[0].length);
+      const box = range.getBoundingClientRect(), middle = box.y + box.height / 2, last = lines.at(-1);
+      if (last && Math.abs(last.middle - middle) < box.height / 2) last.words.push(word[0]); else lines.push({ middle, words: [word[0]] });
+    }
+    return lines.map(line => line.words.join(" "));
+  }));
+  const wanted = [["Closing the Loop:", "Making Equity Accountable and Measurable"], ...words.map(entry => entry[3])];
+  const lines = await drawn();
+  [title, ...words.map(entry => entry[0])].forEach((text, n) => same(lines[n], wanted[n], `"${text}" breaks where it reads best`));
+  same(await page.locator(".title-words,.o-text p").evaluateAll(nodes => nodes.map(node => node.textContent)), [title, ...words.map(entry => entry[0])], "the words themselves are as they were written");
+  same(await drawn(".o-button .label"), [["Does it reach", "the cause?"]], "a button's words break the same way");
+  await page.setViewportSize({ width: 960, height: 700 });
+  await page.waitForTimeout(200);
+  same(await drawn(), wanted, "a smaller slide breaks its lines in the same places");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.getByRole("button", { name: "Reading view" }).click();
+  same(await page.locator(".line-break").count(), 0, "reading view leaves its lines to the browser");
+  await page.getByRole("button", { name: "Slide view" }).click();
+  same(await drawn(), wanted, "back on the slide the lines are as before");
+  await goTo(page, "slidechoo1");
+  same((await drawn(".q-choice label"))[0], ["Say so, and either fund the data collection", "or change what you’ll measure."], "and so do the answers of a question");
+  same(problems, [], "lines: no errors");
+  await context.close();
+}
+
+/**
+ * How practice looks and behaves on the slide. What is asked is on navy, answers are on light blue, and what is chosen
+ * turns navy. A card turns on itself. Feedback opens in the row it is about, nothing else moves, and the slide keeps
+ * its view, however long the words are.
+ */
+async function practiceLookChecks(address) {
+  const { context, page, problems } = await open();
+  await page.goto(address);
+  await begin(page);
+  const { places, style, size } = ruler(page);
+  const onStage = () => page.locator(".stage").evaluate(node => !node.classList.contains("is-reading"));
+  const inside = (inner, outer) => inner.x >= outer.x - 1 && inner.y >= outer.y - 1 && inner.x + inner.w <= outer.x + outer.w + 1 && inner.y + inner.h <= outer.y + outer.h + 1;
+  const same4 = (a, b) => near(a.x, b.x) && near(a.y, b.y) && near(a.w, b.w) && near(a.h, b.h);
+  const turned = n => page.locator(".card-face").nth(n).evaluate(node => new DOMMatrix(getComputedStyle(node).transform).m11 < 0);
+
+  // Cards.
+  await goTo(page, "slidecard1");
+  const [[cardsBox], before, fronts] = await places([".o-cards", ".card", ".card-front"]);
+  ok(fronts.every((front, i) => same4(front, before[i])), "the whole card is its button");
+  ok(before.every(card => near(card.h, before[0].h)) && Math.abs(before.at(-1).y + before.at(-1).h - cardsBox.y - cardsBox.h) < 12, "cards are one size and fill the height they are given");
+  same([await style(".card-face", "background-color"), await style(".card-face", "color"), await style(".card-back", "color")], [NAVY, WHITE, NAVY], "a card has a navy face with white words, and navy words on its back");
+  ok(await style(".card-back", "background-color") !== await style(".card-face", "background-color"), "a card's back does not look like its face");
+  ok(!(await turned(0)), "a card starts with its face up");
+  await page.locator(".card-front").first().click();
+  const [after, backs] = await places([".card", ".card-back"]);
+  ok(await turned(0) && await page.locator(".card-back").first().isVisible(), "a pressed card turns over");
+  ok(same4(backs[0], after[0]), "the answer is on the back of the card, in the card's own place");
+  ok(after.every((card, i) => same4(card, before[i])), "nothing else moves when a card turns");
+  same([await turned(1), await page.locator(".card-back").nth(1).isVisible()], [false, false], "the other cards stay as they are");
+  await noViolations(page, "slide view: a card turned over");
+  await snap(page, "practice-card-turned");
+  await page.locator(".card-front").first().click();
+  ok(!(await turned(0)) && !(await page.locator(".card-back").first().isVisible()), "pressed again, it turns back");
+  const [[words], [mark]] = await places([".card-face .label", ".card-face .viewed-mark"]);
+  ok(await onStage() && before.every(card => near(card.x, before[0].x) && card.w > 500), "cards in a low box stand one under the other, on the slide");
+  ok(mark.x >= words.x + words.w && inside(mark, before[0]), "on a low card \"Viewed\" stands beside the words");
+  same(await style(".card-face", "transition-duration"), "0s", "with less movement asked for, a card changes sides at once");
+  const moving = await open({ reducedMotion: "no-preference" });
+  await moving.page.goto(address);
+  await begin(moving.page);
+  await goTo(moving.page, "slidecard1");
+  same(await ruler(moving.page).style(".card-face", "transition-duration"), "0.45s", "otherwise it takes half a second to turn");
+  await moving.context.close();
+
+  // As the practice design places them: from edge to edge, three in a row, with an answer as long as the course has.
+  await page.evaluate(back => {
+    const slide = window.SLIDE_COURSE.sections.flatMap(section => section.slides).find(entry => entry.id === "slidecard1");
+    slide.objects = slide.objects.filter(entry => entry.kind === "title" || entry.kind === "cards");
+    const cards = slide.objects.find(entry => entry.kind === "cards");
+    cards.box = { x: 0, y: 136, w: 1280, h: 584 };
+    cards.cards[0].back = back;
+  }, "Name the groups this change reaches, and the ones it leaves out. An average can hide both, so look at each county, language and way of asking for help before you decide.");
+  await goTo(page, "slidelist1");
+  await goTo(page, "slidecard1");
+  const [row, [label3], [mark3]] = await places([".card", ".card-face .label", ".card-face .viewed-mark"]);
+  ok(await onStage() && row.every(card => near(card.y, row[0].y) && near(card.h, row[0].h) && card.h > 400), "three cards stand side by side and fill the slide's height");
+  ok(near(row[0].x, 80) && near(row.at(-1).x + row.at(-1).w, 1200), "they keep to the title's margins");
+  ok(mark3.y >= label3.y + label3.h && inside(mark3, row[0]), "\"Viewed\" stands under the words");
+  await page.locator(".card-front").first().click();
+  ok(await turned(0) && await size(".card-back") > 27.9 && await onStage(), `a long answer is set at ${Math.round(await size(".card-back"))} units and fits its card`);
+  await noViolations(page, "slide view: three cards, one turned over");
+  await snap(page, "practice-cards");
+
+  // A choice question.
+  await goTo(page, "slidechoo1");
+  const [[label], [object], rows, [prompt], [actions]] = await places([".q-label", ".o-question", ".q-choice", ".q-prompt", ".q-check"]);
+  ok(label.w <= 2 && label.h <= 2, "the slide says \"Optional practice\" once, in its title bar");
+  same([await style(".o-question", "background-color", "::before"), await style(".q-prompt", "color"), await style(".o-question", "background-color")], [NAVY, WHITE, LIGHT], "the question is on navy, and its answers are on light blue");
+  ok(await size(".q-prompt") >= 28 && await size(".q-choice label") >= 26, "the question and its answers are set large");
+  ok(prompt.x + prompt.w <= rows[0].x && actions.x + actions.w <= rows[0].x, "the question and its buttons are beside the answers");
+  ok(rows.every(row => row.h >= 100) && near(rows[0].y - object.y, object.y + object.h - rows.at(-1).y - rows.at(-1).h), "the answers fill the height, with the same room above and below");
+  await page.locator(".q-choice").first().click({ position: { x: 4, y: 4 } });
+  ok(await page.locator("#choice-q6choicea1").isChecked(), "all of an answer's row can be pressed");
+  same([await style(".q-choice", "background-color"), await style(".q-choice label", "color"), await style(".q-choice + .q-choice", "background-color")], [NAVY, WHITE, WHITE], "a chosen row turns navy, and the others stay white");
+  await page.locator(".q-check").click();
+  const [[feedback], checked, [stay]] = await places([".q-feedback:not([hidden])", ".q-choice", ".q-check"]);
+  ok(inside(feedback, checked[0]) && await style(".q-feedback", "color") === WHITE, "feedback opens inside the chosen row");
+  ok(same4(stay, actions) && near(checked[0].y, rows[0].y) && near(checked.at(-1).y + checked.at(-1).h, rows.at(-1).y + rows.at(-1).h), "the buttons and the edges of the answers stay where they were");
+  await page.locator(".q-show").click();
+  same([await onStage(), await page.locator("li[data-verdict=fits]").count(), await page.locator("li[data-verdict=not-fit]").count()], [true, 1, 1], "showing the answer keeps the slide on the stage");
+  await noViolations(page, "slide view: a question answered");
+  await snap(page, "practice-choice");
+
+  // Sorting: a table with a column for each group.
+  await goTo(page, "slidesort1");
+  const [heads, cells, statements, [start]] = await places([".q-head", ".q-item:first-child .q-cell", ".q-item", ".q-check"]);
+  same([heads.length, cells.length, statements.length], [2, 2, 3], "sorting has a column for each group and a row for each statement");
+  ok(heads.every((head, i) => near(head.x + head.w / 2, cells[i].x + cells[i].w / 2)), "each group's name stands over its column");
+  same([await page.locator(".q-heads").getAttribute("aria-hidden"), await page.locator(".q-cell label").first().innerText()], ["true", "Strong preparation"], "each place in a row says its group to a screen reader");
+  ok(cells.every(cell => cell.w >= 130 && cell.h >= 60), "each place is large enough to press with ease");
+  await page.locator(".q-item:nth-child(1) .q-cell").nth(1).click({ position: { x: 5, y: 5 } });
+  await page.locator(".q-item:nth-child(2) .q-cell").nth(1).click();
+  await page.locator(".q-check").click();
+  same(await page.locator(".q-mark").evaluateAll(nodes => nodes.map(node => node.textContent)), ["Belongs here", "Does not fit", "", "Fits", "", ""], "after checking, each chosen place says whether it fits, and a wrong one shows where the statement belongs");
+  const [sorted, [same2]] = await places([".q-item", ".q-check"]);
+  ok(same4(same2, start) && near(sorted[0].y, statements[0].y) && near(sorted.at(-1).y + sorted.at(-1).h, statements.at(-1).y + statements.at(-1).h), "the table and the buttons stay where they were");
+  await page.locator(".q-show").click();
+  ok(await onStage(), "a sort stays on the stage after its answer is shown");
+  await noViolations(page, "slide view: sorting answered");
+  await snap(page, "practice-sort");
+
+  // Long words: they are set smaller, never under 24 units, and the slide still keeps its view with every answer open.
+  await page.evaluate(() => {
+    const object = (id, kind = "question") => window.SLIDE_COURSE.sections.flatMap(section => section.slides).find(slide => slide.id === id).objects.find(entry => entry.kind === kind);
+    // As the design places it: from edge to edge, down to the slide's foot, under a title of one line or of two.
+    for (const [id, bar] of [["slidechoo1", 112], ["slidesort1", 152]]) {
+      object(id, "title").box.h = bar;
+      object(id).box = { x: 0, y: bar, w: 1280, h: 720 - bar };
+    }
+    const choices = object("slidechoo1").question.choices;
+    choices[1].text = "Report the breakouts and the story behind them, note the small-number gap and how it will be filled, and define what success looks like for those groups.";
+    choices[1].feedback = "Yes. That is honest evidence with its limits stated. This approach acknowledges the data's limits and addresses the disparities.";
+    choices[2].text = "Leave out Deaf callers because the numbers are too small.";
+    choices[2].feedback = "Small numbers still matter. Find another way to see the barrier. Excluding groups with small numbers ignores disparities.";
+    choices.push({ id: "q6choiced1", text: "Only use the statewide average and mention privacy.", feedback: "Using only the average hides disparities." });
+    const sort = object("slidesort1").question;
+    sort.groups.push({ id: "q8groupla1", name: "The blended number" });
+    sort.items = [1, 2, 3, 4, 5, 6].map(n => ({ id: `q8itemlng${n}`, text: n % 2 ? "A phone line in year two instead of keeping the current one now." : "Monitor for another year before acting.", group: "q8groupla1" }));
+  });
+  await goTo(page, "slidechoo1");
+  const small = await size(".q-choice label");
+  ok(small > 23.9 && await onStage(), `long answers are set at ${Math.round(small)} units and fit`);
+  await page.locator("#choice-q6choicec1").check();
+  await page.locator(".q-check").click();
+  await page.locator(".q-show").click();
+  await page.waitForTimeout(100);
+  const [open2, inRows, [whole]] = await places([".q-feedback:not([hidden])", ".q-choice", ".o-question"]);
+  ok(await onStage() && open2.length === 2 && inRows.every(row => inside(row, whole)), "with two long pieces of feedback open, every answer is still on the slide");
+  await goTo(page, "slidesort1");
+  await page.locator(".q-item").evaluateAll(items => items.forEach(item => item.querySelector("input").click()));
+  await page.locator(".q-check").click();
+  await page.waitForTimeout(100);
+  const [six, [table], [button]] = await places([".q-item", ".o-question", ".q-check"]);
+  ok(await onStage() && six.length === 6 && await size(".q-item-text") > 23.9, "six statements, all sorted and checked, stay on the slide");
+  ok(six.every((row, i) => inside(row, table) && (!i || row.y >= six[i - 1].y + six[i - 1].h - 1)) && button.y >= six[5].y + six[5].h - 1, "no row runs into the next one or into the buttons");
+  await noViolations(page, "slide view: long practice");
+  await snap(page, "practice-long");
+  // The rows share out the height, but short statements are still set as large as they fit.
+  await page.evaluate(() => {
+    const sort = window.SLIDE_COURSE.sections.flatMap(section => section.slides).find(slide => slide.id === "slidesort1").objects.find(entry => entry.kind === "question").question;
+    sort.items = ["Leadership will review.", "Review as needed.", "Results review next fall."].map((text, n) => ({ id: `q8itemsht${n + 1}`, text, group: "q8groupla1" }));
+  });
+  await goTo(page, "slidecard1");
+  await goTo(page, "slidesort1");
+  ok(await size(".q-item-text") > 29.9 && await onStage(), `three short statements are set at ${Math.round(await size(".q-item-text"))} units`);
+  await context.close();
+
+  // The same practice where the slide is read as a column: the same colours, and a card still turns in its own place.
+  const narrow = await open({ viewport: { width: 390, height: 844 } });
+  await narrow.page.goto(address);
+  await begin(narrow.page);
+  const phone = ruler(narrow.page);
+  await goTo(narrow.page, "slidecard1");
+  const [phoneCards] = await phone.places([".card"]);
+  await narrow.page.locator(".card-front").first().click();
+  const [phoneAfter, phoneBacks] = await phone.places([".card", ".card-back"]);
+  ok(phoneAfter.every((card, i) => same4(card, phoneCards[i])) && same4(phoneBacks[0], phoneAfter[0]), "in reading view a card turns in its own place, and nothing moves");
+  await noViolations(narrow.page, "reading view: a card turned over");
+  await goTo(narrow.page, "slidesort1");
+  ok(await narrow.page.locator(".q-heads").isHidden() && (await narrow.page.locator(".q-cell label").first().boundingBox()).width > 40, "in reading view each group's name is on its own button");
+  await narrow.page.locator(".q-cell").nth(1).click();
+  await narrow.page.locator(".q-check").click();
+  same(await narrow.page.locator(".q-feedback:not([hidden])").innerText(), "Does not fit. It belongs in Strong preparation. Naming a gap is part of good preparation.", "in reading view the verdict is a line of words under the statement");
+  same([await phone.style(".q-legend", "background-color"), await phone.style(".q-prompt", "color")], [NAVY, WHITE], "in reading view the question is on navy too");
+  same([...problems, ...narrow.problems], [], "practice: no errors");
+  await narrow.context.close();
+}
+
+/**
+ * The focus ring of what has the focus now: how far a box around it that clips (its object, its panel or the slide)
+ * would cut into the ring, in pixels. The ring is on the control, or on the row or the place that holds it.
+ */
+const ringNow = view => view.locator("body").evaluate(() => {
+  const active = document.activeElement, stage = active?.closest(".stage");
+  if (!stage || active.id === "slide-title") return null;
+  // Inside a video's own controls the browser draws its own ring.
+  if (active.tagName === "VIDEO" && !active.matches(":focus-visible")) return null;
+  const said = (active.getAttribute("aria-label") ?? active.labels?.[0]?.textContent ?? active.textContent).trim().replace(/\s+/g, " ").slice(0, 40);
+  const what = `${active.tagName.toLowerCase()} "${said}" in ${active.closest("[data-object]")?.className ?? "a panel"}`;
+  const ringed = node => { const look = getComputedStyle(node); return look.outlineStyle !== "none" && parseFloat(look.outlineWidth) > 0; };
+  let node = active;
+  while (node !== stage && !ringed(node)) node = node.parentElement;
+  if (node === stage) return { what, ring: false };
+  const look = getComputedStyle(node), out = Math.max(0, parseFloat(look.outlineOffset) + parseFloat(look.outlineWidth)), box = node.getBoundingClientRect();
+  let cut = 0, by = "";
+  for (let around = node.parentElement; around && around !== document.body; around = around.parentElement) {
+    const { overflowX, overflowY, clipPath } = getComputedStyle(around);
+    if (overflowX === "visible" && overflowY === "visible" && clipPath === "none") continue;
+    const edge = around.getBoundingClientRect(), left = edge.left + around.clientLeft, top = edge.top + around.clientTop;
+    const here = Math.max(left - (box.left - out), top - (box.top - out), box.right + out - (left + around.clientWidth), box.bottom + out - (top + around.clientHeight));
+    if (here > cut) { cut = here; by = around.className; }
+  }
+  return { what, ring: true, cut: Math.round(cut * 10) / 10, by };
+});
+
+/**
+ * The whole focus ring shows on every control of every slide, on the stage and in its panels and dialogs, at a usual
+ * size and at the smallest the stage is drawn: no box around a control cuts into it.
+ */
+async function ringChecks(address) {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 900, height: 700 }]) {
+    const { context, page, problems } = await open({ viewport });
+    await page.goto(address);
+    await begin(page);
+    const seen = [], cut = [];
+    /** Tabs on from where the focus is, for as long as it stays in the slide or in the panel `within` names. */
+    const tabThrough = async within => {
+      for (let n = 0; n < 60; n++) {
+        await page.keyboard.press("Tab");
+        if (!(await page.evaluate(selector => Boolean(document.activeElement?.closest(selector)), within))) return;
+        const now = await ringNow(page);
+        if (!now) continue;
+        seen.push(now.what);
+        if (!now.ring) cut.push(`${now.what} shows no ring`);
+        else if (now.cut > 0.5) cut.push(`${now.what} loses ${now.cut} px of its ring to ${now.by}`);
+      }
+    };
+    for (const slide of slides) {
+      await page.locator(`.stage[data-slide="${slide.id}"]`).waitFor();
+      ok(await page.locator(".stage").evaluate(node => !node.classList.contains("is-reading")), `${viewport.width}px: slide ${slides.indexOf(slide) + 1} is on the stage`);
+      await tabThrough(".stage");
+      for (const panel of slide.panels) {
+        const opener = slide.objects.find(object => object.kind === "button" && object.when.some(rule => rule.then.some(action => action.do === "show-panel" && action.panel === panel.id)));
+        await page.locator(`[data-object="${opener.id}"]`).focus();
+        await page.keyboard.press("Enter");
+        await tabThrough(`[data-panel="${panel.id}"]`);
+        await page.keyboard.press("Escape");
+        if (await page.locator(`[data-panel="${panel.id}"]`).isVisible()) await page.locator(`[data-close="${panel.id}"]`).click();
+      }
+      await page.locator("#next").click();
+    }
+    same(cut, [], `${viewport.width}px: the whole ring shows on every control of every slide`);
+    for (const [what, part] of [["the button that checks an answer", 'button "Check my answer"'], ["a card", 'button "Who is affected?'], ["a link in a slide's words", 'a "'], ["a choice", 'input "After the plan is final"'], ["a control in a panel", 'button "Close"']]) {
+      ok(seen.some(entry => entry.startsWith(part)), `${viewport.width}px: the ring of ${what} was looked at (${seen.length} controls)`);
+    }
+    same(problems, [], `${viewport.width}px: focus rings: no errors`);
+    await context.close();
+  }
+}
+
+/** Words that run past their box still open reading view, so nothing is lost or lies over something else. */
+async function overflowChecks(address) {
+  const { context, page, problems } = await open();
+  await page.goto(address);
+  await begin(page);
+  const long = "These words are far too many for the box they were given, so the slide is read as a column instead. ".repeat(12);
+  // The card's words are only a little too long: they would still end inside the slide, but not inside their card.
+  await page.evaluate(({ words, back }) => {
+    const slide = id => window.SLIDE_COURSE.sections.flatMap(section => section.slides).find(entry => entry.id === id);
+    slide("slidehow01").objects.find(object => object.kind === "text").paragraphs[0].runs = [{ text: words }];
+    slide("slidecard1").objects.find(object => object.kind === "cards").cards[0].back = back;
+    slide("slidechoo1").objects.find(object => object.kind === "question").question.prompt = words;
+    slide("slidechal1").objects.find(object => object.kind === "question").question.choices[0].text = words;
+    slide("slidesort1").objects.find(object => object.kind === "question").question.items[0].text = words;
+  }, { words: long, back: "An answer a little too long for a card this small. ".repeat(3).trim() });
+  for (const [id, what] of [["slidehow01", "a text"], ["slidecard1", "a card's back"], ["slidechoo1", "a question"], ["slidechal1", "a choice"], ["slidesort1", "a statement to sort"]]) {
+    await goTo(page, id);
+    await page.waitForFunction(() => document.querySelector(".stage").classList.contains("is-reading"), undefined, { timeout: 3000 }).catch(() => undefined);
+    ok(await page.locator(".stage").evaluate(node => node.classList.contains("is-reading")), `${what} with too many words opens reading view`);
+  }
+  same(problems, [], "too many words: no errors");
+  await context.close();
+
+  // Until the course's own letters arrive the browser shows others, here much wider ones. Words that fit in the course's letters keep the slide.
+  const slow = await open();
+  await slow.page.route("**/sans.woff2", async route => { await new Promise(done => setTimeout(done, 900)); await route.continue(); });
+  await slow.page.route("**/index.html", async route => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace("<html ", '<html data-preview="" data-start="slidelist1" ')
+      .replace("</head>", '<style>@font-face{font-family:Arial;src:local("Liberation Sans"),local("Arial"),local("DejaVu Sans");size-adjust:140%}</style></head>');
+    await route.fulfill({ response, body });
+  });
+  await slow.page.addInitScript(() => {
+    let course;
+    Object.defineProperty(window, "SLIDE_COURSE", { get: () => course, set: value => {
+      const slide = value.sections.flatMap(section => section.slides).find(entry => entry.id === "slidelist1");
+      const text = "Read the plan with a co-worker it affects, and write down what you change before you send it on.";
+      slide.objects = [slide.objects[0], { kind: "text", id: "t15words01", name: "Words", box: { x: 80, y: 144, w: 616, h: 176 }, size: 36, paragraphs: [{ style: "body", runs: [{ text }] }] }];
+      slide.order = slide.objects.map(entry => entry.id);
+      course = value;
+    } });
+  });
+  await slow.page.goto(address, { waitUntil: "commit" });
+  await slow.page.locator('.stage[data-slide="slidelist1"]').waitFor();
+  const wide = await slow.page.evaluate(() => {
+    const stage = document.querySelector(".stage"), words = stage.querySelector(".o-text"), column = stage.classList.contains("is-reading");
+    return { letters: document.fonts.status, past: column ? Infinity : words.scrollHeight - words.clientHeight };
+  });
+  ok(wide.letters === "loading" && wide.past > 2, `before the course's letters arrive the words run past their box (${wide.past} px)`);
+  await slow.page.evaluate(() => document.fonts.ready);
+  await slow.page.waitForTimeout(300);
+  ok(await slow.page.locator(".stage").evaluate(node => !node.classList.contains("is-reading") && node.querySelector(".o-text").scrollHeight <= node.querySelector(".o-text").clientHeight + 2), "once they arrive the words fit, and the slide is still a slide");
+  same(slow.problems, [], "slow letters: no errors");
+  await slow.context.close();
 }
 
 /** Narration: no sound until the learner chooses it; captions under the slide; timed objects follow the sentences. */
@@ -427,7 +949,7 @@ async function webSavingCheck(address) {
   for (let n = 1; n < 4; n++) await page.locator("#next").click();
   await page.locator(`.stage[data-slide="${slides[3].id}"]`).waitFor();
   await page.reload();
-  same(await page.locator(".resume p").innerText(), `Welcome back. Continue at slide 4, ${slides[3].title}.`, "a web copy offers to continue");
+  same(await page.locator(".resume p").innerText(), welcomeBack(slides[3]), "a web copy offers to continue");
   await page.getByRole("button", { name: "Continue" }).click();
   await page.locator(`.stage[data-slide="${slides[3].id}"]`).waitFor();
   await page.locator("#open-contents").click();
@@ -465,7 +987,7 @@ async function scormChecks() {
   same((await kept())["cmi.core.exit"], "suspend", "SCORM: kept on leaving");
   await page.reload();
   const last = main.at(-2);
-  same(await frame().locator(".resume p").innerText(), `Welcome back. Continue at slide ${at(last.id) + 1}, ${last.title}.`, "SCORM: offers to continue");
+  same(await frame().locator(".resume p").innerText(), welcomeBack(last), "SCORM: offers to continue");
   await frame().getByRole("button", { name: "Continue" }).click();
   await goTo(frame(), main.at(-1).id);
   same((await kept())["cmi.core.lesson_status"], "completed", "SCORM: completed with the last main slide, without the extra slide");
@@ -494,6 +1016,11 @@ try {
   await textSizeCheck(`${http}/web/index.html`);
   await accessibilityChecks(`${http}/web/index.html`);
   await practiceChecks(`${http}/web/index.html`);
+  await drawingChecks(`${http}/web/index.html`);
+  await lineChecks(`${http}/web/index.html`);
+  await practiceLookChecks(`${http}/web/index.html`);
+  await ringChecks(`${http}/web/index.html`);
+  await overflowChecks(`${http}/web/index.html`);
   await narrationChecks("file", `${fileUrl}/web/index.html`);
   await narrationChecks("http", `${http}/web/index.html`);
   await webSavingCheck(`${http}/web/index.html`);

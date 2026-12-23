@@ -11,7 +11,7 @@
  */
 import { WORDS } from "./builder-words.ts";
 import { DESIGNS } from "./designs.ts";
-import { BACKGROUND, contrast, minimumContrast, PLAYER, SWATCH, TEXT_UNITS, type Swatch } from "./look.ts";
+import { BACKGROUND, contrast, minimumContrast, PLAYER, SWATCH, TEXT_UNITS, TITLE_BAR, type Swatch } from "./look.ts";
 import { automaticOrder, orderDistance, panelsOpenedBy, type MediaLookup } from "./reading-order.ts";
 import type { Action, MediaItem, Narration, Panel, Paragraph, Slide, SlideCourse, SlideObject } from "./schema.ts";
 
@@ -308,6 +308,9 @@ function contrastItems(slide: Slide, panel: Panel | null): ContrastFound[] {
     : { fill: background.fill, text: background.text, heading: background.heading, link: background.link };
   const objects = panel ? panel.objects : slide.objects;
   const barred = !panel && (DESIGNS[slide.design].title === "green-bar" || DESIGNS[slide.design].title === "navy-bar");
+  // A title bar is a filled backdrop too: words set over it are checked against the bar's colour.
+  const barFill = !barred ? null : DESIGNS[slide.design].title === "green-bar" ? TITLE_BAR.green.fill : TITLE_BAR.navy.fill;
+  const fillOf = (entry: SlideObject): string | null => (entry.kind === "shape" && entry.fill ? SWATCH[entry.fill as Swatch].hex : entry.kind === "title" && barFill ? barFill : null);
 
   objects.forEach((object, index) => {
     if (object.kind !== "text" && object.kind !== "shape" && object.kind !== "title") return;
@@ -322,7 +325,7 @@ function contrastItems(slide: Slide, panel: Panel | null): ContrastFound[] {
       colours = { fill: swatch.hex, text: swatch.text, heading: swatch.text, link: container.link };
       on = C.onShape(swatch.name);
     } else {
-      const under = behind.find(entry => (entry.kind === "shape" && entry.fill) || entry.kind === "picture" ? overlap(entry.box, object.box) >= area * 0.5 : false)
+      const under = behind.find(entry => fillOf(entry) || entry.kind === "picture" ? overlap(entry.box, object.box) >= area * 0.5 : false)
         ?? behind.find(entry => entry.kind === "picture" && overlap(entry.box, object.box) >= area * 0.1);
       if (under?.kind === "picture") {
         found.push({ kind: "contrast-by-eye", object, field: "x", words: C.overPicture(object.name, under.name) });
@@ -332,6 +335,9 @@ function contrastItems(slide: Slide, panel: Panel | null): ContrastFound[] {
         const swatch = SWATCH[under.fill as Swatch];
         colours = { ...container, fill: swatch.hex };
         on = C.onShape(swatch.name);
+      } else if (under?.kind === "title" && barFill) {
+        colours = { ...container, fill: barFill };
+        on = C.onTitleBar;
       }
     }
     if (colours.fill === container.fill && colours.text === container.text) return;
@@ -341,7 +347,7 @@ function contrastItems(slide: Slide, panel: Panel | null): ContrastFound[] {
     if (object.kind === "title") pairs.push({ colour: colours.heading, large: true, what: C.kinds.title });
     else for (const paragraph of object.paragraphs ?? []) {
       const units = paragraph.style === "heading" ? TEXT_UNITS.heading : paragraph.style === "subheading" ? TEXT_UNITS.subheading : paragraph.style === "quote" ? TEXT_UNITS.large
-        : object.kind === "text" && typeof object.size === "number" ? object.size : object.kind === "text" && object.size === "large" ? TEXT_UNITS.large : TEXT_UNITS.body;
+        : typeof object.size === "number" ? object.size : object.size === "large" ? TEXT_UNITS.large : TEXT_UNITS.body;
       const heading = paragraph.style === "heading" || paragraph.style === "subheading";
       pairs.push({ colour: heading ? colours.heading : colours.text, large: heading || units >= LARGE_UNITS, what: heading ? C.kinds.heading : C.kinds.words });
       if (paragraph.runs.some(run => run.href)) pairs.push({ colour: colours.link, large: units >= LARGE_UNITS, what: C.kinds.link });

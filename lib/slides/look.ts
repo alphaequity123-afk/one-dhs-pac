@@ -13,16 +13,22 @@ export { contrast, luminance } from "../courses/builder/look.ts";
 /** The stage every slide is laid out on, in design units. The player scales it; positions never change. */
 export const STAGE = { width: 1280, height: 720 } as const;
 
-/** The widest the stage is drawn, in CSS pixels. */
-export const STAGE_MAX_PX = 1024;
+/**
+ * The widest the stage is drawn, in CSS pixels. Below this the player gives the stage the width the window's height
+ * leaves for it, so the slide and its controls show together.
+ */
+export const STAGE_MAX_PX = 1920;
 /**
  * Below this stage width, in CSS pixels, the player shows reading view: here the smallest text (24 units) would fall
  * below 16 pixels.
  */
 export const READING_VIEW_BELOW_PX = 854;
 
-/** Text sizes in design units. Nothing is smaller than `minimum`. Text never shrinks to fit its box. */
-export const TEXT_UNITS = { title: 56, heading: 48, subheading: 36, large: 32, body: 28, minimum: 24, maximum: 96 } as const;
+/**
+ * Text sizes in design units. Nothing is smaller than `minimum`, and text never shrinks to fit its box. `maximum` is a
+ * third of the slide's height: a figure that is the slide's one point, such as a step's number or a share.
+ */
+export const TEXT_UNITS = { title: 48, heading: 48, subheading: 36, large: 32, body: 28, minimum: 24, maximum: 240 } as const;
 /** Reading view sizes text in rem, so it follows the browser's own text size. */
 export const READING_REM = { title: 2.25, heading: 1.75, subheading: 1.4, large: 1.25, body: 1.125 } as const;
 
@@ -76,6 +82,8 @@ export const TITLE_BAR = {
 /** The player's own colours around the slide. */
 export const PLAYER = {
   text: "#243f52", heading: "#003865", muted: "#486277", link: "#005b90", line: "#cfdee8", pale: "#f3f8fb",
+  /** The page around the stage: a quiet tint, so the white slide reads as a sheet. */
+  backdrop: "#e9eff4",
   focus: "#036fa5", focusOnDark: "#a2dc51", notice: "#fff6e5",
 } as const;
 
@@ -101,6 +109,9 @@ export function textPairs(): { where: string; text: string; fill: string; ratio:
   pairs.push({ where: "the lime rule on navy", text: TITLE_BAR.navy.rule, fill: TITLE_BAR.navy.fill });
   pairs.push({ where: "muted words in the player", text: PLAYER.muted, fill: "#ffffff" });
   pairs.push({ where: "links in the player", text: PLAYER.link, fill: "#ffffff" });
+  pairs.push({ where: "words on the player's backdrop", text: PLAYER.text, fill: PLAYER.backdrop });
+  pairs.push({ where: "muted words on the player's backdrop", text: PLAYER.muted, fill: PLAYER.backdrop });
+  pairs.push({ where: "links on the player's backdrop", text: PLAYER.link, fill: PLAYER.backdrop });
   return pairs.map(pair => ({ ...pair, ratio: Math.round(contrast(pair.text, pair.fill) * 100) / 100 }));
 }
 

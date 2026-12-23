@@ -1,0 +1,333 @@
+{
+ "lesson": 13,
+ "title": "Bringing It Together, and Repairing a Miss",
+ "slides": [
+  {
+   "id": "L13-S01",
+   "kind": "title",
+   "title": "Bringing It Together, and Repairing a Miss",
+   "on_screen": [
+    "Lesson 13",
+    "A plain conclusion that states its limits",
+    "Name the miss. Restore access. Fix the process."
+   ],
+   "narration": "An analysis is finished when someone who was not in the room can read it and know what was found, what changed, and what happens next. This lesson brings the six steps together into a plain conclusion that states its limits. You will hear our example team decide where they land and name the risk that is still open. You will also learn what to do when work moved ahead without one. Name the miss, restore access for the people who lost it, and fix the process so it does not happen again. And remember, taking a question to a formal path is the toolkit working, not failing.",
+   "reuse_audio": "intros/lesson-13-intro.mp3",
+   "visual": "Lesson title layout: course navy background, 'Lesson 13' eyebrow and the lesson title in white on the left; lesson-images/lesson-13-4k.jpg (two colleagues at a table, one pointing to a printed chart while the other takes notes beside a laptop) fills the right half.",
+   "note": "Narration is the lesson's spoken introduction (Rise block 1 audio, lesson-13-intro.mp3) and uses the Rise transcript wording exactly. The recorded audio is reused as it is: the intro's own text file differs only in two commas and a capital letter, which cannot be heard.",
+   "source_blocks": [
+    1
+   ]
+  },
+  {
+   "id": "L13-S02",
+   "kind": "photo",
+   "title": "Bringing It All Together: Finishing Strong and Repairing What’s Missed",
+   "on_screen": [
+    "Make your work understandable, actionable and ready for the next person",
+    "Be honest about what was missed",
+    "Take action to repair it"
+   ],
+   "narration": "Concluding your equity analysis is more than just checking a box—it’s about making your work understandable, actionable, and ready for the next person to pick up. A strong finish means you’ve not only addressed what you set out to do, but you’ve also created a path for continuous improvement. Real equity work means being honest about what was missed and taking action to repair it, so that every step forward is meaningful and lasting.",
+   "visual": "Full-width photo lesson-images/wide/lesson-13-wide.jpg across the top two-thirds; title and the three points on a white band below. Alt text: \"Two colleagues plan next steps together at a table.\"",
+   "note": "Rise block 3 image: lesson-13-wide.jpg, alt text \"Two colleagues plan next steps together at a table.\" (the photo set's ALT-TEXT.md describes the same picture as \"Two colleagues agree on next steps over a printed chart.\"; the Rise alt text is kept here).",
+   "source_blocks": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "L13-S03",
+   "kind": "content",
+   "title": "In This Lesson",
+   "on_screen": [
+    "1. Write clear, actionable conclusions",
+    "2. Identify and address analysis gaps",
+    "3. Take corrective action for missed equity",
+    "4. Foster continuous improvement"
+   ],
+   "narration": "This lesson will guide you through essential skills for effective analysis and improvement in your work. You will gain practical strategies to enhance your conclusions, address gaps, and promote ongoing growth. Write clear, actionable conclusions to ensure your findings are easily understood and can be implemented. Identify and address analysis gaps to strengthen the accuracy and completeness of your work. Take corrective action for missed equity to ensure fairness and inclusivity in your processes. Foster continuous improvement by regularly evaluating and refining your methods and outcomes.",
+   "visual": "Plain designed layout: four numbered rows on a light background, each number in a navy circle, revealed in turn as it is spoken.",
+   "note": "Rise block 5 is a numbered list (1 to 4); the numbers are shown on screen and not spoken. Full item wording is in the narration.",
+   "source_blocks": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "L13-S04",
+   "kind": "content",
+   "title": "When Is an Analysis Finished?",
+   "on_screen": [
+    "Someone who wasn’t involved can understand it",
+    "What was found, what changed, what happens next",
+    "Plain and honest: results, uncertainties, next steps"
+   ],
+   "narration": "An equity analysis is truly finished when someone who wasn’t involved can read it and clearly understand what was found, what changed, and what happens next. Your conclusion should be plain and honest, stating not only the results but also any uncertainties and the next steps. This clarity ensures your work is useful, transparent, and ready for others to build on.",
+   "visual": "Plain designed layout: a single page icon on the left labelled 'Your conclusion', with the three points beside it on a pale background.",
+   "source_blocks": [
+    6
+   ]
+  },
+  {
+   "id": "L13-S05",
+   "kind": "content",
+   "title": "What makes a strong conclusion?",
+   "on_screen": [
+    "State what the analysis shows",
+    "Describe what changed as a result",
+    "Acknowledge what’s still uncertain",
+    "Name who acts next and what will happen"
+   ],
+   "narration": "What makes a strong conclusion? State what the analysis shows. Summarize the key findings of your analysis in clear, plain language. Avoid jargon or vague statements—focus on what the evidence and engagement revealed about benefits, burdens, and impacts. Describe what changed as a result. Detail how your proposal was improved or adjusted based on what you learned. This could include changes to access, timelines, staffing, or any other aspect that was modified to address equity concerns. Acknowledge what’s still uncertain. Be open about any unresolved risks, gaps, or questions. Naming uncertainties builds trust and helps others know where to focus future efforts. Name who acts next and what will happen. Assign clear responsibility for next steps, including who will follow up and when. This ensures accountability and keeps the work moving forward.",
+   "visual": "Plain designed layout: four stacked panels, one per element, each title in navy; each panel highlights in turn as it is spoken.",
+   "note": "Rise block 7 line \"Expand each point below to learn more about the essential elements of a strong conclusion in your analysis or proposal.\" introduced the accordion. In the slide version every point is shown and spoken, so that line is kept here in the note rather than spoken.",
+   "source_blocks": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "L13-S06",
+   "kind": "content",
+   "title": "When a Miss Occurs",
+   "on_screen": [
+    "Formal paths can still have errors or missed steps",
+    "Restore access and correct the process",
+    "Repeated errors may call for a wider review"
+   ],
+   "narration": "In conclusion, while formal paths are integral to the Toolkit's operation, their effectiveness is limited by the potential for errors or missed steps. When a miss occurs, it is essential to restore access and correct the process to ensure smooth workflow. However, these solutions may not address underlying systemic issues, and repeated errors could indicate the need for a more comprehensive review of the Toolkit's procedures.",
+   "visual": "Plain designed callout: full-width soft navy panel with the three points in large white type, generous space around them.",
+   "note": "Rise block 9 is an impact statement (callout). Full wording is spoken and kept in the transcript.",
+   "source_blocks": [
+    9
+   ]
+  },
+  {
+   "id": "L13-S07",
+   "kind": "content",
+   "title": "Bringing Analysis Together",
+   "on_screen": [
+    "Write a plain-language summary",
+    "State what changed as a result",
+    "List uncertainties and open risks"
+   ],
+   "narration": "It’s time to synthesize your findings and ensure nothing important is left unresolved. Use these steps to finish strong and repair any misses. Write a plain-language summary. Summarize what the analysis found, focusing on clarity and honesty. Make sure anyone can understand the main points without extra explanation. State what changed as a result. Clearly describe the adjustments made to your proposal based on your analysis. This shows how equity considerations shaped the final plan. List uncertainties and open risks. Identify any remaining questions, risks, or issues that haven’t been fully resolved. Transparency here helps guide future work.",
+   "visual": "Plain designed process layout: a horizontal path of six numbered stops across the slide; stops 1 to 3 light up in turn as each is spoken, stops 4 to 6 stay dimmed for the next slide.",
+   "note": "Rise block 10 is a process: an opening card (\"Bringing Analysis Together\": its title is the slide title on screen and its description is spoken here), six steps (this slide and the next) and a closing card (\"Ready for Continuous Improvement\", on the next slide). The Rise text lists the closing card second; it is placed after the six steps here, as the process shows it.",
+   "source_blocks": [
+    10
+   ]
+  },
+  {
+   "id": "L13-S08",
+   "kind": "content",
+   "title": "Bringing Analysis Together",
+   "on_screen": [
+    "Name who is responsible for next steps",
+    "Take corrective action if a miss is found",
+    "Communicate the conclusion and next steps",
+    "Ready for Continuous Improvement"
+   ],
+   "narration": "Name who is responsible for next steps. Assign specific roles and deadlines for follow-up actions. Accountability ensures that outstanding issues are addressed. Take corrective action if a miss is found. If you discover something was missed, act immediately: name the miss, identify the affected groups, restore access if needed, revise the proposal or timeline, assign follow-up roles, and update templates or processes to prevent it from happening again. Communicate the conclusion and next steps. Share your summary and action plan with all stakeholders, especially those affected by the proposal. Clear communication closes the loop and builds trust. By following these steps, you ensure your analysis is complete, actionable, and sets the stage for ongoing equity improvements.",
+   "visual": "Same six-stop path as the previous slide; stops 4 to 6 light up in turn as each is spoken, stops 1 to 3 shown as already covered. When the closing line is spoken, the whole path turns navy and the last on-screen line, 'Ready for Continuous Improvement', appears at the end of the path.",
+   "note": "Continues Rise block 10: steps 4 to 6, then the closing card \"Ready for Continuous Improvement\" (its title on screen, its description spoken).",
+   "source_blocks": [
+    10
+   ]
+  },
+  {
+   "id": "L13-S09",
+   "kind": "content",
+   "title": "How to Repair a Miss: Step-by-Step Guidance",
+   "on_screen": [
+    "Name the miss",
+    "Name the affected groups",
+    "Restore access now if people lost it"
+   ],
+   "narration": "When a mistake or oversight occurs, it's important to address it transparently and take concrete steps to repair the harm. Follow these steps to ensure effective and equitable repair. Name the miss. Be direct about what was overlooked or done too late. Avoid minimizing or hiding the issue—clarity is the first step to repair. Name the affected groups. Specify exactly who was impacted by the miss. This ensures that those most affected are centered in the repair process. Restore access now if people lost it. Take immediate action to correct harm. If access or opportunity was lost, restore it as quickly as possible before moving on.",
+   "visual": "Plain designed layout: six numbered repair steps in two rows of three; steps 1 to 3 highlight in turn as each is spoken, steps 4 to 6 stay dimmed for the next slide.",
+   "note": "Rise block 12 is an accordion of six repair steps, split across this slide and the next. Every step is shown and spoken.",
+   "source_blocks": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "L13-S10",
+   "kind": "content",
+   "title": "How to Repair a Miss: Step-by-Step Guidance",
+   "on_screen": [
+    "Change the proposal or the date",
+    "Assign roles and dates for follow-up",
+    "Fix the template or process so it doesn’t happen again"
+   ],
+   "narration": "Here are the last three steps. Change the proposal or the date. Adjust your plan to make it real and equitable. This could mean changing the proposal itself or revising the timeline to allow for proper implementation. Assign roles and dates for follow-up. Make sure someone is responsible for each follow-up action, with clear deadlines. Accountability is key to making repairs stick. Fix the template or process so it doesn’t happen again. Update your templates, checklists, or processes to prevent the same miss in the future. Learning from mistakes strengthens future equity work.",
+   "visual": "Same six-step layout as the previous slide; steps 4 to 6 highlight in turn as each is spoken, steps 1 to 3 shown as already covered.",
+   "note": "Continues Rise block 12 (accordion items 4 to 6). The short lead-in \"Here are the last three steps.\" is the only added spoken line.",
+   "source_blocks": [
+    12
+   ]
+  },
+  {
+   "id": "L13-S11",
+   "kind": "practice",
+   "title": "Test your knowledge: Conclusion and repair essentials",
+   "on_screen": [
+    "Optional practice",
+    "Select a card to turn it over."
+   ],
+   "narration": "Review these key points about writing conclusions and handling follow-up after a miss. Test your understanding with these flashcards.",
+   "practice": {
+    "type": "flip cards",
+    "prompt": "Review these key points about writing conclusions and handling follow-up after a miss. Test your understanding with these flashcards.",
+    "items": [
+     "A strong conclusion is a slogan.",
+     "What is the first step after a miss?",
+     "Who is responsible for follow-up?"
+    ],
+    "feedback": [
+     "False. A slogan is not a conclusion; you must state what changed and what’s still uncertain.",
+     "Name the miss and the affected groups—then act to restore access and fix the process.",
+     "Assign specific roles and dates for accountability."
+    ]
+   },
+   "visual": "Three flip cards in a row on a light background; front shows the statement or question, back shows the answer.",
+   "note": "Card fronts are in practice.items and card backs in practice.feedback, matched by position. Optional practice: never a gate, no score; learners can move on at any time.",
+   "source_blocks": [
+    13,
+    14
+   ]
+  },
+  {
+   "id": "L13-S12",
+   "kind": "content",
+   "title": "Where Our Example Team Lands",
+   "on_screen": [
+    "Online form and staffed phone path launch in November",
+    "Open risk: evening coverage after July",
+    "First review in December"
+   ],
+   "narration": "Here’s where our example team lands. This is a good conclusion because it clearly summarizes the decisions made, outlines the next steps, and identifies any remaining risks. The program manager confirms the plan to launch both the online form and the staffed phone path in November, acknowledges the open risk regarding evening coverage after July, and sets a timeline for the first review in December. This provides clarity, accountability, and a path forward for the team.",
+   "visual": "Plain designed layout: a light card styled as a short conclusion note, with three small labels down the left (Decision, Open risk, Next review) lined up with the points; each row appears as its part is spoken.",
+   "note": "Rise block 15 explains the example team's conclusion; the following question (next slide) asks what makes it a good conclusion. The short lead-in \"Here’s where our example team lands.\" is the only added spoken line.",
+   "source_blocks": [
+    15
+   ]
+  },
+  {
+   "id": "L13-S13",
+   "kind": "practice",
+   "title": "Check Your Understanding",
+   "on_screen": [
+    "Optional practice",
+    "What makes this a good conclusion?"
+   ],
+   "narration": "What makes this a good conclusion?",
+   "practice": {
+    "type": "multiple choice",
+    "prompt": "What makes this a good conclusion?",
+    "items": [
+     "It’s short.",
+     "It states what’s happening, what changed, what’s still uncertain and who acts next.",
+     "It says the proposal advances equity.",
+     "It lists every group affected."
+    ],
+    "feedback": [
+     "While being concise is helpful, the content and clarity of the conclusion are more important than just its length.",
+     "A good conclusion clearly summarizes the situation, changes, uncertainties, and next steps, making it actionable for the next person.",
+     "Mentioning equity is valuable if relevant, but it is not the defining feature of a good conclusion in general.",
+     "Listing every group can be useful, but it is not necessary for a good conclusion unless it directly supports the summary and next steps."
+    ]
+   },
+   "visual": "Plain designed question layout: the question at the top, four answer buttons stacked below; the feedback for the chosen answer appears in a panel underneath. The three-row conclusion card from the previous slide sits small at the top left to tie the question to the example.",
+   "note": "The strongest answer is the second choice. Each choice shows its own feedback (matched by position) when selected. Optional practice: never a gate, no score; learners can move on at any time.",
+   "source_blocks": [
+    16
+   ]
+  },
+  {
+   "id": "L13-S14",
+   "kind": "practice",
+   "title": "Sorting Activity: Strong vs. Weak Conclusions",
+   "on_screen": [
+    "Optional practice",
+    "Strong conclusion",
+    "Weak conclusion"
+   ],
+   "narration": "Review each statement and decide if it demonstrates a strong conclusion or a weak one. Focus on whether it clearly states what changed, what’s uncertain, and who acts next.",
+   "practice": {
+    "type": "sorting",
+    "prompt": "Review each statement and decide if it demonstrates a strong conclusion or a weak one. Focus on whether it clearly states what changed, what’s uncertain, and who acts next.",
+    "items": [
+     "States what changed, what’s still uncertain, and who acts next.",
+     "Lists open risks and assigns responsibility for follow-up.",
+     "Names what the analysis found and what happens next.",
+     "Says the proposal advances equity.",
+     "Uses only general language about values."
+    ],
+    "feedback": [
+     "Strong conclusion",
+     "Strong conclusion",
+     "Strong conclusion",
+     "Weak conclusion",
+     "Weak conclusion"
+    ]
+   },
+   "visual": "Two labelled drop areas side by side (Strong conclusion, Weak conclusion) with five statement cards above to drag or select into place. After sorting, the answer key appears as a short list under each area.",
+   "note": "practice.feedback gives the correct group for each statement, matched by position. The Rise paragraph (block 17) listed the answer key as bullets after its instructions: Strong conclusion: States what changed, what’s still uncertain, and who acts next. Lists open risks and assigns responsibility for follow-up. Names what the analysis found and what happens next. Weak conclusion: Says the proposal advances equity. Uses only general language about values. The same statements are the cards, and the key appears after sorting. Rise sorting has no other feedback text. Optional practice: never a gate, no score; learners can move on at any time.",
+   "source_blocks": [
+    17,
+    18
+   ]
+  },
+  {
+   "id": "L13-S15",
+   "kind": "content",
+   "title": "Tips for Continuous Improvement and Learning from Experience",
+   "on_screen": [
+    "End with a Plain Conclusion and Its Limits",
+    "Take Formal Paths When Needed",
+    "Build Learning into Your Process"
+   ],
+   "narration": "Continuous improvement is essential for effective equity work. Here are some practical tips to help you learn from experience and strengthen your processes over time. End with a Plain Conclusion and Its Limits. Be honest about what’s known and what’s still uncertain. This builds trust and helps guide future work by making it clear where attention is needed next. Take Formal Paths When Needed. Sometimes the best outcome of the Toolkit is to escalate to formal civil rights, Tribal consultation, or labor relations processes. Recognize when these are required and act accordingly. Build Learning into Your Process. Document what went wrong and update your templates or checklists. This helps prevent future misses and strengthens your equity work over time.",
+   "visual": "Plain designed layout: three tip cards side by side on a light background, each with a small icon (a page, a signpost, a checklist) and its title in navy; each card highlights as it is spoken.",
+   "note": "Rise block 20 accordion; every tip is shown and spoken.",
+   "source_blocks": [
+    19,
+    20
+   ]
+  },
+  {
+   "id": "L13-S16",
+   "kind": "content",
+   "title": "Restore Access First",
+   "on_screen": [
+    "Don’t ask the people who carried the burden to teach the team about it. Restore their access first."
+   ],
+   "narration": "Don’t ask the people who carried the burden to teach the team about it. Restore their access first.",
+   "visual": "Plain designed callout: full-width soft navy panel with the two sentences in large white type, generous space around them.",
+   "note": "Rise block 21 is an impact statement (callout); its full wording is on screen and spoken.",
+   "source_blocks": [
+    21
+   ]
+  },
+  {
+   "id": "L13-S17",
+   "kind": "summary",
+   "title": "Bringing It Together",
+   "on_screen": [
+    "Summarize the key findings and changes",
+    "State what’s still uncertain",
+    "Name the next steps and who is responsible",
+    "Repair any misses and document the lessons learned"
+   ],
+   "narration": "In conclusion, summarize the key findings from your analysis, highlighting any significant changes or trends that were identified. Clearly state any areas where uncertainty remains and outline the next steps or actions required, specifying who is responsible for them. If any issues or gaps were discovered, promptly follow the repair steps and document the lessons learned to inform future efforts. This approach helps maintain transparency, ensures accountability, and supports continuous improvement in your equity work.",
+   "visual": "Plain summary layout: four short rows on a pale navy panel, each with a small check mark, revealed in turn as spoken.",
+   "note": "Last slide of Lesson 13.",
+   "source_blocks": [
+    22
+   ]
+  }
+ ]
+}

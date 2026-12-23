@@ -12,7 +12,7 @@ how progress is kept. The plan for the whole course platform is in [COURSE-PLATF
 | Opening files saved by an earlier version | `lib/slides/migrate.ts` |
 | The applications a course can be for: their header words and addresses | `lib/slides/applications.ts` |
 | The look: stage, text sizes, colours, the player's style sheet values | `lib/slides/look.ts` |
-| The eight designs and their placeholders | `lib/slides/designs.ts` |
+| The sixteen designs and their placeholders | `lib/slides/designs.ts` |
 | Reading order | `lib/slides/reading-order.ts` |
 | Captions, sentences and timing | `lib/slides/captions.ts` |
 | Words inside a paragraph (bold, italic, links, values) | `lib/slides/inline.ts` |
@@ -78,7 +78,7 @@ A section has an `id`, a `title` (shown in Contents) and at least one slide.
 | `id` | The slide's id. SCORM keeps it as the learner's place. |
 | `number` | Permanent and unique, below `nextNumber`. Saved progress counts viewed slides by this number, so it never changes once given, even when slides move. |
 | `title` | The slide's heading (its `h1`), its Contents entry and part of the window title. |
-| `design` | One of the eight designs. |
+| `design` | One of the sixteen designs. |
 | `background` | `white`, `light` or `navy`. |
 | `extra` | A "go deeper" slide: listed and reachable, but not needed to complete the course. At least one slide is on the main path. |
 | `objects` | The slide's objects, back to front. |
@@ -90,11 +90,12 @@ A section has an `id`, a `title` (shown in Contents) and at least one slide.
 ## The stage
 
 Slides are laid out on a stage 1280 units wide and 720 tall (16:9). Every box is `{ x, y, w, h }` in whole units and
-sits inside the stage. The player draws the stage at most 1024 CSS pixels wide, and every size is in container units,
-so a slide keeps its layout at any width the slide view uses.
+sits inside the stage. The player draws the stage as large as the window's height allows, up to 1920 CSS pixels wide,
+and every size is in container units, so a slide keeps its layout at any width the slide view uses.
 
-Text sizes in units: title 56, heading 48, subheading 36, large 32, body 28, and never below 24. Buttons are at least
-66 units tall, which keeps them at least 44 pixels high on the smallest slide view.
+Text sizes in units: title 48 (64 in the `title` design), heading 48, subheading 36, large 32, body 28, and never below
+24. A figure that is the slide's one point, such as a step's number, can be up to 240, a third of the slide's height.
+Buttons are at least 66 units tall, which keeps them at least 44 pixels high on the smallest slide view.
 
 ## Designs
 
@@ -104,14 +105,27 @@ role; objects with no matching role stay where they are.
 
 | Design | Background | Title | Placeholders |
 | --- | --- | --- | --- |
-| `title` | navy | large | title, subtitle |
+| `title` | navy | large, with a short rule under it | title, subtitle |
+| `opener` | navy | under the photograph, with a short lime rule | picture (across the slide), title, subtitle |
 | `title-and-text` | white | green bar | title, body |
 | `text-and-picture` | white | green bar | title, body (left), picture (right) |
+| `text-and-photo` | white | green bar over the words only | title, body (left), picture (the right half, as tall as the slide) |
+| `words-on-navy` | white | green bar | title, body (white words on a navy field at the left), picture (the rest of the slide) |
+| `photo-and-list` | light | green bar | title, picture (the left third, down to the slide's foot), body (a ruled list) |
+| `photo-across` | white | green bar | title, picture (across the slide), body (on a navy field under it) |
+| `two-halves` | white | green bar | title, body (on navy), second (on light blue) |
+| `key-point` | white | green bar | title, body (one large point on navy), second (a ruled list on light blue) |
+| `statement` | navy | at the top, with a short lime rule | title, body (one sentence, 72 units) |
 | `picture-with-caption` | white | green bar | title, picture, caption |
 | `two-columns` | white | green bar | title, body, second |
-| `practice` | white | green bar | title, question; the player adds "Practice (optional)" |
+| `practice` | light | green bar | title, and a question or cards on all of the slide under it; the player adds "Optional practice" at the end of the bar |
 | `summary` | light | navy bar with a lime rule | title, body |
 | `blank` | white | hidden (the heading is still there for screen readers) | none |
+
+The designs from `words-on-navy` to `statement` are for slides with few words. Their fields of colour and photographs
+run from the title bar to the slide's edges, so such a slide is never a bare page. A field is a shape with words: when
+a slide takes one of these designs its words move onto the field, and when it leaves they come off again as a text. A
+size or ruled rows that came with the design go with it; ones the author chose stay.
 
 ## Objects
 
@@ -133,14 +147,36 @@ The kinds:
 
 - **`title`**: draws `slide.title` as the slide's `h1`. At most one on a slide, never in a panel. A slide with no
   title object still has its heading: it is visually hidden in slide view and shown in reading view.
-- **`text`**: `paragraphs`, with `size` (`body`, `large`, or a number from 24 to 96) and `align` (`start` or `center`).
+- **`text`**: `paragraphs`, with `size` (`body`, `large`, or a number from 24 to 240) and `align` (`start` or `center`).
+  From 36 units words take the colour of a heading and its closer lines, and from 72 units the lines are closer still.
+  The player chooses where a title, a text, a button's label, a card and an answer break, without adding a line: after a
+  comma or before "and" and not after "the", lines of about one length, and no word left alone at the end where it can.
+  It never parts a short word at its hyphen or a name from its number ("Step 1"). The words themselves are not changed,
+  and reading view leaves its lines to the browser.
+  `"ruled": true` makes a ruled list of it: its paragraphs and rows fill the height of the box, with the same room
+  around the words of each and a thin line between them; a bulleted row has a square mark and a numbered row a large
+  number. Where two ruled lists stand side by side (the same `y` and `h`), their rows are of one height and their words
+  start at one height, so both read across. `start` (1 to 999) is the number the first numbered row carries, for a list
+  that goes on from the slide before. `"marks": "box"` puts an open box before each bulleted row in place of the
+  square, for a list of things to do.
 - **`shape`**: `shape` (`rectangle`, `rounded`, `circle`, `line`, `arrow`), `fill` and `outline` from the swatches,
-  `description`, and optional `paragraphs`. A shape with no words and no description is decorative.
+  `description`, and optional `paragraphs` with a `size`, `align`, `ruled`, `start` and `marks` like a text's. The
+  words, lines and marks take the colours that suit the fill. A rectangle that runs to the slide's left or right edge
+  keeps its words in line with the title, 80 units in. A shape with no words and no description is decorative.
+  `stroke` (1 to 16 units) is how thick the outline is drawn, or a line, or an arrow's shaft; without it an outline is
+  4 units and a line or an arrow fills its box. `"dashed": true` dashes the outline or the line: something missing, or
+  still to come. `direction` (`right`, `left`, `up`, `down`) turns an arrow. A shape less than 96 units across or high
+  is a mark: its words sit in its middle. In reading view a drawing is not drawn: its description takes its place, in
+  words.
 - **`picture`**: `media`, `fit` (`fill` or `fit`), `focus` (the part kept in view when trimmed, such as `"50% 20%"`),
   `alt`, or `decorative`. Without its own `alt`, a picture uses its media item's description.
-- **`button`**: `label`, `style` (`primary` or `secondary`), and `when`, its action rules.
+- **`button`**: `label`, `style` (`primary` or `secondary`), and `when`, its action rules. A button 110 units or more
+  high is a place to press: its label is set large, at its left.
 - **`cards`**: reveal cards. `prompt` and two to eight `cards`, each with a `front` and a `back`. Each card is a button
-  that shows its back in place and can be turned back.
+  as large as the card. Pressing it turns the card over, in its own place, and pressing it again turns it back; with
+  less movement asked for, it changes sides at once. The words on both sides are set as large as every card has room
+  for. Cards stand in a row, or in two rows when there are more than four; in a low box they stand in the columns that
+  leave their words most room.
 - **`question`**: a practice question (see "Practice").
 - **`video`**: `media`, and an optional `poster` picture. Its captions come from the media item.
 
@@ -210,6 +246,18 @@ Practice is always optional. Nothing is scored, nothing is locked, and Next is a
 
 "Check my answer" shows each choice's feedback in place, under the choice. "Show the answer" shows what fits. The
 learner's answers are never saved and never sent.
+
+What is asked is on navy, the answers are on light blue, and what is chosen turns navy. On the slide, a question 880
+units or more wide has two layouts:
+
+- A `choose-one` or `choose-all` question stands beside its answers, with its buttons under it. The answers share the
+  height, and feedback opens inside the row it is about.
+- A `sort` is a table: a row for each statement, a column for each group, and one round button where they meet. After
+  "Check my answer" the places say "Fits", "Does not fit" and "Belongs here".
+
+A narrower question, and every question in reading view, is one column. The player sets the words as large as they fit
+with the longest feedback open, never below 24 units, so checking an answer moves nothing and keeps the slide in view.
+A question with more words than that opens in reading view, and the builder's check says so.
 
 ## Narration
 
@@ -297,7 +345,7 @@ leaves the field out, so its file opens in every copy.
 One page draws one slide at a time, from `window.SLIDE_COURSE` (the learner's copy: no author notes, no "say as"
 words, every file's address the one the page can load). The same page and the same objects serve two views:
 
-- **Slide view:** the 16:9 stage, at most 1024 CSS pixels wide.
+- **Slide view:** the 16:9 stage, as large as the window's height allows, up to 1920 CSS pixels wide.
 - **Reading view:** one column, objects in reading order, text at least 16 pixels. It opens when the space is
   narrower than 854 pixels, when the learner chooses it, when text is set above 100% in Settings, or when a slide's
   words would not fit the stage.
