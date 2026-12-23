@@ -43,7 +43,9 @@ modules.forEach((m, i) => {
     course.quiz(name, said, q.question, q.options.map(o => ({ text: o.text, feedback: o.feedback, fits: o.correct === true })));
     expected.push(q.question, ...(q.scenario ? [q.scenario] : []), ...q.options.flatMap(o => [o.text, o.feedback]));
   };
-  if (i > 0) p.recall.forEach((q, k) => quiz(p.recall.length > 1 ? `Part ${i + 1}, recall ${k + 1}` : "Recall", [], q));
+  /** As on the pages: a lesson opens with the questions of the part before it, and the last part's own close the course. */
+  const recall = part => practice.find(entry => entry.id === modules[part - 1].id).recall.forEach((q, k, all) => quiz(`Recall from part ${part}${all.length > 1 ? `, question ${k + 1}` : ""}`, [], q));
+  if (i > 0) recall(i);
   for (const s of m.sections) {
     course.prose(s.title, s.paragraphs.map(String), { pictures: look });
     expected.push(s.title, ...s.paragraphs.map(String));
@@ -64,6 +66,7 @@ modules.forEach((m, i) => {
   course.statement(`Part ${i + 1}: Bring it into your work`, m.practice.reflection, picks(m.practice.reflection, { most: 2, room: 34 }));
   expected.push(m.practice.reflection);
   const next = modules[i + 1];
+  if (!next) recall(i + 1);
   course.menu(next ? `Part ${i + 1} finished` : "You’ve reached the end", [next ? `Next: ${next.title}` : "Return to the nine lessons"], [[next ? `Next: ${next.title}` : "Return to the nine lessons", next ? course.idOf(i + 3, 1) : course.idOf(1, 2)], ...(next ? [["The nine lessons", course.idOf(1, 2)]] : [["Return to the first slide", course.idOf(1, 1)]])]);
   if (!next) { course.links("Sources and further guidance", ["Use the current procedures applicable to your role and program when taking action."], SOURCES); expected.push(...SOURCES.map(s => s.label)); }
 });

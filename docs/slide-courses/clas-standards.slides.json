@@ -14,7 +14,7 @@
   },
   "look": "dhs-1",
   "resume": "offer",
-  "nextNumber": 398,
+  "nextNumber": 400,
   "values": [],
   "sections": [
    {
@@ -5708,7 +5708,7 @@
      {
       "id": "l03s02sl",
       "number": 51,
-      "title": "Part 2, recall 1",
+      "title": "Recall from part 1, question 1",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -5737,23 +5737,23 @@
         "role": "question",
         "question": {
          "type": "choose-one",
-         "prompt": "Part 2 asked you to write three things about your work example. Which set is right?",
+         "prompt": "In part 1, what did the lesson ask you to describe first about your work example?",
          "choices": [
           {
            "id": "l03s02q002",
-           "text": "One observation, one assumption to set aside, and one respectful question.",
+           "text": "The organization’s purpose and, separately, what the person receiving it needs to be able to do.",
            "fits": true,
-           "feedback": "Yes. Then identify an appropriate way to get the answer within your role, without guessing."
+           "feedback": "Right. Those are two different questions. The purpose might be to schedule a meeting; the person’s task is to understand why it matters, weigh choices, arrange support and respond."
           },
           {
            "id": "l03s02q003",
-           "text": "The person’s culture, their likely preference, and the rule that follows from it.",
-           "feedback": "The lesson warned against turning general information about a community into a rule about an individual. Ask instead."
+           "text": "Every culture and language of the people you serve.",
+           "feedback": "The lesson said you do not need to know every culture to begin. Start with one example and the person’s task, then ask respectfully."
           },
           {
            "id": "l03s02q004",
-           "text": "The deadline, the penalty and the reminder schedule.",
-           "feedback": "Requirements still matter, but the task was to notice barriers and ask without assumptions, not to tighten enforcement."
+           "text": "Who exactly did not respond to it, and why.",
+           "feedback": "Learning notes stay free of personal details, and the lesson says a response pattern does not tell you why anyone did not respond. Describe the task and intended experience instead."
           }
          ]
         }
@@ -5761,13 +5761,13 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Part 2 asked you to write three things about your work example. Which set is right?\n\nOne observation, one assumption to set aside, and one respectful question.\n\nThe person’s culture, their likely preference, and the rule that follows from it.\n\nThe deadline, the penalty and the reminder schedule."
+       "script": "In part 1, what did the lesson ask you to describe first about your work example?\n\nThe organization’s purpose and, separately, what the person receiving it needs to be able to do.\n\nEvery culture and language of the people you serve.\n\nWho exactly did not respond to it, and why."
       }
      },
      {
       "id": "l03s03sl",
       "number": 52,
-      "title": "Part 2, recall 2",
+      "title": "Recall from part 1, question 2",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -5796,23 +5796,23 @@
         "role": "question",
         "question": {
          "type": "choose-one",
-         "prompt": "Someone has not returned a form. Which opening did part 2 recommend?",
+         "prompt": "Several people have not responded to the sample notice. Which starting point did part 1 recommend?",
          "choices": [
           {
            "id": "l03s03q002",
-           "text": "Ask why they failed to return the form.",
-           "feedback": "That asks the person to defend their behavior. The lesson preferred an opening that gives information and leaves room for an explanation."
+           "text": "Send the same notice more often until responses improve.",
+           "feedback": "Repeating an unclear message can repeat the same barrier. Understand the experience first; a reminder may come later."
           },
           {
            "id": "l03s03q003",
-           "text": "Explain the form’s purpose, ask whether they received it, and offer help finding a usable way to respond.",
+           "text": "Examine how people receive, understand and use the notice, without assuming why anyone did not respond.",
            "fits": true,
-           "feedback": "Right. It provides information, checks delivery and offers support, while keeping any requirement clear."
+           "feedback": "Yes. A reasonable inquiry comes first, then an appropriate change, then a check on what happened."
           },
           {
            "id": "l03s03q004",
-           "text": "Assume the form was too hard and send an easier version.",
-           "feedback": "That is still an interpretation. Until you ask, you do not know whether delivery, timing, format or something else was the barrier."
+           "text": "Treat the silence as a sign that people are not interested.",
+           "feedback": "A response pattern does not tell you anyone’s motivation. Language, format, timing or delivery could all be involved."
           }
          ]
         }
@@ -5820,7 +5820,7 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Someone has not returned a form. Which opening did part 2 recommend?\n\nAsk why they failed to return the form.\n\nExplain the form’s purpose, ask whether they received it, and offer help finding a usable way to respond.\n\nAssume the form was too hard and send an easier version."
+       "script": "Several people have not responded to the sample notice. Which starting point did part 1 recommend?\n\nSend the same notice more often until responses improve.\n\nExamine how people receive, understand and use the notice, without assuming why anyone did not respond.\n\nTreat the silence as a sign that people are not interested."
       }
      },
      {
@@ -9917,7 +9917,7 @@
      {
       "id": "l04s02sl",
       "number": 94,
-      "title": "Part 3, recall 1",
+      "title": "Recall from part 2, question 1",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -9946,23 +9946,23 @@
         "role": "question",
         "question": {
          "type": "choose-one",
-         "prompt": "An assistance request was sent, but nobody has confirmed the arrangement. What did part 3 say should happen?",
+         "prompt": "Part 2 asked you to write three things about your work example. Which set is right?",
          "choices": [
           {
            "id": "l04s02q002",
-           "text": "Assume it is handled; the usual address always responds.",
-           "feedback": "A sent request is not a confirmed arrangement. Someone needs to own the follow-through and a backup if it fails."
+           "text": "One observation, one assumption to set aside, and one respectful question.",
+           "fits": true,
+           "feedback": "Yes. Then identify an appropriate way to get the answer within your role, without guessing."
           },
           {
            "id": "l04s02q003",
-           "text": "Check it through the approved process, tell the person what will happen, and escalate if needed.",
-           "fits": true,
-           "feedback": "Right. Confirm, communicate, escalate: that keeps the person informed without promising something outside your authority."
+           "text": "The person’s culture, their likely preference, and the rule that follows from it.",
+           "feedback": "The lesson warned against turning general information about a community into a rule about an individual. Ask instead."
           },
           {
            "id": "l04s02q004",
-           "text": "Plan to ask a family member to interpret if nobody arrives.",
-           "feedback": "A chosen support person and a qualified interpreter have different roles. Follow the applicable requirements rather than improvising."
+           "text": "The deadline, the penalty and the reminder schedule.",
+           "feedback": "Requirements still matter, but the task was to notice barriers and ask without assumptions, not to tighten enforcement."
           }
          ]
         }
@@ -9970,13 +9970,13 @@
       ],
       "panels": [],
       "narration": {
-       "script": "An assistance request was sent, but nobody has confirmed the arrangement. What did part 3 say should happen?\n\nAssume it is handled; the usual address always responds.\n\nCheck it through the approved process, tell the person what will happen, and escalate if needed.\n\nPlan to ask a family member to interpret if nobody arrives."
+       "script": "Part 2 asked you to write three things about your work example. Which set is right?\n\nOne observation, one assumption to set aside, and one respectful question.\n\nThe person’s culture, their likely preference, and the rule that follows from it.\n\nThe deadline, the penalty and the reminder schedule."
       }
      },
      {
       "id": "l04s03sl",
       "number": 95,
-      "title": "Part 3, recall 2",
+      "title": "Recall from part 2, question 2",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -10005,23 +10005,23 @@
         "role": "question",
         "question": {
          "type": "choose-one",
-         "prompt": "What did part 3 say about checking whether the person understood the next step?",
+         "prompt": "Someone has not returned a form. Which opening did part 2 recommend?",
          "choices": [
           {
            "id": "l04s03q002",
-           "text": "Repeat the same wording more loudly until they confirm.",
-           "feedback": "If the explanation was unclear, try a different way. Repeating the same words louder does not add clarity."
+           "text": "Ask why they failed to return the form.",
+           "feedback": "That asks the person to defend their behavior. The lesson preferred an opening that gives information and leaves room for an explanation."
           },
           {
            "id": "l04s03q003",
-           "text": "Say you want to check your own explanation was clear, then invite them to say what they understand will happen.",
+           "text": "Explain the form’s purpose, ask whether they received it, and offer help finding a usable way to respond.",
            "fits": true,
-           "feedback": "Yes. Framing it as checking your explanation avoids making the person feel tested or blamed."
+           "feedback": "Right. It provides information, checks delivery and offers support, while keeping any requirement clear."
           },
           {
            "id": "l04s03q004",
-           "text": "Skip it, since asking could feel like a test.",
-           "feedback": "Checking understanding matters. The lesson’s point is to do it in a way that does not feel like testing or blaming."
+           "text": "Assume the form was too hard and send an easier version.",
+           "feedback": "That is still an interpretation. Until you ask, you do not know whether delivery, timing, format or something else was the barrier."
           }
          ]
         }
@@ -10029,7 +10029,7 @@
       ],
       "panels": [],
       "narration": {
-       "script": "What did part 3 say about checking whether the person understood the next step?\n\nRepeat the same wording more loudly until they confirm.\n\nSay you want to check your own explanation was clear, then invite them to say what they understand will happen.\n\nSkip it, since asking could feel like a test."
+       "script": "Someone has not returned a form. Which opening did part 2 recommend?\n\nAsk why they failed to return the form.\n\nExplain the form’s purpose, ask whether they received it, and offer help finding a usable way to respond.\n\nAssume the form was too hard and send an easier version."
       }
      },
      {
@@ -14188,7 +14188,7 @@
      {
       "id": "l05s02sl",
       "number": 137,
-      "title": "Part 4, recall 1",
+      "title": "Recall from part 3, question 1",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -14217,23 +14217,23 @@
         "role": "question",
         "question": {
          "type": "choose-one",
-         "prompt": "Part 4 gave five review questions for a piece of information. Which list is right?",
+         "prompt": "An assistance request was sent, but nobody has confirmed the arrangement. What did part 3 say should happen?",
          "choices": [
           {
            "id": "l05s02q002",
-           "text": "Can the person find it, access it, understand it, use it and act on it?",
-           "fits": true,
-           "feedback": "Yes. They are a practical review aid, not a replacement for technical accessibility testing or translation review."
+           "text": "Assume it is handled; the usual address always responds.",
+           "feedback": "A sent request is not a confirmed arrangement. Someone needs to own the follow-through and a backup if it fails."
           },
           {
            "id": "l05s02q003",
-           "text": "Print it, post it, mail it, email it, text it.",
-           "feedback": "Channels matter, but the five questions are about the person’s experience of the information, not how it is distributed."
+           "text": "Check it through the approved process, tell the person what will happen, and escalate if needed.",
+           "fits": true,
+           "feedback": "Right. Confirm, communicate, escalate: that keeps the person informed without promising something outside your authority."
           },
           {
            "id": "l05s02q004",
-           "text": "Shorten it, simplify it, translate it, approve it, send it.",
-           "feedback": "Some of those may be steps you take, but the lesson’s five questions are about what the person can do with the information."
+           "text": "Plan to ask a family member to interpret if nobody arrives.",
+           "feedback": "A chosen support person and a qualified interpreter have different roles. Follow the applicable requirements rather than improvising."
           }
          ]
         }
@@ -14241,13 +14241,13 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Part 4 gave five review questions for a piece of information. Which list is right?\n\nCan the person find it, access it, understand it, use it and act on it?\n\nPrint it, post it, mail it, email it, text it.\n\nShorten it, simplify it, translate it, approve it, send it."
+       "script": "An assistance request was sent, but nobody has confirmed the arrangement. What did part 3 say should happen?\n\nAssume it is handled; the usual address always responds.\n\nCheck it through the approved process, tell the person what will happen, and escalate if needed.\n\nPlan to ask a family member to interpret if nobody arrives."
       }
      },
      {
       "id": "l05s03sl",
       "number": 138,
-      "title": "Part 4, recall 2",
+      "title": "Recall from part 3, question 2",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -14276,23 +14276,23 @@
         "role": "question",
         "question": {
          "type": "choose-one",
-         "prompt": "A colleague wants to publish the notice as an image so the layout stays consistent. What did part 4 say?",
+         "prompt": "What did part 3 say about checking whether the person understood the next step?",
          "choices": [
           {
            "id": "l05s03q002",
-           "text": "Fine, as long as the wording is unchanged.",
-           "feedback": "An image of text can be unreadable to assistive technology, and it does nothing about unclear wording."
+           "text": "Repeat the same wording more loudly until they confirm.",
+           "feedback": "If the explanation was unclear, try a different way. Repeating the same words louder does not add clarity."
           },
           {
            "id": "l05s03q003",
-           "text": "Use an accessible format and the appropriate checks; an image of text may exclude people.",
+           "text": "Say you want to check your own explanation was clear, then invite them to say what they understand will happen.",
            "fits": true,
-           "feedback": "Right. Check the document people will actually receive, including any exported version."
+           "feedback": "Yes. Framing it as checking your explanation avoids making the person feel tested or blamed."
           },
           {
            "id": "l05s03q004",
-           "text": "Only a problem if someone complains.",
-           "feedback": "Standard 8 asks for understandable materials up front. Use the established review process rather than waiting for a complaint."
+           "text": "Skip it, since asking could feel like a test.",
+           "feedback": "Checking understanding matters. The lesson’s point is to do it in a way that does not feel like testing or blaming."
           }
          ]
         }
@@ -14300,7 +14300,7 @@
       ],
       "panels": [],
       "narration": {
-       "script": "A colleague wants to publish the notice as an image so the layout stays consistent. What did part 4 say?\n\nFine, as long as the wording is unchanged.\n\nUse an accessible format and the appropriate checks; an image of text may exclude people.\n\nOnly a problem if someone complains."
+       "script": "What did part 3 say about checking whether the person understood the next step?\n\nRepeat the same wording more loudly until they confirm.\n\nSay you want to check your own explanation was clear, then invite them to say what they understand will happen.\n\nSkip it, since asking could feel like a test."
       }
      },
      {
@@ -18542,7 +18542,7 @@
      {
       "id": "l06s02sl",
       "number": 181,
-      "title": "Part 5, recall 1",
+      "title": "Recall from part 4, question 1",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -18571,23 +18571,23 @@
         "role": "question",
         "question": {
          "type": "choose-one",
-         "prompt": "You find a barrier in an official notice but cannot change the requirement. What did part 5 recommend?",
+         "prompt": "Part 4 gave five review questions for a piece of information. Which list is right?",
          "choices": [
           {
            "id": "l06s02q002",
-           "text": "Change it anyway, because the goal is important.",
-           "feedback": "An important goal does not expand your authority. Preserve the requirement and send a supported proposal."
+           "text": "Can the person find it, access it, understand it, use it and act on it?",
+           "fits": true,
+           "feedback": "Yes. They are a practical review aid, not a replacement for technical accessibility testing or translation review."
           },
           {
            "id": "l06s02q003",
-           "text": "Describe the barrier, propose a revision that keeps the required meaning, and identify the responsible role.",
-           "fits": true,
-           "feedback": "Yes. That moves the work forward without exceeding authority or abandoning the concern."
+           "text": "Print it, post it, mail it, email it, text it.",
+           "feedback": "Channels matter, but the five questions are about the person’s experience of the information, not how it is distributed."
           },
           {
            "id": "l06s02q004",
-           "text": "Leave it, because you cannot approve the change.",
-           "feedback": "You can still document the barrier and recommend a next step. A well-described problem is a real contribution."
+           "text": "Shorten it, simplify it, translate it, approve it, send it.",
+           "feedback": "Some of those may be steps you take, but the lesson’s five questions are about what the person can do with the information."
           }
          ]
         }
@@ -18595,13 +18595,13 @@
       ],
       "panels": [],
       "narration": {
-       "script": "You find a barrier in an official notice but cannot change the requirement. What did part 5 recommend?\n\nChange it anyway, because the goal is important.\n\nDescribe the barrier, propose a revision that keeps the required meaning, and identify the responsible role.\n\nLeave it, because you cannot approve the change."
+       "script": "Part 4 gave five review questions for a piece of information. Which list is right?\n\nCan the person find it, access it, understand it, use it and act on it?\n\nPrint it, post it, mail it, email it, text it.\n\nShorten it, simplify it, translate it, approve it, send it."
       }
      },
      {
       "id": "l06s03sl",
       "number": 182,
-      "title": "Part 5, recall 2",
+      "title": "Recall from part 4, question 2",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -18630,23 +18630,23 @@
         "role": "question",
         "question": {
          "type": "choose-one",
-         "prompt": "Part 5 asked you to sort proposed actions into three categories. Which are they?",
+         "prompt": "A colleague wants to publish the notice as an image so the layout stays consistent. What did part 4 say?",
          "choices": [
           {
            "id": "l06s03q002",
-           "text": "What you can change, what needs coordination or review, and what needs a decision by someone with different authority.",
-           "fits": true,
-           "feedback": "Right. For each one, name the responsible role, the resource needed and a reasonable next step."
+           "text": "Fine, as long as the wording is unchanged.",
+           "feedback": "An image of text can be unreadable to assistive technology, and it does nothing about unclear wording."
           },
           {
            "id": "l06s03q003",
-           "text": "Urgent, important and optional.",
-           "feedback": "Priority is useful, but the lesson’s categories are about authority: yours, shared, or someone else’s."
+           "text": "Use an accessible format and the appropriate checks; an image of text may exclude people.",
+           "fits": true,
+           "feedback": "Right. Check the document people will actually receive, including any exported version."
           },
           {
            "id": "l06s03q004",
-           "text": "Front line, supervisor and director.",
-           "feedback": "Those are perspectives the lesson explored, not the three categories for sorting an action."
+           "text": "Only a problem if someone complains.",
+           "feedback": "Standard 8 asks for understandable materials up front. Use the established review process rather than waiting for a complaint."
           }
          ]
         }
@@ -18654,7 +18654,7 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Part 5 asked you to sort proposed actions into three categories. Which are they?\n\nWhat you can change, what needs coordination or review, and what needs a decision by someone with different authority.\n\nUrgent, important and optional.\n\nFront line, supervisor and director."
+       "script": "A colleague wants to publish the notice as an image so the layout stays consistent. What did part 4 say?\n\nFine, as long as the wording is unchanged.\n\nUse an accessible format and the appropriate checks; an image of text may exclude people.\n\nOnly a problem if someone complains."
       }
      },
      {
@@ -22888,7 +22888,7 @@
      {
       "id": "l07s02sl",
       "number": 225,
-      "title": "Part 6, recall 1",
+      "title": "Recall from part 5, question 1",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -22917,23 +22917,23 @@
         "role": "question",
         "question": {
          "type": "choose-one",
-         "prompt": "A team wants input on a revised notice. Which timing did part 6 recommend?",
+         "prompt": "You find a barrier in an official notice but cannot change the requirement. What did part 5 recommend?",
          "choices": [
           {
            "id": "l07s02q002",
-           "text": "After approval and distribution, so people react to the real thing.",
-           "feedback": "By then participation arrives too late to influence the decision. Later evaluation helps, but it serves a different purpose."
+           "text": "Change it anyway, because the goal is important.",
+           "feedback": "An important goal does not expand your authority. Preserve the requirement and send a supported proposal."
           },
           {
            "id": "l07s02q003",
-           "text": "Before approval, with a clear statement of what can change and a plan to report back.",
+           "text": "Describe the barrier, propose a revision that keeps the required meaning, and identify the responsible role.",
            "fits": true,
-           "feedback": "Yes. Input matters when there is a real opportunity to act on it, and closing the loop keeps trust."
+           "feedback": "Yes. That moves the work forward without exceeding authority or abandoning the concern."
           },
           {
            "id": "l07s02q004",
-           "text": "Only if someone complains about the first version.",
-           "feedback": "Standards 12 and 13 ask for partnership in design, not just complaint handling. Invite input while the decision is open."
+           "text": "Leave it, because you cannot approve the change.",
+           "feedback": "You can still document the barrier and recommend a next step. A well-described problem is a real contribution."
           }
          ]
         }
@@ -22941,13 +22941,13 @@
       ],
       "panels": [],
       "narration": {
-       "script": "A team wants input on a revised notice. Which timing did part 6 recommend?\n\nAfter approval and distribution, so people react to the real thing.\n\nBefore approval, with a clear statement of what can change and a plan to report back.\n\nOnly if someone complains about the first version."
+       "script": "You find a barrier in an official notice but cannot change the requirement. What did part 5 recommend?\n\nChange it anyway, because the goal is important.\n\nDescribe the barrier, propose a revision that keeps the required meaning, and identify the responsible role.\n\nLeave it, because you cannot approve the change."
       }
      },
      {
       "id": "l07s03sl",
       "number": 226,
-      "title": "Part 6, recall 2",
+      "title": "Recall from part 5, question 2",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -22976,23 +22976,23 @@
         "role": "question",
         "question": {
          "type": "choose-one",
-         "prompt": "What did part 6 say about asking one community member to speak for everyone?",
+         "prompt": "Part 5 asked you to sort proposed actions into three categories. Which are they?",
          "choices": [
           {
            "id": "l07s03q002",
-           "text": "It is efficient and usually accurate.",
-           "feedback": "One perspective can be valuable without representing every experience. Ask whose perspectives are missing."
+           "text": "What you can change, what needs coordination or review, and what needs a decision by someone with different authority.",
+           "fits": true,
+           "feedback": "Right. For each one, name the responsible role, the resource needed and a reasonable next step."
           },
           {
            "id": "l07s03q003",
-           "text": "One person cannot be assumed to speak for every person with a disability, every language community or every family.",
-           "fits": true,
-           "feedback": "Right. Look for the experiences that are missing, especially people who had trouble with the original information."
+           "text": "Urgent, important and optional.",
+           "feedback": "Priority is useful, but the lesson’s categories are about authority: yours, shared, or someone else’s."
           },
           {
            "id": "l07s03q004",
-           "text": "It is fine as long as the person is a professional.",
-           "feedback": "Do not automatically substitute the views of professionals or family members for the person’s own perspective."
+           "text": "Front line, supervisor and director.",
+           "feedback": "Those are perspectives the lesson explored, not the three categories for sorting an action."
           }
          ]
         }
@@ -23000,7 +23000,7 @@
       ],
       "panels": [],
       "narration": {
-       "script": "What did part 6 say about asking one community member to speak for everyone?\n\nIt is efficient and usually accurate.\n\nOne person cannot be assumed to speak for every person with a disability, every language community or every family.\n\nIt is fine as long as the person is a professional."
+       "script": "Part 5 asked you to sort proposed actions into three categories. Which are they?\n\nWhat you can change, what needs coordination or review, and what needs a decision by someone with different authority.\n\nUrgent, important and optional.\n\nFront line, supervisor and director."
       }
      },
      {
@@ -26952,7 +26952,7 @@
      {
       "id": "l08s02sl",
       "number": 266,
-      "title": "Part 7, recall 1",
+      "title": "Recall from part 6, question 1",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -26981,23 +26981,23 @@
         "role": "question",
         "question": {
          "type": "choose-one",
-         "prompt": "Part 7 named three kinds of measure. Which set is right?",
+         "prompt": "A team wants input on a revised notice. Which timing did part 6 recommend?",
          "choices": [
           {
            "id": "l08s02q002",
-           "text": "Process, experience and outcome.",
-           "fits": true,
-           "feedback": "Yes. Did the action happen, how did people encounter it, and did the intended result improve? Add a balancing question about new burdens."
+           "text": "After approval and distribution, so people react to the real thing.",
+           "feedback": "By then participation arrives too late to influence the decision. Later evaluation helps, but it serves a different purpose."
           },
           {
            "id": "l08s02q003",
-           "text": "Cost, speed and volume.",
-           "feedback": "Those can be tracked, but the lesson’s three measures are process, experience and outcome."
+           "text": "Before approval, with a clear statement of what can change and a plan to report back.",
+           "fits": true,
+           "feedback": "Yes. Input matters when there is a real opportunity to act on it, and closing the loop keeps trust."
           },
           {
            "id": "l08s02q004",
-           "text": "Input, output and feedback.",
-           "feedback": "Close in spirit, but the lesson used process, experience and outcome, each answering a different question."
+           "text": "Only if someone complains about the first version.",
+           "feedback": "Standards 12 and 13 ask for partnership in design, not just complaint handling. Invite input while the decision is open."
           }
          ]
         }
@@ -27005,13 +27005,13 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Part 7 named three kinds of measure. Which set is right?\n\nProcess, experience and outcome.\n\nCost, speed and volume.\n\nInput, output and feedback."
+       "script": "A team wants input on a revised notice. Which timing did part 6 recommend?\n\nAfter approval and distribution, so people react to the real thing.\n\nBefore approval, with a clear statement of what can change and a plan to report back.\n\nOnly if someone complains about the first version."
       }
      },
      {
       "id": "l08s03sl",
       "number": 267,
-      "title": "Part 7, recall 2",
+      "title": "Recall from part 6, question 2",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -27040,23 +27040,23 @@
         "role": "question",
         "question": {
          "type": "choose-one",
-         "prompt": "A revised notice got more responses than the old one. What did part 7 say that shows?",
+         "prompt": "What did part 6 say about asking one community member to speak for everyone?",
          "choices": [
           {
            "id": "l08s03q002",
-           "text": "The new wording caused the improvement.",
-           "feedback": "Timing, recipients, contact method and assistance availability may also differ. A difference is a question, not proof of cause."
+           "text": "It is efficient and usually accurate.",
+           "feedback": "One perspective can be valuable without representing every experience. Ask whose perspectives are missing."
           },
           {
            "id": "l08s03q003",
-           "text": "A useful observation that needs checking against the denominator, what is missing, and people’s experience.",
+           "text": "One person cannot be assumed to speak for every person with a disability, every language community or every family.",
            "fits": true,
-           "feedback": "Right. Use the observation while checking its limits before deciding what it means."
+           "feedback": "Right. Look for the experiences that are missing, especially people who had trouble with the original information."
           },
           {
            "id": "l08s03q004",
-           "text": "Nothing, because the comparison is not a controlled study.",
-           "feedback": "Imperfect information can still guide inquiry when its limits are clear. Do not dismiss it; examine it."
+           "text": "It is fine as long as the person is a professional.",
+           "feedback": "Do not automatically substitute the views of professionals or family members for the person’s own perspective."
           }
          ]
         }
@@ -27064,7 +27064,7 @@
       ],
       "panels": [],
       "narration": {
-       "script": "A revised notice got more responses than the old one. What did part 7 say that shows?\n\nThe new wording caused the improvement.\n\nA useful observation that needs checking against the denominator, what is missing, and people’s experience.\n\nNothing, because the comparison is not a controlled study."
+       "script": "What did part 6 say about asking one community member to speak for everyone?\n\nIt is efficient and usually accurate.\n\nOne person cannot be assumed to speak for every person with a disability, every language community or every family.\n\nIt is fine as long as the person is a professional."
       }
      },
      {
@@ -31231,7 +31231,7 @@
      {
       "id": "l09s02sl",
       "number": 309,
-      "title": "Part 8, recall 1",
+      "title": "Recall from part 7, question 1",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -31260,23 +31260,23 @@
         "role": "question",
         "question": {
          "type": "choose-one",
-         "prompt": "Someone says they could not understand the notice and could not request assistance. Which response did part 8 recommend?",
+         "prompt": "Part 7 named three kinds of measure. Which set is right?",
          "choices": [
           {
            "id": "l09s02q002",
-           "text": "Explain that the notice was sent correctly and close the matter.",
-           "feedback": "Sending information does not establish that it was usable. Acknowledge the concern and follow the appropriate process."
+           "text": "Process, experience and outcome.",
+           "fits": true,
+           "feedback": "Yes. Did the action happen, how did people encounter it, and did the intended result improve? Add a balancing question about new burdens."
           },
           {
            "id": "l09s02q003",
-           "text": "Acknowledge the concern, clarify what they need now, and explain the next step and the responsible route.",
-           "fits": true,
-           "feedback": "Yes. That is usable and honest, without promising outcomes, timing or confidentiality beyond your authority."
+           "text": "Cost, speed and volume.",
+           "feedback": "Those can be tracked, but the lesson’s three measures are process, experience and outcome."
           },
           {
            "id": "l09s02q004",
-           "text": "Promise it will be fixed tomorrow and kept completely confidential.",
-           "feedback": "Do not promise an outcome, a deadline you cannot control, or confidentiality beyond what the process permits."
+           "text": "Input, output and feedback.",
+           "feedback": "Close in spirit, but the lesson used process, experience and outcome, each answering a different question."
           }
          ]
         }
@@ -31284,13 +31284,13 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Someone says they could not understand the notice and could not request assistance. Which response did part 8 recommend?\n\nExplain that the notice was sent correctly and close the matter.\n\nAcknowledge the concern, clarify what they need now, and explain the next step and the responsible route.\n\nPromise it will be fixed tomorrow and kept completely confidential."
+       "script": "Part 7 named three kinds of measure. Which set is right?\n\nProcess, experience and outcome.\n\nCost, speed and volume.\n\nInput, output and feedback."
       }
      },
      {
       "id": "l09s03sl",
       "number": 310,
-      "title": "Part 8, recall 2",
+      "title": "Recall from part 7, question 2",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -31319,23 +31319,23 @@
         "role": "question",
         "question": {
          "type": "choose-one",
-         "prompt": "A draft update says the new notice ‘has solved communication barriers’. What did part 8 say about that?",
+         "prompt": "A revised notice got more responses than the old one. What did part 7 say that shows?",
          "choices": [
           {
            "id": "l09s03q002",
-           "text": "Fine, as long as the notice really was revised.",
-           "feedback": "Updating a notice is an action. Evidence that people can use it is a result that still needs checking."
+           "text": "The new wording caused the improvement.",
+           "feedback": "Timing, recipients, contact method and assistance availability may also differ. A difference is a question, not proof of cause."
           },
           {
            "id": "l09s03q003",
-           "text": "Separate the action from the result: say what was revised, how usability is being checked and when the next review is.",
+           "text": "A useful observation that needs checking against the denominator, what is missing, and people’s experience.",
            "fits": true,
-           "feedback": "Right. Honest progress communication explains what was done, what was learned and what happens next."
+           "feedback": "Right. Use the observation while checking its limits before deciding what it means."
           },
           {
            "id": "l09s03q004",
-           "text": "Remove the update; progress should stay internal.",
-           "feedback": "Standard 15 asks organizations to communicate progress. The fix is accuracy, not silence."
+           "text": "Nothing, because the comparison is not a controlled study.",
+           "feedback": "Imperfect information can still guide inquiry when its limits are clear. Do not dismiss it; examine it."
           }
          ]
         }
@@ -31343,7 +31343,7 @@
       ],
       "panels": [],
       "narration": {
-       "script": "A draft update says the new notice ‘has solved communication barriers’. What did part 8 say about that?\n\nFine, as long as the notice really was revised.\n\nSeparate the action from the result: say what was revised, how usability is being checked and when the next review is.\n\nRemove the update; progress should stay internal."
+       "script": "A revised notice got more responses than the old one. What did part 7 say that shows?\n\nThe new wording caused the improvement.\n\nA useful observation that needs checking against the denominator, what is missing, and people’s experience.\n\nNothing, because the comparison is not a controlled study."
       }
      },
      {
@@ -35519,7 +35519,7 @@
      {
       "id": "l10s02sl",
       "number": 352,
-      "title": "Part 9, recall 1",
+      "title": "Recall from part 8, question 1",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -35548,23 +35548,23 @@
         "role": "question",
         "question": {
          "type": "choose-one",
-         "prompt": "Part 9 said to describe the issue in your plan as what?",
+         "prompt": "Someone says they could not understand the notice and could not request assistance. Which response did part 8 recommend?",
          "choices": [
           {
            "id": "l10s02q002",
-           "text": "An observation, not an assumption about why it happens.",
-           "fits": true,
-           "feedback": "Yes. For the notice: some people have not responded, and the next step and assistance options need review. No conclusion about motives or a single cause."
+           "text": "Explain that the notice was sent correctly and close the matter.",
+           "feedback": "Sending information does not establish that it was usable. Acknowledge the concern and follow the appropriate process."
           },
           {
            "id": "l10s02q003",
-           "text": "A conclusion about the single cause, so the plan is decisive.",
-           "feedback": "The lesson kept uncertainty visible. Naming what you do not know directs the next inquiry; it does not weaken the plan."
+           "text": "Acknowledge the concern, clarify what they need now, and explain the next step and the responsible route.",
+           "fits": true,
+           "feedback": "Yes. That is usable and honest, without promising outcomes, timing or confidentiality beyond your authority."
           },
           {
            "id": "l10s02q004",
-           "text": "A list of all fifteen standards.",
-           "feedback": "The plan is not a memorization test. Connect the standards that fit the action and consider the wider conditions."
+           "text": "Promise it will be fixed tomorrow and kept completely confidential.",
+           "feedback": "Do not promise an outcome, a deadline you cannot control, or confidentiality beyond what the process permits."
           }
          ]
         }
@@ -35572,13 +35572,13 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Part 9 said to describe the issue in your plan as what?\n\nAn observation, not an assumption about why it happens.\n\nA conclusion about the single cause, so the plan is decisive.\n\nA list of all fifteen standards."
+       "script": "Someone says they could not understand the notice and could not request assistance. Which response did part 8 recommend?\n\nExplain that the notice was sent correctly and close the matter.\n\nAcknowledge the concern, clarify what they need now, and explain the next step and the responsible route.\n\nPromise it will be fixed tomorrow and kept completely confidential."
       }
      },
      {
       "id": "l10s03sl",
       "number": 353,
-      "title": "Part 9, recall 2",
+      "title": "Recall from part 8, question 2",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -35607,23 +35607,23 @@
         "role": "question",
         "question": {
          "type": "choose-one",
-         "prompt": "Part 9 distinguished completion from effect. Which statement matches?",
+         "prompt": "A draft update says the new notice ‘has solved communication barriers’. What did part 8 say about that?",
          "choices": [
           {
            "id": "l10s03q002",
-           "text": "Sending a revised document for approval means the barrier is fixed.",
-           "feedback": "Sending it is progress; approval is another step; evidence that people can use it is a further question."
+           "text": "Fine, as long as the notice really was revised.",
+           "feedback": "Updating a notice is an action. Evidence that people can use it is a result that still needs checking."
           },
           {
            "id": "l10s03q003",
-           "text": "Sending for approval is progress, approval is another step, and evidence of use is a further question.",
+           "text": "Separate the action from the result: say what was revised, how usability is being checked and when the next review is.",
            "fits": true,
-           "feedback": "Right. Recognizing each stage helps you describe progress accurately."
+           "feedback": "Right. Honest progress communication explains what was done, what was learned and what happens next."
           },
           {
            "id": "l10s03q004",
-           "text": "Nothing counts until the effect is proven.",
-           "feedback": "Progress can be real at each stage. The point is to describe each stage accurately, not to dismiss it."
+           "text": "Remove the update; progress should stay internal.",
+           "feedback": "Standard 15 asks organizations to communicate progress. The fix is accuracy, not silence."
           }
          ]
         }
@@ -35631,7 +35631,7 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Part 9 distinguished completion from effect. Which statement matches?\n\nSending a revised document for approval means the barrier is fixed.\n\nSending for approval is progress, approval is another step, and evidence of use is a further question.\n\nNothing counts until the effect is proven."
+       "script": "A draft update says the new notice ‘has solved communication barriers’. What did part 8 say about that?\n\nFine, as long as the notice really was revised.\n\nSeparate the action from the result: say what was revised, how usability is being checked and when the next review is.\n\nRemove the update; progress should stay internal."
       }
      },
      {
@@ -39923,9 +39923,9 @@
      {
       "id": "l10s46sl",
       "number": 396,
-      "title": "You’ve reached the end",
-      "design": "title-and-text",
-      "background": "navy",
+      "title": "Recall from part 9, question 1",
+      "design": "practice",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -39940,8 +39940,126 @@
         "role": "title"
        },
        {
+        "kind": "question",
+        "id": "l10s46x005",
+        "name": "Practice question",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "role": "question",
+        "question": {
+         "type": "choose-one",
+         "prompt": "Part 9 said to describe the issue in your plan as what?",
+         "choices": [
+          {
+           "id": "l10s46q002",
+           "text": "An observation, not an assumption about why it happens.",
+           "fits": true,
+           "feedback": "Yes. For the notice: some people have not responded, and the next step and assistance options need review. No conclusion about motives or a single cause."
+          },
+          {
+           "id": "l10s46q003",
+           "text": "A conclusion about the single cause, so the plan is decisive.",
+           "feedback": "The lesson kept uncertainty visible. Naming what you do not know directs the next inquiry; it does not weaken the plan."
+          },
+          {
+           "id": "l10s46q004",
+           "text": "A list of all fifteen standards.",
+           "feedback": "The plan is not a memorization test. Connect the standards that fit the action and consider the wider conditions."
+          }
+         ]
+        }
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Part 9 said to describe the issue in your plan as what?\n\nAn observation, not an assumption about why it happens.\n\nA conclusion about the single cause, so the plan is decisive.\n\nA list of all fifteen standards."
+      }
+     },
+     {
+      "id": "l10s47sl",
+      "number": 397,
+      "title": "Recall from part 9, question 2",
+      "design": "practice",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l10s47x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "question",
+        "id": "l10s47x005",
+        "name": "Practice question",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "role": "question",
+        "question": {
+         "type": "choose-one",
+         "prompt": "Part 9 distinguished completion from effect. Which statement matches?",
+         "choices": [
+          {
+           "id": "l10s47q002",
+           "text": "Sending a revised document for approval means the barrier is fixed.",
+           "feedback": "Sending it is progress; approval is another step; evidence that people can use it is a further question."
+          },
+          {
+           "id": "l10s47q003",
+           "text": "Sending for approval is progress, approval is another step, and evidence of use is a further question.",
+           "fits": true,
+           "feedback": "Right. Recognizing each stage helps you describe progress accurately."
+          },
+          {
+           "id": "l10s47q004",
+           "text": "Nothing counts until the effect is proven.",
+           "feedback": "Progress can be real at each stage. The point is to describe each stage accurately, not to dismiss it."
+          }
+         ]
+        }
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Part 9 distinguished completion from effect. Which statement matches?\n\nSending a revised document for approval means the barrier is fixed.\n\nSending for approval is progress, approval is another step, and evidence of use is a further question.\n\nNothing counts until the effect is proven."
+      }
+     },
+     {
+      "id": "l10s48sl",
+      "number": 398,
+      "title": "You’ve reached the end",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l10s48x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
         "kind": "button",
-        "id": "l10s46b002",
+        "id": "l10s48b002",
         "name": "Open Return to the nine lessons",
         "box": {
          "x": 80,
@@ -39964,7 +40082,7 @@
        },
        {
         "kind": "button",
-        "id": "l10s46b003",
+        "id": "l10s48b003",
         "name": "Open Return to the first slide",
         "box": {
          "x": 80,
@@ -39992,15 +40110,15 @@
       }
      },
      {
-      "id": "l10s47sl",
-      "number": 397,
+      "id": "l10s49sl",
+      "number": 399,
       "title": "Sources and further guidance",
       "design": "title-and-text",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l10s47x001",
+        "id": "l10s49x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -40012,7 +40130,7 @@
        },
        {
         "kind": "shape",
-        "id": "l10s47x002",
+        "id": "l10s49x002",
         "name": "Band 1",
         "box": {
          "x": 0,
@@ -40026,7 +40144,7 @@
        },
        {
         "kind": "shape",
-        "id": "l10s47x003",
+        "id": "l10s49x003",
         "name": "Words 1",
         "box": {
          "x": 48,
@@ -40053,7 +40171,7 @@
        },
        {
         "kind": "shape",
-        "id": "l10s47x004",
+        "id": "l10s49x004",
         "name": "Band 2",
         "box": {
          "x": 0,
@@ -40067,7 +40185,7 @@
        },
        {
         "kind": "text",
-        "id": "l10s47x005",
+        "id": "l10s49x005",
         "name": "Words 2",
         "box": {
          "x": 80,
@@ -40092,7 +40210,7 @@
        },
        {
         "kind": "shape",
-        "id": "l10s47x006",
+        "id": "l10s49x006",
         "name": "Band 3",
         "box": {
          "x": 0,
@@ -40106,7 +40224,7 @@
        },
        {
         "kind": "shape",
-        "id": "l10s47x007",
+        "id": "l10s49x007",
         "name": "Words 3",
         "box": {
          "x": 48,
