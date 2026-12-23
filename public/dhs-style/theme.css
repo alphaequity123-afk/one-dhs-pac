@@ -141,14 +141,6 @@
     /* A hub's short example has no box here, so it lines up with the rest of the page. */
     main .pac-guidance { margin-inline: 0 !important; }
 
-    /* ---------- Site header on phones and small tablets ---------- */
-    /* The buttons move to their own line when the site's name needs the room, so the name never runs under Ask. */
-    @media screen and (min-width: 481px) and (max-width: 760px) {
-      header.site-header .brand-row { flex-wrap: wrap !important; padding-block: 12px !important; }
-      header.site-header .brand-row .brand { flex: 0 0 auto !important; min-width: max-content !important; }
-      header.site-header .brand-row .utilities { margin-left: auto !important; }
-    }
-
     /* ---------- Section menu ---------- */
     .dhs-frame { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); column-gap: 3rem; align-items: start; box-sizing: border-box; width: 100%; max-width: 1180px; margin: 1.75rem auto 0; padding-inline: 24px; }
     .dhs-frame-body { grid-column: 2; grid-row: 1; min-width: 0; }
@@ -168,7 +160,7 @@
     .dhs-frame-body .pac-band--text-only .pac-band-text { padding-inline: 0 !important; }
     /* A page whose header holds a photograph, or that has a lesson list of its own, keeps its full width; the menu follows it. */
     .dhs-frame:has(.pac-band:not(.pac-band--text-only), .rise-side, [data-full-width]) { display: block; max-width: none; margin-top: 0; padding-inline: 0; }
-    .dhs-frame:has(.pac-band:not(.pac-band--text-only), .rise-side, [data-full-width]) .dhs-frame-body > .shell { max-width: 1180px !important; margin-inline: auto !important; padding: 28px 24px 0 !important; }
+    .dhs-frame:has(.pac-band:not(.pac-band--text-only), .rise-side, [data-full-width]) .dhs-frame-body > .shell { max-width: 1180px !important; margin-inline: auto !important; padding: 28px var(--shell-pad, 24px) 0 !important; }
     .dhs-frame:has(.pac-band:not(.pac-band--text-only), .rise-side, [data-full-width]) .dhs-menu { max-width: 1132px; margin: 2.5rem auto 0; }
     .dhs-frame:has(.pac-band:not(.pac-band--text-only), .rise-side, [data-full-width]) .dhs-menu ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
     .dhs-menu .dhs-menu-title { max-width: none !important; }
