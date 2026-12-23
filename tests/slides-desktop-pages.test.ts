@@ -98,7 +98,8 @@ describe("the preview page's script", () => {
   /** Runs the script as a page would, in a stand-in window framed (or not) by a builder page. */
   function run(parent: (self: object) => unknown) {
     const notice: Tag = { hidden: true, textContent: "" };
-    const document = { title: "Slide preview", documentElement: { dataset: {} as Record<string, string> }, getElementById: (id: string) => id === "copy-notice" ? notice : null };
+    // The stand-in has no header: what the script writes there is in tests/slides-application.test.tsx.
+    const document = { title: "Slide preview", documentElement: { dataset: {} as Record<string, string> }, getElementById: (id: string) => id === "copy-notice" ? notice : null, querySelector: () => null };
     const window: Record<string, unknown> = {};
     Object.defineProperty(window, "parent", { get: () => parent(window) });
     new Function("window", "document", PREVIEW_SCRIPT)(window, document);
@@ -115,14 +116,14 @@ describe("the preview page's script", () => {
   it("takes the course, the slide and the view from the builder page that frames it", () => {
     const made = run(() => ({ [PREVIEW_GIVE]: () => ({ course, start: "slide-3", view: "reading" }) }));
     expect(made.window.SLIDE_COURSE).toBe(course);
-    expect(made.data).toEqual({ course: "course-1", start: "slide-3", view: "reading" });
+    expect(made.data).toEqual({ course: "course-1", start: "slide-3", view: "reading", site: "https://dsd.peopleaccessculture.com" });
     expect(made.document.title).toBe("An example slide course");
     expect(made.notice).toEqual({ hidden: true, textContent: "" });
   });
 
   it("opens in slide view unless reading view is asked for, and at the start when no slide is named", () => {
     const made = run(() => ({ [PREVIEW_GIVE]: () => ({ course, start: "", view: "anything" }) }));
-    expect(made.data).toEqual({ course: "course-1", view: "slide" });
+    expect(made.data).toEqual({ course: "course-1", view: "slide", site: "https://dsd.peopleaccessculture.com" });
   });
 
   it.each([

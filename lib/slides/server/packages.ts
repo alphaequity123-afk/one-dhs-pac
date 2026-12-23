@@ -18,6 +18,7 @@ import { DSD_PUBLIC_ADDRESS } from "@/lib/site-origins";
  * same files.
  */
 
+/** One DSD's words and public address: what a package says when its course names no application. */
 export const SITE: CourseSite = { name: "One DSD", organization: "Disability Services Division", address: DSD_PUBLIC_ADDRESS };
 
 const TOOLS: ZipTools = { deflate: data => deflateRawSync(data, { level: 9 }), crc32: data => crc32(data) };
@@ -48,6 +49,7 @@ export type Built = { ok: true; data: Uint8Array; name: string } | { ok: false; 
 export async function buildPackage(file: SlideCourseFile, kind: "web" | "scorm", sources = mediaSources()): Promise<Built> {
   const found = await readCourseMedia(file.course, sources);
   if (found.missing.length) return { ok: false, missing: found.missing };
-  const made = slidePackages({ file, media: found.media, kit: await kitFiles(), site: SITE });
+  // Whose course each package says it is comes from the course: the application it names, or One DSD (SITE).
+  const made = slidePackages({ file, media: found.media, kit: await kitFiles() });
   return { ok: true, data: zip(made[kind], TOOLS), name: packageNames(file.course)[kind] };
 }

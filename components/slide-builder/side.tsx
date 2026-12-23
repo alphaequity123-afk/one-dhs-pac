@@ -12,6 +12,7 @@ import type { Added, LibraryFile } from "@/lib/slides/host";
 import { automaticOrder, panelsOpenedBy } from "@/lib/slides/reading-order";
 import type { MediaItem, Panel, SlideObject } from "@/lib/slides/schema";
 import type { EditorApi, TabId } from "./context";
+import { CourseApplication } from "./course-application";
 import { CheckField, NumberField, SelectField, TextField } from "./fields";
 import { NarrationTab } from "./narration";
 import { Properties } from "./properties";
@@ -373,6 +374,7 @@ function CourseDetails({ api }: { api: EditorApi }) {
     <TextField label={WORDS.course.title} value={course.title} required field="course-title" onType={title => typed({ do: "course-details", title }, "course-title")} onDone={done} />
     <TextField label={WORDS.course.slug} value={course.slug} help={WORDS.course.slugHelp} onType={slug => typed({ do: "course-details", slug }, "course-slug")} onDone={done} />
     <TextField label={WORDS.course.summary} value={course.summary} multiline rows={3} field="course-summary" onType={summary => typed({ do: "course-details", summary }, "course-summary")} onDone={done} />
+    <CourseApplication api={api} />
     {cover ? <TextField label={WORDS.course.coverDescription} value={course.cover?.alt ?? cover.alt ?? ""} multiline rows={2} help={WORDS.course.coverDescriptionHelp} field="cover-alt"
       onType={coverAlt => typed({ do: "course-details", coverAlt: coverAlt.trim() ? coverAlt : null }, "cover-alt")} onDone={done} /> : null}
   </div>;

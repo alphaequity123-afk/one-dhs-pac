@@ -18,6 +18,7 @@
  *
  * Nothing here needs Node or a website.
  */
+import { APPLICATIONS } from "./applications.ts";
 import { PREVIEW_GIVE } from "./host.ts";
 
 /** The four files, by the name each has beside the builder's page. */
@@ -37,10 +38,17 @@ export const CANVAS_RULES = `html,body{margin:0;padding:0;background:transparent
 .reading-number{position:absolute;z-index:5;display:flex;align-items:center;justify-content:center;min-width:calc(40 * var(--unit));height:calc(40 * var(--unit));padding:0 calc(6 * var(--unit));border-radius:calc(20 * var(--unit));background:#003865;color:#fff;font-weight:700;font-size:calc(24 * var(--unit));box-shadow:0 0 0 2px #fff}
 `;
 
+/** Where the player's page says whose course it is: the words in its header. */
+const WHOSE = "dhs-header__name";
+
 /**
  * Runs in the preview page before the player's scripts. The builder page that frames this one gives the learner's
  * copy of the course, the slide to open at and the view. With no course given, the player does not start and the page
  * says where a preview is opened from.
+ *
+ * The page is made once, for every course, so the script also says whose course this one is, as a published copy
+ * does: the header's words and the address the course's links open are those of the application the course names
+ * (lib/slides/applications.ts), or One DSD's when it names none.
  */
 export const PREVIEW_SCRIPT = `(function () {
   var give = null, given = null;
@@ -56,6 +64,18 @@ export const PREVIEW_SCRIPT = `(function () {
   if (given.start) page.dataset.start = given.start;
   page.dataset.view = given.view === "reading" ? "reading" : "slide";
   document.title = given.course.title;
+  var sites = ${JSON.stringify(APPLICATIONS)};
+  var named = given.course.application;
+  var site = typeof named === "string" && Object.prototype.hasOwnProperty.call(sites, named) ? sites[named] : sites.dsd;
+  page.dataset.site = site.address;
+  var whose = document.querySelector(".${WHOSE}");
+  if (whose) {
+    var name = document.createElement("strong");
+    name.textContent = site.name;
+    whose.textContent = "";
+    whose.appendChild(name);
+    whose.appendChild(document.createTextNode(" " + site.organization));
+  }
   window.SLIDE_COURSE = given.course;
 })();
 `;
@@ -86,6 +106,7 @@ function strict(page: string): string {
 /** The files to write, by name, made from the player's page: playerPage(previewPageOptions(site)). */
 export function slidePageFiles(playerPage: string): Record<string, string> {
   if (playerPage.split(COURSE).length !== 2) throw changed("it does not have the one place where a course is written in");
+  if (playerPage.split(`class="${WHOSE}"`).length !== 2) throw changed("it does not have the one place in its header that says which application the course is for");
   const preview = strict(playerPage.replace(COURSE, `<script src="/${SLIDE_PAGES.previewScript}"></script>`));
   const scripts = [...playerPage.matchAll(/<script src="(\/slide-player\/[^"]+\.js)"><\/script>/g)].map(found => found[1]);
   const styles = [...playerPage.matchAll(/<link rel="stylesheet" href="(\/slide-player\/[^"]+\.css)">/g)].map(found => found[1]);

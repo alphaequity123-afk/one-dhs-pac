@@ -15,6 +15,7 @@
  *
  * Imports here are relative, so scripts can load this file with Node as it is.
  */
+import { APPLICATIONS, type Application } from "./applications.ts";
 import { KIND_NAMES, QUESTION_KIND_NAMES, VALUE_KIND_NAMES, WORDS } from "./builder-words.ts";
 import { captionsFromScript, readVtt, splitSentences, srtToVtt, writeVtt, type Cue } from "./captions.ts";
 import { DESIGNS, type DesignId, type PlaceholderRole } from "./designs.ts";
@@ -100,7 +101,7 @@ export type QuestionEdit =
   | { op: "remove-item"; item: string };
 
 export type Change =
-  | { do: "course-details"; title?: string; summary?: string; slug?: string; coverAlt?: string | null }
+  | { do: "course-details"; title?: string; summary?: string; slug?: string; coverAlt?: string | null; application?: Application }
   | { do: "add-section"; after?: string; title?: string }
   | { do: "rename-section"; section: string; title: string }
   | { do: "move-section"; section: string; by: -1 | 1 }
@@ -614,7 +615,14 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
         if (change.coverAlt) cover.alt = words(change.coverAlt); else delete cover.alt;
         next.cover = cover;
       }
-      return { course: next, label: WORDS.done.courseDetails };
+      const { application } = change;
+      // One DSD is what a course is for when it names no application, so the field is taken out, not written.
+      if (application === "dsd") delete next.application; else if (application !== undefined) next.application = application;
+      // Chosen by itself, the change is called by the application's name. One the format does not know has no name:
+      // the check of the whole course then refuses it.
+      const alone = application !== undefined && change.title === undefined && change.summary === undefined && change.slug === undefined && change.coverAlt === undefined;
+      const chosen = alone && Object.hasOwn(APPLICATIONS, application) ? APPLICATIONS[application].name : null;
+      return { course: next, label: chosen ? WORDS.done.courseApplication(chosen) : WORDS.done.courseDetails };
     }
 
     case "add-section": {

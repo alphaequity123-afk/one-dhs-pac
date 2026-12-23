@@ -27,11 +27,13 @@
  *   are applied to the course and to each of its files first, from the same functions. Otherwise it is left out, with
  *   a note that says why.
  * - The lines given back for a person quote the course. Show them as text, never as markup.
- * - The application a package is for (One DSD or One DHS) is the caller's to say. A slide course does not say it: the
- *   slide format has no field for it.
+ * - The application a package is for (One DSD or One DHS) is the one the course names in `application`, or One DSD
+ *   when it names none (lib/slides/applications.ts). The caller may say otherwise for the packages it asks for; the
+ *   kept version always holds the course's own word.
  *
  * Imports here are relative, so scripts can load this file with Node as it is.
  */
+import { siteOf, type Application } from "./applications.ts";
 import { WORDS } from "./builder-words.ts";
 import { runChecks } from "./checks.ts";
 import { COURSE_ROOM, courseFileName, courseFileSources, OWN_FILE, ownFileProblem, ownFiles, plainPath, sha256, shapeProblem, shownEntry, strangePaths, tidy, type CourseRoom, type OwnFile } from "./course-file.ts";
@@ -39,20 +41,12 @@ import { fileText, toFile } from "./draft.ts";
 import { keepPublishedNumbers } from "./ids.ts";
 import { openSlideFile } from "./migrate.ts";
 import { checkSlideFile, type MediaItem, type SlideCourse, type SlideCourseFile } from "./schema.ts";
-import type { CourseSite } from "../../scripts/courses/package/page.ts";
 import { mediaWithFiles, packageNames, SLIDE_KIT, slidePackageSources, type SlideKit, type SlideKitName } from "../../scripts/courses/package/slides.ts";
 import { sizesApart, sizeWords, UNZIP_LIMITS, type UnzipLimits } from "../../scripts/courses/package/unzip.ts";
 import { inPieces, zipStream, type AsyncZipTools, type ZipSource } from "../../scripts/courses/package/zip.ts";
 
-/**
- * The applications a slide package can be for: the words in its header, and the address its links to the application
- * open. The same two, with the same words, that a page course can be for.
- */
-export const APPLICATIONS = {
-  dsd: { name: "One DSD", organization: "Disability Services Division", address: "https://dsd.peopleaccessculture.com" },
-  dhs: { name: "One DHS", organization: "People, Access and Culture", address: "https://dhs.peopleaccessculture.com" },
-} as const satisfies Record<string, CourseSite>;
-export type Application = keyof typeof APPLICATIONS;
+/** The applications a slide package can be for, under the names this file has always given them. */
+export { APPLICATIONS, type Application } from "./applications.ts";
 
 /** What each published file is for, in words an author reads. The same words page courses use. */
 export const FILE_USES = {
@@ -212,7 +206,10 @@ export type PackageInput = {
    * name only files that were added to it.
    */
   applicationFiles?: Iterable<string>;
-  /** The application the packages are for. One DSD when nothing is said. */
+  /**
+   * The application the packages are for, when it is not the one the course names. Left out, the packages follow the
+   * course's `application`, and are for One DSD when the course names none.
+   */
   application?: Application;
   /** Told what is happening, in words for a live region. */
   progress?: (words: string) => void;
@@ -335,7 +332,7 @@ type Reading = ReturnType<typeof reading>;
 type Prepared = { ok: true; file: SlideCourseFile; seen: Map<string, Seen>; files: PackageFile[]; from: Reading };
 
 /** The first reading of every file, and the two packages ready to be made. */
-async function prepare({ file, read, fixed, zip, applicationFiles, application = "dsd", progress = () => {} }: PackageInput, kindBytes: CourseRoom["kindBytes"] = COURSE_ROOM.kindBytes): Promise<Prepared | FilesStopped | Unfit> {
+async function prepare({ file, read, fixed, zip, applicationFiles, application, progress = () => {} }: PackageInput, kindBytes: CourseRoom["kindBytes"] = COURSE_ROOM.kindBytes): Promise<Prepared | FilesStopped | Unfit> {
   const fits = checkSlideFile(file);
   if (!fits.ok) return { ok: false, stage: "format", problems: safe(fits.problems) };
   const course = fits.file.course;
@@ -350,7 +347,7 @@ async function prepare({ file, read, fixed, zip, applicationFiles, application =
   let sources;
   try {
     // A package must hold every caption, so a captions file that cannot be read stops it.
-    sources = slidePackageSources({ file: fits.file, captions: item => gathered.captions.get(item.id), read: from.again, kit, site: APPLICATIONS[application] });
+    sources = slidePackageSources({ file: fits.file, captions: item => gathered.captions.get(item.id), read: from.again, kit, site: siteOf(course, application) });
   } catch (error) {
     // The sentence quotes the captions file, which can hold anything.
     return { ok: false, stage: "files", missing: [], changed: [], outside: [], problems: [tidy(error instanceof Error ? error.message : "A captions file could not be read.", LINE)] };
