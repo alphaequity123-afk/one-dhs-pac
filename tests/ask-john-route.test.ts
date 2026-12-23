@@ -6,7 +6,7 @@ const db = vi.hoisted(() => ({ configured: false }));
 vi.mock("@/lib/db", () => ({ databaseConfigured: () => db.configured, sql: vi.fn() }));
 import { GET, POST } from "@/app/api/ask/john/route";
 import { johnService, READINGS, readingAllowed, resetReadings, speechText } from "@/lib/ask/john-live-voice";
-import { resetWarm, warmLibrary } from "@/lib/ask/warm-library";
+import { resetWarm, spread, warmLibrary } from "@/lib/ask/warm-library";
 
 const page = { origin: "https://site.example", host: "site.example", "content-type": "application/json" };
 const read = (body: unknown, headers: Record<string, string> = page) => POST(new Request("https://site.example/api/ask/john", { method: "POST", headers, body: JSON.stringify(body) }) as never);
@@ -65,5 +65,11 @@ describe("getting the library search ready", () => {
     await warmLibrary(1_300_000, run);
     expect(run).toHaveBeenCalledTimes(2);
     db.configured = false;
+  });
+  it("covers the whole library even when it is cut short", () => {
+    const early = spread(60).slice(0, 8).sort((a, b) => a - b);
+    expect(early[0]).toBeLessThan(0.15);
+    expect(early.at(-1)).toBeGreaterThan(0.8);
+    expect(Math.max(...early.slice(1).map((place, i) => place - early[i]))).toBeLessThan(0.25);
   });
 });
