@@ -59,9 +59,13 @@ nothing needs Node.
   must be discarded. Each zip is handed over in pieces of 4 MB (`PIECE_BYTES`).
 - **The author's own files** are named by their SHA-256 (`bucket:<sha256>.<ending>`). Each is checked against its name
   at the first reading. A file that is not there, or is not the file its name says, stops publishing and is listed.
-- **The application.** `application: "dsd"` or `"dhs"` sets the words in the header and the address the package's
-  links open. One DSD when nothing is said. A slide course does not say which application it is for: the slide format
-  has no field for it, so the caller says.
+- **The application.** Both packages carry the header of the application the course names in its own `application`
+  field ([SLIDE-FORMAT.md](SLIDE-FORMAT.md)), and their links open at that application's address: One DSD,
+  Disability Services Division, when the course names none, or One DHS, People, Access and Culture. The caller may
+  say otherwise with `application: "dsd"` or `"dhs"`; that changes the two packages and nothing else, and the kept
+  version and the course file still hold the course's own word. The packager does the same: `slidePackages` and
+  `slidePackageSources` follow the course unless they are given a `site`. The two applications, with their words and
+  addresses, are in `lib/slides/applications.ts`.
 
 `packageVersion` gives the two packages of a version that was already kept, without the check. `courseFile` gives the
 course file alone; a course need not pass the check to be kept that way.

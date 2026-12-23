@@ -16,6 +16,7 @@
  *
  * Imports here are relative, so scripts can load this file with Node as it is.
  */
+import { siteOf } from "../../../lib/slides/applications.ts";
 import { readVtt } from "../../../lib/slides/captions.ts";
 import { learnerCourse, type LearnerCourse } from "../../../lib/slides/learner.ts";
 import type { MediaItem, SlideCourse, SlideCourseFile } from "../../../lib/slides/schema.ts";
@@ -144,7 +145,8 @@ export type SlidePackageInput = {
   /** The bytes of each media item's file, by media id. */
   media: ReadonlyMap<string, Uint8Array>;
   kit: SlideKit;
-  site: CourseSite;
+  /** Whose course the packages say it is. Left out, it is the application the course names, or One DSD when it names none. */
+  site?: CourseSite;
 };
 
 const encoder = new TextEncoder();
@@ -181,7 +183,7 @@ function packageFiles<D>(file: SlideCourseFile, learner: LearnerCourse, kit: Sli
 }
 
 /** Both packages, as the files each one holds, in the order they are zipped. */
-export function slidePackages({ file, media, kit, site }: SlidePackageInput): { web: ZipEntry[]; scorm: ZipEntry[] } {
+export function slidePackages({ file, media, kit, site = siteOf(file.course) }: SlidePackageInput): { web: ZipEntry[]; scorm: ZipEntry[] } {
   const course = file.course;
   const missing = missingMedia(course, media);
   if (missing.length) throw new Error(`The course names ${missing.length === 1 ? "a file that is" : "files that are"} not there:\n${missing.map(src => `  ${src}`).join("\n")}`);
@@ -198,7 +200,8 @@ export type SlideSourceInput = {
   /** The bytes of one media item's file. Asked each time a zip writer reaches the file, and not before. */
   read: (item: MediaItem) => Uint8Array | Promise<Uint8Array>;
   kit: SlideKit;
-  site: CourseSite;
+  /** Whose course the packages say it is. Left out, it is the application the course names, or One DSD when it names none. */
+  site?: CourseSite;
 };
 
 /**
@@ -206,7 +209,7 @@ export type SlideSourceInput = {
  * file read when the writer reaches it rather than held from the start. Zipped, they are the same bytes
  * (tests/slides-desktop-publish.test.ts).
  */
-export function slidePackageSources({ file, captions, read, kit, site }: SlideSourceInput): { web: ZipSource[]; scorm: ZipSource[] } {
+export function slidePackageSources({ file, captions, read, kit, site = siteOf(file.course) }: SlideSourceInput): { web: ZipSource[]; scorm: ZipSource[] } {
   return packageFiles(file, learnerCopy(file.course, captions), kit, site, item => () => read(item));
 }
 

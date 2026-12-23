@@ -23,7 +23,7 @@ export { courseData, packagedName, playerPage, PLAYER_SCRIPTS } from "../courses
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 
-/** Whose course it is: the words in the header and where its site addresses ("/learn") open. */
+/** Whose course it is when the course names no application: the words in the header and where its site addresses ("/learn") open. */
 export const SITE: CourseSite = { name: "One DSD", organization: "Disability Services Division", address: DSD_PUBLIC_ADDRESS };
 
 export type PageEntry = ZipEntry;
@@ -55,8 +55,11 @@ export function slideKitFiles(base = root): SlideKit {
   })) as SlideKit;
 }
 
-/** Every file of a web copy (`scorm: false`) or a SCORM 1.2 package, with the page at the top. */
-export function playerEntries(file: SlideCourseFile, { scorm, base = root, site = SITE }: { scorm: boolean; base?: string; site?: CourseSite }): PageEntry[] {
+/**
+ * Every file of a web copy (`scorm: false`) or a SCORM 1.2 package, with the page at the top. With no `site`, the
+ * header and address are those of the application the course names, or One DSD's (SITE) when it names none.
+ */
+export function playerEntries(file: SlideCourseFile, { scorm, base = root, site }: { scorm: boolean; base?: string; site?: CourseSite }): PageEntry[] {
   const media = new Map<string, Uint8Array>();
   for (const item of mediaWithFiles(file.course)) {
     const path = findFile(item.src!, base);

@@ -105,7 +105,7 @@ What a slide package shares with a lesson course's, and what is its own:
 | --- | --- |
 | `scripts/courses/package/zip.ts` (fixed dates, fixed order: the same course gives the same bytes) | `scripts/courses/package/slides.ts`: the page, the learner's copy of the course and the file list |
 | The SCORM 1.2 layer (`browser/course-copy/scorm.ts`) and its manifest and XSDs | The slide player and its scripts (`SLIDE_KIT`) |
-| The One DSD header | Media at `media/<id>.<ending>`, captions inside the page |
+| The header of the application the course is for (One DSD when the course names none) | Media at `media/<id>.<ending>`, captions inside the page |
 
 - The manifest's identifier is `course-<course id>`. The course id never changes, so a learning system keeps a person's
   record when a course is published again with slides added, moved or retitled.

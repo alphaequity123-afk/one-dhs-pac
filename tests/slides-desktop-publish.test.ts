@@ -674,7 +674,7 @@ describe("the application a slide package is for", () => {
     const input = { course, earlier: [], number: 1, read: reader(own), ...APP };
     const [unsaid, dsd, dhs] = [await publishSlideCourse(input), await publishSlideCourse({ ...input, application: "dsd" }), await publishSlideCourse({ ...input, application: "dhs" })];
     if (!unsaid.ok || !dsd.ok || !dhs.ok) throw new Error("not published");
-    // The kept version says nothing about the application: the slide format has no field for it.
+    // What the caller says is for the packages only: the kept version holds the course's own word, and this course has none.
     expect(dhs.text).toBe(dsd.text);
     for (const kind of ["web", "scorm"] as const) {
       const [none, forDsd, forDhs] = [unzipped(await bytesOf(fileOf(unsaid.files, kind))), unzipped(await bytesOf(fileOf(dsd.files, kind))), unzipped(await bytesOf(fileOf(dhs.files, kind)))];

@@ -27,7 +27,7 @@ import { bucketConfig } from "../../lib/media/bucket.ts";
 import { readCourseMedia } from "../../lib/slides/media-files.ts";
 import { openSlideFile } from "../../lib/slides/migrate.ts";
 import type { SlideCourseFile } from "../../lib/slides/schema.ts";
-import { readSlideFile, SITE, slideKitFiles } from "../slides/page.ts";
+import { readSlideFile, slideKitFiles } from "../slides/page.ts";
 import { packageNames, slidePackages } from "./package/slides.ts";
 
 export { courseFiles } from "../../lib/courses/engine/packages.ts";
@@ -187,7 +187,7 @@ export async function slideCoursePackages(file: SlideCourseFile, { base = root, 
   if (found.missing.length) {
     throw new Error(`The course names ${found.missing.length === 1 ? "a file that is" : "files that are"} not in ${folders.length ? "the --media folders, " : ""}public/ or the media bucket:\n${found.missing.map(src => `  ${src}`).join("\n")}`);
   }
-  return slidePackages({ file, media: found.media, kit: slideKitFiles(base), site: SITE });
+  return slidePackages({ file, media: found.media, kit: slideKitFiles(base) });
 }
 
 /** Writes <short name>-web.zip and <short name>-scorm12.zip for a slide course. */
