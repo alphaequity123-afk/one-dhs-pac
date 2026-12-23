@@ -138,6 +138,14 @@
     main :is(.teaching-screen, .slide) { grid-template-columns: minmax(0, 1fr) !important; }
     main .cast-strip { gap: .4rem 1.5rem; }
 
+    /* ---------- Site header on phones and small tablets ---------- */
+    /* The buttons move to their own line when the site's name needs the room, so the name never runs under Ask. */
+    @media screen and (min-width: 481px) and (max-width: 760px) {
+      header.site-header .brand-row { flex-wrap: wrap !important; padding-block: 12px !important; }
+      header.site-header .brand-row .brand { flex: 0 0 auto !important; min-width: max-content !important; }
+      header.site-header .brand-row .utilities { margin-left: auto !important; }
+    }
+
     /* ---------- Section menu ---------- */
     .dhs-frame { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); column-gap: 3rem; align-items: start; box-sizing: border-box; width: 100%; max-width: 1180px; margin: 1.75rem auto 0; padding-inline: 24px; }
     .dhs-frame-body { grid-column: 2; grid-row: 1; min-width: 0; }
