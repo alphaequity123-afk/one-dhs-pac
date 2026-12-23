@@ -11,7 +11,7 @@ concurrency:
   group: slide-builder-on-windows
   cancel-in-progress: true
 env:
-  SOURCE: 19b0cfed72dec3b6086ea90407b22b590c91b79c
+  SOURCE: 44f39817b0cafcb4b252bc29394020bfcc3cba1e
 jobs:
   install:
     name: Install, open, update, remove
@@ -20,6 +20,11 @@ jobs:
     steps:
       - run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
+      - name: A screen of a usual size
+        shell: powershell
+        run: |
+          try { Set-DisplayResolution -Width 1920 -Height 1080 -Force -ErrorAction Stop; Start-Sleep -Seconds 2 } catch { "The screen stays as it is: $_" }
+          Get-CimInstance Win32_VideoController | Select-Object CurrentHorizontalResolution, CurrentVerticalResolution | Format-List | Out-String
       - name: The whole install, as on a person's computer
         shell: powershell
         run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\try-install.ps1 -Commit $env:GITHUB_SHA; exit $LASTEXITCODE
@@ -30,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [unit, journey]
+        part: [unit, journey, window, course-journey]
     defaults:
       run:
         shell: bash
@@ -54,10 +59,29 @@ jobs:
         working-directory: source
       - run: npm ci --no-audit --no-fund --prefix desktop
         working-directory: source
+      - name: A screen of a usual size
+        shell: powershell
+        run: |
+          try { Set-DisplayResolution -Width 1920 -Height 1080 -Force -ErrorAction Stop; Start-Sleep -Seconds 2 } catch { "The screen stays as it is: $_" }
+          Get-CimInstance Win32_VideoController | Select-Object CurrentHorizontalResolution, CurrentVerticalResolution | Format-List | Out-String
       - name: Unit tests
         if: matrix.part == 'unit'
         working-directory: source
-        run: node desktop/scripts/run.mjs unit slide-builder
+        run: |
+          node desktop/scripts/run.mjs unit slide-builder; one=$?
+          node desktop/scripts/run.mjs unit course-builder; two=$?
+          exit $((one + two))
+      - name: How large Windows makes a window
+        if: matrix.part == 'window'
+        working-directory: source/desktop
+        run: |
+          for scale in 1 1.5 2.25; do echo "==== the engine told to draw at $scale"; OUT="$RUNNER_TEMP/size-$scale.txt" timeout 120 node_modules/electron/dist/electron.exe ../../check/window-size.cjs --force-device-scale-factor=$scale > /dev/null 2>&1; cat "$RUNNER_TEMP/size-$scale.txt"; done
+          powershell -NoProfile -Command "New-Item -Force 'HKCU:\Software\Microsoft\Accessibility' | Out-Null; Set-ItemProperty 'HKCU:\Software\Microsoft\Accessibility' TextScaleFactor 150 -Type DWord"
+          echo "==== the computer set to larger text"; OUT="$RUNNER_TEMP/size-text.txt" timeout 120 node_modules/electron/dist/electron.exe ../../check/window-size.cjs > /dev/null 2>&1; cat "$RUNNER_TEMP/size-text.txt"
+      - name: Course Builder's end-to-end run
+        if: matrix.part == 'course-journey'
+        working-directory: source
+        run: SHOTS="$RUNNER_TEMP/shots" node desktop/scripts/run.mjs e2e course-builder
       - name: The end-to-end run
         if: matrix.part == 'journey'
         working-directory: source
