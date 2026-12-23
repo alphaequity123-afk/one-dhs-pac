@@ -9,10 +9,11 @@ so can a page or a script. The website's own packaging is unchanged and still ma
 | Publishing: the check, the slide numbers, the three files | `lib/slides/publish.ts` |
 | The slide course file: its parts, and writing one | `lib/slides/course-file.ts` |
 | Opening a slide course file from someone else | `lib/slides/open-course-file.ts` |
+| Packing a course written for the website (`npm run course:pack`) | `scripts/courses/pack.ts` |
 | The zip writer (`zip`, `zipAsync`, `zipStream`, `inPieces`) | `scripts/courses/package/zip.ts` |
 | The strict zip reader (`openZip`) | `scripts/courses/package/unzip.ts`; Node's inflate for it in `node-tools.ts` |
 | The two packages as lists of files | `scripts/courses/package/slides.ts` (`slidePackages`, `slidePackageSources`) |
-| Tests | `tests/slides-desktop-publish.test.ts`, `tests/slides-course-file.test.ts`, `tests/slides-course-file-never-throws.test.ts`, `tests/slides-package-limits.test.ts`, `tests/slides-zip-stream.test.ts`, `tests/course-unzip.test.ts`; hostile zips are made by `tests/zip-raw.ts`, and the tests read files through `tests/slides-course-reader.ts` |
+| Tests | `tests/slides-desktop-publish.test.ts`, `tests/slides-course-file.test.ts`, `tests/slides-course-file-never-throws.test.ts`, `tests/slides-course-pack.test.ts`, `tests/slides-package-limits.test.ts`, `tests/slides-zip-stream.test.ts`, `tests/course-unzip.test.ts`; hostile zips are made by `tests/zip-raw.ts`, and the tests read files through `tests/slides-course-reader.ts` |
 
 All three modules under `lib/slides/` here load with nothing from Node, so they run in a page as well as in a
 process: `tests/slides-desktop-publish.test.ts` follows every file each one loads.
@@ -101,6 +102,43 @@ The two packages are still made. The course's text is packed, unless it is so ev
 two-hundredth of itself; the reader refuses a file that grows back by more than 200 times, so such a text is kept as
 it is. A course whose short name is one Windows keeps for a device (`nul`, `con`) is named
 `course-<short name>.slide-course.zip`.
+
+### Packing a course written for the website
+
+A course written for the website names its files by where the website keeps them, such as
+`/equity-toolkit-player/photos/lesson-01-2560.webp`. A person's own computer has none of those files, so the course has
+to arrive there with them inside it. This command makes that course file:
+
+```
+npm run course:pack -- <course>.slides.json <public folder> <name>.slide-course.zip
+```
+
+For example:
+
+```
+npm run course:pack -- docs/slide-courses/clear-team-check-ins.slides.json public dist/courses/clear-team-check-ins.slide-course.zip
+```
+
+Each `/path` in the course's media list is read from the public folder and becomes the course's own file, named
+`bucket:<sha256>.<ending>`, with the size it has. The cover, pictures, narration, captions and downloads all name items
+in that list, so all of them follow. The command prints where the course file is, its size, and how many slides and
+files it found when it opened it again. The same course and files give the same bytes every time.
+
+These stay as they are:
+
+- every word, and every slide's number;
+- captions kept as words in the course, which have no file;
+- links in the text: one that starts with `/` still opens a page or a file on the website;
+- the player's own files (`SLIDE_KIT`), which every copy of the application has.
+
+The command stops, gives each reason in a sentence, and writes nothing, when:
+
+- a path leads outside the public folder, by `..` or by a link in it;
+- a file is not there, is not what its name's ending says, or breaks another of the rules above;
+- the course names a file that was added to it (`bucket:`), which a public folder does not have;
+- the course file does not open again with `openCourseFile`.
+
+A course file already at that name is then left as it was.
 
 ### Opening one from someone else
 
