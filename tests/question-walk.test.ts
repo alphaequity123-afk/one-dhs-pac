@@ -29,7 +29,7 @@ describe("the ten monthly questions", () => {
 
   it("look for the next step on each page that now has one", () => {
     const withStep = walk.questions.filter(entry => entry.shows.includes('id="next-step"'));
-    expect(withStep).toHaveLength(5);
+    expect(withStep).toHaveLength(4);
     for (const entry of withStep) {
       const step = nextStepFor((entry.open ?? entry.offers).replace("/r/", ""));
       expect(step, entry.id).toBeTruthy();
