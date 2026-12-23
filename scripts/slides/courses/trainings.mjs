@@ -177,7 +177,8 @@ const rows = [
 ];
 course.aim.RESOURCES = course.next(1);
 course.menu("You’ve reached the end", "You’ve reached the end. Open the Resources, or go back to the course menu.", [["Resources", "RESOURCES"], ["Return to the course menu", "MENU"]]);
-course.resources("Resources", rows, { size: 3 });
+// Two of the Psychological Safety sources have names of two lines.
+course.resources("Resources", rows, { size: id === "psychological-safety" ? 3 : 4 });
 expected.push(...t.action_plan, ...t.sources.map(s => s.title));
 
 course.lesson("More practice");

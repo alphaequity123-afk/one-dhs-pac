@@ -14,7 +14,7 @@
   },
   "look": "dhs-1",
   "resume": "offer",
-  "nextNumber": 359,
+  "nextNumber": 358,
   "values": [],
   "sections": [
    {
@@ -19259,7 +19259,7 @@
      {
       "id": "l10s06sl",
       "number": 98,
-      "title": "Resources (1 of 4)",
+      "title": "Resources (1 of 3)",
       "design": "title-and-text",
       "background": "white",
       "objects": [
@@ -19283,7 +19283,7 @@
          "x": 0,
          "y": 112,
          "w": 1280,
-         "h": 202
+         "h": 152
         },
         "shape": "rectangle",
         "fill": "light",
@@ -19295,9 +19295,9 @@
         "name": "Resource 1",
         "box": {
          "x": 48,
-         "y": 134,
+         "y": 112,
          "w": 1184,
-         "h": 158
+         "h": 152
         },
         "shape": "rectangle",
         "fill": "light",
@@ -19322,7 +19322,7 @@
          }
         ],
         "role": "body",
-        "size": 34
+        "size": "large"
        },
        {
         "kind": "text",
@@ -19330,9 +19330,9 @@
         "name": "Resource 2",
         "box": {
          "x": 80,
-         "y": 360,
+         "y": 288,
          "w": 880,
-         "h": 110
+         "h": 104
         },
         "paragraphs": [
          {
@@ -19353,7 +19353,7 @@
           ]
          }
         ],
-        "size": 34
+        "size": "large"
        },
        {
         "kind": "button",
@@ -19361,7 +19361,7 @@
         "name": "Facilitator guide: Word",
         "box": {
          "x": 980,
-         "y": 381,
+         "y": 306,
          "w": 220,
          "h": 68
         },
@@ -19384,9 +19384,9 @@
         "name": "Row 3",
         "box": {
          "x": 0,
-         "y": 516,
+         "y": 416,
          "w": 1280,
-         "h": 204
+         "h": 152
         },
         "shape": "rectangle",
         "fill": "light",
@@ -19398,9 +19398,9 @@
         "name": "Resource 3",
         "box": {
          "x": 48,
-         "y": 538,
+         "y": 416,
          "w": 944,
-         "h": 158
+         "h": 152
         },
         "shape": "rectangle",
         "fill": "light",
@@ -19423,7 +19423,7 @@
           ]
          }
         ],
-        "size": 34
+        "size": "large"
        },
        {
         "kind": "button",
@@ -19431,7 +19431,7 @@
         "name": "Full transcript: Word",
         "box": {
          "x": 980,
-         "y": 583,
+         "y": 458,
          "w": 220,
          "h": 68
         },
@@ -19447,17 +19447,49 @@
           ]
          }
         ]
+       },
+       {
+        "kind": "text",
+        "id": "l10s06x009",
+        "name": "Resource 4",
+        "box": {
+         "x": 80,
+         "y": 592,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Cultural humility in public service",
+            "href": "/r/dc-s31-cultural-humility-in-public-service",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A source of this training."
+           }
+          ]
+         }
+        ],
+        "size": "large"
        }
       ],
       "panels": [],
       "narration": {
-       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nFacilitator guide. Lead a conversation about this course.\n\nFull transcript. Every word, with every role’s practice."
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nFacilitator guide. Lead a conversation about this course.\n\nFull transcript. Every word, with every role’s practice.\n\nCultural humility in public service. A source of this training."
       }
      },
      {
       "id": "l10s07sl",
       "number": 99,
-      "title": "Resources (2 of 4)",
+      "title": "Resources (2 of 3)",
       "design": "title-and-text",
       "background": "white",
       "objects": [
@@ -19481,7 +19513,7 @@
          "x": 0,
          "y": 112,
          "w": 1280,
-         "h": 202
+         "h": 152
         },
         "shape": "rectangle",
         "fill": "light",
@@ -19493,45 +19525,12 @@
         "name": "Resource 1",
         "box": {
          "x": 48,
-         "y": 134,
+         "y": 112,
          "w": 1184,
-         "h": 158
+         "h": 152
         },
         "shape": "rectangle",
         "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Cultural humility in public service",
-            "href": "/r/dc-s31-cultural-humility-in-public-service",
-            "strong": true
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "A source of this training."
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 34
-       },
-       {
-        "kind": "text",
-        "id": "l10s07x004",
-        "name": "Resource 2",
-        "box": {
-         "x": 80,
-         "y": 360,
-         "w": 1120,
-         "h": 110
-        },
         "paragraphs": [
          {
           "style": "body",
@@ -19552,34 +19551,19 @@
           ]
          }
         ],
-        "size": 34
+        "role": "body",
+        "size": "large"
        },
        {
-        "kind": "shape",
-        "id": "l10s07x005",
-        "name": "Row 3",
+        "kind": "text",
+        "id": "l10s07x004",
+        "name": "Resource 2",
         "box": {
-         "x": 0,
-         "y": 516,
-         "w": 1280,
-         "h": 204
+         "x": 80,
+         "y": 288,
+         "w": 1120,
+         "h": 104
         },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l10s07x006",
-        "name": "Resource 3",
-        "box": {
-         "x": 48,
-         "y": 538,
-         "w": 1184,
-         "h": 158
-        },
-        "shape": "rectangle",
-        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -19600,18 +19584,98 @@
           ]
          }
         ],
-        "size": 34
+        "size": "large"
+       },
+       {
+        "kind": "shape",
+        "id": "l10s07x005",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l10s07x006",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 416,
+         "w": 1184,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Cultural Humility: Engaging Diverse Identities in Therapy",
+            "href": "/r/cultural-humility-engaging-diverse-identities-in-therapy",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A source of this training."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l10s07x007",
+        "name": "Resource 4",
+        "box": {
+         "x": 80,
+         "y": 592,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Cultural Humility in Everyday Public Service",
+            "href": "/r/cultural-humility-in-everyday-public-service",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A source of this training."
+           }
+          ]
+         }
+        ],
+        "size": "large"
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Cultural humility in public service. A source of this training.\n\nCultural humility in depth. A source of this training.\n\nCultural humility vs. cultural competence. A source of this training."
+       "script": "Cultural humility in depth. A source of this training.\n\nCultural humility vs. cultural competence. A source of this training.\n\nCultural Humility: Engaging Diverse Identities in Therapy. A source of this training.\n\nCultural Humility in Everyday Public Service. A source of this training."
       }
      },
      {
       "id": "l10s08sl",
       "number": 100,
-      "title": "Resources (3 of 4)",
+      "title": "Resources (3 of 3)",
       "design": "title-and-text",
       "background": "white",
       "objects": [
@@ -19658,8 +19722,8 @@
           "style": "body",
           "runs": [
            {
-            "text": "Cultural Humility: Engaging Diverse Identities in Therapy",
-            "href": "/r/cultural-humility-engaging-diverse-identities-in-therapy",
+            "text": "Cultural Humility in Professional Judgment",
+            "href": "/r/cultural-humility-in-professional-judgment",
             "strong": true
            }
           ]
@@ -19691,127 +19755,6 @@
           "style": "body",
           "runs": [
            {
-            "text": "Cultural Humility in Everyday Public Service",
-            "href": "/r/cultural-humility-in-everyday-public-service",
-            "strong": true
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "A source of this training."
-           }
-          ]
-         }
-        ],
-        "size": 34
-       },
-       {
-        "kind": "shape",
-        "id": "l10s08x005",
-        "name": "Row 3",
-        "box": {
-         "x": 0,
-         "y": 516,
-         "w": 1280,
-         "h": 204
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l10s08x006",
-        "name": "Resource 3",
-        "box": {
-         "x": 48,
-         "y": 538,
-         "w": 1184,
-         "h": 158
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Cultural Humility in Professional Judgment",
-            "href": "/r/cultural-humility-in-professional-judgment",
-            "strong": true
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "A source of this training."
-           }
-          ]
-         }
-        ],
-        "size": 34
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Cultural Humility: Engaging Diverse Identities in Therapy. A source of this training.\n\nCultural Humility in Everyday Public Service. A source of this training.\n\nCultural Humility in Professional Judgment. A source of this training."
-      }
-     },
-     {
-      "id": "l10s09sl",
-      "number": 101,
-      "title": "Resources (4 of 4)",
-      "design": "title-and-text",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l10s09x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "shape",
-        "id": "l10s09x002",
-        "name": "Row 1",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 1280,
-         "h": 202
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l10s09x003",
-        "name": "Resource 1",
-        "box": {
-         "x": 48,
-         "y": 134,
-         "w": 1184,
-         "h": 158
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
             "text": "Cultural Humility vs. a Checklist",
             "href": "/r/cultural-humility-vs-checklist",
             "strong": true
@@ -19827,13 +19770,12 @@
           ]
          }
         ],
-        "role": "body",
         "size": 34
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Cultural Humility vs. a Checklist. A source of this training."
+       "script": "Cultural Humility in Professional Judgment. A source of this training.\n\nCultural Humility vs. a Checklist. A source of this training."
       }
      }
     ]
@@ -19844,7 +19786,7 @@
     "slides": [
      {
       "id": "l11s01sl",
-      "number": 102,
+      "number": 101,
       "title": "Practice for another role",
       "design": "title-and-text",
       "background": "white",
@@ -20127,7 +20069,7 @@
     "slides": [
      {
       "id": "l12s01sl",
-      "number": 103,
+      "number": 102,
       "title": "Administrative support practice: The Front Desk",
       "design": "words-on-navy",
       "background": "white",
@@ -20409,7 +20351,7 @@
      },
      {
       "id": "l12s02sl",
-      "number": 104,
+      "number": 103,
       "title": "Administrative support practice: situation 1 (1 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -20489,7 +20431,7 @@
      },
      {
       "id": "l12s03sl",
-      "number": 105,
+      "number": 104,
       "title": "Administrative support practice: situation 1 (2 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -20569,7 +20511,7 @@
      },
      {
       "id": "l12s04sl",
-      "number": 106,
+      "number": 105,
       "title": "Administrative support practice: situation 1 (3 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -20649,7 +20591,7 @@
      },
      {
       "id": "l12s05sl",
-      "number": 107,
+      "number": 106,
       "title": "Administrative support practice: situation 1 (4 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -20729,7 +20671,7 @@
      },
      {
       "id": "l12s06sl",
-      "number": 108,
+      "number": 107,
       "title": "Administrative support practice: decision 1",
       "design": "title-and-text",
       "background": "white",
@@ -21610,7 +21552,7 @@
      },
      {
       "id": "l12s07sl",
-      "number": 109,
+      "number": 108,
       "title": "Administrative support practice: adjust your approach 1 (1 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -21698,7 +21640,7 @@
      },
      {
       "id": "l12s08sl",
-      "number": 110,
+      "number": 109,
       "title": "Administrative support practice: adjust your approach 1 (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -21778,7 +21720,7 @@
      },
      {
       "id": "l12s09sl",
-      "number": 111,
+      "number": 110,
       "title": "Administrative support practice: adjust your approach 1, decision",
       "design": "title-and-text",
       "background": "white",
@@ -22438,7 +22380,7 @@
      },
      {
       "id": "l12s10sl",
-      "number": 112,
+      "number": 111,
       "title": "Administrative support practice: situation 2 (1 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -22518,7 +22460,7 @@
      },
      {
       "id": "l12s11sl",
-      "number": 113,
+      "number": 112,
       "title": "Administrative support practice: situation 2 (2 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -22598,7 +22540,7 @@
      },
      {
       "id": "l12s12sl",
-      "number": 114,
+      "number": 113,
       "title": "Administrative support practice: situation 2 (3 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -22678,7 +22620,7 @@
      },
      {
       "id": "l12s13sl",
-      "number": 115,
+      "number": 114,
       "title": "Administrative support practice: situation 2 (4 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -22758,7 +22700,7 @@
      },
      {
       "id": "l12s14sl",
-      "number": 116,
+      "number": 115,
       "title": "Administrative support practice: decision 2",
       "design": "title-and-text",
       "background": "white",
@@ -23628,7 +23570,7 @@
      },
      {
       "id": "l12s15sl",
-      "number": 117,
+      "number": 116,
       "title": "Administrative support practice: adjust your approach 2 (1 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -23716,7 +23658,7 @@
      },
      {
       "id": "l12s16sl",
-      "number": 118,
+      "number": 117,
       "title": "Administrative support practice: adjust your approach 2 (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -23796,7 +23738,7 @@
      },
      {
       "id": "l12s17sl",
-      "number": 119,
+      "number": 118,
       "title": "Administrative support practice: adjust your approach 2, decision",
       "design": "title-and-text",
       "background": "white",
@@ -24456,7 +24398,7 @@
      },
      {
       "id": "l12s18sl",
-      "number": 120,
+      "number": 119,
       "title": "Administrative support practice: situation 3 (1 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -24536,7 +24478,7 @@
      },
      {
       "id": "l12s19sl",
-      "number": 121,
+      "number": 120,
       "title": "Administrative support practice: situation 3 (2 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -24616,7 +24558,7 @@
      },
      {
       "id": "l12s20sl",
-      "number": 122,
+      "number": 121,
       "title": "Administrative support practice: situation 3 (3 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -24696,7 +24638,7 @@
      },
      {
       "id": "l12s21sl",
-      "number": 123,
+      "number": 122,
       "title": "Administrative support practice: situation 3 (4 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -24776,7 +24718,7 @@
      },
      {
       "id": "l12s22sl",
-      "number": 124,
+      "number": 123,
       "title": "Administrative support practice: decision 3",
       "design": "title-and-text",
       "background": "white",
@@ -25634,7 +25576,7 @@
      },
      {
       "id": "l12s23sl",
-      "number": 125,
+      "number": 124,
       "title": "Administrative support practice: what you practiced (1 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -25738,7 +25680,7 @@
      },
      {
       "id": "l12s24sl",
-      "number": 126,
+      "number": 125,
       "title": "Administrative support practice: what you practiced (2 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -25842,7 +25784,7 @@
      },
      {
       "id": "l12s25sl",
-      "number": 127,
+      "number": 126,
       "title": "Administrative support practice: what you practiced (3 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -25946,7 +25888,7 @@
      },
      {
       "id": "l12s26sl",
-      "number": 128,
+      "number": 127,
       "title": "Administrative support practice: apply this in your work (1 of 2)",
       "design": "title-and-text",
       "background": "white",
@@ -26050,7 +25992,7 @@
      },
      {
       "id": "l12s27sl",
-      "number": 129,
+      "number": 128,
       "title": "Administrative support practice: apply this in your work (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -26130,7 +26072,7 @@
      },
      {
       "id": "l12s28sl",
-      "number": 130,
+      "number": 129,
       "title": "Administrative support practice: what next",
       "design": "title-and-text",
       "background": "light",
@@ -26231,7 +26173,7 @@
     "slides": [
      {
       "id": "l13s01sl",
-      "number": 131,
+      "number": 130,
       "title": "Data and research practice: What the Numbers Can Say",
       "design": "words-on-navy",
       "background": "white",
@@ -26521,7 +26463,7 @@
      },
      {
       "id": "l13s02sl",
-      "number": 132,
+      "number": 131,
       "title": "Data and research practice: situation 1 (1 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -26601,7 +26543,7 @@
      },
      {
       "id": "l13s03sl",
-      "number": 133,
+      "number": 132,
       "title": "Data and research practice: situation 1 (2 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -26681,7 +26623,7 @@
      },
      {
       "id": "l13s04sl",
-      "number": 134,
+      "number": 133,
       "title": "Data and research practice: situation 1 (3 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -26761,7 +26703,7 @@
      },
      {
       "id": "l13s05sl",
-      "number": 135,
+      "number": 134,
       "title": "Data and research practice: situation 1 (4 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -26841,7 +26783,7 @@
      },
      {
       "id": "l13s06sl",
-      "number": 136,
+      "number": 135,
       "title": "Data and research practice: decision 1",
       "design": "title-and-text",
       "background": "white",
@@ -27711,7 +27653,7 @@
      },
      {
       "id": "l13s07sl",
-      "number": 137,
+      "number": 136,
       "title": "Data and research practice: adjust your approach 1 (1 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -27799,7 +27741,7 @@
      },
      {
       "id": "l13s08sl",
-      "number": 138,
+      "number": 137,
       "title": "Data and research practice: adjust your approach 1 (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -27879,7 +27821,7 @@
      },
      {
       "id": "l13s09sl",
-      "number": 139,
+      "number": 138,
       "title": "Data and research practice: adjust your approach 1, decision",
       "design": "title-and-text",
       "background": "white",
@@ -28539,7 +28481,7 @@
      },
      {
       "id": "l13s10sl",
-      "number": 140,
+      "number": 139,
       "title": "Data and research practice: situation 2 (1 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -28619,7 +28561,7 @@
      },
      {
       "id": "l13s11sl",
-      "number": 141,
+      "number": 140,
       "title": "Data and research practice: situation 2 (2 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -28699,7 +28641,7 @@
      },
      {
       "id": "l13s12sl",
-      "number": 142,
+      "number": 141,
       "title": "Data and research practice: situation 2 (3 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -28779,7 +28721,7 @@
      },
      {
       "id": "l13s13sl",
-      "number": 143,
+      "number": 142,
       "title": "Data and research practice: situation 2 (4 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -28859,7 +28801,7 @@
      },
      {
       "id": "l13s14sl",
-      "number": 144,
+      "number": 143,
       "title": "Data and research practice: decision 2",
       "design": "title-and-text",
       "background": "white",
@@ -29740,7 +29682,7 @@
      },
      {
       "id": "l13s15sl",
-      "number": 145,
+      "number": 144,
       "title": "Data and research practice: adjust your approach 2 (1 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -29828,7 +29770,7 @@
      },
      {
       "id": "l13s16sl",
-      "number": 146,
+      "number": 145,
       "title": "Data and research practice: adjust your approach 2 (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -29908,7 +29850,7 @@
      },
      {
       "id": "l13s17sl",
-      "number": 147,
+      "number": 146,
       "title": "Data and research practice: adjust your approach 2, decision",
       "design": "title-and-text",
       "background": "white",
@@ -30568,7 +30510,7 @@
      },
      {
       "id": "l13s18sl",
-      "number": 148,
+      "number": 147,
       "title": "Data and research practice: situation 3 (1 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -30648,7 +30590,7 @@
      },
      {
       "id": "l13s19sl",
-      "number": 149,
+      "number": 148,
       "title": "Data and research practice: situation 3 (2 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -30728,7 +30670,7 @@
      },
      {
       "id": "l13s20sl",
-      "number": 150,
+      "number": 149,
       "title": "Data and research practice: situation 3 (3 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -30808,7 +30750,7 @@
      },
      {
       "id": "l13s21sl",
-      "number": 151,
+      "number": 150,
       "title": "Data and research practice: decision 3",
       "design": "title-and-text",
       "background": "white",
@@ -31677,7 +31619,7 @@
      },
      {
       "id": "l13s22sl",
-      "number": 152,
+      "number": 151,
       "title": "Data and research practice: what you practiced (1 of 4)",
       "design": "title-and-text",
       "background": "white",
@@ -31781,7 +31723,7 @@
      },
      {
       "id": "l13s23sl",
-      "number": 153,
+      "number": 152,
       "title": "Data and research practice: what you practiced (2 of 4)",
       "design": "title-and-text",
       "background": "white",
@@ -31885,7 +31827,7 @@
      },
      {
       "id": "l13s24sl",
-      "number": 154,
+      "number": 153,
       "title": "Data and research practice: what you practiced (3 of 4)",
       "design": "title-and-text",
       "background": "white",
@@ -31989,7 +31931,7 @@
      },
      {
       "id": "l13s25sl",
-      "number": 155,
+      "number": 154,
       "title": "Data and research practice: what you practiced (4 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -32069,7 +32011,7 @@
      },
      {
       "id": "l13s26sl",
-      "number": 156,
+      "number": 155,
       "title": "Data and research practice: apply this in your work (1 of 2)",
       "design": "title-and-text",
       "background": "white",
@@ -32173,7 +32115,7 @@
      },
      {
       "id": "l13s27sl",
-      "number": 157,
+      "number": 156,
       "title": "Data and research practice: apply this in your work (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -32253,7 +32195,7 @@
      },
      {
       "id": "l13s28sl",
-      "number": 158,
+      "number": 157,
       "title": "Data and research practice: what next",
       "design": "title-and-text",
       "background": "light",
@@ -32354,7 +32296,7 @@
     "slides": [
      {
       "id": "l14s01sl",
-      "number": 159,
+      "number": 158,
       "title": "Eligibility and public service practice: The Renewal Call",
       "design": "words-on-navy",
       "background": "white",
@@ -32636,7 +32578,7 @@
      },
      {
       "id": "l14s02sl",
-      "number": 160,
+      "number": 159,
       "title": "Eligibility and public service practice: situation 1 (1 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -32716,7 +32658,7 @@
      },
      {
       "id": "l14s03sl",
-      "number": 161,
+      "number": 160,
       "title": "Eligibility and public service practice: situation 1 (2 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -32796,7 +32738,7 @@
      },
      {
       "id": "l14s04sl",
-      "number": 162,
+      "number": 161,
       "title": "Eligibility and public service practice: situation 1 (3 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -32876,7 +32818,7 @@
      },
      {
       "id": "l14s05sl",
-      "number": 163,
+      "number": 162,
       "title": "Eligibility and public service practice: decision 1",
       "design": "title-and-text",
       "background": "white",
@@ -33769,7 +33711,7 @@
      },
      {
       "id": "l14s06sl",
-      "number": 164,
+      "number": 163,
       "title": "Eligibility and public service practice: adjust your approach 1 (1 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -33857,7 +33799,7 @@
      },
      {
       "id": "l14s07sl",
-      "number": 165,
+      "number": 164,
       "title": "Eligibility and public service practice: adjust your approach 1 (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -33937,7 +33879,7 @@
      },
      {
       "id": "l14s08sl",
-      "number": 166,
+      "number": 165,
       "title": "Eligibility and public service practice: adjust your approach 1, decision",
       "design": "title-and-text",
       "background": "white",
@@ -34597,7 +34539,7 @@
      },
      {
       "id": "l14s09sl",
-      "number": 167,
+      "number": 166,
       "title": "Eligibility and public service practice: situation 2 (1 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -34677,7 +34619,7 @@
      },
      {
       "id": "l14s10sl",
-      "number": 168,
+      "number": 167,
       "title": "Eligibility and public service practice: situation 2 (2 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -34757,7 +34699,7 @@
      },
      {
       "id": "l14s11sl",
-      "number": 169,
+      "number": 168,
       "title": "Eligibility and public service practice: situation 2 (3 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -34837,7 +34779,7 @@
      },
      {
       "id": "l14s12sl",
-      "number": 170,
+      "number": 169,
       "title": "Eligibility and public service practice: situation 2 (4 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -34917,7 +34859,7 @@
      },
      {
       "id": "l14s13sl",
-      "number": 171,
+      "number": 170,
       "title": "Eligibility and public service practice: decision 2",
       "design": "title-and-text",
       "background": "white",
@@ -35783,7 +35725,7 @@
      },
      {
       "id": "l14s14sl",
-      "number": 172,
+      "number": 171,
       "title": "Eligibility and public service practice: adjust your approach 2 (1 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -35871,7 +35813,7 @@
      },
      {
       "id": "l14s15sl",
-      "number": 173,
+      "number": 172,
       "title": "Eligibility and public service practice: adjust your approach 2 (2 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -35951,7 +35893,7 @@
      },
      {
       "id": "l14s16sl",
-      "number": 174,
+      "number": 173,
       "title": "Eligibility and public service practice: adjust your approach 2 (3 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -36031,7 +35973,7 @@
      },
      {
       "id": "l14s17sl",
-      "number": 175,
+      "number": 174,
       "title": "Eligibility and public service practice: adjust your approach 2, decision",
       "design": "title-and-text",
       "background": "white",
@@ -36691,7 +36633,7 @@
      },
      {
       "id": "l14s18sl",
-      "number": 176,
+      "number": 175,
       "title": "Eligibility and public service practice: situation 3 (1 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -36771,7 +36713,7 @@
      },
      {
       "id": "l14s19sl",
-      "number": 177,
+      "number": 176,
       "title": "Eligibility and public service practice: situation 3 (2 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -36851,7 +36793,7 @@
      },
      {
       "id": "l14s20sl",
-      "number": 178,
+      "number": 177,
       "title": "Eligibility and public service practice: situation 3 (3 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -36931,7 +36873,7 @@
      },
      {
       "id": "l14s21sl",
-      "number": 179,
+      "number": 178,
       "title": "Eligibility and public service practice: situation 3 (4 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -37011,7 +36953,7 @@
      },
      {
       "id": "l14s22sl",
-      "number": 180,
+      "number": 179,
       "title": "Eligibility and public service practice: decision 3",
       "design": "title-and-text",
       "background": "white",
@@ -37889,7 +37831,7 @@
      },
      {
       "id": "l14s23sl",
-      "number": 181,
+      "number": 180,
       "title": "Eligibility and public service practice: what you practiced (1 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -37993,7 +37935,7 @@
      },
      {
       "id": "l14s24sl",
-      "number": 182,
+      "number": 181,
       "title": "Eligibility and public service practice: what you practiced (2 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -38097,7 +38039,7 @@
      },
      {
       "id": "l14s25sl",
-      "number": 183,
+      "number": 182,
       "title": "Eligibility and public service practice: what you practiced (3 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -38201,7 +38143,7 @@
      },
      {
       "id": "l14s26sl",
-      "number": 184,
+      "number": 183,
       "title": "Eligibility and public service practice: apply this in your work (1 of 2)",
       "design": "title-and-text",
       "background": "white",
@@ -38305,7 +38247,7 @@
      },
      {
       "id": "l14s27sl",
-      "number": 185,
+      "number": 184,
       "title": "Eligibility and public service practice: apply this in your work (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -38385,7 +38327,7 @@
      },
      {
       "id": "l14s28sl",
-      "number": 186,
+      "number": 185,
       "title": "Eligibility and public service practice: what next",
       "design": "title-and-text",
       "background": "light",
@@ -38486,7 +38428,7 @@
     "slides": [
      {
       "id": "l15s01sl",
-      "number": 187,
+      "number": 186,
       "title": "Enterprise services practice: The Hearing Record",
       "design": "words-on-navy",
       "background": "white",
@@ -38776,7 +38718,7 @@
      },
      {
       "id": "l15s02sl",
-      "number": 188,
+      "number": 187,
       "title": "Enterprise services practice: situation 1 (1 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -38856,7 +38798,7 @@
      },
      {
       "id": "l15s03sl",
-      "number": 189,
+      "number": 188,
       "title": "Enterprise services practice: situation 1 (2 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -38936,7 +38878,7 @@
      },
      {
       "id": "l15s04sl",
-      "number": 190,
+      "number": 189,
       "title": "Enterprise services practice: situation 1 (3 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -39016,7 +38958,7 @@
      },
      {
       "id": "l15s05sl",
-      "number": 191,
+      "number": 190,
       "title": "Enterprise services practice: decision 1",
       "design": "title-and-text",
       "background": "white",
@@ -39898,7 +39840,7 @@
      },
      {
       "id": "l15s06sl",
-      "number": 192,
+      "number": 191,
       "title": "Enterprise services practice: adjust your approach 1 (1 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -39986,7 +39928,7 @@
      },
      {
       "id": "l15s07sl",
-      "number": 193,
+      "number": 192,
       "title": "Enterprise services practice: adjust your approach 1 (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -40066,7 +40008,7 @@
      },
      {
       "id": "l15s08sl",
-      "number": 194,
+      "number": 193,
       "title": "Enterprise services practice: adjust your approach 1, decision",
       "design": "title-and-text",
       "background": "white",
@@ -40726,7 +40668,7 @@
      },
      {
       "id": "l15s09sl",
-      "number": 195,
+      "number": 194,
       "title": "Enterprise services practice: situation 2 (1 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -40806,7 +40748,7 @@
      },
      {
       "id": "l15s10sl",
-      "number": 196,
+      "number": 195,
       "title": "Enterprise services practice: situation 2 (2 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -40886,7 +40828,7 @@
      },
      {
       "id": "l15s11sl",
-      "number": 197,
+      "number": 196,
       "title": "Enterprise services practice: situation 2 (3 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -40966,7 +40908,7 @@
      },
      {
       "id": "l15s12sl",
-      "number": 198,
+      "number": 197,
       "title": "Enterprise services practice: decision 2",
       "design": "title-and-text",
       "background": "white",
@@ -41836,7 +41778,7 @@
      },
      {
       "id": "l15s13sl",
-      "number": 199,
+      "number": 198,
       "title": "Enterprise services practice: adjust your approach 2 (1 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -41924,7 +41866,7 @@
      },
      {
       "id": "l15s14sl",
-      "number": 200,
+      "number": 199,
       "title": "Enterprise services practice: adjust your approach 2 (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -42004,7 +41946,7 @@
      },
      {
       "id": "l15s15sl",
-      "number": 201,
+      "number": 200,
       "title": "Enterprise services practice: adjust your approach 2, decision",
       "design": "title-and-text",
       "background": "white",
@@ -42664,7 +42606,7 @@
      },
      {
       "id": "l15s16sl",
-      "number": 202,
+      "number": 201,
       "title": "Enterprise services practice: situation 3 (1 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -42744,7 +42686,7 @@
      },
      {
       "id": "l15s17sl",
-      "number": 203,
+      "number": 202,
       "title": "Enterprise services practice: situation 3 (2 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -42824,7 +42766,7 @@
      },
      {
       "id": "l15s18sl",
-      "number": 204,
+      "number": 203,
       "title": "Enterprise services practice: situation 3 (3 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -42904,7 +42846,7 @@
      },
      {
       "id": "l15s19sl",
-      "number": 205,
+      "number": 204,
       "title": "Enterprise services practice: situation 3 (4 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -42984,7 +42926,7 @@
      },
      {
       "id": "l15s20sl",
-      "number": 206,
+      "number": 205,
       "title": "Enterprise services practice: decision 3",
       "design": "title-and-text",
       "background": "white",
@@ -43853,7 +43795,7 @@
      },
      {
       "id": "l15s21sl",
-      "number": 207,
+      "number": 206,
       "title": "Enterprise services practice: what you practiced (1 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -43957,7 +43899,7 @@
      },
      {
       "id": "l15s22sl",
-      "number": 208,
+      "number": 207,
       "title": "Enterprise services practice: what you practiced (2 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -44061,7 +44003,7 @@
      },
      {
       "id": "l15s23sl",
-      "number": 209,
+      "number": 208,
       "title": "Enterprise services practice: what you practiced (3 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -44165,7 +44107,7 @@
      },
      {
       "id": "l15s24sl",
-      "number": 210,
+      "number": 209,
       "title": "Enterprise services practice: apply this in your work (1 of 2)",
       "design": "title-and-text",
       "background": "white",
@@ -44269,7 +44211,7 @@
      },
      {
       "id": "l15s25sl",
-      "number": 211,
+      "number": 210,
       "title": "Enterprise services practice: apply this in your work (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -44349,7 +44291,7 @@
      },
      {
       "id": "l15s26sl",
-      "number": 212,
+      "number": 211,
       "title": "Enterprise services practice: what next",
       "design": "title-and-text",
       "background": "light",
@@ -44450,7 +44392,7 @@
     "slides": [
      {
       "id": "l16s01sl",
-      "number": 213,
+      "number": 212,
       "title": "Executive leadership practice: The change item on the commissioner’s table",
       "design": "words-on-navy",
       "background": "white",
@@ -44732,7 +44674,7 @@
      },
      {
       "id": "l16s02sl",
-      "number": 214,
+      "number": 213,
       "title": "Executive leadership practice: situation 1 (1 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -44812,7 +44754,7 @@
      },
      {
       "id": "l16s03sl",
-      "number": 215,
+      "number": 214,
       "title": "Executive leadership practice: situation 1 (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -44892,7 +44834,7 @@
      },
      {
       "id": "l16s04sl",
-      "number": 216,
+      "number": 215,
       "title": "Executive leadership practice: decision 1",
       "design": "title-and-text",
       "background": "white",
@@ -45785,7 +45727,7 @@
      },
      {
       "id": "l16s05sl",
-      "number": 217,
+      "number": 216,
       "title": "Executive leadership practice: adjust your approach 1 (1 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -45873,7 +45815,7 @@
      },
      {
       "id": "l16s06sl",
-      "number": 218,
+      "number": 217,
       "title": "Executive leadership practice: adjust your approach 1 (2 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -45953,7 +45895,7 @@
      },
      {
       "id": "l16s07sl",
-      "number": 219,
+      "number": 218,
       "title": "Executive leadership practice: adjust your approach 1 (3 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -46033,7 +45975,7 @@
      },
      {
       "id": "l16s08sl",
-      "number": 220,
+      "number": 219,
       "title": "Executive leadership practice: adjust your approach 1, decision",
       "design": "title-and-text",
       "background": "white",
@@ -46693,7 +46635,7 @@
      },
      {
       "id": "l16s09sl",
-      "number": 221,
+      "number": 220,
       "title": "Executive leadership practice: situation 2 (1 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -46773,7 +46715,7 @@
      },
      {
       "id": "l16s10sl",
-      "number": 222,
+      "number": 221,
       "title": "Executive leadership practice: situation 2 (2 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -46853,7 +46795,7 @@
      },
      {
       "id": "l16s11sl",
-      "number": 223,
+      "number": 222,
       "title": "Executive leadership practice: situation 2 (3 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -46933,7 +46875,7 @@
      },
      {
       "id": "l16s12sl",
-      "number": 224,
+      "number": 223,
       "title": "Executive leadership practice: situation 2 (4 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -47013,7 +46955,7 @@
      },
      {
       "id": "l16s13sl",
-      "number": 225,
+      "number": 224,
       "title": "Executive leadership practice: decision 2",
       "design": "title-and-text",
       "background": "white",
@@ -47895,7 +47837,7 @@
      },
      {
       "id": "l16s14sl",
-      "number": 226,
+      "number": 225,
       "title": "Executive leadership practice: situation 3 (1 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -47975,7 +47917,7 @@
      },
      {
       "id": "l16s15sl",
-      "number": 227,
+      "number": 226,
       "title": "Executive leadership practice: situation 3 (2 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -48055,7 +47997,7 @@
      },
      {
       "id": "l16s16sl",
-      "number": 228,
+      "number": 227,
       "title": "Executive leadership practice: situation 3 (3 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -48135,7 +48077,7 @@
      },
      {
       "id": "l16s17sl",
-      "number": 229,
+      "number": 228,
       "title": "Executive leadership practice: situation 3 (4 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -48215,7 +48157,7 @@
      },
      {
       "id": "l16s18sl",
-      "number": 230,
+      "number": 229,
       "title": "Executive leadership practice: decision 3",
       "design": "title-and-text",
       "background": "white",
@@ -49097,7 +49039,7 @@
      },
      {
       "id": "l16s19sl",
-      "number": 231,
+      "number": 230,
       "title": "Executive leadership practice: what you practiced (1 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -49201,7 +49143,7 @@
      },
      {
       "id": "l16s20sl",
-      "number": 232,
+      "number": 231,
       "title": "Executive leadership practice: what you practiced (2 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -49305,7 +49247,7 @@
      },
      {
       "id": "l16s21sl",
-      "number": 233,
+      "number": 232,
       "title": "Executive leadership practice: what you practiced (3 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -49409,7 +49351,7 @@
      },
      {
       "id": "l16s22sl",
-      "number": 234,
+      "number": 233,
       "title": "Executive leadership practice: apply this in your work (1 of 2)",
       "design": "title-and-text",
       "background": "white",
@@ -49513,7 +49455,7 @@
      },
      {
       "id": "l16s23sl",
-      "number": 235,
+      "number": 234,
       "title": "Executive leadership practice: apply this in your work (2 of 2)",
       "design": "title-and-text",
       "background": "white",
@@ -49617,7 +49559,7 @@
      },
      {
       "id": "l16s24sl",
-      "number": 236,
+      "number": 235,
       "title": "Executive leadership practice: what next",
       "design": "title-and-text",
       "background": "light",
@@ -49718,7 +49660,7 @@
     "slides": [
      {
       "id": "l17s01sl",
-      "number": 237,
+      "number": 236,
       "title": "Finance and contracts practice: Who Can Apply",
       "design": "words-on-navy",
       "background": "white",
@@ -50000,7 +49942,7 @@
      },
      {
       "id": "l17s02sl",
-      "number": 238,
+      "number": 237,
       "title": "Finance and contracts practice: situation 1 (1 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -50080,7 +50022,7 @@
      },
      {
       "id": "l17s03sl",
-      "number": 239,
+      "number": 238,
       "title": "Finance and contracts practice: situation 1 (2 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -50160,7 +50102,7 @@
      },
      {
       "id": "l17s04sl",
-      "number": 240,
+      "number": 239,
       "title": "Finance and contracts practice: situation 1 (3 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -50240,7 +50182,7 @@
      },
      {
       "id": "l17s05sl",
-      "number": 241,
+      "number": 240,
       "title": "Finance and contracts practice: decision 1",
       "design": "title-and-text",
       "background": "white",
@@ -51121,7 +51063,7 @@
      },
      {
       "id": "l17s06sl",
-      "number": 242,
+      "number": 241,
       "title": "Finance and contracts practice: adjust your approach 1 (1 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -51209,7 +51151,7 @@
      },
      {
       "id": "l17s07sl",
-      "number": 243,
+      "number": 242,
       "title": "Finance and contracts practice: adjust your approach 1 (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -51289,7 +51231,7 @@
      },
      {
       "id": "l17s08sl",
-      "number": 244,
+      "number": 243,
       "title": "Finance and contracts practice: adjust your approach 1, decision",
       "design": "title-and-text",
       "background": "white",
@@ -51949,7 +51891,7 @@
      },
      {
       "id": "l17s09sl",
-      "number": 245,
+      "number": 244,
       "title": "Finance and contracts practice: situation 2 (1 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -52029,7 +51971,7 @@
      },
      {
       "id": "l17s10sl",
-      "number": 246,
+      "number": 245,
       "title": "Finance and contracts practice: situation 2 (2 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -52109,7 +52051,7 @@
      },
      {
       "id": "l17s11sl",
-      "number": 247,
+      "number": 246,
       "title": "Finance and contracts practice: situation 2 (3 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -52189,7 +52131,7 @@
      },
      {
       "id": "l17s12sl",
-      "number": 248,
+      "number": 247,
       "title": "Finance and contracts practice: situation 2 (4 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -52269,7 +52211,7 @@
      },
      {
       "id": "l17s13sl",
-      "number": 249,
+      "number": 248,
       "title": "Finance and contracts practice: decision 2",
       "design": "title-and-text",
       "background": "white",
@@ -53123,7 +53065,7 @@
      },
      {
       "id": "l17s14sl",
-      "number": 250,
+      "number": 249,
       "title": "Finance and contracts practice: adjust your approach 2 (1 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -53211,7 +53153,7 @@
      },
      {
       "id": "l17s15sl",
-      "number": 251,
+      "number": 250,
       "title": "Finance and contracts practice: adjust your approach 2 (2 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -53291,7 +53233,7 @@
      },
      {
       "id": "l17s16sl",
-      "number": 252,
+      "number": 251,
       "title": "Finance and contracts practice: adjust your approach 2 (3 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -53371,7 +53313,7 @@
      },
      {
       "id": "l17s17sl",
-      "number": 253,
+      "number": 252,
       "title": "Finance and contracts practice: adjust your approach 2, decision",
       "design": "title-and-text",
       "background": "white",
@@ -54031,7 +53973,7 @@
      },
      {
       "id": "l17s18sl",
-      "number": 254,
+      "number": 253,
       "title": "Finance and contracts practice: situation 3 (1 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -54111,7 +54053,7 @@
      },
      {
       "id": "l17s19sl",
-      "number": 255,
+      "number": 254,
       "title": "Finance and contracts practice: situation 3 (2 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -54191,7 +54133,7 @@
      },
      {
       "id": "l17s20sl",
-      "number": 256,
+      "number": 255,
       "title": "Finance and contracts practice: situation 3 (3 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -54271,7 +54213,7 @@
      },
      {
       "id": "l17s21sl",
-      "number": 257,
+      "number": 256,
       "title": "Finance and contracts practice: situation 3 (4 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -54351,7 +54293,7 @@
      },
      {
       "id": "l17s22sl",
-      "number": 258,
+      "number": 257,
       "title": "Finance and contracts practice: decision 3",
       "design": "title-and-text",
       "background": "white",
@@ -55220,7 +55162,7 @@
      },
      {
       "id": "l17s23sl",
-      "number": 259,
+      "number": 258,
       "title": "Finance and contracts practice: what you practiced (1 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -55324,7 +55266,7 @@
      },
      {
       "id": "l17s24sl",
-      "number": 260,
+      "number": 259,
       "title": "Finance and contracts practice: what you practiced (2 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -55428,7 +55370,7 @@
      },
      {
       "id": "l17s25sl",
-      "number": 261,
+      "number": 260,
       "title": "Finance and contracts practice: what you practiced (3 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -55532,7 +55474,7 @@
      },
      {
       "id": "l17s26sl",
-      "number": 262,
+      "number": 261,
       "title": "Finance and contracts practice: apply this in your work (1 of 2)",
       "design": "title-and-text",
       "background": "white",
@@ -55636,7 +55578,7 @@
      },
      {
       "id": "l17s27sl",
-      "number": 263,
+      "number": 262,
       "title": "Finance and contracts practice: apply this in your work (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -55716,7 +55658,7 @@
      },
      {
       "id": "l17s28sl",
-      "number": 264,
+      "number": 263,
       "title": "Finance and contracts practice: what next",
       "design": "title-and-text",
       "background": "light",
@@ -55817,7 +55759,7 @@
     "slides": [
      {
       "id": "l18s01sl",
-      "number": 265,
+      "number": 264,
       "title": "Licensing and integrity practice: A licensing visit and the record that follows it",
       "design": "words-on-navy",
       "background": "white",
@@ -56099,7 +56041,7 @@
      },
      {
       "id": "l18s02sl",
-      "number": 266,
+      "number": 265,
       "title": "Licensing and integrity practice: situation 1 (1 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -56179,7 +56121,7 @@
      },
      {
       "id": "l18s03sl",
-      "number": 267,
+      "number": 266,
       "title": "Licensing and integrity practice: situation 1 (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -56259,7 +56201,7 @@
      },
      {
       "id": "l18s04sl",
-      "number": 268,
+      "number": 267,
       "title": "Licensing and integrity practice: decision 1",
       "design": "title-and-text",
       "background": "white",
@@ -57129,7 +57071,7 @@
      },
      {
       "id": "l18s05sl",
-      "number": 269,
+      "number": 268,
       "title": "Licensing and integrity practice: situation 2 (1 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -57209,7 +57151,7 @@
      },
      {
       "id": "l18s06sl",
-      "number": 270,
+      "number": 269,
       "title": "Licensing and integrity practice: situation 2 (2 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -57289,7 +57231,7 @@
      },
      {
       "id": "l18s07sl",
-      "number": 271,
+      "number": 270,
       "title": "Licensing and integrity practice: situation 2 (3 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -57369,7 +57311,7 @@
      },
      {
       "id": "l18s08sl",
-      "number": 272,
+      "number": 271,
       "title": "Licensing and integrity practice: decision 2",
       "design": "title-and-text",
       "background": "white",
@@ -58238,7 +58180,7 @@
      },
      {
       "id": "l18s09sl",
-      "number": 273,
+      "number": 272,
       "title": "Licensing and integrity practice: adjust your approach 1 (1 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -58326,7 +58268,7 @@
      },
      {
       "id": "l18s10sl",
-      "number": 274,
+      "number": 273,
       "title": "Licensing and integrity practice: adjust your approach 1 (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -58406,7 +58348,7 @@
      },
      {
       "id": "l18s11sl",
-      "number": 275,
+      "number": 274,
       "title": "Licensing and integrity practice: adjust your approach 1, decision",
       "design": "title-and-text",
       "background": "white",
@@ -59066,7 +59008,7 @@
      },
      {
       "id": "l18s12sl",
-      "number": 276,
+      "number": 275,
       "title": "Licensing and integrity practice: situation 3 (1 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -59146,7 +59088,7 @@
      },
      {
       "id": "l18s13sl",
-      "number": 277,
+      "number": 276,
       "title": "Licensing and integrity practice: situation 3 (2 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -59226,7 +59168,7 @@
      },
      {
       "id": "l18s14sl",
-      "number": 278,
+      "number": 277,
       "title": "Licensing and integrity practice: situation 3 (3 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -59306,7 +59248,7 @@
      },
      {
       "id": "l18s15sl",
-      "number": 279,
+      "number": 278,
       "title": "Licensing and integrity practice: situation 3 (4 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -59386,7 +59328,7 @@
      },
      {
       "id": "l18s16sl",
-      "number": 280,
+      "number": 279,
       "title": "Licensing and integrity practice: decision 3",
       "design": "title-and-text",
       "background": "white",
@@ -60256,7 +60198,7 @@
      },
      {
       "id": "l18s17sl",
-      "number": 281,
+      "number": 280,
       "title": "Licensing and integrity practice: what you practiced (1 of 4)",
       "design": "title-and-text",
       "background": "white",
@@ -60360,7 +60302,7 @@
      },
      {
       "id": "l18s18sl",
-      "number": 282,
+      "number": 281,
       "title": "Licensing and integrity practice: what you practiced (2 of 4)",
       "design": "title-and-text",
       "background": "white",
@@ -60464,7 +60406,7 @@
      },
      {
       "id": "l18s19sl",
-      "number": 283,
+      "number": 282,
       "title": "Licensing and integrity practice: what you practiced (3 of 4)",
       "design": "title-and-text",
       "background": "white",
@@ -60568,7 +60510,7 @@
      },
      {
       "id": "l18s20sl",
-      "number": 284,
+      "number": 283,
       "title": "Licensing and integrity practice: what you practiced (4 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -60648,7 +60590,7 @@
      },
      {
       "id": "l18s21sl",
-      "number": 285,
+      "number": 284,
       "title": "Licensing and integrity practice: apply this in your work (1 of 2)",
       "design": "title-and-text",
       "background": "white",
@@ -60752,7 +60694,7 @@
      },
      {
       "id": "l18s22sl",
-      "number": 286,
+      "number": 285,
       "title": "Licensing and integrity practice: apply this in your work (2 of 2)",
       "design": "title-and-text",
       "background": "white",
@@ -60856,7 +60798,7 @@
      },
      {
       "id": "l18s23sl",
-      "number": 287,
+      "number": 286,
       "title": "Licensing and integrity practice: what next",
       "design": "title-and-text",
       "background": "light",
@@ -60957,7 +60899,7 @@
     "slides": [
      {
       "id": "l19s01sl",
-      "number": 288,
+      "number": 287,
       "title": "Managers practice: Turning a new law into a notice people can use",
       "design": "words-on-navy",
       "background": "white",
@@ -61239,7 +61181,7 @@
      },
      {
       "id": "l19s02sl",
-      "number": 289,
+      "number": 288,
       "title": "Managers practice: situation 1 (1 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -61319,7 +61261,7 @@
      },
      {
       "id": "l19s03sl",
-      "number": 290,
+      "number": 289,
       "title": "Managers practice: situation 1 (2 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -61399,7 +61341,7 @@
      },
      {
       "id": "l19s04sl",
-      "number": 291,
+      "number": 290,
       "title": "Managers practice: situation 1 (3 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -61479,7 +61421,7 @@
      },
      {
       "id": "l19s05sl",
-      "number": 292,
+      "number": 291,
       "title": "Managers practice: decision 1",
       "design": "title-and-text",
       "background": "white",
@@ -62349,7 +62291,7 @@
      },
      {
       "id": "l19s06sl",
-      "number": 293,
+      "number": 292,
       "title": "Managers practice: adjust your approach 1 (1 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -62437,7 +62379,7 @@
      },
      {
       "id": "l19s07sl",
-      "number": 294,
+      "number": 293,
       "title": "Managers practice: adjust your approach 1 (2 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -62517,7 +62459,7 @@
      },
      {
       "id": "l19s08sl",
-      "number": 295,
+      "number": 294,
       "title": "Managers practice: adjust your approach 1 (3 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -62597,7 +62539,7 @@
      },
      {
       "id": "l19s09sl",
-      "number": 296,
+      "number": 295,
       "title": "Managers practice: adjust your approach 1, decision",
       "design": "title-and-text",
       "background": "white",
@@ -63256,7 +63198,7 @@
      },
      {
       "id": "l19s10sl",
-      "number": 297,
+      "number": 296,
       "title": "Managers practice: situation 2 (1 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -63336,7 +63278,7 @@
      },
      {
       "id": "l19s11sl",
-      "number": 298,
+      "number": 297,
       "title": "Managers practice: situation 2 (2 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -63416,7 +63358,7 @@
      },
      {
       "id": "l19s12sl",
-      "number": 299,
+      "number": 298,
       "title": "Managers practice: situation 2 (3 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -63496,7 +63438,7 @@
      },
      {
       "id": "l19s13sl",
-      "number": 300,
+      "number": 299,
       "title": "Managers practice: situation 2 (4 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -63576,7 +63518,7 @@
      },
      {
       "id": "l19s14sl",
-      "number": 301,
+      "number": 300,
       "title": "Managers practice: decision 2",
       "design": "title-and-text",
       "background": "white",
@@ -64457,7 +64399,7 @@
      },
      {
       "id": "l19s15sl",
-      "number": 302,
+      "number": 301,
       "title": "Managers practice: situation 3 (1 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -64537,7 +64479,7 @@
      },
      {
       "id": "l19s16sl",
-      "number": 303,
+      "number": 302,
       "title": "Managers practice: situation 3 (2 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -64617,7 +64559,7 @@
      },
      {
       "id": "l19s17sl",
-      "number": 304,
+      "number": 303,
       "title": "Managers practice: situation 3 (3 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -64697,7 +64639,7 @@
      },
      {
       "id": "l19s18sl",
-      "number": 305,
+      "number": 304,
       "title": "Managers practice: situation 3 (4 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -64777,7 +64719,7 @@
      },
      {
       "id": "l19s19sl",
-      "number": 306,
+      "number": 305,
       "title": "Managers practice: decision 3",
       "design": "title-and-text",
       "background": "white",
@@ -65645,7 +65587,7 @@
      },
      {
       "id": "l19s20sl",
-      "number": 307,
+      "number": 306,
       "title": "Managers practice: what you practiced (1 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -65749,7 +65691,7 @@
      },
      {
       "id": "l19s21sl",
-      "number": 308,
+      "number": 307,
       "title": "Managers practice: what you practiced (2 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -65853,7 +65795,7 @@
      },
      {
       "id": "l19s22sl",
-      "number": 309,
+      "number": 308,
       "title": "Managers practice: what you practiced (3 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -65957,7 +65899,7 @@
      },
      {
       "id": "l19s23sl",
-      "number": 310,
+      "number": 309,
       "title": "Managers practice: apply this in your work (1 of 2)",
       "design": "title-and-text",
       "background": "white",
@@ -66061,7 +66003,7 @@
      },
      {
       "id": "l19s24sl",
-      "number": 311,
+      "number": 310,
       "title": "Managers practice: apply this in your work (2 of 2)",
       "design": "title-and-text",
       "background": "white",
@@ -66165,7 +66107,7 @@
      },
      {
       "id": "l19s25sl",
-      "number": 312,
+      "number": 311,
       "title": "Managers practice: what next",
       "design": "title-and-text",
       "background": "light",
@@ -66266,7 +66208,7 @@
     "slides": [
      {
       "id": "l20s01sl",
-      "number": 313,
+      "number": 312,
       "title": "Policy and program practice: A bulletin about who is in the room",
       "design": "words-on-navy",
       "background": "white",
@@ -66548,7 +66490,7 @@
      },
      {
       "id": "l20s02sl",
-      "number": 314,
+      "number": 313,
       "title": "Policy and program practice: situation 1 (1 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -66628,7 +66570,7 @@
      },
      {
       "id": "l20s03sl",
-      "number": 315,
+      "number": 314,
       "title": "Policy and program practice: situation 1 (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -66708,7 +66650,7 @@
      },
      {
       "id": "l20s04sl",
-      "number": 316,
+      "number": 315,
       "title": "Policy and program practice: decision 1",
       "design": "title-and-text",
       "background": "white",
@@ -67578,7 +67520,7 @@
      },
      {
       "id": "l20s05sl",
-      "number": 317,
+      "number": 316,
       "title": "Policy and program practice: adjust your approach 1 (1 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -67666,7 +67608,7 @@
      },
      {
       "id": "l20s06sl",
-      "number": 318,
+      "number": 317,
       "title": "Policy and program practice: adjust your approach 1 (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -67746,7 +67688,7 @@
      },
      {
       "id": "l20s07sl",
-      "number": 319,
+      "number": 318,
       "title": "Policy and program practice: adjust your approach 1, decision",
       "design": "title-and-text",
       "background": "white",
@@ -68406,7 +68348,7 @@
      },
      {
       "id": "l20s08sl",
-      "number": 320,
+      "number": 319,
       "title": "Policy and program practice: situation 2 (1 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -68486,7 +68428,7 @@
      },
      {
       "id": "l20s09sl",
-      "number": 321,
+      "number": 320,
       "title": "Policy and program practice: situation 2 (2 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -68566,7 +68508,7 @@
      },
      {
       "id": "l20s10sl",
-      "number": 322,
+      "number": 321,
       "title": "Policy and program practice: situation 2 (3 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -68646,7 +68588,7 @@
      },
      {
       "id": "l20s11sl",
-      "number": 323,
+      "number": 322,
       "title": "Policy and program practice: situation 2 (4 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -68726,7 +68668,7 @@
      },
      {
       "id": "l20s12sl",
-      "number": 324,
+      "number": 323,
       "title": "Policy and program practice: decision 2",
       "design": "title-and-text",
       "background": "white",
@@ -69607,7 +69549,7 @@
      },
      {
       "id": "l20s13sl",
-      "number": 325,
+      "number": 324,
       "title": "Policy and program practice: situation 3 (1 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -69687,7 +69629,7 @@
      },
      {
       "id": "l20s14sl",
-      "number": 326,
+      "number": 325,
       "title": "Policy and program practice: situation 3 (2 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -69767,7 +69709,7 @@
      },
      {
       "id": "l20s15sl",
-      "number": 327,
+      "number": 326,
       "title": "Policy and program practice: situation 3 (3 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -69847,7 +69789,7 @@
      },
      {
       "id": "l20s16sl",
-      "number": 328,
+      "number": 327,
       "title": "Policy and program practice: situation 3 (4 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -69927,7 +69869,7 @@
      },
      {
       "id": "l20s17sl",
-      "number": 329,
+      "number": 328,
       "title": "Policy and program practice: decision 3",
       "design": "title-and-text",
       "background": "white",
@@ -70796,7 +70738,7 @@
      },
      {
       "id": "l20s18sl",
-      "number": 330,
+      "number": 329,
       "title": "Policy and program practice: what you practiced (1 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -70900,7 +70842,7 @@
      },
      {
       "id": "l20s19sl",
-      "number": 331,
+      "number": 330,
       "title": "Policy and program practice: what you practiced (2 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -71004,7 +70946,7 @@
      },
      {
       "id": "l20s20sl",
-      "number": 332,
+      "number": 331,
       "title": "Policy and program practice: what you practiced (3 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -71108,7 +71050,7 @@
      },
      {
       "id": "l20s21sl",
-      "number": 333,
+      "number": 332,
       "title": "Policy and program practice: apply this in your work (1 of 2)",
       "design": "title-and-text",
       "background": "white",
@@ -71212,7 +71154,7 @@
      },
      {
       "id": "l20s22sl",
-      "number": 334,
+      "number": 333,
       "title": "Policy and program practice: apply this in your work (2 of 2)",
       "design": "title-and-text",
       "background": "white",
@@ -71316,7 +71258,7 @@
      },
      {
       "id": "l20s23sl",
-      "number": 335,
+      "number": 334,
       "title": "Policy and program practice: what next",
       "design": "title-and-text",
       "background": "light",
@@ -71417,7 +71359,7 @@
     "slides": [
      {
       "id": "l21s01sl",
-      "number": 336,
+      "number": 335,
       "title": "Supervisors practice: Feedback, a case review, and a request in a one-to-one",
       "design": "words-on-navy",
       "background": "white",
@@ -71699,7 +71641,7 @@
      },
      {
       "id": "l21s02sl",
-      "number": 337,
+      "number": 336,
       "title": "Supervisors practice: situation 1 (1 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -71779,7 +71721,7 @@
      },
      {
       "id": "l21s03sl",
-      "number": 338,
+      "number": 337,
       "title": "Supervisors practice: situation 1 (2 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -71859,7 +71801,7 @@
      },
      {
       "id": "l21s04sl",
-      "number": 339,
+      "number": 338,
       "title": "Supervisors practice: situation 1 (3 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -71939,7 +71881,7 @@
      },
      {
       "id": "l21s05sl",
-      "number": 340,
+      "number": 339,
       "title": "Supervisors practice: decision 1",
       "design": "title-and-text",
       "background": "white",
@@ -72832,7 +72774,7 @@
      },
      {
       "id": "l21s06sl",
-      "number": 341,
+      "number": 340,
       "title": "Supervisors practice: adjust your approach 1 (1 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -72920,7 +72862,7 @@
      },
      {
       "id": "l21s07sl",
-      "number": 342,
+      "number": 341,
       "title": "Supervisors practice: adjust your approach 1 (2 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -73000,7 +72942,7 @@
      },
      {
       "id": "l21s08sl",
-      "number": 343,
+      "number": 342,
       "title": "Supervisors practice: adjust your approach 1 (3 of 3)",
       "design": "words-on-navy",
       "background": "white",
@@ -73080,7 +73022,7 @@
      },
      {
       "id": "l21s09sl",
-      "number": 344,
+      "number": 343,
       "title": "Supervisors practice: adjust your approach 1, decision",
       "design": "title-and-text",
       "background": "white",
@@ -73739,7 +73681,7 @@
      },
      {
       "id": "l21s10sl",
-      "number": 345,
+      "number": 344,
       "title": "Supervisors practice: situation 2 (1 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -73819,7 +73761,7 @@
      },
      {
       "id": "l21s11sl",
-      "number": 346,
+      "number": 345,
       "title": "Supervisors practice: situation 2 (2 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -73899,7 +73841,7 @@
      },
      {
       "id": "l21s12sl",
-      "number": 347,
+      "number": 346,
       "title": "Supervisors practice: situation 2 (3 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -73979,7 +73921,7 @@
      },
      {
       "id": "l21s13sl",
-      "number": 348,
+      "number": 347,
       "title": "Supervisors practice: situation 2 (4 of 4)",
       "design": "words-on-navy",
       "background": "white",
@@ -74059,7 +74001,7 @@
      },
      {
       "id": "l21s14sl",
-      "number": 349,
+      "number": 348,
       "title": "Supervisors practice: decision 2",
       "design": "title-and-text",
       "background": "white",
@@ -74951,7 +74893,7 @@
      },
      {
       "id": "l21s15sl",
-      "number": 350,
+      "number": 349,
       "title": "Supervisors practice: situation 3 (1 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -75031,7 +74973,7 @@
      },
      {
       "id": "l21s16sl",
-      "number": 351,
+      "number": 350,
       "title": "Supervisors practice: situation 3 (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
@@ -75111,7 +75053,7 @@
      },
      {
       "id": "l21s17sl",
-      "number": 352,
+      "number": 351,
       "title": "Supervisors practice: decision 3",
       "design": "title-and-text",
       "background": "white",
@@ -75993,7 +75935,7 @@
      },
      {
       "id": "l21s18sl",
-      "number": 353,
+      "number": 352,
       "title": "Supervisors practice: what you practiced (1 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -76097,7 +76039,7 @@
      },
      {
       "id": "l21s19sl",
-      "number": 354,
+      "number": 353,
       "title": "Supervisors practice: what you practiced (2 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -76201,7 +76143,7 @@
      },
      {
       "id": "l21s20sl",
-      "number": 355,
+      "number": 354,
       "title": "Supervisors practice: what you practiced (3 of 3)",
       "design": "title-and-text",
       "background": "white",
@@ -76305,7 +76247,7 @@
      },
      {
       "id": "l21s21sl",
-      "number": 356,
+      "number": 355,
       "title": "Supervisors practice: apply this in your work (1 of 2)",
       "design": "title-and-text",
       "background": "white",
@@ -76409,7 +76351,7 @@
      },
      {
       "id": "l21s22sl",
-      "number": 357,
+      "number": 356,
       "title": "Supervisors practice: apply this in your work (2 of 2)",
       "design": "title-and-text",
       "background": "white",
@@ -76513,7 +76455,7 @@
      },
      {
       "id": "l21s23sl",
-      "number": 358,
+      "number": 357,
       "title": "Supervisors practice: what next",
       "design": "title-and-text",
       "background": "light",
