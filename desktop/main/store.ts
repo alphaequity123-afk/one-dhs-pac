@@ -40,15 +40,16 @@ export type StoredVersion = { course: string; time: number; [more: string]: unkn
 /** What is kept about a file an author added. Its bytes are read from `path` by the application's own address for it. */
 export type StoredFile = { course: string; file: string; type: string; name: string; print: string; size: number };
 
-const isObject = (value: unknown): value is Record<string, unknown> => Boolean(value) && typeof value === "object" && !Array.isArray(value);
-const text = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
+export const isObject = (value: unknown): value is Record<string, unknown> => Boolean(value) && typeof value === "object" && !Array.isArray(value);
+/** A value as the text of a JSON file: two spaces a step, and a last line end. */
+export const text = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
 const newestFirst = (a: { changed?: number; time?: number }, b: { changed?: number; time?: number }) => (b.changed ?? b.time ?? 0) - (a.changed ?? a.time ?? 0);
 /** Less than this much room left on the disk, and the author is asked to make room: a course's own files can come to 300 MB. */
 export const LOW_ROOM = 500 * 1024 * 1024;
 
 /** The mark a course's folder carries while the course is being deleted, and the words it holds. */
 export const REMOVING = "removing";
-const REMOVING_WORDS = "This course is being deleted.\n";
+export const REMOVING_WORDS = "This course is being deleted.\n";
 /** Everything this module puts in a course's folder. A folder holding anything else is not taken away. */
 const OWN_PARTS = new Set(["course.json", "versions", "files", "about", "published.json", REMOVING]);
 
@@ -66,6 +67,51 @@ const ONLINE = new Set(["UNKNOWN", "EIO", "ETIMEDOUT", "ENETDOWN", "ENETUNREACH"
 const HELD = new Set(["EBUSY", "EPERM", "EACCES", "EMFILE", "ENFILE", "EAGAIN"]);
 export const whyOf = (error: unknown): Why => ONLINE.has(codeOf(error)) ? "online" : HELD.has(codeOf(error)) ? "held" : "unreadable";
 
+/**
+ * Turns, one line for each key: work on one course waits for the work before it, so two keeps of the same file never
+ * cross inside the application.
+ */
+export function turns() {
+  const lines = new Map<string, Promise<unknown>>();
+  return <T>(key: string, work: () => Promise<T>): Promise<T> => {
+    const next = (lines.get(key) ?? Promise.resolve()).then(work, work);
+    const settled = next.catch(() => undefined);
+    lines.set(key, settled);
+    void settled.then(() => { if (lines.get(key) === settled) lines.delete(key); });
+    return next;
+  };
+}
+
+/** A JSON file as it is on the disk: what it holds, that it is not there, or why it could not be used. */
+export async function lookFile(path: string, fs: Files = disk, waits: number[] = WAITS): Promise<{ value: unknown } | { why: Why } | undefined> {
+  let bytes: Buffer | undefined;
+  try { bytes = await readIfThere(path, fs, waits); } catch (error) { return { why: whyOf(error) }; }
+  if (!bytes) return undefined;
+  try { return { value: JSON.parse(bytes.toString("utf8")) }; } catch { return { why: "broken" }; }
+}
+
+/**
+ * The folder under Published a course is published into: its title as a safe name. The course keeps the name, so
+ * publishing again goes to the same folder. Another course with the same title (whatever its capitals) gets
+ * "Title (2)", so neither replaces the other's files. `at` says where the courses and the published folders are.
+ */
+export async function publishedFolder(at: { publishedRoot: string; of(id: string): string; ids(): Promise<string[]> }, id: string, title: string, fs: Files = disk, waits: number[] = WAITS): Promise<string> {
+  const { of } = at, wanted = safeName(title);
+  const remembered = async (course: string) => { const value = await readJson(join(of(course), "published.json"), fs, waits); return isObject(value) && typeof value.folder === "string" ? value.folder : undefined; };
+  const mine = await remembered(id);
+  const fits = (name: string) => sameName(name, wanted) || new RegExp(`^ \\(\\d+\\)$`).test(name.slice(wanted.length)) && sameName(name.slice(0, wanted.length), wanted);
+  let name = mine && fits(mine) ? mine : undefined;
+  if (!name) {
+    const others: string[] = [];
+    for (const course of await at.ids()) if (course !== id) { const theirs = await remembered(course); if (theirs) others.push(theirs); }
+    name = freeName(wanted, others);
+    if ((await namesIn(of(id), fs)).length) await writeAtomic(join(of(id), "published.json"), text({ folder: name }), fs, waits);
+  }
+  const path = join(at.publishedRoot, name);
+  await fs.mkdir(path, { recursive: true });
+  return path;
+}
+
 export type CourseFolder = ReturnType<typeof courseFolder>;
 
 export function courseFolder(root: string, fs: Files = disk, waits: number[] = WAITS) {
@@ -76,14 +122,7 @@ export function courseFolder(root: string, fs: Files = disk, waits: number[] = W
     return join(of(id), "versions", `${time}.json`);
   };
   // Changes to one course wait for the one before, so two keeps of the same file never cross inside the application.
-  const lines = new Map<string, Promise<unknown>>();
-  const inTurn = <T>(key: string, work: () => Promise<T>): Promise<T> => {
-    const next = (lines.get(key) ?? Promise.resolve()).then(work, work);
-    const settled = next.catch(() => undefined);
-    lines.set(key, settled);
-    void settled.then(() => { if (lines.get(key) === settled) lines.delete(key); });
-    return next;
-  };
+  const inTurn = turns();
   const ids = async () => (await namesIn(courses, fs)).flatMap(name => courseIdOf(name) ?? []);
   const isCourse = (value: unknown, id: string): value is StoredCourse => isObject(value) && value.id === id && typeof value.changed === "number" && isObject(value.file);
   const isVersion = (value: unknown, id: string): value is StoredVersion => isObject(value) && value.course === id && typeof value.time === "number" && isObject(value.file);
@@ -93,13 +132,7 @@ export function courseFolder(root: string, fs: Files = disk, waits: number[] = W
   };
   /** What the last look at the courses could not read. */
   let troubles: Unread[] = [];
-  /** A JSON file as it is on the disk: what it holds, that it is not there, or why it could not be used. */
-  const look = async (path: string): Promise<{ value: unknown } | { why: Why } | undefined> => {
-    let bytes: Buffer | undefined;
-    try { bytes = await readIfThere(path, fs, waits); } catch (error) { return { why: whyOf(error) }; }
-    if (!bytes) return undefined;
-    try { return { value: JSON.parse(bytes.toString("utf8")) }; } catch { return { why: "broken" }; }
-  };
+  const look = (path: string) => lookFile(path, fs, waits);
   const isCopyName = (name: string) => /\.json$/i.test(name) && isSafeName(name) && !UNFINISHED.test(name);
   /** Other copies of a course or its versions: files beside the real ones that hold the same course under another name. */
   const copiesOf = async (id: string): Promise<Copy[]> => {
@@ -264,27 +297,8 @@ export function courseFolder(root: string, fs: Files = disk, waits: number[] = W
     async room(): Promise<{ free: number; short: boolean }> {
       try { const { bavail, bsize } = await statfs(root); const free = Number(bavail) * Number(bsize); return { free, short: free < LOW_ROOM }; } catch { return { free: Infinity, short: false }; }
     },
-    /**
-     * The folder under Published a course is published into: its title as a safe name. The course keeps the name, so
-     * publishing again goes to the same folder. Another course with the same title (whatever its capitals) gets
-     * "Title (2)", so neither replaces the other's files.
-     */
-    publishFolder: (id: string, title: string) => inTurn(id, async () => {
-      const wanted = safeName(title);
-      const remembered = async (course: string) => { const value = await readJson(join(of(course), "published.json"), fs, waits); return isObject(value) && typeof value.folder === "string" ? value.folder : undefined; };
-      const mine = await remembered(id);
-      const fits = (name: string) => sameName(name, wanted) || new RegExp(`^ \\(\\d+\\)$`).test(name.slice(wanted.length)) && sameName(name.slice(0, wanted.length), wanted);
-      let name = mine && fits(mine) ? mine : undefined;
-      if (!name) {
-        const others: string[] = [];
-        for (const course of await ids()) if (course !== id) { const theirs = await remembered(course); if (theirs) others.push(theirs); }
-        name = freeName(wanted, others);
-        if ((await namesIn(of(id), fs)).length) await writeAtomic(join(of(id), "published.json"), text({ folder: name }), fs, waits);
-      }
-      const path = join(publishedRoot, name);
-      await fs.mkdir(path, { recursive: true });
-      return path;
-    }),
+    /** The folder under Published a course is published into (publishedFolder, above). */
+    publishFolder: (id: string, title: string) => inTurn(id, () => publishedFolder({ publishedRoot, of, ids }, id, title, fs, waits)),
   };
 }
 

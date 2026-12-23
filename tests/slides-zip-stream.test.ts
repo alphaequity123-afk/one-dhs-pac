@@ -147,4 +147,38 @@ describe("the zip writer that takes one file at a time", async () => {
   it("has a checksum of its own for where there is no zlib", () => {
     for (const words of ["", "a", "The quick brown fox", "x".repeat(70000)]) expect(crc32(text(words))).toBe(NODE_ZIP.crc32(text(words)) >>> 0);
   });
+
+  it("refuses, in a sentence, a file that is not handed over as bytes", async () => {
+    for (const [label, data] of [["text", "words"], ["nothing", undefined], ["a list of numbers", [1, 2, 3]], ["a buffer", new ArrayBuffer(4)], ["nothing, later", () => undefined], ["text, later", async () => "words"]] as [string, unknown][]) {
+      const parts: Uint8Array[] = [];
+      const run = (async () => { for await (const part of zipStream([{ name: "a.txt", data: text("first") }, { name: "media/b.vtt", data } as ZipSource], NODE_ZIP)) parts.push(part); })();
+      await expect(run, label).rejects.toThrow('The file "media/b.vtt" was not given as bytes, so the zip cannot be made.');
+    }
+    expect(() => zip([{ name: "a.txt", data: "words" as unknown as Uint8Array }], NODE_ZIP)).toThrow('The file "a.txt" was not given as bytes, so the zip cannot be made.');
+    await expect(zipAsync([{ name: "a.txt", data: undefined as unknown as Uint8Array }], { deflate: async data => NODE_ZIP.deflate(data), crc32: NODE_ZIP.crc32 })).rejects.toThrow("was not given as bytes");
+    // Bytes from another place a page can have them (a Node Buffer, a view from another window) are still bytes.
+    expect((await joined(zipStream([{ name: "a.txt", data: Buffer.from("words") }], NODE_ZIP))).length).toBeGreaterThan(22);
+  });
+
+  it("refuses one file of 4 GB or more, and a list of files that would start at the last byte a zip can name", async () => {
+    // Stand-ins for lengths no test can hold: bytes that say they are longer than they are.
+    const sized = (length: number) => new Proxy(new Uint8Array(8), { get: (target, key) => key === "length" ? length : Reflect.get(target, key, target) });
+    const tools = { deflate: () => new Uint8Array(5), crc32: () => 0 };
+    for (const length of [0xffffffff, 2 ** 32 + 5]) {
+      await expect(joined(zipStream([{ name: "a.json", data: sized(length), stored: false }], tools)), String(length)).rejects.toThrow("A course package can be at most 4 GB.");
+    }
+    // Files that end exactly where the list would have to start at 0xffffffff: the mark a zip uses for "look elsewhere".
+    const name = "a.bin", packed = sized(0xffffffff - 30 - name.length);
+    await expect(joined(zipStream([{ name, data: new Uint8Array(1), stored: false }], { deflate: () => packed, crc32: () => 0 }))).rejects.toThrow("A course package can be at most 4 GB.");
+  });
+
+  it("counts files that arrive one at a time, and stops past the most a zip of this kind can list", async () => {
+    const empty = new Uint8Array();
+    const tools = { deflate: () => empty, crc32: () => 0 };
+    const many = (count: number) => function* () { for (let i = 0; i < count; i++) yield { name: `f${i}`, data: empty, stored: true }; };
+    let parts = 0;
+    for await (const part of zipStream(many(65_534)(), tools)) parts += part.length ? 1 : 0;
+    expect(parts).toBe(65_535);
+    await expect((async () => { for await (const part of zipStream(many(65_535)(), tools)) void part; })()).rejects.toThrow("A course package holds at most 65,534 files; this one has more.");
+  });
 });

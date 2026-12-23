@@ -41,7 +41,11 @@ const tmpName = (path: string) => join(dirname(path), `${basename(path)}.${rando
 export const UNFINISHED = /^.+\.[0-9a-f]{12}\.tmp$/;
 
 /** A file being written a part at a time. Nothing replaces the old file until `end`. */
-export type Writer = { write(part: string | Uint8Array): Promise<void>; end(): Promise<void>; cancel(): Promise<void>; readonly written: number };
+/**
+ * `end(as)` puts the finished file in place under another name in the same folder: for a file whose name is known
+ * only once its last byte is written (one named by its own bytes). Without `as` it takes the name it was started with.
+ */
+export type Writer = { write(part: string | Uint8Array): Promise<void>; end(as?: string): Promise<void>; cancel(): Promise<void>; readonly written: number };
 
 /** Starts writing `path`. The folder is made if it is not there. */
 export async function writer(path: string, fs: Files = disk, waits: number[] = WAITS): Promise<Writer> {
@@ -66,7 +70,8 @@ export async function writer(path: string, fs: Files = disk, waits: number[] = W
         written += bytes.length;
       } catch (error) { await drop(); throw error; }
     },
-    async end() {
+    async end(as?: string) {
+      const to = as === undefined ? path : join(dirname(path), as);
       try {
         // Flushed to the disk before the rename, so the new name never points at a file whose bytes are still in memory.
         await handle.sync();
@@ -75,7 +80,7 @@ export async function writer(path: string, fs: Files = disk, waits: number[] = W
         // The file on the disk must be as long as what was written: one that is not never takes the old file's place.
         const { size } = await fs.stat(tmp);
         if (size !== written) throw Object.assign(new Error(`The file on the disk holds ${size} bytes of the ${written} that were written.`), { code: "EIO" });
-        await polite(() => fs.rename(tmp, path), waits);
+        await polite(() => fs.rename(tmp, to), waits);
       } catch (error) { await drop(); throw error; }
       // The folder's own record of the new name is flushed too, where the system allows a folder to be opened (not Windows).
       try { const folder = await fs.open(dirname(path), "r"); try { await folder.sync(); } finally { await folder.close(); } } catch { /* Not on this system. */ }
