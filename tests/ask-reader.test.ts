@@ -42,6 +42,10 @@ describe("which sentences are ready to be spoken", () => {
     expect(sentencesToSpeak("Start with the person’s own words. [1] Then ask what", speakable)).toEqual(["Start with the person’s own words."]);
     expect(sentencesToSpeak("Ask the team to check these:\n- **Source:** What policy applies here?\n- x", speakable)).toEqual(["Ask the team to check these:", "Source: What policy applies here?"]);
   });
+  it("speaks a finished sentence at the end of the text without waiting for the next one", () => {
+    expect(sentencesToSpeak("Start with the person’s own words. [1]", speakable)).toEqual(["Start with the person’s own words."]);
+    expect(sentencesToSpeak("Ask the team about the plan with Dr.", speakable)).toEqual([]);
+  });
   it("does not stop at a title or join a clipped fragment on its own", () => {
     expect(sentencesToSpeak("Yes. Ask Dr. Lee about the plan first. More", speakable)).toEqual(["Yes. Ask Dr. Lee about the plan first."]);
   });
