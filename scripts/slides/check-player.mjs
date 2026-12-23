@@ -690,6 +690,13 @@ async function columnChecks(address) {
       { kind: "shape", shape: "rectangle", id: "made5boxes", name: "Two boxes", box: box(80, 200, 1120, 80), description: "Two weeks, and then the approval." },
       field("made5weeks", box(80, 200, 900, 80), "light", { paragraphs: says("Two weeks"), size: 24 }), field("made5final", box(1018, 200, 182, 80), "navy", { paragraphs: says("Approval", true), size: 24 }),
     ], ["made5boxes"]);
+    // A title with long words, one of them with a hyphen in it.
+    make("slidephot1", "white", [
+      words("made7words", box(80, 200, 1120, 80), "A pre-decision meeting on accountability", { size: 40 }),
+      { kind: "button", id: "made7press", name: "Button", label: "Accessible accountability", style: "primary", box: box(80, 320, 548, 200), when: [{ then: [{ do: "go-to", slide: "next" }] }] },
+    ], ["made7words", "made7press"]);
+    all.find(entry => entry.id === "slidesort1").objects.find(entry => entry.kind === "question").question.groups.forEach((group, i) => { group.name = ["Organizational outcome", "Vague promise"][i]; });
+    all.find(entry => entry.id === "slidephot1").title = "Accountability, Communication, or a Compliance-Only Approach";
     // Three lines of one kind. The first two begin with a strong word, and the third does not.
     const line = (id, y, name, rest) => ({ ...field(id, box(80, y, 1120, 64), "navy"), size: 32, paragraphs: [{ style: "body", runs: [...(name ? [{ text: name, strong: true }] : []), { text: rest }] }] });
     make("slidelist1", "white", [
@@ -712,7 +719,7 @@ async function columnChecks(address) {
       const range = document.createRange(), own = node.parentElement;
       range.selectNodeContents(node.firstChild.nodeType === 3 ? node : node.firstChild);
       const line = range.getBoundingClientRect();
-      return [parseFloat(getComputedStyle(node).fontSize) >= 13.4, line.left >= edge.left + 20 && line.top >= edge.top && line.bottom <= edge.bottom && line.right <= edge.right, own.scrollHeight <= own.clientHeight + 1];
+      return [parseFloat(getComputedStyle(node).fontSize) >= 13.5, line.left >= edge.left + 20 && line.top >= edge.top && line.bottom <= edge.bottom && line.right <= edge.right, own.scrollHeight <= own.clientHeight + 1];
     }) };
   });
   ok(near(tabs.x, 0) && near(tabs.w, 390) && joined(parts), "fields that run across the slide run across the column too");
@@ -756,6 +763,33 @@ async function columnChecks(address) {
     ok(!(await boxes.isVisible()) || await roomBeside() >= 3, `at ${size} the words in a drawing never touch the sides of their boxes`);
   }
   await textSize("100%");
+  await goTo(page, "slidephot1");
+  /** The lines that words are set in, each with how far it stays inside the column. */
+  const linesOf = text => page.locator(text).first().evaluate(node => {
+    const column = node.closest(".stage").getBoundingClientRect(), texts = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), range = document.createRange(), lines = [];
+    while (texts.nextNode()) for (let i = 0; i < texts.currentNode.data.length; i++) {
+      range.setStart(texts.currentNode, i);
+      range.setEnd(texts.currentNode, i + 1);
+      const box = range.getBoundingClientRect(), last = lines.at(-1);
+      if (last && Math.abs(last.y - box.y) < box.height / 2) { last.text += texts.currentNode.data[i]; if (box.width && texts.currentNode.data[i].trim()) last.room = Math.min(last.room, column.right - box.right); } else lines.push({ y: box.y, text: texts.currentNode.data[i], room: column.right - box.right });
+    }
+    return lines.map(entry => [entry.text.trim(), Math.floor(entry.room)]);
+  });
+  ok((await linesOf(".o-title .title-words")).some(([text]) => text.includes("Compliance-Only")), "a word with a hyphen in it stays whole where the column has room for it");
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    await textSize("200%");
+    const cut = [...await linesOf(".o-title .title-words"), ...await linesOf("[data-object=made7words]"), ...await linesOf("[data-object=made7press]")].filter(([, room]) => room < 0);
+    same(cut, [], `${width}px, text at 200%: no word runs past the column's edge, however long it is`);
+    ok((await linesOf("[data-object=made7press]")).some(([text]) => text === "Accessible"), `${width}px, text at 200%: the room beside a button's words gives way before a word is parted`);
+    await goTo(page, "slidesort1");
+    const places = await linesOf(".q-places");
+    same(places.filter(([, room]) => room < 0), [], `${width}px, text at 200%: nor out of the places of a sort question`);
+    ok(places.some(([text]) => /promise$/.test(text)), `${width}px, text at 200%: and a word that has room in a place stays whole`);
+    await textSize("100%");
+    await goTo(page, "slidephot1");
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
   const lined = () => page.locator(".stage > .o-shape").evaluateAll(nodes => nodes.filter(node => getComputedStyle(node).display !== "none").map(node => [node.dataset.object, getComputedStyle(node, "::before").content !== "none"]));
   await goTo(page, "slidelist1");
   same(await lined(), [["made6line1", false], ["made6line2", true], ["made6line3", true]], "lines of one kind all have a line between them, whether or not they begin with a strong word");

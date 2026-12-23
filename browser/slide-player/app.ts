@@ -942,9 +942,9 @@ function fitDrawing(node: HTMLElement, least: number): boolean {
   if (upright && node.classList.contains('is-across') && figure.clientHeight > tallest) figure.style.setProperty('--tall', String(tallest / figure.clientHeight));
   for (const bleeds of [false, true]) {
     node.classList.toggle('is-bled', bleeds);
-    if (sizes().every(size => size >= least)) return true;
+    if (sizes().every(size => size > least - .01)) return true;
   }
-  const small = words.filter((_, i) => sizes()[i] < least);
+  const small = words.filter((_, i) => sizes()[i] <= least - .01);
   const fits = (upright ? [1, 1.25, 1.5, 1.75, 2] : [1]).some(tall => {
     figure.style.setProperty('--tall', String(tall));
     figure.classList.toggle('is-taller', tall > 1);
@@ -984,7 +984,7 @@ function layColumn(stage: HTMLElement, slide: LearnerSlide): void {
     if (!node) continue;
     if (!node.querySelector('.figure')) drawAgain(stage, node, drawing, slide);
     node.classList.toggle('is-drawn', Boolean(node.querySelector('.figure')));
-    if (!fitDrawing(node, body * DRAWN_WORDS - .05)) node.classList.remove('is-drawn');
+    if (!fitDrawing(node, body * DRAWN_WORDS)) node.classList.remove('is-drawn');
     for (const other of stage.querySelectorAll(`[data-drawn-in="${drawing.id}"]`)) other.classList.toggle('is-heard', node.classList.contains('is-drawn'));
   }
   let before: HTMLElement | null = null, firstPair = 1;

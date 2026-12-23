@@ -81,6 +81,8 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 /* No word is left alone on a last line. Words as large as a heading take its colour, and share their lines evenly. */
 :is(.stage:not(.is-reading),.figure) :is(.o-text,.o-shape){text-wrap:pretty}
 .whole{white-space:nowrap}
+/* In a column a word is parted only where it is wider than the column. */
+.stage.is-reading .whole:not(.figure *){display:inline-block;max-width:100%;white-space:normal}
 /* The player breaks the lines of shorter texts where they read best. The words themselves are not changed. */
 :is(.stage:not(.is-reading),.figure) .line-break::before{content:'\a';white-space:pre}
 .stage:not(.is-reading) wbr{display:none}
@@ -380,8 +382,8 @@ dialog.panel::backdrop{background:rgb(0 25 50 / 55%)}
 @container (min-width:35.01rem){.stage.is-reading>.o-picture.is-small{grid-column:span 1}}
 
 /* Buttons and practice in the column: the same colours and the same turn. */
-.stage.is-reading .o-button{display:flex;width:fit-content;max-width:calc(100% - 2 * var(--side));min-height:44px;padding:.5em 1.1em;border-width:2px;border-radius:6px;font-size:var(--r-body)}
-.stage.is-reading .o-button.is-tall{justify-content:flex-start;width:auto;padding:.8em 1.1em;font-size:var(--r-large);text-align:left}
+.stage.is-reading .o-button{display:flex;width:fit-content;max-width:calc(100% - 2 * var(--side));min-height:44px;padding:.5em min(1.1em,6cqw);border-width:2px;border-radius:6px;font-size:var(--r-body)}
+.stage.is-reading .o-button.is-tall{justify-content:flex-start;width:auto;padding:.8em min(1.1em,6cqw);font-size:var(--r-large);text-align:left}
 .stage.is-reading :is(.o-cards,.o-question){--px:calc(var(--r-body) / var(--u-body))}
 .stage.is-reading .o .q-label,.stage.is-reading .card-front .viewed-mark,.stage.is-reading .o-question .q-note{font-size:1rem}
 .stage.is-reading .o-cards .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));grid-auto-rows:minmax(9rem,auto);gap:.875rem}
@@ -390,6 +392,11 @@ dialog.panel::backdrop{background:rgb(0 25 50 / 55%)}
 .stage.is-reading>.o-question{--pad:0 var(--side);padding:0;background:var(--sw-light);color:var(--sw-light-text)}
 .stage.is-reading .q-prompt{font-size:var(--r-subheading)}
 .stage.is-reading .q-places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr))}
+.stage.is-reading :is(.o-button .label,.q-cell,.q-cell label,.q-choice label){min-width:0;overflow-wrap:anywhere}
+/* However large the text is, the room beside it never takes more than a small part of the column. */
+.stage.is-reading .o-question .q-item{padding-inline:min(calc(20 * var(--px)),3cqw)}
+.stage.is-reading .o-question .q-cell{padding-inline:min(calc(14 * var(--px)),3cqw) min(calc(18 * var(--px)),3cqw)}
+.stage.is-reading .o-question .q-choice{padding-inline:min(calc(20 * var(--px)),3.6cqw) min(calc(24 * var(--px)),3.6cqw)}
 
 /* Panels in the column: a panel opens straight after its button. */
 .stage.is-reading .panel{padding:1rem;border-width:3px}
