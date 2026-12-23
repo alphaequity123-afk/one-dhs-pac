@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 const unit = process.env.PAC_UNIT, base = "http://localhost:3000";
 mkdirSync("look", { recursive: true });
@@ -40,14 +40,15 @@ for (const [name, width, height] of [["desktop", 1440, 900], ["tablet", 768, 102
     if (!row.same && key !== "toolkit") problems.push(`${name} ${path}: menu ${seen.menu.join(", ") || "missing"}`);
     if (seen.hidden || seen.clipped) problems.push(`${name} ${path}: ${seen.hidden} hidden, ${seen.clipped} clipped menu links`);
     if (seen.over > 1) problems.push(`${name} ${path}: ${seen.over}px too wide`);
-    if (shots.has(key) && name !== "small") await page.screenshot({ path: `look/${name}-${key}.png` });
+    if (shots.has(key) && ["cadi", "choice", "courses-team"].includes(key)) await page.evaluate(() => (document.querySelector("#next-step") ?? document.querySelector("#course-choice-title") ?? document.querySelector('a[href^="/trainings/"]'))?.scrollIntoView({ block: "center" }));
+    if (shots.has(key) && name !== "small") await page.screenshot({ path: `look/${name}-${key}.jpg`, type: "jpeg", quality: 60 });
   }
   // The Menu button adds the other places and closes with Escape.
   await page.goto(base + "/about"); await page.waitForTimeout(800);
   await page.getByRole("button", { name: "Menu", exact: true }).click();
   const more = await page.locator("#site-nav a:visible").allTextContents();
   const focused = await page.evaluate(() => document.activeElement?.textContent);
-  await page.screenshot({ path: `look/${name}-menu-open.png` });
+  await page.screenshot({ path: `look/${name}-menu-open.jpg`, type: "jpeg", quality: 60 });
   await page.keyboard.press("Escape");
   report.push({ size: name, key: "menu", more, focused, closed: await page.locator("#site-nav a:visible").count() === 0, back: await page.evaluate(() => document.activeElement?.textContent) });
   await context.close();
@@ -55,8 +56,8 @@ for (const [name, width, height] of [["desktop", 1440, 900], ["tablet", 768, 102
 // Course list: one row a training, and every version still listed for a role and in a search.
 const text = async path => (await fetch(base + path, { headers: { cookie: "__session=welcomed" } })).text();
 const versions = html => (html.match(/href="\/r\/training-[a-z-]+"/g) ?? []).length;
-const team = await text("/learn?outcome=team-culture&browse=all");
-report.push({ key: "course rows", team: versions(team), rows: (team.match(/href="\/trainings\/[a-z-]+"/g) ?? []), pill: team.includes("Versions for 10 job families"), search: versions(await text("/learn?q=Cultural+Humility&browse=all")) });
+const team = (await text("/learn?outcome=team-culture&browse=all")).replace(/<!-- -->/g, "");
+report.push({ key: "course rows", team: versions(team), rows: (team.match(/href="\/trainings\/[a-z-]+"/g) ?? []), pill: team.match(/[^<>]{0,40}job families[^<>]{0,40}/g)?.slice(0, 4), search: versions(await text("/learn?q=Cultural+Humility&browse=all")) });
 // The owner's quality page, with a sign-in that exists only on this machine.
 const value = `${Buffer.from("owner").toString("base64url")}.${Date.now() + 3600_000}`;
 const cookie = `pac_owner=${value}.${createHmac("sha256", process.env.SESSION_SECRET).update(value).digest("hex")}`;
@@ -66,7 +67,7 @@ const page = await owner.newPage();
 const quality = await page.goto(base + "/manage/quality");
 const section = page.locator("section", { hasText: "Review and approval" }).last();
 report.push({ key: "quality", signedOut: signedOut.status, to: signedOut.headers.get("location"), signedIn: quality.status(), panel: (await section.innerText().catch(() => "missing")).slice(0, 1500) });
-await section.screenshot({ path: "look/quality.png" }).catch(() => {});
+await section.screenshot({ path: "look/quality.jpg", type: "jpeg", quality: 55 }).catch(() => {});
 const leak = []; for (const path of ["/", "/r/working-with-an-interpreter", "/library?q=interpreter", "/api/search?q=interpreter"]) if (/editorial_steps|Approved on|Reviewed on/.test(await text(path))) leak.push(path);
 report.push({ key: "leak", leak });
 await browser.close();
@@ -74,3 +75,9 @@ writeFileSync("look/report.json", JSON.stringify({ unit, problems, report }, nul
 console.log("PROBLEMS", problems.length); for (const p of problems.slice(0, 80)) console.log("-", p);
 for (const r of report.filter(r => !r.size || r.key === "menu" || r.next || r.choice)) console.log(JSON.stringify(r));
 for (const r of report.filter(r => r.size && r.key === "about")) console.log(JSON.stringify({ size: r.size, rows: r.rows, header: r.header }));
+
+// Small copies in the log, so the pictures can be read where files cannot be downloaded.
+for (const file of readdirSync("look").filter(f => /^(desktop|phone|quality)/.test(f) && f.endsWith(".jpg"))) {
+  const data = readFileSync(`look/${file}`).toString("base64");
+  for (let i = 0; i * 8000 < data.length; i++) console.log(`IMG ${file} ${i} ${data.slice(i * 8000, (i + 1) * 8000)}`);
+}
