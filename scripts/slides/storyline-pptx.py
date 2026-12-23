@@ -877,6 +877,15 @@ class Deck:
                     rows.append((when, self.go(action, home), shown or self.say(action, home, slide)))
         canvas.group((80, 136, W - 160, 48), 0)
         canvas.text("What to do", (80, 136, W - 160, 48), [Para(words("Choose the line that fits." if any(row[1] for row in rows) else "Read the line that fits."), 32, INK, 1.3)])
+        # Many choices that each open one panel, such as a role: the panels' names, as buttons in two columns.
+        panels = {p["id"]: p["heading"] for p in slide["panels"]}
+        names = [panels.get(next((a.get("panel") for a in rule["then"] if a["do"] == "show-panel"), None)) for rule in o["when"]]
+        if len(rows) > 6 and len(names) == len(rows) and all(names):
+            for i, (name, (_, target, _)) in enumerate(zip(names, rows)):
+                box = (80 + (i % 2) * 572, 200 + i // 2 * 82, 548, 68)
+                canvas.group(box, i + 1)
+                canvas.button(f"Choice {i + 1}", box, name, GROUND["light"]["secondary"], target, size=26)
+            return
         tall = min(130, (H - 200 - 24) / max(1, len(rows)))
         for i, (when, target, text) in enumerate(rows):
             box = (80, 200 + i * tall, W - 160, tall - 14)

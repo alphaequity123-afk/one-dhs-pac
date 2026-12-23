@@ -40,15 +40,15 @@
         "id": "l01s01x001",
         "name": "Cover picture",
         "box": {
-         "x": 640,
+         "x": 720,
          "y": 0,
-         "w": 640,
+         "w": 560,
          "h": 720
         },
         "media": "picphoto06",
         "fit": "fill",
         "role": "picture",
-        "focus": "7% 50%",
+        "focus": "18% 50%",
         "alt": "A person at work."
        },
        {
@@ -58,7 +58,7 @@
         "box": {
          "x": 80,
          "y": 105,
-         "w": 496,
+         "w": 576,
          "h": 200
         },
         "role": "title"
@@ -70,7 +70,7 @@
         "box": {
          "x": 80,
          "y": 333,
-         "w": 496,
+         "w": 558,
          "h": 121
         },
         "paragraphs": [

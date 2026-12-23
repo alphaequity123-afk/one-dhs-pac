@@ -20,7 +20,9 @@ const undated = text => text
   .replace(new RegExp(`; reviewed ${DAY}\\.`, "g"), ".")
   .replace(new RegExp(`\\bReviewed ${DAY}; ([a-z])`, "g"), (_, letter) => letter.toUpperCase())
   .replace(new RegExp(`\\s*(?:(?:[A-Z][A-Za-z ]*? )?content |Data )?[Rr]eviewed ${DAY}\\.`, "g"), "");
-const reading = undated(readFileSync(source, "utf8")), left = reading.match(new RegExp(`.{40}reviewed ${DAY}.{20}`, "i"));
+/** A source's address that no longer opens, and its official page that does. */
+const moved = text => text.replaceAll("https://www.supremecourt.gov/opinions/14pdf/13-1371_m64o.pdf", "https://www.supremecourt.gov/docketfiles/13-1371.htm");
+const reading = moved(undated(readFileSync(source, "utf8"))), left = reading.match(new RegExp(`.{40}reviewed ${DAY}.{20}`, "i"));
 if (left) throw new Error(`A review date is still in the course: ${left[0]}`);
 const [{ course: name, desc }, ...read] = JSON.parse(reading);
 const lessons = read.sort((a, b) => a.pos - b.pos), title = name.replace(/^Copy of /, "");

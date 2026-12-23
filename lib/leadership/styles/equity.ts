@@ -11,9 +11,21 @@ export const EQUITY_ZONES: EquityZone[] = [
   { id: "advances", label: "Most directly advances equity", note: "Changes systems and daily experience.", styles: ["transformative", "inclusive"] },
 ];
 
-/** One slide course per style, with its recorded conversation (owner, 2026-12-23: sound only, in place of the video
- * courses). The video courses' records and files are kept; the applications no longer lead to them from here. */
-const COURSE_ORDER = EQUITY_ZONES.flatMap(zone => zone.styles);
+/**
+ * The leadership collection (owner, 2026-12-23): a short opening course, then the 16 styles in two groups. Every course asks
+ * how the style advances equity and where it can get in the way. The groups follow the zones above: "Lead for equity" holds
+ * the styles that most directly advance equity and the strong foundations; "Use with care" holds the double-edged styles and
+ * the two that work against equity, which are here so that people can recognize them.
+ */
+export type CollectionGroup = { id: string; title: string; note: string; styles: string[] };
+export const LEADERSHIP_START = { title: "Know your leadership style", note: "Notice the style you reach for, and what it feels like to others.", href: "/learn/slides/leadership-start-here" };
+export const LEADERSHIP_COLLECTION: CollectionGroup[] = [
+  { id: "lead-for-equity", title: "Lead for equity", note: "Styles that share power, remove barriers, or build the ground for both. A good place to begin.", styles: ["inclusive", "transformative", "shared", "empowering", "servant", "coaching", "ethical", "transformational", "adaptive-situational"] },
+  { id: "use-with-care", title: "Use with care", note: "Styles that fit some moments, and can shut people out when they become a habit.", styles: ["participative", "directive", "transactional", "procedural", "charismatic", "laissez-faire", "authoritarian"] },
+];
+
+/** One slide course per style. The earlier video courses' records and files are kept; the applications no longer lead to them from here. */
+const COURSES = LEADERSHIP_COLLECTION.flatMap(group => group.styles);
 export function styleCourseHref(slug: string) {
-  return COURSE_ORDER.includes(slug) ? `/learn/slides/leadership-${slug}` : null;
+  return COURSES.includes(slug) ? `/learn/slides/leadership-${slug}` : null;
 }

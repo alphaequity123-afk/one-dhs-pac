@@ -40,15 +40,15 @@
         "id": "l01s01x001",
         "name": "Cover picture",
         "box": {
-         "x": 640,
+         "x": 720,
          "y": 0,
-         "w": 640,
+         "w": 560,
          "h": 720
         },
         "media": "picphoto08b",
         "fit": "fill",
         "role": "picture",
-        "focus": "16% 50%",
+        "focus": "20% 50%",
         "alt": "Two people at work together."
        },
        {
@@ -57,9 +57,9 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 72,
-         "w": 496,
-         "h": 324
+         "y": 78,
+         "w": 576,
+         "h": 254
         },
         "role": "title"
        },
@@ -69,8 +69,8 @@
         "name": "Course line",
         "box": {
          "x": 80,
-         "y": 424,
-         "w": 496,
+         "y": 360,
+         "w": 576,
          "h": 121
         },
         "paragraphs": [
