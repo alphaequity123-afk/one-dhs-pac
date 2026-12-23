@@ -10,7 +10,7 @@ const paths = ["/", "/learn", "/learn?browse=all&page=1", "/learn?outcome=team-c
   "/hcbs", "/hcbs/equity-questions", "/hcbs/waiver-reimagine", "/onboarding", "/research-and-evidence", "/approaches-and-impact", "/dhs-updates", "/equity-review", "/practice/plain-language", "/community-outreach", "/community-outreach/organizations?community=somali",
   "/r/working-with-an-interpreter", "/r/working-with-an-interpreter--who-is-in-the-room", "/r/community-somali", "/r/community-tribal-nations", "/r/community-african-american", "/r/community-access-for-disability-inclusion-waiver-policy-summary", "/r/developmental-disabilities-waiver-policy-summary",
   "/r/dc-s83-requesting-a-reasonable-accommodation", "/r/from-noticing-to-shifting", "/r/language-access-plan", "/r/dhs-equity-analysis-toolkit", "/r/hennepin-county-agency-for-disability-services", "/r/manual-companion-cm", "/r/cultural-calendar-nic-zapko-day", "/r/ic-c01", "/trainings/cultural-humility", "/learn/equity-toolkit", ...(dsd ? ["/learn/community-stories", "/learn/equity-in-practice/course"] : [])];
-const shots = { "/r/working-with-an-interpreter": "interpreter", "/r/community-access-for-disability-inclusion-waiver-policy-summary": "cadi", "/about": "about", "/hcbs": "hcbs", "/library": "library", "/r/community-somali": "somali", "/one-dsd/workplace": "workplace" };
+const shots = { "/r/working-with-an-interpreter": "interpreter", "/r/community-access-for-disability-inclusion-waiver-policy-summary": "cadi", "/about": "about", "/hcbs": "hcbs", "/user-guide": "guide", "/audio-library": "audio", "/r/community-somali": "somali", "/one-dsd/workplace": "workplace" };
 // Scroll bars take up room here, as they do in Windows browsers.
 const browser = await chromium.launch({ channel: "chrome", ignoreDefaultArgs: ["--hide-scrollbars"] });
 const problems = [], status = {}; let measured = 0, bar = 0, banded = new Set();
@@ -42,7 +42,7 @@ for (const width of [1440, 1190, 1100, 850, 800, 760, 700, 620, 600, 560, 500, 4
     if (s.band && Math.abs(s.title) > 1) say(`title is ${s.title}px off the text below`);
     if (s.menu !== WANT && path !== "/learn/equity-toolkit") say("menu differs");
     if (shots[path] && [1440, 600, 500, 390].includes(width)) {
-      if (shots[path] === "cadi" && width !== 500) await page.evaluate(() => document.querySelector("#next-step")?.scrollIntoView());
+      if (shots[path] === "cadi") await page.evaluate(() => document.querySelector("#next-step")?.scrollIntoView());
       await page.screenshot({ path: `look/${width}-${shots[path]}.jpg`, type: "jpeg", quality: 55 });
     }
   }
