@@ -2553,30 +2553,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 164,
          "w": 1120,
-         "h": 402
+         "h": 388
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Standard 1 is the purpose; 2 to 4 cover leadership and workforce; 5 to 8 communication; 9 to 15 engagement, improvement and accountability."
+            "text": "Standard 1 is the purpose; 2 to 4 cover leadership and workforce; 5 to 8 communication; 9 to 15 engagement, improvement and accountability.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l02s05b011",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -3552,7 +3552,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 168,
+         "y": 164,
          "w": 1120,
          "h": 388
         },
@@ -3561,21 +3561,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Begin by describing the person’s task: understand why the meeting matters, consider their choices, arrange the support they want and use a clear response route."
+            "text": "Begin by describing the person’s task: understand why the meeting matters, consider their choices, arrange the support they want and use a clear response route.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 64,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l02s09b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -5640,7 +5640,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 200,
          "w": 1120,
          "h": 325
         },
@@ -5649,21 +5649,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Responding takes steps: receive the notice, recognize its purpose, understand the options, decide, respond."
+            "text": "Responding takes steps: receive the notice, recognize its purpose, understand the options, decide, respond.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l03s05b011",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -6252,30 +6252,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 149,
          "w": 1120,
-         "h": 247
+         "h": 431
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "‘Why have you failed to return the form?’ asks the person to defend themselves."
+            "text": "‘Why have you failed to return the form?’ asks the person to defend themselves.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l03s07b011",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -7245,30 +7245,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 166,
          "w": 1120,
-         "h": 247
+         "h": 396
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Ask what is known about delivery, understanding, timing and available response methods."
+            "text": "Ask what is known about delivery, understanding, timing and available response methods.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 88
        },
        {
         "kind": "button",
         "id": "l03s11b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -9346,7 +9346,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 200,
          "w": 1120,
          "h": 325
         },
@@ -9355,21 +9355,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Check that the notice makes assistance visible, that the request method is usable, and that someone responds."
+            "text": "Check that the notice makes assistance visible, that the request method is usable, and that someone responds.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l04s05b014",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -9958,30 +9958,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
-         "w": 1120,
-         "h": 325
+         "y": 162,
+         "w": 1096,
+         "h": 402
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Address the person directly, use clear language in manageable portions, and allow time for interpretation and questions."
+            "text": "Address the person directly, use clear language in manageable portions, and allow time for interpretation and questions.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l04s07b011",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -10957,30 +10957,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 192,
-         "w": 1120,
-         "h": 340
+         "y": 154,
+         "w": 1096,
+         "h": 408
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The responsible staff member checks the request through the approved route, confirms the arrangement or escalates the gap, and communicates the next step to the person in a usable way."
+            "text": "The responsible staff member checks the request through the approved route, confirms the arrangement or escalates the gap, and communicates the next step to the person in a usable way.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 56,
-        "align": "center"
+        "size": 56
        },
        {
         "kind": "button",
         "id": "l04s11b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -13066,30 +13066,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 183,
          "w": 1120,
-         "h": 325
+         "h": 360
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "An assistance statement that lives on a website but not on the notice is hard to find when it is needed."
+            "text": "An assistance statement that lives on a website but not on the notice is hard to find when it is needed.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 80
        },
        {
         "kind": "button",
         "id": "l05s05b014",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -14761,30 +14761,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
-         "w": 1120,
-         "h": 247
+         "y": 149,
+         "w": 1103,
+         "h": 431
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Use actual authorized wording and contact details in the real notice."
+            "text": "Use actual authorized wording and contact details in the real notice.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l05s11b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -16916,30 +16916,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 202,
          "w": 1120,
-         "h": 325
+         "h": 312
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Begin with careful observation, a respectful question, a well-supported suggestion and follow-through on what you own."
+            "text": "Begin with careful observation, a respectful question, a well-supported suggestion and follow-through on what you own.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l06s05b011",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -17486,7 +17486,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 200,
          "w": 1120,
          "h": 325
         },
@@ -17495,21 +17495,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Clarify who maintains the text, who arranges assistance, how requests are tracked and how problems are reviewed."
+            "text": "Clarify who maintains the text, who arranges assistance, how requests are tracked and how problems are reviewed.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l06s07b011",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -24351,7 +24351,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 162,
          "w": 1120,
          "h": 402
         },
@@ -24360,21 +24360,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Standards 9, 10 and 11 connect goals, accountability, ongoing assessment and reliable demographic data to improvement."
+            "text": "Standards 9, 10 and 11 connect goals, accountability, ongoing assessment and reliable demographic data to improvement.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l08s04b011",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -24921,7 +24921,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 200,
          "w": 1120,
          "h": 325
         },
@@ -24930,21 +24930,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "More responses to one version does not prove the wording caused it; timing, recipients and assistance may differ."
+            "text": "More responses to one version does not prove the wording caused it; timing, recipients and assistance may differ.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l08s06b011",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -25433,30 +25433,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 183,
          "w": 1120,
-         "h": 325
+         "h": 360
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Identify the barrier, plan an authorized change, try it at an appropriate scale, review, then keep or adjust."
+            "text": "Identify the barrier, plan an authorized change, try it at an appropriate scale, review, then keep or adjust.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 80
        },
        {
         "kind": "button",
         "id": "l08s08b011",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -28694,7 +28694,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 200,
          "w": 1120,
          "h": 325
         },
@@ -28703,21 +28703,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Can someone find the concern process, understand it and use it in a suitable language and format?"
+            "text": "Can someone find the concern process, understand it and use it in a suitable language and format?",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l09s06b011",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -29264,30 +29264,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
-         "w": 1120,
-         "h": 325
+         "y": 162,
+         "w": 1096,
+         "h": 402
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Share only what is approved for the audience and purpose; avoid details that could identify someone who raised a concern."
+            "text": "Share only what is approved for the audience and purpose; avoid details that could identify someone who raised a concern.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l09s08b008",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -29710,7 +29710,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 162,
          "w": 1120,
          "h": 402
         },
@@ -29719,21 +29719,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "You now have the elements: the person’s task, a barrier to investigate, a response, roles, input, evidence, and a way to respond and report back."
+            "text": "You now have the elements: the person’s task, a barrier to investigate, a response, roles, input, evidence, and a way to respond and report back.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l09s10b008",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -30065,30 +30065,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 180,
-         "w": 1120,
-         "h": 364
+         "y": 154,
+         "w": 1096,
+         "h": 408
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "A more accurate update says that the notice and assistance information were revised, explains what review informed the change, and describes how usability will be checked at the next review point."
+            "text": "A more accurate update says that the notice and assistance information were revised, explains what review informed the change, and describes how usability will be checked at the next review point.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 60,
-        "align": "center"
+        "size": 56
        },
        {
         "kind": "button",
         "id": "l09s12b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -32193,30 +32193,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 183,
          "w": 1120,
-         "h": 247
+         "h": 360
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Describe the issue as an observation, not an assumption about motives or a single cause."
+            "text": "Describe the issue as an observation, not an assumption about motives or a single cause.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 80
        },
        {
         "kind": "button",
         "id": "l10s05b011",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -32763,30 +32763,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 168,
+         "y": 176,
          "w": 1120,
-         "h": 388
+         "h": 364
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Does the plan begin with inquiry, preserve choices, provide a usable assistance route, stay within authority, involve people affected and include a credible check?"
+            "text": "Does the plan begin with inquiry, preserve choices, provide a usable assistance route, stay within authority, involve people affected and include a credible check?",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 64,
-        "align": "center"
+        "size": 60
        },
        {
         "kind": "button",
         "id": "l10s07b011",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -33325,30 +33325,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
-         "w": 1120,
-         "h": 325
+         "y": 162,
+         "w": 1103,
+         "h": 402
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Three optional questions: what do you understand more clearly, what matters most for people affected, what will you do next?"
+            "text": "Three optional questions: what do you understand more clearly, what matters most for people affected, what will you do next?",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l10s09b008",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68

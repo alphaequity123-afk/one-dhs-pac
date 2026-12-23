@@ -9,8 +9,8 @@
   "minutes": 15,
   "language": "en",
   "cover": {
-   "media": "picphoto06",
-   "alt": "A person at work."
+   "media": "picphoto01",
+   "alt": "Two people at work together."
   },
   "look": "dhs-1",
   "resume": "offer",
@@ -45,11 +45,11 @@
          "w": 640,
          "h": 720
         },
-        "media": "picphoto06",
+        "media": "picphoto01",
         "fit": "fill",
         "role": "picture",
-        "focus": "7% 50%",
-        "alt": "A person at work."
+        "focus": "81% 50%",
+        "alt": "Two people at work together."
        },
        {
         "kind": "title",
@@ -1666,30 +1666,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 252,
          "w": 1120,
-         "h": 169
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Keeping everyone happy is not inclusion"
+            "text": "Keeping everyone happy is not inclusion",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l02s05b008",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1856,30 +1856,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 321,
+         "y": 252,
          "w": 1120,
-         "h": 91
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "It turns a welcome into influence"
+            "text": "It turns a welcome into influence",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l03s01b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -4257,23 +4257,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 298,
          "w": 1120,
-         "h": 169
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Ask one quiet person before you decide"
+            "text": "Ask one quiet person before you decide",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        }
       ],
       "panels": [],
@@ -5229,14 +5229,14 @@
   ],
   "media": [
    {
-    "id": "picphoto06",
+    "id": "picphoto01",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-06-2560.webp",
+    "src": "/equity-toolkit-player/photos/lesson-01-2560.webp",
     "type": "image/webp",
-    "bytes": 176934,
+    "bytes": 146540,
     "width": 2560,
     "height": 1707,
-    "alt": "Two people smile and talk in a community kitchen."
+    "alt": "Three colleagues talk through a proposal at a table with a laptop."
    },
    {
     "id": "picpeople11",

@@ -430,30 +430,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 321,
+         "y": 252,
          "w": 1120,
-         "h": 91
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Hmong is pronounced mung."
+            "text": "Hmong is pronounced mung.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l01s05b008",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1195,30 +1195,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 200,
          "w": 1120,
-         "h": 169
+         "h": 328
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Older than Laos, the CIA file, and the refugee camp"
+            "text": "Older than Laos, the CIA file, and the refugee camp",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l02s02b011",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1698,30 +1698,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 200,
          "w": 1120,
-         "h": 169
+         "h": 328
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Most people were not on the planes; they walked"
+            "text": "Most people were not on the planes; they walked",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l02s04b008",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -5349,30 +5349,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 252,
          "w": 1120,
-         "h": 169
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Name the conflict instead of punishing it"
+            "text": "Name the conflict instead of punishing it",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l04s06b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -6242,30 +6242,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
-         "w": 1120,
-         "h": 169
+         "y": 200,
+         "w": 1096,
+         "h": 328
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Identification is not a community personality"
+            "text": "Identification is not a community personality",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l05s02b011",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -7025,30 +7025,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 200,
          "w": 1120,
-         "h": 169
+         "h": 328
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Collect the status the work requires, and not more"
+            "text": "Collect the status the work requires, and not more",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l05s07b014",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68

@@ -108,12 +108,12 @@ export class LessonCourse extends SlideCourse {
       c.stacked(d, items.map((words, i) => ({ fill: ["navy", "blue", "light", "navy"][i], words, bold: true })), c.open(d, s), { foot: parts?.length ? foot : STAGE.h, ladder: [52, 48, 44, 40, 38, 36, 34, 32] });
       strip(d);
     };
+    // As the finished Toolkit course sets its key messages: large, bold and from the left, on navy.
     const big = (d, s) => {
-      const top = c.open(d, s, { background: "navy" });
-      const [first, ...rest] = items, under = rest.length ? 96 : 0;
-      d.words("Statement", { x: X, y: top + 40, w: W, h: STAGE.h - top - 40 - under - 148 }, first, { on: "navy", ladder: [72, 64, 60, 56, 52, 48], valign: "middle", align: "center", role: "body" });
-      if (rest.length) d.words("Line 2", { x: X, y: STAGE.h - 132 - under, w: W, h: under }, rest, { on: "navy", ladder: [40, 36, 34, 32], align: "center", role: "second" });
-      this.more(d, { x: (STAGE.w - 360) / 2, y: STAGE.h - 108 }, title, parts, "primary");
+      const top = c.open(d, s, { background: "navy" }), [first, ...rest] = items, under = rest.length ? 104 : 0, foot = STAGE.h - (parts?.length ? 148 : 56);
+      d.words("Statement", { x: X, y: top + 32, w: W, h: foot - top - 32 - under }, first, { on: "navy", bold: true, ladder: [96, 88, 80, 72, 64, 60, 56, 52, 48, 44], valign: "middle", role: "body" });
+      if (rest.length) d.words("Line 2", { x: X, y: foot - under, w: W - 160, h: under }, rest, { on: "navy", ladder: [44, 40, 36, 34, 32], role: "second" });
+      this.more(d, { x: X, y: STAGE.h - 108 }, title, parts, "primary");
     };
     const side = turn % 3 === 1 ? "right" : "left", photos = [photo(600, side), photo(700, side)];
     const ways = { photo: [...photos, items.length > 1 ? over : big], pair: [pair, over], over: [over, ...photos], big: [big, ...photos] }[way];

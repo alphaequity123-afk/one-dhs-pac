@@ -1277,30 +1277,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 149,
          "w": 1120,
-         "h": 247
+         "h": 431
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Older than the 1960 republic, colonial borders, and the refugee file"
+            "text": "Older than the 1960 republic, colonial borders, and the refugee file",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l02s02b011",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -2488,30 +2488,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 200,
          "w": 1120,
-         "h": 169
+         "h": 328
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "A DHS badge is not automatically read as help"
+            "text": "A DHS badge is not automatically read as help",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l02s06b008",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -4204,30 +4204,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 321,
+         "y": 252,
          "w": 1120,
-         "h": 91
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Treat them as hypotheses"
+            "text": "Treat them as hypotheses",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l04s03b011",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68

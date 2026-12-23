@@ -5797,30 +5797,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 149,
          "w": 1120,
-         "h": 247
+         "h": 431
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Hospital closure and service reduction are operations, not background."
+            "text": "Hospital closure and service reduction are operations, not background.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l05s03b014",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68

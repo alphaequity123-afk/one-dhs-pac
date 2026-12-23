@@ -9,8 +9,8 @@
   "minutes": 15,
   "language": "en",
   "cover": {
-   "media": "picpeople03",
-   "alt": "A person at work."
+   "media": "picphoto04",
+   "alt": "Two people at work together."
   },
   "look": "dhs-1",
   "resume": "offer",
@@ -45,11 +45,11 @@
          "w": 640,
          "h": 720
         },
-        "media": "picpeople03",
+        "media": "picphoto04",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "focus": "61% 50%",
+        "alt": "Two people at work together."
        },
        {
         "kind": "title",
@@ -725,11 +725,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto05",
+        "media": "picpeople23",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "Three people at work together."
+        "focus": "59% 50%",
+        "alt": "Two people at work together."
        },
        {
         "kind": "shape",
@@ -1570,30 +1570,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 321,
+         "y": 252,
          "w": 1120,
-         "h": 91
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Bad news stops coming to you"
+            "text": "Bad news stops coming to you",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l02s05b008",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1768,30 +1768,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 200,
          "w": 1120,
-         "h": 169
+         "h": 328
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "On its own, it doesn’t. Choosing another way does."
+            "text": "On its own, it doesn’t. Choosing another way does.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l03s01b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -4199,23 +4199,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 298,
          "w": 1120,
-         "h": 169
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Thank the next person who disagrees"
+            "text": "Thank the next person who disagrees",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        }
       ],
       "panels": [],
@@ -5171,24 +5171,24 @@
   ],
   "media": [
    {
-    "id": "picpeople03",
+    "id": "picphoto04",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/american.webp",
+    "src": "/equity-toolkit-player/photos/lesson-04-2560.webp",
     "type": "image/webp",
-    "bytes": 633870,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three colleagues talk at a table with notebooks."
-   },
-   {
-    "id": "picphoto05",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-05-2560.webp",
-    "type": "image/webp",
-    "bytes": 202666,
+    "bytes": 109284,
     "width": 2560,
     "height": 1707,
-    "alt": "A presenter points to bar charts on a screen while two colleagues take notes."
+    "alt": "Two colleagues write a list together at a table."
+   },
+   {
+    "id": "picpeople23",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/french.webp",
+    "type": "image/webp",
+    "bytes": 595646,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people read a leaflet together beside a rack of leaflets."
    },
    {
     "id": "picphoto11",

@@ -1666,30 +1666,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 252,
          "w": 1120,
-         "h": 169
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "It takes years, and people need early wins"
+            "text": "It takes years, and people need early wins",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l02s05b008",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1856,30 +1856,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 252,
          "w": 1120,
-         "h": 169
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "It changes the rule, not only the conversation"
+            "text": "It changes the rule, not only the conversation",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l03s01b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -4257,23 +4257,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 321,
+         "y": 298,
          "w": 1120,
-         "h": 91
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Find the step where a gap begins"
+            "text": "Find the step where a gap begins",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        }
       ],
       "panels": [],

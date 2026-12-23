@@ -9,7 +9,7 @@
   "minutes": 5,
   "language": "en",
   "cover": {
-   "media": "picphoto12",
+   "media": "picphoto07",
    "alt": "Two people at work together."
   },
   "look": "dhs-1",
@@ -38,10 +38,10 @@
          "w": 640,
          "h": 720
         },
-        "media": "picphoto12",
+        "media": "picphoto07",
         "fit": "fill",
         "role": "picture",
-        "focus": "76% 50%",
+        "focus": "80% 50%",
         "alt": "Two people at work together."
        },
        {
@@ -839,30 +839,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 166,
          "w": 1120,
-         "h": 325
+         "h": 396
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "DHS sets the vision and high-level commitments for equity across the entire organization."
+            "text": "DHS sets the vision and high-level commitments for equity across the entire organization.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 88
        },
        {
         "kind": "button",
         "id": "l02s07b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1095,30 +1095,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 183,
          "w": 1120,
-         "h": 247
+         "h": 360
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "DSD puts these strategies into practice through measurable actions and daily responsibilities."
+            "text": "DSD puts these strategies into practice through measurable actions and daily responsibilities.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 80
        },
        {
         "kind": "button",
         "id": "l02s09b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1343,23 +1343,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
-         "w": 1120,
-         "h": 402
+         "y": 143,
+         "w": 1103,
+         "h": 533
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Test your understanding of the three tiers within the organization and the specific roles each plays in advancing equity and strategic goals."
+            "text": "Test your understanding of the three tiers within the organization and the specific roles each plays in advancing equity and strategic goals.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 80
        }
       ],
       "panels": [],
@@ -1882,30 +1882,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 226,
-         "w": 1120,
-         "h": 312
+         "y": 184,
+         "w": 1096,
+         "h": 388
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The Five-Point Alignment Crosswalk shows how DSD’s daily actions are directly linked to higher-level strategies and outcomes."
+            "text": "The Five-Point Alignment Crosswalk shows how DSD’s daily actions are directly linked to higher-level strategies and outcomes.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 64,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l02s16b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -2138,30 +2138,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 200,
          "w": 1120,
-         "h": 169
+         "h": 328
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Quarterly reporting to leadership keeps the work visible."
+            "text": "Quarterly reporting to leadership keeps the work visible.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l02s18b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -2394,30 +2394,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 164,
          "w": 1120,
-         "h": 402
+         "h": 388
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The Equity Analysis Toolkit and accessibility checklists are practical resources designed to help you apply equity principles in your daily work."
+            "text": "The Equity Analysis Toolkit and accessibility checklists are practical resources designed to help you apply equity principles in your daily work.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l02s20b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -2938,7 +2938,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 162,
          "w": 1120,
          "h": 402
         },
@@ -2947,21 +2947,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Alignment across the Equity Cascade ensures that every action you take supports our shared vision for equitable services and workplaces."
+            "text": "Alignment across the Equity Cascade ensures that every action you take supports our shared vision for equitable services and workplaces.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l02s24b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -4092,14 +4092,14 @@
   ],
   "media": [
    {
-    "id": "picphoto12",
+    "id": "picphoto07",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-12-2560.webp",
+    "src": "/equity-toolkit-player/photos/lesson-07-trimmed.webp",
     "type": "image/webp",
-    "bytes": 224768,
-    "width": 2560,
+    "bytes": 215634,
+    "width": 2346,
     "height": 1707,
-    "alt": "Three colleagues talk around a table with a laptop."
+    "alt": "Three colleagues compare options together at a table."
    },
    {
     "id": "picphoto01",

@@ -9,8 +9,8 @@
   "minutes": 10,
   "language": "en",
   "cover": {
-   "media": "picpeople03",
-   "alt": "A person at work."
+   "media": "picphoto05b",
+   "alt": "Two people at work together."
   },
   "look": "dhs-1",
   "resume": "offer",
@@ -45,11 +45,11 @@
          "w": 640,
          "h": 720
         },
-        "media": "picpeople03",
+        "media": "picphoto05b",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "focus": "18% 50%",
+        "alt": "Two people at work together."
        },
        {
         "kind": "title",
@@ -773,23 +773,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 321,
+         "y": 298,
          "w": 1120,
-         "h": 91
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Most of us use more than one."
+            "text": "Most of us use more than one.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        }
       ],
       "panels": [],
@@ -4712,23 +4712,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 298,
          "w": 1120,
-         "h": 169
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "We describe styles, never people."
+            "text": "We describe styles, never people.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        }
       ],
       "panels": [],
@@ -4983,23 +4983,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 298,
          "w": 1120,
-         "h": 169
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Ask, “What is it like to be led by me?”"
+            "text": "Ask, “What is it like to be led by me?”",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        }
       ],
       "panels": [],
@@ -5809,14 +5809,14 @@
   ],
   "media": [
    {
-    "id": "picpeople03",
+    "id": "picphoto05b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/american.webp",
+    "src": "/equity-toolkit-player/photos/lesson-05-b.webp",
     "type": "image/webp",
-    "bytes": 633870,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three colleagues talk at a table with notebooks."
+    "bytes": 222764,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues sort cards into groups on a big table."
    },
    {
     "id": "picpeople06",

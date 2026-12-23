@@ -9,7 +9,7 @@
   "minutes": 45,
   "language": "en",
   "cover": {
-   "media": "picphoto12",
+   "media": "picphoto02",
    "alt": "Two people at work together."
   },
   "look": "dhs-1",
@@ -38,10 +38,10 @@
          "w": 560,
          "h": 720
         },
-        "media": "picphoto12",
+        "media": "picphoto02",
         "fit": "fill",
         "role": "picture",
-        "focus": "3% 50%",
+        "focus": "54% 50%",
         "alt": "Two people at work together."
        },
        {
@@ -709,30 +709,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
-         "w": 1120,
-         "h": 325
+         "y": 162,
+         "w": 1096,
+         "h": 402
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Understanding racism requires distinguishing between its different forms as recognized in contemporary scholarship."
+            "text": "Understanding racism requires distinguishing between its different forms as recognized in contemporary scholarship.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l02s05b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1012,7 +1012,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 162,
          "w": 1120,
          "h": 402
         },
@@ -1021,21 +1021,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "The term ‘institutional racism’ was first introduced by Stokely Carmichael and Charles Hamilton in their 1967 book, Black Power."
+            "text": "The term ‘institutional racism’ was first introduced by Stokely Carmichael and Charles Hamilton in their 1967 book, Black Power.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l02s08b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1276,30 +1276,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 168,
+         "y": 176,
          "w": 1120,
-         "h": 388
+         "h": 364
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Modern scholarship on racism highlights a key shift: moving from asking ‘who intended harm?’ to examining ‘what outcomes do our systems produce, year after year?’"
+            "text": "Modern scholarship on racism highlights a key shift: moving from asking ‘who intended harm?’ to examining ‘what outcomes do our systems produce, year after year?’",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 64,
-        "align": "center"
+        "size": 60
        },
        {
         "kind": "button",
         "id": "l02s10b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1596,7 +1596,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 162,
          "w": 1120,
          "h": 402
         },
@@ -1605,21 +1605,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Beyond individual and systemic forms of racism, scholars have identified implicit bias as an important, though debated, concept."
+            "text": "Beyond individual and systemic forms of racism, scholars have identified implicit bias as an important, though debated, concept.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l02s13b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1844,7 +1844,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 162,
          "w": 1120,
          "h": 402
         },
@@ -1853,21 +1853,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Implicit bias refers to the automatic, unconscious attitudes or stereotypes that affect our understanding, actions, and decisions."
+            "text": "Implicit bias refers to the automatic, unconscious attitudes or stereotypes that affect our understanding, actions, and decisions.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l02s15b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -2116,30 +2116,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 149,
          "w": 1120,
-         "h": 247
+         "h": 431
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The field continues to debate how much implicit bias matters in shaping outcomes."
+            "text": "The field continues to debate how much implicit bias matters in shaping outcomes.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l02s17b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -2724,30 +2724,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
-         "w": 1120,
-         "h": 325
+         "y": 162,
+         "w": 1103,
+         "h": 402
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Over time, scholars and activists have expanded the language and frameworks used to understand racism in America."
+            "text": "Over time, scholars and activists have expanded the language and frameworks used to understand racism in America.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l02s21b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -3089,30 +3089,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
-         "w": 1120,
-         "h": 402
+         "y": 164,
+         "w": 1103,
+         "h": 388
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Understanding the major milestones in American history is essential for grasping the roots and persistence of racial disparities today."
+            "text": "Understanding the major milestones in American history is essential for grasping the roots and persistence of racial disparities today.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l03s02b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -3606,23 +3606,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 212,
+         "y": 206,
          "w": 1120,
-         "h": 340
+         "h": 436
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "This timeline highlights key events and legal changes that have shaped the history of racism in the United States, from the establishment of chattel slavery to landmark civil rights legislation."
+            "text": "This timeline highlights key events and legal changes that have shaped the history of racism in the United States, from the establishment of chattel slavery to landmark civil rights legislation.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 56,
-        "align": "center"
+        "size": 60
        }
       ],
       "panels": [],
@@ -4435,30 +4435,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 183,
          "w": 1120,
-         "h": 325
+         "h": 360
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Race-based chattel slavery began in the 1600s and was deeply woven into the fabric of American society."
+            "text": "Race-based chattel slavery began in the 1600s and was deeply woven into the fabric of American society.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 80
        },
        {
         "kind": "button",
         "id": "l03s11b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -4699,30 +4699,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 164,
          "w": 1120,
-         "h": 402
+         "h": 388
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "With the end of Reconstruction in 1877, Southern states enacted Jim Crow laws to enforce racial segregation and disenfranchise Black citizens."
+            "text": "With the end of Reconstruction in 1877, Southern states enacted Jim Crow laws to enforce racial segregation and disenfranchise Black citizens.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l03s13b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -4963,30 +4963,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 180,
+         "y": 188,
          "w": 1120,
-         "h": 364
+         "h": 340
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "While these achievements were world-changing, they did not automatically erase the deep material inequalities created by centuries of exclusion and discrimination."
+            "text": "While these achievements were world-changing, they did not automatically erase the deep material inequalities created by centuries of exclusion and discrimination.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 60,
-        "align": "center"
+        "size": 56
        },
        {
         "kind": "button",
         "id": "l03s15b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -5219,30 +5219,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 164,
          "w": 1120,
-         "h": 402
+         "h": 388
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Historical policies in the United States have left enduring marks on key domains such as housing, education, political participation, and economic mobility."
+            "text": "Historical policies in the United States have left enduring marks on key domains such as housing, education, political participation, and economic mobility.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l03s17b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -5475,30 +5475,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 183,
          "w": 1120,
-         "h": 325
+         "h": 360
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "School segregation, both legal and informal, has left a lasting mark on educational opportunities."
+            "text": "School segregation, both legal and informal, has left a lasting mark on educational opportunities.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 80
        },
        {
         "kind": "button",
         "id": "l03s19b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -5739,30 +5739,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 168,
+         "y": 188,
          "w": 1120,
-         "h": 388
+         "h": 340
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Sharecropping, employment discrimination, and exclusion from key economic programs limited Black Americans’ ability to build wealth and move up the economic ladder."
+            "text": "Sharecropping, employment discrimination, and exclusion from key economic programs limited Black Americans’ ability to build wealth and move up the economic ladder.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 64,
-        "align": "center"
+        "size": 56
        },
        {
         "kind": "button",
         "id": "l03s21b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -6112,30 +6112,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 168,
+         "y": 176,
          "w": 1120,
-         "h": 388
+         "h": 364
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Despite the end of legal segregation and the passage of civil rights laws, measurable disparities in wealth, education, and incarceration rates have continued."
+            "text": "Despite the end of legal segregation and the passage of civil rights laws, measurable disparities in wealth, education, and incarceration rates have continued.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 64,
-        "align": "center"
+        "size": 60
        },
        {
         "kind": "button",
         "id": "l03s26b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -6680,30 +6680,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 168,
+         "y": 176,
          "w": 1120,
-         "h": 388
+         "h": 364
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "In the next lesson, you will move from historical context to examining the evidence and mechanisms behind present-day disparities in wealth, housing, justice, and health."
+            "text": "In the next lesson, you will move from historical context to examining the evidence and mechanisms behind present-day disparities in wealth, housing, justice, and health.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 64,
-        "align": "center"
+        "size": 60
        },
        {
         "kind": "button",
         "id": "l03s30b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -7287,30 +7287,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 263,
+         "y": 203,
          "w": 1120,
-         "h": 247
+         "h": 360
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Racial disparities in America are most visible in wealth, housing, criminal justice, and health."
+            "text": "Racial disparities in America are most visible in wealth, housing, criminal justice, and health.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 80
        },
        {
         "kind": "button",
         "id": "l04s05b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -7592,30 +7592,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 200,
+         "y": 208,
          "w": 1120,
-         "h": 364
+         "h": 340
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Research shows that at discretionary points—like drug enforcement, where usage rates are similar across groups but arrest rates are not—the system produces disparate outcomes."
+            "text": "Research shows that at discretionary points—like drug enforcement, where usage rates are similar across groups but arrest rates are not—the system produces disparate outcomes.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 60,
-        "align": "center"
+        "size": 56
        },
        {
         "kind": "button",
         "id": "l04s07b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -7856,30 +7856,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 168,
+         "y": 188,
          "w": 1120,
-         "h": 388
+         "h": 340
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Federal housing policies excluded Black families from the benefits of homeownership, while white families received government-backed loans and subsidies."
+            "text": "Federal housing policies excluded Black families from the benefits of homeownership, while white families received government-backed loans and subsidies.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 64,
-        "align": "center"
+        "size": 56
        },
        {
         "kind": "button",
         "id": "l04s09b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -8164,30 +8164,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 236,
+         "y": 184,
          "w": 1120,
-         "h": 292
+         "h": 388
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Expand each tab to see how mainstream findings are interpreted, where debates arise, and what questions remain open in each domain."
+            "text": "Expand each tab to see how mainstream findings are interpreted, where debates arise, and what questions remain open in each domain.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 60,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l04s12b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -8420,30 +8420,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 226,
-         "w": 1120,
-         "h": 312
+         "y": 184,
+         "w": 1103,
+         "h": 388
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The main debate is about cause: how much is due to differences in crime rates versus differences in policing, prosecution, and sentencing?"
+            "text": "The main debate is about cause: how much is due to differences in crime rates versus differences in policing, prosecution, and sentencing?",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 64,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l04s14b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -8748,30 +8748,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 236,
-         "w": 1120,
-         "h": 292
+         "y": 196,
+         "w": 1103,
+         "h": 364
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Researchers use methods like audit studies, analysis of administrative data, and triangulation to separate the impact of race from other variables."
+            "text": "Researchers use methods like audit studies, analysis of administrative data, and triangulation to separate the impact of race from other variables.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 60,
-        "align": "center"
+        "size": 60
        },
        {
         "kind": "button",
         "id": "l04s17b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -8996,30 +8996,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 162,
          "w": 1120,
-         "h": 325
+         "h": 402
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Audit studies are experiments where researchers send identical applications or resumes with only the name changed to signal race."
+            "text": "Audit studies are experiments where researchers send identical applications or resumes with only the name changed to signal race.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l04s19b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -9268,30 +9268,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 263,
+         "y": 233,
          "w": 1120,
-         "h": 247
+         "h": 301
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "When multiple methods converge, confidence in the findings increases."
+            "text": "When multiple methods converge, confidence in the findings increases.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 88
        },
        {
         "kind": "button",
         "id": "l04s21b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -9875,30 +9875,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 168,
-         "w": 1120,
-         "h": 388
+         "y": 176,
+         "w": 1096,
+         "h": 364
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Understanding these frameworks will help you critically evaluate arguments and solutions proposed in the ongoing conversation about racism in America."
+            "text": "Understanding these frameworks will help you critically evaluate arguments and solutions proposed in the ongoing conversation about racism in America.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 64,
-        "align": "center"
+        "size": 60
        },
        {
         "kind": "button",
         "id": "l04s27b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -10801,7 +10801,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 200,
          "w": 1120,
          "h": 325
         },
@@ -10810,21 +10810,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Critical Race Theory emerged in the 1970s and 1980s from legal scholars like Derrick Bell and Kimberlé Crenshaw."
+            "text": "Critical Race Theory emerged in the 1970s and 1980s from legal scholars like Derrick Bell and Kimberlé Crenshaw.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l05s08b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -11065,7 +11065,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 200,
          "w": 1120,
          "h": 325
         },
@@ -11074,21 +11074,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "The race-versus-class debate asks whether economic class or race is the primary driver of inequality in America."
+            "text": "The race-versus-class debate asks whether economic class or race is the primary driver of inequality in America.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l05s10b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -11329,7 +11329,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 224,
+         "y": 220,
          "w": 1120,
          "h": 325
         },
@@ -11338,21 +11338,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Expand each tab to see how the major frameworks would approach the issue of persistent school segregation."
+            "text": "Expand each tab to see how the major frameworks would approach the issue of persistent school segregation.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l05s12b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -11585,7 +11585,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 162,
          "w": 1120,
          "h": 402
         },
@@ -11594,21 +11594,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "The colorblindness framework sees school disparities as potentially troubling but cautions against using race as a basis for policy."
+            "text": "The colorblindness framework sees school disparities as potentially troubling but cautions against using race as a basis for policy.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l05s14b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -11849,23 +11849,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 143,
          "w": 1120,
-         "h": 402
+         "h": 533
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Use these flashcards to reinforce your understanding of the main ideas, historical context, and influential figures behind each perspective."
+            "text": "Use these flashcards to reinforce your understanding of the main ideas, historical context, and influential figures behind each perspective.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 80
        }
       ],
       "panels": [],
@@ -12156,7 +12156,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 162,
          "w": 1120,
          "h": 402
         },
@@ -12165,21 +12165,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Options include affirmative action, reparations, place-based investment, and the choice between universal and targeted policies."
+            "text": "Options include affirmative action, reparations, place-based investment, and the choice between universal and targeted policies.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l05s20b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -12420,30 +12420,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 183,
          "w": 1120,
-         "h": 325
+         "h": 360
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Over-reliance on any single perspective can lead to oversimplification or political polarization."
+            "text": "Over-reliance on any single perspective can lead to oversimplification or political polarization.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 80
        },
        {
         "kind": "button",
         "id": "l05s22b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -12676,30 +12676,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 180,
+         "y": 188,
          "w": 1120,
-         "h": 364
+         "h": 340
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Review each statement or policy proposal and decide which framework it most closely aligns with: Critical Race Theory, Colorblindness, Race vs. Class, or Area of Disagreement."
+            "text": "Review each statement or policy proposal and decide which framework it most closely aligns with: Critical Race Theory, Colorblindness, Race vs. Class, or Area of Disagreement.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 60,
-        "align": "center"
+        "size": 56
        },
        {
         "kind": "button",
         "id": "l05s24b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -13351,30 +13351,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 162,
          "w": 1120,
-         "h": 325
+         "h": 402
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Understanding and addressing racism requires more than simply recognizing its existence—it demands rigorous measurement."
+            "text": "Understanding and addressing racism requires more than simply recognizing its existence—it demands rigorous measurement.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l06s02b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -13868,30 +13868,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 149,
          "w": 1120,
-         "h": 247
+         "h": 431
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Expand each section to learn how different research methods are used to study racism."
+            "text": "Expand each section to learn how different research methods are used to study racism.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l06s07b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -14124,30 +14124,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 162,
          "w": 1120,
-         "h": 325
+         "h": 402
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Administrative data analysis uses large datasets from sources like government records, schools, hospitals, or the justice system."
+            "text": "Administrative data analysis uses large datasets from sources like government records, schools, hospitals, or the justice system.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l06s09b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -14388,30 +14388,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 162,
          "w": 1120,
-         "h": 325
+         "h": 402
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The difference in callback rates revealed a clear causal effect of perceived race, demonstrating discrimination in hiring practices."
+            "text": "The difference in callback rates revealed a clear causal effect of perceived race, demonstrating discrimination in hiring practices.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l06s11b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -14576,7 +14576,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 162,
          "w": 1120,
          "h": 402
         },
@@ -14585,21 +14585,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Audit studies are valued for their ability to establish causality by controlling for all variables except the one being tested, such as race."
+            "text": "Audit studies are valued for their ability to establish causality by controlling for all variables except the one being tested, such as race.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l06s13b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -14840,30 +14840,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 168,
+         "y": 176,
          "w": 1120,
-         "h": 388
+         "h": 364
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Attitude surveys directly measure beliefs, biases, and perceptions, providing valuable information about the social climate and potential sources of discrimination."
+            "text": "Attitude surveys directly measure beliefs, biases, and perceptions, providing valuable information about the social climate and potential sources of discrimination.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 64,
-        "align": "center"
+        "size": 60
        },
        {
         "kind": "button",
         "id": "l06s15b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -15155,30 +15155,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 224,
+         "y": 222,
          "w": 1120,
-         "h": 325
+         "h": 312
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "An observed gap in outcomes may result from present-day bias, the legacy of past policies, or a combination of both."
+            "text": "An observed gap in outcomes may result from present-day bias, the legacy of past policies, or a combination of both.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l06s19b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -15403,23 +15403,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 263,
-         "w": 1120,
-         "h": 247
+         "y": 184,
+         "w": 1103,
+         "h": 491
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Explore these key principles to ensure research on racism is both rigorous and reliable."
+            "text": "Explore these key principles to ensure research on racism is both rigorous and reliable.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 88
        }
       ],
       "panels": [],
@@ -15607,7 +15607,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 162,
          "w": 1120,
          "h": 402
         },
@@ -15616,21 +15616,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Using multiple, independent methods—such as audit studies, administrative data, and surveys—strengthens research findings."
+            "text": "Using multiple, independent methods—such as audit studies, administrative data, and surveys—strengthens research findings.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l06s23b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -15871,23 +15871,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 200,
+         "y": 189,
          "w": 1120,
-         "h": 364
+         "h": 480
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Test your ability to distinguish between findings that show only a disparity, those that prove causal discrimination, and those that remain methodologically unclear."
+            "text": "Test your ability to distinguish between findings that show only a disparity, those that prove causal discrimination, and those that remain methodologically unclear.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 60,
-        "align": "center"
+        "size": 72
        }
       ],
       "panels": [],
@@ -16527,30 +16527,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 224,
+         "y": 222,
          "w": 1120,
-         "h": 325
+         "h": 312
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "While the evidence for racial disparities in America is robust, the question of what to do about them is far from settled."
+            "text": "While the evidence for racial disparities in America is robust, the question of what to do about them is far from settled.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l07s02b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -17018,7 +17018,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "“You can accept the entire historical and empirical record and still land in different places on those remedies.",
+            "text": "“You can accept the entire historical and empirical record and still land in different places on those remedies.”",
             "strong": true
            }
           ]
@@ -17058,7 +17058,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 224,
+         "y": 220,
          "w": 1120,
          "h": 325
         },
@@ -17067,21 +17067,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Expand each section to learn about the most prominent remedies for racial disparities in America."
+            "text": "Expand each section to learn about the most prominent remedies for racial disparities in America.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l07s07b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -17306,7 +17306,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 162,
          "w": 1120,
          "h": 402
         },
@@ -17315,21 +17315,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Reparations involve proposals to compensate descendants of enslaved people or those harmed by discriminatory policies."
+            "text": "Reparations involve proposals to compensate descendants of enslaved people or those harmed by discriminatory policies.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l07s09b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -17554,7 +17554,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 200,
          "w": 1120,
          "h": 325
         },
@@ -17563,21 +17563,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "The debate centers on which approach is more effective and fair in addressing racial disparities."
+            "text": "The debate centers on which approach is more effective and fair in addressing racial disparities.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l07s11b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -17802,30 +17802,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 224,
+         "y": 222,
          "w": 1120,
-         "h": 325
+         "h": 312
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Expand each tab to see how legal rulings have influenced the landscape of policy options for addressing racial disparities."
+            "text": "Expand each tab to see how legal rulings have influenced the landscape of policy options for addressing racial disparities.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l07s13b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -18058,7 +18058,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 200,
          "w": 1120,
          "h": 325
         },
@@ -18067,21 +18067,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Supreme Court decisions have also shaped the boundaries of anti-discrimination law in housing and lending."
+            "text": "Supreme Court decisions have also shaped the boundaries of anti-discrimination law in housing and lending.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l07s15b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -18386,30 +18386,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 226,
-         "w": 1120,
-         "h": 312
+         "y": 184,
+         "w": 1096,
+         "h": 388
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Regardless of where one stands on contested remedies, institutions can take concrete steps to ensure fairness and transparency."
+            "text": "Regardless of where one stands on contested remedies, institutions can take concrete steps to ensure fairness and transparency.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 64,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l07s18b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -18574,30 +18574,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 164,
          "w": 1120,
-         "h": 402
+         "h": 388
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Institutions should regularly measure and analyze outcomes for different groups, rather than assuming that fair intentions will produce fair results."
+            "text": "Institutions should regularly measure and analyze outcomes for different groups, rather than assuming that fair intentions will produce fair results.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l07s20b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -18822,7 +18822,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 162,
          "w": 1120,
          "h": 402
         },
@@ -18831,21 +18831,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Clear, open processes help ensure that everyone understands how decisions are made and can access opportunities."
+            "text": "Clear, open processes help ensure that everyone understands how decisions are made and can access opportunities.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l07s22b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -19070,30 +19070,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 200,
          "w": 1120,
-         "h": 169
+         "h": 328
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Effective institutional practice is an ongoing process."
+            "text": "Effective institutional practice is an ongoing process.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l07s24b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -19637,7 +19637,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "“Sincerity isn’t a substitute for evidence.",
+            "text": "“Sincerity isn’t a substitute for evidence.”",
             "strong": true
            }
           ]
@@ -19677,7 +19677,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 200,
          "w": 1120,
          "h": 325
         },
@@ -19686,21 +19686,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Taking both seriously is a sign of a healthy democracy, where evidence guides action but debate shapes direction."
+            "text": "Taking both seriously is a sign of a healthy democracy, where evidence guides action but debate shapes direction.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l07s31b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -20139,14 +20139,14 @@
   ],
   "media": [
    {
-    "id": "picphoto12",
+    "id": "picphoto02",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-12-2560.webp",
+    "src": "/equity-toolkit-player/photos/lesson-02-2560.webp",
     "type": "image/webp",
-    "bytes": 224768,
+    "bytes": 201844,
     "width": 2560,
     "height": 1707,
-    "alt": "Three colleagues talk around a table with a laptop."
+    "alt": "Two colleagues work through a document together."
    },
    {
     "id": "picphoto01",
@@ -20369,6 +20369,16 @@
     "alt": "Two colleagues check a page beside a copier."
    },
    {
+    "id": "picphoto12",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-12-2560.webp",
+    "type": "image/webp",
+    "bytes": 224768,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Three colleagues talk around a table with a laptop."
+   },
+   {
     "id": "picphoto08",
     "kind": "picture",
     "src": "/equity-toolkit-player/photos/lesson-08-2560.webp",
@@ -20477,16 +20487,6 @@
     "width": 3840,
     "height": 2160,
     "alt": "Two people go over a page together at a desk."
-   },
-   {
-    "id": "picphoto02",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-02-2560.webp",
-    "type": "image/webp",
-    "bytes": 201844,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues work through a document together."
    },
    {
     "id": "picphoto02b",

@@ -430,23 +430,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 273,
+         "y": 252,
          "w": 1120,
-         "h": 91
+         "h": 120
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Khmer: kuh-MARE"
+            "text": "Khmer: kuh-MARE",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "text",
@@ -454,9 +454,9 @@
         "name": "Line 2",
         "box": {
          "x": 80,
-         "y": 492,
-         "w": 1120,
-         "h": 52
+         "y": 468,
+         "w": 960,
+         "h": 57
         },
         "paragraphs": [
          {
@@ -469,15 +469,14 @@
          }
         ],
         "role": "second",
-        "size": 40,
-        "align": "center"
+        "size": 44
        },
        {
         "kind": "button",
         "id": "l01s05b006",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1154,30 +1153,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 252,
          "w": 1120,
-         "h": 169
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Older than the French protectorate, too"
+            "text": "Older than the French protectorate, too",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l02s02b011",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1413,30 +1412,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 149,
          "w": 1120,
-         "h": 247
+         "h": 431
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The Khmer Rouge emptied the cities and abolished money and schools"
+            "text": "The Khmer Rouge emptied the cities and abolished money and schools",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l02s03b008",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1622,30 +1621,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 321,
+         "y": 304,
          "w": 1120,
-         "h": 91
+         "h": 120
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Do not open with 1975."
+            "text": "Do not open with 1975.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l02s04b008",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -5611,30 +5610,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 252,
          "w": 1120,
-         "h": 169
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Do not collect status you do not need"
+            "text": "Do not collect status you do not need",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l05s05b008",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68

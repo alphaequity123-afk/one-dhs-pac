@@ -166,7 +166,7 @@ export function start() {
   const course = new LeadershipCourse({ id: "stylestarthere", slug: "leadership-start-here", title: "Know your leadership style", summary: "Notice the style you reach for, what it feels like to others, and where it can advance equity." }), t = START.slides;
   course.photoTurn = 11;
   course.lesson("Welcome");
-  course.cover("", "Start here: your style, and its effect on others", "", ["three talk", "12"]); course.speak("welcome", START.welcome, { note: MUSIC });
+  course.cover("", "Start here: your style, and its effect on others", "", ["05b"]); course.speak("welcome", START.welcome, { note: MUSIC });
   course.idea("Two questions to keep with you", { lines: t.questions, as: "pair" }); course.speak("questions", t.questionsSay);
   course.chooseRole(); course.speak("role", "First, choose the role closest to yours. You don't need a title to lead. Later on, I'll show you a question for work like yours.");
   course.lesson("Your style");

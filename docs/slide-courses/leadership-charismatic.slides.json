@@ -9,7 +9,7 @@
   "minutes": 15,
   "language": "en",
   "cover": {
-   "media": "picphoto06b",
+   "media": "picphoto04b",
    "alt": "Two people at work together."
   },
   "look": "dhs-1",
@@ -45,10 +45,10 @@
          "w": 640,
          "h": 720
         },
-        "media": "picphoto06b",
+        "media": "picphoto04b",
         "fit": "fill",
         "role": "picture",
-        "focus": "46% 50%",
+        "focus": "94% 50%",
         "alt": "Two people at work together."
        },
        {
@@ -725,10 +725,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto14",
+        "media": "picpeople06",
         "fit": "fill",
         "role": "picture",
-        "focus": "50% 50%",
+        "focus": "69% 50%",
         "alt": "Two people at work together."
        },
        {
@@ -1628,30 +1628,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 252,
          "w": 1120,
-         "h": 169
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The speech is easier than the budget"
+            "text": "The speech is easier than the budget",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l02s05b008",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1818,30 +1818,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 252,
          "w": 1120,
-         "h": 169
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "It can put equity at the front of the agenda"
+            "text": "It can put equity at the front of the agenda",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l03s01b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -4219,23 +4219,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 321,
-         "w": 1120,
-         "h": 91
+         "y": 298,
+         "w": 1096,
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Go back to one promise"
+            "text": "Go back to one promise",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        }
       ],
       "panels": [],
@@ -5191,24 +5191,24 @@
   ],
   "media": [
    {
-    "id": "picphoto06b",
+    "id": "picphoto04b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-06-b.webp",
+    "src": "/equity-toolkit-player/photos/lesson-04-b.webp",
     "type": "image/webp",
-    "bytes": 179800,
+    "bytes": 208560,
     "width": 2560,
     "height": 1440,
-    "alt": "An older woman talks with two people in a community room in the evening."
+    "alt": "Two people talk over tea at a kitchen table during a home visit."
    },
    {
-    "id": "picphoto14",
+    "id": "picpeople06",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-14-2560.webp",
+    "src": "/equity-toolkit-player/people/hmong.webp",
     "type": "image/webp",
-    "bytes": 189242,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Three colleagues lay a row of folders along a meeting table."
+    "bytes": 750524,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues look at a planning notebook together."
    },
    {
     "id": "picpeople11",
@@ -5229,6 +5229,16 @@
     "width": 3840,
     "height": 2160,
     "alt": "Two people read a page together."
+   },
+   {
+    "id": "picphoto14",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-14-2560.webp",
+    "type": "image/webp",
+    "bytes": 189242,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Three colleagues lay a row of folders along a meeting table."
    },
    {
     "id": "picphoto05",

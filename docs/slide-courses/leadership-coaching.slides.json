@@ -9,7 +9,7 @@
   "minutes": 15,
   "language": "en",
   "cover": {
-   "media": "picphoto10b",
+   "media": "picphoto05c",
    "alt": "A person at work."
   },
   "look": "dhs-1",
@@ -45,10 +45,10 @@
          "w": 560,
          "h": 720
         },
-        "media": "picphoto10b",
+        "media": "picphoto05c",
         "fit": "fill",
         "role": "picture",
-        "focus": "62% 50%",
+        "focus": "60% 50%",
         "alt": "A person at work."
        },
        {
@@ -1666,30 +1666,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 321,
+         "y": 304,
          "w": 1120,
-         "h": 91
+         "h": 120
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Not in an emergency"
+            "text": "Not in an emergency",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l02s05b008",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1856,30 +1856,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 252,
          "w": 1120,
-         "h": 169
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "It says the unwritten rules out loud"
+            "text": "It says the unwritten rules out loud",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l03s01b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -4336,23 +4336,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 298,
          "w": 1120,
-         "h": 169
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Ask three questions before you give advice"
+            "text": "Ask three questions before you give advice",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        }
       ],
       "panels": [],
@@ -5308,14 +5308,14 @@
   ],
   "media": [
    {
-    "id": "picphoto10b",
+    "id": "picphoto05c",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-b.webp",
+    "src": "/equity-toolkit-player/photos/lesson-05-c.webp",
     "type": "image/webp",
-    "bytes": 199232,
+    "bytes": 219444,
     "width": 2560,
     "height": 1440,
-    "alt": "Two colleagues talk over coffee by a library window."
+    "alt": "A man listens to a young woman who has a tablet in front of her."
    },
    {
     "id": "picphoto13b",

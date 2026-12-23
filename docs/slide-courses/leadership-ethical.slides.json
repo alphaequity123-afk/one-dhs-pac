@@ -9,7 +9,7 @@
   "minutes": 15,
   "language": "en",
   "cover": {
-   "media": "picphoto14",
+   "media": "picpeople10",
    "alt": "Two people at work together."
   },
   "look": "dhs-1",
@@ -45,10 +45,10 @@
          "w": 640,
          "h": 720
         },
-        "media": "picphoto14",
+        "media": "picpeople10",
         "fit": "fill",
         "role": "picture",
-        "focus": "60% 50%",
+        "focus": "42% 50%",
         "alt": "Two people at work together."
        },
        {
@@ -725,11 +725,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople15",
+        "media": "picphoto12b",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "focus": "68% 50%",
+        "alt": "Two people at work together."
        },
        {
         "kind": "shape",
@@ -1628,30 +1628,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 321,
-         "w": 1120,
-         "h": 91
+         "y": 252,
+         "w": 1096,
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Being sure you are right"
+            "text": "Being sure you are right",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l02s05b008",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1818,30 +1818,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 252,
          "w": 1120,
-         "h": 169
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "No one is excused for causing harm"
+            "text": "No one is excused for causing harm",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l03s01b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -4298,23 +4298,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 298,
          "w": 1120,
-         "h": 169
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Say one mistake out loud, and fix it"
+            "text": "Say one mistake out loud, and fix it",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        }
       ],
       "panels": [],
@@ -5270,24 +5270,24 @@
   ],
   "media": [
    {
-    "id": "picphoto14",
+    "id": "picpeople10",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-14-2560.webp",
+    "src": "/equity-toolkit-player/people/puerto-rican.webp",
     "type": "image/webp",
-    "bytes": 189242,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Three colleagues lay a row of folders along a meeting table."
-   },
-   {
-    "id": "picpeople15",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/african-american.webp",
-    "type": "image/webp",
-    "bytes": 591408,
+    "bytes": 660284,
     "width": 3840,
     "height": 2160,
-    "alt": "One person talks over a map while a colleague takes notes."
+    "alt": "Two people read a folder together."
+   },
+   {
+    "id": "picphoto12b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-12-b.webp",
+    "type": "image/webp",
+    "bytes": 175806,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A staff member talks with two people on a sofa in their living room."
    },
    {
     "id": "picpeople03",

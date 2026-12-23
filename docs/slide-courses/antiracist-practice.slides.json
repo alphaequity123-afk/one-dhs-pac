@@ -528,23 +528,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 186,
          "w": 1120,
-         "h": 325
+         "h": 446
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Review each flashcard to build your understanding of key terms that are foundational to equity analysis at DHS."
+            "text": "Review each flashcard to build your understanding of key terms that are foundational to equity analysis at DHS.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 80
        }
       ],
       "panels": [],
@@ -1068,30 +1068,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 166,
          "w": 1120,
-         "h": 247
+         "h": 396
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Assess the potential impacts of your proposal and identify which groups may be affected."
+            "text": "Assess the potential impacts of your proposal and identify which groups may be affected.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 88
        },
        {
         "kind": "button",
         "id": "l02s10b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1264,7 +1264,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 208,
          "w": 1120,
          "h": 402
         },
@@ -1273,14 +1273,14 @@
           "style": "body",
           "runs": [
            {
-            "text": "Leverage the DHS Equity Analysis Toolkit and its user guide to navigate each step, ensuring consistency and thoroughness in your process."
+            "text": "Leverage the DHS Equity Analysis Toolkit and its user guide to navigate each step, ensuring consistency and thoroughness in your process.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        }
       ],
       "panels": [],
@@ -1392,23 +1392,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 143,
          "w": 1120,
-         "h": 402
+         "h": 533
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "By following these steps, you embed equity into your work, helping to prevent unintended consequences and advance antiracist outcomes."
+            "text": "By following these steps, you embed equity into your work, helping to prevent unintended consequences and advance antiracist outcomes.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 80
        }
       ],
       "panels": [],
@@ -2222,30 +2222,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 252,
          "w": 1120,
-         "h": 169
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Equity analysis is not a one-and-done task."
+            "text": "Equity analysis is not a one-and-done task.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l02s20b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68

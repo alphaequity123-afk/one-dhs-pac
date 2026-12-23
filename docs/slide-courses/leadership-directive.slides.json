@@ -9,7 +9,7 @@
   "minutes": 15,
   "language": "en",
   "cover": {
-   "media": "picphoto05c",
+   "media": "picphoto03b",
    "alt": "Two people at work together."
   },
   "look": "dhs-1",
@@ -45,10 +45,10 @@
          "w": 640,
          "h": 720
         },
-        "media": "picphoto05c",
+        "media": "picphoto03b",
         "fit": "fill",
         "role": "picture",
-        "focus": "96% 50%",
+        "focus": "9% 50%",
         "alt": "Two people at work together."
        },
        {
@@ -725,10 +725,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto07b",
+        "media": "picphoto11b",
         "fit": "fill",
         "role": "picture",
-        "focus": "84% 50%",
+        "focus": "100% 50%",
         "alt": "Two people at work together."
        },
        {
@@ -1628,30 +1628,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 321,
+         "y": 252,
          "w": 1120,
-         "h": 91
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "People stop thinking ahead"
+            "text": "People stop thinking ahead",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l02s05b008",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1818,30 +1818,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 252,
          "w": 1120,
-         "h": 169
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Some standards are not up for a vote"
+            "text": "Some standards are not up for a vote",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l03s01b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -4219,23 +4219,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 298,
          "w": 1120,
-         "h": 169
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Give the reason with the direction"
+            "text": "Give the reason with the direction",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        }
       ],
       "panels": [],
@@ -5191,24 +5191,24 @@
   ],
   "media": [
    {
-    "id": "picphoto05c",
+    "id": "picphoto03b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-05-c.webp",
+    "src": "/equity-toolkit-player/photos/lesson-03-b.webp",
     "type": "image/webp",
-    "bytes": 219444,
+    "bytes": 185302,
     "width": 2560,
     "height": 1440,
-    "alt": "A man listens to a young woman who has a tablet in front of her."
+    "alt": "A call-taker with a headset explains the work to a colleague at a desk."
    },
    {
-    "id": "picphoto07b",
+    "id": "picphoto11b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-07-b.webp",
+    "src": "/equity-toolkit-player/photos/lesson-11-b.webp",
     "type": "image/webp",
-    "bytes": 246750,
+    "bytes": 173700,
     "width": 2560,
     "height": 1440,
-    "alt": "Two people talk while they wait at a bus stop in winter."
+    "alt": "Two colleagues work through one page of a plan at a table."
    },
    {
     "id": "picpeople02",

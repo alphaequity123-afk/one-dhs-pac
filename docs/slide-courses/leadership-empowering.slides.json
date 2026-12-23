@@ -9,7 +9,7 @@
   "minutes": 15,
   "language": "en",
   "cover": {
-   "media": "picphoto06c",
+   "media": "picphoto09",
    "alt": "Two people at work together."
   },
   "look": "dhs-1",
@@ -45,10 +45,10 @@
          "w": 640,
          "h": 720
         },
-        "media": "picphoto06c",
+        "media": "picphoto09",
         "fit": "fill",
         "role": "picture",
-        "focus": "100% 50%",
+        "focus": "45% 50%",
         "alt": "Two people at work together."
        },
        {
@@ -725,11 +725,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto14b",
+        "media": "picpeople05",
         "fit": "fill",
         "role": "picture",
-        "focus": "98% 50%",
-        "alt": "Three people at work together."
+        "focus": "52% 50%",
+        "alt": "Two people at work together."
        },
        {
         "kind": "shape",
@@ -1628,30 +1628,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 321,
+         "y": 252,
          "w": 1120,
-         "h": 91
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Responsibility without authority"
+            "text": "Responsibility without authority",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l02s05b008",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1818,30 +1818,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 252,
          "w": 1120,
-         "h": 169
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "It opens the door to real experience"
+            "text": "It opens the door to real experience",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l03s01b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -4219,23 +4219,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 321,
+         "y": 298,
          "w": 1120,
-         "h": 91
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Give away one real decision"
+            "text": "Give away one real decision",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        }
       ],
       "panels": [],
@@ -5191,24 +5191,24 @@
   ],
   "media": [
    {
-    "id": "picphoto06c",
+    "id": "picphoto09",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-06-c.webp",
+    "src": "/equity-toolkit-player/photos/lesson-09-2560.webp",
     "type": "image/webp",
-    "bytes": 146136,
+    "bytes": 139230,
     "width": 2560,
-    "height": 1440,
-    "alt": "A man makes a point with both hands while two people listen at an evening meeting."
+    "height": 1707,
+    "alt": "Two colleagues work together at a laptop."
    },
    {
-    "id": "picphoto14b",
+    "id": "picpeople05",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
+    "src": "/equity-toolkit-player/people/mexican.webp",
     "type": "image/webp",
-    "bytes": 198474,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Three colleagues laugh together as they leave a building in the snow."
+    "bytes": 765454,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues plan over a calendar."
    },
    {
     "id": "picpeople10",
@@ -5249,16 +5249,6 @@
     "width": 2560,
     "height": 1707,
     "alt": "Two colleagues write a list together at a table."
-   },
-   {
-    "id": "picphoto09",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-09-2560.webp",
-    "type": "image/webp",
-    "bytes": 139230,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues work together at a laptop."
    },
    {
     "id": "picphoto05b",

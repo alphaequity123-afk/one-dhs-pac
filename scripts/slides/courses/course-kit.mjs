@@ -59,7 +59,8 @@ const LEANS = /^(It|They|This|That|These|Those|He|She|His|Her|Its|Their|But|And|
 /** The sentences of a paragraph that stand on its slide: `most` of them, in the paragraph's order, `room` words together. */
 export function picks(text, { most = 1, room = 26 } = {}) {
   const all = sentences(text).map((words, i) => ({ words, i, n: wordCount(words) }));
-  const rank = s => (s.n > 22 ? -(s.n - 22) * 3 : 0) + (s.n < 4 ? -6 : 0) + (LEANS.test(s.words) ? -7 : 0) + (s.i === 0 ? 6 : 0) + (/\d/.test(s.words) ? 2 : 0) + (/\?$/.test(s.words) ? 2 : 0) + (s.n >= 6 && s.n <= 16 ? 4 : 0);
+  // A label that names a kind of evidence is no idea of its own.
+  const rank = s => (/^Evidence label:/.test(s.words) ? -20 : 0) + (s.n > 22 ? -(s.n - 22) * 3 : 0) + (s.n < 4 ? -6 : 0) + (LEANS.test(s.words) ? -7 : 0) + (s.i === 0 ? 6 : 0) + (/\d/.test(s.words) ? 2 : 0) + (/\?$/.test(s.words) ? 2 : 0) + (s.n >= 6 && s.n <= 16 ? 4 : 0);
   // A sentence that leans on another is only shown where the paragraph has no other kind.
   const alone = all.filter(s => !LEANS.test(s.words) && s.n >= 4 && s.n <= 34), from = alone.length ? alone : all;
   const chosen = [];
@@ -71,7 +72,7 @@ export function picks(text, { most = 1, room = 26 } = {}) {
     used += s.n;
   }
   // A quotation of several sentences is shown by one of them: what is shown of it is closed as a quotation is.
-  const closed = words => (words.startsWith("“") && !words.includes("”") ? `${words}”` : words.endsWith("”") && !words.includes("“") ? `“${words}` : words);
+  const closed = words => (/^"[^"]*$/.test(words) ? `${words}"` : /^[^"]*"$/.test(words) ? `"${words}` : words.startsWith("“") && !words.includes("”") ? `${words}”` : words.endsWith("”") && !words.includes("“") ? `“${words}` : words);
   return chosen.sort((a, b) => a.i - b.i).map(s => closed(s.words));
 }
 

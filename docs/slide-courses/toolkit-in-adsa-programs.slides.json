@@ -667,7 +667,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 200,
          "w": 1120,
          "h": 325
         },
@@ -676,21 +676,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "ADSA’s commitment to equity is deeply rooted in both state leadership and the lived experiences of Minnesotans."
+            "text": "ADSA’s commitment to equity is deeply rooted in both state leadership and the lived experiences of Minnesotans.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l02s04b008",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1296,23 +1296,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
-         "w": 1120,
-         "h": 402
+         "y": 143,
+         "w": 1103,
+         "h": 533
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Review each flashcard to familiarize yourself with essential terms and concepts that will support your understanding of the toolkit."
+            "text": "Review each flashcard to familiarize yourself with essential terms and concepts that will support your understanding of the toolkit.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 80
        }
       ],
       "panels": [],
@@ -1597,23 +1597,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 143,
          "w": 1120,
-         "h": 325
+         "h": 535
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Explore each principle below to understand the values that shape how the toolkit should be used in practice."
+            "text": "Explore each principle below to understand the values that shape how the toolkit should be used in practice.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        }
       ],
       "panels": [],
@@ -1793,30 +1793,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 183,
          "w": 1120,
-         "h": 247
+         "h": 360
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The toolkit is grounded in a commitment to actively identify and disrupt racism and ableism."
+            "text": "The toolkit is grounded in a commitment to actively identify and disrupt racism and ableism.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 80
        },
        {
         "kind": "button",
         "id": "l02s13b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -2411,30 +2411,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 183,
          "w": 1120,
-         "h": 247
+         "h": 360
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The DHS Equity Analysis Toolkit is organized to guide staff through a clear, step-by-step process."
+            "text": "The DHS Equity Analysis Toolkit is organized to guide staff through a clear, step-by-step process.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 80
        },
        {
         "kind": "button",
         "id": "l02s17b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -2607,7 +2607,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 162,
          "w": 1120,
          "h": 402
         },
@@ -2616,21 +2616,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "The Equity Scan is designed for situations where you are re-reviewing or evaluating an existing process, project, or decision."
+            "text": "The Equity Scan is designed for situations where you are re-reviewing or evaluating an existing process, project, or decision.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l02s19b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -2871,30 +2871,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 164,
          "w": 1120,
-         "h": 402
+         "h": 388
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The Needs Assessment helps determine which track—Equity Scan or Full Equity Analysis—is appropriate for your project, proposal, or initiative."
+            "text": "The Needs Assessment helps determine which track—Equity Scan or Full Equity Analysis—is appropriate for your project, proposal, or initiative.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l02s21b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -3135,30 +3135,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 224,
+         "y": 222,
          "w": 1120,
-         "h": 325
+         "h": 312
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The DHS Equity Analysis Toolkit provides a structured approach to embedding equity in all aspects of your work."
+            "text": "The DHS Equity Analysis Toolkit provides a structured approach to embedding equity in all aspects of your work.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l02s23b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -3383,30 +3383,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
-         "w": 1120,
-         "h": 325
+         "y": 162,
+         "w": 1096,
+         "h": 402
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Collect relevant data, including demographic information, community feedback, and evidence of disparities."
+            "text": "Collect relevant data, including demographic information, community feedback, and evidence of disparities.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l02s25b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -3579,30 +3579,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 164,
          "w": 1120,
-         "h": 402
+         "h": 388
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Use the appropriate toolkit track—Equity Scan or Full Equity Analysis—to systematically examine how your work may affect different groups."
+            "text": "Use the appropriate toolkit track—Equity Scan or Full Equity Analysis—to systematically examine how your work may affect different groups.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l02s27b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -3775,7 +3775,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 200,
          "w": 1120,
          "h": 325
         },
@@ -3784,21 +3784,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Based on your findings, create actionable recommendations to address disparities and advance equity."
+            "text": "Based on your findings, create actionable recommendations to address disparities and advance equity.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l02s29b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -4027,7 +4027,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 200,
          "w": 1120,
          "h": 325
         },
@@ -4036,21 +4036,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "You now understand how the toolkit supports fair, inclusive, and effective decision-making across ADSA programs."
+            "text": "You now understand how the toolkit supports fair, inclusive, and effective decision-making across ADSA programs.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l02s32b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -4579,30 +4579,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 149,
          "w": 1120,
-         "h": 247
+         "h": 431
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Determining when to apply equity analysis is a critical skill for ADSA staff."
+            "text": "Determining when to apply equity analysis is a critical skill for ADSA staff.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l03s04b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -4827,30 +4827,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 180,
-         "w": 1120,
-         "h": 364
+         "y": 154,
+         "w": 1096,
+         "h": 408
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "When creating a new policy or launching a new program, equity analysis is essential to ensure that the design does not unintentionally exclude or disadvantage certain groups."
+            "text": "When creating a new policy or launching a new program, equity analysis is essential to ensure that the design does not unintentionally exclude or disadvantage certain groups.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 60,
-        "align": "center"
+        "size": 56
        },
        {
         "kind": "button",
         "id": "l03s06b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -5075,7 +5075,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 200,
          "w": 1120,
          "h": 325
         },
@@ -5084,21 +5084,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Decisions about how to distribute funds or resources can either reduce or reinforce disparities."
+            "text": "Decisions about how to distribute funds or resources can either reduce or reinforce disparities.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l03s08b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -5323,30 +5323,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 200,
          "w": 1120,
-         "h": 169
+         "h": 328
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "New laws or regulations can have wide-ranging impacts."
+            "text": "New laws or regulations can have wide-ranging impacts.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l03s10b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -5571,30 +5571,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 166,
          "w": 1120,
-         "h": 247
+         "h": 396
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Expand each tab to see how equity analysis fits into different stages of a project or policy."
+            "text": "Expand each tab to see how equity analysis fits into different stages of a project or policy.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 88
        },
        {
         "kind": "button",
         "id": "l03s12b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -6181,23 +6181,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 226,
-         "w": 1120,
-         "h": 312
+         "y": 189,
+         "w": 1096,
+         "h": 480
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Review each flashcard to strengthen your understanding of essential terms that help signal when equity analysis should be applied."
+            "text": "Review each flashcard to strengthen your understanding of essential terms that help signal when equity analysis should be applied.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 64,
-        "align": "center"
+        "size": 72
        }
       ],
       "panels": [],
@@ -6474,30 +6474,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 149,
          "w": 1120,
-         "h": 247
+         "h": 431
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Recognize when a new policy, program, or significant change is being considered."
+            "text": "Recognize when a new policy, program, or significant change is being considered.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l03s20b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -6662,23 +6662,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 186,
          "w": 1120,
-         "h": 402
+         "h": 446
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Look for existing data or feedback that suggests disparities in access, outcomes, or experiences among different groups."
+            "text": "Look for existing data or feedback that suggests disparities in access, outcomes, or experiences among different groups.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 80
        }
       ],
       "panels": [],
@@ -6790,23 +6790,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 143,
          "w": 1120,
-         "h": 402
+         "h": 533
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Engage with community partners or stakeholders to gather insights and perspectives that may not be visible from within your team."
+            "text": "Engage with community partners or stakeholders to gather insights and perspectives that may not be visible from within your team.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 80
        }
       ],
       "panels": [],
@@ -6918,30 +6918,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 183,
          "w": 1120,
-         "h": 325
+         "h": 360
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "After completing the steps, reflect on your findings and document your decision-making process."
+            "text": "After completing the steps, reflect on your findings and document your decision-making process.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 80
        },
        {
         "kind": "button",
         "id": "l03s26b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -7229,30 +7229,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
-         "w": 1120,
-         "h": 169
+         "y": 200,
+         "w": 1096,
+         "h": 328
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Sort each outcome into the correct category."
+            "text": "Sort each outcome into the correct category.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l03s29b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -8029,30 +8029,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 224,
+         "y": 203,
          "w": 1120,
-         "h": 325
+         "h": 360
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "In this lesson, you’ll learn how to apply the toolkit in your daily work, moving from intention to impact."
+            "text": "In this lesson, you’ll learn how to apply the toolkit in your daily work, moving from intention to impact.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 80
        },
        {
         "kind": "button",
         "id": "l04s02b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -8456,7 +8456,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 200,
          "w": 1120,
          "h": 325
         },
@@ -8465,21 +8465,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "The toolkit process is a structured approach to ensure equity is considered at every stage of your work."
+            "text": "The toolkit process is a structured approach to ensure equity is considered at every stage of your work.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l04s05b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -9028,30 +9028,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
-         "w": 1120,
-         "h": 325
+         "y": 162,
+         "w": 1103,
+         "h": 402
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Work through the toolkit’s analysis questions to examine potential impacts, identify disparities, and surface barriers."
+            "text": "Work through the toolkit’s analysis questions to examine potential impacts, identify disparities, and surface barriers.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l04s09b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -9466,23 +9466,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 180,
+         "y": 172,
          "w": 1120,
-         "h": 364
+         "h": 465
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "By following these steps, you ensure that equity is embedded in your decision-making process from start to finish, leading to more just and effective outcomes for all Minnesotans."
+            "text": "By following these steps, you ensure that equity is embedded in your decision-making process from start to finish, leading to more just and effective outcomes for all Minnesotans.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 60,
-        "align": "center"
+        "size": 64
        }
       ],
       "panels": [],
@@ -11183,23 +11183,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 143,
          "w": 1120,
-         "h": 402
+         "h": 533
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Expand each tab to learn about the different kinds of data you’ll need, how to gather them, and why they matter for a thorough equity analysis."
+            "text": "Expand each tab to learn about the different kinds of data you’ll need, how to gather them, and why they matter for a thorough equity analysis.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 80
        }
       ],
       "panels": [],
@@ -11379,7 +11379,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 162,
          "w": 1120,
          "h": 402
         },
@@ -11388,21 +11388,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Qualitative data captures stories, perspectives, and experiences through interviews, focus groups, and open-ended survey responses."
+            "text": "Qualitative data captures stories, perspectives, and experiences through interviews, focus groups, and open-ended survey responses.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l04s27b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -11651,30 +11651,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
-         "w": 1120,
-         "h": 325
+         "y": 162,
+         "w": 1096,
+         "h": 402
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Historical and contextual data includes information about past engagement efforts, policy changes, or trends over time."
+            "text": "Historical and contextual data includes information about past engagement efforts, policy changes, or trends over time.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l04s29b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -11970,30 +11970,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 224,
+         "y": 222,
          "w": 1120,
-         "h": 325
+         "h": 312
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Explore each section to learn about different types of disparities and barriers you may encounter during your analysis."
+            "text": "Explore each section to learn about different types of disparities and barriers you may encounter during your analysis.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l04s32b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -12218,30 +12218,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 166,
          "w": 1120,
-         "h": 247
+         "h": 396
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Differences in the quality or effectiveness of services received by different groups."
+            "text": "Differences in the quality or effectiveness of services received by different groups.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 88
        },
        {
         "kind": "button",
         "id": "l04s34b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -12414,7 +12414,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 200,
          "w": 1120,
          "h": 325
         },
@@ -12423,21 +12423,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Policies or practices that disadvantage certain groups based on culture, race, or historical exclusion."
+            "text": "Policies or practices that disadvantage certain groups based on culture, race, or historical exclusion.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l04s36b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -12610,30 +12610,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 252,
          "w": 1120,
-         "h": 169
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Sort each finding into the correct category."
+            "text": "Sort each finding into the correct category.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l04s38b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -13852,7 +13852,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 224,
+         "y": 220,
          "w": 1120,
          "h": 325
         },
@@ -13861,21 +13861,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Equity in public service is only possible when the voices of those most affected are at the center of decision-making."
+            "text": "Equity in public service is only possible when the voices of those most affected are at the center of decision-making.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l05s02b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -14592,30 +14592,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 149,
          "w": 1120,
-         "h": 247
+         "h": 431
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Be clear about how decisions are made and how community input will be used."
+            "text": "Be clear about how decisions are made and how community input will be used.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l05s08b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -15487,30 +15487,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
-         "w": 1120,
-         "h": 325
+         "y": 162,
+         "w": 1096,
+         "h": 402
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Workgroups, advisory boards, and subject matter experts are valuable tools for gathering input and building partnerships."
+            "text": "Workgroups, advisory boards, and subject matter experts are valuable tools for gathering input and building partnerships.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l05s16b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -15759,30 +15759,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 164,
          "w": 1120,
-         "h": 402
+         "h": 388
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Use plain language, provide accommodations like ASL interpreters or captioning, and ensure materials are available in multiple languages."
+            "text": "Use plain language, provide accommodations like ASL interpreters or captioning, and ensure materials are available in multiple languages.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l05s18b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -16031,23 +16031,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 224,
-         "w": 1120,
-         "h": 325
+         "y": 184,
+         "w": 1096,
+         "h": 491
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Follow these steps to ensure your engagement efforts are equitable, inclusive, and effective."
+            "text": "Follow these steps to ensure your engagement efforts are equitable, inclusive, and effective.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 88
        }
       ],
       "panels": [],
@@ -16799,23 +16799,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 143,
          "w": 1120,
-         "h": 402
+         "h": 533
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Regularly assess your engagement practices, seek feedback, and make adjustments to strengthen equity and inclusion in future efforts."
+            "text": "Regularly assess your engagement practices, seek feedback, and make adjustments to strengthen equity and inclusion in future efforts.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 80
        }
       ],
       "panels": [],
@@ -17618,30 +17618,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 200,
          "w": 1120,
-         "h": 169
+         "h": 328
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Power imbalances can limit whose voices are heard."
+            "text": "Power imbalances can limit whose voices are heard.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l05s34b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -17874,30 +17874,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
-         "w": 1120,
-         "h": 402
+         "y": 164,
+         "w": 1096,
+         "h": 388
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Partner with trusted organizations, offer compensation, and use outreach methods tailored to each group’s preferences and strengths."
+            "text": "Partner with trusted organizations, offer compensation, and use outreach methods tailored to each group’s preferences and strengths.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l05s36b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -18186,30 +18186,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 166,
          "w": 1120,
-         "h": 247
+         "h": 396
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Authentic, inclusive community engagement is the foundation of effective equity analysis."
+            "text": "Authentic, inclusive community engagement is the foundation of effective equity analysis.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 88
        },
        {
         "kind": "button",
         "id": "l05s39b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -18738,7 +18738,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 200,
          "w": 1120,
          "h": 325
         },
@@ -18747,21 +18747,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Interpreting the results of your equity analysis is where data and community stories become actionable insights."
+            "text": "Interpreting the results of your equity analysis is where data and community stories become actionable insights.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l06s04b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -18986,7 +18986,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 200,
          "w": 1120,
          "h": 325
         },
@@ -18995,21 +18995,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Patterns of disparity refer to consistent differences in access, outcomes, or service use between groups."
+            "text": "Patterns of disparity refer to consistent differences in access, outcomes, or service use between groups.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l06s06b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -19250,7 +19250,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 166,
+         "y": 162,
          "w": 1120,
          "h": 402
         },
@@ -19259,21 +19259,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Positive deviance occurs when a group or community achieves unexpectedly strong outcomes despite facing similar challenges as others."
+            "text": "Positive deviance occurs when a group or community achieves unexpectedly strong outcomes despite facing similar challenges as others.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l06s08b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -19854,30 +19854,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 200,
          "w": 1120,
-         "h": 247
+         "h": 328
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Assess how many people experience the disparity or barrier."
+            "text": "Assess how many people experience the disparity or barrier.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 96
        },
        {
         "kind": "button",
         "id": "l06s12b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -20118,30 +20118,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 166,
          "w": 1120,
-         "h": 247
+         "h": 396
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Listen to what community members and partners identify as urgent or important."
+            "text": "Listen to what community members and partners identify as urgent or important.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 88
        },
        {
         "kind": "button",
         "id": "l06s14b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -21731,30 +21731,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 224,
-         "w": 1120,
-         "h": 325
+         "y": 222,
+         "w": 1096,
+         "h": 312
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Transparency and accountability are essential for building trust and sustaining progress in equity work."
+            "text": "Transparency and accountability are essential for building trust and sustaining progress in equity work.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l06s31b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -21979,7 +21979,7 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 200,
          "w": 1120,
          "h": 325
         },
@@ -21988,21 +21988,21 @@
           "style": "body",
           "runs": [
            {
-            "text": "Internal tracking systems and dashboards help teams monitor progress on equity goals and strategies."
+            "text": "Internal tracking systems and dashboards help teams monitor progress on equity goals and strategies.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 72
        },
        {
         "kind": "button",
         "id": "l06s33b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -22243,30 +22243,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 224,
+         "y": 222,
          "w": 1120,
-         "h": 325
+         "h": 312
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Providing updates to community partners and participants shows respect for their contributions and builds trust."
+            "text": "Providing updates to community partners and participants shows respect for their contributions and builds trust.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 64
        },
        {
         "kind": "button",
         "id": "l06s35b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -23201,30 +23201,30 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 168,
+         "y": 176,
          "w": 1120,
-         "h": 388
+         "h": 364
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Interpreting and acting on equity analysis results is essential for advancing equitable outcomes and building accountability within your organization and community."
+            "text": "Interpreting and acting on equity analysis results is essential for advancing equitable outcomes and building accountability within your organization and community.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 64,
-        "align": "center"
+        "size": 60
        },
        {
         "kind": "button",
         "id": "l06s42b005",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
