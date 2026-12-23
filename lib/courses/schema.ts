@@ -282,7 +282,7 @@ function checkCourse(value: z.infer<typeof courseFields>, context: z.RefinementC
         photos.add(address);
       }
       if (entry.kind === "check" && entry.options.filter(o => o.correct).length !== 1) problem("A check needs exactly one answer that fits.", "lessons", l, "blocks", b);
-      if (entry.kind === "scenario" && !entry.options.some(o => o.best)) problem("A scenario needs an answer that works best.", "lessons", l, "blocks", b);
+      if (entry.kind === "scenario" && !entry.options.some(o => o.best)) problem("A worked example needs an answer that works best.", "lessons", l, "blocks", b);
       if (entry.kind === "sorting" && entry.items.some(i => i.category >= entry.categories.length)) problem("An item is sorted into a category that does not exist.", "lessons", l, "blocks", b);
     });
   });

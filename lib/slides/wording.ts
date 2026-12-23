@@ -19,6 +19,7 @@ export const AVOIDED_WORDS: readonly AvoidedWord[] = [
   { pattern: /\bpilot(?:s|ed|ing)?\b/i, instead: "Say what it is, such as “first round” or “trial run”." },
   { pattern: /\bdigital[\s-]+twins?\b/i, instead: "Say what it is, in plain words." },
   { pattern: /\bequity directors?\b/i, instead: "Say “equity professional”." },
+  { pattern: /\bdivision directors?\b/i, instead: "Say “manager”." },
   { pattern: /\bequity and inclusion operations consultants?\b/i, instead: "Say “equity professional”." },
   { pattern: /\b(?:required|mandatory|compulsory)\b/i, instead: "Courses are voluntary. Say what the learner can do, such as “you can”." },
   { pattern: /\b(?:assigned|tracked)\b/i, instead: "Courses are voluntary. Say what the course offers instead." },
