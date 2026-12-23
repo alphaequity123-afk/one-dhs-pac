@@ -31,6 +31,8 @@ const PROMPT_SIZES = [44, 40, 36, 32, 28, 26, 24], ANSWER_SIZES = [30, 28, 26, 2
 const FRONT_SIZES = [48, 44, 40, 36, 32, 28, 26, 24], BACK_SIZES = [36, 34, 32, 30, 28, 26, 24];
 /** The room a focus ring needs around a control where the stage is smallest; a panel's own outline takes some more. */
 const RING_ROOM = 8, RING_ROOM_IN_PANEL = 17;
+/** A paragraph of more lines, or of more words, than this is left to the browser. */
+const MOST_LINES = 7, MOST_PIECES = 36;
 /** The narrowest card, the height of a row under which cards keep less room, and the widths tried for a sorting table's columns, the narrowest first. */
 const NARROWEST_CARD = 240, LOW_CARD = 260, COLUMN_WIDTHS = [160, 170, 180, 192, 208, 224, 240];
 const SETTINGS_KEY = 'slide-player:settings';
@@ -78,9 +80,9 @@ function linkAddress(href: string, site: string): string {
   return href.startsWith('/') && site ? site.replace(/\/$/, '') + href : href;
 }
 
-/** Text in which a short word with a hyphen in it is never parted at the end of a line, and no line starts with a dash. */
+/** Text in which a short word with a hyphen in it, or with its number ("Step 1"), is never parted at the end of a line, and no line starts with a dash. */
 function drawWords(text: string): Node {
-  const pieces = text.split(/(\S*\p{L}-\p{L}[^\s—]*—?|[^\s—]+—)/u);
+  const pieces = text.split(/(\S*\p{L}-\p{L}[^\s—]*—?|[^\s—]+—|\p{L}+ \d{1,2}(?!\d)[^\s—]*)/u);
   if (pieces.length === 1) return document.createTextNode(text);
   const node = document.createDocumentFragment();
   pieces.forEach((piece, i) => { if (piece) node.append(i % 2 && piece.length <= WHOLE_WORD ? make('span', { class: 'whole' }, piece) : piece); });
@@ -166,7 +168,7 @@ function fillObject(node: HTMLElement, object: SlideObject, context: DrawContext
   const look = currentLook(object, context.visit);
   switch (object.kind) {
     case 'title':
-      node.textContent = context.slide.title;
+      node.replaceChildren(make('span', { class: 'title-words' }, drawWords(context.slide.title)));
       return;
     case 'text':
     case 'shape': {
@@ -195,7 +197,7 @@ function fillObject(node: HTMLElement, object: SlideObject, context: DrawContext
     }
     case 'button': {
       const marked = context.marks.has(object.id);
-      node.replaceChildren(make('span', { class: 'label' }, look?.label ?? object.label), marked ? make('span', { class: 'viewed-mark' }, WORDS.viewed) : '');
+      node.replaceChildren(make('span', { class: 'label' }, drawWords(look?.label ?? object.label)), marked ? make('span', { class: 'viewed-mark' }, WORDS.viewed) : '');
       node.classList.toggle('is-viewed', marked);
       return;
     }
@@ -353,28 +355,16 @@ function mostFeedback(question: ChoiceQuestion): ChoiceQuestion['choices'] {
   return [answer, longest.find(choice => choice !== answer)].filter(choice => choice !== undefined);
 }
 
-/** Whether some words are broken badly: a line in their middle holds only a word as short as "this", or the last only one as short as "is…". */
-function breaksBadly(node: HTMLElement): boolean {
-  const lines = new Map<number, string>(), range = document.createRange(), words = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
-  while (words.nextNode()) {
-    const text = words.currentNode as Text;
-    for (const word of text.data.matchAll(/\S+/g)) {
-      range.setStart(text, word.index);
-      range.setEnd(text, word.index + word[0].length);
-      const top = Math.round(range.getBoundingClientRect().top);
-      lines.set(top, (lines.get(top) ?? '') + word[0]);
-    }
-  }
-  const all = [...lines.values()];
-  return all.some((line, i) => all.length > 1 && line.length <= (i < all.length - 1 ? 4 : 3));
-}
-
-/**
- * Sets a few large words to the first of `sizes` at which they fit and no line of `parts` breaks badly, as long as that
- * is `least` or more; or else to the first at which they fit.
- */
-function firstThatBreaksWell(node: HTMLElement, name: string, sizes: readonly number[], least: number, parts: readonly HTMLElement[], fits: () => boolean): boolean {
-  return firstThatFits(node, name, sizes.filter(size => size >= least), () => fits() && !parts.some(breaksBadly)) || firstThatFits(node, name, sizes, fits);
+/** Sets a few large words to the size at which they read best: the largest of `sizes` at which they fit, or one a little smaller, but no less than `least`, where all of `parts` break into much better lines. */
+function firstThatReadsWell(node: HTMLElement, name: string, sizes: readonly number[], least: number, parts: readonly HTMLElement[], fits: () => boolean): boolean {
+  let best = 0, lowest = Infinity;
+  sizes.filter(size => size >= least).forEach((size, step) => {
+    node.style.setProperty(name, String(size));
+    if (!fits()) return;
+    const cost = step * .04 + parts.reduce((sum, part) => sum + Math.max(0, (linesFor(part)?.score ?? 1) - .3), 0) / parts.length;
+    if (cost < lowest) { best = size; lowest = cost; }
+  });
+  return firstThatFits(node, name, best ? [best] : sizes, fits);
 }
 
 /** Whether nothing in a box reaches past its right edge. */
@@ -398,7 +388,7 @@ function fitCards(node: HTMLElement): boolean {
   const arrange = (columns: number) => {
     list.style.setProperty('--columns', String(columns));
     node.classList.toggle('is-one-column', columns === 1 && node.classList.contains('is-small-cards'));
-    const front = firstThatBreaksWell(node, '--front', FRONT_SIZES, 32, [...node.querySelectorAll<HTMLElement>('.card-face .label')], hasRoom('.card-face'));
+    const front = firstThatReadsWell(node, '--front', FRONT_SIZES, 36, [...node.querySelectorAll<HTMLElement>('.card-face .label')], hasRoom('.card-face'));
     const back = firstThatFits(node, '--back', BACK_SIZES, hasRoom('.card-back'));
     return { columns, fits: front && back, size: Math.min(Number(node.style.getPropertyValue('--front')), Number(node.style.getPropertyValue('--back')) + 8) };
   };
@@ -443,7 +433,7 @@ function fitQuestion(node: HTMLElement, object: Extract<SlideObject, { kind: 'qu
       // A column has room for its group's name and for every verdict; the question keeps clear of the band's edges.
       results.push(firstThatFits(node, '--column', COLUMN_WIDTHS, () => all('.q-head').every(across) && all('.q-mark').every(mark => mark.offsetWidth + units(16) <= mark.parentElement!.clientWidth)));
       results.push(firstThatFits(node, '--prompt', PROMPT_SIZES.slice(2), () => prompt.offsetHeight + units(20) <= legend.clientHeight && across(prompt)));
-    } else results.push(firstThatBreaksWell(node, '--prompt', PROMPT_SIZES, 32, [prompt], () => legend.offsetTop + legend.offsetHeight <= actions.offsetTop && across(prompt)));
+    } else results.push(firstThatReadsWell(node, '--prompt', PROMPT_SIZES, 36, [prompt], () => legend.offsetTop + legend.offsetHeight <= actions.offsetTop && across(prompt)));
     if (!sort) results.push(firstThatFits(node, '--answers', ANSWER_SIZES, () => listHasRoom()));
     else {
       // A table reads best with each statement on one line, so a size with fewer lines comes before a larger one. Its
@@ -488,6 +478,130 @@ function drawVideo(object: Extract<SlideObject, { kind: 'video' }>, context: Dra
   }
   return node;
 }
+
+// ----- Where lines break -----
+
+/** A word, or several that stay together: its width, the height it stands at, and the place in the page where it starts. */
+type Piece = { text: string; width: number; middle: number; at: { text: Text; from: number } };
+
+/** Words a line should not end on, because the next word belongs with them: the strongest ties first. */
+const TIED = /^[(“"]?(a|an|the|its|their|our|your|his|her|my|each|every|any|no|\p{L}+’s)$/iu;
+const JOINED = /^[(“"]?(this|that|these|those|to|of|in|on|by|for|with|from|at|as|into|between|through|without|within|instead|up|and|or|but|nor|so|if|whether|while|until|because|is|are|be|was|were|has|have|had|do|does|did|may|can|will|must|should|would|not|vs\.|only|just|next|last|more|most|less|too|all|some|both|other|such|same|who|what|which|when|where|how|why|than|we|they|you|i|\p{L}+n’t|\p{L}+’(ll|re|ve))$/iu;
+/** Words a line should not start with, because they belong to the word before them, and words that open a new part of a sentence, so a line starts well with them. */
+const FOLLOWS = /^((out|down|off|back|away|them|us|me)\b|(in|on|up|over) (if|and|or|when)\b)/i;
+const OPENS = /^(to|in|on|by|for|with|from|at|into|about|between|through|without|before|after|and|or|but|that|who|which|so|if|because|while|until|when|where|than|instead|as)$/i;
+const CAPITAL = /^\p{Lu}/u, STOP = /[:.?!][”"’)]?$/;
+
+/** The words of a paragraph as pieces that are never parted, and the width of a space between them; nothing where a piece is on two lines. */
+function piecesOf(node: HTMLElement): { pieces: Piece[]; space: number } | null {
+  const pieces: Piece[] = [], range = document.createRange(), texts = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+  let space = 0, goesOn = false;
+  while (texts.nextNode()) {
+    const text = texts.currentNode as Text;
+    for (const part of text.data.matchAll(text.parentElement?.closest('.whole') ? /[^]+/g : /[ \n\t]+|[^ \n\t]+/g)) {
+      range.setStart(text, part.index);
+      range.setEnd(text, part.index + part[0].length);
+      const { width, top, height } = range.getBoundingClientRect();
+      if (!part[0].trim()) { space = Math.max(space, width); goesOn = false; continue; }
+      if (range.getClientRects().length !== 1) return null;
+      const last = pieces[pieces.length - 1];
+      if (goesOn && last) { last.text += part[0]; last.width += width; } else pieces.push({ text: part[0], width, middle: top + height / 2, at: { text, from: part.index } });
+      goesOn = !part[0].endsWith('—');
+    }
+  }
+  return { pieces, space };
+}
+
+/**
+ * Where a few words break into lines that read best, no wider than `room` and no more of them than are needed: lines
+ * about as long as each other, a last line that is not very short, a new line after a comma or a stop rather than
+ * after "the" or "to". `starts` are the pieces that start a new line; the lower the score, the better they read.
+ */
+function bestLines({ pieces, space }: { pieces: Piece[]; space: number }, room: number): { starts: number[]; score: number } | null {
+  const count = pieces.length;
+  const ends = pieces.reduce<number[]>((sums, piece) => [...sums, sums[sums.length - 1] + piece.width + space], [0]);
+  const width = (from: number, to: number) => ends[to] - ends[from] - space;
+  // The fewest lines the words from each piece on can take.
+  const fewest = Array<number>(count + 1).fill(0);
+  for (let from = count - 1; from >= 0; from--) {
+    let to = from + 1;
+    while (to < count && width(from, to + 1) <= room) to++;
+    fewest[from] = 1 + fewest[to];
+  }
+  if (fewest[0] > MOST_LINES || count > MOST_PIECES) return null;
+  let best = { starts: [] as number[], score: fewest[0] === 1 ? 0 : Infinity };
+  const score = (starts: readonly number[]) => {
+    const lines = [0, ...starts].map((from, i) => width(from, starts[i] ?? count)), widest = Math.max(...lines);
+    const runsOn = [0, ...starts].filter((from, i) => pieces.slice(from, (starts[i] ?? count) - 1).some(piece => STOP.test(piece.text))).length;
+    const uneven = lines.slice(0, -1).reduce((sum, line, i) => sum + (1 - line / widest) ** 2 * (i ? 1.25 : 1), 0) + Math.max(0, .6 - lines[lines.length - 1] / widest) * 1.5;
+    return starts.reduce((sum, start) => {
+      const before = pieces[start - 1].text, next = pieces[start].text;
+      const ends = TIED.test(before) ? .2 : JOINED.test(before) ? .12 : STOP.test(before) ? -.25 : /[,;—][”"’)]?$/.test(before) ? -.15 : CAPITAL.test(before) && CAPITAL.test(next) && !JOINED.test(next) ? .1 : 0;
+      return sum + ends + (FOLLOWS.test(`${next} ${pieces[start + 1]?.text ?? ''}`) ? .3 : OPENS.test(next) ? -.06 : 0);
+    }, uneven + runsOn * .1);
+  };
+  const search = (from: number, starts: number[]) => {
+    const left = fewest[0] - starts.length;
+    if (left === 1) {
+      const now = score(starts);
+      if (now < best.score) best = { starts, score: now };
+      return;
+    }
+    for (let to = from + 1; to < count && width(from, to) <= room; to++) if (fewest[to] <= left - 1 && fewest[to] > 0) search(to, [...starts, to]);
+  };
+  if (fewest[0] > 1) search(0, []);
+  return best;
+}
+
+/** The width the words of a paragraph have. */
+function roomFor(node: HTMLElement): number {
+  const { paddingLeft, paddingRight, borderLeftWidth, borderRightWidth } = getComputedStyle(node);
+  return [paddingLeft, paddingRight, borderLeftWidth, borderRightWidth].reduce((room, part) => room - parseFloat(part), node.getBoundingClientRect().width) + .05;
+}
+
+/** The best lines for a paragraph as it stands now, or nothing where they are left to the browser: longer texts, words too long for a line, links, and values that change. */
+function linesFor(node: HTMLElement): { pieces: Piece[]; starts: number[]; score: number } | null {
+  if (!node.clientWidth || node.querySelector('a,[data-value]')) return null;
+  const found = piecesOf(node);
+  if (!found) return null;
+  if (found.pieces.every(piece => Math.abs(piece.middle - found.pieces[0].middle) < 2)) return { pieces: found.pieces, starts: [], score: 0 };
+  const best = bestLines(found, roomFor(node));
+  return best && { pieces: found.pieces, ...best };
+}
+
+const BLOCKS = ':is(.o-text,.o-shape) :is(p,li,h2,h3),.title-words,:is(.o-button,.card) .label,.q-prompt,.q-choice label,.q-item-text';
+/** A list's row on a ruled list holds its words in one piece beside its mark. */
+const wordsIn = (block: HTMLElement) => block.querySelector<HTMLElement>(':scope > .row-words') ?? block;
+
+/** Takes out the places where lines were made to break, so the words can be measured again. */
+function mendLines(around: HTMLElement): void {
+  for (const mark of around.querySelectorAll('.line-break')) { const words = mark.parentNode!; mark.remove(); words.normalize(); }
+}
+
+/** Breaks the lines of a slide's shorter texts where they read best. Reading view leaves them to the browser. */
+function breakLines(stage: HTMLElement, objects: Iterable<HTMLElement> = stage.querySelectorAll<HTMLElement>('.o-title,.o-text,.o-shape,.o-button,.o-cards,.o-question')): void {
+  if (stage.classList.contains('is-reading') || !stage.clientWidth) return;
+  for (const object of objects) onShow(object, () => {
+    const found = [...object.querySelectorAll<HTMLElement>(BLOCKS)].map(block => ({ block, high: block.offsetHeight, lines: linesFor(wordsIn(block)) }));
+    // From the last place to the first, because a break parts the text it is in.
+    for (const { lines } of found) for (const start of [...(lines?.starts ?? [])].reverse()) {
+      const { text, from } = lines!.pieces[start].at;
+      (from ? text.splitText(from) : text).before(make('span', { class: 'line-break' }));
+    }
+    // Where a line is a hair too long after all, the browser would add one: it breaks these words itself.
+    for (const { block, high } of found) if (block.offsetHeight > high + 1) mendLines(block);
+  });
+}
+
+/** Everything about a slide's words that has to be measured. */
+function fitWords(stage: HTMLElement, slide: LearnerSlide): void {
+  mendLines(stage);
+  fitPractice(stage, slide);
+  breakLines(stage);
+  measuredAt.set(stage, stage.clientWidth);
+}
+/** How wide each stage was when its words were measured: a stage of another size is measured again. */
+const measuredAt = new WeakMap<HTMLElement, number>();
 
 /** Whether another ruled list stands beside this one, from the same height down to the same height: their rows then line up. */
 const besideRows = (object: SlideObject, around: readonly SlideObject[]): boolean =>
@@ -677,9 +791,9 @@ function drawSlide(container: HTMLElement, slide: LearnerSlide, options: DrawOpt
   stackObjects(stage, slide);
   if (context.inert) stage.inert = true;
   container.replaceChildren(stage);
-  // The words of practice are measured in the course's own letters: once more, if these were still on their way.
-  fitPractice(stage, slide);
-  if (document.fonts.status === 'loading') void document.fonts.ready.then(() => { if (stage.isConnected) fitPractice(stage, slide); });
+  // Words are measured in the course's own letters: once more, if these were still on their way.
+  fitWords(stage, slide);
+  if (document.fonts.status === 'loading') void document.fonts.ready.then(() => { if (stage.isConnected) fitWords(stage, slide); });
   return stage;
 }
 
@@ -861,6 +975,8 @@ function startPlayer(): void {
     const byHeight = Math.floor(room * STAGE_UNITS.width / STAGE_UNITS.height);
     const width = Math.max(Math.min(across, READING_BELOW), Math.min(across, STAGE_MAX, byHeight));
     main.style.setProperty('--stage-px', `${Math.floor(width)}px`);
+    // Words are measured for the slide's size. Where their size on the screen changes, so can the best place to break a line.
+    if (measuredAt.get(stage) !== stage.clientWidth) fitWords(stage, slideNow());
   }
 
   /** Puts the stage in the view it should have now. Returns true when the view changed. */
@@ -873,10 +989,11 @@ function startPlayer(): void {
     // Slide view is only offered where it can be shown.
     viewButton.hidden = !reading ? false : (textLarger() || narrow() || overflowing) && settings.reading !== 'on';
     viewButton.textContent = reading ? WORDS.slideView : WORDS.readingView;
+    // Words are measured for the slide, and left to the browser in a column.
+    if (changed) measuredAt.delete(stage);
     fitStage();
+    if (!measuredAt.has(stage)) fitWords(stage, slideNow());
     if (changed) refreshPanels();
-    // A slide first read as a column has not measured its practice yet.
-    if (changed && !reading) fitPractice(stage, slideNow());
     return changed;
   }
 
@@ -884,6 +1001,8 @@ function startPlayer(): void {
   function checkFit(): void {
     if (!stage || screen !== 'slide' || settings.reading === 'on' || textLarger() || narrow()) return;
     if (overflowing) return;
+    // Until the course's own letters arrive the browser shows others, and those say nothing about the room the words need.
+    if (document.fonts.status === 'loading') { void document.fonts.ready.then(() => window.requestAnimationFrame(checkFit)); return; }
     // Titles are left out: a title's box is drawn by its design, and a long title shows in full in reading view.
     const over = [...stage.querySelectorAll<HTMLElement>('.o:not(.decor):not([hidden]):not(.o-title)')].some(node =>
       node.scrollHeight > node.clientHeight + 2 || node.scrollWidth > node.clientWidth + 2);
@@ -1245,6 +1364,7 @@ function startPlayer(): void {
     const inPanel = Boolean(node.closest('.panel'));
     const context: DrawContext = { course, slide: slideNow(), visit, place: place(), marks: progress.marks, media, site, inert: false };
     fillObject(node, object, context, inPanel ? 3 : 2);
+    breakLines(stage, [node]);
   }
 
   function redrawValues(): void {

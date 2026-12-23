@@ -81,6 +81,9 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 /* No word is left alone on a last line. Words as large as a heading take its colour, and share their lines evenly. */
 .stage:not(.is-reading) :is(.o-text,.o-shape){text-wrap:pretty}
 .whole{white-space:nowrap}
+/* The player breaks the lines of shorter texts where they read best. The words themselves are not changed. */
+.stage:not(.is-reading) .line-break::before{content:'\a';white-space:pre}
+.title-words{min-width:0}
 .stage:not(.is-reading) .is-display{line-height:1.2;text-wrap:balance}
 .stage:not(.is-reading) .is-poster{line-height:1.08;letter-spacing:-.015em}
 .o-text.is-display{color:var(--heading)}

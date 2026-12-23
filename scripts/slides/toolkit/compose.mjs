@@ -12,6 +12,8 @@ export const X = 80, RIGHT = 1200, W = RIGHT - X;
 /** The lowest a slide's words go. */
 export const FOOT = 680;
 const BAR = 112;
+/** The least room between a title's words and what is drawn after them on the bar. */
+const CLEAR = 56;
 
 export const strong = text => `**${text}**`;
 /** A point's label and the rest: "Before: the analysis can still move" gives ["Before", "the analysis can still move"]. */
@@ -57,17 +59,19 @@ export function photo(d, place, picture, { at, alt, same = false, name = "Photog
 export function open(d, s, { design = "title-and-text", background = "white", room = 0 } = {}) {
   d.design = design;
   d.background = background;
+  // The title's box has the slide's margin at both ends, so it reaches under the marks, and its words end `CLEAR` before them.
+  const w = STAGE.w - room;
   // The bar grows for a second line. Whether a title takes one is measured with almost no margin: the bar only looks taller where it is wrong.
-  const lines = lineCount(runsOf(s.title), 48, (room ? STAGE.w - room - X * 2 : W), 700, 700, -0.015, 1.005);
+  const lines = lineCount(runsOf(s.title), 48, w - X * 2, 700, 700, -0.015, 1.005);
   const h = lines <= 1 ? BAR : lines === 2 ? 152 : 208;
-  d.title(box(0, 0, STAGE.w - room, h));
-  if (room) d.field("Bar", box(STAGE.w - room - 2, 0, room + 2, h), "green");
+  d.title(box(0, 0, w, h));
+  if (room) d.field("Bar", box(w - 2, 0, STAGE.w - w + 2, h), "green");
   return h;
 }
 
 /** Where a slide stands in a set, as marks at the end of the title bar: numbers for steps, plain squares for a set in no order. */
 const MARK = 44;
-export const marksRoom = count => count * MARK + (count - 1) * 12 + 80 + 48;
+export const marksRoom = count => count * MARK + (count - 1) * 12 + CLEAR;
 export function marks(d, barH, { count, now, done = [], numbered = false, says }) {
   const width = count * MARK + (count - 1) * 12;
   const y = Math.round((barH - MARK) / 2);
@@ -376,9 +380,9 @@ export function behind(d, x, edge, w, { fill = "blue", missing = false } = {}) {
   d.deco(missing ? "Missing person’s head" : "Head", box(x - head / 2, edge - w / 2 - head - 6, head, head), { shape: "circle", ...look });
 }
 
-/** Points side by side on a field already drawn, in the slide's columns, with a thin line between them. */
-export function columns(d, items, top, { fill = "navy", foot = STAGE.h, ladder = [40, 38, 36, 34, 32, 30], gap = 56, y = 48, bold = false } = {}) {
-  const cols = across(items.length, X, 0, W, 10, gap);
+/** Points side by side on a field already drawn, in the slide's columns (or in columns as wide as `widths`), with a thin line between them. */
+export function columns(d, items, top, { fill = "navy", foot = STAGE.h, ladder = [40, 38, 36, 34, 32, 30], gap = 56, y = 48, bold = false, widths } = {}) {
+  const cols = widths ? widths.map((w, i) => ({ x: X + widths.slice(0, i).reduce((sum, each) => sum + each + gap, 0), w })) : across(items.length, X, 0, W, 10, gap);
   const lists = items.map(item => (Array.isArray(item) ? paragraphs(item) : strongIf(item, bold)));
   const room = foot - top - y - 40;
   const size = ladder.find(step => lists.every((list, i) => blockHeight(list, step, certainWidth(list, step, cols[i].w)) + 4 <= room)) ?? ladder.at(-1);
@@ -392,6 +396,18 @@ export function columns(d, items, top, { fill = "navy", foot = STAGE.h, ladder =
  */
 export const stairs = (d, items, top, { up = true, fills = ["navy", "blue", "navy"], step = 136, ...options } = {}) =>
   thoughts(d, items.map((words, i) => ({ fill: fills[i], words })), top, { valign: "top", tops: items.map((_, i) => (up ? items.length - 1 - i : i) * step), ladder: [48, 44, 40, 38], ...options });
+
+/** Fields one below the other, each starting `step` further in than the one above it, for things that follow from one another. */
+export function cascade(d, items, top, { fills = ["navy", "blue", "navy"], step = 200, foot = STAGE.h, ladder = [60, 56, 52, 48, 44] } = {}) {
+  const h = (foot - top) / items.length;
+  const rooms = items.map((_, i) => ({ ...inside(box(i * step, 0, STAGE.w - i * step, h)), y: Math.round(top + i * h) + 24, h: Math.floor(h) - 48 }));
+  const size = ladder.find(each => items.every((text, i) => blockHeight(strongIf(text, true), each, rooms[i].w) <= rooms[i].h)) ?? ladder.at(-1);
+  items.forEach((words, i) => {
+    const y = Math.round(top + i * h);
+    d.field(`Field ${i + 1}`, box(i * step, y, STAGE.w - i * step, Math.round(top + (i + 1) * h) - y), fills[i]);
+    d.words(`Words ${i + 1}`, rooms[i], words, { on: fills[i], size, bold: true, valign: "middle", role: i === 0 ? "body" : i === 1 ? "second" : undefined });
+  });
+}
 
 /** A bar chart's bars on a baseline: shapes with no numbers. Each is { h, fill } or { h, open: true } for a dashed outline. */
 export function bars(d, at, list, { gap = 24, base = "navy" } = {}) {

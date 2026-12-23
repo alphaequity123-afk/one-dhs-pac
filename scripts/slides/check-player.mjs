@@ -539,6 +539,65 @@ async function drawingChecks(address) {
 }
 
 /**
+ * Where the lines of a few words break on the slide: into lines about as long as each other, none with a word alone in
+ * the middle, and never between a word and its number.
+ */
+async function lineChecks(address) {
+  const { context, page, problems } = await open();
+  await page.goto(address);
+  await begin(page);
+  const title = "Closing the Loop: Making Equity Accountable and Measurable";
+  const words = [
+    ["Time, money, access, dignity, or risk", 330, 40, ["Time, money,", "access, dignity,", "or risk"]],
+    ["Build in ongoing monitoring and accountability", 400, 40, ["Build in ongoing", "monitoring and", "accountability"]],
+    ["What would remove it?", 440, 48, ["What would", "remove it?"]],
+    ["Does it still fit Step 1?", 440, 48, ["Does it still", "fit Step 1?"]],
+    ["Be specific about who gains and who pays", 460, 40, ["Be specific about", "who gains and who pays"]],
+    ["Collect and break down data", 360, 44, ["Collect and", "break down data"]],
+    ["Not feasible yet? Adjust the work plan or timeline.", 640, 40, ["Not feasible yet?", "Adjust the work plan or timeline."]],
+    ["One plan", 280, 40, ["One plan"]],
+  ];
+  await page.evaluate(([entries, name]) => {
+    const slide = window.SLIDE_COURSE.sections.flatMap(section => section.slides).find(entry => entry.id === "slidelist1");
+    const texts = entries.map(([text, w, size], n) => ({ kind: "text", id: `t15lines${n}`, name: "Words", box: { x: 80 + 580 * (n % 2), y: 160 + 110 * Math.floor(n / 2), w, h: 200 }, size, paragraphs: [{ style: "body", runs: [{ text }] }] }));
+    slide.title = name;
+    const button = { kind: "button", id: "t15button", name: "Question", label: "Does it reach the cause?", style: "secondary", box: { x: 860, y: 580, w: 400, h: 120 }, when: [{ then: [{ do: "go-to", slide: "next" }] }] };
+    slide.objects = [{ ...slide.objects.find(entry => entry.kind === "title"), box: { x: 0, y: 0, w: 1280, h: 152 } }, ...texts, button];
+    slide.order = slide.objects.map(entry => entry.id);
+    const choice = window.SLIDE_COURSE.sections.flatMap(section => section.slides).find(entry => entry.id === "slidechoo1").objects.find(entry => entry.kind === "question");
+    choice.question.choices[0].text = "Say so, and either fund the data collection or change what you’ll measure.";
+  }, [words, title]);
+  await goTo(page, "slidelist1");
+  const drawn = (which = ".title-words,.o-text p") => page.locator(which).evaluateAll(nodes => nodes.map(node => {
+    const lines = [], range = document.createRange(), texts = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) for (const word of texts.currentNode.data.matchAll(/\S+/g)) {
+      range.setStart(texts.currentNode, word.index);
+      range.setEnd(texts.currentNode, word.index + word[0].length);
+      const box = range.getBoundingClientRect(), middle = box.y + box.height / 2, last = lines.at(-1);
+      if (last && Math.abs(last.middle - middle) < box.height / 2) last.words.push(word[0]); else lines.push({ middle, words: [word[0]] });
+    }
+    return lines.map(line => line.words.join(" "));
+  }));
+  const wanted = [["Closing the Loop:", "Making Equity Accountable and Measurable"], ...words.map(entry => entry[3])];
+  const lines = await drawn();
+  [title, ...words.map(entry => entry[0])].forEach((text, n) => same(lines[n], wanted[n], `"${text}" breaks where it reads best`));
+  same(await page.locator(".title-words,.o-text p").evaluateAll(nodes => nodes.map(node => node.textContent)), [title, ...words.map(entry => entry[0])], "the words themselves are as they were written");
+  same(await drawn(".o-button .label"), [["Does it reach", "the cause?"]], "a button's words break the same way");
+  await page.setViewportSize({ width: 960, height: 700 });
+  await page.waitForTimeout(200);
+  same(await drawn(), wanted, "a smaller slide breaks its lines in the same places");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.getByRole("button", { name: "Reading view" }).click();
+  same(await page.locator(".line-break").count(), 0, "reading view leaves its lines to the browser");
+  await page.getByRole("button", { name: "Slide view" }).click();
+  same(await drawn(), wanted, "back on the slide the lines are as before");
+  await goTo(page, "slidechoo1");
+  same((await drawn(".q-choice label"))[0], ["Say so, and either fund the data collection", "or change what you’ll measure."], "and so do the answers of a question");
+  same(problems, [], "lines: no errors");
+  await context.close();
+}
+
+/**
  * How practice looks and behaves on the slide. What is asked is on navy, answers are on light blue, and what is chosen
  * turns navy. A card turns on itself. Feedback opens in the row it is about, nothing else moves, and the slide keeps
  * its view, however long the words are.
@@ -800,6 +859,38 @@ async function overflowChecks(address) {
   }
   same(problems, [], "too many words: no errors");
   await context.close();
+
+  // Until the course's own letters arrive the browser shows others, here much wider ones. Words that fit in the course's letters keep the slide.
+  const slow = await open();
+  await slow.page.route("**/sans.woff2", async route => { await new Promise(done => setTimeout(done, 900)); await route.continue(); });
+  await slow.page.route("**/index.html", async route => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace("<html ", '<html data-preview="" data-start="slidelist1" ')
+      .replace("</head>", '<style>@font-face{font-family:Arial;src:local("Liberation Sans"),local("Arial"),local("DejaVu Sans");size-adjust:140%}</style></head>');
+    await route.fulfill({ response, body });
+  });
+  await slow.page.addInitScript(() => {
+    let course;
+    Object.defineProperty(window, "SLIDE_COURSE", { get: () => course, set: value => {
+      const slide = value.sections.flatMap(section => section.slides).find(entry => entry.id === "slidelist1");
+      const text = "Read the plan with a co-worker it affects, and write down what you change before you send it on.";
+      slide.objects = [slide.objects[0], { kind: "text", id: "t15words01", name: "Words", box: { x: 80, y: 144, w: 616, h: 176 }, size: 36, paragraphs: [{ style: "body", runs: [{ text }] }] }];
+      slide.order = slide.objects.map(entry => entry.id);
+      course = value;
+    } });
+  });
+  await slow.page.goto(address, { waitUntil: "commit" });
+  await slow.page.locator('.stage[data-slide="slidelist1"]').waitFor();
+  const wide = await slow.page.evaluate(() => {
+    const stage = document.querySelector(".stage"), words = stage.querySelector(".o-text"), column = stage.classList.contains("is-reading");
+    return { letters: document.fonts.status, past: column ? Infinity : words.scrollHeight - words.clientHeight };
+  });
+  ok(wide.letters === "loading" && wide.past > 2, `before the course's letters arrive the words run past their box (${wide.past} px)`);
+  await slow.page.evaluate(() => document.fonts.ready);
+  await slow.page.waitForTimeout(300);
+  ok(await slow.page.locator(".stage").evaluate(node => !node.classList.contains("is-reading") && node.querySelector(".o-text").scrollHeight <= node.querySelector(".o-text").clientHeight + 2), "once they arrive the words fit, and the slide is still a slide");
+  same(slow.problems, [], "slow letters: no errors");
+  await slow.context.close();
 }
 
 /** Narration: no sound until the learner chooses it; captions under the slide; timed objects follow the sentences. */
@@ -926,6 +1017,7 @@ try {
   await accessibilityChecks(`${http}/web/index.html`);
   await practiceChecks(`${http}/web/index.html`);
   await drawingChecks(`${http}/web/index.html`);
+  await lineChecks(`${http}/web/index.html`);
   await practiceLookChecks(`${http}/web/index.html`);
   await ringChecks(`${http}/web/index.html`);
   await overflowChecks(`${http}/web/index.html`);

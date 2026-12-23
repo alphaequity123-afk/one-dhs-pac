@@ -149,7 +149,10 @@ The kinds:
   title object still has its heading: it is visually hidden in slide view and shown in reading view.
 - **`text`**: `paragraphs`, with `size` (`body`, `large`, or a number from 24 to 240) and `align` (`start` or `center`).
   From 36 units words take the colour of a heading and its closer lines, and from 72 units the lines are closer still.
-  The player leaves no word alone on a last line where it can, and never parts a short word at its hyphen.
+  The player chooses where a title, a text, a button's label, a card and an answer break, without adding a line: after a
+  comma or before "and" and not after "the", lines of about one length, and no word left alone at the end where it can.
+  It never parts a short word at its hyphen or a name from its number ("Step 1"). The words themselves are not changed,
+  and reading view leaves its lines to the browser.
   `"ruled": true` makes a ruled list of it: its paragraphs and rows fill the height of the box, with the same room
   around the words of each and a thin line between them; a bulleted row has a square mark and a numbered row a large
   number. Where two ruled lists stand side by side (the same `y` and `h`), their rows are of one height and their words

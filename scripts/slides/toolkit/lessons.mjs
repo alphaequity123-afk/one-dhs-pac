@@ -241,7 +241,7 @@ export const SLIDES = {
     const top = c.open(d, s, { design: "two-halves" });
     c.answers(d, [s.on_screen.slice(0, 2), s.on_screen.slice(2)], [{ at: box(0, top, 640, STAGE.h - top), fill: "navy" }, { at: box(640, top, 640, STAGE.h - top), fill: "blue" }], { quote: [44, 40, 38, 36], answer: [60, 56, 52, 48], gap: 56 });
   },
-  "L2-S15": (d, s) => c.sideBySide(d, s.on_screen.map((text, i) => ({ fill: ["navy", "blue", "light"][i], head: split(text)[0], items: [split(text)[1]] })), c.open(d, s), { headLines: 3, ladder: [42, 40, 38, 36] }),
+  "L2-S15": (d, s) => c.sideBySide(d, s.on_screen.map((text, i) => ({ fill: ["navy", "blue", "light"][i], w: [432, 386, 462][i], head: split(text)[0], items: [split(text)[1]] })), c.open(d, s), { ladder: [42, 40, 38, 36] }),
 
   // ----- Lesson 3 -----
   "L3-S02": (d, s) => c.underPhoto(d, s, PHOTOS["three talk"], s.on_screen, { fill: "light", alt: "Three colleagues talk together in an office." }),
@@ -385,10 +385,10 @@ export const SLIDES = {
   },
   "L5-S11": (d, s) => {
     const top = c.open(d, s, { background: "light" });
-    const y = 320;
+    const y = 424;
     d.field("Field", box(0, top, STAGE.w, y - top), "navy");
-    d.words("Why", { x: X, y: top, w: W, h: y - top }, s.on_screen[0], { on: "navy", ladder: [56, 52, 48], bold: true, valign: "middle", role: "body" });
-    c.columns(d, s.on_screen.slice(1), y, { fill: "light", ladder: [52, 48, 44], bold: true, y: 72 });
+    d.words("Why", { x: X, y: top, w: W, h: y - top }, s.on_screen[0], { on: "navy", ladder: [72, 68, 64], bold: true, valign: "middle", role: "body" });
+    c.columns(d, s.on_screen.slice(1), y, { fill: "light", ladder: [42], bold: true, y: 72, widths: [382, 420, 206] });
   },
   "L5-S12": (d, s) => {
     // Nine people: a count under ten.
@@ -452,10 +452,11 @@ export const SLIDES = {
     d.described("Nearly half", box(x, half - 88, w, 48), "A bar filled to just under its middle.");
     d.deco("Whole", box(x, half - 88, w, 48), { outline: "white", stroke: 4 });
     d.deco("Nearly half filled", box(x, half - 88, w * 0.47, 48), { fill: "white", stroke: 1 });
-    d.words("Interpreter", { x, y: half + 32, w }, rest[1], { on: "light", size: 40 });
-    d.described("Twice as long", box(x, half + 172, w, 92), "Two bars. The second, a call with an interpreter, is twice as long as the first.");
-    d.deco("A call", box(x, half + 172, w / 2, 40), { fill: "blue", stroke: 1 });
-    d.deco("A call with an interpreter", box(x, half + 224, w, 40), { fill: "navy", stroke: 1 });
+    d.words("Interpreter", { x, y: half + 28, w }, rest[1], { on: "light", size: 40 });
+    // Each bar carries its name.
+    d.described("Twice as long", box(x, half + 144, w, 120), "Two bars. The second is twice as long as the first.");
+    d.mark("Standard call", box(x, half + 144, w / 2, 56), "Standard call", { shape: "rectangle", fill: "blue", size: 30, read: true });
+    d.mark("Call with an interpreter", box(x, half + 208, w, 56), "Call with an interpreter", { shape: "rectangle", fill: "navy", size: 30, read: true });
   },
   "L5-S21": (d, s) => c.keyPoint(d, s, s.on_screen[0], s.on_screen.slice(1), { side: "right", w: 640, ladder: [44, 40, 38], keySizes: [56, 52, 48] }),
   "L5-S24": (d, s) => {
@@ -557,7 +558,7 @@ export const SLIDES = {
   "L6-S18": (d, s) => {
     const top = c.open(d, s, { background: "light", room: c.marksRoom(3) });
     tip(d, top, 2);
-    c.stairs(d, s.on_screen, top);
+    c.cascade(d, s.on_screen, top);
   },
   "L6-S19": (d, s) => tip(d, c.keyPoint(d, s, s.on_screen[0], s.on_screen.slice(1), { side: "right", w: 600, room: c.marksRoom(3), ladder: [44, 40, 38] }), 3),
 
@@ -654,7 +655,7 @@ export const SLIDES = {
     const top = c.open(d, s), y = 320;
     d.field("Field", box(0, top, STAGE.w, y - top), "light");
     d.words("The phone", { x: X, y: top + 24, w: W, h: y - top - 48 }, s.on_screen[0], { on: "light", ladder: [56, 52, 48], bold: true, valign: "middle", role: "body" });
-    c.thoughts(d, s.on_screen.slice(1).map((text, i) => ({ fill: ["navy", "blue", "navy"][i], head: split(text)[0], words: split(text)[1] })), y, { ladder: [40, 38, 36], valign: "top" });
+    c.thoughts(d, s.on_screen.slice(1).map((text, i) => ({ fill: ["navy", "blue", "navy"][i], head: split(text)[0], words: split(text)[1] })), y, { widths: [450, 388, 442], ladder: [38, 36], valign: "top" });
   },
   "L7-S21": (d, s) => c.bands(d, s.on_screen, c.open(d, s), { fills: ["light", "navy", "blue"], ladder: [52, 48] }),
   "L7-S22": (d, s) => fourth(d, c.besidePhoto(d, s, PHOTOS.copier, s.on_screen, { side: "right", w: 600, at: 0.46, same: true, room: c.marksRoom(3) }), 1),
@@ -739,7 +740,8 @@ export const SLIDES = {
   "L9-S10": (d, s) => {
     const top = c.open(d, s, { room: STEPS_ROOM });
     building(d, top, [3, 4, 5]);
-    bigSteps(d, top, s.on_screen.map((words, i) => `${i + 4}. ${words}`), across3(["blue", "navy", "light"]), STAGE.h, { size: 144, name: 40 });
+    const widths = [392, 376, 512];
+    bigSteps(d, top, s.on_screen.map((words, i) => `${i + 4}. ${words}`), ["blue", "navy", "light"].map((fill, i) => ({ x: widths.slice(0, i).reduce((a, b) => a + b, 0), w: widths[i], fill })), STAGE.h, { size: 144, name: 40 });
   },
   "L9-S11": (d, s) => {
     const top = c.open(d, s, { background: "light", room: STEPS_ROOM });
@@ -750,15 +752,17 @@ export const SLIDES = {
     c.plan(d, box(at + 56, top + 56, RIGHT - at - 56, STAGE.h - top - 112), [{ label: "Action", full: true }, { label: "Owner", full: true }, { label: "Resources", full: true }, { label: "Date", full: true }], "A plan as a table: every action has an owner, resources and a date.");
   },
   "L9-S13": (d, s) => {
-    const top = c.open(d, s, { background: "light" }), y = 248, foot = 592;
+    // The label of each band stands in one column, and its words in the other.
+    const top = c.open(d, s, { background: "light" }), y = 256, foot = 576, label = 256, at = X + label + 64;
     const [strategy, words] = split(s.on_screen[0]), [actions, list] = split(s.on_screen[1]);
     d.field("Strategy field", box(0, top, STAGE.w, y - top), "navy");
-    d.words("Strategy", { x: X, y: top + 24, w: 220, h: y - top - 48 }, `${strategy}:`, { on: "navy", size: 44, bold: true, valign: "middle", role: "body" });
-    d.words("Strategy words", { x: 364, y: top + 24, w: RIGHT - 364, h: y - top - 48 }, words, { on: "navy", ladder: [40, 38, 36, 34, 32], valign: "middle" });
+    d.words("Strategy", { x: X, y: top + 24, w: label, h: y - top - 48 }, `${strategy}:`, { on: "navy", size: 44, bold: true, valign: "middle", role: "body" });
+    d.words("Strategy words", { x: at, y: top + 26, w: RIGHT - at, h: y - top - 52 }, words, { on: "navy", ladder: [40, 38, 36, 34, 32], valign: "middle" });
     const actionsNow = list.split(", ").map(word => word[0].toUpperCase() + word.slice(1));
     c.plan(d, box(X, y + 24, W, foot - y - 48), [{ label: actions }, { label: "Owner" }, { label: "Deadline" }, { label: "Resources" }], `Actions: ${list}. In the plan, the owner, the deadline and the resources of each action are still empty.`, { first: actionsNow, words: 30 });
     d.field("Question field", box(0, foot, STAGE.w, STAGE.h - foot), "blue");
-    d.words("Question", { x: X, y: foot + 24, w: W, h: STAGE.h - foot - 48 }, s.on_screen[2], { on: "blue", ladder: [56, 52, 48], bold: true, valign: "middle" });
+    d.words("Who asks", { x: X, y: foot + 24, w: label, h: STAGE.h - foot - 48 }, "County services supervisor", { on: "blue", size: 32, valign: "middle" });
+    d.words("Question", { x: at, y: foot + 24, w: RIGHT - at, h: STAGE.h - foot - 48 }, s.on_screen[2], { on: "blue", ladder: [44, 42], bold: true, valign: "middle" });
   },
   "L9-S15": (d, s) => {
     const top = c.open(d, s, { background: "light" }), at = 600;
@@ -959,10 +963,10 @@ export const SLIDES = {
   "L11-S18": (d, s) => {
     const top = c.open(d, s, { background: "light", room: c.marksRoom(5) });
     c.marks(d, top, { count: 5, now: [], done: [0, 1, 2, 3, 4], numbered: true, says: "All 5 steps are done." });
-    c.keyAndRest(d, top, s.on_screen[3], s.on_screen.slice(0, 3), { side: "right", w: 560, fill: "light", rest: "navy", keySizes: [72, 68, 64, 60], ladder: [52, 48, 44], keyLast: true });
+    c.keyAndRest(d, top, s.on_screen[3], s.on_screen.slice(0, 3), { side: "right", w: 680, fill: "light", rest: "navy", keySizes: [60, 56], ladder: [52, 48, 44], keyLast: true });
   },
   "L11-S20": (d, s) => c.besidePhoto(d, s, PHOTOS["11b"], s.on_screen, { side: "right", w: 600, same: true }),
-  "L11-S22": (d, s) => c.tips(d, s, { widths: [456, 416, 408], ladder: [40] }),
+  "L11-S22": (d, s) => c.bands(d, s.on_screen, c.open(d, s), { fills: ["navy", "light", "blue"], ladder: [52, 48] }),
 
   // ----- Lesson 12 -----
   "L12-S02": (d, s) => c.besidePhoto(d, s, PHOTOS.leaflet, s.on_screen, { w: 576, same: true }),
@@ -1066,12 +1070,12 @@ export const SLIDES = {
     c.stacked(d, [{ fill: "navy", head: "Decision:", words: decision }, { fill: "light", head: `${split(risk)[0]}:`, words: split(risk)[1] }, { fill: "blue", head: "Next review:", words: review }], top, { headW: 336, headSizes: [52, 48], ladder: [48, 44, 40] });
     d.deco("Still open", box(24, top + h + 24, STAGE.w - 48, h - 48), { outline: "navy", stroke: 5, dashed: true });
   },
-  "L13-S15": (d, s) => c.tips(d, s, { fills: ["blue", "navy", "light"], widths: [456, 416, 408], ladder: [44] }),
+  "L13-S15": (d, s) => c.bands(d, s.on_screen, c.open(d, s), { fills: ["blue", "navy", "light"], ladder: [52, 48] }),
 
   // ----- Lesson 14 -----
   "L14-S02": (d, s) => {
     // One example goes through all of it: preparation and the six steps on one line.
-    const top = c.open(d, s, { background: "light" }), edge = top + 216, size = 96, pill = 288, y = top + 60;
+    const top = c.open(d, s, { background: "light" }), edge = top + 216, size = 104, pill = 288, y = top + 56;
     const gap = (W - pill - size * 6) / 6;
     d.described("The Toolkit", box(X, y, W, size), "Preparation and steps 1 to 6 in a row, joined by one line.");
     c.line(d, box(X + pill, y + size / 2 - 3, W - pill - size, 6), "navy");

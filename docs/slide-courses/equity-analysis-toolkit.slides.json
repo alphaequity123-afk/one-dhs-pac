@@ -1587,7 +1587,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 828,
+         "w": 900,
          "h": 112
         },
         "role": "title"
@@ -1597,9 +1597,9 @@
         "id": "l01s09x002",
         "name": "Bar",
         "box": {
-         "x": 826,
+         "x": 898,
          "y": 0,
-         "w": 454,
+         "w": 382,
          "h": 112
         },
         "shape": "rectangle",
@@ -1945,7 +1945,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 828,
+         "w": 900,
          "h": 112
         },
         "role": "title"
@@ -1955,9 +1955,9 @@
         "id": "l01s10x002",
         "name": "Bar",
         "box": {
-         "x": 826,
+         "x": 898,
          "y": 0,
-         "w": 454,
+         "w": 382,
          "h": 112
         },
         "shape": "rectangle",
@@ -2289,7 +2289,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 828,
+         "w": 900,
          "h": 112
         },
         "role": "title"
@@ -2299,9 +2299,9 @@
         "id": "l01s11x002",
         "name": "Bar",
         "box": {
-         "x": 826,
+         "x": 898,
          "y": 0,
-         "w": 454,
+         "w": 382,
          "h": 112
         },
         "shape": "rectangle",
@@ -4133,7 +4133,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 940,
+         "w": 1012,
          "h": 112
         },
         "role": "title"
@@ -4143,9 +4143,9 @@
         "id": "l02s06x002",
         "name": "Bar",
         "box": {
-         "x": 938,
+         "x": 1010,
          "y": 0,
-         "w": 342,
+         "w": 270,
          "h": 112
         },
         "shape": "rectangle",
@@ -4338,7 +4338,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 940,
+         "w": 1012,
          "h": 112
         },
         "role": "title"
@@ -4348,9 +4348,9 @@
         "id": "l02s07x002",
         "name": "Bar",
         "box": {
-         "x": 938,
+         "x": 1010,
          "y": 0,
-         "w": 342,
+         "w": 270,
          "h": 112
         },
         "shape": "rectangle",
@@ -4683,7 +4683,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 940,
+         "w": 1012,
          "h": 112
         },
         "role": "title"
@@ -4693,9 +4693,9 @@
         "id": "l02s08x002",
         "name": "Bar",
         "box": {
-         "x": 938,
+         "x": 1010,
          "y": 0,
-         "w": 342,
+         "w": 270,
          "h": 112
         },
         "shape": "rectangle",
@@ -4983,7 +4983,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 940,
+         "w": 1012,
          "h": 112
         },
         "role": "title"
@@ -4993,9 +4993,9 @@
         "id": "l02s09x002",
         "name": "Bar",
         "box": {
-         "x": 938,
+         "x": 1010,
          "y": 0,
-         "w": 342,
+         "w": 270,
          "h": 112
         },
         "shape": "rectangle",
@@ -5915,7 +5915,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 426,
+         "w": 432,
          "h": 608
         },
         "shape": "rectangle",
@@ -5929,8 +5929,8 @@
         "box": {
          "x": 48,
          "y": 136,
-         "w": 354,
-         "h": 158
+         "w": 360,
+         "h": 148
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -5945,7 +5945,7 @@
           ]
          }
         ],
-        "size": 44
+        "size": 40
        },
        {
         "kind": "shape",
@@ -5953,9 +5953,9 @@
         "name": "Words 1, row 1",
         "box": {
          "x": 48,
-         "y": 323,
-         "w": 349,
-         "h": 304
+         "y": 260,
+         "w": 360,
+         "h": 244
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -5970,16 +5970,16 @@
          }
         ],
         "role": "body",
-        "size": 42
+        "size": 40
        },
        {
         "kind": "shape",
         "id": "l02s15x005",
         "name": "Field 2",
         "box": {
-         "x": 426,
+         "x": 432,
          "y": 112,
-         "w": 426,
+         "w": 386,
          "h": 608
         },
         "shape": "rectangle",
@@ -5991,10 +5991,10 @@
         "id": "l02s15x006",
         "name": "Heading 2",
         "box": {
-         "x": 450,
+         "x": 456,
          "y": 136,
-         "w": 378,
-         "h": 158
+         "w": 338,
+         "h": 148
         },
         "shape": "rectangle",
         "fill": "blue",
@@ -6009,17 +6009,17 @@
           ]
          }
         ],
-        "size": 44
+        "size": 40
        },
        {
         "kind": "shape",
         "id": "l02s15x007",
         "name": "Words 2, row 1",
         "box": {
-         "x": 450,
-         "y": 323,
-         "w": 378,
-         "h": 204
+         "x": 456,
+         "y": 260,
+         "w": 338,
+         "h": 196
         },
         "shape": "rectangle",
         "fill": "blue",
@@ -6034,16 +6034,16 @@
          }
         ],
         "role": "second",
-        "size": 42
+        "size": 40
        },
        {
         "kind": "shape",
         "id": "l02s15x008",
         "name": "Field 3",
         "box": {
-         "x": 852,
+         "x": 818,
          "y": 112,
-         "w": 428,
+         "w": 462,
          "h": 608
         },
         "shape": "rectangle",
@@ -6055,10 +6055,10 @@
         "id": "l02s15x009",
         "name": "Heading 3",
         "box": {
-         "x": 876,
+         "x": 842,
          "y": 136,
-         "w": 356,
-         "h": 211
+         "w": 390,
+         "h": 148
         },
         "shape": "rectangle",
         "fill": "light",
@@ -6073,17 +6073,17 @@
           ]
          }
         ],
-        "size": 44
+        "size": 40
        },
        {
         "kind": "shape",
         "id": "l02s15x010",
         "name": "Words 3, row 1",
         "box": {
-         "x": 876,
-         "y": 323,
-         "w": 341,
-         "h": 254
+         "x": 842,
+         "y": 260,
+         "w": 390,
+         "h": 196
         },
         "shape": "rectangle",
         "fill": "light",
@@ -6097,7 +6097,7 @@
           ]
          }
         ],
-        "size": 42
+        "size": 40
        }
       ],
       "panels": [],
@@ -7504,7 +7504,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 940,
+         "w": 1012,
          "h": 152
         },
         "role": "title"
@@ -7514,9 +7514,9 @@
         "id": "l03s06x002",
         "name": "Bar",
         "box": {
-         "x": 938,
+         "x": 1010,
          "y": 0,
-         "w": 342,
+         "w": 270,
          "h": 152
         },
         "shape": "rectangle",
@@ -7693,7 +7693,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 940,
+         "w": 1012,
          "h": 152
         },
         "role": "title"
@@ -7703,9 +7703,9 @@
         "id": "l03s07x002",
         "name": "Bar",
         "box": {
-         "x": 938,
+         "x": 1010,
          "y": 0,
-         "w": 342,
+         "w": 270,
          "h": 152
         },
         "shape": "rectangle",
@@ -8019,7 +8019,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 940,
+         "w": 1012,
          "h": 152
         },
         "role": "title"
@@ -8029,9 +8029,9 @@
         "id": "l03s08x002",
         "name": "Bar",
         "box": {
-         "x": 938,
+         "x": 1010,
          "y": 0,
-         "w": 342,
+         "w": 270,
          "h": 152
         },
         "shape": "rectangle",
@@ -8329,8 +8329,8 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 940,
-         "h": 152
+         "w": 1012,
+         "h": 112
         },
         "role": "title"
        },
@@ -8339,10 +8339,10 @@
         "id": "l03s09x002",
         "name": "Bar",
         "box": {
-         "x": 938,
+         "x": 1010,
          "y": 0,
-         "w": 342,
-         "h": 152
+         "w": 270,
+         "h": 112
         },
         "shape": "rectangle",
         "fill": "green",
@@ -8354,7 +8354,7 @@
         "name": "Place",
         "box": {
          "x": 988,
-         "y": 54,
+         "y": 34,
          "w": 212,
          "h": 44
         },
@@ -8367,7 +8367,7 @@
         "name": "Mark 1",
         "box": {
          "x": 996,
-         "y": 62,
+         "y": 42,
          "w": 28,
          "h": 28
         },
@@ -8382,7 +8382,7 @@
         "name": "Mark 2",
         "box": {
          "x": 1052,
-         "y": 62,
+         "y": 42,
          "w": 28,
          "h": 28
         },
@@ -8397,7 +8397,7 @@
         "name": "Mark 3",
         "box": {
          "x": 1108,
-         "y": 62,
+         "y": 42,
          "w": 28,
          "h": 28
         },
@@ -8412,7 +8412,7 @@
         "name": "Mark 4",
         "box": {
          "x": 1164,
-         "y": 62,
+         "y": 42,
          "w": 28,
          "h": 28
         },
@@ -8425,9 +8425,9 @@
         "name": "Done",
         "box": {
          "x": 0,
-         "y": 152,
+         "y": 112,
          "w": 800,
-         "h": 284
+         "h": 304
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -8439,7 +8439,7 @@
         "name": "Done",
         "box": {
          "x": 48,
-         "y": 196,
+         "y": 166,
          "w": 728,
          "h": 196
         },
@@ -8465,9 +8465,9 @@
         "name": "Planned",
         "box": {
          "x": 24,
-         "y": 460,
+         "y": 440,
          "w": 752,
-         "h": 236
+         "h": 256
         },
         "shape": "rectangle",
         "outline": "navy",
@@ -8480,7 +8480,7 @@
         "name": "Planned",
         "box": {
          "x": 80,
-         "y": 540,
+         "y": 530,
          "w": 664,
          "h": 76
         },
@@ -8504,9 +8504,9 @@
         "name": "Field",
         "box": {
          "x": 800,
-         "y": 152,
+         "y": 112,
          "w": 480,
-         "h": 568
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "blue",
@@ -8518,7 +8518,7 @@
         "name": "Both",
         "box": {
          "x": 824,
-         "y": 324,
+         "y": 304,
          "w": 408,
          "h": 225
         },
@@ -12906,8 +12906,8 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 940,
-         "h": 152
+         "w": 1012,
+         "h": 112
         },
         "role": "title"
        },
@@ -12916,10 +12916,10 @@
         "id": "l05s06x002",
         "name": "Bar",
         "box": {
-         "x": 938,
+         "x": 1010,
          "y": 0,
-         "w": 342,
-         "h": 152
+         "w": 270,
+         "h": 112
         },
         "shape": "rectangle",
         "fill": "green",
@@ -12931,9 +12931,9 @@
         "name": "Key field",
         "box": {
          "x": 0,
-         "y": 152,
+         "y": 112,
          "w": 600,
-         "h": 568
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -12945,7 +12945,7 @@
         "name": "Key point",
         "box": {
          "x": 48,
-         "y": 270,
+         "y": 250,
          "w": 528,
          "h": 340
         },
@@ -12971,9 +12971,9 @@
         "name": "Field",
         "box": {
          "x": 600,
-         "y": 152,
+         "y": 112,
          "w": 680,
-         "h": 568
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "light",
@@ -12985,9 +12985,9 @@
         "name": "Points",
         "box": {
          "x": 624,
-         "y": 152,
+         "y": 112,
          "w": 608,
-         "h": 568
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "light",
@@ -13019,7 +13019,7 @@
         "name": "Place",
         "box": {
          "x": 988,
-         "y": 54,
+         "y": 34,
          "w": 212,
          "h": 44
         },
@@ -13032,7 +13032,7 @@
         "name": "Mark 1",
         "box": {
          "x": 996,
-         "y": 62,
+         "y": 42,
          "w": 28,
          "h": 28
         },
@@ -13045,7 +13045,7 @@
         "name": "Mark 2",
         "box": {
          "x": 1052,
-         "y": 62,
+         "y": 42,
          "w": 28,
          "h": 28
         },
@@ -13060,7 +13060,7 @@
         "name": "Mark 3",
         "box": {
          "x": 1108,
-         "y": 62,
+         "y": 42,
          "w": 28,
          "h": 28
         },
@@ -13075,7 +13075,7 @@
         "name": "Mark 4",
         "box": {
          "x": 1164,
-         "y": 62,
+         "y": 42,
          "w": 28,
          "h": 28
         },
@@ -13111,8 +13111,8 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 940,
-         "h": 152
+         "w": 1012,
+         "h": 112
         },
         "role": "title"
        },
@@ -13121,10 +13121,10 @@
         "id": "l05s07x002",
         "name": "Bar",
         "box": {
-         "x": 938,
+         "x": 1010,
          "y": 0,
-         "w": 342,
-         "h": 152
+         "w": 270,
+         "h": 112
         },
         "shape": "rectangle",
         "fill": "green",
@@ -13136,14 +13136,14 @@
         "name": "Photograph",
         "box": {
          "x": 0,
-         "y": 152,
+         "y": 112,
          "w": 680,
-         "h": 568
+         "h": 608
         },
         "media": "picphoto05b",
         "fit": "fill",
         "role": "picture",
-        "focus": "1% 50%",
+        "focus": "7% 50%",
         "alt": "Two colleagues sort cards into groups on a big table."
        },
        {
@@ -13152,9 +13152,9 @@
         "name": "Field",
         "box": {
          "x": 680,
-         "y": 152,
+         "y": 112,
          "w": 600,
-         "h": 568
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -13166,9 +13166,9 @@
         "name": "Words",
         "box": {
          "x": 704,
-         "y": 152,
+         "y": 112,
          "w": 528,
-         "h": 568
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -13208,7 +13208,7 @@
         "name": "Place",
         "box": {
          "x": 988,
-         "y": 54,
+         "y": 34,
          "w": 212,
          "h": 44
         },
@@ -13221,7 +13221,7 @@
         "name": "Mark 1",
         "box": {
          "x": 996,
-         "y": 62,
+         "y": 42,
          "w": 28,
          "h": 28
         },
@@ -13236,7 +13236,7 @@
         "name": "Mark 2",
         "box": {
          "x": 1052,
-         "y": 62,
+         "y": 42,
          "w": 28,
          "h": 28
         },
@@ -13249,7 +13249,7 @@
         "name": "Mark 3",
         "box": {
          "x": 1108,
-         "y": 62,
+         "y": 42,
          "w": 28,
          "h": 28
         },
@@ -13264,7 +13264,7 @@
         "name": "Mark 4",
         "box": {
          "x": 1164,
-         "y": 62,
+         "y": 42,
          "w": 28,
          "h": 28
         },
@@ -13300,7 +13300,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 940,
+         "w": 1012,
          "h": 112
         },
         "role": "title"
@@ -13310,9 +13310,9 @@
         "id": "l05s08x002",
         "name": "Bar",
         "box": {
-         "x": 938,
+         "x": 1010,
          "y": 0,
-         "w": 342,
+         "w": 270,
          "h": 112
         },
         "shape": "rectangle",
@@ -13505,7 +13505,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 940,
+         "w": 1012,
          "h": 112
         },
         "role": "title"
@@ -13515,9 +13515,9 @@
         "id": "l05s09x002",
         "name": "Bar",
         "box": {
-         "x": 938,
+         "x": 1010,
          "y": 0,
-         "w": 342,
+         "w": 270,
          "h": 112
         },
         "shape": "rectangle",
@@ -13805,7 +13805,7 @@
          "x": 0,
          "y": 112,
          "w": 1280,
-         "h": 208
+         "h": 312
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -13817,9 +13817,9 @@
         "name": "Why",
         "box": {
          "x": 48,
-         "y": 123,
+         "y": 164,
          "w": 1184,
-         "h": 187
+         "h": 208
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -13835,7 +13835,7 @@
          }
         ],
         "role": "body",
-        "size": 56
+        "size": 72
        },
        {
         "kind": "text",
@@ -13843,9 +13843,9 @@
         "name": "Point 1",
         "box": {
          "x": 80,
-         "y": 392,
-         "w": 336,
-         "h": 192
+         "y": 496,
+         "w": 382,
+         "h": 105
         },
         "paragraphs": [
          {
@@ -13859,17 +13859,17 @@
          }
         ],
         "role": "body",
-        "size": 52
+        "size": 42
        },
        {
         "kind": "text",
         "id": "l05s11x005",
         "name": "Point 2",
         "box": {
-         "x": 472,
-         "y": 392,
-         "w": 330,
-         "h": 254
+         "x": 518,
+         "y": 496,
+         "w": 420,
+         "h": 105
         },
         "paragraphs": [
          {
@@ -13882,17 +13882,17 @@
           ]
          }
         ],
-        "size": 52
+        "size": 42
        },
        {
         "kind": "text",
         "id": "l05s11x006",
         "name": "Point 3",
         "box": {
-         "x": 864,
-         "y": 392,
-         "w": 336,
-         "h": 129
+         "x": 994,
+         "y": 496,
+         "w": 206,
+         "h": 105
         },
         "paragraphs": [
          {
@@ -13905,17 +13905,17 @@
           ]
          }
         ],
-        "size": 52
+        "size": 42
        },
        {
         "kind": "shape",
         "id": "l05s11x007",
         "name": "Line",
         "box": {
-         "x": 443,
-         "y": 396,
+         "x": 489,
+         "y": 500,
          "w": 1,
-         "h": 284
+         "h": 180
         },
         "shape": "line",
         "outline": "blue"
@@ -13925,10 +13925,10 @@
         "id": "l05s11x008",
         "name": "Line",
         "box": {
-         "x": 835,
-         "y": 396,
+         "x": 965,
+         "y": 500,
          "w": 1,
-         "h": 284
+         "h": 180
         },
         "shape": "line",
         "outline": "blue"
@@ -13954,7 +13954,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 996,
+         "w": 1068,
          "h": 112
         },
         "role": "title"
@@ -13964,9 +13964,9 @@
         "id": "l05s12x002",
         "name": "Bar",
         "box": {
-         "x": 994,
+         "x": 1066,
          "y": 0,
-         "w": 286,
+         "w": 214,
          "h": 112
         },
         "shape": "rectangle",
@@ -14479,7 +14479,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 996,
+         "w": 1068,
          "h": 112
         },
         "role": "title"
@@ -14489,9 +14489,9 @@
         "id": "l05s13x002",
         "name": "Bar",
         "box": {
-         "x": 994,
+         "x": 1066,
          "y": 0,
-         "w": 286,
+         "w": 214,
          "h": 112
         },
         "shape": "rectangle",
@@ -14694,7 +14694,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 996,
+         "w": 1068,
          "h": 112
         },
         "role": "title"
@@ -14704,9 +14704,9 @@
         "id": "l05s14x002",
         "name": "Bar",
         "box": {
-         "x": 994,
+         "x": 1066,
          "y": 0,
-         "w": 286,
+         "w": 214,
          "h": 112
         },
         "shape": "rectangle",
@@ -16302,7 +16302,7 @@
         "name": "Interpreter",
         "box": {
          "x": 656,
-         "y": 448,
+         "y": 444,
          "w": 544,
          "h": 100
         },
@@ -16324,40 +16324,62 @@
         "name": "Twice as long",
         "box": {
          "x": 656,
-         "y": 588,
+         "y": 560,
          "w": 544,
-         "h": 92
+         "h": 120
         },
         "shape": "rectangle",
-        "description": "Two bars. The second, a call with an interpreter, is twice as long as the first."
+        "description": "Two bars. The second is twice as long as the first."
        },
        {
         "kind": "shape",
         "id": "l05s20x012",
-        "name": "A call",
+        "name": "Standard call",
         "box": {
          "x": 656,
-         "y": 588,
+         "y": 560,
          "w": 272,
-         "h": 40
+         "h": 56
         },
         "shape": "rectangle",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Standard call"
+           }
+          ]
+         }
+        ],
+        "align": "center",
         "fill": "blue",
-        "stroke": 1
+        "size": 30
        },
        {
         "kind": "shape",
         "id": "l05s20x013",
-        "name": "A call with an interpreter",
+        "name": "Call with an interpreter",
         "box": {
          "x": 656,
-         "y": 640,
+         "y": 624,
          "w": 544,
-         "h": 40
+         "h": 56
         },
         "shape": "rectangle",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Call with an interpreter"
+           }
+          ]
+         }
+        ],
+        "align": "center",
         "fill": "navy",
-        "stroke": 1
+        "size": 30
        }
       ],
       "panels": [],
@@ -16371,7 +16393,9 @@
        "l05s20x006",
        "l05s20x007",
        "l05s20x010",
-       "l05s20x011"
+       "l05s20x011",
+       "l05s20x012",
+       "l05s20x013"
       ],
       "authorNote": "Storyboard L5-S20 (content, designed).\nVisual: Data panel, using only these figures: a large '90%' labelled 'could be handled online'; beside it a callout card for the three greater Minnesota counties reading 'nearly half by phone'; below, two plain bars where the interpreter-call bar is twice the length of the standard call bar.\nNote: 'Now, back to our example team.' is a short spoken lead-in added for this slide; the rest is the Rise wording.\nSource blocks: 16"
      },
@@ -16638,7 +16662,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
+         "w": 956,
          "h": 112
         },
         "role": "title"
@@ -16648,9 +16672,9 @@
         "id": "l05s24x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
+         "w": 326,
          "h": 112
         },
         "shape": "rectangle",
@@ -16984,8 +17008,8 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
-         "h": 152
+         "w": 956,
+         "h": 112
         },
         "role": "title"
        },
@@ -16994,10 +17018,10 @@
         "id": "l05s25x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
-         "h": 152
+         "w": 326,
+         "h": 112
         },
         "shape": "rectangle",
         "fill": "green",
@@ -17009,7 +17033,7 @@
         "name": "Place",
         "box": {
          "x": 932,
-         "y": 54,
+         "y": 34,
          "w": 268,
          "h": 44
         },
@@ -17022,7 +17046,7 @@
         "name": "Mark 1",
         "box": {
          "x": 940,
-         "y": 62,
+         "y": 42,
          "w": 28,
          "h": 28
         },
@@ -17037,7 +17061,7 @@
         "name": "Mark 2",
         "box": {
          "x": 996,
-         "y": 62,
+         "y": 42,
          "w": 28,
          "h": 28
         },
@@ -17050,7 +17074,7 @@
         "name": "Mark 3",
         "box": {
          "x": 1052,
-         "y": 62,
+         "y": 42,
          "w": 28,
          "h": 28
         },
@@ -17063,7 +17087,7 @@
         "name": "Mark 4",
         "box": {
          "x": 1108,
-         "y": 62,
+         "y": 42,
          "w": 28,
          "h": 28
         },
@@ -17078,7 +17102,7 @@
         "name": "Mark 5",
         "box": {
          "x": 1164,
-         "y": 62,
+         "y": 42,
          "w": 28,
          "h": 28
         },
@@ -17093,9 +17117,9 @@
         "name": "Field 1",
         "box": {
          "x": 0,
-         "y": 152,
+         "y": 112,
          "w": 608,
-         "h": 568
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -17107,7 +17131,7 @@
         "name": "Heading 1",
         "box": {
          "x": 48,
-         "y": 176,
+         "y": 136,
          "w": 536,
          "h": 130
         },
@@ -17132,7 +17156,7 @@
         "name": "Words 1, row 1",
         "box": {
          "x": 48,
-         "y": 290,
+         "y": 250,
          "w": 536,
          "h": 211
         },
@@ -17157,9 +17181,9 @@
         "name": "Field 2",
         "box": {
          "x": 608,
-         "y": 152,
+         "y": 112,
          "w": 672,
-         "h": 568
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "light",
@@ -17171,7 +17195,7 @@
         "name": "Heading 2",
         "box": {
          "x": 632,
-         "y": 176,
+         "y": 136,
          "w": 600,
          "h": 130
         },
@@ -17196,7 +17220,7 @@
         "name": "Words 2, row 1",
         "box": {
          "x": 632,
-         "y": 290,
+         "y": 250,
          "w": 600,
          "h": 158
         },
@@ -17221,7 +17245,7 @@
         "name": "Words 2, row 2",
         "box": {
          "x": 632,
-         "y": 501,
+         "y": 467,
          "w": 600,
          "h": 158
         },
@@ -17245,7 +17269,7 @@
         "name": "Line",
         "box": {
          "x": 664,
-         "y": 500,
+         "y": 463,
          "w": 536,
          "h": 1
         },
@@ -17282,7 +17306,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
+         "w": 956,
          "h": 152
         },
         "role": "title"
@@ -17292,9 +17316,9 @@
         "id": "l05s26x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
+         "w": 326,
          "h": 152
         },
         "shape": "rectangle",
@@ -18537,7 +18561,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 996,
+         "w": 1068,
          "h": 112
         },
         "role": "title"
@@ -18547,9 +18571,9 @@
         "id": "l06s06x002",
         "name": "Bar",
         "box": {
-         "x": 994,
+         "x": 1066,
          "y": 0,
-         "w": 286,
+         "w": 214,
          "h": 112
         },
         "shape": "rectangle",
@@ -18751,7 +18775,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 996,
+         "w": 1068,
          "h": 112
         },
         "role": "title"
@@ -18761,9 +18785,9 @@
         "id": "l06s07x002",
         "name": "Bar",
         "box": {
-         "x": 994,
+         "x": 1066,
          "y": 0,
-         "w": 286,
+         "w": 214,
          "h": 112
         },
         "shape": "rectangle",
@@ -19058,7 +19082,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 996,
+         "w": 1068,
          "h": 112
         },
         "role": "title"
@@ -19068,9 +19092,9 @@
         "id": "l06s08x002",
         "name": "Bar",
         "box": {
-         "x": 994,
+         "x": 1066,
          "y": 0,
-         "w": 286,
+         "w": 214,
          "h": 112
         },
         "shape": "rectangle",
@@ -21707,7 +21731,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 996,
+         "w": 1068,
          "h": 152
         },
         "role": "title"
@@ -21717,9 +21741,9 @@
         "id": "l06s17x002",
         "name": "Bar",
         "box": {
-         "x": 994,
+         "x": 1066,
          "y": 0,
-         "w": 286,
+         "w": 214,
          "h": 152
         },
         "shape": "rectangle",
@@ -21881,7 +21905,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 996,
+         "w": 1068,
          "h": 152
         },
         "role": "title"
@@ -21891,9 +21915,9 @@
         "id": "l06s18x002",
         "name": "Bar",
         "box": {
-         "x": 994,
+         "x": 1066,
          "y": 0,
-         "w": 286,
+         "w": 214,
          "h": 152
         },
         "shape": "rectangle",
@@ -21962,9 +21986,9 @@
         "name": "Field 1",
         "box": {
          "x": 0,
-         "y": 424,
-         "w": 426,
-         "h": 296
+         "y": 152,
+         "w": 1280,
+         "h": 189
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -21973,40 +21997,12 @@
        {
         "kind": "shape",
         "id": "l06s18x008",
-        "name": "Field 2",
-        "box": {
-         "x": 426,
-         "y": 288,
-         "w": 426,
-         "h": 432
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l06s18x009",
-        "name": "Field 3",
-        "box": {
-         "x": 852,
-         "y": 152,
-         "w": 428,
-         "h": 568
-        },
-        "shape": "rectangle",
-        "fill": "navy",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l06s18x010",
         "name": "Words 1",
         "box": {
          "x": 48,
-         "y": 440,
-         "w": 354,
-         "h": 264
+         "y": 187,
+         "w": 1184,
+         "h": 120
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -22022,17 +22018,31 @@
          }
         ],
         "role": "body",
-        "size": 44
+        "size": 56
        },
        {
         "kind": "shape",
-        "id": "l06s18x011",
+        "id": "l06s18x009",
+        "name": "Field 2",
+        "box": {
+         "x": 200,
+         "y": 341,
+         "w": 1080,
+         "h": 190
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l06s18x010",
         "name": "Words 2",
         "box": {
-         "x": 450,
-         "y": 304,
-         "w": 378,
-         "h": 264
+         "x": 224,
+         "y": 342,
+         "w": 1008,
+         "h": 187
         },
         "shape": "rectangle",
         "fill": "blue",
@@ -22048,17 +22058,31 @@
          }
         ],
         "role": "second",
-        "size": 44
+        "size": 56
+       },
+       {
+        "kind": "shape",
+        "id": "l06s18x011",
+        "name": "Field 3",
+        "box": {
+         "x": 400,
+         "y": 531,
+         "w": 880,
+         "h": 189
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
        },
        {
         "kind": "shape",
         "id": "l06s18x012",
         "name": "Words 3",
         "box": {
-         "x": 876,
-         "y": 168,
-         "w": 356,
-         "h": 211
+         "x": 424,
+         "y": 532,
+         "w": 808,
+         "h": 187
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -22073,20 +22097,13 @@
           ]
          }
         ],
-        "size": 44
+        "size": 56
        }
       ],
       "panels": [],
       "narration": {
        "script": "Read the community brief and prepare before you go.\n\nCommunity briefs help you plan invitations, timing, and formats that are appropriate and effective. Preparation increases the likelihood of meaningful participation and reduces the risk of missing key perspectives.\n\nBeing prepared shows respect for participants’ time and knowledge, and helps build trust."
       },
-      "readingOrder": [
-       "l06s18x001",
-       "l06s18x003",
-       "l06s18x010",
-       "l06s18x011",
-       "l06s18x012"
-      ],
       "authorNote": "Storyboard L6-S18 (content, designed).\nVisual: Tip cards row at the top (from L6-S16) with tip 2 highlighted; the short points below in navy on white.\nSource blocks: 16"
      },
      {
@@ -22103,7 +22120,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 996,
+         "w": 1068,
          "h": 112
         },
         "role": "title"
@@ -22113,9 +22130,9 @@
         "id": "l06s19x002",
         "name": "Bar",
         "box": {
-         "x": 994,
+         "x": 1066,
          "y": 0,
-         "w": 286,
+         "w": 214,
          "h": 112
         },
         "shape": "rectangle",
@@ -23689,7 +23706,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
+         "w": 956,
          "h": 152
         },
         "role": "title"
@@ -23699,9 +23716,9 @@
         "id": "l07s06x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
+         "w": 326,
          "h": 152
         },
         "shape": "rectangle",
@@ -24021,7 +24038,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
+         "w": 956,
          "h": 152
         },
         "role": "title"
@@ -24031,9 +24048,9 @@
         "id": "l07s07x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
+         "w": 326,
          "h": 152
         },
         "shape": "rectangle",
@@ -24289,7 +24306,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
+         "w": 956,
          "h": 152
         },
         "role": "title"
@@ -24299,9 +24316,9 @@
         "id": "l07s08x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
+         "w": 326,
          "h": 152
         },
         "shape": "rectangle",
@@ -24600,7 +24617,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
+         "w": 956,
          "h": 208
         },
         "role": "title"
@@ -24610,9 +24627,9 @@
         "id": "l07s09x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
+         "w": 326,
          "h": 208
         },
         "shape": "rectangle",
@@ -24905,7 +24922,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
+         "w": 956,
          "h": 208
         },
         "role": "title"
@@ -24915,9 +24932,9 @@
         "id": "l07s10x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
+         "w": 326,
          "h": 208
         },
         "shape": "rectangle",
@@ -25351,7 +25368,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 940,
+         "w": 1012,
          "h": 112
         },
         "role": "title"
@@ -25361,9 +25378,9 @@
         "id": "l07s13x002",
         "name": "Bar",
         "box": {
-         "x": 938,
+         "x": 1010,
          "y": 0,
-         "w": 342,
+         "w": 270,
          "h": 112
         },
         "shape": "rectangle",
@@ -25540,7 +25557,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 940,
+         "w": 1012,
          "h": 112
         },
         "role": "title"
@@ -25550,9 +25567,9 @@
         "id": "l07s14x002",
         "name": "Bar",
         "box": {
-         "x": 938,
+         "x": 1010,
          "y": 0,
-         "w": 342,
+         "w": 270,
          "h": 112
         },
         "shape": "rectangle",
@@ -25777,7 +25794,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 940,
+         "w": 1012,
          "h": 112
         },
         "role": "title"
@@ -25787,9 +25804,9 @@
         "id": "l07s15x002",
         "name": "Bar",
         "box": {
-         "x": 938,
+         "x": 1010,
          "y": 0,
-         "w": 342,
+         "w": 270,
          "h": 112
         },
         "shape": "rectangle",
@@ -25982,7 +25999,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 940,
+         "w": 1012,
          "h": 112
         },
         "role": "title"
@@ -25992,9 +26009,9 @@
         "id": "l07s16x002",
         "name": "Bar",
         "box": {
-         "x": 938,
+         "x": 1010,
          "y": 0,
-         "w": 342,
+         "w": 270,
          "h": 112
         },
         "shape": "rectangle",
@@ -26348,7 +26365,7 @@
         "box": {
          "x": 0,
          "y": 320,
-         "w": 426,
+         "w": 450,
          "h": 400
         },
         "shape": "rectangle",
@@ -26360,9 +26377,9 @@
         "id": "l07s18x005",
         "name": "Field 2",
         "box": {
-         "x": 426,
+         "x": 450,
          "y": 320,
-         "w": 426,
+         "w": 388,
          "h": 400
         },
         "shape": "rectangle",
@@ -26374,9 +26391,9 @@
         "id": "l07s18x006",
         "name": "Field 3",
         "box": {
-         "x": 852,
+         "x": 838,
          "y": 320,
-         "w": 428,
+         "w": 442,
          "h": 400
         },
         "shape": "rectangle",
@@ -26390,7 +26407,7 @@
         "box": {
          "x": 48,
          "y": 336,
-         "w": 354,
+         "w": 378,
          "h": 97
         },
         "shape": "rectangle",
@@ -26413,9 +26430,9 @@
         "name": "Words 1",
         "box": {
          "x": 48,
-         "y": 409,
-         "w": 354,
-         "h": 244
+         "y": 453,
+         "w": 378,
+         "h": 189
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -26431,17 +26448,17 @@
          }
         ],
         "role": "body",
-        "size": 40
+        "size": 38
        },
        {
         "kind": "shape",
         "id": "l07s18x009",
         "name": "Label 2",
         "box": {
-         "x": 450,
+         "x": 474,
          "y": 336,
-         "w": 378,
-         "h": 97
+         "w": 330,
+         "h": 141
         },
         "shape": "rectangle",
         "fill": "blue",
@@ -26462,10 +26479,10 @@
         "id": "l07s18x010",
         "name": "Words 2",
         "box": {
-         "x": 450,
-         "y": 409,
-         "w": 378,
-         "h": 148
+         "x": 474,
+         "y": 453,
+         "w": 340,
+         "h": 144
         },
         "shape": "rectangle",
         "fill": "blue",
@@ -26481,16 +26498,16 @@
          }
         ],
         "role": "second",
-        "size": 40
+        "size": 38
        },
        {
         "kind": "shape",
         "id": "l07s18x011",
         "name": "Label 3",
         "box": {
-         "x": 876,
+         "x": 862,
          "y": 336,
-         "w": 356,
+         "w": 370,
          "h": 97
         },
         "shape": "rectangle",
@@ -26512,10 +26529,10 @@
         "id": "l07s18x012",
         "name": "Words 3",
         "box": {
-         "x": 876,
-         "y": 409,
-         "w": 356,
-         "h": 196
+         "x": 862,
+         "y": 453,
+         "w": 370,
+         "h": 144
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -26530,7 +26547,7 @@
           ]
          }
         ],
-        "size": 40
+        "size": 38
        }
       ],
       "panels": [],
@@ -26857,7 +26874,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 996,
+         "w": 1068,
          "h": 152
         },
         "role": "title"
@@ -26867,9 +26884,9 @@
         "id": "l07s22x002",
         "name": "Bar",
         "box": {
-         "x": 994,
+         "x": 1066,
          "y": 0,
-         "w": 286,
+         "w": 214,
          "h": 152
         },
         "shape": "rectangle",
@@ -27031,7 +27048,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 996,
+         "w": 1068,
          "h": 152
         },
         "role": "title"
@@ -27041,9 +27058,9 @@
         "id": "l07s23x002",
         "name": "Bar",
         "box": {
-         "x": 994,
+         "x": 1066,
          "y": 0,
-         "w": 286,
+         "w": 214,
          "h": 152
         },
         "shape": "rectangle",
@@ -27259,7 +27276,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 996,
+         "w": 1068,
          "h": 152
         },
         "role": "title"
@@ -27269,9 +27286,9 @@
         "id": "l07s24x002",
         "name": "Bar",
         "box": {
-         "x": 994,
+         "x": 1066,
          "y": 0,
-         "w": 286,
+         "w": 214,
          "h": 152
         },
         "shape": "rectangle",
@@ -31547,7 +31564,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 828,
+         "w": 900,
          "h": 152
         },
         "role": "title"
@@ -31557,9 +31574,9 @@
         "id": "l09s09x002",
         "name": "Bar",
         "box": {
-         "x": 826,
+         "x": 898,
          "y": 0,
-         "w": 454,
+         "w": 382,
          "h": 152
         },
         "shape": "rectangle",
@@ -31959,8 +31976,8 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 828,
-         "h": 208
+         "w": 900,
+         "h": 152
         },
         "role": "title"
        },
@@ -31969,10 +31986,10 @@
         "id": "l09s10x002",
         "name": "Bar",
         "box": {
-         "x": 826,
+         "x": 898,
          "y": 0,
-         "w": 454,
-         "h": 208
+         "w": 382,
+         "h": 152
         },
         "shape": "rectangle",
         "fill": "green",
@@ -31984,7 +32001,7 @@
         "name": "Place",
         "box": {
          "x": 876,
-         "y": 82,
+         "y": 54,
          "w": 324,
          "h": 44
         },
@@ -31997,7 +32014,7 @@
         "name": "Mark 1",
         "box": {
          "x": 876,
-         "y": 82,
+         "y": 54,
          "w": 44,
          "h": 44
         },
@@ -32023,7 +32040,7 @@
         "name": "Mark 2",
         "box": {
          "x": 932,
-         "y": 82,
+         "y": 54,
          "w": 44,
          "h": 44
         },
@@ -32049,7 +32066,7 @@
         "name": "Mark 3",
         "box": {
          "x": 988,
-         "y": 82,
+         "y": 54,
          "w": 44,
          "h": 44
         },
@@ -32075,7 +32092,7 @@
         "name": "Mark 4",
         "box": {
          "x": 1044,
-         "y": 82,
+         "y": 54,
          "w": 44,
          "h": 44
         },
@@ -32102,7 +32119,7 @@
         "name": "Mark 5",
         "box": {
          "x": 1100,
-         "y": 82,
+         "y": 54,
          "w": 44,
          "h": 44
         },
@@ -32129,7 +32146,7 @@
         "name": "Mark 6",
         "box": {
          "x": 1156,
-         "y": 82,
+         "y": 54,
          "w": 44,
          "h": 44
         },
@@ -32156,9 +32173,9 @@
         "name": "Step 4 field",
         "box": {
          "x": 0,
-         "y": 208,
-         "w": 427,
-         "h": 512
+         "y": 152,
+         "w": 392,
+         "h": 568
         },
         "shape": "rectangle",
         "fill": "blue",
@@ -32170,7 +32187,7 @@
         "name": "Step 4",
         "box": {
          "x": 48,
-         "y": 224,
+         "y": 168,
          "w": 264,
          "h": 208
         },
@@ -32196,8 +32213,8 @@
         "name": "Step 4 name",
         "box": {
          "x": 48,
-         "y": 420,
-         "w": 355,
+         "y": 364,
+         "w": 320,
          "h": 196
         },
         "shape": "rectangle",
@@ -32220,10 +32237,10 @@
         "id": "l09s10x013",
         "name": "Step 5 field",
         "box": {
-         "x": 427,
-         "y": 208,
-         "w": 426,
-         "h": 512
+         "x": 392,
+         "y": 152,
+         "w": 376,
+         "h": 568
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -32234,8 +32251,8 @@
         "id": "l09s10x014",
         "name": "Step 5",
         "box": {
-         "x": 451,
-         "y": 224,
+         "x": 416,
+         "y": 168,
          "w": 264,
          "h": 208
         },
@@ -32260,9 +32277,9 @@
         "id": "l09s10x015",
         "name": "Step 5 name",
         "box": {
-         "x": 451,
-         "y": 420,
-         "w": 378,
+         "x": 416,
+         "y": 364,
+         "w": 328,
          "h": 196
         },
         "shape": "rectangle",
@@ -32285,10 +32302,10 @@
         "id": "l09s10x016",
         "name": "Step 6 field",
         "box": {
-         "x": 853,
-         "y": 208,
-         "w": 427,
-         "h": 512
+         "x": 768,
+         "y": 152,
+         "w": 512,
+         "h": 568
         },
         "shape": "rectangle",
         "fill": "light",
@@ -32299,8 +32316,8 @@
         "id": "l09s10x017",
         "name": "Step 6",
         "box": {
-         "x": 877,
-         "y": 224,
+         "x": 792,
+         "y": 168,
          "w": 264,
          "h": 208
         },
@@ -32325,10 +32342,10 @@
         "id": "l09s10x018",
         "name": "Step 6 name",
         "box": {
-         "x": 877,
-         "y": 420,
-         "w": 345,
-         "h": 292
+         "x": 792,
+         "y": 364,
+         "w": 440,
+         "h": 196
         },
         "shape": "rectangle",
         "fill": "light",
@@ -32376,7 +32393,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 828,
+         "w": 900,
          "h": 112
         },
         "role": "title"
@@ -32386,9 +32403,9 @@
         "id": "l09s11x002",
         "name": "Bar",
         "box": {
-         "x": 826,
+         "x": 898,
          "y": 0,
-         "w": 454,
+         "w": 382,
          "h": 112
         },
         "shape": "rectangle",
@@ -33114,7 +33131,7 @@
          "x": 0,
          "y": 112,
          "w": 1280,
-         "h": 136
+         "h": 144
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -33126,8 +33143,8 @@
         "name": "Strategy",
         "box": {
          "x": 48,
-         "y": 128,
-         "w": 284,
+         "y": 132,
+         "w": 320,
          "h": 105
         },
         "shape": "rectangle",
@@ -33151,10 +33168,10 @@
         "id": "l09s13x004",
         "name": "Strategy words",
         "box": {
-         "x": 332,
-         "y": 132,
-         "w": 900,
-         "h": 96
+         "x": 368,
+         "y": 112,
+         "w": 852,
+         "h": 144
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -33168,7 +33185,7 @@
           ]
          }
         ],
-        "size": 36
+        "size": 38
        },
        {
         "kind": "shape",
@@ -33176,9 +33193,9 @@
         "name": "Plan",
         "box": {
          "x": 80,
-         "y": 272,
+         "y": 280,
          "w": 1120,
-         "h": 296
+         "h": 272
         },
         "shape": "rectangle",
         "description": "Actions: phone staff, interpreters, relay routing, notices. In the plan, the owner, the deadline and the resources of each action are still empty."
@@ -33189,9 +33206,9 @@
         "name": "Plan sheet",
         "box": {
          "x": 80,
-         "y": 272,
+         "y": 280,
          "w": 1120,
-         "h": 296
+         "h": 272
         },
         "shape": "rectangle",
         "fill": "white",
@@ -33203,7 +33220,7 @@
         "name": "Plan head",
         "box": {
          "x": 80,
-         "y": 272,
+         "y": 280,
          "w": 1120,
          "h": 76
         },
@@ -33217,7 +33234,7 @@
         "name": "Actions",
         "box": {
          "x": 80,
-         "y": 272,
+         "y": 280,
          "w": 381,
          "h": 76
         },
@@ -33244,7 +33261,7 @@
         "name": "Action 1",
         "box": {
          "x": 108,
-         "y": 356,
+         "y": 361,
          "w": 349,
          "h": 41
         },
@@ -33267,7 +33284,7 @@
         "name": "Action 2",
         "box": {
          "x": 108,
-         "y": 411,
+         "y": 410,
          "w": 349,
          "h": 41
         },
@@ -33290,7 +33307,7 @@
         "name": "Action 3",
         "box": {
          "x": 108,
-         "y": 466,
+         "y": 459,
          "w": 349,
          "h": 41
         },
@@ -33313,7 +33330,7 @@
         "name": "Action 4",
         "box": {
          "x": 108,
-         "y": 521,
+         "y": 508,
          "w": 349,
          "h": 41
         },
@@ -33336,7 +33353,7 @@
         "name": "Owner",
         "box": {
          "x": 461,
-         "y": 272,
+         "y": 280,
          "w": 246,
          "h": 76
         },
@@ -33363,9 +33380,9 @@
         "name": "Missing",
         "box": {
          "x": 481,
-         "y": 358,
+         "y": 366,
          "w": 206,
-         "h": 35
+         "h": 29
         },
         "shape": "rectangle",
         "outline": "navy",
@@ -33378,9 +33395,9 @@
         "name": "Missing",
         "box": {
          "x": 481,
-         "y": 413,
+         "y": 415,
          "w": 206,
-         "h": 35
+         "h": 29
         },
         "shape": "rectangle",
         "outline": "navy",
@@ -33393,9 +33410,9 @@
         "name": "Missing",
         "box": {
          "x": 481,
-         "y": 468,
+         "y": 464,
          "w": 206,
-         "h": 35
+         "h": 29
         },
         "shape": "rectangle",
         "outline": "navy",
@@ -33408,9 +33425,9 @@
         "name": "Missing",
         "box": {
          "x": 481,
-         "y": 523,
+         "y": 513,
          "w": 206,
-         "h": 35
+         "h": 29
         },
         "shape": "rectangle",
         "outline": "navy",
@@ -33423,7 +33440,7 @@
         "name": "Deadline",
         "box": {
          "x": 707,
-         "y": 272,
+         "y": 280,
          "w": 246,
          "h": 76
         },
@@ -33450,9 +33467,9 @@
         "name": "Missing",
         "box": {
          "x": 727,
-         "y": 358,
+         "y": 366,
          "w": 206,
-         "h": 35
+         "h": 29
         },
         "shape": "rectangle",
         "outline": "navy",
@@ -33465,9 +33482,9 @@
         "name": "Missing",
         "box": {
          "x": 727,
-         "y": 413,
+         "y": 415,
          "w": 206,
-         "h": 35
+         "h": 29
         },
         "shape": "rectangle",
         "outline": "navy",
@@ -33480,9 +33497,9 @@
         "name": "Missing",
         "box": {
          "x": 727,
-         "y": 468,
+         "y": 464,
          "w": 206,
-         "h": 35
+         "h": 29
         },
         "shape": "rectangle",
         "outline": "navy",
@@ -33495,9 +33512,9 @@
         "name": "Missing",
         "box": {
          "x": 727,
-         "y": 523,
+         "y": 513,
          "w": 206,
-         "h": 35
+         "h": 29
         },
         "shape": "rectangle",
         "outline": "navy",
@@ -33510,7 +33527,7 @@
         "name": "Resources",
         "box": {
          "x": 954,
-         "y": 272,
+         "y": 280,
          "w": 246,
          "h": 76
         },
@@ -33537,9 +33554,9 @@
         "name": "Missing",
         "box": {
          "x": 974,
-         "y": 358,
+         "y": 366,
          "w": 206,
-         "h": 35
+         "h": 29
         },
         "shape": "rectangle",
         "outline": "navy",
@@ -33552,9 +33569,9 @@
         "name": "Missing",
         "box": {
          "x": 974,
-         "y": 413,
+         "y": 415,
          "w": 206,
-         "h": 35
+         "h": 29
         },
         "shape": "rectangle",
         "outline": "navy",
@@ -33567,9 +33584,9 @@
         "name": "Missing",
         "box": {
          "x": 974,
-         "y": 468,
+         "y": 464,
          "w": 206,
-         "h": 35
+         "h": 29
         },
         "shape": "rectangle",
         "outline": "navy",
@@ -33582,9 +33599,9 @@
         "name": "Missing",
         "box": {
          "x": 974,
-         "y": 523,
+         "y": 513,
          "w": 206,
-         "h": 35
+         "h": 29
         },
         "shape": "rectangle",
         "outline": "navy",
@@ -33597,7 +33614,7 @@
         "name": "Line",
         "box": {
          "x": 80,
-         "y": 402,
+         "y": 404,
          "w": 1120,
          "h": 2
         },
@@ -33610,7 +33627,7 @@
         "name": "Line",
         "box": {
          "x": 80,
-         "y": 457,
+         "y": 453,
          "w": 1120,
          "h": 2
         },
@@ -33623,7 +33640,7 @@
         "name": "Line",
         "box": {
          "x": 80,
-         "y": 512,
+         "y": 502,
          "w": 1120,
          "h": 2
         },
@@ -33636,9 +33653,9 @@
         "name": "Question field",
         "box": {
          "x": 0,
-         "y": 592,
+         "y": 576,
          "w": 1280,
-         "h": 128
+         "h": 144
         },
         "shape": "rectangle",
         "fill": "blue",
@@ -33647,12 +33664,36 @@
        {
         "kind": "shape",
         "id": "l09s13x032",
-        "name": "Question",
+        "name": "Who asks",
         "box": {
          "x": 48,
-         "y": 596,
-         "w": 1184,
-         "h": 120
+         "y": 580,
+         "w": 320,
+         "h": 136
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "County services supervisor"
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "shape",
+        "id": "l09s13x033",
+        "name": "Question",
+        "box": {
+         "x": 368,
+         "y": 597,
+         "w": 864,
+         "h": 103
         },
         "shape": "rectangle",
         "fill": "blue",
@@ -33667,7 +33708,7 @@
           ]
          }
         ],
-        "size": 56
+        "size": 42
        }
       ],
       "panels": [],
@@ -36387,7 +36428,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
+         "w": 956,
          "h": 112
         },
         "role": "title"
@@ -36397,9 +36438,9 @@
         "id": "l10s10x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
+         "w": 326,
          "h": 112
         },
         "shape": "rectangle",
@@ -36733,8 +36774,8 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
-         "h": 152
+         "w": 956,
+         "h": 112
         },
         "role": "title"
        },
@@ -36743,10 +36784,10 @@
         "id": "l10s11x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
-         "h": 152
+         "w": 326,
+         "h": 112
         },
         "shape": "rectangle",
         "fill": "green",
@@ -36758,7 +36799,7 @@
         "name": "Place",
         "box": {
          "x": 932,
-         "y": 54,
+         "y": 34,
          "w": 268,
          "h": 44
         },
@@ -36771,7 +36812,7 @@
         "name": "Mark 1",
         "box": {
          "x": 932,
-         "y": 54,
+         "y": 34,
          "w": 44,
          "h": 44
         },
@@ -36797,7 +36838,7 @@
         "name": "Mark 2",
         "box": {
          "x": 988,
-         "y": 54,
+         "y": 34,
          "w": 44,
          "h": 44
         },
@@ -36823,7 +36864,7 @@
         "name": "Mark 3",
         "box": {
          "x": 1044,
-         "y": 54,
+         "y": 34,
          "w": 44,
          "h": 44
         },
@@ -36850,7 +36891,7 @@
         "name": "Mark 4",
         "box": {
          "x": 1100,
-         "y": 54,
+         "y": 34,
          "w": 44,
          "h": 44
         },
@@ -36877,7 +36918,7 @@
         "name": "Mark 5",
         "box": {
          "x": 1156,
-         "y": 54,
+         "y": 34,
          "w": 44,
          "h": 44
         },
@@ -36905,9 +36946,9 @@
         "name": "Step 3 field",
         "box": {
          "x": 0,
-         "y": 152,
+         "y": 112,
          "w": 1280,
-         "h": 284
+         "h": 304
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -36919,7 +36960,7 @@
         "name": "Step 3",
         "box": {
          "x": 48,
-         "y": 156,
+         "y": 126,
          "w": 240,
          "h": 277
         },
@@ -36945,7 +36986,7 @@
         "name": "Step 3 name",
         "box": {
          "x": 272,
-         "y": 170,
+         "y": 140,
          "w": 960,
          "h": 249
         },
@@ -36978,9 +37019,9 @@
         "name": "Step 4 field",
         "box": {
          "x": 0,
-         "y": 436,
+         "y": 416,
          "w": 1280,
-         "h": 284
+         "h": 304
         },
         "shape": "rectangle",
         "fill": "light",
@@ -36992,7 +37033,7 @@
         "name": "Step 4",
         "box": {
          "x": 48,
-         "y": 440,
+         "y": 430,
          "w": 240,
          "h": 277
         },
@@ -37018,7 +37059,7 @@
         "name": "Step 4 name",
         "box": {
          "x": 272,
-         "y": 454,
+         "y": 444,
          "w": 936,
          "h": 249
         },
@@ -37066,7 +37107,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
+         "w": 956,
          "h": 112
         },
         "role": "title"
@@ -37076,9 +37117,9 @@
         "id": "l10s12x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
+         "w": 326,
          "h": 112
         },
         "shape": "rectangle",
@@ -37883,7 +37924,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 996,
+         "w": 1068,
          "h": 152
         },
         "role": "title"
@@ -37893,9 +37934,9 @@
         "id": "l10s17x002",
         "name": "Bar",
         "box": {
-         "x": 994,
+         "x": 1066,
          "y": 0,
-         "w": 286,
+         "w": 214,
          "h": 152
         },
         "shape": "rectangle",
@@ -38057,7 +38098,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 996,
+         "w": 1068,
          "h": 152
         },
         "role": "title"
@@ -38067,9 +38108,9 @@
         "id": "l10s18x002",
         "name": "Bar",
         "box": {
-         "x": 994,
+         "x": 1066,
          "y": 0,
-         "w": 286,
+         "w": 214,
          "h": 152
         },
         "shape": "rectangle",
@@ -38247,7 +38288,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 996,
+         "w": 1068,
          "h": 112
         },
         "role": "title"
@@ -38257,9 +38298,9 @@
         "id": "l10s19x002",
         "name": "Bar",
         "box": {
-         "x": 994,
+         "x": 1066,
          "y": 0,
-         "w": 286,
+         "w": 214,
          "h": 112
         },
         "shape": "rectangle",
@@ -39438,7 +39479,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
+         "w": 956,
          "h": 112
         },
         "role": "title"
@@ -39448,9 +39489,9 @@
         "id": "l11s06x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
+         "w": 326,
          "h": 112
         },
         "shape": "rectangle",
@@ -39745,7 +39786,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
+         "w": 956,
          "h": 112
         },
         "role": "title"
@@ -39755,9 +39796,9 @@
         "id": "l11s07x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
+         "w": 326,
          "h": 112
         },
         "shape": "rectangle",
@@ -40161,7 +40202,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
+         "w": 956,
          "h": 112
         },
         "role": "title"
@@ -40171,9 +40212,9 @@
         "id": "l11s08x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
+         "w": 326,
          "h": 112
         },
         "shape": "rectangle",
@@ -40406,7 +40447,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
+         "w": 956,
          "h": 208
         },
         "role": "title"
@@ -40416,9 +40457,9 @@
         "id": "l11s09x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
+         "w": 326,
          "h": 208
         },
         "shape": "rectangle",
@@ -40628,7 +40669,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
+         "w": 956,
          "h": 152
         },
         "role": "title"
@@ -40638,9 +40679,9 @@
         "id": "l11s10x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
+         "w": 326,
          "h": 152
         },
         "shape": "rectangle",
@@ -41067,7 +41108,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
+         "w": 956,
          "h": 112
         },
         "role": "title"
@@ -41077,9 +41118,9 @@
         "id": "l11s13x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
+         "w": 326,
          "h": 112
         },
         "shape": "rectangle",
@@ -41646,7 +41687,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
+         "w": 956,
          "h": 112
         },
         "role": "title"
@@ -41656,9 +41697,9 @@
         "id": "l11s14x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
+         "w": 326,
          "h": 112
         },
         "shape": "rectangle",
@@ -41906,7 +41947,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
+         "w": 956,
          "h": 112
         },
         "role": "title"
@@ -41916,9 +41957,9 @@
         "id": "l11s15x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
+         "w": 326,
          "h": 112
         },
         "shape": "rectangle",
@@ -42257,7 +42298,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
+         "w": 956,
          "h": 112
         },
         "role": "title"
@@ -42267,9 +42308,9 @@
         "id": "l11s16x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
+         "w": 326,
          "h": 112
         },
         "shape": "rectangle",
@@ -42609,7 +42650,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
+         "w": 956,
          "h": 112
         },
         "role": "title"
@@ -42619,9 +42660,9 @@
         "id": "l11s17x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
+         "w": 326,
          "h": 112
         },
         "shape": "rectangle",
@@ -43178,7 +43219,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 884,
+         "w": 956,
          "h": 112
         },
         "role": "title"
@@ -43188,9 +43229,9 @@
         "id": "l11s18x002",
         "name": "Bar",
         "box": {
-         "x": 882,
+         "x": 954,
          "y": 0,
-         "w": 398,
+         "w": 326,
          "h": 112
         },
         "shape": "rectangle",
@@ -43347,7 +43388,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 720,
+         "w": 600,
          "h": 608
         },
         "shape": "rectangle",
@@ -43361,7 +43402,7 @@
         "box": {
          "x": 48,
          "y": 112,
-         "w": 648,
+         "w": 528,
          "h": 608
         },
         "shape": "rectangle",
@@ -43393,7 +43434,7 @@
          }
         ],
         "role": "second",
-        "size": 52,
+        "size": 44,
         "ruled": true
        },
        {
@@ -43401,9 +43442,9 @@
         "id": "l11s18x011",
         "name": "Key field",
         "box": {
-         "x": 720,
+         "x": 600,
          "y": 112,
-         "w": 560,
+         "w": 680,
          "h": 608
         },
         "shape": "rectangle",
@@ -43415,10 +43456,10 @@
         "id": "l11s18x012",
         "name": "Key point",
         "box": {
-         "x": 776,
-         "y": 262,
-         "w": 424,
-         "h": 325
+         "x": 656,
+         "y": 346,
+         "w": 544,
+         "h": 148
         },
         "paragraphs": [
          {
@@ -43432,7 +43473,7 @@
          }
         ],
         "role": "body",
-        "size": 72
+        "size": 60
        }
       ],
       "panels": [],
@@ -43677,12 +43718,12 @@
        {
         "kind": "shape",
         "id": "l11s22x002",
-        "name": "Field 1",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 456,
-         "h": 608
+         "w": 1280,
+         "h": 202
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -43691,40 +43732,12 @@
        {
         "kind": "shape",
         "id": "l11s22x003",
-        "name": "Field 2",
-        "box": {
-         "x": 456,
-         "y": 112,
-         "w": 416,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l11s22x004",
-        "name": "Field 3",
-        "box": {
-         "x": 872,
-         "y": 112,
-         "w": 408,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l11s22x005",
         "name": "Words 1",
         "box": {
          "x": 48,
-         "y": 294,
-         "w": 384,
-         "h": 244
+         "y": 125,
+         "w": 1184,
+         "h": 177
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -43740,20 +43753,34 @@
          }
         ],
         "role": "body",
-        "size": 40
+        "size": 52
        },
        {
         "kind": "shape",
-        "id": "l11s22x006",
-        "name": "Words 2",
+        "id": "l11s22x004",
+        "name": "Band 2",
         "box": {
-         "x": 480,
-         "y": 294,
-         "w": 358,
-         "h": 244
+         "x": 0,
+         "y": 314,
+         "w": 1280,
+         "h": 202
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l11s22x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 358,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -43766,20 +43793,34 @@
          }
         ],
         "role": "second",
-        "size": 40
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l11s22x006",
+        "name": "Band 3",
+        "box": {
+         "x": 0,
+         "y": 516,
+         "w": 1280,
+         "h": 204
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "stroke": 1
        },
        {
         "kind": "shape",
         "id": "l11s22x007",
         "name": "Words 3",
         "box": {
-         "x": 896,
-         "y": 294,
-         "w": 336,
-         "h": 244
+         "x": 48,
+         "y": 561,
+         "w": 1184,
+         "h": 115
         },
         "shape": "rectangle",
-        "fill": "light",
+        "fill": "blue",
         "paragraphs": [
          {
           "style": "body",
@@ -43791,7 +43832,7 @@
           ]
          }
         ],
-        "size": 40
+        "size": 52
        }
       ],
       "panels": [],
@@ -45180,7 +45221,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 996,
+         "w": 1068,
          "h": 112
         },
         "role": "title"
@@ -45190,9 +45231,9 @@
         "id": "l12s08x002",
         "name": "Bar",
         "box": {
-         "x": 994,
+         "x": 1066,
          "y": 0,
-         "w": 286,
+         "w": 214,
          "h": 112
         },
         "shape": "rectangle",
@@ -45936,7 +45977,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 996,
+         "w": 1068,
          "h": 112
         },
         "role": "title"
@@ -45946,9 +45987,9 @@
         "id": "l12s09x002",
         "name": "Bar",
         "box": {
-         "x": 994,
+         "x": 1066,
          "y": 0,
-         "w": 286,
+         "w": 214,
          "h": 112
         },
         "shape": "rectangle",
@@ -46130,7 +46171,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 996,
+         "w": 1068,
          "h": 112
         },
         "role": "title"
@@ -46140,9 +46181,9 @@
         "id": "l12s10x002",
         "name": "Bar",
         "box": {
-         "x": 994,
+         "x": 1066,
          "y": 0,
-         "w": 286,
+         "w": 214,
          "h": 112
         },
         "shape": "rectangle",
@@ -48312,7 +48353,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 828,
+         "w": 900,
          "h": 112
         },
         "role": "title"
@@ -48322,9 +48363,9 @@
         "id": "l13s07x002",
         "name": "Bar",
         "box": {
-         "x": 826,
+         "x": 898,
          "y": 0,
-         "w": 454,
+         "w": 382,
          "h": 112
         },
         "shape": "rectangle",
@@ -48735,7 +48776,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 828,
+         "w": 900,
          "h": 112
         },
         "role": "title"
@@ -48745,9 +48786,9 @@
         "id": "l13s08x002",
         "name": "Bar",
         "box": {
-         "x": 826,
+         "x": 898,
          "y": 0,
-         "w": 454,
+         "w": 382,
          "h": 112
         },
         "shape": "rectangle",
@@ -49175,7 +49216,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 828,
+         "w": 900,
          "h": 152
         },
         "role": "title"
@@ -49185,9 +49226,9 @@
         "id": "l13s09x002",
         "name": "Bar",
         "box": {
-         "x": 826,
+         "x": 898,
          "y": 0,
-         "w": 454,
+         "w": 382,
          "h": 152
         },
         "shape": "rectangle",
@@ -49471,7 +49512,7 @@
         "box": {
          "x": 0,
          "y": 0,
-         "w": 828,
+         "w": 900,
          "h": 152
         },
         "role": "title"
@@ -49481,9 +49522,9 @@
         "id": "l13s10x002",
         "name": "Bar",
         "box": {
-         "x": 826,
+         "x": 898,
          "y": 0,
-         "w": 454,
+         "w": 382,
          "h": 152
         },
         "shape": "rectangle",
@@ -50322,12 +50363,12 @@
        {
         "kind": "shape",
         "id": "l13s15x002",
-        "name": "Field 1",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 152,
-         "w": 456,
-         "h": 568
+         "w": 1280,
+         "h": 189
         },
         "shape": "rectangle",
         "fill": "blue",
@@ -50336,40 +50377,12 @@
        {
         "kind": "shape",
         "id": "l13s15x003",
-        "name": "Field 2",
-        "box": {
-         "x": 456,
-         "y": 152,
-         "w": 416,
-         "h": 568
-        },
-        "shape": "rectangle",
-        "fill": "navy",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l13s15x004",
-        "name": "Field 3",
-        "box": {
-         "x": 872,
-         "y": 152,
-         "w": 408,
-         "h": 568
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l13s15x005",
         "name": "Words 1",
         "box": {
          "x": 48,
-         "y": 304,
-         "w": 384,
-         "h": 264
+         "y": 189,
+         "w": 1184,
+         "h": 115
         },
         "shape": "rectangle",
         "fill": "blue",
@@ -50385,17 +50398,31 @@
          }
         ],
         "role": "body",
-        "size": 44
+        "size": 52
        },
        {
         "kind": "shape",
-        "id": "l13s15x006",
+        "id": "l13s15x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 341,
+         "w": 1280,
+         "h": 189
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l13s15x005",
         "name": "Words 2",
         "box": {
-         "x": 480,
-         "y": 331,
-         "w": 368,
-         "h": 211
+         "x": 48,
+         "y": 378,
+         "w": 1184,
+         "h": 115
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -50411,17 +50438,31 @@
          }
         ],
         "role": "second",
-        "size": 44
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l13s15x006",
+        "name": "Band 3",
+        "box": {
+         "x": 0,
+         "y": 530,
+         "w": 1280,
+         "h": 190
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
        },
        {
         "kind": "shape",
         "id": "l13s15x007",
         "name": "Words 3",
         "box": {
-         "x": 896,
-         "y": 304,
-         "w": 331,
-         "h": 264
+         "x": 48,
+         "y": 568,
+         "w": 1184,
+         "h": 115
         },
         "shape": "rectangle",
         "fill": "light",
@@ -50436,19 +50477,13 @@
           ]
          }
         ],
-        "size": 44
+        "size": 52
        }
       ],
       "panels": [],
       "narration": {
        "script": "Continuous improvement is essential for effective equity work. Here are some practical tips to help you learn from experience and strengthen your processes over time. End with a Plain Conclusion and Its Limits. Be honest about what’s known and what’s still uncertain. This builds trust and helps guide future work by making it clear where attention is needed next. Take Formal Paths When Needed. Sometimes the best outcome of the Toolkit is to escalate to formal civil rights, Tribal consultation, or labor relations processes. Recognize when these are required and act accordingly. Build Learning into Your Process. Document what went wrong and update your templates or checklists. This helps prevent future misses and strengthens your equity work over time."
       },
-      "readingOrder": [
-       "l13s15x001",
-       "l13s15x005",
-       "l13s15x006",
-       "l13s15x007"
-      ],
       "authorNote": "Storyboard L13-S15 (content, designed).\nVisual: Layout: three tip cards side by side on a white background, each with a small icon (a page, a signpost, a checklist) and its title in navy; each card highlights as it is spoken.\nNote: Rise block 20 accordion; every tip is shown and spoken.\nSource blocks: 19, 20"
      },
      {
@@ -50704,9 +50739,9 @@
         "name": "The Toolkit",
         "box": {
          "x": 80,
-         "y": 172,
+         "y": 168,
          "w": 1120,
-         "h": 96
+         "h": 104
         },
         "shape": "rectangle",
         "description": "Preparation and steps 1 to 6 in a row, joined by one line."
@@ -50718,7 +50753,7 @@
         "box": {
          "x": 368,
          "y": 217,
-         "w": 736,
+         "w": 728,
          "h": 6
         },
         "shape": "line",
@@ -50730,9 +50765,9 @@
         "name": "Preparation",
         "box": {
          "x": 80,
-         "y": 172,
+         "y": 168,
          "w": 288,
-         "h": 96
+         "h": 104
         },
         "shape": "rounded",
         "paragraphs": [
@@ -50756,10 +50791,10 @@
         "id": "l14s02x005",
         "name": "Step 1",
         "box": {
-         "x": 411,
-         "y": 172,
-         "w": 96,
-         "h": 96
+         "x": 403,
+         "y": 168,
+         "w": 104,
+         "h": 104
         },
         "shape": "circle",
         "paragraphs": [
@@ -50783,10 +50818,10 @@
         "id": "l14s02x006",
         "name": "Step 2",
         "box": {
-         "x": 549,
-         "y": 172,
-         "w": 96,
-         "h": 96
+         "x": 541,
+         "y": 168,
+         "w": 104,
+         "h": 104
         },
         "shape": "circle",
         "paragraphs": [
@@ -50810,10 +50845,10 @@
         "id": "l14s02x007",
         "name": "Step 3",
         "box": {
-         "x": 688,
-         "y": 172,
-         "w": 96,
-         "h": 96
+         "x": 680,
+         "y": 168,
+         "w": 104,
+         "h": 104
         },
         "shape": "circle",
         "paragraphs": [
@@ -50837,10 +50872,10 @@
         "id": "l14s02x008",
         "name": "Step 4",
         "box": {
-         "x": 827,
-         "y": 172,
-         "w": 96,
-         "h": 96
+         "x": 819,
+         "y": 168,
+         "w": 104,
+         "h": 104
         },
         "shape": "circle",
         "paragraphs": [
@@ -50864,10 +50899,10 @@
         "id": "l14s02x009",
         "name": "Step 5",
         "box": {
-         "x": 965,
-         "y": 172,
-         "w": 96,
-         "h": 96
+         "x": 957,
+         "y": 168,
+         "w": 104,
+         "h": 104
         },
         "shape": "circle",
         "paragraphs": [
@@ -50891,10 +50926,10 @@
         "id": "l14s02x010",
         "name": "Step 6",
         "box": {
-         "x": 1104,
-         "y": 172,
-         "w": 96,
-         "h": 96
+         "x": 1096,
+         "y": 168,
+         "w": 104,
+         "h": 104
         },
         "shape": "circle",
         "paragraphs": [
