@@ -160,6 +160,20 @@ course: under its own id when no course there has it, listed or deleted, and und
 read in the main process. The files it holds are written first and the course last, so a stop part-way never leaves a
 course without its files. A course may name the player's own kit files (`SLIDE_KIT`) and no other path.
 
+`"Slide Builder.exe" --add-course-file <file> <result folder>` does the same with nothing shown, so a course can be in
+someone's list before they first open the program (`desktop/slides/main/add-course-file.ts`). It is run as that
+person: the course goes into the courses folder their own settings name, or `Documents\Slide Builder`.
+
+- `<result folder>/add-course-file.json` says what happened: `{ "added": true, "title", "id", "notes" }`, or
+  `{ "added": false, "problem" }` with the reason in a sentence. The folder is made if it is not there. Until the
+  end, that file says the program did not finish, so a result from an earlier time is never read as this one's.
+- The program ends with code 0 when the course was added, 1 when it was not, and 2, with no result, when no file or no
+  folder is named or the folder cannot be written in. PowerShell does not wait for a program of this kind unless it
+  is asked to: `Start-Process -Wait -PassThru`, then `ExitCode`.
+- While Slide Builder is open the course is not added, and the open window is left as it is. Someone who starts the
+  program in the moment a course is being added gets no window, and has to start it again.
+- A file that is added twice is there twice, as it is when a person opens it twice.
+
 `desktop/slides/main/publish.ts` publishes a course as it is kept, and saves one of a version's packages, or the
 course as a course file, where the person chooses. All of it runs in the main process, with Node's compression, so the
 packages are the website's byte for byte. It keeps to this order:

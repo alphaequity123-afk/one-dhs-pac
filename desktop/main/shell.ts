@@ -59,7 +59,13 @@ export type Link = {
   idle(): Promise<void>;
   stop(): Promise<void>;
 };
-export type Program = {
+/**
+ * What the command line asks a program to do with no window: words for what is wrong with the command, or the work,
+ * which gives back the code the program ends with. `open` gives the main process's side of the program's bridge once
+ * the courses folder is this run's to use, and nothing when another copy of the program is open.
+ */
+export type Quiet<Made> = { problem: string } | { work(open: () => Promise<Made | undefined>): Promise<number> };
+export type Program<Made extends Link = Link> = {
   /** The program's name: its window's title, its folder in Documents, and what its words call it. */
   name: string;
   /** The scheme of its own address, <scheme>://app. */
@@ -69,7 +75,7 @@ export type Program = {
   channel: string;
   events: string;
   /** Builds the main process's side of its bridge. */
-  bridge(deps: ShellDeps): Link;
+  bridge(deps: ShellDeps): Made;
   /** Answers a request to its address (its scheme.ts). */
   respond(request: Request, places: { app: string; kept(course: string, file: string): string | undefined | Promise<string | undefined>; chosen(token: string): { path: string; name: string } | undefined }): Promise<Response>;
   /** Whether its window, or a frame in it, may go to an address (its scheme.ts). */
@@ -80,6 +86,8 @@ export type Program = {
   courseFiles: Offered;
   /** Its check of itself: the page that runs the first part, the name that part has on the page, and the look at the disk afterwards. */
   selfCheck: { page: string; run: string; onDisk(places: Places, page: PageResult): Step[] };
+  /** What the command line asks it to do with no window, for a program that takes such a command. */
+  quiet?(argv: readonly string[]): Quiet<Made> | undefined;
 };
 
 /**
@@ -89,7 +97,7 @@ export type Program = {
  * main process as it was written, line for line, with the program's own names handed in: a change to it can be read
  * against what it was.
  */
-export function run(program: Program) {
+export function run<Made extends Link>(program: Program<Made>) {
 const ORIGIN = `${program.scheme}://app`;
 const payload = join(__dirname, "app");
 const ours = (address: string) => address.startsWith(`${ORIGIN}/`) || address.startsWith(`blob:${ORIGIN}/`) || address === "about:blank" || address === "about:srcdoc";
@@ -165,16 +173,22 @@ function endSelfCheck(checking: Checking, steps: Step[], outbound: number): neve
   return process.exit(report.passed && written ? 0 : 1);
 }
 
+/** A command the program takes with no window, if this is one. It says so to a copy that is already open, which leaves its own window as it is. */
+const quiet = asked ? undefined : program.quiet?.(process.argv);
+const isQuiet = (told: unknown) => Boolean(told) && (told as { quiet?: unknown }).quiet === true;
+
 if (asked && "problem" in asked) { console.error(asked.problem); app.exit(2); }
 else if (check && check.ready.result === "fail") endSelfCheck(check, [check.ready], 0);
+else if (quiet && "problem" in quiet) { console.error(quiet.problem); app.exit(2); }
+else if (quiet) void quiet.work(async () => app.requestSingleInstanceLock({ quiet: true }) ? app.whenReady().then(start) : undefined).then(code => app.exit(code), () => app.exit(1));
 // A second start shows the window that is already open, so one folder of courses is never open twice.
 else if (!app.requestSingleInstanceLock()) app.quit(); else {
-  app.on("second-instance", () => { if (window) { if (window.isMinimized()) window.restore(); window.show(); window.focus(); } });
+  app.on("second-instance", (_event, _argv, _from, told) => { if (window && !isQuiet(told)) { if (window.isMinimized()) window.restore(); window.show(); window.focus(); } });
   placeDictionaries();
   void app.whenReady().then(start);
 }
 
-async function start() {
+async function start(): Promise<Made | undefined> {
   // The self-check's record of the engine's own network use starts before anything else does.
   const recording = check ? await netLog.startLogging(check.places.record, { captureMode: "default" }).then(() => true, () => false) : false;
   // Names are never looked up over a secure channel to a public name service, nor by the engine's own resolver. The
@@ -213,8 +227,8 @@ async function start() {
     about: { name: app.getName(), version: app.getVersion(), parts: [`Electron ${process.versions.electron}`, `Chromium ${process.versions.chrome}`] },
     closeReady: finishClosing,
     closeHeld: holdOpen,
-    // A self-check shows nothing, so a call that would open one of the system's windows is refused instead.
-    windows: check ? { save: unseen, folder: unseen, open: unseen, show: unseen } : {
+    // A self-check shows nothing, nor does a command with no window, so a call that would open one of the system's windows is refused instead.
+    windows: check || quiet ? { save: unseen, folder: unseen, open: unseen, show: unseen } : {
       async save(name) {
         const { title, offered } = program.saveWindow(name);
         const result = await dialog.showSaveDialog(window!, { title, defaultPath: join(app.getPath("documents"), name), filters: offered, properties: ["showOverwriteConfirmation", "createDirectory"] });
@@ -231,6 +245,9 @@ async function start() {
       async show(folder) { mkdirSync(folder, { recursive: true }); const failed = await shell.openPath(folder); if (failed) throw new Error("The folder could not be opened."); },
     },
   });
+
+  // A command with no window needs the courses folder and nothing more: no session, no page and no menu.
+  if (quiet) return link;
 
   // The session: the application's own address and nothing else, no permission beyond the clipboard, no downloads.
   const here = session.defaultSession;
@@ -345,7 +362,7 @@ async function start() {
     { label: "&Help", submenu: [{ label: `&About ${app.getName()}`, click: () => send({ type: "about" }) }] },
   ];
   Menu.setApplicationMenu(check ? null : Menu.buildFromTemplate(menu));
-  if (!check) { await own.loadURL(`${ORIGIN}/`); return; }
+  if (!check) { await own.loadURL(`${ORIGIN}/`); return undefined; }
 
   // The self-check: the page writes and publishes a course with the builder's own code, and the disk is then looked at from here.
   const checking = check, steps: Step[] = [checking.ready];

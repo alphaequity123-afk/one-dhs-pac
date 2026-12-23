@@ -14,6 +14,7 @@ import type { PageResult, Step } from "../../shared/self-check";
 import { run, type Offered } from "../../main/shell";
 import type { Places } from "../../main/self-check";
 import { CALLS, CHANNEL, EVENTS, FOLDER_NAME, SCHEME, type SlideFileKind } from "../shared/bridge";
+import { addAsked, addWithNoWindow } from "./add-course-file";
 import { bridge } from "./bridge";
 import { courseBuilderPlaces } from "./program";
 import { mayShow, respond } from "./scheme";
@@ -65,4 +66,6 @@ run({
   // The check Slide Builder makes of itself is not written yet (its page is slides/renderer/self-check.ts): until it
   // is, the check says so and does not pass.
   selfCheck: { page: "self-check.html", run: "slideBuilderSelfCheck", onDisk: (_places: Places, _page: PageResult): Step[] => [] },
+  // --add-course-file: a course is put in the person's list, and nothing is shown.
+  quiet: argv => { const asked = addAsked(argv); return asked && ("problem" in asked ? asked : { work: open => addWithNoWindow(asked, open) }); },
 });
