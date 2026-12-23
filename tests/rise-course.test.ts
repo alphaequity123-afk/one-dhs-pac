@@ -462,7 +462,7 @@ describe("sorting: a card goes on a pile by the pile's button or by dragging it 
         const next = step(block.cards, at, card.pile);
         if (k === block.cards.length - 1) expect(next, title).toEqual({ right: true, at: at + 1, done: true, said: "", heard: "" });
         // A screen reader at the pile buttons hears the next card's words, which are already on the screen.
-        else expect(next, title).toEqual({ right: true, at: at + 1, done: false, said: "Sorted.", heard: `Card ${k + 2} of ${block.cards.length}: ${unmarked(block.cards[k + 1].text)}` });
+        else expect(next, title).toEqual({ right: true, at: at + 1, done: false, said: "Sorted.", heard: unmarked(block.cards[k + 1].text) });
         at = next.at;
       }
     }
@@ -472,7 +472,9 @@ describe("sorting: a card goes on a pile by the pile's button or by dragging it 
     for (const { title, block, html } of sorts) {
       for (const [k, pile] of block.piles.entries()) expect(html, title).toContain(`<button data-pile="${k}"><span class="rz-hidden">Put in </span>${pile}</button>`);
       expect(html).toContain('<div class="rz-piles" role="group" aria-label="Piles">');
-      expect(html).toContain('<div class="rz-deck"><div class="rz-drag"><p class="rz-count"></p><p class="rz-card-text" tabindex="-1"></p></div>');
+      // No card count on screen or for a screen reader (program owner, 2026-12-23: no numbering in any course).
+      expect(html).toContain('<div class="rz-deck"><div class="rz-drag"><p class="rz-card-text" tabindex="-1"></p></div>');
+      expect(html).not.toContain("rz-count");
       expect(html).toContain('<p class="rz-said" role="status"></p>');
     }
     // A status line hidden with display: none while empty is not in the accessibility tree, and the message that
@@ -625,7 +627,7 @@ describe("sorting: a card goes on a pile by the pile's button or by dragging it 
     expect(byDrag.captured.size).toBe(0);
     byButton.player.riseSortChoose(byButton.box, 0);
     expect(byDrag.said.innerHTML).toBe(byButton.said.innerHTML);
-    expect(byDrag.said.innerHTML).toBe('Sorted.<span class="rz-hidden"> Card 2 of 5: Each action has a responsible role and a deadline.</span>');
+    expect(byDrag.said.innerHTML).toBe('Sorted.<span class="rz-hidden"> Each action has a responsible role and a deadline.</span>');
     // Card 2 belongs in "Real plan": let go over the other pile, it comes back with the button's words.
     byDrag.drag(90, 380);
     byButton.player.riseSortChoose(byButton.box, 0);
@@ -777,7 +779,8 @@ describe("a lesson page and the cover, as rise.ts draws them", () => {
         expect(dots[0]).toBe('<button data-go="0" aria-current="step">Intro</button>');
         expect(dots.at(-1)).toBe(`<button data-go="${block.steps.length + 1}" >Summary</button>`);
         for (const [k, dot] of dots.slice(1, -1).entries()) {
-          expect(dot).toMatch(new RegExp(`^<button data-go="${k + 1}" aria-label="Step ${k + 1} of ${block.steps.length}: [^"]+" >${k + 1}</button>$`));
+          expect(dot).toMatch(new RegExp(`^<button data-go="${k + 1}" aria-label="[^"]+" >${k + 1}</button>$`));
+          expect(dot).not.toMatch(/ of \d/);
         }
       }
     }

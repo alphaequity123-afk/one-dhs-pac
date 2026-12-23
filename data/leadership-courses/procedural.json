@@ -1,0 +1,330 @@
+{
+  "slug": "procedural",
+  "short": "procedural leadership",
+  "hook": "At DHS, procedure protects people, so it pays to know which rules protect the public and which ones only protect the routine.",
+  "objectives": {
+    "see": [
+      "Spot procedural leadership in daily work",
+      "Know when rules protect fairness",
+      "Question rules that screen people out"
+    ],
+    "say": "In this short course, we'll look at what procedural leadership is and how it feels to the people around you. You'll see where clear rules protect fairness, and where they can shut people out. Then you'll practice with an example from your own role."
+  },
+  "brief": {
+    "title": "Leading through rules and process",
+    "see": [
+      "Authority lives in written rules, not the person",
+      "The leader follows the rules too"
+    ],
+    "say": "Procedural leadership puts authority in written rules, statutes, procedures and the formal chain of command. It does not rest on the leader's personality or preferences. The leader acts as a steward of the system and is bound by the same rules as everyone else. The goal is fairness and continuity. Work should run the same way, with a clear record, no matter who holds the title."
+  },
+  "notice": {
+    "title": "Policy first and on the record",
+    "see": [
+      "Checks the policy first when questions arise",
+      "Documents decisions so they hold up"
+    ],
+    "say": "Two habits stand out. When a question or exception comes up, the leader first checks the statute, the rule or the written procedure. And decisions get written down, so they can stand up to an audit, an appeal or a legal review. You may also notice clear role boundaries, the same steps for everyone, and careful, formal change."
+  },
+  "staff": {
+    "title": "How it feels to staff",
+    "see": [
+      "Consistent rules protect against favoritism",
+      "Rigid rules can turn people into case numbers"
+    ],
+    "say": "For many staff, this style feels steady and fair. Everyone knows the steps, and nobody gets special treatment because of who they know. Expectations are clear, and communication stays formal and on the record. The trouble starts when rules stop bending to real lives. Staff can feel they spend more time proving compliance than helping people. And the people we serve can start to feel like case numbers."
+  },
+  "helps": {
+    "title": "Where it helps most",
+    "see": [
+      "Same situation, same fair decision",
+      "Locks a better practice into everyday work"
+    ],
+    "say": "In a state human services agency, this style is often essential. When public dollars or legal protections are at stake, improvising is risky. Clear procedures mean two people in the same situation get the same fair decision. They also keep knowledge from walking out the door when someone retires. Use it on purpose after you find a better, fairer way to serve people. Procedure is how that improvement becomes the new normal."
+  },
+  "fallsShort": {
+    "title": "Where it falls short",
+    "see": [
+      "Real lives rarely fit pre-written boxes",
+      "The rule can outrank its purpose"
+    ],
+    "say": "The main weakness is rigidity. Real lives and changing needs rarely fit a form. When every procedure is treated as untouchable, staff spend more time documenting than solving problems. Creative people burn out or leave. The biggest risk is when following the rule matters more than the reason it exists. That can look like denying support to an eligible person over a small clerical error. Or months of sign-offs to fix a broken form."
+  },
+  "advances": {
+    "title": "How it can advance equity",
+    "see": [
+      "Structured steps reduce gut-feel bias",
+      "Accessibility checks become a required gate"
+    ],
+    "say": "Procedure cuts both ways for equity, and the upside is real. Unstructured judgment is where unexamined assumptions thrive. Structured interview questions, a shared rubric, clear pay bands and set accommodation timelines protect people who are often overlooked. Procedure also enforces legal floors, like disability access, language access and protection from discrimination. Make an accessibility check a required step before any public document or contract is approved. Then inclusion no longer depends on one person's goodwill."
+  },
+  "getsInWay": {
+    "title": "Where it gets in the way",
+    "see": [
+      "Neutral rules can still shut people out",
+      "Sameness is not the same as fairness"
+    ],
+    "say": "Procedures carry the assumptions of the people who wrote them. Think of a degree requirement for work that relies on lived experience. Or rigid in-person hours, or complex English-only paperwork. These can look neutral and still shut people out. Identical treatment does not always lead to fair outcomes. Rigid rules can block flexible schedules and accommodations. And when someone finds a harmful barrier, too many layers of sign-off can delay a simple fix for months."
+  },
+  "whatToDo": {
+    "title": "Making procedure work for equity",
+    "line": "Explore three ways to make the rules work for everyone",
+    "say": "There are three moves here. First, review your procedures on a regular cycle and ask who each rule screens out, delays or burdens. Second, build in bounded flexibility. Be clear which rules are legal floors. Then say where staff have written authority to adapt for access, language or culture. Third, write equity into the procedure itself, with accessibility, plain language and impact checks built into every approval."
+  },
+  "clas": {
+    "standard": 9,
+    "title": "A CLAS Standards connection",
+    "see": [
+      "Standard 9: Goals, policies and management accountability in operations.",
+      "Put equity into the procedure itself"
+    ],
+    "say": "Standard nine asks agencies to build culturally and linguistically appropriate goals and policies into everyday operations. Managers are accountable for them. That is home ground for procedural leadership. Write language access, plain language and accessibility checks into standard workflows. Then they happen every time, not only when someone remembers. The same tools that hold a routine in place can hold equity in place."
+  },
+  "scenarios": {
+    "supervisors": {
+      "situation": "A caseworker on your team asks to start an hour later for three months, because of medical treatments. Your unit's written schedule says core hours begin at eight. Two other people have asked about later starts before, and you want to handle this fairly and consistently.",
+      "question": "How do you respond to the request?",
+      "options": [
+        {
+          "text": "Say no, because core hours apply to everyone and an exception for one person means an exception for all.",
+          "verdict": "Worth rethinking",
+          "feedback": "This keeps things uniform, but it treats sameness as fairness. A schedule rule is not a legal floor, and a medical need can call for a reasonable accommodation. A flat no can harm this caseworker. It also skips the process that exists to answer exactly this kind of request."
+        },
+        {
+          "text": "Refer them to the reasonable accommodation process, follow its steps and timeline, and document the agreed schedule.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it uses procedure to protect the person, not the routine. The accommodation process exists for this kind of need. It gives a fair, timely answer and a clear record. It also lets you treat the other requests consistently, each on its own facts, instead of guessing case by case."
+        },
+        {
+          "text": "Tell them informally that a later start is fine, and skip the paperwork to keep it simple.",
+          "verdict": "Partly there",
+          "feedback": "This helps the caseworker quickly, and that matters. The risk is that nothing is written down. The arrangement can vanish if you change roles, and others may not get the same answer. It would go further if you used the accommodation process, so the support is fair, recorded and lasting."
+        }
+      ]
+    },
+    "managers": {
+      "situation": "You are filling a program consultant position that works closely with community partners. The posting your unit has used for years requires a four-year degree. A supervisor on your team says the best skills for this work often come from lived experience and community ties.",
+      "question": "What do you do with the posting?",
+      "options": [
+        {
+          "text": "Keep the posting as it is, since it has been approved before and changing it takes time.",
+          "verdict": "Worth rethinking",
+          "feedback": "This avoids extra steps, but it lets an old rule decide who gets in the door. A degree requirement can look neutral and still screen out people whose skills fit the work best. The risk is a quiet form of bias, built into the process and repeated with every hire."
+        },
+        {
+          "text": "Keep the degree requirement, but add a line saying lived experience is valued.",
+          "verdict": "Partly there",
+          "feedback": "This sends a welcoming signal, and that helps. The barrier is still in place, though. Many people with strong lived experience will see the degree line and not apply. It would go further if you checked whether the degree is truly needed for the work."
+        },
+        {
+          "text": "Work with human resources to test whether the degree is truly needed, allow equivalent experience, and use structured questions and a shared rubric.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it questions who the rule screens out, then uses procedure to keep the process fair. Equivalent experience opens the door. Structured questions and a shared rubric for every candidate reduce gut-feel judgments. The change is documented, so it lasts beyond this one hire."
+        }
+      ]
+    },
+    "executive": {
+      "situation": "Community partners tell you a barrier in the online application has kept people from applying for over a year. Staff found the fix months ago. It is still waiting, because every change to the application moves through the same long chain of reviews and sign-offs.",
+      "question": "How do you respond as a senior leader?",
+      "options": [
+        {
+          "text": "Create a documented fast path for access fixes, with clear criteria and a short sign-off, and use it for this fix now.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it keeps the safeguards and removes the delay. Clear criteria show which changes qualify, and a short sign-off still leaves a record. This fix moves now, and the next access barrier will not wait a year. It tells communities their access matters more than institutional convenience."
+        },
+        {
+          "text": "Personally call each approver to push this one fix through as quickly as possible.",
+          "verdict": "Partly there",
+          "feedback": "This helps the people affected sooner, and that matters. The risk is that the system stays the same. The next barrier will face the same long wait unless a senior leader steps in again. It would go further if you changed the process itself, so access fixes move quickly by design."
+        },
+        {
+          "text": "Remind partners that every change must go through full review to protect the agency.",
+          "verdict": "Worth rethinking",
+          "feedback": "Careful review has real value. The risk is that the process starts to matter more than its purpose. Each month of delay keeps eligible people out and tells partners their access can wait. A faster, documented path for access fixes can protect both quality and people."
+        }
+      ]
+    },
+    "policy-program": {
+      "situation": "You are drafting a new procedure for how people apply for a program. The draft form is long, written in dense English, and needs a signature delivered in person. Legal review of the content is done, and your manager wants the procedure final by the end of the month.",
+      "question": "What do you do before the procedure is finalized?",
+      "options": [
+        {
+          "text": "Finalize it as drafted, since legal review is done and it matches the old version.",
+          "verdict": "Worth rethinking",
+          "feedback": "This meets the deadline, and the legal review matters. The risk is that old barriers become the new baseline. A dense, English-only form and an in-person signature can shut out people with mobility needs, inflexible jobs or limited English. Once the procedure is final, those barriers are harder to remove."
+        },
+        {
+          "text": "Ask who each step might screen out, simplify the language, plan translations, and allow remote signatures where the rules permit.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it checks the procedure for equity before it becomes the baseline. Plain language, translations and remote signatures remove barriers without changing what the law requires. And because the changes are part of the written procedure, every applicant gets them, not only those who ask."
+        },
+        {
+          "text": "Keep the form, and add a note that people can call for help if they have trouble.",
+          "verdict": "Partly there",
+          "feedback": "This offers a path for people who get stuck, and that helps. Still, the barriers stay in the form, and the burden falls on applicants to find help. Some will give up before they call. It would go further if you removed the barriers in the procedure itself."
+        }
+      ]
+    },
+    "eligibility-public": {
+      "situation": "A caller tells you they missed a deadline to return documents by two days because they were in the hospital. Your procedure says cases close when documents are late. They are worried about losing coverage. You want to be fair to them and consistent with everyone else.",
+      "question": "What do you do with the late documents?",
+      "options": [
+        {
+          "text": "Explain that the deadline has passed and the procedure requires the case to close.",
+          "verdict": "Worth rethinking",
+          "feedback": "This is consistent, but it may follow the rule past its purpose. Deadlines exist to keep cases accurate, not to cut off eligible people over a hospital stay. The risk is that a person loses support over a technicality, when the rules may allow another path."
+        },
+        {
+          "text": "Accept the documents anyway because it seems fair, without noting why in the case.",
+          "verdict": "Partly there",
+          "feedback": "This puts the person first, and that instinct is good. The risk is that there is no record of why. Another worker might decide a similar case differently, and the decision may not hold up in a review. It would go further if you checked for a documented way to allow more time."
+        },
+        {
+          "text": "Check whether the rules allow more time for good cause, ask a lead if unsure, and record the reason in the case.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it uses procedure to protect the person and keep decisions consistent. Knowing where the rules allow flexibility is part of applying them well. Checking first and recording the reason means the next caller in the same spot gets the same fair answer."
+        }
+      ]
+    },
+    "licensing-integrity": {
+      "situation": "You are scheduling a licensing review with the owner of a small home and community-based services agency. The owner's first language is not English. Your notice letter and checklist are in English only. The owner asks whether someone can explain the requirements in their language before the visit.",
+      "question": "How do you prepare for the review?",
+      "options": [
+        {
+          "text": "Arrange a qualified interpreter at no cost to the provider, share translated materials where they exist, and note the need in the file.",
+          "verdict": "A strong choice",
+          "feedback": "This works because the standards stay the same while the way you explain them adapts. CLAS Standard five calls for timely language assistance without cost to the individual. Noting the need in the file means the next visit is planned the same way. The review is fair and understood."
+        },
+        {
+          "text": "Proceed in English, since every provider gets the same checklist and consistency matters.",
+          "verdict": "Worth rethinking",
+          "feedback": "Consistent standards matter, but this confuses the same materials with a fair review. If the provider cannot fully follow the requirements, the review may not show what they actually know or do. The risk is an unfair result that looks neutral on paper."
+        },
+        {
+          "text": "Keep the review in English, but speak slowly and leave extra time for questions.",
+          "verdict": "Partly there",
+          "feedback": "This shows care and keeps the schedule, and that helps. Slower English still may not give the provider a full understanding of the requirements. It would go further if you arranged a qualified interpreter, so the provider can follow and respond with confidence."
+        }
+      ]
+    },
+    "data-research": {
+      "situation": "You produce a monthly report on how quickly applications are processed. The approved method leaves out records with missing demographic fields. You notice that many of those records come from people who used an interpreter. Leaving them out may hide longer waits for that group.",
+      "question": "How do you handle this month's report?",
+      "options": [
+        {
+          "text": "Run the approved method, flag the gap clearly in the report, and propose a documented change to the method.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it keeps the report transparent and consistent while fixing the blind spot through the proper channel. Readers see the gap now. The proposed change goes through review. Then the better method becomes the standard for every future report, not a one-time adjustment."
+        },
+        {
+          "text": "Run the report exactly as specified, since the method is approved and changes need sign-off.",
+          "verdict": "Worth rethinking",
+          "feedback": "This follows the method, but it lets an approved rule hide a real pattern. Leaders may make decisions from numbers that miss people who need an interpreter. The risk is a neutral-looking report that keeps an access gap out of sight."
+        },
+        {
+          "text": "Quietly adjust the method this month to include the missing records.",
+          "verdict": "Partly there",
+          "feedback": "This brings the hidden group into view, and that is a good instinct. The risk is that the change is undocumented. Readers can't compare months, and the fix disappears when someone else runs the report. It would go further if you flagged the gap and proposed the change formally."
+        }
+      ]
+    },
+    "finance-contracts": {
+      "situation": "You are finalizing a contract with a vendor to build a public website for a program. The standard contract template has no accessibility requirements. The vendor says the site will be made accessible after launch. The program team is eager to sign this week.",
+      "question": "What do you do before the contract is signed?",
+      "options": [
+        {
+          "text": "Add a general sentence saying the vendor will follow accessibility best practices.",
+          "verdict": "Partly there",
+          "feedback": "This puts accessibility in writing, and that helps. A general sentence is hard to enforce, though, and it gives no clear test for success. It would go further if the contract named a clear accessibility standard and required testing before acceptance and payment."
+        },
+        {
+          "text": "Sign the standard template as is, since it has already passed legal review.",
+          "verdict": "Worth rethinking",
+          "feedback": "This keeps the timeline, but it leaves access to goodwill. Fixing a site after launch often costs more and may never fully happen. The risk is that people who use screen readers or other assistive tools are shut out from the first day."
+        },
+        {
+          "text": "Add clear accessibility requirements with testing before acceptance and payment, and suggest adding them to the standard template.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it makes accessibility a required gate, not a later promise. Clear requirements and testing give everyone a shared test for success. A template change means every future contract starts from the same floor. Inclusion no longer depends on who drafts it."
+        }
+      ]
+    },
+    "enterprise-services": {
+      "situation": "You help run the process for public complaints about services. Complaints are accepted only through an online form in English. A community partner tells you many people they serve cannot use the form. Their concerns never reach the agency.",
+      "question": "How do you respond to the partner's concern?",
+      "options": [
+        {
+          "text": "Explain that the online form is the official channel and complaints must use it to be recorded.",
+          "verdict": "Worth rethinking",
+          "feedback": "One official channel keeps records tidy, but here it filters out the people most likely to face barriers. The risk is that the agency hears fewer complaints and assumes services are working. A single, rigid path can hide the very problems the process exists to catch."
+        },
+        {
+          "text": "Keep one documented process, but add phone, in-person and language-assisted ways to file, all logged the same way.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it keeps the consistent records that make the process trustworthy while opening more doors. Every complaint is logged the same way, whatever the channel. It supports CLAS Standard fourteen: accessible ways to address conflicts, complaints and grievances."
+        },
+        {
+          "text": "Offer to take complaints from that partner's community by email as a one-time favor.",
+          "verdict": "Partly there",
+          "feedback": "This opens a door for one group, and that helps. The risk is an informal side channel with no clear record, which other communities can't use. It would go further if the new ways to file became part of the documented process for everyone."
+        }
+      ]
+    },
+    "admin-support": {
+      "situation": "You prepare and send materials for a large public meeting. Your team's checklist covers layout and deadlines but not accessibility. A participant who uses a screen reader asks for the materials a few days early. They need a format that works with their tools.",
+      "question": "What do you do with the request?",
+      "options": [
+        {
+          "text": "Send an accessible version early, and suggest adding accessibility steps to the team's standard checklist.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it meets the person's need now and fixes the gap for everyone next time. When accessibility is a step on the checklist, it happens by default instead of by request. That is procedure working for inclusion, one small step at a time."
+        },
+        {
+          "text": "Send the usual files to that participant a few days early.",
+          "verdict": "Partly there",
+          "feedback": "Sending early helps, and it shows goodwill. The risk is that the usual files may not work with a screen reader. The participant still can't use them. It would go further if you sent an accessible version and added the step to the checklist."
+        },
+        {
+          "text": "Send the materials on the usual schedule, since the checklist sets the same timing for everyone.",
+          "verdict": "Worth rethinking",
+          "feedback": "The same timing for everyone sounds fair, but it can leave this participant behind. People who use screen readers may need more time and a usable format to take part. The risk is treating sameness as fairness and turning a small request into a barrier."
+        }
+      ]
+    },
+    "all-staff": {
+      "situation": "You are helping a new coworker learn your team's procedures. They are Deaf and use an interpreter for meetings. The onboarding checklist includes several training videos without captions. Everyone is expected to finish it in the first week.",
+      "question": "How do you help your new coworker?",
+      "options": [
+        {
+          "text": "Ask them to work through the videos as they are, since everyone completes the same checklist.",
+          "verdict": "Worth rethinking",
+          "feedback": "One checklist for everyone keeps onboarding consistent. Here, though, the same steps give an unequal start. Without captions, your coworker can't get the same information. The risk is a first week that signals the procedure matters more than the person."
+        },
+        {
+          "text": "Write your own summaries of the videos so they can keep up.",
+          "verdict": "Partly there",
+          "feedback": "This is kind and practical, and it helps in the short term. Your summaries may miss details, though, and the next new hire will face the same gap. It would go further if captions or transcripts were added to the videos themselves."
+        },
+        {
+          "text": "Ask what works best for them, request captions or transcripts, and tell the checklist owner so it gets fixed for everyone.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it starts with the person and then fixes the procedure. Asking first respects their knowledge of what they need. Telling the owner turns one fix into the new standard. Every future coworker then gets accessible onboarding without having to ask."
+        }
+      ]
+    }
+  },
+  "tomorrow": {
+    "title": "Try this tomorrow",
+    "see": [
+      "Ask who one everyday procedure might screen out"
+    ],
+    "say": "Pick one procedure your team uses every day, like a form, a deadline or an intake step. Ask one plain question. Who might this screen out, slow down or burden? Write down what you find, and share it with whoever can change it. Small, documented fixes add up."
+  },
+  "commitments": [
+    "I will review one team procedure and ask who it screens out.",
+    "I will list which steps in one process are fixed and which can flex.",
+    "I will run an accessibility check on one document before I send it."
+  ],
+  "commitSay": "Choose one of these to keep this week. Pick the one that fits a procedure you touch often. A small change, written down and shared, is how procedural leadership turns a better idea into the way we work.",
+  "closing": "Here is one idea to carry with you. Good procedure protects people, and the best procedural leaders keep asking whether each rule still serves its purpose. Keep the rules that protect fairness. Open the steps that only protect the routine. And when you find a better way, write it down so it lasts. Thank you for taking this time, and for the care you bring to public service."
+}

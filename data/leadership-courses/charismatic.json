@@ -1,0 +1,330 @@
+{
+  "slug": "charismatic",
+  "short": "charismatic leadership",
+  "hook": "When a leader can move a room, people at DHS listen, so what happens after the speech matters just as much.",
+  "objectives": {
+    "see": [
+      "Spot charismatic leadership at work",
+      "Turn inspiration into lasting systems",
+      "Make room for quieter voices"
+    ],
+    "say": "We'll look at what charismatic leadership is and how it feels to the people who follow it. You'll see where its energy helps, and where it can leave people out or let them down. Then you'll practice with an example from your own role."
+  },
+  "brief": {
+    "title": "Influence through conviction and story",
+    "see": [
+      "Influence comes from presence, conviction and story",
+      "Loyalty flows to the person, not the process"
+    ],
+    "say": "Charismatic leadership draws its force from the leader as a person. Their conviction, presence and stories make people feel part of something urgent and important. People follow because of who the leader is, not only because of their title. That creates real energy, fast. It also creates fragility. When trust flows to one person instead of shared systems, momentum can fade when that person moves on."
+  },
+  "notice": {
+    "title": "Stories, stages and bold goals",
+    "see": [
+      "Vivid stories that stir urgency",
+      "Town halls used to rally commitment"
+    ],
+    "say": "Watch for two habits. The leader speaks in stories, images and big framing, not dry memos, so the work feels like a mission. They also lean on visible moments, like town halls and all-staff meetings, to set direction. You may also see bold goals and a quick read of the room. Loyalty can get personal, with questions like \"Are you with me on this?\""
+  },
+  "staff": {
+    "title": "How it feels to staff",
+    "see": [
+      "Energy and pride rise quickly",
+      "Broken promises drop trust even lower"
+    ],
+    "say": "Many staff feel a real lift. The work matters, and they feel seen and energized. That pride is worth a lot in a large agency. But staff also watch what happens next. When the follow-through does not match the words, trust falls further than it rose. People who share the leader's energy may feel close to the center. Quieter, detail-minded colleagues can feel outside the circle."
+  },
+  "helps": {
+    "title": "Where it helps most",
+    "see": [
+      "Breaks inertia and renews pride in the mission",
+      "Works best with strong operations"
+    ],
+    "say": "This style is good at breaking inertia. When people say \"that's how we've always done it,\" a memo rarely moves anyone. A charismatic leader can capture attention and renew pride in the mission. They can win over skeptical partners, like legislators and community coalitions. Use it on purpose with strong operational partners. Let the energy champion a clear, evidence-based plan, while steady managers build the systems underneath."
+  },
+  "fallsShort": {
+    "title": "Where it falls short",
+    "see": [
+      "Inspiration is easier than execution",
+      "Warnings go unspoken around a big vision"
+    ],
+    "say": "The gap is between inspiration and delivery. Exciting a town hall is far easier than building the budget, staffing and systems a promise needs. Charismatic leaders can also attract people who echo their confidence, while realists who raise risks get sidelined. When questioning the vision feels negative, warnings go unspoken. And repeated cycles of big words and thin delivery can leave staff more cynical than before."
+  },
+  "advances": {
+    "title": "How it can advance equity",
+    "see": [
+      "Makes equity a mission, not a side project",
+      "Opens doors with communities and partners"
+    ],
+    "say": "Used well, this style can put equity at the center quickly. Many equity efforts stall when they feel like compliance paperwork. A leader who speaks honestly and with passion about disability justice, racial equity and human dignity can cut through apathy. They can help secure funding, too. They can also open doors with advocates and underserved communities, repair strained relationships, and attract diverse talent to the work."
+  },
+  "getsInWay": {
+    "title": "Where it gets in the way",
+    "see": [
+      "Big promises without funded follow-through",
+      "Polish mistaken for leadership potential"
+    ],
+    "say": "The biggest risk is overpromising. A stirring speech raises real hope, then the unglamorous work never gets funded. Think hiring rubrics, captioning and assistive technology. When reality doesn't match the words, people feel betrayed. Charismatic cultures can also mistake polish for potential. They may overlook introverted and neurodivergent colleagues, Deaf and hard of hearing staff, and those whose first language is not English. And equity that lives only in speeches leaves with the leader."
+  },
+  "whatToDo": {
+    "title": "Making the energy last",
+    "line": "Explore three ways to turn inspiration into lasting change",
+    "say": "Three moves help the energy last. First, tie every public commitment to an owner, a funded plan, a timeline and a clear measure. Second, look at how your team recognizes and promotes people. Make sure quiet skill, inclusive facilitation and fair outcomes count, not only stage presence. Third, share the microphone early with frontline staff, employee resource groups and operational leaders. Then the mission belongs to everyone."
+  },
+  "clas": {
+    "standard": 2,
+    "title": "A CLAS Standards connection",
+    "see": [
+      "Standard 2: Sustained leadership, policy, practice and resources.",
+      "Keep the support going after the speech"
+    ],
+    "say": "Standard two asks leaders to sustain equity through policy, practice and real resources. That is where charismatic leadership needs care. A leader's voice can put language access and cultural responsiveness on the agenda. The standard is met only when that support is written into policy and funded in the budget. It also has to keep going after the spotlight moves. Sustained is the key word."
+  },
+  "scenarios": {
+    "supervisors": {
+      "situation": "Your team has had a hard few months, and a backlog of cases has grown. Leaders have asked each unit to cut its backlog. You are energized by the goal. You plan to open your next team meeting with a talk to lift morale and rally everyone.",
+      "question": "How do you run the team meeting?",
+      "options": [
+        {
+          "text": "Give a rousing talk about the mission and announce a bold goal to clear the backlog in a month.",
+          "verdict": "Worth rethinking",
+          "feedback": "The energy may lift the room for a day. The risk is a promise the team has no plan or capacity to keep. When the month ends and the backlog is still there, morale can drop lower than before. Trust in the next goal falls with it."
+        },
+        {
+          "text": "Share why the work matters, then invite anyone with concerns to see you privately afterward.",
+          "verdict": "Partly there",
+          "feedback": "This leaves room for concerns, and that helps. The risk is that quieter or newer staff may not come forward alone, especially after an upbeat talk. It would go further if you made space in the meeting itself to raise risks and build the plan together."
+        },
+        {
+          "text": "Share why the work matters, then build the plan together, asking for risks and naming owners, steps and check-ins.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it uses your energy to open the door, then turns it into a plan people own. Asking for risks out loud tells the team that raising problems is welcome. Owners and check-ins give the goal follow-through, so trust grows instead of falling."
+        }
+      ]
+    },
+    "managers": {
+      "situation": "You are choosing who will lead a new project with community partners. One supervisor is an energetic, polished presenter who stands out at every all-staff meeting. Another is quieter, known for careful analysis and steady trust with partners. Both have strong results.",
+      "question": "How do you decide who leads the project?",
+      "options": [
+        {
+          "text": "Use written criteria for the role, including partner trust and inclusive facilitation, and ask both how they would lead it.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it judges leadership by what the project needs, not by stage presence. Written criteria keep the choice fair and open. Asking both to describe their approach gives each person a real chance to show how they lead, in their own way."
+        },
+        {
+          "text": "Choose the energetic presenter, since the project needs someone who can rally people and make an impression.",
+          "verdict": "Worth rethinking",
+          "feedback": "Energy can help a project start strong. The risk is treating polish as the same thing as leadership potential. That bias tends to overlook people who lead through careful work and steady trust. A project with community partners may need those strengths most."
+        },
+        {
+          "text": "Give the project to the quieter supervisor, with the presenter as its public voice.",
+          "verdict": "Partly there",
+          "feedback": "This values careful, steady work, and that helps. The risk is that the quieter leader stays out of sight while someone else gets the stage and the credit. It would go further if the project lead also spoke for the work, in a way that fits them."
+        }
+      ]
+    },
+    "executive": {
+      "situation": "You are speaking at a large public event next month. Your team suggests announcing that every public DHS document will be accessible within a year. The idea is popular with staff and advocates. Funding and staffing for the work are not yet in place.",
+      "question": "How do you handle the announcement?",
+      "options": [
+        {
+          "text": "Make the bold announcement now to build momentum, and let the team work out the details later.",
+          "verdict": "Worth rethinking",
+          "feedback": "A bold promise can build excitement fast. The risk is overpromising. If funding and staffing never arrive, people who need accessible documents feel let down, and so do the staff who cheered. Trust then falls further than it rose, and the next commitment is harder to believe."
+        },
+        {
+          "text": "Announce the goal with a named owner, funding, a timeline, and a date to report progress publicly.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it uses your platform to put accessibility on the agenda and ties the words to real resources. A named owner and a public progress date make the promise durable. The commitment then lives in the plan and the budget, not only in the speech."
+        },
+        {
+          "text": "Announce the goal and promise that a detailed plan will follow in a few months.",
+          "verdict": "Partly there",
+          "feedback": "This is honest that a plan is still needed, and that helps. The risk is that the plan never gets funded once the spotlight moves on. It would go further if you secured an owner and funding before the event, so the promise starts with real support."
+        }
+      ]
+    },
+    "policy-program": {
+      "situation": "You are leading listening sessions with community partners about a proposed policy change. You present well, and partners respond to your energy. At the last session, though, your presentation filled most of the hour. Only a few partners spoke, mostly those who already know the agency well.",
+      "question": "How do you plan the next session?",
+      "options": [
+        {
+          "text": "Keep the presentation, but trim it and save ten minutes for questions at the end.",
+          "verdict": "Partly there",
+          "feedback": "More time for questions helps. The risk is that ten minutes at the end still favors confident speakers who know the system. It would go further if partners had most of the time, with language support and other ways to share their input."
+        },
+        {
+          "text": "Keep the same format, since the energy was high and partners seemed engaged.",
+          "verdict": "Worth rethinking",
+          "feedback": "High energy is a real asset, and it can also hide who is missing. When the presenter holds most of the time, the session hears from the same few voices. The risk is a policy shaped mostly by the people already closest to the agency."
+        },
+        {
+          "text": "Open briefly with why the change matters, then give most of the time to partners, with interpreters and written ways to respond.",
+          "verdict": "A strong choice",
+          "feedback": "This works because your energy sets the tone, then the partners lead. Interpreters and written options let more people take part. It reflects CLAS Standard thirteen: community partnership in design, implementation and evaluation. Partners see that the agency is listening, and the policy gets better input."
+        }
+      ]
+    },
+    "eligibility-public": {
+      "situation": "A senior leader opened a campaign with an energetic kickoff, promising shorter wait times on the call line. Two months later, wait times have not changed and coworkers are cynical. Your supervisor asks you to share frontline input at a team huddle with the leader.",
+      "question": "What do you share at the huddle?",
+      "options": [
+        {
+          "text": "Share a short caller example without personal details, then name one specific blocker and one practical fix.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it uses the power of a story for follow-through, not only for inspiration. The example keeps the mission real. The specific blocker gives the leader something to act on. Clear, respectful input helps the campaign live up to its promise."
+        },
+        {
+          "text": "Stay upbeat and avoid criticism, since raising problems in front of the leader might seem negative.",
+          "verdict": "Worth rethinking",
+          "feedback": "Wanting to keep a positive tone makes sense. The risk is that the warnings leaders most need go unspoken. When problems stay hidden, the gap between promise and reality grows, and cynicism deepens. Respectful, specific input is a form of support for the goal."
+        },
+        {
+          "text": "Say the team is struggling and ask leaders to check in with staff more often.",
+          "verdict": "Partly there",
+          "feedback": "This is honest, and it opens the door. The risk is that it is too general to act on. It would go further if you named one specific blocker and a practical fix. Then the promise can turn into change."
+        }
+      ]
+    },
+    "licensing-integrity": {
+      "situation": "You lead training sessions for new licensors. You are an energetic speaker, and trainees enjoy your stories. After one session, a trainee whose first language is not English talks with you. The fast pace and inside jokes made the key requirements hard to follow.",
+      "question": "How do you change your next session?",
+      "options": [
+        {
+          "text": "Keep your style as it is, since most trainees enjoyed it and energy keeps people engaged.",
+          "verdict": "Worth rethinking",
+          "feedback": "Energy does help many learners. The risk is that a style built for some becomes a barrier for others. When stories and speed matter more than clarity, some trainees miss key requirements. That gap can follow them into their work with providers."
+        },
+        {
+          "text": "Keep the stories, but slow down, drop inside jokes, share materials ahead, and check understanding in more than one way.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it keeps what makes your teaching memorable and removes what shuts people out. Materials ahead and varied checks help trainees who work in another language, and many others too. The key requirements land for everyone, not only those who share your style."
+        },
+        {
+          "text": "Thank the trainee and send them your notes after each session.",
+          "verdict": "Partly there",
+          "feedback": "This responds kindly, and the notes help. The risk is that the session itself stays the same, so other trainees with the same need are still left behind. It would go further if you adjusted the pace and materials for the whole group."
+        }
+      ]
+    },
+    "data-research": {
+      "situation": "A senior leader plans to tell a town hall that a new program cut wait times in half. Your analysis shows a smaller gain overall, mostly in one region. For people who need an interpreter, wait times actually grew. The leader wants a short, upbeat message.",
+      "question": "How do you respond to the leader's plan?",
+      "options": [
+        {
+          "text": "Send the leader the full technical report and trust that the details will shape the message.",
+          "verdict": "Partly there",
+          "feedback": "This shares the facts, and that matters. The risk is that a long report cannot compete with a strong story, and the key gap gets lost. It would go further if you offered a short, clear message the leader could use as is."
+        },
+        {
+          "text": "Let the bigger claim stand, since good news builds momentum and the overall trend is positive.",
+          "verdict": "Worth rethinking",
+          "feedback": "Good news can lift a room. The risk is that the story outruns the evidence. People who need interpreters, and staff who know the numbers, hear a claim that does not match their experience. Trust drops, and the gap they face stays hidden."
+        },
+        {
+          "text": "Offer a short, upbeat story the data supports, including the gap for people who need interpreters and the next step.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it gives the leader a story worth telling that is also true. A charismatic message lands best when it rests on evidence. Naming the gap and the next step keeps equity visible. It gives the program a clear task instead of a celebration that hides a problem."
+        }
+      ]
+    },
+    "finance-contracts": {
+      "situation": "At a community event, a senior leader promised new grants for culturally specific community organizations. You are asked to set up the grant program. No budget has been identified yet. The standard application is long and hard for small organizations to complete.",
+      "question": "How do you start the work?",
+      "options": [
+        {
+          "text": "Announce the grant quickly to match the excitement, and look for funding afterward.",
+          "verdict": "Worth rethinking",
+          "feedback": "Moving fast keeps the momentum. The risk is a public promise with no funding behind it. If the grants are delayed or shrink, the organizations who trusted the promise feel let down. The relationship the leader worked to build can weaken."
+        },
+        {
+          "text": "Map what the promise needs in funding, timeline and simpler application steps, and brief the leader on what it will take.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it turns the leader's words into a plan that can deliver. Naming the funding and timeline makes the promise real. Simpler steps mean the small organizations the grants were meant for can apply. The leader can then speak with confidence about real progress."
+        },
+        {
+          "text": "Set up the grant quickly using the standard application, so the program can open on time.",
+          "verdict": "Partly there",
+          "feedback": "Opening on time keeps faith with the promise, and that helps. The risk is that the long application screens out the small organizations the grants were meant for. It would go further if you simplified the steps before the program opens."
+        }
+      ]
+    },
+    "enterprise-services": {
+      "situation": "You are helping a senior leader prepare remarks for an agency-wide event on accessibility. The draft is inspiring and full of big promises, but few are tied to plans. The event will be streamed to staff across the state. Every speaker is a senior leader.",
+      "question": "What do you suggest for the remarks and the event?",
+      "options": [
+        {
+          "text": "Keep the inspiring story, tie each promise to an owner and date, add a frontline speaker, and arrange captions and interpreters.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it keeps the energy and builds in the follow-through. Owners and dates make the promises real. A frontline speaker shares the microphone, so the mission belongs to more than one voice. Captions and interpreters make an event about accessibility accessible."
+        },
+        {
+          "text": "Polish the draft for maximum impact, adding more memorable lines and a stronger call to action.",
+          "verdict": "Worth rethinking",
+          "feedback": "Strong lines can move a room. The risk is that more inspiration without plans raises hopes the agency can't yet meet. Staff with disabilities will listen closely for what actually changes. When reality falls short of the words, trust falls further than it rose."
+        },
+        {
+          "text": "Keep the remarks as written, and arrange captions and an interpreter for the stream.",
+          "verdict": "Partly there",
+          "feedback": "Captions and interpreters make the event accessible, and that matters. The remarks still make promises without owners or plans, though. It would go further if each promise had an owner and a date, and a frontline voice shared the stage."
+        }
+      ]
+    },
+    "admin-support": {
+      "situation": "You support a manager who runs lively, energetic all-staff meetings. People leave excited, but decisions and action items are rarely written down. A few weeks later, coworkers often ask you what was decided. Some ideas from the meetings never move forward.",
+      "question": "How do you help the meetings lead somewhere?",
+      "options": [
+        {
+          "text": "Keep your own notes so you can answer coworkers' questions when they come up.",
+          "verdict": "Partly there",
+          "feedback": "This helps coworkers who ask, and it shows care. The risk is that the record stays with you, and only people who think to ask get answers. It would go further if a short summary went to everyone, with owners and dates."
+        },
+        {
+          "text": "Leave follow-up to the manager, since the meetings are theirs to run.",
+          "verdict": "Worth rethinking",
+          "feedback": "Respecting the manager's role makes sense. The risk is that the energy of each meeting fades with no record and no owners. Over time, staff stop believing ideas will happen, and the excitement turns into cynicism."
+        },
+        {
+          "text": "Offer to capture decisions, owners and dates, and send an accessible summary to everyone after each meeting.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it turns the energy in the room into follow-through. A short summary with owners and dates helps everyone, including people who missed the meeting. It also helps those who take in information better in writing. The manager's ideas get the structure they need to last."
+        }
+      ]
+    },
+    "all-staff": {
+      "situation": "You have an idea to improve how your team welcomes new coworkers. You pitch it with energy at a team meeting. Several people nod and smile. Two quieter colleagues, who often notice problems others miss, say nothing. You want to launch it soon.",
+      "question": "What do you do before you launch the idea?",
+      "options": [
+        {
+          "text": "Take the nods as agreement and launch the idea next week while the energy is high.",
+          "verdict": "Worth rethinking",
+          "feedback": "Momentum is valuable. The risk is that nods can mean politeness, not agreement. When the colleagues who spot problems stay silent, the plan misses their insight. They may also feel their view does not count. Small gaps can grow once the idea is running."
+        },
+        {
+          "text": "Ask the quieter colleagues for their thoughts one-on-one or in writing, then shape a small first step with them.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it keeps your enthusiasm and adds the voices that make ideas work. Some people share concerns more easily in writing or in a smaller setting. Building the first step together gives the idea shared owners, so it can last beyond your energy."
+        },
+        {
+          "text": "Ask the whole group if anyone has concerns before you move ahead.",
+          "verdict": "Partly there",
+          "feedback": "Inviting concerns helps. The risk is that, just after an upbeat pitch, many people won't speak up in front of the group. It would go further if you also offered other ways to respond, like a quick note or a short talk one-on-one."
+        }
+      ]
+    }
+  },
+  "tomorrow": {
+    "title": "Try this tomorrow",
+    "see": [
+      "Pair your next big idea with an owner and a date"
+    ],
+    "say": "Next time you share an idea that gets people excited, pause and pin it down. Name who owns it, what it needs and when you'll report back. Then ask one colleague who tends to spot risks what could get in the way. Energy plus follow-through is what builds trust."
+  },
+  "commitments": [
+    "I will name an owner and a date for my next public commitment.",
+    "I will ask one colleague for risks before I announce my next plan.",
+    "I will invite a frontline colleague to lead part of my next meeting."
+  ],
+  "commitSay": "Look over these three and pick one you can keep this week. Choose the one that fits the work in front of you. Small, visible follow-through is how people learn to trust the energy you bring.",
+  "closing": "Here is one idea to carry with you. Your words can open the door, but follow-through is what lets people walk through it. Share the stage. Make the plan real. And make room for the quiet voice with the hard question. That is how energy becomes lasting trust. Thank you for taking this time, and for the care you bring to your work at DHS."
+}

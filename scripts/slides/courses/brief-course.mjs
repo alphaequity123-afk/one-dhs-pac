@@ -45,6 +45,8 @@ const own = (lines, title) => { for (const line of lines) if (!all.includes(flat
 
 const course = new LessonCourse({ id: plan.course.id, slug: plan.course.slug, title: card.title, summary: sentences(introduction.transcript[1]).reduce((text, words) => ((text + words).length < 295 ? `${text} ${words}`.trim() : text), "") });
 const pictures = plan.course.pictures;
+// Named pictures, slide by slide, and the community whose people every picture must show (course-kit.mjs checks it).
+Object.assign(course, { shots: plan.shots, community: plan.course.community });
 // Each course meets the photographs in an order of its own.
 if (slug !== "african-american") course.photoTurn = [...slug].reduce((sum, letter) => sum * 7 + letter.charCodeAt(0), 0) % 50;
 const draw = (slide, more = slide.more ? take(slide.more) : undefined) => {
@@ -56,7 +58,7 @@ const question = (scene, situation, ask, answers) => { course.situation(scene, s
 
 // ----- Welcome -------------------------------------------------------------------------------------------------------
 course.lesson("Welcome");
-course.cover(introduction.transcript, sentences(introduction.transcript[0]).slice(-1), "", pictures, `/equity-toolkit-additions/audio/${slug}.mp3`);
+course.cover(introduction.transcript, sentences(introduction.transcript[0]).slice(-1), "", plan.shots ? [] : pictures, `/equity-toolkit-additions/audio/${slug}.mp3`);
 course.recorded(`Meet ${person.name}`, story, [`“${person.words}”`], pictures.slice(1), `/equity-toolkit-additions/audio/story-${slug}.mp3`);
 course.quiz("What would you do first?", [`“${person.words}”`], "What would you do first?", [{ text: person.action, fits: true, feedback: person.reason }, { text: person.alternative, feedback: person.reason }]);
 course.parts("Two questions to carry with you", card.questions, card.questions.map((question, i) => [`${i + 1}`, question]));
@@ -67,7 +69,7 @@ if (!plan.bare) course.menu("Choose where to start", [...names, "Resources"].joi
 // ----- The parts -----------------------------------------------------------------------------------------------------
 for (const [i, part] of plan.parts.entries()) {
   course.lesson(part.name);
-  const topic = topical.topics[part.topic], picture = [pictures[(i + 1) % pictures.length]];
+  const topic = topical.topics[part.topic], picture = plan.shots ? [] : [pictures[(i + 1) % pictures.length]];
   if (topic) {
     course.opener(topic.title, [topic.name, topic.description, topic.title, topic.intro], topic.name, [topic.description], picture);
     course.idea(`${topic.name}: start here`, { say: topic.intro, lines: picks(topic.intro, { most: 1 }), as: "big", parts: [{ texts: [topic.intro] }] });

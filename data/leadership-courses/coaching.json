@@ -1,0 +1,330 @@
+{
+  "slug": "coaching",
+  "short": "coaching leadership",
+  "hook": "Coaching is how leaders at DHS grow the skills our teams need, and it works best when it reaches everyone.",
+  "objectives": {
+    "see": [
+      "Know what coaching leadership looks like",
+      "Give clear, fair feedback to everyone",
+      "Spread development beyond the usual few"
+    ],
+    "say": "In the next few minutes, you'll see what coaching leadership looks like day to day. You'll learn how to give specific, fair feedback to everyone on your team. And you'll practice spreading development beyond the people it comes easiest with. Then you'll choose one step to try this week."
+  },
+  "brief": {
+    "title": "Learning through everyday work",
+    "see": [
+      "Ask before you advise",
+      "Grow skills with honest feedback and stretch work"
+    ],
+    "say": "Coaching leadership treats everyday work as a chance to learn. When someone brings a problem, the coaching leader does not rush to solve it. They ask open questions. What options have you weighed? What support do you need? They give honest feedback tied to what they saw. And they offer stretch work just past someone's comfort zone. The leader still owns the standards, but uses that authority to help people grow."
+  },
+  "notice": {
+    "title": "Questions before answers",
+    "see": [
+      "One-on-ones about growth, not only status",
+      "Specific feedback, given soon"
+    ],
+    "say": "Here is what you would notice. One-on-ones go beyond task updates. They cover skill gaps, career goals, recent wins and lessons from setbacks. Feedback comes soon, not saved for the annual review. It is specific and tied to real examples, both strengths and areas to grow. Over time, people get better at solving problems on their own, instead of waiting on the supervisor for every answer."
+  },
+  "staff": {
+    "title": "Building skill and confidence",
+    "see": [
+      "Staff grow in skill and confidence",
+      "Gaps widen when coaching favors the familiar"
+    ],
+    "say": "When coaching goes well, staff feel invested in. They build skill and confidence, and they can see a path forward. Honest feedback helps them know where they stand. But there is a catch. Coaching takes time, so leaders tend to give it to people they connect with easily. When it goes mostly to people like the leader, others miss out, and the gaps grow."
+  },
+  "helps": {
+    "title": "Where it pays off",
+    "see": [
+      "Growing talent and first-time supervisors",
+      "Building future leaders from within"
+    ],
+    "say": "Coaching takes more effort up front than doing a task yourself. But once someone masters a skill, your team's capacity grows for good. It is especially useful for growing rising talent and helping specialists step into their first supervisor role. Use it on purpose for succession. As experienced staff retire and hiring stays tight, growing leaders from within keeps knowledge in the agency. It also shows staff we invest in their future."
+  },
+  "fallsShort": {
+    "title": "When coaching is not enough",
+    "see": [
+      "A crisis needs a decision, not a dialogue",
+      "Uneven coaching leads to uneven careers"
+    ],
+    "say": "Coaching needs time, attention and a willing learner. In a crisis, when a decision is needed in minutes, a long coaching talk does not fit. A supervisor with twenty or more staff and heavy caseloads cannot coach deeply without workload support. If someone refuses feedback, the leader needs to shift to clear accountability. And when coaching is optional, some units thrive while others stall."
+  },
+  "advances": {
+    "title": "How it advances equity",
+    "see": [
+      "Make the unwritten rules of advancement clear",
+      "Candid, specific feedback for everyone"
+    ],
+    "say": "Coaching is one of the strongest tools we have for workplace equity. Advancement often depends on unwritten rules, like how to frame a memo or prepare for an interview. Staff without insider networks may never learn them. A coaching leader says them out loud. Coaching also closes the feedback gap. Staff of color, women and disabled staff often get vague praise, while others get real direction."
+  },
+  "getsInWay": {
+    "title": "Who gets coached matters",
+    "see": [
+      "Coaching drifts to people we feel close to",
+      "Build effectiveness, not conformity"
+    ],
+    "say": "Two risks deserve attention. First, busy leaders ration coaching without meaning to. Deep coaching and stretch work go to people they naturally connect with. Equally capable staff from different backgrounds get only task check-ins. Second, coaching can push people to fit the dominant style. Asking a quiet, analytical leader to be louder, or a neurodivergent specialist to mask, misses the point. Good coaching builds results, not sameness."
+  },
+  "whatToDo": {
+    "title": "Make development fair",
+    "line": "Open each habit to see how coaching reaches everyone",
+    "say": "Three habits make coaching fair. First, set a clear expectation. Every supervisor holds career conversations with every direct report at least twice a year, not only with favorites. Second, train coaches on bias-aware feedback, so they separate real job standards from personal style. Third, look at who gets coaching, stretch work, rotations and promotions across groups, including disability. Then you can see whether development reaches everyone."
+  },
+  "clas": {
+    "standard": 4,
+    "title": "A CLAS Standards connection",
+    "see": [
+      "Standard 4: Regular workforce and leadership learning.",
+      "Coaching makes learning part of everyday work"
+    ],
+    "say": "CLAS Standard four calls for regular learning for staff and leaders. Coaching makes that learning part of everyday work, not only a yearly training. Each one-on-one and stretch assignment can build skill in serving people across cultures, languages and abilities. The connection holds only when learning reaches everyone. If coaching goes to a few, the standard is met for only part of our workforce."
+  },
+  "scenarios": {
+    "supervisors": {
+      "situation": "You supervise a team of caseworkers. A caseworker of color on your team was passed over for a lead role and is surprised. Looking back, you realize you gave them mostly general praise, while others got detailed coaching on what to improve.",
+      "question": "What would you do now with this caseworker?",
+      "options": [
+        {
+          "text": "Reassure them that they are doing great work and that the next opening will come.",
+          "verdict": "Worth rethinking",
+          "feedback": "Reassurance feels kind, and you mean it. The risk is that it repeats the feedback gap. Without specific feedback, the caseworker still does not know what to work on. They may be passed over again without knowing why."
+        },
+        {
+          "text": "Send them a list of leadership trainings they could take before the next opening.",
+          "verdict": "Partly there",
+          "feedback": "This offers a path forward, and that helps. It would go further if it came with candid feedback about what to build. Training alone may not match what held them back. A real conversation shows you take their growth seriously."
+        },
+        {
+          "text": "Meet with them, own the gap, give specific feedback with examples, and build a growth plan together.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it closes the feedback gap. Specific, honest feedback gives the caseworker what others already had. Owning your part builds trust. A shared plan turns a disappointment into real development. It is also worth checking whether the same pattern shows up with anyone else."
+        }
+      ]
+    },
+    "managers": {
+      "situation": "You manage several supervisors. One supervisor has twenty direct reports and heavy caseloads. They say they have no time for development conversations. Staff in that unit have not had a career conversation in over a year, while a neighboring unit has regular coaching and frequent promotions.",
+      "question": "How would you respond to this supervisor?",
+      "options": [
+        {
+          "text": "Work with the supervisor to free up some time, and set a simple expectation of two career conversations a year per person.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it treats coaching as a clear expectation, not an optional habit. It also takes the workload seriously, since deep coaching is hard with twenty reports. Staff in both units get a fair shot at growth, and uneven access starts to close."
+        },
+        {
+          "text": "Send the supervisor a short coaching guide and encourage them to fit in what they can.",
+          "verdict": "Partly there",
+          "feedback": "A guide can help, and it shows support. It would go further if you also helped with the workload and set a clear expectation. Without time and structure, coaching tends to slip. Staff in this unit may keep falling behind the unit next door."
+        },
+        {
+          "text": "Leave it to the supervisor's judgment, since coaching styles vary and their unit is very busy.",
+          "verdict": "Worth rethinking",
+          "feedback": "Respecting the supervisor's judgment matters. The risk is that coaching stays informal and optional. That is how one unit thrives while the next one stalls. Over time, career growth starts to depend on which supervisor someone happens to have."
+        }
+      ]
+    },
+    "executive": {
+      "situation": "You are a senior leader. Many experienced staff will retire in the next few years, and outside hiring is tight. Your senior team needs a plan to grow future leaders from within. One colleague suggests that each senior leader simply name a successor they trust.",
+      "question": "What approach would you take to succession?",
+      "options": [
+        {
+          "text": "Ask each senior leader to name and mentor one trusted successor from their own area.",
+          "verdict": "Worth rethinking",
+          "feedback": "Mentoring successors is a real investment. The risk is affinity bias. People tend to trust and choose those who remind them of themselves. Capable staff from different backgrounds may never be considered. The leadership pipeline can end up looking like the current team."
+        },
+        {
+          "text": "Set development expectations for every supervisor, open rotations widely, and monitor who gets stretch work and promotions across groups.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it makes development structured and fair. Clear expectations mean growth does not depend on who you know. Looking at the numbers shows whether investment reaches people across demographic and disability groups. It builds future leaders and keeps knowledge in the agency."
+        },
+        {
+          "text": "Fund a leadership course that any interested staff member can apply to join.",
+          "verdict": "Partly there",
+          "feedback": "Open access is a good step. It would go further with coaching and stretch work around it. People without insider networks may not apply or may not know what it leads to. Checking who joins and who advances would show whether it reaches everyone."
+        }
+      ]
+    },
+    "policy-program": {
+      "situation": "You are a senior consultant on a policy team. A newer colleague writes strong drafts but rarely speaks in team reviews. Your manager suggests you coach them to be more assertive and push back like others do. Their written comments often catch problems others miss.",
+      "question": "How would you coach your colleague?",
+      "options": [
+        {
+          "text": "Present their best ideas for them in reviews so the team still hears their thinking.",
+          "verdict": "Partly there",
+          "feedback": "This gets good ideas heard, and that matters. It would go further if your colleague built their own visibility. If you always speak for them, others may not see their strengths. Coaching should help them reach decision makers in a way that works for them."
+        },
+        {
+          "text": "Coach them to speak up more often and push back in meetings the way others do.",
+          "verdict": "Worth rethinking",
+          "feedback": "This aims to help them be seen. The risk is coaching toward sameness. Being louder is a style, not a job outcome. Pressing someone to match the usual style can feel like being asked to change who they are. It may also lose what they do well."
+        },
+        {
+          "text": "Focus on outcomes, and agree on ways that fit how they work, like sharing written comments before reviews.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it builds effectiveness, not conformity. The goal is that their ideas shape the work. Written comments ahead of time play to their strengths. You can still offer a small stretch, like presenting one idea, once they feel ready."
+        }
+      ]
+    },
+    "eligibility-public": {
+      "situation": "You work on a call line. A coworker wants to apply for a lead worker position. They are the first in their family to work in a professional job, and they ask you how the process really works. You went through it last year and know what the interview looks for.",
+      "question": "How would you help your coworker prepare?",
+      "options": [
+        {
+          "text": "Ask open questions about how they think the process works, so they can figure it out.",
+          "verdict": "Worth rethinking",
+          "feedback": "Questions are a core coaching tool, and they build thinking. The risk here is that questions cannot reveal rules your coworker has never been told. Holding back what you know keeps the hidden curriculum hidden. Sometimes the most useful coaching is to say it plainly."
+        },
+        {
+          "text": "Explain the unwritten parts, like how to frame their experience, and offer a practice interview.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it makes the unwritten rules clear. People without insider networks often miss what others learn informally. A practice interview gives them feedback before it counts. You do not need a title to coach a coworker this way."
+        },
+        {
+          "text": "Send them the job posting and the application steps so they have the official details.",
+          "verdict": "Partly there",
+          "feedback": "The official details are useful, and they are a fair start. It would go further if you also shared what the posting does not say. The interview often rewards things that are never written down. Your experience is the missing piece."
+        }
+      ]
+    },
+    "licensing-integrity": {
+      "situation": "You lead a team of licensors. A newer licensor calls you from a site visit. They have found a serious safety concern, and a resident who speaks little English cannot explain what happened. They need a decision from you in the next few minutes.",
+      "question": "What would you do on this call?",
+      "options": [
+        {
+          "text": "Give clear direction now, including getting a phone interpreter for the resident, and set a debrief for later.",
+          "verdict": "A strong choice",
+          "feedback": "This works because a crisis calls for a fast, clear decision. The resident gets competent language help without delay. The debrief is where the coaching happens. You can ask what they noticed, what they would do next time, and what support they need."
+        },
+        {
+          "text": "Ask open questions so the licensor can work out what to do on their own.",
+          "verdict": "Worth rethinking",
+          "feedback": "Building their judgment is a good goal. The risk is timing. In a crisis, a long coaching talk delays the action the resident needs. Coaching is powerful, but it does not fit every moment. Save the questions for the debrief."
+        },
+        {
+          "text": "Tell them what to do, then move on to your next task once it is handled.",
+          "verdict": "Partly there",
+          "feedback": "This gets a fast decision, which the moment needs. It would go further with a debrief afterward. Without it, the licensor misses a chance to learn from a hard visit. A short talk later can build their confidence for the next one."
+        }
+      ]
+    },
+    "data-research": {
+      "situation": "You lead a small research team. Your team agreed to break out results by language and disability in every report, because averages can hide gaps. One analyst keeps leaving those breakdowns out. You have coached them three times, and they say the extra tables are not worth the effort.",
+      "question": "What is your next step with this analyst?",
+      "options": [
+        {
+          "text": "Schedule more coaching sessions and keep asking questions until they see the value themselves.",
+          "verdict": "Worth rethinking",
+          "feedback": "Patience with a learner is often a strength. The risk is that coaching cannot fix an unwillingness to meet a clear standard. Meanwhile, reports keep hiding gaps for the people the data should show. At some point, the leader needs to shift to clear accountability."
+        },
+        {
+          "text": "Add the missing breakdowns to their reports yourself so the work meets the standard.",
+          "verdict": "Partly there",
+          "feedback": "This keeps the reports complete, which matters for the people behind the numbers. It would go further if the analyst owned the standard. Doing it yourself adds to your load and leaves the pattern in place. The analyst never has to change."
+        },
+        {
+          "text": "Name the standard plainly, explain why it matters, set clear expectations and a timeline, and keep support available.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it shifts from coaching to clear accountability when coaching has not worked. The standard protects accurate, responsible demographic information. You stay open to helping, but the expectation is no longer optional. Fairness to the people in the data depends on it."
+        }
+      ]
+    },
+    "finance-contracts": {
+      "situation": "You lead a contracts team. Two new contract specialists joined last month. One reminds you of yourself early in your career, and you have been coaching them often. The other is changing careers later in life, and so far you have only checked on their task list.",
+      "question": "What would you do about the two new specialists?",
+      "options": [
+        {
+          "text": "Invite the second specialist to sit in on your coaching talks with the first.",
+          "verdict": "Partly there",
+          "feedback": "Including them is a step toward fairness. It would go further if they had their own time with you. Sitting in on someone else's coaching is not the same as being coached. Their goals and strengths may be quite different."
+        },
+        {
+          "text": "Set the same regular development one-on-ones with both, and learn each person's goals and strengths.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it spreads your coaching on purpose. It counters the pull to invest in people who feel familiar. The career changer may bring strengths you have not seen yet. Both specialists get a fair start, and that early start can shape a whole career."
+        },
+        {
+          "text": "Keep things as they are, since the first specialist asks more questions and seems more eager.",
+          "verdict": "Worth rethinking",
+          "feedback": "Responding to eagerness feels natural. The risk is affinity bias. People who remind us of ourselves often seem more eager because we connect with them more easily. The second specialist may simply need an invitation. Uneven coaching early can shape whole careers."
+        }
+      ]
+    },
+    "enterprise-services": {
+      "situation": "You lead a small communications team. A specialist who stutters has asked to grow into presenting at community meetings. A colleague suggests keeping them on writing, where they already shine, to spare them stress. A community meeting on a program change is coming up next month.",
+      "question": "How would you respond to the specialist's request?",
+      "options": [
+        {
+          "text": "Ask what helps them present at their best, plan a first step together, and debrief afterward.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it tailors growth to the person. You learn how they perform best instead of guessing. The goal is clear communication with the community, not a certain way of speaking. A planned first step with a debrief is a stretch with a safety net."
+        },
+        {
+          "text": "Agree with your colleague, and keep the specialist focused on writing, where they already excel.",
+          "verdict": "Worth rethinking",
+          "feedback": "Protecting someone from stress can feel caring. The risk is that it quietly limits their growth. They asked for this stretch. Steering people with disabilities away from visible work is one way development gets rationed unfairly."
+        },
+        {
+          "text": "Give them the presentation next month and let them handle it their own way.",
+          "verdict": "Partly there",
+          "feedback": "Saying yes respects their goal, and that matters. It would go further with some planning and support. A stretch works best with a safety net. Talking first about what helps, and debriefing after, turns one presentation into real growth."
+        }
+      ]
+    },
+    "admin-support": {
+      "situation": "You train new staff at your unit's front desk. A new teammate keeps skipping the step that records when a visitor needs an interpreter, so follow-up calls happen in English. They are friendly and quick to learn otherwise, and you worry feedback might discourage them.",
+      "question": "What would you do about the missed step?",
+      "options": [
+        {
+          "text": "Quietly fix the records yourself each day so they do not feel bad.",
+          "verdict": "Worth rethinking",
+          "feedback": "This comes from kindness. The risk is that it holds back honest feedback. Your teammate loses the chance to learn, and you carry hidden work. Meanwhile, some visitors may still miss the language help they need."
+        },
+        {
+          "text": "Send the whole desk a reminder email about recording interpreter needs.",
+          "verdict": "Partly there",
+          "feedback": "A reminder keeps the step visible for everyone. It would go further with direct feedback to your teammate. General messages are easy to miss when someone does not know the step applies to them. A short, specific talk is more likely to stick."
+        },
+        {
+          "text": "Show them the step today, explain why it matters for visitors, and check back later in the week.",
+          "verdict": "A strong choice",
+          "feedback": "This works because the feedback is specific, timely and tied to a real example. Explaining why it matters helps the habit stick. Checking back shows support. Visitors who need an interpreter get timely help, and your teammate grows."
+        }
+      ]
+    },
+    "all-staff": {
+      "situation": "A coworker tells you that a community member complained about a letter they sent. The person said it was confusing and felt cold. Your coworker is upset and asks you to just rewrite their standard letter for them. You have written many letters like it.",
+      "question": "What would you do to help your coworker?",
+      "options": [
+        {
+          "text": "Rewrite the letter for them so it is clear and warm for the next person.",
+          "verdict": "Partly there",
+          "feedback": "This fixes the letter quickly, and the next reader benefits. It would go further if your coworker built the skill too. Next time, they may need you again. Working through it together grows their confidence and their writing."
+        },
+        {
+          "text": "Ask what the person needed to know, help them spot the confusing parts, and offer to review their next draft.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it builds your coworker's own skill. Questions help them see the letter through the reader's eyes. Pointing to specific parts keeps the feedback concrete. Clear, respectful letters help everyone we serve, and you do not need a title to coach."
+        },
+        {
+          "text": "Tell them not to worry, since it was only one complaint and the letter is fine.",
+          "verdict": "Worth rethinking",
+          "feedback": "Comfort helps in the moment. The risk is that it holds back honest feedback. One complaint can signal a problem many readers share. Without a candid look, the letter stays confusing, and your coworker misses a chance to grow."
+        }
+      ]
+    }
+  },
+  "tomorrow": {
+    "title": "Try this tomorrow",
+    "see": [
+      "Ask one question before you offer an answer"
+    ],
+    "say": "Here is one small step. Tomorrow, when someone brings you a problem, pause before you solve it. Ask what options they see and what support they need. Then think about who you coached this month, and who you did not."
+  },
+  "commitments": [
+    "I will ask one open question before giving advice in my next one-on-one.",
+    "I will give one teammate specific feedback tied to a real example.",
+    "I will offer a stretch assignment to someone I rarely coach."
+  ],
+  "commitSay": "Choose one of these commitments to keep this week. Pick the one that would make the biggest difference for someone on your team. Keep it small and concrete, and notice what changes when you follow through.",
+  "closing": "If you carry one idea from this course, let it be this. Coaching multiplies what your team can do, but only for the people it reaches. Ask before you advise. Be honest and specific. And look for the person you have not coached yet. Thank you for investing in the people around you, and thank you for your time today."
+}

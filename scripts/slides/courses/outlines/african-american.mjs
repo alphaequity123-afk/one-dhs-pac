@@ -5,7 +5,52 @@
  * `see`: the idea or two on the slide. `say`: the brief's own sentences it comes from, word for word (left out: `see` is).
  * `more`: chapters or "Chapter|Section" of the brief, each used once. `topic`: which of the brief's four topics leads the part.
  */
-export const course = { id: "blackminnesota", slug: "african-american-minnesotans", minutes: 45, pictures: ["notes", "06b", "06", "12b", "listening"] };
+export const course = { id: "blackminnesota", slug: "african-american-minnesotans", minutes: 45, pictures: [], community: "Black" };
+
+/**
+ * The photograph for each slide that has one, by the slide's title. Every person in them is Black, and each shows the
+ * setting its slide is about: a family at home for family, a church for faith, a repast for a death (program owner,
+ * 2026-12-23). A slide not named here is drawn without a photograph.
+ */
+export const shots = {
+  "African American and Black Minnesotans": "aa-cover",
+  "Meet Denise": "aa-denise",
+  "What does a name carry?": "aa-album",
+  "A story on the record": "aa-recorder",
+  "Not one life": "aa-many",
+  "An introduction": "aa-intro",
+  "Identity and belonging: before you move on": "aa-form",
+  "What makes a neighborhood?": "aa-rondo",
+  "A route through the neighborhood": "aa-freeway",
+  "What people brought": "aa-kitchen",
+  "Black Minnesota": "aa-festival",
+  "Minnesota’s Black history": "aa-museum",
+  "The meeting moves": "aa-meeting",
+  "Place and memory: before you move on": "aa-porch",
+  "Who belongs in the conversation?": "aa-dinner",
+  "A place to organize": "aa-church",
+  "Different kinds of support": "aa-aunt",
+  "Kinship, not only biology": "aa-cousins",
+  "When someone dies": "aa-repast",
+  "The invitation": "aa-planning",
+  "Family and faith: before you move on": "aa-sofa",
+  "What does respect look like?": "aa-greeting",
+  "Start with the greeting": "aa-frontdesk",
+  "What you may hear, what not to read into": "aa-listen",
+  "In someone’s home": "aa-home",
+  "A name on the form": "aa-waiting",
+  "An example handoff": "aa-phone",
+  "Who gets the last word?": "aa-newspaper",
+  "On stage in Saint Paul": "aa-stage",
+  "The cultural heartbeat": "aa-music",
+  "After the listening session": "aa-session",
+  "Voice and storytelling: before you move on": "aa-mic",
+  "What sits behind trust?": "aa-clinic",
+  "Trauma and strength": "aa-choir",
+  "The trust gap in health care": "aa-doctor",
+  "The waiver assessment": "aa-assess",
+  "Civil rights is a living record": "aa-history",
+};
 
 export const welcome = [
   { title: "What this brief helps you do", see: ["Meet people well", "Know what a form may land on"], as: "pair",

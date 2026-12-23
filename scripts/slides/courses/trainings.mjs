@@ -8,6 +8,7 @@
  *
  * Usage: node scripts/slides/courses/trainings.mjs psychological-safety|assertive-communication [--items]
  */
+import { PART_PICTURES, ROLE_PICTURES } from "../toolkit/role-photos.mjs";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -83,7 +84,8 @@ course.menu("Course menu", [...t.segments.map((s, i) => `${i + 1}. ${s.title}`),
 
 t.segments.forEach((segment, i) => {
   course.lesson(`${i + 1}. ${segment.title}`);
-  for (const entry of segment.scenes) scene(entry);
+  // The part opens with its own photograph; the rest of its scenes are drawn without one.
+  segment.scenes.forEach((entry, k) => scene(entry, k ? undefined : [PART_PICTURES[id][i]]));
   const { check } = segment, options = stableShuffle(check.options, check.prompt);
   course.decision(`Check: ${segment.title}`, check.prompt, options.map(option => ({ text: option.text, next: "next", panels: [{ paragraphs: [led("You chose:", option.text), ...option.feedback.map(f => plain(f.text))] }] })));
   expected.push(segment.title, check.prompt, ...check.options.flatMap(option => [option.text, ...option.feedback.map(f => f.text)]));
@@ -99,7 +101,7 @@ const practice = sim => {
   course.lesson(`Practice: ${family(sim.version)}`);
   // A decision's address is known once the slides before it are made, so the buttons name it by this until then.
   const order = inOrder(sim), key = part => `${sim.version}:${part}`, at = Object.fromEntries(order.map(d => [d.id, key(d.id)])), done = key("done"), cast = sim.cast.map(who => who.label).join("; ");
-  course.idea(`${name}: ${sim.title}`, { say: ["Your role.", sim.learner_role], lines: [sentences(sim.learner_role)[0]], as: "photo", extra, parts: [{ title: "Your role", texts: [sim.learner_role] }, { title: "Background", texts: [sim.background] }, { title: "In this example", texts: [cast] }] });
+  course.idea(`${name}: ${sim.title}`, { say: ["Your role.", sim.learner_role], lines: [sentences(sim.learner_role)[0]], as: "photo", pictures: [ROLE_PICTURES[sim.version]], extra, parts: [{ title: "Your role", texts: [sim.learner_role] }, { title: "Background", texts: [sim.background] }, { title: "In this example", texts: [cast] }] });
   let met = 0, again = 0;
   const names = Object.fromEntries(order.map(d => [d.id, d.recovery ? `adjust your approach ${++again}` : `situation ${++met}`]));
   for (const d of order) {

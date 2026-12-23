@@ -1,0 +1,6912 @@
+{
+ "format": "slide-course",
+ "version": 1,
+ "course": {
+  "id": "stylestarthere",
+  "slug": "leadership-start-here",
+  "title": "Leadership styles: start here",
+  "summary": "Know your style and its effect on others.",
+  "minutes": 15,
+  "language": "en",
+  "cover": {
+   "media": "picpeople08",
+   "alt": "A person at work."
+  },
+  "look": "dhs-1",
+  "resume": "offer",
+  "nextNumber": 27,
+  "values": [],
+  "sections": [
+   {
+    "id": "lesson01sec",
+    "title": "Welcome",
+    "slides": [
+     {
+      "id": "l01s01sl",
+      "number": 1,
+      "title": "Leadership styles: start here",
+      "design": "title",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "picture",
+        "id": "l01s01x001",
+        "name": "Cover picture",
+        "box": {
+         "x": 640,
+         "y": 0,
+         "w": 640,
+         "h": 720
+        },
+        "media": "picpeople08",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       },
+       {
+        "kind": "title",
+        "id": "l01s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 78,
+         "w": 496,
+         "h": 254
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s01x003",
+        "name": "Course line",
+        "box": {
+         "x": 80,
+         "y": 360,
+         "w": 496,
+         "h": 82
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Know your style and its effect on others."
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l01s01b004",
+        "name": "Start",
+        "box": {
+         "x": 80,
+         "y": 600,
+         "w": 300,
+         "h": 68
+        },
+        "label": "Start the course",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Hello, and welcome. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division.\n\nIn this short course, you’ll see why your leadership style matters, how it lands on the people around you, and how to choose where to go next. Every one of us leads in some way, with or without a title."
+      }
+     },
+     {
+      "id": "l01s02sl",
+      "number": 2,
+      "title": "What you’ll do",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l01s02x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 180,
+         "w": 1120,
+         "h": 67
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Notice the style you reach for",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 314,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 358,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "See how style affects equity",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x006",
+        "name": "Band 3",
+        "box": {
+         "x": 0,
+         "y": 516,
+         "w": 1280,
+         "h": 204
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l01s02x007",
+        "name": "Words 3",
+        "box": {
+         "x": 80,
+         "y": 585,
+         "w": 1120,
+         "h": 67
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Choose the course to take next",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "size": 52
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "By the end, you’ll be able to notice the style you reach for, especially under pressure. You’ll see how that style lands on the people around you. And you’ll choose the course to take next."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "Why style matters",
+    "slides": [
+     {
+      "id": "l02s01sl",
+      "number": 3,
+      "title": "Everyone has a default style",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s01x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s01x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 231,
+         "w": 1120,
+         "h": 67
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "We each lean on a familiar way of leading",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 511,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Pressure makes that lean stronger",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Each of us leans on a familiar way of leading. It might be taking charge, asking for input, or stepping back. Most of the time we don’t notice it. Under pressure, that lean grows stronger. Knowing your own default is the first step to choosing your style on purpose."
+      }
+     },
+     {
+      "id": "l02s02sl",
+      "number": 4,
+      "title": "Your style lands on others",
+      "design": "two-halves",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x002",
+        "name": "Field 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 640,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x003",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s02x004",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 352,
+         "w": 504,
+         "h": 129
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Intent is not the same as impact",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 296,
+         "w": 568,
+         "h": 240
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Style shapes who speaks and who is heard",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Your intent matters, but people feel your impact. A leadership style shapes who speaks in a meeting, whose ideas move forward, and who gets the next chance to grow. At DHS, that reaches the people we serve, too. So style is not only personal. It’s an equity question."
+      },
+      "readingOrder": [
+       "l02s02x001",
+       "l02s02x004",
+       "l02s02x005"
+      ]
+     },
+     {
+      "id": "l02s03sl",
+      "number": 5,
+      "title": "Two questions in every course",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s03x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s03x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 231,
+         "w": 1120,
+         "h": 67
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "How can this style advance equity?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s03x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s03x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 511,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Where can it get in the way?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Every course in this collection asks the same two questions. How can this style advance equity, access and inclusion? And where can it get in the way? No style is all good or all bad. Two of them, authoritarian and laissez-faire, mostly work against equity, and those courses say so plainly."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 6,
+      "title": "Two groups of courses",
+      "design": "two-halves",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x002",
+        "name": "Field 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x003",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s04x004",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 254,
+         "w": 504,
+         "h": 192
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Lead for equity shares power and removes barriers",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 199,
+         "w": 552,
+         "h": 302
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Use with care fits some moments, but can shut people out",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l02s04b021",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s04p018"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x022",
+        "name": "Second half, foot",
+        "box": {
+         "x": 640,
+         "y": 588,
+         "w": 640,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s04p018",
+        "name": "Two groups of courses (1 of 5)",
+        "kind": "panel",
+        "heading": "Two groups of courses (1 of 5)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x019",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Lead for equity",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Styles that share power and remove barriers: the core to start with."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Transformative or equity-centered leadership. Leadership that examines power and redesigns the systems that produce unequal results."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Inclusive leadership. Making sure everyone is invited in, can take part fully and can influence the result."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Servant leadership. The leader’s first job is to remove barriers and help people grow."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s04b020",
+          "name": "Next page",
+          "box": {
+           "x": 706,
+           "y": 612,
+           "w": 526,
+           "h": 68
+          },
+          "label": "Two groups of courses, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s04p015"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s04p015",
+        "name": "Two groups of courses (2 of 5)",
+        "kind": "panel",
+        "heading": "Two groups of courses (2 of 5)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Coaching or developmental leadership. Growing people through questions, feedback and stretch opportunities."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Shared or distributed leadership. Leadership spread across many people, each leading where they know the most."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Empowering or delegative leadership. Handing over real authority, with clear goals, resources and support."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ethical leadership. Leading by clear values, applied the same way to everyone."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s04b017",
+          "name": "Next page",
+          "box": {
+           "x": 706,
+           "y": 612,
+           "w": 526,
+           "h": 68
+          },
+          "label": "Two groups of courses, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s04p012"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s04p012",
+        "name": "Two groups of courses (3 of 5)",
+        "kind": "panel",
+        "heading": "Two groups of courses (3 of 5)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Transformational leadership. Connecting daily work to a shared purpose while developing the people who carry it."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Adaptive and situational leadership. Matching the approach to the challenge and to each person’s readiness."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Use with care",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Styles that fit some moments, but can shut people out."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Democratic or participative leadership. Inviting structured input before a decision, while the leader keeps the final call."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s04b014",
+          "name": "Next page",
+          "box": {
+           "x": 705,
+           "y": 612,
+           "w": 527,
+           "h": 68
+          },
+          "label": "Two groups of courses, page 4",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s04p009"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s04p009",
+        "name": "Two groups of courses (4 of 5)",
+        "kind": "panel",
+        "heading": "Two groups of courses (4 of 5)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Autocratic or directive leadership. The leader sets the goal, the method and the deadline, and checks the work closely."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Transactional leadership. Clear expectations, measured results and consequences that follow from them."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Bureaucratic or procedural leadership. Leadership through rules, procedures and documented process."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Charismatic leadership. Influence that comes from personal conviction, presence and story."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s04b011",
+          "name": "Next page",
+          "box": {
+           "x": 705,
+           "y": 612,
+           "w": 527,
+           "h": 68
+          },
+          "label": "Two groups of courses, page 5",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s04p007"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s04p007",
+        "name": "Two groups of courses (5 of 5)",
+        "kind": "panel",
+        "heading": "Two groups of courses (5 of 5)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Authoritarian leadership. Authority held for its own sake, with obedience treated as loyalty."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Laissez-faire leadership. Little direction, little feedback and decisions left to drift."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "The sixteen styles fall into two groups. Lead for equity holds the styles that share power and remove barriers. That’s the core, and everyone can start there. Use with care holds styles that fit some moments, but can shut people out when they become a habit."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson03sec",
+    "title": "Find your style",
+    "slides": [
+     {
+      "id": "l03s01sl",
+      "number": 7,
+      "title": "Six quick questions",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s01x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l03s01x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 321,
+         "w": 1120,
+         "h": 91
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Notice the style you reach for"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 72,
+        "align": "center"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Next are six quick questions about everyday moments at work. Nothing is scored, and every answer is useful. Choose what you usually do, not what you think you should do. Each answer shows the styles it leans toward."
+      }
+     },
+     {
+      "id": "l03s02sl",
+      "number": 8,
+      "title": "A deadline moves up",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l03s02x014",
+        "name": "Question",
+        "box": {
+         "x": 64,
+         "y": 128,
+         "w": 1152,
+         "h": 52
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A deadline moves up by a week. What do you usually do first?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l03s02x015",
+        "name": "Choice A",
+        "box": {
+         "x": 64,
+         "y": 196,
+         "w": 928,
+         "h": 68
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A. ",
+            "strong": true
+           },
+           {
+            "text": "Decide the plan myself and hand out assignments."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s02b016",
+        "name": "Choose A",
+        "box": {
+         "x": 1016,
+         "y": 196,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose A",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s02p002"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l03s02x017",
+        "name": "Choice B",
+        "box": {
+         "x": 64,
+         "y": 320,
+         "w": 928,
+         "h": 101
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "B. ",
+            "strong": true
+           },
+           {
+            "text": "Pull the team together and ask how we can make it work."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s02b018",
+        "name": "Choose B",
+        "box": {
+         "x": 1016,
+         "y": 320,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose B",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s02p005"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l03s02x019",
+        "name": "Choice C",
+        "box": {
+         "x": 64,
+         "y": 477,
+         "w": 928,
+         "h": 68
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "C. ",
+            "strong": true
+           },
+           {
+            "text": "Check who is already stretched, and protect them."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s02b020",
+        "name": "Choose C",
+        "box": {
+         "x": 1016,
+         "y": 477,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose C",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s02p008"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l03s02x021",
+        "name": "Choice D",
+        "box": {
+         "x": 64,
+         "y": 601,
+         "w": 928,
+         "h": 68
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "D. ",
+            "strong": true
+           },
+           {
+            "text": "Trust people to adjust on their own."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s02b022",
+        "name": "Choose D",
+        "box": {
+         "x": 1016,
+         "y": 601,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose D",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s02p011"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l03s02p002",
+        "name": "Choice A",
+        "kind": "panel",
+        "heading": "Choice A",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s02x003",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "Decide the plan myself and hand out assignments."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Autocratic or directive and Authoritarian leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Autocratic or directive leadership: ",
+              "strong": true
+             },
+             {
+              "text": "The leader sets the goal, the method and the deadline, and checks the work closely."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Authoritarian leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Authority held for its own sake, with obedience treated as loyalty."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s02b004",
+          "name": "Onward",
+          "box": {
+           "x": 928,
+           "y": 630,
+           "w": 308,
+           "h": 68
+          },
+          "label": "Next question",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s02p005",
+        "name": "Choice B",
+        "kind": "panel",
+        "heading": "Choice B",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s02x006",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "Pull the team together and ask how we can make it work."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Democratic or participative and Shared or distributed leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Democratic or participative leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Inviting structured input before a decision, while the leader keeps the final call."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Shared or distributed leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Leadership spread across many people, each leading where they know the most."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s02b007",
+          "name": "Onward",
+          "box": {
+           "x": 928,
+           "y": 630,
+           "w": 308,
+           "h": 68
+          },
+          "label": "Next question",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s02p008",
+        "name": "Choice C",
+        "kind": "panel",
+        "heading": "Choice C",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s02x009",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "Check who is already stretched, and protect them."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Servant and Ethical leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Servant leadership: ",
+              "strong": true
+             },
+             {
+              "text": "The leader’s first job is to remove barriers and help people grow."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ethical leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Leading by clear values, applied the same way to everyone."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s02b010",
+          "name": "Onward",
+          "box": {
+           "x": 928,
+           "y": 630,
+           "w": 308,
+           "h": 68
+          },
+          "label": "Next question",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s02p011",
+        "name": "Choice D",
+        "kind": "panel",
+        "heading": "Choice D",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s02x012",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "Trust people to adjust on their own."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Laissez-faire and Empowering or delegative leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Laissez-faire leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Little direction, little feedback and decisions left to drift."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Empowering or delegative leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Handing over real authority, with clear goals, resources and support."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s02b013",
+          "name": "Onward",
+          "box": {
+           "x": 928,
+           "y": 630,
+           "w": 308,
+           "h": 68
+          },
+          "label": "Next question",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "A deadline moves up by a week. What do you usually do first?\n\nA. Decide the plan myself and hand out assignments.\n\nB. Pull the team together and ask how we can make it work.\n\nC. Check who is already stretched, and protect them.\n\nD. Trust people to adjust on their own."
+      }
+     },
+     {
+      "id": "l03s03sl",
+      "number": 9,
+      "title": "A mistake reaches the public",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l03s03x014",
+        "name": "Question",
+        "box": {
+         "x": 64,
+         "y": 128,
+         "w": 1152,
+         "h": 94
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Someone on your team makes a mistake that reaches a member of the public. You…",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l03s03x015",
+        "name": "Choice A",
+        "box": {
+         "x": 64,
+         "y": 238,
+         "w": 928,
+         "h": 101
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A. ",
+            "strong": true
+           },
+           {
+            "text": "Correct it quickly and make sure the procedure is followed next time."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s03b016",
+        "name": "Choose A",
+        "box": {
+         "x": 1016,
+         "y": 238,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose A",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s03p002"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l03s03x017",
+        "name": "Choice B",
+        "box": {
+         "x": 64,
+         "y": 371,
+         "w": 928,
+         "h": 101
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "B. ",
+            "strong": true
+           },
+           {
+            "text": "Talk it through with them and ask what they would do differently."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s03b018",
+        "name": "Choose B",
+        "box": {
+         "x": 1016,
+         "y": 371,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose B",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s03p005"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l03s03x019",
+        "name": "Choice C",
+        "box": {
+         "x": 64,
+         "y": 503,
+         "w": 928,
+         "h": 101
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "C. ",
+            "strong": true
+           },
+           {
+            "text": "Look at what in the process made the mistake easy to make."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s03b020",
+        "name": "Choose C",
+        "box": {
+         "x": 1016,
+         "y": 503,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose C",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s03p008"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l03s03x021",
+        "name": "Choice D",
+        "box": {
+         "x": 64,
+         "y": 636,
+         "w": 928,
+         "h": 68
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "D. ",
+            "strong": true
+           },
+           {
+            "text": "Fix it myself so it doesn’t happen again."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s03b022",
+        "name": "Choose D",
+        "box": {
+         "x": 1016,
+         "y": 636,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose D",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s03p011"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l03s03p002",
+        "name": "Choice A",
+        "kind": "panel",
+        "heading": "Choice A",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s03x003",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "Correct it quickly and make sure the procedure is followed next time."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Bureaucratic or procedural and Transactional leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Bureaucratic or procedural leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Leadership through rules, procedures and documented process."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Transactional leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Clear expectations, measured results and consequences that follow from them."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s03b004",
+          "name": "Onward",
+          "box": {
+           "x": 928,
+           "y": 630,
+           "w": 308,
+           "h": 68
+          },
+          "label": "Next question",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s03p005",
+        "name": "Choice B",
+        "kind": "panel",
+        "heading": "Choice B",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s03x006",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "Talk it through with them and ask what they would do differently."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Coaching or developmental and Adaptive and situational leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Coaching or developmental leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Growing people through questions, feedback and stretch opportunities."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Adaptive and situational leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Matching the approach to the challenge and to each person’s readiness."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s03b007",
+          "name": "Onward",
+          "box": {
+           "x": 928,
+           "y": 630,
+           "w": 308,
+           "h": 68
+          },
+          "label": "Next question",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s03p008",
+        "name": "Choice C",
+        "kind": "panel",
+        "heading": "Choice C",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s03x009",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "Look at what in the process made the mistake easy to make."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Transformative or equity-centered and Servant leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Transformative or equity-centered leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Leadership that examines power and redesigns the systems that produce unequal results."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Servant leadership: ",
+              "strong": true
+             },
+             {
+              "text": "The leader’s first job is to remove barriers and help people grow."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s03b010",
+          "name": "Onward",
+          "box": {
+           "x": 928,
+           "y": 630,
+           "w": 308,
+           "h": 68
+          },
+          "label": "Next question",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s03p011",
+        "name": "Choice D",
+        "kind": "panel",
+        "heading": "Choice D",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s03x012",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "Fix it myself so it doesn’t happen again."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Autocratic or directive and Authoritarian leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Autocratic or directive leadership: ",
+              "strong": true
+             },
+             {
+              "text": "The leader sets the goal, the method and the deadline, and checks the work closely."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Authoritarian leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Authority held for its own sake, with obedience treated as loyalty."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s03b013",
+          "name": "Onward",
+          "box": {
+           "x": 928,
+           "y": 630,
+           "w": 308,
+           "h": 68
+          },
+          "label": "Next question",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Someone on your team makes a mistake that reaches a member of the public. You…\n\nA. Correct it quickly and make sure the procedure is followed next time.\n\nB. Talk it through with them and ask what they would do differently.\n\nC. Look at what in the process made the mistake easy to make.\n\nD. Fix it myself so it doesn’t happen again."
+      }
+     },
+     {
+      "id": "l03s04sl",
+      "number": 10,
+      "title": "A new idea from a colleague",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l03s04x014",
+        "name": "Question",
+        "box": {
+         "x": 64,
+         "y": 128,
+         "w": 1152,
+         "h": 94
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A colleague brings you an idea that would change how your team works. You…",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l03s04x015",
+        "name": "Choice A",
+        "box": {
+         "x": 64,
+         "y": 238,
+         "w": 928,
+         "h": 68
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A. ",
+            "strong": true
+           },
+           {
+            "text": "Help them shape it and give them room to lead it."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b016",
+        "name": "Choose A",
+        "box": {
+         "x": 1016,
+         "y": 238,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose A",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p002"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l03s04x017",
+        "name": "Choice B",
+        "box": {
+         "x": 64,
+         "y": 338,
+         "w": 928,
+         "h": 101
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "B. ",
+            "strong": true
+           },
+           {
+            "text": "Ask who the change would affect, and bring those people in."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b018",
+        "name": "Choose B",
+        "box": {
+         "x": 1016,
+         "y": 338,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose B",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p005"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l03s04x019",
+        "name": "Choice C",
+        "box": {
+         "x": 64,
+         "y": 470,
+         "w": 928,
+         "h": 101
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "C. ",
+            "strong": true
+           },
+           {
+            "text": "Connect it to the bigger purpose and rally people behind it."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b020",
+        "name": "Choose C",
+        "box": {
+         "x": 1016,
+         "y": 470,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose C",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p008"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l03s04x021",
+        "name": "Choice D",
+        "box": {
+         "x": 64,
+         "y": 603,
+         "w": 928,
+         "h": 101
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "D. ",
+            "strong": true
+           },
+           {
+            "text": "Check it against the rules and the measures before going further."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b022",
+        "name": "Choose D",
+        "box": {
+         "x": 1016,
+         "y": 603,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose D",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p011"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l03s04p002",
+        "name": "Choice A",
+        "kind": "panel",
+        "heading": "Choice A",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s04x003",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "Help them shape it and give them room to lead it."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Empowering or delegative and Coaching or developmental leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Empowering or delegative leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Handing over real authority, with clear goals, resources and support."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Coaching or developmental leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Growing people through questions, feedback and stretch opportunities."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s04b004",
+          "name": "Onward",
+          "box": {
+           "x": 928,
+           "y": 630,
+           "w": 308,
+           "h": 68
+          },
+          "label": "Next question",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s04p005",
+        "name": "Choice B",
+        "kind": "panel",
+        "heading": "Choice B",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s04x006",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "Ask who the change would affect, and bring those people in."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Inclusive and Democratic or participative leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Inclusive leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Making sure everyone is invited in, can take part fully and can influence the result."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Democratic or participative leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Inviting structured input before a decision, while the leader keeps the final call."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s04b007",
+          "name": "Onward",
+          "box": {
+           "x": 928,
+           "y": 630,
+           "w": 308,
+           "h": 68
+          },
+          "label": "Next question",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s04p008",
+        "name": "Choice C",
+        "kind": "panel",
+        "heading": "Choice C",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s04x009",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "Connect it to the bigger purpose and rally people behind it."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Transformational and Charismatic leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Transformational leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Connecting daily work to a shared purpose while developing the people who carry it."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Charismatic leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Influence that comes from personal conviction, presence and story."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s04b010",
+          "name": "Onward",
+          "box": {
+           "x": 928,
+           "y": 630,
+           "w": 308,
+           "h": 68
+          },
+          "label": "Next question",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s04p011",
+        "name": "Choice D",
+        "kind": "panel",
+        "heading": "Choice D",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s04x012",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "Check it against the rules and the measures before going further."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Bureaucratic or procedural and Transactional leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Bureaucratic or procedural leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Leadership through rules, procedures and documented process."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Transactional leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Clear expectations, measured results and consequences that follow from them."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s04b013",
+          "name": "Onward",
+          "box": {
+           "x": 928,
+           "y": 630,
+           "w": 308,
+           "h": 68
+          },
+          "label": "Next question",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "A colleague brings you an idea that would change how your team works. You…\n\nA. Help them shape it and give them room to lead it.\n\nB. Ask who the change would affect, and bring those people in.\n\nC. Connect it to the bigger purpose and rally people behind it.\n\nD. Check it against the rules and the measures before going further."
+      }
+     },
+     {
+      "id": "l03s05sl",
+      "number": 11,
+      "title": "Who does the talking",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l03s05x014",
+        "name": "Question",
+        "box": {
+         "x": 64,
+         "y": 128,
+         "w": 1152,
+         "h": 52
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "In your meetings, who usually does most of the talking?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l03s05x015",
+        "name": "Choice A",
+        "box": {
+         "x": 64,
+         "y": 196,
+         "w": 928,
+         "h": 68
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A. ",
+            "strong": true
+           },
+           {
+            "text": "I do. People look to me for direction."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s05b016",
+        "name": "Choose A",
+        "box": {
+         "x": 1016,
+         "y": 196,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose A",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s05p002"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l03s05x017",
+        "name": "Choice B",
+        "box": {
+         "x": 64,
+         "y": 320,
+         "w": 928,
+         "h": 68
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "B. ",
+            "strong": true
+           },
+           {
+            "text": "A few confident people. I’d like to hear from more."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s05b018",
+        "name": "Choose B",
+        "box": {
+         "x": 1016,
+         "y": 320,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose B",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s05p005"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l03s05x019",
+        "name": "Choice C",
+        "box": {
+         "x": 64,
+         "y": 444,
+         "w": 928,
+         "h": 68
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "C. ",
+            "strong": true
+           },
+           {
+            "text": "It’s spread out. People take turns leading parts."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s05b020",
+        "name": "Choose C",
+        "box": {
+         "x": 1016,
+         "y": 444,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose C",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s05p008"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l03s05x021",
+        "name": "Choice D",
+        "box": {
+         "x": 64,
+         "y": 568,
+         "w": 928,
+         "h": 68
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "D. ",
+            "strong": true
+           },
+           {
+            "text": "Whoever is closest to the work being discussed."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s05b022",
+        "name": "Choose D",
+        "box": {
+         "x": 1016,
+         "y": 568,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose D",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s05p011"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l03s05p002",
+        "name": "Choice A",
+        "kind": "panel",
+        "heading": "Choice A",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s05x003",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "I do. People look to me for direction."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Autocratic or directive and Charismatic leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Autocratic or directive leadership: ",
+              "strong": true
+             },
+             {
+              "text": "The leader sets the goal, the method and the deadline, and checks the work closely."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Charismatic leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Influence that comes from personal conviction, presence and story."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s05b004",
+          "name": "Onward",
+          "box": {
+           "x": 928,
+           "y": 630,
+           "w": 308,
+           "h": 68
+          },
+          "label": "Next question",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s05p005",
+        "name": "Choice B",
+        "kind": "panel",
+        "heading": "Choice B",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s05x006",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "A few confident people. I’d like to hear from more."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Democratic or participative and Inclusive leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Democratic or participative leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Inviting structured input before a decision, while the leader keeps the final call."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Inclusive leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Making sure everyone is invited in, can take part fully and can influence the result."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s05b007",
+          "name": "Onward",
+          "box": {
+           "x": 928,
+           "y": 630,
+           "w": 308,
+           "h": 68
+          },
+          "label": "Next question",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s05p008",
+        "name": "Choice C",
+        "kind": "panel",
+        "heading": "Choice C",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s05x009",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "It’s spread out. People take turns leading parts."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Shared or distributed and Empowering or delegative leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Shared or distributed leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Leadership spread across many people, each leading where they know the most."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Empowering or delegative leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Handing over real authority, with clear goals, resources and support."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s05b010",
+          "name": "Onward",
+          "box": {
+           "x": 928,
+           "y": 630,
+           "w": 308,
+           "h": 68
+          },
+          "label": "Next question",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s05p011",
+        "name": "Choice D",
+        "kind": "panel",
+        "heading": "Choice D",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s05x012",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "Whoever is closest to the work being discussed."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Adaptive and situational and Servant leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Adaptive and situational leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Matching the approach to the challenge and to each person’s readiness."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Servant leadership: ",
+              "strong": true
+             },
+             {
+              "text": "The leader’s first job is to remove barriers and help people grow."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s05b013",
+          "name": "Onward",
+          "box": {
+           "x": 928,
+           "y": 630,
+           "w": 308,
+           "h": 68
+          },
+          "label": "Next question",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "In your meetings, who usually does most of the talking?\n\nA. I do. People look to me for direction.\n\nB. A few confident people. I’d like to hear from more.\n\nC. It’s spread out. People take turns leading parts.\n\nD. Whoever is closest to the work being discussed."
+      }
+     },
+     {
+      "id": "l03s06sl",
+      "number": 12,
+      "title": "A result that looks unfair",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l03s06x014",
+        "name": "Question",
+        "box": {
+         "x": 64,
+         "y": 128,
+         "w": 1152,
+         "h": 94
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "You notice a result that looks unfair to one group of people you serve. You…",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l03s06x015",
+        "name": "Choice A",
+        "box": {
+         "x": 64,
+         "y": 238,
+         "w": 928,
+         "h": 101
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A. ",
+            "strong": true
+           },
+           {
+            "text": "Name it openly and look for where it starts in the process."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s06b016",
+        "name": "Choose A",
+        "box": {
+         "x": 1016,
+         "y": 238,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose A",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s06p002"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l03s06x017",
+        "name": "Choice B",
+        "box": {
+         "x": 64,
+         "y": 382,
+         "w": 928,
+         "h": 68
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "B. ",
+            "strong": true
+           },
+           {
+            "text": "Ask the people affected what they’re experiencing."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s06b018",
+        "name": "Choose B",
+        "box": {
+         "x": 1016,
+         "y": 382,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose B",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s06p005"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l03s06x019",
+        "name": "Choice C",
+        "box": {
+         "x": 64,
+         "y": 492,
+         "w": 928,
+         "h": 101
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "C. ",
+            "strong": true
+           },
+           {
+            "text": "Make sure everyone follows the procedure consistently."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s06b020",
+        "name": "Choose C",
+        "box": {
+         "x": 1016,
+         "y": 492,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose C",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s06p008"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l03s06x021",
+        "name": "Choice D",
+        "box": {
+         "x": 64,
+         "y": 636,
+         "w": 928,
+         "h": 68
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "D. ",
+            "strong": true
+           },
+           {
+            "text": "Wait to see whether it continues before acting."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s06b022",
+        "name": "Choose D",
+        "box": {
+         "x": 1016,
+         "y": 636,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose D",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s06p011"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l03s06p002",
+        "name": "Choice A",
+        "kind": "panel",
+        "heading": "Choice A",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s06x003",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "Name it openly and look for where it starts in the process."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Transformative or equity-centered and Ethical leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Transformative or equity-centered leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Leadership that examines power and redesigns the systems that produce unequal results."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ethical leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Leading by clear values, applied the same way to everyone."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s06b004",
+          "name": "Onward",
+          "box": {
+           "x": 928,
+           "y": 630,
+           "w": 308,
+           "h": 68
+          },
+          "label": "Next question",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s06p005",
+        "name": "Choice B",
+        "kind": "panel",
+        "heading": "Choice B",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s06x006",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "Ask the people affected what they’re experiencing."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Inclusive and Servant leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Inclusive leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Making sure everyone is invited in, can take part fully and can influence the result."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Servant leadership: ",
+              "strong": true
+             },
+             {
+              "text": "The leader’s first job is to remove barriers and help people grow."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s06b007",
+          "name": "Onward",
+          "box": {
+           "x": 928,
+           "y": 630,
+           "w": 308,
+           "h": 68
+          },
+          "label": "Next question",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s06p008",
+        "name": "Choice C",
+        "kind": "panel",
+        "heading": "Choice C",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s06x009",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "Make sure everyone follows the procedure consistently."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Bureaucratic or procedural and Transactional leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Bureaucratic or procedural leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Leadership through rules, procedures and documented process."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Transactional leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Clear expectations, measured results and consequences that follow from them."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s06b010",
+          "name": "Onward",
+          "box": {
+           "x": 928,
+           "y": 630,
+           "w": 308,
+           "h": 68
+          },
+          "label": "Next question",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s06p011",
+        "name": "Choice D",
+        "kind": "panel",
+        "heading": "Choice D",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s06x012",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "Wait to see whether it continues before acting."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Laissez-faire leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Laissez-faire leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Little direction, little feedback and decisions left to drift."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s06b013",
+          "name": "Onward",
+          "box": {
+           "x": 928,
+           "y": 630,
+           "w": 308,
+           "h": 68
+          },
+          "label": "Next question",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "You notice a result that looks unfair to one group of people you serve. You…\n\nA. Name it openly and look for where it starts in the process.\n\nB. Ask the people affected what they’re experiencing.\n\nC. Make sure everyone follows the procedure consistently.\n\nD. Wait to see whether it continues before acting."
+      }
+     },
+     {
+      "id": "l03s07sl",
+      "number": 13,
+      "title": "When someone wants to grow",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l03s07x014",
+        "name": "Question",
+        "box": {
+         "x": 64,
+         "y": 128,
+         "w": 1152,
+         "h": 52
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "When someone on your team wants to grow, what do you reach for?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l03s07x015",
+        "name": "Choice A",
+        "box": {
+         "x": 64,
+         "y": 196,
+         "w": 928,
+         "h": 68
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A. ",
+            "strong": true
+           },
+           {
+            "text": "Regular conversations about their goals."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s07b016",
+        "name": "Choose A",
+        "box": {
+         "x": 1016,
+         "y": 196,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose A",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s07p002"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l03s07x017",
+        "name": "Choice B",
+        "box": {
+         "x": 64,
+         "y": 320,
+         "w": 928,
+         "h": 68
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "B. ",
+            "strong": true
+           },
+           {
+            "text": "A real responsibility they can own."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s07b018",
+        "name": "Choose B",
+        "box": {
+         "x": 1016,
+         "y": 320,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose B",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s07p005"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l03s07x019",
+        "name": "Choice C",
+        "box": {
+         "x": 64,
+         "y": 444,
+         "w": 928,
+         "h": 68
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "C. ",
+            "strong": true
+           },
+           {
+            "text": "A clear vision of what they could become."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s07b020",
+        "name": "Choose C",
+        "box": {
+         "x": 1016,
+         "y": 444,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose C",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s07p008"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l03s07x021",
+        "name": "Choice D",
+        "box": {
+         "x": 64,
+         "y": 568,
+         "w": 928,
+         "h": 68
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "D. ",
+            "strong": true
+           },
+           {
+            "text": "Clear targets, with recognition when they meet them."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l03s07b022",
+        "name": "Choose D",
+        "box": {
+         "x": 1016,
+         "y": 568,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose D",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s07p011"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l03s07p002",
+        "name": "Choice A",
+        "kind": "panel",
+        "heading": "Choice A",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s07x003",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "Regular conversations about their goals."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Coaching or developmental and Adaptive and situational leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Coaching or developmental leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Growing people through questions, feedback and stretch opportunities."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Adaptive and situational leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Matching the approach to the challenge and to each person’s readiness."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s07b004",
+          "name": "Onward",
+          "box": {
+           "x": 976,
+           "y": 630,
+           "w": 260,
+           "h": 68
+          },
+          "label": "Continue",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s07p005",
+        "name": "Choice B",
+        "kind": "panel",
+        "heading": "Choice B",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s07x006",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "A real responsibility they can own."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Empowering or delegative and Shared or distributed leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Empowering or delegative leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Handing over real authority, with clear goals, resources and support."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Shared or distributed leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Leadership spread across many people, each leading where they know the most."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s07b007",
+          "name": "Onward",
+          "box": {
+           "x": 976,
+           "y": 630,
+           "w": 260,
+           "h": 68
+          },
+          "label": "Continue",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s07p008",
+        "name": "Choice C",
+        "kind": "panel",
+        "heading": "Choice C",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s07x009",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "A clear vision of what they could become."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Transformational and Charismatic leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Transformational leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Connecting daily work to a shared purpose while developing the people who carry it."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Charismatic leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Influence that comes from personal conviction, presence and story."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s07b010",
+          "name": "Onward",
+          "box": {
+           "x": 976,
+           "y": 630,
+           "w": 260,
+           "h": 68
+          },
+          "label": "Continue",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s07p011",
+        "name": "Choice D",
+        "kind": "panel",
+        "heading": "Choice D",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s07x012",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "Clear targets, with recognition when they meet them."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "That leans toward Transactional and Autocratic or directive leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Transactional leadership: ",
+              "strong": true
+             },
+             {
+              "text": "Clear expectations, measured results and consequences that follow from them."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Autocratic or directive leadership: ",
+              "strong": true
+             },
+             {
+              "text": "The leader sets the goal, the method and the deadline, and checks the work closely."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l03s07b013",
+          "name": "Onward",
+          "box": {
+           "x": 976,
+           "y": 630,
+           "w": 260,
+           "h": 68
+          },
+          "label": "Continue",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "next"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "When someone on your team wants to grow, what do you reach for?\n\nA. Regular conversations about their goals.\n\nB. A real responsibility they can own.\n\nC. A clear vision of what they could become.\n\nD. Clear targets, with recognition when they meet them."
+      }
+     },
+     {
+      "id": "l03s08sl",
+      "number": 14,
+      "title": "What your answers show",
+      "design": "two-halves",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l03s08x002",
+        "name": "Field 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 640,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l03s08x003",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l03s08x004",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 352,
+         "w": 504,
+         "h": 129
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Most of us lean on two or three styles",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s08x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 328,
+         "w": 568,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Every style can be learned",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Most people lean on two or three styles, not just one. That’s normal. Look back at the styles your answers pointed to. Start with those courses. Then try one from Lead for equity that feels less familiar. Every style can be learned."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson04sec",
+    "title": "Choose your next course",
+    "slides": [
+     {
+      "id": "l04s01sl",
+      "number": 15,
+      "title": "Courses to lead for equity",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s01x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l04s01x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l04s01x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 1184,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Transformative or equity-centered leadership",
+            "href": "/learn/slides/leadership-transformative",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Leadership that examines power and redesigns the systems that produce unequal results."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       },
+       {
+        "kind": "text",
+        "id": "l04s01x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 338,
+         "w": 1120,
+         "h": 154
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Inclusive leadership",
+            "href": "/learn/slides/leadership-inclusive",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Making sure everyone is invited in, can take part fully and can influence the result."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "shape",
+        "id": "l04s01x005",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 516,
+         "w": 1280,
+         "h": 204
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l04s01x006",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 538,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Servant leadership",
+            "href": "/learn/slides/leadership-servant",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The leader’s first job is to remove barriers and help people grow."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Transformative or equity-centered leadership. Leadership that examines power and redesigns the systems that produce unequal results.\n\nInclusive leadership. Making sure everyone is invited in, can take part fully and can influence the result.\n\nServant leadership. The leader’s first job is to remove barriers and help people grow."
+      }
+     },
+     {
+      "id": "l04s02sl",
+      "number": 16,
+      "title": "More courses to lead for equity",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l04s02x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l04s02x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 1160,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Coaching or developmental leadership",
+            "href": "/learn/slides/leadership-coaching",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Growing people through questions, feedback and stretch opportunities."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       },
+       {
+        "kind": "text",
+        "id": "l04s02x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 338,
+         "w": 1120,
+         "h": 154
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Shared or distributed leadership",
+            "href": "/learn/slides/leadership-shared",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Leadership spread across many people, each leading where they know the most."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "shape",
+        "id": "l04s02x005",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 516,
+         "w": 1280,
+         "h": 204
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l04s02x006",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 538,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Empowering or delegative leadership",
+            "href": "/learn/slides/leadership-empowering",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Handing over real authority, with clear goals, resources and support."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Coaching or developmental leadership. Growing people through questions, feedback and stretch opportunities.\n\nShared or distributed leadership. Leadership spread across many people, each leading where they know the most.\n\nEmpowering or delegative leadership. Handing over real authority, with clear goals, resources and support."
+      }
+     },
+     {
+      "id": "l04s03sl",
+      "number": 17,
+      "title": "Other courses to lead for equity",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l04s03x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l04s03x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 134,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Ethical leadership",
+            "href": "/learn/slides/leadership-ethical",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Leading by clear values, applied the same way to everyone."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       },
+       {
+        "kind": "text",
+        "id": "l04s03x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 338,
+         "w": 1120,
+         "h": 154
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Transformational leadership",
+            "href": "/learn/slides/leadership-transformational",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Connecting daily work to a shared purpose while developing the people who carry it."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "shape",
+        "id": "l04s03x005",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 516,
+         "w": 1280,
+         "h": 204
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l04s03x006",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 516,
+         "w": 1160,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Adaptive and situational leadership",
+            "href": "/learn/slides/leadership-adaptive-situational",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Matching the approach to the challenge and to each person’s readiness."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Ethical leadership. Leading by clear values, applied the same way to everyone.\n\nTransformational leadership. Connecting daily work to a shared purpose while developing the people who carry it.\n\nAdaptive and situational leadership. Matching the approach to the challenge and to each person’s readiness."
+      }
+     },
+     {
+      "id": "l04s04sl",
+      "number": 18,
+      "title": "Courses to use with care",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l04s04x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l04s04x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 1184,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Democratic or participative leadership",
+            "href": "/learn/slides/leadership-participative",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Inviting structured input before a decision, while the leader keeps the final call."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       },
+       {
+        "kind": "text",
+        "id": "l04s04x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 338,
+         "w": 1120,
+         "h": 154
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Autocratic or directive leadership",
+            "href": "/learn/slides/leadership-directive",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The leader sets the goal, the method and the deadline, and checks the work closely."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "shape",
+        "id": "l04s04x005",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 516,
+         "w": 1280,
+         "h": 204
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l04s04x006",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 516,
+         "w": 1184,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Transactional leadership",
+            "href": "/learn/slides/leadership-transactional",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Clear expectations, measured results and consequences that follow from them."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Democratic or participative leadership. Inviting structured input before a decision, while the leader keeps the final call.\n\nAutocratic or directive leadership. The leader sets the goal, the method and the deadline, and checks the work closely.\n\nTransactional leadership. Clear expectations, measured results and consequences that follow from them."
+      }
+     },
+     {
+      "id": "l04s05sl",
+      "number": 19,
+      "title": "More courses to use with care",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l04s05x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l04s05x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 134,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Bureaucratic or procedural leadership",
+            "href": "/learn/slides/leadership-procedural",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Leadership through rules, procedures and documented process."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       },
+       {
+        "kind": "text",
+        "id": "l04s05x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 360,
+         "w": 1120,
+         "h": 110
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Charismatic leadership",
+            "href": "/learn/slides/leadership-charismatic",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Influence that comes from personal conviction, presence and story."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Bureaucratic or procedural leadership. Leadership through rules, procedures and documented process.\n\nCharismatic leadership. Influence that comes from personal conviction, presence and story."
+      }
+     },
+     {
+      "id": "l04s06sl",
+      "number": 20,
+      "title": "Styles that work against equity",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l04s06x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l04s06x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 134,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Authoritarian leadership",
+            "href": "/learn/slides/leadership-authoritarian",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Authority held for its own sake, with obedience treated as loyalty."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       },
+       {
+        "kind": "text",
+        "id": "l04s06x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 360,
+         "w": 1120,
+         "h": 110
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Laissez-faire leadership",
+            "href": "/learn/slides/leadership-laissez-faire",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Little direction, little feedback and decisions left to drift."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Authoritarian leadership. Authority held for its own sake, with obedience treated as loyalty.\n\nLaissez-faire leadership. Little direction, little feedback and decisions left to drift."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson05sec",
+    "title": "Before you go",
+    "slides": [
+     {
+      "id": "l05s01sl",
+      "number": 21,
+      "title": "Try this tomorrow",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s01x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l05s01x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 282,
+         "w": 1120,
+         "h": 169
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "In your next hard moment, notice the style you reach for"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 72,
+        "align": "center"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Here is one small step for tomorrow. In your next hard moment at work, pause and notice the style you reach for. Then ask yourself who that choice helps, and who it might leave out."
+      }
+     },
+     {
+      "id": "l05s02sl",
+      "number": 22,
+      "title": "Your commitment",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l05s02x011",
+        "name": "Question",
+        "box": {
+         "x": 64,
+         "y": 128,
+         "w": 1152,
+         "h": 52
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Choose one thing you will do this week.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l05s02x012",
+        "name": "Choice A",
+        "box": {
+         "x": 64,
+         "y": 196,
+         "w": 928,
+         "h": 101
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A. ",
+            "strong": true
+           },
+           {
+            "text": "I will notice the style I reach for in my next hard conversation."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l05s02b013",
+        "name": "Choose A",
+        "box": {
+         "x": 1016,
+         "y": 196,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose A",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s02p002"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l05s02x014",
+        "name": "Choice B",
+        "box": {
+         "x": 64,
+         "y": 353,
+         "w": 928,
+         "h": 101
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "B. ",
+            "strong": true
+           },
+           {
+            "text": "I will take the course for the style my answers pointed to most."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l05s02b015",
+        "name": "Choose B",
+        "box": {
+         "x": 1016,
+         "y": 353,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose B",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s02p005"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l05s02x016",
+        "name": "Choice C",
+        "box": {
+         "x": 64,
+         "y": 510,
+         "w": 928,
+         "h": 101
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "C. ",
+            "strong": true
+           },
+           {
+            "text": "I will try one style from Lead for equity that feels less familiar."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l05s02b017",
+        "name": "Choose C",
+        "box": {
+         "x": 1016,
+         "y": 510,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose C",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s02p008"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l05s02p002",
+        "name": "Choice A: Your commitment",
+        "kind": "panel",
+        "heading": "Choice A: Your commitment",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s02x003",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "I will notice the style I reach for in my next hard conversation."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Put it where you will see it this week. Then notice what changes, for your team and for the people you serve."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l05s02b004",
+          "name": "Onward",
+          "box": {
+           "x": 976,
+           "y": 630,
+           "w": 260,
+           "h": 68
+          },
+          "label": "Continue",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "l05s03sl"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l05s02p005",
+        "name": "Choice B: Your commitment",
+        "kind": "panel",
+        "heading": "Choice B: Your commitment",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s02x006",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "I will take the course for the style my answers pointed to most."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Put it where you will see it this week. Then notice what changes, for your team and for the people you serve."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l05s02b007",
+          "name": "Onward",
+          "box": {
+           "x": 976,
+           "y": 630,
+           "w": 260,
+           "h": 68
+          },
+          "label": "Continue",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "l05s03sl"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l05s02p008",
+        "name": "Choice C: Your commitment",
+        "kind": "panel",
+        "heading": "Choice C: Your commitment",
+        "area": {
+         "x": 16,
+         "y": 116,
+         "w": 1248,
+         "h": 596
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s02x009",
+          "name": "Words",
+          "box": {
+           "x": 44,
+           "y": 208,
+           "w": 1192,
+           "h": 410
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You chose: ",
+              "strong": true
+             },
+             {
+              "text": "I will try one style from Lead for equity that feels less familiar."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Put it where you will see it this week. Then notice what changes, for your team and for the people you serve."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         },
+         {
+          "kind": "button",
+          "id": "l05s02b010",
+          "name": "Onward",
+          "box": {
+           "x": 976,
+           "y": 630,
+           "w": 260,
+           "h": 68
+          },
+          "label": "Continue",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "go-to",
+              "slide": "l05s03sl"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Look over these three commitments. Pick the one you’ll keep this week. Then set a reminder, so it actually happens.\n\nChoose one thing you will do this week.\n\nI will notice the style I reach for in my next hard conversation.\n\nI will take the course for the style my answers pointed to most.\n\nI will try one style from Lead for equity that feels less familiar."
+      }
+     },
+     {
+      "id": "l05s03sl",
+      "number": 23,
+      "title": "Thank you",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l05s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l05s03x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Thank you for starting here."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l05s03x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto06c",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "8% 50%",
+        "alt": "A person at work."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Leadership is not a title. It’s what each of us does in the moments that matter. When you know your style, you can choose it on purpose, and make room for everyone. Thank you for starting here, and for the care you bring to your work at DHS."
+      }
+     },
+     {
+      "id": "l05s04sl",
+      "number": 24,
+      "title": "You’ve reached the end",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b002",
+        "name": "Open Choose your next course",
+        "box": {
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 154
+        },
+        "label": "Choose your next course",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l04s01sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b003",
+        "name": "Open Resources",
+        "box": {
+         "x": 80,
+         "y": 338,
+         "w": 1120,
+         "h": 154
+        },
+        "label": "Resources",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l05s05sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b004",
+        "name": "Open Return to the first slide",
+        "box": {
+         "x": 80,
+         "y": 516,
+         "w": 1120,
+         "h": 154
+        },
+        "label": "Return to the first slide",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l01s01sl"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You’ve reached the end. You can choose your next course, open the Resources, or start again from the beginning."
+      }
+     },
+     {
+      "id": "l05s05sl",
+      "number": 25,
+      "title": "Resources",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l05s05x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s05x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 134,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "DHS Equity Analysis Toolkit",
+            "href": "/learn/equity-toolkit",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Work through who a decision affects, and how."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       },
+       {
+        "kind": "text",
+        "id": "l05s05x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 360,
+         "w": 640,
+         "h": 110
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Equity Analysis Planning Sheet",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Plan an equity analysis, step by step."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l05s05b005",
+        "name": "Equity Analysis Planning Sheet: Word",
+        "box": {
+         "x": 740,
+         "y": 381,
+         "w": 220,
+         "h": 68
+        },
+        "label": "Word",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "sheetwordfile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l05s05b006",
+        "name": "Equity Analysis Planning Sheet: PDF",
+        "box": {
+         "x": 980,
+         "y": 381,
+         "w": 220,
+         "h": 68
+        },
+        "label": "PDF",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "sheetpdffile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l05s05x007",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 516,
+         "w": 1280,
+         "h": 204
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s05x008",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 538,
+         "w": 704,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Leadership styles guide",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "All 16 styles, to keep."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l05s05b009",
+        "name": "Leadership styles guide: Word",
+        "box": {
+         "x": 740,
+         "y": 583,
+         "w": 220,
+         "h": 68
+        },
+        "label": "Word",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidewordfile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l05s05b010",
+        "name": "Leadership styles guide: PDF",
+        "box": {
+         "x": 980,
+         "y": 583,
+         "w": 220,
+         "h": 68
+        },
+        "label": "PDF",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidepdffile"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects, and how.\n\nEquity Analysis Planning Sheet. Plan an equity analysis, step by step.\n\nLeadership styles guide. All 16 styles, to keep."
+      }
+     },
+     {
+      "id": "l05s06sl",
+      "number": 26,
+      "title": "More resources",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l05s06x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s06x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 134,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Leadership styles",
+            "href": "/learn/leadership/styles",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "All 16 styles, each on its own page."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       },
+       {
+        "kind": "text",
+        "id": "l05s06x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 360,
+         "w": 1120,
+         "h": 110
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The National CLAS Standards",
+            "href": "/learn/clas",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "What culturally and linguistically appropriate services ask of leaders."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Leadership styles. All 16 styles, each on its own page.\n\nThe National CLAS Standards. What culturally and linguistically appropriate services ask of leaders."
+      }
+     }
+    ]
+   }
+  ],
+  "downloads": [
+   {
+    "id": "sheetwordfile",
+    "title": "Equity Analysis Planning Sheet",
+    "media": "sheetwordfiledoc"
+   },
+   {
+    "id": "sheetpdffile",
+    "title": "Equity Analysis Planning Sheet",
+    "media": "sheetpdffiledoc"
+   },
+   {
+    "id": "guidewordfile",
+    "title": "Leadership styles guide",
+    "media": "guidewordfiledoc"
+   },
+   {
+    "id": "guidepdffile",
+    "title": "Leadership styles guide",
+    "media": "guidepdffiledoc"
+   }
+  ],
+  "media": [
+   {
+    "id": "picpeople08",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/bosnian.webp",
+    "type": "image/webp",
+    "bytes": 626238,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person explains while another listens and takes notes."
+   },
+   {
+    "id": "picphoto06c",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-06-c.webp",
+    "type": "image/webp",
+    "bytes": 146136,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A man makes a point with both hands while two people listen at an evening meeting."
+   },
+   {
+    "id": "sheetwordfiledoc",
+    "kind": "document",
+    "src": "/equity-toolkit-player/downloads/Equity-Analysis-Planning-Sheet.docx",
+    "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "bytes": 164383,
+    "title": "Equity Analysis Planning Sheet"
+   },
+   {
+    "id": "sheetpdffiledoc",
+    "kind": "document",
+    "src": "/equity-toolkit-player/downloads/Equity-Analysis-Planning-Sheet.pdf",
+    "type": "application/pdf",
+    "bytes": 73062,
+    "title": "Equity Analysis Planning Sheet"
+   },
+   {
+    "id": "guidewordfiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.docx",
+    "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "bytes": 84422,
+    "title": "Leadership styles guide"
+   },
+   {
+    "id": "guidepdffiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.pdf",
+    "type": "application/pdf",
+    "bytes": 568146,
+    "title": "Leadership styles guide"
+   }
+  ]
+ }
+}

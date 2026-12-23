@@ -1,0 +1,330 @@
+{
+  "slug": "transformative",
+  "short": "transformative leadership",
+  "hook": "Rules that look neutral can still leave people behind, and transformative leadership helps you find that gap and fix the system behind it.",
+  "objectives": {
+    "see": [
+      "Name what transformative leadership is",
+      "Spot rules that leave people out",
+      "Choose one practical step to try"
+    ],
+    "say": "By the end, you will be able to say what transformative leadership is. You will know how it differs from simply improving performance. You will practice spotting rules that leave people out. And you will leave with one practical step you can take this week."
+  },
+  "brief": {
+    "title": "A style that redesigns systems",
+    "see": [
+      "Look at who is served well and who is not",
+      "Treat the gap as a design problem to fix"
+    ],
+    "say": "Transformative leadership is also called equity-centered leadership. It examines power and redesigns the systems that produce unequal results. Policies, budgets and hiring rules can look neutral on paper. Yet they can still leave some people behind. This style does not shrug that off as a side effect. It treats the gap as a design flaw that leaders are responsible for fixing. That moral aim is what sets it apart from transformational leadership."
+  },
+  "notice": {
+    "title": "Looking past the average",
+    "see": [
+      "Asks who the average leaves out",
+      "Builds programs with the people affected"
+    ],
+    "say": "Here is what you would notice. A transformative leader does not stop at the average. If overall satisfaction looks high, they ask who is not being served well, and what barriers those people are hitting. They also build policies and programs with the staff and community members affected, not just for them. That participation is paid or formally recognized."
+  },
+  "staff": {
+    "title": "How staff experience it",
+    "see": [
+      "Unfair rules get named and changed",
+      "Managers need tools, not just expectations"
+    ],
+    "say": "Under this style, staff see unfair rules named plainly, and then actually changed. Leaders talk about barriers without shaming anyone, and they keep the focus on redesign. There is a catch, though. When middle managers get bold expectations without practical tools, they can feel blamed rather than equipped. How you support managers shapes how everyone experiences this style."
+  },
+  "helps": {
+    "title": "Where it helps most",
+    "see": [
+      "Redesigned rules bring gains that last",
+      "Turn compliance duties into better design"
+    ],
+    "say": "This style fits human services well. Here, the rules shape who gets support and who falls through the cracks. When you redesign eligibility steps, language access or hiring criteria, the gains outlast any single project. Use it on purpose with accessibility and civil rights duties. Treat them as design engines, not just legal obligations. Designing for people with disabilities often makes a service simpler for everyone. Some call that the curb-cut effect."
+  },
+  "fallsShort": {
+    "title": "Where it falls short",
+    "see": [
+      "Urgency alone can leave a leader isolated",
+      "Pair quick wins with long-term change"
+    ],
+    "say": "Challenging old habits and power will cause some friction. A leader who relies on urgency alone can end up isolated. Allies, senior support and tools for managers matter. System change also takes years, so people need visible wins along the way. Two risks stand out. One is pushback that paints equity work as divisive or slow. The other is performative drift, where the words change but budgets and decision rights do not."
+  },
+  "advances": {
+    "title": "How it advances equity",
+    "see": [
+      "From awareness workshops to structural redesign",
+      "Accessibility built in from day one"
+    ],
+    "say": "This style is the engine of equity at the system level. It moves past awareness workshops to the structures themselves. That can mean removing degree requirements a job does not need, or measuring equity results in contracts. It builds accessibility into purchasing, technology and meetings from day one. And when leaders share data openly and give community advisors real influence, trust starts to rebuild on evidence, not promises."
+  },
+  "getsInWay": {
+    "title": "Where it gets in the way",
+    "see": [
+      "Managers feel blamed when the how is missing",
+      "Perfect wording can stall real progress"
+    ],
+    "say": "Two traps are worth watching. The first is skipping the how for frontline supervisors. Bold goals without clear rubrics, realistic caseloads and room to learn can leave managers feeling blamed. Then they may quietly become bottlenecks instead of partners. The second is rigidity. When the focus turns to perfect language, staff who want to help may freeze, afraid of choosing an unwelcome word. Real service improvements slow down."
+  },
+  "whatToDo": {
+    "title": "Pair moral clarity with practice",
+    "line": "Three ways to keep this work steady and practical",
+    "say": "To keep this style going without burnout, pair moral clarity with practical steps. First, turn equity goals into everyday tools, like plain-language guides, structured interview questions and accessibility checklists. Second, celebrate measurable wins, such as faster accommodations or simpler intake forms. Third, build the work into strategic plans, budget reviews and leader evaluations. Then the institution owns it, not one champion."
+  },
+  "clas": {
+    "standard": 9,
+    "title": "A CLAS Standards connection",
+    "see": [
+      "Standard 9: Goals, policies and management accountability in operations.",
+      "Equity goals belong in plans and budgets"
+    ],
+    "say": "Standard nine of the CLAS Standards covers goals, policies and management accountability in operations. Transformative leadership supports it directly. It anchors equity measures in strategic plans, budget reviews and leader evaluations. It judges success by real reductions in gaps, not by good intentions. When equity lives in how the agency plans and spends, it lasts beyond any one leader."
+  },
+  "scenarios": {
+    "supervisors": {
+      "situation": "You notice that the two bilingual caseworkers on your team get every case that needs their language. Those cases take longer, but they count the same as any other case. Both workers carry far more than their share, and one says they feel worn down.",
+      "question": "What would you do as their supervisor?",
+      "options": [
+        {
+          "text": "Move a few of their other cases to colleagues this month to ease the load.",
+          "verdict": "Partly there",
+          "feedback": "This gives the two workers some relief, and that matters. The catch is that the rule stays the same, so the overload will build up again next month. It would go further if you also changed how language cases are counted."
+        },
+        {
+          "text": "Wait for the agency to redesign caseload weighting for every unit before changing anything locally.",
+          "verdict": "Worth rethinking",
+          "feedback": "Agency-wide change is worth pushing for. The risk is that waiting leaves these two workers overloaded for months, and their trust may wear thin. Transformative leaders pair the long-term push with a visible local fix, so people see change now."
+        },
+        {
+          "text": "Count language cases as heavier work, ask both workers what would help, and raise formal recognition of bilingual work with your manager.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it treats the overload as a design flaw, not a personal problem. You fix the rule you control and hear from the people closest to it. You also push the wider system to recognize bilingual work. That is structural change at a practical scale."
+        }
+      ]
+    },
+    "managers": {
+      "situation": "You are filling a position on your team. The posting lists a four-year degree as required, though the daily work relies on skills people often build through experience. Applicant pools stay small, with few people from the communities your program serves.",
+      "question": "How would you approach the posting?",
+      "options": [
+        {
+          "text": "Add a line saying equivalent experience may be considered, but keep the degree listed as required.",
+          "verdict": "Partly there",
+          "feedback": "This opens the door a little. The risk is that a required degree still screens many people out before they ever apply. Removing the barrier where the work allows, and then watching who applies, would go further."
+        },
+        {
+          "text": "Check with human resources whether the degree is truly needed, replace it with skills or experience where allowed, and measure who applies.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it treats the degree rule as a design choice you can change. You work within the hiring process, remove a barrier the job does not need, and measure whether the pool widens. That turns an equity goal into a concrete result."
+        },
+        {
+          "text": "Announce that every posting in your area must drop degree requirements by next week, and leave the details to supervisors.",
+          "verdict": "Worth rethinking",
+          "feedback": "The goal is sound, and the urgency is understandable. The risk is giving supervisors a bold expectation without the how. Some roles may truly need a degree, and supervisors may feel blamed or overwhelmed. Clear guidance and support would turn them into partners."
+        }
+      ]
+    },
+    "executive": {
+      "situation": "Your agency's strategic plan includes a goal to reduce disparities in access to services. The goal has no funding, staff or measures attached. A community advisory group tells you they have seen goals like this before, and they want to know what will be different this time.",
+      "question": "What would you do as a senior leader?",
+      "options": [
+        {
+          "text": "Attach funding, staff and a measurable target to the goal, and report progress to the advisory group regularly.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it puts equity where the agency's real priorities live, in the budget and in its measures. Reporting back to the advisory group builds trust on evidence, not promises. It also means the goal belongs to the institution, not to one champion."
+        },
+        {
+          "text": "Add a measure to the plan and ask managers to deliver on it within their current budgets.",
+          "verdict": "Partly there",
+          "feedback": "A measure is a real step, because it makes progress visible. The catch is that managers are asked to deliver change with no added staff or funding. Without resources, the goal may stall, and the advisory group may see it as more of the same."
+        },
+        {
+          "text": "Issue a strong public statement recommitting the agency to equity and inviting the community to hold you accountable.",
+          "verdict": "Worth rethinking",
+          "feedback": "A clear statement can signal intent. The risk is performative drift, where the words change but budgets and decision rights do not. The advisory group has already named this pattern, so a statement alone may deepen their doubts rather than ease them."
+        }
+      ]
+    },
+    "policy-program": {
+      "situation": "You are drafting a policy change for a program that serves people with disabilities. The change affects how people prove they still qualify. Your deadline is tight, and a colleague suggests writing the draft within your team, then sharing it for comment once it is finished.",
+      "question": "How would you shape the draft?",
+      "options": [
+        {
+          "text": "Write the draft within your team as suggested, then post it for public comment before it is final.",
+          "verdict": "Partly there",
+          "feedback": "Public comment does invite input, and that has value. The catch is that people can only react to choices already made. Building the draft with them, not just for them, tends to surface barriers earlier and makes the final policy stronger."
+        },
+        {
+          "text": "Spend your limited time making sure every term in the draft reflects the newest equity language.",
+          "verdict": "Worth rethinking",
+          "feedback": "Respectful language matters. The risk is that perfect wording takes time from the substance. Here, the substance is how people prove they qualify. People affected care most about whether the steps are clear and fair. Good language follows good design."
+        },
+        {
+          "text": "Bring in frontline staff and a few people affected, recognize their time, and focus on the steps that most affect access.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it builds the policy with the people closest to its impact. Recognizing their time shows their input is valued, not just collected. Focusing on the steps that matter most keeps the deadline realistic while still sharing real influence."
+        }
+      ]
+    },
+    "eligibility-public": {
+      "situation": "You help applicants on the phone every day. You notice that many people stop at the same step of the online application. Callers who use screen readers, and callers who read limited English, mention it most often. Each time, you walk them through it, and it takes a while.",
+      "question": "What would you do about the problem step?",
+      "options": [
+        {
+          "text": "Tell your team the form was built carelessly and that whoever designed it should answer for it.",
+          "verdict": "Worth rethinking",
+          "feedback": "Naming the barrier plainly is part of this style. The risk is turning it into blame. Shaming the people who built the form can make others defensive and slow the fix. Transformative leaders keep the focus on redesigning the system, not on faulting individuals."
+        },
+        {
+          "text": "Note the pattern with a few examples, bring it to your supervisor with a suggested fix, and offer to help test changes.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it treats the step as a design flaw that can be fixed. You bring evidence from the people hitting the barrier, and a practical idea. Offering to help test it keeps you involved. You do not need a title to start this kind of change."
+        },
+        {
+          "text": "Keep walking each caller through the step, and share your tips with teammates who take calls.",
+          "verdict": "Partly there",
+          "feedback": "This helps each caller in the moment, and your tips help the team. The catch is that the barrier itself stays in place, so people who never call still get stuck. Raising the pattern so the step gets redesigned would go further."
+        }
+      ]
+    },
+    "licensing-integrity": {
+      "situation": "You license care providers. The checklist you leave after each visit is only in English. You notice that providers whose first language is not English get cited more often for paperwork errors, even when their care practices are strong.",
+      "question": "How would you respond to this pattern?",
+      "options": [
+        {
+          "text": "Share the pattern with your supervisor and the checklist's owners, propose translated plain-language versions, and compare citations afterward.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it treats the gap in citations as a sign of a design flaw, not a provider problem. You bring evidence, a practical fix and allies who own the tool. Comparing citations afterward shows whether the change actually closed the gap."
+        },
+        {
+          "text": "Explain each checklist item out loud at the end of every visit, so providers understand what you need.",
+          "verdict": "Partly there",
+          "feedback": "This is a kind and useful habit, and it may help the providers you visit. The catch is that it depends on you, and the checklist stays the same for everyone else. Fixing the tool itself would help every provider, on every visit."
+        },
+        {
+          "text": "Take the issue straight to senior leaders on your own, without involving your supervisor or the checklist's owners.",
+          "verdict": "Worth rethinking",
+          "feedback": "Going straight to the top can feel urgent and brave. The risk is that the people who own the checklist feel bypassed, and you end up carrying the issue alone. Transformative change lasts when you build allies along the way."
+        }
+      ]
+    },
+    "data-research": {
+      "situation": "You are preparing a report on how long staff wait for workplace accommodations. The overall average looks good, and leaders expect a short summary. When you look closer, you see that some groups and some units wait much longer than others.",
+      "question": "What would you put in the report?",
+      "options": [
+        {
+          "text": "Report the average as asked, and add a note that results may differ across groups.",
+          "verdict": "Partly there",
+          "feedback": "This meets the request and hints at the issue. The risk is that a brief note is easy to miss, and the people waiting longest stay invisible. Showing the breakdown clearly gives leaders something they can act on."
+        },
+        {
+          "text": "Show the breakdown by group and unit, highlight who waits longest, and suggest practical next steps leaders can take.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it looks past the average to who is not being served well. Pairing the findings with practical steps helps managers act instead of feeling blamed. It also sets a baseline, so later reports can show whether the gaps actually shrink."
+        },
+        {
+          "text": "Hold the report until you can model every possible cause of the delays in full detail.",
+          "verdict": "Worth rethinking",
+          "feedback": "Wanting a complete picture is understandable. The risk is that perfection stalls progress, and people keep waiting while the analysis grows. Sharing what you already know, with honest limits, lets leaders start fixing the biggest gaps now."
+        }
+      ]
+    },
+    "finance-contracts": {
+      "situation": "You manage a vendor contract that is up for renewal. A community partner tells you that people who speak limited English struggle to use the vendor's services. The current contract has no measures for language access or for equity in outcomes.",
+      "question": "What would you do with the renewal?",
+      "options": [
+        {
+          "text": "Refuse to renew until the vendor meets every equity standard at once, even if services pause.",
+          "verdict": "Worth rethinking",
+          "feedback": "This takes the problem seriously. The risk is that an all-or-nothing stance could cut off services to the very people you want to help. Transformative leaders hold a high bar and build a realistic path to it, with steps the vendor can meet."
+        },
+        {
+          "text": "Ask the vendor for a written description of how they provide language access today.",
+          "verdict": "Partly there",
+          "feedback": "This is a useful first step, because you need to know where things stand. The catch is that a description creates no accountability. Building measurable expectations into the renewal is what turns good intentions into results."
+        },
+        {
+          "text": "Add measurable language access and equity outcomes to the renewal, with regular reporting and a realistic timeline agreed with the vendor.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it puts equity into the contract itself, where it shapes how money is spent. Measures and reporting make progress visible. A realistic timeline keeps services running while the vendor improves. That is moral clarity paired with practical steps."
+        }
+      ]
+    },
+    "enterprise-services": {
+      "situation": "You lead a training team. Senior leaders ask you to create an equity course for all supervisors, and they want it soon. Supervisors say past courses were interesting but left them unsure what to do differently at work.",
+      "question": "How would you design the course?",
+      "options": [
+        {
+          "text": "Build it around practical tools, like a structured interview guide and an accessibility checklist, and measure changes in real outcomes.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it gives supervisors the how, not just the why. Practical tools turn equity goals into daily workflows. Measuring outcomes, like broader applicant pools or faster accommodations, shows whether the course made a difference beyond attendance."
+        },
+        {
+          "text": "Create strong, engaging content, and report to leaders how many supervisors complete it.",
+          "verdict": "Partly there",
+          "feedback": "Engaging content and wide reach both help. The catch is that completion numbers measure activity, not change. This style judges success by real reductions in gaps. Adding practical tools and outcome measures would go further."
+        },
+        {
+          "text": "Focus the course on how supervisors' current habits cause harm, so they feel the urgency of change.",
+          "verdict": "Worth rethinking",
+          "feedback": "Urgency has its place. The risk is that supervisors feel blamed rather than equipped. When that happens, they can become quiet bottlenecks instead of partners. Naming barriers works best alongside clear tools and real support."
+        }
+      ]
+    },
+    "admin-support": {
+      "situation": "You schedule meetings and send invitations for a large team. Requests for captions and interpreters often arrive at the last minute. Each one gets handled as a special favor, and sometimes the support is not ready in time. Some staff who need it now skip meetings.",
+      "question": "What would you do to improve this?",
+      "options": [
+        {
+          "text": "Handle every request as quickly as you can, the moment it arrives.",
+          "verdict": "Partly there",
+          "feedback": "Your speed helps each person, and that matters. The catch is that access still depends on someone asking, and on you catching it in time. Building access into the process itself would take that burden off everyone."
+        },
+        {
+          "text": "Propose an invitation template with captions on by default and a clear line on how to request an interpreter early.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it changes the system, not just the response. Captions by default remove a barrier before anyone has to ask. A standard line makes interpreter requests normal and timely. You do not need a title to redesign a process you run every day."
+        },
+        {
+          "text": "Email all staff that the current process excludes people and must change immediately.",
+          "verdict": "Worth rethinking",
+          "feedback": "Naming the barrier is honest, and the concern is real. The risk is raising alarm without a practical fix, which can leave people defensive and the process unchanged. A specific proposal, shared with your supervisor, is more likely to stick."
+        }
+      ]
+    },
+    "all-staff": {
+      "situation": "A community partner you work with tells you that families find a DHS notice confusing. Some miss deadlines because the key date is buried on the second page. The notice is not yours to change, but you hear this concern often.",
+      "question": "What would you do with what you heard?",
+      "options": [
+        {
+          "text": "Tell the partner you share their concern and that equity is a priority for DHS.",
+          "verdict": "Worth rethinking",
+          "feedback": "Your empathy is genuine, and the partner may appreciate it. The risk is that warm words without action can feel like more of the same. Trust grows when people see their feedback lead to a concrete change."
+        },
+        {
+          "text": "Help each family understand the notice whenever they reach out to you.",
+          "verdict": "Partly there",
+          "feedback": "This helps the families who find you, and that is real support. The catch is that families who never reach out still miss deadlines. Passing the pattern to the people who own the notice would help everyone who receives it."
+        },
+        {
+          "text": "Write down the specific confusing parts, send them to the team that owns the notice, and offer to connect them with the partner.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it turns a repeated complaint into evidence for redesign. You do not need a title to do it. Connecting the owners with the partner brings the people affected into the fix, which is how lasting change starts."
+        }
+      ]
+    }
+  },
+  "tomorrow": {
+    "title": "Try this tomorrow",
+    "see": [
+      "Ask who your next report's average leaves out"
+    ],
+    "say": "Here is one step for tomorrow. The next time you see an average, like a satisfaction rate or a processing time, ask who it hides. Who is not being served well? What barrier are they hitting? Then name one colleague who could help change it, and start that conversation."
+  },
+  "commitments": [
+    "I will ask for one report broken down by group.",
+    "I will ask the people closest to one barrier how to fix it.",
+    "I will share one measurable equity win at my next team meeting."
+  ],
+  "commitSay": "Here are three commitments. Each one is small enough to do this week. Each one moves a system, not just a mood. Choose the one you will keep, the one that fits a real report, rule or meeting on your calendar.",
+  "closing": "Systems are designed, and what is designed can be redesigned. That is the idea to carry with you. When you see a gap, ask who it leaves out and what rule sits behind it. Then take one practical step, and bring others along. Steady, visible progress is how lasting change happens. Thank you for your time, and for the care you bring to this work."
+}

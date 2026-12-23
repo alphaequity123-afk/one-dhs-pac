@@ -1,0 +1,330 @@
+{
+  "slug": "laissez-faire",
+  "short": "laissez-faire leadership",
+  "hook": "When we are stretched thin, stepping back can feel like trust, but without support it leaves people on their own.",
+  "objectives": {
+    "see": [
+      "Spot the signs of hands-off drift",
+      "See how drift quietly harms equity",
+      "Practice supported delegation in your role"
+    ],
+    "say": "Here is our plan. First, we will look at what this style is and how staff feel it. Then we will look honestly at how it quietly works against equity. Last, you will try an example from your own role and choose one step for this week."
+  },
+  "brief": {
+    "title": "What laissez-faire leadership is",
+    "see": [
+      "Little direction and little feedback",
+      "Decisions left to drift"
+    ],
+    "say": "Laissez-faire is French for let do. In practice, it means hands-off. Direction, feedback and decisions are scarce. This is not the same as empowering delegation, which sets clear goals, offers resources and stays available. Here, the work of leading is simply set down. It often grows from overload or a wish to avoid conflict, not from indifference. That is why noticing it early helps everyone."
+  },
+  "notice": {
+    "title": "Signs of hands-off drift",
+    "see": [
+      "Unclear priorities and no feedback",
+      "Conflicts left for staff to work out"
+    ],
+    "say": "You might notice that people are not sure what matters most or what good work looks like. Strong work goes unthanked, and harmful behavior goes unaddressed. Requests for decisions sit unanswered. When friction comes up, staff are told to work it out among themselves. Then a crisis or complaint arrives, and the leader suddenly steps in hard. After so little oversight, that whiplash is real."
+  },
+  "staff": {
+    "title": "How staff experience it",
+    "see": [
+      "Informal power fills the gap",
+      "Staff with less insider knowledge pay most"
+    ],
+    "say": "Power does not disappear when a leader steps back. It moves. The loudest voices, the longest-serving staff or the best connected people start setting the norms and the workload. No one checks their influence. Staff without that insider knowledge are left guessing at unwritten rules. High performers grow resentful, and newer staff struggle without mentoring."
+  },
+  "helps": {
+    "title": "Where stepping back can help",
+    "see": [
+      "Seasoned experts with clear standards",
+      "Little need to coordinate with others"
+    ],
+    "say": "There is a narrow place where a hands-off posture works. Think of a seasoned expert with deep mastery, clear outside standards and almost no need to coordinate with others. Giving that person room can prevent needless interference. But that is rare. More often, this style is a signal for the organization to step in. The goal is to learn what is behind it and move toward supported delegation."
+  },
+  "fallsShort": {
+    "title": "Where it falls short",
+    "see": [
+      "Lowest satisfaction and role clarity",
+      "Missed deadlines and uneven decisions"
+    ],
+    "say": "In most public service teams, this style is linked to the lowest job satisfaction, productivity and role clarity. Shared work breaks down because no one is clearing roadblocks. In a regulated agency like ours, unmonitored work also brings real risk. Deadlines set in law get missed. Eligibility decisions become inconsistent. And unaddressed hostility leads to formal grievances."
+  },
+  "advances": {
+    "title": "Why it works against equity",
+    "see": [
+      "This style quietly works against equity",
+      "Step back from methods, never from goals"
+    ],
+    "say": "Let's be plain. This style works against equity, access and inclusion. That is about the approach, not about any person. Because it rarely looks hostile, the harm is easy to miss until people leave or service gaps appear. Equity does not happen by accident. Giving a seasoned expert room on how they work can still serve people. Stepping back from goals, standards and barriers never does."
+  },
+  "getsInWay": {
+    "title": "Informal power takes over",
+    "see": [
+      "Insider groups thrive while others are sidelined",
+      "Accommodation requests sit and wait"
+    ],
+    "say": "Here is how the harm adds up. Informal cliques take over, and staff from underrepresented groups get sidelined from key projects and mentoring. Microaggressions go unchallenged, and the person harmed is told to sort it out alone. Newer and neurodivergent staff guess at rules no one explained. Accommodation requests stall in queues. And equity goals, like accessible documents, quietly gather dust."
+  },
+  "whatToDo": {
+    "title": "Moving to supported delegation",
+    "line": "Open each one for a step that replaces drift with support.",
+    "say": "Because this style usually comes from avoidance, not ill will, the answer is clear minimums. Set baselines for every unit, like regular one-on-ones, written role expectations, timely feedback and active handling of accommodation requests. Teach the difference between delegation and abandonment. And watch unit patterns, like turnover spikes or accommodation delays, to catch drift early."
+  },
+  "clas": {
+    "standard": 9,
+    "title": "A CLAS Standards connection",
+    "see": [
+      "Standard 9: Goals, policies and management accountability in operations.",
+      "Equity goals need someone holding them"
+    ],
+    "say": "CLAS Standard nine asks for goals, policies and management accountability built into daily operations. This style puts that at risk. In a hands-off unit, equity goals exist on paper, but no one sets expectations, checks progress or models the commitment. Systems drift back to old patterns. Clear supervisory basics bring accountability back, so the goals reach the people we serve."
+  },
+  "scenarios": {
+    "supervisors": {
+      "situation": "A worker on your team asked for an accommodation three weeks ago, including accessible software and a quieter workspace. The request is stuck between two offices. You are swamped with a backlog, and the worker has stopped bringing it up.",
+      "question": "What do you do about the stalled request?",
+      "options": [
+        {
+          "text": "Wait for the two offices to sort it out, since the process is not yours to run.",
+          "verdict": "Worth rethinking",
+          "feedback": "It is true that other offices own parts of the process. The risk is that without a supervisor pushing, requests like this can sit for a long time. The worker stays unsupported and may stop asking for help at all. That exposes the agency to legal and ethical failure."
+        },
+        {
+          "text": "Send one follow-up email to each office and let the worker know you tried.",
+          "verdict": "Partly there",
+          "feedback": "This is a real step, and the worker will see you acted. The limit is that one email may not move a stuck request. It would go further if you asked for a firm date and followed up until it came. Checking in with the worker along the way helps too."
+        },
+        {
+          "text": "Call both offices, ask for a date for an answer, and check in with the worker weekly.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it treats the accommodation as part of your job, not someone else's. Active follow-up is often what moves a request through. Weekly check-ins tell the worker they are not on their own. That keeps them supported and keeps trust in the team."
+        }
+      ]
+    },
+    "managers": {
+      "situation": "Two supervisors who report to you disagree about which unit owns a shared intake step. Cases are slipping between the units, and some people are waiting longer for services. Both supervisors have asked you to decide. You are hoping they will settle it themselves.",
+      "question": "How do you respond to the supervisors?",
+      "options": [
+        {
+          "text": "Decide this week, write down who owns each step, and check how it is working in a month.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it gives both units the clarity they asked for. A written decision keeps the same gap from opening again. Checking back shows you are still involved. Most of all, people waiting for services stop falling between the cracks."
+        },
+        {
+          "text": "Tell them they are both experienced and should work it out between themselves.",
+          "verdict": "Worth rethinking",
+          "feedback": "Trusting experienced supervisors is a good instinct. The risk is that this leaves a conflict between units with no one to settle it. The stronger voice may win, not the better answer. Meanwhile, cases keep slipping, and the people waiting for services pay the price."
+        },
+        {
+          "text": "Set up a meeting next month for the three of you to talk it through.",
+          "verdict": "Partly there",
+          "feedback": "Bringing them together helps, and talking it through can surface good ideas. The limit is the timing. A month is a long wait while cases slip. It would go further if you met this week, made a clear call, and wrote it down."
+        }
+      ]
+    },
+    "executive": {
+      "situation": "Your agency has equity goals for accessible documents and fairer hiring panels. A year in, the progress updates are thin. Leaders who report to you say they assumed each unit would handle the goals in its own way. No one owns them.",
+      "question": "What do you do about the stalled goals?",
+      "options": [
+        {
+          "text": "Send a memo to all leaders restating the goals and why they matter.",
+          "verdict": "Partly there",
+          "feedback": "Restating the goals and the reasons behind them helps. The limit is that a memo alone does not create ownership. Without a named owner, dates and regular check-ins, the goals may sit just as they have. It would go further with clear accountability built in."
+        },
+        {
+          "text": "Name an owner for each goal, set dates, and review progress in your regular leadership meetings.",
+          "verdict": "A strong choice",
+          "feedback": "This works because equity does not happen by accident. Owners, dates and regular review make the goals part of everyday management. Your attention signals that the commitment is real. Systems drift back to old patterns unless leaders redirect them, and this redirects them."
+        },
+        {
+          "text": "Trust units to get to the goals in their own time, since they know their work best.",
+          "verdict": "Worth rethinking",
+          "feedback": "Respect for local knowledge matters. The risk is that without expectations, the goals keep gathering dust. Systems default to their old patterns unless someone redirects them. Staff and members of the public who need accessible documents and fair hiring keep waiting."
+        }
+      ]
+    },
+    "policy-program": {
+      "situation": "You lead a cross-team policy project. Meetings drift, and no one is sure who drafts which section. The longest-serving member has started making calls for everyone. A newer colleague, who had strong ideas early on, has stopped speaking in meetings.",
+      "question": "What do you do to get the project moving again?",
+      "options": [
+        {
+          "text": "Let things settle on their own, since the senior member knows the work well.",
+          "verdict": "Worth rethinking",
+          "feedback": "Experience is valuable, and the senior member may have good ideas. The risk is that informal power now runs the project with no one checking it. The newer colleague is being sidelined. Their ideas, and the perspective they bring, are lost to the policy."
+        },
+        {
+          "text": "Send a friendly note asking everyone to share their ideas more in meetings.",
+          "verdict": "Partly there",
+          "feedback": "Inviting ideas helps, and the intent is good. The limit is that a general note does not change who holds the floor. The newer colleague may still feel unsure. It would go further if you set clear roles and asked them directly for their view."
+        },
+        {
+          "text": "Set clear roles and a timeline, then ask the newer colleague directly to lead a section.",
+          "verdict": "A strong choice",
+          "feedback": "This works because clear roles replace informal power with shared structure. Everyone knows who does what and by when. Asking the newer colleague to lead a section brings their voice back. It also shows the team that influence comes from contribution, not tenure."
+        }
+      ]
+    },
+    "eligibility-public": {
+      "situation": "You are the lead worker who helps new staff on an eligibility team. A new colleague is three weeks in. No one has explained the unwritten steps your team relies on, and their first case reviews come back with errors. They look discouraged.",
+      "question": "How do you help your new colleague?",
+      "options": [
+        {
+          "text": "Point them to the procedure manual and offer to answer any questions.",
+          "verdict": "Partly there",
+          "feedback": "The manual is a good start, and offering help is kind. The limit is that the unwritten steps are not in the manual. A newer colleague may not know what to ask. It would go further if you walked them through those steps and checked in regularly."
+        },
+        {
+          "text": "Walk them through the unwritten steps, write those steps down, and set a weekly check-in.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it makes the invisible rules visible. Your colleague no longer has to guess. Writing the steps down helps the next new hire too. Weekly check-ins mean problems surface early. Steady support also leads to more consistent eligibility decisions for the people you serve."
+        },
+        {
+          "text": "Let them learn by doing, since that is how most of the team learned.",
+          "verdict": "Worth rethinking",
+          "feedback": "Learning by doing has a place. The risk is that newer staff are left guessing at rules no one explained, then judged for missing them. That burden falls hardest on people without insider knowledge. It can also lead to uneven decisions for the people applying for help."
+        }
+      ]
+    },
+    "licensing-integrity": {
+      "situation": "You are the lead investigator on a small team. In meetings, a long-time investigator often talks over a colleague with a disability and jokes about how slowly they work. The colleague comes to you and asks for help. Everyone else stays quiet.",
+      "question": "How do you respond to your colleague?",
+      "options": [
+        {
+          "text": "Thank them, talk privately with the investigator about the behavior, and follow up with your colleague soon.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it takes the burden off the person being harmed. You address the behavior directly and clearly. Following up shows your colleague they are not on their own. If the behavior continues, bringing in your supervisor is the next step."
+        },
+        {
+          "text": "Suggest they talk to the investigator directly and work it out between themselves.",
+          "verdict": "Worth rethinking",
+          "feedback": "Direct conversation can help in some conflicts. The risk here is that the person experiencing harm is left to police respect alone. That can feel unsafe, and it may not stop the behavior. Others on the team learn that dismissive comments go unchallenged."
+        },
+        {
+          "text": "Make a general comment about respect at the next team meeting.",
+          "verdict": "Partly there",
+          "feedback": "Naming respect as a team value helps set a norm. The limit is that a general comment may not reach the person whose behavior caused harm. They may not see it as being about them. It would go further if you also spoke with them privately and followed up."
+        }
+      ]
+    },
+    "data-research": {
+      "situation": "You lead a data report on how long people wait for a service. Each analyst on the project defines wait time their own way, and no one has set a standard. The report is due in two weeks, and the numbers do not line up.",
+      "question": "What do you do about the mixed definitions?",
+      "options": [
+        {
+          "text": "Let each analyst use their own approach and combine the results at the end.",
+          "verdict": "Worth rethinking",
+          "feedback": "Respecting each analyst's skill matters. The risk is that the combined numbers will not be reliable. Gaps for some groups may be hidden or overstated. Decisions based on the report could miss the people who wait the longest. Clear standards are part of using demographic information responsibly."
+        },
+        {
+          "text": "Ask the analysts to agree on one definition among themselves by Friday.",
+          "verdict": "Partly there",
+          "feedback": "This moves toward a standard and respects the team's expertise. The limit is that without your guidance, the strongest voice may decide. It would go further if you led the discussion and made the call. You could also check that it works for every group."
+        },
+        {
+          "text": "Lead a short session to set one definition, write it down, and check results for each group.",
+          "verdict": "A strong choice",
+          "feedback": "This works because one clear definition makes the report reliable. Leading the session means the decision does not stall or fall to the loudest voice. Checking results for each group, such as people who need an interpreter, helps surface real gaps in access."
+        }
+      ]
+    },
+    "finance-contracts": {
+      "situation": "A culturally specific community partner is waiting on your answer about a contract amendment. Their questions have sat in your inbox for three weeks while you handle larger contracts. Their staff are now working without a signed amendment, and their lead has emailed twice.",
+      "question": "How do you respond to the partner?",
+      "options": [
+        {
+          "text": "Send a quick note saying you will get to it as soon as you can.",
+          "verdict": "Partly there",
+          "feedback": "Acknowledging the partner helps, and they will know you saw their emails. The limit is that it gives no date and no answers. Their staff keep working without a signed amendment. It would go further if you named a date and answered the most urgent questions now."
+        },
+        {
+          "text": "Answer their questions this week, give a firm date for the amendment, and set regular check-ins.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it ends the wait and gives the partner something to plan around. Small, culturally specific partners often have less room to absorb delays. Regular check-ins keep the work moving. It also builds the trust that strong community partnerships need."
+        },
+        {
+          "text": "Wait until the larger contracts are done, since the partner has not made a formal complaint.",
+          "verdict": "Worth rethinking",
+          "feedback": "Focusing on larger contracts may feel efficient. The risk is that delayed decisions fall hardest on small partners with the least room to wait. Their staff and the communities they serve feel the gap. Silence can also weaken trust in the partnership."
+        }
+      ]
+    },
+    "enterprise-services": {
+      "situation": "You lead a communications team. The agency has accessible document standards, but no one on your team knows who checks documents before they go out. Two recent public notices cannot be read with a screen reader, and a community partner raises it with your team.",
+      "question": "What do you do about the document standards?",
+      "options": [
+        {
+          "text": "Name who checks each document, add an accessibility check before release, and offer short training.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it turns a standard on paper into a clear step in the work. Everyone knows who checks and when. Training helps writers get it done from the start. People who use screen readers can get the same information as everyone else."
+        },
+        {
+          "text": "Email the standards to your team and encourage everyone to read them.",
+          "verdict": "Partly there",
+          "feedback": "Sharing the standards is a useful start. The limit is that knowing a standard is not the same as owning a step. Without a named checker, documents can still slip through. It would go further if you set a clear check before anything goes out."
+        },
+        {
+          "text": "Trust each writer to handle accessibility on their own, as they see fit.",
+          "verdict": "Worth rethinking",
+          "feedback": "Trusting your writers is a good instinct. The risk is that without clear expectations, accessibility depends on who happens to know about it. More notices may go out that some people cannot read. Equity standards stall when no one sets expectations."
+        }
+      ]
+    },
+    "admin-support": {
+      "situation": "You share a busy inbox and phone line with three colleagues. There is no agreement on who handles what. A newer colleague keeps ending up with the hardest requests, including calls that need an interpreter, and is falling behind. No one has said anything.",
+      "question": "What do you do about how the work is shared?",
+      "options": [
+        {
+          "text": "Leave it alone, since everyone knows the work and can sort it out.",
+          "verdict": "Worth rethinking",
+          "feedback": "Trusting colleagues to manage is reasonable. The risk is that without a clear split, the hardest work lands on the person with the least insider knowledge. They fall behind and may be judged for it. Callers who need an interpreter may also wait longer."
+        },
+        {
+          "text": "Suggest a clear way to share requests, agree on it as a group, and check in after two weeks.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it replaces an unspoken pattern with a fair, shared plan. Your newer colleague no longer carries the hardest work alone. Checking in keeps it working. Callers who need an interpreter get steadier, more timely help. You do not need a title to lead like this."
+        },
+        {
+          "text": "Quietly take a few of the harder requests yourself when you have time.",
+          "verdict": "Partly there",
+          "feedback": "This is generous, and it helps your colleague today. The limit is that the pattern stays the same. When you are busy, the hard work lands back on them. It would go further if the group agreed on a clear way to share requests."
+        }
+      ]
+    },
+    "all-staff": {
+      "situation": "You are on a hiring panel for a role on your team. No one has set the questions or what a strong answer looks like. Panel members plan to talk with each candidate and go with their gut. The first interview is tomorrow.",
+      "question": "What do you do before the first interview?",
+      "options": [
+        {
+          "text": "Take careful notes during each interview so you can compare candidates later.",
+          "verdict": "Partly there",
+          "feedback": "Good notes help, and they make your own input more useful. The limit is that each panel member is still judging on different things. Candidates who do not share the panel's background or style may lose out. It would go further if the panel agreed on questions first."
+        },
+        {
+          "text": "Go along with the plan, since everyone on the panel is experienced.",
+          "verdict": "Worth rethinking",
+          "feedback": "Trusting experienced colleagues makes sense. The risk is that going with your gut lets unspoken preferences decide. Candidates who share the panel's background or style often seem like a better fit. Others are judged on rules no one wrote down. Fair hiring needs shared standards."
+        },
+        {
+          "text": "Ask the panel to agree on the questions and what a strong answer looks like before starting.",
+          "verdict": "A strong choice",
+          "feedback": "This works because every candidate is judged by the same clear standard. It reduces the pull toward people who seem familiar. You do not need a title to make this request. Shared standards make the panel's choice fairer and easier to explain."
+        }
+      ]
+    }
+  },
+  "tomorrow": {
+    "title": "Try this tomorrow",
+    "see": [
+      "Make one decision someone has been waiting on"
+    ],
+    "say": "Here is one small step. Think of a decision, an answer or some feedback that someone is waiting on from you. Give it to them tomorrow. Even a short, clear answer helps. It shows that stepping back from the details does not mean stepping away from people."
+  },
+  "commitments": [
+    "I will give one person specific feedback on their recent work.",
+    "I will answer one decision request that has been waiting on me.",
+    "I will write down what success looks like for one shared task."
+  ],
+  "commitSay": "Look over these three commitments. Pick the one you can keep this week. Each one is small, but each one tells people that you are present, and that you have not stepped away.",
+  "closing": "Here is one idea to carry with you. Stepping back can be a gift when goals are clear and support is close. Without that, it leaves people on their own, and those with the least insider knowledge carry the most. Stay present on goals, feedback and barriers. Thank you for taking this time, and for showing up for your team."
+}

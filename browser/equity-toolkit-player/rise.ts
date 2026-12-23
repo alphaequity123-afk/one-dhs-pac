@@ -44,7 +44,7 @@ function riseBlock(b: RiseBlock,id: string,l: RiseLesson){
  case 'process':{
  const cards=[b.intro,...b.steps,b.summary],last=cards.length-1;
  const name=(k: number)=>k===0?'Intro':k===last?'Summary':String(k);
- const label=(k: number)=>k===0?'Introduction':k===last?'Summary':`Step ${k} of ${b.steps.length}: ${cards[k].title.replace(/\*\*/g,'')}`;
+ const label=(k: number)=>k===0?'Introduction':k===last?'Summary':cards[k].title.replace(/\*\*/g,'');
  return `<div class="rz-process" data-at="0"><div class="rz-stage"><button class="rz-prev" disabled>Previous</button>
  <div class="rz-slides">${cards.map((x,k)=>`<div class="rz-slide" role="group" data-slide="${k}" tabindex="-1" aria-label="${esc(label(k))}" ${k?'hidden':''}>${k&&k<last?`<p class="rz-step">Step ${k}</p>`:''}<h3>${riseInline(x.title)}</h3>${riseBody(x.body)}${k===0?'<button class="rz-begin" data-go="1">Start</button>':''}</div>`).join('')}</div>
  <button class="rz-next">Next</button></div>
@@ -54,7 +54,7 @@ function riseBlock(b: RiseBlock,id: string,l: RiseLesson){
  // Sorting: the card on top (it can be dragged onto a pile), a status line, and a button for each pile, named
  // "Put in <pile>", which does the same from the keyboard or a screen reader.
  case 'sorting':return `<div class="rz-sort" data-cards="${esc(JSON.stringify(b.cards))}">
- <div class="rz-deck"><div class="rz-drag"><p class="rz-count"></p><p class="rz-card-text" tabindex="-1"></p></div><p class="rz-how">Choose the pile this card belongs in.</p><p class="rz-said" role="status"></p></div>
+ <div class="rz-deck"><div class="rz-drag"><p class="rz-card-text" tabindex="-1"></p></div><p class="rz-how">Choose the pile this card belongs in.</p><p class="rz-said" role="status"></p></div>
  <div class="rz-piles" role="group" aria-label="Piles">${b.piles.map((p,k)=>`<div class="rz-pile"><button data-pile="${k}"><span class="rz-hidden">Put in </span>${riseInline(p)}</button><ul class="rz-pile-cards" aria-label="${esc(p)}"></ul></div>`).join('')}</div>
  <div class="rz-sorted" hidden><p tabindex="-1">Every card is sorted.</p><button class="rz-again">Start again</button></div></div>`;
  case 'continue':return '';
@@ -111,7 +111,7 @@ function riseLesson(n: number){
  <aside class="rz-side" id="rz-side" aria-label="Course"><div class="rz-side-head"><a class="rz-side-title" href="#overview">${esc(course.title)}</a><div id="rz-progress">${riseProgress()}</div></div>
  <nav aria-label="Lessons" id="rz-lessons">${riseOutline(n)}</nav></aside>
  <div class="rz-main">
- <header class="rz-head" id="rz-lesson" tabindex="-1"><div class="rz-inner"><p class="rz-of">Lesson ${n} of ${lessons.length}</p><h1>${esc(l.title)}</h1></div></header>
+ <header class="rz-head" id="rz-lesson" tabindex="-1"><div class="rz-inner"><h1>${esc(l.title)}</h1></div></header>
  ${blocks}
  <section class="rz-block rz-atwork" aria-labelledby="rz-atwork"><div class="rz-inner"><p class="rz-eyebrow">Use it on your own work</p><h2 id="rz-atwork">${esc(l.atWork.title)}</h2><p>${esc(l.atWork.text)}</p>
  <p class="rz-links"><a class="rz-button" href="#analysis-${l.atWork.toolStep}">${go}</a>${also}</p></div></section>
@@ -159,7 +159,7 @@ function riseSortStep(cards: RiseCard[],at: number,pile: number){
  if(cards[at].pile!==pile)return {right:false,at,done:false,said:'This card goes in another pile.',heard:''};
  const next=at+1;
  if(next>=cards.length)return {right:true,at:next,done:true,said:'',heard:''};
- return {right:true,at:next,done:false,said:'Sorted.',heard:`Card ${next+1} of ${cards.length}: ${risePlain(cards[next].text)}`};
+ return {right:true,at:next,done:false,said:'Sorted.',heard:risePlain(cards[next].text)};
 }
 
 /** Sorting, one card at a time as in Rise: put each card on the pile it belongs in; a card on the wrong pile comes back. */
@@ -172,7 +172,6 @@ function riseSortStart(box: HTMLElement){
 }
 function riseSortShow(box: HTMLElement){
  const cards=riseCards(box),at=Number(box.dataset.at);
- $('.rz-count',box).textContent=`Card ${at+1} of ${cards.length}`;
  $('.rz-card-text',box).innerHTML=riseInline(cards[at].text);
 }
 /** The card on top goes on a pile, from the pile's button or by a drop. Returns whether it belonged there. */

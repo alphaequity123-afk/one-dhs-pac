@@ -1,0 +1,330 @@
+{
+  "slug": "transactional",
+  "short": "transactional leadership",
+  "hook": "At DHS, clear measures keep our work reliable, and choosing what we measure decides whether the care in the work gets seen.",
+  "objectives": {
+    "see": [
+      "Know what clear expectations offer",
+      "Spot measures that reward rushing",
+      "Pair clear numbers with real purpose"
+    ],
+    "say": "By the end, you will know how clear expectations and fair follow-through help a team. You will see how a measure can quietly reward rushing. And you will practice checking your measures, so people who need more time still get it."
+  },
+  "brief": {
+    "title": "Clear expectations, steady follow-through",
+    "see": [
+      "Clear goals, measured results and consequences that follow",
+      "Makes the current system run reliably"
+    ],
+    "say": "Transactional leadership runs on a clear exchange. The leader sets goals, standards and exact expectations. When people meet them, recognition follows. When work falls short, the leader steps in. This style is not trying to remake the culture. It is trying to make the current system run reliably and predictably. The idea is simple. Clear agreements and steady follow-through create fairness and stability."
+  },
+  "notice": {
+    "title": "What you would see",
+    "see": [
+      "Clear targets for every role",
+      "Prompt feedback tied to written standards"
+    ],
+    "say": "You would notice clear targets. Every role has measures, such as turnaround times, accuracy rates or project milestones. People know exactly what counts. You would also see prompt feedback. When work slips below a standard, the leader raises it quickly. The conversation rests on the written standard, not on personal opinion. Meetings tend to focus on deadlines, deliverables and progress against the plan."
+  },
+  "staff": {
+    "title": "Knowing exactly what counts",
+    "see": [
+      "Staff know where they stand",
+      "Care that is not measured can go unseen"
+    ],
+    "say": "Many staff find this style steadying. They know where they stand and what success looks like. There are fewer surprises at evaluation time. But there is a catch. Much of the care in this work is hard to count. Time with a worried caller may never show up in the numbers. Neither may helping a new coworker find their feet. When that care goes unseen, people notice."
+  },
+  "helps": {
+    "title": "Where reliability matters most",
+    "see": [
+      "High-volume, regulated, deadline-driven work",
+      "The backbone that keeps big goals on track"
+    ],
+    "say": "This style is essential for reliable operations. Think of eligibility processing, payroll, grant compliance, or any work with high volume and firm deadlines. Staff need clear standards and steady accountability. When the measures are fair and open, people know what success takes. Used on purpose, it is also the backbone for other styles. Even an inspiring equity plan needs owners, milestones and follow-through to become real."
+  },
+  "fallsShort": {
+    "title": "When the number becomes the goal",
+    "see": [
+      "It buys compliance, not commitment",
+      "Green dashboards can hide worse outcomes"
+    ],
+    "say": "On its own, this style has a ceiling. It gets compliance, not commitment. People rarely go beyond what is rewarded. In government, fixed pay scales and tight budgets also limit the rewards a leader can offer. The bigger risk is the measure itself. If a unit is judged only on how fast cases close, staff may rush complex needs. The dashboard looks good while outcomes for people get worse."
+  },
+  "advances": {
+    "title": "Making equity goals accountable",
+    "see": [
+      "Equity goals with owners and measures",
+      "Clear criteria that limit bias in evaluations"
+    ],
+    "say": "Transactional leadership plays a bigger role in equity than many people expect. Equity efforts often stall because no one is accountable for results. This style changes that. You can build equity into measures, evaluations and contracts. Think of how quickly accommodations are met, or whether public documents are accessible. Clear, written criteria also protect staff from shifting goalposts and informal favoritism."
+  },
+  "getsInWay": {
+    "title": "Measures that reward rushing",
+    "see": [
+      "Speed measures can punish careful service",
+      "Box-checking can replace real change"
+    ],
+    "say": "The risks come from what we choose to measure. Picture a worker measured on calls per hour. Time with someone who uses an interpreter or has a cognitive disability makes their numbers look worse. The measure now rewards rushing. Equity can also shrink to a checklist, like training completion rates. And output measures often miss invisible work, such as mentoring or working around systems that are not accessible."
+  },
+  "whatToDo": {
+    "title": "Measure what matters",
+    "line": "Explore three habits that help your measures reward the work that matters",
+    "say": "Three habits keep clarity from turning into box-checking. First, check every measure for side effects. Ask whether hitting the number could push staff to rush past people with language, disability or complex needs. Balance speed with quality. Second, make inclusive people management a formal part of how supervisors are evaluated. Third, pair clear measures with purpose. Remind the team why the standards matter to dignity and trust."
+  },
+  "clas": {
+    "standard": 9,
+    "title": "A CLAS Standards connection",
+    "see": [
+      "Standard 9: Goals, policies and management accountability in operations.",
+      "Accountability turns equity goals into practice"
+    ],
+    "say": "Standard nine calls for equity goals, policies and management accountability built into everyday operations. This is where transactional leadership shines. It gives equity goals owners, measures and follow-through, so they do not stay good intentions. The care is in the design. Check that each measure supports fair service. And include equity work in how managers are evaluated, so it counts as part of the job."
+  },
+  "scenarios": {
+    "supervisors": {
+      "situation": "Your unit is measured on cases closed each week. One worker has been below the target for two months. When you look closer, you see they handle many cases that need an interpreter or extra help with forms. Other workers meet the target easily. Your manager has asked about the gap.",
+      "question": "How do you respond to the lower numbers?",
+      "options": [
+        {
+          "text": "Tell the worker their numbers are below target and set a plan to raise them within a month.",
+          "verdict": "Worth rethinking",
+          "feedback": "This is clear and prompt, which staff often value. The risk is that the measure is punishing good service. Pushing the worker to speed up may lead them to rush people who need an interpreter or extra help. The dashboard may improve while the service gets worse."
+        },
+        {
+          "text": "Quietly give the worker some slack this month without changing the target or the case mix.",
+          "verdict": "Partly there",
+          "feedback": "This shows understanding, and it eases the pressure for now. The risk is that the problem stays hidden. The measure still penalizes careful work, and the same gap will likely come back. It would go further if you named the issue and adjusted how these cases are counted."
+        },
+        {
+          "text": "Look at the case mix, adjust expectations for complex cases, and add a quality measure alongside speed for the whole unit.",
+          "verdict": "A strong choice",
+          "feedback": "This works because you keep clear accountability and fix what the measure misses. Adjusting for complex cases makes the standard fair. A quality measure balances speed for everyone. No one is pushed to rush people who need more time, and you can explain the change to your manager."
+        }
+      ]
+    },
+    "managers": {
+      "situation": "You are preparing annual performance evaluations for the supervisors who report to you. In past years, evaluations mostly reflected unit output and general impressions. Two supervisors have told you the process felt unclear. Your area has also set goals for timely accommodations and accessible documents.",
+      "question": "How do you approach the evaluations this year?",
+      "options": [
+        {
+          "text": "Share clear written criteria with every supervisor in advance, including accommodations, accessibility and fair people management.",
+          "verdict": "A strong choice",
+          "feedback": "This works because everyone knows ahead of time what counts. Written criteria reduce bias from general impressions. Including accommodations, accessibility and fair people management makes equity part of the job, not an extra. Supervisors who do this work well finally get credit for it."
+        },
+        {
+          "text": "Base the evaluations on unit output numbers, since those are objective and easy to compare.",
+          "verdict": "Worth rethinking",
+          "feedback": "Numbers feel objective, and output matters. The risk is that output alone misses how the work gets done. A supervisor who rushes staff past complex needs may look strong. One who builds a fair, accessible team may look average. The measure rewards speed over service."
+        },
+        {
+          "text": "Use the same written criteria for every supervisor, focused on output, deadlines and attendance.",
+          "verdict": "Partly there",
+          "feedback": "This is a real step forward. Shared written criteria make evaluations more consistent and fair. The risk is what the criteria leave out. Equity and people management stay invisible. It would go further if you added your area's goals on accommodations and accessibility to the criteria."
+        }
+      ]
+    },
+    "executive": {
+      "situation": "Senior leaders want to cut the average time it takes to process applications by a quarter within a year. The goal will appear on a public dashboard. Frontline managers worry that units may rush complex cases, or set them aside, to hit the number. You are helping set the measures.",
+      "question": "How do you shape the target?",
+      "options": [
+        {
+          "text": "Set the speed target and ask every unit to watch for any unintended effects on people.",
+          "verdict": "Partly there",
+          "feedback": "This names the concern, which helps. The risk is that watching is not the same as measuring. When only speed is counted, speed is what people will chase. It would go further if you built quality and equity measures into the dashboard itself, with clear owners."
+        },
+        {
+          "text": "Pair the speed target with quality and equity measures, such as accuracy and timeliness for cases that use an interpreter.",
+          "verdict": "A strong choice",
+          "feedback": "This works because the target stays clear, but it cannot be met by rushing. Quality measures protect careful work. Looking at cases that use an interpreter shows whether some people are left behind. Leaders see the full picture, and staff are rewarded for good service, not just fast service."
+        },
+        {
+          "text": "Publish the speed target and rank units against each other on it every month.",
+          "verdict": "Worth rethinking",
+          "feedback": "Rankings create urgency, and the goal is clear. The risk is that the number becomes the goal. Units may avoid hard cases or rush people with complex needs to climb the list. The dashboard turns green while outcomes for people who need more help get worse."
+        }
+      ]
+    },
+    "policy-program": {
+      "situation": "You are rolling out a new course on language access for staff across several programs. Leaders want every staff member to finish it within three months, and you will report progress. You also want the course to change how staff respond when someone needs an interpreter.",
+      "question": "How will you measure success?",
+      "options": [
+        {
+          "text": "Report completion rates each week and send reminders to programs that fall behind the target.",
+          "verdict": "Worth rethinking",
+          "feedback": "Completion matters, and reminders keep the effort moving. The risk is that equity becomes a box to check. Staff may hurry through to clear the reminder and change nothing in practice. The report looks good while people who need an interpreter still wait."
+        },
+        {
+          "text": "Set the completion target and add a short survey asking staff whether the course was useful.",
+          "verdict": "Partly there",
+          "feedback": "This adds a second view, which helps. The risk is that a survey measures how the course felt, not what changed. Staff can enjoy a course and still work the same way. It would go further if you also measured a change in practice."
+        },
+        {
+          "text": "Set the completion target, and also measure one change in practice, such as how quickly interpreters are arranged.",
+          "verdict": "A strong choice",
+          "feedback": "This works because you keep clear accountability and measure what matters to people. Completion shows reach. A practice measure shows whether service actually improved. Staff see that the goal is better language access, not a finished course. That keeps the work from becoming a checklist."
+        }
+      ]
+    },
+    "eligibility-public": {
+      "situation": "Your team is measured on calls handled per hour. A caller joins with a phone interpreter and needs help with a complicated renewal. The call will take much longer than usual. You are already a little below your target for the day, and the queue is growing.",
+      "question": "How do you handle this call?",
+      "options": [
+        {
+          "text": "Take the time the caller needs, note why in the record, and ask your supervisor how these calls are counted.",
+          "verdict": "A strong choice",
+          "feedback": "This works because the caller gets full service, and the reason for the longer call is on record. Asking how these calls are counted raises the measure itself, not just your day. That can help the whole team. Good measures should never push anyone to rush a caller using an interpreter."
+        },
+        {
+          "text": "Cover the basics quickly and schedule a callback, so your numbers for the day stay on target.",
+          "verdict": "Worth rethinking",
+          "feedback": "This protects your numbers, and the measure seems to ask for it. The risk is that the caller gets less help and may need to start over with a new interpreter. The measure is rewarding rushing. People who need language help are the ones who pay the price."
+        },
+        {
+          "text": "Take the time the caller needs and accept the lower number without raising it with anyone.",
+          "verdict": "Partly there",
+          "feedback": "This puts the caller first, which matters most. The risk is that the measure stays the same. You and your coworkers keep paying a cost for careful service, and leaders never see why. It would go further if you noted the reason and asked how these calls are counted."
+        }
+      ]
+    },
+    "licensing-integrity": {
+      "situation": "Your background studies team has a turnaround standard, and the average is slipping. Most studies are routine. Some involve records from other states or documents in other languages, and those take much longer. A colleague suggests working the quick ones first to bring the average back up.",
+      "question": "How do you respond to the suggestion?",
+      "options": [
+        {
+          "text": "Go with the suggestion and move the complex studies to the back of the queue for now.",
+          "verdict": "Worth rethinking",
+          "feedback": "This would bring the average up quickly. The risk is that the measure becomes the goal. People with records from other states or documents in other languages wait longer. The dashboard looks better while the service grows less fair for people who already face the most barriers."
+        },
+        {
+          "text": "Keep working in order, document why complex studies take longer, and propose a separate fair standard for them.",
+          "verdict": "A strong choice",
+          "feedback": "This works because you respect the standard and are honest about what it misses. Documenting the reasons gives leaders the evidence they need. A separate standard for complex studies keeps accountability clear and fair. No one gets pushed to the back of the line to protect a number."
+        },
+        {
+          "text": "Agree to work extra hours as a team for two weeks to clear everything at once.",
+          "verdict": "Partly there",
+          "feedback": "This shows commitment, and it may clear the backlog for now. The risk is burnout, and the measure still hides the real issue. Complex studies will slow the average again next month. It would go further if you also proposed a fair separate standard for complex studies."
+        }
+      ]
+    },
+    "data-research": {
+      "situation": "You are building a new performance dashboard for a program, and leaders want it next month. The data you can pull most easily is volume and turnaround time. Program staff say some of their most important work never shows up in reports. Helping people with disabilities complete forms is one example.",
+      "question": "What do you put on the dashboard?",
+      "options": [
+        {
+          "text": "Build the dashboard around volume and turnaround time, since that data is clean and easy to compare.",
+          "verdict": "Worth rethinking",
+          "feedback": "Clean data matters, and these measures are easy to read. The risk is that the dashboard shows only speed and volume. Staff who take time with people who need help may look less productive. The tool could end up rewarding the very rushing that harms access."
+        },
+        {
+          "text": "Use volume and speed for now, and add a note that other measures will come later.",
+          "verdict": "Partly there",
+          "feedback": "This gets a dashboard out on time, which matters. The risk is that what gets measured first gets managed first. Leaders may act on speed alone for months. It would go further if you included even one quality or access measure from the start."
+        },
+        {
+          "text": "Include volume and speed, add quality and access measures, and test the draft with program staff before launch.",
+          "verdict": "A strong choice",
+          "feedback": "This works because the dashboard stays clear while showing more of the real work. Quality and access measures balance speed. Testing the draft with program staff catches measures that could reward rushing. The work that helps people with disabilities becomes visible to leaders."
+        }
+      ]
+    },
+    "finance-contracts": {
+      "situation": "You manage a grant with a community provider that supports families. The grant is up for renewal. The only performance measure is the number of people served. The provider says it spends extra time with families who need interpreters or accessible materials. That time never shows up anywhere.",
+      "question": "How do you set the measures for renewal?",
+      "options": [
+        {
+          "text": "Raise the target for the number of people served and tie part of the payment to meeting it.",
+          "verdict": "Worth rethinking",
+          "feedback": "A clear target linked to payment is a strong lever. The risk is that it pushes the provider to serve more people faster. Families who need interpreters or accessible materials may get less time. The contract would reward volume over the care that makes the service work."
+        },
+        {
+          "text": "Keep clear measures, add ones for language access and accessibility, and ask the provider which measures show good service.",
+          "verdict": "A strong choice",
+          "feedback": "This works because accountability stays clear, and it now covers the work that matters for equity. Asking the provider brings community knowledge into the design. The measures reflect real service, so the provider is not penalized for spending time with families who need it."
+        },
+        {
+          "text": "Keep the current measure and ask the provider to add a short written story to each report.",
+          "verdict": "Partly there",
+          "feedback": "Stories help leaders see the human side of the work. The risk is that the formal measure still rewards volume alone. Stories are easy to skip when decisions are made. It would go further if you added language access and accessibility measures to the contract itself."
+        }
+      ]
+    },
+    "enterprise-services": {
+      "situation": "You are helping design a new staff recognition process for your area. Leaders want it to be fair and easy to run. In the past, recognition usually went to people with the highest output. Some staff mentor new coworkers, serve on equity committees or fix inaccessible documents, and that work is rarely noticed.",
+      "question": "How do you design the recognition criteria?",
+      "options": [
+        {
+          "text": "Let supervisors nominate the people they feel stand out most, with a short reason for each.",
+          "verdict": "Partly there",
+          "feedback": "This gives supervisors a voice and is easy to run. The risk is that impressions drive the choices. Informal impressions can favor people who resemble the supervisor. It would go further if you published clear criteria that every nomination must address, including mentoring and accessibility work."
+        },
+        {
+          "text": "Recognize the top performers on each unit's main measure every quarter.",
+          "verdict": "Worth rethinking",
+          "feedback": "This is simple and easy to explain. The risk is that it rewards only what is already measured. Mentoring, equity committee work and fixing inaccessible documents stay invisible. People who do that work may fall behind their peers in visibility and in the stretch roles that follow."
+        },
+        {
+          "text": "Publish clear criteria that include output, mentoring, equity committee work and accessibility, and apply them to every nomination.",
+          "verdict": "A strong choice",
+          "feedback": "This works because the criteria are clear and fair, and they count the work that often goes unseen. Publishing them means everyone knows what is valued. Applying them to every nomination limits favoritism. People who mentor or fix inaccessible documents finally get credit."
+        }
+      ]
+    },
+    "admin-support": {
+      "situation": "You handle a shared request inbox with a two-day turnaround standard. Most requests are quick. Requests for documents in large print, braille or other accessible formats take longer to arrange. Your team's turnaround numbers are reported each month, and they have started to slip.",
+      "question": "What do you do with the accessible format requests?",
+      "options": [
+        {
+          "text": "Handle the quick requests first each day, so the turnaround numbers stay on target.",
+          "verdict": "Worth rethinking",
+          "feedback": "This keeps the numbers on target, and the target does matter. The risk is that people who need accessible formats wait the longest. The measure ends up rewarding delay for the very people the formats are meant to help. The report looks good while access gets worse."
+        },
+        {
+          "text": "Give each person a realistic date for their accessible format, note the reason, and suggest counting these requests separately.",
+          "verdict": "A strong choice",
+          "feedback": "This works because people get an honest timeline and the reason is on record. A separate count keeps the standard clear for routine requests and fair for accessible ones. Leaders can see what the work really takes, and no one waits longer just to protect a number."
+        },
+        {
+          "text": "Work the accessible format requests first and let the overall average slip without explaining why.",
+          "verdict": "Partly there",
+          "feedback": "This puts access first, which matters. The risk is that the report only shows a slipping number. Leaders may push for speed without seeing the reason. It would go further if you explained the cause and suggested a fair way to count these requests."
+        }
+      ]
+    },
+    "all-staff": {
+      "situation": "You volunteer to lead a team effort to make your team's public information page easier to use. You do not supervise anyone. The team is excited but has no clear goals yet. A manager has asked to see progress in three months. People have different ideas about what success means.",
+      "question": "How do you define success for the effort?",
+      "options": [
+        {
+          "text": "Agree on a few clear goals with owners and dates, including one that shows whether people with access needs are served well.",
+          "verdict": "A strong choice",
+          "feedback": "This works because clear goals and owners turn good intentions into progress you can show. An access goal keeps the effort focused on people who struggle most with the page. Agreeing on goals together also builds commitment, not just compliance. The team knows what success means."
+        },
+        {
+          "text": "Pick the measure that will be easiest to improve quickly, such as the number of page updates.",
+          "verdict": "Worth rethinking",
+          "feedback": "Quick wins can build momentum. The risk is that the measure becomes the goal. The team may count updates while the page stays hard to use for people with disabilities or limited English. The progress report looks good, but the real problem stays unsolved."
+        },
+        {
+          "text": "Skip formal goals and trust that the team's enthusiasm will carry the work forward.",
+          "verdict": "Partly there",
+          "feedback": "Enthusiasm is a real strength, and it helps. The risk is that good intentions stall without clear goals and follow-through. In three months, it may be hard to show what changed. It would go further if you set a few simple goals with owners and dates."
+        }
+      ]
+    }
+  },
+  "tomorrow": {
+    "title": "Try this tomorrow",
+    "see": [
+      "Ask whether one of your measures rewards rushing"
+    ],
+    "say": "Here is one thing to try tomorrow. Pick one measure your team uses. Ask yourself one question. Could hitting this number push someone to rush a person who needs more time? If the answer is yes, raise it with your team or your supervisor this week."
+  },
+  "commitments": [
+    "I will check one measure my team uses for equity side effects.",
+    "I will thank someone this week for work that no measure counts.",
+    "I will put clear written criteria into my next feedback conversation."
+  ],
+  "commitSay": "Take a look at these three commitments. Each one fits into a normal week. Choose the one you are most likely to follow through on. A small promise you keep does more than a big one you forget.",
+  "closing": "You have spent this time with transactional leadership. Here is one idea to carry. Clear measures are a kindness, as long as they count what matters. When you set a target, ask who it might leave behind. Then make room for the care that numbers miss. Thank you for the steady, careful work you bring to DHS and to the people we serve."
+}

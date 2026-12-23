@@ -1,0 +1,330 @@
+{
+  "slug": "shared",
+  "short": "shared leadership",
+  "hook": "At DHS, the person who knows a problem best is often not the one with the title, and shared leadership lets them lead.",
+  "objectives": {
+    "see": [
+      "See what shared leadership looks like",
+      "Share the lead, keep clear accountability",
+      "Spread chances to lead fairly"
+    ],
+    "say": "In the next few minutes, you will learn to spot shared leadership in daily work. You will see how to share the lead while keeping clear who answers for the outcome. And you will practice spreading the chance to lead fairly, in an example from your own role."
+  },
+  "brief": {
+    "title": "Leadership that follows expertise",
+    "see": [
+      "Leadership spread across many people",
+      "Each person leads where they know the most"
+    ],
+    "say": "Shared leadership, sometimes called distributed leadership, treats leading as work the whole team does. It goes further than asking for input. Real ownership moves to whoever knows the most about the task at hand. A policy specialist may lead the drafting. A frontline specialist may lead the community design work. The manager does not disappear. They become the architect of the network, keeping everyone aligned and holding accountability for the result."
+  },
+  "notice": {
+    "title": "What you would notice",
+    "see": [
+      "The lead moves to whoever knows most",
+      "Everyone knows who holds the lead right now"
+    ],
+    "say": "Watch a team that shares leadership well, and you will see the chair change from meeting to meeting. The person leading is the one whose knowledge fits the work. You will also see clear handoffs. The lead moves, but everyone knows who holds it for each piece of work. They also know when it passes to someone else. Nobody has to guess who is driving."
+  },
+  "staff": {
+    "title": "How staff experience it",
+    "see": [
+      "More people get to lead and be seen",
+      "Unseen leadership work can lead to burnout"
+    ],
+    "say": "For staff, shared leadership can be energizing. More people get to lead, build skills and be seen by senior leaders. Information is shared openly, so whoever steps up has the full picture. There is a quieter side too. When someone leads on top of a full workload, with no relief and no credit, that work goes unseen. Over time, it becomes a source of burnout."
+  },
+  "helps": {
+    "title": "Where it helps most",
+    "see": [
+      "Complex problems that cross many fields",
+      "A bench of leaders that keeps work going"
+    ],
+    "say": "Shared leadership shines when a problem crosses many fields at once. Think of work that spans legal, clinical, technical and community knowledge. No single leader holds all those answers. Spreading the lead puts the best placed expert in charge at the moment they are needed. Use it on purpose to build resilience too. When many people practice leading, the work keeps going when a manager is on leave or moves on."
+  },
+  "fallsShort": {
+    "title": "Where it falls short",
+    "see": [
+      "Unclear decision rights let tasks slip",
+      "Assertive voices can quietly take over"
+    ],
+    "say": "Without structure, shared leadership can turn into blurred accountability and too many meetings. If no one knows who decides, tasks slip and deadlines drift. Two risks need special care. In a crisis, a team with no agreed lead can lose time debating who should act. And if rotation rules are vague, the most assertive or best connected people often hold the lead every time."
+  },
+  "advances": {
+    "title": "How it advances equity",
+    "see": [
+      "Puts real decisions in more hands",
+      "Treats lived experience as real expertise"
+    ],
+    "say": "Shared leadership can advance equity because it spreads power. In many large organizations, senior ranks are less diverse than frontline staff and the communities served. Sharing the lead lets multilingual staff, staff with disabilities and other frontline experts shape decisions now. It treats lived experience as real expertise, so equity is built in from the start. And rotating leads gives more people visible experience that counts toward promotion."
+  },
+  "getsInWay": {
+    "title": "Where it gets in the way",
+    "see": [
+      "Leading without relief or credit",
+      "Equity as everyone's job becomes no one's"
+    ],
+    "say": "Two equity risks need watching. The first is invisible leadership. Frontline or underrepresented staff may be asked to lead equity work or mentor peers on top of a full caseload. With no relief, authority or pay, that becomes unpaid extra labor. The second is blurred ownership. When equity is everyone's job, it can become no one's. Accessibility checks and data reviews quietly drop when the deadline gets close."
+  },
+  "whatToDo": {
+    "title": "Make sharing fair and clear",
+    "line": "Open each practice to keep shared leadership fair and clear",
+    "say": "Three practices make shared leadership work for everyone. First, name the owner. For every phase, be clear on one lead, one approver and the contributors. Second, when someone steps up to lead, lighten their regular work and record their leadership in their performance review. Third, keep an eye on who gets to lead the visible work, and support quieter experts to take a turn."
+  },
+  "clas": {
+    "standard": 9,
+    "title": "A CLAS Standards connection",
+    "see": [
+      "Standard 9: Goals, policies and management accountability in operations.",
+      "Name an owner for equity in every phase"
+    ],
+    "say": "CLAS Standard nine calls for goals, policies and management accountability in operations. Shared leadership can make that stronger or weaker. When many people lead, equity can be built into every part of the work. But accountability can also blur. So for each phase, name who owns language access, accessibility and data checks. That way, equity stays in someone's hands, even as the lead moves."
+  },
+  "scenarios": {
+    "supervisors": {
+      "situation": "Your unit is updating how it plans services with people with disabilities. A specialist on your team has lived experience of disability and deep knowledge of accessibility. They agree to lead the accessibility testing phase, which will take about six weeks. Their caseload is already full.",
+      "question": "How do you set up their lead role?",
+      "options": [
+        {
+          "text": "Thank them warmly at the next team meeting and in a note to your manager.",
+          "verdict": "Partly there",
+          "feedback": "Public credit matters, and it helps their work be seen. The gap is workload. Leading on top of a full caseload is still extra, unpaid labor, and that is how shared leadership turns into burnout. Pair the thanks with real relief and a written record."
+        },
+        {
+          "text": "Move part of their caseload to others for six weeks and note the lead role in their performance review.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it matches the lead role with time and recognition. Their expertise shapes the work, and the effort counts toward their growth. It also shows the rest of the team that leading is valued, not just expected on top of everything else."
+        },
+        {
+          "text": "Let them fit the testing around their caseload, since everyone on the team is busy.",
+          "verdict": "Worth rethinking",
+          "feedback": "The risk is invisible leadership. The person with the most relevant lived experience carries the extra load with no relief or credit. Over time that leads to burnout, and it teaches people that stepping up costs them. A short caseload shift would change that."
+        }
+      ]
+    },
+    "managers": {
+      "situation": "Your teams share leadership of a cross-unit project, with leads rotating by phase. Looking back, you notice the same two confident staff members have led every visible phase. Several quieter experts, including one who has shared that they are neurodivergent, have stayed in contributor roles. The next phase starts soon.",
+      "question": "How do you choose the lead for the next phase?",
+      "options": [
+        {
+          "text": "Ask for volunteers at the kickoff meeting and go with whoever speaks up first.",
+          "verdict": "Worth rethinking",
+          "feedback": "This feels open, but it rewards the people who already speak up first. That is how informal hierarchies form inside shared models. The same voices keep the lead, and quieter experts never get the chance to build visible experience."
+        },
+        {
+          "text": "Assign the lead to one of the quieter experts and announce it at the kickoff meeting.",
+          "verdict": "Partly there",
+          "feedback": "This helps spread the lead, and it would go further if you talked with them first. Ask whether they want the role and what support would help, such as a co-lead or time to prepare. Being surprised in front of the group can make the role harder to step into."
+        },
+        {
+          "text": "Look at who has led so far, then ask a quieter expert to lead and what support they need.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it uses what you know about who has had the chance to lead. It also respects the person by asking first and shaping the support around them. Keeping an eye on the rotation over time stops leadership from settling with the same few people."
+        }
+      ]
+    },
+    "executive": {
+      "situation": "A major policy change spans legal, program, finance and community engagement work. You want experts to lead each phase. Auditors and partner agencies will still expect one accountable leader. Some senior leaders worry that equity commitments, such as language access and accessibility, will get lost along the way.",
+      "question": "How do you set up leadership for this change?",
+      "options": [
+        {
+          "text": "Name one lead, one approver and the contributors for every phase, including a named owner for equity checks.",
+          "verdict": "A strong choice",
+          "feedback": "This works because ownership is clear even as the lead moves. Auditors know who signs off. Experts get real authority in their phase. And equity has a named owner each time, so language access and accessibility checks do not quietly drop when deadlines get close."
+        },
+        {
+          "text": "Tell everyone equity is a shared responsibility, and trust each phase lead to keep it in mind.",
+          "verdict": "Worth rethinking",
+          "feedback": "The intent is good, but this is where equity tends to slip. When equity is everyone's job in a loose structure, it can become no one's job. Under time pressure, checks get skipped. A named owner for each phase keeps the commitment real."
+        },
+        {
+          "text": "Keep every major decision with you as the single accountable leader, and ask experts for advice.",
+          "verdict": "Partly there",
+          "feedback": "This keeps accountability clear, and it meets the auditors' needs. It also pulls back from shared leadership. Experts advise instead of lead, so their knowledge shapes less of the work. You can stay the final signatory while still handing real phase leadership to others."
+        }
+      ]
+    },
+    "policy-program": {
+      "situation": "You are the senior specialist on a program redesign. The next phase is a series of design sessions with community partners from disability and immigrant communities. A colleague on your team grew up in one of these communities and has strong relationships there. So far, you have led every phase.",
+      "question": "Who should lead the community design phase?",
+      "options": [
+        {
+          "text": "Lead the sessions yourself, since you know the project best, and ask your colleague to take notes.",
+          "verdict": "Worth rethinking",
+          "feedback": "This keeps the lead with rank instead of expertise. Your colleague's lived experience and community trust are exactly what this phase needs. In a note-taking role, their insight arrives secondhand, and community partners see the usual leader at the front."
+        },
+        {
+          "text": "Ask your colleague to lead this phase, step into a support role, and agree when the lead passes back.",
+          "verdict": "A strong choice",
+          "feedback": "This works because the lead follows the knowledge that matters most for this phase. Lived experience shapes the design from the start. A clear handoff keeps everyone sure who holds the lead, and your support shows others that formal leaders can follow too."
+        },
+        {
+          "text": "Co-lead the sessions with your colleague, sharing the facilitation and making final calls together.",
+          "verdict": "Partly there",
+          "feedback": "This brings your colleague forward, and it helps. It would go further with clearer roles. When two people share every call, partners may still look to the senior person. Naming your colleague as the lead for this phase makes their authority plain."
+        }
+      ]
+    },
+    "eligibility-public": {
+      "situation": "You work on a call line. Over the past year, a bilingual coworker has become the person everyone asks about interpreter requests and translated notices. They answer these questions between their own calls. Your team now shares leadership of small service improvements, and language access is on the list.",
+      "question": "What would you do about leading the language access work?",
+      "options": [
+        {
+          "text": "Thank your coworker at the next huddle for all the help they give with interpreter questions.",
+          "verdict": "Partly there",
+          "feedback": "Recognition matters, and saying it out loud helps. It does not change the load, though. Your coworker would still be doing leadership work between calls with no time set aside. The thanks goes further when it comes with a named role and real time."
+        },
+        {
+          "text": "Keep sending interpreter questions to your coworker, since they are the expert and callers get good answers.",
+          "verdict": "Worth rethinking",
+          "feedback": "Callers may get good answers, but the cost lands on one person. This is invisible leadership, important work done without time, credit or authority. It also keeps the knowledge in one head, so language access suffers when they are out."
+        },
+        {
+          "text": "Suggest your coworker be named the language access lead with time set aside, and offer to learn the process.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it turns invisible work into a named lead role with time attached. Learning the interpreter process yourself spreads the knowledge, so language access does not depend on one person. Peers can raise this directly, without waiting for a supervisor to notice."
+        }
+      ]
+    },
+    "licensing-integrity": {
+      "situation": "A serious complaint about a licensed provider arrives late on a Friday. It may involve risk to the people being served. Your team rotates leadership by case type, and this week nobody is sure who holds the lead for urgent matters. A long group message thread is starting to form.",
+      "question": "What would you do in the next hour?",
+      "options": [
+        {
+          "text": "Agree with your peers within minutes who leads this complaint, act, and later propose a standing urgent lead.",
+          "verdict": "A strong choice",
+          "feedback": "This works because a crisis needs one clear lead, fast. You keep shared leadership intact by settling the lead quickly, not by skipping the step. Proposing a standing urgent lead afterward means the next serious complaint has a named lead from the start."
+        },
+        {
+          "text": "Take the lead yourself, start the response, and tell the team on Monday what you did.",
+          "verdict": "Partly there",
+          "feedback": "Acting quickly protects people, and that matters most. The gap is clarity. Others may act in parallel or not know who to call. A quick message saying you hold the lead, and an agreed protocol afterward, would close that gap."
+        },
+        {
+          "text": "Keep the group discussion going until everyone agrees on who is best placed to lead.",
+          "verdict": "Worth rethinking",
+          "feedback": "The risk here is crisis paralysis. Shared teams can lose precious time debating who should act. An urgent complaint needs a single lead now. The talk about the best long-term setup can wait until the response is underway."
+        }
+      ]
+    },
+    "data-research": {
+      "situation": "Your team is producing a report on who uses a set of DHS services, broken down by race, language and disability. Leadership rotates by phase, and cleaning, analysis and writing each have a lead. Nobody is named to check that the demographic data is accurate and used responsibly. The deadline is tight.",
+      "question": "How do you make sure the demographic review happens?",
+      "options": [
+        {
+          "text": "Do the demographic check yourself at the very end, before the report goes out.",
+          "verdict": "Partly there",
+          "feedback": "This may catch problems, and your care helps. It also keeps the check hidden and late. Issues found at the end are harder to fix, and no one else learns the step. Naming an owner in the plan makes the review part of the work."
+        },
+        {
+          "text": "Propose a named owner for the demographic review in each phase, and add it to the project plan.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it turns a shared good intention into a clear role. Each phase has someone who answers for how race, language and disability data is handled. The check holds when the deadline gets tight, and the CLAS Standards call for accurate, reliable demographic information used responsibly."
+        },
+        {
+          "text": "Trust that each phase lead will watch for demographic data issues as part of their work.",
+          "verdict": "Worth rethinking",
+          "feedback": "Each lead may care about this, but no one owns it. When a check belongs to everyone, it tends to slip under deadline pressure. That puts the accuracy of the report at risk, and the communities it describes are the ones who feel it."
+        }
+      ]
+    },
+    "finance-contracts": {
+      "situation": "Your unit shares leadership of a new grant program for community organizations. A program specialist leads the outreach phase and wants to plan events with interpreters and accessible materials. The budget and risk details sit in finance spreadsheets that only your team can see. Questions keep coming to you one at a time.",
+      "question": "How do you support the outreach lead?",
+      "options": [
+        {
+          "text": "Keep the budget in finance and approve each outreach cost as the requests come in.",
+          "verdict": "Worth rethinking",
+          "feedback": "This protects the budget, but it makes you the bottleneck. The outreach lead holds the lead in name only, since every choice routes back to finance. Interpreter and accessibility costs may get trimmed late because the lead could not plan with the full picture."
+        },
+        {
+          "text": "Send the outreach lead a short budget summary and offer to answer questions as they come up.",
+          "verdict": "Partly there",
+          "feedback": "This helps, and it would go further with the full context. A summary can hide the details the lead needs to plan interpreters and accessible materials well. Sharing the working budget and risks, with clear decision rights, lets them lead the phase for real."
+        },
+        {
+          "text": "Share the full budget and risk details with the outreach lead, and agree who decides which costs.",
+          "verdict": "A strong choice",
+          "feedback": "This works because the person leading now has the context to lead. Open information is what makes shared leadership real. Agreeing on decision rights keeps finance accountable, while the outreach lead plans interpreter and accessibility costs from the start instead of as an afterthought."
+        }
+      ]
+    },
+    "enterprise-services": {
+      "situation": "You work on a training team redesigning onboarding for new DHS staff. The team rotates who leads each module. A colleague who is quiet in meetings is the team's strongest expert on accessible course design, but has never led a module. The accessibility module is next, and two colleagues have offered to lead it.",
+      "question": "What would you do as the team plans the next module?",
+      "options": [
+        {
+          "text": "Suggest the accessibility expert lead this module, and ask them one on one what support would help.",
+          "verdict": "A strong choice",
+          "feedback": "This works because the lead goes to the person with the deepest expertise, not the quickest volunteer. Asking one on one gives a quieter expert room to say yes and shape the support they need. It also keeps the rotation from settling with the same confident voices."
+        },
+        {
+          "text": "Let one of the two volunteers lead, since they offered first and are keen to do it.",
+          "verdict": "Worth rethinking",
+          "feedback": "Eagerness is welcome, but this lets the quickest voices keep the lead. That is how informal hierarchy grows inside shared teams. The strongest accessibility expert stays in the background, and new staff miss their knowledge in the very module where it matters most."
+        },
+        {
+          "text": "Ask the accessibility expert to advise whichever volunteer leads, so their knowledge still shapes the module.",
+          "verdict": "Partly there",
+          "feedback": "This gets their expertise into the module, and that helps. It also keeps them in a support role. They do the thinking without the visible leadership or the credit. Inviting them to lead, with support they choose, would give them both the influence and the experience."
+        }
+      ]
+    },
+    "admin-support": {
+      "situation": "Your unit has started rotating who chairs its weekly team meeting. You build the agenda each week, set up captions and send the notes, so you know how the meeting runs. The rotation list includes program staff only. Nobody has asked whether support staff want a turn.",
+      "question": "What would you do about the chair rotation?",
+      "options": [
+        {
+          "text": "Offer to chair whenever someone on the list has to cancel at the last minute.",
+          "verdict": "Partly there",
+          "feedback": "This shows you are willing, and it helps the team in a pinch. It also keeps you as a backup rather than part of the rotation. Leadership that only comes when others drop out is hard to plan for and rarely gets noticed."
+        },
+        {
+          "text": "Ask to join the rotation, and suggest the list include everyone who wants a turn.",
+          "verdict": "A strong choice",
+          "feedback": "This works because shared leadership belongs to anyone with relevant knowledge, not only certain job types. You know how the meeting runs better than most. Asking for the whole list to open up also helps other colleagues who were left off get their turn."
+        },
+        {
+          "text": "Keep supporting the meeting as you do now, since chairing is a job for program staff.",
+          "verdict": "Worth rethinking",
+          "feedback": "This keeps an informal hierarchy in place. The rotation stays with certain roles, and people with real knowledge of how the meeting works never get to lead it. Shared leadership is meant to follow expertise, and you have expertise here."
+        }
+      ]
+    },
+    "all-staff": {
+      "situation": "You and three peers share the lead on updating a public fact sheet, and each of you owns one phase. The peer who owns the plain language and accessibility check is a week behind, and your phase comes next. Your supervisor is not involved day to day. The publish date is close.",
+      "question": "How do you handle the delay?",
+      "options": [
+        {
+          "text": "Skip the accessibility check this time so the fact sheet goes out on schedule.",
+          "verdict": "Worth rethinking",
+          "feedback": "The risk is that equity quietly drops under deadline pressure. People who use screen readers or need plain language would get a document they cannot fully use. A short delay, or extra help with the check, keeps access in place."
+        },
+        {
+          "text": "Tell your supervisor about the delay and ask them to follow up with your peer.",
+          "verdict": "Partly there",
+          "feedback": "Your supervisor may help, and sometimes that step is needed. Going there first, though, skips the peer to peer coordination that makes shared leadership work. A direct conversation usually solves handoffs faster, and you can bring in your supervisor if it does not."
+        },
+        {
+          "text": "Talk directly with your peer, ask what is in the way, and agree a new handoff date together.",
+          "verdict": "A strong choice",
+          "feedback": "This works because peers in a shared model hold each other accountable directly. Asking what is in the way invites an honest answer, and maybe a way you can help. Agreeing a new date keeps the accessibility check in place and the lead clear."
+        }
+      ]
+    }
+  },
+  "tomorrow": {
+    "title": "Try this tomorrow",
+    "see": [
+      "Name one lead and one approver for a current project"
+    ],
+    "say": "Pick one piece of work your team has going right now. Write down who leads it, who approves it and who contributes. Share it with the team. If the names are fuzzy, or always the same, you have found your first thing to change."
+  },
+  "commitments": [
+    "I will name one lead and one approver for each project phase.",
+    "I will invite a quieter expert to lead one part of our next meeting.",
+    "I will ask one person leading extra work what I can take off them."
+  ],
+  "commitSay": "Look at these three commitments. Each one is small enough to do this week. Pick the one that fits your work right now, the one you will actually keep. Then put it somewhere you will see it.",
+  "closing": "Shared leadership asks two things of us. Let the person who knows the most lead, and keep it clear who answers for the outcome. If you carry one idea from today, carry this. Sharing the lead only advances equity when the chance to lead is shared fairly too. Thank you for your time, and for the leadership you share with others."
+}

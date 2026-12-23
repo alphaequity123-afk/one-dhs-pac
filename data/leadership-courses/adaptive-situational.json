@@ -1,0 +1,330 @@
+{
+ "slug": "adaptive-situational",
+ "short": "adaptive and situational leadership",
+ "hook": "At DHS, rules, funding and community needs keep changing, so the leaders who serve people best read each moment before they act.",
+ "objectives": {
+  "see": [
+   "Tell known fixes from deeper challenges",
+   "Match support to each person fairly",
+   "Fix urgent barriers without delay"
+  ],
+  "say": "In the next few minutes, we'll look at how to read a situation before you choose your approach. You'll practice telling a known fix from a deeper challenge. You'll check that your sense of someone's readiness is fair. And you'll see why urgent barriers should never wait."
+ },
+ "brief": {
+  "title": "Read the moment, then lead",
+  "see": [
+   "Match your approach to the challenge",
+   "Match your support to the person and task"
+  ],
+  "say": "Adaptive and situational leadership isn't one fixed style. It's the habit of reading the moment first. Two questions guide it. What kind of problem is this, a known fix or a challenge with no manual? And what does this person need on this task, more direction or more freedom? On hard problems, the leader also resists quick answers. They give the team time to learn and try things together."
+ },
+ "notice": {
+  "title": "Diagnosis comes before action",
+  "see": [
+   "Asks if it's a known fix or deeper challenge",
+   "Explains out loud when the approach shifts"
+  ],
+  "say": "You can often spot this style by a pause. Before jumping in, the leader asks a question. Is this a fix the team already knows, or a challenge that means rethinking how we work? You'll also hear the leader explain a shift. When they move from open discussion to clear direction, they say why. That makes the change feel purposeful, not erratic."
+ },
+ "staff": {
+  "title": "Support that fits each person",
+  "see": [
+   "Support matches the task, not seniority",
+   "Unchecked assumptions can hold some staff back"
+  ],
+  "say": "For staff, this style can feel like being seen. A long-time employee learning a brand-new system gets steady guidance. A newer employee doing a task they've mastered gets room to work. Support follows the task, not seniority. There's a catch, though. If readiness is judged through assumptions no one has checked, some staff get held back. So the fairness of that judgment matters a lot."
+ },
+ "helps": {
+  "title": "When the ground keeps shifting",
+  "see": [
+   "Fits public services where rules and needs shift",
+   "Builds problem-solving skill at every level"
+  ],
+  "say": "This style earns its place in settings like ours. Statutes, funding, community needs and staffing shift all the time, so one fixed approach can't keep up. It meets people where they are. Used on purpose, it also saves effort and money. Leaders who can tell a surface problem from a deeper one stop buying new software to fix a trust problem. They build real problem-solving skill instead."
+ },
+ "fallsShort": {
+  "title": "Where it falls short",
+  "see": [
+   "Hard to do well, and easy to misread",
+   "Unexplained shifts leave staff guessing"
+  ],
+  "say": "This style asks a lot. It takes self-awareness, sharp attention and the discipline to step outside your comfort zone. Shift without explaining why, and staff feel whiplash. They never know which version of you will show up. The most common failure is misdiagnosis. Treat a deep challenge like a checklist, and it falls flat. Treat a simple broken tool like a big debate, and people get frustrated."
+ },
+ "advances": {
+  "title": "How it can advance equity",
+  "see": [
+   "Treats systemic equity as an adaptive challenge",
+   "Gives each person the support they need"
+  ],
+  "say": "This style fits equity work well. Some parts of equity are technical, like fixing screen reader tags on a document. But the core work is adaptive. It means shifting mindsets, sharing power and unlearning old habits. One webinar won't do that. The situational side helps too. It favors fairness over sameness, which suits accommodations and different ways of learning. And it helps leaders hold steady when change gets uncomfortable."
+ },
+ "getsInWay": {
+  "title": "Biased reads and stalled fixes",
+  "see": [
+   "Gut feel can misread someone's readiness",
+   "Patience must never delay urgent fixes"
+  ],
+  "say": "Two risks deserve attention. First, readiness is a judgment call. Without checking yourself, you might read an accent, cultural humility or a neurodivergent way of communicating as low readiness. Then someone stays under close direction for far too long. Second, patience can turn into delay. A disability accommodation or an inaccessible public website shouldn't wait while we study the culture. Those are urgent fixes."
+ },
+ "whatToDo": {
+  "title": "Keep it fair and timely",
+  "line": "Three habits keep this style fair. Open each one to explore.",
+  "say": "Three habits make the difference. First, split the work. Fix technical barriers, like accessibility and compliance, without delay. Save slower learning for deeper culture change. Second, base readiness on evidence. Look at real task experience, and ask people what support would help. Third, narrate your shifts. When you move between clear direction and open exploration, say why. That feels fair, especially to people still learning how things work here."
+ },
+ "clas": {
+  "standard": 3,
+  "title": "A CLAS Standards connection",
+  "see": [
+   "Standard 3: A workforce equipped and supported to respond to population needs.",
+   "Fair readiness calls build that workforce"
+  ],
+  "say": "CLAS Standards ask us to support a workforce that can respond to the people we serve. Situational leadership touches this every day. When readiness is judged fairly, staff from every background get the coaching and freedom they need to grow. When it's judged through bias, some staff stay boxed in. So this style can build that workforce, or quietly hold it back."
+ },
+ "scenarios": {
+  "supervisors": {
+   "situation": "Your team usually decides together how to share the work. This morning, a surge of urgent cases arrives that must be handled by the end of the day. There's no time for a group discussion. You need to assign the cases yourself, and some staff may be surprised by the change.",
+   "question": "How do you make the switch?",
+   "options": [
+    {
+     "text": "Assign the cases quickly by email and move on, since everyone is busy today.",
+     "verdict": "Worth rethinking",
+     "feedback": "This gets the work moving, and speed matters today. The risk is that staff don't know why the usual approach changed. An unexplained shift can feel like whiplash. People may wonder which version of their supervisor will show up next time, and trust can slip."
+    },
+    {
+     "text": "Assign the cases clearly, explain why today calls for direction, and say when shared decisions return.",
+     "verdict": "A strong choice",
+     "feedback": "This works because you match your approach to the moment and say so out loud. Staff hear that the change has a reason and an end point. Clear direction in a crunch, explained openly, feels purposeful rather than erratic. It protects the trust your usual approach has built."
+    },
+    {
+     "text": "Hold a short team huddle to decide together how to split the urgent cases.",
+     "verdict": "Partly there",
+     "feedback": "This honors how your team likes to work, and that matters. But today the clock is the main constraint. A group decision may cost time the cases can't spare. It would go further if you made the call yourself and explained why this moment is different."
+    }
+   ]
+  },
+  "managers": {
+   "situation": "You're choosing who will lead the rollout of a new procedure. A supervisor on your team suggests passing over a skilled analyst. The analyst speaks with an accent and is quiet in meetings. The supervisor says the analyst doesn't seem ready. Yet the analyst's record on similar projects is strong.",
+   "question": "How do you judge the analyst's readiness?",
+   "options": [
+    {
+     "text": "Look at the analyst's record on similar work, and ask the analyst what support would help them lead.",
+     "verdict": "A strong choice",
+     "feedback": "This works because it grounds readiness in evidence and direct conversation, not gut feel. An accent or a quiet style says nothing about skill. Asking what support would help treats the analyst as a partner. It also models fair judgment for the supervisor who raised the concern."
+    },
+    {
+     "text": "Go with the supervisor's view, since they see the analyst every day.",
+     "verdict": "Worth rethinking",
+     "feedback": "Daily contact can be useful, but it can also carry unchecked assumptions. The risk is that a communication style gets read as low readiness. That can keep a capable person under close direction for years. It also costs the team a leader whose record shows they can do this."
+    },
+    {
+     "text": "Give the role to the analyst, with the same weekly check-ins you would give anyone leading a rollout.",
+     "verdict": "Partly there",
+     "feedback": "This helps, because you looked past the first impression. It would go further if you asked the analyst what support they want. The same check-ins for everyone can feel fair, but sameness isn't always equity. Matching support to the person and the task is the heart of this style."
+    }
+   ]
+  },
+  "executive": {
+   "situation": "Staff surveys show growing concern that promotions at the agency aren't fair. Your fellow senior leaders want a quick response. One proposal is a one-hour webinar for all staff next month. Another is a new memo on hiring practices. You sense the problem runs deeper than training or a memo.",
+   "question": "What do you propose to your fellow senior leaders?",
+   "options": [
+    {
+     "text": "Approve the webinar and memo now, so staff can see the agency is acting.",
+     "verdict": "Worth rethinking",
+     "feedback": "This shows quick action, and that has some value. The risk is treating a deep, adaptive challenge as a technical one. A single webinar or memo rarely changes how promotion decisions get made. When nothing changes afterward, trust can drop further than before."
+    },
+    {
+     "text": "Launch a full review of promotion culture, and hold off on any changes until it finishes next year.",
+     "verdict": "Partly there",
+     "feedback": "This takes the challenge seriously, and that matters. But a long wait can turn patience into delay. Some fixes are technical and clear, like updating job posting templates. It would go further if you made those fixes now and paced the deeper work alongside them."
+    },
+    {
+     "text": "Fix clear technical gaps now, then pace the deeper work with staff input and small tests.",
+     "verdict": "A strong choice",
+     "feedback": "This works because it separates the two kinds of work. Quick technical fixes show good faith. The deeper work gets the time and staff input it needs. Pacing keeps urgency high enough to matter, but steady enough that people don't shut down or dig in against change."
+    }
+   ]
+  },
+  "policy-program": {
+   "situation": "A community partner tells you that families stopped responding to your program's outreach after a recent change. Some families feel the change was made without them. A colleague suggests reprinting the outreach flyer in more languages and sending it again. For now, the flyer is only in English.",
+   "question": "What do you suggest to your colleague?",
+   "options": [
+    {
+     "text": "Agree to translate the flyer, and treat the problem as solved once it goes out.",
+     "verdict": "Partly there",
+     "feedback": "Translating the flyer is an important technical fix, and it should happen. The risk is stopping there. Lost trust is an adaptive challenge, and a new flyer alone won't rebuild it. This would go further if you also made time to listen and rebuild the relationship with families."
+    },
+    {
+     "text": "Translate the flyer now, and ask the partner to help bring families in to shape what comes next.",
+     "verdict": "A strong choice",
+     "feedback": "This works because it handles both kinds of work. The translation is a technical floor, so it happens now. Rebuilding trust is adaptive, so you bring families and the partner into the solution. Together you can try small changes, learn from them and adjust."
+    },
+    {
+     "text": "Hold off on the flyer until you've finished a series of listening sessions with families.",
+     "verdict": "Worth rethinking",
+     "feedback": "Listening is valuable, and families clearly want to be heard. The risk is that patience delays an urgent fix. Families who don't read English still can't use the flyer while you wait. Language access is a floor to meet now, alongside the deeper work."
+    }
+   ]
+  },
+  "eligibility-public": {
+   "situation": "Callers on your line often sound confused about a new renewal notice. Your team has ideas for explaining it more plainly, but no one knows what will work best. A coworker wants to wait for an official script. Another wants everyone to start using a new explanation tomorrow.",
+   "question": "What do you suggest to your team?",
+   "options": [
+    {
+     "text": "Wait for the official script, so everyone gives callers the same answer.",
+     "verdict": "Worth rethinking",
+     "feedback": "Consistency matters on a call line, so this instinct makes sense. The risk is waiting for a perfect answer while callers stay confused. When no one knows the best fix yet, a small, careful test teaches more than waiting. Callers deserve clearer help now."
+    },
+    {
+     "text": "Have everyone start the new explanation tomorrow, and fix problems as they come up.",
+     "verdict": "Partly there",
+     "feedback": "This moves fast, and the energy is good. But a full switch at once can spread confusion if the new wording misses the mark. It would go further if a few of you tried it first. Note what callers say, and adjust before everyone switches."
+    },
+    {
+     "text": "With your supervisor's support, have a few of you test the new explanation for two weeks, then adjust.",
+     "verdict": "A strong choice",
+     "feedback": "This works because the problem has no known playbook yet. A small, low-risk test lets you learn from real callers quickly. What you learn can shape a better explanation for everyone. It builds a stronger answer while still helping callers now."
+    }
+   ]
+  },
+  "licensing-integrity": {
+   "situation": "Your unit's backlog of investigations has grown for months, and stress is high. Some colleagues want to clear everything in a big push over the next two weeks. Others have stopped talking about the backlog at all. You're a senior investigator, and people look to you for steady leadership.",
+   "question": "How do you help the unit move forward?",
+   "options": [
+    {
+     "text": "Propose a steady plan with clear weekly targets, start with the most urgent cases, and check in on stress.",
+     "verdict": "A strong choice",
+     "feedback": "This works because it paces the work. Clear targets keep urgency high enough that the backlog doesn't drift. A steady pace keeps it manageable, so people don't burn out or shut down. Checking in on stress shows you see the people behind the numbers."
+    },
+    {
+     "text": "Back the two-week push, since a big effort will clear the backlog fastest.",
+     "verdict": "Worth rethinking",
+     "feedback": "The urgency here is real, and the drive is admirable. The risk is overwhelming people who are already stressed. A sudden push can lead to panic, mistakes or burnout, and the backlog may return. This style keeps pressure high enough to move, but not so high that people break."
+    },
+    {
+     "text": "Give everyone some space for now, and come back to the backlog when stress comes down.",
+     "verdict": "Partly there",
+     "feedback": "Caring about stress is a strong instinct, and it matters. But easing off completely can lower urgency too far. The backlog keeps growing, and so does the stress. It would go further if you paired that care with a steady, realistic plan."
+    }
+   ]
+  },
+  "data-research": {
+   "situation": "Your report shows that people who need an interpreter wait much longer for decisions than others. Program leaders ask you to suggest next steps. One leader wants a year-long study of the causes before changing anything. You can already see one clear cause. Interpreters aren't booked at the first appointment.",
+   "question": "What next steps do you recommend to leaders?",
+   "options": [
+    {
+     "text": "Recommend booking interpreters at the first appointment, and close the issue once that fix is in place.",
+     "verdict": "Partly there",
+     "feedback": "This fixes a clear barrier, and that should happen fast. The risk is assuming one fix solves everything. Long waits often have deeper causes, like habits and assumptions in how work gets done. This would go further if you kept learning about those causes, with input from the people affected."
+    },
+    {
+     "text": "Recommend booking interpreters at the first appointment now, while studying the deeper causes alongside that fix.",
+     "verdict": "A strong choice",
+     "feedback": "This works because it separates the two kinds of work. Booking interpreters early is a technical fix with a clear answer, so it shouldn't wait. The deeper causes may be adaptive and need more learning. Doing both means people get help now while the agency keeps improving."
+    },
+    {
+     "text": "Support the year-long study, so any changes rest on complete evidence.",
+     "verdict": "Worth rethinking",
+     "feedback": "Good evidence matters, and your instinct to be thorough is sound. The risk is using patience to delay an urgent fix. People who need interpreters keep waiting while the study runs. Timely language help is a floor to meet now, not something to study first."
+    }
+   ]
+  },
+  "finance-contracts": {
+   "situation": "A budget request lands on your desk. Two units want new case software to fix delays in handing cases to each other. As you look into it, you learn the units already share a system that works. The delays come from the units not trusting each other's work. People served feel the delay.",
+   "question": "What do you say in your budget review?",
+   "options": [
+    {
+     "text": "Approve the software, since it fits the budget and the units asked for it.",
+     "verdict": "Worth rethinking",
+     "feedback": "This is responsive, and the request fits the rules. The risk is misdiagnosis. New software is a technical fix, but the delay comes from a trust problem. The money gets spent and the delays stay. That's the kind of surface fix this style helps organizations avoid."
+    },
+    {
+     "text": "Deny the request, and tell the units to work it out between themselves.",
+     "verdict": "Partly there",
+     "feedback": "This avoids spending on a fix that won't work, and that's a fair call. But it leaves the real problem untouched. Trust between units is an adaptive challenge that rarely fixes itself. It would go further if you named the real issue and steered leaders toward working on it together."
+    },
+    {
+     "text": "Note that software may not fix a trust problem, and suggest leaders address how the units work together first.",
+     "verdict": "A strong choice",
+     "feedback": "This works because it names what kind of problem this is. Your review protects the budget from a surface fix. It also steers leaders toward the real work of building trust between the units. That builds lasting problem-solving capacity, and the people waiting on cases benefit."
+    }
+   ]
+  },
+  "enterprise-services": {
+   "situation": "Your team is about to launch an online course that all staff are asked to complete. A staff member who uses a screen reader tells you key parts of the course don't work for them. A teammate suggests launching on time and talking about accessibility habits at next quarter's planning.",
+   "question": "How do you respond to your teammate?",
+   "options": [
+    {
+     "text": "Fix the barriers before launch, and set a separate time to talk about building accessibility in from the start.",
+     "verdict": "A strong choice",
+     "feedback": "This works because it treats accessibility as a floor, not a topic for later. Every staff member needs access to the course from day one. The separate talk handles the deeper, adaptive part. That means changing team habits so the same barrier doesn't come back."
+    },
+    {
+     "text": "Fix the barriers before launch, and move on once the course works for everyone.",
+     "verdict": "Partly there",
+     "feedback": "Fixing the barriers before launch puts access first, and that matters most today. The risk is that the habit behind the barrier stays the same. The next course may have the same problem. This would go further if you also made time to change how the team builds courses."
+    },
+    {
+     "text": "Launch on time, and plan to discuss accessibility habits at next quarter's planning.",
+     "verdict": "Worth rethinking",
+     "feedback": "Keeping the date matters, and the habit conversation is worth having. The risk is using patience to delay an urgent fix. A staff member who uses a screen reader can't complete the course in the meantime. Barriers like this are technical floors to fix now."
+    }
+   ]
+  },
+  "admin-support": {
+   "situation": "A new coworker joins your support team. They have years of experience scheduling meetings for another agency and are quick and confident at it. They're brand new to DHS records rules, though. Your supervisor asks you to help them settle in during their first month.",
+   "question": "How do you shape your support?",
+   "options": [
+    {
+     "text": "Check all of their work closely, since everyone needs close support in their first month.",
+     "verdict": "Worth rethinking",
+     "feedback": "Wanting to help a new coworker is generous. The risk is treating them as a beginner at everything. Close checks on scheduling, which they've mastered, can feel like distrust. This style matches support to the task, not to how long someone has been here."
+    },
+    {
+     "text": "Trust their experience and let them work on their own, since they've done this kind of job before.",
+     "verdict": "Partly there",
+     "feedback": "Respecting their experience is a good start, and it fits scheduling. But records rules are new to them, and mistakes there can affect the people we serve. This would go further if you offered step-by-step help on records while giving them room on scheduling."
+    },
+    {
+     "text": "Give them room on scheduling, offer step-by-step help on records rules, and ask what support they find useful.",
+     "verdict": "A strong choice",
+     "feedback": "This works because support follows the task, not the person's newness. Freedom where they're skilled shows respect. Guidance where they're new protects quality. Asking what helps grounds your support in their view, not your assumptions. It's onboarding that fits the person."
+    }
+   ]
+  },
+  "all-staff": {
+   "situation": "On your team, the accessible versions of public letters keep getting lost in a messy shared folder. Old versions get sent by mistake. At a team meeting, the talk turns into a long debate about trust and team culture. Nothing gets decided, and outdated letters keep going out.",
+   "question": "What could you suggest, even without a title?",
+   "options": [
+    {
+     "text": "Quietly clean up the folder yourself after the meeting, without raising it with the team.",
+     "verdict": "Partly there",
+     "feedback": "This fixes the immediate mess, and your initiative helps. The risk is that the team never agrees on how to keep it fixed. The folder may slide back into chaos. This would go further if you shared a simple plan with the team so everyone knows where things go."
+    },
+    {
+     "text": "Call it a simple fix, propose a folder setup and an owner, and discuss culture separately.",
+     "verdict": "A strong choice",
+     "feedback": "This works because you read the problem accurately. A messy folder is a technical problem with a known fix. Solving it quickly means people get letters they can use. If trust really is an issue, it deserves its own conversation, not a stand-in for a filing fix."
+    },
+    {
+     "text": "Join the culture discussion, since trust issues may be behind the folder problem.",
+     "verdict": "Worth rethinking",
+     "feedback": "Trust matters, and it may be worth discussing. The risk is turning a straightforward technical problem into a long debate. That wastes time and frustrates people who just need the folder fixed. Meanwhile, people who need accessible letters keep getting outdated ones."
+    }
+   ]
+  }
+ },
+ "tomorrow": {
+  "title": "Try this tomorrow",
+  "see": [
+   "Ask one person what support would help most on their task"
+  ],
+  "say": "Here's one small step. Tomorrow, pick one person and one task. Ask them what level of support would help most. Then listen, and compare it with what you assumed. You may find you were spot on. You may find a surprise. Either way, your next call gets fairer."
+ },
+ "commitments": [
+  "I will ask one team member what support would help on their task.",
+  "I will name one current problem as a known fix or a deeper challenge.",
+  "I will fix one accessibility barrier this week instead of waiting."
+ ],
+ "commitSay": "Look over these three commitments. Pick the one you'll actually keep this week, the one that fits the work in front of you. Small and real beats big and someday. Choose it, and give it a try.",
+ "closing": "Here's the idea to carry with you. Read the moment before you lead it. Ask what kind of problem you're facing, and what each person truly needs. Fix urgent barriers now, and give the deeper work the time it deserves. Thank you for your time, and for the care you bring to the people we serve."
+}

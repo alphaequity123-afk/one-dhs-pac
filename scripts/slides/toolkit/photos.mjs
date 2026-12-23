@@ -31,7 +31,10 @@ const people = (name, alt, heads) => ({ id: `picpeople${String(++numbered).padSt
 
 export const COVER = { id: "piccover01", src: "/equity-toolkit-player/images/cover.webp", alt: "A woman leads a meeting at the head of a conference table. The whiteboard reads “Nothing about us without us.”", width: 3840, height: 1748, shape: 3840 / 1748, heads: [[0.02, 0.14, 0.4, 0.61], [0.2, 0.29, 0.4, 0.58], [0.3, 0.37, 0.4, 0.58], [0.475, 0.55, 0.21, 0.38], [0.665, 0.74, 0.39, 0.55], [0.75, 0.86, 0.45, 0.66], [0.88, 1, 0.4, 0.64]] };
 
+import { COMMUNITY_PHOTOS } from "./community-photos.mjs";
+
 export const PHOTOS = {
+  ...COMMUNITY_PHOTOS,
   "01": lesson("01", "Three colleagues talk through a proposal at a table with a laptop.", [[0.05, 0.285, 0.17, 0.5], [0.39, 0.535, 0.255, 0.55], [0.68, 0.865, 0.225, 0.53]]),
   "02": lesson("02", "Two colleagues work through a document together.", [[0.28, 0.45, 0.08, 0.45], [0.55, 0.755, 0.13, 0.52]]),
   "03": trimmed("03", "Three colleagues plan an analysis around a laptop.", [[0.09, 0.285, 0.17, 0.5], [0.35, 0.51, 0.19, 0.5], [0.725, 0.9, 0.23, 0.53]], 0, 2504),

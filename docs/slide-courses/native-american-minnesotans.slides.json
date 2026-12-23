@@ -415,8 +415,8 @@
       "id": "l02s01sl",
       "number": 5,
       "title": "Tribal relations and consultation",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -431,28 +431,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l02s01x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l02s01x003",
-        "name": "Words",
+        "id": "l02s01x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
@@ -465,15 +451,15 @@
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l02s01b006",
+        "id": "l02s01b005",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -485,32 +471,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s01p004"
+            "panel": "l02s01p003"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s01x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople02",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "61% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l02s01p004",
+        "id": "l02s01p003",
         "name": "Tribal relations and consultation",
         "kind": "panel",
         "heading": "Tribal relations and consultation",
@@ -523,7 +493,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s01x005",
+          "id": "l02s01x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -751,16 +721,6 @@
     "width": 2560,
     "height": 1707,
     "alt": "Two colleagues work through a document together."
-   },
-   {
-    "id": "picpeople02",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/ethiopian.webp",
-    "type": "image/webp",
-    "bytes": 515014,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues compare two pages at a desk."
    },
    {
     "id": "audl01s01",

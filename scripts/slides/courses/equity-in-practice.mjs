@@ -186,7 +186,8 @@ const sections = lessons.map((entry, l) => {
   const slides = entry.slides.map((spec, i) => {
     let d, error, picture;
     const fresh = () => new Draw(l + 1, i + 1);
-    const usable = (spec.pictures ? [...spec.pictures.filter(Boolean), ...pic(...ANY)] : [undefined])
+    // Only the photographs picked for this slide (program owner, 2026-12-23: a picture matches its slide's people and topic).
+    const usable = (spec.pictures?.filter(Boolean).length ? spec.pictures.filter(Boolean) : [undefined])
       .filter(p => !p || (p.id !== before && (times.get(p.id) ?? 0) < 2));
     for (picture of usable) {
       d = fresh(); error = undefined;

@@ -1,0 +1,330 @@
+{
+  "slug": "servant",
+  "short": "servant leadership",
+  "hook": "At DHS, the people you lead carry heavy work every day, and servant leadership starts by asking what stands in their way.",
+  "objectives": {
+    "see": [
+      "Know what servant leadership looks like",
+      "Pair care with clear standards",
+      "Turn single fixes into system fixes"
+    ],
+    "say": "In the next few minutes, you'll see what servant leadership looks like in daily work. You'll learn how to pair real care with clear standards. And you'll practice turning a fix for one person into a fix for everyone. Then you'll choose one small step to try this week."
+  },
+  "brief": {
+    "title": "Turning the pyramid upside down",
+    "see": [
+      "Your first job is to clear barriers",
+      "Help people grow and do their best work"
+    ],
+    "say": "Servant leadership turns the usual pyramid upside down. The leader sits at the base and works for the team. The job is to clear barriers, protect well-being, and give people the resources, clarity and growth they need. This is not softness. It is demanding, because it serves the team's growth and the mission, not just short-term comfort. Success means the people you serve grow, and those with the least privilege are better off."
+  },
+  "notice": {
+    "title": "Clearing the path every day",
+    "see": [
+      "What can I clear for you?",
+      "The team gets the credit"
+    ],
+    "say": "Watch a servant leader for a week and you will hear one question again and again. What is getting in your way, and what can I clear? Then they follow through, whether it is a bottleneck, a staffing gap or a broken tool. You will also see credit flow to the team when things go well. When things go badly, the leader steps forward to protect staff from unfair blame."
+  },
+  "staff": {
+    "title": "Someone in your corner",
+    "see": [
+      "Staff feel backed and cared for",
+      "Kindness alone can leave unfair systems standing"
+    ],
+    "say": "For staff, this style often feels like having someone in their corner. Check-ins cover the whole person, like workload, career goals and stress, not just status updates. People feel treated with dignity. There is a catch, though. When kindness is not paired with accountability, unfair systems can stay in place. Staff may feel supported while the real problem goes untouched."
+  },
+  "helps": {
+    "title": "Where it helps most",
+    "see": [
+      "Heavy, human-centered work like ours",
+      "Rebuilding trust after hard times"
+    ],
+    "say": "This style fits human services well. Our staff absorb heavy emotional work every day. When people know their supervisor has their back and clears roadblocks, effort rises and turnover drops. Use it on purpose after a hard stretch, like budget cuts, leadership changes or a very top-down predecessor. Steady follow-through, open listening and early, visible wins can rebuild trust faster than any other style."
+  },
+  "fallsShort": {
+    "title": "Where it falls short",
+    "see": [
+      "Carrying everything alone leads to burnout",
+      "Avoiding hard talks shifts work to others"
+    ],
+    "say": "The main weakness is boundaries. A leader who takes on every person's stress and every system failure can burn out. A second risk is avoiding conflict. A supervisor may put off addressing poor performance to avoid causing distress. Then strong teammates quietly pick up the extra work, which is not fair to them. And in some agencies, servant leaders get overlooked when leadership is mistaken for dominance."
+  },
+  "advances": {
+    "title": "How it advances equity",
+    "see": [
+      "Accommodations are standard tools, not exceptions",
+      "Sponsor people who are often overlooked"
+    ],
+    "say": "Servant leadership lines up well with equity, access and inclusion. These leaders treat accommodations, assistive technology and accessible meetings as normal tools, not favors. Their humility helps staff from marginalized groups speak up about hard things, like microaggressions or unfair workloads. And because they measure success by their people's growth, they make natural sponsors. They put underrepresented staff in front of senior leaders and credit their ideas accurately."
+  },
+  "getsInWay": {
+    "title": "When kindness is not enough",
+    "see": [
+      "Comfort for one while the unfair system stays",
+      "Avoiding friction protects the person causing harm"
+    ],
+    "say": "Here is the subtle risk. A caring supervisor may comfort someone hurt by a biased promotion process or uneven caseloads. But they may never challenge the policy behind it. Empathy soothes symptoms. Equity means redesigning the system. The other risk is avoiding friction, like not naming exclusionary behavior. When we keep everyone comfortable, we protect the person causing harm, not the people experiencing it."
+  },
+  "whatToDo": {
+    "title": "Anchor service to equity",
+    "line": "Open each habit to see how service stays fair",
+    "say": "Three habits keep service fair and sustainable. First, pair empathy with clear standards. Holding someone accountable for exclusionary behavior is service to the whole team and the people we serve. Second, when you clear a barrier for one person, ask how to fix it for the next ten. Third, protect your energy. Servant leaders need senior backing, clear escalation paths and peer support."
+  },
+  "clas": {
+    "standard": 3,
+    "title": "A CLAS Standards connection",
+    "see": [
+      "Standard 3: A workforce equipped and supported to respond to population needs.",
+      "Support people, then fix the system"
+    ],
+    "say": "CLAS Standard three is about a workforce that is equipped and supported to meet people's needs. Servant leadership puts that support at the center. Clearing barriers, securing accommodations and protecting well-being help staff serve people well. The connection is strongest when support reaches the system, not just one person. Fix the barrier once, and the whole workforce is better equipped."
+  },
+  "scenarios": {
+    "supervisors": {
+      "situation": "You supervise a team of caseworkers. One caseworker on your team speaks Hmong, and colleagues often pull them in to interpret for families. They now stay late most days to keep up with their own cases. They tell you they do not mind, but they look exhausted.",
+      "question": "What would you do as their supervisor?",
+      "options": [
+        {
+          "text": "Reduce their caseload a little for now and thank them for helping the team.",
+          "verdict": "Partly there",
+          "feedback": "This eases the pressure, and it shows you noticed. It would go further if you also changed what caused it. The informal interpreting would still land on one person. Families would still get help from someone who is not a trained interpreter."
+        },
+        {
+          "text": "Thank them, take informal interpreting off their plate, and set up qualified interpreter services for the whole team.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it serves the person and fixes the system. Your caseworker gets their time back. Families get competent language help, and the team has a clear process. You are clearing a barrier so the next person never hits it."
+        },
+        {
+          "text": "Tell them how much you appreciate their help and offer more flexibility on their deadlines.",
+          "verdict": "Worth rethinking",
+          "feedback": "This is kind, and it feels supportive. The risk is that it soothes the symptom while the unfair workload stays in place. The extra work still falls on one person, and families still rely on informal help. Care is a good start, but it needs a system fix."
+        }
+      ]
+    },
+    "managers": {
+      "situation": "You manage several supervisors. A supervisor who reports to you says a long-time employee often jokes about a newer colleague's accent in team meetings. The supervisor wants to keep the peace and hopes it will stop on its own. The newer colleague has started keeping their camera off and staying quiet.",
+      "question": "How would you guide the supervisor?",
+      "options": [
+        {
+          "text": "Agree to give it time, and suggest the supervisor check in kindly with the newer colleague.",
+          "verdict": "Worth rethinking",
+          "feedback": "Checking in shows care, and it matters. The risk is that waiting protects the comfort of the person causing harm. The newer colleague keeps paying the price. Avoiding friction here is the blind spot of servant leadership, even when the intent is good."
+        },
+        {
+          "text": "Ask the supervisor to send the whole team a reminder about respectful meeting behavior.",
+          "verdict": "Partly there",
+          "feedback": "This sets a clear expectation, which helps. It would go further if the behavior were also named directly with the person doing it. A general reminder is easy to ignore. The newer colleague may not feel protected yet."
+        },
+        {
+          "text": "Help the supervisor address it directly with the employee, frame it as service to the team, and back them up.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it pairs care with a clear standard. Naming the behavior protects the colleague who is being harmed. It also serves the whole team. Your backing helps the supervisor do a hard thing without carrying it alone."
+        }
+      ]
+    },
+    "executive": {
+      "situation": "You are a senior leader. Your teams have been through budget cuts and several leadership changes. Now a major policy change must roll out on a tight timeline. A manager tells you their staff are exhausted and asks for your support to adjust the date and the workload.",
+      "question": "How would you respond to the manager?",
+      "options": [
+        {
+          "text": "Listen, adjust what you can on the timeline, and give managers a clear way to raise problems early.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it gives managers real backing. Servant leaders below you can only protect their teams if someone protects them too. A realistic plan and a clear escalation path help prevent burnout. It also rebuilds trust after a hard stretch."
+        },
+        {
+          "text": "Thank the manager for caring about their team, and trust them to protect their staff as best they can.",
+          "verdict": "Worth rethinking",
+          "feedback": "This shows respect for the manager, and that matters. The risk is that it leaves them to absorb the pressure alone. That is how caring leaders burn out. Without backing from the top, the strain just moves down the line."
+        },
+        {
+          "text": "Approve extra overtime for the rollout so teams can still meet the original date.",
+          "verdict": "Partly there",
+          "feedback": "This gives teams more resources, which can help. It would go further if you also looked at the timeline and the workload itself. Overtime can deepen exhaustion for people who are already worn out. It treats burnout as a staffing issue, not a system risk."
+        }
+      ]
+    },
+    "policy-program": {
+      "situation": "You lead a planning meeting about a program's outreach. A community partner says plainly that the program has overlooked their community for years. A few colleagues get defensive and start explaining past efforts. The room is tense, and the partner goes quiet.",
+      "question": "What would you do in the meeting?",
+      "options": [
+        {
+          "text": "Thank the partner, promise to look into it, and move on to the next agenda item.",
+          "verdict": "Partly there",
+          "feedback": "Thanking them is a good start. It would go further if you stayed with the concern a little longer. Moving on quickly can feel like a brush-off. The partner may wonder whether speaking up was worth it, and others may not try."
+        },
+        {
+          "text": "Thank the partner, acknowledge the gap plainly, ask what would help, and agree on a next step together.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it shows humility and listening without ego. Naming the gap plainly lowers the tension. Asking what would help treats the partner as an expert on their community. A shared next step shows you mean it."
+        },
+        {
+          "text": "Let colleagues finish explaining, then reach out to the partner afterward to smooth things over.",
+          "verdict": "Worth rethinking",
+          "feedback": "Reaching out shows care for the partner. The risk is that it puts comfort ahead of a hard truth. The defensive moment stays unaddressed in the room. And a quiet apology can soothe feelings while the outreach gap stays in place."
+        }
+      ]
+    },
+    "eligibility-public": {
+      "situation": "You work in eligibility operations. Your unit has a backlog, and you notice that applications from people who asked for large print or another format sit the longest. Each one needs extra steps that no one owns. A coworker has started staying late to work through them.",
+      "question": "What would you do about these files?",
+      "options": [
+        {
+          "text": "Join your coworker after hours each week so together you can clear those files faster.",
+          "verdict": "Worth rethinking",
+          "feedback": "This is generous, and people do get help sooner. The risk is that it relies on two people giving up their evenings. That can lead to burnout. The extra steps that cause the delay stay in place, so the files will pile up again."
+        },
+        {
+          "text": "Flag the oldest of those files as priority so they get handled first.",
+          "verdict": "Partly there",
+          "feedback": "This helps the people who have waited longest. It would go further if you also raised why these files take longer. Without a change to the process, people who need another format will keep waiting longer than others."
+        },
+        {
+          "text": "Help clear the oldest files, then bring your supervisor a simple idea for building format requests into the normal flow.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it serves people now and fixes the cause. You are clearing a barrier so the next person never hits it. It also keeps your coworker from carrying the problem alone. Anyone can lead this way, with or without a title."
+        }
+      ]
+    },
+    "licensing-integrity": {
+      "situation": "You are the lead on a small investigations team. One investigator has missed deadlines for months. To avoid upsetting them, you have been quietly moving their cases to two teammates. Those two now stay late most nights, and one has asked whether this will ever change.",
+      "question": "What is your next step as team lead?",
+      "options": [
+        {
+          "text": "Have a direct, caring talk with the investigator about the standard, ask what is in the way, and agree on a plan.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it pairs empathy with a clear standard. You may find a real barrier you can clear. You also stop the unfair shift of work onto others. An honest conversation is an act of service to the investigator and the whole team."
+        },
+        {
+          "text": "Spread the cases evenly across the whole team this month without raising it with the investigator.",
+          "verdict": "Partly there",
+          "feedback": "This is fairer to the two teammates, and that matters. It would go further if you also talked with the investigator. The pattern is still unaddressed. Avoiding the conversation can feel kind, but it leaves the investigator without a chance to improve."
+        },
+        {
+          "text": "Keep moving the cases for now, and thank the two teammates for carrying the extra load.",
+          "verdict": "Worth rethinking",
+          "feedback": "Thanking people is good. The risk is that it rewards the strongest workers with more work. That erodes fairness and morale. This is the conflict avoidance that can slip into servant leadership when care is not paired with clear standards."
+        }
+      ]
+    },
+    "data-research": {
+      "situation": "Your team is about to present a data report on service gaps to senior leaders. A newer analyst did much of the analysis and found the key pattern. The analyst is from a group that is underrepresented on your team, and their work often goes uncredited when others present.",
+      "question": "How would you handle the presentation?",
+      "options": [
+        {
+          "text": "Present it yourself as usual, and thank the analyst warmly one-on-one afterward.",
+          "verdict": "Worth rethinking",
+          "feedback": "Thanking them is kind and sincere. The risk is that it leaves the usual pattern in place. Senior leaders still do not see who did the work. That is how capable people from underrepresented groups get overlooked for growth and promotion."
+        },
+        {
+          "text": "Invite the analyst to present the key finding, help them prepare, and credit their work by name.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it uses your position to sponsor someone. The analyst gets visible time with senior leaders and accurate credit. You step back from the spotlight so emerging talent can grow. That directly helps close the sponsorship gap."
+        },
+        {
+          "text": "Add the analyst's name to the report's credits and mention them briefly at the end.",
+          "verdict": "Partly there",
+          "feedback": "This gives accurate credit, which helps. It would go further if the analyst had a visible role in the room. A name on a slide is easy to miss. Speaking to senior leaders builds the analyst's presence and opens doors."
+        }
+      ]
+    },
+    "finance-contracts": {
+      "situation": "You manage grants for community partners. A small, culturally specific organization keeps missing reporting deadlines. Their staff are mostly part time, and your reporting template is long and assumes a full finance team. Other small grantees have had the same trouble, but no one has changed the template.",
+      "question": "How would you respond to the missed reports?",
+      "options": [
+        {
+          "text": "Offer the organization a training session on how to complete the current template.",
+          "verdict": "Partly there",
+          "feedback": "Training helps the partner, and it shows good faith. It would go further if you also looked at the template itself. The barrier is the process, not the partner. Other small grantees would still struggle with the same long form."
+        },
+        {
+          "text": "Quietly extend their deadlines each time and fill in parts of the report yourself.",
+          "verdict": "Worth rethinking",
+          "feedback": "This is kind, and it keeps the partner going. The risk is that it fixes one case while the barrier stays. It also adds hidden work for you. Over time, that can lead to burnout, and other small grantees still hit the same wall."
+        },
+        {
+          "text": "Help them meet this deadline, then work with your team to simplify reporting for all small grantees where the rules allow.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it serves the partner now and fixes the cause. You treat the missed deadlines as a sign of a system barrier. A simpler process helps every small organization, so the next ten never hit this wall."
+        }
+      ]
+    },
+    "enterprise-services": {
+      "situation": "You lead a training team. A new online course went out last week, and Deaf staff report that its videos have no captions. A senior leader asks what happened. A newer team member built the course and skipped the caption step by mistake.",
+      "question": "How would you respond to the senior leader?",
+      "options": [
+        {
+          "text": "Take responsibility as the lead, fix the captions now, and add an accessibility check to every course release.",
+          "verdict": "A strong choice",
+          "feedback": "This works because you step forward to take the scrutiny and protect your team member. Fixing it now serves the staff who were left out. The new check removes the barrier for every future course. Later, a calm debrief helps your team member learn."
+        },
+        {
+          "text": "Call it a small oversight, then fix it yourself overnight so no one on the team feels blamed.",
+          "verdict": "Worth rethinking",
+          "feedback": "Protecting your team member is a caring instinct. The risk is that you carry it alone, which can lead to burnout. No one learns from it, and nothing changes in the process. The next course could miss captions too."
+        },
+        {
+          "text": "Explain what happened, add captions to this course, and apologize to the staff who reported it.",
+          "verdict": "Partly there",
+          "feedback": "This is honest, and the apology matters to the staff who were left out. It would go further if you also changed the process. One course gets fixed, but others could still go out without captions. A standard check prevents that."
+        }
+      ]
+    },
+    "admin-support": {
+      "situation": "You share the front desk and phones with a teammate. Lately they seem worn out. They mention caring for a parent after work, and they have stopped taking breaks to keep up. You have both been told breaks are fine, but the desk is rarely covered.",
+      "question": "What would you do to support your teammate?",
+      "options": [
+        {
+          "text": "Tell them gently that breaks are allowed and that they should take care of themselves.",
+          "verdict": "Partly there",
+          "feedback": "This shows you care, and it gives permission. It would go further if you also solved the coverage problem. Your teammate skips breaks because no one covers the desk. Without a plan, the advice is hard to follow."
+        },
+        {
+          "text": "Check in with them one-on-one, ask what would help, and suggest a break and coverage schedule to your supervisor.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it listens first and then fixes the cause. A coverage schedule helps everyone at the desk, not only your teammate. It treats burnout as a system risk, not a personal weakness. You do not need a title to lead this way."
+        },
+        {
+          "text": "Cover their breaks and some of their work yourself each day without mentioning it to anyone.",
+          "verdict": "Worth rethinking",
+          "feedback": "This is generous, and your teammate gets some relief. The risk is that the strain just moves to you. Over time, you may burn out too. And the coverage gap stays hidden, so no one else can help fix it."
+        }
+      ]
+    },
+    "all-staff": {
+      "situation": "You serve on a hiring panel. A candidate asks to receive the interview questions in writing a day ahead, as a disability accommodation. Another panel member says that would give an unfair edge. The panel lead asks what everyone thinks before deciding.",
+      "question": "What would you say to the panel?",
+      "options": [
+        {
+          "text": "Stay quiet to avoid tension, and let the panel lead decide on their own.",
+          "verdict": "Worth rethinking",
+          "feedback": "Keeping the peace can feel like the kind choice. The risk is that a barrier stays in place for the candidate. Avoiding friction protects comfort, not fairness. Your view could help the panel see the request as a standard tool, not a favor."
+        },
+        {
+          "text": "Support the accommodation for this candidate, and leave the wider process as it is.",
+          "verdict": "Partly there",
+          "feedback": "This helps the candidate get a fair chance, which matters. It would go further if you also asked how to fix it for everyone. The next candidate might not know to ask. A small change could remove the barrier for all."
+        },
+        {
+          "text": "Support the accommodation, and suggest offering the questions ahead of time to every candidate from now on.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it treats the accommodation as a normal tool, not an exception. It also answers the fairness worry. When every candidate gets the questions ahead, no one has an edge. You remove the barrier for this person and for the next ten."
+        }
+      ]
+    }
+  },
+  "tomorrow": {
+    "title": "Try this tomorrow",
+    "see": [
+      "Ask one person what is getting in their way"
+    ],
+    "say": "Here is one small step. Tomorrow, ask one person what is getting in the way of their work. Listen fully before you respond. Then pick one thing you can clear and follow through. If it could block others too, raise it as a fix for everyone."
+  },
+  "commitments": [
+    "I will ask each person I meet with this week what blocks their work.",
+    "I will turn one fix for one person into a standard process change.",
+    "I will hold one honest, caring conversation I have been putting off."
+  ],
+  "commitSay": "Look over these three commitments. Pick the one you will keep this week, the one that fits your work today. Small and specific beats big and vague. Put it where you will see it tomorrow.",
+  "closing": "If you carry one idea from this course, let it be this. Real service clears the path for everyone, not only the person in front of you. Care and clear standards belong together. And you do not have to carry it all alone. Thank you for all you do for our staff and the people we serve. And thank you for taking this time today."
+}

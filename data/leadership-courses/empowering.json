@@ -1,0 +1,330 @@
+{
+  "slug": "empowering",
+  "short": "empowering leadership",
+  "hook": "Handing over real authority, fairly and with support, helps DHS leaders grow people and respond to clients faster.",
+  "objectives": {
+    "see": [
+      "See what real delegation looks like",
+      "Set clear goals and boundaries",
+      "Extend trust fairly across your team"
+    ],
+    "say": "In the next few minutes, you will learn what empowering leadership looks like in daily work. You will see how clear goals and boundaries make delegation work. And you will practice extending trust fairly, in an example from your own role."
+  },
+  "brief": {
+    "title": "Handing over real authority",
+    "see": [
+      "Real authority, with clear goals and support",
+      "You set the destination, they choose the path"
+    ],
+    "say": "Empowering leadership, sometimes called delegative leadership, hands real decision-making authority to the people closest to the work. It is not stepping away. The leader sets the destination and the guardrails, such as budget, legal rules, deadlines and quality. They make sure the person has the authority and resources to succeed. Then they step back from managing every step. Staff own the outcome, not just the task."
+  },
+  "notice": {
+    "title": "Signs of real delegation",
+    "see": [
+      "Whole pieces of work, not just chores",
+      "Clear lines on what staff can decide"
+    ],
+    "say": "You would see the leader hand over complete, meaningful work, with clear measures of success. It is not just the chores, with all the judgment kept at the top. You would also hear clear decision boundaries. Staff know what they can decide alone, what needs a quick heads-up and what needs formal sign-off. That clarity lets people act with confidence."
+  },
+  "staff": {
+    "title": "How staff experience it",
+    "see": [
+      "Staff grow by owning real decisions",
+      "Uneven trust holds some people back"
+    ],
+    "say": "When it is done well, staff feel trusted. They own decisions, spot problems early and build the judgment that senior roles need. Check-ins happen at agreed milestones, not every day. Mistakes made in good faith become learning moments. But when trust is extended unevenly, some people get room to grow while others are watched closely. Those staff are held back, and they feel it."
+  },
+  "helps": {
+    "title": "Where it helps most",
+    "see": [
+      "Experienced staff and complex work",
+      "Grows a bench ready for bigger roles"
+    ],
+    "say": "Empowering leadership works best with experienced, capable and motivated staff. It also fits complex work, where no senior leader can hold every detail. Giving decisions to knowledgeable staff removes approval bottlenecks and speeds up our response to clients. Use it on purpose to plan ahead. As you widen someone's decision rights step by step, you build people ready to move up when turnover comes."
+  },
+  "fallsShort": {
+    "title": "Where it falls short",
+    "see": [
+      "Delegating before someone is ready sets them up to fail",
+      "Responsibility without authority breeds frustration"
+    ],
+    "say": "Delegation only empowers when the person is ready and resourced. Handing a high-stakes, unclear project to someone brand new, or already overwhelmed, sets them up to fail. Asking for results while making staff beg for every small approval is frustrating too. The biggest risk is uneven delegation. When the best work always goes to the same few people, they burn out and everyone else stalls."
+  },
+  "advances": {
+    "title": "How it advances equity",
+    "see": [
+      "Real ownership builds the track record to advance",
+      "Frontline staff can adapt to remove barriers"
+    ],
+    "say": "Empowering leadership can speed up equity. Staff from underrepresented groups are often kept in narrow roles, while others get visible ownership. Giving them real budget, project and partner authority builds the track record for promotion. It also lets frontline staff with lived experience adapt and solve barriers for clients in real time. And a focus on outcomes gives disabled, neurodivergent and caregiving staff room to shape how they work."
+  },
+  "getsInWay": {
+    "title": "Where it gets in the way",
+    "see": [
+      "Trust extended faster to people like the leader",
+      "Risky, underfunded work handed to underrepresented staff"
+    ],
+    "say": "Two risks matter most for equity. Research shows leaders tend to extend trust faster to people who resemble them. Others with the same skills, often women, people of color and staff with disabilities, get tighter oversight. That makes delegation itself unfair. The second risk is the glass cliff. It happens when underrepresented staff are handed risky, underfunded work without backing. When it struggles, they take the blame."
+  },
+  "whatToDo": {
+    "title": "Make delegation fair",
+    "line": "Open each practice to make your delegation fair and supported",
+    "say": "Three practices keep empowering leadership fair. First, look at your patterns. Every so often, check who gets the visible stretch work and who gets routine tasks. Second, give air cover. When staff lead sensitive or cross-unit work, back their authority in public. Make sure they have the budget, time and backing to succeed. Third, ask each person what support they need, instead of assuming based on who they are."
+  },
+  "clas": {
+    "standard": 3,
+    "title": "A CLAS Standards connection",
+    "see": [
+      "Standard 3: A workforce equipped and supported to respond to population needs.",
+      "Fair delegation grows diverse leaders"
+    ],
+    "say": "CLAS Standard three calls for a workforce equipped and supported to respond to population needs. Empowering leadership does exactly that when it is fair. Staff get real authority, resources and backing, so they can adapt services for the people in front of them. And when stretch work reaches staff from every background, it builds leaders who reflect the communities we serve."
+  },
+  "scenarios": {
+    "supervisors": {
+      "situation": "You have given a worker on your team authority to choose how they reach clients who do not answer letters. They start sending text reminders, and many more clients respond. This week, one reminder shows an old appointment time, and a client misses a visit. The worker is upset.",
+      "question": "How do you respond to the mistake?",
+      "options": [
+        {
+          "text": "Ask the worker to run every reminder past you from now on, just to be safe.",
+          "verdict": "Worth rethinking",
+          "feedback": "This feels safe, but it snatches back authority after one good-faith mistake. The worker learns that taking initiative is risky, and you become a bottleneck again. Clients who were responding to the reminders may lose that support while everything waits for you."
+        },
+        {
+          "text": "Tell the worker not to worry about it, and let the reminders carry on as before.",
+          "verdict": "Partly there",
+          "feedback": "Reassurance helps, and keeping their authority is good. The gap is learning. Without a short debrief, the cause of the mix-up stays in place and may happen again. A calm conversation about what happened turns this into a calibration moment."
+        },
+        {
+          "text": "Make sure the client is rescheduled, then debrief together, agree one fix, and keep their authority in place.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it treats a well-reasoned mistake as a chance to learn, not a reason to take control back. The client is looked after, the process gets better, and the worker stays trusted. The rest of the team sees that thoughtful initiative is safe here."
+        }
+      ]
+    },
+    "managers": {
+      "situation": "Your area has a growing backlog of routine approvals that all wait for your sign-off. You decide to hand those decisions to experienced staff. Your first thought is your two go-to staff members, who already lead most of the high-profile work. Several other experienced staff have handled mostly routine tasks for years.",
+      "question": "How do you delegate the approval decisions?",
+      "options": [
+        {
+          "text": "Spread approval authority across all qualified staff, with written limits, agreed check-ins and the support each person asks for.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it clears the bottleneck and spreads real authority fairly. Written limits make it clear what each person can decide. Staff who have been kept in routine roles get to build judgment, and your go-to people avoid overload."
+        },
+        {
+          "text": "Give the approval authority to your two go-to staff, since you already trust their judgment.",
+          "verdict": "Worth rethinking",
+          "feedback": "Trust in these two may be well earned, but this is the inner circle risk. They burn out from overload, and others with the same experience stay stuck in routine work. Over time, the team disengages and your bench of decision-makers stays thin."
+        },
+        {
+          "text": "Assign approvals across the team, but ask everyone to send you each decision for a final look.",
+          "verdict": "Partly there",
+          "feedback": "Spreading the work across the team is a good step. Keeping a final look at every decision, though, moves responsibility without authority. The backlog stays with you, and staff feel watched. Spot checks at agreed milestones would protect quality without the bottleneck."
+        }
+      ]
+    },
+    "executive": {
+      "situation": "The agency needs a new language access plan that crosses many parts of DHS. A senior colleague suggests asking a respected manager from an immigrant community to lead it. The manager is qualified and interested. So far, the effort has no budget, no staff time and no clear authority across the agency.",
+      "question": "What would you do before asking this manager to lead?",
+      "options": [
+        {
+          "text": "Ask the manager to lead it, and tell them your door is always open if they need help.",
+          "verdict": "Partly there",
+          "feedback": "Offering support is kind, and the manager is a strong pick. The gap is backing. Without budget, time and authority, a qualified lead may still struggle, and they could absorb the blame. An open door helps more when the resources are already in place."
+        },
+        {
+          "text": "Secure budget, staff time and clear authority first, then ask them to lead and back them publicly.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it gives the lead what the work needs to succeed. Real resources and your public backing tell other leaders this matters. It avoids the glass cliff, and it gives the plan a real chance to deliver timely language assistance for the people DHS serves."
+        },
+        {
+          "text": "Offer the manager the lead now as a growth opportunity, and look for resources once it is underway.",
+          "verdict": "Worth rethinking",
+          "feedback": "The intent is good, but this is the glass cliff. A qualified leader is handed a high-risk, under-resourced effort without backing. If it struggles, their reputation takes the damage. Growth opportunities empower people only when the authority and resources come with them."
+        }
+      ]
+    },
+    "policy-program": {
+      "situation": "You lead a project on a policy change that affects disability services. You want to hand the stakeholder engagement piece to a colleague who joined DHS two months ago. They are skilled and eager, but new to this policy area. The engagement plan is due to senior leaders in six weeks.",
+      "question": "How do you delegate the engagement piece?",
+      "options": [
+        {
+          "text": "Hand over the whole piece and tell them it is theirs to run however they like.",
+          "verdict": "Worth rethinking",
+          "feedback": "This sounds empowering, but without context or boundaries it can set a new colleague up to fail. They may not yet know the history, the partners or the limits. High stakes with little support usually brings anxiety, not ownership."
+        },
+        {
+          "text": "Keep the engagement piece yourself for now, and delegate it once they know the area better.",
+          "verdict": "Partly there",
+          "feedback": "This avoids overloading someone new, and that care matters. It also delays their growth and keeps the work with you. You can start now with clear limits and support, then widen their decision rights as they gain context."
+        },
+        {
+          "text": "Agree what they can decide, set milestone check-ins, share key context, and ask what support they need.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it matches the authority to their readiness. They own real decisions within clear boundaries, and check-ins focus on outcomes and risks. Asking what they need means the support fits the person, and you can widen their decision rights over time."
+        }
+      ]
+    },
+    "eligibility-public": {
+      "situation": "Your supervisor has given eligibility workers authority to adjust how they explain notices to clients. The limits are clear. You cannot change required steps or deadlines, and you give a heads-up on anything new. A client with an intellectual disability calls, confused by a renewal notice. The deadline is in ten days.",
+      "question": "How do you help this client?",
+      "options": [
+        {
+          "text": "Walk the client through the notice in plain language, offer a follow-up call, and give your supervisor a heads-up.",
+          "verdict": "A strong choice",
+          "feedback": "This works because you use the discretion you were given, at the moment the client needs it. You stay inside the limits, keep the deadline intact and give the heads-up you agreed to. That is bounded authority working for access."
+        },
+        {
+          "text": "Ask your supervisor whether you can explain the notice differently before you call the client back.",
+          "verdict": "Partly there",
+          "feedback": "Checking in feels careful, and it respects your supervisor. Here, though, you already have the authority to adapt your explanation. Waiting for permission slows help for a client who is confused now. A heads-up after the call fits the limits you agreed."
+        },
+        {
+          "text": "Tell the client not to worry about the deadline, since you can now make your own calls on cases.",
+          "verdict": "Worth rethinking",
+          "feedback": "This steps outside the boundaries. Your discretion covers how you explain the notice, not the required steps or deadlines. Empowerment works because the guardrails are clear. Going past them puts the client at risk of losing benefits, and it can lead to authority being pulled back."
+        }
+      ]
+    },
+    "licensing-integrity": {
+      "situation": "You lead a small team of auditors on a large provider review. Two auditors have the same training and experience. You notice you let one work freely, while you check the other's work line by line and ask for daily updates. The auditor with closer checks has asked why their process looks different.",
+      "question": "What would you do about the difference?",
+      "options": [
+        {
+          "text": "Loosen the checks on the second auditor's work, without bringing it up with them.",
+          "verdict": "Partly there",
+          "feedback": "Easing the extra oversight is a good step. Doing it quietly, though, leaves their question unanswered and the pattern unexamined. A direct conversation builds trust, and it helps you see whether the same thing is happening with others."
+        },
+        {
+          "text": "Give both auditors the same decision limits and check-ins, and ask each what support they want.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it removes the uneven trust tax. Two people with the same skills get the same autonomy. Asking each person what support they want, instead of assuming, means oversight fits their needs, not your instincts or their background."
+        },
+        {
+          "text": "Keep the closer checks in place, since being extra careful with one person does no harm.",
+          "verdict": "Worth rethinking",
+          "feedback": "The harm is real, even if it is quiet. Tighter scrutiny for one of two equally qualified people is how bias shows up in delegation. It slows their work, signals doubt and limits their growth. Equal skills call for equal trust."
+        }
+      ]
+    },
+    "data-research": {
+      "situation": "Your manager has made you the owner of an evaluation of a program that serves families across the state. You answer for the results and the timeline. Yet every choice about methods, survey questions and community interviews still needs your manager's approval, and each approval takes a week or more.",
+      "question": "What would you do to move the evaluation forward?",
+      "options": [
+        {
+          "text": "Keep sending each choice up for approval, and stretch the timeline to absorb the delays.",
+          "verdict": "Worth rethinking",
+          "feedback": "This keeps the peace, but it accepts responsibility without authority. You answer for the results while someone else holds every decision. The evaluation slows, and families wait longer for findings. A short conversation about decision limits could fix the root problem."
+        },
+        {
+          "text": "Make the routine choices yourself and let your manager know afterward, to keep the work moving.",
+          "verdict": "Partly there",
+          "feedback": "This keeps things moving, and your judgment is likely sound. Acting without an agreement, though, risks surprises and lost trust. Naming the boundaries first turns your good instincts into clear authority that both of you can rely on."
+        },
+        {
+          "text": "Ask your manager to agree which choices you decide, which need a heads-up and which need sign-off.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it gives you authority to match your responsibility. Clear decision boundaries remove the bottleneck while keeping your manager informed on what matters most. It also builds the trust that lets your decision rights grow over time."
+        }
+      ]
+    },
+    "finance-contracts": {
+      "situation": "You have asked a contract specialist on your team to lead the renewal of a grant contract with a community partner. They have full authority for the renewal, within the budget you set. The partner keeps emailing you instead, asking you to weigh in on terms the specialist has already discussed with them.",
+      "question": "How do you respond to the partner?",
+      "options": [
+        {
+          "text": "Reply that the specialist leads this renewal and has your full backing, and copy the specialist.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it publicly backs the specialist's authority with the partner. The partner learns who decides, and the specialist is not left responsible for an outcome they cannot influence. You stay available behind the scenes if the specialist wants advice."
+        },
+        {
+          "text": "Answer the partner's questions yourself to keep the relationship smooth, and update the specialist later.",
+          "verdict": "Worth rethinking",
+          "feedback": "This may feel helpful, but it undercuts the specialist. The partner learns to go around them, and their authority shrinks to a title. They stay responsible for the renewal while losing the power to shape it."
+        },
+        {
+          "text": "Tell the specialist one on one that they are in charge, but keep answering the partner for now.",
+          "verdict": "Partly there",
+          "feedback": "Reassuring the specialist helps. The partner, though, still hears that you are the real decision-maker. Backing needs to be visible to the people the specialist works with. A short message to the partner would match your words with action."
+        }
+      ]
+    },
+    "enterprise-services": {
+      "situation": "You lead a small human resources team. A team member who is Deaf has asked to lead a redesign of accessible interviews in your area. They know the topic well. A colleague suggests adding someone to oversee their work, in case communication is a challenge. The redesign is due before the next hiring round.",
+      "question": "How do you set up this lead role?",
+      "options": [
+        {
+          "text": "Add a second person to oversee the work, as your colleague suggests, just to be safe.",
+          "verdict": "Worth rethinking",
+          "feedback": "This applies extra oversight based on an assumption about disability, not on readiness. It signals doubt, slows the work and takes ownership away from someone well qualified. That is the trust tax in action. Ask about support instead of assigning it."
+        },
+        {
+          "text": "Give them the lead with clear decision limits, and ask what context, check-ins and resources they need.",
+          "verdict": "A strong choice",
+          "feedback": "This works because support is set by asking, not by assuming. The team member gets real authority over work they know well. Clear limits and the support they choose set them up to succeed, and the interview redesign gains from their expertise."
+        },
+        {
+          "text": "Give them the lead and step back completely, since they know the topic better than anyone.",
+          "verdict": "Partly there",
+          "feedback": "Trusting their expertise is a good instinct. Stepping back completely, though, leaves out the structure that makes delegation work, such as clear limits, check-ins and help clearing barriers with other teams. Ask what support they want, and agree on it together."
+        }
+      ]
+    },
+    "admin-support": {
+      "situation": "Your supervisor has given you ownership of redesigning how your office handles requests for documents in other languages and formats. You can change the steps within agreed limits, with a check-in every two weeks. One change you made in good faith has caused a mix-up, and two requests have gone to another unit's queue.",
+      "question": "What would you do before your next check-in?",
+      "options": [
+        {
+          "text": "Ask your supervisor to take the redesign back, so a mix-up like this does not happen again.",
+          "verdict": "Worth rethinking",
+          "feedback": "Wanting to protect the people making requests is a good instinct. Handing the work back, though, gives up the ownership you were trusted with after one good-faith mistake. You have learned something useful. Bringing that learning forward is how you and the process both get better."
+        },
+        {
+          "text": "Fix the two requests quietly and carry on, since the problem has been solved.",
+          "verdict": "Partly there",
+          "feedback": "Fixing the requests quickly matters for the people waiting. Leaving it out of your check-in, though, misses a chance to learn together and could hide a pattern. Being open about good-faith mistakes is part of owning outcomes."
+        },
+        {
+          "text": "Fix the two requests, adjust the step that caused the mix-up, and share what you learned at the check-in.",
+          "verdict": "A strong choice",
+          "feedback": "This works because you are owning the outcome, not just the task. You fixed the problem for the people waiting, improved the process and brought the lesson to your supervisor. That openness builds the trust that leads to wider decision rights over time."
+        }
+      ]
+    },
+    "all-staff": {
+      "situation": "You coordinate a peer group that plans learning sessions for staff in your area, though it is not part of your job title. A colleague who joined DHS recently offers to take on making the next session accessible. They bring ideas from a past job. You have always handled this part yourself.",
+      "question": "How do you hand over the accessibility work?",
+      "options": [
+        {
+          "text": "Thank them and hand it over, saying they should let you know if they need anything.",
+          "verdict": "Partly there",
+          "feedback": "Handing over the whole piece is a good start, and it shows trust. Without clear limits or check-in times, though, they may not know what they can decide or when to come back. A short conversation about both makes the handoff stronger."
+        },
+        {
+          "text": "Hand over the whole piece, agree what they can decide and when to check in, and ask what they need.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it gives them real ownership with clear boundaries. They know what success looks like and when you will touch base. Asking what they need makes the support fit them, and the session benefits from fresh ideas."
+        },
+        {
+          "text": "Keep the accessibility decisions yourself, and ask them to handle room bookings and sign-up lists.",
+          "verdict": "Worth rethinking",
+          "feedback": "This hands over chores while keeping the judgment. Your colleague offered real expertise and gets routine tasks instead. That wastes their ideas, and it can leave a newer colleague feeling their knowledge is not wanted."
+        }
+      ]
+    }
+  },
+  "tomorrow": {
+    "title": "Try this tomorrow",
+    "see": [
+      "List who got your last three stretch assignments"
+    ],
+    "say": "Think back over the last few months. Write down who got your last three stretch assignments, and who got the routine work. Look at the pattern honestly. If the same few names keep showing up, pick someone new for the next real chance. Ask what support they need."
+  },
+  "commitments": [
+    "I will tell one person what they can decide without asking me.",
+    "I will ask the next person I delegate to what support they need.",
+    "I will introduce a delegated lead to partners as the decision-maker."
+  ],
+  "commitSay": "Here are three commitments. Each one takes only a few minutes, but each one changes how trust moves on your team. Choose the one you will keep this week, and tell someone which one you picked.",
+  "closing": "Empowering leadership is trust that comes with clarity and support. You set the destination, give people the authority and resources to get there, and then step back. If you carry one idea from today, carry this. Who you trust with real decisions shapes who gets to grow. So extend that trust fairly. Thank you for your time, and for the people you help to lead."
+}

@@ -30,6 +30,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, extname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { unnumberedWords } from "../../lib/slides/unnumbered.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const require = createRequire(import.meta.url);
@@ -41,14 +42,13 @@ const source = args.find(arg => arg.endsWith(".slides.json")) ?? join(root, "tes
 const mediaAt = args.indexOf("--media");
 const mediaFolder = mediaAt >= 0 ? args[mediaAt + 1] : args.some(arg => arg.endsWith(".slides.json")) ? null : join(root, "tests/fixtures/slides/files");
 const file = JSON.parse(readFileSync(source, "utf8"));
-const course = file.course;
+// Learners see titles without slide numbers or counts (lib/slides/unnumbered.ts), so the checks expect the same.
+const course = unnumberedWords(file.course);
 const slides = course.sections.flatMap(section => section.slides);
-// The player's welcome back names the section and the slide's place in it when the course has more than one section.
+// The player's welcome back names the section when the course has more than one, and never a slide number.
 const welcomeBack = slide => {
   const section = course.sections.find(entry => entry.slides.includes(slide));
-  return course.sections.length > 1
-    ? `Welcome back. Continue in ${section.title}, at slide ${section.slides.indexOf(slide) + 1}: ${slide.title}.`
-    : `Welcome back. Continue at slide ${slides.indexOf(slide) + 1}, ${slide.title}.`;
+  return course.sections.length > 1 ? `Welcome back. Continue in ${section.title}, at ${slide.title}.` : `Welcome back. Continue at ${slide.title}.`;
 };
 const main = slides.filter(slide => !slide.extra);
 

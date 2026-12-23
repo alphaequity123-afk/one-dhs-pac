@@ -25,14 +25,17 @@ import { PHOTOS, viewOf } from "../toolkit/photos.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 export const set = v => (typeof v === "string" ? typeset(v) : Array.isArray(v) ? v.map(set) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, e]) => [k, set(e)])) : v);
 export const link = (label, href, style = "body") => ({ style, runs: [{ text: label, href, strong: true }] });
-export const pic = (...names) => names.map(name => ({ ...PHOTOS[name], name, opens: OPENERS[Number(name)] }));
+export const pic = (...names) => names.map(name => {
+  if (!PHOTOS[name]) throw new Error(`There is no photograph "${name}" in scripts/slides/toolkit/photos.mjs.`);
+  return { ...PHOTOS[name], name, opens: OPENERS[Number(name)] };
+});
 const ANY = Object.keys(PHOTOS);
 const FILLS = ["navy", "blue", "light", "white"];
 const wordCount = text => text.split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word)).length;
 const tidy = text => text.replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
 
 const tooLong = what => { throw new Error(`${what} has more words than its panel holds.`); };
-const altFor = (p, w, h) => {
+export const altFor = (p, w, h) => {
   const view = viewOf(p, w, h);
   if (view.shown >= 0.9) return undefined;
   return ["A meeting room.", "A person at work.", "Two people at work together.", "Three people at work together."][view.people] ?? "People at work together.";
@@ -88,14 +91,19 @@ export class SlideCourse {
 
   /** A slide. `draws` are the ways to draw it, best first: the first whose words fit is used. */
   slide(title, say, draws, { pictures, voice, extra } = {}) {
+    // A course may name the picture for a slide by the slide's title (`shots`); that name wins over any other choice.
+    const named = this.shots?.[title];
+    if (named) { pictures = pic(...[named].flat()); (this.shotsUsed ??= new Set()).add(title); }
     this.last.slides.push({ title: set(title), say: set([say].flat()).join("\n\n"), draws: [draws].flat(), pictures, voice, extra });
     return this.idOf(this.lessons.length, this.last.slides.length);
   }
 
-  /** A few photographs to try, never the same run twice in a row. */
+  /**
+   * The photographs picked for this slide, and no others (program owner, 2026-12-23: a picture matches the people and
+   * the topic of its slide). A slide with none is drawn in a way that needs no photograph.
+   */
   photos(preferred = []) {
-    const start = this.photoTurn = (this.photoTurn + 5) % ANY.length;
-    return [...pic(...preferred), ...pic(...ANY.slice(start), ...ANY.slice(0, start))];
+    return pic(...preferred);
   }
 
   cover(say, line, label, pictures, voice) {
@@ -175,9 +183,9 @@ export class SlideCourse {
    * A choice with no mark: each answer has a "Choose" button, and any answer opens its own panels, one after the other.
    * `options`: { text, panels: [{ name, paragraphs }], next, onward }. `next` is a slide's id or "next".
    */
-  decision(title, prompt, options, { extra } = {}) {
+  decision(title, prompt, options, { extra, sizes = [28, 26, 24], spread = 28 } = {}) {
     const letter = i => "ABCDEFGH"[i];
-    this.slide(title, [prompt, ...options.map((o, i) => `${letter(i)}. ${o.text}`)], [28, 26, 24].map(size => (d, s) => {
+    this.slide(title, [prompt, ...options.map((o, i) => `${letter(i)}. ${o.text}`)], sizes.map(size => (d, s) => {
       const top = c.open(d, s), room = STAGE.h - top, area = box(16, top + 4, 1248, room - 12), foot = area.y + area.h - 82;
       const first = options.map((option, i) => {
         let then = [{ do: "go-to", slide: option.next }], label = option.onward ?? "Continue", opens;
@@ -193,10 +201,10 @@ export class SlideCourse {
         return opens.id;
       });
       const ask = [{ style: "body", runs: [{ text: set(prompt), strong: true }] }], askH = setHeight(ask, 32, 1152) + 6;
-      const rows = options.map((o, i) => [{ style: "body", runs: [{ text: `${letter(i)}. `, strong: true }, { text: set(o.text) }] }]);
+      const rows = options.map((o, i) => [{ style: "body", runs: [{ text: `${letter(i)}.\u00a0`, strong: true }, { text: set(o.text) }] }]);
       const tall = rows.map(row => Math.max(68, setHeight(row, size, 928) + 8)), free = room - 16 - askH - 16 - tall.reduce((a, b) => a + b, 0) - 16;
       if (free < 12 * (rows.length - 1)) throw new Error("too long");
-      const gap = Math.min(28, free / Math.max(1, rows.length - 1));
+      const gap = Math.min(spread, free / Math.max(1, rows.length - 1));
       d.text("Question", box(64, top + 16, 1152, askH), ask, { size: 32 });
       let y = top + 32 + askH;
       rows.forEach((row, i) => {
@@ -268,7 +276,7 @@ export class SlideCourse {
       slides: entry.slides.map((spec, i) => {
         let d, error = new Error("no way to draw it"), picture;
         const least = Math.min(...ANY.map(name => times.get(PHOTOS[name].id) ?? 0));
-        const usable = spec.pictures ? [...spec.pictures.slice(0, 4), ...spec.pictures.slice(4).sort((a, b) => (times.get(a.id) ?? 0) - (times.get(b.id) ?? 0))].filter((p, k) => p.id !== before && (k < 4 || (times.get(p.id) ?? 0) <= least + 2)) : [undefined];
+        const usable = spec.pictures?.length ? [...spec.pictures.slice(0, 4), ...spec.pictures.slice(4).sort((a, b) => (times.get(a.id) ?? 0) - (times.get(b.id) ?? 0))].filter((p, k) => p.id !== before && (k < 4 || (times.get(p.id) ?? 0) <= least + 2)) : [undefined];
         drawing: for (const draw of spec.draws) for (picture of usable) {
           d = new Draw(l + 1, i + 1); error = undefined;
           try { draw(d, { title: spec.title }, picture); break drawing; } catch (e) { error = e; if (/too|fit|long/i.test(e.message) && !/photograph|head|people/i.test(e.message)) break; }
@@ -293,12 +301,19 @@ export class SlideCourse {
       }),
     }));
     if (failures.length) throw new Error(`${failures.length} slides cannot be drawn:\n  ${failures.join("\n  ")}`);
+    const unused = Object.keys(this.shots ?? {}).filter(title => !this.shotsUsed?.has(title));
+    if (unused.length) throw new Error(`Pictures named for slides this course does not have:\n  ${unused.join("\n  ")}`);
+    // A course about one community shows only people of that community (program owner, 2026-12-23).
+    if (this.community) {
+      const wrong = [...used.values()].filter(p => p && p.who !== this.community);
+      if (wrong.length) throw new Error(`Pictures whose people are not ${this.community} Minnesotans, in a course about them:\n  ${wrong.map(p => `${p.name}: ${p.alt}`).join("\n  ")}`);
+    }
     media.unshift(...[...used.values()].map(({ id, src, width, height, alt }) => ({ id, kind: "picture", src, type: "image/webp", bytes: statSync(join(root, "public", src)).size, width, height, alt })));
     media.push(...(this.files ?? []));
     const cover = sections[0].slides[0].objects.find(o => o.kind === "picture");
     const file = { format: "slide-course", version: 1, course: {
       id: this.id, slug: this.slug, title: set(this.title), summary: set(this.summary), minutes, language: this.language,
-      cover: { media: cover.media, alt: cover.alt ?? used.get(cover.media).alt }, look: "dhs-1", resume: "offer", nextNumber: number + 1, values: [], sections, downloads: this.downloads, media,
+      cover: { media: cover.media, alt: cover.alt ?? used.get(cover.media).alt }, look: "dhs-1", resume: "offer", nextNumber: number + 1, values: this.values ?? [], sections, downloads: this.downloads, media,
     } };
     const checked = checkSlideFile(file);
     if (!checked.ok) throw new Error(`${checked.problems.length} problems:\n  ${checked.problems.slice(0, 30).join("\n  ")}`);

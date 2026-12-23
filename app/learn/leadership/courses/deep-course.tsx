@@ -148,7 +148,7 @@ export default function DeepCoursePage({ c }: { c: DeepCourse }) {
             </>
           )}
           <p>
-            <Link href={root + "#courses"}>Browse all {deepCourses.length} courses</Link>
+            <Link href={root + "#courses"}>Browse all courses</Link>
           </p>
         </section>
       </div>

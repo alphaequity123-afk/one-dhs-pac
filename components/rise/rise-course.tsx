@@ -24,17 +24,13 @@ const tracked = (course: RiseNavCourse) => course.lessons.filter(lesson => lesso
 const minutes = (count: number) => `${count} ${count === 1 ? "minute" : "minutes"}`;
 
 function LessonList({ course, progress, current, detail = false }: { course: RiseNavCourse; progress: RiseProgress; current?: string; detail?: boolean }) {
-  return <ol className="rise-lessons">{course.lessons.map((lesson, index) => <li key={lesson.id}>
+  return <ol className="rise-lessons">{course.lessons.map(lesson => <li key={lesson.id}>
     <Link href={lesson.href} aria-current={lesson.id === current ? "page" : undefined}>
-      <span className="rise-lessons-title"><span className="rise-lessons-n">{index + 1}.</span> {lesson.title}</span>
+      <span className="rise-lessons-title">{lesson.title}</span>
       <span className="rise-state" data-state={lesson.tracked ? lessonState(progress, lesson.id) : "reading"}>{lesson.tracked ? LESSON_STATE_WORDS[lessonState(progress, lesson.id)] : "Reading"}</span>
     </Link>
     {detail && lesson.summary ? <p className="rise-lessons-sum">{lesson.summary}</p> : null}
   </li>)}</ol>;
-}
-
-function progressWords(done: number, total: number, percent: number) {
-  return `${done} of ${total} ${total === 1 ? "lesson" : "lessons"} done (${percent}%)`;
 }
 
 /* ---------- Course cover: the lesson list, where the learner is, and one button to start or carry on ---------- */
@@ -50,13 +46,12 @@ export function RiseCourseOverview({ course }: { course: RiseNavCourse }) {
     <div className="rise-cover-top">
       <div>
         <h2 id="rise-lessons-h">Lessons</h2>
-        <p className="rise-meta">{course.lessons.length} {course.lessons.length === 1 ? "lesson" : "lessons"}{total ? `, about ${minutes(total)}` : ""}</p>
-        <p className="rise-progress" role="status">{summary.state === "finished" ? `Course done. ${progressWords(summary.done, summary.total, summary.percent)}.` : summary.state === "started" ? `${progressWords(summary.done, summary.total, summary.percent)}.` : "Not started."}</p>
+        {total ? <p className="rise-meta">About {minutes(total)}</p> : null}
+        <p className="rise-progress" role="status">{summary.state === "finished" ? "Course done." : summary.state === "started" ? "In progress." : "Not started."}</p>
       </div>
       <p className="rise-cover-action"><Link className="rise-pill" href={next.href}>{action}</Link>{summary.state === "started" ? <span className="rise-meta">Next: {next.title}</span> : null}</p>
     </div>
     <nav aria-label="Lessons in this course"><LessonList course={course} progress={progress} detail /></nav>
-    <p className="rise-meta rise-private">Your place in this course is kept in this browser only. No one else can see it.</p>
   </section>;
 }
 
@@ -128,7 +123,6 @@ export function RiseLessonView({ course, lessonId, blocks, sources = [], links, 
     <noscript><style>{".rise-closed{display:block!important}.rise-continue{display:none!important}"}</style></noscript>
     <nav className="rise-side" aria-label="Lessons in this course">
       <p className="rise-side-course"><Link href={course.href}>{course.title}</Link></p>
-      <p className="rise-side-prog">{progressWords(summary.done, summary.total, summary.percent)}</p>
       <div className="rise-side-bar" aria-hidden="true"><i style={{ width: `${summary.percent}%` }} /></div>
       <details className="rise-side-list" ref={list} open>
         <summary>Lesson list</summary>
@@ -136,7 +130,7 @@ export function RiseLessonView({ course, lessonId, blocks, sources = [], links, 
       </details>
     </nav>
     <div className="rise-main">
-      <p className="rise-count">Lesson {index + 1} of {course.lessons.length}{lesson?.minutes ? `, about ${minutes(lesson.minutes)}` : ""}{format === "reading" ? ", reading" : ""}</p>
+      {lesson?.minutes ? <p className="rise-count">About {minutes(lesson.minutes)}{format === "reading" ? ", reading" : ""}</p> : null}
       {parts.map((part, p) => <Part key={p} index={p} closed={p >= shown} found={() => update(current => withPartOpen(current, lessonId, p))}>
         {part.map((block, i) => <Block key={`${p}-${i}`} block={block} links={links} format={format} />)}
       </Part>)}

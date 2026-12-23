@@ -1,0 +1,330 @@
+{
+ "slug": "authoritarian",
+ "short": "authoritarian leadership",
+ "hook": "Under pressure, any of us can drift toward tight control, and seeing that drift early protects the people we serve and lead.",
+ "objectives": {
+  "see": [
+   "Spot the signs of this style",
+   "See why it works against equity",
+   "Practice steadier choices for your role"
+  ],
+  "say": "Here is what we will do. First, we will look at what this style is and how staff feel it. Then we will look honestly at why it works against equity. Last, you will try an example from your own role and choose one step for this week."
+ },
+ "brief": {
+  "title": "What authoritarian leadership is",
+  "see": [
+   "Authority held for its own sake",
+   "Obedience treated as loyalty"
+  ],
+  "say": "Authoritarian leadership keeps power, decisions and control with one person. Obedience becomes the goal, and it is read as loyalty. That makes it different from directive leadership, which gives clear orders when speed or precision matters. Most leaders who drift this way do so under pressure, not by design. If some of this feels familiar, that is a good place to start looking honestly."
+ },
+ "notice": {
+  "title": "What you would notice",
+  "see": [
+   "Rules set alone, goals shifted without reasons",
+   "Reprimands in place of coaching"
+  ],
+  "say": "You might notice rules set without asking anyone, and goals that shift with no reason given. When a mistake happens, the answer is a reprimand or public criticism, not coaching or shared problem solving. Context and plans are tightly rationed, so people depend on one source. Each habit can seem small. Together, they teach people to wait and stay quiet."
+ },
+ "staff": {
+  "title": "How staff experience it",
+  "see": [
+   "Silence feels safer than candor",
+   "Problems reach the leader late or not at all"
+  ],
+  "say": "For staff, the lesson comes fast. Questioning a decision, even with good data, can be taken as disloyalty. So people stop raising risks. They soften bad news or hold it back to protect themselves. They do what they are told and nothing more. The leader ends up with a filtered picture, and small problems grow before anyone hears about them."
+ },
+ "helps": {
+  "title": "Where firm control can help",
+  "see": [
+   "Clear authority when safety is at stake",
+   "Not a long-term way to lead"
+  ],
+  "say": "There are rare moments when one clear line of authority helps. Think of an immediate safety threat, serious misconduct, or a program placed under outside control. In those moments, there is no room to negotiate, and quick action protects people. But this style does not build anything for the long term. Its one real opportunity is noticing it, then adding checks that hold leaders accountable."
+ },
+ "fallsShort": {
+  "title": "Where it falls short",
+  "see": [
+   "Work stalls when the leader is away",
+   "Strong, principled staff tend to leave"
+  ],
+  "say": "Over time, the costs add up. People stop using their own judgment, so work stalls whenever the leader is unavailable. The leader loses touch with what is happening on the ground. Budget problems and service failures go unreported until they become crises. Principled, high-performing staff leave for healthier teams. In public service, this also brings formal complaints, grievances and outside scrutiny that erode public trust."
+ },
+ "advances": {
+  "title": "Why it works against equity",
+  "see": [
+   "This style works against equity",
+   "Firm control fits only true emergencies"
+  ],
+  "say": "Let's be plain. This style works against equity, access and inclusion. That is about the approach, not about any person. Even when it backs equity goals, fear and control undercut what equity needs. People must feel safe raising bias or access concerns, and here that feels risky. A firm hand can still protect people in a true safety emergency. That moment is narrow, and it serves safety, not loyalty."
+ },
+ "getsInWay": {
+  "title": "Silence and bias take root",
+  "see": [
+   "Concerns about bias go unspoken",
+   "One person's blind spots become policy"
+  ],
+  "say": "Here is how it shows up. Staff from groups that already face extra scrutiny may choose silence to protect their jobs. Equity work turns into box checking that collapses when priorities shift. One person's unexamined views decide who seems professional or ready to lead. Staff who ask for accommodations can be labeled difficult. Diverse talent leaves faster. And rigid treatment inside can spill over to the people we serve."
+ },
+ "whatToDo": {
+  "title": "Guardrails that limit the harm",
+  "line": "Open each one to see how structure keeps control in check.",
+  "say": "Workshops alone will not change deep habits of control. Structure does. First, give staff a way to report bias, denied accommodations or retaliation without going through their own supervisor. Second, gather feedback from staff, peers and managers on safety and fair treatment, and tie it to how supervisors advance. Third, require a written reason and input from others for hiring, promotions and policy changes."
+ },
+ "clas": {
+  "standard": 14,
+  "title": "A CLAS Standards connection",
+  "see": [
+   "Standard 14: Accessible ways to address conflicts, complaints and grievances.",
+   "Concerns need a path that feels safe"
+  ],
+  "say": "CLAS Standard fourteen asks for accessible ways to address conflicts, complaints and grievances. This style puts that at risk. When questions are treated as disloyalty, staff stop raising concerns. The people we serve can sense the same closed door. A separate path to raise concerns, outside the direct chain of command, helps keep that door open for everyone."
+ },
+ "scenarios": {
+  "supervisors": {
+   "situation": "A newer worker on your team missed a deadline on an important case file. You are frustrated, and your team meeting starts in an hour. The worker has told you they are still learning the system, and others on the team have noticed the miss.",
+   "question": "How do you handle the missed deadline?",
+   "options": [
+    {
+     "text": "Send a firm email that warns of consequences if it happens again.",
+     "verdict": "Partly there",
+     "feedback": "This sets a clear expectation, and that matters. The risk is that a warning alone teaches fear, not skill. The worker may hide the next problem instead of asking for help. It would go further if you also asked what got in the way and offered support."
+    },
+    {
+     "text": "Meet one on one, ask what got in the way, and agree on a plan together.",
+     "verdict": "A strong choice",
+     "feedback": "This works because it holds the standard without using fear. You learn what is really going on, maybe a training gap or a workload issue. The worker learns that raising problems early is safe. That makes it more likely you will hear about the next issue in time to help."
+    },
+    {
+     "text": "Name the missed deadline in the meeting so everyone sees that deadlines matter.",
+     "verdict": "Worth rethinking",
+     "feedback": "Holding standards is a sound goal, but public criticism is a hallmark of control through fear. It can shame a newer worker and teach the whole team to hide mistakes. Staff who already face extra scrutiny may go quiet. Problems then reach you later, when they are harder to fix."
+    }
+   ]
+  },
+  "managers": {
+   "situation": "You are choosing a lead for a high-profile project, and you need to decide by Friday. One supervisor always agrees with you and is easy to work with. Another often questions your plans, has strong technical skills, and has built trust with community partners.",
+   "question": "How do you choose the project lead?",
+   "options": [
+    {
+     "text": "Choose the supervisor who agrees with you, since the project needs smooth teamwork.",
+     "verdict": "Worth rethinking",
+     "feedback": "Smooth teamwork matters, but this rewards agreement over ability. That is one of the clearest signs of this style. Others learn that loyalty, not judgment, earns opportunity. Over time, people with independent views and different backgrounds stop seeing a path forward, and some may leave."
+    },
+    {
+     "text": "Choose the supervisor who questions you, but keep your reasons to yourself.",
+     "verdict": "Partly there",
+     "feedback": "This puts skill ahead of loyalty, which helps. The risk is that the choice still looks like it came from behind a closed door. Without a clear reason, people may guess, and the guesses can hurt trust. It would go further if you shared the criteria and why they fit."
+    },
+    {
+     "text": "Set clear criteria first, ask two colleagues for input, and write down why you chose.",
+     "verdict": "A strong choice",
+     "feedback": "This works because the decision rests on the skills the project needs, not on who agrees with you. Input from others checks your own blind spots. A written reason makes the choice fair and visible. People across your area can see that independent judgment and good work open doors."
+    }
+   ]
+  },
+  "executive": {
+   "situation": "One unit in your area reports strong results. But exit interviews and a staff survey there tell another story. Staff describe fear of speaking up, and turnover is high among staff from underrepresented groups. The manager is respected for getting things done.",
+   "question": "What do you do about this unit?",
+   "options": [
+    {
+     "text": "Add feedback from staff and peers to the manager's review, open a separate reporting path, and offer coaching.",
+     "verdict": "A strong choice",
+     "feedback": "This works because it adds structure, not just a lecture. Feedback from many directions shows how people are treated, not only what gets done. A separate path lets staff raise concerns safely. Coaching gives the manager a real way to change. Together, these turn an early warning into accountability."
+    },
+    {
+     "text": "Tell the manager to fix morale by next quarter or face consequences.",
+     "verdict": "Worth rethinking",
+     "feedback": "This takes the problem seriously, but it answers fear with more fear. The manager may pass the pressure down, and staff may go even quieter. Results could look better on paper while the real problem grows. Lasting change needs structure and support, not a threat."
+    },
+    {
+     "text": "Send the manager to a leadership workshop and check back in six months.",
+     "verdict": "Partly there",
+     "feedback": "Learning can help, and it shows you care about growth. The limit is that workshops alone rarely change deep habits of control. Without new checks, like feedback from staff or a separate way to report concerns, the same patterns can continue. It would go further with those guardrails in place."
+    }
+   ]
+  },
+  "policy-program": {
+   "situation": "You are leading an update to a program policy, and the deadline is tight. A community partner reviews the draft and says it reads as top-down. They explain that parts of it will not work for the families they serve. Your manager wants the final version next week.",
+   "question": "How do you respond to the community partner?",
+   "options": [
+    {
+     "text": "Thank them, note their comments for the next update, and keep the draft as it is.",
+     "verdict": "Partly there",
+     "feedback": "This is respectful, and keeping a record of their input helps. The risk is that the partner sees their voice changing nothing. That can confirm the top-down feeling they named. It would go further if you made at least one change now and explained the rest."
+    },
+    {
+     "text": "Ask what would make it work, revise the key parts, and explain what changed and why.",
+     "verdict": "A strong choice",
+     "feedback": "This works because it treats the partner as a source of insight, not an obstacle. Their knowledge helps the policy fit the families it affects. Explaining your choices builds trust, even where you cannot change everything. Often a few focused changes are possible within a tight deadline."
+    },
+    {
+     "text": "Explain that the policy has been decided and send them the final version.",
+     "verdict": "Worth rethinking",
+     "feedback": "This keeps the deadline, but it hands down a decision as final. Communities that already distrust government notice that kind of top-down approach. Partnerships weaken, and the policy may fail the families it is meant to help. A short conversation now can prevent bigger problems later."
+    }
+   ]
+  },
+  "eligibility-public": {
+   "situation": "You lead a daily huddle for a call line. A newer worker says a script change is causing a problem. Callers who speak other languages hang up before they reach an interpreter. The script came from a senior leader, and the team seems nervous to question it.",
+   "question": "What do you do with the worker's concern?",
+   "options": [
+    {
+     "text": "Remind the worker that the script is final and must be followed exactly.",
+     "verdict": "Worth rethinking",
+     "feedback": "This keeps things consistent, but it shuts down a real warning. The worker learns that raising problems is risky, and so does the team. Meanwhile, callers who need language help keep dropping off. Rigid rules inside the agency can turn into rigid service for the public."
+    },
+    {
+     "text": "Quietly let the worker skip that step for callers who need an interpreter.",
+     "verdict": "Partly there",
+     "feedback": "This helps callers today, and your care for them shows. The risk is that the problem stays hidden. Other workers keep using the script, and the senior leader never learns it is failing. It would go further if you also sent the concern up with a few examples."
+    },
+    {
+     "text": "Thank the worker, gather a few examples this week, and send them up with a suggested fix.",
+     "verdict": "A strong choice",
+     "feedback": "This works because it rewards the worker for speaking up and turns a worry into clear evidence. Sending it up with a fix makes it easier to act on. It supports timely language help for callers. The team also sees that honest reports lead to change."
+    }
+   ]
+  },
+  "licensing-integrity": {
+   "situation": "You are the lead on an audit with a firm deadline. A newer auditor mentions, almost in passing, a finding that could delay the report and upset a senior leader. They seem nervous and say it is probably nothing. The rest of the team is listening.",
+   "question": "How do you respond to the finding?",
+   "options": [
+    {
+     "text": "Thank them for raising it, look at the finding together, and credit their work in the report.",
+     "verdict": "A strong choice",
+     "feedback": "This works because it rewards candor in front of the whole team. Looking at it together shows the finding matters, whatever it turns out to be. Crediting their work tells everyone that bringing bad news is valued. That keeps honest information flowing up to you."
+    },
+    {
+     "text": "Tell them to hold the finding until after the deadline so the report goes out on time.",
+     "verdict": "Worth rethinking",
+     "feedback": "The deadline pressure is real, but this teaches the team to filter bad news. The newer auditor learns that speaking up is unwelcome. Small issues can grow into audit problems or outside scrutiny later. Public trust depends on findings reaching the people who need them."
+    },
+    {
+     "text": "Look into the finding yourself later, without involving the auditor any further.",
+     "verdict": "Partly there",
+     "feedback": "This takes the finding seriously, which matters. The risk is that the auditor never learns what happened to their concern. They may decide it was not worth raising. It would go further if you included them, thanked them openly, and let the team see candor valued."
+    }
+   ]
+  },
+  "data-research": {
+   "situation": "You lead the analysis for a data report on who uses a program. The method is your own. A newer analyst questions how you grouped race and ethnicity categories. They say the grouping hides a gap for one community. The report is due in four days.",
+   "question": "How do you handle the analyst's question?",
+   "options": [
+    {
+     "text": "Agree to look at the grouping again after the report goes out.",
+     "verdict": "Partly there",
+     "feedback": "This leaves the door open, and the analyst may feel heard. The risk is that the report goes out with a gap that could shape decisions about a community. It would go further if you checked the concern now, even briefly, before the numbers are shared."
+    },
+    {
+     "text": "Ask them to show you the gap, check it together, and note any change and who found it.",
+     "verdict": "A strong choice",
+     "feedback": "This works because the method gets tested, not defended. If the gap is real, the report becomes more accurate and more useful for equity. If not, the analyst learns why. Either way, the team sees that challenging an approach with evidence is welcome."
+    },
+    {
+     "text": "Tell them the method is settled and there is no time to revisit it.",
+     "verdict": "Worth rethinking",
+     "feedback": "Time pressure is real, but this treats a careful question as a challenge to your authority. The analyst learns to stay quiet next time. If the gap is real, the report may hide a need in one community. Demographic information has to be used carefully and accurately."
+    }
+   ]
+  },
+  "finance-contracts": {
+   "situation": "You manage a grant program and designed its new reporting form. A grant manager on your team says the form is hard for small community grantees. Some of them work mainly in languages other than English. Several reports are late, and the next deadline is close.",
+   "question": "What do you do about the reporting form?",
+   "options": [
+    {
+     "text": "Keep the form and remind grantees that late reports may affect future funding.",
+     "verdict": "Worth rethinking",
+     "feedback": "Clear reporting matters for public funds. The risk is that this relies on threat rather than support. The grantees hit hardest are often small and culturally specific. They may drop out, and the communities they serve lose access. A form that works for them protects both accountability and equity."
+    },
+    {
+     "text": "Extend the deadline for everyone but keep the form as it is.",
+     "verdict": "Partly there",
+     "feedback": "This eases the pressure, and grantees will notice the flexibility. The limit is that the hard form stays in place. The same grantees will struggle again next round. It would go further if you also asked them what is hard and changed the form."
+    },
+    {
+     "text": "Ask a few grantees what is hard, simplify the form, and explain the changes to everyone.",
+     "verdict": "A strong choice",
+     "feedback": "This works because it listens to the people closest to the problem. A simpler form keeps accountability while removing a barrier. Explaining the change shows grantees their input matters. It also strengthens trust with community partners, which serves the people they reach."
+    }
+   ]
+  },
+  "enterprise-services": {
+   "situation": "You lead the training team rolling out an equity training for all staff. A senior leader wants the message framed as a mandate, with consequences for anyone who falls behind. Trainers on your team worry that staff will rush through it just to avoid trouble.",
+   "question": "How do you shape the rollout?",
+   "options": [
+    {
+     "text": "Soften the wording of the message but keep the plan as it is.",
+     "verdict": "Partly there",
+     "feedback": "Gentler wording helps, and staff may feel less pressure. The limit is that the training still lands as a top-down hurdle. People may finish it without taking much in. It would go further if staff had a real way to shape what comes next."
+    },
+    {
+     "text": "Suggest framing it around purpose, and give staff a way to shape the follow-up sessions.",
+     "verdict": "A strong choice",
+     "feedback": "This works because people commit to what they help build. Leading with purpose invites staff to see equity as a shared value, not a box to check. A voice in the follow-up builds ownership, so the work can last even when priorities shift."
+    },
+    {
+     "text": "Send the message as written, with a clear warning about consequences.",
+     "verdict": "Worth rethinking",
+     "feedback": "This may get people through the training, but it risks compliance without change. Staff check the box to avoid trouble, and resentment can grow quietly. If priorities shift, the effort can collapse because no one owns it. Equity work lasts when people share it, not when they fear it."
+    }
+   ]
+  },
+  "admin-support": {
+   "situation": "You are the go-to person for booking rooms and visitor support in your office. Two colleagues from different teams want to coordinate accessible rooms and materials for visitors directly with each other. Until now, every request has come through you.",
+   "question": "How do you respond to their idea?",
+   "options": [
+    {
+     "text": "Welcome the idea, share what you know, and agree on when to loop you in.",
+     "verdict": "A strong choice",
+     "feedback": "This works because it lets people solve problems together without everything passing through one person. Sharing what you know spreads useful knowledge. Agreeing on when to involve you keeps details from slipping. Visitors who need access get support faster."
+    },
+    {
+     "text": "Ask them to keep routing every request through you so nothing gets missed.",
+     "verdict": "Worth rethinking",
+     "feedback": "Wanting nothing to slip is a good instinct. The risk is that all coordination funnels through one person, which slows things and keeps others dependent. When you are out, requests stall. Visitors who need accessible rooms or materials may wait longer than they should."
+    },
+    {
+     "text": "Agree, but ask them to copy you on every message about visitors.",
+     "verdict": "Partly there",
+     "feedback": "This opens the door to working together, which helps. The limit is that copying you on everything keeps you as the checkpoint. It can also signal a lack of trust. It would go further if you agreed on the few things you truly need to know."
+    }
+   ]
+  },
+  "all-staff": {
+   "situation": "You are leading a short project with three peers, and you have already planned how to split the work. In the kickoff meeting, one colleague suggests a different approach. Another colleague, who is usually quiet, starts to speak and then stops.",
+   "question": "What do you do next in the meeting?",
+   "options": [
+    {
+     "text": "Restate your plan and ask everyone to stick with it so the project stays on schedule.",
+     "verdict": "Worth rethinking",
+     "feedback": "Keeping momentum matters, but this decides alone and closes the conversation. The colleague with an idea learns not to offer one. The quiet colleague may never share what they were about to say. Good ideas and early warnings get lost before the work even starts."
+    },
+    {
+     "text": "Say you will think about the new idea, then keep your original plan.",
+     "verdict": "Partly there",
+     "feedback": "This sounds open, and it avoids conflict. The risk is that people notice when nothing changes. Over time, they stop offering ideas. It would go further if you weighed the idea openly and invited the quiet colleague to finish their thought."
+    },
+    {
+     "text": "Invite the quiet colleague to finish their thought, then weigh both approaches together and explain the choice.",
+     "verdict": "A strong choice",
+     "feedback": "This works because it makes room for every voice before a decision is made. Inviting the quiet colleague shows that their view counts. Weighing both approaches openly leads to a better plan. Explaining the choice builds trust, even with those whose idea was not used."
+    }
+   ]
+  }
+ },
+ "tomorrow": {
+  "title": "Try this tomorrow",
+  "see": [
+   "Share the reason behind your next decision and invite questions"
+  ],
+  "say": "Here is one small step. Next time you make a decision for your team, share the reason behind it. Then ask what they see that you might be missing. Thank whoever raises a concern. Small moments like that teach people that their voice is welcome."
+ },
+ "commitments": [
+  "I will explain the reason behind my next decision before asking for action.",
+  "I will thank the next person who brings me unwelcome news.",
+  "I will share one piece of context I would usually keep to myself."
+ ],
+ "commitSay": "Look over these three commitments. Pick the one you can keep this week, in a real moment with real people. Small, steady actions like these change how safe a team feels speaking up.",
+ "closing": "Here is one idea to carry with you. Control can feel safe under pressure, but honest voices are what keep a team on course. When you explain your reasons, welcome hard news and share what you know, people speak up sooner. That serves your team and the people we serve. Thank you for taking the time to look at this style so honestly."
+}

@@ -44,7 +44,7 @@ export default function LeadershipCourses() {
       <section aria-labelledby="courses" className="lo-band">
         <h2 id="courses">Choose a course</h2>
         <p>
-          The {list.length} courses open in any order. Each one draws on
+          The courses open in any order. Each one draws on
           checked research and a case you work through. Choose a decision you
           face or explore a responsibility you want to grow into.
         </p>

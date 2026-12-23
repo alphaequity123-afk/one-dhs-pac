@@ -1,0 +1,330 @@
+{
+  "slug": "inclusive",
+  "short": "inclusive leadership",
+  "hook": "Inclusive leadership matters at DHS because we serve people best when every colleague can speak up, be heard and shape the work.",
+  "objectives": {
+    "see": [
+      "Say what inclusive leadership means",
+      "Notice who is missing or unheard",
+      "Pick one daily habit to try"
+    ],
+    "say": "By the end, you will be able to describe inclusive leadership in plain words. You will practice noticing who is quiet, who is missing and whose ideas get lost. And you will choose one small habit to start this week."
+  },
+  "brief": {
+    "title": "Every voice carries weight",
+    "see": [
+      "Everyone is invited in and can take part fully",
+      "Every voice can shape the result"
+    ],
+    "say": "Inclusive leadership is a daily practice. It makes sure everyone is invited in, can take part fully and can influence the result. That includes people of every identity, background, disability and viewpoint. It goes further than hearing whoever speaks up. An inclusive leader notices who is missing, who is quiet and whose ideas get discounted. Then they change how the group works, so every voice carries real weight."
+  },
+  "notice": {
+    "title": "Who gets heard and credited",
+    "see": [
+      "Returns credit to the person who said it first",
+      "Makes agendas, captions and written input the default"
+    ],
+    "say": "Watch how an inclusive leader runs a meeting. They notice interruptions. They bring credit back to the person who first raised an idea. They invite quieter or remote people in, without putting anyone on the spot. They also make access the default. Agendas go out ahead of time. Captions are on. And people can contribute out loud, in the chat or in writing afterward."
+  },
+  "staff": {
+    "title": "How it feels to staff",
+    "see": [
+      "People feel they belong and can do their best",
+      "Warmth alone does not fix unfair structures"
+    ],
+    "say": "When this style is working, staff feel they belong. They can contribute their best work without having to fit one narrow mold. Different communication styles, cultures and working rhythms are welcome. Staff also notice the limits. A friendly team is valuable. But if pay, promotion or service gaps stay the same, warmth alone will not feel like fairness."
+  },
+  "helps": {
+    "title": "Where it helps most",
+    "see": [
+      "Makes diverse teams work well together",
+      "Team habits carry over to how we serve"
+    ],
+    "say": "Inclusive leadership is what makes diversity pay off. Research shows diverse teams solve complex problems better only when leadership is inclusive. Without it, differences can turn into misunderstanding and turnover. With it, teams catch blind spots early and find more creative answers. Use it on purpose in human services. Teams that practice accessible communication and cultural humility with each other carry those habits to clients, families and partners."
+  },
+  "fallsShort": {
+    "title": "Where it falls short",
+    "see": [
+      "Inclusion is not the same as harmony",
+      "Listening without acting erodes trust"
+    ],
+    "say": "The most common slip is confusing inclusion with keeping everyone happy. Real inclusion means people feel safe enough to disagree openly and work through tension. When a leader avoids conflict, hard decisions stall and accountability softens. The biggest risk is tokenism. Inviting staff to share ideas, then ignoring them when budgets and policies are set, leaves people deeply disillusioned. Inclusion without real influence erodes trust faster than silence."
+  },
+  "advances": {
+    "title": "How it advances equity",
+    "see": [
+      "Helps new hires stay and thrive",
+      "Makes access an everyday habit"
+    ],
+    "say": "Inclusive leadership is how people live equity day to day. It helps new hires from underrepresented communities feel they belong from the first day, so they stay. It moves accessibility out of the compliance corner and into routine habits, like accessible documents, live captions and pre-reads. Staff with disabilities no longer have to keep asking for basic access. And it catches small unfair moments before they grow into career gaps."
+  },
+  "getsInWay": {
+    "title": "Where it gets in the way",
+    "see": [
+      "Warmth is not the same as structural fairness",
+      "No one should have to speak for a group"
+    ],
+    "say": "Two traps are common. The first is stopping at warmth. A welcoming team matters, but on its own it cannot fix biased promotion rules or unequal pay. The second is leaning on underrepresented staff to educate everyone. Asking the same colleague for the disability perspective again and again is an unfair burden. Inclusive leaders do their own homework. They draw on formal community partnerships and research instead."
+  },
+  "whatToDo": {
+    "title": "Make inclusion routine",
+    "line": "Three ways to make inclusion last beyond good intentions",
+    "say": "To make this style last, build it into how the work gets done. First, pair daily belonging with structural reform and clear accountability. Transformative and transactional leadership can help with that. Second, make inclusive habits routine, like accessible meeting steps, round-robin input and objective hiring rubrics. Then inclusion happens even on busy days. Third, measure belonging alongside representation, and check it across every group and unit."
+  },
+  "clas": {
+    "standard": 3,
+    "title": "A CLAS Standards connection",
+    "see": [
+      "Standard 3: A workforce equipped and supported to respond to population needs.",
+      "Belonging keeps a diverse workforce"
+    ],
+    "say": "Standard three of the CLAS Standards is about a workforce equipped and supported to respond to population needs. Inclusive leadership supports this every day. Hiring a diverse workforce is only the start. People stay when they feel they belong and can influence the work. And teams that practice respectful, accessible habits with each other carry them to the people we serve."
+  },
+  "scenarios": {
+    "supervisors": {
+      "situation": "You sit on a hiring panel with two colleagues. After a strong interview, one panelist says the candidate does not seem like a good culture fit. The other panelist nods. The candidate's answers match the job criteria well, and the panel is about to rate them.",
+      "question": "What would you do in this moment?",
+      "options": [
+        {
+          "text": "Rate the candidate fairly on the criteria yourself, without commenting on the remark.",
+          "verdict": "Partly there",
+          "feedback": "Your own fair rating matters. The catch is that the culture fit comment still shapes the panel's thinking, and the candidate may lose out anyway. Gently bringing the group back to the criteria would protect the whole decision, not just your part of it."
+        },
+        {
+          "text": "Calmly ask what part of the job criteria the concern relates to, and bring the panel back to the evidence.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it interrupts bias in real time without shaming anyone. Culture fit is vague, and it often rewards people who mirror the usual mold. Asking for job-related evidence keeps the panel focused on what the role truly needs."
+        },
+        {
+          "text": "Agree that fit matters, so the panel stays friendly and the process keeps moving.",
+          "verdict": "Worth rethinking",
+          "feedback": "Keeping the peace can feel kind. The risk is confusing inclusion with harmony. Letting a vague concern stand can quietly screen out candidates who bring different backgrounds. A calm question protects fairness and still keeps the panel respectful."
+        }
+      ]
+    },
+    "managers": {
+      "situation": "A high-profile project on your team needs a lead, and it would be a real stretch opportunity. The same two staff members usually get these chances, partly because they are often in informal planning talks with you. Several others have the skills but have never been asked.",
+      "question": "How would you choose the project lead?",
+      "options": [
+        {
+          "text": "Give it to one of the usual two, and ask them to bring a newer colleague along.",
+          "verdict": "Partly there",
+          "feedback": "This creates some exposure for a newer colleague, and that helps. The catch is that the lead role, and the visibility that comes with it, goes to the same people again. Over time, small patterns like this compound into career gaps."
+        },
+        {
+          "text": "Ask the one team member from an underrepresented community to lead it, to bring a diverse perspective.",
+          "verdict": "Worth rethinking",
+          "feedback": "The wish to widen the circle is a good one. The risk is choosing someone for their identity rather than their skills and interest. That can feel like tokenism and place an unfair burden on them. An open process lets everyone be seen as a whole professional."
+        },
+        {
+          "text": "Share the project and the criteria with the whole team, invite anyone interested, and choose based on those criteria.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it opens a door that informal habits had quietly closed. Clear criteria make the choice fair and visible. People who were never asked now have a real chance, and the team sees that opportunity is shared."
+        }
+      ]
+    },
+    "executive": {
+      "situation": "Staff from underrepresented communities have shared thoughtful recommendations in your listening sessions. Final budget decisions are now close, and none of the recommendations has funding yet. Some participants are starting to ask what will happen to their ideas.",
+      "question": "What would you do before the budget is final?",
+      "options": [
+        {
+          "text": "Schedule another round of listening sessions, so more voices are heard before anything is decided.",
+          "verdict": "Worth rethinking",
+          "feedback": "More listening can sound inclusive. The risk is performative tokenism, where people are heard warmly but their ideas never shape decisions. Asking again without acting can deepen disillusionment. Inclusion without real influence erodes trust faster than silence."
+        },
+        {
+          "text": "Fund at least some recommendations, and report back to participants on what was adopted, what was not, and why.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it gives staff real influence where it counts, in the budget. Reporting back honestly, including what you could not fund, shows respect and builds trust. People can see that speaking up changes outcomes."
+        },
+        {
+          "text": "Send all staff a thoughtful summary of what you heard, and thank everyone who took part.",
+          "verdict": "Partly there",
+          "feedback": "Sharing what you heard is respectful and open. The catch is that a summary without decisions can still feel like being heard but not counted. Connecting some recommendations to the budget would show that taking part leads to change."
+        }
+      ]
+    },
+    "policy-program": {
+      "situation": "You are updating guidance for a program that serves people with disabilities. Each time a draft is ready, you ask the same colleague, who has a disability, to review it for the disability perspective. They always say yes, but you sense the requests are piling up.",
+      "question": "How would you gather that input going forward?",
+      "options": [
+        {
+          "text": "Thank your colleague, ask how they want to contribute, and seek community input through formal partnerships or paid advisors.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it lifts an unfair burden while still valuing your colleague. They can contribute as a whole professional, not a spokesperson. Formal partnerships bring a wider range of disability experience into the work, which makes the guidance stronger."
+        },
+        {
+          "text": "Keep asking your colleague, but check in to make sure they are comfortable with it.",
+          "verdict": "Partly there",
+          "feedback": "Checking in shows care, and it gives your colleague a chance to speak up. The catch is that saying no to a request like this can feel hard. And one person cannot represent a whole community. Broader, formal input would go further."
+        },
+        {
+          "text": "Make your colleague the standing reviewer for all drafts, since they understand the disability perspective best.",
+          "verdict": "Worth rethinking",
+          "feedback": "This comes from respect for your colleague's insight. The risk is placing a heavy, unpaid burden on one person. It also treats them as the voice of a whole community. Inclusive leaders do their own homework and draw on formal community partnerships."
+        }
+      ]
+    },
+    "eligibility-public": {
+      "situation": "Your team learns new procedures in quick standing huddles, with no written steps. A colleague who is hard of hearing often misses details, and others who process information best in writing ask the same questions later. The huddles are friendly, and nobody has complained.",
+      "question": "What would you do about the huddles?",
+      "options": [
+        {
+          "text": "Leave things as they are, since the huddles feel friendly and no one has raised a concern.",
+          "verdict": "Worth rethinking",
+          "feedback": "A friendly team is worth a lot. The risk is mistaking a pleasant mood for real inclusion. People who miss details may not feel able to say so. Access works best when it is built in, so no one has to ask."
+        },
+        {
+          "text": "Fill your colleague in yourself after each huddle, so they do not miss anything.",
+          "verdict": "Partly there",
+          "feedback": "This is a generous habit, and your colleague may welcome it. The catch is that access depends on you being there, and others who need writing still miss out. Changing how the huddles work would help everyone at once."
+        },
+        {
+          "text": "Suggest to your lead that new procedures come with written steps ahead of time and a way to ask questions afterward.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it makes access the default, not a special request. Written steps help your colleague who is hard of hearing, people who process best in writing and anyone new. You do not need a title to suggest a better way of working."
+        }
+      ]
+    },
+    "licensing-integrity": {
+      "situation": "You are in a team case review when a newer investigator raises a concern that challenges how senior colleagues read the evidence. The room goes quiet. Someone says it would be simpler to keep the original finding and move on, since the agenda is full.",
+      "question": "How would you respond in the meeting?",
+      "options": [
+        {
+          "text": "After the meeting, tell the newer investigator that their concern was a thoughtful one.",
+          "verdict": "Partly there",
+          "feedback": "This encouragement helps, and it may keep them speaking up. The catch is that the group never weighed the concern, so the finding may miss something. Making room in the meeting itself would turn respect into real influence."
+        },
+        {
+          "text": "Ask the newer investigator to say more, and invite the group to test the concern against the evidence.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it treats respectful disagreement as a sign of a healthy team. You give a quieter voice real weight without putting them on the spot. The group may catch a blind spot, and that makes the finding stronger, whatever the outcome."
+        },
+        {
+          "text": "Agree that moving on keeps the meeting on time and the mood positive.",
+          "verdict": "Worth rethinking",
+          "feedback": "Time pressure is real. The risk is confusing inclusion with harmony. When disagreement gets smoothed over, the newer investigator learns that speaking up is not welcome. The team may also miss something that matters to the case."
+        }
+      ]
+    },
+    "data-research": {
+      "situation": "You analyze the results of an employee engagement survey. Overall belonging looks steady. Leaders ask for a quick summary for their next meeting. You know the overall number could hide real differences between groups and units, and the breakdown will take more time.",
+      "question": "What would you bring to the leaders?",
+      "options": [
+        {
+          "text": "Break belonging results down by group and unit, pair them with representation data, and flag where belonging is lower.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it measures belonging alongside representation, as this style recommends. It shows whether inclusion is actually felt across every group, not just on average. Leaders get a clear picture of where to focus, which makes the extra time worthwhile."
+        },
+        {
+          "text": "Ask a few staff from underrepresented groups to explain to leaders what the results really mean.",
+          "verdict": "Worth rethinking",
+          "feedback": "Hearing directly from staff can be powerful. The risk is placing the burden of explaining exclusion on the people already carrying it. They may also feel singled out. Let the data do the first work, then invite input through fair, voluntary channels."
+        },
+        {
+          "text": "Give leaders the overall belonging result now, and offer the breakdown later if they ask.",
+          "verdict": "Partly there",
+          "feedback": "This meets the deadline, and offering more detail is helpful. The catch is that a steady average can reassure leaders while some groups feel left out. Leading with the breakdown makes those differences hard to miss."
+        }
+      ]
+    },
+    "finance-contracts": {
+      "situation": "You run an information session for organizations applying for a grant. Most applicants are large, established agencies. Smaller, culturally specific groups say the session moves fast, uses a lot of jargon and leaves little room for questions. This year's session is next month.",
+      "question": "How would you prepare this year's session?",
+      "options": [
+        {
+          "text": "Keep the same format, but make the session warmer with friendly welcomes and introductions.",
+          "verdict": "Worth rethinking",
+          "feedback": "A warm welcome helps people feel invited. The risk is mistaking warmth for access. If the pace, jargon and format stay the same, smaller groups still struggle to compete. Inclusion needs to change how the session works, not just how it feels."
+        },
+        {
+          "text": "Record the session and post it online, so groups can watch it again later.",
+          "verdict": "Partly there",
+          "feedback": "A recording is useful, and it helps people who cannot attend live. The catch is that a fast session full of jargon is still hard to follow the second time. Plain language and more ways to ask questions would go further."
+        },
+        {
+          "text": "Send plain-language materials ahead, offer captions and interpreters, and give groups ways to ask questions in writing afterward.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it makes access the default for everyone. Smaller and culturally specific groups can prepare, follow along and ask questions in the way that suits them. A fairer start widens the pool of applicants, which strengthens the program."
+        }
+      ]
+    },
+    "enterprise-services": {
+      "situation": "You coordinate onboarding for new staff across several teams. Exit surveys show that some new hires from underrepresented communities leave within two years. Many say they never felt part of the team. Leaders ask you to strengthen onboarding before the next hiring wave.",
+      "question": "What would you add to onboarding?",
+      "options": [
+        {
+          "text": "Add a welcome lunch during the first week, so new hires can meet their teams.",
+          "verdict": "Partly there",
+          "feedback": "A welcome lunch is a friendly start, and it helps people meet. The catch is that belonging is built over months, not one meal. Ongoing connection, fair access to opportunities and regular check-ins would do more to keep people."
+        },
+        {
+          "text": "Pair each new hire with a peer sponsor, use accessible materials, and check in regularly to ask what would help.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it builds belonging into the routine from day one. A peer sponsor opens doors to informal networks. Accessible materials remove barriers before anyone has to ask. Regular check-ins catch problems early, before they turn into resignations."
+        },
+        {
+          "text": "Invite new hires from underrepresented communities to share their personal stories at orientation.",
+          "verdict": "Worth rethinking",
+          "feedback": "The intent is to celebrate difference. The risk is asking new staff to act as spokespeople for their identity before they have even settled in. That can feel isolating. Let people show up as whole professionals, and share their stories only if they choose."
+        }
+      ]
+    },
+    "admin-support": {
+      "situation": "You prepare the documents for a large monthly staff meeting. A colleague who uses a screen reader often cannot read the charts and tables. Another coworker suggests asking that colleague to check every document before it goes out.",
+      "question": "What would you do with the next documents?",
+      "options": [
+        {
+          "text": "Learn the basics of accessible formatting, use it on every document by default, and send materials out early.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it makes access the default, so no one has to ask. It takes the burden off your colleague who uses a screen reader. Sending materials early also helps people who need more time to process before the meeting."
+        },
+        {
+          "text": "Ask the colleague who uses a screen reader to check every document before it goes out.",
+          "verdict": "Worth rethinking",
+          "feedback": "Your colleague's insight is valuable. The risk is handing them an extra, unseen job every month because of their disability. Inclusive leaders do their own homework, so access does not depend on one person's time and goodwill."
+        },
+        {
+          "text": "Make accessible versions of the documents whenever someone asks for them.",
+          "verdict": "Partly there",
+          "feedback": "Responding to requests helps, and it shows you care. The catch is that people still have to ask, often again and again. Building accessible formatting into every document removes that burden for everyone."
+        }
+      ]
+    },
+    "all-staff": {
+      "situation": "You are in a team meeting when a colleague on the phone line suggests a useful idea. No one responds. Ten minutes later, someone in the room says almost the same idea and gets praised for it. The meeting moves on quickly.",
+      "question": "What could you do, even without a title?",
+      "options": [
+        {
+          "text": "Let it go, since the idea is moving forward and that is what matters most.",
+          "verdict": "Worth rethinking",
+          "feedback": "Focusing on the work makes sense. The risk is that small moments like this add up. Who gets credit shapes who gets noticed, trusted and promoted. Letting it pass quietly teaches remote colleagues that their voices count less."
+        },
+        {
+          "text": "Send your colleague a message after the meeting saying you noticed it was their idea.",
+          "verdict": "Partly there",
+          "feedback": "This is kind, and your colleague will likely appreciate it. The catch is that the rest of the team still credits someone else. Saying it in the meeting would set the record straight while it still matters."
+        },
+        {
+          "text": "Say you want to go back to the idea raised on the phone earlier, and invite your colleague to build on it.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it redirects credit in real time, calmly and without blame. Your colleague gets visible recognition, and the group learns to listen to remote voices. Anyone can do this, with or without a title."
+        }
+      ]
+    }
+  },
+  "tomorrow": {
+    "title": "Try this tomorrow",
+    "see": [
+      "In your next meeting, invite one quieter voice in"
+    ],
+    "say": "Here is one small step for tomorrow. In your next meeting, notice who has not spoken yet. Invite them in gently, perhaps with a question they can answer in the chat or afterward. Then notice what changes. Small moments like this are where people decide whether they belong."
+  },
+  "commitments": [
+    "I will send my next meeting agenda two days in advance.",
+    "I will credit the original speaker when someone repeats their idea.",
+    "I will ask who is missing before my next team decision."
+  ],
+  "commitSay": "Look over these three commitments. Each one takes only a few minutes. Pick the one you will keep this week, the one that fits a real meeting or decision ahead of you. Then set a reminder, so it actually happens.",
+  "closing": "Inclusion lives in small moments. Who is asked. Who is heard. Who gets the credit. If you carry one idea from today, let it be this. Notice who is missing, and then make room. You do not need a title to do that. Each of us shapes whether people feel they belong at DHS. Thank you for your time, and for making room for others."
+}

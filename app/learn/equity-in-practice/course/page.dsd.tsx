@@ -13,7 +13,7 @@ export default function EquityInPracticeCourse() {
     <p className="pi-eyebrow">{course.eyebrow}</p>
     <h1>{course.title}</h1>
     <p className="pi-lede">{course.summary}</p>
-    <p className="pi-meta">About {total} minutes across {course.modules.length} lessons · Start with the foundation module · Voluntary learning</p>
+    <p className="pi-meta">About {total} minutes · Start with the foundation module · Voluntary learning</p>
     <Link className="pi-start" href={`${course.basePath}/${first.id}`}>Start learning</Link>
     <div className="pi-band" aria-hidden="true" />
     <section className="pi-use" aria-labelledby="use-title">

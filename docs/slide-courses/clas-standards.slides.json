@@ -3707,8 +3707,8 @@
       "id": "l02s11sl",
       "number": 16,
       "title": "Part 1, decision 1",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -3723,28 +3723,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l02s11x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l02s11x003",
-        "name": "Words",
+        "id": "l02s11x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 243,
+         "w": 1120,
+         "h": 247
         },
         "paragraphs": [
          {
@@ -3757,24 +3743,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l02s11x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople20",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "20% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -3845,8 +3815,8 @@
       "id": "l02s13sl",
       "number": 18,
       "title": "Part 1, decision 2",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -3861,28 +3831,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l02s13x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l02s13x003",
-        "name": "Words",
+        "id": "l02s13x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 166,
+         "w": 1120,
+         "h": 402
         },
         "paragraphs": [
          {
@@ -3895,24 +3851,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l02s13x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople25",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -3983,8 +3923,8 @@
       "id": "l02s15sl",
       "number": 20,
       "title": "Part 1, decision 3",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -3999,44 +3939,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l02s15x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto13",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "35% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l02s15x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l02s15x004",
-        "name": "Words",
+        "id": "l02s15x002",
+        "name": "Statement",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "x": 80,
+         "y": 168,
+         "w": 1120,
+         "h": 388
         },
         "paragraphs": [
          {
@@ -4049,8 +3959,8 @@
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
+        "size": 64,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -4121,8 +4031,8 @@
       "id": "l02s17sl",
       "number": 22,
       "title": "Part 1, decision 4",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -4137,28 +4047,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l02s17x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l02s17x003",
-        "name": "Words",
+        "id": "l02s17x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 166,
+         "w": 1120,
+         "h": 402
         },
         "paragraphs": [
          {
@@ -4171,24 +4067,8 @@
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l02s17x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto04",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "68% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -4340,8 +4220,8 @@
       "id": "l02s20sl",
       "number": 25,
       "title": "Part 1: The order, and why",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -4356,28 +4236,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l02s20x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l02s20x003",
-        "name": "Words",
+        "id": "l02s20x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
@@ -4390,15 +4256,15 @@
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l02s20b006",
+        "id": "l02s20b005",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -4410,32 +4276,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s20p004"
+            "panel": "l02s20p003"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s20x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto09",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "42% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l02s20p004",
+        "id": "l02s20p003",
         "name": "Part 1: The order, and why",
         "kind": "panel",
         "heading": "Part 1: The order, and why",
@@ -4448,7 +4298,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s20x005",
+          "id": "l02s20x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -4887,7 +4737,7 @@
       "id": "l02s22sl",
       "number": 27,
       "title": "Part 1: Bring it into your work",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -4903,30 +4753,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
+        "kind": "shape",
         "id": "l02s22x002",
-        "name": "Photograph",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto05b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "7% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l02s22x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -4934,43 +4768,89 @@
        },
        {
         "kind": "text",
-        "id": "l02s22x004",
-        "name": "Words",
+        "id": "l02s22x003",
+        "name": "Words 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 200,
+         "w": 1120,
+         "h": 62
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Choose one non-sensitive work example."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "What is its purpose, who needs to use it, and what would successful participation look like?"
+            "text": "Choose one non-sensitive work example.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 40,
-        "ruled": true
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l02s22x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s22x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 357,
+         "w": 1160,
+         "h": 225
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "What is its purpose, who needs to use it, and what would successful participation look like?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l02s22x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l02s22b007",
+        "id": "l02s22b009",
         "name": "Learn more",
         "box": {
-         "x": 736,
-         "y": 612,
+         "x": 80,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -4981,7 +4861,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s22p005"
+            "panel": "l02s22p007"
            }
           ]
          }
@@ -4990,7 +4870,7 @@
       ],
       "panels": [
        {
-        "id": "l02s22p005",
+        "id": "l02s22p007",
         "name": "Part 1: Bring it into your work",
         "kind": "panel",
         "heading": "Part 1: Bring it into your work",
@@ -5003,7 +4883,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s22x006",
+          "id": "l02s22x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -7400,8 +7280,8 @@
       "id": "l03s13sl",
       "number": 41,
       "title": "Part 2, decision 1",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -7416,44 +7296,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l03s13x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto08",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l03s13x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l03s13x004",
-        "name": "Words",
+        "id": "l03s13x002",
+        "name": "Statement",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "x": 80,
+         "y": 166,
+         "w": 1120,
+         "h": 402
         },
         "paragraphs": [
          {
@@ -7466,8 +7316,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -7538,8 +7388,8 @@
       "id": "l03s15sl",
       "number": 43,
       "title": "Part 2, decision 2",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -7554,28 +7404,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l03s15x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l03s15x003",
-        "name": "Words",
+        "id": "l03s15x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
@@ -7588,24 +7424,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l03s15x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto03b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -7681,8 +7501,8 @@
       "id": "l03s17sl",
       "number": 45,
       "title": "Part 2, decision 3",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -7697,28 +7517,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l03s17x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l03s17x003",
-        "name": "Words",
+        "id": "l03s17x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
@@ -7731,24 +7537,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l03s17x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto06c",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "8% 50%",
-        "alt": "A person at work."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -7819,8 +7609,8 @@
       "id": "l03s19sl",
       "number": 47,
       "title": "Part 2, decision 4",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -7835,44 +7625,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l03s19x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto10c",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l03s19x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l03s19x004",
-        "name": "Words",
+        "id": "l03s19x002",
+        "name": "Statement",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "x": 80,
+         "y": 166,
+         "w": 1120,
+         "h": 402
         },
         "paragraphs": [
          {
@@ -7885,8 +7645,8 @@
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -8038,8 +7798,8 @@
       "id": "l03s22sl",
       "number": 50,
       "title": "Part 2: The order, and why",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -8054,28 +7814,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l03s22x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l03s22x003",
-        "name": "Words",
+        "id": "l03s22x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 166,
+         "w": 1120,
+         "h": 402
         },
         "paragraphs": [
          {
@@ -8088,15 +7834,15 @@
          }
         ],
         "role": "body",
-        "size": 44,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l03s22b006",
+        "id": "l03s22b005",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -8108,32 +7854,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l03s22p004"
+            "panel": "l03s22p003"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l03s22x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople01",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "98% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l03s22p004",
+        "id": "l03s22p003",
         "name": "Part 2: The order, and why",
         "kind": "panel",
         "heading": "Part 2: The order, and why",
@@ -8146,7 +7876,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s22x005",
+          "id": "l03s22x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -8601,7 +8331,7 @@
       "id": "l03s24sl",
       "number": 52,
       "title": "Part 2: Bring it into your work",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -8619,12 +8349,12 @@
        {
         "kind": "shape",
         "id": "l03s24x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -8633,42 +8363,88 @@
        {
         "kind": "text",
         "id": "l03s24x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 167,
+         "w": 1120,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Write one observation, one assumption to set aside and one respectful question."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "How could you obtain the answer within your role?"
+            "text": "Write one observation, one assumption to set aside and one respectful question.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 40,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s24x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l03s24x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1184,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "How could you obtain the answer within your role?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s24x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l03s24b006",
+        "id": "l03s24b009",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -8679,32 +8455,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l03s24p004"
+            "panel": "l03s24p007"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l03s24x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople06",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "69% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l03s24p004",
+        "id": "l03s24p007",
         "name": "Part 2: Bring it into your work",
         "kind": "panel",
         "heading": "Part 2: Bring it into your work",
@@ -8717,7 +8477,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s24x005",
+          "id": "l03s24x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -11112,8 +10872,8 @@
       "id": "l04s13sl",
       "number": 66,
       "title": "Part 3, decision 1",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -11128,28 +10888,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l04s13x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l04s13x003",
-        "name": "Words",
+        "id": "l04s13x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 166,
+         "w": 1120,
+         "h": 402
         },
         "paragraphs": [
          {
@@ -11162,24 +10908,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l04s13x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto13b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -11250,8 +10980,8 @@
       "id": "l04s15sl",
       "number": 68,
       "title": "Part 3, decision 2",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -11266,44 +10996,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l04s15x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople04",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "99% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l04s15x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l04s15x004",
-        "name": "Words",
+        "id": "l04s15x002",
+        "name": "Statement",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "x": 80,
+         "y": 166,
+         "w": 1120,
+         "h": 402
         },
         "paragraphs": [
          {
@@ -11316,8 +11016,8 @@
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -11393,8 +11093,8 @@
       "id": "l04s17sl",
       "number": 70,
       "title": "Part 3, decision 3",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -11409,28 +11109,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l04s17x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l04s17x003",
-        "name": "Words",
+        "id": "l04s17x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 243,
+         "w": 1120,
+         "h": 247
         },
         "paragraphs": [
          {
@@ -11443,24 +11129,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l04s17x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople09",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -11531,8 +11201,8 @@
       "id": "l04s19sl",
       "number": 72,
       "title": "Part 3, decision 4",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -11547,28 +11217,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l04s19x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l04s19x003",
-        "name": "Words",
+        "id": "l04s19x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
@@ -11581,24 +11237,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l04s19x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople14",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -11750,7 +11390,7 @@
       "id": "l04s22sl",
       "number": 75,
       "title": "Part 3: The order, and why",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -11766,30 +11406,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
+        "kind": "shape",
         "id": "l04s22x002",
-        "name": "Photograph",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople19",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "31% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l04s22x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -11797,43 +11421,89 @@
        },
        {
         "kind": "text",
-        "id": "l04s22x004",
-        "name": "Words",
+        "id": "l04s22x003",
+        "name": "Words 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 167,
+         "w": 1120,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Before: make the offer visible, then arrange and confirm."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "During: speak to the person and check understanding."
+            "text": "Before: make the offer visible, then arrange and confirm.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 44,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l04s22x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l04s22x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1184,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "During: speak to the person and check understanding.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l04s22x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l04s22b007",
+        "id": "l04s22b009",
         "name": "Learn more",
         "box": {
-         "x": 736,
-         "y": 612,
+         "x": 80,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -11844,7 +11514,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l04s22p005"
+            "panel": "l04s22p007"
            }
           ]
          }
@@ -11853,7 +11523,7 @@
       ],
       "panels": [
        {
-        "id": "l04s22p005",
+        "id": "l04s22p007",
         "name": "Part 3: The order, and why",
         "kind": "panel",
         "heading": "Part 3: The order, and why",
@@ -11866,7 +11536,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l04s22x006",
+          "id": "l04s22x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -12321,7 +11991,7 @@
       "id": "l04s24sl",
       "number": 77,
       "title": "Part 3: Bring it into your work",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -12339,12 +12009,12 @@
        {
         "kind": "shape",
         "id": "l04s24x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -12353,42 +12023,88 @@
        {
         "kind": "text",
         "id": "l04s24x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 143,
+         "w": 1120,
+         "h": 177
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "For your example, where is assistance offered, how is it requested, who responds and how is completion confirmed?"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Note gaps as questions, not guessed procedures."
+            "text": "For your example, where is assistance offered, how is it requested, who responds and how is completion confirmed?",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": "large",
-        "ruled": true
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l04s24x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l04s24x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 385,
+         "w": 1167,
+         "h": 168
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Note gaps as questions, not guessed procedures.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l04s24x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l04s24b006",
+        "id": "l04s24b009",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -12399,32 +12115,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l04s24p004"
+            "panel": "l04s24p007"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l04s24x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople24",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "42% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l04s24p004",
+        "id": "l04s24p007",
         "name": "Part 3: Bring it into your work",
         "kind": "panel",
         "heading": "Part 3: Bring it into your work",
@@ -12437,7 +12137,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l04s24x005",
+          "id": "l04s24x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -14916,8 +14616,8 @@
       "id": "l05s13sl",
       "number": 91,
       "title": "Part 4, decision 1",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -14932,28 +14632,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l05s13x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l05s13x003",
-        "name": "Words",
+        "id": "l05s13x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
@@ -14966,24 +14652,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l05s13x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople17",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -15054,8 +14724,8 @@
       "id": "l05s15sl",
       "number": 93,
       "title": "Part 4, decision 2",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -15070,28 +14740,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l05s15x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l05s15x003",
-        "name": "Words",
+        "id": "l05s15x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 166,
+         "w": 1120,
+         "h": 402
         },
         "paragraphs": [
          {
@@ -15104,24 +14760,8 @@
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l05s15x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople22",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -15192,8 +14832,8 @@
       "id": "l05s17sl",
       "number": 95,
       "title": "Part 4, decision 3",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -15208,44 +14848,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l05s17x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto10",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "64% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l05s17x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l05s17x004",
-        "name": "Words",
+        "id": "l05s17x002",
+        "name": "Statement",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "x": 80,
+         "y": 243,
+         "w": 1120,
+         "h": 247
         },
         "paragraphs": [
          {
@@ -15258,8 +14868,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -15330,8 +14940,8 @@
       "id": "l05s19sl",
       "number": 97,
       "title": "Part 4, decision 4",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -15346,28 +14956,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l05s19x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l05s19x003",
-        "name": "Words",
+        "id": "l05s19x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
@@ -15380,24 +14976,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l05s19x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto02",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "57% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -15549,8 +15129,8 @@
       "id": "l05s22sl",
       "number": 100,
       "title": "Part 4: The order, and why",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -15565,28 +15145,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l05s22x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l05s22x003",
-        "name": "Words",
+        "id": "l05s22x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
@@ -15599,15 +15165,15 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l05s22b006",
+        "id": "l05s22b005",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -15619,32 +15185,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l05s22p004"
+            "panel": "l05s22p003"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l05s22x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto06",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "54% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l05s22p004",
+        "id": "l05s22p003",
         "name": "Part 4: The order, and why",
         "kind": "panel",
         "heading": "Part 4: The order, and why",
@@ -15657,7 +15207,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l05s22x005",
+          "id": "l05s22x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -16171,7 +15721,7 @@
       "id": "l05s24sl",
       "number": 102,
       "title": "Part 4: Bring it into your work",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -16187,30 +15737,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
+        "kind": "shape",
         "id": "l05s24x002",
-        "name": "Photograph",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto02b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
-       },
-       {
-        "kind": "shape",
-        "id": "l05s24x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -16218,43 +15752,89 @@
        },
        {
         "kind": "text",
-        "id": "l05s24x004",
-        "name": "Words",
+        "id": "l05s24x003",
+        "name": "Words 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 167,
+         "w": 1120,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Can someone find, access, understand, use and act on your example?"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Identify one change, one specialist-review need and one way to check usability."
+            "text": "Can someone find, access, understand, use and act on your example?",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 40,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l05s24x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s24x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1184,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Identify one change, one specialist-review need and one way to check usability.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l05s24x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l05s24b007",
+        "id": "l05s24b009",
         "name": "Learn more",
         "box": {
-         "x": 736,
-         "y": 612,
+         "x": 80,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -16265,7 +15845,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l05s24p005"
+            "panel": "l05s24p007"
            }
           ]
          }
@@ -16274,7 +15854,7 @@
       ],
       "panels": [
        {
-        "id": "l05s24p005",
+        "id": "l05s24p007",
         "name": "Part 4: Bring it into your work",
         "kind": "panel",
         "heading": "Part 4: Bring it into your work",
@@ -16287,7 +15867,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l05s24x006",
+          "id": "l05s24x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -18703,8 +18283,8 @@
       "id": "l06s12sl",
       "number": 115,
       "title": "Part 5: Work through the example",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -18719,44 +18299,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l06s12x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto04",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "68% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l06s12x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s12x004",
-        "name": "Words",
+        "id": "l06s12x002",
+        "name": "Statement",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 180,
+         "w": 1120,
+         "h": 364
         },
         "paragraphs": [
          {
@@ -18769,15 +18319,15 @@
          }
         ],
         "role": "body",
-        "size": 38,
-        "ruled": true
+        "size": 60,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l06s12b007",
+        "id": "l06s12b005",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -18789,7 +18339,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l06s12p005"
+            "panel": "l06s12p003"
            }
           ]
          }
@@ -18798,7 +18348,7 @@
       ],
       "panels": [
        {
-        "id": "l06s12p005",
+        "id": "l06s12p003",
         "name": "Part 5: Work through the example",
         "kind": "panel",
         "heading": "Part 5: Work through the example",
@@ -18811,7 +18361,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l06s12x006",
+          "id": "l06s12x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -18909,8 +18459,8 @@
       "id": "l06s14sl",
       "number": 117,
       "title": "Part 5, decision 1",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -18925,28 +18475,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l06s14x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s14x003",
-        "name": "Words",
+        "id": "l06s14x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
@@ -18959,24 +18495,8 @@
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l06s14x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto09",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "42% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -19047,8 +18567,8 @@
       "id": "l06s16sl",
       "number": 119,
       "title": "Part 5, decision 2",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -19063,28 +18583,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l06s16x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s16x003",
-        "name": "Words",
+        "id": "l06s16x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 243,
+         "w": 1120,
+         "h": 247
         },
         "paragraphs": [
          {
@@ -19097,24 +18603,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l06s16x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto05b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "7% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -19185,8 +18675,8 @@
       "id": "l06s18sl",
       "number": 121,
       "title": "Part 5, decision 3",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -19201,44 +18691,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l06s18x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto08b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "5% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l06s18x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s18x004",
-        "name": "Words",
+        "id": "l06s18x002",
+        "name": "Statement",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "x": 80,
+         "y": 166,
+         "w": 1120,
+         "h": 402
         },
         "paragraphs": [
          {
@@ -19251,8 +18711,8 @@
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -19323,8 +18783,8 @@
       "id": "l06s20sl",
       "number": 123,
       "title": "Part 5, decision 4",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -19339,28 +18799,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l06s20x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s20x003",
-        "name": "Words",
+        "id": "l06s20x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 166,
+         "w": 1120,
+         "h": 402
         },
         "paragraphs": [
          {
@@ -19373,24 +18819,8 @@
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l06s20x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto12b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "68% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -19542,7 +18972,7 @@
       "id": "l06s23sl",
       "number": 126,
       "title": "Part 5: The order, and why",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -19560,12 +18990,12 @@
        {
         "kind": "shape",
         "id": "l06s23x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -19574,42 +19004,88 @@
        {
         "kind": "text",
         "id": "l06s23x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 143,
+         "w": 1120,
+         "h": 177
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Describe the barrier, draft a revision that keeps the required meaning, identify the responsible role, then send it for review."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Clarify ownership and resources rather than assuming approval."
+            "text": "Describe the barrier, draft a revision that keeps the required meaning, identify the responsible role, then send it for review.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 36,
-        "ruled": true
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l06s23x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l06s23x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 385,
+         "w": 1184,
+         "h": 168
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Clarify ownership and resources rather than assuming approval.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l06s23x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l06s23b006",
+        "id": "l06s23b009",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -19620,32 +19096,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l06s23p004"
+            "panel": "l06s23p007"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l06s23x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople03",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "18% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l06s23p004",
+        "id": "l06s23p007",
         "name": "Part 5: The order, and why",
         "kind": "panel",
         "heading": "Part 5: The order, and why",
@@ -19658,7 +19118,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l06s23x005",
+          "id": "l06s23x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -20113,7 +19573,7 @@
       "id": "l06s25sl",
       "number": 128,
       "title": "Part 5: Bring it into your work",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -20129,30 +19589,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
+        "kind": "shape",
         "id": "l06s25x002",
-        "name": "Photograph",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople08",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
-       },
-       {
-        "kind": "shape",
-        "id": "l06s25x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -20160,43 +19604,89 @@
        },
        {
         "kind": "text",
-        "id": "l06s25x004",
-        "name": "Words",
+        "id": "l06s25x003",
+        "name": "Words 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "What can you change directly?"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Identify roles, resources and a next step."
+            "text": "What can you change directly?",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l06s25x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l06s25x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Identify roles, resources and a next step.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l06s25x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l06s25b007",
+        "id": "l06s25b009",
         "name": "Learn more",
         "box": {
-         "x": 736,
-         "y": 612,
+         "x": 80,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -20207,7 +19697,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l06s25p005"
+            "panel": "l06s25p007"
            }
           ]
          }
@@ -20216,7 +19706,7 @@
       ],
       "panels": [
        {
-        "id": "l06s25p005",
+        "id": "l06s25p007",
         "name": "Part 5: Bring it into your work",
         "kind": "panel",
         "heading": "Part 5: Bring it into your work",
@@ -20229,7 +19719,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l06s25x006",
+          "id": "l06s25x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -22492,7 +21982,7 @@
       "id": "l07s11sl",
       "number": 140,
       "title": "Part 6: Work through the example",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -22510,12 +22000,12 @@
        {
         "kind": "shape",
         "id": "l07s11x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -22524,42 +22014,88 @@
        {
         "kind": "text",
         "id": "l07s11x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 176,
+         "w": 1096,
+         "h": 110
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Recommend an accessible review before approval."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Explain what can change, seek perspectives that may be missing, and plan to tell contributors how their input influenced the result."
+            "text": "Recommend an accessible review before approval.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 36,
-        "ruled": true
+        "size": 44
+       },
+       {
+        "kind": "shape",
+        "id": "l07s11x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l07s11x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 364,
+         "w": 1184,
+         "h": 211
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Explain what can change, seek perspectives that may be missing, and plan to tell contributors how their input influenced the result.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 44
+       },
+       {
+        "kind": "shape",
+        "id": "l07s11x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l07s11b006",
+        "id": "l07s11b009",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -22570,32 +22106,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l07s11p004"
+            "panel": "l07s11p007"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l07s11x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto10c",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l07s11p004",
+        "id": "l07s11p007",
         "name": "Part 6: Work through the example",
         "kind": "panel",
         "heading": "Part 6: Work through the example",
@@ -22608,7 +22128,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l07s11x005",
+          "id": "l07s11x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -22706,8 +22226,8 @@
       "id": "l07s13sl",
       "number": 142,
       "title": "Part 6, decision 1",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -22722,44 +22242,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l07s13x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople01",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "98% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l07s13x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l07s13x004",
-        "name": "Words",
+        "id": "l07s13x002",
+        "name": "Statement",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
@@ -22772,8 +22262,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -22844,8 +22334,8 @@
       "id": "l07s15sl",
       "number": 144,
       "title": "Part 6, decision 2",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -22860,28 +22350,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l07s15x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l07s15x003",
-        "name": "Words",
+        "id": "l07s15x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
@@ -22894,24 +22370,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l07s15x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople06",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "69% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -22982,8 +22442,8 @@
       "id": "l07s17sl",
       "number": 146,
       "title": "Part 6, decision 3",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -22998,28 +22458,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l07s17x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l07s17x003",
-        "name": "Words",
+        "id": "l07s17x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 166,
+         "w": 1120,
+         "h": 402
         },
         "paragraphs": [
          {
@@ -23032,24 +22478,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l07s17x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople11",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "43% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -23120,8 +22550,8 @@
       "id": "l07s19sl",
       "number": 148,
       "title": "Part 6, decision 4",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -23136,44 +22566,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l07s19x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople16",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "49% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l07s19x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l07s19x004",
-        "name": "Words",
+        "id": "l07s19x002",
+        "name": "Statement",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "x": 80,
+         "y": 168,
+         "w": 1120,
+         "h": 388
         },
         "paragraphs": [
          {
@@ -23186,8 +22586,8 @@
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
+        "size": 64,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -23339,7 +22739,7 @@
       "id": "l07s22sl",
       "number": 151,
       "title": "Part 6: The order, and why",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -23357,12 +22757,12 @@
        {
         "kind": "shape",
         "id": "l07s22x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -23371,42 +22771,88 @@
        {
         "kind": "text",
         "id": "l07s22x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 143,
+         "w": 1120,
+         "h": 177
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Describe the decision honestly, work out who is missing, make participation usable, then close the loop."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Partnership continues into implementation and evaluation."
+            "text": "Describe the decision honestly, work out who is missing, make participation usable, then close the loop.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 36,
-        "ruled": true
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l07s22x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l07s22x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 385,
+         "w": 1184,
+         "h": 168
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Partnership continues into implementation and evaluation.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l07s22x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l07s22b006",
+        "id": "l07s22b009",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -23417,32 +22863,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l07s22p004"
+            "panel": "l07s22p007"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l07s22x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople21",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "41% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l07s22p004",
+        "id": "l07s22p007",
         "name": "Part 6: The order, and why",
         "kind": "panel",
         "heading": "Part 6: The order, and why",
@@ -23455,7 +22885,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l07s22x005",
+          "id": "l07s22x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -23902,7 +23332,7 @@
       "id": "l07s24sl",
       "number": 153,
       "title": "Part 6: Bring it into your work",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -23920,12 +23350,12 @@
        {
         "kind": "shape",
         "id": "l07s24x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -23934,42 +23364,88 @@
        {
         "kind": "text",
         "id": "l07s24x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "What decision needs input?"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Who can arrange accessible participation, and how will people hear what happened?"
+            "text": "What decision needs input?",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 40,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l07s24x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l07s24x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1184,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Who can arrange accessible participation, and how will people hear what happened?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l07s24x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l07s24b006",
+        "id": "l07s24b009",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -23980,32 +23456,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l07s24p004"
+            "panel": "l07s24p007"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l07s24x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople26",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
        }
       ],
       "panels": [
        {
-        "id": "l07s24p004",
+        "id": "l07s24p007",
         "name": "Part 6: Bring it into your work",
         "kind": "panel",
         "heading": "Part 6: Bring it into your work",
@@ -24018,7 +23478,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l07s24x005",
+          "id": "l07s24x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -26121,7 +25581,7 @@
       "id": "l08s11sl",
       "number": 165,
       "title": "Part 7: Work through the example",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -26139,12 +25599,12 @@
        {
         "kind": "shape",
         "id": "l08s11x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -26153,42 +25613,88 @@
        {
         "kind": "text",
         "id": "l08s11x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 167,
+         "w": 1120,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Process: was the revised notice and assistance offer used?"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Experience: could people explain the next step and obtain support?"
+            "text": "Process: was the revised notice and assistance offer used?",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 40,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l08s11x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l08s11x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1184,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Experience: could people explain the next step and obtain support?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l08s11x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l08s11b006",
+        "id": "l08s11b009",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -26199,32 +25705,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l08s11p004"
+            "panel": "l08s11p007"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l08s11x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople14",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
        }
       ],
       "panels": [
        {
-        "id": "l08s11p004",
+        "id": "l08s11p007",
         "name": "Part 7: Work through the example",
         "kind": "panel",
         "heading": "Part 7: Work through the example",
@@ -26237,7 +25727,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l08s11x005",
+          "id": "l08s11x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -26335,8 +25825,8 @@
       "id": "l08s13sl",
       "number": 167,
       "title": "Part 7, decision 1",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -26351,28 +25841,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l08s13x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l08s13x003",
-        "name": "Words",
+        "id": "l08s13x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
@@ -26385,24 +25861,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l08s13x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople19",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "31% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -26473,8 +25933,8 @@
       "id": "l08s15sl",
       "number": 169,
       "title": "Part 7, decision 2",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -26489,44 +25949,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l08s15x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople24",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "42% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l08s15x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l08s15x004",
-        "name": "Words",
+        "id": "l08s15x002",
+        "name": "Statement",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "x": 80,
+         "y": 166,
+         "w": 1120,
+         "h": 402
         },
         "paragraphs": [
          {
@@ -26539,8 +25969,8 @@
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -26611,8 +26041,8 @@
       "id": "l08s17sl",
       "number": 171,
       "title": "Part 7, decision 3",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -26627,28 +26057,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l08s17x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l08s17x003",
-        "name": "Words",
+        "id": "l08s17x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
@@ -26661,24 +26077,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l08s17x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto12",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "91% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -26749,8 +26149,8 @@
       "id": "l08s19sl",
       "number": 173,
       "title": "Part 7, decision 4",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -26765,28 +26165,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l08s19x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l08s19x003",
-        "name": "Words",
+        "id": "l08s19x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
@@ -26799,24 +26185,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l08s19x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto04",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "68% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -26968,7 +26338,7 @@
       "id": "l08s22sl",
       "number": 176,
       "title": "Part 7: The order, and why",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -26984,30 +26354,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
+        "kind": "shape",
         "id": "l08s22x002",
-        "name": "Photograph",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto08",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l08s22x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -27015,43 +26369,89 @@
        },
        {
         "kind": "text",
-        "id": "l08s22x004",
-        "name": "Words",
+        "id": "l08s22x003",
+        "name": "Words 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 200,
+         "w": 1120,
+         "h": 62
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Identify, plan, try, review."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Specify who reviews the evidence and when, and record the reasoning so the next person understands why the change was made."
+            "text": "Identify, plan, try, review.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 40,
-        "ruled": true
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l08s22x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l08s22x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 357,
+         "w": 1184,
+         "h": 225
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Specify who reviews the evidence and when, and record the reasoning so the next person understands why the change was made.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l08s22x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l08s22b007",
+        "id": "l08s22b009",
         "name": "Learn more",
         "box": {
-         "x": 736,
-         "y": 612,
+         "x": 80,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -27062,7 +26462,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l08s22p005"
+            "panel": "l08s22p007"
            }
           ]
          }
@@ -27071,7 +26471,7 @@
       ],
       "panels": [
        {
-        "id": "l08s22p005",
+        "id": "l08s22p007",
         "name": "Part 7: The order, and why",
         "kind": "panel",
         "heading": "Part 7: The order, and why",
@@ -27084,7 +26484,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l08s22x006",
+          "id": "l08s22x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -27673,7 +27073,7 @@
       "id": "l08s24sl",
       "number": 178,
       "title": "Part 7: Bring it into your work",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -27691,12 +27091,12 @@
        {
         "kind": "shape",
         "id": "l08s24x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -27705,42 +27105,88 @@
        {
         "kind": "text",
         "id": "l08s24x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 200,
+         "w": 1120,
+         "h": 62
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Set a practical aim."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Add one process question, one experience question, one outcome question, an information source and a review date."
+            "text": "Set a practical aim.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 40,
-        "ruled": true
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l08s24x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l08s24x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 357,
+         "w": 1184,
+         "h": 225
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Add one process question, one experience question, one outcome question, an information source and a review date.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l08s24x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l08s24b006",
+        "id": "l08s24b009",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -27751,32 +27197,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l08s24p004"
+            "panel": "l08s24p007"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l08s24x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto04b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l08s24p004",
+        "id": "l08s24p007",
         "name": "Part 7: Bring it into your work",
         "kind": "panel",
         "heading": "Part 7: Bring it into your work",
@@ -27789,7 +27219,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l08s24x005",
+          "id": "l08s24x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -30220,8 +29650,8 @@
       "id": "l09s14sl",
       "number": 193,
       "title": "Part 8, decision 1",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -30236,28 +29666,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l09s14x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l09s14x003",
-        "name": "Words",
+        "id": "l09s14x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 166,
+         "w": 1120,
+         "h": 402
         },
         "paragraphs": [
          {
@@ -30270,24 +29686,8 @@
          }
         ],
         "role": "body",
-        "size": 44,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l09s14x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto02b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -30358,8 +29758,8 @@
       "id": "l09s16sl",
       "number": 195,
       "title": "Part 8, decision 2",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -30374,44 +29774,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l09s16x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto06b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "6% 50%",
-        "alt": "Three people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l09s16x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l09s16x004",
-        "name": "Words",
+        "id": "l09s16x002",
+        "name": "Statement",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
@@ -30424,8 +29794,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -30496,8 +29866,8 @@
       "id": "l09s18sl",
       "number": 197,
       "title": "Part 8, decision 3",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -30512,28 +29882,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l09s18x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l09s18x003",
-        "name": "Words",
+        "id": "l09s18x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
@@ -30546,24 +29902,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l09s18x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto10b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "18% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -30634,8 +29974,8 @@
       "id": "l09s20sl",
       "number": 199,
       "title": "Part 8, decision 4",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -30650,28 +29990,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l09s20x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l09s20x003",
-        "name": "Words",
+        "id": "l09s20x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 166,
+         "w": 1120,
+         "h": 402
         },
         "paragraphs": [
          {
@@ -30684,24 +30010,8 @@
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l09s20x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto14b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "98% 50%",
-        "alt": "Three people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -30853,7 +30163,7 @@
       "id": "l09s23sl",
       "number": 202,
       "title": "Part 8: The order, and why",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -30869,30 +30179,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
+        "kind": "shape",
         "id": "l09s23x002",
-        "name": "Photograph",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople05",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "52% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l09s23x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -30900,43 +30194,89 @@
        },
        {
         "kind": "text",
-        "id": "l09s23x004",
-        "name": "Words",
+        "id": "l09s23x003",
+        "name": "Words 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 143,
+         "w": 1120,
+         "h": 177
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Acknowledge, clarify the immediate need, explain the next step and the responsible route, then follow the process."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Urgent safety, legal or service needs use the current urgent procedure."
+            "text": "Acknowledge, clarify the immediate need, explain the next step and the responsible route, then follow the process.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": "large",
-        "ruled": true
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l09s23x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l09s23x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 385,
+         "w": 1184,
+         "h": 168
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Urgent safety, legal or service needs use the current urgent procedure.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l09s23x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l09s23b007",
+        "id": "l09s23b009",
         "name": "Learn more",
         "box": {
-         "x": 736,
-         "y": 612,
+         "x": 80,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -30947,7 +30287,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l09s23p005"
+            "panel": "l09s23p007"
            }
           ]
          }
@@ -30956,7 +30296,7 @@
       ],
       "panels": [
        {
-        "id": "l09s23p005",
+        "id": "l09s23p007",
         "name": "Part 8: The order, and why",
         "kind": "panel",
         "heading": "Part 8: The order, and why",
@@ -30969,7 +30309,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l09s23x006",
+          "id": "l09s23x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -31440,7 +30780,7 @@
       "id": "l09s25sl",
       "number": 204,
       "title": "Part 8: Bring it into your work",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -31458,12 +30798,12 @@
        {
         "kind": "shape",
         "id": "l09s25x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -31472,42 +30812,88 @@
        {
         "kind": "text",
         "id": "l09s25x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 200,
+         "w": 1120,
+         "h": 62
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Identify the appropriate concern route."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Draft a general progress statement: issue, action, evidence or limitation, and next review point."
+            "text": "Identify the appropriate concern route.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 40,
-        "ruled": true
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l09s25x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l09s25x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 357,
+         "w": 1184,
+         "h": 225
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Draft a general progress statement: issue, action, evidence or limitation, and next review point.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l09s25x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l09s25b006",
+        "id": "l09s25b009",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -31518,32 +30904,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l09s25p004"
+            "panel": "l09s25p007"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l09s25x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople10",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "40% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l09s25p004",
+        "id": "l09s25p007",
         "name": "Part 8: Bring it into your work",
         "kind": "panel",
         "heading": "Part 8: Bring it into your work",
@@ -31556,7 +30926,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l09s25x005",
+          "id": "l09s25x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -33939,8 +33309,8 @@
       "id": "l10s12sl",
       "number": 217,
       "title": "Part 9: Work through the example",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -33955,28 +33325,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l10s12x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l10s12x003",
-        "name": "Words",
+        "id": "l10s12x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 173,
+         "w": 1120,
+         "h": 379
         },
         "paragraphs": [
          {
@@ -33989,15 +33345,15 @@
          }
         ],
         "role": "body",
-        "size": "large",
-        "ruled": true
+        "size": 52,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l10s12b006",
+        "id": "l10s12b005",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -34009,32 +33365,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l10s12p004"
+            "panel": "l10s12p003"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l10s12x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople03",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "18% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l10s12p004",
+        "id": "l10s12p003",
         "name": "Part 9: Work through the example",
         "kind": "panel",
         "heading": "Part 9: Work through the example",
@@ -34047,7 +33387,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l10s12x005",
+          "id": "l10s12x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -34145,8 +33485,8 @@
       "id": "l10s14sl",
       "number": 219,
       "title": "Part 9, decision 1",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -34161,28 +33501,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l10s14x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l10s14x003",
-        "name": "Words",
+        "id": "l10s14x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
@@ -34195,24 +33521,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l10s14x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople08",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -34283,8 +33593,8 @@
       "id": "l10s16sl",
       "number": 221,
       "title": "Part 9, decision 2",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -34299,44 +33609,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l10s16x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople13",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "63% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l10s16x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l10s16x004",
-        "name": "Words",
+        "id": "l10s16x002",
+        "name": "Statement",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "x": 80,
+         "y": 243,
+         "w": 1120,
+         "h": 247
         },
         "paragraphs": [
          {
@@ -34349,8 +33629,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -34421,8 +33701,8 @@
       "id": "l10s18sl",
       "number": 223,
       "title": "Part 9, decision 3",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -34437,28 +33717,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l10s18x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l10s18x003",
-        "name": "Words",
+        "id": "l10s18x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 166,
+         "w": 1120,
+         "h": 402
         },
         "paragraphs": [
          {
@@ -34471,24 +33737,8 @@
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l10s18x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople18",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -34559,8 +33809,8 @@
       "id": "l10s20sl",
       "number": 225,
       "title": "Part 9, decision 4",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -34575,28 +33825,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l10s20x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l10s20x003",
-        "name": "Words",
+        "id": "l10s20x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 243,
+         "w": 1120,
+         "h": 247
         },
         "paragraphs": [
          {
@@ -34609,24 +33845,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l10s20x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople23",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "59% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -34778,7 +33998,7 @@
       "id": "l10s23sl",
       "number": 228,
       "title": "Part 9: The order, and why",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -34794,30 +34014,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
+        "kind": "shape",
         "id": "l10s23x002",
-        "name": "Photograph",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto11",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "94% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l10s23x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -34825,43 +34029,89 @@
        },
        {
         "kind": "text",
-        "id": "l10s23x004",
-        "name": "Words",
+        "id": "l10s23x003",
+        "name": "Words 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 150,
+         "w": 1120,
+         "h": 163
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Observation, intended experience, proposed change with its standards, then the workable details: action, owner, resources, review point."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Record what remains uncertain and check for new barriers."
+            "text": "Observation, intended experience, proposed change with its standards, then the workable details: action, owner, resources, review point.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 36,
-        "ruled": true
+        "size": 44
+       },
+       {
+        "kind": "shape",
+        "id": "l10s23x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l10s23x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 390,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Record what remains uncertain and check for new barriers.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 44
+       },
+       {
+        "kind": "shape",
+        "id": "l10s23x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l10s23b007",
+        "id": "l10s23b009",
         "name": "Learn more",
         "box": {
-         "x": 736,
-         "y": 612,
+         "x": 80,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -34872,7 +34122,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l10s23p005"
+            "panel": "l10s23p007"
            }
           ]
          }
@@ -34881,7 +34131,7 @@
       ],
       "panels": [
        {
-        "id": "l10s23p005",
+        "id": "l10s23p007",
         "name": "Part 9: The order, and why",
         "kind": "panel",
         "heading": "Part 9: The order, and why",
@@ -34894,7 +34144,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l10s23x006",
+          "id": "l10s23x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -35357,7 +34607,7 @@
       "id": "l10s25sl",
       "number": 230,
       "title": "Part 9: Bring it into your work",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -35375,12 +34625,12 @@
        {
         "kind": "shape",
         "id": "l10s25x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -35389,42 +34639,88 @@
        {
         "kind": "text",
         "id": "l10s25x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Bring your notes together."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "What is your next responsible action, and when will you revisit whether it helped?"
+            "text": "Bring your notes together.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 40,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l10s25x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l10s25x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1184,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "What is your next responsible action, and when will you revisit whether it helped?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l10s25x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l10s25b006",
+        "id": "l10s25b009",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -35435,32 +34731,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l10s25p004"
+            "panel": "l10s25p007"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l10s25x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto02",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "57% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l10s25p004",
+        "id": "l10s25p007",
         "name": "Part 9: Bring it into your work",
         "kind": "panel",
         "heading": "Part 9: Bring it into your work",
@@ -35473,7 +34753,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l10s25x005",
+          "id": "l10s25x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -35972,56 +35252,6 @@
     "alt": "A visitor asks about a page at a front desk."
    },
    {
-    "id": "picpeople25",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/lebanese.webp",
-    "type": "image/webp",
-    "bytes": 610056,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One colleague explains a point while another listens."
-   },
-   {
-    "id": "picphoto13",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-13-2560.webp",
-    "type": "image/webp",
-    "bytes": 176948,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues plan next steps together at a table."
-   },
-   {
-    "id": "picphoto04",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-04-2560.webp",
-    "type": "image/webp",
-    "bytes": 109284,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues write a list together at a table."
-   },
-   {
-    "id": "picphoto09",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-09-2560.webp",
-    "type": "image/webp",
-    "bytes": 139230,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues work together at a laptop."
-   },
-   {
-    "id": "picphoto05b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-05-b.webp",
-    "type": "image/webp",
-    "bytes": 222764,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two colleagues sort cards into groups on a big table."
-   },
-   {
     "id": "picphoto04b",
     "kind": "picture",
     "src": "/equity-toolkit-player/photos/lesson-04-b.webp",
@@ -36042,64 +35272,14 @@
     "alt": "A staff member talks with two people on a sofa in their living room."
    },
    {
-    "id": "picphoto08",
+    "id": "picpeople25",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-08-2560.webp",
+    "src": "/equity-toolkit-player/people/lebanese.webp",
     "type": "image/webp",
-    "bytes": 171860,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Three colleagues talk at a table with a laptop and notebooks."
-   },
-   {
-    "id": "picphoto03b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-03-b.webp",
-    "type": "image/webp",
-    "bytes": 185302,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A call-taker with a headset explains the work to a colleague at a desk."
-   },
-   {
-    "id": "picphoto06c",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-06-c.webp",
-    "type": "image/webp",
-    "bytes": 146136,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A man makes a point with both hands while two people listen at an evening meeting."
-   },
-   {
-    "id": "picphoto10c",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-c.webp",
-    "type": "image/webp",
-    "bytes": 135194,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A man in headphones and a colleague talk while he works at a laptop."
-   },
-   {
-    "id": "picpeople01",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/minnesota.webp",
-    "type": "image/webp",
-    "bytes": 651618,
+    "bytes": 610056,
     "width": 3840,
     "height": 2160,
-    "alt": "Three people talk over a map at a table."
-   },
-   {
-    "id": "picpeople06",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/hmong.webp",
-    "type": "image/webp",
-    "bytes": 750524,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues look at a planning notebook together."
+    "alt": "One colleague explains a point while another listens."
    },
    {
     "id": "picphoto13b",
@@ -36110,56 +35290,6 @@
     "width": 2560,
     "height": 1440,
     "alt": "A staff member makes a call while a visitor points to a letter."
-   },
-   {
-    "id": "picpeople04",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/tribal-nations.webp",
-    "type": "image/webp",
-    "bytes": 424860,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three colleagues talk at a table with a laptop."
-   },
-   {
-    "id": "picpeople09",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/nigerian.webp",
-    "type": "image/webp",
-    "bytes": 709330,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues compare documents at a desk."
-   },
-   {
-    "id": "picpeople14",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/somali.webp",
-    "type": "image/webp",
-    "bytes": 595674,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues work through a page together."
-   },
-   {
-    "id": "picpeople19",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/ukrainian.webp",
-    "type": "image/webp",
-    "bytes": 666104,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues check a page beside a copier."
-   },
-   {
-    "id": "picpeople24",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/ecuadorian.webp",
-    "type": "image/webp",
-    "bytes": 510088,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people go over a page together at a desk."
    },
    {
     "id": "picpeople16",
@@ -36182,66 +35312,6 @@
     "alt": "Two people read a leaflet together beside a rack of leaflets."
    },
    {
-    "id": "picpeople17",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/arabic-speaking.webp",
-    "type": "image/webp",
-    "bytes": 734788,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One colleague shares a page with another."
-   },
-   {
-    "id": "picpeople22",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/oromo.webp",
-    "type": "image/webp",
-    "bytes": 590834,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues talk over a page at a desk."
-   },
-   {
-    "id": "picphoto10",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-2560.webp",
-    "type": "image/webp",
-    "bytes": 168154,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues review notes together at a desk."
-   },
-   {
-    "id": "picphoto02",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-02-2560.webp",
-    "type": "image/webp",
-    "bytes": 201844,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues work through a document together."
-   },
-   {
-    "id": "picphoto06",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-06-2560.webp",
-    "type": "image/webp",
-    "bytes": 176934,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two people smile and talk in a community kitchen."
-   },
-   {
-    "id": "picphoto02b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-02-b.webp",
-    "type": "image/webp",
-    "bytes": 127964,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A staff member speaks to a laptop in a room of empty chairs."
-   },
-   {
     "id": "picphoto12",
     "kind": "picture",
     "src": "/equity-toolkit-player/photos/lesson-12-2560.webp",
@@ -36262,36 +35332,6 @@
     "alt": "Two colleagues talk over coffee by a library window."
    },
    {
-    "id": "picphoto08b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-08-b.webp",
-    "type": "image/webp",
-    "bytes": 153050,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two colleagues go over a one-page draft at a desk."
-   },
-   {
-    "id": "picpeople03",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/american.webp",
-    "type": "image/webp",
-    "bytes": 633870,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three colleagues talk at a table with notebooks."
-   },
-   {
-    "id": "picpeople08",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/bosnian.webp",
-    "type": "image/webp",
-    "bytes": 626238,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person explains while another listens and takes notes."
-   },
-   {
     "id": "picphoto06b",
     "kind": "picture",
     "src": "/equity-toolkit-player/photos/lesson-06-b.webp",
@@ -36302,24 +35342,14 @@
     "alt": "An older woman talks with two people in a community room in the evening."
    },
    {
-    "id": "picpeople11",
+    "id": "picphoto06c",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/khmer.webp",
+    "src": "/equity-toolkit-player/photos/lesson-06-c.webp",
     "type": "image/webp",
-    "bytes": 693062,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people look at a page together, and one of them holds a pen."
-   },
-   {
-    "id": "picpeople21",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/alaska-native.webp",
-    "type": "image/webp",
-    "bytes": 498472,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues go over a planning calendar together."
+    "bytes": 146136,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A man makes a point with both hands while two people listen at an evening meeting."
    },
    {
     "id": "picphoto05",
@@ -36342,6 +35372,16 @@
     "alt": "Two colleagues check figures on a page with a calculator."
    },
    {
+    "id": "picpeople08",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/bosnian.webp",
+    "type": "image/webp",
+    "bytes": 626238,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person explains while another listens and takes notes."
+   },
+   {
     "id": "picphoto07b",
     "kind": "picture",
     "src": "/equity-toolkit-player/photos/lesson-07-b.webp",
@@ -36352,34 +35392,14 @@
     "alt": "Two people talk while they wait at a bus stop in winter."
    },
    {
-    "id": "picphoto14b",
+    "id": "picphoto13",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
+    "src": "/equity-toolkit-player/photos/lesson-13-2560.webp",
     "type": "image/webp",
-    "bytes": 198474,
+    "bytes": 176948,
     "width": 2560,
-    "height": 1440,
-    "alt": "Three colleagues laugh together as they leave a building in the snow."
-   },
-   {
-    "id": "picpeople05",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/mexican.webp",
-    "type": "image/webp",
-    "bytes": 765454,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues plan over a calendar."
-   },
-   {
-    "id": "picpeople10",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/puerto-rican.webp",
-    "type": "image/webp",
-    "bytes": 660284,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people read a folder together."
+    "height": 1707,
+    "alt": "Two colleagues plan next steps together at a table."
    },
    {
     "id": "picphoto09b",
@@ -36390,36 +35410,6 @@
     "width": 2560,
     "height": 1440,
     "alt": "Three colleagues sort notes into columns on a wall."
-   },
-   {
-    "id": "picpeople13",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/liberian.webp",
-    "type": "image/webp",
-    "bytes": 560354,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues talk by an elevator, one with a folder."
-   },
-   {
-    "id": "picpeople18",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/kenyan.webp",
-    "type": "image/webp",
-    "bytes": 684820,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person hands another a card across a desk."
-   },
-   {
-    "id": "picphoto11",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-11-2560.webp",
-    "type": "image/webp",
-    "bytes": 304576,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues review a printed chart at a table."
    }
   ]
  }

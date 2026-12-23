@@ -1,0 +1,330 @@
+{
+  "slug": "participative",
+  "short": "participative leadership",
+  "hook": "Frontline staff see things senior leaders miss, so asking for input well can make DHS decisions stronger and fairer.",
+  "objectives": {
+    "see": [
+      "Frame decisions before asking for input",
+      "Make room for every voice",
+      "Keep equity standards out of a vote"
+    ],
+    "say": "In the next few minutes, we'll look at how to ask for input in a way people can trust. You'll see how to frame a decision before you open it. You'll practice making room for quieter voices. And you'll see why some equity standards are never up for a vote."
+  },
+  "brief": {
+    "title": "Input first, then the call",
+    "see": [
+      "Structured input before the decision",
+      "The leader still makes the final call"
+    ],
+    "say": "Participative leadership means asking for real input before a decision is final. The team helps shape strategy, workflow and policy. Information is shared widely, and different views are sought on purpose. A common myth is that it means voting on everything. It doesn't. The leader still holds the final call and the accountability. What changes is how that authority is used. The leader sets the limits, opens a real discussion, then decides."
+  },
+  "notice": {
+    "title": "Clear limits, open questions",
+    "see": [
+      "Names what's fixed and what's open",
+      "Asks and listens before giving a view"
+    ],
+    "say": "Watch for two habits. First, before asking for input, the leader names what can't change, like a law, a budget ceiling or a deadline. Then they say where the team's judgment will shape the outcome. Second, in meetings, the leader asks open questions and listens to frontline staff before sharing a preference. That keeps people from simply going along with the boss."
+  },
+  "staff": {
+    "title": "We built this together",
+    "see": [
+      "Staff own what they helped shape",
+      "Open discussion can favor the loudest voices"
+    ],
+    "say": "Done well, staff see their own expertise in the work they're asked to do. Commitment shifts from \"I was told to do this\" to \"we built this together.\" That's real ownership. It grows when the leader explains the final call, even when it differs from someone's idea. But an open floor isn't always an equal floor. Louder voices and senior titles can still take over."
+  },
+  "helps": {
+    "title": "When buy-in matters most",
+    "see": [
+      "Best when quality and buy-in matter more than speed",
+      "Grows future leaders from within"
+    ],
+    "say": "This style shines when the quality of a decision and staff buy-in matter more than speed. Think of redesigning a service workflow or revising case standards. Frontline staff see edge cases that senior leaders miss. Bringing them in early catches flaws before launch. Used on purpose, it also grows leaders. When staff weigh real trade-offs, they learn how budget, policy and client outcomes connect."
+  },
+  "fallsShort": {
+    "title": "Where it falls short",
+    "see": [
+      "Takes time, preparation and skilled facilitation",
+      "Fake consultation breaks trust fast"
+    ],
+    "say": "Participation costs real time and coordination. Without clear decision rights and deadlines, teams can circle the same debate. Chasing unanimity can produce watered-down policy that offends no one and solves nothing. Two moments call for extra care. In an urgent crisis, waiting for consensus can be dangerous. And asking for input on a decision that's already made is worse than not asking. People notice, and they stop sharing."
+  },
+  "advances": {
+    "title": "How it can advance equity",
+    "see": [
+      "Co-designed practices are more realistic and last longer",
+      "Diverse voices flag barriers before policy locks in"
+    ],
+    "say": "Participation is a foundation for inclusion, but it doesn't guarantee equity. Used well, it helps in two ways. Equity work designed with frontline staff, employee groups and community partners tends to be more realistic and lasts longer. It also creates checkpoints before a policy is final. Staff can flag rules that look neutral but create barriers for people with disabilities, multilingual families or rural communities."
+  },
+  "getsInWay": {
+    "title": "When some voices count more",
+    "see": [
+      "A majority vote can outvote the people most affected",
+      "The same few people get asked again and again"
+    ],
+    "say": "Three risks show up often. A majority vote can harm equity, because the people most affected are often the fewest in the room. Voting to keep a workflow that doesn't work with screen readers misuses this style. Open discussion favors loud voices, so silence gets mistaken for agreement. And leaders often lean on the same few staff for equity advice, without easing their workload. That leads to burnout."
+  },
+  "whatToDo": {
+    "title": "Guardrails that keep it fair",
+    "line": "Three guardrails help every voice count. Open each to explore.",
+    "say": "Pair participation with three guardrails. First, keep equity standards out of any vote. Accessibility, civil rights and anti-bias rules are floors. Input decides how to meet them, not whether to. Second, offer more than one way to take part, like written feedback, prompts before meetings and taking turns. Third, guard against the equity tax. When staff give advisory or lived-experience work, back it with time, recognition or a stipend."
+  },
+  "clas": {
+    "standard": 13,
+    "title": "A CLAS Standards connection",
+    "see": [
+      "Standard 13: Community partnership in design, implementation and evaluation.",
+      "Good participation brings communities in early"
+    ],
+    "say": "CLAS Standards call for partnering with communities to design, carry out and evaluate services. That's participative leadership turned outward, and the same habits apply. Say what's fixed and what's open. Make it easy for every partner to take part, not only the most vocal. Show how their input shaped the result. And respect their time, so the same few partners aren't asked again and again."
+  },
+  "scenarios": {
+    "supervisors": {
+      "situation": "You've asked your team for input on a new coverage schedule. Most people favor one option, but it would leave the phone line short on Mondays. You've chosen a different option. You're about to announce it at tomorrow's team meeting, and some staff may be disappointed.",
+      "question": "How do you share your decision?",
+      "options": [
+        {
+          "text": "Announce the new schedule and move on, since you already asked for input.",
+          "verdict": "Worth rethinking",
+          "feedback": "Asking for input was a good step. The risk is that staff never learn what happened to it. When your final call differs and no one explains why, it can feel like their input didn't matter. Next time, they may not offer it."
+        },
+        {
+          "text": "Thank everyone warmly for their ideas, then share the schedule you chose.",
+          "verdict": "Partly there",
+          "feedback": "Thanking people shows respect, and that helps. It would go further if you also explained your reasoning. Staff want to know what input you considered and what trade-offs you weighed. Without that, thanks can sound like a polite way of closing the door."
+        },
+        {
+          "text": "Share what you heard, explain the Monday coverage gap, and say why you chose a different option.",
+          "verdict": "A strong choice",
+          "feedback": "This works because you close the loop. Staff see their input was weighed, even though the final call went another way. Naming the trade-off makes your reason clear. Callers on Mondays are protected too. That openness keeps people willing to share ideas next time."
+        }
+      ]
+    },
+    "managers": {
+      "situation": "A senior leader has already decided to move your area's intake work to a new central team. You're asked to hold listening sessions with staff about the change. The decision itself won't change, but some details of how it rolls out are still open.",
+      "question": "How do you run the listening sessions?",
+      "options": [
+        {
+          "text": "Ask staff whether they support the move, and gather their views on the change.",
+          "verdict": "Worth rethinking",
+          "feedback": "Gathering views shows care. The risk is performative consultation. The move is already decided, and staff will likely sense it. Asking for opinions on something that can't change can break trust. People may stop using feedback channels when they're truly needed."
+        },
+        {
+          "text": "Say plainly the move is decided, then ask for input on the rollout details that are still open.",
+          "verdict": "A strong choice",
+          "feedback": "This works because you're honest about what's fixed and what's open. Staff can put their energy where it will shape the result. That respects their time and expertise. Clear framing also protects trust, so people keep speaking up in the future."
+        },
+        {
+          "text": "Skip the sessions and send an email explaining the decision and its timeline.",
+          "verdict": "Partly there",
+          "feedback": "This avoids fake consultation, and that honesty matters. But it leaves out input where input could help. The rollout details are still open, and frontline staff often see problems leaders miss. This would go further if you invited ideas on the parts that can still change."
+        }
+      ]
+    },
+    "executive": {
+      "situation": "The agency is drafting a new policy on how people apply for a support program. State law sets some requirements, and the budget is fixed. Your team wants to finalize the draft by the end of the month. Frontline staff and community partners haven't seen it yet.",
+      "question": "What do you ask your team to do before finalizing?",
+      "options": [
+        {
+          "text": "Share the draft with frontline staff and community partners, naming what the law fixes and what they can shape.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it brings lived experience in before the policy locks in. Clear framing shows people where their input counts. Staff and partners can flag neutral-looking rules that create barriers for people with disabilities, multilingual families or rural communities. Fixing those now beats repairing harm later."
+        },
+        {
+          "text": "Ask senior staff in each area to look over the draft and send comments.",
+          "verdict": "Partly there",
+          "feedback": "This widens the circle a little, and that's useful. But senior staff may miss the edge cases frontline staff see every day. Community partners bring another view entirely. This would go further if you invited the people closest to the work and to the community."
+        },
+        {
+          "text": "Finalize on schedule, and gather feedback from staff and partners after the policy launches.",
+          "verdict": "Worth rethinking",
+          "feedback": "Meeting the deadline matters, and feedback after launch has value. The risk is that barriers get built in and only found once they cause harm. That turns equity work into damage control. Inviting input before the policy is final is where this style adds the most."
+        }
+      ]
+    },
+    "policy-program": {
+      "situation": "A bilingual colleague on your team has checked every new program letter for clear, culturally fitting language this year. They do it on top of a full workload. Another letter needs a check this week. You notice no one else is ever asked, and your colleague seems worn out.",
+      "question": "How do you handle this week's letter?",
+      "options": [
+        {
+          "text": "Ask your colleague again, since they know the community best and always do great work.",
+          "verdict": "Worth rethinking",
+          "feedback": "Valuing your colleague's expertise is fair. The risk is the equity tax. Relying on the same person, on top of a full workload, can lead to burnout and resentment. It also leaves the team unable to do this work without them."
+        },
+        {
+          "text": "Run the letter through an online translation tool yourself, so you don't add to their load.",
+          "verdict": "Partly there",
+          "feedback": "This eases the load on your colleague, and that's thoughtful. But a translation tool can miss tone, meaning and cultural fit. Competent language help needs skilled people. This would go further if you talked with your colleague and supervisor about sharing and recognizing this work."
+        },
+        {
+          "text": "Ask your colleague what they want, then work with your supervisor to make it assigned, shared work.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it treats your colleague's expertise as real work. Counting it as assigned time guards against the equity tax. Sharing the load, with other skilled reviewers or translators, means the team doesn't lean on one person. Their voice still counts, without the hidden cost."
+        }
+      ]
+    },
+    "eligibility-public": {
+      "situation": "Your unit is choosing between two ways to process a new form. Most coworkers prefer the old workflow because it's familiar. One coworker who uses a screen reader can't use the old workflow at all. Your lead suggests settling it with a quick vote at today's huddle.",
+      "question": "What do you say when the vote is proposed?",
+      "options": [
+        {
+          "text": "Agree to the vote, but ask that the coworker who uses a screen reader speak first.",
+          "verdict": "Partly there",
+          "feedback": "Making sure the most affected person is heard is a caring step. The risk is that the vote still decides whether access happens. When most of the room prefers the old way, the majority wins and the barrier stays. Access is a floor, not a question for a vote."
+        },
+        {
+          "text": "Say that access isn't up for a vote, and suggest the team decide together how to make it work.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it separates the floor from the open question. Access isn't optional. How to build a workflow that works for everyone is a great question for the team. You keep the benefits of participation without letting the majority outvote the person most affected."
+        },
+        {
+          "text": "Go along with the vote, since a majority decision is fair to everyone.",
+          "verdict": "Worth rethinking",
+          "feedback": "Voting can feel fair, and it's quick. The risk is that the people most affected are usually the fewest in the room. Here, a vote would likely keep a workflow your coworker can't use. That's a misuse of participation, even when it's well meant."
+        }
+      ]
+    },
+    "licensing-integrity": {
+      "situation": "Following up on a complaint, you find a serious safety hazard at a licensed care site. People in care could be hurt today. Your team usually talks through tough calls together at a weekly meeting, and you value that practice. The next meeting is four days away.",
+      "question": "What do you do first?",
+      "options": [
+        {
+          "text": "Take the required safety steps now, inform your supervisor, and bring the case to the team afterward.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it matches the approach to the moment. In a crisis, waiting for group input can be dangerous. Acting now protects people in care. Bringing the case back to the team afterward keeps the learning shared and honors the practice you value."
+        },
+        {
+          "text": "Call an urgent team meeting to agree on the next steps before acting.",
+          "verdict": "Worth rethinking",
+          "feedback": "Valuing your team's judgment is a real strength. The risk is that seeking agreement during an emergency creates delay. People in care could be harmed while the team talks. Participation works best when there is time for it. A safety hazard calls for action first."
+        },
+        {
+          "text": "Take the safety steps now and close the case without bringing it to the team.",
+          "verdict": "Partly there",
+          "feedback": "Acting quickly protects people, and that comes first. It would go further if you also brought the case back to the team. Talking it through afterward helps everyone learn. It also keeps the shared review habit strong for the next hard call."
+        }
+      ]
+    },
+    "data-research": {
+      "situation": "You've drafted findings from a report on how long families wait for services. Before sharing it with leaders, you meet with the analysts and program staff who helped. You have a strong view on the main recommendation. Some newer analysts rarely speak in these meetings.",
+      "question": "How do you open the meeting?",
+      "options": [
+        {
+          "text": "Start by sharing your main recommendation, then ask whether anyone disagrees.",
+          "verdict": "Worth rethinking",
+          "feedback": "Being clear about your view is efficient. The risk is premature agreement. Once you state a preference, quieter or newer staff may hold back. Silence can then look like consensus when it's really unspoken doubt. The report may miss what they know."
+        },
+        {
+          "text": "Open the floor and invite anyone with thoughts to share them.",
+          "verdict": "Partly there",
+          "feedback": "An open invitation is welcoming, and it's a start. But an open floor isn't always an equal floor. Confident or senior voices tend to fill the space. This would go further if you used a round where everyone speaks, or asked for written thoughts first."
+        },
+        {
+          "text": "Ask open questions first, give everyone a turn, including newer analysts, and share your own view last.",
+          "verdict": "A strong choice",
+          "feedback": "This works because inquiry comes before advocacy. Asking first keeps people from simply following your lead. Giving everyone a turn means newer analysts are heard alongside veterans. Sharing your view last gives the best thinking a fair chance to surface."
+        }
+      ]
+    },
+    "finance-contracts": {
+      "situation": "You lead planning for a new community grant. Your team has met four times to decide how to rate proposals, and every meeting reopens the same debate. The posting deadline is in two weeks. A teammate suggests a rating approach so broad that no one could object to it.",
+      "question": "How do you move the decision forward?",
+      "options": [
+        {
+          "text": "Make the rating decision yourself tonight to save time, and tell the team tomorrow.",
+          "verdict": "Partly there",
+          "feedback": "This meets the deadline, and that matters. But it drops the team's input just when it could pay off. People may feel shut out after four meetings. It would go further if you set a clear process and deadline, gathered input once more, then made the call."
+        },
+        {
+          "text": "Say who makes the final call and by when, gather written input on two options, then decide and explain why.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it adds clear decision rights and a deadline. Participation stays real, but it can't circle forever. Written input helps quieter teammates weigh in. Explaining your final call shows people how their thinking shaped it."
+        },
+        {
+          "text": "Adopt the broad approach so everyone can agree and the team can move on.",
+          "verdict": "Worth rethinking",
+          "feedback": "Ending the debate is tempting, and agreement feels good. The risk is a watered-down result that avoids offense but doesn't do the job. Vague ratings can make choices less fair to applicants. Consensus isn't the goal. A sound, well-explained decision is."
+        }
+      ]
+    },
+    "enterprise-services": {
+      "situation": "You're helping design a new interview guide for a hard-to-fill role. Leaders want staff input. Past open meetings have drawn mostly senior staff, and a few voices have shaped the results. This time you have three weeks to gather ideas.",
+      "question": "How do you gather input this time?",
+      "options": [
+        {
+          "text": "Offer written prompts, small-group sessions and a round where everyone speaks, keeping fair-hiring requirements fixed.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it offers more than one way to take part. Staff who think best in writing, newer staff and remote staff all get real influence. Keeping fair-hiring requirements fixed means input shapes how you meet them, not whether you do. The guide gets stronger and fairer."
+        },
+        {
+          "text": "Hold one open meeting again, since anyone who cares can come and speak.",
+          "verdict": "Worth rethinking",
+          "feedback": "Open meetings feel welcoming. The risk is that the same pattern repeats. Senior and louder voices fill the time, and others stay quiet. Leaders may then read silence as agreement. An open floor isn't the same as an equal one."
+        },
+        {
+          "text": "Send one survey to all staff and use the results to draft the guide.",
+          "verdict": "Partly there",
+          "feedback": "A survey reaches more people than one meeting, and that's progress. It would go further if you added small groups and a round where everyone speaks. It also helps to share back how the input shaped the final guide."
+        }
+      ]
+    },
+    "admin-support": {
+      "situation": "Your supervisor asks you to collect the support team's ideas for a new way to handle walk-in and phone requests. Several coworkers work remotely. One coworker prefers to share ideas in writing. Your weekly meeting is the usual place for discussion, and it tends to run long.",
+      "question": "How do you gather everyone's ideas?",
+      "options": [
+        {
+          "text": "Send an email asking for ideas by Friday, then pass them along to your supervisor.",
+          "verdict": "Partly there",
+          "feedback": "Writing works well for some coworkers, and it's a good start. It would go further with more than one way to take part, like a quick round at the meeting. It also helps to share back with the team what you heard and what happens next."
+        },
+        {
+          "text": "Send the question in writing ahead of time, then hold a quick round where everyone, including remote coworkers, speaks.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it gives people more than one way to take part. Coworkers who prefer writing can share ahead. A round at the meeting keeps remote coworkers from being talked over. Everyone's ideas reach your supervisor, not only the loudest ones."
+        },
+        {
+          "text": "Raise it at the weekly meeting and note whatever ideas come up in the discussion.",
+          "verdict": "Worth rethinking",
+          "feedback": "The weekly meeting is familiar, and that's convenient. The risk is that open discussion favors whoever speaks first and loudest. Remote coworkers and the coworker who prefers writing may not be heard. Their ideas could be the ones that make the new process work."
+        }
+      ]
+    },
+    "all-staff": {
+      "situation": "Your team is finalizing a new letter that goes to the public. You notice a few terms that may confuse people who are still learning English. Everyone else in the meeting seems to agree the letter is ready. The team plans to send it to print tomorrow.",
+      "question": "What do you do before the letter goes out?",
+      "options": [
+        {
+          "text": "Stay quiet, since everyone else seems to agree and the deadline is close.",
+          "verdict": "Worth rethinking",
+          "feedback": "Respecting the group and the deadline is understandable. The risk is that silence gets read as agreement. Your concern is exactly the kind of input this style depends on. Once the letter goes out, people who are learning English may struggle to understand it."
+        },
+        {
+          "text": "Mention your concern to a teammate after the meeting and let them decide whether to raise it.",
+          "verdict": "Partly there",
+          "feedback": "Sharing the concern at all is a good step. It would go further if you raised it with the group before the letter is final. Then the team can weigh it openly. Passing it along quietly makes it easy for the concern to get lost."
+        },
+        {
+          "text": "Raise the concern now, suggest simpler terms, and ask whether people who will read the letter can check it.",
+          "verdict": "A strong choice",
+          "feedback": "This works because it surfaces a barrier before the letter locks in. You offer a fix, not only a concern. Checking with real readers brings in the lived experience this style values. A short delay now can save many people confusion later."
+        }
+      ]
+    }
+  },
+  "tomorrow": {
+    "title": "Try this tomorrow",
+    "see": [
+      "Share your next meeting's key question in writing a day early"
+    ],
+    "say": "Here's a small step with a real payoff. Before your next meeting, send the main question in writing a day ahead. People who need time to think, or who rarely speak up in the room, get a fair chance. Then notice whose ideas you hear that you usually don't."
+  },
+  "commitments": [
+    "I will name what's fixed and what's open before asking for input.",
+    "I will send my next meeting's key question in writing a day early.",
+    "I will tell my team how their input shaped my next decision."
+  ],
+  "commitSay": "Take a look at these three commitments. Choose the one you'll keep this week. It helps to pick one that fits a meeting or decision already on your calendar. That way, it actually happens.",
+  "closing": "If you take one idea with you, let it be this. Asking for input is one of the most respectful things a leader can do. How you ask decides who really gets heard. So be clear about what's open, make room for quieter voices, and keep equity floors out of any vote. Thank you for your time, and for helping every voice count."
+}

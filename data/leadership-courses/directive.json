@@ -1,0 +1,330 @@
+{
+  "slug": "directive",
+  "short": "directive leadership",
+  "hook": "At DHS, clear direction can steady a team when time is short, and knowing when to step back keeps everyone's knowledge in the work.",
+  "objectives": {
+    "see": [
+      "Know when clear direction helps",
+      "Spot the cost of overuse",
+      "Be firm on standards, open on design"
+    ],
+    "say": "By the end, you will know when directive leadership helps your team and the people we serve. You will see where it starts to shut people out. And you will practice a simple rule. Be firm on standards, and open on how the work gets done."
+  },
+  "brief": {
+    "title": "Clear direction, used on purpose",
+    "see": [
+      "The leader sets the goal, the method and the deadline",
+      "A tool for the moment, not a habit"
+    ],
+    "say": "Directive leadership puts the decisions with the leader. The leader decides what needs to happen, how, by whom and by when. Then they check the work closely. This is not control for its own sake. A skilled directive leader is clear, not harsh. They step in when things are unclear, time is short, or a team is new to the work. And when the moment passes, they step back."
+  },
+  "notice": {
+    "title": "What you would see",
+    "see": [
+      "What, how, who and when, all spelled out",
+      "Frequent check-ins against clear milestones"
+    ],
+    "say": "The first thing you would notice is how clear the assignments are. The leader says exactly what the task is, how to do it, who owns it and when it is due. There is little room for guesswork. You would also see close follow-up. Progress gets checked often, and the leader steps in quickly when work drifts. The leader makes the final call and owns the result."
+  },
+  "staff": {
+    "title": "How staff experience it",
+    "see": [
+      "In a crisis, clear direction steadies people",
+      "As a habit, people wait for instructions"
+    ],
+    "say": "For staff, this style can feel like relief. When things are tense or new, someone has taken on the planning and the risk. People know exactly what to do next. But when it becomes the everyday way of working, it feels different. Experienced people can sense that their knowledge is not wanted. Over time they stop suggesting improvements. They start waiting to be told."
+  },
+  "helps": {
+    "title": "When ambiguity is the danger",
+    "see": [
+      "Emergencies, sudden rule changes and hard deadlines",
+      "Clear steps for people new to the work"
+    ],
+    "say": "Directive leadership is strongest when confusion is the real risk. Think of an emergency, a sudden change in law, or a high-stakes audit. Waiting for agreement could cause harm. It also helps new staff, because clear steps prevent early mistakes. Use it out loud and on purpose. You might tell your team, for the next month, I will be very directive. Once we clear this deadline, we will redesign the process together."
+  },
+  "fallsShort": {
+    "title": "When direction becomes the default",
+    "see": [
+      "As a default, it costs trust and ideas",
+      "Plans made at the top can miss real life"
+    ],
+    "say": "The trouble starts when directive becomes the default. Experienced staff feel micromanaged. People stop thinking ahead. The team can only move as fast as the leader can approve each task. The bigger risk is blind spots. A plan made without frontline input can look sound on paper and still fail in practice. It may not fit real caseloads, real systems, or the needs of the communities we serve."
+  },
+  "advances": {
+    "title": "Where it can advance equity",
+    "see": [
+      "Firm on accessibility and fairness standards",
+      "Unwritten rules made clear for new staff"
+    ],
+    "say": "Directive leadership has a mixed effect on equity. It depends on when you use it and what you enforce. Some standards are not up for a vote. Accessible documents, timely accommodations and anti-harassment rules are examples. A firm, clear expectation can close those gaps faster than waiting for buy-in. Clear direction also helps new staff. When you spell out what good work looks like, unwritten rules stop favoring insiders."
+  },
+  "getsInWay": {
+    "title": "Blind spots and stalled careers",
+    "see": [
+      "Plans designed alone carry blind spots",
+      "Staff who are only directed miss the chance to grow"
+    ],
+    "say": "The risks show up in design and in careers. No single leader holds the lived experience of every group we serve. So a program change or outreach plan designed alone will carry blind spots. Staff who are only ever told what to do miss the stretch work that leads to promotion. If some groups get more direction than others, that gap grows. And equity work rolled out only by order can feel like policing."
+  },
+  "whatToDo": {
+    "title": "Direct with care",
+    "line": "Explore three habits that keep direction clear and fair",
+    "say": "Here is the rule to hold on to. Be directive on standards that are not up for debate. Be open and inclusive on how the work is designed and improved. Three habits help. Explain the reason behind every directive. Notice who on your team gets close direction and who gets freedom. And after the push, ask frontline staff what worked and what got in the way."
+  },
+  "clas": {
+    "standard": 13,
+    "title": "A CLAS Standards connection",
+    "see": [
+      "Standard 13: Community partnership in design, implementation and evaluation.",
+      "Direction alone leaves community voices out"
+    ],
+    "say": "Standard thirteen asks us to partner with communities in design, implementation and evaluation. This is where directive leadership needs the most care. Deciding alone is fast, but it leaves out the people who know the service best. So keep direction for the fixed parts, like deadlines and legal requirements. Then bring community partners in on how the work is shaped, delivered and judged."
+  },
+  "scenarios": {
+    "supervisors": {
+      "situation": "Two new caseworkers join your unit this month. In the same week, an experienced worker transfers in from another DHS unit. Your team is busy, and you want everyone working well quickly. You are deciding how much direction to give each person, and how often you will check in with them.",
+      "question": "How do you set up their first month?",
+      "options": [
+        {
+          "text": "Pair the new caseworkers with a buddy and let them learn by watching how the team works.",
+          "verdict": "Partly there",
+          "feedback": "This helps, and buddies matter. The risk is that the unwritten rules stay unwritten. New staff without insider networks may struggle to learn what good work looks like. It would go further if you also gave written steps, clear standards and a plan for who to ask."
+        },
+        {
+          "text": "Review every case from all three people each day, so everyone gets the same close direction.",
+          "verdict": "Worth rethinking",
+          "feedback": "This feels fair, but the same treatment does not fit everyone. The new staff may benefit for a while. The experienced worker is likely to feel micromanaged and unheard. You also become the bottleneck, since the work can only move as fast as you can review it."
+        },
+        {
+          "text": "Give the new staff clear written steps and standards, give the experienced worker room, and revisit both in a month.",
+          "verdict": "A strong choice",
+          "feedback": "This works because direction goes where it helps. Clear steps reduce overwhelm for new staff and make expectations explicit. The experienced worker's knowledge gets put to use. Planning to revisit also helps you step back on purpose once the new staff are ready."
+        }
+      ]
+    },
+    "managers": {
+      "situation": "A backlog has grown after several months of staff shortages. You have one month to bring cases back within the required timeline. Your supervisors are tired, and each unit has started handling the backlog its own way. A senior leader wants to see your plan by Friday.",
+      "question": "What plan do you put in place?",
+      "options": [
+        {
+          "text": "Write one workflow yourself, require every unit to use it from now on, and approve any changes personally.",
+          "verdict": "Worth rethinking",
+          "feedback": "This brings order fast, but it has no end point. Without frontline input, the workflow may break on real caseloads. Requiring your approval for every change makes you the single point of failure. Supervisors may stop raising problems and simply wait for instructions."
+        },
+        {
+          "text": "Set a clear workflow and daily check-ins for one month, explain why, and plan a debrief to redesign it together.",
+          "verdict": "A strong choice",
+          "feedback": "This works because the direction has a clear purpose and an end date. Explaining the reason keeps trust. Daily check-ins catch problems early. The debrief brings frontline knowledge back in, so the next version fits how the work really happens. People know the tight control is temporary."
+        },
+        {
+          "text": "Ask each supervisor to propose a plan, then combine the best ideas into one approach next month.",
+          "verdict": "Partly there",
+          "feedback": "This respects your supervisors' knowledge, and their ideas matter. The risk is time. With one month to act, waiting for a combined plan may let the backlog grow. It would go further if you set the plan now and gathered their ideas through the check-ins and a debrief."
+        }
+      ]
+    },
+    "executive": {
+      "situation": "Community members have raised concerns that many public documents from the agency are hard to use with a screen reader. You and other senior leaders agree this must change. Some areas already meet accessibility standards. Others say they need more time, training and support before they can.",
+      "question": "How do you set the expectation?",
+      "options": [
+        {
+          "text": "Strongly encourage every area to adopt accessibility standards and share good examples as areas become ready.",
+          "verdict": "Partly there",
+          "feedback": "This builds goodwill, and good examples help. The risk is that progress depends on voluntary buy-in. People who rely on screen readers keep waiting while each area decides. It would go further if you made the standard firm and put your effort into the support each area needs."
+        },
+        {
+          "text": "Send an agency-wide message requiring accessible documents by a set date, with no room for questions.",
+          "verdict": "Worth rethinking",
+          "feedback": "The firm standard is the strength here. The risk is how it lands. Without context or room for honest questions, staff may experience the rule as compliance policing. People may comply on paper while habits stay the same. Areas that need support may quietly fall behind."
+        },
+        {
+          "text": "Make accessibility a firm rule with a date, explain why it matters, and ask each area what support it needs.",
+          "verdict": "A strong choice",
+          "feedback": "This works because the standard itself is not up for a vote, and that closes the gap faster. Explaining the reason helps people see the purpose. Asking each area what it needs brings their knowledge into how the change happens. You stay firm on the what and open on the how."
+        }
+      ]
+    },
+    "policy-program": {
+      "situation": "You are leading outreach about a change to a disability services program. The change takes effect in six weeks. You have a draft plan for letters, a web page and community meetings. Several community partners serve people who speak languages other than English, and they have offered to help.",
+      "question": "How do you finish the outreach plan?",
+      "options": [
+        {
+          "text": "Set the fixed parts, such as dates, plain language and accessibility, and ask partners to shape the messages and channels.",
+          "verdict": "A strong choice",
+          "feedback": "This works because you are directive where it helps and open where it matters. The dates and standards are clear. The partners bring lived experience and know which messages and channels will reach people. That makes the outreach more likely to work for the communities it is meant to serve."
+        },
+        {
+          "text": "Finish the materials yourself to protect the timeline, then ask partners to share them as written.",
+          "verdict": "Worth rethinking",
+          "feedback": "This protects the timeline, but it treats partners as messengers. Materials designed alone will likely carry blind spots, even with good intentions. Messages may not land with the communities partners serve. Partners may also feel used rather than respected, which makes the next partnership harder."
+        },
+        {
+          "text": "Finish the materials yourself, then send them to partners for comments a few days before launch.",
+          "verdict": "Partly there",
+          "feedback": "This invites partner input, which helps. The risk is timing. A few days before launch, there is little room to change anything that matters. Partners may see the request as a formality. It would go further if you brought them in early, while messages and channels can still change."
+        }
+      ]
+    },
+    "eligibility-public": {
+      "situation": "You are a lead worker on an eligibility team. A sudden rule change means a new verification step starts on Monday. Newer staff are anxious and keep asking you what to do. Some experienced coworkers are already guessing at shortcuts. Your supervisor has asked you to help everyone get ready.",
+      "question": "How do you help the team get ready for Monday?",
+      "options": [
+        {
+          "text": "Forward the official notice to everyone and offer to answer any questions that come up.",
+          "verdict": "Partly there",
+          "feedback": "This shares the source, and offering help is kind. The risk is that a notice is not a clear set of steps. Newer staff may still feel lost, and shortcuts may spread. It would go further if you turned the notice into simple steps and explained why the change matters."
+        },
+        {
+          "text": "Share clear written steps with an example, explain why the step exists, and ask everyone to note where it causes trouble.",
+          "verdict": "A strong choice",
+          "feedback": "This works because clear steps steady people during a sudden change. The example shows what good work looks like. Explaining the reason makes the step feel less arbitrary. Asking for notes brings frontline knowledge back to your supervisor. Then the process can improve once the first rush is over."
+        },
+        {
+          "text": "Tell everyone to follow the steps exactly as written and to hold their questions until things settle.",
+          "verdict": "Worth rethinking",
+          "feedback": "Clear steps help, but holding back questions shuts out what the team sees. Workers may notice where the step fails real people, and that knowledge gets lost. Staff may also learn that speaking up is not welcome. The process can stay unworkable longer than it needs to."
+        }
+      ]
+    },
+    "licensing-integrity": {
+      "situation": "You lead a small team doing licensing reviews with a firm deadline. Halfway through, a team member notices a gap. The checklist has no question about language access for families who do not speak English. Others start adding their own questions. Results now vary from reviewer to reviewer.",
+      "question": "What do you do about the checklist?",
+      "options": [
+        {
+          "text": "Tell the team to use the approved checklist only and drop the language access question for now.",
+          "verdict": "Worth rethinking",
+          "feedback": "This keeps results consistent, and consistency matters in licensing. The risk is that a real gap gets shut down along with the drift. Families who need language help may stay unseen. The team member may stop raising problems. Low tolerance for drift works best when real gaps still have a way in."
+        },
+        {
+          "text": "Let each reviewer add the questions they think matter, as long as every review is finished on time.",
+          "verdict": "Partly there",
+          "feedback": "This values your team's knowledge, which helps. The risk is that results become uneven, and uneven reviews are hard to defend. Providers may be treated differently. It would go further to agree on one added question for everyone. Then send the gap up for a formal fix."
+        },
+        {
+          "text": "With your manager's approval, add one language access question for everyone, document it, and send the gap up for a formal fix.",
+          "verdict": "A strong choice",
+          "feedback": "This works because you hold the standard and still act on a real gap. Everyone uses the same questions, so reviews stay fair and consistent. Documenting the change keeps it visible. Sending it up means the checklist itself improves, and the team member sees that raising issues makes a difference."
+        }
+      ]
+    },
+    "data-research": {
+      "situation": "A colleague finds an error in a data report your team published last week. The numbers for one region are off, and a community partner has already quoted them. A senior leader wants an updated report out within two days. You lead the two analysts who built it.",
+      "question": "How do you lead the fix?",
+      "options": [
+        {
+          "text": "Assign clear tasks and a firm timeline for the fix, then hold a review where both analysts shape a new check.",
+          "verdict": "A strong choice",
+          "feedback": "This works because a public error needs speed and clarity, and you provide both. Clear tasks keep the fix on track. The review afterward brings the analysts' knowledge into the solution. They know the data best, so the new check is more likely to catch the next problem."
+        },
+        {
+          "text": "Assign clear tasks, publish the update quickly, and move on to the next project once it is out.",
+          "verdict": "Partly there",
+          "feedback": "This handles the urgent need well. The risk is that the cause stays in place. Without a look back, the same kind of error could happen again. It would go further if you set aside time afterward. The analysts could help design a check that prevents a repeat."
+        },
+        {
+          "text": "Fix the report yourself overnight and require that every future query goes through you before release.",
+          "verdict": "Worth rethinking",
+          "feedback": "This is fast, and it shows ownership. The risk is that you become the single point of failure. Every report now waits for your review. The analysts lose the chance to learn from the error and to grow. Their knowledge of the data is left out of the fix."
+        }
+      ]
+    },
+    "finance-contracts": {
+      "situation": "A vendor prints notices that go to people across the state. A new requirement says notices must be available in accessible formats. You need to amend the contract by the end of the month. The vendor's standard offer covers large print only. Program staff hear from people who need other formats.",
+      "question": "How do you handle the contract amendment?",
+      "options": [
+        {
+          "text": "Ask the vendor which formats they can provide and accept their standard offer so you meet the date.",
+          "verdict": "Partly there",
+          "feedback": "This keeps the date, and it starts a useful conversation. The risk is that large print alone leaves many people out. The requirement is a baseline, not a suggestion. It would go further if you set the full standard clearly and asked program staff which formats people really need."
+        },
+        {
+          "text": "Write the amendment yourself from the standard template and send it without talking to program staff.",
+          "verdict": "Worth rethinking",
+          "feedback": "This is efficient, and the template keeps things consistent. The risk is a contract that meets the rule on paper but misses real needs. Program staff hear what people actually ask for. Without them, the amendment may not cover the formats that matter most."
+        },
+        {
+          "text": "State clearly that the required accessible formats are not optional, and ask program staff which formats people request most.",
+          "verdict": "A strong choice",
+          "feedback": "This works because the standard is firm and the details are grounded in real needs. The vendor knows the requirement is not up for negotiation. Program staff add what people actually ask for. The contract is clear, and it is more likely to work for everyone who gets a notice."
+        }
+      ]
+    },
+    "enterprise-services": {
+      "situation": "You coordinate hiring for several open positions. You notice that interview panels have drifted. Some panels ask their own questions, and some rate candidates on general impressions. A candidate has raised a concern about fairness. The next round of interviews starts in two weeks.",
+      "question": "What do you do before the next round?",
+      "options": [
+        {
+          "text": "Require every panel to use the same structured questions and rating guide, explain why, and gather panel feedback afterward.",
+          "verdict": "A strong choice",
+          "feedback": "This works because fairness in hiring is a firm standard. Structured questions and a shared rating guide reduce bias from general impressions. Explaining why helps panelists see the purpose. Gathering their feedback afterward keeps the questions useful and brings their experience into the next round."
+        },
+        {
+          "text": "Send panels a reminder that the structured questions and rating guide are available if they want them.",
+          "verdict": "Partly there",
+          "feedback": "This steers panels to the tools, which helps. The risk is that use stays optional. Candidates may still be judged on impressions, which can favor people who resemble the panel. It would go further if you made the structured approach required and explained the fairness reason behind it."
+        },
+        {
+          "text": "Write a strict script, require panels to read it word for word, and allow no follow-up questions.",
+          "verdict": "Worth rethinking",
+          "feedback": "This brings consistency, but it goes further than the goal needs. Panelists lose the chance to ask clarifying follow-ups, which can help candidates show their skills. Their experience is left out of the design. The script may look fair on paper and feel rigid in the room."
+        }
+      ]
+    },
+    "admin-support": {
+      "situation": "You are coordinating logistics for a public meeting next week. Four colleagues are helping. People have asked for an interpreter and for materials in large print. One colleague has organized meetings like this many times. The last meeting had gaps, and the manager has asked you to take charge.",
+      "question": "How do you organize the work?",
+      "options": [
+        {
+          "text": "Assign every task down to the hour, and check each item yourself before anyone moves forward.",
+          "verdict": "Worth rethinking",
+          "feedback": "This gives clear direction, but it may be more than the work needs. Your experienced colleague's knowledge goes unused. Every task now waits on your check, so you become the bottleneck. Colleagues may stop thinking ahead and simply wait for your next instruction."
+        },
+        {
+          "text": "Give each colleague a clear task and deadline, including the interpreter and large print, and ask your experienced colleague what usually gets missed.",
+          "verdict": "A strong choice",
+          "feedback": "This works because clear owners and deadlines close the gaps from last time. Naming the interpreter and large print makes access a firm part of the plan, not an afterthought. Asking your experienced colleague brings in what they know. You keep the clarity and still learn from the team."
+        },
+        {
+          "text": "Share a task list and let colleagues sign up for the tasks they prefer by Friday.",
+          "verdict": "Partly there",
+          "feedback": "This respects people's choices, and some may pick tasks they do well. The risk is that key tasks go unclaimed. The interpreter booking or the large print could slip again. It would go further if you made sure every task has a named owner and a clear deadline."
+        }
+      ]
+    },
+    "all-staff": {
+      "situation": "A colleague is suddenly out for two weeks. Your lead asks you to organize coverage of their work, even though you do not supervise anyone. Four peers will share the load. Some tasks have deadlines this week. People are already busy, and a few have asked you to just tell them what to do.",
+      "question": "How do you organize the coverage?",
+      "options": [
+        {
+          "text": "Post the full list of tasks and let each peer pick the ones they want to cover.",
+          "verdict": "Partly there",
+          "feedback": "This respects your peers, and choice can feel fair. The risk is that urgent tasks go unclaimed, or the same people take on too much. Some peers asked for clear direction. It would go further if you proposed a clear plan and checked it with each person before sharing it."
+        },
+        {
+          "text": "Split the work evenly yourself and send out assignments without talking to anyone first.",
+          "verdict": "Worth rethinking",
+          "feedback": "This is fast, and people did ask for direction. The risk is that an even split is not always a fair split. Some peers may already be stretched, or know certain work better. Without a quick check, the plan may break in practice, and peers may feel handed work without a say."
+        },
+        {
+          "text": "Draft who covers what and by when, explain the deadlines, and check the plan with each peer before sharing it.",
+          "verdict": "A strong choice",
+          "feedback": "This works because you give the clear direction people asked for and still test it against real workloads. Explaining the deadlines shows why the plan matters. A quick check with each peer catches problems early. The plan is clear, and people helped shape it."
+        }
+      ]
+    }
+  },
+  "tomorrow": {
+    "title": "Try this tomorrow",
+    "see": [
+      "Explain the reason behind your next clear instruction"
+    ],
+    "say": "Here is one small thing to try. The next time you give a clear instruction, add one sentence about why it matters. Then ask one question. What might get in the way? You keep the clarity, and you hear what the plan may have missed."
+  },
+  "commitments": [
+    "I will add one sentence explaining why to my next instruction.",
+    "I will ask a frontline colleague what my last plan missed.",
+    "I will compare who I direct closely and who gets more freedom."
+  ],
+  "commitSay": "Look at these three commitments. Each one takes only a few minutes. Pick the one you will actually keep this week. Choose the one that fits the work in front of you, not the one that sounds best.",
+  "closing": "You have spent this time with directive leadership. Here is one idea to carry with you. Clear direction is a tool, not an identity. Pick it up when time is short or a standard is not up for debate. Then put it down, and invite others in on how the work gets done. Thank you for the care you bring to DHS and to the people we serve."
+}

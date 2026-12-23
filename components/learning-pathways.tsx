@@ -11,7 +11,7 @@ export function LearningPathways({ family }: { family?: string | null }) {
     })}
     <ul className="cards learning-cards">{pathsForFamily(family).map(path => <li className="card" key={path.id}>
       <h3><Link href={learningHref({ family, task: path.id })}>{path.title}</Link></h3>
-      <p>{path.summary}</p><span className="meta">{path.steps.length} courses and a guided practice</span>
+      <p>{path.summary}</p><span className="meta">Courses and a guided practice</span>
     </li>)}</ul>
     {family ? <p><Link href={byUnit({ dsd: "/learn?view=task#tasks", dhs: "/learn#tasks" })}>Explore tasks across all roles</Link></p> : null}
   </section>;

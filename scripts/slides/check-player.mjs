@@ -49,15 +49,14 @@ const fileUrl = pathToFileURL(work).href;
 const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
 
 const slides = course.sections.flatMap(section => section.slides);
-// The player says where a slide is in its section: "Slide 3 of 16", with the section named under the slide.
+// The player names a slide's section under it and shows no slide numbers or counts (owner decision 2026-12-23).
 const placeOf = slide => {
   const section = course.sections.find(entry => entry.slides.includes(slide));
   return { section, n: section.slides.indexOf(slide) + 1, of: section.slides.length };
 };
-const slideCount = slide => (course.sections.length > 1 ? `Slide ${placeOf(slide).n} of ${placeOf(slide).of}` : `Slide ${slides.indexOf(slide) + 1} of ${slides.length}`);
 const welcomeBack = slide => (course.sections.length > 1
-  ? `Welcome back. Continue in ${placeOf(slide).section.title}, at slide ${placeOf(slide).n}: ${slide.title}.`
-  : `Welcome back. Continue at slide ${slides.indexOf(slide) + 1}, ${slide.title}.`);
+  ? `Welcome back. Continue in ${placeOf(slide).section.title}, at ${slide.title}.`
+  : `Welcome back. Continue at ${slide.title}.`);
 const main = slides.filter(slide => !slide.extra);
 const at = id => slides.findIndex(slide => slide.id === id);
 let checks = 0;
@@ -112,7 +111,7 @@ async function keyboardWalk(page, view, where) {
     await view.locator(`.stage[data-slide="${slide.id}"]`).waitFor();
     const now = await focused(view);
     same([now?.id, now?.tag, now?.text], ["slide-title", "h1", slide.title], `${where}: slide ${n + 1} opens with the focus on its heading`);
-    same(await view.locator("#slide-count").innerText(), slideCount(slide), `${where}: slide ${n + 1} says where it is in its section`);
+    same(await view.locator("#slide-count").count(), 0, `${where}: slide ${n + 1} shows no slide number`);
     if (course.sections.length > 1) same(await view.locator("#player-section").innerText(), placeOf(slide).section.title, `${where}: slide ${n + 1} names its section`);
     for (const id of ["previous", "next", "open-contents"]) {
       ok(await view.locator(`#${id}`).isVisible() && !(await view.locator(`#${id}`).isDisabled()), `${where}: slide ${n + 1}: ${id} can be used`);
@@ -247,22 +246,9 @@ async function readingChecks(width, address) {
     same(await page.locator(".player-tools > *").evaluateAll(nodes => new Set(nodes.filter(node => node.getClientRects().length).map(node => Math.round(node.getBoundingClientRect().y))).size), 1, `${narrow}px: what can be opened at any time stands in one row`);
   }
   await page.setViewportSize({ width, height: 800 });
-  if (width <= 560) {
-    const under = words => page.locator(".under").evaluate((node, words) => {
-      const name = node.querySelector("#player-section"), kept = name.textContent, { paddingLeft, paddingRight } = getComputedStyle(node);
-      name.textContent = words;
-      const [box, count] = [name, node.querySelector("#slide-count")].map(one => one.getBoundingClientRect());
-      name.textContent = kept;
-      return [Math.abs(box.width - (node.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight))) < 1 ? "the whole line" : "part of it", count.top < box.bottom ? "number beside it" : "number under it"];
-    }, words);
-    same([await under("Lesson 12: Step 6: Accountability, Communication, and Evaluation"), await under("Data")], [["the whole line", "number under it"], ["part of it", "number beside it"]], `${width}px: under the slide a long section name has the whole line, and a short one shares it with the slide's number`);
-  }
   await page.locator("#open-contents").click();
-  const apart = await page.locator("#contents .contents-item").evaluateAll(items => items.filter(item => {
-    const [number, name] = [...item.children].map(part => part.getClientRects()[0]);
-    return Math.abs(number.top - name.top) > 2 || name.left < number.right;
-  }).map(item => item.textContent));
-  same(apart, [], `${width}px: in Contents every slide's name starts beside its number`);
+  const numbered = await page.locator("#contents .contents-item").evaluateAll(items => items.filter(item => /^\s*\d+\./.test(item.textContent)).map(item => item.textContent));
+  same(numbered, [], `${width}px: Contents lists slide names without numbers`);
   await page.keyboard.press("Escape");
   for (const [n, slide] of slides.entries()) {
     await page.locator(`.stage[data-slide="${slide.id}"]`).waitFor();
