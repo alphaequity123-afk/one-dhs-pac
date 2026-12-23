@@ -36,6 +36,11 @@ async function walk(name, viewport, each) {
   };
   await page.locator("#slide-title").waitFor();
   await press(["Begin without sound", "Begin"]);
+  // What the learner has chosen so far, as a button's conditions read it. Each course and each screen tries another choice.
+  const chosen = Object.fromEntries((course.values ?? []).map(value => [value.id, value.start]));
+  const holds = test => test === undefined || (test.all ? test.all.every(holds) : test.any ? test.any.some(holds) : test.is === "equal" ? chosen[test.value] === test.to : test.is === "not-equal" ? chosen[test.value] !== test.to : true);
+  const panelOf = button => button.when.filter(rule => holds(rule.onlyIf)).flatMap(rule => rule.then).find(act => act.do === "show-panel")?.panel;
+  const push = of => page.evaluate(id => { const at = document.querySelector(`[data-object="${id}"]`); (at.matches("button") ? at : at.querySelector("button")).click(); }, of);
   for (const [n, slide] of slides.entries()) {
     await page.waitForFunction(title => document.activeElement?.id === "slide-title" && document.activeElement.textContent.trim().replace(/\s+/g, " ") === title.replace(/\s+/g, " "), slide.title).catch(() => found.push(`${name}: slide ${n + 1} "${slide.title}" does not open with the focus on its title`));
     await page.waitForFunction(() => [...document.images].every(image => image.complete), null, { timeout: 8000 }).catch(() => found.push(`${name}: slide ${n + 1}: a picture did not load`));
@@ -90,9 +95,9 @@ async function walk(name, viewport, each) {
     if (name === "wide") for (const button of slide.objects.filter(object => object.kind === "button")) {
       let opens = button;
       while (opens) {
-        const id = opens.when.flatMap(rule => rule.then).find(act => act.do === "show-panel")?.panel, panel = slide.panels.find(entry => entry.id === id);
+        const id = panelOf(opens), panel = slide.panels.find(entry => entry.id === id);
         if (!panel) break;
-        await page.evaluate(of => { const at = document.querySelector(`[data-object="${of}"]`); (at.matches("button") ? at : at.querySelector("button")).click(); }, opens.id);
+        await push(opens.id);
         await page.locator(`.panel[data-panel="${id}"]`).waitFor({ state: "visible" }).catch(() => found.push(`${name}: slide ${n + 1} "${slide.title}": "${panel.name}" does not open`));
         for (const problem of await problems()) found.push(`${name}: slide ${n + 1} "${slide.title}", "${panel.name}": ${problem}`);
         panels.push(await page.locator(".stage").screenshot({ type: "jpeg", quality: 55 }));
@@ -101,7 +106,12 @@ async function walk(name, viewport, each) {
       await page.keyboard.press("Escape");
     }
     await each?.(page, n);
-    await press(["next"]);
+    // Where a slide asks for a choice that later slides use, one is made: its button also moves on.
+    const choices = slide.objects.filter(object => object.kind === "button" && object.when.some(rule => rule.then.some(act => act.do === "set-value")));
+    if (!choices.length) { await press(["next"]); continue; }
+    const pick = choices[([...slug].reduce((sum, letter) => sum * 3 + letter.charCodeAt(0), 0) + (name === "wide" ? 0 : 5)) % choices.length];
+    for (const act of pick.when.flatMap(rule => rule.then)) if (act.do === "set-value") chosen[act.value] = act.to;
+    await push(pick.id);
   }
   await page.locator("h1", { hasText: "You have reached the end" }).waitFor();
   await context.close();
