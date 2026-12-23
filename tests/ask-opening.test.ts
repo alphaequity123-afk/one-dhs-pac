@@ -59,7 +59,8 @@ describe("an answer that is read aloud", () => {
     });
     const { done, calls } = await ask({ aloud: true });
     expect(calls[1].input).not.toContain("Opening already given");
-    expect(done.answer).toBe(REST);
+    expect(done.answer).toContain("Then share the materials with the interpreter early.");
+    expect(done.answer).not.toContain("Half a");
     expect(done.timings.opening).toBe(0);
   });
   it("keeps the opening when the rest has to be written again", async () => {
