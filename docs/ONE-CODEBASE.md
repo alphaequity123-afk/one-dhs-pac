@@ -185,3 +185,53 @@ Left out, for the owner to decide: the 11-30 "Typography everywhere, no exceptio
 every other style, so it would change the 12-03 approved landing and leadership pages; the round header tool sizing
 went with it. One DSD's A/B copy also removed some explanatory sentences on the project-practice page; `main`'s
 sentences ("participation is voluntary", "an illustrative example", owner review of changes) were kept.
+
+## 7. One line again (2026-12-23)
+
+The two release branches drifted apart after section 2 was written. This branch brings them back to one: it starts from
+`release/one-dsd-2027` at `c2dfd021` and adds what `release/one-dhs-2027` at `fa4a7046` does differently. Nothing was
+chosen or improved on the way: built with `PAC_UNIT=dsd` it is the first, built with `PAC_UNIT=dhs` it is the second.
+
+**Where a difference lives**
+
+| Kind | Where |
+|---|---|
+| Wording, links and small behavior | `byUnit({ dsd: …, dhs: … })` or `unitId()` from `lib/unit.ts`, at the place it applies. Browser code gets the same answer through `NEXT_PUBLIC_PAC_UNIT`. |
+| The compact pages | One shared `lib/essentials/content.ts` and `render.ts`; each difference is a `byUnit` in place. |
+| A page or handler only One DSD has | Its file is named `page.dsd.tsx` or `route.dsd.ts`. `next.config.ts` leaves that ending out when One DHS is built (`pageExtensions`), so the address does not exist there. |
+| A public file only One DSD serves | It stays in `public/` and is listed in `scripts/units/public.mjs`. The build leaves it out of One DHS's served folder. |
+| A public file One DHS has in its own version, or alone | `public-dhs/`, at the same path as under `public/`. The build copies it over the shared file for One DHS. |
+| A browser script One DHS has in its own version | `browser/dhs/<area>/`, compiled into `public-dhs/<area>/`. Today only the toolkit player. |
+| A source-link repair only One DSD applies | `"unit": "dsd"` on the entry in `data/editorial/external-link-repairs.json`. |
+
+To make something shared, delete the difference: remove the `byUnit`, the `.dsd` ending, the line in
+`scripts/units/public.mjs` or the file in `public-dhs/`.
+
+`next dev` serves `public/` as it is, so it shows One DSD's toolkit player and films even with `PAC_UNIT=dhs`. To see
+One DHS's, build it and run `node .next/standalone/server.js`.
+
+**Checks.** The release gate runs the type check, every test, the build and the staging once for each application. Tests
+that describe one application set or read their unit. `node scripts/one-codebase/compare-lines.mjs` makes each
+application's choices in every source file, compares the result with the release it replaces, and compares every served
+public file byte for byte. It prints what is left for a person to read.
+
+**Pointing the two Railway services at this branch**
+
+1. Note the active deployment and the branch of each service (`web` for One DHS, `dsd-web` for One DSD).
+2. Check the variable `PAC_UNIT` on each service: `dhs` on `web` (unset also means One DHS) and `dsd` on `dsd-web`. It
+   must be there before the build, because the build decides which pages and files are included.
+3. In each service's Settings, under Source, change only the branch. Keep the start command, the pre-deploy command and
+   every other variable.
+4. Deploy `web` first. It is the one that runs `npm run deploy:prepare`. The catalog it loads is the same as before, and
+   this branch adds no migration.
+5. Look at `web`: Home, `/learn/equity-toolkit` (lessons play, and the course is the one with One DHS's recordings),
+   `/community-briefs`, `/areas`. `/learn/community-stories` and `/learn/equity-in-practice/course` say page not found, as today.
+6. Deploy `dsd-web` and look at Home, `/learn/equity-toolkit` (the Rise course), `/learn/community-stories`,
+   `/learn/equity-in-practice/course` and Ask.
+
+**Pointing back.** Change the service's branch back to `release/one-dhs-2027` or `release/one-dsd-2027`, or redeploy the
+deployment noted in step 1. Each service goes back on its own, and nothing in the database needs undoing. Keep both release
+branches, unchanged, until the shared branch has served both applications for a while. A change made only on the
+shared branch in the meantime is not on them.
+
+From then on, both services watch one branch, so one merge redeploys both.
