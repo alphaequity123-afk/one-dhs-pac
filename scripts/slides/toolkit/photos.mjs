@@ -11,8 +11,8 @@ const WIDE = { shape: 16 / 9, width: 2560, height: 1440 };
 const LARGE = { shape: 16 / 9, width: 3840, height: 2160 };
 
 const lesson = (n, alt, faces, tall) => ({ id: `picphoto${n}`, src: `/equity-toolkit-player/photos/lesson-${n}-2560.webp`, alt, faces, tall, ...LESSON });
-/** The second photograph of a lesson, made for one of its slides. */
-const second = (n, alt, faces, tall) => ({ id: `picphoto${n}b`, src: `/equity-toolkit-player/photos/lesson-${n}-b.webp`, alt, faces, tall, ...WIDE });
+/** A second or third photograph of a lesson, made for one of its slides. */
+const second = (n, alt, faces, tall, letter = "b") => ({ id: `picphoto${n}${letter}`, src: `/equity-toolkit-player/photos/lesson-${n}-${letter}.webp`, alt, faces, tall, ...WIDE });
 /** A photograph from the course's people library: used for what the people in it are doing, never to stand for a group. */
 const people = (name, alt, faces, tall) => ({ id: `picl${name.replaceAll("-", "")}`.slice(0, 16), src: `/equity-toolkit-player/people/${name}.webp`, alt, faces, tall, ...LARGE });
 
@@ -38,10 +38,14 @@ export const PHOTOS = {
   "03b": second("03", "A call-taker with a headset explains the work to a colleague at a desk.", [0.05, 0.42], 0.32),
   "04b": second("04", "Two people talk over tea at a kitchen table during a home visit.", [0.13, 0.46], 0.72),
   "05b": second("05", "Two colleagues sort cards into groups on a big table.", [0.04, 0.36], 0.34),
+  "05c": second("05", "A man listens to a young woman who has a tablet in front of her.", [0.02, 0.48], 0.73, "c"),
   "06b": second("06", "An older woman talks with two people in a community room in the evening.", [0.05, 0.46], 0.37),
+  "06c": second("06", "A man makes a point with both hands while two people listen at an evening meeting.", [0.05, 0.42], 0.54, "c"),
   "07b": second("07", "Two people talk while they wait at a bus stop in winter.", [0.08, 0.6], 0.65),
+  "08b": second("08", "Two colleagues go over a one-page draft at a desk.", [0.11, 0.48], 0.34),
   "09b": second("09", "Three colleagues sort notes into columns on a wall.", [0.03, 0.5], 0.735),
   "10b": second("10", "Two colleagues talk over coffee by a library window.", [0.12, 0.41], 0.38),
+  "10c": second("10", "A man in headphones and a colleague talk while he works at a laptop.", [0.06, 0.42], 0.73, "c"),
   "11b": second("11", "Two colleagues work through one page of a plan at a table.", [0.06, 0.45], 0.73),
   "12b": second("12", "A staff member talks with two people on a sofa in their living room.", [0, 0.42], 0.43),
   "13b": second("13", "A staff member makes a call while a visitor points to a letter.", [0.04, 0.41], 0.72),
