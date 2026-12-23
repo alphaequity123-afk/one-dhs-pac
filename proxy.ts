@@ -52,9 +52,10 @@ async function route(request: NextRequest) {
       return NextResponse.rewrite(next, { request: { headers } });
     }
   }
-  // Compact visitor pages have no hydration bundle. Leave query-based workflows,
-  // owner tools, and the agency app untouched. ?full=1 always opens the long page.
-  const compact = process.env.PAC_ESSENTIALS !== "off" && unitId() === "dsd" && (request.method === "GET" || request.method === "HEAD")
+  // Compact visitor pages have no hydration bundle. Leave query-based workflows
+  // and owner tools untouched. ?full=1 always opens the long page. Each application
+  // has its own addresses for these pages (lib/essentials/content.ts).
+  const compact = process.env.PAC_ESSENTIALS !== "off" && (request.method === "GET" || request.method === "HEAD")
     && !request.nextUrl.search
     ? viewOf(request.nextUrl.pathname) : undefined;
   if (compact) {
@@ -79,7 +80,7 @@ async function route(request: NextRequest) {
       response.cookies.set("__session", kept.toString(), { path: "/", sameSite: "lax", maxAge: 31536000 });
       return response;
     }
-    if (!welcomed && !(unitId() === "dsd" && request.nextUrl.searchParams.has("full")) && request.headers.get("accept")?.includes("text/html")) {
+    if (!welcomed && !request.nextUrl.searchParams.has("full") && request.headers.get("accept")?.includes("text/html")) {
       return NextResponse.redirect(new URL("/welcome", publicBase(request)), 307);
     }
   }

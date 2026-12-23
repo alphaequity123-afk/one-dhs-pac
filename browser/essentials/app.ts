@@ -118,7 +118,8 @@
   const known = new Map(
     all("#results a").map((a): [string | null, string | null] => [a.getAttribute("href"), a.textContent]),
   );
-  const legacyKey = "dsd-essentials-saved-v1";
+  // Both applications load this script; the page says which one it is (lib/essentials/render.ts).
+  const legacyKey = (document.body.dataset.program === "dhs" ? "dhs" : "dsd") + "-essentials-saved-v1";
   const preview = document.body.hasAttribute("data-preview");
   const key = preview ? "dsd-essentials-preview-saved-v2" : legacyKey;
   // In the first portable review, "/" meant Inside DSD. Keep saved links
