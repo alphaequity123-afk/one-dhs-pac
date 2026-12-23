@@ -8,6 +8,9 @@
 .step h2 { margin: 0 0 .4rem; font-size: 1.25rem; }
 .step p { margin: 0 0 .5rem; }
 .step ul { margin: .5rem 0 0; padding-left: 1.25rem; list-style: disc; }
+/* Contacts are shown as cards, so they need no bullets. */
+.step ul:has(> li > p) { padding-left: 0; list-style: none; }
+.step ul:has(> li > p) > li { list-style: none; }
 .step li { margin-bottom: .6rem; }
 .step li p { margin: .1rem 0 0; }
 .step a { overflow-wrap: anywhere; }

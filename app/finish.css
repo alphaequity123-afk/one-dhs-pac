@@ -33,6 +33,10 @@ html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8
 html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .main-menu a[aria-current] { border-bottom-color: #a2dc51; font-weight: 700; }
 html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .nav:not(.is-open) { display: none !important; }
 html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .nav ul { max-width: var(--r-site) !important; margin-inline: auto !important; padding-inline: 24px !important; box-sizing: border-box !important; }
+/* The logo and the buttons share the menu's left and right edges. */
+@media screen and (min-width: 601px) {
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .brand-row { max-width: var(--r-site); padding-inline: 24px; }
+}
 @media screen and (max-width: 850px) {
   html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .main-menu ul { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 .35rem; }
   html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .main-menu li { justify-content: center; }
