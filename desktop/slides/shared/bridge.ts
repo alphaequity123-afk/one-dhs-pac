@@ -12,11 +12,13 @@
  * A course file crosses the bridge as its text (the text lib/slides/draft.ts gives with fileText); the page checks it
  * against the slide format, and the main process checks its shape and size, and that it is the course it is kept as.
  * A call that fails says why in plain words, and nothing is kept.
+ *
+ * Imports here name their files, so the end-to-end run can load this file with Node as it is.
  */
-import type { BridgeEvent, FolderNote, Granted, MoveOffer, Trouble as FolderTrouble } from "../../shared/bridge";
+import type { BridgeEvent, FolderNote, Granted, MoveOffer, Trouble as FolderTrouble } from "../../shared/bridge.ts";
 
 export type { BridgeEvent, FolderNote, Granted, MoveOffer };
-export { CHUNK, FULL } from "../../shared/bridge";
+export { CHUNK, FULL } from "../../shared/bridge.ts";
 
 /** The name a file an author added has in its course's folder: the SHA-256 of its bytes, a dot and its ending. */
 export const SLIDE_FILE = /^[a-f0-9]{64}\.(?:webp|jpg|png|avif|mp3|m4a|vtt|pdf|docx|xlsx|pptx)$/;
