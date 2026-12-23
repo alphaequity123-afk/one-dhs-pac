@@ -47,6 +47,7 @@ import { readingVersions } from "@/lib/depth/versions";
 import { withoutResearchNotes } from "@/lib/kb/research-notes";
 import { withoutRetiredLabels } from "@/lib/kb/retired-labels";
 import { NextSteps } from "@/components/next-steps";
+import { CourseChoice } from "@/components/course-choice";
 import { hcbsPageHref } from "@/lib/hcbs/pages";
 import { applicationHref } from "@/lib/ask/application-evidence";
 
@@ -176,6 +177,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     </p>
     <PageBand title={resource.title} lead={intro.lead.trim() === resource.title.trim() ? "" : intro.lead} image={hero?.src ?? null}>{intro.rest ? <p className="reading">{intro.rest}</p> : null}</PageBand>
     <NextSteps slug={resource.slug} />
+    <CourseChoice slug={resource.slug} />
     {resource.kind === "course" ? <CoursePodcast slug={resource.slug} title={resource.title} /> : null}
     {resource.slug === "dc-t23-writing-a-team-agreement" && <AgreementSlips unit={currentUnit().id} />}
     {resource.slug === "dc-t14-welcoming-new-team-members" && <NewcomerConversations unit={currentUnit().id} />}
