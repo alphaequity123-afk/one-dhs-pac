@@ -20,6 +20,7 @@ how progress is kept. The plan for the whole course platform is in [COURSE-PLATF
 | The player | `browser/slide-player/` (`app.ts`, `engine.ts`, `media.ts`, `saving.ts`, `wording.ts`) and `public/slide-player/style.css` |
 | The page, the web copy and the SCORM package | `scripts/slides/page.ts` |
 | Turning a slide-by-slide script into a course | `lib/slides/import-script.ts` (the importer, which reads no file), `scripts/slides/import-script.ts` (the command line, which reads lesson files and finds recordings in `public/`) |
+| An editable PowerPoint file to import into Articulate Storyline, with captions beside it | `python3 scripts/slides/storyline-pptx.py <course.slides.json> <out.pptx>` |
 | The example course and the courses the checks refuse | `tests/fixtures/slides/` |
 | Tests | `tests/slides-*.test.ts` |
 | The player in a browser: keyboard, reading view, axe, narration, SCORM | `node scripts/slides/check-player.mjs` |
