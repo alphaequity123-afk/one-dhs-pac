@@ -89,15 +89,28 @@ describe("The builder's style sheet", () => {
   });
 
   it("changes its layout by the size of the text, so large text gets the narrow layout", () => {
-    const queries = [...withoutComments(css).matchAll(/@media\s*([^{]+)\{/g)].map(match => match[1].trim());
-    expect(queries).toEqual(["(max-width: 50em)", "(max-width: 48rem)", "(min-width: 60em)", "(min-width: 60em)", "(max-width: 43.75em)", "(min-width: 68.76em) and (min-height: 34em)", "(max-width: 68.75em)", "(prefers-reduced-motion: reduce)"]);
+    const queries = [...withoutComments(css).matchAll(/@(?:media|container)\s*([^{]+)\{/g)].map(match => match[1].trim());
+    const sizes = queries.flatMap(query => [...query.matchAll(/(?:width|height): ([\d.]+)([a-z]+)/g)]);
+    expect(sizes.length).toBeGreaterThan(12);
+    expect(sizes.filter(([, , unit]) => unit !== "em" && unit !== "rem").map(([whole]) => whole)).toEqual([]);
+    // Side by side from 58em (928 pixels at the usual text size), one under the other below it, and no width between.
+    expect(queries).toContain("(min-width: 58em) and (min-height: 28em)");
+    expect(queries).toContain("(max-width: 57.99em)");
+    expect(queries.at(-1)).toBe("(prefers-reduced-motion: reduce)");
   });
 
   it("fills the window only where the builder has the window to itself, never on a website's page", () => {
-    const filling = /@media \(min-width: 68\.76em\) and \(min-height: 34em\) \{([\s\S]*?)\n\}/.exec(withoutComments(css))?.[1] ?? "";
-    const selectors = rules(filling).flatMap(rule => rule.selectors);
-    expect(selectors.length).toBeGreaterThan(5);
-    expect(selectors.filter(selector => !selector.startsWith(".sb-app"))).toEqual([]);
+    const filling = [...withoutComments(css).matchAll(/@media ([^{]*min-height: 28em[^{]*) \{([\s\S]*?)\n\}/g)];
+    // The editor and the preview, and each again for a small window.
+    expect(filling.length).toBe(4);
+    for (const [, query, block] of filling) {
+      const selectors = rules(block).flatMap(rule => rule.selectors);
+      expect(selectors.length, query).toBeGreaterThan(2);
+      expect(selectors.filter(selector => !selector.startsWith(".sb-app")), query).toEqual([]);
+    }
+    // Nothing else is given the window's height.
+    const tall = rules(css).filter(rule => /(?:^|[\s;{])(?:min-)?height: 100vh/.test(rule.body)).flatMap(rule => rule.selectors);
+    expect(tall.filter(selector => !selector.startsWith(".sb-app"))).toEqual([]);
   });
 
   it("keeps the words only screen readers hear inside what scrolls, so they never make the page longer", () => {

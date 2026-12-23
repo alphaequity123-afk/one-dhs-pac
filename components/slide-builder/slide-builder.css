@@ -17,6 +17,7 @@
   --sb-press: 0 1px 2px rgb(11 42 74 / 12%), 0 9px 18px -10px rgb(11 42 74 / 50%);
   --sb-inset: inset 0 1px 2px rgb(11 42 74 / 6%);
   --sb-gutter: clamp(8px, 2vw, 24px);
+  --sb-held: 0; /* 1 where a part's height is the window's to give (read by preview.tsx). */
   color: var(--sb-ink); font-family: "Google Sans Flex", "Segoe UI", system-ui, sans-serif; font-size: 1rem; line-height: 1.55; letter-spacing: 0;
   font-optical-sizing: auto; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; -webkit-text-size-adjust: 100%; tab-size: 4;
 }
