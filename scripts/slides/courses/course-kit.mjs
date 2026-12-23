@@ -298,7 +298,7 @@ export class SlideCourse {
     writeFileSync(path, `${JSON.stringify(file, null, 1)}\n`);
 
     const slides = sections.flatMap(section => section.slides);
-    const said = tidy(slides.flatMap(s => [s.title, s.narration.script, ...s.panels.map(panel => panel.narration?.script ?? ""), ...s.panels.map(panel => panel.heading), ...s.objects.map(o => o.label ?? ""), ...s.objects.flatMap(o => o.paragraphs?.map(p => p.runs.map(run => run.text).join("")) ?? []), ...s.objects.flatMap(o => (o.kind === "question" ? (o.question.choices?.map(choice => choice.feedback ?? "") ?? o.question.items.map(item => item.text)) : []))]).join(" "));
+    const said = tidy(slides.flatMap(s => [s.title, s.narration.script, ...s.panels.map(panel => panel.narration?.script ?? panel.objects.flatMap(o => o.paragraphs?.map(p => p.runs.map(run => run.text).join("")) ?? []).join(" ")), ...s.panels.map(panel => panel.heading), ...s.objects.map(o => o.label ?? ""), ...s.objects.flatMap(o => o.paragraphs?.map(p => p.runs.map(run => run.text).join("")) ?? []), ...s.objects.flatMap(o => (o.kind === "question" ? (o.question.choices?.map(choice => choice.feedback ?? "") ?? o.question.items.map(item => item.text)) : []))]).join(" "));
     const missing = expected.filter(text => !said.includes(tidy(set(text))));
     const found = runChecks(file.course), kinds = {};
     for (const item of found) kinds[item.kind] = (kinds[item.kind] ?? 0) + 1;

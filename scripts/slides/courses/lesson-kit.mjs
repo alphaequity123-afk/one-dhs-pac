@@ -16,11 +16,10 @@ const altFor = (p, w, h) => (viewOf(p, w, h).shown >= 0.9 ? undefined : ["A meet
 const wide = (label, size = 28) => Math.max(220, Math.ceil(textWidth(set(label), size, 700)) + 96);
 const head = text => ({ style: "body", runs: [{ text: set(text), strong: true }] });
 const plain = text => ({ style: "body", runs: [{ text: set(text) }] });
-const wordsOf = list => list.map(p => p.runs.map(run => run.text).join("")).join("\n\n");
 
 /** Texts on as many pages as they need at a size that reads well. A page breaks between paragraphs, or between sentences in a long one. */
 function pagesOf(parts) {
-  const room = more => PANEL.h - 100 - (more ? NEXT + 32 : 24);
+  const room = more => PANEL.h - 108 - (more ? NEXT + 32 : 24);
   const pages = [];
   let page = [];
   const fits = (list, more) => setHeight(list, SIZE, INSIDE) <= room(more);
@@ -57,12 +56,12 @@ export class LessonCourse extends SlideCourse {
     for (let i = pages.length - 1; i >= 0; i--) {
       const name = pages.length > 1 ? `${heading} (${i + 1} of ${pages.length})` : heading, onward = then;
       const panel = d.panel(set(name), set(name), PANEL, () => {
-        d.text("Words", box(PANEL.x + 32, PANEL.y + 88, INSIDE, PANEL.h - 100 - (onward ? NEXT + 32 : 24)), pages[i], { size: SIZE });
+        const h = PANEL.h - 108 - (onward ? NEXT + 32 : 24), size = pages.length > 1 ? SIZE : [36, 34, 32, 30, SIZE].find(step => setHeight(pages[i], step, INSIDE) <= h);
+        d.text("Words", box(PANEL.x + 32, PANEL.y + 96, INSIDE, h), pages[i], { size });
         // Each button says where it goes, so no two on a slide read alike.
         const label = `${heading}, page ${i + 2}`, w = wide(label, 28);
         if (onward) d.button("Next page", box(PANEL.x + PANEL.w - 32 - w, PANEL.y + PANEL.h - NEXT - 24, w, NEXT), set(label), onward, "primary");
       });
-      panel.narration = { script: wordsOf(pages[i]) };
       then = [{ do: "show-panel", panel: panel.id }];
       made.unshift(panel);
     }
@@ -71,7 +70,7 @@ export class LessonCourse extends SlideCourse {
     return made[0].id;
   }
   more(d, at, heading, parts, style = "secondary") {
-    if (parts?.length) d.button("Learn more", box(at.x, at.y, 220, 68), "Learn more", [{ do: "show-panel", panel: this.layers(d, heading, parts) }], style);
+    if (parts?.length) d.button("Learn more", box(at.x, at.y, 300, 68), "Learn more", [{ do: "show-panel", panel: this.layers(d, heading, parts) }], style);
   }
 
   /**
