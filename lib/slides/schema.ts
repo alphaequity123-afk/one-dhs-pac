@@ -20,6 +20,12 @@ import { splitSentences } from "./captions.ts";
 
 export const FORMAT = "slide-course";
 export const VERSION = 1;
+/**
+ * The largest number a slide can have. A learner's saved progress keeps one bit for each number ever given out, and a
+ * SCORM 1.2 learning system has to keep only 4,096 characters of it (browser/slide-player/saving.ts): at this bound
+ * the viewed slides take 1,684 characters, which leaves room for the marks and the recording places.
+ */
+export const MOST_SLIDE_NUMBER = 9_999;
 
 const id = z.string().regex(ID_PATTERN, "Use an id of 8 to 16 small letters and numbers that starts with a letter.");
 /** Words: any text with at least one visible character. Never trimmed, so what is saved is what was typed. */
@@ -178,7 +184,7 @@ export const panel = z.strictObject({
 export const slide = z.strictObject({
   id,
   /** Permanent and unique, below the course's nextNumber: the slide's place in saved progress. */
-  number: z.int().min(1),
+  number: z.int().min(1).max(MOST_SLIDE_NUMBER, `A slide number is at most ${MOST_SLIDE_NUMBER.toLocaleString("en-US")}, so that a learner's saved progress fits in every learning system.`),
   /** The slide's h1, its Contents entry and part of the window title. */
   title: words(120),
   design: z.enum(DESIGN_IDS),
@@ -240,7 +246,7 @@ const courseFields = z.strictObject({
   cover: z.strictObject({ media: id, alt: words(300).optional() }).optional(),
   look: z.literal(LOOK_ID),
   resume: z.enum(["offer", "start-over"]),
-  nextNumber: z.int().min(2),
+  nextNumber: z.int().min(2).max(MOST_SLIDE_NUMBER + 1, `A course gives out at most ${MOST_SLIDE_NUMBER.toLocaleString("en-US")} slide numbers, so its next number is at most ${(MOST_SLIDE_NUMBER + 1).toLocaleString("en-US")}.`),
   values: z.array(value),
   sections: z.array(section).min(1, "A course needs at least one section."),
   downloads: z.array(z.strictObject({ id, title: words(120), media: id })),

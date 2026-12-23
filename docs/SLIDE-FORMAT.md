@@ -61,7 +61,7 @@ Every object in the format is strict: a field the format does not have is an err
 | `cover` | Optional picture for the start slide: `media`, and `alt` when the media item's own description does not fit. |
 | `look` | `"dhs-1"`, the one look (navy, green title bars, the DSD sans font). |
 | `resume` | `"offer"` (the start slide offers to continue where the learner stopped) or `"start-over"`. |
-| `nextNumber` | The next permanent slide number to give out. Every slide's number is below it. |
+| `nextNumber` | The next permanent slide number to give out. Every slide's number is below it. At most 10,000: a slide number is at most 9,999, so a learner's saved progress fits in every learning system. |
 | `values` | The course's values (see "Values"). |
 | `sections` | At least one section. |
 | `downloads` | Files offered under More: `id`, `title`, `media`. |
