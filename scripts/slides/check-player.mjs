@@ -16,6 +16,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, extname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { apply, newCourse } from "../../lib/slides/draft.ts";
 import { packagedCourse, playerEntries, readSlideFile, writeEntries } from "./page.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -1125,6 +1126,45 @@ async function practiceLookChecks(address) {
   await goTo(page, "slidecard1");
   await goTo(page, "slidesort1");
   ok(await size(".q-item-text") > 29.9 && await onStage(), `three short statements are set at ${Math.round(await size(".q-item-text"))} units`);
+
+  // Practice as the builder adds it to a slide of another design, with its starter words: it fits, before and after
+  // checking, and what says that it is optional keeps clear of the question.
+  const blank = apply(newCourse("New"), { do: "add-slide", design: "blank" }).course;
+  // At this size a group's column needs more room than on a slide of 1280, and leaves its statements less.
+  await page.setViewportSize({ width: 1500, height: 1000 });
+  for (const kind of ["choose-one", "true-false", "choose-all", "sort"]) {
+    const added = apply(blank, { do: "add-object", slide: blank.sections[0].slides[1].id, kind }).course.sections[0].slides[1].objects[0];
+    await page.evaluate(object => {
+      const slide = window.SLIDE_COURSE.sections.flatMap(section => section.slides).find(slide => slide.id === "slidehow01");
+      slide.objects = [...slide.objects.filter(entry => entry.kind === "title"), object];
+      slide.order = slide.objects.map(entry => entry.id);
+    }, added);
+    await goTo(page, "slidecard1");
+    await goTo(page, "slidehow01");
+    ok(await onStage(), `a new ${kind} question fits its box`);
+    const [[label], [prompt]] = await places([".q-label", ".q-prompt"]);
+    ok(label.y + label.h <= prompt.y || prompt.x - label.x - label.w >= 16, `a new ${kind} question: "Optional practice" keeps clear of the question`);
+    for (const row of await page.locator(kind === "sort" ? ".q-item" : ".q-choices").all()) await row.locator("input").last().click();
+    await page.locator(".q-check").click();
+    await page.waitForTimeout(100);
+    ok(await onStage() && await page.locator("[data-verdict]").count() > 0, `a new ${kind} question fits after checking too`);
+    if (kind === "sort") await noViolations(page, "slide view: a new sorting question");
+  }
+  // Words that fit in a tall window can be too many in a low one, where buttons keep their size: the slide then opens as
+  // words, as it does for a learner who arrives in that window.
+  await page.evaluate(({ question, ...object }) => {
+    const slide = window.SLIDE_COURSE.sections.flatMap(section => section.slides).find(slide => slide.id === "slidehow01");
+    const prompt = "Which of these is the best first thing to do when a new colleague asks for help with the form on the first day and nobody else is there to answer them?";
+    slide.objects = [...slide.objects.filter(entry => entry.kind === "title"), { ...object, question: { ...question, prompt } }];
+    slide.order = slide.objects.map(entry => entry.id);
+  }, apply(blank, { do: "add-object", slide: blank.sections[0].slides[1].id, kind: "choose-one" }).course.sections[0].slides[1].objects[0]);
+  await goTo(page, "slidecard1");
+  await goTo(page, "slidehow01");
+  await page.waitForTimeout(100);
+  ok(await onStage(), "a long question fits a tall window");
+  await page.setViewportSize({ width: 1500, height: 560 });
+  await page.waitForTimeout(300);
+  ok(!(await onStage()) && !(await page.locator("#open-contents").isHidden()), "when the window gets too low for it, the slide opens as words");
   await context.close();
 
   // The same practice where the slide is read as a column: the same colours, and a card still turns in its own place.
@@ -1225,6 +1265,20 @@ async function overflowChecks(address) {
   const { context, page, problems } = await open();
   await page.goto(address);
   await begin(page);
+  // A panel is the size it is given, its line included: a picture or a field that fills it brings no scroll bar.
+  const home = slides.find(slide => slide.panels.some(panel => panel.id === "l3panel001"));
+  const area = await page.evaluate(id => {
+    const [panel] = window.SLIDE_COURSE.sections.flatMap(section => section.slides).find(slide => slide.id === id).panels;
+    panel.objects[0].box = { ...panel.area };
+    return panel.area;
+  }, home.id);
+  await goTo(page, home.id);
+  await page.locator("[data-object=l3openpnl1]").click();
+  const filled = await page.locator("[data-panel=l3panel001]").evaluate(node => {
+    const box = node.querySelector("[data-object]").getBoundingClientRect(), stage = node.closest(".stage").getBoundingClientRect(), unit = stage.width / 1280;
+    return { more: [node.scrollWidth - node.clientWidth, node.scrollHeight - node.clientHeight], at: [(box.x - stage.x) / unit, (box.y - stage.y) / unit, box.width / unit, box.height / unit].map(Math.round) };
+  });
+  same(filled, { more: [0, 0], at: [area.x, area.y, area.w, area.h] }, "an object that fills its panel is where the course puts it, and leaves the panel nothing to scroll");
   const long = "These words are far too many for the box they were given, so the slide is read as a column instead. ".repeat(12);
   // The card's words are only a little too long: they would still end inside the slide, but not inside their card.
   await page.evaluate(({ words, back }) => {

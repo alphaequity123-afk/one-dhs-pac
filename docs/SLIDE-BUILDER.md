@@ -244,8 +244,12 @@ the course still fits the format; otherwise nothing changes and the owner is tol
     hidden at start, duplicate, delete. A picture is one the course has, or one chosen from a file on the spot. So is
     the document of a "Download button": the button is named after it ("Download Planning sheet (Word)"), and choosing
     a file keeps it in the course, offers it under More and puts the button on the slide in one step of Undo.
+    A new object takes the first free place: where its kind starts, else to the right, further down, further up. It
+    keeps clear of what the author added, of the title, of the slide's own words and of the panels that open over them
+    (`freePlace` in `lib/slides/draft.ts`). In a panel it stays inside the margins and under the heading. Cards and
+    questions take the place of the words a design starts with, unless the author did anything with those.
   - Panels: the base slide and each panel or dialog: show while editing, name, heading, kind, area, "Opened by" (an
-    existing button or a new one), delete.
+    existing button or a new one, which carries the panel's heading and is as wide as those words), delete.
   - Reading order: automatic or custom, Move up and Move down, Skip, each picture's description in place, and numbers
     on the canvas, which can stay there in the other tabs.
   - Narration, for the slide and each panel: the script (exactly what the recording says; learners read it as the

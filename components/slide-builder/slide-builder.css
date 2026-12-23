@@ -397,7 +397,6 @@ div.sb-card { border: 1px solid #b5c9a6; border-radius: 8px; background: linear-
 .sb-guide { position: absolute; pointer-events: none; background: #c0007a; }
 .sb-guide-x { top: 0; bottom: 0; width: 1px; }
 .sb-guide-y { left: 0; right: 0; height: 1px; }
-.sb-panel-area { position: absolute; border: 2px dashed #003865; pointer-events: none; }
 /* The place a design keeps for a picture, until one is there: for the author alone, never in the slide learners see. The
    slide shows through it, as does an object dragged across it, and only its button takes the mouse. */
 .sb-picture-place { position: absolute; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 8px; border: 2px dashed var(--sb-navy); background: rgb(224 234 243 / 74%); color: var(--sb-navy); font-weight: 600; text-align: center; pointer-events: none; }

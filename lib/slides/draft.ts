@@ -22,7 +22,7 @@ import { DESIGNS, openPicturePlace, type DesignId, type Placeholder, type Placeh
 import { BUILT_IN_VALUES, collectIds, newId } from "./ids.ts";
 import { parseMarks, valueMarks, writeMarks } from "./inline.ts";
 import type { ValueNames } from "./restyle.ts";
-import { LOOK_ID, MIN_BUTTON_UNITS, STAGE, type SlideBackground, BACKGROUND } from "./look.ts";
+import { LOOK_ID, MIN_BUTTON_UNITS, STAGE, TEXT_UNITS, type SlideBackground, BACKGROUND } from "./look.ts";
 import { openSlideFile } from "./migrate.ts";
 import { automaticOrder, type MediaLookup } from "./reading-order.ts";
 import { downloadName, startOf, testsOf, valueByName, valueName, valueUses, type Branch, type Match, type Scalar } from "./rules.ts";
@@ -131,7 +131,7 @@ export type Change =
   | { do: "delete-objects"; slide: string; objects: string[] }
   | { do: "duplicate-objects"; slide: string; objects: string[] }
   | { do: "restack"; slide: string; object: string; to: "forward" | "back" }
-  | { do: "edit-object"; slide: string; object: string; patch: ObjectPatch; field?: string }
+  | { do: "edit-object"; slide: string; object: string; patch: ObjectPatch }
   /** All the words of a text or of a shape, a line for each paragraph or list row. A shape given none has no words. */
   | { do: "set-words"; slide: string; object: string; text: string }
   /** How the lines of a text or of a shape are drawn: every line, or the one at `line`. */
@@ -439,6 +439,17 @@ function placeholderObject(design: DesignId, role: PlaceholderRole, fresh: () =>
   return null;
 }
 
+/** What something says, whatever the order of its fields. */
+const inOrder = (value: unknown): string => JSON.stringify(value, (_key, entry) => (
+  entry && typeof entry === "object" && !Array.isArray(entry) ? Object.fromEntries(Object.entries(entry).sort(([a], [b]) => (a < b ? -1 : 1))) : entry));
+
+/** Whether an object is a design's own words, still just as the design made them, and nothing on the slide uses it. */
+function untouched(object: SlideObject, slide: Slide): object is Extract<SlideObject, { kind: "text" | "shape" }> {
+  if ((object.kind !== "text" && object.kind !== "shape") || !object.role) return false;
+  return inOrder(object) === inOrder(placeholderObject(slide.design, object.role, () => object.id))
+    && !everyObject(slide).some(other => other !== object && inOrder(other).includes(object.id));
+}
+
 /** The fields a shape has and a text does not: they go when a design takes a slide's words off a field of colour. */
 const SHAPE_ONLY = ["shape", "fill", "outline", "stroke", "dashed", "direction", "description"] as const;
 
@@ -574,15 +585,106 @@ function dropSilentPlays(slide: Slide): void {
 
 const everyObject = (slide: Slide) => [...slide.objects, ...slide.panels.flatMap(panel => panel.objects)];
 
-/** A place for a new object that does not sit exactly on another one: down and right in steps of 24. */
-function freePlace(box: Box, others: SlideObject[], area: Box): Box {
-  const next = { ...box };
-  for (let tries = 0; tries < 12 && others.some(other => other.box.x === next.x && other.box.y === next.y); tries++) {
-    next.x += 24; next.y += 24;
+/** The space between a new object and its neighbours, and inside a panel's edges. */
+const GAP = 24;
+
+/** The lines some words take where `most` letters fit on one. */
+function linesOf(text: string, most: number): number {
+  let lines = 1, used = 0;
+  for (const word of text.split(/\s+/)) {
+    if (used && used + 1 + word.length > most) { lines++; used = 0; }
+    used += word.length + (used ? 1 : 0);
   }
-  next.x = Math.min(Math.max(next.x, area.x), area.x + area.w - next.w);
-  next.y = Math.min(Math.max(next.y, area.y), area.y + area.h - next.h);
-  return next;
+  return lines;
+}
+
+/**
+ * Where new objects go: inside the slide's margins, or inside a panel's edges and under its heading. The heading
+ * stands beside Close, 43 units a line. Two lines are always kept for it, so one written later has them too.
+ */
+function roomIn(panel: Panel | null): Box {
+  if (!panel) return { x: 80, y: 32, w: 1120, h: 656 };
+  const { x, y, w, h } = panel.area, least = MIN_BUTTON_UNITS + 2 * GAP;
+  if (w < least || h < least) return { ...panel.area };
+  const lines = Math.max(2, linesOf(panel.heading, Math.floor((w - 192) / 20)));
+  const top = Math.min(Math.ceil((20 + lines * 43 + 14) / 8) * 8, h - GAP - MIN_BUTTON_UNITS);
+  return { x: x + GAP, y: y + top, w: w - 2 * GAP, h: h - top - GAP };
+}
+
+/** A button as wide as its words, and taller when they need more than one line. */
+function buttonSize(label: string, most: number): { w: number; h: number } {
+  const w = Math.min(most, Math.max(320, Math.ceil((label.length * 16 + 56) / 8) * 8));
+  return { w, h: 72 + 40 * (Math.max(1, Math.ceil(label.length * 16 / Math.max(16, w - 56))) - 1) };
+}
+
+const within = (box: Box, outer: Box) => box.x >= outer.x && box.y >= outer.y && box.x + box.w <= outer.x + outer.w && box.y + box.h <= outer.y + outer.h;
+const meet = (a: Box, b: Box, gap: number) => a.x < b.x + b.w + gap && b.x < a.x + a.w + gap && a.y < b.y + b.h + gap && b.y < a.y + a.h + gap;
+
+/**
+ * The part of its box that an object's words take, with a little to spare: rows with lines between them share the
+ * whole height, words on a field and a single ruled row stand in the middle, and other words start at the top.
+ * It is as wide as the box, or, when `snug`, as the longest of them.
+ */
+function wordsOf(object: Extract<SlideObject, { kind: "text" | "shape" }>, snug = false): Box {
+  const { box, ruled } = object, size = typeof object.size === "number" ? object.size : TEXT_UNITS[object.size ?? "body"], letter = size / 2;
+  const said = (object.paragraphs ?? []).map(entry => entry.runs.map(run => run.text).join("")), most = Math.max(1, Math.floor(box.w / letter));
+  const h = ruled && said.length > 1 ? box.h : Math.min(box.h, said.reduce((sum, line) => sum + linesOf(line, most), 0) * size * 1.4);
+  // Before the words stands a field's inner margin, or a row's mark.
+  const w = snug ? Math.min(box.w, Math.max(0, ...said.map(line => line.length)) * letter + (object.kind === "shape" ? 80 : size)) : box.w;
+  return { x: box.x, y: box.y + (ruled || object.kind === "shape" ? (box.h - h) / 2 : 0), w, h };
+}
+
+/**
+ * Whether a new object can lie on another: on a field of colour, above or below the words of a tall field or of the
+ * design's own text, and, for a button, on a photograph. It keeps off the edges that show.
+ */
+function holds(other: SlideObject, box: Box, button: boolean): boolean {
+  const edge = other.kind === "text" ? 0 : GAP;
+  if (!within({ x: box.x - edge, y: box.y - edge, w: box.w + 2 * edge, h: box.h + 2 * edge }, other.box) || (box.w === other.box.w && box.h === other.box.h)) return false;
+  if (other.kind === "picture") return button;
+  if (other.kind === "shape" && !other.paragraphs) return true;
+  return (other.kind === "shape" || (other.kind === "text" && other.role !== undefined)) && other.box.h >= 2.5 * box.h && !meet(box, wordsOf(other), 8);
+}
+
+/**
+ * The first free place for a new object: where it is asked for, else to the right, then further down, then further up.
+ *
+ * It keeps clear of the slide's objects and of the panels that open over them. When that leaves no place it keeps
+ * clear of less, step by step: beside the design's own words in place of outside their box, then under a panel, then
+ * close to its neighbours, then over the design's words. The title and what the author added are never covered while
+ * any place is left. When none is, it goes down and right in steps, never exactly on another.
+ */
+function freePlace(want: Box, button: boolean, slide: Slide, panel: Panel | null): Box {
+  const objects = panel ? panel.objects : slide.objects, area = areaOf(panel), room = roomIn(panel);
+  const whole = { ...room, y: panel ? room.y : 8, h: area.y + area.h - 8 - (panel ? room.y : 8) };
+  // A panel's Play button is at its foot. A dialog is closed before anything under it is pressed, so it covers nothing.
+  const foot = panel?.narration ? [{ x: area.x, y: area.y + area.h - 86 - GAP / 2, w: 480, h: 86 + GAP / 2 }] : [];
+  const over = panel ? [] : slide.panels.filter(entry => entry.kind === "panel").map(entry => entry.area);
+  const steps = [
+    { room, gap: GAP, over, design: "boxes" }, { room, gap: GAP, over, design: "words" }, { room, gap: GAP, over: [], design: "words" },
+    { room: whole, gap: 8, over: [], design: "words" }, { room, gap: GAP, over: [], design: "nothing" }, { room: whole, gap: 8, over: [], design: "nothing" },
+  ] as const;
+  for (const step of steps) {
+    const covers = (box: Box, other: SlideObject) => {
+      if (other.role !== undefined && other.kind !== "title" && step.design !== "boxes") {
+        if (step.design === "nothing") return false;
+        if (other.kind === "text" || other.kind === "shape") return meet(box, wordsOf(other, true), step.gap);
+      }
+      return meet(box, other.box, step.gap) && !holds(other, box, button);
+    };
+    const free = (y: number): Box | null => {
+      for (let x = want.x; x <= step.room.x + step.room.w - want.w; x += 8) {
+        const box = { ...want, x, y };
+        if (![...foot, ...step.over].some(part => meet(box, part, 0)) && !objects.some(other => covers(box, other))) return box;
+      }
+      return null;
+    };
+    for (let y = want.y; y <= step.room.y + step.room.h - want.h; y += 8) { const box = free(y); if (box) return box; }
+    for (let y = want.y - 8; y >= step.room.y; y -= 8) { const box = free(y); if (box) return box; }
+  }
+  const next = { ...want };
+  for (let tries = 0; tries < 12 && objects.some(other => other.box.x === next.x && other.box.y === next.y); tries++) { next.x += GAP; next.y += GAP; }
+  return { ...next, x: Math.min(next.x, area.x + area.w - next.w), y: Math.min(next.y, area.y + area.h - next.h) };
 }
 
 /** A box of the given size placed within an area, as near its top left as the default asks. */
@@ -609,13 +711,15 @@ function offer(course: SlideCourse, item: MediaItem | undefined, fresh: () => st
   course.downloads = [...course.downloads, { id: fresh(), title: mediaName(item).slice(0, 120), media: item.id }];
 }
 
-/** What each new object starts as, before its id and box. */
-function starterObject(kind: AddKind, course: SlideCourse, slide: Slide, panel: Panel | null, mediaId: string | undefined, fresh: () => string, box?: Box): SlideObject {
-  const area = areaOf(panel);
-  const inset = panel ? { x: area.x + 24, y: area.y + 88 } : { x: 80, y: 184 };
+/** What each new object starts as. `asked` is the box or the button's words, when the change brings its own. */
+function starterObject(kind: AddKind, course: SlideCourse, slide: Slide, panel: Panel | null, mediaId: string | undefined, fresh: () => string, asked: { box?: Box; label?: string } = {}): SlideObject {
+  const { box } = asked, room = roomIn(panel);
+  // On the slide, objects start under the title bar; buttons sit near the foot, and at a panel's foot.
+  const inset = { x: room.x, y: panel ? room.y : 184 }, most = { w: room.w, h: panel ? room.h : 504 };
   const count = (k: SlideObject["kind"]) => everyObject(slide).filter(object => object.kind === k).length + 1;
   const name = (k: SlideObject["kind"]) => `${KIND_NAMES[k]} ${count(k)}`;
-  const place = (want: Box) => box ?? freePlace(boxIn(panel ? { ...area, y: area.y + 72, h: area.h - 72 } : area, want), panel ? panel.objects : slide.objects, area);
+  const place = (want: Box) => box ?? freePlace(boxIn(room, want), kind === "button" || kind === "download", slide, panel);
+  const atFoot = (label: string) => { const size = buttonSize(label, most.w); return place({ x: inset.x, y: (panel ? room.y + room.h : 632) - size.h, ...size }); };
   switch (kind) {
     case "title": {
       if (panel) refuse(WORDS.refused.titleInPanel);
@@ -627,20 +731,20 @@ function starterObject(kind: AddKind, course: SlideCourse, slide: Slide, panel: 
       return { kind: "text", id: fresh(), name: name("text"), box: place({ ...inset, w: 560, h: 160 }), paragraphs: [{ style: "body", runs: [{ text: WORDS.starter.text }] }] };
     case "shape":
       return { kind: "shape", id: fresh(), name: name("shape"), box: place({ ...inset, w: 320, h: 176 }), shape: "rectangle", fill: "light" };
-    case "button":
-      return { kind: "button", id: fresh(), name: name("button"), box: place({ x: inset.x, y: panel ? area.y + area.h - 96 : 560, w: 320, h: 72 }), label: WORDS.starter.button, style: "primary", when: [] };
+    case "button": {
+      const label = asked.label ?? WORDS.starter.button;
+      return { kind: "button", id: fresh(), name: name("button"), box: atFoot(label), label, style: "primary", when: [] };
+    }
     case "download": {
       const file = course.downloads.find(entry => entry.media === mediaId) ?? refuse(WORDS.refused.document);
-      // As wide as its words. A title too long for one line is left to the slide's own words.
-      const most = Math.min(1120, area.w - 48), wide = (words: string) => Math.max(320, Math.ceil((words.length * 16 + 56) / 8) * 8);
-      const whole = WORDS.starter.download(downloadName(course, file.id)!), kind = DOCUMENT_NAMES[course.media.find(entry => entry.id === mediaId)!.type];
-      const label = whole.length <= 80 && wide(whole) <= most ? whole : WORDS.starter.download(kind ? `(${kind})` : "").trim();
-      const box = place({ x: inset.x, y: panel ? area.y + area.h - 96 : 560, w: Math.min(most, wide(label)), h: 72 });
-      return { kind: "button", id: fresh(), name: name("button"), box, label, style: "primary", when: [{ then: [{ do: "download", file: file.id }] }] };
+      // A title too long for one line is left to the slide's own words.
+      const whole = WORDS.starter.download(downloadName(course, file.id)!), type = DOCUMENT_NAMES[course.media.find(entry => entry.id === mediaId)!.type];
+      const label = whole.length <= 80 && buttonSize(whole, most.w).h === 72 ? whole : WORDS.starter.download(type ? `(${type})` : "").trim();
+      return { kind: "button", id: fresh(), name: name("button"), box: atFoot(label), label, style: "primary", when: [{ then: [{ do: "download", file: file.id }] }] };
     }
     case "cards":
       return {
-        kind: "cards", id: fresh(), name: name("cards"), box: place({ ...inset, w: Math.min(1120, area.w - 48), h: 448 }),
+        kind: "cards", id: fresh(), name: name("cards"), box: place({ ...inset, w: most.w, h: 448 }),
         cards: [1, 2].map(n => ({ id: fresh(), ...WORDS.starter.card(n) })),
       };
     case "choose-one": case "true-false": case "choose-all": case "sort": {
@@ -648,15 +752,18 @@ function starterObject(kind: AddKind, course: SlideCourse, slide: Slide, panel: 
       const question = starterQuestion(kind, fresh);
       const named = `${KIND_NAMES.question} ${count("question")}`;
       if (placeholder && !box) return { kind: "question", id: fresh(), name: placeholder.name, role: placeholder.role, box: { ...placeholder.box }, question };
-      return { kind: "question", id: fresh(), name: named, box: place({ ...inset, w: Math.min(1120, area.w - 48), h: Math.min(480, area.h - (panel ? 96 : 184)) }), question };
+      // A sorting question has a row for each statement and its feedback, and needs all the room under the title.
+      return { kind: "question", id: fresh(), name: named, box: place({ ...inset, w: most.w, h: kind === "sort" ? 544 : 480 }), question };
     }
     case "picture": {
       const item = course.media.find(entry => entry.id === mediaId);
       if (!item || item.kind !== "picture") return refuse(WORDS.refused.notFound);
       const placeholder = !panel && openPicturePlace(slide);
       if (placeholder && !box) return { kind: "picture", id: fresh(), name: placeholder.name, role: placeholder.role, box: { ...placeholder.box }, media: item.id, fit: "fill" };
-      const w = 480, h = item.width && item.height ? Math.max(8, Math.round(480 * item.height / item.width / 8) * 8) : 320;
-      return { kind: "picture", id: fresh(), name: name("picture"), box: place({ ...inset, w, h: Math.min(h, area.h - (panel ? 96 : 0)) }), media: item.id, fit: "fit" };
+      // Its own shape, as large as there is room for up to 480 across.
+      const { width, height } = item.width && item.height ? { width: item.width, height: item.height } : { width: 480, height: 320 };
+      const scale = Math.min(480 / width, most.w / width, most.h / height), units = (size: number) => Math.max(8, Math.round(size * scale / 8) * 8);
+      return { kind: "picture", id: fresh(), name: name("picture"), box: place({ ...inset, w: units(width), h: units(height) }), media: item.id, fit: "fit" };
     }
   }
 }
@@ -841,11 +948,15 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
       return onSlide(course, change.slide, (slide, next) => {
         const panel = change.panel ? slide.panels.find(entry => entry.id === change.panel) ?? refuse(WORDS.refused.notFound) : null;
         if (change.kind === "download") offer(next, next.media.find(entry => entry.id === change.media), fresh);
-        const object = starterObject(change.kind, next, slide, panel, change.media, fresh, change.box);
+        // Cards and questions fill a slide. The words its design started with give way to them, unless the author did anything with them.
+        const waiting = !panel && (change.kind === "cards" || change.kind in QUESTION_KIND_NAMES) ? slide.objects.filter(entry => untouched(entry, slide)) : [];
+        const object = starterObject(change.kind, next, { ...slide, objects: slide.objects.filter(entry => !(waiting as SlideObject[]).includes(entry)) }, panel, change.media, fresh, { box: change.box });
         const problem = boxProblem(object, object.box, panel);
         if (problem) refuse(problem);
+        const covered: SlideObject[] = waiting.filter(entry => meet(object.box, wordsOf(entry, true), 0));
+        slide.objects = slide.objects.filter(entry => !covered.includes(entry));
         (panel ? panel.objects : slide.objects).push(object);
-        return { label: WORDS.done.added(object), select: [object.id], created: object.id };
+        return { label: covered.length ? WORDS.done.addedInPlace(object) : WORDS.done.added(object), select: [object.id], created: object.id };
       });
 
     case "place":
@@ -992,8 +1103,10 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
             default: set(key, value);
           }
         }
-        const field = change.field ?? (patch.name !== undefined ? "name" : patch.cue !== undefined ? WORDS.properties.appearsAt.toLowerCase() : patch.media !== undefined ? WORDS.properties.picture.toLowerCase() : Object.keys(patch)[0]);
-        return patch.name !== undefined && Object.keys(patch).length === 1 ? WORDS.done.renamed(patch.name) : WORDS.done.edited(found.object, field);
+        const changed = Object.keys(patch) as (keyof ObjectPatch)[];
+        if (patch.name !== undefined && changed.length === 1) return WORDS.done.renamed(patch.name);
+        const field = (["name", "cue", "media"] as const).find(key => patch[key] !== undefined) ?? changed[0], said = WORDS.done.fields[field];
+        return typeof said === "string" ? WORDS.done.edited(found.object, said) : WORDS.done.stands(found.object, said[patch[field] ? 0 : 1]);
       });
 
     case "set-words":
@@ -1144,8 +1257,7 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
         if (change.button === null) return WORDS.done.openedBy(panel.name, null);
         let button: SlideObject | undefined;
         if (change.button === "new") {
-          button = starterObject("button", { ...course, media: [] }, slide, null, undefined, fresh);
-          (button as Extract<SlideObject, { kind: "button" }>).label = panel.heading.slice(0, 80);
+          button = starterObject("button", { ...course, media: [] }, slide, null, undefined, fresh, { label: panel.heading.slice(0, 80) });
           slide.objects.push(button);
         } else button = slide.objects.find(object => object.id === change.button);
         if (!button || button.kind !== "button") refuse(WORDS.refused.notFound);

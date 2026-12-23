@@ -260,7 +260,6 @@ export function Canvas(props: CanvasProps) {
         aria-describedby={`${helpId} ${helpId}-keys`} aria-roledescription={WORDS.canvas.label}
         onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onKeyDown={onKeyDown}
         onDoubleClick={() => { if (selection.length === 1) onEnter(); }}>
-        {panel ? <div className="sb-panel-area" style={place(panel.area)} aria-hidden="true" /> : null}
         {selection.map(id => {
           const box = boxOf(id);
           const found = locate(slide, id);

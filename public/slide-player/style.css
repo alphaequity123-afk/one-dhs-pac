@@ -272,6 +272,8 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
    statement and a place in every column. After checking, the places say the verdict themselves. */
 .stage:not(.is-reading) .o-question.is-sort.is-wide::before{inset:0 0 auto;width:auto;height:calc(84 * var(--unit))}
 .stage:not(.is-reading) .is-sort.is-wide .q-legend{top:0;display:flex;align-items:center;width:calc((var(--w) - var(--inset-left) - var(--inset-right) - var(--groups) * (var(--column) + 8) - 24) * var(--unit));height:calc(84 * var(--unit))}
+/* Where no title bar says "Optional practice", the band does: before the question, with a line between them. */
+.stage:not(.is-reading) .is-sort.is-wide .q-label{flex:none;width:min-content;margin:0 calc(20 * var(--unit)) 0 0;padding-right:calc(20 * var(--unit));border-right:calc(2 * var(--unit)) solid rgb(255 255 255 / 55%)}
 .stage:not(.is-reading) .is-sort.is-wide .q-heads{position:absolute;top:0;right:calc((var(--inset-right) + 8) * var(--unit));display:grid;grid-template-columns:repeat(var(--groups),calc(var(--column) * var(--unit)));align-items:center;column-gap:calc(8 * var(--unit));height:calc(84 * var(--unit));color:white;font-size:calc(var(--u-minimum) * var(--unit));font-weight:700;line-height:1.1;text-align:center}
 .stage:not(.is-reading) .is-sort.is-wide .q-items{height:calc((var(--h) - 188) * var(--unit));margin:calc(96 * var(--unit)) calc(var(--inset-right) * var(--unit)) 0 calc(var(--inset-left) * var(--unit));padding:0}
 .stage:not(.is-reading) .is-sort.is-wide .q-item{flex:1 0 auto;display:grid;grid-template:1fr auto auto 1fr / minmax(0,1fr) auto;gap:0 calc(20 * var(--unit));padding:calc(4 * var(--unit)) calc(8 * var(--unit)) calc(4 * var(--unit)) calc(24 * var(--unit))}
@@ -287,7 +289,8 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .stage:not(.is-reading) .is-sort.is-wide :is(.q-cell-name,.q-feedback.is-in-table){position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .stage:not(.is-reading) .is-sort.is-wide .q-actions{bottom:calc(16 * var(--unit))}
 
-/* Panels and dialogs on a slide. */
+/* Panels and dialogs on a slide. Their line lies around the size they are given, so what fills one is where the course
+   puts it and brings no scroll bar. */
 .panel{background:white;color:var(--p-text);border:3px solid var(--sw-navy);border-radius:8px}
 .panel :is(h2,h3,h4){color:var(--p-heading)}
 .panel a{color:var(--p-link)}
@@ -295,7 +298,7 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .panel .button.primary{background:var(--sw-navy);border-color:var(--sw-navy);color:white}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .panel-heading{margin:0;font-size:calc(var(--u-subheading) * var(--unit))}
-.stage:not(.is-reading) .panel{position:absolute;left:calc(var(--x) * var(--unit));top:calc(var(--y) * var(--unit));width:calc(var(--w) * var(--unit));height:calc(var(--h) * var(--unit));margin:0;padding:0;overflow:auto;box-shadow:0 8px 28px rgb(0 25 50 / 35%);z-index:5}
+.stage:not(.is-reading) .panel{position:absolute;left:calc(var(--x) * var(--unit));top:calc(var(--y) * var(--unit));width:calc(var(--w) * var(--unit));height:calc(var(--h) * var(--unit));box-sizing:content-box;margin:-3px;padding:0;overflow:auto;box-shadow:0 8px 28px rgb(0 25 50 / 35%);z-index:5}
 .stage:not(.is-reading) .panel-head{position:absolute;left:calc(24 * var(--unit));right:calc(24 * var(--unit));top:calc(20 * var(--unit))}
 .stage:not(.is-reading) .panel-head .button,.stage:not(.is-reading) .panel-foot .button{font-size:calc(var(--u-minimum) * var(--unit));min-height:max(44px,calc(var(--button-min) * var(--unit)))}
 .stage:not(.is-reading) .panel-foot{position:absolute;left:calc(24 * var(--unit));bottom:calc(20 * var(--unit))}

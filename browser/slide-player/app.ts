@@ -1242,8 +1242,12 @@ function startPlayer(): void {
     const byHeight = Math.floor(room * STAGE_UNITS.width / STAGE_UNITS.height);
     const width = Math.max(Math.min(across, READING_BELOW), Math.min(across, STAGE_MAX, byHeight));
     main.style.setProperty('--stage-px', `${Math.floor(width)}px`);
-    // Words are measured for the slide's size. Where their size on the screen changes, so can the best place to break a line.
-    if (measuredAt.get(stage) !== stage.clientWidth) fitWords(stage, slideNow());
+    // Words are measured for the slide's size. Where their size on the screen changes, so can the best place to break a
+    // line, and whether they all fit.
+    if (measuredAt.get(stage) !== stage.clientWidth) {
+      fitWords(stage, slideNow());
+      window.requestAnimationFrame(checkFit);
+    }
   }
 
   /** Puts the stage in the view it should have now. Returns true when the view changed. */

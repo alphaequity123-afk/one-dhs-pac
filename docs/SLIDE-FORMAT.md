@@ -196,7 +196,8 @@ them into runs and back. The player draws every run as text, never as markup. Li
 ## Panels and dialogs
 
 A panel has `id`, `name`, `kind` (`panel` or `dialog`), `heading` (its `h2`), `area`, `objects` and optional
-`narration`. A button opens it with the `show-panel` action.
+`narration`. A button opens it with the `show-panel` action. Its frame is drawn around the `area`, so an object as
+large as the area fits it exactly.
 
 - A **panel** opens beside the button that opened it. In reading view it sits directly after that button.
 - A **dialog** is modal in slide view: the rest of the page cannot be reached while it is open. In reading view it

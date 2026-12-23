@@ -6,9 +6,10 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  allSlides, apply, fileText, findSlide, HISTORY_LIMIT, locate, mediaName, mediaNames, mediaUse, newCourse, openCourse, record, redo, seal, startHistory, undo,
-  type Applied, type Change,
+  allSlides, apply, fileText, findSlide, HISTORY_LIMIT, locate, mediaName, mediaNames, mediaUse, newCourse, openCourse, PATCH_FIELDS, record, redo, seal, startHistory, undo,
+  type AddKind, type Applied, type Change, type ObjectPatch,
 } from "../lib/slides/draft";
+import { WORDS } from "../lib/slides/builder-words";
 import { resizeFrom, snapMove } from "../lib/slides/layout";
 import { checkSlideCourse, type SlideCourse, type SlideObject } from "../lib/slides/schema";
 import { effectiveOrder } from "../lib/slides/reading-order";
@@ -233,7 +234,7 @@ describe("objects", () => {
   it("edits every field each kind has, and refuses fields a kind does not have", () => {
     const { course, slide, media } = start();
     let next = course;
-    const add = (kind: "text" | "shape" | "button" | "cards" | "picture") => {
+    const add = (kind: Exclude<AddKind, "picture" | "download" | "title"> | "picture") => {
       const result = ok(apply(next, { do: "add-object", slide, kind, media }, options()));
       next = result.course;
       return result.created!;
@@ -321,6 +322,224 @@ describe("panels and reading order", () => {
     expect(findSlide(added.course, slide.id)!.slide.readingOrder).toContain(added.created);
     const back = ok(apply(added.course, { do: "reading-automatic", slide: slide.id }, options()));
     expect(findSlide(back.course, slide.id)!.slide.readingOrder).toBeUndefined();
+  });
+});
+
+describe("what a change to an object is called", () => {
+  const start = apply(newCourse("A course"), { do: "add-slide", design: "blank" });
+  if (!start.ok) throw new Error(start.problem);
+  const slide = start.course.sections[0].slides[1].id;
+  const media = apply(start.course, { do: "add-media", item: { kind: "picture", src: "/images/wide.webp", type: "image/webp", bytes: 40000, width: 1600, height: 1000, alt: "People at a table." } });
+  if (!media.ok) throw new Error(media.problem);
+  /** What the author hears after a change to a new object of this kind. */
+  const said = (kind: AddKind, patch: ObjectPatch) => {
+    const added = apply(media.course, { do: "add-object", slide, kind, ...(kind === "picture" ? { media: media.created } : {}) });
+    if (!added.ok) throw new Error(added.problem);
+    const made = apply(added.course, { do: "edit-object", slide, object: added.created!, patch });
+    if (!made.ok) throw new Error(made.problem);
+    return made.label;
+  };
+
+  it("says how an on-or-off field stands now", () => {
+    expect(said("text", { startHidden: true })).toBe("Text 1: hidden at start");
+    expect(said("text", { startHidden: false })).toBe("Text 1: shows from the start");
+    expect(said("text", { locked: true })).toBe("Text 1: locked");
+    expect(said("text", { locked: false })).toBe("Text 1: unlocked");
+    expect(said("shape", { skip: true })).toBe("Shape 1: skipped by screen readers");
+    expect(said("shape", { skip: false })).toBe("Shape 1: read by screen readers");
+    expect(said("text", { ruled: true })).toBe("Text 1: a line between the rows");
+    expect(said("text", { ruled: false })).toBe("Text 1: no line between the rows");
+    expect(said("text", { marks: "box" })).toBe("Text 1: open boxes before the rows");
+    expect(said("text", { marks: null })).toBe("Text 1: no open boxes before the rows");
+    expect(said("shape", { dashed: true })).toBe("Shape 1: a dashed line");
+    expect(said("shape", { dashed: false })).toBe("Shape 1: a whole line");
+    expect(said("picture", { decorative: true })).toBe("Picture 1: decorative");
+  });
+
+  it("names every other field in the words on the screen", () => {
+    expect(said("text", { size: 40 })).toBe("Text 1: text size changed");
+    expect(said("text", { align: "center" })).toBe("Text 1: alignment changed");
+    expect(said("text", { start: 4 })).toBe("Text 1: first number changed");
+    expect(said("shape", { stroke: 6 })).toBe("Shape 1: thickness of the line changed");
+    expect(said("picture", { alt: "Two people talk." })).toBe("Picture 1: description changed");
+    expect(said("picture", { fit: "fill" })).toBe("Picture 1: how it fills its box changed");
+    expect(said("picture", { focus: "50% 20%" })).toBe("Picture 1: part to keep in view changed");
+    expect(said("cards", { prompt: "Turn each card over." })).toBe("Reveal cards 1: words above the cards changed");
+    expect(said("button", { label: "Go on" })).toBe("Button 1: label changed");
+  });
+
+  it("has words for every field an object can have", () => {
+    for (const [kind, fields] of Object.entries(PATCH_FIELDS)) for (const field of fields) expect(WORDS.done.fields[field], `${kind}: ${field}`).toBeTruthy();
+  });
+});
+
+describe("where a new object goes", () => {
+  type Box = SlideObject["box"];
+  const apart = (a: Box, b: Box) => a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y;
+  const place = ({ x, y, w, h }: Box) => [x, y, w, h];
+  /** A course whose second slide has the design named, and a way to add to it. */
+  function on(design: Extract<Change, { do: "add-slide" }>["design"]) {
+    let course = ok(apply(newCourse("A", options()), { do: "add-slide", design }, options())).course;
+    const slide = course.sections[0].slides[1].id, now = () => findSlide(course, slide)!.slide;
+    const make = (change: Change) => { const result = ok(apply(course, change, options())); course = result.course; return result.created!; };
+    const boxOf = (id: string) => object(course, slide, id).box;
+    const add = (kind: Exclude<AddKind, "picture" | "download" | "title">, panel?: string) => boxOf(make({ do: "add-object", slide, kind, ...(panel ? { panel } : {}) }));
+    const part = (role: string) => now().objects.find(entry => entry.role === role)!.box;
+    const write = (role: string, text: string) => { course = ok(apply(course, { do: "set-words", slide, object: now().objects.find(entry => entry.role === role)!.id, text }, options())).course; };
+    /** A panel, and the button made to open it. */
+    const panel = (kind: "panel" | "dialog", heading?: string) => {
+      const id = make({ do: "add-panel", slide, kind });
+      if (heading) make({ do: "edit-panel", slide, panel: id, heading });
+      return { id, area: now().panels.find(entry => entry.id === id)!.area };
+    };
+    const opener = (id: string) => boxOf(make({ do: "panel-opened-by", slide, panel: id, button: "new" }));
+    return { slide, now, make, boxOf, add, part, write, panel, opener };
+  }
+
+  it("puts each new button beside the last one, then above, and never on it", () => {
+    const { add } = on("title-and-text");
+    expect([add("button"), add("button"), add("button"), add("button")].map(place)).toEqual([[80, 560, 320, 72], [424, 560, 320, 72], [768, 560, 320, 72], [80, 464, 320, 72]]);
+  });
+
+  it("puts new words above and below the slide's own sentence, which stands in the middle", () => {
+    const { add } = on("title-and-text");
+    expect([add("text"), add("text")].map(place)).toEqual([[80, 184, 560, 160], [80, 456, 560, 160]]);
+  });
+
+  it("keeps a button off the slide's own words when the places beside the last one are taken", () => {
+    const { add, panel, opener, part } = on("title-and-text");
+    for (const kind of ["panel", "dialog"] as const) opener(panel(kind).id);
+    const third = add("button"), { y, h } = part("body"), middle = y + h / 2;
+    expect(third.y + third.h <= middle - 28 || third.y >= middle + 28, `${place(third)} and the words at ${middle}`).toBe(true);
+  });
+
+  it("puts a button on the photograph when the rows of a list fill the space beside it", () => {
+    const { slide, make, add, part, write } = on("text-and-photo");
+    const media = make({ do: "add-media", item: { kind: "picture", src: "/images/wide.webp", type: "image/webp", bytes: 40000, width: 1600, height: 1200, alt: "People at a table." } });
+    make({ do: "add-object", slide, kind: "picture", media });
+    write("body", "Ask who is missing.\nAsk who decides.\nAsk who gains.");
+    expect(part("picture")).toEqual({ x: 640, y: 0, w: 640, h: 720 });
+    expect(place(add("button"))).toEqual([664, 560, 320, 72]);
+  });
+
+  it("keeps a button off a caption, a subtitle and the words along the foot of a photograph", () => {
+    for (const [design, role] of [["picture-with-caption", "caption"], ["title", "subtitle"], ["photo-across", "body"], ["opener", "title"], ["opener", "subtitle"]] as const) {
+      const { add, part } = on(design), button = add("button");
+      expect(apart(button, part(role)), `${design}: ${place(button)} and the ${role} ${place(part(role))}`).toBe(true);
+    }
+    // On a practice slide the question takes all the room there is; buttons still keep their distance from one another.
+    const practice = on("practice");
+    expect([practice.add("button"), practice.add("button")].map(place)).toEqual([[80, 560, 320, 72], [424, 560, 320, 72]]);
+    // A field of colour or the slide's own words can hold a button when there is room to spare.
+    for (const design of ["title-and-text", "words-on-navy", "two-halves", "key-point", "text-and-photo", "statement", "summary"] as const) expect(place(on(design).add("button")), design).toEqual([80, 560, 320, 72]);
+  });
+
+  it("never puts anything on the title bar, and uses the room under a set of cards", () => {
+    const { add, part } = on("title-and-text");
+    const cards = add("cards"), button = add("button");
+    expect(place(cards)).toEqual([80, 184, 1120, 448]);
+    expect(place(button)).toEqual([80, 640, 320, 72]);
+    for (let n = 0; n < 6; n++) expect(apart(add("button"), part("title"))).toBe(true);
+  });
+
+  it("puts a photograph or a button beside the slide's own words when they leave no room above or below", () => {
+    const beside = on("title-and-text");
+    const media = beside.make({ do: "add-media", item: { kind: "picture", src: "/images/wide.webp", type: "image/webp", bytes: 40000, width: 1600, height: 1000, alt: "People at a table." } });
+    const picture = beside.boxOf(beside.make({ do: "add-object", slide: beside.slide, kind: "picture", media }));
+    expect([picture.y, picture.w, picture.h]).toEqual([184, 480, 304]);
+    expect(picture.x).toBeGreaterThan(80 + 25 * 17);
+    const rows = on("title-and-text");
+    rows.write("body", "Ask who is missing.\nAsk who decides.\nAsk who gains.");
+    const button = rows.add("button");
+    expect(button.y).toBe(560);
+    expect(button.x).toBeGreaterThan(80 + 40 + 19 * 17);
+    // Under one large sentence there is room.
+    expect(on("statement").add("text").y).toBeGreaterThan(216 + 72);
+  });
+
+  it("gives a new sorting question all the room under the title, which its starter words need", () => {
+    expect(place(on("blank").add("sort"))).toEqual([80, 144, 1120, 544]);
+    expect(place(on("blank").add("choose-one"))).toEqual([80, 184, 1120, 480]);
+  });
+
+  it("gives cards and questions the place of the design's words while those are as the design made them", () => {
+    for (const [design, kind] of [["title-and-text", "cards"], ["title-and-text", "sort"], ["words-on-navy", "choose-one"], ["two-halves", "cards"]] as const) {
+      const { now, add } = on(design);
+      add(kind);
+      expect(now().objects.map(entry => entry.role ?? entry.kind), `${design}: ${kind}`).toEqual(["title", kind === "cards" ? "cards" : "question"]);
+    }
+    const course = ok(apply(newCourse("A", options()), { do: "add-slide", design: "title-and-text" }, options())).course, slide = course.sections[0].slides[1].id;
+    expect(ok(apply(course, { do: "add-object", slide, kind: "cards" }, options())).label).toBe("Added Reveal cards 1 in place of the starter words");
+    // Words beside it stay: buttons and pictures find a free place.
+    expect(ok(apply(course, { do: "add-object", slide, kind: "button" }, options())).label).toBe("Added Button 1");
+  });
+
+  it("keeps the design's words under new cards once the author has done anything with them", () => {
+    const kept = (change: (its: ReturnType<typeof on>, words: string) => void) => {
+      const its = on("title-and-text"), words = its.now().objects.find(entry => entry.role === "body")!.id;
+      change(its, words);
+      its.add("cards");
+      return its.now().objects.some(entry => entry.id === words);
+    };
+    expect(kept(() => undefined)).toBe(false);
+    expect(kept(({ write }) => write("body", "Ask first."))).toBe(true);
+    expect(kept(({ make, slide }, object) => make({ do: "edit-object", slide, object, patch: { startHidden: true } }))).toBe(true);
+    expect(kept(({ make, slide }, object) => make({ do: "place", slide, boxes: { [object]: { x: 80, y: 152, w: 1120, h: 536 } } }))).toBe(true);
+    expect(kept(({ make, slide }, object) => {
+      const button = make({ do: "add-object", slide, kind: "button" });
+      make({ do: "rules", slide, object: button, edit: { op: "add-rule", action: { do: "show", object } } });
+    })).toBe(true);
+  });
+
+  it("puts the button for a second panel where the open first panel does not cover it", () => {
+    const { panel, opener } = on("title-and-text");
+    const first = panel("panel"), one = opener(first.id), second = panel("dialog"), two = opener(second.id), third = panel("panel"), three = opener(third.id);
+    for (const [a, b] of [[one, two], [one, three], [two, three]]) expect(apart(a, b), `${place(a)} and ${place(b)}`).toBe(true);
+    for (const button of [one, two, three]) expect(apart(button, first.area), `${place(button)} and the panel ${place(first.area)}`).toBe(true);
+  });
+
+  it("makes the button for a panel as wide as the panel's heading", () => {
+    const { panel, opener } = on("blank");
+    expect(place(opener(panel("panel").id))).toEqual([80, 560, 320, 72]);
+    expect(opener(panel("panel", "What helps on the first day").id)).toMatchObject({ w: 488, h: 72 });
+    expect(opener(panel("dialog", "How the team decides which of the ideas it heard at the meeting to try out first").id)).toMatchObject({ w: 1120, h: 112 });
+  });
+
+  it("keeps what is added to a panel inside its margins and under its heading", () => {
+    const { panel, add } = on("title-and-text");
+    const { id, area } = panel("panel", "What helps on the first day");
+    expect(place(add("text", id))).toEqual([area.x + 24, area.y + 120, area.w - 48, 160]);
+    expect(place(add("button", id))).toEqual([area.x + 24, area.y + area.h - 96, 320, 72]);
+    // A heading of three lines leaves less room.
+    const long = panel("panel", "What helps a new colleague on the first day"), words = add("text", long.id);
+    expect(words.y - long.area.y).toBeGreaterThanOrEqual(20 + 3 * 43.2);
+    const cards = add("cards", panel("dialog").id);
+    expect(place(cards)).toEqual([264, 240, 752, 336]);
+  });
+
+  it("adds an upright photograph whole, under the slide's title and inside a panel's margins", () => {
+    const { slide, make, boxOf, panel } = on("title-and-text");
+    const media = make({ do: "add-media", item: { kind: "picture", src: "/images/upright.webp", type: "image/webp", bytes: 40000, width: 1200, height: 1600, alt: "A person at a desk." } });
+    expect(place(boxOf(make({ do: "add-object", slide, kind: "picture", media })))).toEqual([648, 184, 376, 504]);
+    const { id, area } = panel("panel");
+    expect(place(boxOf(make({ do: "add-object", slide, panel: id, kind: "picture", media })))).toEqual([area.x + 24, area.y + 120, 256, 336]);
+  });
+
+  it("keeps a button in a panel off the panel's own Play button", () => {
+    const { slide, make, panel, add } = on("title-and-text");
+    const { id, area } = panel("panel");
+    make({ do: "narration", slide, panel: id, script: "One more thing to know." });
+    const button = add("button", id);
+    expect(button.y + button.h).toBeLessThanOrEqual(area.y + area.h - 86);
+  });
+
+  it("still adds when no place is free, and in a panel too small for margins", () => {
+    const { slide, make, panel, add } = on("title-and-text");
+    const boxes = Array.from({ length: 9 }, () => add("text"));
+    expect(new Set(boxes.map(box => `${box.x},${box.y}`)).size).toBe(9);
+    const { id } = panel("panel");
+    make({ do: "edit-panel", slide, panel: id, area: { x: 640, y: 160, w: 96, h: 96 } });
+    expect(place(add("text", id))).toEqual([640, 160, 96, 96]);
   });
 });
 
