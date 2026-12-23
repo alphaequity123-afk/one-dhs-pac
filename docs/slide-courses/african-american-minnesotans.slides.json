@@ -14728,9 +14728,9 @@
         "name": "Words 1",
         "box": {
          "x": 48,
-         "y": 115,
+         "y": 122,
          "w": 1184,
-         "h": 196
+         "h": 182
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -14739,14 +14739,14 @@
           "style": "body",
           "runs": [
            {
-            "text": "4 July is Independence Day, celebrated with awareness of Frederick Douglass’s “What to the Slave Is the Fourth of July?”",
+            "text": "4 July is Independence Day, celebrated with awareness of Frederick Douglass’s “What to the Slave Is the Fourth of July?” (1852), and with cookouts and fireworks.",
             "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 40
+        "size": 36
        },
        {
         "kind": "shape",
@@ -14768,9 +14768,9 @@
         "name": "Words 2",
         "box": {
          "x": 48,
-         "y": 341,
+         "y": 346,
          "w": 1184,
-         "h": 148
+         "h": 139
         },
         "shape": "rectangle",
         "fill": "blue",
@@ -14786,7 +14786,7 @@
          }
         ],
         "role": "second",
-        "size": 40
+        "size": 36
        },
        {
         "kind": "shape",
@@ -14808,9 +14808,9 @@
         "name": "Words 3",
         "box": {
          "x": 48,
-         "y": 568,
+         "y": 570,
          "w": 1184,
-         "h": 100
+         "h": 96
         },
         "shape": "rectangle",
         "fill": "light",
@@ -14825,7 +14825,7 @@
           ]
          }
         ],
-        "size": 40
+        "size": 36
        }
       ],
       "panels": [],
@@ -22713,13 +22713,13 @@
           "style": "body",
           "runs": [
            {
-            "text": "(1981)."
+            "text": "The foundational books begin with W.E.B. Du Bois, The Souls of Black Folk (1903); Frederick Douglass, Narrative of the Life of Frederick Douglass (1845); and Harriet Jacobs, Incidents in the Life of a Slave Girl (1861)."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 44,
+        "size": 40,
         "ruled": true
        },
        {

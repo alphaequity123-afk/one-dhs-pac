@@ -44,7 +44,7 @@ const SHORT = /(?:\b(?:Dr|Mr|Mrs|Ms|Rev|St|Jr|Sr|No|vs|Inc|Gen|Gov|Sen|approx|ca
 export function sentences(text) {
   const out = [];
   let from = 0;
-  for (const match of text.matchAll(/[.?!][”"’')]*\s+(?=[“"‘'(]?[A-Z0-9])/g)) {
+  for (const match of text.matchAll(/[.?!][”"’')]*\s+(?!\(\d)(?=[“"‘'(]?[A-Z0-9])/g)) {
     const end = match.index + match[0].trimEnd().length, part = text.slice(from, end);
     if (SHORT.test(part.replace(/[”"’')]+$/, ""))) continue;
     out.push(part.trim());
