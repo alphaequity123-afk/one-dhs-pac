@@ -63,13 +63,13 @@ export function fuseHits(keyword: SearchHit[], semantic: SearchHit[], limit: num
 
 /** Runs the two halves of the search at the same time, so the keyword half does not wait for the question's vector. */
 async function fusedSearch(db: ReturnType<typeof sql>, keywords: string, vectorPending: Promise<number[] | null>, options: RetrieveOptions) {
-  const half = (words: string, vector: number[] | null) => db<SearchHit[]>`
+  const half = (words: string | null, vector: number[] | null) => db<SearchHit[]>`
     select passage_id, resource_id, score, keyword_rank, semantic_rank
-    from search_passages(${words}, ${vectorLiteral(vector)}::vector, ${CANDIDATES},
+    from search_passages(${words}::text, ${vectorLiteral(vector)}::vector, ${CANDIDATES},
                          ${options.tiers ?? null}::resource_tier[], ${options.collections ?? null}::text[], ${options.family ?? null}::text, null::text[], ${options.area ?? null}::text)`;
   const [byWords, [byMeaning, vector]] = await Promise.all([
     half(keywords, null),
-    vectorPending.then(async found => [found ? await half("", found) : [], found] as const),
+    vectorPending.then(async found => [found ? await half(null, found) : [], found] as const),
   ]);
   return { hits: fuseHits([...byWords], [...byMeaning], options.limit ?? 40), vector };
 }

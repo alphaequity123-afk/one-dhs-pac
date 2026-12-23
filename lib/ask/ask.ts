@@ -268,11 +268,12 @@ export async function ask(question: string, history: Array<{ question: string; a
     enoughFromLibrary: passages.length >= EVIDENCE_COUNT, asksOutside: Boolean(researchTopic) || asksForCurrentOrOutside(question) || asksForOutsideCheck(question),
     ownRules: Boolean(policy) || tribal, attachment: Boolean(options.attachment),
   });
+  // One or two sentences straight from the passages need no long deliberation, which made the first word up to 1.3 seconds later.
   const writeOpening = async (): Promise<string> => {
     const from = Date.now();
     onProgress?.({ type: "stage", stage: "writing" });
     try {
-      const text = splitFollowUps(await respondStream({ model: MODELS.answer(), instructions: ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + WORKING_GROUP_GUIDANCE + leadershipGuidance + guidanceFor() + OPENING_GUIDANCE, input: answerInput(question, evidence, answerHistory, reader) + curriculum + screen, maxOutputTokens: 1200, timeoutMs: 8000, onDelta: delta => shown!({ type: "text", delta }) })).answer;
+      const text = splitFollowUps(await respondStream({ model: MODELS.answer(), instructions: ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + WORKING_GROUP_GUIDANCE + leadershipGuidance + guidanceFor() + OPENING_GUIDANCE, input: answerInput(question, evidence, answerHistory, reader) + curriculum + screen, maxOutputTokens: 1200, timeoutMs: 8000, effort: "none", onDelta: delta => shown!({ type: "text", delta }) })).answer;
       if (text) shown!({ type: "text", delta: "\n\n" });
       timings.opening_ms = Date.now() - from;
       return text;
@@ -390,7 +391,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   mark("answer_ms", t);
   timings.opening = opening ? 1 : 0;
   timings.first_words_ms = firstWords;
-  console.info(JSON.stringify({ event: "ask_first_words", ms: firstWords, search_ms: timings.search_ms, embedding_ms: timings.embedding_ms, retrieval_db_ms: timings.retrieval_db_ms, web_ms: timings.web_ms, opening: timings.opening, answer_ms: timings.answer_ms }));
+  console.info(JSON.stringify({ event: "ask_first_words", ms: firstWords, search_ms: timings.search_ms, embedding_ms: timings.embedding_ms, retrieval_db_ms: timings.retrieval_db_ms, web_ms: timings.web_ms, opening: timings.opening, opening_ms: timings.opening_ms, answer_ms: timings.answer_ms }));
   const split = splitFollowUps(opening ? opening + "\n\n" + draft : draft);
   // Each safeguard is recorded as fired, silent or not applicable, so a guarantee that quietly did not match the
   // wording can be told from one that was not needed.
