@@ -43,6 +43,14 @@ const BY_ENDING: Record<string, { kind: SlideFileKind; type: string }> = {
 const refusedWith = (problem: string): SlideAdded => ({ ok: false, why: "refused", problems: [problem] });
 /** The name the person knows the file by: a document's title, or the file's own name (as the website names an upload). */
 const titleOf = (kind: SlideFileKind, name: string, ending: string) => kind === "document" ? name.replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ").trim().slice(0, 120) || "Document" : name.trim().slice(0, 120) || ending;
+/**
+ * What is written beside a kept file (about/<name>.json), so that listing the files never reads them: its kind, type
+ * and size, a picture's width and height, a recording's length, and the name the person knows it by.
+ */
+export function aboutFile(kind: SlideFileKind, type: string, data: Uint8Array, title?: string): Omit<SlideFile, "src"> {
+  const seconds = kind === "audio" ? audioSeconds(data, type) : null;
+  return { kind, type, bytes: data.length, ...(kind === "picture" ? pictureSize(data, type) : null), ...(seconds ? { seconds } : {}), ...(title ? { title } : {}) };
+}
 const isZip = (data: Uint8Array) => data.length >= 4 && data[0] === 0x50 && data[1] === 0x4b && data[2] === 3 && data[3] === 4;
 
 export type SlideFiles = ReturnType<typeof slideFiles>;
@@ -131,11 +139,7 @@ export function slideFiles(store: SlideFolder, fs: Files = disk, waits: number[]
             // Captions in another form are kept as the form the player reads: those bytes are the ones named and kept.
             data = form.data === bytes ? undefined : form.data;
             const sha = data ? createHash("sha256").update(data).digest("hex") : hash.digest("hex");
-            item = { src: `bucket:${sha}.${form.ext}`, kind: file.kind, type: form.type, bytes: form.data.length };
-            if (file.kind === "picture") Object.assign(item, pictureSize(form.data, form.type) ?? {});
-            const seconds = file.kind === "audio" ? audioSeconds(form.data, form.type) : null;
-            if (seconds) item.seconds = seconds;
-            item.title = titleOf(file.kind, name, file.ext);
+            item = { src: `bucket:${sha}.${form.ext}`, ...aboutFile(file.kind, form.type, form.data, titleOf(file.kind, name, file.ext)) };
           } else item = { src: `bucket:${hash.digest("hex")}.pdf`, kind: "document", type: "application/pdf", bytes: taken, title: titleOf("document", name, "pdf") };
           const file = item.src.slice("bucket:".length);
           if (!SLIDE_FILE.test(file)) { await writing.cancel(); return refusedWith(WORDS.uploads.refusedType); }

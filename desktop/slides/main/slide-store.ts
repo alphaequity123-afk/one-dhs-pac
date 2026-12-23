@@ -17,7 +17,8 @@
  * is the same (main/atomic.ts, main/store.ts): every file is written whole and put in place in one step; changes to
  * one course wait for the one before; a file that cannot be read is never taken for one that is not there; and
  * taking a course away for good writes a mark first, so a stop part-way is finished at the next start and never
- * leaves half a course listed. A copy of a course carries the same mark until all of it is there.
+ * leaves half a course listed. A new course that comes with files (a copy, or a course file that was opened) carries
+ * the same mark until all of it is there.
  *
  * None of these names is one Course Builder writes in its own folder, so neither program can take the other's
  * folder for its own.
@@ -48,6 +49,8 @@ export const namedIn = (words: string): Set<string> => new Set([...words.matchAl
 export const printOfFile = (file: unknown) => printOf(Buffer.from(JSON.stringify(file), "utf8"));
 
 export type SlideFolder = ReturnType<typeof slideFolder>;
+/** Puts the files a new course comes with in its folder, before the course itself is written there. */
+export type Bring = (folder: string) => Promise<void>;
 
 export function slideFolder(root: string, fs: Files = disk, waits: number[] = WAITS, clock: () => number = Date.now) {
   const courses = join(root, SLIDES), publishedRoot = join(root, PUBLISHED);
@@ -90,20 +93,32 @@ export function slideFolder(root: string, fs: Files = disk, waits: number[] = WA
     try { const { bavail, bsize } = await statfs(root); const free = Number(bavail) * Number(bsize); return { free, short: free < LOW_ROOM }; } catch { return { free: Infinity, short: false }; }
   };
   /**
-   * Starts a course as a copy: the files of the course it is made from that it names, then the course itself. The
-   * folder carries the mark of a delete until the course is written, so a stop part-way leaves a folder to clear
-   * away, never a course without its files.
+   * Writes a new course that comes with files: the files, then the course itself. The folder carries the mark of a
+   * delete until the course is written, so a stop part-way leaves a folder to clear away, never a course without its
+   * files; and when any of it fails, the folder goes again.
    */
-  const copyInto = async (record: Stored, from: string) => {
+  const writeWith = async (record: Stored, bring: Bring) => {
+    const folder = of(record.id);
+    try {
+      await writeAtomic(join(folder, REMOVING), REMOVING_WORDS, fs, waits);
+      await bring(folder);
+      await write(record);
+      await unmark(record.id);
+    } catch (error) {
+      await polite(() => fs.rm(folder, { recursive: true, force: true }), waits).catch(() => undefined);
+      throw error;
+    }
+  };
+  /** What a copy of a course comes with: the files of the course it is made from that it names. */
+  const copiesFrom = async (record: Stored, from: string): Promise<Bring> => {
     if (!await kept(from)) throw new Refused("The course to copy is not kept here any more, so no copy was made.");
-    const folder = of(record.id), wanted: { name: string; size: number }[] = [];
+    const wanted: { name: string; size: number }[] = [];
     for (const name of namedIn(JSON.stringify(record.file))) {
       const found = await fs.stat(join(of(from), "files", name)).catch(() => undefined);
       if (found?.isFile()) wanted.push({ name, size: found.size });
     }
     if (wanted.reduce((sum, file) => sum + file.size, 0) > (await room()).free) throw new Refused("There is not enough room on this computer's disk for a copy of this course. Make room on it, then try again.");
-    try {
-      await writeAtomic(join(folder, REMOVING), REMOVING_WORDS, fs, waits);
+    return async folder => {
       for (const { name } of wanted) {
         await fs.mkdir(join(folder, "files"), { recursive: true });
         // COPYFILE_EXCL (1): a file already there is never replaced.
@@ -112,12 +127,7 @@ export function slideFolder(root: string, fs: Files = disk, waits: number[] = WA
         const about = await readIfThere(join(of(from), "about", `${name}.json`), fs, waits);
         if (about) await writeAtomic(join(folder, "about", `${name}.json`), about, fs, waits);
       }
-      await write(record);
-      await unmark(record.id);
-    } catch (error) {
-      await polite(() => fs.rm(folder, { recursive: true, force: true }), waits).catch(() => undefined);
-      throw error;
-    }
+    };
   };
   const versionOf = (value: unknown, id: string, time: number): (SlideKeptVersion & { file: Record<string, unknown> }) | undefined => {
     if (!isObject(value) || value.kind !== "slides-version" || value.course !== id || value.time !== time || !isObject(value.file)) return undefined;
@@ -196,11 +206,14 @@ export function slideFolder(root: string, fs: Files = disk, waits: number[] = WA
     async count(): Promise<number> { const all = await this.list(); return all.courses.length + all.deleted.length; },
     /** The courses the last `list` could not read. */
     unread: async (): Promise<Unread[]> => troubles,
-    /** Keeps a new course. Never over anything: a folder of that id that holds anything at all is somebody's. */
-    start: (checked: Checked, from?: string): Promise<SlideStarted> => inTurn(checked.id, async () => {
+    /**
+     * Keeps a new course. Never over anything: a folder of that id that holds anything at all is somebody's. `from`
+     * is what it comes with: the id of the course it is a copy of, or what puts its files in its folder.
+     */
+    start: (checked: Checked, from?: string | Bring): Promise<SlideStarted> => inTurn(checked.id, async () => {
       if ((await namesIn(of(checked.id), fs)).length) return { started: false, why: "taken" };
       const record = stored(checked, clock());
-      if (from === undefined) await write(record); else await copyInto(record, from);
+      if (from === undefined) await write(record); else await writeWith(record, typeof from === "string" ? await copiesFrom(record, from) : from);
       return { started: true, course: await listed(record), print: printOfFile(record.file) };
     }),
     async open(id: string): Promise<SlideOpened | null> {

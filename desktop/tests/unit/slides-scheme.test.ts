@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { FILE_POLICY, PAGE_POLICY } from "../../main/scheme";
 import { SLIDE_PAGE_POLICY } from "../../slides/main/slide-pages";
 import { locate, mayShow, ORIGIN, policyFor, respond, type Places } from "../../slides/main/scheme";
-import { slideChosenAddress, slideKeptAddress } from "../../slides/shared/bridge";
+import { slideKeptAddress } from "../../slides/shared/bridge";
 import { scratch } from "./help";
 
 // Slide Builder's own address, slide-builder://app/. Everything its page shows is read through this one handler:
@@ -14,19 +14,18 @@ const ID = "abcd1234ef", FILE = `${"a1".repeat(32)}.mp3`, TOKEN = "0123456789abc
 const get = (path: string, headers: Record<string, string> = {}, method = "GET") => ({ url: path.includes("://") ? path : `${ORIGIN}${path}`, method, headers: new Headers(headers) });
 
 describe("an address of Slide Builder", () => {
-  it("names a file of the program, a file kept with a course, or a file the person just chose", () => {
+  it("names a file of the program, or a file kept with a course", () => {
     expect(ORIGIN).toBe("slide-builder://app");
     expect(locate(`${ORIGIN}/`)).toEqual({ kind: "app", file: "index.html" });
     expect(locate(`${ORIGIN}/slide-player/player.js`)).toEqual({ kind: "app", file: "slide-player/player.js" });
     expect(locate(`${ORIGIN}/slide-preview.html?start=slide1&view=reading`)).toEqual({ kind: "app", file: "slide-preview.html" });
     expect(locate(`${ORIGIN}${slideKeptAddress(ID, FILE)}`)).toEqual({ kind: "kept", course: ID, file: FILE });
-    expect(locate(`${ORIGIN}${slideChosenAddress(TOKEN)}`)).toEqual({ kind: "chosen", token: TOKEN });
   });
 
   it("is refused when it is not a name the program gives: no other course's folder, no path, no other program's address", () => {
     const not = (path: string, method = "GET") => { const found = locate(path.includes("://") ? path : `${ORIGIN}${path}`, method); return "status" in found ? found.status : found; };
     // A kept file is the id of a slide course and a name made of a SHA-256 and an ending a slide course takes.
-    for (const path of [`/slide-kept/${ID}`, `/slide-kept/${ID}/${FILE}/more`, `/slide-kept/A/${FILE}`, `/slide-kept/abc/${FILE}`, `/slide-kept/${ID}/notes.txt`, `/slide-kept/${ID}/course.json`, `/slide-kept/${ID}/${"a1".repeat(32)}.html`, `/slide-kept/${ID}/${"a1".repeat(32)}.svg`, `/slide-kept/${ID}/${"A1".repeat(32)}.mp3`, "/slide-kept", `/chosen/${TOKEN}/x`, "/chosen/abc"]) expect(not(path), path).toBe(404);
+    for (const path of [`/slide-kept/${ID}`, `/slide-kept/${ID}/${FILE}/more`, `/slide-kept/A/${FILE}`, `/slide-kept/abc/${FILE}`, `/slide-kept/${ID}/notes.txt`, `/slide-kept/${ID}/course.json`, `/slide-kept/${ID}/${"a1".repeat(32)}.html`, `/slide-kept/${ID}/${"a1".repeat(32)}.svg`, `/slide-kept/${ID}/${"A1".repeat(32)}.mp3`, "/slide-kept"]) expect(not(path), path).toBe(404);
     // Course Builder's kept files are not Slide Builder's to serve.
     expect(not(`/kept/a-course/photo.webp`)).toBe(404);
     // A parent folder, a slash or an empty byte spelled in percent signs is refused before anything is looked for.
@@ -54,7 +53,7 @@ describe("what Slide Builder's address answers", () => {
     writeFileSync(join(app, "slide-player", "player.js"), "// the player");
     writeFileSync(join(files, FILE), "0123456789");
     writeFileSync(join(root, "secret.txt"), "not a file of a course");
-    return { root, app, kept: (course, file) => course === ID ? join(files, file) : undefined, chosen: token => token === TOKEN ? { path: join(root, "secret.txt"), name: "course.slide-course.zip" } : undefined };
+    return { root, app, kept: (course, file) => course === ID ? join(files, file) : undefined };
   };
 
   it("gives a file of the program with the policy of its page: the builder's page, and the stricter one for the two framed pages", async () => {
@@ -93,10 +92,12 @@ describe("what Slide Builder's address answers", () => {
     expect((await respond(get(slideKeptAddress(ID, `${"b2".repeat(32)}.mp3`)), at)).status).toBe(404);
   });
 
-  it("gives a file the person chose once it is asked for by its word, as data only", async () => {
-    const at = places(), chosen = await respond(get(slideChosenAddress(TOKEN)), at);
-    expect([chosen.status, chosen.headers.get("content-security-policy"), chosen.headers.get("content-type")]).toEqual([200, FILE_POLICY, "application/zip"]);
-    expect((await respond(get(slideChosenAddress("f".repeat(32))), at)).status).toBe(404);
+  it("never gives a course file the person chose: the main process reads that one, and the page has no address for it", async () => {
+    // The shell both programs run on hands every address the same places, the chosen files among them. This one asks for none.
+    let asked = 0;
+    const at = { ...places(), chosen: () => { asked++; return { path: join(folder(), "course.slide-course.zip"), name: "course.slide-course.zip" }; } };
+    for (const path of [`/chosen/${TOKEN}`, `/chosen/${TOKEN}/x`, "/chosen/abc"]) expect((await respond(get(path), at)).status, path).toBe(404);
+    expect(asked).toBe(0);
   });
 });
 

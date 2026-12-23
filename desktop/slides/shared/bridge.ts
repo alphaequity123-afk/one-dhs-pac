@@ -26,9 +26,6 @@ export const SLIDE_KEPT = "/slide-kept/";
 export const slideFileOf = (src: string): string | null => { const name = src.startsWith("bucket:") ? src.slice("bucket:".length) : ""; return SLIDE_FILE.test(name) ? name : null; };
 /** The address the page loads a kept file from, to draw a picture or play a recording. Never a place on disk. */
 export const slideKeptAddress = (course: string, file: string): string => `${SLIDE_KEPT}${course}/${file}`;
-/** Where the page reads, once, a course file the person chose from the menu: SLIDE_CHOSEN and the token the "course-file" event carries. */
-export const SLIDE_CHOSEN = "/chosen/";
-export const slideChosenAddress = (token: string): string => `${SLIDE_CHOSEN}${token}`;
 
 /** A slide course as a list shows it: when it last changed, and the number of its latest published version (null when none). */
 export type SlideListed = { id: string; title: string; slides: number; changed: number; published: number | null };
@@ -39,6 +36,16 @@ export type SlideListed = { id: string; title: string; slides: number; changed: 
 export type SlideOpened = { file: string; print: string; changed: number };
 /** "taken": another slide course, listed or not, already has the id the file gives. Nothing was kept: give the course another id. */
 export type SlideStarted = { started: true; course: SlideListed; print: string } | { started: false; why: "taken" };
+/**
+ * What became of opening a course file. Opened, it is a new course of its own: no course kept here is ever put in
+ * another's place. `notes` are sentences to show the person when something the course uses did not come with it, and
+ * empty otherwise. `problem` is a sentence that says why the file was refused. Any of them can quote the file, which
+ * may be a stranger's: show them as text, never as markup.
+ */
+export type SlideFileOpened =
+  | { opened: true; course: SlideListed; notes: string[] }
+  | { opened: false; why: "canceled" }
+  | { opened: false; why: "refused"; problem: string };
 /**
  * What became of keeping a slide course. Only `kept: true` means it is kept; a call that fails says so in plain words
  * and nothing is kept.
@@ -87,6 +94,13 @@ export interface Bridge {
    * a course kept here, the new course also starts with that course's own files (a copy).
    */
   slideStart(file: string, from?: string): Promise<SlideStarted>;
+  /**
+   * Opens a course file (.slide-course.zip, or a course on its own, .slides.json) as a new course: the one the person
+   * chose from the menu, by the `token` of the "course-file" event, which is good once and for five minutes; or, with
+   * no token, the one they choose now in the system's Open window. The main process reads the file and keeps what it
+   * holds. The page never has the file, and is never told where it is.
+   */
+  slideOpenFile(token?: string): Promise<SlideFileOpened>;
   /**
    * Deletes a course. It stays among the deleted ones, with everything it holds, until it is restored; with `forGood`
    * it is taken away completely and cannot be brought back (the page asks the person first). False when no such
@@ -206,7 +220,7 @@ export interface Bridge {
 
 /** The calls, by name: the preload script offers exactly these, and the main process answers exactly these. */
 export const CALLS = [
-  "slideList", "slideUnread", "slideStart", "slideRemove", "slideRestore", "slideOpen", "slidePut", "slideAsideGet", "slideAsidePut", "slideAsideClear",
+  "slideList", "slideUnread", "slideStart", "slideOpenFile", "slideRemove", "slideRestore", "slideOpen", "slidePut", "slideAsideGet", "slideAsidePut", "slideAsideClear",
   "slideKeepVersion", "slideListVersions", "slideGetVersion", "slideRemoveVersion", "slidePublishedList", "slidePublishedGet", "slidePublish",
   "slideAddChosen", "slideAddBegin", "slideAddChunk", "slideAddEnd", "slideAddCancel", "slideFiles", "slideFileRemove", "slideCaptions", "slideChooseSave", "slideChoosePublish",
   "writeBegin", "writeChunk", "writeEnd", "writeCancel",
@@ -223,7 +237,7 @@ export const GLOBAL = "slideBuilderDesktop";
 
 /**
  * What the main process tells the page (BridgeEvent, as Course Builder's): a choice from the menu ("new-course",
- * "where-kept", "about"), a course file chosen there ("course-file", read once at SLIDE_CHOSEN), that the window is
+ * "where-kept", "about"), a course file chosen there ("course-file", whose token slideOpenFile takes), that the window is
  * closing ("closing"), or a plain line to show ("said").
  */
 export type PageBridge = Bridge & { listen(hear: (event: BridgeEvent) => void): () => void };

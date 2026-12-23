@@ -7,7 +7,7 @@ import type { Added } from "@/lib/slides/host";
 import type { SlideCourse } from "@/lib/slides/schema";
 import * as courseBuilder from "../../shared/bridge";
 import { SLIDES } from "../../slides/main/slide-store";
-import { CALLS, CHANNEL, CHUNK, EVENTS, FOLDER_NAME, GLOBAL, SCHEME, SLIDE_CHOSEN, SLIDE_FILE, SLIDE_KEPT, slideChosenAddress, slideFileOf, slideKeptAddress, type SlideAdded } from "../../slides/shared/bridge";
+import { CALLS, CHANNEL, CHUNK, EVENTS, FOLDER_NAME, GLOBAL, SCHEME, SLIDE_FILE, SLIDE_KEPT, slideFileOf, slideKeptAddress, type SlideAdded } from "../../slides/shared/bridge";
 import { scratch } from "./help";
 import { joined, saidBy } from "./slides-joined";
 
@@ -15,7 +15,7 @@ import { joined, saidBy } from "./slides-joined";
 // name in the course, and nothing else: the main process checks every value before it touches the disk.
 const folder = scratch();
 const SLIDE_CALLS = [
-  "slideList", "slideUnread", "slideStart", "slideRemove", "slideRestore", "slideOpen", "slidePut", "slideAsideGet", "slideAsidePut", "slideAsideClear",
+  "slideList", "slideUnread", "slideStart", "slideOpenFile", "slideRemove", "slideRestore", "slideOpen", "slidePut", "slideAsideGet", "slideAsidePut", "slideAsideClear",
   "slideKeepVersion", "slideListVersions", "slideGetVersion", "slideRemoveVersion", "slidePublishedList", "slidePublishedGet", "slidePublish",
   "slideAddChosen", "slideAddBegin", "slideAddChunk", "slideAddEnd", "slideAddCancel", "slideFiles", "slideFileRemove", "slideCaptions", "slideChooseSave", "slideChoosePublish",
 ] as const;
@@ -69,6 +69,7 @@ describe("Slide Builder's calls", () => {
       ["slideKeepVersion", [first.id, { name: 5 }]], ["slideKeepVersion", [first.id, { reason: "because" }]], ["slideKeepVersion", [first.id, { name: "x", path: "/tmp" }]],
       ["slideAddBegin", [first.id, "../Photo.png", 64]], ["slideAddBegin", [first.id, "C:\\Photo.png", 64]], ["slideAddBegin", [first.id, "Photo.png", -1]], ["slideAddBegin", [first.id, "Photo.png", 64, ["video"]]], ["slideAddChosen", [first.id, "picture"]],
       ["slideAddChunk", ["not a writer", new Uint8Array(4)]], ["slideAddEnd", [5]], ["slideFileRemove", [first.id, "../course.json"]], ["slideFileRemove", [first.id, "course.json"]], ["slideCaptions", [first.id, `../${sha}.vtt`]],
+      ["slideOpenFile", ["not a token"]], ["slideOpenFile", ["C:\\meeting.slide-course.zip"]], ["slideOpenFile", ["../meeting.slide-course.zip"]], ["slideOpenFile", [5]], ["slideOpenFile", [null]],
       ["slideChooseSave", ["../meeting.slides.json"]], ["slideChooseSave", ["meeting.exe"]], ["slideChooseSave", ["C:\\meeting-web.zip"]], ["slideChooseSave", ["con.vtt"]], ["slideChoosePublish", [{ id: first.id, title: "T", path: "/tmp" }, false]],
       ["writeBegin", ["/tmp/somewhere"]], ["writeChunk", ["../x", new Uint8Array(4)]], ["openFolder", ["/tmp"]], ["move", ["/tmp", "move"]],
     ];
@@ -280,6 +281,5 @@ describe("the names a slide course's kept files have", () => {
     expect(slideFileOf(`bucket:${sha}.png`)).toBe(`${sha}.png`);
     for (const src of [`${sha}.png`, `bucket:../${sha}.png`, "/site/photo.png", `bucket:${sha}.html`, ""]) expect(slideFileOf(src), src).toBeNull();
     expect(slideKeptAddress("abcd1234ef", `${sha}.png`)).toBe(`${SLIDE_KEPT}abcd1234ef/${sha}.png`);
-    expect(slideChosenAddress("0123456789abcdef0123456789abcdef")).toBe(`${SLIDE_CHOSEN}0123456789abcdef0123456789abcdef`);
   });
 });
