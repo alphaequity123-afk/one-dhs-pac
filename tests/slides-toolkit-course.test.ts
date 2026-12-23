@@ -67,7 +67,7 @@ describe("the Equity Analysis Toolkit slide course", () => {
   });
 
   it("never shows one photograph on two slides in a row, nor more than twice in a lesson", () => {
-    const pages = new Set(course.media.flatMap(item => (item.kind === "picture" && item.src.includes("planning-sheet") ? [item.id] : [])));
+    const pages = new Set(course.media.flatMap(item => (item.kind === "picture" && item.src?.includes("planning-sheet") ? [item.id] : [])));
     for (const section of course.sections) {
       const times = new Map<string, number>();
       let before: string[] = [];
