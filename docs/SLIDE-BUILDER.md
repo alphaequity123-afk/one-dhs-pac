@@ -216,8 +216,11 @@ the course still fits the format; otherwise nothing changes and the owner is tol
     - The words of a text or a shape are in one box, a line for each paragraph or list row (`set-words` in
       `lib/slides/draft.ts`): a line that is changed keeps its style, a new one takes the style of the line above, and
       pasted bullets and numbers become list rows. "Style" is for every line; "Style of each line" is for a text that
-      mixes them. Words take **bold**, *italic*, [words](address) and {{Value name}}; "Insert a value" adds a value's
-      name to the words. A shape is given words by writing them, and has none once they are taken out.
+      mixes them. Bold, Italic and Link beside the label (`words-field.tsx`), or Ctrl+B, Ctrl+I and Ctrl+K in the box,
+      are for the words selected in it, or for the word the caret is in: the marks are written for the author
+      (`lib/slides/restyle.ts`), each press is one step of Undo, and Ctrl+Z in the box takes it back too. The marks can
+      still be typed: **bold**, *italic*, [words](address) and {{Value name}}. "Insert a value" adds a value's name to
+      the words. A shape is given words by writing them, and has none once they are taken out.
     - A picture has a small copy of itself, "Change picture" for another file, which starts with no description, and a
       list of the course's pictures.
     - A text, or a shape with words, has its size, its alignment and "A line between the rows"; with a numbered list,

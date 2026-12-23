@@ -275,6 +275,24 @@ export const WORDS = {
     pictureHere: "A picture goes here",
   },
 
+  /** The buttons beside a Words box's label, for the words selected in it. */
+  wordTools: {
+    group: "For the words selected in the box",
+    bold: "Bold",
+    italic: "Italic",
+    link: "Link",
+    none: "Select some words in the box first.",
+    done: (what: "bold" | "italic" | "link", on: boolean) => `${{ bold: "Bold", italic: "Italic", link: "Link" }[what]} ${on ? "added" : "taken off"}`,
+    linkTitle: "Link",
+    linkWords: (words: string) => `Learners select ${quoted(words.length > 60 ? `${words.slice(0, 57).trimEnd()}…` : words)} to open this address.`,
+    address: "Address",
+    addressHelp: "A web address, such as https://mn.gov/dhs",
+    badAddress: "That is not an address a course can use. A web address starts with https://",
+    addLink: "Add link",
+    changeLink: "Change link",
+    removeLink: "Take the link off",
+  },
+
   objects: {
     heading: "Objects",
     lead: "Front to back. The object at the top sits in front.",
@@ -322,7 +340,7 @@ export const WORDS = {
     lineStyles: "Style of each line",
     line: (n: number, words: string) => `Line ${n}: ${words}`,
     words: "Words",
-    wordsHelp: "Start a new line for each paragraph or list row. Marks: **bold**, *italic*, [words](address), {{Value name}}",
+    wordsHelp: "Start a new line for each paragraph or list row. For bold, italic or a link, select words in the box, then press the button. The box shows **bold** and *italic* with stars.",
     size: "Text size",
     sizes: { body: "Body", large: "Large" },
     sizeUnits: (n: number) => `${n} ${n === 1 ? "unit" : "units"}`,

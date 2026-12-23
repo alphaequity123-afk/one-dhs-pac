@@ -5,7 +5,7 @@
  * field, a confirm-style dialog, and a menu button. Each field has a visible label, shows why a change was not made
  * next to it, and keeps its own text while the owner types, so a refused value never jumps back mid-word.
  */
-import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode, type RefObject } from "react";
 import { WORDS } from "@/lib/slides/builder-words";
 import { isStarterText } from "@/lib/slides/starters";
 import { findPlace, placeOf, type Place } from "./focus";
@@ -71,7 +71,7 @@ export function NumberField({ label, value, onCommit, disabled, help, min, max, 
  * A field that still holds what the builder wrote in it has all of it picked out when it is entered, by the keyboard or
  * by a click, so what is typed, pasted or dictated takes its place.
  */
-export function TextField({ label, of, value, onType, onDone, multiline, grows, help, rows, disabled, required, field }: {
+export function TextField({ label, of, value, onType, onDone, multiline, grows, help, rows, disabled, required, field, area, tools, onKeyDown }: {
   label: string;
   /** What the field belongs to, where a list has the same field for each of its items: said by screen readers after the label. */
   of?: string;
@@ -79,6 +79,8 @@ export function TextField({ label, of, value, onType, onDone, multiline, grows, 
   /** Makes the box as high as the words in it. */
   grows?: boolean;
   field?: string;
+  /** For a box with buttons of its own (words-field.tsx): the box, the buttons beside its label, which are part of the field, and the keys it knows. */
+  area?: RefObject<HTMLTextAreaElement | null>; tools?: ReactNode; onKeyDown?: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
 }) {
   const id = useId();
   // What the owner has typed in this visit to the field. Between visits the field shows the words the course has.
@@ -107,11 +109,11 @@ export function TextField({ label, of, value, onType, onDone, multiline, grows, 
     },
   };
   const describedBy = [problem ? `${id}-problem` : "", help ? `${id}-help` : ""].filter(Boolean).join(" ") || undefined;
-  const common = { id, value: draft ?? value, disabled, "aria-invalid": problem ? true : undefined, "aria-describedby": describedBy, "aria-required": required || undefined, onBlur: leave, "data-field": field, ...enter };
-  return <div className="sb-field">
-    <label htmlFor={id}>{label}<Of name={of} /></label>
+  const common = { id, value: draft ?? value, disabled, "aria-invalid": problem ? true : undefined, "aria-describedby": describedBy, "aria-required": required || undefined, "data-field": field, ...enter };
+  return <div className="sb-field" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) leave(); }}>
+    {tools ? <div className="sb-field-head"><label htmlFor={id}>{label}<Of name={of} /></label>{tools}</div> : <label htmlFor={id}>{label}<Of name={of} /></label>}
     {multiline
-      ? <textarea {...common} rows={rows ?? 3} className={grows ? "is-growing" : undefined} onChange={event => change(event.target.value)} />
+      ? <textarea {...common} ref={area} rows={rows ?? 3} className={grows ? "is-growing" : undefined} onKeyDown={onKeyDown} onChange={event => change(event.target.value)} />
       : <input {...common} type="text" onChange={event => change(event.target.value)} />}
     {help ? <p className="sb-help" id={`${id}-help`}>{help}</p> : null}
     <Problem id={`${id}-problem`} text={problem} />

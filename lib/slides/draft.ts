@@ -21,6 +21,7 @@ import { captionsFromScript, readVtt, splitSentences, srtToVtt, writeVtt, type C
 import { DESIGNS, openPicturePlace, type DesignId, type Placeholder, type PlaceholderRole } from "./designs.ts";
 import { BUILT_IN_VALUES, collectIds, newId } from "./ids.ts";
 import { parseMarks, valueMarks, writeMarks } from "./inline.ts";
+import type { ValueNames } from "./restyle.ts";
 import { LOOK_ID, MIN_BUTTON_UNITS, STAGE, type SlideBackground, BACKGROUND } from "./look.ts";
 import { openSlideFile } from "./migrate.ts";
 import { automaticOrder, type MediaLookup } from "./reading-order.ts";
@@ -1606,6 +1607,9 @@ function withWords(slide: Slide, objectId: string): Extract<SlideObject, { kind:
   const object = locate(slide, objectId)?.object;
   return object?.kind === "text" || object?.kind === "shape" ? object : refuse(WORDS.refused.notFound);
 }
+
+/** How {{Value name}} marks are read and written for a course. */
+export const valueNames = (course: SlideCourse): ValueNames => ({ values: name => valueByName(course, name), nameOf: id => valueName(course, id) });
 
 /** The words of a text or of a shape as an author types them: a line for each paragraph or list row, with its marks. */
 export const writeLines = (course: SlideCourse, paragraphs: readonly Paragraph[] | undefined): string =>

@@ -22,6 +22,13 @@ export function isAllowedLink(href: string): boolean {
   }
 }
 
+/** An address as someone types or pastes it, ready for a link: "mn.gov/dhs" starts with https:, and spaces and brackets are written as addresses have them. Null when it cannot be one. */
+export function asLink(typed: string): string | null {
+  const text = typed.trim().replace(/[()\s]/g, character => (character === "(" ? "%28" : character === ")" ? "%29" : "%20"));
+  const whole = /^[a-z0-9-]+(?:\.[a-z0-9-]+)+(?=[/?#:]|$)/i.test(text) ? `https://${text}` : text;
+  return isAllowedLink(whole) ? whole : null;
+}
+
 type Style = { strong?: true; em?: true; href?: string };
 const sameStyle = (a: Style, b: Style) => a.strong === b.strong && a.em === b.em && a.href === b.href;
 
@@ -268,7 +275,7 @@ function writeStyled(runs: Run[], outside: Outside, nameOf?: (valueId: string) =
 }
 
 /** Whether two lists of runs draw the same words: neighbouring runs with the same style count as one. */
-function sameRuns(a: Run[], b: Run[]): boolean {
+export function sameRuns(a: Run[], b: Run[]): boolean {
   const flat = (runs: Run[]) => {
     const out: Run[] = [];
     for (const run of runs) {

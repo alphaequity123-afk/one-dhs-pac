@@ -420,8 +420,23 @@ try {
     await until(() => focus(page()), at => at.name === "Words" && at.tag === "textarea", "two clicks on the words go to their field");
     await kb.write("Say hello\nAsk what would help\nIntroduce the team");
     await until(lines, all => JSON.stringify(all) === JSON.stringify([["body", "Say hello"], ["body", "Ask what would help"], ["body", "Introduce the team"]]), "what is typed takes the place of the words the slide started with, a paragraph for each line");
+    // Bold and a link, for the words selected in the box: no marks are typed.
+    const runs = () => now().objects.flatMap(object => object.kind === "shape" ? (object.paragraphs ?? []).at(-1)?.runs ?? [] : []);
+    await kb.press("Shift+Home");
+    await kb.press("Control+b");
+    await until(runs, all => JSON.stringify(all) === JSON.stringify([{ text: "Introduce the team", strong: true }]), "Ctrl+B makes the selected words bold, in the course's file");
+    await kb.press("Control+k");
+    await page().getByRole("dialog", { name: "Link" }).waitFor();
+    await kb.write("mn.gov/dhs");
+    await screen("The editor, a link's address", "07-0-editor-link");
+    await kb.press("Enter");
+    await until(runs, all => JSON.stringify(all) === JSON.stringify([{ text: "Introduce the team", strong: true, href: "https://mn.gov/dhs" }]), "Ctrl+K makes them a link, and its address gets its https:");
+    await until(() => focus(page()), at => at.name === "Words" && at.tag === "textarea", "the keyboard is in the box again");
     await undo.click();
-    await until(lines, all => JSON.stringify(all) === JSON.stringify(started), "one Undo takes back all of it");
+    await undo.click();
+    await until(runs, all => JSON.stringify(all) === JSON.stringify([{ text: "Introduce the team" }]), "each is one step of Undo");
+    await undo.click();
+    await until(lines, all => JSON.stringify(all) === JSON.stringify(started), "one more takes back all of the typing");
     await page().getByRole("button", { name: "Redo", exact: true }).click();
     await choose(page(), kb, "Style", "Bulleted list");
     await until(lines, all => all.length === 3 && all.every(([style]) => style === "list"), "one choice makes every line a row of a list");
@@ -694,8 +709,10 @@ try {
   // ---- Closed, and started again -----------------------------------------------------------------------------------------------------------
   await step("the program is closed while words are being typed, started again, and everything is there", async () => {
     await openCourse(id);
-    // A slide keeps its number for as long as it is in the course: slide 3 was deleted, so this one is still slide 4.
-    await kb.push(/^4\. What would you do\?/);
+    // The list says where each slide is now: the slide before this one was deleted, so it is the third. The number kept
+    // with its learners' progress, which no screen shows, is still its own.
+    await kb.push(/^3\. What would you do\?/);
+    same(slidesOf(course())[2].number, 4, "a slide keeps its own number in the course's file");
     await toTab(page(), kb, "Properties");
     await kb.fill("Slide title", "What would you do first?");
     // At once, with nothing saved yet: the last words are kept on the way out.
@@ -716,7 +733,7 @@ try {
     const drawn = page().frameLocator(".sb-canvas-stage iframe").locator("#frame");
     await until(() => drawn.locator("img").evaluate((node: HTMLImageElement) => [node.complete, node.naturalWidth]), seen => JSON.stringify(seen) === "[true,1600]", "the author's picture is drawn");
     ok((await drawn.innerText()).includes("Ask what would help, and listen to the answer."), "with the words beside it");
-    await kb.push(/^4\. What would you do first\?/);
+    await kb.push(/^3\. What would you do first\?/);
     await toTab(page(), kb, "Objects");
     await kb.push(/^Select Practice question: /);
     await toTab(page(), kb, "Properties", { back: true });

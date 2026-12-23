@@ -173,6 +173,7 @@
 .sb-dialog .sb-button { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid #003865; border-radius: 6px; background: #fff; color: #003865; font: inherit; font-weight: 600; cursor: pointer; }
 .sb-dialog .sb-button.is-primary { background: #003865; color: #fff; }
 .sb-dialog .sb-problem { color: #8b1c1c; font-weight: 600; }
+.sb-dialog .sb-field > p { margin: 4px 0 0; }
 
 /* The course list. What was just done is said at the foot of the window, in sight whichever list the keyboard is in;
    what the keyboard lands on keeps clear of it. */
@@ -465,6 +466,14 @@ div.sb-card { border: 1px solid #b5c9a6; border-radius: 8px; background: linear-
 .sb-audio { display: block; width: 100%; margin: 0 0 12px; }
 /* The style of each line of a text, one under the other, opened where a text mixes them. */
 .sb-root .sb-lines { margin: 0 0 12px; }
+/* Bold, Italic and Link, between a box's label and the box whose words they are for. Each button shows what it does. */
+.sb-field-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 4px 10px; margin: 0 0 2px; }
+.sb-root .sb-field-head > label { margin: 0; }
+.sb-word-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+#slide-builder .sb-word-tools > .sb-button { min-height: 34px; padding: 2px 12px !important; font-size: .95rem; }
+.sb-root .sb-word-tools > .shows-bold { font-weight: 800; }
+.sb-root .sb-word-tools > .shows-italic { font-style: italic; }
+.sb-root .sb-word-tools > .shows-address { text-decoration: underline; text-underline-offset: 3px; }
 /* A picture's fields start with a small copy of it, and beside it the button that puts another in its place. */
 .sb-picture-now { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 12px; }
 .sb-picture-now > .sb-media-picture { flex: 0 1 9rem; width: 9rem; }

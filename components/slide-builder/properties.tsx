@@ -10,7 +10,7 @@ import { useId, useMemo, useState } from "react";
 import { WORDS, SHAPE_NAMES, STYLE_NAMES, BACKGROUND_NAMES, KIND_NAMES } from "@/lib/slides/builder-words";
 import { splitSentences } from "@/lib/slides/captions";
 import { DESIGN_IDS, DESIGNS, type DesignId } from "@/lib/slides/designs";
-import { locate, mediaNames, writeLines, type Box, type ObjectPatch, type ParagraphStyle } from "@/lib/slides/draft";
+import { locate, mediaNames, valueNames, writeLines, type Box, type ObjectPatch, type ParagraphStyle } from "@/lib/slides/draft";
 import { BUILT_IN_VALUES } from "@/lib/slides/ids";
 import { SLIDE_BACKGROUNDS, SWATCH, SWATCHES, type SlideBackground } from "@/lib/slides/look";
 import type { Panel, SlideObject } from "@/lib/slides/schema";
@@ -19,6 +19,7 @@ import { ChoosePicture } from "./choose-picture";
 import type { EditorApi } from "./context";
 import { CheckField, MediaPicture, NumberField, SelectField, SwatchField, TextField } from "./fields";
 import { QuestionFields } from "./practice";
+import { WordsField } from "./words-field";
 
 const P = WORDS.properties;
 const STYLES = (Object.keys(STYLE_NAMES) as ParagraphStyle[]).map(style => ({ value: style, label: STYLE_NAMES[style] }));
@@ -153,7 +154,7 @@ function WordsOf({ api, object, edit }: { api: EditorApi; object: Extract<SlideO
   const mixed = lines.some(line => line.style !== lines[0].style);
   const [each, setEach] = useState(mixed);
   return <>
-    <TextField label={P.words} value={words} multiline grows rows={3} help={P.wordsHelp} required={object.kind === "text"} field="words"
+    <WordsField label={P.words} value={words} grows rows={3} help={P.wordsHelp} required={object.kind === "text"} field="words" names={valueNames(course)}
       onType={text => typed({ do: "set-words", ...at, text }, `words:${object.id}`)} onDone={done} />
     {lines.length ? <>
       <SelectField<ParagraphStyle | ""> label={P.style} value={mixed ? "" : lines[0].style} options={mixed ? [{ value: "", label: P.styleMixed }, ...STYLES] : STYLES}
