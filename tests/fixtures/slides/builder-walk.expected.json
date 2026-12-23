@@ -1,0 +1,183 @@
+{
+  "format": "slide-course",
+  "version": 1,
+  "course": {
+    "id": "id1",
+    "slug": "keyboard-walk",
+    "title": "Keyboard walk",
+    "summary": "Say in a sentence or two what this course offers.",
+    "language": "en",
+    "look": "dhs-1",
+    "resume": "offer",
+    "nextNumber": 3,
+    "values": [],
+    "sections": [
+      {
+        "id": "id2",
+        "title": "First section",
+        "slides": [
+          {
+            "id": "id3",
+            "number": 1,
+            "title": "Keyboard walk",
+            "design": "title",
+            "background": "navy",
+            "objects": [
+              {
+                "kind": "title",
+                "id": "id4",
+                "name": "Title",
+                "box": {
+                  "x": 96,
+                  "y": 176,
+                  "w": 1088,
+                  "h": 208
+                },
+                "role": "title"
+              },
+              {
+                "kind": "text",
+                "id": "id5",
+                "name": "Subtitle",
+                "box": {
+                  "x": 96,
+                  "y": 432,
+                  "w": 1088,
+                  "h": 160
+                },
+                "role": "subtitle",
+                "paragraphs": [
+                  {
+                    "style": "body",
+                    "runs": [
+                      {
+                        "text": "A sentence on what this course offers."
+                      }
+                    ]
+                  }
+                ],
+                "size": "large"
+              }
+            ],
+            "panels": []
+          },
+          {
+            "id": "id6",
+            "number": 2,
+            "title": "New slide",
+            "design": "title-and-text",
+            "background": "white",
+            "objects": [
+              {
+                "kind": "title",
+                "id": "id7",
+                "name": "Title",
+                "box": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 1280,
+                  "h": 112
+                },
+                "role": "title"
+              },
+              {
+                "kind": "picture",
+                "id": "id8",
+                "name": "Picture 1",
+                "box": {
+                  "x": 128,
+                  "y": 96,
+                  "w": 400,
+                  "h": 240
+                },
+                "media": "id9",
+                "fit": "fit"
+              },
+              {
+                "kind": "text",
+                "id": "id10",
+                "name": "Words",
+                "box": {
+                  "x": 80,
+                  "y": 144,
+                  "w": 1120,
+                  "h": 544
+                },
+                "role": "body",
+                "paragraphs": [
+                  {
+                    "style": "body",
+                    "runs": [
+                      {
+                        "text": "The words for this slide."
+                      }
+                    ]
+                  }
+                ],
+                "size": 40,
+                "ruled": true
+              },
+              {
+                "kind": "button",
+                "id": "id11",
+                "name": "Button 1",
+                "box": {
+                  "x": 80,
+                  "y": 560,
+                  "w": 320,
+                  "h": 72
+                },
+                "label": "More about this",
+                "style": "primary",
+                "when": [
+                  {
+                    "then": [
+                      {
+                        "do": "show-panel",
+                        "panel": "id12"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "panels": [
+              {
+                "id": "id12",
+                "name": "Panel 1",
+                "kind": "panel",
+                "heading": "More about this",
+                "area": {
+                  "x": 640,
+                  "y": 160,
+                  "w": 560,
+                  "h": 480
+                },
+                "objects": []
+              }
+            ],
+            "readingOrder": [
+              "id7",
+              "id8",
+              "id11",
+              "id10"
+            ]
+          }
+        ]
+      }
+    ],
+    "downloads": [],
+    "media": [
+      {
+        "id": "id9",
+        "kind": "picture",
+        "src": "/images/welcome/opening-dsd.webp",
+        "type": "image/webp",
+        "bytes": 36784,
+        "width": 1496,
+        "height": 825,
+        "alt": "The DHS logo above a navy band."
+      }
+    ]
+  }
+}

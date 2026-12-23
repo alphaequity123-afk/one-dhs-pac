@@ -35,7 +35,7 @@ export const recordings: readonly (readonly [label: string, href: string])[] = [
   ["Assertive communication", "/trainings/assertive-communication"],
   ["Cultural humility", "/trainings/cultural-humility"],
   ["Psychological safety", "/trainings/psychological-safety"],
-  ["Leadership video courses", "/learn/leadership?full=1#style-courses"],
+  ["Leadership style courses", "/learn/leadership?full=1#style-courses"],
   ["Equity in practice", "/learn/equity-in-practice"],
   [
     "Equity Analysis Toolkit worked example",

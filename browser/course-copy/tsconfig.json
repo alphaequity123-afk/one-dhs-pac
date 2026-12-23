@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.base.json",
+  "include": [
+    "*.ts",
+    // Page scripts: TypeScript's DOM libraries, as prepared by scripts/browser/build.mjs (prepareDomLibrary).
+    "../../node_modules/.cache/browser-ts/lib.dom.d.ts",
+    "../../node_modules/.cache/browser-ts/lib.dom.iterable.d.ts"
+  ]
+}

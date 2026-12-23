@@ -22,6 +22,7 @@ import { repairMojibake } from "../../lib/kb/mojibake.ts";
 import { responsibleWording } from "../../lib/kb/responsible-wording.ts";
 import { withoutRetiredLabels } from "../../lib/kb/retired-labels.ts";
 import { withoutSystemNotices } from "../../lib/kb/system-notices.ts";
+import { withoutReviewDates } from "../../lib/kb/review-dates.ts";
 import { blockStrings, mapBlockStrings } from "../../lib/rise/text.ts";
 import { withoutGates, DEFAULT_LABELS } from "../../lib/rise/from-pack.ts";
 import type { RiseBlock, RiseSource } from "../../lib/rise/types.ts";
@@ -34,7 +35,7 @@ export type SnapshotCourse = { courseId: string; href: string; title: string; de
 export type ImportedRow = { slug: string; legacy_id: string; legacy_href: string; kind: string; title: string; summary: string; body: string; status: string; parent_slug: string | null };
 
 /** The owner's wording rules, in the order the import applies them to a reading (scripts/kb/build-import.ts). */
-export const ownerWording = (text: string) => withoutRetiredLabels(withoutSystemNotices(responsibleWording(repairMojibake(text))));
+export const ownerWording = (text: string) => withoutReviewDates(withoutRetiredLabels(withoutSystemNotices(responsibleWording(repairMojibake(text)))));
 
 /** Labels the reading prints around answers; the Rise view shows the same content with its own controls. */
 const READING_ONLY = new Set(["Answer review", "Feedback for the correct response", "Feedback for another response", "Available categories", "Items to categorize", "Prompt", "Explanation", "Response to this choice", "Sources",

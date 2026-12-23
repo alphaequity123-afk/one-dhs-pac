@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>SCORM 1.2 test harness</title>
+<style>body{margin:0;display:grid;grid-template-columns:1fr 420px;height:100vh;font:13px sans-serif}iframe{width:100%;height:100%;border:0}aside{overflow:auto;padding:8px;border-left:1px solid #999}pre{white-space:pre-wrap;word-break:break-all}</style>
+<iframe id="sco" title="Course"></iframe>
+<aside><button onclick="localStorage.removeItem('cmi12');location.reload()">Reset learner</button>
+<button onclick="location.reload()">Relaunch (resume)</button><pre id="state"></pre><pre id="log"></pre></aside>
+<script>
+const LIMIT = 4096; // SCORM 1.2 suspend_data limit
+const strict = new URLSearchParams(location.search).get('strict') === '1';
+const saved = JSON.parse(localStorage.getItem('cmi12') || '{}');
+const d = Object.assign({'cmi.core.student_id':'test','cmi.core.student_name':'Test, Learner','cmi.core.lesson_status':'not attempted',
+ 'cmi.core.lesson_location':'','cmi.core.credit':'credit','cmi.core.lesson_mode':'normal','cmi.core.score.raw':'','cmi.suspend_data':'','cmi.launch_data':''}, saved);
+d['cmi.core.entry'] = saved['cmi.core.exit'] === 'suspend' ? 'resume' : (saved['cmi.core.lesson_status'] ? '' : 'ab-initio');
+let err = '0', max = d['cmi.suspend_data'].length, finished = false;
+const show = () => state.textContent = JSON.stringify({status:d['cmi.core.lesson_status'],exit:d['cmi.core.exit'],score:d['cmi.core.score.raw'],
+  suspend_len:d['cmi.suspend_data'].length,suspend_max:max,over_limit:max>LIMIT,finished},null,1);
+const say = (...a) => { log.textContent = a.join(' ').slice(0,300) + '\n' + log.textContent; show(); };
+const save = () => localStorage.setItem('cmi12', JSON.stringify(d));
+window.API = {
+  LMSInitialize(){ err='0'; say('Initialize'); return 'true'; },
+  LMSGetValue(k){ err='0'; const v = k in d ? String(d[k]) : (k.endsWith('._count') ? '0' : ''); say('Get',k,'=',v); return v; },
+  LMSSetValue(k,v){ v=String(v); if(k==='cmi.suspend_data'){ max=Math.max(max,v.length); if(strict&&v.length>LIMIT){ err='405'; say('REJECTED suspend_data',v.length); return 'false'; } }
+    err='0'; d[k]=v; say('Set',k,'=',v); return 'true'; },
+  LMSCommit(){ err='0'; save(); say('Commit'); return 'true'; },
+  LMSFinish(){ err='0'; finished=true; save(); say('Finish'); return 'true'; },
+  LMSGetLastError(){ return err; }, LMSGetErrorString(c){ return c==='0'?'No error':'Error '+c; }, LMSGetDiagnostic(){ return ''; }
+};
+show();
+// Read the launch file from the manifest, as an LMS does.
+fetch('course/imsmanifest.xml').then(r=>{ if(!r.ok) throw Error('imsmanifest.xml is not at the zip root'); return r.text(); }).then(t=>{
+  const x=new DOMParser().parseFromString(t,'text/xml'), r=[...x.getElementsByTagName('*')].find(n=>n.localName==='resource'&&n.getAttribute('href'));
+  say('schemaversion',x.getElementsByTagName('schemaversion')[0]?.textContent,'launch',r.getAttribute('href'));
+  sco.src='course/'+r.getAttribute('href');
+}).catch(e=>say('ERROR',e.message));
+</script>

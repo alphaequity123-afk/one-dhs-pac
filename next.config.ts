@@ -41,6 +41,8 @@ const nextConfig: NextConfig = {
   // The Word, Excel, PowerPoint and PDF exporters load from node_modules at run time instead of being bundled.
   serverExternalPackages: ["docx", "exceljs", "pptxgenjs", "jszip", "pdfkit", "pdfjs-dist"],
   outputFileTracingIncludes: {
+    // The slide courses are read from their course files (app/learn/slides/[slug]/route.ts).
+    "/learn/slides/[slug]": ["./docs/slide-courses/*.slides.json"],
     // Ask reads attached PDFs with pdf.js, which loads its worker file at run time.
     "/api/ask-attachment": ["./node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs"],
     "/api/downloads/r/[slug]": ["./node_modules/pdfjs-dist/standard_fonts/LiberationSans-*.ttf", "./node_modules/pdfjs-dist/standard_fonts/LICENSE_LIBERATION"],

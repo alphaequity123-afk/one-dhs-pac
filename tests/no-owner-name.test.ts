@@ -6,6 +6,10 @@
  * snapshots included) and the built knowledge base (data/kb/resources.jsonl, written by `npm run kb:build`
  * before the tests run).
  *
+ * One exception, by the owner's own decision of December 23, 2026: the leadership courses open with the owner's own welcome, in
+ * the owner's own words, name and title (docs/slide-courses/leadership-*.slides.json and the script they are built from). The
+ * course list, the pages around the courses and everything Ask reads still carry no name, and this test still holds them to it.
+ *
  * Other people and places who share a word with him stay: Gary Locke, Gary Yia Lee, Gary Fisher, Gary
  * Latham, the city of Gary, Indiana, and banks as institutions ("Black banks", "Sunrise Banks").
  *

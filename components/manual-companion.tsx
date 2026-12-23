@@ -11,8 +11,8 @@ const comparisonNote='Ranges assume independent observations and a simple statis
 const reportLabels:Record<string,string>={question:'Question',owner:'Decision owner',reviewers:'People and roles to involve',constraints:'Scope and open questions',design:'Evaluation approach',baselineDate:'Baseline recorded on',changeDate:'Actual change date',limits:'Interpretation and missing perspectives',concerns:'Concerns and response',contacts:'Verified routes for help or review',next:'Next action and review date'};
 function reportLabel(key:string){return reportLabels[key]||(key.startsWith('program.')?'Program: '+key.slice(8):key.replaceAll('.',': '));}
 const stages=['Scope','Sources and requirements','Impact','Options','Implementation','Evaluation'];
-const meta=catalog as typeof catalog & {checkedOn?:string;reviewNote?:string;trainingSourceUrl?:string;workingGroupSourceUrl?:string};
-type Page=(typeof catalog.pages)[number]&{sourceUrl?:string;sourceCheckedOn?:string;sourceStatus?:string};
+const meta=catalog as typeof catalog & {reviewNote?:string;trainingSourceUrl?:string;workingGroupSourceUrl?:string};
+type Page=(typeof catalog.pages)[number]&{sourceUrl?:string;sourceStatus?:string};
 const pages=catalog.pages as Page[];
 const checklist=['Confirm who sends, receives and checks the handoff.','Confirm the current support plan and backup arrangements are available.','Agree how service continuity will be checked.','Plan communication in the person’s preferred language and format.','Confirm the next contact and how concerns will be followed up.'];
 const readiness=['Staff capacity','Agreed lead time','Job aid and training','Data reporting','Tribal consultation pathway, where applicable'];

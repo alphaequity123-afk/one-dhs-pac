@@ -1,0 +1,82 @@
+{
+  "lesson": 2,
+  "title": "Put It Together",
+  "slides": [
+    {
+      "id": "L2-S01",
+      "kind": "title",
+      "title": "Put It Together",
+      "on_screen": ["Lesson 2", "Put It Together"],
+      "narration": "In this last lesson, you bring the steps together for your own work.",
+      "reuse_audio": "intros/lesson-02-intro.mp3",
+      "visual": "Plain title layout.",
+      "source_blocks": [1]
+    },
+    {
+      "id": "L2-S02",
+      "kind": "practice",
+      "title": "Flash Review",
+      "on_screen": ["Optional practice", "Select a card to turn it over."],
+      "narration": "Review each card.",
+      "practice": {
+        "type": "flip cards",
+        "prompt": "Review each card.",
+        "items": ["Results and outcomes", "Naming groups"],
+        "feedback": ["Results are changes for the community; outcomes are changes for the organization.", "Name the groups this change affects, not a list of every group."]
+      },
+      "source_blocks": [2, 3]
+    },
+    {
+      "id": "L2-S03",
+      "kind": "practice",
+      "title": "Sort Without Groups",
+      "on_screen": ["Optional practice"],
+      "narration": "Decide which pile each statement belongs in.",
+      "practice": {
+        "type": "sorting",
+        "prompt": "Decide which pile each statement belongs in.",
+        "items": ["Keep a staffed phone path.", "Monitor for problems."],
+        "feedback": []
+      },
+      "note": "The piles are not in the text export; confirm them before building.",
+      "source_blocks": [4]
+    },
+    {
+      "id": "L2-S04",
+      "kind": "summary",
+      "title": "Keep These in Mind",
+      "on_screen": ["Before the decision is final", "Name the groups precisely", "Change the proposal, not only the monitoring"],
+      "narration": "Use the analysis before a decision is final.\n\nName the groups precisely.\n\nChange the proposal, not only the monitoring.",
+      "visual": "Navy band with the three points in large white type.",
+      "source_blocks": [5]
+    },
+    {
+      "id": "L2-S05",
+      "kind": "download",
+      "title": "Planning Sheet",
+      "on_screen": ["Planning Sheet", "Word document (.docx)"],
+      "narration": "Here is the planning sheet to download.",
+      "visual": "A file card with a Download button.",
+      "note": "File: planning-sheet/Planning-Sheet.docx.",
+      "source_blocks": [6]
+    },
+    {
+      "id": "L2-S06",
+      "kind": "walkthrough",
+      "title": "A Closer Look",
+      "on_screen": ["A Closer Look", "Three questions to ask before you begin"],
+      "narration": "Before you begin, ask three questions: who is affected, who was asked, and what can still change.",
+      "timing": "Hold each question for two seconds.",
+      "source_blocks": [7]
+    },
+    {
+      "id": "L2-S07",
+      "kind": "credit",
+      "title": "Music credit",
+      "on_screen": ["Music by an example composer. Licensed for use in this course."],
+      "narration": "Music credit. Music by an example composer, licensed for use in this course.",
+      "visual": "Plain credit layout.",
+      "source_blocks": [8]
+    }
+  ]
+}

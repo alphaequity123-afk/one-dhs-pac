@@ -1,7 +1,19 @@
 {
   "about": "Pages of this site that a search should offer first for words people commonly type (usability re-measure, 2026-12-21). The header Search, the Library and /api/search all read this list through lib/search/best-bets.ts. A page is offered when the search contains one of its terms as whole words (a date such as March 9 opens that day in the full calendar: lib/search/calendar-date.ts), or, for pages marked acronyms, any program acronym in data/search/acronyms.json. Pages in the same group are offered together, the closest match first. Each title is the page's own heading, so a result opens the page it names. tests/search-best-bets.test.ts checks every entry.",
   "communities": {
-    "african american": "african-american", "amharic": "amharic", "deaf": "deaf-deafblind-hard-of-hearing", "ethiopian": "ethiopian", "hispanic": "latino", "hmong": "hmong", "karen": "karen", "korean": "korean", "latina": "latino", "latino": "latino", "oromo": "oromo", "rural": "rural", "somali": "somali"
+    "african american": "african-american",
+    "amharic": "amharic",
+    "deaf": "deaf-deafblind-hard-of-hearing",
+    "ethiopian": "ethiopian",
+    "hispanic": "latino",
+    "hmong": "hmong",
+    "karen": "karen",
+    "korean": "korean",
+    "latina": "latino",
+    "latino": "latino",
+    "oromo": "oromo",
+    "rural": "rural",
+    "somali": "somali"
   },
   "bets": [
     {
@@ -10,7 +22,18 @@
       "href": "/hcbs",
       "description": "Disability waivers, Waiver Reimagine and person-centered planning: start from what you are working on.",
       "acronyms": true,
-      "terms": ["hcbs", "home and community based services", "home and community based service", "home and community services", "waiver", "waivers", "disability waiver", "disability waivers", "person centered planning", "informed choice"]
+      "terms": [
+        "hcbs",
+        "home and community based services",
+        "home and community based service",
+        "home and community services",
+        "waiver",
+        "waivers",
+        "disability waiver",
+        "disability waivers",
+        "person centered planning",
+        "informed choice"
+      ]
     },
     {
       "group": "hcbs",
@@ -18,7 +41,11 @@
       "href": "/hcbs/waiver-reimagine",
       "description": "What Waiver Reimagine changes, and the equity questions to watch for as it rolls out.",
       "acronyms": true,
-      "terms": ["waiver reimagine", "reimagine", "waiver redesign"]
+      "terms": [
+        "waiver reimagine",
+        "reimagine",
+        "waiver redesign"
+      ]
     },
     {
       "group": "hcbs",
@@ -26,7 +53,13 @@
       "href": "/hcbs/equity-questions",
       "description": "A four-step set of questions to bring to a waiver or HCBS policy change, ending in a short note to share.",
       "acronyms": true,
-      "terms": ["hcbs equity", "waiver equity", "waiver policy", "hcbs policy", "policy change"]
+      "terms": [
+        "hcbs equity",
+        "waiver equity",
+        "waiver policy",
+        "hcbs policy",
+        "policy change"
+      ]
     },
     {
       "group": "communities",
@@ -34,14 +67,29 @@
       "href": "/minnesota-communities",
       "hrefDhs": "/community-briefs",
       "description": "The community briefs: learn about Minnesota's communities, and find a better question to bring to your work.",
-      "terms": ["community briefs", "community brief", "cultural briefs", "cultural brief", "briefs", "minnesota communities"]
+      "terms": [
+        "community briefs",
+        "community brief",
+        "cultural briefs",
+        "cultural brief",
+        "briefs",
+        "minnesota communities"
+      ]
     },
     {
       "group": "leadership-styles",
       "title": "Find your leadership style",
       "href": "/learn/leadership?full=1#find-a-style",
       "description": "Sixteen ways of leading, and how each one shapes the people you lead.",
-      "terms": ["leadership style", "leadership styles", "style finder", "styles of leadership", "leading style", "leadership type", "leadership types"]
+      "terms": [
+        "leadership style",
+        "leadership styles",
+        "style finder",
+        "styles of leadership",
+        "leading style",
+        "leadership type",
+        "leadership types"
+      ]
     },
     {
       "group": "calendar",
@@ -49,50 +97,112 @@
       "titleDhs": "DHS Culture Calendar",
       "href": "/calendar",
       "description": "Cultural observances and celebrations of the people we work with and serve.",
-      "exact": ["culture calendar", "dhs culture calendar", "cultural calendar", "calendar"],
-      "terms": ["culture calendar", "cultural calendar", "observances", "observance calendar", "observance", "holiday", "holidays", "heritage month"]
+      "exact": [
+        "culture calendar",
+        "dhs culture calendar",
+        "cultural calendar",
+        "calendar"
+      ],
+      "terms": [
+        "culture calendar",
+        "cultural calendar",
+        "observances",
+        "observance calendar",
+        "observance",
+        "holiday",
+        "holidays",
+        "heritage month"
+      ]
     },
     {
       "group": "team-discussions",
       "title": "Team discussion kits",
       "href": "/learn/leadership/team-kits",
       "description": "Ready-to-run 20-minute conversations for a team meeting, each built on one realistic situation.",
-      "terms": ["team discussion", "team discussions", "team conversation", "team conversations", "discussion kit", "discussion kits", "team kit", "team kits", "discuss in 20 minutes", "20 minute discussion", "20 minute team discussion", "20 minute conversation"]
+      "terms": [
+        "team discussion",
+        "team discussions",
+        "team conversation",
+        "team conversations",
+        "discussion kit",
+        "discussion kits",
+        "team kit",
+        "team kits",
+        "discuss in 20 minutes",
+        "20 minute discussion",
+        "20 minute team discussion",
+        "20 minute conversation"
+      ]
     },
     {
       "group": "equity-analysis",
       "title": "DHS Equity Analysis Toolkit",
       "href": "/learn/equity-toolkit",
       "description": "The course and the six-step analysis tool: work through a full equity analysis or a shorter equity scan.",
-      "terms": ["equity analysis", "equity analysis toolkit", "equity toolkit", "equity scan", "equity impact"]
+      "terms": [
+        "equity analysis",
+        "equity analysis toolkit",
+        "equity toolkit",
+        "equity scan",
+        "equity impact"
+      ]
     },
     {
       "group": "equity-analysis",
       "title": "Review a policy, process, or service change",
       "href": "/equity-review",
       "description": "Look at who a change could affect while there is still time to shape it.",
-      "terms": ["equity review", "policy review", "review a policy", "review a process", "review a service change"]
+      "terms": [
+        "equity review",
+        "policy review",
+        "review a policy",
+        "review a process",
+        "review a service change"
+      ]
     },
     {
       "group": "analysis-tools",
       "title": "Analysis toolkit",
       "href": "/practice/analysis-toolkit",
       "description": "Policy, program and data analysis tools, from needs and root causes to logic models and cost-benefit.",
-      "terms": ["analysis tool", "analysis tools", "policy analysis", "program analysis", "root cause", "root causes", "logic model", "logic models", "stakeholder analysis", "needs assessment", "cost benefit", "theory of change"]
+      "terms": [
+        "analysis tool",
+        "analysis tools",
+        "policy analysis",
+        "program analysis",
+        "root cause",
+        "root causes",
+        "logic model",
+        "logic models",
+        "stakeholder analysis",
+        "needs assessment",
+        "cost benefit",
+        "theory of change"
+      ]
     },
     {
       "group": "notices",
       "title": "Rewrite it in plain language",
       "href": "/practice/plain-language",
       "description": "Rewrite sentences from a practice notice, then compare your version with a stronger one.",
-      "terms": ["plain language notice", "plain language notices", "plain language practice", "notice in plain language", "write a notice", "rewrite a notice"]
+      "terms": [
+        "plain language notice",
+        "plain language notices",
+        "plain language practice",
+        "notice in plain language",
+        "write a notice",
+        "rewrite a notice"
+      ]
     },
     {
       "group": "notices",
       "title": "Make a service notice easier to use",
       "href": "/learn/readings/practice/service-notice",
       "description": "Follow a practice example of a notice from the reader’s side, then try a decision of your own.",
-      "terms": ["service notice", "service notices"]
+      "terms": [
+        "service notice",
+        "service notices"
+      ]
     },
     {
       "group": "organizations",
@@ -100,42 +210,485 @@
       "href": "/community-outreach/organizations",
       "description": "Grantees, contractors, partners and advisory members, by community, each with the public records behind the connection.",
       "byCommunity": true,
-      "terms": ["organizations", "community organization", "community partners", "grantees"]
+      "terms": [
+        "organizations",
+        "community organization",
+        "community partners",
+        "grantees"
+      ]
     },
     {
       "group": "tribal-relations",
       "title": "Tribal and Urban Indian Relations",
       "href": "/support/directory/tribal-relations",
       "description": "The DHS office for Tribal relations and program coordination, with a link to its public contact information.",
-      "terms": ["tribal nation", "tribal nations", "tribal relations", "tribal liaison", "tribal contact", "tribal consultation", "tribal office"]
+      "terms": [
+        "tribal nation",
+        "tribal nations",
+        "tribal relations",
+        "tribal liaison",
+        "tribal contact",
+        "tribal consultation",
+        "tribal office"
+      ]
     },
     {
       "group": "accommodation",
       "title": "Employee and applicant accommodation guidance",
       "href": "/support/directory/employee-accommodation",
       "description": "Find the workplace accommodation process and the roles that can help.",
-      "terms": ["accommodation", "accommodations", "ada coordinator"]
+      "terms": [
+        "accommodation",
+        "accommodations",
+        "ada coordinator"
+      ]
     },
     {
       "group": "hiring",
       "title": "Hiring, welcome and belonging",
       "href": "/learn/hiring-and-belonging",
       "description": "Courses, guides and tools for making hiring fairer and helping a new colleague belong.",
-      "terms": ["hiring", "recruitment"]
+      "terms": [
+        "hiring",
+        "recruitment"
+      ]
     },
     {
       "group": "right-person",
       "title": "Find the right person",
       "href": "/support/right-person",
       "description": "Choose your role, the area of work and when you need to act, and see which roles or offices to contact.",
-      "terms": ["right person", "get an interpreter", "book an interpreter", "request an interpreter", "arrange an interpreter", "find an interpreter", "need an interpreter", "contact", "contacts", "who do i contact", "who to contact", "who do i ask", "who to ask"]
+      "terms": [
+        "right person",
+        "get an interpreter",
+        "book an interpreter",
+        "request an interpreter",
+        "arrange an interpreter",
+        "find an interpreter",
+        "need an interpreter",
+        "contact",
+        "contacts",
+        "who do i contact",
+        "who to contact",
+        "who do i ask",
+        "who to ask"
+      ]
     },
     {
       "group": "support",
       "title": "Help with access or a resource",
       "href": "/support",
       "description": "What to do when a page, document or activity here does not work for you.",
-      "terms": ["help with access", "broken link", "report a problem", "page not working"]
+      "terms": [
+        "help with access",
+        "broken link",
+        "report a problem",
+        "page not working"
+      ]
+    },
+    {
+      "group": "equity-analysis",
+      "title": "DHS Equity Analysis Toolkit: slide course",
+      "href": "/learn/slides/equity-analysis-toolkit",
+      "description": "The Toolkit course slide by slide: 14 lessons with practice.",
+      "terms": [
+        "equity analysis toolkit slides",
+        "equity analysis slides",
+        "toolkit slides"
+      ]
+    },
+    {
+      "group": "slides-cultural-humility",
+      "title": "Cultural Humility: slide course",
+      "href": "/learn/slides/cultural-humility",
+      "description": "The Cultural Humility training slide by slide, with practice for each job family.",
+      "terms": [
+        "cultural humility"
+      ]
+    },
+    {
+      "group": "slides-equity-in-practice",
+      "title": "Equity in Practice: slide course",
+      "href": "/learn/slides/equity-in-practice",
+      "description": "The Equity Policy, the Toolkit and the six ADSA equity goals, slide by slide.",
+      "terms": [
+        "equity in practice",
+        "equity policy course",
+        "adsa equity goals"
+      ]
+    },
+    {
+      "group": "slides-african-american",
+      "title": "African American and Black Minnesotans: slide course",
+      "href": "/learn/slides/african-american-minnesotans",
+      "description": "The community brief slide by slide, with a recorded introduction, a story and practice.",
+      "terms": [
+        "african american and black minnesotans",
+        "black minnesotans",
+        "african american minnesotans",
+        "african american brief",
+        "african american course"
+      ]
+    },
+    {
+      "group": "slides-khmer",
+      "title": "Cambodian (Khmer) Minnesotans: slide course",
+      "href": "/learn/slides/cambodian-khmer-minnesotans",
+      "description": "The community brief slide by slide, with a recorded introduction, a story and practice.",
+      "terms": [
+        "cambodian",
+        "khmer",
+        "cambodian minnesotans"
+      ]
+    },
+    {
+      "group": "slides-psychological-safety",
+      "title": "Psychological Safety: slide course",
+      "href": "/learn/slides/psychological-safety",
+      "description": "The whole training slide by slide, with workplace practice for eleven roles.",
+      "terms": [
+        "psychological safety slides",
+        "psychological safety slide course"
+      ]
+    },
+    {
+      "group": "slides-assertive-communication",
+      "title": "Assertive Communication: slide course",
+      "href": "/learn/slides/assertive-communication",
+      "description": "The whole training slide by slide, with workplace practice for eleven roles.",
+      "terms": [
+        "assertive communication slides",
+        "assertive communication slide course"
+      ]
+    },
+    {
+      "group": "slides-clas",
+      "title": "National CLAS Standards: slide course",
+      "href": "/learn/slides/clas-standards",
+      "description": "All nine lessons slide by slide, with practice, decisions and a job aid for each.",
+      "terms": [
+        "national clas standards",
+        "clas slides",
+        "clas slide course",
+        "national clas standards course"
+      ]
+    },
+    {
+      "group": "slides-minnesota-culture",
+      "title": "Minnesota culture: slide course",
+      "href": "/learn/slides/minnesota-culture",
+      "description": "The community brief slide by slide, with a recorded introduction, a story and practice.",
+      "terms": [
+        "minnesota culture slides",
+        "minnesota culture slide course"
+      ]
+    },
+    {
+      "group": "slides-american-culture",
+      "title": "American culture: slide course",
+      "href": "/learn/slides/american-culture",
+      "description": "The community brief slide by slide, with a recorded introduction, a story and practice.",
+      "terms": [
+        "american culture slides",
+        "american culture slide course"
+      ]
+    },
+    {
+      "group": "slides-somali-minnesotans",
+      "title": "Somali Minnesotans: slide course",
+      "href": "/learn/slides/somali-minnesotans",
+      "description": "The community brief slide by slide, with a recorded introduction, a story and practice.",
+      "terms": [
+        "somali minnesotans slides",
+        "somali minnesotans slide course"
+      ]
+    },
+    {
+      "group": "slides-hmong-minnesotans",
+      "title": "Hmong Minnesotans: slide course",
+      "href": "/learn/slides/hmong-minnesotans",
+      "description": "The community brief slide by slide, with a recorded introduction, a story and practice.",
+      "terms": [
+        "hmong minnesotans slides",
+        "hmong minnesotans slide course"
+      ]
+    },
+    {
+      "group": "slides-european-american-minnesota",
+      "title": "European American Minnesota: slide course",
+      "href": "/learn/slides/european-american-minnesota",
+      "description": "The community brief slide by slide, with a recorded introduction, a story and practice.",
+      "terms": [
+        "european american minnesota slides",
+        "european american minnesota slide course"
+      ]
+    },
+    {
+      "group": "slides-rural-and-greater-minnesota",
+      "title": "Rural and Greater Minnesota (place, not a race): slide course",
+      "href": "/learn/slides/rural-and-greater-minnesota",
+      "description": "The community brief slide by slide, with a recorded introduction, a story and practice.",
+      "terms": [
+        "rural and greater minnesota (place, not a race) slides",
+        "rural and greater minnesota (place, not a race) slide course"
+      ]
+    },
+    {
+      "group": "slides-mexican-minnesota",
+      "title": "Mexican Minnesota: slide course",
+      "href": "/learn/slides/mexican-minnesota",
+      "description": "The community brief slide by slide, with a recorded introduction, a story and practice.",
+      "terms": [
+        "mexican minnesota slides",
+        "mexican minnesota slide course"
+      ]
+    },
+    {
+      "group": "slides-native-american-minnesotans",
+      "title": "Native American Minnesotans: slide course",
+      "href": "/learn/slides/native-american-minnesotans",
+      "description": "The community brief slide by slide, with a recorded introduction, a story and practice.",
+      "terms": [
+        "native american minnesotans slides",
+        "native american minnesotans slide course"
+      ]
+    },
+    {
+      "group": "slides-leadership-servant",
+      "title": "Servant leadership: slide course",
+      "href": "/learn/slides/leadership-servant",
+      "description": "One leadership style slide by slide: how it advances equity, where it can get in the way, and a commitment to keep.",
+      "terms": [
+        "servant leadership slides",
+        "servant leadership slide course"
+      ]
+    },
+    {
+      "group": "slides-leadership-authoritarian",
+      "title": "Authoritarian leadership: slide course",
+      "href": "/learn/slides/leadership-authoritarian",
+      "description": "One leadership style slide by slide: how it advances equity, where it can get in the way, and a commitment to keep.",
+      "terms": [
+        "authoritarian leadership slides",
+        "authoritarian leadership slide course"
+      ]
+    },
+    {
+      "group": "slides-leadership-directive",
+      "title": "Autocratic or directive leadership: slide course",
+      "href": "/learn/slides/leadership-directive",
+      "description": "One leadership style slide by slide: how it advances equity, where it can get in the way, and a commitment to keep.",
+      "terms": [
+        "autocratic or directive leadership slides",
+        "autocratic or directive leadership slide course"
+      ]
+    },
+    {
+      "group": "slides-leadership-transactional",
+      "title": "Transactional leadership: slide course",
+      "href": "/learn/slides/leadership-transactional",
+      "description": "One leadership style slide by slide: how it advances equity, where it can get in the way, and a commitment to keep.",
+      "terms": [
+        "transactional leadership slides",
+        "transactional leadership slide course"
+      ]
+    },
+    {
+      "group": "slides-leadership-procedural",
+      "title": "Bureaucratic or procedural leadership: slide course",
+      "href": "/learn/slides/leadership-procedural",
+      "description": "One leadership style slide by slide: how it advances equity, where it can get in the way, and a commitment to keep.",
+      "terms": [
+        "bureaucratic or procedural leadership slides",
+        "bureaucratic or procedural leadership slide course"
+      ]
+    },
+    {
+      "group": "slides-leadership-charismatic",
+      "title": "Charismatic leadership: slide course",
+      "href": "/learn/slides/leadership-charismatic",
+      "description": "One leadership style slide by slide: how it advances equity, where it can get in the way, and a commitment to keep.",
+      "terms": [
+        "charismatic leadership slides",
+        "charismatic leadership slide course"
+      ]
+    },
+    {
+      "group": "slides-leadership-transformational",
+      "title": "Transformational leadership: slide course",
+      "href": "/learn/slides/leadership-transformational",
+      "description": "One leadership style slide by slide: how it advances equity, where it can get in the way, and a commitment to keep.",
+      "terms": [
+        "transformational leadership slides",
+        "transformational leadership slide course"
+      ]
+    },
+    {
+      "group": "slides-leadership-transformative",
+      "title": "Transformative or equity-centered leadership: slide course",
+      "href": "/learn/slides/leadership-transformative",
+      "description": "One leadership style slide by slide: how it advances equity, where it can get in the way, and a commitment to keep.",
+      "terms": [
+        "transformative or equity-centered leadership slides",
+        "transformative or equity-centered leadership slide course"
+      ]
+    },
+    {
+      "group": "slides-leadership-adaptive-situational",
+      "title": "Adaptive and situational leadership: slide course",
+      "href": "/learn/slides/leadership-adaptive-situational",
+      "description": "One leadership style slide by slide: how it advances equity, where it can get in the way, and a commitment to keep.",
+      "terms": [
+        "adaptive and situational leadership slides",
+        "adaptive and situational leadership slide course"
+      ]
+    },
+    {
+      "group": "slides-leadership-participative",
+      "title": "Democratic or participative leadership: slide course",
+      "href": "/learn/slides/leadership-participative",
+      "description": "One leadership style slide by slide: how it advances equity, where it can get in the way, and a commitment to keep.",
+      "terms": [
+        "democratic or participative leadership slides",
+        "democratic or participative leadership slide course"
+      ]
+    },
+    {
+      "group": "slides-leadership-laissez-faire",
+      "title": "Laissez-faire leadership: slide course",
+      "href": "/learn/slides/leadership-laissez-faire",
+      "description": "One leadership style slide by slide: how it advances equity, where it can get in the way, and a commitment to keep.",
+      "terms": [
+        "laissez-faire leadership slides",
+        "laissez-faire leadership slide course"
+      ]
+    },
+    {
+      "group": "slides-leadership-empowering",
+      "title": "Empowering or delegative leadership: slide course",
+      "href": "/learn/slides/leadership-empowering",
+      "description": "One leadership style slide by slide: how it advances equity, where it can get in the way, and a commitment to keep.",
+      "terms": [
+        "empowering or delegative leadership slides",
+        "empowering or delegative leadership slide course"
+      ]
+    },
+    {
+      "group": "slides-leadership-shared",
+      "title": "Shared or distributed leadership: slide course",
+      "href": "/learn/slides/leadership-shared",
+      "description": "One leadership style slide by slide: how it advances equity, where it can get in the way, and a commitment to keep.",
+      "terms": [
+        "shared or distributed leadership slides",
+        "shared or distributed leadership slide course"
+      ]
+    },
+    {
+      "group": "slides-leadership-coaching",
+      "title": "Coaching or developmental leadership: slide course",
+      "href": "/learn/slides/leadership-coaching",
+      "description": "One leadership style slide by slide: how it advances equity, where it can get in the way, and a commitment to keep.",
+      "terms": [
+        "coaching or developmental leadership slides",
+        "coaching or developmental leadership slide course"
+      ]
+    },
+    {
+      "group": "slides-leadership-ethical",
+      "title": "Ethical leadership: slide course",
+      "href": "/learn/slides/leadership-ethical",
+      "description": "One leadership style slide by slide: how it advances equity, where it can get in the way, and a commitment to keep.",
+      "terms": [
+        "ethical leadership slides",
+        "ethical leadership slide course"
+      ]
+    },
+    {
+      "group": "slides-leadership-start-here",
+      "title": "Know your leadership style: slide course",
+      "href": "/learn/slides/leadership-start-here",
+      "description": "Start here: notice the style you reach for and what it feels like to others.",
+      "terms": [
+        "know your leadership style",
+        "know your leadership style slide course",
+        "my leadership style",
+        "leadership collection",
+        "leadership slides"
+      ]
+    },
+    {
+      "group": "slides-leadership-inclusive",
+      "title": "Inclusive leadership: slide course",
+      "href": "/learn/slides/leadership-inclusive",
+      "description": "One leadership style slide by slide: how it advances equity, where it can get in the way, and a commitment to keep.",
+      "terms": [
+        "inclusive leadership slides",
+        "inclusive leadership slide course"
+      ]
+    },
+    {
+      "group": "slides-race-and-racism-in-minnesota",
+      "title": "Race and Racism in Minnesota: History, Evidence, and Place: slide course",
+      "href": "/learn/slides/race-and-racism-in-minnesota",
+      "description": "This course slide by slide, with practice, sources and a Resources page.",
+      "terms": [
+        "race and racism in minnesota: history, evidence, and place",
+        "race and racism in minnesota slides"
+      ]
+    },
+    {
+      "group": "slides-racism-in-america",
+      "title": "Racism in America: History, Structures, and Evidence-Based Perspectives: slide course",
+      "href": "/learn/slides/racism-in-america",
+      "description": "This course slide by slide, with practice, sources and a Resources page.",
+      "terms": [
+        "racism in america: history, structures, and evidence-based perspectives",
+        "racism in america slides"
+      ]
+    },
+    {
+      "group": "slides-toolkit-in-adsa-programs",
+      "title": "Implementing the DHS Equity Analysis Toolkit: Advancing Equity in ADSA Programs: slide course",
+      "href": "/learn/slides/toolkit-in-adsa-programs",
+      "description": "This course slide by slide, with practice, sources and a Resources page.",
+      "terms": [
+        "implementing the dhs equity analysis toolkit: advancing equity in adsa programs",
+        "implementing the dhs equity analysis toolkit slides"
+      ]
+    },
+    {
+      "group": "slides-antiracist-practice",
+      "title": "Applying the DHS Equity Analysis Toolkit: A Guide for Antiracist Practice: slide course",
+      "href": "/learn/slides/antiracist-practice",
+      "description": "This course slide by slide, with practice, sources and a Resources page.",
+      "terms": [
+        "applying the dhs equity analysis toolkit: a guide for antiracist practice",
+        "applying the dhs equity analysis toolkit slides"
+      ]
+    },
+    {
+      "group": "slides-equity-cascade",
+      "title": "Understanding the DHS Equity Cascade: From Policy to Practice: slide course",
+      "href": "/learn/slides/equity-cascade",
+      "description": "This course slide by slide, with practice, sources and a Resources page.",
+      "terms": [
+        "understanding the dhs equity cascade: from policy to practice",
+        "understanding the dhs equity cascade slides"
+      ]
+    },
+    {
+      "group": "slide-courses",
+      "title": "Slide courses",
+      "href": "/learn/slides",
+      "description": "Every slide course in one list.",
+      "terms": [
+        "slide course",
+        "slide courses",
+        "slides",
+        "elearning",
+        "e learning",
+        "storyline"
+      ]
     }
   ]
 }

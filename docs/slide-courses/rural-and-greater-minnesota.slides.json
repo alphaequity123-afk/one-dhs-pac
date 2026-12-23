@@ -1,0 +1,7708 @@
+{
+ "format": "slide-course",
+ "version": 1,
+ "course": {
+  "id": "ruralminnesota",
+  "slug": "rural-and-greater-minnesota",
+  "title": "Rural and Greater Minnesota (place, not a race)",
+  "summary": "In this brief, rural and Greater Minnesota means a place and its systems, such as distance, small towns and a short list of providers. It is not an ethnicity. You’ll read about Coya Knutson of Oklee, the first woman Minnesota sent to Congress.",
+  "minutes": 25,
+  "language": "en",
+  "cover": {
+   "media": "picphoto07b",
+   "alt": "Two people at work together."
+  },
+  "look": "dhs-1",
+  "resume": "offer",
+  "nextNumber": 37,
+  "values": [],
+  "sections": [
+   {
+    "id": "lesson01sec",
+    "title": "Welcome",
+    "slides": [
+     {
+      "id": "l01s01sl",
+      "number": 1,
+      "title": "Rural and Greater Minnesota (place, not a race)",
+      "design": "title",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "picture",
+        "id": "l01s01x001",
+        "name": "Cover picture",
+        "box": {
+         "x": 640,
+         "y": 0,
+         "w": 640,
+         "h": 720
+        },
+        "media": "picphoto07b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "75% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "title",
+        "id": "l01s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 72,
+         "w": 496,
+         "h": 394
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s01x003",
+        "name": "Course line",
+        "box": {
+         "x": 80,
+         "y": 494,
+         "w": 496,
+         "h": 72
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "This is the brief on Rural and Greater Minnesota, and I’m glad you opened it."
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": 26
+       },
+       {
+        "kind": "button",
+        "id": "l01s01b004",
+        "name": "Start",
+        "box": {
+         "x": 80,
+         "y": 600,
+         "w": 300,
+         "h": 68
+        },
+        "label": "Start the course",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Hello. This is the brief on Rural and Greater Minnesota, and I’m glad you opened it.\n\nIn this brief, rural and Greater Minnesota means a place and its systems, such as distance, small towns and a short list of providers. It is not an ethnicity. You’ll read about Coya Knutson of Oklee, the first woman Minnesota sent to Congress. You’ll read about the Commonweal Theatre Company in Lanesboro, and about Centers for Independent Living. The brief is background for preparing questions, and it describes no person or family.\n\nNext you’ll hear about Dale. Nobody named Dale stands behind this story. It was written to show one ordinary moment in the work.\n\nDale drove to the county office today to return a folder and set up the next visit. At home, the last video meeting stopped just as Dale was holding up a page of questions.\n\nListen closely to how Dale describes the trouble. Ask yourself which problem needs solving before anything is booked.\n\nAfter the story, return to the brief and bring that question along. Read it to prepare your questions, then let the person you are serving tell you what works.\n\nThank you for being here.",
+       "media": "audl01s01",
+       "captions": "capl01s01"
+      }
+     },
+     {
+      "id": "l01s02sl",
+      "number": 2,
+      "title": "Meet Dale",
+      "design": "words-on-navy",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 576,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l01s02x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 440,
+         "h": 560
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "“Video freezes at home. Phone calls work.”"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l01s02x004",
+        "name": "Photograph",
+        "box": {
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
+        },
+        "media": "picphoto06c",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "2% 50%",
+        "alt": "A person at work."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Dale drove to the county office today to return a folder and set up the next visit. At home, the last video meeting stopped just as Dale held up a page of questions. The only thing moving on the screen was the little circle in the middle. “Video freezes at home. Phone calls work.” The scheduler has a video appointment open on Thursday and a field for a callback number. What needs to be settled with Dale and the visiting team before booking?",
+       "media": "audl01s02",
+       "captions": "capl01s02"
+      }
+     },
+     {
+      "id": "l01s03sl",
+      "number": 3,
+      "title": "What would you do first?",
+      "design": "practice",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "question",
+        "id": "l01s03x004",
+        "name": "Practice question",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "role": "question",
+        "question": {
+         "type": "choose-one",
+         "prompt": "What would you do first?",
+         "choices": [
+          {
+           "id": "l01s03q002",
+           "text": "Confirm whether the visit can happen by phone and arrange a backup.",
+           "fits": true,
+           "feedback": "The problem is the connection, not finding the link."
+          },
+          {
+           "id": "l01s03q003",
+           "text": "Send the same video link again.",
+           "feedback": "The problem is the connection, not finding the link."
+          }
+         ]
+        }
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "“Video freezes at home. Phone calls work.”\n\nWhat would you do first?\n\nConfirm whether the visit can happen by phone and arrange a backup.\n\nSend the same video link again."
+      }
+     },
+     {
+      "id": "l01s04sl",
+      "number": 4,
+      "title": "Two questions to carry with you",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x003",
+        "name": "Number 1",
+        "box": {
+         "x": 80,
+         "y": 224,
+         "w": 80,
+         "h": 80
+        },
+        "shape": "circle",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "1",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "align": "center",
+        "fill": "navy",
+        "size": 36
+       },
+       {
+        "kind": "text",
+        "id": "l01s04x004",
+        "name": "Words 1",
+        "box": {
+         "x": 216,
+         "y": 209,
+         "w": 960,
+         "h": 110
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "What time would work for a phone conversation?"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x005",
+        "name": "Row 2",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x006",
+        "name": "Number 2",
+        "box": {
+         "x": 80,
+         "y": 528,
+         "w": 80,
+         "h": 80
+        },
+        "shape": "circle",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "2",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "align": "center",
+        "fill": "navy",
+        "size": 36
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x007",
+        "name": "Words 2",
+        "box": {
+         "x": 184,
+         "y": 489,
+         "w": 1048,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "How would you like to receive the materials if the video connection fails?"
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 44
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "What time would work for a phone conversation?\n\nHow would you like to receive the materials if the video connection fails?"
+      },
+      "readingOrder": [
+       "l01s04x001",
+       "l01s04x003",
+       "l01s04x004",
+       "l01s04x006",
+       "l01s04x007"
+      ]
+     },
+     {
+      "id": "l01s05sl",
+      "number": 5,
+      "title": "What this brief helps you do",
+      "design": "two-halves",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x002",
+        "name": "Field 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x003",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l01s05x004",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 317,
+         "w": 504,
+         "h": 67
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Meet people well",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 262,
+         "w": 568,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Plan for miles, ice and county hours",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l01s05b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s05p007"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x010",
+        "name": "Second half, foot",
+        "box": {
+         "x": 640,
+         "y": 588,
+         "w": 640,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s05p007",
+        "name": "What this brief helps you do",
+        "kind": "panel",
+        "heading": "What this brief helps you do",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s05x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Read it as an orientation, and always defer to this family and this county. The facts that follow are meant to help you meet people well, and the history is here so that the meeting is clearer, not so that you deliver a lecture."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "The facts that follow are meant to help you meet people well, and the history is here so that the meeting is clearer, not so that you deliver a lecture."
+      }
+     },
+     {
+      "id": "l01s06sl",
+      "number": 6,
+      "title": "Who this brief is about",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l01s06x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 67
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A place, not a race",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Rural is not code for white.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l01s06b015",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s06p012"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s06p012",
+        "name": "Who this brief is about (1 of 3)",
+        "kind": "panel",
+        "heading": "Who this brief is about (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s06x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A Note on This Guide",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "This brief is about rural Minnesota as geography and infrastructure rather than as a racial type, and rural is not code for white."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Who this is",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A farmer and a miner are not the same person, and neither one stands for the whole of Greater Minnesota. Somali households in Worthington, Mexican households in a dairy county, Hmong households that do live outside the metro, and the eleven nations are not afterthoughts here, because they are part of who lives in these towns."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s06b014",
+          "name": "Next page",
+          "box": {
+           "x": 707,
+           "y": 612,
+           "w": 525,
+           "h": 68
+          },
+          "label": "Who this brief is about, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s06p009"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s06p009",
+        "name": "Who this brief is about (2 of 3)",
+        "kind": "panel",
+        "heading": "Who this brief is about (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s06x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When both apply, open the people brief and this place brief together, and name the town, because Greater Minnesota is not one region and not one people."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A community portrait here is neither a pickup-truck cartoon nor a poverty poster. Financial analysts in county buildings, scientists in plant labs, physicians in critical-access hospitals, teachers, attorneys, remote professionals, farmers, miners, plant workers, dairy workers, and small Main Street owners are all Greater Minnesota. Dominant culture does not get to choose which slice is “the real rural,” and people of color in these towns are not visitors in someone else’s landscape."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s06b011",
+          "name": "Next page",
+          "box": {
+           "x": 707,
+           "y": 612,
+           "w": 525,
+           "h": 68
+          },
+          "label": "Who this brief is about, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s06p007"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s06p007",
+        "name": "Who this brief is about (3 of 3)",
+        "kind": "panel",
+        "heading": "Who this brief is about (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s06x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A St. Paul form that only works on good broadband is a gate, which is why print in the office still matters and so does a phone that works. Population density is not culture size, and a small town is not a thin brief."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Who this is not",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Rochester is not “rural” simply because it is outside the metro, since it is a health city, just as Duluth is not a farm and Bemidji is not Worthington. This is not the European American brief, and it is not a substitute for Somali, Mexican, Hmong, or the eleven nations."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "This brief is about rural Minnesota as geography and infrastructure rather than as a racial type, and rural is not code for white."
+      }
+     },
+     {
+      "id": "l01s07sl",
+      "number": 7,
+      "title": "Choose where to start",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b002",
+        "name": "Open Name the town",
+        "box": {
+         "x": 80,
+         "y": 160,
+         "w": 548,
+         "h": 154
+        },
+        "label": "Name the town",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l02s01sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b003",
+        "name": "Open Distance and access",
+        "box": {
+         "x": 652,
+         "y": 160,
+         "w": 548,
+         "h": 154
+        },
+        "label": "Distance and access",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l03s01sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b004",
+        "name": "Open People in these towns",
+        "box": {
+         "x": 80,
+         "y": 338,
+         "w": 548,
+         "h": 154
+        },
+        "label": "People in these towns",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l04s01sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b005",
+        "name": "Open Health and hospitals",
+        "box": {
+         "x": 652,
+         "y": 338,
+         "w": 548,
+         "h": 154
+        },
+        "label": "Health and hospitals",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l05s01sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b006",
+        "name": "Open Take it to your work",
+        "box": {
+         "x": 80,
+         "y": 516,
+         "w": 548,
+         "h": 154
+        },
+        "label": "Take it to your work",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l06s01sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b007",
+        "name": "Open Resources",
+        "box": {
+         "x": 652,
+         "y": 516,
+         "w": 548,
+         "h": 154
+        },
+        "label": "Resources",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l06s06sl"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Name the town\n\nDistance and access\n\nPeople in these towns\n\nHealth and hospitals\n\nTake it to your work\n\nResources"
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "Name the town",
+    "slides": [
+     {
+      "id": "l02s01sl",
+      "number": 8,
+      "title": "Which town do you mean?",
+      "design": "opener",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "text",
+        "id": "l02s01x001",
+        "name": "Lesson label",
+        "box": {
+         "x": 80,
+         "y": 30,
+         "w": 320,
+         "h": 36
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Name the town"
+           }
+          ]
+         }
+        ],
+        "size": 26
+       },
+       {
+        "kind": "title",
+        "id": "l02s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 80,
+         "w": 1120,
+         "h": 84
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s01x003",
+        "name": "Lesson line 1",
+        "box": {
+         "x": 80,
+         "y": 178,
+         "w": 697,
+         "h": 38
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Greater Minnesota is not one region and not one people."
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": 26
+       },
+       {
+        "kind": "picture",
+        "id": "l02s01x004",
+        "name": "Lesson picture",
+        "box": {
+         "x": 0,
+         "y": 252,
+         "w": 1280,
+         "h": 468
+        },
+        "media": "picpeople08",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 16%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Name the town\n\nGreater Minnesota is not one region and not one people."
+      }
+     },
+     {
+      "id": "l02s02sl",
+      "number": 9,
+      "title": "Not one region",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s02x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Name the town."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s02b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s02p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s02x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople13",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "63% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s02p006",
+        "name": "Not one region (1 of 2)",
+        "kind": "panel",
+        "heading": "Not one region (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s02x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Geography",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Greater Minnesota is not one region, and it helps to say so plainly before naming the parts."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Regions",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The regions include the Iron Range, the prairie, the forest, the Red River, southeast bluff country, southwest dairy, border towns, and lake country that is not a resort brochure."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Name the town, because distance is both a number of miles and a closed office day, and a 9 a.m. St. Paul hybrid meeting is already a gate for a county worker on ice."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s02b008",
+          "name": "Next page",
+          "box": {
+           "x": 816,
+           "y": 612,
+           "w": 416,
+           "h": 68
+          },
+          "label": "Not one region, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s02p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s02p004",
+        "name": "Not one region (2 of 2)",
+        "kind": "panel",
+        "heading": "Not one region (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s02x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Who lives here",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Do not assume Minneapolis, and do not assume a white census tract. The compass on the people pages reads: Mexican Minnesota about 39.2 percent (give or take 1.3 points) Greater Minnesota; Somali about 22.7 percent (give or take 3.6 points) Greater Minnesota (both ACS 2020–2024); Hmong about 94 percent Twin Cities (ACS 2020–2024) — date the people page. This page is about place, so those splits belong on those pages, even though they still change who is in this town."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Rochester is not “rural” because it is outside the metro, since it is a health city, and in the same way Duluth is not a farm and Bemidji is not Worthington."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Greater Minnesota is not one region, and it helps to say so plainly before naming the parts."
+      }
+     },
+     {
+      "id": "l02s03sl",
+      "number": 10,
+      "title": "Homelands first",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s03x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s03x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 167,
+         "w": 1120,
+         "h": 129
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Dakota and Anishinaabe homelands come first",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s03x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s03x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1184,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Rural Minnesota is not empty of Nations or of immigrants.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s03x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l02s03b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s03p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s03p009",
+        "name": "Homelands first (1 of 2)",
+        "kind": "panel",
+        "heading": "Homelands first (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Origins and the Founding of a Place",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Dakota and Anishinaabe homelands come first, and this page does not get to start with a homestead as if the land were empty. Settler agriculture, mining, timber, and railroads made the towns, but they did not unmake the nations."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Towns on this land",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Rural Minnesota is not empty of Nations or of immigrants. Worthington, Willmar, Pelican Rapids, Austin, Albert Lea, Owatonna, St. Cloud, and a dozen plant and dairy towns are Minnesota history of the last forty years as much as they are “small town,” while Iron Range labor, for its part, is not a prairie farm."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s03b011",
+          "name": "Next page",
+          "box": {
+           "x": 799,
+           "y": 612,
+           "w": 433,
+           "h": 68
+          },
+          "label": "Homelands first, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s03p007"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s03p007",
+        "name": "Homelands first (2 of 2)",
+        "kind": "panel",
+        "heading": "Homelands first (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Later chapters of the same map",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "1862 is Dakota literacy that sits on this ground, and boarding schools sat in this same geography. The farm crisis, mine closures, and hospital consolidation are later chapters of the same map, and that history is literacy for the meeting rather than material for a speech."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Dakota and Anishinaabe homelands come first, and this page does not get to start with a homestead as if the land were empty.\n\nRural Minnesota is not empty of Nations or of immigrants."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 11,
+      "title": "What changed these towns",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s04x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople23",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "59% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s04x004",
+        "name": "Words",
+        "box": {
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Farm crisis, mine closures, hospital consolidation, immigrant labor"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s04b010",
+        "name": "Learn more",
+        "box": {
+         "x": 736,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s04p007"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s04p007",
+        "name": "What changed these towns (1 of 2)",
+        "kind": "panel",
+        "heading": "What changed these towns (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Migration and Foundational Events",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The foundational events here are the farm crisis, mine closures, hospital consolidation, and immigrant labor in plants and dairy. People leave for the metro and return, broadband is a moving fact, and COVID was a reveal of who could stay home and who had to drive."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Work, not a festival",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A skipped visit may be diesel and ice rather than refusal. Secondary migration brought Somali and Latino households here to work, not to a festival, while the eleven nations did not migrate in at all, because the towns were built on their land."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s04b009",
+          "name": "Next page",
+          "box": {
+           "x": 640,
+           "y": 612,
+           "w": 592,
+           "h": 68
+          },
+          "label": "What changed these towns, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s04p005"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s04p005",
+        "name": "What changed these towns (2 of 2)",
+        "kind": "panel",
+        "heading": "What changed these towns (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Civil Rights Memory",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The farm crisis, mine closures, hospital fights, 1862 on Dakota land, and labor in plants are all part of memory here, so this is not a place empty of history."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "What still applies",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Civil rights here includes language access in a plant town, ICWA in a county court, and a CROWN complaint in a school. A full portrait does not cancel the record, and a DHS badge is not automatically help."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "The foundational events here are the farm crisis, mine closures, hospital consolidation, and immigrant labor in plants and dairy."
+      }
+     },
+     {
+      "id": "l02s05sl",
+      "number": 12,
+      "title": "Place is not a race",
+      "design": "two-halves",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x002",
+        "name": "Field 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x003",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s05x004",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 286,
+         "w": 504,
+         "h": 129
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Do not romanticize it.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 262,
+         "w": 568,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Do not pathologize it.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l02s05b015",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s05p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x016",
+        "name": "Second half, foot",
+        "box": {
+         "x": 640,
+         "y": 588,
+         "w": 640,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s05p012",
+        "name": "Place is not a race (1 of 3)",
+        "kind": "panel",
+        "heading": "Place is not a race (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s05x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Heart of Place",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Place is identity for some people and distance for others, so do not romanticize it and do not pathologize it. The group is not the person, and place is not a race."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "In a county building",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Cooperatives, churches, and civic groups carry much of local life. If a meeting ends without a decision, ask what was decided and who will do it. Neighbor as infrastructure is also real, but it is not a substitute for a hospital."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s05b014",
+          "name": "Next page",
+          "box": {
+           "x": 771,
+           "y": 612,
+           "w": 461,
+           "h": 68
+          },
+          "label": "Place is not a race, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s05p009"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s05p009",
+        "name": "Place is not a race (2 of 3)",
+        "kind": "panel",
+        "heading": "Place is not a race (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s05x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Open both pages",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A Somali household down the street has a people page, so open it, while this page holds the miles, the ice, and the county hours."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Other Considerations",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Isolation and distance to shelter matter here. Substance patterns exist, but date local figures when you cite them rather than inventing a statewide “rural opioid” personality, and follow the law while you still see a family."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s05b011",
+          "name": "Next page",
+          "box": {
+           "x": 771,
+           "y": 612,
+           "w": 461,
+           "h": 68
+          },
+          "label": "Place is not a race, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s05p007"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s05p007",
+        "name": "Place is not a race (3 of 3)",
+        "kind": "panel",
+        "heading": "Place is not a race (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s05x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Rural is not code for white",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "LGBTQ people live here. Native nations are here, immigrant households are here, and a financial analyst in a government building in this county is here, so a community portrait is not a catalog of deficits."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Place is identity for some people and distance for others, so do not romanticize it and do not pathologize it.\n\nThe group is not the person, and place is not a race."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson03sec",
+    "title": "Distance and access",
+    "slides": [
+     {
+      "id": "l03s01sl",
+      "number": 13,
+      "title": "What does the trip cost?",
+      "design": "opener",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "text",
+        "id": "l03s01x001",
+        "name": "Lesson label",
+        "box": {
+         "x": 80,
+         "y": 30,
+         "w": 320,
+         "h": 36
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Distance and access"
+           }
+          ]
+         }
+        ],
+        "size": 26
+       },
+       {
+        "kind": "title",
+        "id": "l03s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 80,
+         "w": 1120,
+         "h": 84
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l03s01x003",
+        "name": "Lesson line 1",
+        "box": {
+         "x": 80,
+         "y": 178,
+         "w": 563,
+         "h": 38
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Miles, ice, broadband and a closed office day."
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": 26
+       },
+       {
+        "kind": "picture",
+        "id": "l03s01x004",
+        "name": "Lesson picture",
+        "box": {
+         "x": 0,
+         "y": 252,
+         "w": 1280,
+         "h": 468
+        },
+        "media": "picpeople01",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 0%",
+        "alt": "Three people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Distance and access\n\nMiles, ice, broadband and a closed office day."
+      }
+     },
+     {
+      "id": "l03s02sl",
+      "number": 14,
+      "title": "What shapes a day here",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l03s02x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open each one before you set a time or send a notice."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l03s02b005",
+        "name": "Open Distance",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 95
+        },
+        "label": "Distance",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s02p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l03s02b008",
+        "name": "Open County capacity",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 95
+        },
+        "label": "County capacity",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s02p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l03s02b011",
+        "name": "Open Neighbors",
+        "box": {
+         "x": 80,
+         "y": 355,
+         "w": 548,
+         "h": 95
+        },
+        "label": "Neighbors",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s02p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l03s02b014",
+        "name": "Open Church",
+        "box": {
+         "x": 652,
+         "y": 355,
+         "w": 548,
+         "h": 95
+        },
+        "label": "Church",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s02p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l03s02b017",
+        "name": "Open The plant shift",
+        "box": {
+         "x": 80,
+         "y": 470,
+         "w": 548,
+         "h": 95
+        },
+        "label": "The plant shift",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s02p015"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l03s02b020",
+        "name": "Open Broadband",
+        "box": {
+         "x": 652,
+         "y": 470,
+         "w": 548,
+         "h": 95
+        },
+        "label": "Broadband",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s02p018"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l03s02b023",
+        "name": "Open Print and phone",
+        "box": {
+         "x": 80,
+         "y": 585,
+         "w": 548,
+         "h": 95
+        },
+        "label": "Print and phone",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s02p021"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l03s02p003",
+        "name": "Distance",
+        "kind": "panel",
+        "heading": "Distance",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s02x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Core Concepts",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "These concepts recur, and they express differently by county, town, and household, which means they are hypotheses rather than a script for the person in front of you."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Distance",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Distance means miles, ice, diesel, and a closed office day."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l03s02p006",
+        "name": "County capacity",
+        "kind": "panel",
+        "heading": "County capacity",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s02x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The actual desk may be three people covering a statute written for a metro unit."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l03s02p009",
+        "name": "Neighbors",
+        "kind": "panel",
+        "heading": "Neighbors",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s02x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Neighbor as infrastructure is real, but it is not a waiver."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l03s02p012",
+        "name": "Church",
+        "kind": "panel",
+        "heading": "Church",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s02x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Lutheran unmarked, Catholic parish, evangelical, Native ceremony, mosque, and wat each need to be named rather than mashed together."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l03s02p015",
+        "name": "The plant shift",
+        "kind": "panel",
+        "heading": "The plant shift",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s02x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Nights, weekends, and harvest set the calendar, so the 9 a.m. appointment is already a design choice."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l03s02p018",
+        "name": "Broadband",
+        "kind": "panel",
+        "heading": "Broadband",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s02x019",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Broadband is a gate, not a personality."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l03s02p021",
+        "name": "Print and phone",
+        "kind": "panel",
+        "heading": "Print and phone",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s02x022",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Both are still operations in the counties this page describes."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A pickup-truck personality is not the work, and a Somali plant worker is not an exception to “rural,” because the people who work in these towns are the town."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Open each one before you set a time or send a notice."
+      }
+     },
+     {
+      "id": "l03s03sl",
+      "number": 15,
+      "title": "Print and phone still matter",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l03s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l03s03x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Do not assume voicemail works, and do not assume broadband."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l03s03b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s03p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l03s03x013",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto08",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l03s03p009",
+        "name": "Print and phone still matter (1 of 3)",
+        "kind": "panel",
+        "heading": "Print and phone still matter (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s03x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Minnesota",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "County human services is often the actual desk, alongside regional resource specialists, so print notice in the office still matters, and so does a phone that works."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Access",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A St. Paul design that only works on good broadband is a gate, and hybrid access is an equity condition here too, which is one more reason to name the town."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l03s03b011",
+          "name": "Next page",
+          "box": {
+           "x": 637,
+           "y": 612,
+           "w": 595,
+           "h": 68
+          },
+          "label": "Print and phone still matter, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l03s03p006"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s03p006",
+        "name": "Print and phone still matter (2 of 3)",
+        "kind": "panel",
+        "heading": "Print and phone still matter (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s03x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Partners in that county",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The partners are the parish, the mosque, the civic group, and the nation office, not a metro mailing list you copy once. Copying Minneapolis and stopping is not notice, so pay these partners and report back to them."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Communication",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "English is common here but not universal, and because cell gaps are real and print still matters, you book the language they ask for."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l03s03b008",
+          "name": "Next page",
+          "box": {
+           "x": 637,
+           "y": 612,
+           "w": 595,
+           "h": 68
+          },
+          "label": "Print and phone still matter, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l03s03p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s03p004",
+        "name": "Print and phone still matter (3 of 3)",
+        "kind": "panel",
+        "heading": "Print and phone still matter (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s03x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "What not to assume",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Do not assume voicemail works, and do not assume broadband."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Open the people page",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Maay in Worthington is still Maay, and Mixtec in a dairy county is still Mixtec, which is why a Spanish interpreter may still not work."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Do not assume voicemail works, and do not assume broadband."
+      }
+     },
+     {
+      "id": "l03s04sl",
+      "number": 16,
+      "title": "The missed visit",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l03s04x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto03b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l03s04x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l03s04x004",
+        "name": "Words",
+        "box": {
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "It is January. A person who lives an hour and a half from your office misses a morning visit and does not answer the phone."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "It is January. A person who lives an hour and a half from your office misses a morning visit and does not answer the phone."
+      }
+     },
+     {
+      "id": "l03s05sl",
+      "number": 17,
+      "title": "The missed visit: your choice",
+      "design": "practice",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "question",
+        "id": "l03s05x005",
+        "name": "Practice question",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "role": "question",
+        "question": {
+         "type": "choose-one",
+         "prompt": "What do you do first?",
+         "choices": [
+          {
+           "id": "l03s05q002",
+           "text": "Record that the person refused the visit.",
+           "feedback": "A skipped visit may be diesel and ice rather than refusal."
+          },
+          {
+           "id": "l03s05q003",
+           "text": "Ask about the roads, the trip and the phone, and offer another way to meet.",
+           "fits": true,
+           "feedback": "Build travel time into the plan, and explain county hours clearly."
+          },
+          {
+           "id": "l03s05q004",
+           "text": "Email a link to a video meeting.",
+           "feedback": "Do not assume voicemail works, and do not assume broadband."
+          }
+         ]
+        }
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "It is January. A person who lives an hour and a half from your office misses a morning visit and does not answer the phone.\n\nWhat do you do first?\n\nRecord that the person refused the visit.\n\nAsk about the roads, the trip and the phone, and offer another way to meet.\n\nEmail a link to a video meeting."
+      }
+     },
+     {
+      "id": "l03s06sl",
+      "number": 18,
+      "title": "Plan the time with people",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l03s06x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l03s06x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 67
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Build travel time into the plan.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s06x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l03s06x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Ask which dates shape this household",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s06x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l03s06b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s06p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l03s06p009",
+        "name": "Plan the time with people (1 of 2)",
+        "kind": "panel",
+        "heading": "Plan the time with people (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s06x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Etiquette",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Build travel time into the plan, and explain county hours clearly."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "If someone misses an appointment",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Keep medical and legal time. Ask before taking any photograph in someone’s home."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Dates and Calendar",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Plant shifts, harvest, winter roads, school sports Fridays, Ramadan, Lent, and ricing all shape the calendar, so ask which ones shape this household."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l03s06b011",
+          "name": "Next page",
+          "box": {
+           "x": 667,
+           "y": 612,
+           "w": 565,
+           "h": 68
+          },
+          "label": "Plan the time with people, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l03s06p007"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s06p007",
+        "name": "Plan the time with people (2 of 2)",
+        "kind": "panel",
+        "heading": "Plan the time with people (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s06x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Literacy, not engagement",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A calendar date is literacy, not engagement. Friday night lights are civic in some towns, but they are not language access and not the whole portrait."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Calendars that collide",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A plant shift and a waiver recertification can land on the same day, and if you only know a county fair, you will miss that collision."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Build travel time into the plan, and explain county hours clearly.\n\nPlant shifts, harvest, winter roads, school sports Fridays, Ramadan, Lent, and ricing all shape the calendar, so ask which ones shape this household."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson04sec",
+    "title": "People in these towns",
+    "slides": [
+     {
+      "id": "l04s01sl",
+      "number": 19,
+      "title": "Who is in the room?",
+      "design": "opener",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "text",
+        "id": "l04s01x001",
+        "name": "Lesson label",
+        "box": {
+         "x": 80,
+         "y": 30,
+         "w": 320,
+         "h": 36
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "People in these towns"
+           }
+          ]
+         }
+        ],
+        "size": 26
+       },
+       {
+        "kind": "title",
+        "id": "l04s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 80,
+         "w": 1120,
+         "h": 84
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l04s01x003",
+        "name": "Lesson line 1",
+        "box": {
+         "x": 80,
+         "y": 178,
+         "w": 440,
+         "h": 38
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Households, names, faith and work."
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": 26
+       },
+       {
+        "kind": "picture",
+        "id": "l04s01x004",
+        "name": "Lesson picture",
+        "box": {
+         "x": 0,
+         "y": 252,
+         "w": 1280,
+         "h": 468
+        },
+        "media": "picphoto12b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 0%",
+        "alt": "Three people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "People in these towns\n\nHouseholds, names, faith and work."
+      }
+     },
+     {
+      "id": "l04s02sl",
+      "number": 20,
+      "title": "Who should be in the room",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l04s02x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l04s02x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A neighbor, a grandmother, or a coworker from the plant"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Ask who should be in the room"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 40,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l04s02b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s02p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l04s02x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople01",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "98% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s02p006",
+        "name": "Who should be in the room (1 of 2)",
+        "kind": "panel",
+        "heading": "Who should be in the room (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s02x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Family",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Kin may live on the next section while specialists may be a long drive away, and the person in the room may be a neighbor, a grandmother, or a coworker from the plant. Rural is not code for nuclear white family."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Who should be in the room",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ask who should be in the room, because plant-town households may be mixed-status, three-name Somali, clan-name Hmong, two-surname Latino, or Dakota/Anishinaabe kin who do not match the English form. Open the people page before you assume the shape of the household."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s02b008",
+          "name": "Next page",
+          "box": {
+           "x": 648,
+           "y": 612,
+           "w": 584,
+           "h": 68
+          },
+          "label": "Who should be in the room, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s02p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s02p004",
+        "name": "Who should be in the room (2 of 2)",
+        "kind": "panel",
+        "heading": "Who should be in the room (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s02x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Family: a community portrait",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A scientist who farms on weekends and a county financial analyst who grew up on the Range are this place, and so is a waiver household, which is why a community portrait has to mean both."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Ask who should be in the room, because plant-town households may be mixed-status, three-name Somali, clan-name Hmong, two-surname Latino, or Dakota/Anishinaabe kin who do not match the English form."
+      }
+     },
+     {
+      "id": "l04s03sl",
+      "number": 21,
+      "title": "Greetings and names",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l04s03x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l04s03x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 67
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Follow this room.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l04s03x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l04s03x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Ask how to say a name.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l04s03x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l04s03b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s03p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s03p009",
+        "name": "Greetings and names (1 of 2)",
+        "kind": "panel",
+        "heading": "Greetings and names (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s03x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Greetings",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Follow this room, since a handshake is common in many rooms and a metro protocol is not professionalism here."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Respect",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ask who to greet first, or follow the household’s lead. Use Mr./Mrs. until invited otherwise."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Naming",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ask how to say a name, because the form that only fits Mary Jones is a gate here too."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s03b011",
+          "name": "Next page",
+          "box": {
+           "x": 723,
+           "y": 612,
+           "w": 509,
+           "h": 68
+          },
+          "label": "Greetings and names, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s03p007"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s03p007",
+        "name": "Greetings and names (2 of 2)",
+        "kind": "panel",
+        "heading": "Greetings and names (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s03x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Names already in these towns",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Two surnames, clan names, three-part Somali names, and Dakota and Ojibwe names are already familiar in plant towns and reservation-adjacent towns, even though the database may not know them yet."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Follow this room, since a handshake is common in many rooms and a metro protocol is not professionalism here.\n\nAsk how to say a name, because the form that only fits Mary Jones is a gate here too."
+      }
+     },
+     {
+      "id": "l04s04sl",
+      "number": 22,
+      "title": "The interpreter",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l04s04x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l04s04x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "You booked a Spanish interpreter for a family in a dairy county. The family is quiet, and the interpreter looks unsure."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l04s04x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople11",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "43% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You booked a Spanish interpreter for a family in a dairy county. The family is quiet, and the interpreter looks unsure."
+      }
+     },
+     {
+      "id": "l04s05sl",
+      "number": 23,
+      "title": "The interpreter: your choice",
+      "design": "practice",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "question",
+        "id": "l04s05x005",
+        "name": "Practice question",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "role": "question",
+        "question": {
+         "type": "choose-one",
+         "prompt": "What do you do first?",
+         "choices": [
+          {
+           "id": "l04s05q002",
+           "text": "Ask which language the family uses at home, and book that one.",
+           "fits": true,
+           "feedback": "Maay in Worthington is still Maay, and Mixtec in a dairy county is still Mixtec, which is why a Spanish interpreter may still not work."
+          },
+          {
+           "id": "l04s05q003",
+           "text": "Go on, and speak more slowly.",
+           "feedback": "English is common here but not universal, and because cell gaps are real and print still matters, you book the language they ask for."
+          },
+          {
+           "id": "l04s05q004",
+           "text": "Ask a coworker from the same country to help.",
+           "feedback": "Do not assign either to staff because of who they are."
+          }
+         ]
+        }
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You booked a Spanish interpreter for a family in a dairy county. The family is quiet, and the interpreter looks unsure.\n\nWhat do you do first?\n\nAsk which language the family uses at home, and book that one.\n\nGo on, and speak more slowly.\n\nAsk a coworker from the same country to help."
+      }
+     },
+     {
+      "id": "l04s06sl",
+      "number": 24,
+      "title": "Faith, privacy and dress",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l04s06x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Outing someone to a small town is not culture."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l04s06b008",
+        "name": "Open Religion and healing",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Religion and healing",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s06p005"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l04s06b011",
+        "name": "Open LGBTQ people",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "LGBTQ people",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s06p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l04s06b014",
+        "name": "Open Hair and dress",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Hair and dress",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s06p012"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s06p005",
+        "name": "Religion and healing (1 of 2)",
+        "kind": "panel",
+        "heading": "Religion and healing (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s06x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Religion and Healing",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Spirituality is strong among some, and Lutheran unmarked, Catholic parish, evangelical, Native ceremony, mosque, and wat are each named rather than mashed together."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Clergy",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Clergy are the case plan when the household asked for that, and the religion track is the place to open for the particulars."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s06b007",
+          "name": "Next page",
+          "box": {
+           "x": 739,
+           "y": 612,
+           "w": 493,
+           "h": 68
+          },
+          "label": "Religion and healing, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s06p003"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s06p003",
+        "name": "Religion and healing (2 of 2)",
+        "kind": "panel",
+        "heading": "Religion and healing (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s06x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Not a copy of the metro",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A mosque in a prairie town is not a copy of Cedar-Riverside. A Dakota ceremony on Dakota land is not a county diversity event, and a Lutheran basement is not “no culture.”"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s06p009",
+        "name": "LGBTQ people",
+        "kind": "panel",
+        "heading": "LGBTQ people",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s06x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "LGBTQ",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "LGBTQ people live in Greater Minnesota, and distance to affirming care is operations."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Name and privacy",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Use the name the person gives you, and remember that outing someone to a small town is not culture."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s06p012",
+        "name": "Hair and dress",
+        "kind": "panel",
+        "heading": "Hair and dress",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s06x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Hair and Dress",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Hair is not a professionalism test. The CROWN Act still applies here, hijab in a plant town still applies, and you do not touch."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Same place",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A ribbon skirt in a county hearing and a lab coat in a processing plant are both this place."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Outing someone to a small town is not culture."
+      }
+     },
+     {
+      "id": "l04s07sl",
+      "number": 25,
+      "title": "It is not one economy",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l04s07x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l04s07x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Farm, mine, plant, hospital, school, Main Street, tribal enterprise"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l04s07b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s07p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l04s07x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople16",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "49% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s07p004",
+        "name": "It is not one economy",
+        "kind": "panel",
+        "heading": "It is not one economy",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s07x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Business and Work",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Farm, mine, timber, plant, hospital, school, small Main Street, remote professional, county employment, and tribal enterprise all run here, so it is not one economy."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Colleagues",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Book a qualified interpreter, and pay for community work. Do not assign either to staff because of who they are. A Mexican scientist in a plant lab and a Somali truck owner are this economy, and so is a fourth-generation farm, which is why a community portrait means all of that."
+             }
+            ]
+           }
+          ],
+          "size": "large"
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Farm, mine, timber, plant, hospital, school, small Main Street, remote professional, county employment, and tribal enterprise all run here, so it is not one economy."
+      }
+     },
+     {
+      "id": "l04s08sl",
+      "number": 26,
+      "title": "School, music, sport and letters",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l04s08x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A small district is not a place without culture."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l04s08b005",
+        "name": "Open Education",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Education",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s08p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l04s08b008",
+        "name": "Open Music",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Music",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s08p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l04s08b011",
+        "name": "Open Sports",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Sports",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s08p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l04s08b014",
+        "name": "Open Literature",
+        "box": {
+         "x": 652,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Literature",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s08p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l04s08b017",
+        "name": "Open Art",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Art",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s08p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s08p003",
+        "name": "Education",
+        "kind": "panel",
+        "heading": "Education",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s08x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Education",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Consolidation and distance shape the schools here, and English-only IEPs still appear. The second generation may sit in the same building as a parent who needs a language, and a parent who needs a language is not illiterate."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Education: a community portrait",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The portrait includes a superintendent, a tribal-college student, a plant-lab scientist, and a kid on a 40-mile bus ride, so athletics is not the only path and a small district is not no culture."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s08p006",
+        "name": "Music",
+        "kind": "panel",
+        "heading": "Music",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s08x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Music",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Music lives in church, school, the community hall, radio, and the named people-page music, so it is not one soundtrack."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Not engagement",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A playlist is not engagement, and Prince is Minnesota whether the Range knows it as theirs or not."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s08p009",
+        "name": "Sports",
+        "kind": "panel",
+        "heading": "Sports",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s08x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Sports",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Friday night and youth sport are civic life in some towns, but they are not a personality and they are not language access, and the kid may not play."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Not the only excellence",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A scientist, a dairy worker, and a varsity captain can be in the same extended family, including in a Somali or Mexican household in this town."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s08p012",
+        "name": "Literature",
+        "kind": "panel",
+        "heading": "Literature",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s08x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Literature",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Local papers, church bulletins, and people-page literatures are all read here, so print still matters and this is not a place without letters."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Language",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "County board minutes are the literature of the building, and because Somali- and Spanish-language media reach some of these towns, you book the language."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s08p015",
+        "name": "Art",
+        "kind": "panel",
+        "heading": "Art",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s08x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Art",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Art lives in county fairs, church basements, people-page arts, and tribal arts on this land."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Guest",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You are a guest in these spaces, and a festival is not consultation."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "A small district is not a place without culture."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson05sec",
+    "title": "Health and hospitals",
+    "slides": [
+     {
+      "id": "l05s01sl",
+      "number": 27,
+      "title": "How do they get there?",
+      "design": "opener",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "text",
+        "id": "l05s01x001",
+        "name": "Lesson label",
+        "box": {
+         "x": 80,
+         "y": 30,
+         "w": 320,
+         "h": 36
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Health and hospitals"
+           }
+          ]
+         }
+        ],
+        "size": 26
+       },
+       {
+        "kind": "title",
+        "id": "l05s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 80,
+         "w": 1120,
+         "h": 84
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l05s01x003",
+        "name": "Lesson line 1",
+        "box": {
+         "x": 80,
+         "y": 178,
+         "w": 664,
+         "h": 38
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Closures, long drives, and care that needs broadband."
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": 26
+       },
+       {
+        "kind": "picture",
+        "id": "l05s01x004",
+        "name": "Lesson picture",
+        "box": {
+         "x": 0,
+         "y": 252,
+         "w": 1280,
+         "h": 468
+        },
+        "media": "picpeople26",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 12%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Health and hospitals\n\nClosures, long drives, and care that needs broadband."
+      }
+     },
+     {
+      "id": "l05s02sl",
+      "number": 28,
+      "title": "Ask how they get there",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l05s02x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto10",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "64% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l05s02x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l05s02x004",
+        "name": "Words",
+        "box": {
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Specialists may be hours away."
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Telehealth needs broadband"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l05s02b010",
+        "name": "Learn more",
+        "box": {
+         "x": 736,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s02p007"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l05s02p007",
+        "name": "Ask how they get there (1 of 2)",
+        "kind": "panel",
+        "heading": "Ask how they get there (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s02x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Getting there",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A missed visit may be diesel and ice, so believe reported pain. Specialists may be hours away, EMS time is real, and telehealth needs broadband."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A rural physician, a nurse-practitioner holding a county, and a patient who drives two hours are the same place. Indian Health Service and tribal health sit on this map where the nation is, so open that page."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l05s02b009",
+          "name": "Next page",
+          "box": {
+           "x": 700,
+           "y": 612,
+           "w": 532,
+           "h": 68
+          },
+          "label": "Ask how they get there, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l05s02p005"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l05s02p005",
+        "name": "Ask how they get there (2 of 2)",
+        "kind": "panel",
+        "heading": "Ask how they get there (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s02x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Healthcare Encounters",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Care here means the county clinic, critical access, hours away to a specialist, and telehealth that needs broadband, so ask how they get there. Believe pain, and book the language they ask for."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Specialists may be hours away, EMS time is real, and telehealth needs broadband."
+      }
+     },
+     {
+      "id": "l05s03sl",
+      "number": 29,
+      "title": "Closures change care",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l05s03x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 149,
+         "w": 1120,
+         "h": 431
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Hospital closure and service reduction are operations, not background.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       },
+       {
+        "kind": "button",
+        "id": "l05s03b014",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s03p011"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l05s03p011",
+        "name": "Closures change care (1 of 4)",
+        "kind": "panel",
+        "heading": "Closures change care (1 of 4)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s03x012",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Health",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Hospital closure and service reduction are operations, not background."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l05s03b013",
+          "name": "Next page",
+          "box": {
+           "x": 720,
+           "y": 612,
+           "w": 512,
+           "h": 68
+          },
+          "label": "Closures change care, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l05s03p008"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l05s03p008",
+        "name": "Closures change care (2 of 4)",
+        "kind": "panel",
+        "heading": "Closures change care (2 of 4)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s03x009",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Dated facts",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A MinnPost opinion column (Barb Stinnett, April 2026) says Minnesota has about 95 rural hospitals, with approximately 20 at risk of closing or majorly reducing services, and gives no source for the 20. The Minnesota Department of Health supports the 95 under its own definition of rural. A later MinnPost column (Aaron Wittnebel, May 2026) says 23, with nine by year’s end, and the Center for Healthcare Quality and Payment Reform reported in 2025 at least nine at immediate risk. The Department of Health counts 34 rural hospitals as financially distressed, which is a different measure, and DTN Progressive Farmer (April 2026) does not list Minnesota among the nine states it names as most at risk."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l05s03b010",
+          "name": "Next page",
+          "box": {
+           "x": 720,
+           "y": 612,
+           "w": 512,
+           "h": 68
+          },
+          "label": "Closures change care, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l05s03p005"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l05s03p005",
+        "name": "Closures change care (3 of 4)",
+        "kind": "panel",
+        "heading": "Closures change care (3 of 4)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s03x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Date whichever figure you use. A January 31, 2024 repost of Axios reports that an estimated 45 percent of rural hospitals in Minnesota do not offer labor and delivery; that describes hospitals without the service, not necessarily hospitals that lost it. Newer figures: the Center for Healthcare Quality and Payment Reform, via the Pennsylvania Office of Rural Health, counts 50 rural hospitals without labor and delivery in 2026 and eight closures since 2020, and the Department of Health reports 18 counties with reduced or eliminated services from 2013 to 2023. Date whichever you use. A Minnesota Compass / Minnesota Department of Health analysis reported in 2020 found that 40 percent of residents in isolated rural areas reported a chronic condition, a figure cited here as reported."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l05s03b007",
+          "name": "Next page",
+          "box": {
+           "x": 719,
+           "y": 612,
+           "w": 513,
+           "h": 68
+          },
+          "label": "Closures change care, page 4",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l05s03p003"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l05s03p003",
+        "name": "Closures change care (4 of 4)",
+        "kind": "panel",
+        "heading": "Closures change care (4 of 4)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s03x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A newer Minnesota Department of Health document says roughly 51 percent of rural adults have at least one chronic condition, and 64 percent counting obesity, using its own wider definition of rural and list of conditions; the two are not directly comparable, so date whichever you use."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Hospital closure and service reduction are operations, not background."
+      }
+     },
+     {
+      "id": "l05s04sl",
+      "number": 30,
+      "title": "Where babies are born",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l05s04x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Paperwork that assumes a local birth may already be wrong"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l05s04x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto05",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "Three people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l05s04p004",
+        "name": "Where babies are born",
+        "kind": "panel",
+        "heading": "Where babies are born",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "If the hospital dropped labor and delivery, paperwork that assumes a local birth is already wrong, so date the local fact before you rely on it."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "If the hospital dropped labor and delivery, paperwork that assumes a local birth is already wrong, so date the local fact before you rely on it."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson06sec",
+    "title": "Take it to your work",
+    "slides": [
+     {
+      "id": "l06s01sl",
+      "number": 31,
+      "title": "At DHS",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l06s01x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l06s01x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l06s01x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 167,
+         "w": 1120,
+         "h": 129
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A notice that only works on good broadband is a gate",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l06s01x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l06s01x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Do not use rural as code for white",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l06s01x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l06s01b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l06s01p007"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l06s01p007",
+        "name": "At DHS",
+        "kind": "panel",
+        "heading": "At DHS",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l06s01x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Workplace culture and service delivery are both candidates here for where these gates take hold."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Notices that only work on good broadband are a gate, which is why print in the office still matters, and a skipped visit may be diesel and ice rather than refusal."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Open the people CI and this place CI together when both apply, and do not use rural as code for white. If the family cannot run the exception in English, the cap is the policy."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Notices that only work on good broadband are a gate, which is why print in the office still matters, and a skipped visit may be diesel and ice rather than refusal."
+      }
+     },
+     {
+      "id": "l06s02sl",
+      "number": 32,
+      "title": "Use a count with its date",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l06s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l06s02x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l06s02x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Date local facts such as miles, hospital, and broadband."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l06s02b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l06s02p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l06s02x013",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto05c",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l06s02p009",
+        "name": "Use a count with its date (1 of 3)",
+        "kind": "panel",
+        "heading": "Use a count with its date (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l06s02x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Statistics",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Date local facts such as miles, hospital, and broadband. The people-page Compass splits belong on those pages (Mexican about 39.2 percent, give or take 1.3 points, and Somali about 22.7 percent, give or take 3.6 points, Greater Minnesota, ACS 2020–2024; Hmong about 94 percent Twin Cities, ACS 2020–2024 — date each)."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l06s02b011",
+          "name": "Next page",
+          "box": {
+           "x": 680,
+           "y": 612,
+           "w": 552,
+           "h": 68
+          },
+          "label": "Use a count with its date, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l06s02p006"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l06s02p006",
+        "name": "Use a count with its date (2 of 3)",
+        "kind": "panel",
+        "heading": "Use a count with its date (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l06s02x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Hospitals and health",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Rural hospitals number about 95 in Minnesota (Department of Health, under its own definition); sources put the number at risk between about nine and 23, and the 20 in a MinnPost opinion column (April 2026) carried no source. On maternity, about 45 percent of rural hospitals do not offer labor and delivery (Axios repost, January 2024), and a 2026 count has 50 without it (Center for Healthcare Quality and Payment Reform). The isolated rural chronic condition figure is 40 percent (Minnesota Department of Health via Compass, 2020); a newer Department of Health document says roughly 51 percent of rural adults, on a wider definition of rural."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l06s02b008",
+          "name": "Next page",
+          "box": {
+           "x": 680,
+           "y": 612,
+           "w": 552,
+           "h": 68
+          },
+          "label": "Use a count with its date, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l06s02p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l06s02p004",
+        "name": "Use a count with its date (3 of 3)",
+        "kind": "panel",
+        "heading": "Use a count with its date (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l06s02x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Date each of them, because a rate is not the person, and you still name the town."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A “rural white percentage” is not the culture."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Date local facts such as miles, hospital, and broadband."
+      }
+     },
+     {
+      "id": "l06s03sl",
+      "number": 33,
+      "title": "What to open next",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l06s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l06s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l06s03x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open this place brief and the household’s people page together"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l06s03b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l06s03p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l06s03x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto09b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Three people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l06s03p004",
+        "name": "What to open next",
+        "kind": "panel",
+        "heading": "What to open next",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l06s03x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Diaspora and Adjacent",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Rural is not a race, so open Somali, Mexican, the eleven, Hmong, European American, or Alaska Native as the household is, and never treat one rural module as a people."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Name the town",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Worthington is not St. Paul. Leech Lake is not a farm county, and the Iron Range is not Edina, so open the people page."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "When both apply, open the people brief and this place brief together, and name the town, because Greater Minnesota is not one region and not one people."
+      }
+     },
+     {
+      "id": "l06s04sl",
+      "number": 34,
+      "title": "Read further",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l06s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l06s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Copying Minneapolis and stopping is not notice."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l06s04b005",
+        "name": "Open Where to start",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Where to start",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l06s04p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l06s04b008",
+        "name": "Open How to use them",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "How to use them",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l06s04p006"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l06s04p003",
+        "name": "Where to start",
+        "kind": "panel",
+        "heading": "Where to start",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l06s04x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Start with county human services, regional specialists, and the partner in that town, and add the people-page organizations, along with the Eleven Nations and the Office of Indian Policy where the household is a nation. Compass people profiles give the splits, and print and phone remain resources too."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l06s04p006",
+        "name": "How to use them",
+        "kind": "panel",
+        "heading": "How to use them",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l06s04x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Pay, and report back, because copying Minneapolis and stopping is not notice. Use these resources yourself before you ask a county colleague to explain."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Copying Minneapolis and stopping is not notice."
+      }
+     },
+     {
+      "id": "l06s05sl",
+      "number": 35,
+      "title": "You’ve reached the end",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l06s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "button",
+        "id": "l06s05b002",
+        "name": "Open Resources",
+        "box": {
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Resources",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l06s06sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l06s05b003",
+        "name": "Open Return to the list of parts",
+        "box": {
+         "x": 80,
+         "y": 428,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Return to the list of parts",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l01s07sl"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You’ve reached the end. Open the Resources, or go back to the list of parts."
+      }
+     },
+     {
+      "id": "l06s06sl",
+      "number": 36,
+      "title": "Resources",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l06s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l06s06x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l06s06x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 1184,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "DHS Equity Analysis Toolkit",
+            "href": "/learn/equity-toolkit",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Work through who a decision affects and how."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l06s06x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 288,
+         "w": 640,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Equity Analysis Planning Sheet",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Fill it in as you plan."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l06s06b005",
+        "name": "Equity Analysis Planning Sheet: Word",
+        "box": {
+         "x": 740,
+         "y": 306,
+         "w": 220,
+         "h": 68
+        },
+        "label": "Word",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "planningword"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l06s06b006",
+        "name": "Equity Analysis Planning Sheet: PDF",
+        "box": {
+         "x": 980,
+         "y": 306,
+         "w": 220,
+         "h": 68
+        },
+        "label": "PDF",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "planningpdf1"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l06s06x007",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l06s06x008",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 416,
+         "w": 1184,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Rural and Greater Minnesota (place, not a race): the full brief",
+            "href": "/learn/equity-toolkit#brief/rural",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Every chapter of this brief on one page."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l06s06x009",
+        "name": "Resource 4",
+        "box": {
+         "x": 80,
+         "y": 592,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Minnesota culture: the full brief",
+            "href": "/learn/equity-toolkit#brief/minnesota",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The state’s own habits and history."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nEquity Analysis Planning Sheet. Fill it in as you plan.\n\nRural and Greater Minnesota (place, not a race): the full brief. Every chapter of this brief on one page.\n\nMinnesota culture: the full brief. The state’s own habits and history."
+      }
+     }
+    ]
+   }
+  ],
+  "downloads": [
+   {
+    "id": "planningword",
+    "title": "Equity Analysis Planning Sheet",
+    "media": "planningworddoc"
+   },
+   {
+    "id": "planningpdf1",
+    "title": "Equity Analysis Planning Sheet",
+    "media": "planningpdf1doc"
+   }
+  ],
+  "media": [
+   {
+    "id": "picphoto07b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-07-b.webp",
+    "type": "image/webp",
+    "bytes": 246750,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two people talk while they wait at a bus stop in winter."
+   },
+   {
+    "id": "picphoto06c",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-06-c.webp",
+    "type": "image/webp",
+    "bytes": 146136,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A man makes a point with both hands while two people listen at an evening meeting."
+   },
+   {
+    "id": "picpeople08",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/bosnian.webp",
+    "type": "image/webp",
+    "bytes": 626238,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person explains while another listens and takes notes."
+   },
+   {
+    "id": "picpeople13",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/liberian.webp",
+    "type": "image/webp",
+    "bytes": 560354,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues talk by an elevator, one with a folder."
+   },
+   {
+    "id": "picpeople23",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/french.webp",
+    "type": "image/webp",
+    "bytes": 595646,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people read a leaflet together beside a rack of leaflets."
+   },
+   {
+    "id": "picpeople01",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/minnesota.webp",
+    "type": "image/webp",
+    "bytes": 651618,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Three people talk over a map at a table."
+   },
+   {
+    "id": "picphoto08",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-08-2560.webp",
+    "type": "image/webp",
+    "bytes": 171860,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Three colleagues talk at a table with a laptop and notebooks."
+   },
+   {
+    "id": "picphoto03b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-03-b.webp",
+    "type": "image/webp",
+    "bytes": 185302,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A call-taker with a headset explains the work to a colleague at a desk."
+   },
+   {
+    "id": "picphoto12b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-12-b.webp",
+    "type": "image/webp",
+    "bytes": 175806,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A staff member talks with two people on a sofa in their living room."
+   },
+   {
+    "id": "picpeople11",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/khmer.webp",
+    "type": "image/webp",
+    "bytes": 693062,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people look at a page together, and one of them holds a pen."
+   },
+   {
+    "id": "picpeople16",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/chinese.webp",
+    "type": "image/webp",
+    "bytes": 526402,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people read a page together."
+   },
+   {
+    "id": "picpeople26",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/guatemalan.webp",
+    "type": "image/webp",
+    "bytes": 752628,
+    "width": 3840,
+    "height": 2160,
+    "alt": "A visitor asks about a page at a front desk."
+   },
+   {
+    "id": "picphoto10",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-10-2560.webp",
+    "type": "image/webp",
+    "bytes": 168154,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues review notes together at a desk."
+   },
+   {
+    "id": "picphoto05",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-05-2560.webp",
+    "type": "image/webp",
+    "bytes": 202666,
+    "width": 2560,
+    "height": 1707,
+    "alt": "A presenter points to bar charts on a screen while two colleagues take notes."
+   },
+   {
+    "id": "picphoto05c",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-05-c.webp",
+    "type": "image/webp",
+    "bytes": 219444,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A man listens to a young woman who has a tablet in front of her."
+   },
+   {
+    "id": "picphoto09b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-09-b.webp",
+    "type": "image/webp",
+    "bytes": 137162,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Three colleagues sort notes into columns on a wall."
+   },
+   {
+    "id": "audl01s01",
+    "kind": "audio",
+    "src": "/equity-toolkit-additions/audio/rural.mp3",
+    "type": "audio/mpeg",
+    "bytes": 844323,
+    "seconds": 84.428
+   },
+   {
+    "id": "capl01s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 0.459,
+      "text": "Hello."
+     },
+     {
+      "start": 0.459,
+      "end": 6.347,
+      "text": "This is the brief on Rural and Greater\nMinnesota, and I’m glad you opened it."
+     },
+     {
+      "start": 6.347,
+      "end": 12.542,
+      "text": "In this brief, rural and Greater Minnesota\nmeans a place and its systems, such as"
+     },
+     {
+      "start": 12.542,
+      "end": 16.519,
+      "text": "distance, small towns and a short list of\nproviders."
+     },
+     {
+      "start": 16.519,
+      "end": 18.277,
+      "text": "It is not an ethnicity."
+     },
+     {
+      "start": 18.277,
+      "end": 23.937,
+      "text": "You’ll read about Coya Knutson of Oklee,\nthe first woman Minnesota sent to"
+     },
+     {
+      "start": 23.937,
+      "end": 24.625,
+      "text": "Congress."
+     },
+     {
+      "start": 24.625,
+      "end": 30.743,
+      "text": "You’ll read about the Commonweal Theatre\nCompany in Lanesboro, and about Centers"
+     },
+     {
+      "start": 30.743,
+      "end": 32.502,
+      "text": "for Independent Living."
+     },
+     {
+      "start": 32.502,
+      "end": 38.467,
+      "text": "The brief is background for preparing\nquestions, and it describes no person or"
+     },
+     {
+      "start": 38.467,
+      "end": 39.002,
+      "text": "family."
+     },
+     {
+      "start": 39.002,
+      "end": 41.143,
+      "text": "Next you’ll hear about Dale."
+     },
+     {
+      "start": 41.143,
+      "end": 44.432,
+      "text": "Nobody named Dale stands behind this\nstory."
+     },
+     {
+      "start": 44.432,
+      "end": 48.638,
+      "text": "It was written to show one ordinary moment\nin the work."
+     },
+     {
+      "start": 48.638,
+      "end": 54.985,
+      "text": "Dale drove to the county office today to\nreturn a folder and set up the next visit."
+     },
+     {
+      "start": 54.985,
+      "end": 60.874,
+      "text": "At home, the last video meeting stopped\njust as Dale was holding up a page of"
+     },
+     {
+      "start": 60.874,
+      "end": 61.639,
+      "text": "questions."
+     },
+     {
+      "start": 61.639,
+      "end": 65.386,
+      "text": "Listen closely to how Dale describes the\ntrouble."
+     },
+     {
+      "start": 65.386,
+      "end": 70.51,
+      "text": "Ask yourself which problem needs solving\nbefore anything is booked."
+     },
+     {
+      "start": 70.51,
+      "end": 75.633,
+      "text": "After the story, return to the brief and\nbring that question along."
+     },
+     {
+      "start": 75.633,
+      "end": 81.675,
+      "text": "Read it to prepare your questions, then\nlet the person you are serving tell you"
+     },
+     {
+      "start": 81.675,
+      "end": 82.516,
+      "text": "what works."
+     },
+     {
+      "start": 82.516,
+      "end": 84.428,
+      "text": "Thank you for being here."
+     }
+    ]
+   },
+   {
+    "id": "audl01s02",
+    "kind": "audio",
+    "src": "/equity-toolkit-additions/audio/story-rural.mp3",
+    "type": "audio/mpeg",
+    "bytes": 320045,
+    "seconds": 32
+   },
+   {
+    "id": "capl01s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 6.078,
+      "text": "Dale drove to the county office today to\nreturn a folder and set up the next visit."
+     },
+     {
+      "start": 6.078,
+      "end": 12.009,
+      "text": "At home, the last video meeting stopped\njust as Dale held up a page of questions."
+     },
+     {
+      "start": 12.009,
+      "end": 17.281,
+      "text": "The only thing moving on the screen was\nthe little circle in the middle."
+     },
+     {
+      "start": 17.281,
+      "end": 18.966,
+      "text": "“Video freezes at home."
+     },
+     {
+      "start": 18.966,
+      "end": 20.284,
+      "text": "Phone calls work.”"
+     },
+     {
+      "start": 20.284,
+      "end": 26.215,
+      "text": "The scheduler has a video appointment open\non Thursday and a field for a callback"
+     },
+     {
+      "start": 26.215,
+      "end": 26.728,
+      "text": "number."
+     },
+     {
+      "start": 26.728,
+      "end": 32,
+      "text": "What needs to be settled with Dale and the\nvisiting team before booking?"
+     }
+    ]
+   },
+   {
+    "id": "planningworddoc",
+    "kind": "document",
+    "src": "/equity-toolkit-player/downloads/Equity-Analysis-Planning-Sheet.docx",
+    "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "bytes": 164383,
+    "title": "Equity Analysis Planning Sheet"
+   },
+   {
+    "id": "planningpdf1doc",
+    "kind": "document",
+    "src": "/equity-toolkit-player/downloads/Equity-Analysis-Planning-Sheet.pdf",
+    "type": "application/pdf",
+    "bytes": 73062,
+    "title": "Equity Analysis Planning Sheet"
+   }
+  ]
+ }
+}

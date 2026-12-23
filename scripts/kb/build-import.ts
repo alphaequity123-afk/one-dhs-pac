@@ -29,6 +29,7 @@ import { readableImportBody, withoutTrailingSearchKeywords } from "../../lib/kb/
 import { repairMojibake } from "../../lib/kb/mojibake.ts";
 import { withoutOwnerName } from "../../lib/owner-name.ts";
 import { neutralWorkingGroupName } from "../../lib/kb/working-group-wording.ts";
+import { withoutReviewDates } from "../../lib/kb/review-dates.ts";
 import { createHash } from "node:crypto";
 import { applyEditorialRevisions, type EditorialRevision } from "../../lib/kb/editorial.ts";
 import { applySourceRevisions, type SourceRevision } from "../../lib/kb/source-editorial.ts";
@@ -303,14 +304,20 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const unnamed = ownerless.filter((resource, i) => JSON.stringify(resource) !== JSON.stringify(keywordless[i])).length;
   // Owner rule (2026-12-21): the statutory case management working group is never named by its formal name or
   // acronym; slugs and web addresses keep their spelling so links still work.
-  const finalized = ownerless.map(resource => ({ ...resource, title: neutralWorkingGroupName(resource.title), summary: neutralWorkingGroupName(resource.summary), body: neutralWorkingGroupName(resource.body) }));
-  const neutralGroup = finalized.filter((resource, i) => JSON.stringify(resource) !== JSON.stringify(ownerless[i])).length;
+  const neutral = ownerless.map(resource => ({ ...resource, title: neutralWorkingGroupName(resource.title), summary: neutralWorkingGroupName(resource.summary), body: neutralWorkingGroupName(resource.body) }));
+  const neutralGroup = neutral.filter((resource, i) => JSON.stringify(resource) !== JSON.stringify(ownerless[i])).length;
+  // Owner rule (2026-12-23): no resource says when it, or a source it uses, was last reviewed or checked. A recorded
+  // text that this ever changes would need a new recording and its binding updated, so that stops the build.
+  const finalized = neutral.map(resource => ({ ...resource, title: withoutReviewDates(resource.title), summary: withoutReviewDates(resource.summary, { cut: resource.kind.startsWith("community_") }), body: withoutReviewDates(resource.body) }));
+  const undated = finalized.filter((resource, i) => JSON.stringify(resource) !== JSON.stringify(neutral[i]));
+  const recorded = undated.find(resource => spoken.has(resource.legacy_id));
+  if (recorded) throw new Error(`A recorded text carries a review date: ${recorded.slug}. It needs an approved recording revision.`);
   writeFileSync(outPath, finalized.map(r => JSON.stringify(r)).join("\n") + "\n");
   const count = (pred: (r: ImportResource) => boolean) => finalized.filter(pred).length;
   console.log(JSON.stringify({
     resources: finalized.length, published: count(r => r.status === "published"), archived:count(r=>r.status==='archived'), unpublished_folds: count(r => r.status === "unpublished"),
     courses: count(r => r.kind === "course"), lessons: count(r => r.kind === "lesson"), culture_profiles: count(r => r.kind === "culture_profile"),
     community_briefs: count(r => r.kind === "community_brief"), community_children: count(r => r.kind.startsWith("community_") && r.kind !== "community_brief"),
-    owner_name_removed: unnamed, working_group_name_neutral: neutralGroup, skipped, decisions: existsSync(decisionsPath) ? decisionsPath : "none yet (approved strategy applied)",
+    owner_name_removed: unnamed, working_group_name_neutral: neutralGroup, review_dates_removed: undated.length, skipped, decisions: existsSync(decisionsPath) ? decisionsPath : "none yet (approved strategy applied)",
   }, null, 2));
 }
