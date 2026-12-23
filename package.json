@@ -27,6 +27,7 @@
     "ask:external": "node scripts/eval/external-research.ts",
     "quality:compare": "node scripts/eval/compare.ts",
     "course:export": "node scripts/courses/export.ts",
+    "course:pack": "node scripts/courses/pack.ts",
     "course:add": "node scripts/courses/add.ts",
     "desktop:build": "node desktop/scripts/run.mjs build",
     "desktop:package": "node desktop/scripts/run.mjs package",
