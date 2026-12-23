@@ -1,0 +1,191 @@
+/*
+ * The "DHS page style" copy of One DSD (owner, 2026-12-23).
+ *
+ * One look for every kind of page in this application: the white page, navy underlined links, dark grey text in
+ * Open Sans and plus-sign sections of the DHS "Person-centered practices" page, with One DSD's own site header, page
+ * headers, hero photographs, photo cards and shapes left as they were.
+ *
+ * Read by all four page shells: the Next pages (app/layout.tsx), the compact hubs (lib/essentials/render.ts), the
+ * toolkit course (app/learn/equity-toolkit/route.ts) and the analysis tool (public/equity-analysis/index.html).
+ *
+ * Why a layer: the older sheets settle their differences with !important and very long selectors. An !important rule
+ * inside a layer wins over every !important rule outside one, so the selectors here can stay short.
+ *
+ * The cultural briefs keep their own look; only their backgrounds turned white. Anything inside
+ * [data-cultural-brief], .chapters or .pilot is left out of the plus-sign rules below.
+ */
+@font-face { font-family: "Open Sans"; font-weight: 300 800; font-style: normal; font-display: swap; src: url("/dhs-style/open-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Open Sans"; font-weight: 300 800; font-style: normal; font-display: swap; src: url("/dhs-style/open-sans-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --dhs-page-navy: #003865;
+  --dhs-page-navy-deep: #00263e;
+  --dhs-page-green: #78be21;
+  --dhs-page-teal: #0d5257;
+  --dhs-page-text: #333;
+  --dhs-page-rule: #d5dde3;
+  --dhs-page-font: "Open Sans", "Segoe UI", Arial, sans-serif;
+  --dhs-plus: url("/dhs-style/plus.svg");
+  --dhs-minus: url("/dhs-style/minus.svg");
+}
+
+@layer dhs-style {
+  @media screen {
+    /* ---------- The page ---------- */
+    html, body, main { background: #fff !important; }
+    :root {
+      --r-soft: #fff !important; --r-softblue: #fff !important; --u-page: #fff !important; --panel: #fff !important;
+      --r-blue: #003865 !important; --blue-mid: #003865 !important;
+      --r-ink: #333 !important; --r-muted: #4d4d4d !important; --text: #333 !important; --muted: #4d4d4d !important;
+      --r-shadow: 0 1px 3px rgba(0, 38, 62, .08) !important;
+    }
+    body[data-view] { --blue: #003865 !important; }
+    main :is(.equity-zone, .home-zone, .home-equity-bar, .equity-bar), #rz-shell { background: #fff !important; }
+    #rz-side { border-inline-end: 1px solid var(--dhs-page-rule) !important; }
+    /* Page headers keep today's blue button. */
+    body[data-view] :is(.program-hero, .banner) { --blue: #005ea5 !important; }
+    main .ask-panel { border: 1px solid var(--dhs-page-rule) !important; }
+
+    /* Words in Open Sans, as on the DHS page. Headings, page headers and the cultural briefs keep the One DSD type. */
+    body { --dhs-heading-font: var(--r-font, DSD, "Google Sans Flex", Arial, sans-serif); }
+    body.pac { --dhs-heading-font: ToolkitSans, Arial, sans-serif; }
+    main:not(:has(.briefhero, .chapters, .pilot)),
+    main:not(:has(.briefhero, .chapters, .pilot)) :is(p, li, dd, dt, td, th, caption, label, legend, summary, button, input, select, textarea, figcaption):not([data-cultural-brief] *) { font-family: var(--dhs-page-font) !important; }
+    main:not(:has(.briefhero, .chapters, .pilot)) :is(h1, h2, h3, h4, .eyebrow, [data-cultural-brief]):not(#a#a),
+    main:not(:has(.briefhero, .chapters, .pilot)) :is(.program-hero, .banner, .pac-band, .cover, .rz-cover-hero, .rz-hero-copy, .pac-banner):not(#a#a),
+    main:not(:has(.briefhero, .chapters, .pilot)) :is(.program-hero, .banner, .pac-band, .cover, .rz-cover-hero, .rz-hero-copy, .pac-banner) :is(p, li, button, summary, a):not(#a#a) { font-family: var(--dhs-heading-font) !important; }
+
+    /* ---------- Links ---------- */
+    main :is(p, li, dd, td, .rows, .crumbs, .goal-rows) a:not([class*="button"], .primary, .tool, .chip-button, .rise-pill, .choice, [aria-current], [data-cultural-brief] *, .dhs-menu *) {
+      color: var(--dhs-page-navy) !important;
+      text-decoration-line: underline !important;
+      text-decoration-color: currentColor !important;
+      text-decoration-thickness: 1px !important;
+      text-underline-offset: .18em !important;
+    }
+    main :is(p, li, dd, td, .rows, .crumbs, .goal-rows) a:not([class*="button"], .primary, .tool, .chip-button, .rise-pill, .choice, [aria-current], [data-cultural-brief] *, .dhs-menu *):hover { text-decoration-thickness: 2px !important; }
+    main .primary:hover { background: var(--dhs-page-navy-deep) !important; }
+
+    /* ---------- Plus-sign sections ---------- */
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) {
+      background: #fff !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin-block: .35rem !important;
+    }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) > summary {
+      display: block !important;
+      position: relative !important;
+      box-sizing: border-box !important;
+      min-height: 2.75rem !important;
+      margin: 0 !important;
+      padding: .6rem .25rem .6rem 2rem !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: none !important;
+      list-style: none !important;
+      cursor: pointer;
+      color: var(--dhs-page-navy) !important;
+      font-size: 1.0625rem !important;
+      font-weight: 500 !important;
+      line-height: 1.5 !important;
+      text-align: start !important;
+      text-decoration: underline 1px !important;
+      text-underline-offset: .18em !important;
+    }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) > summary::-webkit-details-marker { display: none !important; }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) > summary::marker { content: "" !important; }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) > summary::after { content: none !important; }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) > summary::before {
+      content: "" !important;
+      display: block !important;
+      position: absolute !important;
+      inset: .82rem auto auto .25rem !important;
+      width: 1.1rem !important;
+      height: 1.1rem !important;
+      margin: 0 !important;
+      border: 0 !important;
+      transform: none !important;
+      background: #333 !important;
+      -webkit-mask: var(--dhs-plus) center / contain no-repeat !important;
+      mask: var(--dhs-plus) center / contain no-repeat !important;
+    }
+    :is(main, [aria-label="Improve this application"]) details[open]:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) > summary::before { -webkit-mask-image: var(--dhs-minus) !important; mask-image: var(--dhs-minus) !important; }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) > summary:hover { text-decoration-thickness: 2px !important; }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) > summary :is(h2, h3, h4, strong, span) { color: inherit !important; }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) > summary :is(h2, h3, h4) { display: inline !important; margin: 0 !important; padding: 0 !important; border: 0 !important; font-size: 1.1875rem !important; }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary)::details-content { box-sizing: border-box; padding-inline-start: 2rem; }
+    :is(main, [aria-label="Improve this application"]) details[open]:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) { padding-bottom: .75rem !important; }
+
+    /* A link with its description behind a plus sign (components/link-detail.tsx, lib/essentials/goals-band.ts). */
+    main .link-detail.link-detail.link-detail { position: relative !important; padding: .55rem .25rem .55rem 2rem !important; border: 0 !important; background: #fff !important; list-style: none !important; }
+    main .link-detail.link-detail.link-detail::before, main .link-detail.link-detail.link-detail::after { content: none !important; }
+    main .link-detail.link-detail.link-detail > a { display: inline-block !important; padding: .15rem 0 !important; min-height: 1.75rem; }
+    main .link-detail.link-detail.link-detail > details { margin: 0 !important; padding: 0 !important; }
+    main .link-detail.link-detail.link-detail > details > summary { position: absolute !important; inset: .5rem auto auto 0 !important; width: 1.75rem !important; height: 1.9rem !important; min-height: 0 !important; padding: 0 !important; }
+    main .link-detail.link-detail.link-detail > details > summary::before { inset: .42rem auto auto .25rem !important; }
+    main .link-detail.link-detail.link-detail > details::details-content { padding-inline-start: 0; }
+    main .link-detail.link-detail.link-detail > details p { margin: .15rem 0 .35rem !important; padding: 0 !important; max-width: 70ch; color: var(--dhs-page-text) !important; }
+    main .rise .rise-lessons li.link-detail > a { display: flex !important; padding: .1rem 0 !important; border: 0 !important; }
+    main .rise-lessons a { text-decoration-line: none !important; }
+    main .rise-lessons a .rise-lessons-title { text-decoration: underline 1px !important; text-underline-offset: .18em; }
+    main .rise-lessons a:hover .rise-lessons-title { text-decoration-thickness: 2px !important; }
+    main .link-detail.link-detail.link-detail .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    /* No figure stands beside these words any more (owner, 2026-12-23), so they take the whole width. */
+    main :is(.teaching-screen, .slide) { grid-template-columns: minmax(0, 1fr) !important; }
+    main .cast-strip { gap: .4rem 1.5rem; }
+
+    /* A hub's short example has no box here, so it lines up with the rest of the page. */
+    main .pac-guidance { margin-inline: 0 !important; }
+
+    /* ---------- Site header on phones and small tablets ---------- */
+    /* The buttons move to their own line when the site's name needs the room, so the name never runs under Ask. */
+    @media screen and (min-width: 481px) and (max-width: 760px) {
+      header.site-header .brand-row { flex-wrap: wrap !important; padding-block: 12px !important; }
+      header.site-header .brand-row .brand { flex: 0 0 auto !important; min-width: max-content !important; }
+      header.site-header .brand-row .utilities { margin-left: auto !important; }
+    }
+
+    /* ---------- Section menu ---------- */
+    .dhs-frame { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); column-gap: 3rem; align-items: start; box-sizing: border-box; width: 100%; max-width: 1180px; margin: 1.75rem auto 0; padding-inline: 24px; }
+    .dhs-frame-body { grid-column: 2; grid-row: 1; min-width: 0; }
+    .dhs-menu { grid-column: 1; grid-row: 1; font: 400 .9375rem/1.4 var(--dhs-page-font); border-bottom: 2px solid var(--dhs-page-green); padding-bottom: 1rem; }
+    .dhs-menu .dhs-menu-title { margin: 0 0 .4rem; padding: .55rem .9rem; background: var(--dhs-page-teal); color: #fff; font-size: 1.125rem; font-weight: 700; }
+    .dhs-menu .dhs-menu-title a { color: #fff !important; text-decoration: none !important; }
+    .dhs-menu .dhs-menu-title a:hover { text-decoration: underline !important; }
+    .dhs-menu ul { list-style: none !important; margin: 0; padding: 0 !important; }
+    .dhs-menu li { margin: 0; }
+    .dhs-menu li a { display: block; padding: .4rem .9rem; color: #333 !important; text-decoration-line: none !important; }
+    .dhs-menu li a:hover { text-decoration-line: underline !important; }
+    .dhs-menu li a[aria-current="page"] { color: var(--dhs-page-navy) !important; font-weight: 700; box-shadow: inset 4px 0 0 var(--dhs-page-green); }
+    .dhs-frame-body > .shell, .dhs-frame-body > * > .shell:first-child { max-width: none !important; margin-inline: 0 !important; padding: 0 !important; }
+    .dhs-frame-body > :first-child, .dhs-frame-body > .shell > :first-child { margin-top: 0 !important; }
+    /* The text-only page header keeps its look and starts on the text column. */
+    .dhs-frame-body .pac-band--text-only { width: auto !important; max-width: none !important; margin-inline: 0 !important; padding-inline: 0 !important; left: auto !important; transform: none !important; }
+    .dhs-frame-body .pac-band--text-only .pac-band-text { padding-inline: 0 !important; }
+    /* A page whose header holds a photograph, or that has a lesson list of its own, keeps its full width; the menu follows it. */
+    .dhs-frame:has(.pac-band:not(.pac-band--text-only), .rise-side, [data-full-width]) { display: block; max-width: none; margin-top: 0; padding-inline: 0; }
+    .dhs-frame:has(.pac-band:not(.pac-band--text-only), .rise-side, [data-full-width]) .dhs-frame-body > .shell { max-width: 1180px !important; margin-inline: auto !important; padding: 28px 24px 0 !important; }
+    .dhs-frame:has(.pac-band:not(.pac-band--text-only), .rise-side, [data-full-width]) .dhs-menu { max-width: 1132px; margin: 2.5rem auto 0; }
+    .dhs-frame:has(.pac-band:not(.pac-band--text-only), .rise-side, [data-full-width]) .dhs-menu ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+    .dhs-menu .dhs-menu-title { max-width: none !important; }
+    @media (max-width: 40rem) {
+      main :is(p, li, a, dd, td, h2, h3, h4) { overflow-wrap: anywhere; }
+      main :is(audio, video, input) { max-width: 100% !important; box-sizing: border-box; }
+      main .button { white-space: normal !important; max-width: 100%; }
+    }
+    @media (max-width: 60rem) {
+      .dhs-frame { display: block; padding-inline: var(--shell-pad, 16px); }
+      .dhs-menu { margin-top: 2.5rem; }
+    }
+  }
+  @media screen and (forced-colors: active) {
+    main details > summary::before { background: CanvasText !important; forced-color-adjust: none; }
+    .dhs-menu .dhs-menu-title { border: 1px solid CanvasText; }
+    .dhs-menu li a[aria-current="page"] { outline: 2px solid Highlight; }
+  }
+  @media print { .dhs-menu { display: none !important; } main details::details-content { content-visibility: visible; display: block; } }
+}

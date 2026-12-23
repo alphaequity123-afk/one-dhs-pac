@@ -28,7 +28,7 @@ export default function WhatIsInItForYouPage() {
         <h2 id="for-leaders">If you lead people</h2>
         <ul>
           <li>See how different leadership styles affect the people you lead.</li>
-          <li>Find what to try next, in short video courses on sixteen styles.</li>
+          <li>Find what to try next, in short courses on sixteen styles.</li>
           <li>Use planning tools to think through a meeting or a decision.</li>
           <li>Share a course or a page with your team to talk about together.</li>
         </ul>

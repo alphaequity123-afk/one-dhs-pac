@@ -1,5 +1,5 @@
 .work-page { padding-bottom: 32px; }
-.work-selection { margin-block: 24px; padding: 24px; background: #f3f5f8; border: 1px solid #cdd7e2; border-top: 4px solid var(--blue); border-radius: 10px; }
+.work-selection { margin-block: 24px; padding: 24px; background: #fff; border: 1px solid #cdd7e2; border-top: 4px solid var(--blue); border-radius: 10px; }
 .work-selection h2 { margin: 0 0 8px; }
 .work-selection-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .work-selection .family-picker { display: flex; flex-direction: column; align-items: stretch; gap: 8px; min-width: 0; }
@@ -15,7 +15,7 @@
 .work-competency summary { cursor: pointer; color: var(--blue); font-weight: 600; padding-block: 6px; }
 .work-competency summary .meta { display: inline-block; margin-left: 16px; font-weight: 400; }
 .work-across, .work-leadership { margin-top: 32px; }
-.work-leadership { padding: 20px 24px; background: #f3f5f8; border-left: 4px solid var(--blue); border-radius: 8px; }
+.work-leadership { padding: 20px 24px; background: #fff; border-left: 4px solid var(--blue); border-radius: 8px; }
 .work-leadership h2 { margin: 0 0 8px; }
 #job-family { scroll-margin-top: 24px; }
 @media (max-width: 700px) {
@@ -34,7 +34,7 @@
 .start-decision-form input[type="checkbox"] { width: 20px; height: 20px; margin-top: 3px; flex: none; }
 .start-decision-form details summary, .start-decision-result details summary { cursor: pointer; color: var(--blue); font-weight: 600; padding-block: 10px; }
 .start-decision-form .button { justify-self: start; margin-top: 8px; }
-.start-decision-result article { margin-top: 24px; padding: 20px 24px; background: #f3f5f8; border-left: 4px solid var(--blue); border-radius: 8px; }
+.start-decision-result article { margin-top: 24px; padding: 20px 24px; background: #fff; border-left: 4px solid var(--blue); border-radius: 8px; }
 .start-decision-result h3 { margin-top: 0; }
 .start-decision-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .start-decision-actions a { min-height: 44px; display: inline-flex; align-items: center; }

@@ -10,64 +10,64 @@
        to paint over with flat white. A surface now has both: the edge that
        belongs to the calm look, and the highlight that makes it read as lit. */
     background: var(--sheen-face, #fff) !important;
-    border: 1px solid #b5c9a6 !important;
+    border: 1px solid #c3ced6 !important;
     border-radius: 8px !important;
     box-shadow: 0 1px 0 rgba(255, 255, 255, .95) inset, 0 1px 2px rgba(11, 42, 74, .06), 0 4px 10px -4px rgba(11, 42, 74, .12) !important;
   }
   html body:not(#calm1):not(#calm2):not(#calm3):not(#calm4):not(#calm5):not(#calm6):not(#calm7):not(#calm8) main :is(.button:not(.secondary, .danger), button[type="submit"]:not(.secondary, .danger, .linklike), input[type="submit"]):not(.rise, .rise *, .dsd-home, .dsd-home *, .theme-plain) {
-    background: #386716 !important;
-    border: 1px solid #386716 !important;
+    background: #003865 !important;
+    border: 1px solid #003865 !important;
     color: #fff !important;
   }
   html body:not(#calm1):not(#calm2):not(#calm3):not(#calm4):not(#calm5):not(#calm6):not(#calm7):not(#calm8) main :is(.button.secondary, .chip-button, .choice):not(.rise, .rise *, .dsd-home, .dsd-home *, .theme-plain):not([aria-pressed="true"]):not([aria-selected="true"]) {
     background: #fff !important;
-    border: 1px solid #b5c9a6 !important;
+    border: 1px solid #c3ced6 !important;
     color: var(--r-navy) !important;
   }
   html body:not(#calm1):not(#calm2):not(#calm3):not(#calm4):not(#calm5):not(#calm6):not(#calm7):not(#calm8) main :is(.chip-button, .choice)[aria-pressed="true"]:not(.rise, .rise *) {
-    background: #386716 !important;
-    border: 1px solid #386716 !important;
+    background: #003865 !important;
+    border: 1px solid #003865 !important;
     color: #fff !important;
   }
   html body:not(#calm1):not(#calm2):not(#calm3):not(#calm4):not(#calm5):not(#calm6):not(#calm7):not(#calm8) main :is(.button:not(.danger), .chip-button, .choice):hover:not(:disabled) {
-    background: #315d17 !important;
-    border-color: #315d17 !important;
+    background: #00263e !important;
+    border-color: #00263e !important;
     color: #fff !important;
   }
-  main input:is([type="radio"], [type="checkbox"]) { accent-color: #386716; }
+  main input:is([type="radio"], [type="checkbox"]) { accent-color: #003865; }
   html body:not(#link1):not(#link2):not(#link3):not(#link4):not(#link5):not(#link6):not(#link7):not(#link8) main a:not(.rise, .rise *) {
-    text-decoration-color: #4b8617 !important;
+    text-decoration-color: currentColor !important;
     text-decoration-thickness: 2px !important;
     text-underline-offset: .18em;
   }
   main .workplace-featured a { text-decoration-line: underline; }
-  html body:not(#featured1):not(#featured2):not(#featured3):not(#featured4):not(#featured5):not(#featured6):not(#featured7):not(#featured8) main .workplace-featured article { border: 1px solid #b5c9a6 !important; border-radius: 8px !important; background: #fff !important; }
-  html body:not(#featured1):not(#featured2):not(#featured3):not(#featured4):not(#featured5):not(#featured6):not(#featured7):not(#featured8) main .workplace-featured .workplace-amplify { background: #edf4f8 !important; }
+  html body:not(#featured1):not(#featured2):not(#featured3):not(#featured4):not(#featured5):not(#featured6):not(#featured7):not(#featured8) main .workplace-featured article { border: 1px solid #c3ced6 !important; border-radius: 8px !important; background: #fff !important; }
+  html body:not(#featured1):not(#featured2):not(#featured3):not(#featured4):not(#featured5):not(#featured6):not(#featured7):not(#featured8) main .workplace-featured .workplace-amplify { background: #fff !important; }
   /* Keep linked titles and their descriptions together in a consistent card. */
   html body:not(#card1):not(#card2):not(#card3):not(#card4):not(#card5):not(#card6):not(#card7):not(#card8) main li:has(> :is(h2, h3, h4) > a, > a:first-child):has(> p):not(.rise *, .dsd-home *) {
     background: #fff !important;
-    border: 1px solid #b5c9a6 !important;
+    border: 1px solid #c3ced6 !important;
     border-radius: 8px !important;
     padding: 1.25rem 1.4rem;
   }
   /* Other reusable content and choice surfaces share the same quiet edge. */
   html body:not(#edge1):not(#edge2):not(#edge3):not(#edge4):not(#edge5):not(#edge6):not(#edge7):not(#edge8) main :is(details, .uia-principle, .uia-question, .finder-option, .sim-choice, .planner-option, .moment-situation, .moment-result):not(.rise, .rise *, .dsd-home, .dsd-home *, .theme-plain) {
-    border: 1px solid #b5c9a6 !important;
+    border: 1px solid #c3ced6 !important;
     border-radius: 8px !important;
   }
   /* Landing cards and actions use the same fine green edge as the Navigator. */
   html body:not(#home1):not(#home2):not(#home3):not(#home4):not(#home5):not(#home6):not(#home7):not(#home8) main .dsd-home :is(.home-doors a, .pilot-pathways li, .pilot-list, .home-framework, .pilot-secondary, .home-approaches-button, .leadership-continue) {
-    border: 1px solid #b5c9a6 !important;
+    border: 1px solid #c3ced6 !important;
     border-radius: 8px !important;
     background: #fff !important;
     color: var(--r-navy);
   }
   html body:not(#home1):not(#home2):not(#home3):not(#home4):not(#home5):not(#home6):not(#home7):not(#home8) main .dsd-home .home-framework { padding: 1.25rem 1.4rem; }
   html body:not(#home1):not(#home2):not(#home3):not(#home4):not(#home5):not(#home6):not(#home7):not(#home8) main .dsd-home :is(.home-doors a, .pilot-secondary, .home-approaches-button, .leadership-continue):hover {
-    border-color: #386716 !important;
+    border-color: #003865 !important;
   }
   html body:not(#home1):not(#home2):not(#home3):not(#home4):not(#home5):not(#home6):not(#home7):not(#home8) main .dsd-home :is(.pilot-secondary, .home-approaches-button, .leadership-continue):hover {
-    background: #315d17 !important;
+    background: #00263e !important;
     color: #fff !important;
   }
 }

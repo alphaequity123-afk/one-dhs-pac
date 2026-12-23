@@ -54,6 +54,7 @@ export async function GET(request?: Request) {
     .replace('<meta name="robots" content="noindex,nofollow">', "")
     .replace(NAV_END, NAV_END.replace("</nav>", `<a href="/ask">Ask</a>${START_LINK}</nav>`))
     .replace(PLAYER_SCRIPT, track ? trackScript(track) + PLAYER_SCRIPT : PLAYER_SCRIPT)
+    .replace("</head>", '<link rel="stylesheet" href="/dhs-style/theme.css"></head>')
     .replace("</body>", `${ASK_HANDOFF}</body>`);
   return new Response(html, {
     headers: {

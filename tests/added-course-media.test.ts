@@ -140,11 +140,11 @@ describe("course player and page", () => {
       expect(visibleText(markup)).not.toMatch(/\bAI\b|\btutor\b|Project recommendation|Existing DHS resource|\p{Extended_Pictographic}/u);
     }
   });
-  it("shows all eight guides with source-grounded questions and keeps those actions searchable", () => {
+  it("shows no standing guide figures (owner, 2026-12-23), keeps the source-grounded questions and keeps those actions searchable", () => {
     const part = course.parts[1];
     const markup = html(createElement(AddedCourseView, { course, part, manifest: notReady }));
-    expect(markup.match(/<img /g)).toHaveLength(8);
-    expect(new Set(part.sections.map(s => s.teaching?.portrait)).size).toBe(8);
+    expect(markup).not.toContain("<img ");
+    expect(markup).not.toContain("learning-guides");
     const imported = addedCourseResources(course).find(r => r.slug === part.slug)!;
     for (const section of part.sections) {
       expect(section.teaching?.sources.length).toBeGreaterThan(0);

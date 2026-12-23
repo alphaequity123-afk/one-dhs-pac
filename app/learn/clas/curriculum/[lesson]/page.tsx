@@ -27,7 +27,7 @@ const SOURCES = [
 ] as const;
 
 /**
- * One CLAS lesson: the lesson video and its discussion, each with captions and a synced transcript, then the lesson in
+ * One CLAS lesson: the discussion with its synced transcript, then the lesson in
  * tabs (recall and key points, example, practice, use at work, full text, sources). Everything is in the page as sent;
  * the tabs only choose which part shows.
  */
@@ -56,19 +56,8 @@ export default async function ClasLessonPage({ params }: { params: Promise<{ les
       <p className="clas-study-lede">{lesson.deliverable}</p>
     </header>
     <p>Part {index + 1} of {total} · CLAS standards {lesson.standards.join(", ")}</p>
-    <p className="clas-quick-links">
-      <a className="clas-quick-link" href="#watch">Watch the lesson</a>
-      {walkthrough && <a className="clas-quick-link" href="#discuss">Listen to the discussion</a>}
-    </p>
-    {/* The lesson video and its discussion come first, right under the title, so nobody has to scroll to find them. */}
-    <div className="clas-media-panel" role="group" aria-label="Video explainer">
-      <section aria-labelledby="watch"><h2 id="watch">Watch the lesson</h2>
-        <SyncedMediaPlayer mediaId={`video:${lesson.id}`} kind="video" src={lesson.video} captions={lesson.captions} poster={`/learning/clas-curriculum/${lesson.id}/poster.png`} label={lesson.title}
-          chapters={lesson.chapters} cues={cues.video} keyPoints={practice?.keyPoints} cardDescriptions={practice?.cardDescriptions} transcriptTitle="Transcript of the lesson video">
-          <p><a href={lesson.video}>Open the video</a> · <a href={lesson.captions}>Download captions</a></p>
-        </SyncedMediaPlayer>
-      </section>
-    </div>
+    {walkthrough && <p className="clas-quick-links"><a className="clas-quick-link" href="#discuss">Listen to the discussion</a></p>}
+    {/* The slide recording was taken out (owner, 2026-12-23). Its words are the full lesson text below. */}
     {walkthrough && <div className="clas-media-panel clas-media-panel--audio" role="group" aria-label="Podcast">
       <section aria-labelledby="discuss"><h2 id="discuss">Listen to the discussion</h2>
         <SyncedMediaPlayer mediaId={`walkthrough:${lesson.id}`} kind="audio" src={walkthrough.audio} captions={walkthrough.captions} label={`Walkthrough discussion, Part ${index + 1}: ${lesson.title}`}

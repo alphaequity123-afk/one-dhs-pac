@@ -3,6 +3,12 @@ import postgres from "postgres";
 import { googleDatabasePassword } from "./db-identity";
 import { inInteractiveDb, interactiveDbTimeoutMs } from "./db-interactive";
 
+/**
+ * REVIEW_COPY=1 marks a separate copy put up for review. It may read the program's database
+ * but every connection is read-only, so nothing done on the copy (page counts, feedback, ideas) is saved there.
+ */
+const reviewCopy = () => process.env.REVIEW_COPY === "1";
+
 let client: postgres.Sql | undefined;
 let interactive: postgres.Sql | undefined;
 
@@ -11,6 +17,7 @@ function connect(url: string, extra: postgres.Options<Record<string, never>> = {
     // Google Cloud: no stored password; each new connection signs in as the service itself.
     ...(process.env.DB_AUTH === "google" ? { password: () => googleDatabasePassword() } : {}),
     ...extra,
+    ...(reviewCopy() ? { connection: { ...extra.connection, default_transaction_read_only: true } } : {}),
   });
 }
 

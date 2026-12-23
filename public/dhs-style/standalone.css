@@ -1,0 +1,63 @@
+/*
+ * The older application's single-file pages in this copy's look (owner, 2026-12-23): the self-directed course player,
+ * the learning companions, the working copies of the toolkit and the audio player. Every one of them links
+ * /standalone-shell.css, which brings this sheet in, so their own files, course words and scripts stay as they were.
+ *
+ * The shared look comes from theme.css; these rules deal with the names those pages use. Their layer is declared first
+ * because among !important rules the earlier layer wins.
+ */
+@layer dhs-standalone, dhs-style;
+@import url("/dhs-style/theme.css");
+
+@layer dhs-standalone {
+  @media screen {
+    :root { --sheen-face: #fff !important; --sheen-satin: none !important; }
+    html, body[data-page-purpose], body[data-page-purpose] main { background: #fff !important; }
+    body[data-page-purpose] { color: #333 !important; }
+    body[data-page-purpose] main :is(p, li, dd, figcaption, td) { color: #333; }
+
+    /* The explanations are plain plus-sign sections on the page, without a frame of their own. */
+    main :is(#course-audio-discussion, #course-audio-guidance, #course-public-records, #course-written-practice, #geffen-page-reading) { background: #fff !important; color: #333 !important; }
+    main #course-closing { box-shadow: none !important; }
+    main .stage { background: #fff !important; }
+
+    /* The toolkit copies and planning pages: tinted boxes turn white and keep their edge. */
+    main :is(.eat-org, .eat-spec-verdict, .eat-door--soft, .eat-quote, .eat-guard, .eat-mandate, .note, .storage-note, .space-y-4, [class*="heroCover"]) { background: #fff !important; }
+    main :is(.eat-spec-verdict, .eat-guard, .eat-mandate, .note, .storage-note) { border-left: 4px solid #003865 !important; padding-left: 1rem !important; }
+    main th { background: #fff !important; color: #003865 !important; border-bottom: 2px solid #003865 !important; }
+
+    /* ---------- Links ---------- */
+    main a[href]:not(.button, .btn, .download, .format-link, [class*="button"], [class*="card"], [class*="tile"], .slide-link) {
+      color: #003865 !important;
+      text-decoration: underline 1px !important;
+      text-underline-offset: .18em !important;
+    }
+    main a[href]:not(.button, .btn, .download, .format-link, [class*="button"], [class*="card"], [class*="tile"], .slide-link):hover { text-decoration-thickness: 2px !important; }
+    main a.download { background: #003865 !important; color: #fff !important; text-decoration: none !important; }
+    main a.download:hover { background: #00263e !important; }
+    main .format-link { background: #fff !important; color: #003865 !important; text-decoration: none !important; }
+    main .format-link:hover { text-decoration: underline 2px !important; }
+
+    /* ---------- Page foot: white, its one section, and the tools' list of steps, behind a plus sign too ---------- */
+    body.dsd-focused-tool .standalone-tool-steps { border: 0 !important; border-radius: 0 !important; padding: 0 !important; }
+    .dsd-footer { background: #fff !important; }
+    .dsd-footer :is(p, summary) { color: #4d4d4d !important; }
+    .dsd-footer a { color: #003865 !important; }
+    .dsd-footer a:hover { text-decoration: underline !important; }
+    :is(.dsd-footer, .standalone-tool-steps) summary { position: relative !important; display: inline-block !important; min-height: 2.75rem; padding: .7rem .25rem .7rem 1.7rem !important; list-style: none !important; color: #003865 !important; text-decoration: underline 1px !important; text-underline-offset: .18em; }
+    :is(.dsd-footer, .standalone-tool-steps) summary::-webkit-details-marker { display: none !important; }
+    :is(.dsd-footer, .standalone-tool-steps) summary::before { content: ""; position: absolute; inset: .95rem auto auto .1rem; width: 1rem; height: 1rem; background: #333; -webkit-mask: var(--dhs-plus) center / contain no-repeat; mask: var(--dhs-plus) center / contain no-repeat; }
+    :is(.dsd-footer details, .standalone-tool-steps)[open] > summary::before { -webkit-mask-image: var(--dhs-minus); mask-image: var(--dhs-minus); }
+
+    /* ---------- Focus ---------- */
+    main :is(a[href], button, summary, input, select, textarea):focus-visible { outline: 3px solid #005a9c !important; outline-offset: 3px !important; }
+
+    /* The analysis tool's file field is hidden beside its button on the navy bar: show the focus on their group. */
+    .actions:has(> input[type="file"].sr:focus-visible) { outline: 3px solid #fff !important; outline-offset: 3px !important; }
+
+    @media (max-width: 40rem) {
+      main :is(select, input, textarea, button, a.download) { max-width: 100% !important; }
+      main button { white-space: normal !important; }
+    }
+  }
+}

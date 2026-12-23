@@ -11,7 +11,7 @@
   --blue: #005ea5;
   --green: #78be21;
   --line: #d6e1e9;
-  --sky: #ebf5fb;
+  --sky: #fff;
   --wrap: 74rem;
 }
 * {
@@ -924,7 +924,7 @@ fieldset label {
   justify-content: space-between;
   padding: 1.8rem 2rem;
   margin-top: 2.5rem;
-  background: #f1f7fb;
+  background: #fff;
   border-radius: 1rem;
 }
 .ask-panel h2 {
@@ -968,7 +968,7 @@ fieldset label {
 .mast .ask-link,.mast .tool:hover {background:white;color:var(--navy);border-color:white}
 .mast .ask-link:hover {background:#eaf1f7}
 .mast .media-link {margin-right:.55rem}
-.program-hero {display:grid;background:#eef2f6;color:var(--navy);align-items:center}
+.program-hero {display:grid;background:#fff;color:var(--navy);align-items:center}
 .program-title {padding:1.25rem 5% 1.5rem}
 .program-title h1 {font-size:clamp(2rem,3.2vw,2.7rem);font-weight:600;line-height:1.1;letter-spacing:normal;color:inherit}
 .program-title .tagline {margin:.5rem 0 .875rem;font-weight:600}

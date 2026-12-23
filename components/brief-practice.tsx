@@ -1,8 +1,7 @@
 import cases from "./brief-cases.json";
 import { InPractice } from "./in-practice";
 
-// Reuse the approved portraits already served by GuidedLesson.
-const cast: Record<string, string> = { Brian: "C1", LaToya: "C2", Kelly: "C3", John: "C4", Noor: "C8" };
+// Photographs only. A person who had one of the retired standing figures is shown by an initial (owner, 2026-12-23).
 
 export function BriefPractice({ slug, title }: { slug: string; title: string }) {
   const key = slug.replace(/^community-/, "");
@@ -10,9 +9,7 @@ export function BriefPractice({ slug, title }: { slug: string; title: string }) 
   const person = cases[key as keyof typeof cases];
   const portrait = person.face < 36 ? undefined : person.face === 36
     ? {backgroundImage: "url(/learning-pilots/denise.webp)", backgroundSize: "320% auto", backgroundPosition: "50% 0%"}
-    : cast[person.name]
-      ? { backgroundImage: `url(/images/learning-guides/${cast[person.name]}.upscaled-4k.webp)`, backgroundSize: "cover", backgroundPosition: "50% 10%" }
-      : { backgroundImage: "none" };
+    : { backgroundImage: "none" };
   // A brief is learning material and a way to find a better question to bring to a decision (owner, 2026-12-21): the
   // conversation guide is where those questions are, so it is named that way. Heading only: no lead-in (owner, 2026-12-21).
   return <section className="brief-questions" aria-labelledby="brief-questions-title">

@@ -1,12 +1,11 @@
 import Link from "next/link";
 import example from "@/data/equity-toolkit/worked-example.json";
-import { EQUITY_VIDEOS } from "@/lib/equity-toolkit/media";
 import { DHS_EQUITY_TOOLKIT } from "@/lib/unit-redirects";
 import type { LibraryLink } from "@/lib/equity-toolkit/library-links";
-import { EquityVideo } from "./equity-video";
+import { ExplainerWords } from "@/components/explainer-words";
 import styles from "./worked-example.module.css";
 
-/** A completed practice review of a CFSS notice, with its video. Links to library items show only when published. */
+/** A completed practice review of a CFSS notice, with the words of its walkthrough. Links to library items show only when published. */
 export function WorkedExample({ library = [] }: { library?: LibraryLink[] }) {
   const plain = library.find(item => item.id === "ja-plain-language");
   const language = library.find(item => item.id === "ja-language-access-checklist");
@@ -14,7 +13,7 @@ export function WorkedExample({ library = [] }: { library?: LibraryLink[] }) {
     <p className={styles.eyebrow}>An optional worked example</p>
     <h2 id="worked-example-title">See how a useful analysis takes shape</h2>
     <p className={styles.intro}>See how a team could review a Community First Services and Supports (CFSS) notice, then try the approach with a different decision. The example comes from the Disability Services Division.</p>
-    <div className="media-panel"><h3>{example.title}</h3><EquityVideo video={EQUITY_VIDEOS.workedExample} /></div>
+    <div className="media-panel"><h3>{example.title}</h3><ExplainerWords id="worked-example" title="how the team works through the notice" /></div>
     <p className={styles.note}>Use these five questions to build confidence alongside the Equity Analysis Toolkit training. For an actual review, follow the official toolkit and the approval steps that apply to your work.</p>
     <details className={styles.example}>
       <summary>Read the completed example</summary>

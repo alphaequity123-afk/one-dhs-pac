@@ -1,0 +1,84 @@
+/*
+ * The older One DSD application's own pages in this copy's look (owner, 2026-12-23): the owner, team and equity
+ * workspaces, their sign-in page and the few reference pages this application does not have. Added to those pages by
+ * lib/original-pages.ts on a review copy only; the older application itself is unchanged.
+ *
+ * The shared look comes from theme.css. The rules here deal with the older application's own names. They sit in a layer
+ * of their own that is declared first, because among !important rules the earlier layer wins.
+ */
+@layer dhs-original, dhs-style;
+@import url("/dhs-style/theme.css");
+
+@layer dhs-original {
+  @media screen {
+    /* ---------- White page ---------- */
+    html, body.dsd-calm, body.dsd-calm main { background: #fff !important; }
+    body.dsd-calm main {
+      --sheen-face: #fff !important; --sheen-satin: none !important; --calm-wash: #fff !important; --calm-accent: #003865 !important;
+      --calm-accent-soft: #eef3f7 !important; --calm-ink: #333 !important; --calm-muted: #4d4d4d !important;
+      --pac-action: #003865 !important; --pac-action-hover: #00263e !important; --pac-ink: #333 !important; --pac-secondary: #4d4d4d !important;
+      --page-tint: #fff !important; --band: #fff !important; --note: #fff !important; --collection-surface: #fff !important;
+      color: #333 !important;
+    }
+    main :is(.card, .panel, .reading-panel, .calm-panel, .list, .action-list, .dsd-reading-note, .dsd-model-note, .dsd-work-card, .discussion-post, .embedded-tool,
+      .pilot-section, .home-hero, .page-intro, .dsd-page-heading, .bg-slate-50, .bg-slate-200, [class*="bg-[#f"], [class*="bg-[#e"]) { background: #fff !important; }
+    main .panel > .panel, main .card .card { box-shadow: none !important; }
+    main :is(div, section, article, label, fieldset, header, p, th)[class] { --sheen-face: #fff !important; }
+    main label.flex.items-center, main div.space-y-3 { background: transparent !important; }
+    main th { background: #fff !important; color: #003865 !important; border-bottom: 2px solid #003865 !important; }
+    /* The data workspace and the two analysis tools name their parts in their own style modules. */
+    main [class*="data-exploration-workspace-module__"]:is(section, p, div, article) { background: #fff !important; }
+    main :is([class*="workspace-module__"][class$="notice"], [class*="workspace-module__"][class$="message"]) { background: #fff !important; }
+    main [class*="data-exploration-workspace-module__"] button:not([aria-pressed="true"], [aria-selected="true"], [aria-current="true"]):not(:disabled) { background: #fff !important; border: 1px solid #66798a !important; color: #003865 !important; }
+    main [class*="data-exploration-workspace-module__"] button:is([aria-pressed="true"], [aria-selected="true"], [aria-current="true"]) { background: #003865 !important; border-color: #003865 !important; }
+    main button:is([aria-pressed="true"], [aria-current="true"]) :is(span, small, strong) { color: #fff !important; }
+    /* Status notes keep their colored edge and wording; only the fill turns white. */
+    main .notice { background: #fff !important; }
+    main .notice--warn :is(p, strong), main .notice--warn { color: #6b4300 !important; }
+
+    /* ---------- Links ---------- */
+    main a[href]:not(.btn, .button, [class*="button"], .dsd-primary-link, .calm-choice, .pilot-secondary, .text-white, .bg-navy-deep *, [class*="rounded-full"], [aria-current], .dsd-header *):is(p *, li *, td *, dd *, nav *, .wrap > *, .calm > *, h2 > *, h3 > *, h4 > *) {
+      color: #003865 !important;
+      text-decoration: underline 1px !important;
+      text-underline-offset: .18em !important;
+    }
+    main a[href]:not(.btn, .button, [class*="button"], .dsd-primary-link, .calm-choice, .pilot-secondary, .text-white, .bg-navy-deep *, [class*="rounded-full"], [aria-current]):hover { text-decoration-thickness: 2px !important; }
+    /* A whole row that is one link underlines its title, not its description. */
+    main .pilot-list.pilot-list a[href]:not(#a) { text-decoration: none !important; }
+    main .pilot-list a > strong, main .pilot-list a > span:not(.pilot-date) > strong { text-decoration: underline 1px; text-underline-offset: .18em; }
+    main .pilot-list a:hover > strong, main .pilot-list a:hover > span:not(.pilot-date) > strong { text-decoration-thickness: 2px; }
+    main .calm-choice :is(h2, h3) { color: #003865 !important; text-decoration: underline 1px; text-underline-offset: .18em; }
+    main .calm-choice:hover { background: #fff !important; }
+    main .calm-choice:hover :is(h2, h3) { text-decoration-thickness: 2px; }
+
+    /* Links drawn as buttons stay buttons, inside a paragraph or a list too. */
+    main :is(.btn, .button, .calm-button, .dsd-primary-link, .pilot-secondary, a[class*="rounded-full"]) { text-decoration: none !important; }
+    main :is(.btn--primary, .dsd-primary-link, .calm-button:not(.calm-button--quiet)):not(:disabled) { background: #003865 !important; border-color: #003865 !important; color: #fff !important; }
+    main :is(.btn--primary, .dsd-primary-link, .calm-button:not(.calm-button--quiet)):not(:disabled):hover { background: #00263e !important; border-color: #00263e !important; }
+    main :is(a.btn, a.button, .btn--light:not([type="submit"]), .pilot-secondary):not(.btn--primary, .btn--secondary, .btn--ghost, .primary):not(:disabled) { color: #003865 !important; }
+    main .calm-button--quiet { background: #fff !important; color: #003865 !important; }
+    main .btn--light[type="submit"]:not(:disabled) { background: #fff !important; border: 1px solid #003865 !important; color: #003865 !important; }
+    main .btn:disabled { color: #4d4d4d !important; background: #f0f3f6 !important; }
+
+    /* The workspace menu keeps its navy band and white words. */
+    main .bg-navy-deep { background: #003865 !important; }
+    main .bg-navy-deep :is(a, p, button, strong) { background: transparent !important; color: #fff !important; }
+    main .bg-navy-deep a { text-decoration: underline 1px !important; text-underline-offset: .18em !important; }
+    main .bg-navy-deep a:hover { text-decoration-thickness: 2px !important; }
+    main .bg-navy-deep :is(a, button):focus-visible { outline: 3px solid #fff !important; outline-offset: 2px !important; box-shadow: none !important; }
+
+    /* ---------- Recordings ---------- */
+    /* No voices-over-cards videos on the copy (owner, 2026-12-23). A panel keeps its title and "Read the full
+       transcript". The older landing page's silent photograph in motion is a hero image and stays. */
+    main video:not(.home-hero-video) { display: none !important; }
+
+    /* ---------- Focus ---------- */
+    main :is(a[href], button, summary, input, select, textarea, [role="tab"], [tabindex="0"]):not(.bg-navy-deep *):focus-visible { outline: 3px solid #005a9c !important; outline-offset: 3px !important; }
+
+    /* ---------- Small screens ---------- */
+    @media (max-width: 40rem) {
+      main :is(.btn, .button, button) { max-width: 100%; white-space: normal !important; }
+      main :is(pre, code) { white-space: pre-wrap !important; overflow-wrap: anywhere; }
+    }
+  }
+}
