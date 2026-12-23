@@ -31,6 +31,19 @@ const PROMPT_SIZES = [44, 40, 36, 32, 28, 26, 24], ANSWER_SIZES = [30, 28, 26, 2
 const FRONT_SIZES = [48, 44, 40, 36, 32, 28, 26, 24], BACK_SIZES = [36, 34, 32, 30, 28, 26, 24];
 /** The room a focus ring needs around a control where the stage is smallest; a panel's own outline takes some more. */
 const RING_ROOM = 8, RING_ROOM_IN_PANEL = 17;
+/**
+ * In reading view the words of a drawing are at least this share of the size of body text. Smaller ones are set that
+ * large where the drawing has room for them. Where it has none, its description stands in its place.
+ */
+const DRAWN_WORDS = .75;
+/** How much of a field that runs on past a drawing is drawn around it, in stage units. */
+const FIELD_ROOM = 24;
+/** The least room in pixels between a label set larger and the sides of its box. */
+const LABEL_ROOM = 3;
+/** The tallest a drawing from edge to edge of a wide column is, in root font sizes. */
+const DRAWN_HEIGHT = 30;
+/** A picture narrower than this shares its row in reading view, where the next one is as small. */
+const SMALL_PICTURE = 320;
 /** A paragraph of more lines, or of more words, than this is left to the browser. */
 const MOST_LINES = 7, MOST_PIECES = 36;
 /** The narrowest card, the height of a row under which cards keep less room, and the widths tried for a sorting table's columns, the narrowest first. */
@@ -80,8 +93,16 @@ function linkAddress(href: string, site: string): string {
   return href.startsWith('/') && site ? site.replace(/\/$/, '') + href : href;
 }
 
-/** Text in which a short word with a hyphen in it, or with its number ("Step 1"), is never parted at the end of a line, and no line starts with a dash. */
+/**
+ * Text in which a short word with a hyphen in it, or with its number ("Step 1"), is never parted at the end of a line,
+ * and no line starts with a dash. In reading view a web address longer than a line goes on after one of its slashes.
+ */
 function drawWords(text: string): Node {
+  if (/^\S*\w\/\S+$/.test(text)) {
+    const address = document.createDocumentFragment();
+    text.split(/(?<=[^/]\/)(?=[^/])/).forEach((piece, i) => address.append(...(i ? [make('wbr')] : []), piece));
+    return address;
+  }
   const pieces = text.split(/(\S*\p{L}-\p{L}[^\s—]*—?|[^\s—]+—|\p{L}+ \d{1,2}(?!\d)[^\s—]*)/u);
   if (pieces.length === 1) return document.createTextNode(text);
   const node = document.createDocumentFragment();
@@ -173,7 +194,7 @@ function fillObject(node: HTMLElement, object: SlideObject, context: DrawContext
     case 'text':
     case 'shape': {
       const paragraphs = look?.paragraphs ?? object.paragraphs;
-      // A drawing with a description shows that description as words in reading view, where the drawing is not drawn.
+      // A drawing's description stands here as words in reading view, where the drawing itself has no room.
       if (!paragraphs) {
         node.replaceChildren(...(object.kind === 'shape' && object.description ? [make('span', { class: 'shape-words' }, object.description)] : []));
         return;
@@ -742,6 +763,243 @@ function decorative(node: HTMLElement): HTMLElement {
   return node;
 }
 
+// ----- Reading view: the same elements as one column -----
+
+type Box = SlideObject['box'];
+const boxesMeet = (a: Box, b: Box): boolean => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+const overlap = (a: Box, b: Box): Box => {
+  const x = Math.max(a.x, b.x), y = Math.max(a.y, b.y);
+  return { x, y, w: Math.min(a.x + a.w, b.x + b.w) - x, h: Math.min(a.y + a.h, b.y + b.h) - y };
+};
+const liesIn = (inner: Box, outer: Box): boolean =>
+  inner.x >= outer.x && inner.y >= outer.y && inner.x + inner.w <= outer.x + outer.w && inner.y + inner.h <= outer.y + outer.h;
+/** A shape that holds a colour other things can stand on. */
+const isField = (object: SlideObject): object is Extract<SlideObject, { kind: 'shape' }> =>
+  object.kind === 'shape' && Boolean(object.fill) && (object.shape === 'rectangle' || object.shape === 'rounded');
+/** A shape that is a drawing: a screen reader hears its description. */
+const isDrawing = (object: SlideObject): boolean => object.kind === 'shape' && !object.paragraphs && Boolean(object.description);
+
+/**
+ * What each object stands on, for reading view: the field under it on the slide, or else the title bar or the slide
+ * itself. A drawing stands on what is under its first corner: other fields may cross it. A rectangle that reaches the
+ * edge of the slide or its title bar is such a field too, and so are words in the colour of the field under them. Any
+ * other shape with words is a box on what is under it.
+ */
+function groundObjects(stage: HTMLElement, slide: LearnerSlide): void {
+  const title = slide.objects.find(object => object.kind === 'title');
+  const bar = title && slide.titleBar.endsWith('-bar') ? { box: title.box, colour: slide.titleBar === 'navy-bar' ? 'navy' : 'green' } : undefined;
+  slide.objects.forEach((object, i) => {
+    const node = stage.querySelector<HTMLElement>(`[data-object="${object.id}"]`);
+    if (!node) return;
+    const { box } = object, reaches = reachesEdge(box, slide), part = isDrawing(object) ? 0 : .5;
+    const holds = (outer: Box) => boxesMeet({ x: box.x + box.w * part, y: box.y + box.h * part, w: 1, h: 1 }, outer) && outer.w * outer.h >= box.w * box.h;
+    const under = slide.objects.slice(0, i).reverse().find(entry => isField(entry) && holds(entry.box));
+    let on = under?.kind === 'shape' && under.fill ? under.fill : bar && holds(bar.box) ? bar.colour : slide.background;
+    if (object.kind === 'shape' && object.paragraphs && (object.fill || object.outline)) {
+      if (object.fill && object.shape === 'rectangle' && !object.outline && (object.fill === on || reaches)) on = object.fill;
+      else node.classList.add('is-boxed');
+    }
+    if (object.kind === 'question') on = 'light';
+    if (object.kind === 'picture') node.classList.toggle(reaches && object.fit === 'fill' ? 'is-wide' : 'is-small', (reaches && object.fit === 'fill') || box.w < SMALL_PICTURE);
+    node.dataset.on = on;
+  });
+  for (const node of stage.querySelectorAll<HTMLElement>('.practice-tag,.o-title.is-unseen')) node.dataset.on = node.matches('.practice-tag') && bar ? bar.colour : slide.background;
+}
+
+/** Whether a box reaches the edge of the slide, or the title bar over it. */
+function reachesEdge(box: Box, slide: LearnerSlide): boolean {
+  const title = slide.titleBar.endsWith('-bar') ? slide.objects.find(object => object.kind === 'title')?.box : undefined;
+  const top = title ? title.y + title.h : 0, foot = box.y + box.h;
+  return box.x <= 0 || box.x + box.w >= STAGE_UNITS.width || foot >= STAGE_UNITS.height || (box.y <= top && foot > top);
+}
+
+/**
+ * Draws a described drawing again inside its own element, for reading view: the shapes and words that stand in its box,
+ * and its own shape if it has one. It is framed by what can be seen of them; a field that runs on to the slide's edge
+ * is cut a little outside the drawing's box, and one under all of it is what the drawing stands on already. Fields that
+ * together run from edge to edge of the slide, or fill all of a drawing at its edge, run from edge to edge of the column
+ * too. Words the learner reads on their own are drawn with it where they lie in it, and are then only heard where they
+ * stand.
+ */
+function drawAgain(stage: HTMLElement, node: HTMLElement, drawing: SlideObject, slide: LearnerSlide): void {
+  const parts = slide.objects.flatMap(object => {
+    const original = stage.querySelector<HTMLElement>(`:scope > [data-object="${object.id}"]`);
+    if (!original || (object.kind !== 'shape' && object.kind !== 'text') || !boxesMeet(object.box, drawing.box)) return [];
+    if (object === drawing) return object.kind === 'shape' && (object.fill || object.outline || object.shape === 'arrow') ? [{ object, original }] : [];
+    if (original.classList.contains('decor')) return isField(object) && object.fill === node.dataset.on && liesIn(drawing.box, object.box) ? [] : [{ object, original }];
+    return object.paragraphs && liesIn(object.box, drawing.box) ? [{ object, original }] : [];
+  });
+  const around = { x: drawing.box.x - FIELD_ROOM, y: drawing.box.y - FIELD_ROOM, w: drawing.box.w + 2 * FIELD_ROOM, h: drawing.box.h + 2 * FIELD_ROOM };
+  // A field over the lower part of a shape hides it: half a circle is a pair of shoulders. Where the field has the
+  // colour it stands on, hiding is all it does.
+  const covers = slide.objects.filter(isField);
+  const seen = parts.flatMap(({ object, original }) => {
+    const { box } = object;
+    if (isField(object) && [original.dataset.on, node.dataset.on].includes(object.fill) && !object.outline && !object.paragraphs) return [];
+    if (isField(object) && reachesEdge(box, slide)) return [overlap(box, around)];
+    const cover = covers.find(entry => {
+      const over = entry.box;
+      return slide.objects.indexOf(entry) > slide.objects.indexOf(object) && over.x <= box.x && over.x + over.w >= box.x + box.w
+        && over.y > box.y && over.y < box.y + box.h && over.y + over.h >= box.y + box.h;
+    });
+    return [cover ? { ...box, h: cover.box.y - box.y } : box];
+  });
+  if (!seen.length) return;
+  const ends = parts.filter(({ object }) => isField(object) && reachesEdge(object.box, slide)).map(({ object }) => object.box);
+  const across = ends.some(box => box.x <= 0) && ends.some(box => box.x + box.w >= STAGE_UNITS.width);
+  const filled = !across && reachesEdge(drawing.box, slide)
+    && ends.map(box => overlap(box, drawing.box)).reduce((sum, box) => sum + box.w * box.h, 0) >= drawing.box.w * drawing.box.h * .99;
+  node.classList.toggle('is-across', across || filled);
+  const x = across ? 0 : Math.min(...seen.map(box => box.x)), y = Math.min(...seen.map(box => box.y));
+  const w = across ? STAGE_UNITS.width : Math.max(...seen.map(box => box.x + box.w)) - x;
+  const frame = filled ? drawing.box : { x, y, w, h: Math.max(...seen.map(box => box.y + box.h)) - y };
+  const figure = make('span', { class: 'figure', 'aria-hidden': 'true' });
+  placeBox(figure, frame, frame);
+  node.style.setProperty('--figure', String(frame.w));
+  for (const { object, original } of parts) {
+    const copy = original.cloneNode(object !== drawing) as HTMLElement;
+    copy.classList.remove('decor', 'is-waiting', 'is-heard', 'is-drawn');
+    for (const part of [copy, ...copy.querySelectorAll('*')]) for (const name of ['id', 'role', 'aria-label', 'aria-hidden', 'data-object', 'data-cue', 'data-join']) part.removeAttribute(name);
+    placeBox(copy, object.box, frame);
+    if (object !== drawing && !original.classList.contains('decor')) original.dataset.drawnIn = drawing.id;
+    figure.append(copy);
+  }
+  node.append(figure);
+}
+
+/** The room that the words of a part take up on the screen. */
+function wordsOf(part: HTMLElement): DOMRect {
+  const words = document.createTreeWalker(part, NodeFilter.SHOW_TEXT), range = document.createRange(), lines: DOMRect[] = [];
+  while (words.nextNode()) {
+    if (!words.currentNode.nodeValue?.trim()) continue;
+    range.selectNodeContents(words.currentNode);
+    lines.push(range.getBoundingClientRect());
+  }
+  if (!lines.length) return part.getBoundingClientRect();
+  const left = Math.min(...lines.map(line => line.left)), top = Math.min(...lines.map(line => line.top));
+  return new DOMRect(left, top, Math.max(...lines.map(line => line.right)) - left, Math.max(...lines.map(line => line.bottom)) - top);
+}
+
+/** The styles that `growWords` sets on a part of a drawing. */
+const GROWN = ['font-size', 'width', 'height', 'left', 'top'];
+
+/** Whether two places on the screen have more than an edge in common. */
+function meet(a: DOMRect, b: DOMRect): boolean {
+  return a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+}
+
+/**
+ * Sets the small words of a drawing `least` pixels large. Says whether they still fit: inside their own shapes, inside
+ * the drawing with `air` above and below them, and clear of each other and of the sides of the box that holds them. A
+ * label with no shape of its own takes the room it needs around its middle, as long as it covers no shape that it was
+ * clear of before.
+ */
+function growWords(figure: HTMLElement, words: HTMLElement[], small: HTMLElement[], least: number, air: number): boolean {
+  const past = (part: HTMLElement) => Math.max(part.scrollWidth - part.clientWidth, part.scrollHeight - part.clientHeight);
+  const within = (middle: number, length: number, room: number) => `${Math.max(0, Math.min(middle - length / 2, room - length))}px`;
+  const shapes = ([...figure.children] as HTMLElement[]).filter(part => !part.matches('.o-text')), held: [HTMLElement, HTMLElement][] = [];
+  for (const part of small) {
+    for (const name of GROWN) part.style.removeProperty(name);
+    const own = wordsOf(part), clear = shapes.filter(shape => !meet(own, shape.getBoundingClientRect()));
+    for (const box of shapes.filter(shape => shape.matches('.shape-rectangle,.shape-rounded') && shape.style.getPropertyValue('--fill'))) {
+      const room = box.getBoundingClientRect();
+      if (own.left >= room.left && own.right <= room.right && own.top >= room.top && own.bottom <= room.bottom) held.push([part, box]);
+    }
+    const before = past(part), middle = [part.offsetLeft + part.offsetWidth / 2, part.offsetTop + part.offsetHeight / 2];
+    part.style.fontSize = `${least}px`;
+    if (past(part) <= Math.max(1, before)) continue;
+    if (!part.classList.contains('o-text')) return false;
+    if (part.scrollWidth > part.clientWidth + 1) { part.style.width = 'max-content'; part.style.left = within(middle[0], part.offsetWidth, figure.clientWidth); }
+    part.style.height = 'auto';
+    part.style.top = within(middle[1], part.offsetHeight, figure.clientHeight);
+    part.classList.add('is-grown');
+    const room = part.getBoundingClientRect();
+    if (clear.some(shape => meet(room, shape.getBoundingClientRect()))) return false;
+  }
+  for (const [part, box] of held) {
+    const own = wordsOf(part), room = box.getBoundingClientRect();
+    if (own.left < room.left + LABEL_ROOM || own.right > room.right - LABEL_ROOM) return false;
+  }
+  const edge = figure.getBoundingClientRect(), rooms = words.map(wordsOf);
+  return !rooms.some((a, i) => a.left < edge.left - 1 || a.right > edge.right + 1 || a.top < edge.top + air - 1 || a.bottom > edge.bottom - air + 1 || rooms.some((b, j) => j > i && meet(a, b)));
+}
+
+/**
+ * Finds the drawing in a part the room it needs: inside the column's margins, or else nearly to its edges, or else with
+ * its small words set larger. A drawing of nothing but boxes, lines and words, such as a table, may grow taller for
+ * them. Says whether its words can then be read.
+ */
+function fitDrawing(node: HTMLElement, least: number): boolean {
+  const figure = node.querySelector<HTMLElement>('.figure');
+  if (!figure) return false;
+  const parts = [...figure.children] as HTMLElement[], words = parts.filter(part => part.textContent?.trim());
+  const sizes = () => words.map(part => Math.min(...[...part.querySelectorAll('p,li,h2,h3')].map(entry => parseFloat(getComputedStyle(entry).fontSize))));
+  const upright = parts.every(part => part.matches('.o-text,.shape-rectangle,.shape-rounded,.shape-line'));
+  figure.style.removeProperty('--tall');
+  figure.classList.remove('is-taller');
+  for (const part of words) { part.classList.remove('is-grown'); for (const name of GROWN) part.style.removeProperty(name); }
+  const tallest = DRAWN_HEIGHT * parseFloat(getComputedStyle(document.documentElement).fontSize);
+  if (upright && node.classList.contains('is-across') && figure.clientHeight > tallest) figure.style.setProperty('--tall', String(tallest / figure.clientHeight));
+  for (const bleeds of [false, true]) {
+    node.classList.toggle('is-bled', bleeds);
+    if (sizes().every(size => size >= least)) return true;
+  }
+  const small = words.filter((_, i) => sizes()[i] < least);
+  const fits = (upright ? [1, 1.25, 1.5, 1.75, 2] : [1]).some(tall => {
+    figure.style.setProperty('--tall', String(tall));
+    figure.classList.toggle('is-taller', tall > 1);
+    return growWords(figure, words, small, least, upright ? least / 2 : 0);
+  });
+  node.classList.toggle('is-bled', fits);
+  return fits;
+}
+
+/** How large the first words of a part look: their size in pixels, and more where they are bold. */
+function loudness(part: HTMLElement): number {
+  const words = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
+  while (words.nextNode()) {
+    if (!words.currentNode.nodeValue?.trim()) continue;
+    const look = getComputedStyle(words.currentNode.parentElement as HTMLElement);
+    return parseFloat(look.fontSize) * (Number(look.fontWeight) >= 600 ? 1.3 : 1);
+  }
+  return 0;
+}
+
+/**
+ * Lays the column out. Each drawing is drawn as wide as there is room for, or else its description stands there in
+ * words. Then every part on show says how it joins the one before it: "start" opens another field, "next" follows in
+ * the same one, "near" belongs to the words just before it, and "rule" is another of the same kind. The first words in
+ * a field tell which belong together: a loud line with quieter ones under it, or a quiet line that announces a loud one.
+ */
+function layColumn(stage: HTMLElement, slide: LearnerSlide): void {
+  if (!stage.classList.contains('is-reading')) {
+    for (const figure of stage.querySelectorAll('.figure')) figure.remove();
+    for (const node of stage.querySelectorAll('.is-drawn,.is-heard,.is-bled')) node.classList.remove('is-drawn', 'is-heard', 'is-bled');
+    return;
+  }
+  const body = parseFloat(getComputedStyle(stage).fontSize);
+  for (const drawing of slide.objects.filter(isDrawing)) {
+    const node = stage.querySelector<HTMLElement>(`:scope > [data-object="${drawing.id}"]:not(.decor)`);
+    if (!node) continue;
+    if (!node.querySelector('.figure')) drawAgain(stage, node, drawing, slide);
+    node.classList.toggle('is-drawn', Boolean(node.querySelector('.figure')));
+    if (!fitDrawing(node, body * DRAWN_WORDS - .05)) node.classList.remove('is-drawn');
+    for (const other of stage.querySelectorAll(`[data-drawn-in="${drawing.id}"]`)) other.classList.toggle('is-heard', node.classList.contains('is-drawn'));
+  }
+  let before: HTMLElement | null = null, quietFirst = false;
+  for (const part of [...stage.children] as HTMLElement[]) {
+    if (part.matches('.decor,.is-heard,dialog:not([open])') || part.hidden) continue;
+    if (part.matches('.panel')) part.dataset.on = before?.dataset.on ?? slide.background;
+    const plain = [before, part].every(entry => entry?.matches('.o-text,.o-shape:not(.is-boxed,[role="img"])'));
+    const louder = plain && before ? loudness(part) / loudness(before) : 1;
+    if (before?.dataset.join === 'start' || before?.dataset.join === 'next') quietFirst = louder > 1.05;
+    part.dataset.join = !before || before.dataset.on !== part.dataset.on || before.matches('.is-wide,.is-across.is-drawn,.o-question') || part.matches('.is-across.is-drawn') ? 'start'
+      : !plain ? 'next'
+      : (quietFirst ? louder > 1.05 : louder < .95) ? 'near' : 'rule';
+    before = part;
+  }
+}
+
 /**
  * Draws one slide into `container` and returns its stage. Objects are drawn in reading order, decorative ones first;
  * a panel's objects come straight after the button that opens it. A slide whose design shows no title still has its
@@ -769,13 +1027,6 @@ function drawSlide(container: HTMLElement, slide: LearnerSlide, options: DrawOpt
   for (const object of slide.objects) if (!order.has(object.id)) stage.append(decorative(drawObject(object, context, 2)));
   const title = slide.objects.find(object => object.kind === 'title' && order.has(object.id));
   if (!title) stage.append(make('h1', { class: 'o o-title is-unseen', tabindex: '-1', id: 'slide-title' }, slide.title));
-  // A practice slide says so at the end of its title bar. The question or the cards carry the same words for
-  // screen readers and for reading view, so the tag itself is for the eye only.
-  if (slide.design === 'practice' && title) {
-    stage.style.setProperty('--title-h', String(title.box.h));
-    stage.classList.add('has-practice-tag');
-    stage.append(make('p', { class: 'practice-tag', 'aria-hidden': 'true' }, WORDS.practice));
-  }
   const drawn = new Set<string>();
   const base = new Map(slide.objects.map(object => [object.id, object]));
   for (const id of slide.order) {
@@ -788,7 +1039,15 @@ function drawSlide(container: HTMLElement, slide: LearnerSlide, options: DrawOpt
     }
   }
   for (const panel of slide.panels) if (!drawn.has(panel.id)) stage.append(drawPanel(panel, context, slide.order.filter(entry => panelOf.get(entry) === panel)));
+  // A practice slide says so in its title bar. The question or the cards carry the same words for screen readers, so
+  // the tag itself is for the eye only.
+  if (slide.design === 'practice' && title) {
+    stage.style.setProperty('--title-h', String(title.box.h));
+    stage.classList.add('has-practice-tag');
+    stage.querySelector('#slide-title')?.after(make('p', { class: 'practice-tag', 'aria-hidden': 'true' }, make('span', {}, WORDS.practice)));
+  }
   stackObjects(stage, slide);
+  groundObjects(stage, slide);
   if (context.inert) stage.inert = true;
   container.replaceChildren(stage);
   // Words are measured in the course's own letters: once more, if these were still on their way.
@@ -993,6 +1252,7 @@ function startPlayer(): void {
     if (changed) measuredAt.delete(stage);
     fitStage();
     if (!measuredAt.has(stage)) fitWords(stage, slideNow());
+    if (reading || changed) layColumn(stage, slideNow());
     if (changed) refreshPanels();
     return changed;
   }
@@ -1273,10 +1533,6 @@ function startPlayer(): void {
     return slide.objects.find(object => object.id === id) ?? slide.panels.flatMap(panel => panel.objects).find(object => object.id === id);
   };
 
-  function boxesMeet(a: { x: number; y: number; w: number; h: number }, b: { x: number; y: number; w: number; h: number }): boolean {
-    return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
-  }
-
   /** A panel open on the stage covers the objects beneath it; they are set aside until it closes. */
   function refreshPanels(): void {
     if (!stage) return;
@@ -1308,6 +1564,7 @@ function startPlayer(): void {
       for (const child of covered) child.inert = true;
       inertUnder.set(panel.id, covered);
     }
+    if (reading) layColumn(stage, slideNow());
   }
 
   function openPanel(panelId: string, opener: HTMLElement): void {
@@ -1396,6 +1653,7 @@ function startPlayer(): void {
         case 'play-narration': playNarrationFor(node); break;
       }
     }
+    if (stage) layColumn(stage, slideNow());
     window.requestAnimationFrame(checkFit);
   }
 

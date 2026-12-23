@@ -352,7 +352,7 @@ export const SLIDES = {
     // Who is missing is drawn as in lesson 3: a dashed outline of a person.
     const top = c.open(d, s, { design: "two-halves" });
     c.thoughts(d, s.on_screen.map((words, i) => ({ fill: i ? "light" : "navy", words })), top, { ladder: [60], valign: "bottom" });
-    d.described("Who is missing", box(X, top + 56, W, 168), "Three dashed outlines of people in each half: they are missing from the proposal.");
+    d.readAfterTitle(d.described("Who is missing", box(X, top + 56, W, 168), "Three dashed outlines of people in each half: they are missing from the proposal."));
     for (let i = 0; i < 6; i++) c.figure(d, (i < 3 ? X : 640 + 56) + 72 + (i % 3) * 168, top + 56, 168, { missing: true, fill: i < 3 ? "white" : "navy", on: i < 3 ? "navy" : "light" });
   },
   "L4-S09": (d, s) => c.keyPoint(d, s, s.on_screen[0], s.on_screen.slice(1), { w: 520, ladder: [44, 40, 38] }),

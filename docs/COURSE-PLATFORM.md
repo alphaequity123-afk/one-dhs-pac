@@ -326,8 +326,8 @@ Rules the format holds:
   is 44 CSS pixels at the smallest slide view. Hover, pressed and focus looks come from the course look.
 - **Reveal cards.** Two to eight cards. Each card is a button showing its front. Selecting it turns the card over in
   its own place (`aria-expanded`), and it can be turned back. It moves only then, and not at all with less movement
-  asked for. In reading view the cards list front and back in order. This covers the "flip cards" in the Toolkit
-  slide script.
+  asked for. Reading view shows the same cards, one under the other on a phone. This covers the "flip cards" in the
+  Toolkit slide script.
 
 ### 5.5 Slide designs and the course look
 
@@ -603,7 +603,10 @@ canvas (section 7.3), so the editor and the player have one renderer.
 **Reading view.** The same DOM with a different stylesheet class:
 
 - every object stacked in one column in reading order, at normal page width;
-- pictures at full width, decorative shapes left out;
+- the slide's fields of colour kept, as bands across the column;
+- pictures whole and at full width;
+- a drawing drawn again at the column's width, or its description where its words would be too small to read; other
+  decorative shapes left out;
 - text sizes in `rem`, body 1.125rem, so text follows the browser's size fully;
 - panels and dialogs become disclosures;
 - the narration script is in a "Read the narration" disclosure after the slide's content.

@@ -75,7 +75,7 @@ export const marksRoom = count => count * MARK + (count - 1) * 12 + CLEAR;
 export function marks(d, barH, { count, now, done = [], numbered = false, says }) {
   const width = count * MARK + (count - 1) * 12;
   const y = Math.round((barH - MARK) / 2);
-  d.described("Place", box(RIGHT - width, y, width, MARK), says);
+  d.readAfterTitle(d.described("Place", box(RIGHT - width, y, width, MARK), says));
   for (let i = 0; i < count; i++) {
     const here = now.includes(i), past = done.includes(i);
     const at = box(RIGHT - width + i * (MARK + 12), y, MARK, MARK);
