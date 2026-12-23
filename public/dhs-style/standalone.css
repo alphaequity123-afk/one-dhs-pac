@@ -52,6 +52,9 @@
     /* ---------- Focus ---------- */
     main :is(a[href], button, summary, input, select, textarea):focus-visible { outline: 3px solid #005a9c !important; outline-offset: 3px !important; }
 
+    /* The analysis tool's file field is hidden beside its button on the navy bar: show the focus on their group. */
+    .actions:has(> input[type="file"].sr:focus-visible) { outline: 3px solid #fff !important; outline-offset: 3px !important; }
+
     @media (max-width: 40rem) {
       main :is(select, input, textarea, button, a.download) { max-width: 100% !important; }
       main button { white-space: normal !important; }
