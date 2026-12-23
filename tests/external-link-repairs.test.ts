@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { repairSourceLinks, repairedSourceUrl, repairResourceSources } from "../lib/kb/external-link-repairs";
+import { SOURCE_REPAIRS, repairSourceLinks, repairedSourceUrl, repairResourceSources } from "../lib/kb/external-link-repairs";
 import policy from "../data/editorial/external-link-repairs.json";
 describe("reviewed external source repairs", () => {
   it("resolves every reviewed URL and retains destination fragments", () => {
-    for (const entry of policy.redirects) expect(repairedSourceUrl(entry.from)).toBe(new URL(entry.to).href);
+    for (const entry of SOURCE_REPAIRS) expect(repairedSourceUrl(entry.from)).toBe(new URL(entry.to).href);
     expect(repairedSourceUrl("https://education.wayne.edu/chw/c3-competencies-checklist.pdf#checklist")).toContain("#checklist");
   });
   it("retires reviewed missing and owner-selected destinations", () => {

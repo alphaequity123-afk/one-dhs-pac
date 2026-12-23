@@ -35,7 +35,8 @@ import { keepTribalDeference, tribalDeferenceApplies, TRIBAL_DEFERENCE_SENTENCE 
 import { practiceEvidence } from "@/lib/dsd-practice/resources";
 import { guideForQuestion } from "@/lib/dsd-practice/guides";
 import { DHS_EQUITY_POLICY_SLUG } from "@/lib/ask/policy-evidence";
-import { understandingIntoActionAnswer } from "@/lib/ask/understanding-into-action";
+import { UNDERSTANDING_INTO_ACTION_PARAGRAPHS, understandingIntoActionAnswer } from "@/lib/ask/understanding-into-action";
+import { askCitationHref } from "@/lib/ask/citation-href";
 import { NATIVE_DEFERENCE_COMMUNITY_IDS } from "@/lib/communities/briefs";
 import { GET as search } from "@/app/api/search/route";
 
@@ -299,6 +300,8 @@ describe("retrieval with a database", () => {
   it("supplies the framework from the application's own approved words", async () => {
     const { passages } = await retrieve("How can I use Understanding into Action in a hard conversation?", { limit: 40, semantic: false });
     expect(passages[0].slug).toBe("site-understanding-into-action");
+    expect(passages[0].content.split("\n\n")).toEqual(UNDERSTANDING_INTO_ACTION_PARAGRAPHS);
+    expect(askCitationHref({ slug: passages[0].slug })).toBe("/understanding-into-action");
     expect(understandingIntoActionAnswer("What is Understanding into Action?")).toContain(passages[0].content.split("\n\n")[0]);
     expect(fixture.calls.unsafe).toEqual([]);
   });

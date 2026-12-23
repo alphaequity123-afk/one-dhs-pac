@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { byUnit } from "@/lib/unit";
 
 vi.mock("server-only", () => ({}));
 const services = vi.hoisted(() => ({ retrieve: vi.fn() }));
@@ -27,7 +28,7 @@ describe("the header Search's quick list", () => {
     expect(first("waiver")).toBe("/hcbs");
     expect(first("Waiver Reimagine")).toBe("/hcbs/waiver-reimagine");
     expect(first("CADI")).toBe("/hcbs");
-    expect(first("community briefs")).toBe("/minnesota-communities");
+    expect(first("community briefs")).toBe(byUnit({ dsd: "/minnesota-communities", dhs: "/community-briefs" }));
     expect(first("leadership styles")).toBe("/learn/leadership?full=1#find-a-style");
     expect(first("Culture Calendar")).toBe("/calendar");
   });
