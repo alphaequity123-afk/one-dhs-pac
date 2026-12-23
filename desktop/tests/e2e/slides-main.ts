@@ -23,7 +23,7 @@ import { cleanCourse } from "../../../tests/fixtures/slides/check-courses.ts";
 import { zipFile, zipFiles } from "../../main/zip-read.ts";
 import { about, PROGRAMS } from "../../scripts/programs.ts";
 import { GLOBAL, type PageBridge } from "../../slides/shared/bridge.ts";
-import { desktop, electronPath, makePhotograph, ok, quit, readNetLog, refusingProxy, repo, report, run, same, step, stepCount, until, type Running, type Watch } from "./harness.ts";
+import { desktop, electronPath, makePhotograph, ok, quit, readNetLog, refusingProxy, repo, report, run, same, step, stepCount, until, within, type Running, type Watch } from "./harness.ts";
 
 const program = PROGRAMS["slide-builder"];
 const { _electron } = createRequire(join(desktop, "package.json"))("playwright") as typeof import("playwright");
@@ -38,11 +38,16 @@ export function ownPlaces(work: string, name: string): Own {
 }
 
 let starts = 0;
-/** What each start is given: its data folder, the proxy that refuses everything, and a record kept of the engine's own network use. */
-const given = (own: Own, watch: Watch, record: string) => [
+/** The engine's own record of its network use, from every start: the last step reads them all. */
+const records: string[] = [];
+/** The records of runs that were stopped dead, which may have been cut off before the engine wrote anything in them. */
+const stopped = new Set<string>();
+/** What each start is given: its data folder, the proxy that refuses everything, and where the engine keeps that record. */
+function given(own: Own, watch: Watch, record: string): string[] {
+  records.push(record);
   // As root (in a container) the browser engine's own sandbox cannot start: it is turned off for this run only.
-  ...(process.getuid?.() === 0 ? ["--no-sandbox"] : []), `--user-data-dir=${own.data}`, `--proxy-server=http://127.0.0.1:${watch.port}`, `--log-net-log=${record}`, "--net-log-capture-mode=Everything",
-];
+  return [...(process.getuid?.() === 0 ? ["--no-sandbox"] : []), `--user-data-dir=${own.data}`, `--proxy-server=http://127.0.0.1:${watch.port}`, `--log-net-log=${record}`, "--net-log-capture-mode=Everything"];
+}
 
 /** Starts Slide Builder in its window, ready to answer the page's calls. */
 export async function open(own: Own, watch: Watch): Promise<Running> {
@@ -60,14 +65,15 @@ const ask = <Name extends keyof Calls>(running: Running, name: Name, ...words: P
 
 /**
  * Runs the program with a command from start to end. `windows` is every window it made or showed, written down from
- * inside the program by a script of this run's own; `asked` is what left it, in the engine's own record.
+ * inside the program by a script of this run's own.
  */
-async function command(own: Own, watch: Watch, words: string[], wait = 60_000): Promise<{ code: number; out: string; windows: string[]; asked: string[] }> {
+async function command(own: Own, watch: Watch, words: string[], wait = 60_000): Promise<{ code: number; out: string; windows: string[] }> {
   const name = `run-${++starts}`, record = join(own.at, `net-log-${starts}.json`), seen = join(own.at, `${name}-windows.txt`), script = join(own.at, `${name}.cjs`);
   writeFileSync(script, `const { app } = require("electron"), { appendFileSync } = require("node:fs");\napp.on("browser-window-created", (_event, window) => { appendFileSync(${JSON.stringify(seen)}, "made\\n"); window.on("show", () => appendFileSync(${JSON.stringify(seen)}, "shown\\n")); });\n`);
   const done = await run(electronPath, [...given(own, watch, record), "-r", script, program.folder, ...words], { wait });
-  const { network, addresses } = existsSync(record) ? readNetLog(record) : { network: [], addresses: [] };
-  return { ...done, windows: existsSync(seen) ? readFileSync(seen, "utf8").trim().split("\n") : [], asked: [...network, ...addresses] };
+  // A command that is refused before the engine starts leaves no record: there was no engine to ask for anything.
+  if (done.code !== 0 && !existsSync(record)) records.splice(records.indexOf(record), 1);
+  return { ...done, windows: existsSync(seen) ? readFileSync(seen, "utf8").trim().split("\n") : [] };
 }
 
 const sha256 = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
@@ -112,7 +118,7 @@ async function addingWithNoWindow(work: string, watch: Watch): Promise<{ own: Ow
     const done = await command(own, watch, ["--add-course-file", file, into]);
     same(done.code, 0, `the code: ${done.out.slice(-1500)}`);
     same(result(), { added: true, title: course.title, id: course.id, notes: [] }, "the result says which course it is");
-    same([kept(), done.windows, done.asked, watch.asked], [[course.id], [], [], []], "the course is in the courses folder; no window was made, and nothing was asked of the network");
+    same([kept(), done.windows], [[course.id], []], "the course is in the courses folder, and no window was made");
   });
 
   await step("the course is in the list, with its files, when Slide Builder is opened", async () => {
@@ -141,7 +147,7 @@ async function addingWithNoWindow(work: string, watch: Watch): Promise<{ own: Ow
     same(again.code, 0, `the second start ends by itself: ${again.out.slice(-300)}`);
     same(await until(seen, now => now.shown > 0, "the window came back"), { starts: [{ quiet: true }, null], shown: 1, visible: [true] }, "an ordinary second start shows the one window");
     await quit(running);
-    same([readNetLog(running.netLog).network, readNetLog(running.netLog).addresses, running.errors], [[], [], []], "nothing left the program, and its page had no error");
+    same(running.errors, [], "its page had no error");
   });
 
   await step("--add-course-file: with a file or a folder left out it says what it needs, opens nothing and ends with code 2", async () => {
@@ -175,11 +181,11 @@ async function publishing(work: string, watch: Watch, { own, course }: { own: Ow
     same([added.code, JSON.parse(readFileSync(join(other.courses, "Slide courses", course.id, "course.json"), "utf8")).file], [0, JSON.parse(file)], `the same course is kept there: ${added.out.slice(-1500)}`);
     same(prints(join(other.courses, "Slide courses", course.id, "files")), prints(join(own.courses, "Slide courses", course.id, "files")), "with the same files");
     await quit(running);
-    same([readNetLog(running.netLog).network, readNetLog(running.netLog).addresses, running.errors, added.asked, watch.asked], [[], [], [], [], []], "nothing left either program, and the page had no error");
+    same(running.errors, [], "its page had no error");
   });
 }
 
-/** A power cut, or a program ended from outside, while it is writing: what was kept is whole, and what was not is not taken for it. */
+/** The program is ended from outside while it is writing: what was kept is whole, and what was not is never taken for it. */
 async function stoppedDead(work: string, watch: Watch) {
   const own = ownPlaces(work, "stopped dead"), course: SlideCourse = { ...cleanCourse(), title: "Stopped while writing" };
   const folder = join(own.courses, "Slide courses", course.id), out = join(own.courses, "Published", course.title);
@@ -203,6 +209,7 @@ async function stoppedDead(work: string, watch: Watch) {
    */
   const stopDuring = async <T>(running: Running, at: string, after: number | undefined, act: () => Promise<T>): Promise<T | undefined> => {
     mkdirSync(at, { recursive: true });
+    stopped.add(running.netLog);
     const left = new Promise<void>(gone => running.app.process().once("exit", () => gone()));
     const stop = () => { try { process.kill(running.pid, "SIGKILL"); } catch { /* It has gone already. */ } };
     const watcher = after === undefined ? watchFolder(at, (_event, name) => { if (String(name).endsWith(".tmp")) stop(); }) : undefined;
@@ -210,7 +217,7 @@ async function stoppedDead(work: string, watch: Watch) {
     // What the program was still doing when it was stopped fails: that is what is meant to happen.
     const acting = act().then(given => { answer = given; }, () => undefined);
     if (after !== undefined) setTimeout(stop, after);
-    await Promise.race([left, new Promise((_done, fail) => setTimeout(() => fail(new Error(`The program was not stopped: no half-made file appeared in ${at}.`)), 30_000))]).finally(() => watcher?.close());
+    await within(30_000, left, `The program was not stopped: no half-made file appeared in ${at}.`).finally(() => watcher?.close());
     await acting;
     await running.app.close().catch(() => undefined);
     return answer;
@@ -264,14 +271,15 @@ async function stoppedDead(work: string, watch: Watch) {
     ok(done.published && done.version.number === last.published + 1 && done.files.length === 3, `it publishes as the next version: ${JSON.stringify(done)}`);
     same([whole().packages, unfinished(own.courses)], [3, []], "its three files are whole");
     await quit(running);
-    same([running.errors, watch.asked], [[], []], "the page had no error, and nothing asked the proxy for anything");
+    same(running.errors, [], "its page had no error");
   }, 240_000);
 }
 
 type SelfCheck = { check: string; passed: boolean; application: string; version: string; electron: string; platform: string; packaged: boolean; milliseconds: number; outboundRequests: number; windowShown: boolean; steps: { step: string; result: string; reason: string }[] };
 const reportIn = (folder: string) => existsSync(join(folder, "self-check.json")) ? JSON.parse(readFileSync(join(folder, "self-check.json"), "utf8")) as SelfCheck : undefined;
 /** The steps a check of itself reports, in order. The middle ones are the page's (slides/renderer/self-check.ts), and the page's own tests hold them to their names. */
-const CHECKED = ["The folder for the self-check is ready", "A course is created and kept", "A slide is added with words", "A picture is added as the author's own file", "A practice question is added", "A version is kept", "The course is changed", "The version is restored", "The course is published", "The course is closed, opened again from the disk, and is the same",
+const CHECKED = ["The folder for the self-check is ready",
+  "The courses folder opens, and holds no course", "A course is created and kept", "A slide is added with words", "A picture is added as the author's own file", "A practice question is added", "The course passes every check that stops publishing", "A version is kept", "The course is changed", "The version is restored", "The course is published", "The course is closed, opened again from the disk, and is the same",
   "The web copy is a zip file that holds index.html and the player", "The TrainLink file (SCORM 1.2) holds imsmanifest.xml and the page it starts", "The course file holds the course and its files, each under the SHA-256 of its bytes", "The course kept in the folder is the course that was published", "The course file opens again as the same course", "Nothing was left half-written", "Nothing was sent or fetched over the network", "No window was shown"];
 
 /** --self-check: what an installed copy is checked with, beside a copy a person has open. */
@@ -291,11 +299,10 @@ async function checkingItself(work: string, watch: Watch) {
     same(made.steps.filter(one => one.result !== "pass"), [], "every step passed");
     same([made.check, made.passed, made.outboundRequests, made.windowShown, made.packaged], ["Slide Builder self-check", true, 0, false, false], "it passed, with no outbound request and no window shown");
     same([made.application, made.version, made.electron, made.platform], [program.name, about(program).version, await running.app.evaluate(() => process.versions.electron), process.platform], "it names the program, its version, its Electron and the platform");
-    same(CHECKED.filter(name => !made.steps.some(one => one.step === name)), [], "every step is in the report");
+    same(made.steps.map(one => one.step), CHECKED, "every step is in the report, in order");
     ok(made.milliseconds > 0 && made.steps.every(one => one.reason), "it says how long it took, and every step has a reason");
     console.log(`      ${made.steps.length} steps passed in ${made.milliseconds} ms; Electron ${made.electron} on ${made.platform}`);
-    // Seen from outside: its one window was made and never shown, and the engine's record from the very start holds nothing.
-    same([done.windows, done.asked, watch.asked], [["made"], [], []], "one window, never shown, and nothing asked of the network");
+    same(done.windows, ["made"], "seen from outside too, its one window was made and never shown");
     same(readdirSync(checked).sort(), ["courses", "network-record.json", "self-check.json", "user-data"], "everything it made is inside its own folder");
     same(everyFile(join(checked, "courses", "Published")).map(name => name.split("/")[1]), ["self-check-slide-course-scorm12.zip", "self-check-slide-course-web.zip", "self-check-slide-course.slide-course.zip"], "the three published files");
     same([await running.app.evaluate(() => (globalThis as unknown as { told: { starts: number } }).told.starts), settings(), prints(own.courses)], [0, ...before], "the open copy was told of nothing, and its settings and its courses are as they were");
@@ -310,7 +317,6 @@ async function checkingItself(work: string, watch: Watch) {
     same(prints(join(checked, "courses")), before, "the earlier run's files are as they were");
     const none = await command(own, watch, ["--self-check"]);
     ok(none.code === 2 && none.out.includes("--self-check needs a folder after it"), `code ${none.code}: ${none.out.slice(-300)}`);
-    same(watch.asked, [], "nothing asked the proxy for anything");
   });
 }
 
@@ -338,12 +344,11 @@ async function delivery(work: string, watch: Watch, course: string) {
     chmodSync(exe, 0o755);
     rmSync(join(installed, "resources", "default_app.asar"));
     same(unpack(join(out, name), join(installed, "resources", "app")).sort(), everyFile(program.dist), "the payload holds every file of the built program, and nothing else");
-    const own = ownPlaces(work, "installed copy"), checked = join(own.at, "self check"), start = [...(process.getuid?.() === 0 ? ["--no-sandbox"] : []), `--proxy-server=http://127.0.0.1:${watch.port}`];
-    const done = await run(exe, [...start, "--self-check", checked], { cwd: tmpdir(), wait: 300_000 }), found = reportIn(checked);
+    const own = ownPlaces(work, "installed copy"), checked = join(own.at, "self check");
+    const done = await run(exe, [...given(own, watch, join(own.at, "net-log-check.json")), "--self-check", checked], { cwd: tmpdir(), wait: 300_000 }), found = reportIn(checked);
     same([done.code, found?.steps.filter(one => one.result !== "pass"), found?.passed, found?.packaged, found?.version], [0, [], true, true, version], `it passes its own check as an installed copy: ${done.out.slice(-3000)}`);
-    const added = await run(exe, [...start, `--user-data-dir=${own.data}`, "--add-course-file", course, join(own.at, "the result")], { cwd: tmpdir(), wait: 60_000 });
+    const added = await run(exe, [...given(own, watch, join(own.at, "net-log-add.json")), "--add-course-file", course, join(own.at, "the result")], { cwd: tmpdir(), wait: 60_000 });
     same([added.code, JSON.parse(readFileSync(join(own.at, "the result", "add-course-file.json"), "utf8")).added, readdirSync(join(own.courses, "Slide courses")).length], [0, true, 1], `and it takes a course file with no window: ${added.out.slice(-1500)}`);
-    same(watch.asked, [], "nothing asked the proxy for anything");
     console.log(`      ${name}: ${readFileSync(join(out, name)).length} bytes, ${everyFile(program.dist).length} files; ${found!.steps.length} self-check steps passed as an installed copy`);
     rmSync(join(work, "installed"), { recursive: true, force: true });
   }, 400_000);
@@ -357,6 +362,14 @@ export async function mainSide({ work, watch }: { work: string; watch: Watch }):
   await checkingItself(work, watch);
   // Electron's own folder is laid out in this way on Linux, where this run is made; Windows has the installer itself.
   if (process.platform === "linux") await delivery(work, watch, join(added.own.at, "A course from someone else.slide-course.zip"));
+  await step("no network request left the program in any of these runs: the proxy they were all given was asked for nothing, and the engine's own record of every run that was left to end holds none", async () => {
+    const seen = records.map(record => ({ record, ...(existsSync(record) ? readNetLog(record) : { events: 0, network: [], addresses: [] }) }));
+    same([seen.flatMap(one => one.network), seen.flatMap(one => one.addresses), watch.asked], [[], [], []], "no request, no search for a proxy, no name looked up, no connection, and nothing asked of the proxy");
+    // An empty record would pass for a quiet one. Only a run that was stopped dead may leave one, and the proxy alone speaks for it.
+    const empty = seen.filter(one => !one.events);
+    same(empty.filter(one => !stopped.has(one.record)).map(one => one.record), [], "every run that was left to end has a record with entries in it");
+    console.log(`      ${seen.length} runs: ${seen.length - empty.length} with entries in their record, and ${empty.length} stopped dead before any was written`);
+  });
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
