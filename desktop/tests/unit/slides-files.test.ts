@@ -6,6 +6,7 @@ import { WORDS } from "@/lib/slides/builder-words";
 import { fileText, newCourse } from "@/lib/slides/draft";
 import { LIMITS } from "@/lib/slides/file-types";
 import type { SlideCourse } from "@/lib/slides/schema";
+import { mp4 } from "@/tests/fixtures/slides/mp4";
 import { disk, writer } from "../../main/atomic";
 import { Refused } from "../../main/validate";
 import { slideFiles, type Limits } from "../../slides/main/slide-files";
@@ -21,8 +22,6 @@ const folder = scratch();
 const sha = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
 const png = (width: number, height: number, more = 40) => { const bytes = Buffer.alloc(24 + more, 7); bytes.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52]); bytes.writeUInt32BE(width, 16); bytes.writeUInt32BE(height, 20); return new Uint8Array(bytes); };
 const pdf = (words = "one page") => new TextEncoder().encode(`%PDF-1.7\n${words}\n%%EOF\n`);
-/** An M4A recording's first boxes: its kind, then a movie header that says how long it is (25000 parts of 10000 a second). */
-const m4a = () => { const bytes = Buffer.alloc(80); bytes.writeUInt32BE(20, 0); bytes.write("ftypM4A ", 4, "latin1"); bytes.write("mvhd", 24, "latin1"); bytes.writeUInt32BE(10_000, 40); bytes.writeUInt32BE(25_000, 44); return new Uint8Array(bytes); };
 const srt = new TextEncoder().encode("1\n00:00:01,000 --> 00:00:03,500\nGood morning.\n\n2\n00:00:04,000 --> 00:00:06,000\nThank you for coming.\n");
 
 /** A courses folder with one course kept in it, and the course's files. */
@@ -56,7 +55,8 @@ describe("a file added to a slide course", () => {
 
   it("is each kind a slide course takes: a recording with its length, a document under its title, captions as WebVTT", async () => {
     const { course, files, at, add } = await kept();
-    expect(await add("Welcome.m4a", m4a())).toEqual({ ok: true, item: { src: `bucket:${sha(m4a())}.m4a`, kind: "audio", type: "audio/mp4", bytes: 80, seconds: 2.5, title: "Welcome.m4a" } });
+    const spoken = mp4("M4A ", "soun");
+    expect(await add("Welcome.m4a", spoken)).toEqual({ ok: true, item: { src: `bucket:${sha(spoken)}.m4a`, kind: "audio", type: "audio/mp4", bytes: spoken.length, seconds: 2.5, title: "Welcome.m4a" } });
     expect(await add("visit_check-list.pdf", pdf())).toEqual({ ok: true, item: { src: `bucket:${sha(pdf())}.pdf`, kind: "document", type: "application/pdf", bytes: pdf().length, title: "visit check list" } });
     const captions = await add("Welcome.srt", srt);
     if (!captions.ok) throw new Error("not added");
@@ -70,6 +70,23 @@ describe("a file added to a slide course", () => {
     // Only captions are given as text.
     await expect(files.captions(course.id, `${sha(pdf())}.pdf`)).rejects.toBeInstanceOf(Refused);
     expect((await files.list(course.id)).map(item => item.kind).sort()).toEqual(["audio", "captions", "document"]);
+  });
+
+  it("is a recording when a phone made it and calls it an MP4, and a film is not one, whatever it is called", async () => {
+    const { course, files, add, names } = await kept(), phone = mp4("mp42", "soun"), film = mp4("mp42", "vide", "soun");
+    expect(await add("Voice 001.m4a", phone, ["audio"])).toEqual({ ok: true, item: { src: `bucket:${sha(phone)}.m4a`, kind: "audio", type: "audio/mp4", bytes: phone.length, seconds: 2.5, title: "Voice 001.m4a" } });
+    expect(await add("Voice 002.m4a", film, ["audio"])).toEqual(refused(WORDS.uploads.refusedType));
+    // Only a recording can be told by its end: a page that asks for pictures, and a film by its own name, are answered at once.
+    for (const [name, wanted] of [["Voice 001.m4a", "picture"], ["A film.mp4", "audio"]] as const) {
+      const adding = await files.begin(course.id, name, phone.length, [wanted]);
+      expect(await adding.write(phone.subarray(0, 5000)), name).toBe(false);
+      expect(await adding.end()).toEqual(refused(WORDS.uploads.refusedType));
+    }
+    // No more of it is taken than a recording may hold.
+    const long = await files.begin(course.id, "All day.m4a", LIMITS.audio + 1);
+    expect(await long.write(phone.subarray(0, 5000))).toBe(false);
+    expect(await long.end()).toEqual(refused(WORDS.uploads.tooLarge("Recording", "60 MB")));
+    expect(names("files")).toEqual([`${sha(phone)}.m4a`]);
   });
 
   it("is kept once however often it is added, and a file brought by a sync program is listed by its name alone", async () => {

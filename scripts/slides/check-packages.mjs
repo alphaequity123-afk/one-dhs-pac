@@ -10,6 +10,7 @@
  *     incomplete at launch, Exit course and relaunch resume at the saved slide, completed once every main slide is
  *     seen, still completed on a later visit, suspend_data under 4,096 characters, and no score, interaction or
  *     objective calls;
+ *   - every slide's recording, played from both packages: as long as the course says, with its captions;
  *   - axe on every slide of both packages at 1440 pixels (slide view) and 390 (reading view);
  *   - reflow: no sideways scrolling on any slide at 320 and 640 pixels.
  *
@@ -248,6 +249,36 @@ async function scormWalk() {
   await context.close();
 }
 
+/**
+ * Every slide's recording, played from the package as it is delivered. A browser that cannot play a kind of recording
+ * at all (the small Chromium that comes with Playwright has no M4A) says nothing about the package: those are named.
+ */
+async function recordings(name, address, setup) {
+  const told = slides.filter(slide => slide.narration?.media), item = id => course.media.find(entry => entry.id === id);
+  if (!told.length) return;
+  const { context, page, problems } = await open(undefined, setup), unplayed = [];
+  const sound = () => page.evaluate(() => { const { currentTime, duration, paused, error } = document.querySelector("audio"); return { currentTime, duration, paused, error: error?.message }; });
+  await page.goto(address);
+  await page.getByRole("button", { name: "Begin without sound", exact: true }).click();
+  for (const slide of told) {
+    const { type, seconds } = item(slide.narration.media), cues = item(slide.narration.captions)?.cues, where = `${name}: the recording of “${slide.title}”`;
+    if (!await page.evaluate(kind => document.createElement("audio").canPlayType(kind), type === "audio/mp4" ? 'audio/mp4; codecs="mp4a.40.2"' : type)) { unplayed.push(slide.title); continue; }
+    await page.locator("#open-contents").click();
+    await page.locator(`#contents [data-contents="${slide.id}"]`).click();
+    await page.locator(`.stage[data-slide="${slide.id}"]`).waitFor();
+    await page.locator("#play").click();
+    await page.waitForFunction(() => { const audio = document.querySelector("audio"); return audio.error || (audio.currentTime > 0.3 && audio.duration > 0); });
+    const now = await sound(), shown = (await page.locator("#caption-band").innerText()).replace(/\s+/g, " ").trim();
+    same([now.error, now.paused], [undefined, false], `${where} plays`);
+    if (seconds) ok(Math.abs(now.duration - seconds) < 0.6, `${where} is as long as the course says: ${now.duration} for ${seconds} seconds`);
+    if (cues) ok(cues.some(cue => cue.text.replace(/\s+/g, " ").trim() === shown), `${where} has its captions under the slide: “${shown}”`);
+    await page.locator("#play").click();
+  }
+  same(problems, [], `${name}: no errors from its recordings`);
+  if (unplayed.length) console.log(`${name}: this browser has no M4A, so these recordings were not played: ${unplayed.join("; ")}`);
+  await context.close();
+}
+
 /** axe on the start page, every slide and the end page. */
 async function axeEverySlide(name, address, viewport, setup) {
   const { context, page, problems } = await open(viewport, setup);
@@ -284,6 +315,9 @@ try {
   await webWalk("web copy over http", `${http}/web/index.html`);
   await webWalk("web copy from a file", `${fileUrl}/web/index.html`);
   await scormWalk();
+  await recordings("web copy over http", `${http}/web/index.html`);
+  await recordings("web copy from a file", `${fileUrl}/web/index.html`);
+  await recordings("SCORM package", `${http}/lms/course/index.html`, quietApi);
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     await axeEverySlide("web copy", `${http}/web/index.html`, viewport);
     await axeEverySlide("SCORM package", `${http}/lms/course/index.html`, viewport, quietApi);

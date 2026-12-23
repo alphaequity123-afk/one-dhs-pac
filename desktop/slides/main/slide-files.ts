@@ -9,13 +9,13 @@
  * rules the website checks an upload with (lib/slides/file-types.ts): its first part says what it is, and it is
  * refused there and then when it is no kind a slide course takes, or larger than its kind may be, so no more of it is
  * read. A PDF needs nothing more. Every other kind is looked at whole once it has come (a picture's size, a
- * recording's length, whether a zip is a document), which is never more than its kind may hold. Then it is put in
- * place in one step, in its course's own turn, and only while that course is still kept here.
+ * recording's length, whether a zip is a document or an MP4 is a recording), which is never more than its kind may
+ * hold. Then it is put in place in one step, in its course's own turn, and only while that course is still kept here.
  */
 import { createHash } from "node:crypto";
 import { basename, join } from "node:path";
 import { WORDS } from "../../../lib/slides/builder-words";
-import { audioSeconds, checkUpload, keptForm, KIND_WORDS, LIMITS, pictureSize, type Checked } from "../../../lib/slides/file-types";
+import { audioSeconds, checkUpload, keptForm, KIND_WORDS, LIMITS, mayBe, pictureSize, type Checked } from "../../../lib/slides/file-types";
 import { disk, namesIn, removeFile, WAITS, writeAtomic, writer as openWriter, type Files, type Writer } from "../../main/atomic";
 import { within } from "../../main/scheme";
 import { isObject, lookFile, text } from "../../main/store";
@@ -51,7 +51,6 @@ export function aboutFile(kind: SlideFileKind, type: string, data: Uint8Array, t
   const seconds = kind === "audio" ? audioSeconds(data, type) : null;
   return { kind, type, bytes: data.length, ...(kind === "picture" ? pictureSize(data, type) : null), ...(seconds ? { seconds } : {}), ...(title ? { title } : {}) };
 }
-const isZip = (data: Uint8Array) => data.length >= 4 && data[0] === 0x50 && data[1] === 0x4b && data[2] === 3 && data[3] === 4;
 
 export type SlideFiles = ReturnType<typeof slideFiles>;
 
@@ -86,10 +85,10 @@ export function slideFiles(store: SlideFolder, fs: Files = disk, waits: number[]
     /** What the first part of the file says it is: nothing when it may go on, or why it is refused. `all`: that part is the whole file. */
     const judge = (all: boolean): SlideAdded | undefined => {
       judged = true;
-      const checked = checkUpload(name, head);
+      const checked = checkUpload(name, head), later = all ? null : mayBe(name, head);
       if (checked.ok) { kind = checked.file.kind; pdf = checked.file.ext === "pdf"; }
-      // A Word, Excel or PowerPoint file is a zip, known for one by a folder in it that may come after its first part: the whole file says.
-      else if (checked.reason === "type" && isZip(head) && !all) kind = "document";
+      // What it is can come after its first part, as in a Word document or a phone's recording: the whole file says.
+      else if (checked.reason === "type" && later) kind = later;
       else return refusedWith(wordsFor(checked, name));
       if (wanted && !wanted.includes(kind)) return refusedWith(WORDS.uploads.refusedType);
       return Math.max(declared, taken) > limits[kind] ? tooLarge(kind) : undefined;

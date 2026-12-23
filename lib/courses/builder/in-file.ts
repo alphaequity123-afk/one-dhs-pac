@@ -171,30 +171,34 @@ export function mp3Seconds(data: Uint8Array): number {
   return seconds;
 }
 
-/** Length of an M4A recording in seconds, from its movie header (mvhd), or 0 when it has none. */
+/** The boxes an M4A or MP4 is made of, between two places in it: the four letters of each, and where what it holds starts and ends. */
+export function* boxes(data: Uint8Array, start = 0, end = data.length): Generator<{ name: string; from: number; to: number }> {
+  const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  for (let at = start; at + 8 <= end;) {
+    let size = view.getUint32(at), head = 8;
+    if (size === 1 && at + 16 <= end) { size = Number(view.getBigUint64(at + 8)); head = 16; }
+    if (size === 0) size = end - at;
+    if (size < head || at + size > end) return;
+    yield { name: String.fromCharCode(...data.subarray(at + 4, at + 8)), from: at + head, to: at + size };
+    at += size;
+  }
+}
+
+/** Length of an M4A recording in seconds, from its movie header (moov holds mvhd), or 0 when it has none. */
 export function m4aSeconds(data: Uint8Array): number {
   const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
-  const type = (at: number) => String.fromCharCode(data[at], data[at + 1], data[at + 2], data[at + 3]);
-  // Boxes nest: moov holds mvhd. Walk the top level, and step into moov.
-  const walk = (from: number, to: number): number => {
-    for (let at = from; at + 8 <= to;) {
-      let size = view.getUint32(at), head = 8;
-      if (size === 1 && at + 16 <= to) { size = Number(view.getBigUint64(at + 8)); head = 16; }
-      if (size === 0) size = to - at;
-      if (size < head || at + size > to) return 0;
-      const name = type(at + 4);
-      if (name === "moov") return walk(at + head, at + size);
-      if (name === "mvhd") {
-        const body = at + head, version = data[body];
-        const scale = view.getUint32(body + (version === 1 ? 20 : 12));
-        const length = version === 1 ? Number(view.getBigUint64(body + 24)) : view.getUint32(body + 16);
-        return scale ? length / scale : 0;
-      }
-      at += size;
+  for (const moov of boxes(data)) {
+    if (moov.name !== "moov") continue;
+    for (const { name, from, to } of boxes(data, moov.from, moov.to)) {
+      if (name !== "mvhd") continue;
+      const long = data[from] === 1;
+      if (to - from < (long ? 32 : 20)) return 0;
+      const scale = view.getUint32(from + (long ? 20 : 12));
+      const length = long ? Number(view.getBigUint64(from + 24)) : view.getUint32(from + 16);
+      return scale ? length / scale : 0;
     }
-    return 0;
-  };
-  return data.length >= 8 ? walk(0, data.length) : 0;
+  }
+  return 0;
 }
 
 /** The length of a recording in whole seconds, at least one, read from its bytes; 0 when it cannot be read. */

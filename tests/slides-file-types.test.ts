@@ -4,7 +4,8 @@
  */
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { audioSeconds, checkUpload, keptForm, LIMITS, pictureSize, sniff } from "../lib/slides/file-types";
+import { audioSeconds, checkUpload, keptForm, LIMITS, mayBe, pictureSize, sniff } from "../lib/slides/file-types";
+import { box, letters, mp4, numbers } from "./fixtures/slides/mp4";
 
 const file = (path: string) => new Uint8Array(readFileSync(new URL(`../public/${path}`, import.meta.url)));
 
@@ -20,6 +21,19 @@ describe("reading what a file is", () => {
     expect(sniff(new TextEncoder().encode("1\n00:00:01,000 --> 00:00:02,000\nHello\n"))?.ext).toBe("srt");
     const m4a = new Uint8Array(32); m4a.set(new TextEncoder().encode("\0\0\0\x20ftypM4A "), 0);
     expect(sniff(m4a)?.ext).toBe("m4a");
+  });
+
+  it("knows a recording made on a phone that calls itself an MP4, by what is in it, and never takes a film for one", () => {
+    const phone = mp4("mp42", "soun");
+    expect(checkUpload("Voice 001.m4a", phone)).toEqual({ ok: true, file: { kind: "audio", type: "audio/mp4", ext: "m4a", name: "Voice 001.m4a" } });
+    expect([audioSeconds(phone, "audio/mp4"), audioSeconds(mp4("M4A ", "soun"), "audio/mp4")]).toEqual([2.5, 2.5]);
+    for (const film of [["vide"], ["soun", "vide"], ["vide", "soun"], []]) expect(checkUpload("Voice 001.m4a", mp4("mp42", ...film)), film.join()).toEqual({ ok: false, reason: "type" });
+    // What it is comes last in it, so its start alone does not say, and does not rule it out.
+    const start = phone.subarray(0, 4096);
+    expect([sniff(start), mayBe("Voice 001.M4A", start), mayBe("Voice 001", start), mayBe("A film.mp4", start), mayBe("Voice 001.mp3", start)]).toEqual([null, "audio", "audio", null, null]);
+    expect([mayBe("Plan.docx", letters("PK\u0003\u0004")), mayBe("Voice 001.m4a", letters("Just some words."))]).toEqual(["document", null]);
+    // One that was cut short has no length to read, and is not an error.
+    expect([audioSeconds(start, "audio/mp4"), audioSeconds(box("moov", box("mvhd", numbers(0, 0))), "audio/mp4")]).toEqual([null, null]);
   });
 
   it("refuses a text file renamed as a picture, and a file named as another kind", () => {

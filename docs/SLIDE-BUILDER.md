@@ -22,7 +22,7 @@ Preview, Check and Publish are package d.
 | Actions and tests in words, their defaults, where a value is used | `lib/slides/rules.ts` |
 | Captions: from a script, WebVTT and SRT | `lib/slides/captions.ts` |
 | Snapping, guides and handles | `lib/slides/layout.ts` |
-| Upload checks: type from the first bytes, size limits, picture and recording sizes | `lib/slides/file-types.ts` |
+| Upload checks: type from what the file holds, size limits, picture and recording sizes | `lib/slides/file-types.ts` |
 | One DSD and owner checks | `lib/slides/server/guard.ts` |
 | The course store | `lib/slides/server/store.ts`, `lib/slides/server/courses.ts` |
 | Uploads to the media bucket | `lib/slides/server/uploads.ts` |
@@ -272,8 +272,9 @@ the course still fits the format; otherwise nothing changes and the owner is tol
 
 ## Uploads
 
-`POST /manage/slide-builder/api/media` takes one file (multipart). The first bytes must match the type; the name's ending
-must agree. Limits: pictures (JPEG, PNG, WebP, AVIF) 15 MB, recordings (MP3, M4A) 60 MB, captions (VTT, SRT; SRT is kept
+`POST /manage/slide-builder/api/media` takes one file (multipart). What the file holds must match the type; the name's ending
+must agree. An M4A recording is taken however it is marked: many phones mark theirs as an MP4, as they do a film, so
+its tracks tell the two apart. Limits: pictures (JPEG, PNG, WebP, AVIF) 15 MB, recordings (MP3, M4A) 60 MB, captions (VTT, SRT; SRT is kept
 as VTT) 1 MB, documents (PDF, Word, Excel, PowerPoint) 25 MB. An accepted file is stored in the media bucket as
 `platform/<sha256>.<ending>`, recorded in `platform_media`, and added to the course as `bucket:<sha256>.<ending>`.
 `GET /manage/slide-builder/api/media/<sha256>.<ending>` sends the owner to a short-lived link to it.

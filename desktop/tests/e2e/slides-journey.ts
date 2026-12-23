@@ -7,7 +7,7 @@
  * What the program does when it is started, and from its command line, is in slides-main.ts, which this run calls.
  */
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { placeholderFor } from "../../../lib/slides/designs.ts";
@@ -56,6 +56,9 @@ const TITLE = "Meeting a new colleague", SUMMARY = "What a new colleague needs i
 const NAME = "meeting-a-new-colleague";
 const photograph = makePhotograph(join(work, "mine", "Field at the edge of town.png"));
 const DESCRIPTION = "A green field under a wide blue sky, at the edge of a town.";
+/** What two recordings say, and the recordings: an MP3, and an M4A marked the way many phones mark theirs. */
+const SAID = "The deadline is real. We need the guidance ready, and we also need to know whether people can use it. What can we check before we send it?";
+const [spoken, onPhone] = [["First week.mp3", "public/audio/organizational-culture/c1.mp3"], ["Voice 001.m4a", "tests/fixtures/slides/voice-recording.m4a"]].map(([name, from]) => { const path = join(work, "mine", name); copyFileSync(join(repo, from), path); return path; });
 
 const watch = await refusingProxy();
 let app: Running | undefined, failed: unknown;
@@ -145,7 +148,7 @@ try {
   const course = () => onDisk(id);
   /** The files the course names, out of all that are kept with it: one that was chosen and undone stays in its folder, to be used again, and goes along with no copy. */
   const usedFiles = () => {
-    const kept = prints(join(folderOf(id), "files")), named = course().media.map(item => item.src!.slice("bucket:".length)).sort();
+    const kept = prints(join(folderOf(id), "files")), named = course().media.flatMap(item => item.src ? [item.src.slice("bucket:".length)] : []).sort();
     ok(named.every(name => kept[name]) && named.length < Object.keys(kept).length, `the course uses some of the files kept with it: ${named.length} of ${Object.keys(kept).length}`);
     return Object.fromEntries(named.map(name => [name, kept[name]]));
   };
@@ -304,7 +307,89 @@ try {
     await kb.push(/^2\. Their first week/, { back: true });
   });
 
+  // ---- Recordings and their captions ------------------------------------------------------------------------------------------
+  const narrationOf = (n: number) => slidesOf(course())[n].narration, mediaOf = (name?: string) => course().media.find(item => item.id === name);
+  const heard = page().locator(".sb-audio");
+  /** Gives the slide that is open a narration: its script, and a recording chosen in the system's Open window. */
+  const narrate = async (n: number, file: string, type: string) => {
+    await toTab(page(), kb, "Narration");
+    await kb.push("Add narration");
+    await kb.fill("Script", SAID);
+    await answer(app!, { open: file });
+    await kb.push("Choose a recording");
+    const narration = await until(() => narrationOf(n), now => Boolean(now?.media), "the slide has the recording"), item = mediaOf(narration!.media)!, bytes = readFileSync(file);
+    same([narration!.script, item.src, item.kind, item.type, item.bytes], [SAID, `bucket:${sha256(bytes)}.${file.split(".").at(-1)}`, "audio", type, bytes.length], "with its script, as it was on the author's computer");
+    ok(Math.abs(item.seconds! - 10.4) < 0.1, `it is as long as it is: ${item.seconds} seconds`);
+    await until(() => heard.evaluate((node: HTMLAudioElement) => node.duration), length => Math.abs(length - item.seconds!) < 0.1, "and the editor can play it");
+    return item.seconds!;
+  };
+  await step("keyboard: a slide is given a recording of the author's own, and captions made from its script; each is heard, saved as a file and marked as checked (axe)", async () => {
+    const files = course().media.length;
+    const long = await narrate(1, spoken, "audio/mpeg");
+    same(course().media.length, files + 1, "one file more is in the course");
+    await kb.push("Make captions from the script");
+    const cues = (await until(() => mediaOf(narrationOf(1)!.captions)?.cues, all => Boolean(all?.length), "captions are made"))!;
+    same(cues.map(cue => cue.text.replace(/\n/g, " ")).join(" "), SAID, "they are the words of the script, every one");
+    ok(cues[0].start === 0 && Math.abs(cues.at(-1)!.end - long) < 0.1, `from the recording's start to its end: ${JSON.stringify(cues)}`);
+    await kb.push("Play cue");
+    await until(() => heard.evaluate((node: HTMLAudioElement) => !node.paused && node.currentTime > 0.2), playing => playing, "the first is played");
+    await until(() => heard.evaluate((node: HTMLAudioElement) => node.paused), done => done, "and it stops by itself");
+    const stopped = await heard.evaluate((node: HTMLAudioElement) => node.currentTime);
+    ok(stopped >= cues[0].end && stopped < cues[0].end + 0.7, `where the next one starts: ${stopped} for ${cues[0].end}`);
+    const copy = join(work, "mine", "First week.vtt");
+    await answer(app!, { save: copy });
+    await kb.push("Download the captions (WebVTT)", { back: true });
+    await until(() => existsSync(copy) ? readFileSync(copy, "utf8") : "", words => words.startsWith("WEBVTT") && words.includes("The deadline is real."), "they are saved as a file where the author said");
+    await answer(app!, { save: undefined });
+    await kb.tabTo("Captions checked against the recording", { back: true });
+    await kb.press("Space");
+    await until(() => narrationOf(1)!.captionsChecked, checked => checked === true, "and marked as checked");
+    await screen("The editor, Narration with a recording", "07-3-editor-narration");
+  });
+  await step("keyboard: the next slide is given a recording made on a phone, and captions from a file (axe)", async () => {
+    await kb.push(/^3\. New slide/, { back: true });
+    await narrate(2, onPhone, "audio/mp4");
+    const captions = join(work, "mine", "Voice 001.srt"), lines: [string, string, string][] = [["00:00:00,000", "00:00:01,900", "The deadline is real."], ["00:00:01,900", "00:00:07,000", "We need the guidance ready, and we also\nneed to know whether people can use it."], ["00:00:07,000", "00:00:10,300", "What can we check before we send it?"]];
+    writeFileSync(captions, lines.map(([from, to, words], n) => `${n + 1}\n${from} --> ${to}\n${words}\n`).join("\n"));
+    await kb.chooseFiles("Import captions", [captions]);
+    await kb.push("Import");
+    const cues = await until(() => mediaOf(narrationOf(2)!.captions)?.cues, all => all?.length === 3, "the captions are the file's");
+    same(cues, [{ start: 0, end: 1.9, text: lines[0][2] }, { start: 1.9, end: 7, text: lines[1][2] }, { start: 7, end: 10.3, text: lines[2][2] }], "with its words and its times");
+    await screen("The editor, Narration with captions from a file", "07-4-editor-narration-captions");
+    await kb.push(/^2\. Their first week/, { back: true });
+  });
+
   // ---- The preview ----------------------------------------------------------------------------------------------------------
+  await step("keyboard: in the preview the narration plays when it is asked to, its captions follow it, and the next slide's then goes on by itself (axe, the frame included)", async () => {
+    await kb.push("Preview", { back: true });
+    await until(() => heading(page()), words => words === `Preview: ${TITLE}`, "the preview opened");
+    const frame = await player(page()), title = (words: string) => until(() => frame.locator("#slide-title").innerText(), now => now === words, `“${words}” is showing`);
+    const now = () => frame.locator("main audio").evaluate((node: HTMLAudioElement) => ({ playing: !node.paused && !node.ended, time: node.currentTime })), caption = () => frame.locator("#caption-band").innerText();
+    await title("Their first week");
+    same([await now(), await caption()], [{ playing: false, time: 0 }, ""], "nothing is heard until it is asked for");
+    await tabInto(kb, frame, "Play narration");
+    await kb.press("Enter");
+    await until(now, ({ playing, time }) => playing && time > 0.3, "the recording plays");
+    await until(caption, words => words === "The deadline is real.", "with its first caption under the slide");
+    await screen("The preview, a slide's narration playing", "07-5-preview-narration");
+    // On to its last words with the keyboard, and to the next slide once it has ended.
+    await tabInto(kb, frame, "Position");
+    await kb.press("End");
+    await kb.press("ArrowLeft", 2);
+    await until(caption, words => words.endsWith("before we send it?"), "its last caption comes with its last words");
+    await until(now, ({ playing }) => !playing, "it ends");
+    await tabInto(kb, frame, "Next");
+    await kb.press("Enter");
+    await title("New slide");
+    await until(now, ({ playing, time }) => playing && time > 0.3, "the next slide's recording, the one made on a phone, plays by itself");
+    await until(caption, words => words === "The deadline is real.", "with the captions of its file");
+    await tabInto(kb, frame, "Pause narration", { back: true });
+    await kb.press("Enter");
+    await until(now, ({ playing }) => !playing, "and it stops when it is asked to");
+    await kb.push("Back to the editor", { back: true });
+    await until(() => heading(page()), words => words === `Course: ${TITLE}`, "the editor is back");
+    await kb.push(/^2\. Their first week/, { back: true });
+  });
   await step("keyboard: the preview plays the course as learners will see it, and its question is answered (axe, the frame included)", async () => {
     await kb.push("Preview", { back: true });
     await until(() => heading(page()), words => words === `Preview: ${TITLE}`, "the preview opened");
