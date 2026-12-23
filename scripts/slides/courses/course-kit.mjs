@@ -17,7 +17,7 @@ import { automaticOrder } from "../../../lib/slides/reading-order.ts";
 import { checkSlideFile } from "../../../lib/slides/schema.ts";
 import * as c from "../toolkit/compose.mjs";
 import { X, W } from "../toolkit/compose.mjs";
-import { box, Draw, typeset } from "../toolkit/kit.mjs";
+import { box, Draw, setHeight, STAGE, textWidth, typeset } from "../toolkit/kit.mjs";
 import * as layouts from "../toolkit/layouts.mjs";
 import { OPENERS } from "../toolkit/lessons.mjs";
 import { PHOTOS, viewOf } from "../toolkit/photos.mjs";
@@ -31,6 +31,7 @@ const FILLS = ["navy", "blue", "light", "white"];
 const wordCount = text => text.split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word)).length;
 const tidy = text => text.replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
 
+const tooLong = what => { throw new Error(`${what} has more words than its panel holds.`); };
 const altFor = (p, w, h) => {
   const view = viewOf(p, w, h);
   if (view.shown >= 0.9) return undefined;
@@ -83,8 +84,8 @@ export class SlideCourse {
   next() { return this.idOf(this.lessons.length, this.last.slides.length + 1); }
 
   /** A slide. `draws` are the ways to draw it, best first: the first whose words fit is used. */
-  slide(title, say, draws, { pictures, voice } = {}) {
-    this.last.slides.push({ title: set(title), say: set([say].flat()).join("\n\n"), draws: [draws].flat(), pictures, voice });
+  slide(title, say, draws, { pictures, voice, extra } = {}) {
+    this.last.slides.push({ title: set(title), say: set([say].flat()).join("\n\n"), draws: [draws].flat(), pictures, voice, extra });
     return this.idOf(this.lessons.length, this.last.slides.length);
   }
 
@@ -101,7 +102,17 @@ export class SlideCourse {
       d.title(box(X, 476, W, 110));
       d.words("Course line", { x: X, y: 600, w: W, h: 96 }, set(line), { on: "navy", ladder: [32, 30, 28, 26, 24], role: "subtitle" });
       void label;
-    }, { pictures: pic(...pictures), voice });
+    }, { pictures: pictures.map(entry => (typeof entry === "string" ? pic(entry)[0] : entry)), voice });
+  }
+  /** A cover with the course's own picture. */
+  coverWith(picture, say, line) { this.cover(say, line, "", [picture]); }
+  /** A short line, and a button to each of up to twelve places. */
+  chooser(title, line, buttons, { extra } = {}) {
+    this.slide(title, [line, ...buttons.map(b => b[0])], (d, s) => {
+      const top = c.open(d, s), rows = Math.ceil(buttons.length / 2), first = top + 128, h = Math.min(80, Math.floor((STAGE.h - first - 24 - 12 * (rows - 1)) / rows));
+      d.text("What to do", box(64, top + 16, 1152, 96), set(line), { size: 28 });
+      buttons.forEach(([label, slide], i) => d.button(label, box(64 + (i % 2) * 592, first + Math.floor(i / 2) * (h + 12), 560, h), label, [{ do: "go-to", slide }], i ? "secondary" : "primary"));
+    }, { extra });
   }
   opener(title, say, label, lines, pictures) {
     this.slide(title, say, (d, s, p) => layouts.lessonTitle(d, { ...s, on_screen: [label, ...set(lines)] }, 1, p, p.opens ?? altFor(p, 1280, 460)), { pictures: this.photos(pictures) });
@@ -125,14 +136,14 @@ export class SlideCourse {
     ]);
   }
   /** Whole points, up to four to a slide, one above the other. */
-  points(title, points, before = []) {
+  points(title, points, before = [], { extra } = {}) {
     const size = points.length === 5 ? 3 : 4;
     for (let i = 0; i < points.length; i += size) {
       const some = points.slice(i, i + size);
       this.slide(points.length > size ? `${title} (${i / size + 1} of ${Math.ceil(points.length / size)})` : title, i ? some : [before, some].flat(), [
         (d, s) => c.bands(d, set(some), c.open(d, s), { ladder: [44, 40, 38, 36, 34, 32, 30, 28] }),
         (d, s) => c.bands(d, set(some), c.open(d, s), { ladder: [27, 26, 25, 24] }),
-      ]);
+      ], { extra });
     }
   }
   /** A page's one-page job aid: when to use it, its lists, and who to ask. */
@@ -143,6 +154,49 @@ export class SlideCourse {
     this.points(`${name}: Who to ask`, askWho);
     expected.push(useWhen, ...sections.flatMap(({ heading, items }) => [heading, ...items]), ...remember, ...askWho);
   }
+  /**
+   * A choice with no mark: each answer has a "Choose" button, and any answer opens its own panels, one after the other.
+   * `options`: { text, panels: [{ name, paragraphs }], next, onward }. `next` is a slide's id or "next".
+   */
+  decision(title, prompt, options, { extra } = {}) {
+    const letter = i => "ABCDEFGH"[i];
+    this.slide(title, [prompt, ...options.map((o, i) => `${letter(i)}. ${o.text}`)], [28, 26, 24].map(size => (d, s) => {
+      const top = c.open(d, s), room = STAGE.h - top, area = box(16, top + 4, 1248, room - 12), foot = area.y + area.h - 82;
+      const first = options.map((option, i) => {
+        let then = [{ do: "go-to", slide: option.next }], label = option.onward ?? "Continue", opens;
+        for (const { name, paragraphs: words, more } of [...option.panels].reverse()) {
+          const heading = `Choice ${letter(i)}${name ? `: ${name}` : ""}`, w = Math.min(640, Math.max(260, Math.ceil(textWidth(label, 28, 700)) + 110));
+          opens = d.panel(heading, heading, area, () => {
+            d.text("Words", box(area.x + 28, area.y + 92, 1192, foot - area.y - 104), set(words), { size: [32, 30, 28, 26, 24].find(step => setHeight(set(words), step, 1192) <= foot - area.y - 104) ?? tooLong(`${heading} on "${title}"`) });
+            d.button("Onward", box(1236 - w, foot, w, 68), label, then, "primary");
+          });
+          opens.narration = { script: set(words).map(p => p.runs.map(run => run.text).join("")).join("\n\n") };
+          then = [{ do: "show-panel", panel: opens.id }];
+          label = more ?? `See the coaching for choice ${letter(i)}`;
+        }
+        return opens.id;
+      });
+      const ask = [{ style: "body", runs: [{ text: set(prompt), strong: true }] }], askH = setHeight(ask, 32, 1152) + 6;
+      const rows = options.map((o, i) => [{ style: "body", runs: [{ text: `${letter(i)}. `, strong: true }, { text: set(o.text) }] }]);
+      const tall = rows.map(row => Math.max(68, setHeight(row, size, 928) + 8)), free = room - 16 - askH - 16 - tall.reduce((a, b) => a + b, 0) - 16;
+      if (free < 12 * (rows.length - 1)) throw new Error("too long");
+      const gap = Math.min(28, free / Math.max(1, rows.length - 1));
+      d.text("Question", box(64, top + 16, 1152, askH), ask, { size: 32 });
+      let y = top + 32 + askH;
+      rows.forEach((row, i) => {
+        d.text(`Choice ${letter(i)}`, box(64, y, 928, tall[i]), row, { size });
+        d.button(`Choose ${letter(i)}`, box(1016, y, 200, 68), `Choose ${letter(i)}`, [{ do: "show-panel", panel: first[i] }], "primary");
+        y += tall[i] + gap;
+      });
+    }), { extra });
+  }
+  /** Whole paragraphs on the slide itself, on a calm page: a role, a background, a situation. */
+  reading(title, say, paragraphs, { extra, ladder = [36, 34, 32, 30, 28, 26, 24] } = {}) {
+    this.slide(title, say, (d, s) => {
+      const top = c.open(d, s);
+      d.words("Words", { x: 80, y: top + 32, w: 1120, h: STAGE.h - top - 56 }, set(paragraphs), { ladder, role: "body" });
+    }, { extra });
+  }
   links(title, say, rows) {
     for (let i = 0; i < rows.length; i += 4) {
       const some = rows.slice(i, i + 4);
@@ -150,8 +204,8 @@ export class SlideCourse {
         c.stacked(d, some.map((row, k) => ({ fill: k % 2 ? "white" : "light", words: [link(set(row.label), row.href), ...(row.note ? [{ style: "body", runs: [{ text: set(row.note) }] }] : [])] })), c.open(d, s), { ladder: [34, 32, 30, 28, 26, 24] }));
     }
   }
-  menu(title, say, buttons, lead) {
-    this.slide(title, say, (d, s) => c.menu(d, s, buttons.map(b => set(b[0])), buttons.map(b => b[1]), { cols: buttons.length + (lead ? 1 : 0) > 3 ? 2 : 1, ...(lead ? { lead: set([lead].flat()) } : {}) }));
+  menu(title, say, buttons, lead, { extra } = {}) {
+    this.slide(title, say, (d, s) => c.menu(d, s, buttons.map(b => set(b[0])), buttons.map(b => b[1]), { cols: buttons.length + (lead ? 1 : 0) > 3 ? 2 : 1, ...(lead ? { lead: set([lead].flat()) } : {}) }), { extra });
   }
 
   /** A run of paragraphs, on as many slides as their length asks for. */
@@ -198,7 +252,7 @@ export class SlideCourse {
         const shown = d.objects.find(o => o.kind === "picture")?.media;
         before = shown ?? before;
         if (shown) { times.set(shown, (times.get(shown) ?? 0) + 1); used.set(shown, picture); }
-        const made = { id: d.id, number: ++number, title: spec.title, design: d.design, background: d.background, objects: d.objects, panels: d.panels.map(({ order, ...panel }) => (void order, panel)), narration: { script: spec.say } };
+        const made = { id: d.id, number: ++number, title: spec.title, design: d.design, background: d.background, ...(spec.extra ? { extra: true } : {}), objects: d.objects, panels: d.panels.map(({ order, ...panel }) => (void order, panel)), narration: { script: spec.say } };
         if (spec.voice) {
           const data = readFileSync(join(root, "public", spec.voice)), seconds = Math.round(mp3Seconds(data) * 1000) / 1000, key = `${String(l + 1).padStart(2, "0")}s${String(i + 1).padStart(2, "0")}`;
           media.push({ id: `audl${key}`, kind: "audio", src: spec.voice, type: "audio/mpeg", bytes: data.length, seconds });
@@ -206,7 +260,8 @@ export class SlideCourse {
           Object.assign(made.narration, { media: `audl${key}`, captions: `capl${key}` });
         }
         const automatic = automaticOrder(made, id => used.get(id));
-        if (d.order.length !== automatic.length || d.order.some((id, n) => id !== automatic[n])) made.readingOrder = [...d.order];
+        // A slide with panels is read in the automatic order, which places each panel after the button that opens it.
+        if (!made.panels.length && (d.order.length !== automatic.length || d.order.some((id, n) => id !== automatic[n]))) made.readingOrder = [...d.order];
         return made;
       }),
     }));
@@ -223,7 +278,7 @@ export class SlideCourse {
     writeFileSync(path, `${JSON.stringify(file, null, 1)}\n`);
 
     const slides = sections.flatMap(section => section.slides);
-    const said = tidy(slides.flatMap(s => [s.title, s.narration.script, ...s.objects.flatMap(o => (o.kind === "question" ? (o.question.choices?.map(choice => choice.feedback ?? "") ?? o.question.items.map(item => item.text)) : []))]).join(" "));
+    const said = tidy(slides.flatMap(s => [s.title, s.narration.script, ...s.panels.map(panel => panel.narration?.script ?? ""), ...s.objects.flatMap(o => o.paragraphs?.map(p => p.runs.map(run => run.text).join("")) ?? []), ...s.objects.flatMap(o => (o.kind === "question" ? (o.question.choices?.map(choice => choice.feedback ?? "") ?? o.question.items.map(item => item.text)) : []))]).join(" "));
     const missing = expected.filter(text => !said.includes(tidy(set(text))));
     const found = runChecks(file.course), kinds = {};
     for (const item of found) kinds[item.kind] = (kinds[item.kind] ?? 0) + 1;

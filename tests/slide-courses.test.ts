@@ -47,7 +47,8 @@ describe("slide courses", () => {
       expect(html).toContain('src="/slide-player/app.js"');
     });
     it("is offered by the search in both applications", () => {
-      for (const unit of ["dsd", "dhs"] as const) expect(bestBets(listed.title, unit, 6).map(bet => bet.href), unit).toContain(slideCoursePath(slug));
+      // By its title, or by its title and "slide course" where the title alone already leads to the course's own page.
+      for (const unit of ["dsd", "dhs"] as const) expect([listed.title, `${listed.title} slide course`].flatMap(words => bestBets(words, unit, 6)).map(bet => bet.href), unit).toContain(slideCoursePath(slug));
     });
   });
 
