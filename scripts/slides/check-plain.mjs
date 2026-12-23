@@ -50,7 +50,7 @@ cleanups.push(() => browser.close());
 // Helpers
 
 /** A page of the plain builder. Anything the page reports as wrong, and any file it asks for and does not get, is kept. */
-async function open(query = "", { width = 1440, height = 900, scale = 1, motion = "no-preference", text = 16 } = {}) {
+async function open(query = "", { width = 1440, height = 900, scale = 1, motion = "no-preference", text = 16, now = "" } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, reducedMotion: motion, acceptDownloads: true });
   const page = await context.newPage();
   // The browser's own setting for the size of text, which a page's rem and em follow. 16 is the usual size.
@@ -59,6 +59,7 @@ async function open(query = "", { width = 1440, height = 900, scale = 1, motion 
   page.on("pageerror", error => problems.push(`page error: ${error.message}`));
   page.on("console", message => { if (message.type() === "error") problems.push(`console: ${message.text()}`); });
   page.on("response", response => { if (response.status() >= 400) problems.push(`${response.status()} ${new URL(response.url()).pathname}`); });
+  if (now) await page.clock.setFixedTime(new Date(now));
   await page.goto(`${served.url}${query}`);
   await page.locator("#slide-builder").waitFor();
   await page.evaluate(() => document.fonts.ready);
@@ -298,7 +299,8 @@ console.log("The windows people have: wide and low, small, and with everything o
 // large again: the window filling it, and the window as it first opens. Then a 1366 by 768 laptop as it is and at 125
 // percent, a 1024 by 768 screen, and a 1920 by 1080 screen at 200 percent.
 for (const [width, height] of [[1512, 560], [1264, 552], [1366, 656], [1093, 514], [1024, 640], [960, 480]]) {
-  const at = `in a window of ${width} by ${height}`, { context, page, problems } = await open("", { width, height });
+  // The day and time that take the most room, so this says the same at any hour.
+  const at = `in a window of ${width} by ${height}`, { context, page, problems } = await open("", { width, height, now: "2028-05-20T10:00:00" });
   // A course with a long title stands in the list with the others.
   await page.locator('input[name="title"]').fill("Working with Minnesotans who use disability services: a longer title");
   await page.locator(".sb-starts .sb-button.is-primary").click();
@@ -461,7 +463,9 @@ console.log("Writing a slide by hand: its words, its pictures, its title");
   await words.evaluate(box => { box.focus(); box.setSelectionRange(5, 5); });
   await page.keyboard.press("Control+b");
   same(await drawn("strong"), ["hello"], "with nothing selected it is for the word the caret is in");
+  await said("Bold added", "and it is said");
   await page.keyboard.press("Control+b");
+  await said("Bold taken off", "and pressed again it is taken off");
   await words.evaluate(box => { box.setRangeText("  ", 9, 9, "start"); box.setSelectionRange(10, 10); });
   await page.keyboard.press("Control+b");
   await said("Select some words in the box first.", "and where there is no word, it says what to do");

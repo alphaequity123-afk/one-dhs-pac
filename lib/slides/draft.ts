@@ -617,6 +617,13 @@ function buttonSize(label: string, most: number): { w: number; h: number } {
   return { w, h: 72 + 40 * (Math.max(1, Math.ceil(label.length * 16 / Math.max(16, w - 56))) - 1) };
 }
 
+/** Words short enough for a button's label: whole, or up to the end of a word with an ellipsis after it. */
+function asLabel(words: string, most = 80): string {
+  if (words.length <= most) return words;
+  const end = words.lastIndexOf(" ", most - 1);
+  return `${words.slice(0, end > 0 ? end : most - 1)}…`;
+}
+
 const within = (box: Box, outer: Box) => box.x >= outer.x && box.y >= outer.y && box.x + box.w <= outer.x + outer.w && box.y + box.h <= outer.y + outer.h;
 const meet = (a: Box, b: Box, gap: number) => a.x < b.x + b.w + gap && b.x < a.x + a.w + gap && a.y < b.y + b.h + gap && b.y < a.y + a.h + gap;
 
@@ -1257,7 +1264,7 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
         if (change.button === null) return WORDS.done.openedBy(panel.name, null);
         let button: SlideObject | undefined;
         if (change.button === "new") {
-          button = starterObject("button", { ...course, media: [] }, slide, null, undefined, fresh, { label: panel.heading.slice(0, 80) });
+          button = starterObject("button", { ...course, media: [] }, slide, null, undefined, fresh, { label: asLabel(panel.heading) });
           slide.objects.push(button);
         } else button = slide.objects.find(object => object.id === change.button);
         if (!button || button.kind !== "button") refuse(WORDS.refused.notFound);

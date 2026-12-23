@@ -226,12 +226,12 @@ div.sb-card { border: 1px solid #b5c9a6; border-radius: 8px; background: linear-
 .sb-table .sb-row { flex-wrap: nowrap; margin: 0; }
 .sb-table .sb-button { white-space: nowrap; }
 @container courses (max-width: 45rem) {
-  .sb-table tbody tr { grid-template-columns: minmax(0, 1fr) auto; }
+  .sb-table tbody tr { grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; padding-inline: 12px; }
   .sb-table tbody :is(th, td) { grid-column: 1; }
   .sb-table tbody td:last-child { grid-area: 1 / 2 / 4 / 3; }
 }
 @container courses (max-width: 30rem) {
-  .sb-table tbody tr { grid-template-columns: minmax(0, 1fr); padding-inline: 12px; }
+  .sb-table tbody tr { grid-template-columns: minmax(0, 1fr); }
   .sb-table tbody td:last-child { grid-area: auto; margin-top: 10px; }
   .sb-table .sb-row { flex-wrap: wrap; }
 }

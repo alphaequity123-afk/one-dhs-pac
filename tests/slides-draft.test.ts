@@ -498,6 +498,21 @@ describe("where a new object goes", () => {
     for (const button of [one, two, three]) expect(apart(button, first.area), `${place(button)} and the panel ${place(first.area)}`).toBe(true);
   });
 
+  it("ends a long heading at a whole word on the button for its panel", () => {
+    const { make, now, panel, slide } = on("title-and-text");
+    const labelOf = (heading: string) => {
+      const id = make({ do: "panel-opened-by", slide, panel: panel("panel", heading).id, button: "new" });
+      const made = now().objects.find(entry => entry.id === id)!;
+      return made.kind === "button" ? made.label : null;
+    };
+    const short = "What the rule asks of us, and what we can offer someone who needs more time now";
+    expect(short.length).toBeLessThanOrEqual(80);
+    expect(labelOf(short)).toBe(short);
+    expect(labelOf("What the rule asks of us, and what we can offer someone who needs more time to answer the letter"))
+      .toBe("What the rule asks of us, and what we can offer someone who needs more time to…");
+    expect(labelOf("w".repeat(100))).toBe(`${"w".repeat(79)}…`);
+  });
+
   it("makes the button for a panel as wide as the panel's heading", () => {
     const { panel, opener } = on("blank");
     expect(place(opener(panel("panel").id))).toEqual([80, 560, 320, 72]);
