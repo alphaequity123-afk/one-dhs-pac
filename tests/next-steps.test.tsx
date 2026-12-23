@@ -8,7 +8,6 @@ import { communityTitle } from "@/lib/community-outreach/communities";
 import { getOrganization, organizationsForCommunity } from "@/lib/community-outreach/organizations";
 import policyData from "@/data/community-outreach/policies.json";
 import rightPerson from "@/data/support/right-person.json";
-import tribal from "@/data/reference-pages/support/directory/tribal-relations.json";
 
 const html = (slug: string) => renderToStaticMarkup(createElement(NextSteps, { slug }));
 const items = NEXT_STEPS.flatMap(step => step.items ?? []);
@@ -25,11 +24,13 @@ const kb = "data/kb/resources.jsonl";
 if (existsSync(kb)) for (const line of readFileSync(kb, "utf8").split("\n")) if (line) { const record = JSON.parse(line); records.set(record.slug, record); }
 
 describe("the next step on pages that used to stop short", () => {
-  it("covers the five questions staff could not finish", () => {
-    expect(NEXT_STEPS.map(step => step.id)).toEqual(["interpreter", "somali-organizations", "waivers-cadi-dd", "tribal-relations", "accommodation"]);
-    for (const slug of ["working-with-an-interpreter", "community-somali", "community-access-for-disability-inclusion-waiver-policy-summary", "developmental-disabilities-waiver-policy-summary", "community-tribal-nations", "dc-s83-requesting-a-reasonable-accommodation"]) {
+  it("covers four of the questions staff could not finish, and adds nothing to the Tribal Nations page", () => {
+    expect(NEXT_STEPS.map(step => step.id)).toEqual(["interpreter", "somali-organizations", "waivers-cadi-dd", "accommodation"]);
+    for (const slug of ["working-with-an-interpreter", "community-somali", "community-access-for-disability-inclusion-waiver-policy-summary", "developmental-disabilities-waiver-policy-summary", "dc-s83-requesting-a-reasonable-accommodation"]) {
       expect(html(slug), slug).toContain('id="next-step"');
     }
+    // The owner decides whether that page gets a contact section. Search already offers the office first.
+    expect(html("community-tribal-nations")).toBe("");
     expect(html("psychological-safety")).toBe("");
   });
 
@@ -61,7 +62,7 @@ describe("the next step on pages that used to stop short", () => {
   it("names areas of work exactly as Find the right person does", () => {
     const labels = rightPerson.areas.map(area => area.label);
     const quoted = items.filter(item => item.href === "/support/right-person").map(item => /“([^”]+)”/.exec(item.text)?.[1] ?? "");
-    expect(quoted).toHaveLength(2);
+    expect(quoted.length).toBeGreaterThan(0);
     for (const label of quoted) expect(labels).toContain(label);
   });
 
@@ -79,9 +80,7 @@ describe("the next step on pages that used to stop short", () => {
     expect(page).toContain('href="mailto:info@csc-mn.org"');
   });
 
-  it("uses official addresses the application already publishes for Tribal relations and accommodation", () => {
-    const office = nextStepFor("community-tribal-nations")!.items!.find(item => item.href.startsWith("https://"));
-    expect(JSON.stringify(tribal)).toContain(`"${office?.href}"`);
+  it("uses the official address the application already publishes for accommodation", () => {
     const policy = nextStepFor("dc-s83-requesting-a-reasonable-accommodation")!.items!.find(item => item.href.startsWith("https://"));
     const course = records.get("dc-s83-requesting-a-reasonable-accommodation");
     if (course) expect(policy?.href).toBe(course.source_url);

@@ -134,33 +134,6 @@
       }
     },
     {
-      "id": "tribal-relations",
-      "slugs": ["community-tribal-nations"],
-      "heading": "Who to contact",
-      "lead": "Start here before planning consultation or engagement.",
-      "source": "The resource's own text: \"contact the person or area responsible for Tribal relations or liaison before planning consultation or engagement\"",
-      "items": [
-        {
-          "title": "Tribal and Urban Indian Relations",
-          "href": "/support/directory/tribal-relations",
-          "text": "The DHS office for Tribal relations and program coordination, with a link to its public contact information.",
-          "source": "data/search/best-bets.json and data/reference-pages/support/directory/tribal-relations.json"
-        },
-        {
-          "title": "The office’s page on the DHS website",
-          "href": "https://mn.gov/dhs/partners-and-providers/program-overviews/tribal-and-urban-indian-relations/",
-          "text": "The office’s public contact information and role.",
-          "source": "data/reference-pages/support/directory/tribal-relations.json"
-        },
-        {
-          "title": "Find the right person",
-          "href": "/support/right-person",
-          "text": "Choose “Community engagement and shared design” as the area of work to see the other roles that can help.",
-          "source": "data/support/right-person.json, area community_engagement_co_design"
-        }
-      ]
-    },
-    {
       "id": "accommodation",
       "slugs": ["dc-s83-requesting-a-reasonable-accommodation"],
       "heading": "Make a request",
