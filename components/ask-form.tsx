@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnswerText } from "./answer-text";
 import "./ask-chat.css";
 import { Listener } from "./ask-speech";
-import { AskVoice } from "./ask-voice";
+import { AskReader } from "./ask-reader";
 import { captureScreen } from "@/lib/ask/screen-context";
 import { stageMessage } from "@/lib/ask/stage-messages";
 import { MAX_ASK_FEEDBACK_SOURCES, ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
@@ -56,7 +56,7 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
       try { setAutoRead(localStorage.getItem("dsd-ask-auto-read") !== "off"); } catch { /* optional */ }
     }
   }, [automaticVoice]);
-  const speaker = useRef<AskVoice | null>(null);
+  const speaker = useRef<AskReader | null>(null);
   const listener = useRef<Listener | null>(null);
   // The Ask page exists to take a question, so the cursor starts in the box. Only there:
   // the compact Ask that sits at the foot of every other page must not steal focus from
@@ -94,7 +94,7 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
     voice().unlock();
   }
   /** John, for every answer in Ask (lib/voice-areas.ts). */
-  function voice() { return speaker.current ??= new AskVoice(on => { if (!on) setReading(null); }, speechError, () => setActionNote(null)); }
+  function voice() { return speaker.current ??= new AskReader(on => { if (!on) setReading(null); }, speechError, () => setActionNote(null)); }
   // Unlock audio in the initiating gesture. A page-load requestSubmit must stay silent.
   function armSpeech() {
     nextSpeech.current = automaticVoice && autoRead;
@@ -196,7 +196,7 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
     const earlier = turns;
     // John reads along while the answer is written. Selecting Stop, or anything else that ends the reading, ends it for this answer.
     const listening = () => aloud && version === speechVersion.current;
-    if (aloud) { speakingTurn.current = earlier.length; setReading(earlier.length); voice().begin(); }
+    if (aloud) { speakingTurn.current = earlier.length; setReading(earlier.length); try { voice().begin(); } catch { speechError(); /* The written answer never waits for the voice. */ } }
     const controller = new AbortController();
     request.current = controller; stoppedByPerson.current = false;
     let written = "";

@@ -176,7 +176,7 @@ the answer took 8 to 18 seconds, and John started 1 minute 55 seconds (One DHS, 
 automatic reading) after that request began. John's service made sound at less than half the speed it plays, and the
 page waited for the whole answer and then for enough sound to play it without a pause.
 
-- **John starts on the first finished sentence.** `components/ask-voice.ts` sends each checked sentence to
+- **John starts on the first finished sentence.** `components/ask-reader.ts` sends each checked sentence to
   `/api/ask/john` as it is written and plays its first sound at once. It needs the quick voice service:
   `JOHN_LIVE_VOICE_URL` and `JOHN_LIVE_VOICE_TOKEN`. Without them the earlier John service reads the finished answer.
 - **The opening does not wait for the web** when the answer is read aloud and the library already answers

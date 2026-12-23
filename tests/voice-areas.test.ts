@@ -32,10 +32,10 @@ describe("one voice for each area", () => {
 
   it("gives Ask to John and other read-aloud to Kelly", () => {
     // Ask's own reader speaks a sentence at a time, and the earlier reader stands behind it: both are John.
-    expect(read("components/ask-form.tsx")).toContain("new AskVoice(");
+    expect(read("components/ask-form.tsx")).toContain("new AskReader(");
     expect(read("components/ask-form.tsx")).not.toContain("new KellySpeaker(");
-    expect(read("components/ask-voice.ts")).toMatch(/new KellySpeaker\(.*this\.fail\(\), "ask"/);
-    expect(read("components/ask-voice.ts")).not.toContain("speechSynthesis");
+    expect(read("components/ask-reader.ts")).toMatch(/new KellySpeaker\(.*this\.fail\(\), "ask"/);
+    expect(read("components/ask-reader.ts")).not.toContain("speechSynthesis");
     expect(read("lib/ask/john-live-voice.ts")).toContain('if (sound && voice === "john") return reply.body;');
     expect(read("components/leadership-read-aloud.tsx")).toMatch(/new KellySpeaker\([\s\S]*?"general"/);
     const relay = read("live-relay.cjs");
