@@ -158,7 +158,7 @@ describe("the course look", () => {
   it("puts words only on colours that meet WCAG AA", () => {
     for (const pair of textPairs()) expect(pair.ratio, pair.where).toBeGreaterThanOrEqual(pair.where.includes("lime rule") ? 3 : 4.5);
     expect(contrast(TITLE_BAR.green.text, TITLE_BAR.green.fill)).toBeCloseTo(6.61, 1);
-    expect(contrast(TITLE_BAR.navy.rule, SWATCH.navy.hex)).toBeCloseTo(5.24, 1);
+    expect(contrast(TITLE_BAR.navy.rule, SWATCH.navy.hex)).toBeCloseTo(7.35, 1);
   });
 
   it("gives the player its colours and sizes from the same table", () => {

@@ -71,12 +71,12 @@ export const BACKGROUND: Record<SlideBackground, {
 };
 
 /**
- * Title bars: green with white words, or navy with a lime rule. Lime sits only on navy (5.24:1), never on white
- * (2.29:1).
+ * Title bars: navy with white words and a short lime rule under them, as in the finished Toolkit course; or green with
+ * white words. No words are ever set in lime.
  */
 export const TITLE_BAR = {
   green: { fill: "#3b6812", text: "#ffffff" },
-  navy: { fill: "#003865", text: "#ffffff", rule: "#78be20" },
+  navy: { fill: "#003865", text: "#ffffff", rule: "#a2dc51" },
 } as const;
 
 /** The player's own colours around the slide. */

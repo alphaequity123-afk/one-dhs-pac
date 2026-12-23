@@ -5,7 +5,7 @@
  *
  * Every function draws with the kit's Draw on a 1280 by 720 stage. The words keep to x 80 and x 1200.
  */
-import { across, blockHeight, box, certainWidth, lineCount, paragraphs, runsOf, setHeight, STAGE, textWidth } from "./kit.mjs";
+import { Draw, across, blockHeight, box, certainWidth, lineCount, paragraphs, runsOf, setHeight, STAGE, textWidth } from "./kit.mjs";
 import { counted, viewOf } from "./photos.mjs";
 
 export const X = 80, RIGHT = 1200, W = RIGHT - X;
@@ -53,7 +53,7 @@ export function photo(d, place, picture, { at, alt, same = false, name = "Photog
 }
 
 /**
- * The title in its green bar. `design` and `background` name the engine's design the slide is drawn on. `room` keeps
+ * The title in its navy bar. `design` and `background` name the engine's design the slide is drawn on. `room` keeps
  * the end of the bar free for something drawn on it. Returns the y where the bar ends.
  */
 export function open(d, s, { design = "title-and-text", background = "white", room = 0 } = {}) {
@@ -65,7 +65,7 @@ export function open(d, s, { design = "title-and-text", background = "white", ro
   const lines = lineCount(runsOf(s.title), 48, w - X * 2, 700, 700, -0.015, 1.005);
   const h = lines <= 1 ? BAR : lines === 2 ? 152 : 208;
   d.title(box(0, 0, w, h));
-  if (room) d.field("Bar", box(w - 2, 0, STAGE.w - w + 2, h), "green");
+  if (room) d.field("Bar", box(w - 2, 0, STAGE.w - w + 2, h), "navy");
   return h;
 }
 
@@ -79,7 +79,7 @@ export function marks(d, barH, { count, now, done = [], numbered = false, says }
   for (let i = 0; i < count; i++) {
     const here = now.includes(i), past = done.includes(i);
     const at = box(RIGHT - width + i * (MARK + 12), y, MARK, MARK);
-    const look = here ? { fill: "white" } : past ? { fill: "light" } : { fill: "green", outline: "white", stroke: 2 };
+    const look = here ? { fill: "white" } : past ? { fill: "light" } : { fill: "navy", outline: "white", stroke: 2 };
     if (numbered) d.mark(`Mark ${i + 1}`, at, here ? strong(String(i + 1)) : String(i + 1), { ...look, size: 24 });
     else d.deco(`Mark ${i + 1}`, box(at.x + 8, at.y + 8, MARK - 16, MARK - 16), { shape: "rectangle", ...look });
   }
@@ -204,6 +204,8 @@ const widest = (text, size) => Math.max(...text.split(/\s+/).map(word => textWid
 
 /** Bands across the slide, one above the other. Each is { fill, head, words, h }: the heading at the left, its words beside it. */
 export function stacked(d, bands, top, { foot = STAGE.h, headW = 400, headSizes = [44, 40, 36, 32], ladder = [34, 32, 30, 28], gap = 56 } = {}) {
+  const turn = d.inTurn(bands.map(band => band.fill));
+  bands = bands.map((band, i) => ({ ...band, fill: turn[i] }));
   const given = bands.reduce((sum, band) => sum + (band.h ?? 0), 0);
   const free = Math.floor((foot - top - given) / Math.max(1, bands.filter(band => !band.h).length));
   const headSize = headSizes.find(size => bands.every(band => !band.head || (blockHeight(paragraphs(strong(band.head)), size, headW) <= (band.h ?? free) - 52 && lineCount(runsOf(strong(band.head)), size, headW) <= 2 && widest(band.head, size) <= headW))) ?? headSizes.at(-1);
@@ -286,6 +288,8 @@ export function thoughts(d, parts, top, { cols = parts.length, foot = STAGE.h, l
   const labels = parts.some(part => part.head) ? Math.max(...parts.map((part, i) => blockHeight(strongIf(part.head ?? " ", false), 34, inside(boxes[i]).w))) + 28 : 0;
   const rooms = boxes.map(at => inside(at, { y: 40, foot: 40 })).map(room => ({ ...room, y: room.y + labels, h: room.h - labels }));
   const size = ladder.find(step => parts.every((part, i) => widest(part.words, step) <= rooms[i].w && blockHeight(strongIf(part.words, bold), step, rooms[i].w) <= rooms[i].h)) ?? ladder.at(-1);
+  const fills = d.inTurn(parts.map(part => part.fill), cols);
+  parts = parts.map((part, i) => ({ ...part, fill: fills[i] }));
   boxes.forEach((at, i) => d.field(`Field ${i + 1}`, at, parts[i].fill));
   parts.forEach((part, i) => {
     if (part.head) d.words(`Label ${i + 1}`, { x: rooms[i].x, y: rooms[i].y - labels, w: rooms[i].w }, part.head, { on: part.fill, size: 34 });
@@ -314,7 +318,7 @@ export function answers(d, pairs, places, { quote = [36, 34, 32, 30, 28], answer
 
 /** Large buttons on navy, two to a row: each opens the slide it names. `lead` is what the slide says about them, in the first place. */
 export function menu(d, s, labels, targets, { lead, cols = Math.min(2, Math.floor(labels.length / 2)) } = {}) {
-  const top = open(d, s, { background: "navy" });
+  const top = open(d, s, { background: Draw.paper ? "light" : "navy" });
   const count = labels.length + (lead ? 1 : 0), gap = 24, rows = Math.ceil(count / cols), room = STAGE.h - top - 96;
   const h = Math.floor((room - gap * (rows - 1)) / rows);
   const place = i => across(cols, X, top + 48 + Math.floor(i / cols) * (h + gap), W, h, gap)[i % cols];

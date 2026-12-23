@@ -449,7 +449,7 @@ async function practiceChecks(address) {
 }
 
 const near = (a, b) => Math.abs(a - b) < 1.5;
-const NAVY = "rgb(0, 56, 101)", BLUE = "rgb(0, 91, 144)", LIME = "rgb(120, 190, 32)", GREEN = "rgb(59, 104, 18)", LIGHT = "rgb(211, 229, 243)", WHITE = "rgb(255, 255, 255)";
+const NAVY = "rgb(0, 56, 101)", BLUE = "rgb(0, 91, 144)", LIME = "rgb(162, 220, 81)", LIGHT = "rgb(211, 229, 243)", WHITE = "rgb(255, 255, 255)";
 
 /** What a page shows, measured: where things sit on the stage in slide units, their styles, and how close their lines are. */
 function ruler(page) {
@@ -493,7 +493,7 @@ async function drawingChecks(address) {
   ok(near(title.x + title.w, photo.x), "the title bar stops where the photograph starts");
   const [rows, [words]] = await places([".is-ruled li", ".o-text"]);
   ok(rows.length === 3 && near(rows[0].y, words.y) && near(rows[2].y + rows[2].h, words.y + words.h), "a ruled list fills the height of its box");
-  same([await style(".is-ruled li", "border-top-width"), await style(".is-ruled li + li", "border-top-style"), await style(".is-ruled li", "background-color", "::before")], ["0px", "solid", GREEN], "a ruled list has a line between its rows, none above the first, and a green mark on each");
+  same([await style(".is-ruled li", "border-top-width"), await style(".is-ruled li + li", "border-top-style"), await style(".is-ruled li", "background-color", "::before")], ["0px", "solid", NAVY], "a ruled list has a line between its rows, none above the first, and a navy mark on each");
   await noViolations(page, "slide view: words beside a photograph");
   await snap(page, "drawing-photograph");
 
@@ -615,7 +615,7 @@ async function columnChecks(address) {
   let parts = await column();
   same(parts.map(part => part.id), ["d13title01", "d13path001", "d13rows001", "d13figure1"], "in a column a drawing's loose lines and marks are left out");
   ok(wide(parts[0]) && near(parts[0].y, 0), "in a column the title bar runs from edge to edge, at the top");
-  same([parts[0].colour, parts[0].words, await style(".o-title", "border-bottom-width")], [GREEN, WHITE, "0px"], "in a column the title is white on its green bar, with no lime rule");
+  same([parts[0].colour, parts[0].words, await style(".o-title", "border-bottom-width")], [NAVY, WHITE, "0px"], "in a column the title is white on its navy bar");
   ok(parts.every(wide) && joined(parts), "in a column every part runs from edge to edge, and nothing leaves a gap");
   const drawing = page.locator("[data-object=d13path001]");
   const drawn = await drawing.evaluate(node => {
@@ -652,7 +652,7 @@ async function columnChecks(address) {
   // Fields of colour meet, as they do on the slide.
   await goTo(page, "slidehalf1");
   parts = await column();
-  same(parts.map(part => part.colour), [GREEN, NAVY, LIGHT], "in a column fields keep their colours");
+  same(parts.map(part => part.colour), [NAVY, NAVY, LIGHT], "in a column fields keep their colours");
   ok(parts.every(wide) && joined(parts), "in a column two halves are two fields that meet");
   same(await page.locator(".o-shape").evaluateAll(nodes => nodes.map(node => getComputedStyle(node).borderRadius)), ["0px", "0px"], "a field in a column has no rounded corners");
 
@@ -670,7 +670,7 @@ async function columnChecks(address) {
   parts = await column();
   ok(parts.find(part => part.id === "s19words01").size > body * 1.3 && parts.find(part => part.id === "s19figur01").size > parts.find(part => part.id === "s19words01").size * 1.5, "in a column a statement and its figure keep their weight");
   await goTo(page, "slidesumm1");
-  same([await style(".o-title", "background-color"), await style(".o-title", "color"), await style(".o-title", "border-bottom-color"), await style(".stage", "background-color")], [NAVY, WHITE, LIME, LIGHT], "in a column a summary keeps its navy bar and its light page");
+  same([await style(".o-title", "background-color"), await style(".o-title", "color"), await style(".o-title", "background-color", "::after"), await style(".stage", "background-color")], [NAVY, WHITE, LIME, LIGHT], "in a column a summary keeps its navy bar and its light page");
   await noViolations(page, "reading view: summary");
 
   // A box that stands on a field stays a box: inside the column, with its corners.
@@ -682,7 +682,7 @@ async function columnChecks(address) {
   // Practice says that it is optional in the title bar, once, and the question is on navy from edge to edge.
   await goTo(page, "slidechoo1");
   const [bar, tag] = await column();
-  ok(tag.id.includes("practice-tag") && wide(tag) && joined([bar, tag]) && tag.foot > bar.foot && tag.colour === GREEN && await page.locator(".practice-tag").innerText() === "Optional practice", "in a column practice is labelled in the title bar");
+  ok(tag.id.includes("practice-tag") && wide(tag) && joined([bar, tag]) && tag.foot > bar.foot && tag.colour === NAVY && await page.locator(".practice-tag").innerText() === "Optional practice", "in a column practice is labelled in the title bar");
   same(await page.locator(".q-label").first().evaluate(node => [node.textContent, node.getBoundingClientRect().width <= 1, node.closest("[aria-hidden]")]), ["Optional practice", true, null], "the question says the same words for screen readers, and shows them once");
   const legend = await page.locator(".q-legend").boundingBox();
   ok(near(legend.x, 0) && near(legend.width, 390) && near(legend.y, await page.locator(".practice-tag").evaluate(node => node.getBoundingClientRect().bottom)), "in a column the question meets the title bar, from edge to edge");
@@ -701,7 +701,7 @@ async function columnChecks(address) {
     const words = (id, at, text, more = {}) => ({ kind: "text", id, name: "Words", box: at, paragraphs: says(text, more.strong), size: more.size ?? 36, ...(more.align ? { align: more.align } : {}) });
     const make = (id, background, objects, read) => {
       const slide = all.find(entry => entry.id === id), title = { ...slide.objects.find(entry => entry.kind === "title"), box: box(0, 0, 1280, 112) };
-      Object.assign(slide, { background, titleBar: "green-bar", panels: [], objects: [title, ...objects], order: [title.id, ...read] });
+      Object.assign(slide, { background, titleBar: "navy-bar", panels: [], objects: [title, ...objects], order: [title.id, ...read] });
     };
     // Three tabs, from edge to edge of the slide, and words under them.
     make("slidehalf1", "light", [

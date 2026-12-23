@@ -1,4 +1,4 @@
-:root{--sw-navy:#003865;--sw-navy-text:#ffffff;--sw-green:#3b6812;--sw-green-text:#ffffff;--sw-blue:#005b90;--sw-blue-text:#ffffff;--sw-ink:#243f52;--sw-ink-text:#ffffff;--sw-light:#d3e5f3;--sw-light-text:#243f52;--sw-pale:#f3f8fb;--sw-pale-text:#243f52;--sw-white:#ffffff;--sw-white-text:#243f52;--sw-line:#cfdee8;--sw-line-text:#243f52;--bg-white:#ffffff;--bg-white-text:#243f52;--bg-white-heading:#003865;--bg-white-link:#005b90;--bg-white-primary:#003865;--bg-white-primary-text:#ffffff;--bg-white-secondary:#ffffff;--bg-white-secondary-text:#005b90;--bg-white-secondary-outline:#5f7f96;--bg-light:#d3e5f3;--bg-light-text:#243f52;--bg-light-heading:#003865;--bg-light-link:#00466f;--bg-light-primary:#003865;--bg-light-primary-text:#ffffff;--bg-light-secondary:#ffffff;--bg-light-secondary-text:#005b90;--bg-light-secondary-outline:#5f7f96;--bg-navy:#003865;--bg-navy-text:#ffffff;--bg-navy-heading:#ffffff;--bg-navy-link:#ffffff;--bg-navy-primary:#ffffff;--bg-navy-primary-text:#003865;--bg-navy-secondary:#003865;--bg-navy-secondary-text:#ffffff;--bg-navy-secondary-outline:#ffffff;--bar-green:#3b6812;--bar-navy:#003865;--bar-rule:#78be20;--p-text:#243f52;--p-heading:#003865;--p-muted:#486277;--p-link:#005b90;--p-line:#cfdee8;--p-pale:#f3f8fb;--p-backdrop:#e9eff4;--p-focus:#036fa5;--p-focus-on-dark:#a2dc51;--p-notice:#fff6e5;--u-title:48;--u-heading:48;--u-subheading:36;--u-large:32;--u-body:28;--u-minimum:24;--u-maximum:240;--r-title:2.25rem;--r-heading:1.75rem;--r-subheading:1.4rem;--r-large:1.25rem;--r-body:1.125rem;--stage-w:1280;--stage-h:720;--stage-max:1920px;--button-min:66}
+:root{--sw-navy:#003865;--sw-navy-text:#ffffff;--sw-green:#3b6812;--sw-green-text:#ffffff;--sw-blue:#005b90;--sw-blue-text:#ffffff;--sw-ink:#243f52;--sw-ink-text:#ffffff;--sw-light:#d3e5f3;--sw-light-text:#243f52;--sw-pale:#f3f8fb;--sw-pale-text:#243f52;--sw-white:#ffffff;--sw-white-text:#243f52;--sw-line:#cfdee8;--sw-line-text:#243f52;--bg-white:#ffffff;--bg-white-text:#243f52;--bg-white-heading:#003865;--bg-white-link:#005b90;--bg-white-primary:#003865;--bg-white-primary-text:#ffffff;--bg-white-secondary:#ffffff;--bg-white-secondary-text:#005b90;--bg-white-secondary-outline:#5f7f96;--bg-light:#d3e5f3;--bg-light-text:#243f52;--bg-light-heading:#003865;--bg-light-link:#00466f;--bg-light-primary:#003865;--bg-light-primary-text:#ffffff;--bg-light-secondary:#ffffff;--bg-light-secondary-text:#005b90;--bg-light-secondary-outline:#5f7f96;--bg-navy:#003865;--bg-navy-text:#ffffff;--bg-navy-heading:#ffffff;--bg-navy-link:#ffffff;--bg-navy-primary:#ffffff;--bg-navy-primary-text:#003865;--bg-navy-secondary:#003865;--bg-navy-secondary-text:#ffffff;--bg-navy-secondary-outline:#ffffff;--bar-green:#3b6812;--bar-navy:#003865;--bar-rule:#a2dc51;--p-text:#243f52;--p-heading:#003865;--p-muted:#486277;--p-link:#005b90;--p-line:#cfdee8;--p-pale:#f3f8fb;--p-backdrop:#e9eff4;--p-focus:#036fa5;--p-focus-on-dark:#a2dc51;--p-notice:#fff6e5;--u-title:48;--u-heading:48;--u-subheading:36;--u-large:32;--u-body:28;--u-minimum:24;--u-maximum:240;--r-title:2.25rem;--r-heading:1.75rem;--r-subheading:1.4rem;--r-large:1.25rem;--r-body:1.125rem;--stage-w:1280;--stage-h:720;--stage-max:1920px;--button-min:66}
 /* The slide player. The line above is written from lib/slides/look.ts (lookCss) and checked by tests/slides-format.test.ts;
    change colours and sizes there. Slide view sizes everything in stage units: one unit is 1/1280 of the stage's width.
    Reading view is one column in rem. The DHS header comes from course-copy/copy.css.
@@ -24,7 +24,7 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 [hidden]{display:none!important}
 
 /* Buttons: plain words, at least 44 pixels high everywhere. */
-.button{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:44px;padding:.5em 1.1em;border:2px solid var(--bg-white-secondary-outline);border-radius:6px;background:white;color:var(--p-link);font:inherit;font-weight:600;line-height:1.2;text-align:center;cursor:pointer}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:44px;padding:.5em 1.1em;border:2px solid var(--bg-white-secondary-outline);border-radius:999px;background:white;color:var(--p-link);font:inherit;font-weight:600;line-height:1.2;text-align:center;cursor:pointer}
 .button.primary{background:var(--sw-navy);border-color:var(--sw-navy);color:white}
 .button:hover{border-color:var(--sw-navy);text-decoration:underline}
 .button.quiet{border-color:transparent;background:none;padding:.5em .7em}
@@ -61,13 +61,14 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .o-title{font-size:calc(var(--u-title) * var(--unit));font-weight:700;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
 .stage:not(.is-reading) .o-title:not(.is-unseen){overflow:visible}
 .stage:not(.is-reading).title-green-bar .o-title{display:flex;align-items:center;padding:0 calc(80 * var(--unit));background:var(--bar-green);color:var(--sw-green-text)}
-.stage:not(.is-reading).title-navy-bar .o-title{display:flex;align-items:center;padding:0 calc(80 * var(--unit));background:var(--bar-navy);color:var(--sw-navy-text);border-bottom:calc(8 * var(--unit)) solid var(--bar-rule)}
-/* A large title stands on the slide itself, at the foot of its box, with a short rule under it: lime on navy, green elsewhere. */
+/* The navy bar of the finished Toolkit course: white words, and a short lime rule under them. */
+.stage:not(.is-reading).title-navy-bar .o-title{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 calc(80 * var(--unit));background:var(--bar-navy);color:var(--sw-navy-text)}
+.stage:not(.is-reading).title-navy-bar .o-title:not(.is-unseen)::after{content:'';flex:none;width:calc(160 * var(--unit));height:calc(5 * var(--unit));margin-top:calc(10 * var(--unit));background:var(--bar-rule)}
+/* A large title stands on the slide itself, at the foot of its box, with a short lime rule under it. */
 .stage:not(.is-reading).title-large .o-title{display:flex;flex-direction:column;justify-content:flex-end;font-size:calc(64 * var(--unit));line-height:1.08}
 /* Under an opening photograph the title starts at the top of its box, so a second line grows downwards. */
 .stage:not(.is-reading).title-band .o-title{display:flex;flex-direction:column;justify-content:flex-start;font-size:calc(var(--u-heading) * var(--unit))}
-.stage:not(.is-reading):is(.title-large,.title-band) .o-title::after{content:'';flex:none;width:calc(72 * var(--unit));height:calc(6 * var(--unit));margin-top:calc(18 * var(--unit));background:var(--bar-green)}
-.stage:not(.is-reading).bg-navy:is(.title-large,.title-band) .o-title::after{background:var(--bar-rule)}
+.stage:not(.is-reading):is(.title-large,.title-band) .o-title::after{content:'';flex:none;width:calc(160 * var(--unit));height:calc(5 * var(--unit));margin-top:calc(18 * var(--unit));background:var(--bar-rule)}
 /* A practice slide says so at the end of its title bar; the title keeps clear of it. */
 .practice-tag{display:none}
 .stage:not(.is-reading).has-practice-tag .practice-tag{display:block;position:absolute;z-index:1000;right:calc(80 * var(--unit));top:calc(var(--title-h) / 2 * var(--unit));transform:translateY(-50%);margin:0;padding:calc(7 * var(--unit)) calc(18 * var(--unit));border:calc(2 * var(--unit)) solid currentColor;border-radius:calc(999 * var(--unit));color:white;font-size:calc(var(--u-minimum) * var(--unit));font-weight:600;line-height:1.2;white-space:nowrap}
@@ -103,11 +104,11 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 /* A ruled list, in a text or in a shape: its rows fill the box's height with the same room around the words of each, every
    row on a hairline, with a square mark, a number or an open box at its start. Lists side by side have rows of one height,
    and words that start at one height. --rule, --mark and --number take their colours from the slide or the field. */
-.stage{--rule:var(--p-line);--mark:var(--bar-green);--number:var(--heading)}
+.stage{--rule:var(--p-line);--mark:var(--sw-navy);--number:var(--heading)}
 .stage.bg-light{--rule:rgb(0 56 101 / 24%)}
 .stage.bg-navy{--rule:rgb(255 255 255 / 32%);--mark:var(--bar-rule)}
 .o-shape:is([data-fill="navy"],[data-fill="blue"],[data-fill="green"],[data-fill="ink"]){--rule:rgb(255 255 255 / 32%);--mark:white;--number:white}
-.o-shape:is([data-fill="light"],[data-fill="pale"],[data-fill="white"],[data-fill="line"]){--rule:rgb(0 56 101 / 24%);--mark:var(--bar-green);--number:var(--sw-navy)}
+.o-shape:is([data-fill="light"],[data-fill="pale"],[data-fill="white"],[data-fill="line"]){--rule:rgb(0 56 101 / 24%);--mark:var(--sw-navy);--number:var(--sw-navy)}
 :is(.stage:not(.is-reading),.figure) .is-ruled{display:flex;flex-direction:column}
 :is(.stage:not(.is-reading),.figure) .is-ruled > *{flex:1 1 auto;display:flex;align-items:center;margin:0;border-top:calc(2 * var(--unit)) solid var(--rule)}
 :is(.stage:not(.is-reading),.figure) .is-ruled > :first-child{border-top:0}
@@ -163,9 +164,9 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .stage:not(.is-reading) .video-words{display:none}
 
 /* Buttons on a slide. */
-.o-button{font-size:calc(var(--u-body) * var(--unit));min-height:calc(var(--button-min) * var(--unit));border-width:calc(3 * var(--unit));border-radius:calc(8 * var(--unit));padding:0 calc(24 * var(--unit))}
+.o-button{font-size:calc(var(--u-body) * var(--unit));min-height:calc(var(--button-min) * var(--unit));border-width:calc(3 * var(--unit));border-radius:calc(999 * var(--unit));padding:0 calc(32 * var(--unit))}
 /* A tall button is a place to press: its label is as large as a heading and grows with the button, at the left. */
-.stage:not(.is-reading) .o-button.is-tall{justify-content:flex-start;padding:0 calc(40 * var(--unit));font-size:calc(clamp(40, var(--h) * .2, 52) * var(--unit));text-align:left;line-height:1.15}
+.stage:not(.is-reading) .o-button.is-tall{border-radius:calc(8 * var(--unit));justify-content:flex-start;padding:0 calc(40 * var(--unit));font-size:calc(clamp(40, var(--h) * .2, 52) * var(--unit));text-align:left;line-height:1.15}
 /* A "Viewed" mark takes its own line inside the button, so a selected button keeps its size. */
 .stage:not(.is-reading) .o-button{flex-wrap:wrap;row-gap:0;line-height:1.05}
 .stage:not(.is-reading) .viewed-mark{margin-left:.4em;font-size:calc(var(--u-minimum) * var(--unit));line-height:1.1;border-width:max(1px,calc(2 * var(--unit)))}
@@ -177,8 +178,8 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .stage:not(.is-reading) .o-video.at-edge video:focus-visible{outline:none;box-shadow:none}
 .stage:not(.is-reading) .o-video.at-edge:has(video:focus-visible)::after{content:'';position:absolute;inset:0;border:3px solid var(--p-focus);box-shadow:inset 0 0 0 3px white;pointer-events:none}
 
-/* Practice: one look for cards, questions and sorting. What is asked is white on navy, answers lie on a light field, and
-   what is chosen turns navy. --px is a stage unit on the slide, and its share of the text's size in reading view. The
+/* Practice: one look for cards, questions and sorting, on light blue as in the finished Toolkit course. A question is
+   navy on the light blue, its answers are white, and what is chosen turns navy. --px is a stage unit on the slide, and its share of the text's size in reading view. The
    player sets --front, --back, --prompt and --answers to the largest sizes the words have room for. */
 :is(.o-cards,.o-question){--px:var(--unit);--edge:32}
 .o .q-label{display:block;margin:0 0 calc(8 * var(--px));font-size:calc(var(--u-minimum) * var(--px));line-height:1.2}
@@ -202,7 +203,7 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .card-face,.o-cards .card-back{--fold:calc(52 * var(--px));position:relative;display:flex;flex-direction:column;margin:0;padding:calc(var(--edge) * var(--px)) calc(var(--edge) * var(--px)) calc((var(--edge) + 40) * var(--px));border-radius:calc(10 * var(--px)) calc(10 * var(--px)) 0;color:var(--sw-navy);backface-visibility:hidden;transform:perspective(calc(1800 * var(--px))) rotateY(var(--turn,0deg));transition:transform .45s cubic-bezier(.45,.05,.25,1);-webkit-mask-image:linear-gradient(-45deg,transparent calc(var(--fold) * .7071),black calc(var(--fold) * .7071 + .5px));mask-image:linear-gradient(-45deg,transparent calc(var(--fold) * .7071),black calc(var(--fold) * .7071 + .5px))}
 .card-face::after,.card-back::after{content:'';position:absolute;right:0;bottom:0;width:var(--fold);height:var(--fold);background:var(--other-side)}
 .card-face{--side:var(--sw-navy);--other-side:var(--card-back);background:var(--side);color:white;font-size:calc(var(--front,36) * var(--px));font-weight:700;line-height:1.15;letter-spacing:-.01em}
-.o-cards .card-back{--turn:-180deg;--other-side:var(--sw-navy);visibility:hidden;background:var(--card-back);box-shadow:inset 0 calc(8 * var(--px)) 0 var(--bar-green);font-size:calc(var(--back,28) * var(--px));line-height:1.3;pointer-events:none;transition:transform .45s cubic-bezier(.45,.05,.25,1),visibility 0s .45s}
+.o-cards .card-back{--turn:-180deg;--other-side:var(--sw-navy);visibility:hidden;background:var(--card-back);box-shadow:inset 0 calc(8 * var(--px)) 0 var(--bar-rule);font-size:calc(var(--back,28) * var(--px));line-height:1.3;pointer-events:none;transition:transform .45s cubic-bezier(.45,.05,.25,1),visibility 0s .45s}
 .is-turned .card-front{color:var(--sw-navy)}
 .is-turned .card-face{--turn:180deg}
 .o-cards .is-turned .card-back{--turn:0deg;visibility:visible;transition:transform .45s cubic-bezier(.45,.05,.25,1)}
@@ -221,7 +222,7 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 /* Questions. A narrow one is stacked: the question, the answers, the buttons. */
 .o-question{--row:white;--heading:var(--bg-light-heading);--primary:var(--bg-light-primary);--primary-text:var(--bg-light-primary-text);--secondary:var(--bg-light-secondary);--secondary-text:var(--bg-light-secondary-text);--outline:var(--bg-light-secondary-outline);--pad:0 calc(var(--inset-right) * var(--px)) 0 calc(var(--inset-left) * var(--px));background:var(--sw-light);color:var(--sw-light-text);line-height:1.3}
 .q-set{min-width:0;margin:0;padding:0;border:0}
-.q-legend{float:left;width:100%;padding:var(--pad);padding-block:calc(24 * var(--px));background:var(--sw-navy);color:white}
+.q-legend{float:left;width:100%;padding:var(--pad);padding-block:calc(24 * var(--px)) calc(4 * var(--px));color:var(--sw-navy)}
 .q-prompt{display:block;font-size:calc(var(--prompt,(var(--answers,28) + 4)) * var(--px));font-weight:700;line-height:1.15;letter-spacing:-.01em;text-wrap:pretty}
 .q-how-many{display:block;margin-top:calc(16 * var(--px));font-size:calc(var(--u-body) * var(--px))}
 .o-question :is(.q-choices,.q-items){clear:both;display:flex;flex-direction:column;margin:0;padding:var(--pad);padding-block:calc(20 * var(--px));list-style:none}
@@ -256,22 +257,20 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .q-actions .button{font-size:calc(26 * var(--px));min-height:max(44px,calc(60 * var(--px)))}
 .o-question .q-note{margin:0;font-size:calc(var(--u-minimum) * var(--px));font-weight:600}
 
-/* A wide choice question: a navy panel with the question and the buttons, and beside it the answers, sharing its height.
+/* A wide choice question: the question and the buttons at the left, and beside them the answers, sharing its height.
    When feedback opens in a row, the other rows give it their spare room, so nothing outside them moves. "Check my answer"
    stands at the panel's foot, and what follows it opens over it, so it stays where it was pressed. */
-.stage:not(.is-reading) .o-question.is-wide::before{content:'';position:absolute;inset:0 auto 0 0;width:calc((var(--inset-left) + 352) * var(--unit));background:var(--sw-navy)}
 .stage:not(.is-reading) .is-wide .q-legend{position:absolute;float:none;top:calc(36 * var(--unit));left:calc(var(--inset-left) * var(--unit));width:calc(320 * var(--unit));padding:0;background:none}
 .stage:not(.is-reading) .is-wide .q-choices{height:calc(var(--h) * var(--unit));padding:calc(28 * var(--unit)) calc(var(--inset-right) * var(--unit)) calc(28 * var(--unit)) calc((var(--inset-left) + 384) * var(--unit))}
 .stage:not(.is-reading) .is-wide .q-choice{flex:1 0 auto}
 .stage:not(.is-reading) .is-wide .q-actions{position:absolute;left:calc(var(--inset-left) * var(--unit));bottom:calc(28 * var(--unit));padding:0}
-.stage:not(.is-reading) .is-wide:not(.is-sort) .q-actions{--primary:white;--primary-text:var(--sw-navy);--secondary:var(--sw-navy);--secondary-text:white;--outline:white;flex-direction:column-reverse;align-items:stretch;width:calc(320 * var(--unit));color:white}
+.stage:not(.is-reading) .is-wide:not(.is-sort) .q-actions{flex-direction:column-reverse;align-items:stretch;width:calc(320 * var(--unit))}
 .stage:not(.is-reading) .is-wide:not(.is-sort) .q-note{margin-bottom:calc(4 * var(--unit))}
-.stage:not(.is-reading) .is-wide:not(.is-sort) .q-actions :focus-visible{outline-color:var(--p-focus-on-dark);box-shadow:0 0 0 5px var(--sw-navy)}
 
 /* A wide sorting question: a table with the question and the groups' names in a navy band over it, a row for each
    statement and a place in every column. After checking, the places say the verdict themselves. */
-.stage:not(.is-reading) .o-question.is-sort.is-wide::before{inset:0 0 auto;width:auto;height:calc(84 * var(--unit))}
-.stage:not(.is-reading) .is-sort.is-wide .q-legend{top:0;display:flex;align-items:center;width:calc((var(--w) - var(--inset-left) - var(--inset-right) - var(--groups) * (var(--column) + 8) - 24) * var(--unit));height:calc(84 * var(--unit))}
+.stage:not(.is-reading) .o-question.is-sort.is-wide::before{content:'';position:absolute;inset:0 0 auto;background:var(--sw-navy);height:calc(84 * var(--unit))}
+.stage:not(.is-reading) .is-sort.is-wide .q-legend{top:0;color:white;display:flex;align-items:center;width:calc((var(--w) - var(--inset-left) - var(--inset-right) - var(--groups) * (var(--column) + 8) - 24) * var(--unit));height:calc(84 * var(--unit))}
 /* Where no title bar says "Optional practice", the band does: before the question, with a line between them. */
 .stage:not(.is-reading) .is-sort.is-wide .q-label{flex:none;width:min-content;margin:0 calc(20 * var(--unit)) 0 0;padding-right:calc(20 * var(--unit));border-right:calc(2 * var(--unit)) solid rgb(255 255 255 / 55%)}
 .stage:not(.is-reading) .is-sort.is-wide .q-heads{position:absolute;top:0;right:calc((var(--inset-right) + 8) * var(--unit));display:grid;grid-template-columns:repeat(var(--groups),calc(var(--column) * var(--unit)));align-items:center;column-gap:calc(8 * var(--unit));height:calc(84 * var(--unit));color:white;font-size:calc(var(--u-minimum) * var(--unit));font-weight:700;line-height:1.1;text-align:center}
@@ -322,7 +321,7 @@ dialog.panel::backdrop{background:rgb(0 25 50 / 55%)}
 [data-on="green"]{--on:var(--bar-green);--on-text:var(--sw-green-text)}
 [data-on="ink"]{--on:var(--sw-ink);--on-text:var(--sw-ink-text)}
 .stage.is-reading>:is([data-on="navy"],[data-on="blue"],[data-on="green"],[data-on="ink"]){--heading:white;--link:white;--rule:rgb(255 255 255 / 32%);--mark:white;--number:white}
-.stage.is-reading>:is([data-on="white"],[data-on="pale"],[data-on="line"],[data-on="light"]){--heading:var(--sw-navy);--link:var(--bg-light-link);--rule:rgb(0 56 101 / 24%);--mark:var(--bar-green);--number:var(--sw-navy)}
+.stage.is-reading>:is([data-on="white"],[data-on="pale"],[data-on="line"],[data-on="light"]){--heading:var(--sw-navy);--link:var(--bg-light-link);--rule:rgb(0 56 101 / 24%);--mark:var(--sw-navy);--number:var(--sw-navy)}
 
 /* The parts of the column. */
 .stage.is-reading>:is(.o,.practice-tag):where(:not(.o-button)){position:relative;z-index:auto!important;min-width:0;margin:0;padding:var(--room) var(--side);border:0;border-radius:0;background:var(--on);color:var(--on-text);overflow-wrap:break-word}
@@ -340,10 +339,10 @@ dialog.panel::backdrop{background:rgb(0 25 50 / 55%)}
 /* Titles. */
 .stage.is-reading>.o-title{font-size:clamp(1.5rem,1.1rem + 2.2cqw,2.25rem);line-height:1.15;color:var(--heading)}
 .stage.is-reading.title-green-bar>.o-title:not(.is-unseen){--on:var(--bar-green);color:var(--sw-green-text)}
-.stage.is-reading.title-navy-bar>.o-title:not(.is-unseen){--on:var(--bar-navy);border-bottom:5px solid var(--bar-rule);color:var(--sw-navy-text)}
+.stage.is-reading.title-navy-bar>.o-title:not(.is-unseen){--on:var(--bar-navy);color:var(--sw-navy-text)}
+.stage.is-reading.title-navy-bar>.o-title:not(.is-unseen)::after{content:'';display:block;width:7rem;height:4px;margin-top:.75rem;background:var(--bar-rule)}
 .stage.is-reading:is(.title-large,.title-band)>.o-title[data-join="start"]{padding-top:1.75rem}
-.stage.is-reading:is(.title-large,.title-band)>.o-title::after{content:'';display:block;width:3.5rem;height:4px;margin-top:.875rem;background:var(--bar-green)}
-.stage.is-reading.bg-navy:is(.title-large,.title-band)>.o-title::after{background:var(--bar-rule)}
+.stage.is-reading:is(.title-large,.title-band)>.o-title::after{content:'';display:block;width:7rem;height:4px;margin-top:.875rem;background:var(--bar-rule)}
 .stage.is-reading>.practice-tag{display:block;margin-top:calc(.75rem - var(--room));padding-top:0;font-size:1rem;font-weight:600;line-height:1.2}
 .practice-tag span{display:inline-block}
 .stage.is-reading>.practice-tag span{padding:.3em .8em;border:2px solid currentColor;border-radius:99px}
@@ -386,8 +385,8 @@ dialog.panel::backdrop{background:rgb(0 25 50 / 55%)}
 @container (min-width:35.01rem){.stage.is-reading>.o-picture.is-small{grid-column:span 1}}
 
 /* Buttons and practice in the column: the same colours and the same turn. */
-.stage.is-reading .o-button{display:flex;width:fit-content;max-width:calc(100% - 2 * var(--side));min-height:44px;padding:.5em min(1.1em,6cqw);border-width:2px;border-radius:6px;font-size:var(--r-body)}
-.stage.is-reading .o-button.is-tall{justify-content:flex-start;width:auto;padding:.8em min(1.1em,6cqw);font-size:var(--r-large);text-align:left}
+.stage.is-reading .o-button{display:flex;width:fit-content;max-width:calc(100% - 2 * var(--side));min-height:44px;padding:.5em min(1.4em,6cqw);border-width:2px;border-radius:1.5rem;font-size:var(--r-body)}
+.stage.is-reading .o-button.is-tall{border-radius:6px;justify-content:flex-start;width:auto;padding:.8em min(1.1em,6cqw);font-size:var(--r-large);text-align:left}
 .stage.is-reading :is(.o-cards,.o-question){--px:calc(var(--r-body) / var(--u-body))}
 .stage.is-reading .o .q-label,.stage.is-reading .card-front .viewed-mark,.stage.is-reading .o-question .q-note{font-size:1rem}
 .stage.is-reading .o-cards .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));grid-auto-rows:minmax(9rem,auto);gap:.875rem}
@@ -445,7 +444,7 @@ dialog.panel::backdrop{background:rgb(0 25 50 / 55%)}
 .page{padding:2rem 2.5rem 2.25rem;background:white}
 main>.page{max-width:46rem;margin:1.5rem auto 0;box-shadow:var(--lift)}
 .page h1{font-size:2.25rem;letter-spacing:-.01em}
-.page h1:after{content:'';display:block;width:4.5rem;height:5px;margin-top:1rem;background:var(--bar-green)}
+.page h1:after{content:'';display:block;width:4.5rem;height:5px;margin-top:1rem;background:var(--bar-rule)}
 .page .summary{font-size:1.125rem;max-width:38rem}
 .page .minutes{margin:0;color:var(--p-muted)}
 /* The start page: the cover whole and wide, then the course's name beside the way in. */

@@ -173,6 +173,19 @@ const two = n => String(n).padStart(2, "0");
 export const box = (x, y, w, h) => ({ x: Math.round(x), y: Math.round(y), w: Math.max(1, Math.round(w)), h: Math.max(1, Math.round(h)) });
 
 export class Draw {
+  /**
+   * The finished Toolkit course's pages: words to read stand on white, activities and recordings on light blue, and navy
+   * is kept for headers, covers and key messages. Set before a course is drawn, it turns the fields a layout asks for
+   * in navy or blue to those colours on every slide that is not navy itself.
+   */
+  static paper = false;
+  on(fill) {
+    if (!Draw.paper || (this.background ?? "white") === "navy") return fill;
+    return { navy: this.background === "light" ? "light" : "white", blue: "light" }[fill] ?? fill;
+  }
+  /** The fields of a set, white and light blue in turn, on such a page. */
+  inTurn(fills, cols = 1) { return Draw.paper && (this.background ?? "white") === "white" ? fills.map((_, i) => ((i % cols) + Math.floor(i / cols)) % 2 ? "light" : "white") : fills; }
+
   /** @param {number} lesson @param {number} place the slide's place in its lesson, from 1 */
   constructor(lesson, place) {
     this.base = `l${two(lesson)}s${two(place)}`;
@@ -251,6 +264,7 @@ export class Draw {
 
   /** A field of colour, or any plain filled block (or, with `shape`, a rounded one): it holds no words of its own. */
   field(name, at, fill, { shape = "rectangle" } = {}) {
+    fill = this.on(fill);
     (this.fields ??= []).push({ name, at: box(at.x, at.y, at.w, at.h), fill, target: this.target });
     return this.deco(name, at, { shape, fill, stroke: 1 });
   }
@@ -265,6 +279,7 @@ export class Draw {
    * the rows, no row taller than `most`. Returns the box the words take.
    */
   words(name, at, content, { on = "white", style = "body", size, ladder = [40, 36, 32, 30, 28], bold = false, ruled = false, marks, start, most, air, valign = "top", align, role, skip } = {}) {
+    on = this.on(on);
     const list = strongIf(paragraphs(content, style), bold);
     const room = at.h ?? Infinity;
     // A word wider than its box would run past it at any height.

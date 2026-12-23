@@ -45,7 +45,7 @@ export type Design = {
   /** The background a new slide of this design starts with. */
   background: SlideBackground;
   /**
-   * How the title is drawn: in a green bar, in a navy bar with a lime rule, large on the slide with a rule under it,
+   * How the title is drawn: in a navy bar with a short lime rule under its words, in a green bar, large on the slide with a rule under it,
    * as the heading under an opening photograph ("band"), or visually hidden.
    */
   title: "green-bar" | "navy-bar" | "large" | "band" | "hidden";
@@ -77,14 +77,14 @@ export const DESIGNS: Record<DesignId, Design> = {
     ],
   },
   "title-and-text": {
-    id: "title-and-text", name: "Title and text", background: "white", title: "green-bar",
+    id: "title-and-text", name: "Title and text", background: "white", title: "navy-bar",
     placeholders: [
       TITLE_BAR,
       { role: "body", kind: "text", size: 40, ruled: true, box: { x: 80, y: 144, w: 1120, h: 544 }, name: "Words", starter: WORDS_STARTER },
     ],
   },
   "text-and-picture": {
-    id: "text-and-picture", name: "Text and picture", background: "white", title: "green-bar",
+    id: "text-and-picture", name: "Text and picture", background: "white", title: "navy-bar",
     placeholders: [
       TITLE_BAR,
       { role: "body", kind: "text", size: 36, ruled: true, box: { x: 80, y: 160, w: 544, h: 520 }, name: "Words", starter: WORDS_STARTER },
@@ -93,7 +93,7 @@ export const DESIGNS: Record<DesignId, Design> = {
   },
   // The photograph takes the full height of the stage beside the words; the title bar stops where it starts.
   "text-and-photo": {
-    id: "text-and-photo", name: "Words beside a photograph", background: "white", title: "green-bar",
+    id: "text-and-photo", name: "Words beside a photograph", background: "white", title: "navy-bar",
     placeholders: [
       { role: "title", kind: "title", box: { x: 0, y: 0, w: 640, h: 136 }, name: "Title" },
       { role: "body", kind: "text", size: 36, ruled: true, box: { x: 80, y: 168, w: 480, h: 520 }, name: "Words", starter: WORDS_STARTER },
@@ -101,7 +101,7 @@ export const DESIGNS: Record<DesignId, Design> = {
     ],
   },
   "words-on-navy": {
-    id: "words-on-navy", name: "Words on navy beside a photograph", background: "white", title: "green-bar",
+    id: "words-on-navy", name: "Words on navy beside a photograph", background: "white", title: "navy-bar",
     placeholders: [
       TITLE_BAR,
       { role: "body", kind: "shape", fill: "navy", size: "large", ruled: true, box: { x: 0, y: BAR, w: 560, h: 720 - BAR }, name: "Words", starter: WORDS_STARTER },
@@ -109,7 +109,7 @@ export const DESIGNS: Record<DesignId, Design> = {
     ],
   },
   "photo-and-list": {
-    id: "photo-and-list", name: "Photograph beside a list", background: "light", title: "green-bar",
+    id: "photo-and-list", name: "Photograph beside a list", background: "light", title: "navy-bar",
     placeholders: [
       TITLE_BAR,
       { role: "picture", kind: "picture", box: { x: 0, y: BAR, w: 432, h: 720 - BAR }, name: "Photograph" },
@@ -117,7 +117,7 @@ export const DESIGNS: Record<DesignId, Design> = {
     ],
   },
   "photo-across": {
-    id: "photo-across", name: "Photograph across the slide", background: "white", title: "green-bar",
+    id: "photo-across", name: "Photograph across the slide", background: "white", title: "navy-bar",
     placeholders: [
       TITLE_BAR,
       { role: "picture", kind: "picture", box: { x: 0, y: BAR, w: 1280, h: 368 }, name: "Photograph" },
@@ -125,7 +125,7 @@ export const DESIGNS: Record<DesignId, Design> = {
     ],
   },
   "two-halves": {
-    id: "two-halves", name: "Two halves", background: "white", title: "green-bar",
+    id: "two-halves", name: "Two halves", background: "white", title: "navy-bar",
     placeholders: [
       TITLE_BAR,
       { role: "body", kind: "shape", fill: "navy", size: "large", box: { x: 0, y: BAR, w: 640, h: 720 - BAR }, name: "First half", starter: "The first half." },
@@ -133,7 +133,7 @@ export const DESIGNS: Record<DesignId, Design> = {
     ],
   },
   "key-point": {
-    id: "key-point", name: "A key point and its details", background: "white", title: "green-bar",
+    id: "key-point", name: "A key point and its details", background: "white", title: "navy-bar",
     placeholders: [
       TITLE_BAR,
       { role: "body", kind: "shape", fill: "navy", size: 48, box: { x: 0, y: BAR, w: 560, h: 720 - BAR }, name: "Key point", starter: "The one point to keep." },
@@ -149,7 +149,7 @@ export const DESIGNS: Record<DesignId, Design> = {
     ],
   },
   "picture-with-caption": {
-    id: "picture-with-caption", name: "Picture with caption", background: "white", title: "green-bar",
+    id: "picture-with-caption", name: "Picture with caption", background: "white", title: "navy-bar",
     placeholders: [
       TITLE_BAR,
       { role: "picture", kind: "picture", box: { x: 80, y: 152, w: 1120, h: 400 }, name: "Picture" },
@@ -157,7 +157,7 @@ export const DESIGNS: Record<DesignId, Design> = {
     ],
   },
   "two-columns": {
-    id: "two-columns", name: "Two columns", background: "white", title: "green-bar",
+    id: "two-columns", name: "Two columns", background: "white", title: "navy-bar",
     placeholders: [
       TITLE_BAR,
       { role: "body", kind: "text", size: 36, ruled: true, box: { x: 80, y: 144, w: 536, h: 544 }, name: "First column", starter: "The first column." },
@@ -167,7 +167,7 @@ export const DESIGNS: Record<DesignId, Design> = {
   // Practice has all of the slide under its title bar. The player sets the question on navy and the answers on light
   // blue there, and keeps both to the title's margins.
   practice: {
-    id: "practice", name: "Practice", background: "light", title: "green-bar", practice: true,
+    id: "practice", name: "Practice", background: "light", title: "navy-bar", practice: true,
     placeholders: [
       TITLE_BAR,
       { role: "question", kind: "question", box: { x: 0, y: BAR, w: 1280, h: 720 - BAR }, name: "Practice question" },

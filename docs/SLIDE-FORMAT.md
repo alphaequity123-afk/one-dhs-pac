@@ -61,7 +61,7 @@ Every object in the format is strict: a field the format does not have is an err
 | `minutes` | Optional: about how long the course takes. Shown on the start slide. |
 | `language` | `"en"`. |
 | `cover` | Optional picture for the start slide: `media`, and `alt` when the media item's own description does not fit. |
-| `look` | `"dhs-1"`, the one look (navy, green title bars, the DSD sans font). |
+| `look` | `"dhs-1"`, the one look (navy title bars with a short lime rule, white pages, light blue practice, the DSD sans font). |
 | `resume` | `"offer"` (the start slide offers to continue where the learner stopped) or `"start-over"`. |
 | `nextNumber` | The next permanent slide number to give out. Every slide's number is below it. At most 10,000: a slide number is at most 9,999, so a learner's saved progress fits in every learning system. |
 | `values` | The course's values (see "Values"). |
@@ -107,18 +107,18 @@ role; objects with no matching role stay where they are.
 | --- | --- | --- | --- |
 | `title` | navy | large, with a short rule under it | title, subtitle |
 | `opener` | navy | under the photograph, with a short lime rule | picture (across the slide), title, subtitle |
-| `title-and-text` | white | green bar | title, body |
-| `text-and-picture` | white | green bar | title, body (left), picture (right) |
-| `text-and-photo` | white | green bar over the words only | title, body (left), picture (the right half, as tall as the slide) |
-| `words-on-navy` | white | green bar | title, body (white words on a navy field at the left), picture (the rest of the slide) |
-| `photo-and-list` | light | green bar | title, picture (the left third, down to the slide's foot), body (a ruled list) |
-| `photo-across` | white | green bar | title, picture (across the slide), body (on a navy field under it) |
-| `two-halves` | white | green bar | title, body (on navy), second (on light blue) |
-| `key-point` | white | green bar | title, body (one large point on navy), second (a ruled list on light blue) |
+| `title-and-text` | white | navy bar | title, body |
+| `text-and-picture` | white | navy bar | title, body (left), picture (right) |
+| `text-and-photo` | white | navy bar over the words only | title, body (left), picture (the right half, as tall as the slide) |
+| `words-on-navy` | white | navy bar | title, body (white words on a navy field at the left), picture (the rest of the slide) |
+| `photo-and-list` | light | navy bar | title, picture (the left third, down to the slide's foot), body (a ruled list) |
+| `photo-across` | white | navy bar | title, picture (across the slide), body (on a navy field under it) |
+| `two-halves` | white | navy bar | title, body (on navy), second (on light blue) |
+| `key-point` | white | navy bar | title, body (one large point on navy), second (a ruled list on light blue) |
 | `statement` | navy | at the top, with a short lime rule | title, body (one sentence, 72 units) |
-| `picture-with-caption` | white | green bar | title, picture, caption |
-| `two-columns` | white | green bar | title, body, second |
-| `practice` | light | green bar | title, and a question or cards on all of the slide under it; the player adds "Optional practice" at the end of the bar |
+| `picture-with-caption` | white | navy bar | title, picture, caption |
+| `two-columns` | white | navy bar | title, body, second |
+| `practice` | light | navy bar | title, and a question or cards on all of the slide under it; the player adds "Optional practice" at the end of the bar |
 | `summary` | light | navy bar with a lime rule | title, body |
 | `blank` | white | hidden (the heading is still there for screen readers) | none |
 
@@ -254,7 +254,7 @@ Practice is always optional. Nothing is scored, nothing is locked, and Next is a
 "Check my answer" shows each choice's feedback in place, under the choice. "Show the answer" shows what fits. The
 learner's answers are never saved and never sent.
 
-What is asked is on navy, the answers are on light blue, and what is chosen turns navy. On the slide, a question 880
+What is asked is navy on light blue, the answers are white, and what is chosen turns navy. On the slide, a question 880
 units or more wide has two layouts:
 
 - A `choose-one` or `choose-all` question stands beside its answers, with its buttons under it. The answers share the

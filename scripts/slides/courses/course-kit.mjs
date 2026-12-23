@@ -76,6 +76,7 @@ export function picks(text, { most = 1, room = 26 } = {}) {
 export class SlideCourse {
   /** `site`: the words that open the course (title, summary); `file`: where the course file goes. */
   constructor({ id, slug, title, summary, language = "en" }) {
+    Draw.paper = true;
     Object.assign(this, { id, slug, title, summary, language, lessons: [], audio: [], downloads: [], turn: 0, photoTurn: 0 });
   }
 
@@ -100,11 +101,11 @@ export class SlideCourse {
   cover(say, line, label, pictures, voice) {
     this.slide(this.title, say, (d, s, p) => {
       Object.assign(d, { design: "title", background: "navy" });
-      // A long title takes two lines: the picture gives it the room.
-      const h = textWidth(set(this.title), 64, 700) > W ? 384 : 440;
-      c.photo(d, box(0, 0, 1280, h), p, { alt: p.opens ?? altFor(p, 1280, h), name: "Cover picture" });
-      d.title(box(X, h + 20, W, 586 - h));
-      d.words("Course line", { x: X, y: 616, w: W, h: 88 }, set(line), { on: "navy", ladder: [32, 30, 28, 26, 24], role: "subtitle" });
+      // As the finished Toolkit course opens: the title, its lime rule and the way in on navy, the photograph beside them.
+      c.photo(d, box(640, 0, 640, 720), p, { alt: altFor(p, 640, 720), name: "Cover picture" });
+      d.title(box(X, 72, 496, 344));
+      d.words("Course line", { x: X, y: 448, w: 496, h: 124 }, set(line), { on: "navy", ladder: [30, 28, 26, 24], role: "subtitle" });
+      d.button("Start", box(X, 600, 300, 68), "Start the course", [{ do: "go-to", slide: "next" }], "primary");
       void label;
     }, { pictures: pictures.map(entry => (typeof entry === "string" ? pic(entry)[0] : entry)), voice });
   }
@@ -123,7 +124,7 @@ export class SlideCourse {
   }
   /** Words read in one recording: a photograph, a line of them on the slide, and all of them as its text. */
   recorded(title, say, lines, pictures, voice) {
-    this.slide(title, say, [[44, 40, 36, 34, 32, 30, 28]].flatMap(ladder => [576, 720].map(w => (d, s, p) => c.besidePhoto(d, s, p, set(lines), { w, ladder, alt: altFor(p, 1280 - w, 608) }))), { pictures: this.photos(pictures), voice });
+    this.slide(title, say, [[44, 40, 36, 34, 32, 30, 28]].flatMap(ladder => [576, 720].map(w => (d, s, p) => c.besidePhoto(d, s, p, set(lines), { w, fill: "light", ladder, alt: altFor(p, 1280 - w, 608) }))), { pictures: this.photos(pictures), voice });
   }
   statement(title, say, lines) {
     const big = (d, s) => c.statement(d, { ...s, on_screen: set(lines) }, { sizes: [112, 104, 96, 88, 80, 72, 64, 56, 52, 48, 44] });
@@ -215,9 +216,9 @@ export class SlideCourse {
     const large = (d, s) => c.menu(d, s, buttons.map(b => set(b[0])), buttons.map(b => b[1]), { cols: buttons.length + (lead ? 1 : 0) > 3 ? 2 : 1, ...(lead ? { lead: set([lead].flat()) } : {}) });
     // Many places, or long names: buttons of an ordinary height, whose labels are not set as headings.
     const plain = (d, s) => {
-      const top = c.open(d, s, { background: "navy" }), cols = buttons.length > 6 ? 2 : 1, rows = Math.ceil(buttons.length / cols), w = cols === 2 ? 560 : 900;
+      const top = c.open(d, s, { background: "light" }), cols = buttons.length > 6 ? 2 : 1, rows = Math.ceil(buttons.length / cols), w = cols === 2 ? 560 : 900;
       const h = Math.min(84, Math.floor((STAGE.h - top - 64 - 16 * (rows - 1)) / rows)), first = top + Math.round((STAGE.h - top - rows * h - 16 * (rows - 1)) / 2);
-      buttons.forEach(([label, slide], i) => d.button(`Open ${set(label)}`, box(cols === 2 ? 64 + (i % 2) * 592 : 190, first + Math.floor(i / cols) * (h + 16), w, h), set(label), [{ do: "go-to", slide }], "primary"));
+      buttons.forEach(([label, slide], i) => d.button(`Open ${set(label)}`, box(cols === 2 ? 64 + (i % 2) * 592 : 190, first + Math.floor(i / cols) * (h + 16), w, h), set(label), [{ do: "go-to", slide }], "secondary"));
     };
     this.slide(title, say, !lead && (buttons.length > 6 || buttons.some(b => b[0].length > 40)) ? plain : large, { extra });
   }

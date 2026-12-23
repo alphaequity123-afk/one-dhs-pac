@@ -5,7 +5,7 @@
  * Each function takes a Draw (kit.mjs) and a storyboard slide and puts objects on it. The words are the storyboard's.
  */
 import { photo as placePhoto, RIGHT, strong, W, X } from "./compose.mjs";
-import { across, blockHeight, box, certainWidth, lead, lineCount, paragraphs, runsOf, textWidth } from "./kit.mjs";
+import { across, blockHeight, box, certainWidth, Draw, lead, lineCount, paragraphs, runsOf, textWidth } from "./kit.mjs";
 
 /** The room the player's "Optional practice" label takes at the end of a practice slide's title bar. */
 const TAG_ROOM = 280;
@@ -90,8 +90,10 @@ export function lessonTitle(d, s, lesson, photo, alt) {
   const [over, under, foot] = titleLines > 1 ? [22, 8, 26] : [28, 12, 36];
   const footH = over + 40 + under + titleH + (lines.length ? 14 + linesH : 0) + foot;
   const top = 720 - footH;
-  placePhoto(d, box(0, 0, 1280, top), photo, { alt, name: "Lesson picture" });
-  let y = top + over;
+  // The finished Toolkit course opens a lesson with its header, and the photograph under it.
+  if (Draw.paper) placePhoto(d, box(0, footH, 1280, top), photo, { alt, name: "Lesson picture" });
+  else placePhoto(d, box(0, 0, 1280, top), photo, { alt, name: "Lesson picture" });
+  let y = (Draw.paper ? 0 : top) + over;
   d.text("Lesson label", box(X, y + 2, 320, 36), label, { size: 26 });
   if (lesson in STOP_OF) pathOnNavy(d, RIGHT, y, STOP_OF[lesson]);
   y += 40 + under;

@@ -91,7 +91,7 @@ export class LessonCourse extends SlideCourse {
       d.field("Field", box(x, top, w, h), "navy");
       const left = side === "left" ? X : x + 56;
       d.words("Words", { x: left, y: top + 24, w: w - X - 56, h: h - 48 - (parts?.length ? 104 : 0) }, items, { on: "navy", ruled: true, ladder: [52, 48, 44, 40, 38, 36, 34, 32], role: "body" });
-      this.more(d, { x: left, y: STAGE.h - 108 }, title, parts);
+      this.more(d, { x: left, y: STAGE.h - 108 }, title, parts, "primary");
       if (side === "left") show();
     };
     const pair = (d, s) => {
@@ -105,9 +105,9 @@ export class LessonCourse extends SlideCourse {
     const big = (d, s) => {
       const top = c.open(d, s, { background: "navy" });
       const [first, ...rest] = items, under = rest.length ? 96 : 0;
-      d.words("Statement", { x: X, y: top + 40, w: W, h: STAGE.h - top - 40 - under - 148 }, first, { on: "navy", bold: true, ladder: [96, 88, 80, 72, 64, 56, 52, 48], valign: "middle", role: "body" });
-      if (rest.length) d.words("Line 2", { x: X, y: STAGE.h - 132 - under, w: W, h: under }, rest, { on: "navy", ladder: [40, 36, 34, 32], role: "second" });
-      this.more(d, { x: X, y: STAGE.h - 108 }, title, parts);
+      d.words("Statement", { x: X, y: top + 40, w: W, h: STAGE.h - top - 40 - under - 148 }, first, { on: "navy", bold: true, ladder: [80, 72, 64, 56, 52, 48], valign: "middle", align: "center", role: "body" });
+      if (rest.length) d.words("Line 2", { x: X, y: STAGE.h - 132 - under, w: W, h: under }, rest, { on: "navy", ladder: [40, 36, 34, 32], align: "center", role: "second" });
+      this.more(d, { x: (STAGE.w - 360) / 2, y: STAGE.h - 108 }, title, parts, "primary");
     };
     const side = turn % 3 === 1 ? "right" : "left", photos = [photo(600, side), photo(700, side)];
     const ways = { photo: [...photos, items.length > 1 ? over : big], pair: [pair, over], over: [over, ...photos], big: [big, ...photos] }[way];
@@ -117,11 +117,11 @@ export class LessonCourse extends SlideCourse {
   /** Up to eight things to open, each with its own words: a person reads the ones they want. `items`: [label, parts]. */
   explore(title, line, items, say = line) {
     this.slide(title, [say].flat(), (d, s) => {
-      const top = c.open(d, s, { background: "navy" }), cols = items.length > 4 ? 2 : 1, rows = Math.ceil(items.length / cols);
+      const top = c.open(d, s, { background: "light" }), cols = items.length > 4 ? 2 : 1, rows = Math.ceil(items.length / cols);
       const first = top + 128, h = Math.min(96, Math.floor((STAGE.h - first - 40 - 20 * (rows - 1)) / rows)), w = cols === 2 ? 548 : W;
       d.words("What to do", { x: X, y: top + 32, w: W, h: 84 }, set(line), { on: "navy", ladder: [36, 34, 32, 30, 28], role: "body" });
       // Drawn down the columns' rows, so the buttons are read in the order they stand.
-      items.forEach(([label, parts], i) => d.button(`Open ${set(label)}`, box(X + (i % cols) * (548 + 24), first + Math.floor(i / cols) * (h + 20), w, h), set(label), [{ do: "show-panel", panel: this.layers(d, label, parts) }], "primary"));
+      items.forEach(([label, parts], i) => d.button(`Open ${set(label)}`, box(X + (i % cols) * (548 + 24), first + Math.floor(i / cols) * (h + 20), w, h), set(label), [{ do: "show-panel", panel: this.layers(d, label, parts) }], "secondary"));
     });
   }
 
