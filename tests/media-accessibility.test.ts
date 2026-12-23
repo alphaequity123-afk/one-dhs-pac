@@ -35,9 +35,8 @@ describe("equivalent tutorial access", () => {
   it("offers all steps in structured HTML without requiring playback", () => {
     const markup = renderToStaticMarkup(createElement(FullTutorial));
     expect((markup.match(/<h5>/g) ?? []).length).toBe(47);
-    expect(markup).toContain("Read the complete tutorial and practice prompts");
-    expect(markup).toContain('kind="captions"');
-    expect(markup).toContain('role="status"');
-    expect(markup).not.toMatch(/<video[^>]*autoPlay/i);
+    // The narrated video with standing guides is gone (owner, 2026-12-23); every teaching point stays as text.
+    expect(markup).not.toContain("<video");
+    for (const scene of scenes) for (const point of scene.bullets) expect(markup).toContain(point.replace(/&/g, "&amp;").replace(/'/g, "&#x27;").replace(/"/g, "&quot;"));
   });
 });

@@ -1,0 +1,25 @@
+/* The next step sits above the reading, set apart by a rule in the page's own blue rather than a banner. */
+.step {
+  max-width: 46rem;
+  margin: 1.25rem 0 1.5rem;
+  padding: .25rem 0 .25rem 1rem;
+  border-left: 3px solid var(--blue, #003865);
+}
+.step h2 { margin: 0 0 .4rem; font-size: 1.25rem; }
+.step p { margin: 0 0 .5rem; }
+.step ul { margin: .5rem 0 0; padding-left: 1.25rem; list-style: disc; }
+/* Contacts are shown as cards, so they need no bullets. */
+.step ul:has(> li > p) { padding-left: 0; list-style: none; }
+.step ul:has(> li > p) > li { list-style: none; }
+.step li { margin-bottom: .6rem; }
+.step li p { margin: .1rem 0 0; }
+.step a { overflow-wrap: anywhere; }
+/* Clear of the table's rounded corner, which cut into the first letter. */
+.step caption { padding: .3rem .5rem 0; }
+@media (max-width: 600px) {
+  /* The comparison fits a phone without scrolling sideways. */
+  .step table { width: 100% !important; min-width: 0 !important; table-layout: fixed; font-size: .875rem; }
+  .step table :is(th, td) { min-width: 0 !important; padding: .45rem .4rem !important; overflow-wrap: break-word; hyphens: auto; }
+  .step thead td { width: 30%; }
+  .step tbody th { overflow-wrap: normal; hyphens: manual; }
+}

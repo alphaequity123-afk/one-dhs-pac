@@ -3,13 +3,11 @@ import { useWorkspaceStorage, type WorkspaceStorage } from "@/components/use-wor
 import Link from "next/link";
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import data from '@/data/equity-toolkit/everyday-decisions.json';
-import { hasReadyMedia, validCompleted, workbookText, type Curriculum, type Resource } from '@/lib/equity-toolkit/everyday-decisions';
+import { curriculum, hasReadyMedia, validCompleted, workbookText, type Resource } from '@/lib/equity-toolkit/everyday-decisions';
 import './everyday-decisions.css';
 import { MediaFailure } from '@/components/media-failure';
 import { sentenceGroups } from "@/lib/equity-toolkit/paragraphs";
 
-const curriculum = data as unknown as Curriculum;
 const base = '/learn/equity-toolkit/curriculum';
 const progressKey = 'one-dsd-equity-everyday-learning-progress-v1'; // Same key as the original app, so progress carries over.
 
@@ -42,7 +40,6 @@ function CurriculumPage({ lessonId, downloads, storage }: { lessonId?: string; d
   const [answer, setAnswer] = useState<number | null>(null);
   const [notes, setNotes] = useState('');
   const [storageMessage, setStorageMessage] = useState('');
-  const video = useRef<HTMLVideoElement>(null);
   const index = curriculum.modules.findIndex(module => module.id === lessonId);
   const lesson = curriculum.modules[index];
 
@@ -91,7 +88,6 @@ function CurriculumPage({ lessonId, downloads, storage }: { lessonId?: string; d
       <ol className="equity-decisions-path">{curriculum.modules.map(module => <li key={module.id}>
         <a href={`${base}/${module.id}`}><span>Part {Number(module.id)}</span><h2>{module.title}</h2></a>
         <p>{module.deliverable}</p>
-        {hasReadyMedia(module) && <p>Video: about {Math.ceil(module.durationSeconds! / 60)} minutes, plus time for your own practice.</p>}
         {completed.includes(module.id) && <p>{storage.shared ? "Marked complete for this visit." : "Marked complete on this browser."}</p>}
       </li>)}</ol>
       <section><h2>Use this learning with the tools</h2>
@@ -99,19 +95,7 @@ function CurriculumPage({ lessonId, downloads, storage }: { lessonId?: string; d
         <ResourceList resources={curriculum.sources || []}/>
       </section>
     </> : <>
-      <p>Part {index + 1} of {curriculum.modules.length}{hasReadyMedia(lesson) ? ` · Video: about ${Math.ceil(lesson.durationSeconds! / 60)} minutes` : ''}</p>
-      {hasReadyMedia(lesson) && <div className="media-panel"><section aria-labelledby="watch">
-        <h2 id="watch">Watch and work through the lesson</h2>
-        <MediaFailure><video ref={video} onPlay={event => document.querySelectorAll<HTMLMediaElement>('audio,video').forEach(other => { if (other !== event.currentTarget) other.pause(); })} controls preload="metadata" playsInline poster={lesson.poster} aria-label={lesson.title}>
-          <source src={lesson.video} type="video/mp4"/>
-          <track kind="captions" src={lesson.captions} srcLang="en" label="English" default/>
-          Your browser cannot play this video. The full transcript is below.
-        </video></MediaFailure>
-        <a href={lesson.video}>Open the video</a> · <a href={lesson.captions}>Download captions</a>
-        <details><summary>Go to a chapter</summary><ol>{lesson.chapters!.map(chapter => <li key={chapter.title}>
-          <button type="button" onClick={() => { if (video.current) { video.current.currentTime = chapter.start; video.current.focus(); } }}>{chapter.title}</button>
-        </li>)}</ol></details>
-      </section></div>}
+      <p>Part {index + 1} of {curriculum.modules.length}</p>
       {downloads}
       <section><h2>{lesson.example.title}</h2><p>{lesson.example.situation}</p>
         <details><summary>Work through the example</summary><p>{lesson.example.response}</p><p>{lesson.example.reason}</p></details>

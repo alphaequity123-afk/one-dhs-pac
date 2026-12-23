@@ -2,7 +2,7 @@
    featured-media-panel.css on 2026-12-21), in this application's palette. */
 .clas-study{max-width:1120px;margin:auto;padding:36px 24px 70px;color:var(--r-ink,#183247);overflow-wrap:anywhere}
 .clas-study>nav,.clas-study section>nav{display:flex;flex-wrap:wrap;gap:16px}
-.clas-study header{margin:30px 0;padding:36px;background:#eef4f8;border-left:5px solid #008eaa}
+.clas-study header{margin:30px 0;padding:36px;background:#fff;border-left:5px solid #008eaa}
 .clas-study h1{color:var(--r-navy,#003865);font-size:clamp(30px,4vw,48px);line-height:1.15}
 .clas-study-eyebrow{font-size:12px;letter-spacing:.1em;font-weight:700}
 .clas-study-lede{font-size:22px;line-height:1.5}
@@ -19,7 +19,7 @@
 .clas-study legend{font-size:20px;font-weight:700;padding:0 8px}
 .clas-study fieldset label{display:flex;gap:12px;padding:14px 8px;line-height:1.6;align-items:flex-start;cursor:pointer}
 .clas-study input[type=radio]{margin-top:7px;min-width:20px;min-height:20px}
-.clas-study-feedback:has(p){padding:20px;background:#eef4f8;border-left:4px solid #008eaa;margin-top:20px}
+.clas-study-feedback:has(p){padding:20px;background:#fff;border-left:4px solid #008eaa;margin-top:20px}
 .clas-study textarea{display:block;width:100%;max-width:800px;box-sizing:border-box;font:inherit;padding:14px;border:1px solid #7893a5;border-radius:4px;margin:8px 0}
 .clas-study :is(a,button,input,textarea,select,summary,ol):focus-visible{outline:3px solid #005ea8;outline-offset:4px}
 .clas-study img,.clas-study video,.clas-study audio{max-width:100%;height:auto}
@@ -31,8 +31,8 @@
 .clas-study button:disabled{opacity:.55;cursor:default}
 .clas-study .downloads{margin:8px 0 16px}
 /* Media panels and the jump links under a lesson title. */
-.clas-media-panel{margin:1rem 0 1.75rem;padding:1.25rem 1.5rem 1.5rem;background:#eef4f8;border:2px solid var(--r-navy,#003865);border-top-width:10px;border-radius:10px;box-sizing:border-box;max-width:100%;overflow:hidden;box-shadow:0 2px 10px rgba(0,56,101,.14)}
-.clas-media-panel--audio{background:#f4f7f9}
+.clas-media-panel{margin:1rem 0 1.75rem;padding:1.25rem 1.5rem 1.5rem;background:#fff;border:2px solid var(--r-navy,#003865);border-top-width:10px;border-radius:10px;box-sizing:border-box;max-width:100%;overflow:hidden;box-shadow:0 2px 10px rgba(0,56,101,.14)}
+.clas-media-panel--audio{background:#fff}
 .clas-study .clas-media-panel>section{margin:.5rem 0 0}
 .clas-media-panel h2{margin-top:.25rem}
 .clas-quick-links{display:flex;flex-wrap:wrap;gap:.5rem .75rem;margin:.75rem 0 0}
@@ -62,10 +62,10 @@
 .clas-transcript-chapter{margin:14px 0 6px;padding-top:10px;border-top:1px solid #bacbd7}
 .clas-transcript-chapter h4{margin:0 0 6px;font-size:17px}
 .clas-study .clas-transcript-chapter h4 button{margin:0;padding:4px 0;background:none;border:0;color:var(--r-navy,#003865);text-decoration:underline;font-weight:700;text-align:left}
-.clas-keypoints-inline{background:#eef4f8;border-left:4px solid #008eaa;padding:8px 14px;margin:6px 0 10px;font-size:15px}
+.clas-keypoints-inline{background:#fff;border-left:4px solid #008eaa;padding:8px 14px;margin:6px 0 10px;font-size:15px}
 .clas-keypoints-inline p{margin:0 0 4px}
 .clas-keypoints-inline ul{margin:0;padding-left:20px}
-.clas-keypoints{margin:24px 0 0;padding:20px;background:#eef4f8;border-left:4px solid #008eaa;max-width:800px;box-sizing:border-box}
+.clas-keypoints{margin:24px 0 0;padding:20px;background:#fff;border-left:4px solid #008eaa;max-width:800px;box-sizing:border-box}
 .clas-keypoints h2{margin-top:0}
 .clas-keypoints>div>h3{margin:14px 0 4px;font-size:1em}
 .clas-keypoints ul{margin:0;padding-left:22px;line-height:1.7}
@@ -86,7 +86,7 @@
 .clas-guidance-area{margin:20px 0 0;padding:20px;border:1px solid #bacbd7;border-radius:6px;background:#fff}
 .clas-guidance-area h3{margin:0 0 8px;font-size:20px}
 .clas-guidance-kind{font-size:15px;font-weight:600;color:#45576a;margin:0 0 6px}
-.clas-guidance-reply{padding:16px 20px;background:#eef4f8;border-left:4px solid #008eaa;margin:12px 0}
+.clas-guidance-reply{padding:16px 20px;background:#fff;border-left:4px solid #008eaa;margin:12px 0}
 .clas-guidance-followup label{display:block;font-weight:600;margin-top:12px}
 .clas-guidance-hint{font-size:15px;margin:2px 0 6px}
 .clas-guidance-links ul{padding-left:22px;line-height:1.7}
@@ -94,7 +94,7 @@
 /* Notes, plan and job aid. */
 .clas-note{margin:12px 0 20px}
 .clas-note label{font-weight:600}
-.clas-note-confirm{display:inline-flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:10px 12px;background:#fff4d6;border-left:4px solid #005ea8;margin:6px 0}
+.clas-note-confirm{display:inline-flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:10px 12px;background:#fff;border-left:4px solid #005ea8;margin:6px 0}
 .clas-plan{margin-top:36px;padding-top:20px;border-top:2px solid #bacbd7}
 .clas-plan-actions{margin:8px 0 16px}
 .clas-plan-body{max-width:800px;border:1px solid #bacbd7;border-radius:6px;padding:20px;background:#fff}
@@ -102,7 +102,7 @@
 .clas-plan article{margin:18px 0}
 .clas-plan h3{font-size:18px;margin:0 0 4px}
 .clas-plan-prompt{font-style:italic;margin:0 0 8px}
-.clas-plan-note{white-space:pre-wrap;padding:10px 14px;background:#f3f7fa;border-left:4px solid #008eaa}
+.clas-plan-note{white-space:pre-wrap;padding:10px 14px;background:#fff;border-left:4px solid #008eaa}
 .clas-plan-empty{color:#3d5a73}
 .clas-playlist-now{margin:0 0 8px}
 .clas-job-aid{max-width:800px;margin:16px 0;padding:28px;border:1px solid #bacbd7;border-radius:8px;background:#fff}

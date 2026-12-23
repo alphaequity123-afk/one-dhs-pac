@@ -12,6 +12,7 @@
  * picture from public/essentials (a key such as "plan", shown as decoration beside the words) or a path under /images,
  * which then needs alt text that describes it. A pick may carry its own picture only if no section uses it.
  */
+import { WORK_NAME } from "../menu.ts";
 import { paths } from "./content.ts";
 
 export type Unit = "dsd" | "dhs";
@@ -127,7 +128,7 @@ export function sections(unit: Unit): Section[] {
       ],
     },
     {
-      name: "Act",
+      name: WORK_NAME,
       who: "For your next decision at work",
       image: "plan",
       picks: [

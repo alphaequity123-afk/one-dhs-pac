@@ -22,7 +22,7 @@ describe("landing cards, one per section", () => {
   it("covers every section in the main menu, with pages that exist and pictures that are described", () => {
     for (const unit of ["dsd", "dhs"] as const) {
       const names = sections(unit).map((s) => s.name);
-      for (const name of ["Learn", "Practice", "Act", "Leadership", "Workplace", "Communities"]) expect(names).toContain(name);
+      for (const name of ["Learn", "Practice", "Your work", "Leadership", "Workplace", "Communities"]) expect(names).toContain(name);
       // Not only tasks (owner, 2026-12-21): a card that celebrates sits in the top row.
       expect(names.slice(0, 4)).toContain(unit === "dsd" ? "Amplify Equity" : "Celebrate");
       expect(names.slice(0, 4)).toContain("Leadership");

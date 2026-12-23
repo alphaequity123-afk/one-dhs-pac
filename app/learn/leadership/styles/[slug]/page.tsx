@@ -57,7 +57,7 @@ export default async function StylePage({ params }: Props) {
       <h1>{style.name}</h1>
       <p className="article-meta"><Link href="/learn/leadership">{section}</Link><span>About a {Math.max(4, Math.round(words / 230))}-minute read</span></p>
       <p className="article-lede">{style.summary}</p>
-      {styleCourseHref(style.slug) ? <p className="leadership-actions"><a className="button" href={styleCourseHref(style.slug)!}>Take the video course</a></p> : null}
+      {styleCourseHref(style.slug) ? <p className="leadership-actions"><a className="button" href={styleCourseHref(style.slug)!}>Take the course</a></p> : null}
       {podcast ? <StylePodcast podcast={podcast} styleName={style.name} /> : null}
       <p>{style.opener}</p>
       <div className="style-brief"><h2>How it affects staff</h2><p>{style.staff}</p></div>

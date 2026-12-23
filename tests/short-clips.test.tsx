@@ -61,14 +61,11 @@ describe("Short clips are shown as words, not players", () => {
     }
   });
 
-  it("compact pages show the short guided examples as text, and keep the longer films", () => {
-    const shortFilms = ["agenda", "booking", "notice", "Contracts", "handoff", "Meetings", "choices", "evidence", "involvement"];
-    const longFilms = ["Friday", "Service-hours", "What-Happens-Next"];
-    // Owner, 2026-12-21: the 1:13 lead-in film (Communities.mp4, "What happens next?") is removed everywhere.
-    expect(views.map(view => render(view)).join("\n")).not.toContain("/brief-video/Communities.mp4");
+  it("compact pages show the short guided examples as text, and show no film at all (owner, 2026-12-23)", () => {
     const all = views.map(view => render(view)).join("\n");
-    for (const film of shortFilms) expect(all, film).not.toContain(`/brief-video/${film}.mp4`);
-    for (const film of longFilms) expect(all, film).toContain(`/brief-video/${film}.mp4`);
+    expect(all).not.toMatch(/<video|brief-video/);
+    // What the three longer films said is on the page in words.
+    for (const said of ["Where would you put Friday?", "I could come in after six.", "How to use a cultural brief at work"]) expect(all).toContain(said);
     expect(all).not.toContain("guided-clip");
     expect(all).not.toMatch(/Watch · \d+ seconds/);
     const examples = [
@@ -87,7 +84,7 @@ describe("Short clips are shown as words, not players", () => {
       expect(main, view).toContain(sentence);
       // Owner, 2026-12-21 (calm pages, nothing removed): each example opens from one line that names it.
       const before = main.slice(Math.max(0, main.indexOf(sentence) - 600), main.indexOf(sentence));
-      expect(before, view).toMatch(/<details class="guided-open"><summary>(A short example|Watch): [^<]+<\/summary>/);
+      expect(before, view).toMatch(/<details class="guided-open"><summary>A short example: [^<]+<\/summary>/);
     }
   });
 

@@ -86,15 +86,15 @@
 .dsd-scenario fieldset { border: 0; padding: 0; margin: 1.5rem 0; }
 .dsd-scenario legend { font-weight: 700; margin-bottom: .9rem; }
 .dsd-scenario textarea { display: block; width: 100%; max-width: 100%; margin-block: .5rem; }
-.dsd-feedback { border-left: 4px solid #386716; padding: 1rem; background: #fff; }
+.dsd-feedback { border-left: 4px solid #003865; padding: 1rem; background: #fff; }
 
-/* One action color. /learn already uses #386716 with white text for its
+/* One action color. /learn already uses #003865 with white text for its
    primary button, so the guide takes the same green rather than inventing
    a second accent — and the options follow it, because choosing an answer
    and acting on it are the same kind of decision. */
 .dsd-scenario button:not(.secondary) {
-  background: #386716;
-  border: 1px solid #386716;
+  background: #003865;
+  border: 1px solid #003865;
   color: #fff;
   font-weight: 600;
   font-size: 1rem;
@@ -103,7 +103,7 @@
   min-height: 44px;
   cursor: pointer;
 }
-.dsd-scenario button:not(.secondary):hover { background: #2d5412; border-color: #2d5412; }
+.dsd-scenario button:not(.secondary):hover { background: #00263e; border-color: #00263e; }
 .dsd-scenario button:focus-visible { outline: 3px solid var(--r-navy); outline-offset: 3px; }
 
 .dsd-choice {
@@ -121,9 +121,9 @@
   cursor: pointer;
   transition: border-color .12s ease;
 }
-.dsd-choice:hover { border-color: #386716; }
+.dsd-choice:hover { border-color: #003865; }
 .dsd-choice:has(input:checked) {
-  border: 2px solid #386716;
+  border: 2px solid #003865;
   padding: calc(1rem - 1px);
   background: #f2f7ec;
 }
@@ -150,12 +150,12 @@
   width: .625rem;
   height: .625rem;
   border-radius: 50%;
-  background: #386716;
+  background: #003865;
   transform: scale(0);
   transition: transform .12s ease;
 }
-.dsd-choice:hover input[type="radio"] { border-color: #386716; }
-.dsd-choice input[type="radio"]:checked { border-color: #386716; box-shadow: 0 0 0 3px rgba(56, 103, 22, .14); }
+.dsd-choice:hover input[type="radio"] { border-color: #003865; }
+.dsd-choice input[type="radio"]:checked { border-color: #003865; box-shadow: 0 0 0 3px rgba(56, 103, 22, .14); }
 .dsd-choice input[type="radio"]:checked::before { transform: scale(1); }
 .dsd-choice input[type="radio"]:focus-visible { outline: 3px solid var(--r-navy); outline-offset: 3px; }
 @media (forced-colors: active) {

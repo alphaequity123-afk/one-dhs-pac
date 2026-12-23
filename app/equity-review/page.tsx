@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ResourceDownloads } from "@/components/resource-downloads";
-import { MediaFailure } from "@/components/media-failure";
+import { ExplainerWords } from "@/components/explainer-words";
 import { DEPTH_LADDER, DEPTH_VIDEO, REVIEW_GUIDANCE, REVIEW_PREPARATION, REVIEW_TOOLS, REVIEWS } from "@/lib/equity-review/review-hub";
 import "@/components/equity-toolkit/equity-toolkit.css";
 
@@ -48,17 +48,8 @@ export default function EquityReviewPage() {
           <p className="meta">{rung.next}</p>
           <p><To href={rung.href}>{rung.label}</To>{"extra" in rung ? <><br /><To href={rung.extra.href}>{rung.extra.label}</To></> : null}</p>
         </li>)}</ol>
-        <details>
-          <summary>Watch a short explainer: {DEPTH_VIDEO.title} <span className="meta">({DEPTH_VIDEO.runtime})</span></summary>
-          <p>{DEPTH_VIDEO.summary}</p>
-          <MediaFailure transcript={DEPTH_VIDEO.transcript}>
-            <video controls playsInline preload="none" poster={DEPTH_VIDEO.poster} aria-label={DEPTH_VIDEO.title} style={{ width: "100%", height: "auto" }}>
-              <source src={DEPTH_VIDEO.src} type="video/mp4" />
-              <track kind="captions" src={DEPTH_VIDEO.captions} srcLang="en" label="English" default />
-            </video>
-          </MediaFailure>
-          <p className="meta"><a href={DEPTH_VIDEO.transcript}>Read the transcript</a> · <a href={DEPTH_VIDEO.captions}>Download the captions</a></p>
-        </details>
+        <p>{DEPTH_VIDEO.summary}</p>
+        <ExplainerWords id="decision-depth" title={DEPTH_VIDEO.title} />
       </details>
       <details className="toolkit-supporting" id="review-preparation">
         <summary>Prepare for a review</summary>

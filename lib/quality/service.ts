@@ -1,8 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { qualityDb as sql } from "./db";
-import { repairedSourceUrl } from "../kb/external-link-repairs";
-import policy from "../../data/editorial/external-link-repairs.json";
+import { SOURCE_REPAIRS, repairedSourceUrl } from "../kb/external-link-repairs";
 import sourceRegister from "../../data/editorial/external-source-register.json";
 import { checkPublicSource, sourceUrl } from "./public-source";
 import { STRUCTURAL_CHECKS, EXACT_DUPLICATES, SEMANTIC_DUPLICATES } from "./checks";
@@ -48,7 +47,7 @@ export async function runQualityChecks(trigger: string, force=false) {
     await db`update quality_settings set semantic_cursor=${cursor.id??'0'} where id=true and lease_token=${lease.lease_token}`;
     // Seed maintained sources plus catalog source fields. A URL being registered does not certify it as current.
     const catalog=await db<Array<{id:string;source_url:string}>>`select id,source_url from resources where status='published' and source_url like 'http%' order by id limit 12000`;
-    const targets=new Map<string,string|null>(policy.redirects.map(x=>[x.to,null]));
+    const targets=new Map<string,string|null>(SOURCE_REPAIRS.map(x=>[x.to,null]));
     for(const raw of sourceRegister){const href=repairedSourceUrl(raw);if(href)targets.set(href,null);}
     for(const row of catalog) {const href=repairedSourceUrl(row.source_url);if(href)targets.set(href,row.id);}
     const normalized=new Map<string,string|null>();

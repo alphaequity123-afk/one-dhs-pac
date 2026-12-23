@@ -1,11 +1,18 @@
+import { byUnit, currentUnit } from "../unit.ts";
+import { MENU } from "../menu.ts";
+
+/** "One DSD" or "One DHS". One shared set of compact pages; what differs between the two is chosen by byUnit below. */
+const { short, calendar } = currentUnit();
+
 /** Exact paths only. Existing query-driven, administrative, and detail routes stay with the full application. */
 export const paths = {
   home: "/",
   work: "/work",
-  // Keep the division's legacy /areas redirect to Begin with equity intact.
-  areas: "/across-dhs",
-  start: "/start",
-  communities: "/minnesota-communities",
+  ...byUnit({
+    // Keep the division's legacy /areas redirect to Begin with equity intact.
+    dsd: { areas: "/across-dhs", start: "/start", communities: "/minnesota-communities" },
+    dhs: { communities: "/community-briefs", areas: "/areas", start: "/start" },
+  }),
   leadership: "/learn/leadership",
   learn: "/learn",
   workplace: "/one-dsd/workplace",
@@ -19,37 +26,45 @@ export type View = keyof typeof paths;
 export const views = Object.keys(paths) as View[];
 export const viewOf = (path: string) =>
   views.find((key) => paths[key] === path);
-export const navigation: [View, string][] = [
-  ["home", "Home"], ["learn", "Learn"], ["practice", "Practice"], ["work", "Act"],
-  ["areas", "Across DHS"], ["leadership", "Leadership"], ["workplace", "Workplace"],
-  ["communities", "Communities"], ["topics", "Topics A–Z"],
-];
-export const recordings = [
+/** The main menu, shared with the rest of the application (lib/menu.ts). */
+export const navigation: [View, string][] = MENU.map(([key, label]) => [key, label]);
+export const recordings: readonly (readonly [label: string, href: string])[] = [
+  // Only One DHS's guide has the demonstration videos.
+  ...byUnit<[string, string][]>({ dsd: [], dhs: [["Watch the step-by-step demonstrations", "/user-guide#demonstrations-title"]] }),
   ["Audio library and podcasts", "/audio-library"],
-  ["Assertive communication", "/trainings/assertive-communication"],
-  ["Cultural humility", "/trainings/cultural-humility"],
-  ["Psychological safety", "/trainings/psychological-safety"],
-  ["Leadership video courses", "/learn/leadership?full=1#style-courses"],
-  ["Equity in practice", "/learn/equity-in-practice"],
-  [
-    "Equity Analysis Toolkit worked example",
-    "/learn/equity-toolkit/practice#worked-example",
-  ],
-] as const;
+  ["Leadership conversations", "/audio-library#leadership-audio"],
+  ["Course conversations", "/audio-library#course-conversations"],
+];
 
 export const agencyDirectory = "https://dhs.peopleaccessculture.com/areas";
+/** The directory of DHS areas: One DSD's page opens the detailed pages on One DHS, which has them itself. */
+export const areaPages = byUnit({ dsd: agencyDirectory, dhs: paths.areas });
 
-export const reference = [
+export const reference: readonly (readonly [label: string, href: string])[] = [
   ["Begin with equity", paths.start],
-  ["Tools for your work", "/learn/tools"],
-  ["Read the One DSD tour", "/walkthrough"],
+  ...byUnit<[string, string][]>({
+    dsd: [
+      ["Tools for your work", "/learn/tools"],
+      ["Read the One DSD tour", "/walkthrough"],
+    ],
+    dhs: [],
+  }),
   ["Understanding into Action", "/understanding-into-action"],
   ["Equity-centered practice", "/equity-centered-practice"],
   ["Equity Analysis Toolkit", "/learn/equity-toolkit"],
   ["Program introduction", "/program-introduction"],
-  ["Program charter", "/program-foundation"],
+  ...byUnit<[string, string][]>({
+    dsd: [["Program charter", "/program-foundation"]],
+    dhs: [
+      ["DHS Equity Policy", "/r/department-of-human-services-equity-policy-policy-summary"],
+      ["Minnesota communities collection", "/library?collection=minnesota-communities"],
+      ["Approaches to equity and their impact", "/approaches-and-impact"],
+      ["Tools for your work", "/learn/tools"],
+      ["Disability Services Division", "/areas/dsd"],
+    ],
+  }),
   ["Culture Navigator", "/culture-navigator"],
-  ["Culture Calendar", "/calendar"],
+  [calendar, "/calendar"],
   ["Glossary", "/glossary"],
   ["Audio library", "/audio-library"],
   ["Research and evidence", "/research-and-evidence"],
@@ -59,7 +74,7 @@ export const reference = [
   ["Accessibility", "/accessibility"],
   ["Support", "/support"],
   ["Site map", "/site-map"],
-] as const;
+];
 type Card = [title: string, description: string, href: string, image: string];
 type Hub = {
   title: string;
@@ -79,13 +94,18 @@ const hiringWay: [string, string] = ["Hiring, welcome and belonging", "/learn/hi
 const contractsWay: [string, string] = ["Contracts and grants", "/work/contracts-and-grants"];
 const amplify: Card = [
   "Amplify Equity",
-  "Explore employee engagement through gatherings, mentoring and Inside DSD.",
+  byUnit({
+    dsd: "Explore employee engagement through gatherings, mentoring and Inside DSD.",
+    dhs: "Join a gathering or find a mentor.",
+  }),
   paths.amplify,
   "learn",
 ];
 const workplace: Card = [
-  "Your workplace",
-  "Build trust and work through concerns.",
+  ...byUnit<[string, string]>({
+    dsd: ["Your workplace", "Build trust and work through concerns."],
+    dhs: ["One DSD Workplace", "Explore the division’s workplace resources."],
+  }),
   paths.workplace,
   "lead",
 ];
@@ -103,7 +123,10 @@ const library: Card = [
 ];
 const inside: Card = [
   "Inside DSD",
-  "Read stories and share ideas in Amplify Equity.",
+  byUnit({
+    dsd: "Read stories and share ideas in Amplify Equity.",
+    dhs: "Share an idea or celebrate progress across teams.",
+  }),
   paths.inside,
   "team",
 ];
@@ -126,9 +149,10 @@ const discussion: Card = [
   "group",
 ];
 const tools: Card = [
-  "Practice guides",
-  "Work through decisions in disability services.",
-  "/practice/disability",
+  ...byUnit<[string, string, string]>({
+    dsd: ["Practice guides", "Work through decisions in disability services.", "/practice/disability"],
+    dhs: ["Tools for your work", "Plan a conversation, review a policy or design a service.", "/learn/tools"],
+  }),
   "meeting",
 ];
 const principles: Card = [
@@ -143,24 +167,28 @@ export const hubs: Record<View, Hub> = {
     title: "Inside DSD",
     section: "Amplify Equity",
     image: "team",
-    lead: "Stories, ideas and connections from across our division. Share a win or suggest a change to help your team.",
+    lead: "Stories, ideas and connections from " + byUnit({ dsd: "across our division", dhs: "the Disability Services Division" }) + ". Share a win or suggest a change to help your team.",
     action: ["Share an idea", "#idea"],
     group: "Explore Inside DSD",
     cards: [amplify, workplace, practice, library],
   },
   home: {
     title: "People, Access and Culture",
-    section: "One DSD",
+    section: short,
     image: "team",
     lead: "A place to learn, practice and act. Find practical ways to bring equity into your work with colleagues and the Minnesotans you serve.",
     action: ["Find help by task", "#tasks"],
     group: "What’s here for you",
-    // Owner, 2026-12-21: Minnesota Communities and the featured item sit with the other cards. Across DHS stays in the
-    // main menu; Begin with equity joins the featured rotation (lib/essentials/featured.ts).
+    // Owner, 2026-12-21, One DSD: Minnesota Communities and the featured item sit with the other cards. Across DHS stays
+    // in the main menu; Begin with equity joins the featured rotation (lib/essentials/featured.ts).
     cards: [
       ["Your work", "Find practical tools for your role.", paths.work, "plan"],
+      ...byUnit<Card[]>({ dsd: [], dhs: [["Across DHS", "Explore administrations and offices.", paths.areas, "research"]] }),
       ["Learn", "Choose a course or learning pathway.", paths.learn, "learn"],
-      ["Minnesota Communities", "Meet the community briefs, starting with a short film.", paths.communities + "#welcome", "community"],
+      byUnit<Card>({
+        dsd: ["Minnesota Communities", "Meet the community briefs, starting with a short guide.", paths.communities + "#welcome", "community"],
+        dhs: ["Begin with equity", "See how five values guide decisions.", paths.start, "meeting"],
+      }),
     ],
   },
   areas: {
@@ -178,28 +206,30 @@ export const hubs: Record<View, Hub> = {
         "learn",
       ],
       [
-        "Disability Services Division",
-        "Find division resources in One DHS.",
-        agencyDirectory + "/dsd",
+        ...byUnit<[string, string]>({
+          dsd: ["Disability Services Division", "Find division resources. Opens One DHS."],
+          dhs: ["The DSD example", "Explore the Disability Services Division."],
+        }),
+        areaPages + "/dsd",
         "team",
       ],
       [
         "Office of Indian Policy",
-        "Find guidance on relations with Tribal Nations.",
-        agencyDirectory + "/indian-policy",
+        "Find guidance on relations with Tribal Nations." + byUnit({ dsd: " Opens One DHS.", dhs: "" }),
+        areaPages + "/indian-policy",
         "conversation",
       ],
       [
         "Equity and Inclusion",
-        "Find policy and practice resources.",
-        agencyDirectory + "/equity-inclusion",
+        "Find policy and practice resources." + byUnit({ dsd: " Opens One DHS.", dhs: "" }),
+        areaPages + "/equity-inclusion",
         "plan",
       ],
     ],
   },
   start: {
     title: "Begin with equity",
-    section: "One DSD",
+    section: short,
     image: "meeting",
     lead: "If an online form doesn’t work with someone’s assistive technology, the opportunity is still out of reach. What would make the next step usable?",
     action: ["Explore the five values", "#values"],
@@ -218,14 +248,14 @@ export const hubs: Record<View, Hub> = {
   },
   work: {
     title: "Your work",
-    section: "One DSD",
+    section: short,
     image: "plan",
     lead: "Choose a role or a decision. Find a practical step you can take and a way to check whether it helped.",
     action: ["Choose a role", "#roles"],
     group: "Tools for everyday decisions",
     cards: [
       [
-        "New to DSD",
+        byUnit({ dsd: "New to DSD", dhs: "New to DHS" }),
         "Find your way through your first weeks.",
         "/onboarding",
         "team",
@@ -255,13 +285,15 @@ export const hubs: Record<View, Hub> = {
       [
         "Learn by task",
         "Start with a decision, meeting or conversation.",
-        "/learn?view=task",
+        byUnit({ dsd: "/learn?view=task", dhs: "/learn?view=task#tasks" }),
         "plan",
       ],
       [
         "Disability and access",
-        "Explore disability rights, inclusion and communication.",
-        "/learn/collections/disability-access",
+        ...byUnit<[string, string]>({
+          dsd: ["Explore disability rights, inclusion and communication.", "/learn/collections/disability-access"],
+          dhs: ["Make meetings and information accessible.", "/learn?task=communicate-accessibly"],
+        }),
         "lead",
       ],
       [
@@ -274,7 +306,7 @@ export const hubs: Record<View, Hub> = {
   },
   leadership: {
     title: "Leadership",
-    section: "One DSD",
+    section: short,
     image: "lead",
     lead: "See how different ways of leading affect your team. Choose a situation to practice or a discussion to lead.",
     action: [
@@ -306,10 +338,13 @@ export const hubs: Record<View, Hub> = {
     waysIn: [hiringWay, contractsWay],
   },
   workplace: {
-    title: "Your workplace",
-    section: "One DSD",
+    title: byUnit({ dsd: "Your workplace", dhs: "One DSD Workplace" }),
+    section: short,
     image: "group",
-    lead: "Make it easier to speak up, take part and work together. Start with a situation you recognize.",
+    lead: byUnit({
+      dsd: "Make it easier to speak up, take part and work together. Start with a situation you recognize.",
+      dhs: "Explore examples from the Disability Services Division. Consider how a team in your area could improve participation, trust and follow-through.",
+    }),
     action: ["Practice a decision", paths.practice],
     group: "Work together",
     cards: [
@@ -334,7 +369,10 @@ export const hubs: Record<View, Hub> = {
     title: "Amplify Equity",
     section: "One DSD Workplace",
     image: "meeting",
-    lead: "Amplify Equity is One DSD’s employee engagement space. Share an idea in Inside DSD, join a gathering or find a mentor.",
+    lead: byUnit({
+      dsd: "Amplify Equity is One DSD’s employee engagement space. Share an idea in Inside DSD, join a gathering or find a mentor.",
+      dhs: "Connect with colleagues, share an idea and learn from each other. Take part in the ways that work for you.",
+    }),
     action: ["Visit Inside DSD", paths.inside],
     group: "Ways to take part",
     cards: [
@@ -361,7 +399,7 @@ export const hubs: Record<View, Hub> = {
   },
   library: {
     title: "The Library",
-    section: "One DSD",
+    section: short,
     image: "research",
     lead: "Look up a source, listen to a recording or find a practical guide. Check the original source before acting on a policy.",
     action: ["Search the Library", "#library-search"],
@@ -429,7 +467,7 @@ export const hubs: Record<View, Hub> = {
   },
   topics: {
     title: "Topics A–Z",
-    section: "One DSD",
+    section: short,
     image: "board",
     lead: "Find a topic by name or keyword. Each topic connects to its readings, tools and courses.",
     action: ["Browse topics", "#directory"],

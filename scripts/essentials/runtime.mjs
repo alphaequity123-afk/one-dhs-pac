@@ -11,6 +11,8 @@ import {
 } from "node:fs";
 import { join, relative } from "node:path";
 
+import { unitId } from "../../lib/unit.ts";
+import { stagePublic } from "../units/public.mjs";
 import { verifyMedia } from "./preserve.mjs";
 
 const target = "output/runtime";
@@ -53,11 +55,12 @@ for (const path of [
 for (const pkg of ["ws", "postgres", "zod"]) stage("node_modules/" + pkg);
 for (const path of [".next", "server.js", "node_modules", "package.json"])
   stage(join(standalone, path));
-stage("public", join(standalone, "public"));
+// Only the files this application serves (PAC_UNIT; scripts/units/public.mjs).
+stagePublic(join(target, standalone, "public"));
 symlinkSync("../../data", join(target, standalone, "data"), "dir");
 symlinkSync(".next/standalone/public", join(target, "public"), "dir");
 
-verifyMedia(target);
+verifyMedia(target, unitId());
 
 function sizeOf(dir) {
   return readdirSync(dir, { withFileTypes: true }).reduce((sum, ent) => {

@@ -16,13 +16,13 @@
 .step p { margin: 0 0 .4rem; }
 .capability { font-size: .9rem; color: #4b5563; }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0; padding: 0; list-style: none; }
-.note { background: #eef3f9; border-left: 4px solid #1f4e79; padding: .75rem 1rem; margin: 1rem 0; }
+.note { background: #fff; border-left: 4px solid #1f4e79; padding: .75rem 1rem; margin: 1rem 0; }
 .grid { display: grid; gap: 1.75rem; grid-template-columns: minmax(0, 1fr); }
 .card { border: 1px solid #d6dbe4; border-radius: .5rem; padding: 1rem; background: #fff; }
 .card h3 { margin: 0 0 .25rem; font-size: 1.1rem; font-weight: 600; }
 .meta { font-size: .85rem; color: #4b5563; }
 .chip { display: inline-block; border: 1px solid #1f4e79; color: #1f4e79; border-radius: .25rem; padding: 0 .4rem; font-size: .8rem; margin: 0 .3rem .3rem 0; }
-.rel { background: #eef3f9; border-left: 3px solid #1f4e79; padding: .5rem .75rem; margin: .5rem 0; }
+.rel { background: #fff; border-left: 3px solid #1f4e79; padding: .5rem .75rem; margin: .5rem 0; }
 .filters { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin: 1rem 0; }
 .filters label { display: flex; flex-direction: column; font-size: .9rem; font-weight: 600; gap: .25rem; }
 .filters select, .filters input { min-height: 2.75rem; border: 1px solid #9aa3b2; border-radius: .25rem; padding: .25rem .5rem; font: inherit; }

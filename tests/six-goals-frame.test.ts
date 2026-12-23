@@ -49,13 +49,14 @@ describe("the landing band: what we're working toward together", () => {
     expect(home.match(/class="tile section-tile"/g)?.length).toBe(8);
   });
 
-  it("shows six plain rows with the exact goal titles, each linking to its anchor on the goals page", () => {
-    const rows = [...band.matchAll(/<li><a href="([^"]+)">([^<]+)<\/a><p>([^<]+)<\/p><\/li>/g)];
+  it("shows six plain rows with the exact goal titles, each linking to its anchor, with its line behind a plus sign", () => {
+    const rows = [...band.matchAll(/<li class="link-detail"><a href="([^"]+)">([^<]+)<\/a><details><summary><span class="visually-hidden">More about ([^<]+)<\/span><\/summary><p>([^<]+)<\/p><\/details><\/li>/g)];
     expect(rows).toHaveLength(6);
     goalModel.goals.forEach((goal, i) => {
       expect(rows[i][1]).toBe(`${GOALS_PAGE}#${goal.id}`);
       expect(rows[i][2]).toBe(esc(goal.title));
-      expect(rows[i][3].length).toBeGreaterThan(20);
+      expect(rows[i][3]).toBe(rows[i][2]);
+      expect(rows[i][4].length).toBeGreaterThan(20);
     });
     expect(band).toContain(`<a href="${GOALS_PAGE}">See the six goals and the work plan</a>`);
     expect(band).not.toMatch(/<img/);

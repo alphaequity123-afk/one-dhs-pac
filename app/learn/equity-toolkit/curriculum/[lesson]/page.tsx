@@ -1,11 +1,8 @@
 import { notFound } from "next/navigation";
 import EquityDecisionsCurriculum from "@/components/equity-toolkit/everyday-decisions";
 import { ResourceDownloads } from "@/components/resource-downloads";
-import data from "@/data/equity-toolkit/everyday-decisions.json";
-import type { Curriculum } from "@/lib/equity-toolkit/everyday-decisions";
+import { curriculum } from "@/lib/equity-toolkit/everyday-decisions";
 import "@/components/equity-toolkit/equity-toolkit.css";
-
-const curriculum = data as unknown as Curriculum;
 
 export function generateStaticParams() { return curriculum.modules.map(module => ({ lesson: module.id })); }
 

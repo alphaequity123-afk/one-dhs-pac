@@ -1,0 +1,188 @@
+/*
+ * The older application's style sheet for its single-file pages (its public/standalone-shell.css, copied unchanged
+ * below the import). This copy answers before the older one, so those pages take this copy's look from
+ * dhs-style/standalone.css. Everything they show and do is still the older application's own.
+ */
+@import url("/dhs-style/standalone.css");
+
+.dsd-utilities .dsd-tool-button,
+.dsd-header .dsd-utilities a.dsd-tool-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid #b9cddd;
+  border-radius: 99px;
+  background: transparent;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dsd-utilities .dsd-tool-button:hover,
+.dsd-utilities .dsd-tool-button[aria-expanded="true"] {
+  background: #fff;
+  color: #003865;
+}
+
+.dsd-tool-panel {
+  background: #fff;
+  color: #183247;
+  border-bottom: 1px solid #b9cddd;
+  padding-block: 16px 20px;
+}
+
+.dsd-tool-panel > .dsd-shell { max-width: 960px; }
+.dsd-tool-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.dsd-tool-heading h2 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+.dsd-tool-heading button { min-height: 44px; padding-inline: 8px; text-decoration: underline; cursor: pointer; }
+.dsd-tool-panel[data-compose="true"] .ask-box.ask-box textarea.ask-box-input {
+  min-height: clamp(7rem, 45dvh, 24rem);
+  max-height: 55vh;
+}
+.dsd-tool-panel .site-search { max-width: none; }
+.dsd-tool-panel .site-search button { background: #003865; color: #fff; }
+.dsd-tool-panel .site-search button:hover { background: #174d73; }
+.dsd-calm .dsd-header .dsd-tool-panel :is(a[href],button,input):focus-visible {
+  outline: 3px solid #003865;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+@media (max-width: 600px) {
+  .dsd-header .dsd-brand-row { column-gap: 10px; }
+  .dsd-header .dsd-utilities { gap: 8px; }
+  .dsd-utilities .dsd-tool-button,
+  .dsd-header .dsd-utilities a.dsd-tool-link { padding-inline: 9px; }
+}
+
+@media print { .dsd-tool-panel { display: none; } }
+.dsd-calm .dsd-header .dsd-shell {
+  width: calc(100% - 40px);
+  max-width: 1000px;
+}
+.dsd-calm .dsd-header .dsd-brand-row {
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 110px;
+  padding-block: 20px;
+}
+.dsd-calm .dsd-header .dsd-brand {
+  flex-direction: row;
+  align-items: center;
+  min-width: 0;
+}
+.dsd-header .dsd-utilities { flex: none; gap: 8px; margin-inline-start: auto; }
+.dsd-calm .dsd-header .dsd-menu { margin: 0; border: 1px solid #b9cddd; border-radius: 99px; }
+.dsd-calm .dsd-header .dsd-nav a.dsd-mobile-utility { display: block; }
+.dsd-calm .dsd-header .dsd-nav > div { flex-wrap: wrap; }
+@media (max-width: 899px) {
+  .dsd-calm .dsd-header .dsd-menu { display: block; }
+  .dsd-calm .dsd-header .dsd-nav:not(.is-open) { display: none; }
+  .dsd-calm .dsd-header .dsd-brand-row { min-height: 90px; padding-block: 14px; }
+  .dsd-calm .dsd-header .dsd-brand { gap: 12px; }
+  .dsd-calm .dsd-header .dsd-brand > img { width: 132px; flex: none; }
+}
+@media print { .dsd-calm .dsd-header .dsd-menu { display: none; } }
+@media (max-width: 560px) {
+  .dsd-calm .dsd-header .dsd-shell { width: calc(100% - 24px); }
+  .dsd-calm .dsd-header .dsd-brand-row { gap: 8px; }
+  .dsd-calm .dsd-header .dsd-brand > img { width: clamp(50px, 18vw, 82px); padding: 5px; }
+  .dsd-calm .dsd-header .dsd-brand { gap: 6px; }
+  .dsd-calm .dsd-header .dsd-brand > span { padding-inline-start: 6px; }
+  .dsd-calm .dsd-header .dsd-brand strong { font-size: clamp(.9rem, 3.5vw, 1.2rem); }
+  .dsd-calm .dsd-header .dsd-brand span span { font-size: .7rem; margin-top: 2px; }
+  .dsd-calm .dsd-header .dsd-utilities { gap: 4px; }
+  .dsd-calm .dsd-header .dsd-menu { padding-inline: 7px; }
+}
+
+.dsd-tool-panel[hidden]{display:none!important}.standalone-frame iframe{display:block;width:100%;height:55vh;min-height:330px;border:0;background:#fff}.dsd-tool-heading button{color:#003865;border:0;background:transparent;font:inherit}.dsd-calm .dsd-header{position:static}.dsd-calm .dsd-header *{box-sizing:border-box}.dsd-calm .dsd-utilities button{font:inherit}.dsd-calm .dsd-brand strong{font-weight:600}.dsd-calm .dsd-brand-row{max-width:1000px}.dsd-calm .dsd-header .dsd-nav > div{max-width:1000px}.standalone-topic[hidden]{display:none}.standalone-topic{max-width:52rem;margin:2.5rem auto}.standalone-contents{margin:2rem 0;border-block:1px solid #a9bbce;padding:1rem}.standalone-contents summary{cursor:pointer;min-height:44px}.standalone-contents button,.standalone-topic-pager button{min-height:44px;background:transparent;color:#003865;border:0;text-decoration:underline;font:inherit;cursor:pointer;padding:.6rem}.standalone-contents ol{padding-left:1.3rem}.standalone-topic-pager{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid #a9bbce;margin-block:2rem}.standalone-topic-pager button:disabled{color:#687785;text-decoration:none;cursor:default}.standalone-topic h2{border-top:2px solid #a9bbce;padding-top:1rem}@media(max-width:700px){body[data-page-purpose] main .grid2,body[data-page-purpose] main .grid3{grid-template-columns:minmax(0,1fr)}body[data-page-purpose] main .wrap{padding-inline:0}}@media print{.standalone-topic[hidden]{display:block}.standalone-contents,.standalone-topic-pager{display:none}}
+
+
+/* Match the shared program typography in standalone courses and tools. */
+@font-face { font-family: "Google Sans Flex"; font-style: normal; font-display: swap; font-weight: 100 1000; src: url("/fonts/google-sans-flex/google-sans-flex-latin-opsz-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Google Sans Flex"; font-style: normal; font-display: swap; font-weight: 100 1000; src: url("/fonts/google-sans-flex/google-sans-flex-latin-ext-opsz-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+html body[data-page-purpose] { font-family: "Google Sans Flex", Aptos, "Segoe UI", system-ui, sans-serif; font-optical-sizing: auto; letter-spacing: 0; }
+html body[data-page-purpose] :is(button, input, select, textarea) { font-family: inherit; }
+
+html body[data-page-purpose] { --sans: "Google Sans Flex", Aptos, "Segoe UI", system-ui, sans-serif; --default-font-family: var(--sans); }
+
+/* ---------- Typography on every page (owner, 2026-11-29, non-negotiable) ----------
+   Reference: One_DSD_Everyday_Bias_Manual.html. Google Sans Flex everywhere; general text 16px with 1.55 line height,
+   paragraph spacing .8rem above and 1.2rem below, lines up to about 84 characters; the line under a title about 19px at 1.5;
+   bold navy headings with tight line height. Buttons, labels, tags, small print and headings inside cards keep their own
+   sizes (common sense). Id-weighted so it wins over older page styles in every part of both applications. */
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5),
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(button, input, select, textarea) {
+  font-family: "Google Sans Flex", "Segoe UI", system-ui, sans-serif !important;
+  letter-spacing: 0; font-optical-sizing: auto;
+}
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) { font-size: 16px; line-height: 1.5; }
+
+/* General text. */
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) :is(p, li, dd, dt, td, th, blockquote, figcaption):not(:is(header, nav, footer, button, .button, [role="button"], small, code, pre, label) *):not([class*="meta"], [class*="eyebrow"], [class*="kicker"], [class*="pill"], [class*="tag"], [class*="badge"], [class*="chip"], .crumbs, small) {
+  font-size: 1rem !important; line-height: 1.55 !important; letter-spacing: 0 !important;
+}
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) p:not(:is(header, nav, footer, button, .button, [role="button"], [class*="card"], [class*="tile"], li, td, th) *):not([class*="meta"], [class*="eyebrow"], [class*="kicker"], .crumbs) {
+  margin-top: .8rem; margin-bottom: 1.2rem; max-width: 84ch;
+}
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) :is(ul, ol):not(nav *) > li { margin-block: .45rem; }
+
+/* The line under a title. */
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic)
+  :is(h1 + p:not(.article-meta, .crumbs, [class*="meta"]), .article-lede, .planner-lede, .equity-lede, .community-opening, .lede-text, .lead, .lede, .page-intro .wrap > p.text-lg, .pac-band p) {
+  font-size: 1.18rem !important; line-height: 1.5 !important;
+}
+
+/* Headings: bold navy, tight line height. Headings inside cards, tiles and list items keep their sizes. */
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) :is(h1, h2, h3) {
+  font-weight: 700 !important; letter-spacing: 0 !important;
+}
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) h1 {
+  font-size: clamp(2rem, 3.3vw, 2.97rem) !important; line-height: 1.1 !important; margin-bottom: 20px !important;
+}
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) h2:not(:is([class*="card"], [class*="tile"], li, header) *) {
+  font-size: clamp(1.6rem, 2.2vw, 2rem) !important; line-height: 1.14 !important;
+}
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) h3:not(:is([class*="card"], [class*="tile"], li) *) {
+  font-size: 1.3rem !important; line-height: 1.2 !important; margin-top: 18px;
+}
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) :is(h2, h3):is([class*="card"] *, [class*="tile"] *, li *) {
+  line-height: 1.2 !important;
+}
+
+/* ---------- Premium sheen on every page; refined titles (owner, 2026-11-29) ----------
+   The satin approved on 2026-11-22, restored on every page in both applications (it had been covered by the
+   white-page rule). Page containers let it show through; cards keep the subtle 3D finish. Titles stay Google Sans Flex,
+   one step lighter (semibold) for a more refined, polished look. */
+:root {
+  --sheen-face: #fff;
+  --sheen-line: rgba(205, 217, 229, .9);
+  --sheen-shadow: 0 1px 0 rgba(255,255,255,.95) inset, 0 -1px 0 rgba(11,42,74,.04) inset, 0 1px 2px rgba(11,42,74,.06), 0 4px 8px -2px rgba(11,42,74,.07), 0 18px 36px -18px rgba(11,42,74,.28);
+  --sheen-satin: #fff;
+}
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) {
+  background-color: #fff !important; background-image: var(--sheen-satin) !important; background-attachment: fixed !important;
+}
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, main > div, .internal-page, .editable-surface-region, .community-editorial, .page-intro, .dsd-home, .shell, .leadership-shell, .article-layout, .reading, .standalone-topic) {
+  background-color: transparent !important; background-image: none !important;
+}
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) main :is(header, .page-intro):has(h1) { background: transparent !important; }
+
+/* Cards and panels: satin face, soft edge, subtle depth. */
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) main :is(.card, .panel, .reading-panel, details, .list, .action-list, .notice:not(.notice--warn):not(.notice--stop), [class*="card"]:not([class*="cards"]):is(section, article, li, div, a), [class*="tile"]:not([class*="tiles"]):is(li, a, article, div), form[class*="search"], .learning-search, .discovery-controls, .equity-bar, .style-podcast) {
+  background: var(--sheen-face) !important; border-color: var(--sheen-line) !important; box-shadow: var(--sheen-shadow) !important;
+}
+
+/* Refined titles: Google Sans Flex, semibold. */
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(h1, h2, h3) { font-family: "Google Sans Flex", "Segoe UI", system-ui, sans-serif !important; }
+html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], article, .standalone-topic) :is(h1, h2, h3) { font-weight: 600 !important; }
+
+@media print {
+  html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) { background: #fff !important; }
+}
+@media (forced-colors: active) {
+  html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) { background-image: none !important; }
+}

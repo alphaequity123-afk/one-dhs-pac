@@ -25,7 +25,7 @@ import { Unavailable } from "@/components/unavailable";
 import { MediaFailure } from "@/components/media-failure";
 import { CoursePodcast } from "@/components/course-podcast";
 import { LessonPractice } from "@/components/lesson-practice";
-import { LessonVideo } from "@/components/lesson-video";
+import { LessonConversation } from "@/components/lesson-conversation";
 import { lessonVideo } from "@/lib/rise/videos";
 import { findAddedCourse } from "@/lib/kb/added-courses";
 import { AddedCourseView } from "@/components/added-course";
@@ -46,6 +46,8 @@ import { ReadingDepth } from "@/components/reading-depth";
 import { readingVersions } from "@/lib/depth/versions";
 import { withoutResearchNotes } from "@/lib/kb/research-notes";
 import { withoutRetiredLabels } from "@/lib/kb/retired-labels";
+import { NextSteps } from "@/components/next-steps";
+import { CourseChoice } from "@/components/course-choice";
 import { hcbsPageHref } from "@/lib/hcbs/pages";
 import { applicationHref } from "@/lib/ask/application-evidence";
 
@@ -138,7 +140,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       items.push(child);
       groups.set(label, items);
     }
-    return <div className="shell">
+    return <div className="shell" data-cultural-brief="">
       <p className="crumbs"><Link href="/library?collection=minnesota-communities">Minnesota Communities</Link></p>
       <h1>{resource.title}</h1>
       <BriefIntroduction slug={resource.slug} title={resource.title} />
@@ -168,17 +170,21 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       <WhereThisFits place="community-brief" />
     </div>;
   }
-  return <div className="shell">
+  return <div className="shell" data-cultural-brief={community ? "" : undefined}>
     <p className="crumbs">
       {resource.collection_id ? <Link href={resource.collection_id === "courses" ? "/learn" : `/library?collection=${resource.collection_id}`}>{resource.collection_title}</Link> : null}
       {resource.parent_slug ? <> › <Link href={`/r/${resource.parent_slug}${sequenceQuery}`}>{resource.parent_title}</Link></> : null}
     </p>
     <PageBand title={resource.title} lead={intro.lead.trim() === resource.title.trim() ? "" : intro.lead} image={hero?.src ?? null}>{intro.rest ? <p className="reading">{intro.rest}</p> : null}</PageBand>
+    {community ? null : <NextSteps slug={resource.slug} />}
+    <CourseChoice slug={resource.slug} />
     {resource.kind === "course" ? <CoursePodcast slug={resource.slug} title={resource.title} /> : null}
     {resource.slug === "dc-t23-writing-a-team-agreement" && <AgreementSlips unit={currentUnit().id} />}
     {resource.slug === "dc-t14-welcoming-new-team-members" && <NewcomerConversations unit={currentUnit().id} />}
     {resource.parent_slug === "dc-t14-welcoming-new-team-members" && <p><Link href={`/r/dc-t14-welcoming-new-team-members${sequenceQuery}#newcomer-conversations`}>Use the newcomer conversations guide</Link></p>}
     {community && !resource.parent_slug ? <BriefIntroduction slug={resource.slug} title={resource.title} /> : null}
+    {/* A community brief introduces the community before it lists whom to contact. */}
+    {community ? <NextSteps slug={resource.slug} /> : null}
     {engagementContext}
     {learningContext}
     {pills}
@@ -188,7 +194,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     {resource.slug === 'stay-and-exit-interviews--practice-conversation' ? <figure><figcaption>Listen to the practice opening</figcaption><MediaFailure message="This recording could not be loaded. Its words are on this page."><audio controls preload="none" src="/audio/learning-examples/stay-opening.wav?v=1ba79dbcfc0c" aria-label="The practice opening">Your browser cannot play this recording.</audio></MediaFailure></figure> : null}
     {resource.legacy_id?.startsWith('manual-companion:') ? <p><Link href={`/practice/manual-companion?section=manual&page=${encodeURIComponent(resource.legacy_id.slice('manual-companion:'.length))}`}>Open this job aid in the Practice Companion</Link></p> : null}
     <ResourceSources references={resourceReferences(resource)} />
-    {resource.kind === "lesson" && video ? <LessonVideo video={video} title={resource.title} /> : null}
+    {resource.kind === "lesson" && video ? <LessonConversation lesson={video} title={resource.title} /> : null}
     {riseLesson ? <RiseLessonView key={resource.slug} course={riseLesson.nav} lessonId={riseLesson.lessonId} blocks={riseLesson.blocks} sources={riseLesson.sources} links={sourceLinks} format={riseLesson.format} /> : null}
     {resource.kind === "lesson" ? <LessonPractice legacyHref={resource.legacy_href} /> : null}
     {community ? <BriefPractice slug={resource.parent_slug?.startsWith("community-") ? resource.parent_slug : resource.slug} title={resource.title} />
@@ -197,7 +203,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
         : null}
     {riseCourse ? <RiseCourseOverview course={riseCourse} /> : children.length ? <>
       <h2>{resource.kind === "course" ? "Lessons" : "In this resource"}</h2>
-      <ol className="list" style={{ listStyle: "decimal", paddingLeft: "2.75rem" }}>{children.map(child => <li key={child.slug}><Link href={`/r/${child.slug}${sequenceQuery}`}><strong>{sentenceCase(child.title)}</strong></Link><p>{wholeSentences(child.summary.replace(/^\s*[-*•]\s+/, ""))}</p></li>)}</ol>
+      <ol className="list" style={{ listStyle: "decimal", paddingLeft: "2.75rem" }} {...(community ? { "data-cultural-brief": "" } : {})}>{children.map(child => { const about = wholeSentences(child.summary.replace(/^\s*[-*•]\s+/, "")); return <li key={child.slug}><Link href={`/r/${child.slug}${sequenceQuery}`}><strong>{sentenceCase(child.title)}</strong></Link>{community || !about ? <p>{about}</p> : <details><summary>About this {resource.kind === "course" ? "lesson" : "part"}</summary><p>{about}</p></details>}</li>; })}</ol>
     </> : null}
     {riseLesson ? null : paragraphs.length && resource.body.trim() !== resource.summary.trim() ? children.length ? <details className="transcript resource-context" open={Boolean(depthReading)}>
       <summary>{resource.kind === "course" ? "Read the course overview and context" : "Read the full resource and context"}</summary>

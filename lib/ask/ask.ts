@@ -28,7 +28,7 @@ import { checkedStream, type CheckedSink, type StreamedEvent } from "./checked-s
 import { APPLICATION_GUIDANCE, applicationPassage, asksAboutApplication } from "./application-evidence";
 import { WORKING_GROUP_GUIDANCE, neutralFinding, neutralPassage, neutralResult, neutralStream } from "./working-group-guard";
 import { neutralWorkingGroupName } from "@/lib/kb/working-group-wording";
-import { currentUnit } from "@/lib/unit";
+import { currentUnit, unitId } from "@/lib/unit";
 import { graphContext, relatedFor, retrieve, type RelatedResource, type RetrievedPassage } from "./retrieve";
 import { COMPETENCIES, JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { areaTitle } from "@/lib/workforce/areas";
@@ -113,7 +113,8 @@ export function noPageNote(question: string, options: { screen?: unknown; attach
 export async function ask(question: string, history: Array<{ question: string; answer: string }> = [], pageProgress?: (event: AskProgress) => void, options: AskOptions = {}): Promise<AskResult> {
   // Words shown while the answer is written pass the same working-group wording as the finished answer.
   const onProgress = neutralStream(pageProgress);
-  const frameworkAnswer = !options.attachment && !history.length ? understandingIntoActionAnswer(question) : null;
+  // One DSD answers a direct question about the framework from its approved words, without the model.
+  const frameworkAnswer = unitId() === "dsd" && !options.attachment && !history.length ? understandingIntoActionAnswer(question) : null;
   if (frameworkAnswer) {
     const started = Date.now();
     onProgress?.({ type: "text", delta: frameworkAnswer });

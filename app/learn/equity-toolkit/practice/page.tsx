@@ -23,7 +23,7 @@ export default async function ToolkitPracticePage() {
     <p className="reading">Explore an example, or work through a question of your own. Keep your analysis, useful resources, and next steps together.</p>
     <ResourceDownloads slug="dhs-equity-analysis-toolkit" title="DHS Equity Analysis Toolkit" noun="toolkit" share="/learn/equity-toolkit/practice" />
     <details className="toolkit-supporting" open>
-      <summary>Watch the worked example</summary>
+      <summary>See the worked example</summary>
       <WorkedExample library={library} />
     </details>
     <details className="toolkit-supporting" id="try-a-practice-decision">

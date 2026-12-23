@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { byUnit } from "@/lib/unit";
-import { MediaFailure } from "@/components/media-failure";
 import { ReadingPractice } from "@/components/reading-practice";
 import { READINGS_HREF, guideReading } from "@/lib/legacy-readings";
 import "../../readings.css";
@@ -14,7 +13,6 @@ const PERSPECTIVES: Array<[string, string]> = [
   ["reading-105", "Consider accessibility throughout the design, rather than as a final check."],
 ];
 
-const VIDEO = "/videos/practice/north-crossing";
 
 /** "Reading into practice", moved from the original One DSD application on 2026-12-21 (one-codebase plan, step 4). */
 export default function ServiceNoticePractice() {
@@ -32,19 +30,9 @@ export default function ServiceNoticePractice() {
         <p>The team’s question is: “Can people understand what they need to do and complete it in a way that works for them?”</p>
       </section>
       <details>
-        <summary aria-label="Watch: Can I change my appointment?">Watch</summary>
-        <p id="practice-video-help">This clip has no audio. Read the description below for the actions and example wording.</p>
-        <MediaFailure message="This video could not be loaded. Its description is below.">
-          <video aria-label="Can I change my appointment?" aria-describedby="practice-video-help" controls playsInline preload="none" poster={`${VIDEO}.jpg`} style={{ width: "100%", aspectRatio: "16 / 9" }}>
-            <source src={`${VIDEO}.mp4`} type="video/mp4" />
-            <a href={`${VIDEO}.mp4`}>Open the video</a>
-          </video>
-        </MediaFailure>
-        <details>
-          <summary>Read the video description</summary>
+        <summary>Can I change my appointment?</summary>
           <p>A person reads the North Crossing notice. “Your intake appointment is set for Tuesday at 10. Contact us if you need to change it.” She looks for a way to reschedule. The revised notice says, “Tuesday, May 18, at 10 a.m. Confirm, reschedule, or ask for language or access support. Call 651-555-0142.” She finds the number and picks up her phone.</p>
           <p>What would help you take the next step?</p>
-        </details>
       </details>
       <section aria-labelledby="perspectives-title">
         <h2 id="perspectives-title">Look at the decision from three perspectives</h2>

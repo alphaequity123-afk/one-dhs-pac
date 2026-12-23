@@ -1,5 +1,5 @@
 .library-landing { padding-bottom: 32px; }
-.library-landing .library-search { max-width: none !important; padding: 22px 24px; margin-block: 24px 32px; background: #f3f5f8; border: 1px solid #cdd7e2; border-top: 4px solid var(--blue); border-radius: 10px; }
+.library-landing .library-search { max-width: none !important; padding: 22px 24px; margin-block: 24px 32px; background: #fff; border: 1px solid #cdd7e2; border-top: 4px solid var(--blue); border-radius: 10px; }
 .library-search h2 { margin: 0 0 8px; }
 .library-search > p { margin: 0 0 16px; }
 .library-landing .library-search .ask-box { max-width: 48rem; }
@@ -12,7 +12,7 @@
 .library-collection h4 { margin: 0 0 8px; font-size: 1.1rem; line-height: 1.4; }
 .library-collection p { margin: 0 0 16px; }
 .library-collection .meta { margin-top: auto; margin-bottom: 0; }
-.library-learn { margin-top: 32px; padding: 20px 24px; background: #f3f5f8; border-left: 4px solid var(--blue); border-radius: 8px; }
+.library-learn { margin-top: 32px; padding: 20px 24px; background: #fff; border-left: 4px solid var(--blue); border-radius: 8px; }
 .library-learn h2 { margin: 0 0 8px; font-size: 1.25rem; }
 .library-learn p { margin: 0 0 10px; }
 .library-scope { margin-block: 16px 24px; }

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ResourceDownloads } from "@/components/resource-downloads";
 import { MarkComplete } from "@/components/clas-curriculum/actions";
 import { Communities } from "@/components/intercultural-curriculum/communities";
-import { InterculturalLessonVideo } from "@/components/intercultural-curriculum/lesson-media";
+import { InterculturalLessonWords } from "@/components/intercultural-curriculum/lesson-media";
 import { InterculturalDecision, InterculturalNote } from "@/components/intercultural-curriculum/practice";
 import { BASE, companionText, PROGRESS_KEY } from "@/lib/intercultural-curriculum/curriculum";
 import { communitiesFor, INTERCULTURAL, interculturalModule, lessonMedia, resourcesFor, transcriptFor } from "@/lib/intercultural-curriculum/data";
@@ -31,7 +31,7 @@ export default async function InterculturalLessonPage({ params }: { params: Prom
     <nav aria-label="Intercultural learning"><Link prefetch={false} href="/learn/intercultural">Intercultural learning</Link><a href={BASE}>Curriculum overview</a></nav>
     <header><p className="intercultural-eyebrow">SELF-DIRECTED LEARNING</p><h1>{lesson.title}</h1><p>Bring curiosity, care and practical questions to the work in front of you.</p></header>
     <p>Part {index + 1} of {modules.length}</p>
-    {media && <InterculturalLessonVideo id={lesson.id} title={lesson.title} media={media} transcript={transcriptFor(lesson.id)} />}
+    {media && <InterculturalLessonWords title={lesson.title} transcript={transcriptFor(lesson.id)} />}
     <details><summary>Download or share this lesson</summary>
       <ResourceDownloads slug={`intercultural-curriculum-${lesson.id}`} title={lesson.title} noun="lesson" download={`/api/downloads/page?path=${encodeURIComponent(path)}`} share={path} />
     </details>

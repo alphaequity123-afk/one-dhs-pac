@@ -21,6 +21,9 @@ function buildCommit(): string {
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // A page or handler only One DSD has is named page.dsd.tsx or route.dsd.ts. One DHS is built without those endings,
+  // so its address does not exist there at all (docs/ONE-CODEBASE.md, section 7).
+  pageExtensions: ["tsx", "ts", "jsx", "js", ...(unitId(process.env.PAC_UNIT) === "dsd" ? ["dsd.tsx", "dsd.ts"] : [])],
   ...(process.env.NODE_ENV === "development" ? { allowedDevOrigins: ["127.0.0.1"] } : {}),
   experimental: { proxyTimeout: 300_000 },
   poweredByHeader: false,

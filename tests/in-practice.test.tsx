@@ -24,9 +24,10 @@ for (const [slug, story] of Object.entries(cases)) {
     expect(html).toContain(story.name);
     expect(html).toMatch(/Learn.*Practice.*Act.*Reflect/s);
     expect(html).not.toContain("undefined");
-    const cast: Record<string,string> = { Brian:"C1", LaToya:"C2", Kelly:"C3", John:"C4", Noor:"C8" };
-    const image = story.face < 36 ? "cast.webp" : story.face === 36 ? "denise.webp" : cast[story.name] + ".upscaled-4k.webp";
-    expect(html).toContain(image);
+    // Photographs stay; the standing figures are gone, so those people show an initial (owner, 2026-12-23).
+    if (story.face <= 36) expect(html).toContain(story.face < 36 ? "cast.webp" : "denise.webp");
+    else expect(html).toContain(`>${story.name[0]}</span>`);
+    expect(html).not.toContain("learning-guides");
     expect(story.action).not.toEqual(story.alternative);
     expect(story.reason.length).toBeGreaterThan(10);
   });

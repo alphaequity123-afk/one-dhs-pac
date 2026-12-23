@@ -10,6 +10,7 @@ import {
   paths,
   views,
 } from "../../lib/essentials/content.ts";
+import { byUnit, unitId } from "../../lib/unit.ts";
 
 const port = 18237;
 const base = "http://127.0.0.1:" + port;
@@ -21,7 +22,8 @@ const child = spawn(process.execPath, ["live-relay.cjs"], {
     NODE_ENV: "production",
     HOSTNAME: "127.0.0.1",
     PORT: String(port),
-    PAC_UNIT: "dsd",
+    // The application that was built: run this with the PAC_UNIT the build had.
+    PAC_UNIT: unitId(),
     NEXT_TELEMETRY_DISABLED: "1",
   },
 });
@@ -33,7 +35,7 @@ try {
       "Runtime exited before its first request",
     );
     if (
-      await fetch(base + "/favicon.ico")
+      await fetch(base + "/essentials/logo.webp")
         .then((r) => r.ok)
         .catch(() => false)
     )
@@ -75,7 +77,7 @@ try {
     paths.inside + "?full=1",
     "/learn?view=role",
     "/ask",
-    "/program-foundation",
+    byUnit({ dsd: "/program-foundation", dhs: "/program-introduction" }),
     "/welcome",
     "/accessibility",
     "/support",

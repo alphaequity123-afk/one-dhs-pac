@@ -1,3 +1,4 @@
+import { MORE_PLACES } from "../menu.ts";
 import { briefGoals } from "./brief-goals.ts";
 import { application } from "./application.ts";
 import { startDecision } from "./start-decision.ts";
@@ -6,14 +7,17 @@ import { picksThisWeek } from "./featured.ts";
 import { goalsBand, goalsLine } from "./goals-band.ts";
 import { fitText, whereThisFits } from "../program/where-this-fits.ts";
 import { quickEntries } from "../search/best-bets.ts";
+import { byUnit, currentUnit } from "../unit.ts";
 
-/** The unit this build of the header Search serves. */
-const UNIT = "dsd";
+/** The application these pages are for. One DSD and One DHS share this page; what differs is chosen from here. */
+const unit = currentUnit();
+const UNIT = unit.id;
+const dsd = UNIT === "dsd";
 
 /** The approved landing picture. A phone is sent a 1200-pixel copy through the image resizer; larger screens choose a larger one. */
 const TEAM_PHOTO = "/images/home/people-access-culture-hero-team-4k.jpg";
 import {
-  agencyDirectory,
+  areaPages,
   hubs,
   navigation,
   paths,
@@ -68,7 +72,9 @@ export type Options = {
 };
 export const portablePath = (view: View) =>
   view === "home" ? "/" : "/" + view + ".html";
-const original = "https://dsd.peopleaccessculture.com";
+const original = byUnit({ dsd: "https://dsd.peopleaccessculture.com", dhs: "https://dhs.peopleaccessculture.com" });
+/** One DHS keeps its long Communities page in the Library. */
+const LIBRARY_COMMUNITIES = "/library?collection=minnesota-communities";
 const practice =
   () => `<section id="situations" class="section"><h2>Choose a situation</h2>
  <div class="practice-list">${WORKPLACE_PRACTICES.map(
@@ -100,8 +106,11 @@ export function render(view: View, options: Options = {}) {
           : safe(url),
     );
   };
-  const full = view === "areas" ? agencyDirectory : href(path + "?full=1");
-  const canonical = view === "areas" ? agencyDirectory : original + path;
+  // One DSD's directory of DHS areas opens One DHS, which has the detailed pages.
+  const elsewhere = dsd && view === "areas" ? areaPages : undefined;
+  const longPage = !dsd && view === "communities" ? LIBRARY_COMMUNITIES : undefined;
+  const full = elsewhere ?? href(longPage ?? path + "?full=1");
+  const canonical = elsewhere ?? original + (longPage ?? path);
   const link = (label: string, url: string) =>
     `<a href="${href(url)}">${esc(label)}</a>`;
   const dialog = (id: string, title: string, body: string) =>
@@ -151,7 +160,7 @@ export function render(view: View, options: Options = {}) {
     view === "topics" || view === "communities" || view === "areas";
   const officeLinks = AREAS.map((a) => [
     a.title,
-    agencyDirectory + "/" + a.id,
+    areaPages + "/" + a.id,
     a.id + " " + a.about,
   ]);
   const fiveValues =
@@ -187,7 +196,7 @@ export function render(view: View, options: Options = {}) {
     (data.length > 6 ? `<details class="more-rows"><summary>More things you can do</summary><ul class="rows">${render(data.slice(6))}</ul></details>` : "");
   // The landing page's cards: one per section, each with that section's pick for the week (lib/essentials/featured.ts).
   const sectionTiles = (offline: boolean | undefined) =>
-    picksThisWeek("dsd")
+    picksThisWeek(UNIT)
       .map(({ name, who, image, pick }) => {
         const picture = pick.image
           ? `alt="${esc(pick.alt ?? "")}" ${offline ? `src="${esc(pick.image)}"` : `src="${esc(posterUrl(pick.image, 640))}" srcset="${esc(resizedSet(pick.image, [640, 1200]))}"`}`
@@ -201,7 +210,7 @@ export function render(view: View, options: Options = {}) {
   const catalog = directory
     ? `<section class="section" id="directory">
  <h2>${view === "areas" ? "Administrations, offices and divisions" : view === "topics" ? "Topics A–Z" : "Community briefs"}</h2>
- ${view === "areas" ? '<p class="note">Search by name or responsibility, such as housing, licensing or data practices.</p>' : view === "communities" ? '<p class="note">For Tribal relations and consultation, we defer to the Office of Indian Affairs and the responsible Department of Human Services offices.</p>' : link("Look up a term in the glossary", "/glossary")}
+ ${view === "areas" ? '<p class="note">Search by name or responsibility, such as housing, licensing or data practices.' + (dsd ? " Each area’s page opens in One DHS." : "") + '</p>' : view === "communities" ? '<p class="note">For Tribal relations and consultation, we defer to the Office of Indian Affairs and the responsible Department of Human Services offices.</p>' : link("Look up a term in the glossary", "/glossary")}
  <label for="filter">${view === "areas" ? "Find an area" : view === "topics" ? "Find a topic" : "Find a community"}</label><input id="filter" type="search" aria-describedby="filter-note" placeholder="${view === "areas" ? "Try housing" : view === "topics" ? "Try language access" : "Try Somali"}">
  <p class="note" id="filter-note">${privateText}</p><p role="status" id="matches"></p>
  <ul class="rows" id="entries">${rows(entries.sort(([a], [b]) => a.localeCompare(b)))}</ul></section>`
@@ -230,7 +239,7 @@ export function render(view: View, options: Options = {}) {
             ["Read the introduction", "/program-introduction"],
             ["Find a planning tool", "/learn/tools"],
             ["Prepare for a conversation", "/culture-navigator"],
-            ["Check the Culture Calendar", "/calendar"],
+            [`Check the ${unit.calendar}`, "/calendar"],
             ["Find research and evidence", "/research-and-evidence"],
           ],
         )}</section>`
@@ -258,16 +267,13 @@ export function render(view: View, options: Options = {}) {
     "Menu",
     `<nav aria-label="Program"><ul class="results">${rows([
       ...navigation.map(([key, label]) => [label, paths[key]]),
-      ["Begin with equity", paths.start],
-      ["Navigator", "/culture-navigator"],
-      ["Audio library", "/audio-library"],
-      ["Support", "/support"],
+      ...MORE_PLACES,
     ])}</ul></nav>`,
   );
   const media = dialog(
     "recordings",
-    "Watch and listen",
-    `<p class="note">Choose a recording or open a course for videos, audio and transcripts.</p><ul class="results">${rows(recordings)}</ul>`,
+    "Listen",
+    `<p class="note">Choose recordings to hear, each with its words to read.</p><ul class="results">${rows(recordings)}</ul>`,
   );
   const resources = [
     ...views.map((k) => [hubs[k].title, paths[k]]),
@@ -291,7 +297,7 @@ export function render(view: View, options: Options = {}) {
       .join("") + rows(unique.filter(([, url]) => !betUrls.has(url)));
   const search = dialog(
     "search",
-    "Search One DSD",
+    `Search ${unit.short}`,
     `<label for="find">Find a topic, resource or tool</label><input type="search" id="find" autofocus aria-describedby="hint" placeholder="Try meetings or equity"><p class="note" id="hint">${privateText}</p><p role="status" id="result-count"></p><ul class="results" id="results">${quickRows}</ul><a href="${href(paths.library)}" id="more-search" data-library="${portable ? original : ""}/library">Search the full Library</a>`,
   );
   const saved = dialog(
@@ -306,20 +312,21 @@ export function render(view: View, options: Options = {}) {
       : hub.section === "One DSD Workplace"
         ? link(hub.section, paths.workplace)
         : esc(hub.section);
-  const inWorkplace = view === "inside" || view === "amplify";
+  // One DSD marks Workplace as the current section on the two pages under it.
+  const inWorkplace = dsd && (view === "inside" || view === "amplify");
   return `<!doctype html><html lang="en"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
- <title>${view === "home" ? "" : esc(hub.title) + " · "}One DSD People, Access and Culture</title>
+ <title>${dsd && view === "home" ? "" : esc(hub.title) + " · "}${unit.name}</title>
  <meta name="description" content="${esc(hub.lead)}"><link rel="canonical" href="${canonical}">
- <link rel="stylesheet" href="/essentials/style.css"><link rel="stylesheet" href="/personal.css"><script src="/essentials/app.js" defer></script><link rel="stylesheet" href="/essentials/guides.css"><script defer src="/essentials/guides.js"></script></head>
- <body${portable ? " data-preview" : ""} data-program="dsd" data-view="${view}" data-path="${path}">
+ <link rel="stylesheet" href="/essentials/style.css"><link rel="stylesheet" href="/personal.css"><script src="/essentials/app.js" defer></script><link rel="stylesheet" href="/essentials/guides.css"><link rel="stylesheet" href="/dhs-style/theme.css"><script defer src="/essentials/guides.js"></script></head>
+ <body${dsd && portable ? " data-preview" : ""} data-program="${UNIT}" data-view="${view}" data-path="${path}">
  <a class="skip" href="#main">Skip to main content</a>
  <header class="mast"><div class="wrap top"><a href="${href("/")}" class="brand">
  <img src="/essentials/logo.webp" srcset="/essentials/logo.webp 1x, /essentials/logo-2x.webp 2x, /essentials/logo-3x.webp 3x" width="340" height="72" alt="Minnesota Department of Human Services">
- <span><b>One DSD</b>People, Access and Culture</span></a>
- <div class="tools"><a class="find media-link" href="${href("/audio-library")}" data-open="recordings" aria-haspopup="dialog">Watch and listen</a>
+ <span><b>${unit.short}</b>People, Access and Culture</span></a>
+ <div class="tools"><a class="find media-link" href="${href("/audio-library")}" data-open="recordings" aria-haspopup="dialog">Listen</a>
  <a class="tool ask-link" href="${href("/ask")}">Ask</a>
- <a class="tool" data-open="search" href="${href(paths.library)}" aria-label="Search One DSD" aria-haspopup="dialog">Search</a>
+ <a class="tool" data-open="search" href="${href(paths.library)}" aria-label="Search ${unit.short}" aria-haspopup="dialog">Search</a>
  ${owner ? link("Manage", "/manage") : ""}<button type="button" class="tool" data-open="program-menu" aria-haspopup="dialog" aria-controls="program-menu">Menu</button></div></div>
   <nav aria-label="Main navigation"><div class="wrap nav">${navigation.map(([key, label]) => `<a href="${href(paths[key])}"${key === view ? ' aria-current="page"' : inWorkplace && key === "workplace" ? ' aria-current="true"' : ""}>${label}</a>`).join("")}</div></nav></header>
  ${options.pathways ? `<aside hidden class="wrap return" id="trail" aria-label="Return to learning pathway" data-paths="${esc(JSON.stringify(Object.fromEntries(options.pathways.map((p) => [p.id, p.title]))))}" data-families="${JOB_FAMILIES.map((j) => j.id).join(",")}"><a href="/learn">Return to learning pathway</a></aside>` : ""}
@@ -333,18 +340,18 @@ export function render(view: View, options: Options = {}) {
 </div>
  </section>${portable ? "" : '<div id="personal-welcome" data-private></div>'}` : `<div class="banner"><div class="wrap hero">
  <div class="intro"><div class="eyebrow">${subnav}</div><h1>${esc(hub.title)}</h1>
- <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${cta}</a>${goalsLine(view, "dsd", href, esc)}</div>
+ <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${cta}</a>${goalsLine(view, UNIT, href, esc)}</div>
  <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
  </div></div>`}
- <div class="wrap content">${guidedVideo(view, href(paths.communities), portable)}${news}${view === "communities" ? application(view, true, href, esc) : ""}${catalog}${fiveValues}${programs}${roles}${startDecision(view, esc, (portable ? original : "") + "/work")}${library}${view === "practice" ? application(view, true, href, esc) + practice() : ""}${cards}${view === "home" ? goalsBand("dsd", href, esc) : ""}${tasks}${briefGoals(view, true, href, esc)}${view !== "practice" && view !== "communities" ? application(view, true, href, esc) : ""}
+ <div class="wrap content">${guidedVideo(view, href(paths.communities), portable)}${news}${view === "communities" ? application(view, dsd, href, esc) : ""}${catalog}${fiveValues}${programs}${roles}${startDecision(view, esc, (portable ? original : "") + "/work")}${library}${view === "practice" ? application(view, dsd, href, esc) + practice() : ""}${cards}${view === "home" ? goalsBand(UNIT, href, esc) : ""}${tasks}${briefGoals(view, dsd, href, esc)}${view !== "practice" && view !== "communities" ? application(view, dsd, href, esc) : ""}
  <section class="ask-panel" aria-labelledby="prompt-title">
  <div><h2 id="prompt-title">Ask about this page</h2><p>“${esc(questions[view])}”</p>
  <p class="note">Edit this question or write your own before sending.</p></div>
  <a class="primary" href="${href("/ask?draft=" + encodeURIComponent(questions[view]))}">Review in Ask</a>
  </section></div>
  </main>
- <footer><div class="wrap"><div class="footer-row"><strong>One DSD <span>People, Access and Culture</span></strong>
- ${link("Support", "/support")}${link("Accessibility", "/accessibility")}${portable ? "" : link("Your name and privacy", "/personal-settings")}<a href="${full}">Full page</a>
+ <footer><div class="wrap"><div class="footer-row"><strong>${unit.short} <span>People, Access and Culture</span></strong>
+ ${link("Support", "/support")}${link("Accessibility", "/accessibility")}${dsd && portable ? "" : link("Your name and privacy", "/personal-settings")}<a href="${full}">Full page</a>
  ${feedback ? '<button data-open="feedback-dialog">Page feedback</button>' : ""}
  <details><summary>All resources</summary><ul>${rows(reference)}</ul></details></div></div></footer>
  ${menu}${search}${media}${idea}${feedback}${saved}<div id="toast" class="toast" role="status"></div>
@@ -353,25 +360,29 @@ export function render(view: View, options: Options = {}) {
 
 const guides: Partial<Record<View | "decision" | "assessment",string>> = {
   "learn": "<div class=\"guided-example\"><p class=\"guided-title\">Who had a chance to shape the decision?</p><p>Take a minute to consider who had the opportunity to speak. Who set the agenda? And by the time people were invited into the conversation, what was still open to change?</p><p class=\"prompt\">Notice when each person had a chance to speak. What could still change?</p></div>",
-  "practice": "<div class=\"pac-film\"><p><strong>Where would you put Friday?</strong> · 0:43 · Captioned</p><video controls playsinline preload=\"metadata\" aria-label=\"Where would you put Friday?\" src=\"/brief-video/Friday.mp4#t=0.1\"></video><details><summary>Read transcript</summary><p>It’s Friday afternoon. Someone is waiting for a phone call from us. Meanwhile, the person who would have made that call is looking at a record that says, “Declined services.”</p><p>How did we get there? A few days earlier, the person had said, “I need to talk this over with my family. Could you call me Friday?”</p><p>Now, imagine you’re finishing your notes. The form asks, “Did the person accept the service?” You’ve got a yes and a no. Where would you put Friday?</p><p>That’s a difficult spot to be in. You heard the person clearly. The form makes it hard to pass along what you heard. And the next colleague may have only that form to go on.</p></details></div>",
+  "practice": "<div class=\"guided-example\"><p class=\"guided-title\">Where would you put Friday?</p><p>It’s Friday afternoon. Someone is waiting for a phone call from us. Meanwhile, the person who would have made that call is looking at a record that says, “Declined services.”</p><p>How did we get there? A few days earlier, the person had said, “I need to talk this over with my family. Could you call me Friday?”</p><p>Now, imagine you’re finishing your notes. The form asks, “Did the person accept the service?” You’ve got a yes and a no. Where would you put Friday?</p><p>That’s a difficult spot to be in. You heard the person clearly. The form makes it hard to pass along what you heard. And the next colleague may have only that form to go on.</p></div>",
   "work": "<div class=\"guided-example\"><p class=\"guided-title\">What does the contract count as success?</p><p>If you’re reviewing a contract, take a look at what counts as success. A report might tell us how quickly cases were closed. Could it also tell us whether people received the follow-up they requested, when they requested it?</p></div>",
   "areas": "<div class=\"guided-example\"><p class=\"guided-title\">Who picks up the Friday call?</p><p>Suppose we try a third choice, “Follow-up requested.” Let’s walk it through. I select it on Thursday. I’m out of the office Friday. Who sees the request? How do they know the person asked for a call? That little test might tell us we need a date, a person responsible, and a way for a colleague to cover the call. We can try the change with a few people, then ask what worked and what we still missed.</p><p class=\"prompt\">Imagine a request moves from your team to another office. Use the directory to find the team you would contact. How would you confirm someone took the call?</p></div>",
-  "leadership": "<div class=\"pac-film\"><p><strong>When can people still shape the schedule?</strong> · 0:34 · Captioned</p><video controls playsinline preload=\"metadata\" aria-label=\"When can people still shape the schedule?\" src=\"/brief-video/Service-hours.mp4#t=0.1\"></video><details><summary>Read transcript</summary><p>A team is planning service hours. Someone tells us, “I could come in after six. During the day, I’d have to miss work.” If we hear that while we’re still planning, we can look at an evening appointment. If we hear it after the staffing schedule and budget are set, the same suggestion may take months to act on. The timing of the invitation matters. So does what we do afterward. Imagine getting a message that says, “You asked about evening hours. We’re trying Wednesdays. Would that work for you?”</p></details></div>",
+  "leadership": "<div class=\"guided-example\"><p class=\"guided-title\">When can people still shape the schedule?</p><p>A team is planning service hours. Someone tells us, “I could come in after six. During the day, I’d have to miss work.” If we hear that while we’re still planning, we can look at an evening appointment. If we hear it after the staffing schedule and budget are set, the same suggestion may take months to act on. The timing of the invitation matters. So does what we do afterward. Imagine getting a message that says, “You asked about evening hours. We’re trying Wednesdays. Would that work for you?”</p></div>",
   "workplace": "<div class=\"guided-example\"><p class=\"guided-title\">Who had time to prepare?</p><p>There’s another culture in the room, too. Ours. Think about the last meeting you left feeling good about. Maybe everybody stayed on schedule, and you finished with a clear decision. Now think about the colleague who received the materials that morning and needed time to review them. What might we have heard if we’d sent the questions ahead of time and offered a way to respond afterward?</p></div>",
-  "communities": "<div class=\"pac-film\"><p><strong>How to use a cultural brief at work</strong> · 7:19 · Captioned</p><video controls playsinline preload=\"metadata\" aria-label=\"How to use a cultural brief at work\" src=\"/brief-video/What-Happens-Next.mp4#t=0.1\"></video><details><summary>Read transcript</summary><p>It’s Friday afternoon. Someone is waiting for a phone call from us. Meanwhile, the person who would have made that call is looking at a record that says, “Declined services.”</p><p>How did we get there? A few days earlier, the person had said, “I need to talk this over with my family. Could you call me Friday?”</p><p>Now, imagine you’re finishing your notes. The form asks, “Did the person accept the service?” You’ve got a yes and a no. Where would you put Friday?</p><p>That’s a difficult spot to be in. You heard the person clearly. The form makes it hard to pass along what you heard. And the next colleague may have only that form to go on.</p><p>You may work directly with people. Or you may design applications, write letters, review contracts, or help decide where funding goes. Somewhere in that work, you have a say in what happens next.</p><p>That’s one reason to spend time with the cultural briefs. They give us a chance to learn about how people may have experienced public institutions, how communities have organized to solve problems, and what we might miss from inside our own office.</p><p>Let’s look at how you might use one. Think of a decision you still have time to influence. I’ll stay with our example. You might have something entirely different in mind.</p><p>Open a brief and choose Community stories. As you read or listen, see if you can find a moment when somebody tried to influence a decision. What did they know that the people making the decision needed to hear?</p><p>Take a minute to consider who had the opportunity to speak. Who set the agenda? And by the time people were invited into the conversation, what was still open to change?</p><p>Here’s how that might play out. A team is planning service hours. Someone tells us, “I could come in after six. During the day, I’d have to miss work.”</p><p>If we hear that while we’re still planning, we can look at an evening appointment. If we hear it after the staffing schedule and budget are set, the same suggestion may take months to act on.</p><p>The timing of the invitation matters. So does what we do afterward. Imagine getting a message that says, “You asked about evening hours. We’re trying Wednesdays. Would that work for you?”</p><p>Now choose Full brief and sources. Look for a passage that helps you understand how people may have experienced a public service. You might learn why someone would want another person involved in a conversation, or why they’d want to know exactly how their information will be used.</p><p>It’s worth pausing here. Two people who share a history may want very different things from us. A brief can give us a better question. The person we’re talking with is the one who can answer it.</p><p>For instance, “Would you like anyone else involved?” And if the answer is yes, “How would you like them to be involved?” Someone might want a sister there for the conversation. Someone else might prefer to talk things over privately and call us back.</p><p>There’s another culture in the room, too. Ours. Think about the last meeting you left feeling good about. Maybe everybody stayed on schedule, and you finished with a clear decision.</p><p>Now think about the colleague who received the materials that morning and needed time to review them. What might we have heard if we’d sent the questions ahead of time and offered a way to respond afterward?</p><p>Let’s bring that thought back to Friday. In the brief, choose Decisions at work. Under “Take one question back to work,” select “In a program.”</p><p>Notice the example about a reporting form. Can we tell the difference between a scheduling conflict and a decision to decline a service? That’s a question a program team can investigate.</p><p>This is where the DHS Equity Policy and the Equity Analysis Toolkit come into our everyday work. We’re expected to examine how our decisions affect people and to explain what we found.</p><p>The brief helps us notice an issue. Reading it doesn’t complete the equity analysis. For the decision you’re working on, use the equity analysis or scan that applies in your area. The toolkit’s user guide can help you choose. Your equity director can help with questions about your area’s process.</p><p>Here’s how I’d get started. Write down the decision in plain language. “We’re deciding what choices to put on the form, and what happens when someone selects each one.” That last part is easy to overlook.</p><p>Next, consider who might be affected. Someone who needs time to arrange transportation. Someone waiting for a response from a family member. A staff person trying to make sure a request reaches the right colleague.</p><p>What evidence do we have? We could review a sample of records we’re authorized to use. Where the form says “declined,” do the notes tell the same story? How often is a return call mentioned? Can we tell whether it happened?</p><p>And what can’t those records tell us? If somebody never heard back, they may have given up trying. We’d want to hear from people who’ve used the service, including people who didn’t finish the process. What happened from their point of view?</p><p>Suppose we try a third choice, “Follow-up requested.” Let’s walk it through. I select it on Thursday. I’m out of the office Friday. Who sees the request? How do they know the person asked for a call?</p><p>That little test might tell us we need a date, a person responsible, and a way for a colleague to cover the call. We can try the change with a few people, then ask what worked and what we still missed.</p><p>If you work with budgets, think back to those evening appointments. What would it cost to staff them? Would interpretation and other supports be available during those hours? What would we need to fund for that appointment to be useful?</p><p>If you’re reviewing a contract, take a look at what counts as success. A report might tell us how quickly cases were closed. Could it also tell us whether people received the follow-up they requested, when they requested it?</p><p>And if you’re writing the letter, try reading it as someone who’s waiting for that call. Does it say who will call, when to expect it, and what to do if the phone never rings?</p><p>Back in Decisions at work, there’s space to record what you’ll change. For our example, “Record the follow-up the person requested.” And who’ll follow up, and when? “I’ll call on Friday.”</p><p>For the team, there’s one more step. Set a date to check whether the change helped. Share what you learned with the people who helped shape it, including what you’re still working on.</p><p>So, what’s one decision you have in front of you this week? Bring it to a brief. Find a question worth asking. And while there’s still time to change the answer, invite the people who’ll live with that decision to help you make it.</p></details></div>",
+  "communities": "<div class=\"guided-example\"><p class=\"guided-title\">How to use a cultural brief at work</p><p>It’s Friday afternoon. Someone is waiting for a phone call from us. Meanwhile, the person who would have made that call is looking at a record that says, “Declined services.”</p><p>How did we get there? A few days earlier, the person had said, “I need to talk this over with my family. Could you call me Friday?”</p><p>Now, imagine you’re finishing your notes. The form asks, “Did the person accept the service?” You’ve got a yes and a no. Where would you put Friday?</p><p>That’s a difficult spot to be in. You heard the person clearly. The form makes it hard to pass along what you heard. And the next colleague may have only that form to go on.</p><p>You may work directly with people. Or you may design applications, write letters, review contracts, or help decide where funding goes. Somewhere in that work, you have a say in what happens next.</p><p>That’s one reason to spend time with the cultural briefs. They give us a chance to learn about how people may have experienced public institutions, how communities have organized to solve problems, and what we might miss from inside our own office.</p><p>Let’s look at how you might use one. Think of a decision you still have time to influence. I’ll stay with our example. You might have something entirely different in mind.</p><p>Open a brief and choose Community stories. As you read or listen, see if you can find a moment when somebody tried to influence a decision. What did they know that the people making the decision needed to hear?</p><p>Take a minute to consider who had the opportunity to speak. Who set the agenda? And by the time people were invited into the conversation, what was still open to change?</p><p>Here’s how that might play out. A team is planning service hours. Someone tells us, “I could come in after six. During the day, I’d have to miss work.”</p><p>If we hear that while we’re still planning, we can look at an evening appointment. If we hear it after the staffing schedule and budget are set, the same suggestion may take months to act on.</p><p>The timing of the invitation matters. So does what we do afterward. Imagine getting a message that says, “You asked about evening hours. We’re trying Wednesdays. Would that work for you?”</p><p>Now choose Full brief and sources. Look for a passage that helps you understand how people may have experienced a public service. You might learn why someone would want another person involved in a conversation, or why they’d want to know exactly how their information will be used.</p><p>It’s worth pausing here. Two people who share a history may want very different things from us. A brief can give us a better question. The person we’re talking with is the one who can answer it.</p><p>For instance, “Would you like anyone else involved?” And if the answer is yes, “How would you like them to be involved?” Someone might want a sister there for the conversation. Someone else might prefer to talk things over privately and call us back.</p><p>There’s another culture in the room, too. Ours. Think about the last meeting you left feeling good about. Maybe everybody stayed on schedule, and you finished with a clear decision.</p><p>Now think about the colleague who received the materials that morning and needed time to review them. What might we have heard if we’d sent the questions ahead of time and offered a way to respond afterward?</p><p>Let’s bring that thought back to Friday. In the brief, choose Decisions at work. Under “Take one question back to work,” select “In a program.”</p><p>Notice the example about a reporting form. Can we tell the difference between a scheduling conflict and a decision to decline a service? That’s a question a program team can investigate.</p><p>This is where the DHS Equity Policy and the Equity Analysis Toolkit come into our everyday work. We’re expected to examine how our decisions affect people and to explain what we found.</p><p>The brief helps us notice an issue. Reading it doesn’t complete the equity analysis. For the decision you’re working on, use the equity analysis or scan that applies in your area. The toolkit’s user guide can help you choose. Your equity director can help with questions about your area’s process.</p><p>Here’s how I’d get started. Write down the decision in plain language. “We’re deciding what choices to put on the form, and what happens when someone selects each one.” That last part is easy to overlook.</p><p>Next, consider who might be affected. Someone who needs time to arrange transportation. Someone waiting for a response from a family member. A staff person trying to make sure a request reaches the right colleague.</p><p>What evidence do we have? We could review a sample of records we’re authorized to use. Where the form says “declined,” do the notes tell the same story? How often is a return call mentioned? Can we tell whether it happened?</p><p>And what can’t those records tell us? If somebody never heard back, they may have given up trying. We’d want to hear from people who’ve used the service, including people who didn’t finish the process. What happened from their point of view?</p><p>Suppose we try a third choice, “Follow-up requested.” Let’s walk it through. I select it on Thursday. I’m out of the office Friday. Who sees the request? How do they know the person asked for a call?</p><p>That little test might tell us we need a date, a person responsible, and a way for a colleague to cover the call. We can try the change with a few people, then ask what worked and what we still missed.</p><p>If you work with budgets, think back to those evening appointments. What would it cost to staff them? Would interpretation and other supports be available during those hours? What would we need to fund for that appointment to be useful?</p><p>If you’re reviewing a contract, take a look at what counts as success. A report might tell us how quickly cases were closed. Could it also tell us whether people received the follow-up they requested, when they requested it?</p><p>And if you’re writing the letter, try reading it as someone who’s waiting for that call. Does it say who will call, when to expect it, and what to do if the phone never rings?</p><p>Back in Decisions at work, there’s space to record what you’ll change. For our example, “Record the follow-up the person requested.” And who’ll follow up, and when? “I’ll call on Friday.”</p><p>For the team, there’s one more step. Set a date to check whether the change helped. Share what you learned with the people who helped shape it, including what you’re still working on.</p><p>So, what’s one decision you have in front of you this week? Bring it to a brief. Find a question worth asking. And while there’s still time to change the answer, invite the people who’ll live with that decision to help you make it.</p></div>",
   "topics": "<div class=\"guided-example\"><p class=\"guided-title\">Which part of the decision needs a closer look?</p><p>Here’s how I’d get started. Write down the decision in plain language. “We’re deciding what choices to put on the form, and what happens when someone selects each one.” That last part is easy to overlook. Next, consider who might be affected. Someone who needs time to arrange transportation. Someone waiting for a response from a family member. A staff person trying to make sure a request reaches the right colleague.</p><p class=\"prompt\">Try searching for “transportation” or “language access.” Which resource would help you check whether someone can use the service?</p></div>",
   "start": "<div class=\"guided-example\"><p class=\"guided-title\">What might the record leave out?</p><p>What evidence do we have? We could review a sample of records we’re authorized to use. Where the form says “declined,” do the notes tell the same story? How often is a return call mentioned? Can we tell whether it happened? And what can’t those records tell us? If somebody never heard back, they may have given up trying. We’d want to hear from people who’ve used the service, including people who didn’t finish the process. What happened from their point of view?</p><p class=\"prompt\">Think of a decision you are reviewing. What could you check in the record, and what would you need to ask the person?</p></div>",
   "assessment": "<div class=\"guided-example\"><p class=\"guided-title\">Who would you like involved?</p><p>Two people who share a history may want very different things from us. A brief can give us a better question. The person we’re talking with is the one who can answer it. For instance, “Would you like anyone else involved?” And if the answer is yes, “How would you like them to be involved?” Someone might want a sister there for the conversation. Someone else might prefer to talk things over privately and call us back.</p><p class=\"prompt\">Before inviting anyone into the assessment, ask the person how they would like that conversation to happen.</p></div>",
-  "decision": "<div class=\"guided-example\"><p class=\"guided-title\">Did the person decline, or could they not confirm?</p><p>Can we tell the difference between a scheduling conflict and a decision to decline a service? That’s a question a program team can investigate.</p><p class=\"prompt\">The caller chose Tuesday. What should the next colleague see if the Confirm button never worked?</p></div>"
+  "decision": byUnit({
+    dsd: "<div class=\"guided-example\"><p class=\"guided-title\">Did the person decline, or could they not confirm?</p><p>Can we tell the difference between a scheduling conflict and a decision to decline a service? That’s a question a program team can investigate.</p><p class=\"prompt\">The caller chose Tuesday. What should the next colleague see if the Confirm button never worked?</p></div>",
+    dhs: "<div class=\"guided-example\"><p class=\"guided-title\">What does the reader need next?</p><p>And if you’re writing the letter, try reading it as someone who’s waiting for that call. Does it say who will call, when to expect it, and what to do if the phone never rings?</p><p class=\"prompt\">Read the notice from a family’s point of view. Can they tell whom to contact and how to respond before Friday?</p></div>",
+  })
 };
 /**
- * Each hub's guided example (a short film or a written scenario) opens from one titled line rather than filling the
+ * Each hub's guided example (a written scenario) opens from one titled line rather than filling the
  * page (owner, 2026-12-21: calm pages with nothing removed). The landing page has none: its Communities card leads to
- * the Communities page, which opens with its welcome film in view.
+ * the Communities page, which opens with its welcome guide in view.
  */
+function guidedTitle(guide: string): string {
+  return (/class="guided-title">([^<]+)</.exec(guide)?.[1] ?? "").replace(/&amp;/g, "&");
+}
 function guidedLabel(guide: string): string {
-  const film = /<strong>([^<]+)<\/strong> · ([0-9:]+)/.exec(guide);
-  if (film) return `Watch: ${film[1]} (${film[2]})`;
   const example = /class="guided-title">([^<]+)</.exec(guide);
   return example ? `A short example: ${example[1]}` : "A short example";
 }
@@ -384,7 +395,7 @@ function guidedVideo(view: View, communities: string, portable?: boolean) {
   const example = `<details class="guided-open"><summary>${guidedLabel(guide)}</summary>${guide}${after}</details>`;
   // Owner, 2026-12-21: the landing page's Communities card opens this page at its welcome film, in the
   // program owner's voice, with the briefs below. The 1:13 lead-in film ("What happens next?") is removed everywhere.
-  if (view === "communities") return `<section class="pac-guidance" id="welcome" aria-labelledby="welcome-title"><h2 id="welcome-title">Welcome to Minnesota Communities</h2>${guide}${after}</section>`;
+  if (view === "communities") return `<section class="pac-guidance" id="welcome" aria-labelledby="welcome-title"><h2 id="welcome-title">Welcome to Minnesota Communities</h2><details class="guided-open"><summary>${esc(guidedTitle(guide))}</summary>${guide}${after}</details></section>`;
   if (view === "home") return "";
   return '<section class="pac-guidance" aria-label="Guided examples">' + example + '</section>';
 }

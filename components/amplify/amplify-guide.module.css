@@ -12,7 +12,7 @@
 .sections p, .sections li { line-height: 1.7; }
 .sections ul { padding-left: 1.25rem; }
 .sections li { margin: .35rem 0; }
-.example { border: 1px solid #c9d2da; border-radius: 10px; padding: 1.1rem 1.2rem; margin: 1rem 0 2rem; background: #f7f9fb; }
+.example { border: 1px solid #c9d2da; border-radius: 10px; padding: 1.1rem 1.2rem; margin: 1rem 0 2rem; background: #fff; }
 .example figcaption h3 { margin: .2rem 0 .4rem; }
 .example table { margin: .8rem 0; }
 .dialogue { list-style: none; padding: 0; margin: .8rem 0; display: grid; gap: .6rem; }
@@ -21,7 +21,7 @@
 .sidebar { align-self: start; border-left: 3px solid #c9d2da; padding-left: 1.2rem; }
 .sidebar h2 { font-size: 1.2rem; margin: 0 0 .8rem; }
 .sidebar ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
-.tool { background: #eef3f8; border-radius: 12px; padding: 1.25rem 1.4rem; margin: 2rem 0; }
+.tool { background: #fff; border-radius: 12px; padding: 1.25rem 1.4rem; margin: 2rem 0; }
 .tool h2 { margin-top: 0; }
 .draft { background: #fff; border: 1px solid #c9d2da; border-radius: 10px; padding: 1rem 1.2rem; margin-top: 1.2rem; }
 .draft pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.6; }

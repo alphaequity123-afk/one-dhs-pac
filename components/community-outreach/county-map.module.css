@@ -2,7 +2,7 @@
    Colors are CSS variables so light and dark mode share one set of rules. */
 .root {
   --cm-bg: #ffffff;
-  --cm-panel: #f4f7f9;
+  --cm-panel: #fff;
   --cm-ink: #1b2a35;
   --cm-muted: #4d5a64;
   --cm-line: #c6cfd3;
