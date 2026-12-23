@@ -1,0 +1,90 @@
+# Opens every slide course in both applications, as each is built, and goes from its first slide to its last with the
+# keyboard, wide and on a phone-sized screen (scripts/slides/walk.mjs). It builds and tests only: it uses a throwaway
+# database inside the test machine, holds no keys, and releases nothing.
+name: Slide courses
+
+on:
+  push:
+    branches: ["claude/lean-elearning-*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: slide-courses-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  courses:
+    name: Which courses
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.list.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: echo "list=$(jq -c . docs/slide-courses/order.json)" >> "$GITHUB_OUTPUT"
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        unit: [dsd, dhs]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      PAC_UNIT: ${{ matrix.unit }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run kb:build
+      - run: npm run build
+      - run: tar -cf built.tar .next/standalone
+      - uses: actions/upload-artifact@v4
+        with:
+          name: built-${{ matrix.unit }}
+          path: built.tar
+          retention-days: 1
+          compression-level: 1
+  walk:
+    needs: [courses, build]
+    strategy:
+      fail-fast: false
+      matrix:
+        unit: [dsd, dhs]
+        course: ${{ fromJSON(needs.courses.outputs.list) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PAC_UNIT: ${{ matrix.unit }}
+      HOSTNAME: 127.0.0.1
+      PORT: "8080"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: built-${{ matrix.unit }}
+      - run: tar -xf built.tar
+      - name: Playwright, beside the application
+        run: mkdir -p ../tools && cd ../tools && npm init -y >/dev/null && npm install playwright@1 && npx playwright install --with-deps chromium-headless-shell
+      - name: From the first slide to the last
+        run: |
+          (cd .next/standalone && node server.js > ../../server.log 2>&1 &)
+          for n in $(seq 60); do curl -sf -o /dev/null http://127.0.0.1:8080/learn/slides && break; sleep 1; done
+          PLAYWRIGHT="$(realpath ../tools/node_modules/playwright)" node scripts/slides/walk.mjs http://127.0.0.1:8080 "${{ matrix.course }}" sheets
+      - if: always()
+        run: tail -30 server.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sheets-${{ matrix.unit }}-${{ matrix.course }}
+          path: sheets
+          retention-days: 5

@@ -7,7 +7,7 @@
 //     have under public/. They are copied over the shared ones when One DHS is built.
 // The served folder is a copy the build makes (scripts/postbuild.mjs and scripts/essentials/runtime.mjs). `next dev`
 // serves public/ as it is, so it always shows One DSD's files.
-import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { unitId } from "../../lib/unit.ts";
@@ -38,7 +38,11 @@ export const ONE_DSD_ONLY = [
   "favicon.ico",
 ];
 
-const oneDsdOnly = path => ONE_DSD_ONLY.some(entry => entry.endsWith("/") ? path === entry.slice(0, -1) || path.startsWith(entry) : path === entry);
+/** The slide courses are on both applications, so One DHS keeps the pictures and recordings they name (scripts/slides/list.mjs). */
+const SLIDE_COURSE_MEDIA = new Set(JSON.parse(readFileSync(join(root, "data/slide-courses.json"), "utf8")).media);
+const holdsSlideMedia = path => [...SLIDE_COURSE_MEDIA].some(file => file.startsWith(`${path}/`));
+
+const oneDsdOnly = path => !SLIDE_COURSE_MEDIA.has(path) && !holdsSlideMedia(path) && ONE_DSD_ONLY.some(entry => entry.endsWith("/") ? path === entry.slice(0, -1) || path.startsWith(entry) : path === entry);
 
 /** The file an application serves at an address ("essentials/style.css"), or null when it serves none there. */
 export function publicFile(path, unit = unitId(), base = root) {

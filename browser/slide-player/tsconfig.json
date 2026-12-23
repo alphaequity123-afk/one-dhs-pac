@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.base.json",
+  // The format's types come from lib/slides/, whose imports name their .ts files.
+  "compilerOptions": { "allowImportingTsExtensions": true },
+  "include": [
+    "*.ts",
+    // Page scripts: TypeScript's DOM libraries, as prepared by scripts/browser/build.mjs (prepareDomLibrary).
+    "../../node_modules/.cache/browser-ts/lib.dom.d.ts",
+    "../../node_modules/.cache/browser-ts/lib.dom.iterable.d.ts",
+    // A SCORM package loads the shared runtime before the player; saving.ts uses it when it is there.
+    "../course-copy/scorm.ts"
+  ]
+}

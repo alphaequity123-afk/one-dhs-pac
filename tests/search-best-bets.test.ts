@@ -13,6 +13,7 @@ import { absorbedBy } from "@/lib/leadership/deep";
 import { render } from "@/lib/essentials/render";
 import { paths } from "@/lib/essentials/content";
 import { currentUnit } from "@/lib/unit";
+import { SLIDE_COURSES, slideCoursePath } from "@/lib/slides/catalog";
 
 /** Usability re-measure, 2026-12-21, issues 1 and 5: the site's own pages answer common searches. */
 describe("best bets for common searches", () => {
@@ -79,7 +80,8 @@ describe("best bets for common searches", () => {
       const app = `app${path}/page.tsx`;
       const hub = ["/minnesota-communities", "/community-briefs", "/learn/leadership"].includes(path);
       const office = path.startsWith("/support/directory/") && existsSync(`data/reference-pages${path}.json`);
-      expect(existsSync(app) || existsSync(`app${path}/route.ts`) || hub || office, `${unit} ${entry.href}`).toBe(true);
+      const slides = SLIDE_COURSES.some(course => path === slideCoursePath(course.slug));
+      expect(slides || existsSync(app) || existsSync(`app${path}/route.ts`) || hub || office, `${unit} ${entry.href}`).toBe(true);
     }
   });
 

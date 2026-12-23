@@ -1,0 +1,74 @@
+/**
+ * Goes through a slide course as each application serves it, first slide to last, with the keyboard alone, and again on
+ * a phone-sized screen. On every slide it looks for words that run past their box, pictures that did not load, errors
+ * in the page, and anything that makes the page slide sideways. It keeps a small picture of every slide, on contact
+ * sheets, for a person to look at.
+ *
+ * Usage: node scripts/slides/walk.mjs http://127.0.0.1:8080 <slug> <folder for the sheets>
+ * Playwright is not part of the application: PLAYWRIGHT=/path/to/node_modules/playwright
+ */
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { join } from "node:path";
+
+const [origin, slug, folder] = process.argv.slice(2);
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || "playwright");
+const { course } = JSON.parse(readFileSync(`docs/slide-courses/${slug}.slides.json`, "utf8"));
+const slides = course.sections.flatMap(section => section.slides);
+mkdirSync(folder, { recursive: true });
+const browser = await chromium.launch(), found = [];
+
+async function walk(name, viewport, each) {
+  const context = await browser.newContext({ viewport, reducedMotion: "reduce" }), page = await context.newPage();
+  page.setDefaultTimeout(15000);
+  page.on("pageerror", error => found.push(`${name}: ${error.message}`));
+  page.on("console", message => { if (message.type() === "error") found.push(`${name}: ${message.text()}`); });
+  page.on("response", response => { if (response.status() >= 400) found.push(`${name}: ${response.status()} ${response.url()}`); });
+  page.on("request", request => { if (!request.url().startsWith(origin) && !/^(data|blob):/.test(request.url())) found.push(`${name}: asks another site for ${request.url()}`); });
+  const answer = await page.goto(`${origin}/learn/slides/${slug}`);
+  if (answer.status() !== 200) throw new Error(`${slug} answers ${answer.status()}`);
+  const press = async words => {
+    for (let n = 0; n < 90; n++) {
+      await page.keyboard.press("Tab");
+      if (await page.evaluate(wanted => wanted.includes(document.activeElement?.id || document.activeElement?.textContent.trim()), words)) return page.keyboard.press("Enter");
+    }
+    throw new Error(`${name}: Tab never reaches ${words[0]}`);
+  };
+  await page.locator("#slide-title").waitFor();
+  await press(["Begin without sound", "Begin"]);
+  for (const [n, slide] of slides.entries()) {
+    await page.waitForFunction(title => document.activeElement?.id === "slide-title" && document.activeElement.textContent.trim().replace(/\s+/g, " ") === title.replace(/\s+/g, " "), slide.title).catch(() => found.push(`${name}: slide ${n + 1} "${slide.title}" does not open with the focus on its title`));
+    await page.waitForFunction(() => [...document.images].every(image => image.complete), null, { timeout: 8000 }).catch(() => found.push(`${name}: slide ${n + 1}: a picture did not load`));
+    for (const problem of await page.evaluate(() => {
+      const out = [];
+      if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`the page slides sideways (${document.documentElement.scrollWidth} in ${innerWidth})`);
+      for (const image of document.images) if (image.complete && !image.naturalWidth) out.push(`a picture is broken: ${image.getAttribute("src")}`);
+      const stage = document.querySelector(".stage");
+      if (stage) for (const box of stage.querySelectorAll("[data-object]")) {
+        if (box.closest("[hidden]") || !box.textContent.trim()) continue;
+        if (box.scrollHeight > box.clientHeight + 4 && box.clientHeight) out.push(`words run past their box by ${box.scrollHeight - box.clientHeight}: ${box.textContent.trim().slice(0, 60)}`);
+      }
+      return out;
+    })) found.push(`${name}: slide ${n + 1} "${slide.title}": ${problem}`);
+    await each?.(page, n);
+    await press(["next"]);
+  }
+  await page.locator("h1", { hasText: "You have reached the end" }).waitFor();
+  await context.close();
+}
+
+const shots = [];
+await walk("wide", { width: 1366, height: 900 }, async (page, n) => { shots[n] = await page.locator(".stage").screenshot({ type: "jpeg", quality: 60 }); });
+const sheet = await browser.newPage({ viewport: { width: 1600, height: 1200 } });
+for (let from = 0; from < shots.length; from += 20) {
+  await sheet.setContent(`<style>body{margin:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font:14px Arial}img{width:100%;display:block}</style>${shots.slice(from, from + 20).map((shot, i) => `<div>${from + i + 1}<img src="data:image/jpeg;base64,${shot.toString("base64")}"></div>`).join("")}`);
+  await sheet.screenshot({ path: join(folder, `${slug}-${String(from / 20 + 1).padStart(2, "0")}.jpg`), type: "jpeg", quality: 62, fullPage: true });
+}
+let phone;
+await walk("phone", { width: 390, height: 844 }, async (page, n) => { if (n === 3) phone = await page.screenshot({ type: "jpeg", quality: 70, fullPage: true }); });
+if (phone) writeFileSync(join(folder, `${slug}-phone.jpg`), phone);
+await browser.close();
+const all = [...new Set(found)];
+writeFileSync(join(folder, `${slug}.txt`), `${course.title}: ${slides.length} slides, by keyboard, wide and on a phone: ${all.length} things found\n${all.join("\n")}\n`);
+console.log(readFileSync(join(folder, `${slug}.txt`), "utf8"));
+if (all.length) process.exitCode = 1;

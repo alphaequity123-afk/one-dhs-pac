@@ -18,6 +18,7 @@ describe("browser scripts in TypeScript", () => {
     expect([...served].sort()).toEqual([
       "/ask-voice/capture-worklet.js",
       "/ask-voice/playback-worklet.js",
+      "/course-copy/scorm.js",
       "/equity-analysis/community.js",
       "/equity-analysis/learning.js",
       "/equity-analysis/listen.js",
@@ -34,6 +35,11 @@ describe("browser scripts in TypeScript", () => {
       "/equity-toolkit-player/rise.js",
       "/essentials/app.js",
       "/essentials/guides.js",
+      "/slide-player/app.js",
+      "/slide-player/engine.js",
+      "/slide-player/media.js",
+      "/slide-player/saving.js",
+      "/slide-player/wording.js",
     ]);
     const pages = [
       readFileSync("public/equity-analysis/index.html", "utf8"),
@@ -42,6 +48,8 @@ describe("browser scripts in TypeScript", () => {
       readFileSync("app/learn/equity-toolkit/route.ts", "utf8"),
       readFileSync("lib/essentials/render.ts", "utf8"),
       readFileSync("components/ask-voice.tsx", "utf8"),
+      // A slide course loads its scripts by the names in the packager's list (scripts/courses/package/slides.ts).
+      readFileSync("scripts/courses/package/slides.ts", "utf8"),
     ].join("\n");
     for (const path of served) expect(pages, path).toContain(`"${path}"`);
   });

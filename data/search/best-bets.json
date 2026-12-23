@@ -136,6 +136,75 @@
       "href": "/support",
       "description": "What to do when a page, document or activity here does not work for you.",
       "terms": ["help with access", "broken link", "report a problem", "page not working"]
+    },
+    {
+      "group": "equity-analysis",
+      "title": "DHS Equity Analysis Toolkit: slide course",
+      "href": "/learn/slides/equity-analysis-toolkit",
+      "description": "The Toolkit course slide by slide: 14 lessons with practice.",
+      "terms": [
+        "equity analysis toolkit slides",
+        "equity analysis slides",
+        "toolkit slides"
+      ]
+    },
+    {
+      "group": "slides-cultural-humility",
+      "title": "Cultural Humility: slide course",
+      "href": "/learn/slides/cultural-humility",
+      "description": "The Cultural Humility training slide by slide, with practice for each job family.",
+      "terms": [
+        "cultural humility"
+      ]
+    },
+    {
+      "group": "slides-equity-in-practice",
+      "title": "Equity in Practice: slide course",
+      "href": "/learn/slides/equity-in-practice",
+      "description": "The Equity Policy, the Toolkit and the six ADSA equity goals, slide by slide.",
+      "terms": [
+        "equity in practice",
+        "equity policy course",
+        "adsa equity goals"
+      ]
+    },
+    {
+      "group": "slides-african-american",
+      "title": "African American and Black Minnesotans: slide course",
+      "href": "/learn/slides/african-american-minnesotans",
+      "description": "The community brief slide by slide, with a recorded introduction, a story and practice.",
+      "terms": [
+        "african american and black minnesotans",
+        "black minnesotans",
+        "african american minnesotans",
+        "african american brief",
+        "african american course"
+      ]
+    },
+    {
+      "group": "slides-khmer",
+      "title": "Cambodian (Khmer) Minnesotans: slide course",
+      "href": "/learn/slides/cambodian-khmer-minnesotans",
+      "description": "The community brief slide by slide, with a recorded introduction, a story and practice.",
+      "terms": [
+        "cambodian",
+        "khmer",
+        "cambodian minnesotans"
+      ]
+    },
+    {
+      "group": "slide-courses",
+      "title": "Slide courses",
+      "href": "/learn/slides",
+      "description": "Every slide course in one list.",
+      "terms": [
+        "slide course",
+        "slide courses",
+        "slides",
+        "elearning",
+        "e learning",
+        "storyline"
+      ]
     }
   ]
 }

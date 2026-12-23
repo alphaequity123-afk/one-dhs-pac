@@ -1,0 +1,98 @@
+{
+  "lesson": 1,
+  "title": "Why Timing Matters",
+  "slides": [
+    {
+      "id": "L1-S01",
+      "kind": "title",
+      "title": "Why Timing Matters",
+      "on_screen": ["Lesson 1", "Why Timing Matters", "Bring equity into the work while it can still change"],
+      "narration": "This first lesson is about timing. An analysis does the most good while a decision can still move.",
+      "reuse_audio": "audio/organizational-culture/c1.mp3",
+      "visual": "Plain title layout: navy background, the lesson label above the title in white.",
+      "source_blocks": [1]
+    },
+    {
+      "id": "L1-S02",
+      "kind": "photo",
+      "title": "Every Decision Shapes Lives",
+      "on_screen": ["Every Decision Shapes Lives", "Decisions reach people and communities", "Earlier is better"],
+      "narration": "Every decision a team makes reaches people and communities. The earlier a team looks at who is affected, the more it can change.",
+      "visual": "Photo slide: a team at a table, with the two points on a white panel beside it.",
+      "note": "Photo alt text: Three colleagues plan an analysis around a laptop.",
+      "source_blocks": [2, 3]
+    },
+    {
+      "id": "L1-S03",
+      "kind": "content",
+      "title": "In This Lesson",
+      "on_screen": ["In This Lesson", "1. See when an analysis helps most", "2. Name the people a change affects", "3. Plan the next step"],
+      "narration": "In this lesson, you will do three things. 1. See when an analysis helps most. 2. Name the people a change affects. 3. Plan the next step.",
+      "say_as": "In this lesson, you will do three things. One. See when an analysis helps most. Two. Name the people a change affects. Three. Plan the next step.",
+      "visual": "Three numbered steps stacked down the slide.",
+      "note": "The numbered list is block 5.",
+      "source_blocks": [4, 5]
+    },
+    {
+      "id": "L1-S04",
+      "kind": "practice",
+      "title": "Check Your Understanding",
+      "on_screen": ["Optional practice", "Choose an answer to see its feedback."],
+      "narration": "Here is a question to try. When does an analysis help most?",
+      "practice": {
+        "type": "multiple choice",
+        "prompt": "When does an analysis help most?",
+        "items": ["After the decision is announced.", "While the design can still change.", "Only when someone raises a concern."],
+        "feedback": ["By then, the analysis can describe a choice but not change it.", "Right. An analysis is most useful while the work can still move.", "An analysis is meant to prevent harm, not only to respond to it."]
+      },
+      "visual": "The question at the top, three answers below.",
+      "note": "Optional practice: no score, never a gate.",
+      "source_blocks": [6]
+    },
+    {
+      "id": "L1-S05",
+      "kind": "practice",
+      "title": "One More Check",
+      "on_screen": ["Optional practice"],
+      "narration": "One more. A team adds a blank form to its packet after the decision. What is that?",
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A team adds a blank form to its packet after the decision. What is that?",
+        "items": ["A finished analysis.", "A cover sheet: the analysis needed to happen earlier."],
+        "feedback": ["A form added after the decision describes a choice; it does not test one.", "The analysis is the method before the decision, not a page added after it."]
+      },
+      "note": "The strongest answer is the second choice.",
+      "source_blocks": [7]
+    },
+    {
+      "id": "L1-S06",
+      "kind": "practice",
+      "title": "Sort the Statements",
+      "on_screen": ["Sort the Statements", "Optional practice"],
+      "narration": "Put each statement in the group it fits.",
+      "practice": {
+        "type": "sorting",
+        "prompt": "Put each statement in the group it fits.",
+        "items": ["Keep the phone line open from launch.", "Review problems after launch.", "Add an interpreter at every session."],
+        "feedback": ["Real change", "Promise to monitor", "Real change"]
+      },
+      "visual": "Two labelled groups across the top; the statements below.",
+      "source_blocks": [8]
+    },
+    {
+      "id": "L1-S07",
+      "kind": "practice",
+      "title": "Turn the Cards",
+      "on_screen": ["Optional practice", "Select a card to turn it over."],
+      "narration": "Turn each card to check your thinking.",
+      "practice": {
+        "type": "flip cards",
+        "prompt": "Turn each card to check your thinking.",
+        "items": ["Front: A short timeline | Back: A short timeline alone does not make a scan enough.", "Front: Leadership approval | Back: Leadership matters, and so do the people who carry the change."],
+        "feedback": []
+      },
+      "visual": "Two cards side by side.",
+      "source_blocks": [9]
+    }
+  ]
+}

@@ -1,0 +1,495 @@
+:root{--sw-navy:#003865;--sw-navy-text:#ffffff;--sw-green:#3b6812;--sw-green-text:#ffffff;--sw-blue:#005b90;--sw-blue-text:#ffffff;--sw-ink:#243f52;--sw-ink-text:#ffffff;--sw-light:#d3e5f3;--sw-light-text:#243f52;--sw-pale:#f3f8fb;--sw-pale-text:#243f52;--sw-white:#ffffff;--sw-white-text:#243f52;--sw-line:#cfdee8;--sw-line-text:#243f52;--bg-white:#ffffff;--bg-white-text:#243f52;--bg-white-heading:#003865;--bg-white-link:#005b90;--bg-white-primary:#003865;--bg-white-primary-text:#ffffff;--bg-white-secondary:#ffffff;--bg-white-secondary-text:#005b90;--bg-white-secondary-outline:#5f7f96;--bg-light:#d3e5f3;--bg-light-text:#243f52;--bg-light-heading:#003865;--bg-light-link:#00466f;--bg-light-primary:#003865;--bg-light-primary-text:#ffffff;--bg-light-secondary:#ffffff;--bg-light-secondary-text:#005b90;--bg-light-secondary-outline:#5f7f96;--bg-navy:#003865;--bg-navy-text:#ffffff;--bg-navy-heading:#ffffff;--bg-navy-link:#ffffff;--bg-navy-primary:#ffffff;--bg-navy-primary-text:#003865;--bg-navy-secondary:#003865;--bg-navy-secondary-text:#ffffff;--bg-navy-secondary-outline:#ffffff;--bar-green:#3b6812;--bar-navy:#003865;--bar-rule:#78be20;--p-text:#243f52;--p-heading:#003865;--p-muted:#486277;--p-link:#005b90;--p-line:#cfdee8;--p-pale:#f3f8fb;--p-backdrop:#e9eff4;--p-focus:#036fa5;--p-focus-on-dark:#a2dc51;--p-notice:#fff6e5;--u-title:48;--u-heading:48;--u-subheading:36;--u-large:32;--u-body:28;--u-minimum:24;--u-maximum:240;--r-title:2.25rem;--r-heading:1.75rem;--r-subheading:1.4rem;--r-large:1.25rem;--r-body:1.125rem;--stage-w:1280;--stage-h:720;--stage-max:1920px;--button-min:66}
+/* The slide player. The line above is written from lib/slides/look.ts (lookCss) and checked by tests/slides-format.test.ts;
+   change colours and sizes there. Slide view sizes everything in stage units: one unit is 1/1280 of the stage's width.
+   Reading view is one column in rem. The DHS header comes from course-copy/copy.css.
+
+   The page is a quiet backdrop and the slide is the one thing lifted off it (--lift, the look's only shadow; open
+   panels and dialogs use it too). The player sets --stage-px on main: the width the window's height leaves the stage. */
+@font-face{font-family:DSD;src:url(../equity-toolkit-player/sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+:root{--navy:var(--sw-navy);--ink:var(--p-text);--text:var(--p-text)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--p-backdrop);color:var(--p-text);font:400 1.0625rem/1.55 DSD,Arial,sans-serif;-webkit-font-smoothing:antialiased;--lift:0 1px 2px rgb(0 40 75 / 10%),0 14px 34px -14px rgb(0 40 75 / 32%)}
+:focus-visible{outline:3px solid var(--p-focus);outline-offset:2px;box-shadow:0 0 0 5px white}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;top:-100vh;left:20px;z-index:30;background:white;color:var(--p-link);padding:16px}
+.skip:focus{top:15px}
+a{color:var(--p-link)}
+main{display:block;padding:0 1rem .875rem;--column:min(100%,var(--stage-px,64rem))}
+body.reading main,body[data-screen="end"] main{--column:46rem}
+/* A heading that takes the focus only when a slide opens is not a control: it shows no ring. */
+#slide-title:focus-visible,.page h1:focus-visible{outline:none;box-shadow:none}
+main:focus{outline:none}
+h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
+[hidden]{display:none!important}
+
+/* Buttons: plain words, at least 44 pixels high everywhere. */
+.button{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:44px;padding:.5em 1.1em;border:2px solid var(--bg-white-secondary-outline);border-radius:6px;background:white;color:var(--p-link);font:inherit;font-weight:600;line-height:1.2;text-align:center;cursor:pointer}
+.button.primary{background:var(--sw-navy);border-color:var(--sw-navy);color:white}
+.button:hover{border-color:var(--sw-navy);text-decoration:underline}
+.button.quiet{border-color:transparent;background:none;padding:.5em .7em}
+.button.quiet:hover{background:white;border-color:var(--p-line)}
+.button.link{border:0;background:none;padding:.25em 0;min-height:44px;text-decoration:underline;justify-content:flex-start;text-align:left}
+.button-row{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.25rem 0}
+.viewed-mark{display:inline-block;margin-left:.5em;padding:0 .45em;border:1px solid currentColor;border-radius:4px;font-size:.8em;font-weight:600;line-height:1.5}
+
+/* The course bar above the slide: the course, and what can be opened at any time. */
+.player-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 1rem;max-width:var(--column);margin:0 auto;padding:.25rem 0}
+.player-course{margin:0;font-weight:700;color:var(--p-heading);font-size:1.125rem;min-width:0;overflow-wrap:anywhere}
+.player-tools{display:flex;flex-wrap:wrap;gap:0 .125rem;margin-right:-.7em}
+
+/* The stage: a 16:9 sheet, sized in container units. The line under it belongs to the same sheet. */
+.slide-area{max-width:var(--column);margin:0 auto;background:white;box-shadow:var(--lift)}
+.frame{container-type:inline-size;width:100%;max-width:var(--stage-max);margin:0 auto}
+.stage{--unit:calc(100cqw / var(--stage-w));position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;font-size:calc(var(--u-body) * var(--unit));line-height:1.3}
+.stage.bg-white{background:var(--bg-white);color:var(--bg-white-text);--heading:var(--bg-white-heading);--link:var(--bg-white-link);--primary:var(--bg-white-primary);--primary-text:var(--bg-white-primary-text);--secondary:var(--bg-white-secondary);--secondary-text:var(--bg-white-secondary-text);--outline:var(--bg-white-secondary-outline)}
+.stage.bg-light{background:var(--bg-light);color:var(--bg-light-text);--heading:var(--bg-light-heading);--link:var(--bg-light-link);--primary:var(--bg-light-primary);--primary-text:var(--bg-light-primary-text);--secondary:var(--bg-light-secondary);--secondary-text:var(--bg-light-secondary-text);--outline:var(--bg-light-secondary-outline)}
+.stage.bg-navy{background:var(--bg-navy);color:var(--bg-navy-text);--heading:var(--bg-navy-heading);--link:var(--bg-navy-link);--primary:var(--bg-navy-primary);--primary-text:var(--bg-navy-primary-text);--secondary:var(--bg-navy-secondary);--secondary-text:var(--bg-navy-secondary-text);--outline:var(--bg-navy-secondary-outline)}
+/* The ring of a control has a band of the slide's colour inside it, so it shows on a field of any colour. */
+.stage.bg-navy :focus-visible{outline-color:var(--p-focus-on-dark);box-shadow:0 0 0 5px var(--sw-navy)}
+.stage :is(.panel,.o-question) :focus-visible{outline-color:var(--p-focus);box-shadow:0 0 0 5px white}
+.stage a{color:var(--link)}
+.stage .o-shape:is([data-fill="navy"],[data-fill="blue"],[data-fill="green"],[data-fill="ink"]) a{color:inherit}
+.stage :is(h1,h2,h3,h4){color:var(--heading)}
+:is(.stage:not(.is-reading),.figure) .o{position:absolute;left:calc(var(--x) * var(--unit));top:calc(var(--y) * var(--unit) * var(--tall,1));width:calc(var(--w) * var(--unit));height:calc(var(--h) * var(--unit) * var(--tall,1));margin:0;overflow:hidden}
+/* What holds links, buttons or answers cuts nothing off at its edge, so a focus ring shows whole. */
+.stage:not(.is-reading) :is(.o-text,.o-cards,.o-question,.o-video){overflow:visible}
+.stage:not(.is-reading) .o-title.is-unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stage:not(.is-reading) .is-waiting{visibility:hidden}
+
+/* Titles, as each design shows them. */
+.o-title{font-size:calc(var(--u-title) * var(--unit));font-weight:700;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
+.stage:not(.is-reading) .o-title:not(.is-unseen){overflow:visible}
+.stage:not(.is-reading).title-green-bar .o-title{display:flex;align-items:center;padding:0 calc(80 * var(--unit));background:var(--bar-green);color:var(--sw-green-text)}
+.stage:not(.is-reading).title-navy-bar .o-title{display:flex;align-items:center;padding:0 calc(80 * var(--unit));background:var(--bar-navy);color:var(--sw-navy-text);border-bottom:calc(8 * var(--unit)) solid var(--bar-rule)}
+/* A large title stands on the slide itself, at the foot of its box, with a short rule under it: lime on navy, green elsewhere. */
+.stage:not(.is-reading).title-large .o-title{display:flex;flex-direction:column;justify-content:flex-end;font-size:calc(64 * var(--unit));line-height:1.08}
+/* Under an opening photograph the title starts at the top of its box, so a second line grows downwards. */
+.stage:not(.is-reading).title-band .o-title{display:flex;flex-direction:column;justify-content:flex-start;font-size:calc(var(--u-heading) * var(--unit))}
+.stage:not(.is-reading):is(.title-large,.title-band) .o-title::after{content:'';flex:none;width:calc(72 * var(--unit));height:calc(6 * var(--unit));margin-top:calc(18 * var(--unit));background:var(--bar-green)}
+.stage:not(.is-reading).bg-navy:is(.title-large,.title-band) .o-title::after{background:var(--bar-rule)}
+/* A practice slide says so at the end of its title bar; the title keeps clear of it. */
+.practice-tag{display:none}
+.stage:not(.is-reading).has-practice-tag .practice-tag{display:block;position:absolute;z-index:1000;right:calc(80 * var(--unit));top:calc(var(--title-h) / 2 * var(--unit));transform:translateY(-50%);margin:0;padding:calc(7 * var(--unit)) calc(18 * var(--unit));border:calc(2 * var(--unit)) solid currentColor;border-radius:calc(999 * var(--unit));color:white;font-size:calc(var(--u-minimum) * var(--unit));font-weight:600;line-height:1.2;white-space:nowrap}
+.stage:not(.is-reading).has-practice-tag .o-title{padding-right:calc(360 * var(--unit))}
+
+/* Words. */
+.o-text,.o-shape{font-size:calc(var(--u-body) * var(--unit))}
+:is(.o-text,.o-shape).size-large{font-size:calc(var(--u-large) * var(--unit))}
+:is(.o-text,.o-shape)[style*="--size"]{font-size:calc(var(--size) * var(--unit))}
+:is(.o-text,.o-shape).align-center{text-align:center}
+/* No word is left alone on a last line. Words as large as a heading take its colour, and share their lines evenly. */
+:is(.stage:not(.is-reading),.figure) :is(.o-text,.o-shape){text-wrap:pretty}
+.whole{white-space:nowrap}
+/* In a column a word is parted only where it is wider than the column. */
+.stage.is-reading .whole:not(.figure *){display:inline-block;max-width:100%;white-space:normal}
+/* The player breaks the lines of shorter texts where they read best. The words themselves are not changed. */
+:is(.stage:not(.is-reading),.figure) .line-break::before{content:'\a';white-space:pre}
+.stage:not(.is-reading) wbr{display:none}
+.title-words{min-width:0}
+:is(.stage:not(.is-reading),.figure) .is-display{line-height:1.2;text-wrap:balance}
+:is(.stage:not(.is-reading),.figure) .is-poster{line-height:1.08;letter-spacing:-.015em}
+.o-text.is-display{color:var(--heading)}
+.o-shape.is-display{color:var(--on-fill,var(--heading))}
+.o-shape.is-display:is([data-fill="light"],[data-fill="pale"],[data-fill="white"],[data-fill="line"]){color:var(--sw-navy)}
+.o :is(p,ul,ol,blockquote){margin:0 0 .5em}
+.o :is(ul,ol){padding-left:1.3em}
+.o :is(.q-choices,.q-items,.cards){padding:0;margin:0}
+.o li{margin:0 0 .25em}
+.o .p-heading{font-size:calc(var(--u-heading) * var(--unit))}
+.o .p-subheading{font-size:calc(var(--u-subheading) * var(--unit))}
+.o blockquote{margin-left:0;padding-left:.8em;border-left:calc(6 * var(--unit)) solid var(--bar-rule);font-size:calc(var(--u-large) * var(--unit));font-style:italic}
+.o > :last-child{margin-bottom:0}
+/* A ruled list, in a text or in a shape: its rows fill the box's height with the same room around the words of each, every
+   row on a hairline, with a square mark, a number or an open box at its start. Lists side by side have rows of one height,
+   and words that start at one height. --rule, --mark and --number take their colours from the slide or the field. */
+.stage{--rule:var(--p-line);--mark:var(--bar-green);--number:var(--heading)}
+.stage.bg-light{--rule:rgb(0 56 101 / 24%)}
+.stage.bg-navy{--rule:rgb(255 255 255 / 32%);--mark:var(--bar-rule)}
+.o-shape:is([data-fill="navy"],[data-fill="blue"],[data-fill="green"],[data-fill="ink"]){--rule:rgb(255 255 255 / 32%);--mark:white;--number:white}
+.o-shape:is([data-fill="light"],[data-fill="pale"],[data-fill="white"],[data-fill="line"]){--rule:rgb(0 56 101 / 24%);--mark:var(--bar-green);--number:var(--sw-navy)}
+:is(.stage:not(.is-reading),.figure) .is-ruled{display:flex;flex-direction:column}
+:is(.stage:not(.is-reading),.figure) .is-ruled > *{flex:1 1 auto;display:flex;align-items:center;margin:0;border-top:calc(2 * var(--unit)) solid var(--rule)}
+:is(.stage:not(.is-reading),.figure) .is-ruled > :first-child{border-top:0}
+:is(.stage:not(.is-reading),.figure) .is-ruled > :is(ul,ol){flex-grow:var(--rows,1);flex-direction:column;align-items:stretch;padding:0;list-style:none;counter-reset:row calc(var(--start,1) - 1)}
+:is(.stage:not(.is-reading),.figure) .is-ruled li{flex:1 1 auto;display:flex;align-items:center;gap:.7em;margin:0;border-top:calc(2 * var(--unit)) solid var(--rule);counter-increment:row}
+:is(.stage:not(.is-reading),.figure) .is-ruled li:first-child{border-top:0}
+:is(.stage:not(.is-reading),.figure) .is-level > *,:is(.stage:not(.is-reading),.figure) .is-level li{flex-basis:0;align-items:baseline;padding-top:.6em}
+:is(.stage:not(.is-reading),.figure) .is-level > :is(ul,ol){align-items:stretch;padding-top:0}
+.is-ruled .row-words{flex:1;min-width:0}
+:is(.stage:not(.is-reading),.figure) .is-ruled ul > li::before{content:'';flex:none;width:.36em;height:.36em;background:var(--mark)}
+:is(.stage:not(.is-reading),.figure) .is-ruled ol > li::before{content:counter(row);flex:none;min-width:1.1em;margin-block:-.2em;color:var(--number);font-size:1.5em;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+:is(.stage:not(.is-reading),.figure) .marks-box.is-ruled ul > li::before{width:.95em;height:.95em;background:none;border:calc(3 * var(--unit)) solid var(--number)}
+
+/* Shapes and pictures. */
+.o-shape{display:flex;flex-direction:column;justify-content:center;padding:calc(20 * var(--unit)) calc(28 * var(--unit));background:var(--fill,transparent);color:var(--on-fill,inherit);border:calc(4 * var(--unit)) solid var(--shape-outline,var(--fill,transparent))}
+.o-shape :is(h2,h3){color:inherit}
+.shape-rounded{border-radius:calc(28 * var(--unit))}
+.shape-circle{border-radius:50%}
+.shape-line{padding:0;border:0;background:var(--shape-outline,currentColor)}
+.shape-arrow{border:0;background:var(--fill,currentColor);clip-path:polygon(0 32%,68% 32%,68% 0,100% 50%,68% 100%,68% 68%,0 68%)}
+.shape-arrow.to-left{clip-path:polygon(100% 32%,32% 32%,32% 0,0 50%,32% 100%,32% 68%,100% 68%)}
+.shape-arrow.to-down{clip-path:polygon(32% 0,32% 68%,0 68%,50% 100%,100% 68%,68% 68%,68% 0)}
+.shape-arrow.to-up{clip-path:polygon(32% 100%,32% 32%,0 32%,50% 0,100% 32%,68% 32%,68% 100%)}
+/* Fields side by side, or words on a field of the same colour, meet without a hairline of the slide between them. */
+:is(.stage:not(.is-reading),.figure) :is(.shape-rectangle,.shape-rounded)[data-fill]:not([style*="--shape-outline"]){box-shadow:0 0 0 .5px var(--fill)}
+.stage:not(.is-reading).title-green-bar #slide-title:not(.is-unseen){box-shadow:0 0 0 .5px var(--bar-green)}
+/* Words on a field that runs to the slide's edge line up with the title, 80 units in, and keep clear of the field beside it. */
+:is(.stage:not(.is-reading),.figure) .o-shape.at-left{padding-left:calc(76 * var(--unit));padding-right:calc(48 * var(--unit))}
+:is(.stage:not(.is-reading),.figure) .o-shape.at-right{padding-left:calc(48 * var(--unit));padding-right:calc(76 * var(--unit))}
+:is(.stage:not(.is-reading),.figure) .o-shape.at-left.at-right{padding-inline:calc(76 * var(--unit))}
+/* Finer drawing: an outline of a chosen thickness, a dashed outline or line, a mark with its words in the middle,
+   and an arrow drawn as a thin shaft with a head. */
+:is(.stage:not(.is-reading),.figure) .o-shape[style*="--stroke"]{border-width:calc(var(--stroke) * var(--unit))}
+:is(.stage:not(.is-reading),.figure) .o-shape.is-dashed{border-style:dashed}
+:is(.stage:not(.is-reading),.figure) .o-shape.is-small{padding:0;align-items:center;line-height:1}
+:is(.stage:not(.is-reading),.figure) .o-shape.is-small > *{margin:0}
+:is(.stage:not(.is-reading),.figure) .shape-line.is-dashed{background:repeating-linear-gradient(90deg,var(--shape-outline,currentColor) 0 calc(10 * var(--unit)),transparent calc(10 * var(--unit)) calc(18 * var(--unit)))}
+:is(.stage:not(.is-reading),.figure) .shape-line.is-dashed.is-upright{background:repeating-linear-gradient(180deg,var(--shape-outline,currentColor) 0 calc(10 * var(--unit)),transparent calc(10 * var(--unit)) calc(18 * var(--unit)))}
+:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin{--head:calc(var(--stroke) * 4.5 * var(--unit));padding:0;background:none;clip-path:none;color:var(--fill,var(--shape-outline,currentColor))}
+:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin::before,:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin::after{content:'';position:absolute;background:currentColor}
+:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin::before{left:0;right:calc(var(--head) * .8);top:50%;height:calc(var(--stroke) * var(--unit));transform:translateY(-50%)}
+:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin::after{right:0;top:50%;width:var(--head);height:var(--head);transform:translateY(-50%);clip-path:polygon(0 0,100% 50%,0 100%)}
+:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin.to-left::before{left:calc(var(--head) * .8);right:0}
+:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin.to-left::after{right:auto;left:0;clip-path:polygon(100% 0,0 50%,100% 100%)}
+:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin:is(.to-down,.to-up)::before{left:50%;right:auto;top:0;bottom:calc(var(--head) * .8);width:calc(var(--stroke) * var(--unit));height:auto;transform:translateX(-50%)}
+:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin:is(.to-down,.to-up)::after{right:auto;left:50%;top:auto;bottom:0;transform:translateX(-50%);clip-path:polygon(0 0,100% 0,50% 100%)}
+:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin.to-up::before{top:calc(var(--head) * .8);bottom:0}
+:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin.to-up::after{bottom:auto;top:0;clip-path:polygon(0 100%,50% 0,100% 100%)}
+.stage:not(.is-reading) .shape-words{display:none}
+.o-picture{display:block;object-fit:contain}
+.o-picture.fit-fill{object-fit:cover}
+.o-video video{display:block;width:100%;height:100%;background:black}
+.stage:not(.is-reading) .video-words{display:none}
+
+/* Buttons on a slide. */
+.o-button{font-size:calc(var(--u-body) * var(--unit));min-height:calc(var(--button-min) * var(--unit));border-width:calc(3 * var(--unit));border-radius:calc(8 * var(--unit));padding:0 calc(24 * var(--unit))}
+/* A tall button is a place to press: its label is as large as a heading and grows with the button, at the left. */
+.stage:not(.is-reading) .o-button.is-tall{justify-content:flex-start;padding:0 calc(40 * var(--unit));font-size:calc(clamp(40, var(--h) * .2, 52) * var(--unit));text-align:left;line-height:1.15}
+/* A "Viewed" mark takes its own line inside the button, so a selected button keeps its size. */
+.stage:not(.is-reading) .o-button{flex-wrap:wrap;row-gap:0;line-height:1.05}
+.stage:not(.is-reading) .viewed-mark{margin-left:.4em;font-size:calc(var(--u-minimum) * var(--unit));line-height:1.1;border-width:max(1px,calc(2 * var(--unit)))}
+.stage .button.primary{background:var(--primary);border-color:var(--primary);color:var(--primary-text)}
+.stage .button.secondary{background:var(--secondary);border-color:var(--outline);color:var(--secondary-text)}
+
+/* A control at the very edge of the slide, or of its panel, has its ring inside it, where that edge cannot cut it. */
+.stage:not(.is-reading) :is(.o-button.at-edge,.at-edge a,.at-edge .card-front):focus-visible{outline-color:currentColor;outline-offset:-6px;box-shadow:none}
+.stage:not(.is-reading) .o-video.at-edge video:focus-visible{outline:none;box-shadow:none}
+.stage:not(.is-reading) .o-video.at-edge:has(video:focus-visible)::after{content:'';position:absolute;inset:0;border:3px solid var(--p-focus);box-shadow:inset 0 0 0 3px white;pointer-events:none}
+
+/* Practice: one look for cards, questions and sorting. What is asked is white on navy, answers lie on a light field, and
+   what is chosen turns navy. --px is a stage unit on the slide, and its share of the text's size in reading view. The
+   player sets --front, --back, --prompt and --answers to the largest sizes the words have room for. */
+:is(.o-cards,.o-question){--px:var(--unit);--edge:32}
+.o .q-label{display:block;margin:0 0 calc(8 * var(--px));font-size:calc(var(--u-minimum) * var(--px));line-height:1.2}
+/* On a practice slide the title bar says "Optional practice" for the eye. */
+.stage.has-practice-tag .o .q-label{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Practice whose words do not fit at the smallest size says so as any other object does: it runs past its box. */
+.stage:not(.is-reading) .is-overfull::after{content:'';position:absolute;left:0;top:100%;width:1px;height:8px;visibility:hidden}
+
+/* Reveal cards. The whole card is its button. Its face and its back lie in one place and turn there, only when it is
+   pressed. The corner turned up at its foot shows the other side. */
+.o-cards{display:flex;flex-direction:column;gap:calc(20 * var(--px))}
+.stage:not(.is-reading) .o-cards{padding:0 calc(var(--inset-right) * var(--unit)) 0 calc(var(--inset-left) * var(--unit))}
+.stage:not(.is-reading) .o-cards.is-full{padding-block:calc(28 * var(--unit)) calc(40 * var(--unit))}
+.o-cards .cards-prompt{margin:0;color:var(--heading);font-weight:600}
+.o-cards .cards{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:calc(28 * var(--px));margin:0;padding:0;list-style:none}
+.o-cards .card,.card-front{display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr)}
+.o-cards .card{margin:0}
+.card>*{grid-area:1/1;min-width:0}
+.stage:not(.is-reading) .is-small-cards{--edge:16}
+.card-front{padding:0;border:0;border-radius:calc(10 * var(--px));background:none;color:white;font:inherit;text-align:left;cursor:pointer}
+.card-face,.o-cards .card-back{--fold:calc(52 * var(--px));position:relative;display:flex;flex-direction:column;margin:0;padding:calc(var(--edge) * var(--px)) calc(var(--edge) * var(--px)) calc((var(--edge) + 40) * var(--px));border-radius:calc(10 * var(--px)) calc(10 * var(--px)) 0;color:var(--sw-navy);backface-visibility:hidden;transform:perspective(calc(1800 * var(--px))) rotateY(var(--turn,0deg));transition:transform .45s cubic-bezier(.45,.05,.25,1);-webkit-mask-image:linear-gradient(-45deg,transparent calc(var(--fold) * .7071),black calc(var(--fold) * .7071 + .5px));mask-image:linear-gradient(-45deg,transparent calc(var(--fold) * .7071),black calc(var(--fold) * .7071 + .5px))}
+.card-face::after,.card-back::after{content:'';position:absolute;right:0;bottom:0;width:var(--fold);height:var(--fold);background:var(--other-side)}
+.card-face{--side:var(--sw-navy);--other-side:var(--card-back);background:var(--side);color:white;font-size:calc(var(--front,36) * var(--px));font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.o-cards .card-back{--turn:-180deg;--other-side:var(--sw-navy);visibility:hidden;background:var(--card-back);box-shadow:inset 0 calc(8 * var(--px)) 0 var(--bar-green);font-size:calc(var(--back,28) * var(--px));line-height:1.3;pointer-events:none;transition:transform .45s cubic-bezier(.45,.05,.25,1),visibility 0s .45s}
+.is-turned .card-front{color:var(--sw-navy)}
+.is-turned .card-face{--turn:180deg}
+.o-cards .is-turned .card-back{--turn:0deg;visibility:visible;transition:transform .45s cubic-bezier(.45,.05,.25,1)}
+.card .label{margin-block:auto;text-wrap:pretty}
+.card-front .viewed-mark{position:absolute;left:calc(var(--edge) * var(--px));bottom:calc((var(--edge) - 6) * var(--px));margin:0;font-size:calc(var(--u-minimum) * var(--px));letter-spacing:0;line-height:1.3}
+.stage:not(.is-reading) .is-small-cards :is(.card-face,.card-back){--fold:calc(36 * var(--unit))}
+/* Low, wide cards, one under the other: the words use the whole height, and "Viewed" stands beside them. */
+.stage:not(.is-reading) .is-one-column .cards{gap:calc(12 * var(--unit))}
+.stage:not(.is-reading) .is-one-column :is(.card-face,.card-back){padding:calc(12 * var(--unit)) calc(168 * var(--unit)) calc(8 * var(--unit)) calc(24 * var(--unit))}
+.stage:not(.is-reading) .is-one-column .viewed-mark{left:auto;right:calc(44 * var(--unit));top:50%;bottom:auto;translate:0 -50%}
+.stage{--card-back:white}
+.stage.bg-white{--card-back:var(--sw-light)}
+.stage.bg-navy .card-front{color:var(--sw-navy)}
+.stage.bg-navy .card-face{--side:var(--sw-light);color:var(--sw-navy)}
+
+/* Questions. A narrow one is stacked: the question, the answers, the buttons. */
+.o-question{--row:white;--heading:var(--bg-light-heading);--primary:var(--bg-light-primary);--primary-text:var(--bg-light-primary-text);--secondary:var(--bg-light-secondary);--secondary-text:var(--bg-light-secondary-text);--outline:var(--bg-light-secondary-outline);--pad:0 calc(var(--inset-right) * var(--px)) 0 calc(var(--inset-left) * var(--px));background:var(--sw-light);color:var(--sw-light-text);line-height:1.3}
+.q-set{min-width:0;margin:0;padding:0;border:0}
+.q-legend{float:left;width:100%;padding:var(--pad);padding-block:calc(24 * var(--px));background:var(--sw-navy);color:white}
+.q-prompt{display:block;font-size:calc(var(--prompt,(var(--answers,28) + 4)) * var(--px));font-weight:700;line-height:1.15;letter-spacing:-.01em;text-wrap:pretty}
+.q-how-many{display:block;margin-top:calc(16 * var(--px));font-size:calc(var(--u-body) * var(--px))}
+.o-question :is(.q-choices,.q-items){clear:both;display:flex;flex-direction:column;margin:0;padding:var(--pad);padding-block:calc(20 * var(--px));list-style:none}
+.o-question .q-choices{gap:calc(10 * var(--px))}
+.o-question :is(.q-choice,.q-item){position:relative;margin:0;background:var(--row);font-size:calc(var(--answers,28) * var(--px))}
+.o-question .q-choice{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;gap:calc(4 * var(--px)) calc(16 * var(--px));padding:calc(12 * var(--px)) calc(24 * var(--px)) calc(12 * var(--px)) calc(20 * var(--px));border-radius:calc(8 * var(--px))}
+.q-choice label{text-wrap:pretty}
+/* All of a row, and all of a place in the table, can be pressed: the label reaches to its edges. */
+:is(.q-choice,.q-cell) label{cursor:pointer}
+:is(.q-choice,.q-cell) label::before{content:'';position:absolute;inset:0;border-radius:inherit}
+:is(.q-choice,.q-cell):hover{box-shadow:inset 0 0 0 2px var(--sw-navy)}
+:is(.q-choice,.q-cell):has(input:checked){background:var(--sw-navy);color:white}
+/* The answer that fits has a green edge, as a turned card has. */
+[data-verdict="fits"]:is(.q-choice,.q-cell):has(input:checked){box-shadow:inset calc(10 * var(--px)) 0 0 var(--bar-rule)}
+.q-choice input,.q-cell input{position:relative;z-index:1;flex:none;appearance:none;display:grid;place-content:center;width:calc(32 * var(--px));height:calc(32 * var(--px));min-width:20px;min-height:20px;margin:0;border:max(2px,calc(3 * var(--px))) solid var(--sw-navy);border-radius:50%;background:white;cursor:pointer}
+.q-choice input[type="checkbox"]{border-radius:calc(6 * var(--px))}
+.q-choice input:checked::before,.q-cell input:checked::before{content:'';width:max(9px,calc(15 * var(--px)));height:max(9px,calc(15 * var(--px)));border-radius:50%;background:var(--sw-navy)}
+.q-choice input[type="checkbox"]:checked::before{width:max(12px,calc(20 * var(--px)));height:max(12px,calc(20 * var(--px)));border-radius:0;clip-path:polygon(14% 44%,0 60%,42% 94%,100% 24%,84% 10%,40% 66%)}
+@supports selector(:has(a)){
+.stage .o-question :is(.q-choice,.q-cell) input:focus-visible{outline:none;box-shadow:none}
+:is(.q-choice,.q-cell):has(input:focus-visible){z-index:1;outline:3px solid var(--p-focus);outline-offset:2px;box-shadow:0 0 0 2px white}
+}
+.o-question .q-feedback{position:relative;margin:0;font-size:calc(max(var(--u-minimum),var(--answers,28) - 4) * var(--px));text-wrap:pretty}
+.q-choice .q-feedback{grid-column:2}
+.o-question .q-item{display:flex;flex-direction:column;gap:calc(12 * var(--px));padding:calc(16 * var(--px)) calc(20 * var(--px))}
+.q-item+.q-item{border-top:calc(2 * var(--px)) solid rgb(0 56 101 / 24%)}
+.o-question .q-item-text{margin:0;text-wrap:pretty}
+.q-places{display:flex;flex-wrap:wrap;gap:calc(8 * var(--px))}
+.q-cell{position:relative;display:flex;align-items:center;gap:calc(12 * var(--px));min-height:44px;padding:calc(8 * var(--px)) calc(18 * var(--px)) calc(8 * var(--px)) calc(14 * var(--px));border-radius:calc(8 * var(--px));background:var(--sw-light);color:var(--sw-navy)}
+.q-heads,.q-mark{display:none}
+.q-actions{display:flex;flex-wrap:wrap;align-items:center;gap:calc(12 * var(--px)) calc(16 * var(--px));padding:var(--pad);padding-bottom:calc(24 * var(--px))}
+.q-actions .button{font-size:calc(26 * var(--px));min-height:max(44px,calc(60 * var(--px)))}
+.o-question .q-note{margin:0;font-size:calc(var(--u-minimum) * var(--px));font-weight:600}
+
+/* A wide choice question: a navy panel with the question and the buttons, and beside it the answers, sharing its height.
+   When feedback opens in a row, the other rows give it their spare room, so nothing outside them moves. "Check my answer"
+   stands at the panel's foot, and what follows it opens over it, so it stays where it was pressed. */
+.stage:not(.is-reading) .o-question.is-wide::before{content:'';position:absolute;inset:0 auto 0 0;width:calc((var(--inset-left) + 352) * var(--unit));background:var(--sw-navy)}
+.stage:not(.is-reading) .is-wide .q-legend{position:absolute;float:none;top:calc(36 * var(--unit));left:calc(var(--inset-left) * var(--unit));width:calc(320 * var(--unit));padding:0;background:none}
+.stage:not(.is-reading) .is-wide .q-choices{height:calc(var(--h) * var(--unit));padding:calc(28 * var(--unit)) calc(var(--inset-right) * var(--unit)) calc(28 * var(--unit)) calc((var(--inset-left) + 384) * var(--unit))}
+.stage:not(.is-reading) .is-wide .q-choice{flex:1 0 auto}
+.stage:not(.is-reading) .is-wide .q-actions{position:absolute;left:calc(var(--inset-left) * var(--unit));bottom:calc(28 * var(--unit));padding:0}
+.stage:not(.is-reading) .is-wide:not(.is-sort) .q-actions{--primary:white;--primary-text:var(--sw-navy);--secondary:var(--sw-navy);--secondary-text:white;--outline:white;flex-direction:column-reverse;align-items:stretch;width:calc(320 * var(--unit));color:white}
+.stage:not(.is-reading) .is-wide:not(.is-sort) .q-note{margin-bottom:calc(4 * var(--unit))}
+.stage:not(.is-reading) .is-wide:not(.is-sort) .q-actions :focus-visible{outline-color:var(--p-focus-on-dark);box-shadow:0 0 0 5px var(--sw-navy)}
+
+/* A wide sorting question: a table with the question and the groups' names in a navy band over it, a row for each
+   statement and a place in every column. After checking, the places say the verdict themselves. */
+.stage:not(.is-reading) .o-question.is-sort.is-wide::before{inset:0 0 auto;width:auto;height:calc(84 * var(--unit))}
+.stage:not(.is-reading) .is-sort.is-wide .q-legend{top:0;display:flex;align-items:center;width:calc((var(--w) - var(--inset-left) - var(--inset-right) - var(--groups) * (var(--column) + 8) - 24) * var(--unit));height:calc(84 * var(--unit))}
+/* Where no title bar says "Optional practice", the band does: before the question, with a line between them. */
+.stage:not(.is-reading) .is-sort.is-wide .q-label{flex:none;width:min-content;margin:0 calc(20 * var(--unit)) 0 0;padding-right:calc(20 * var(--unit));border-right:calc(2 * var(--unit)) solid rgb(255 255 255 / 55%)}
+.stage:not(.is-reading) .is-sort.is-wide .q-heads{position:absolute;top:0;right:calc((var(--inset-right) + 8) * var(--unit));display:grid;grid-template-columns:repeat(var(--groups),calc(var(--column) * var(--unit)));align-items:center;column-gap:calc(8 * var(--unit));height:calc(84 * var(--unit));color:white;font-size:calc(var(--u-minimum) * var(--unit));font-weight:700;line-height:1.1;text-align:center}
+.stage:not(.is-reading) .is-sort.is-wide .q-items{height:calc((var(--h) - 188) * var(--unit));margin:calc(96 * var(--unit)) calc(var(--inset-right) * var(--unit)) 0 calc(var(--inset-left) * var(--unit));padding:0}
+.stage:not(.is-reading) .is-sort.is-wide .q-item{flex:1 0 auto;display:grid;grid-template:1fr auto auto 1fr / minmax(0,1fr) auto;gap:0 calc(20 * var(--unit));padding:calc(4 * var(--unit)) calc(8 * var(--unit)) calc(4 * var(--unit)) calc(24 * var(--unit))}
+.stage:not(.is-reading) .is-wide.is-measured :is(.q-choices .q-choice,.q-items .q-item){flex-grow:0}
+.stage:not(.is-reading) .is-sort.is-wide .q-item-text{grid-area:2/1}
+.stage:not(.is-reading) .is-sort.is-wide .q-feedback{grid-area:3/1}
+.stage:not(.is-reading) .is-sort.is-wide .q-places{grid-area:1/2/5/3;display:grid;grid-template-columns:repeat(var(--groups),calc(var(--column) * var(--unit)))}
+.stage:not(.is-reading) .is-sort.is-wide .q-cell{justify-content:center;gap:0;min-width:0;min-height:0;padding:0;font-size:calc(var(--u-minimum) * var(--unit));font-weight:700;line-height:1.1}
+.stage:not(.is-reading) .is-sort.is-wide .q-mark:not(:empty){display:block;white-space:nowrap}
+/* Where a statement belongs has a dashed edge: a place still to be filled. */
+.stage:not(.is-reading) .is-sort.is-wide .q-cell[data-verdict="here"]:not(:has(input:checked)){outline:calc(3 * var(--unit)) dashed var(--sw-navy);outline-offset:calc(-3 * var(--unit))}
+.stage:not(.is-reading) .is-sort.is-wide .q-cell:has(.q-mark:not(:empty)) input{position:absolute;opacity:0}
+.stage:not(.is-reading) .is-sort.is-wide :is(.q-cell-name,.q-feedback.is-in-table){position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stage:not(.is-reading) .is-sort.is-wide .q-actions{bottom:calc(16 * var(--unit))}
+
+/* Panels and dialogs on a slide. Their line lies around the size they are given, so what fills one is where the course
+   puts it and brings no scroll bar. */
+.panel{background:white;color:var(--p-text);border:3px solid var(--sw-navy);border-radius:8px}
+.panel :is(h2,h3,h4){color:var(--p-heading)}
+.panel a{color:var(--p-link)}
+.panel .button.secondary{background:white;color:var(--p-link);border-color:var(--bg-white-secondary-outline)}
+.panel .button.primary{background:var(--sw-navy);border-color:var(--sw-navy);color:white}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.panel-heading{margin:0;font-size:calc(var(--u-subheading) * var(--unit))}
+.stage:not(.is-reading) .panel{position:absolute;left:calc(var(--x) * var(--unit));top:calc(var(--y) * var(--unit));width:calc(var(--w) * var(--unit));height:calc(var(--h) * var(--unit));box-sizing:content-box;margin:-3px;padding:0;overflow:auto;box-shadow:0 8px 28px rgb(0 25 50 / 35%);z-index:5}
+.stage:not(.is-reading) .panel-head{position:absolute;left:calc(24 * var(--unit));right:calc(24 * var(--unit));top:calc(20 * var(--unit))}
+.stage:not(.is-reading) .panel-head .button,.stage:not(.is-reading) .panel-foot .button{font-size:calc(var(--u-minimum) * var(--unit));min-height:max(44px,calc(var(--button-min) * var(--unit)))}
+.stage:not(.is-reading) .panel-foot{position:absolute;left:calc(24 * var(--unit));bottom:calc(20 * var(--unit))}
+dialog.panel{padding:0;max-width:none;max-height:none}
+.stage:not(.is-reading) dialog.panel:modal{position:fixed;inset:0;margin:auto;font-size:calc(var(--u-body) * var(--unit))}
+dialog.panel::backdrop{background:rgb(0 25 50 / 55%)}
+
+/* Reading view: the same slide as one column, in reading order. The title keeps its bar, fields keep their colours and
+   run from edge to edge, a photograph is whole and as wide as the column, and a drawing is drawn again as wide as there
+   is room for. The player says what each part stands on (data-on) and how it joins the one before it (data-join): it
+   opens a field, follows in the same one, is another of the same kind (a hairline), or belongs to louder words before it. */
+.stage.is-reading{--side:min(6cqw,max(1.25rem,4cqw));--room:1.25rem;isolation:isolate;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;aspect-ratio:auto;overflow:clip;font-size:var(--r-body);line-height:1.5}
+.stage.is-reading>*{grid-column:1/-1}
+.stage.is-reading .decor{display:none!important}
+[data-on="white"]{--on:var(--sw-white);--on-text:var(--sw-white-text)}
+[data-on="pale"]{--on:var(--sw-pale);--on-text:var(--sw-pale-text)}
+[data-on="line"]{--on:var(--sw-line);--on-text:var(--sw-line-text)}
+[data-on="light"]{--on:var(--sw-light);--on-text:var(--sw-light-text)}
+[data-on="blue"]{--on:var(--sw-blue);--on-text:var(--sw-blue-text)}
+[data-on="navy"]{--on:var(--sw-navy);--on-text:var(--sw-navy-text)}
+[data-on="green"]{--on:var(--bar-green);--on-text:var(--sw-green-text)}
+[data-on="ink"]{--on:var(--sw-ink);--on-text:var(--sw-ink-text)}
+.stage.is-reading>:is([data-on="navy"],[data-on="blue"],[data-on="green"],[data-on="ink"]){--heading:white;--link:white;--rule:rgb(255 255 255 / 32%);--mark:white;--number:white}
+.stage.is-reading>:is([data-on="white"],[data-on="pale"],[data-on="line"],[data-on="light"]){--heading:var(--sw-navy);--link:var(--bg-light-link);--rule:rgb(0 56 101 / 24%);--mark:var(--bar-green);--number:var(--sw-navy)}
+
+/* The parts of the column. */
+.stage.is-reading>:is(.o,.practice-tag):where(:not(.o-button)){position:relative;z-index:auto!important;min-width:0;margin:0;padding:var(--room) var(--side);border:0;border-radius:0;background:var(--on);color:var(--on-text);overflow-wrap:break-word}
+.stage.is-reading>:is([data-join="next"],[data-join="rule"]){margin-top:calc(1rem - var(--room));padding-top:0}
+.stage.is-reading>[data-join="near"]{margin-top:calc(.5rem - var(--room));padding-top:0}
+.stage.is-reading>[data-join="rule"]::before{content:'';display:block;height:1px;margin-bottom:1rem;background:var(--rule)}
+/* Boxes, buttons and panels stand inside the margins, on the colour under them. */
+.stage.is-reading>:is(.is-boxed,.o-button,.panel){position:relative;z-index:auto!important;margin:var(--room) var(--side)}
+.stage.is-reading>:is(.is-boxed,.o-button,.panel)[data-join="next"]{margin-top:calc(1rem - var(--room))}
+.stage.is-reading>:is(.is-boxed,.o-button,.panel)::before{content:'';position:absolute;z-index:-1;inset:calc(-3px - var(--room)) -100vw;background:var(--on)}
+.stage.is-reading>.is-boxed{padding:1rem 1.25rem;border:3px solid var(--shape-outline,var(--fill,transparent));border-radius:8px;background:var(--fill,var(--on));color:var(--on-fill,var(--on-text))}
+.stage.is-reading>.is-boxed.is-dashed{border-style:dashed}
+.stage.is-reading>.is-heard{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);border:0}
+
+/* Titles. */
+.stage.is-reading>.o-title{font-size:clamp(1.5rem,1.1rem + 2.2cqw,2.25rem);line-height:1.15;color:var(--heading)}
+.stage.is-reading.title-green-bar>.o-title:not(.is-unseen){--on:var(--bar-green);color:var(--sw-green-text)}
+.stage.is-reading.title-navy-bar>.o-title:not(.is-unseen){--on:var(--bar-navy);border-bottom:5px solid var(--bar-rule);color:var(--sw-navy-text)}
+.stage.is-reading:is(.title-large,.title-band)>.o-title[data-join="start"]{padding-top:1.75rem}
+.stage.is-reading:is(.title-large,.title-band)>.o-title::after{content:'';display:block;width:3.5rem;height:4px;margin-top:.875rem;background:var(--bar-green)}
+.stage.is-reading.bg-navy:is(.title-large,.title-band)>.o-title::after{background:var(--bar-rule)}
+.stage.is-reading>.practice-tag{display:block;margin-top:calc(.75rem - var(--room));padding-top:0;font-size:1rem;font-weight:600;line-height:1.2}
+.practice-tag span{display:inline-block}
+.stage.is-reading>.practice-tag span{padding:.3em .8em;border:2px solid currentColor;border-radius:99px}
+
+/* Words: body text is never smaller than --r-body, and larger words keep their weight, as far as the column has room.
+   These reach the column's own parts, and those of an open panel, but not the copies inside a drawing. */
+:is(.stage.is-reading,.stage.is-reading>.panel)>:is(.o-text,.o-shape){font-size:var(--r-body)}
+:is(.stage.is-reading,.stage.is-reading>.panel)>:is(.o-text,.o-shape).size-large,:is(.stage.is-reading,.stage.is-reading>.panel)>.o>blockquote{font-size:var(--r-large)}
+:is(.stage.is-reading,.stage.is-reading>.panel)>:is(.o-text,.o-shape)[style*="--size"]{font-size:max(var(--r-body),min(calc(var(--r-body) * (1 + (var(--size) - 32) / 64)),calc(max(var(--r-body),8.5cqw) + max(0px,(var(--size) - 96) * .5px))))}
+.stage.is-reading>:is(.o-text,.o-shape){text-align:left}
+.stage.is-reading>.is-display{line-height:1.3}
+.stage.is-reading>.is-poster{line-height:1.1;letter-spacing:-.015em}
+:is(.stage.is-reading,.stage.is-reading>.panel)>.o>.p-heading{font-size:clamp(1.35rem,1rem + 1.6cqw,var(--r-heading))}
+:is(.stage.is-reading,.stage.is-reading>.panel)>.o>.p-subheading,.stage.is-reading .panel-heading{font-size:clamp(1.25rem,1rem + 1cqw,var(--r-subheading))}
+.stage.is-reading>.is-ruled>*,.stage.is-reading>.is-ruled>*>li{margin:0;padding-block:.75rem;border-top:1px solid var(--rule)}
+.stage.is-reading>.is-ruled>:first-child,.stage.is-reading>.is-ruled>*>li:first-child{border-top:0}
+.stage.is-reading>.is-ruled>:is(ul,ol){padding:0;list-style:none;counter-reset:row calc(var(--start,1) - 1)}
+.stage.is-reading>.is-ruled>:first-child:not(ul,ol),.stage.is-reading>.is-ruled>:is(ul,ol):first-child>:first-child{padding-top:0}
+.stage.is-reading>.is-ruled>:last-child:not(ul,ol),.stage.is-reading>.is-ruled>:is(ul,ol):last-child>:last-child{padding-bottom:0}
+.stage.is-reading>.is-ruled>*>li{display:flex;align-items:baseline;gap:.7em;counter-increment:row}
+.stage.is-reading>.is-ruled>ul>li::before{content:'';flex:none;width:.4em;height:.4em;margin-bottom:.12em;background:var(--mark)}
+.stage.is-reading>.is-ruled>ol>li::before{content:counter(row);flex:none;min-width:1.1em;color:var(--number);font-size:1.5em;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.stage.is-reading>.marks-box.is-ruled>ul>li::before{align-self:flex-start;width:.95em;height:.95em;margin:.275em 0 0;border:2px solid var(--number);background:none}
+
+/* Pictures, and drawings drawn again. */
+.stage.is-reading>.o-picture{width:100%;max-width:calc(var(--w) * .0625rem + 2 * var(--side));height:auto;max-height:90vh;object-fit:contain}
+.stage.is-reading>.o-picture.is-wide{max-width:none;margin-top:0;padding:0}
+.stage.is-reading>.o-picture.is-small{grid-column:span 2;margin-top:0;padding:.625rem}
+.stage.is-reading>.o-video video{height:auto;aspect-ratio:16/9}
+.stage.is-reading>[role="img"]{display:block;container-type:inline-size;clip-path:none}
+.stage.is-reading>.is-bled{padding-inline:clamp(.5rem,calc((100cqw - var(--figure) * .046875rem) / 2),var(--side))}
+.stage.is-reading>.is-across.is-drawn{padding:0}
+.figure{display:none}
+.is-drawn>.shape-words{display:none}
+.stage.is-reading>.is-drawn>.figure{--unit:min(calc(100cqw / var(--w)),.046875rem);position:relative;display:block;width:calc(var(--w) * var(--unit));height:calc(var(--h) * var(--unit) * var(--tall,1));overflow:hidden;font-size:calc(var(--u-body) * var(--unit));line-height:1.3;overflow-wrap:normal}
+.stage.is-reading>.is-across.is-drawn>.figure{--unit:calc(100cqw / var(--w))}
+.figure>.is-grown{background:var(--on)}
+.figure>.is-over{box-shadow:.4em 0 var(--on),-.4em 0 var(--on),.4em .4em var(--on),-.4em .4em var(--on)}
+.figure.is-taller>.o-text{display:flex;flex-direction:column;justify-content:center}
+@container (min-width:35.01rem){.stage.is-reading>.o-picture.is-small{grid-column:span 1}}
+
+/* Buttons and practice in the column: the same colours and the same turn. */
+.stage.is-reading .o-button{display:flex;width:fit-content;max-width:calc(100% - 2 * var(--side));min-height:44px;padding:.5em min(1.1em,6cqw);border-width:2px;border-radius:6px;font-size:var(--r-body)}
+.stage.is-reading .o-button.is-tall{justify-content:flex-start;width:auto;padding:.8em min(1.1em,6cqw);font-size:var(--r-large);text-align:left}
+.stage.is-reading :is(.o-cards,.o-question){--px:calc(var(--r-body) / var(--u-body))}
+.stage.is-reading .o .q-label,.stage.is-reading .card-front .viewed-mark,.stage.is-reading .o-question .q-note{font-size:1rem}
+.stage.is-reading .o-cards .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));grid-auto-rows:minmax(9rem,auto);gap:.875rem}
+.stage.is-reading .card-face{font-size:var(--r-subheading)}
+.stage.is-reading .o-cards .card-back,.stage.is-reading .o-question :is(.q-choice,.q-item,.q-feedback),.stage.is-reading .q-how-many,.stage.is-reading .q-actions .button{font-size:var(--r-body)}
+.stage.is-reading>.o-question{--pad:0 var(--side);padding:0;background:var(--sw-light);color:var(--sw-light-text)}
+.stage.is-reading .q-prompt{font-size:var(--r-subheading)}
+.stage.is-reading .q-places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr))}
+.stage.is-reading :is(.o-button .label,.q-cell,.q-cell label,.q-choice label){min-width:0;overflow-wrap:anywhere}
+/* However large the text is, the room beside it never takes more than a small part of the column. */
+.stage.is-reading .o-question .q-item{padding-inline:min(calc(20 * var(--px)),3cqw)}
+.stage.is-reading .o-question .q-cell{padding-inline:min(calc(14 * var(--px)),3cqw) min(calc(18 * var(--px)),3cqw)}
+.stage.is-reading .o-question .q-choice{padding-inline:min(calc(20 * var(--px)),3.6cqw) min(calc(24 * var(--px)),3.6cqw)}
+
+/* Panels in the column: a panel opens straight after its button. */
+.stage.is-reading .panel{padding:1rem;border-width:3px}
+.stage.is-reading .panel .o{position:static;margin:0 0 1rem;overflow-wrap:break-word}
+.stage.is-reading .panel .o-picture{max-width:100%;height:auto;max-height:70vh}
+.stage.is-reading .panel .o-shape{border-width:3px;padding:1rem 1.25rem;border-radius:8px}
+.stage.is-reading .panel .o-question{--pad:0 1.25rem}
+.stage.is-reading dialog.panel[open]{display:block;width:auto;inset:auto}
+.stage.is-reading .panel-head{margin-bottom:1rem;flex-wrap:wrap}
+.stage.is-reading .panel-foot{margin-top:.5rem}
+.stage.is-reading .video-words{margin-top:.5rem}
+.stage.is-reading .video-words summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--link);font-weight:600}
+
+/* The line under the slide: the section and the slide's place in it, with a thin line along the sheet's foot that fills
+   as the section goes. While a recording plays, its captions take the section's place, so nothing moves and nothing
+   sits empty. */
+.under{position:relative;display:flex;align-items:center;gap:.25rem 1.5rem;min-height:2.875rem;padding:.5rem 1.25rem .625rem}
+.section-progress{position:absolute;inset:auto 0 0;height:4px;background:var(--p-line)}
+.section-progress span{display:block;height:100%;background:var(--sw-navy)}
+.player-section{flex:1;min-width:0;margin:0;color:var(--p-heading);font-weight:600;overflow-wrap:anywhere;text-wrap:balance}
+.slide-count{margin:0 0 0 auto;color:var(--p-muted);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.caption-band{flex:1;min-width:0;color:var(--p-text);font-size:1.25rem;line-height:1.35}
+.caption-band.size-large{font-size:1.5rem}
+.caption-band.size-larger{font-size:1.875rem}
+.caption-band:empty{display:none}
+.under.has-caption .player-section{display:none}
+
+/* Controls: the recording's, where the slide has one, then Previous and Next. */
+.controls{max-width:var(--column);margin:.75rem auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem}
+.controls-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.narration-row{flex:1 1 30rem;min-width:0;max-width:52rem}
+.nav-row{margin-left:auto}
+#next{min-width:7.5rem}
+.position{display:flex;align-items:center;gap:.75rem;flex:1 1 10rem;min-width:0}
+.position input{flex:1 1 6rem;min-width:0;min-height:44px;margin:0;accent-color:var(--sw-navy)}
+.time{color:var(--p-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* Captions on or off shows as a box that is filled or open, never by colour alone. */
+#captions-toggle::before{content:'';flex:none;width:.9em;height:.9em;border:2px solid currentColor;border-radius:3px}
+#captions-toggle[aria-pressed="true"]::before{background:currentColor;box-shadow:inset 0 0 0 2px white}
+
+/* Start, end and exit pages. */
+.page{padding:2rem 2.5rem 2.25rem;background:white}
+main>.page{max-width:46rem;margin:1.5rem auto 0;box-shadow:var(--lift)}
+.page h1{font-size:2.25rem;letter-spacing:-.01em}
+.page h1:after{content:'';display:block;width:4.5rem;height:5px;margin-top:1rem;background:var(--bar-green)}
+.page .summary{font-size:1.125rem;max-width:38rem}
+.page .minutes{margin:0;color:var(--p-muted)}
+/* The start page: the cover whole and wide, then the course's name beside the way in. */
+.start-page{padding:0}
+.start-page .cover{display:block;width:100%;height:auto;max-height:calc(100vh - 21rem);min-height:14rem;object-fit:cover;object-position:50% 18%}
+.start-body{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.25rem 3rem;padding:1.75rem 2.5rem 2rem}
+.start-words{flex:1 1 24rem;min-width:0}
+.start-words h1{margin:0 0 1rem}
+.start-words .summary{margin:0;text-wrap:pretty}
+.start-begin{flex:none;max-width:100%}
+.start-begin .button-row{margin:.5rem 0 0}
+.resume{padding:1rem 2.5rem;background:var(--p-pale);border-bottom:1px solid var(--p-line)}
+.resume p{margin:0;font-weight:600}
+.resume .button-row{margin:.75rem 0 0}
+.not-opened{padding-left:1.2em}
+
+/* Player dialogs. */
+.player-dialog{width:min(40rem,calc(100vw - 2rem));max-height:calc(100vh - 2rem);padding:0;border:0;border-radius:8px;color:var(--p-text);box-shadow:var(--lift)}
+.player-dialog::backdrop{background:rgb(0 25 50 / 55%)}
+.dialog-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;background:white;border-bottom:1px solid var(--p-line)}
+.dialog-head h2{margin:0;font-size:1.4rem;overflow-wrap:anywhere}
+.dialog-body{padding:1rem 1.25rem 1.5rem}
+.dialog-body h3{font-size:1.15rem;margin-top:1rem}
+.contents-list{margin:0 0 1rem;padding:0;list-style:none}
+.contents-item{display:flex;align-items:baseline;gap:.25rem;width:100%;min-height:44px;padding:.6rem .5rem;border:0;border-radius:4px;background:none;color:var(--p-link);font:inherit;text-align:left;cursor:pointer}
+.contents-item[aria-current="page"]{background:var(--sw-light);color:var(--p-heading);font-weight:700}
+.contents-item:not([aria-current="page"])>:not(.contents-number,.viewed-mark){text-decoration:underline}
+.contents-item>*{min-width:0}
+.contents-item>.viewed-mark{flex:none}
+.contents-item>.contents-number{flex:none;min-width:2em;color:var(--p-muted);text-decoration:none}
+.settings-form{display:flex;flex-direction:column;gap:1rem}
+.setting{margin:0;padding:.75rem 1rem;border:1px solid var(--p-line);border-radius:6px}
+.setting legend{font-weight:700;color:var(--p-heading);padding:0 .25rem}
+.setting .hint{margin:0 0 .5rem;color:var(--p-muted)}
+.choice{display:flex;align-items:center;gap:.6rem;min-height:44px}
+.choice input{width:1.25rem;height:1.25rem;margin:0;accent-color:var(--sw-navy)}
+.downloads{padding-left:1.2em}
+.transcripts summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--p-link)}
+.note{color:var(--p-muted);font-style:italic}
+
+.reduce-motion *,.reduce-motion *::before,.reduce-motion *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* A short window gives the height to the slide: the header and the bar draw closer. */
+@media (max-height:820px){body[data-slide-player] .dhs-header__row{padding-block:7px}body[data-slide-player] .dhs-header__logo{width:150px;padding:6px 11px}}
+@media (max-width:560px){main{padding:0 0 1.25rem}.player-bar{padding:.25rem 1.25rem}.player-tools{margin:0 -.5em}.player-tools .button{padding-inline:.5em}.controls{padding:0 1.25rem}.under{flex-wrap:wrap;padding:.625rem 1.25rem .5rem}.player-section{flex-basis:auto}.page:not(.start-page){padding:1.25rem 1.25rem 1.5rem}.start-page .cover{max-height:none;min-height:0}.start-body,.resume{padding-inline:1.25rem}.page h1{font-size:1.75rem}#next{min-width:6rem}}
+@media (max-width:380px){.player-tools{margin:0 -.3em}.player-tools .button{padding-inline:.3em}}
+@media (forced-colors:active){.button,.card-face,.o-cards .card-back,.o-shape,.q-choice,.q-cell{border:2px solid ButtonText}:is(.q-choice,.q-cell):has(input:checked){border:4px solid Highlight}.q-choice input,.q-cell input{appearance:auto}:is(.q-choice,.q-cell) input::before,.card-face::after,.card-back::after{display:none}.viewed-mark{border-color:CanvasText}.slide-area,main>.page{border:1px solid CanvasText}.section-progress span{background:Highlight}#captions-toggle[aria-pressed="true"]::before{background:ButtonText}}
