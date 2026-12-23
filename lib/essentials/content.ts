@@ -28,6 +28,7 @@ export const recordings = [
   ["Audio library and podcasts", "/audio-library"],
   ["Cultural Humility course", "/learn/cultural-humility"],
   ["DHS Equity Analysis Toolkit course", "/learn/equity-toolkit/course"],
+  ["National CLAS Standards course", "/learn/clas/course"],
   ["Assertive communication", "/trainings/assertive-communication"],
   ["Cultural humility", "/trainings/cultural-humility"],
   ["Psychological safety", "/trainings/psychological-safety"],
@@ -271,6 +272,7 @@ export const hubs: Record<View, Hub> = {
       // The owner's narrated slide courses (2026-12-22; lib/courses/slides.ts).
       ["Cultural Humility", "Ask what an experience means to someone, and check your assumptions.", "/learn/cultural-humility", "listen"],
       ["DHS Equity Analysis Toolkit", "Follow one DHS team through the six steps, then use them yourself.", "/learn/equity-toolkit/course", "team"],
+      ["National CLAS Standards", "Follow one ordinary notice, and help it work for the people it is for.", "/learn/clas/course", "meeting"],
       role,
       [
         "Learn by task",

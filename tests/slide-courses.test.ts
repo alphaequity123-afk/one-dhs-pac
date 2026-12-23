@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { GET as clas } from "@/app/learn/clas/course/route";
 import { GET as humility } from "@/app/learn/cultural-humility/route";
 import { GET as toolkitCourse } from "@/app/learn/equity-toolkit/course/route";
 import { GET as toolkit } from "@/app/learn/equity-toolkit/route";
@@ -25,6 +26,21 @@ function jpegWidth(path: string) {
     i += 2 + b.readUInt16BE(i + 2);
   }
   return 0;
+}
+
+const UNITS = [["dsd", "One DSD", "One DHS"], ["dhs", "One DHS", "One DSD"]];
+
+async function namesItsApplication(get: () => Promise<Response>, title: string, unit: string, name: string, other: string) {
+  vi.stubEnv("PAC_UNIT", unit);
+  const response = await get(), html = await response.text();
+  expect(html).toContain(`<b id="hsite">${name}</b><span>People, Access and Culture</span>`);
+  expect(html).toContain(`<title>${title} · ${name} People, Access and Culture</title>`);
+  expect(html).not.toContain(other);
+  expect(html).not.toContain("{{");
+  expect(html).toContain('<a href="/ask">Ask</a><a href="/learn">Learn</a>');
+  expect(response.headers.get("content-security-policy")).toContain("script-src 'self';");
+  expect(html).not.toMatch(/<script(?! src=)/);
+  for (const [, file] of html.matchAll(/(?:src|href)="(\/slide-courses\/[^"]+)"/g)) expect(existsSync("public" + file), file).toBe(true);
 }
 
 describe.each(COURSES)("the $title slides", ({ id, lessons, get, title }) => {
@@ -61,18 +77,44 @@ describe.each(COURSES)("the $title slides", ({ id, lessons, get, title }) => {
     expect(source(id)).not.toMatch(/\bAI\b|One DSD|One DHS/);
   });
 
-  it.each([["dsd", "One DSD", "One DHS"], ["dhs", "One DHS", "One DSD"]])("names %s in its own header and links back to it", async (unit, name, other) => {
-    vi.stubEnv("PAC_UNIT", unit);
-    const response = await get(), html = await response.text();
-    expect(html).toContain(`<b id="hsite">${name}</b><span>People, Access and Culture</span>`);
-    expect(html).toContain(`<title>${title} · ${name} People, Access and Culture</title>`);
-    expect(html).not.toContain(other);
-    expect(html).not.toContain("{{");
-    expect(html).toContain('<a href="/ask">Ask</a><a href="/learn">Learn</a>');
-    expect(response.headers.get("content-security-policy")).toContain("script-src 'self';");
-    expect(html).not.toMatch(/<script(?! src=)/);
-    for (const [, file] of html.matchAll(/(?:src|href)="(\/slide-courses\/[^"]+)"/g)) expect(existsSync("public" + file), file).toBe(true);
+  it.each(UNITS)("names %s in its own header and links back to it", (unit, name, other) => namesItsApplication(get, title, unit, name, other));
+});
+
+/** A course made in Slide Builder lists its slides in order, with its own names for a photo and a recording. */
+describe("the National CLAS Standards slides", () => {
+  const id = "national-clas-standards";
+  const course = JSON.parse(source(id).split("\n")[0].replace(/^window\.COURSE=/, "").replace(/;$/, ""));
+  const photos = strings(course.slides.map((s: any) => s.photo), "src"), sounds = course.slides.flatMap((s: any) => s.audio ? [s.audio] : []);
+
+  it("has every slide, and every recording and picture it names", () => {
+    expect(course.title).toBe("National CLAS Standards");
+    expect(course.parts).toHaveLength(9);
+    expect(course.slides).toHaveLength(41);
+    expect(sounds).toHaveLength(41);
+    for (const file of [...photos, ...strings(sounds, "src")]) {
+      expect(file.startsWith(`/slide-courses/${id}/media/`), file).toBe(true);
+      expect(existsSync("public" + file), file).toBe(true);
+    }
   });
+
+  it("keeps every picture in 4K", () => {
+    for (const photo of new Set(photos)) expect(jpegWidth("public" + photo), photo).toBeGreaterThanOrEqual(3840);
+  });
+
+  it("has narration as long as its captions say", () => {
+    for (const a of sounds) {
+      expect(Math.abs(mp3Seconds("public" + a.src) - a.seconds), a.src).toBeLessThan(1);
+      expect(a.cues.at(-1).e, a.src).toBeLessThanOrEqual(a.seconds + 0.5);
+    }
+  });
+
+  it("uses the owner's wording, and links within the application it is read in", () => {
+    expect(source(id)).not.toMatch(/senior manager|division director|equity director/i);
+    expect(source(id)).not.toMatch(/\bAI\b|One DSD|One DHS|peopleaccessculture\.com/);
+    expect(strings(course.slides.map((s: any) => s.links ?? []), "href")).toContain("/learn/clas/curriculum");
+  });
+
+  it.each(UNITS)("names %s in its own header and links back to it", (unit, name, other) => namesItsApplication(clas, "National CLAS Standards", unit, name, other));
 });
 
 describe.each(["dsd", "dhs"])("the Toolkit on %s", unit => {

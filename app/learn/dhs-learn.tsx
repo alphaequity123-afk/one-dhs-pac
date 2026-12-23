@@ -36,7 +36,7 @@ export async function DhsLearn({ searchParams }: { searchParams: Promise<Query> 
     {!family && !task && !browsing ? <PageBand title={heading} lead="Start with a question that matters to you, at your own pace." image="/images/water/01.webp"><p className="reading">Find courses and guided learning pathways relevant to your responsibilities, the decisions you make, and the people your work affects. Explore by role, focus on a specific task, or browse a topic you want to understand more deeply.</p></PageBand> : <h1>{heading}</h1>}
     {!family && !task && !browsing ? <p><Link href="/understanding-into-action">Understanding into Action: seven principles for everyday work</Link></p> : null}
     {!family && !task && !browsing ? <p><Link href="/learn/tools">Find tools for your work</Link></p> : null}
-    {!family && !task && !browsing ? <p>Narrated courses: <Link href="/learn/cultural-humility">Cultural Humility</Link> and <Link href="/learn/equity-toolkit/course">DHS Equity Analysis Toolkit</Link></p> : null}
+    {!family && !task && !browsing ? <p>Narrated courses: <Link href="/learn/cultural-humility">Cultural Humility</Link>, <Link href="/learn/equity-toolkit/course">DHS Equity Analysis Toolkit</Link> and <Link href="/learn/clas/course">National CLAS Standards</Link></p> : null}
     {value("browse") === "all" && !q && !family && !area && !tier ? <p><Link href="/learn/leadership/courses">Explore the leadership courses</Link> to practice workplace and service decisions by job family.</p> : null}
     {invalid ? <p role="status">That selection is no longer available. Choose a role, task or topic below.</p> : null}
     <MovedNote kind={movedKind(params.moved)} searched={Boolean(q)} />

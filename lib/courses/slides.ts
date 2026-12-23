@@ -23,6 +23,13 @@ export const SLIDE_COURSES = {
     description: "Bring equity into your everyday work, with the same six steps on work of your own.",
     links: [["Analysis tool", "/learn/equity-toolkit#analysis-1"], ["Cultural briefs", "/learn/equity-toolkit#briefs"]],
   },
+  clas: {
+    folder: "national-clas-standards",
+    title: "National CLAS Standards",
+    path: "/learn/clas/course",
+    description: "Follow one ordinary notice from start to finish, and see how the National CLAS Standards help people understand it and act on it.",
+    links: [["Curriculum", "/learn/clas/curriculum"]],
+  },
 } satisfies Record<string, SlideCourse>;
 
 export async function slideCoursePage(course: SlideCourse): Promise<Response> {
