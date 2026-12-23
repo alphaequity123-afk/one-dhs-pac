@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnswerText } from "./answer-text";
 import "./ask-chat.css";
 import { Listener } from "./ask-speech";
-import { AskVoice } from "./ask-voice";
+import { AskReader } from "./ask-reader";
 import { captureScreen } from "@/lib/ask/screen-context";
 import { stageMessage } from "@/lib/ask/stage-messages";
 import { MAX_ASK_FEEDBACK_SOURCES, ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
@@ -47,7 +47,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   // written answer can be read aloud in John's approved voice (owner, 2026-12-20: John is the voice of Ask; no other voice stands in for him). There is no live voice conversation.
   const [dictating, setDictating] = useState(false);
   const [reading, setReading] = useState<number | null>(null);
-  const speaker = useRef<AskVoice | null>(null);
+  const speaker = useRef<AskReader | null>(null);
   const speakingTurn = useRef(0);
   const listener = useRef<Listener | null>(null);
   // The Ask page exists to take a question, so the cursor starts in the box. Only there:
@@ -71,7 +71,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     setDictating(listener.current.listening);
   }
   /** John, for every answer in Ask (lib/voice-areas.ts). */
-  function voice() { return speaker.current ??= new AskVoice(on => { if (!on) setReading(null); }, speechError, () => setActionNote(null)); }
+  function voice() { return speaker.current ??= new AskReader(on => { if (!on) setReading(null); }, speechError, () => setActionNote(null)); }
   function speechError() {
     setReading(null);
     setActionNote({ turn: speakingTurn.current, text: "This answer couldn't be read aloud right now. The written answer is here." });

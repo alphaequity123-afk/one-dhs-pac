@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { sameStart, sentencesToSpeak, withinLimit } from "@/lib/ask/spoken-sentences";
 import { speakable } from "@/components/ask-speech";
-import { AskVoice, JOHN_ROUTE, PcmDecoder } from "@/components/ask-voice";
+import { AskReader, JOHN_ROUTE, PcmDecoder } from "@/components/ask-reader";
 
 type Played = { at: number; stopped: boolean };
 let played: Played[], clock: { currentTime: number } | undefined;
@@ -25,7 +25,7 @@ function reader(status = 200) {
     said.push(JSON.parse(String(init?.body)).text);
     return status === 200 ? new Response(new Uint8Array(4800)) : Response.json({}, { status });
   });
-  const voice = new AskVoice(on => log.push(on ? "speaking" : "silent"), () => log.push("error"), () => log.push("started"), fetcher as unknown as typeof fetch);
+  const voice = new AskReader(on => log.push(on ? "speaking" : "silent"), () => log.push("error"), () => log.push("started"), fetcher as unknown as typeof fetch);
   voice.unlock();
   return { voice, said, log, urls };
 }
@@ -124,5 +124,12 @@ describe("John reads while the answer is written", () => {
     const decoder = new PcmDecoder();
     expect([...decoder.push(new Uint8Array([0, 0x40, 0]))]).toEqual([0.5]);
     expect([...decoder.push(new Uint8Array([0xc0]))]).toEqual([-0.5]);
+  });
+});
+
+describe("the page loads this reader", () => {
+  it("has no other file of the same name, because the build and the tests would each choose a different one", async () => {
+    const { readdirSync } = await import("node:fs");
+    expect(readdirSync("components").filter(name => /^ask-reader\.[jt]sx?$/.test(name))).toEqual(["ask-reader.ts"]);
   });
 });

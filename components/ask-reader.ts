@@ -40,7 +40,7 @@ class NotSetUp extends Error {}
 
 type Reading = { text: string; control: AbortController; sources: Set<AudioBufferSourceNode> };
 
-export class AskVoice {
+export class AskReader {
   private context: AudioContext | null = null;
   private readings: Reading[] = [];
   /** The next reading to fetch. Readings before it were fetched, and are playing or played. */
