@@ -140,10 +140,25 @@ export const outOfSight = (page: Page) => page.evaluate(() => {
   const node = document.activeElement as HTMLElement | null;
   if (!node || node === document.body || node.tagName === "IFRAME") return undefined;
   const box = node.getBoundingClientRect();
-  // A field taller than the window cannot be shown whole; its start must be.
-  const whole = box.height <= innerHeight - 8 ? box.top >= -2 && box.bottom <= innerHeight + 2 : box.top >= -2 && box.top < innerHeight - 40;
+  // The page keeps 24 pixels free above and below what has the keyboard. What is taller than the room left cannot be
+  // shown whole, such as a slide in a small window at 200%; its start must be.
+  const whole = box.height <= innerHeight - 48 ? box.top >= -2 && box.bottom <= innerHeight + 2 : box.top >= -2 && box.top < innerHeight - 40;
   return whole && box.left >= -2 && box.right <= innerWidth + 2 ? undefined : `${node.tagName.toLowerCase()} “${(node.getAttribute("aria-label") || (node as HTMLInputElement).labels?.[0]?.textContent || node.textContent || "").trim().slice(0, 50)}” (${Math.round(box.left)},${Math.round(box.top)} to ${Math.round(box.right)},${Math.round(box.bottom)} in ${innerWidth} by ${innerHeight})`;
 });
+
+/**
+ * Fills the disk the courses are on, or makes room on it again. The program's own data is on another disk, as when the
+ * courses are kept on a shared drive: only a file going into place in the courses folder is refused.
+ */
+export const fillDisk = (run: Running, courses: string, full: boolean) => run.app.evaluate((_electron, { courses, full }) => {
+  type Rename = (from: string, to: string) => Promise<void>;
+  const files = process.getBuiltinModule("node:fs/promises") as unknown as { rename: Rename }, was = globalThis as { renameBefore?: Rename };
+  const rename = was.renameBefore ??= files.rename;
+  files.rename = !full ? rename : async (from, to) => {
+    if (String(to).startsWith(courses)) throw Object.assign(new Error("ENOSPC: no space left on device, rename"), { code: "ENOSPC" });
+    await rename(from, to);
+  };
+}, { courses, full });
 
 // ---- Acting by keyboard ------------------------------------------------------------------------------------------------
 /** Chooses in a list by its words, with the arrow keys. */
