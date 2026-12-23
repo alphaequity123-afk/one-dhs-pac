@@ -56,7 +56,8 @@ export class LessonCourse extends SlideCourse {
     for (let i = pages.length - 1; i >= 0; i--) {
       const name = pages.length > 1 ? `${heading} (${i + 1} of ${pages.length})` : heading, onward = then;
       const panel = d.panel(set(name), set(name), PANEL, () => {
-        const h = PANEL.h - 108 - (onward ? NEXT + 32 : 24), size = pages.length > 1 ? SIZE : [36, 34, 32, 30, SIZE].find(step => setHeight(pages[i], step, INSIDE) <= h);
+        const h = PANEL.h - 108 - (onward ? NEXT + 32 : 24), // Under 36 units: larger words take a heading's colour, which on a navy slide is white, and the page they stand on is white too.
+          size = pages.length > 1 ? SIZE : [34, 32, 30, SIZE].find(step => setHeight(pages[i], step, INSIDE) <= h);
         d.text("Words", box(PANEL.x + 32, PANEL.y + 96, INSIDE, h), pages[i], { size });
         // Each button says where it goes, so no two on a slide read alike.
         const label = `${heading}, page ${i + 2}`, w = wide(label, 28);
@@ -70,7 +71,7 @@ export class LessonCourse extends SlideCourse {
     return made[0].id;
   }
   more(d, at, heading, parts, style = "secondary") {
-    if (parts?.length) d.button("Learn more", box(at.x, at.y, 300, 68), "Learn more", [{ do: "show-panel", panel: this.layers(d, heading, parts) }], style);
+    if (parts?.length) d.button("Learn more", box(at.x, at.y, 360, 68), "Learn more", [{ do: "show-panel", panel: this.layers(d, heading, parts) }], style);
   }
 
   /**

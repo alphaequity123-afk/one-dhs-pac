@@ -65,6 +65,18 @@ async function walk(name, viewport, each) {
           range.selectNodeContents(walker.currentNode);
           for (const line of range.getClientRects()) if (line.width > 1) past = Math.max(past, line.bottom - place.bottom, line.right - place.right, place.left - line.left);
         }
+        // Words nobody can see: too close in colour to what is painted right behind them.
+        const channels = colour => (colour.match(/[\d.]+/g) ?? []).map(Number), light = ([r, g, b]) => [r, g, b].map(v => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+        const words = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+        while (words.nextNode()) {
+          const parent = words.currentNode.parentElement;
+          if (!words.currentNode.data.trim() || !parent.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+          let behind = parent, back;
+          for (; behind; behind = behind.parentElement) { back = channels(getComputedStyle(behind).backgroundColor); if (back.length && (back[3] ?? 1) > 0.9) break; }
+          if (!behind || !behind.closest(".panel")) continue;
+          const [a, b] = [light(channels(getComputedStyle(parent).color)), light(back)].sort((x, y) => y - x);
+          if ((a + 0.05) / (b + 0.05) < 3) { out.push(`words too close in colour to the page: ${words.currentNode.data.trim().slice(0, 50)}`); break; }
+        }
         if (past > 4) out.push(`words run past their box by ${Math.round(past)}: ${box.textContent.trim().slice(0, 60)}`);
       }
       return out;
