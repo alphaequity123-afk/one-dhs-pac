@@ -67,7 +67,7 @@
     main .primary:hover { background: var(--dhs-page-navy-deep) !important; }
 
     /* ---------- Plus-sign sections ---------- */
-    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) {
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) {
       background: #fff !important;
       border: 0 !important;
       border-radius: 0 !important;
@@ -75,7 +75,7 @@
       padding: 0 !important;
       margin-block: .35rem !important;
     }
-    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary {
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) > summary {
       display: block !important;
       position: relative !important;
       box-sizing: border-box !important;
@@ -95,10 +95,10 @@
       text-decoration: underline 1px !important;
       text-underline-offset: .18em !important;
     }
-    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary::-webkit-details-marker { display: none !important; }
-    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary::marker { content: "" !important; }
-    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary::after { content: none !important; }
-    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary::before {
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) > summary::-webkit-details-marker { display: none !important; }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) > summary::marker { content: "" !important; }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) > summary::after { content: none !important; }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) > summary::before {
       content: "" !important;
       display: block !important;
       position: absolute !important;
@@ -112,12 +112,12 @@
       -webkit-mask: var(--dhs-plus) center / contain no-repeat !important;
       mask: var(--dhs-plus) center / contain no-repeat !important;
     }
-    :is(main, [aria-label="Improve this application"]) details[open]:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary::before { -webkit-mask-image: var(--dhs-minus) !important; mask-image: var(--dhs-minus) !important; }
-    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary:hover { text-decoration-thickness: 2px !important; }
-    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary :is(h2, h3, h4, strong, span) { color: inherit !important; }
-    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) > summary :is(h2, h3, h4) { display: inline !important; margin: 0 !important; padding: 0 !important; border: 0 !important; font-size: 1.1875rem !important; }
-    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary)::details-content { box-sizing: border-box; padding-inline-start: 2rem; }
-    :is(main, [aria-label="Improve this application"]) details[open]:not([data-cultural-brief] *, .chapters *, .pilot *, .itinerary) { padding-bottom: .75rem !important; }
+    :is(main, [aria-label="Improve this application"]) details[open]:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) > summary::before { -webkit-mask-image: var(--dhs-minus) !important; mask-image: var(--dhs-minus) !important; }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) > summary:hover { text-decoration-thickness: 2px !important; }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) > summary :is(h2, h3, h4, strong, span) { color: inherit !important; }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) > summary :is(h2, h3, h4) { display: inline !important; margin: 0 !important; padding: 0 !important; border: 0 !important; font-size: 1.1875rem !important; }
+    :is(main, [aria-label="Improve this application"]) details:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary)::details-content { box-sizing: border-box; padding-inline-start: 2rem; }
+    :is(main, [aria-label="Improve this application"]) details[open]:not([data-cultural-brief] *, .chapters *, .introduction *, .pilot *, .itinerary) { padding-bottom: .75rem !important; }
 
     /* A link with its description behind a plus sign (components/link-detail.tsx, lib/essentials/goals-band.ts). */
     main .link-detail.link-detail.link-detail { position: relative !important; padding: .55rem .25rem .55rem 2rem !important; border: 0 !important; background: #fff !important; list-style: none !important; }
