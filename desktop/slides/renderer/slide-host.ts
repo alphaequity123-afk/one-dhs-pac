@@ -321,7 +321,8 @@ export function slideDesktopHost(bridge: PageBridge, options: DesktopOptions = {
         answer = await bridge.slidePut(id, fileText(course.course), print, how?.over === true ? true : undefined);
       } catch (error) {
         last.why = said(error);
-        return { kept: false, why: "failed", problem: last.why };
+        // The editor tries again by itself and its line says so: there, the sentence does not ask the person to.
+        return { kept: false, why: "failed", problem: last.why.replace(/, then try again\.$/, ".").replace(/ (?:Then t|T)ry again\.$/, "") };
       }
       if (!isObject(answer)) return { kept: false, why: "failed" };
       if (answer.kept === true && typeof answer.print === "string" && answer.print) { print = answer.print; return { kept: true }; }

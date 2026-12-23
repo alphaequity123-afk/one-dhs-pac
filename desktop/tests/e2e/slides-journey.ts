@@ -543,11 +543,10 @@ try {
     same(shown[3].items, ["&About Slide Builder"], "Help");
   });
   const zoom = () => app!.app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].webContents.getZoomFactor());
-  /** Opens a course from the list, by keyboard. Two courses here have the same title, so the one wanted is found by where its link goes. */
+  /** Opens a course from the list, by keyboard. Two courses here have the same title, so the one wanted is known by where its link goes. */
   const openCourse = async (which: string, title = TITLE) => {
-    const at = await page().locator("[data-course-link]").evaluateAll((links, wanted) => links.findIndex(link => (link as HTMLElement).dataset.courseLink === wanted), which);
-    ok(at >= 0, "the course is in the list");
-    for (let n = 0; n <= at; n++) { if (n) await kb.press("Tab"); await kb.tabTo(title); }
+    const on = () => page().evaluate(() => (document.activeElement as HTMLElement | null)?.dataset.courseLink);
+    for (let n = 0; await on() !== which; n++) { ok(n < 60, `the Tab key never reached the link to “${title}”`); await kb.press("Tab"); }
     await kb.press("Enter");
     await until(() => heading(page()), words => words === `Course: ${title}`, "the course opened");
   };
@@ -704,6 +703,7 @@ try {
     await kb.push("Close the check");
     await kb.push("Publish");
     await hears(page(), /^Nothing stops publishing\. /, "the Publish dialog is ready");
+    await until(() => page().locator("[data-version]").count(), count => count === 2, "with both published versions");
     await large("Publish");
     await kb.press("Escape");
     await kb.push("Preview", { back: true });
@@ -768,8 +768,7 @@ try {
     await fillDisk(app!, own.courses, true);
     await kb.fill(words, first);
     await until(() => page().locator("[data-save]").getAttribute("data-save"), state => state === "error", "the page says the change is not saved", 30000);
-    const line = await saving(page());
-    ok(line.startsWith("Not saved yet.") && line.endsWith("Trying again."), `in words, and that it goes on trying: ${line}`);
+    same(await saving(page()), "Not saved yet. This computer's disk is full. Make room on it. Trying again.", "it says why, and that it goes on trying");
     await until(() => existsSync(aside) ? readFileSync(aside, "utf8") : "", text => text.includes(first), "a copy is put aside in the program's own data");
     await screen("The editor, a change that is not saved", "22-not-saved");
     await fillDisk(app!, own.courses, false);

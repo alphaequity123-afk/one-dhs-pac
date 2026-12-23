@@ -3,7 +3,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { crc32, deflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { createSaver, type SaveView } from "@/components/slide-builder/saver";
+import { createSaver, saveWords, type SaveView } from "@/components/slide-builder/saver";
 import { WORDS } from "@/lib/slides/builder-words";
 import { runChecks } from "@/lib/slides/checks";
 import { fileText, newCourse, openCourse, toFile } from "@/lib/slides/draft";
@@ -232,8 +232,8 @@ describe("Keeping the open course", () => {
 
   it("a save that fails is never said to be kept, whatever the bridge answers or throws", async () => {
     const failures: [string, () => unknown, object][] = [
-      ["the call fails with words", () => { throw refusedBy("Another program is holding one of the course's files, or the folder cannot be written in. Wait a moment, then try again."); }, { kept: false, why: "failed", problem: "Another program is holding one of the course's files, or the folder cannot be written in. Wait a moment, then try again." }],
-      ["the call fails without words", () => { throw new Error("the window is gone"); }, { kept: false, why: "failed", problem: "Slide Builder could not finish that. Try again." }],
+      ["the call fails with words", () => { throw refusedBy("Another program is holding one of the course's files, or the folder cannot be written in. Wait a moment, then try again."); }, { kept: false, why: "failed", problem: "Another program is holding one of the course's files, or the folder cannot be written in. Wait a moment." }],
+      ["the call fails without words", () => { throw new Error("the window is gone"); }, { kept: false, why: "failed", problem: "Slide Builder could not finish that." }],
       ["no answer", () => undefined, { kept: false, why: "failed" }],
       ["null", () => null, { kept: false, why: "failed" }],
       ["an empty answer", () => ({}), { kept: false, why: "failed" }],
@@ -248,6 +248,21 @@ describe("Keeping the open course", () => {
     for (const [name, answer, expected] of failures) {
       const { store, course } = await openOn({ slidePut: async () => answer() });
       expect(await store.put(toFile(renamed(course.course, "Changed"))), name).toEqual(expected);
+    }
+  });
+
+  it("a save that fails says why, and leaves out the asking to try again: the program does that by itself, and says so", async () => {
+    for (const [refusal, line] of [
+      ["This computer's disk is full. Make room on it, then try again.", "This computer's disk is full. Make room on it."],
+      ["Another program is holding one of the course's files, or the folder cannot be written in. Wait a moment, then try again.", "Another program is holding one of the course's files, or the folder cannot be written in. Wait a moment."],
+      ["Right-click the folder and choose “Always keep on this device”. Then try again.", "Right-click the folder and choose “Always keep on this device”."],
+      ["Slide Builder could not finish that. Try again.", "Slide Builder could not finish that."],
+      ["The courses folder, or a file in it, is no longer where it was.", "The courses folder, or a file in it, is no longer where it was."],
+    ]) {
+      const { store, course } = await openOn({ slidePut: async () => { throw refusedBy(refusal); } });
+      const answer = await store.put(toFile(renamed(course.course, "Changed")));
+      expect(answer).toEqual({ kept: false, why: "failed", problem: line });
+      expect(saveWords({ state: "error", said: line })).toBe(`Not saved yet. ${line} Trying again.`);
     }
   });
 
