@@ -54,6 +54,10 @@ async function walk(name, viewport, each) {
         while (walker.nextNode()) {
           const parent = walker.currentNode.parentElement;
           if (!walker.currentNode.data.trim() || !parent.checkVisibility({ visibilityProperty: true, opacityProperty: true }) || parent.closest(".visually-hidden,.sr-only,.vh")) continue;
+          // Words kept for a screen reader alone stand in a box of one pixel and are not seen.
+          let heard = false;
+          for (let up = parent; up && up !== stage; up = up.parentElement) if (up.offsetWidth <= 1 && up.offsetHeight <= 1 && getComputedStyle(up).position === "absolute") heard = true;
+          if (heard) continue;
           // Words in a list that scrolls inside its box are reached by scrolling it.
           let scrolls = false;
           for (let up = parent; up && up !== box.parentElement; up = up.parentElement) if (/auto|scroll/.test(getComputedStyle(up).overflowY) && up.scrollHeight > up.clientHeight) scrolls = true;
