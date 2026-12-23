@@ -15,6 +15,8 @@ export type AddedPackCourse = {
   courseId: string; source: "pack" | "rise"; title: string; eyebrow: string; summary: string; body: string; scope: string;
   hero: { src: string; alt: string }; sources: RiseSource[]; format: "interactive" | "reading"; lessons: AddedPackLesson[];
 };
+/** The level and outcome area of an added course the export never held (data/kb/source/added-pack-placement.json). */
+export type AddedPackPlacement = Record<string, { level: string; outcome_area_id: string }>;
 export type AddedPackSnapshot = { schemaVersion: 1; replaces: string[]; courses: AddedPackCourse[]; videos: Record<string, unknown> };
 
 type Resource = {
@@ -27,7 +29,7 @@ const plain = (text: string) => text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " 
 const courseHref = (id: string) => `/courses/${id}`;
 
 /** The import with the added courses in it, and the replaced courses' earlier records taken out. */
-export function withAddedPackCourses<T extends Resource>(resources: T[], snapshot: AddedPackSnapshot): Resource[] {
+export function withAddedPackCourses<T extends Resource>(resources: T[], snapshot: AddedPackSnapshot, placement: AddedPackPlacement = {}): Resource[] {
   const replaced = new Set(snapshot.replaces);
   const earlier = new Map(resources.filter(r => r.kind === "course" && replaced.has(r.legacy_href.replace(/^\/courses\//, ""))).map(r => [r.legacy_href.replace(/^\/courses\//, ""), r]));
   const replacedSlugs = new Set([...earlier.values()].map(r => r.slug));
@@ -45,7 +47,8 @@ export function withAddedPackCourses<T extends Resource>(resources: T[], snapsho
     const legacyId = `added-pack:${course.courseId}`;
     const slug = before ? before.slug : unique(slugify(course.courseId));
     if (before) used.add(slug);
-    const shared = { collection_id: "courses", collection_title: "Courses", tier: before?.tier ?? null, outcome_area_id: before?.outcome_area_id ?? null,
+    const placed = placement[course.courseId];
+    const shared = { collection_id: "courses", collection_title: "Courses", tier: before?.tier ?? placed?.level ?? null, outcome_area_id: before?.outcome_area_id ?? placed?.outcome_area_id ?? null,
       audience: before?.audience ?? [], source_url: null, source_name: null, status: "published" as const, links: [] };
     kept.push({ ...shared, slug, legacy_id: legacyId, legacy_href: courseHref(course.courseId), kind: "course", title: course.title,
       summary: plain(course.summary).slice(0, 1200), body: readableImportBody(course.body, [legacyId]), parent_slug: null, position: 0 });
