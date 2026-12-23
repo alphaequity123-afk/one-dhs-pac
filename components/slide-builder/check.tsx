@@ -9,12 +9,11 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { WORDS } from "@/lib/slides/builder-words";
 import type { CheckItem, Overflow } from "@/lib/slides/checks";
-import type { LearnerCourse, LearnerSlide } from "@/lib/slides/learner";
+import type { LearnerCourse } from "@/lib/slides/learner";
 import { STAGE } from "@/lib/slides/look";
+import type { PlayerWindow } from "./thumbnail";
 
 const C = WORDS.check;
-
-type PlayerWindow = Window & { SlidePlayer?: { drawSlide(container: HTMLElement, slide: LearnerSlide, options?: Record<string, unknown>): HTMLElement } };
 
 /**
  * Measures, slide by slide, the objects whose words run past their box. `run` starts a measurement of the course as it

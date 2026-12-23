@@ -7,8 +7,9 @@ import { SlideEditor } from "@/components/slide-builder/editor";
 import { NarrationTab } from "@/components/slide-builder/narration";
 import { SlidePreview } from "@/components/slide-builder/preview";
 import { SidePanel } from "@/components/slide-builder/side";
+import { FOLDED_FROM } from "@/components/slide-builder/course-map";
 import { WORDS } from "@/lib/slides/builder-words";
-import { allSlides, fileText, toFile } from "@/lib/slides/draft";
+import { allSlides, apply, fileText, toFile } from "@/lib/slides/draft";
 import type { ListedCourse, SlideHost, SlideStore } from "@/lib/slides/host";
 import { memoryHost, type MemoryOptions } from "@/lib/slides/memory-host";
 import { webHost } from "@/lib/slides/web-host";
@@ -161,6 +162,54 @@ function apiFor(host: SlideHost, store: SlideStore): EditorApi {
   };
 }
 const mediaTab = (host: SlideHost, store: SlideStore) => renderToStaticMarkup(<SidePanel api={apiFor(host, store)} tab="media" setTab={() => undefined} order={[]} />);
+
+describe("The course map", () => {
+  const map = (of: typeof course) => { const host = web(), html = renderToStaticMarkup(<SlideEditor host={host} store={host.opened(of.id, fileText(of), 7)} />); return html.slice(html.indexOf(`data-map-list=""`), html.indexOf(`class="sb-main"`)); };
+  const headings = (html: string) => [...html.matchAll(/<h3 id="sb-section-[^"]+"><button [^>]*aria-expanded="(true|false)"[^>]*>(.*?)<\/button><\/h3>/g)].map(found => [words(found[2]), found[1]]);
+  const plural = (n: number) => `${n} ${n === 1 ? "slide" : "slides"}`;
+
+  it("shows the slides of every section in a short course, and says how many each has", () => {
+    const html = map(course);
+    expect(headings(html)).toEqual(course.sections.map(section => [`${section.title} ${plural(section.slides.length)}`, "true"]));
+    expect([...html.matchAll(/data-slide-button="([^"]+)"/g)].map(found => found[1])).toEqual(allSlides(course).map(slide => slide.id));
+  });
+
+  it("starts a long course with the open slide's section alone, and keeps every other a press away", () => {
+    let long = course;
+    while (allSlides(long).length <= FOLDED_FROM) {
+      const more = apply(long, { do: "duplicate-slides", slides: long.sections[1].slides.map(slide => slide.id) });
+      if (!more.ok) throw new Error(more.problem);
+      long = more.course;
+    }
+    const html = map(long);
+    expect(headings(html)).toEqual(long.sections.map((section, s) => [`${section.title} ${plural(section.slides.length)}`, s === 0 ? "true" : "false"]));
+    expect([...html.matchAll(/data-slide-button="([^"]+)"/g)].map(found => found[1])).toEqual(long.sections[0].slides.map(slide => slide.id));
+    // A closed section names no list, since there is none to name.
+    expect([...html.matchAll(/aria-controls="(sb-slides-[^"]+)"/g)].map(found => found[1])).toEqual([`sb-slides-${long.sections[0].id}`]);
+  });
+
+  it("names each slide by its number, title and design, and hides its small drawing from screen readers", () => {
+    const html = map(course), row = tag(html, /<button [^>]*data-slide-button="[^"]+"[^>]*>.*?<\/button>/);
+    expect(words(row)).toMatch(new RegExp(`^1\\. ${first.title}`));
+    expect(tag(row, /<span class="sb-thumb[^>]*>/)).toContain(`aria-hidden="true"`);
+  });
+});
+
+describe("The files in Course media", () => {
+  it("are each shown by the picture itself, from the address the host gives, over the fields about it", async () => {
+    const pictures = course.media.filter(item => item.kind === "picture"), shown = (html: string) => [...html.matchAll(/<img class="sb-media-picture" src="([^"]*)" alt="" loading="lazy" decoding="async"\/>/g)].map(found => found[1]);
+    expect(pictures.length).toBeGreaterThan(0);
+    const site = web();
+    expect(shown(mediaTab(site, site.opened(course.id, text, 7)))).toEqual(pictures.map(item => item.src));
+    const { host, store } = await inMemory({ site: "https://example.org" });
+    expect(shown(mediaTab(host, store))).toEqual(pictures.map(item => `https://example.org${item.src}`));
+  });
+
+  it("have short labels to read, and say to screen readers which file each field is about", () => {
+    const site = web(), html = mediaTab(site, site.opened(course.id, text, 7)), item = course.media.find(entry => entry.kind === "picture")!;
+    expect(html).toContain(`>${WORDS.media.description}<span class="sr-only">: ${item.title ?? item.src!.split("/").pop()}</span></label>`);
+  });
+});
 
 describe("Adding a file in Course media", () => {
   it("is a file field and an Upload button where the page hands the host the file", () => {

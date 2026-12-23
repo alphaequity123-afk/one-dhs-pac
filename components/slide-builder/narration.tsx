@@ -6,11 +6,11 @@
  * with keyboard controls to play it and set its start, the "checked against the recording" mark, and a note on
  * sounds other than speech.
  */
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { WORDS } from "@/lib/slides/builder-words";
 import { clockTime, splitSentences, writeVtt, type Cue } from "@/lib/slides/captions";
 import { captionsToCheck } from "@/lib/slides/checks";
-import { mediaName } from "@/lib/slides/draft";
+import { mediaNames } from "@/lib/slides/draft";
 import type { Added, SlideHost } from "@/lib/slides/host";
 import type { MediaItem, Narration } from "@/lib/slides/schema";
 import type { EditorApi } from "./context";
@@ -64,7 +64,7 @@ function NarrationFields({ api, narration, at }: { api: EditorApi; narration: Na
   const audio = useRef<HTMLAudioElement>(null);
   const [audioProblem, setAudioProblem] = useState<string | null>(null);
   const audioProblemId = useId();
-  const recordings = course.media.filter(item => item.kind === "audio");
+  const recordings = course.media.filter(item => item.kind === "audio"), names = useMemo(() => mediaNames(course), [course]);
   const recording = course.media.find(item => item.id === narration.media);
   const captions = course.media.find(item => item.id === narration.captions);
   const sentences = splitSentences(narration.script).length;
@@ -77,7 +77,7 @@ function NarrationFields({ api, narration, at }: { api: EditorApi; narration: Na
     <fieldset className="sb-group">
       <legend>{N.recording}</legend>
       <SelectField label={N.recording} value={recording?.id ?? ""} help={media.adding === "window" ? N.recordingHelpChoose : N.recordingHelp} field="recording"
-        options={[{ value: "", label: N.noRecording }, ...recordings.map(item => ({ value: item.id, label: mediaName(item) }))]}
+        options={[{ value: "", label: N.noRecording }, ...recordings.map(item => ({ value: item.id, label: names.get(item.id)! }))]}
         onChoose={media => change({ do: "narration", ...at, media: media || null })} />
       {recording ? <>
         <p>{recording.seconds ? N.length(clockTime(recording.seconds)) : N.lengthUnknown}</p>

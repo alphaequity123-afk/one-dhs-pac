@@ -6,7 +6,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  allSlides, apply, fileText, findSlide, HISTORY_LIMIT, locate, newCourse, openCourse, record, redo, seal, startHistory, undo,
+  allSlides, apply, fileText, findSlide, HISTORY_LIMIT, locate, mediaName, mediaNames, mediaUse, newCourse, openCourse, record, redo, seal, startHistory, undo,
   type Applied, type Change,
 } from "../lib/slides/draft";
 import { resizeFrom, snapMove } from "../lib/slides/layout";
@@ -332,6 +332,33 @@ describe("course details and media", () => {
     const result = ok(apply(course, { do: "course-details", title: "Better title", summary: "What it offers.", slug: "better-title" }, options()));
     expect(result.course).toMatchObject({ title: "Better title", summary: "What it offers.", slug: "better-title" });
     expect(refused(course, { do: "course-details", slug: "No Spaces" })).toMatch(/small letters/);
+  });
+
+  it("gives each file a name a person can tell it by, and no two the same", () => {
+    const own = (n: number, ending: string) => `bucket:${n.toString(16).padStart(64, "0")}.${ending}`;
+    let course = newCourse("A meeting", options());
+    const add = (item: Record<string, unknown>) => { const made = ok(apply(course, { do: "add-media", item: { bytes: 10, ...item } as never }, options())); course = made.course; return made; };
+    const long = "Three colleagues talk through a proposal at a long table, with a laptop open and papers spread out between them.";
+    const [site, described, same, cut, plain, song, spare, sheet] = [
+      { kind: "picture", src: "/images/welcome/opening-dsd.webp", type: "image/webp", alt: "A logo." },
+      { kind: "picture", src: own(1, "webp"), type: "image/webp", alt: "Two colleagues  write a list. A third looks on." },
+      { kind: "picture", src: own(2, "webp"), type: "image/webp", alt: "Two colleagues write a list" },
+      { kind: "picture", src: own(3, "webp"), type: "image/webp", alt: long },
+      { kind: "picture", src: own(4, "webp"), type: "image/webp" },
+      { kind: "audio", src: own(5, "mp3"), type: "audio/mpeg" },
+      { kind: "audio", src: own(6, "mp3"), type: "audio/mpeg" },
+      { kind: "document", src: own(7, "pdf"), type: "application/pdf", title: "Planning sheet" },
+    ].map(item => add(item).created!);
+    const slide = course.sections[0].slides[0].id;
+    course = ok(apply(course, { do: "narration", slide, script: "Welcome.", media: song }, options())).course;
+    const names = mediaNames(course);
+    expect([site, described, same, cut, plain, song, spare, sheet].map(id => names.get(id))).toEqual([
+      "opening-dsd.webp", "Two colleagues write a list", "Two colleagues write a list (2)", "Three colleagues talk through a proposal at a long table, with…", "Picture", "Recording: A meeting", "Recording", "Planning sheet",
+    ]);
+    // What is said when one of them changes names it the same way.
+    expect(mediaName(course.media.find(item => item.id === described)!)).toBe("Two colleagues write a list");
+    expect(ok(apply(course, { do: "remove-media", media: described }, options())).label).toContain("Two colleagues write a list");
+    expect([mediaUse(course, song), mediaUse(course, spare)]).toEqual([1, 0]);
   });
 
   it("adds a file once, changes its description, and will not remove a file in use", () => {

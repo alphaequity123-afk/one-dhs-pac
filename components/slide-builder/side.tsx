@@ -7,13 +7,13 @@
  */
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { WORDS, KIND_NAMES, MEDIA_KIND_NAMES } from "@/lib/slides/builder-words";
-import { ADD_KINDS, addKindName, locate, mediaName, mediaUse, type AddKind } from "@/lib/slides/draft";
+import { ADD_KINDS, addKindName, locate, mediaName, mediaNames, mediaUse, type AddKind } from "@/lib/slides/draft";
 import type { Added, LibraryFile } from "@/lib/slides/host";
 import { automaticOrder, panelsOpenedBy } from "@/lib/slides/reading-order";
 import type { MediaItem, Panel, SlideObject } from "@/lib/slides/schema";
 import type { EditorApi, TabId } from "./context";
 import { CourseApplication } from "./course-application";
-import { CheckField, NumberField, SelectField, TextField } from "./fields";
+import { CheckField, MediaPicture, NumberField, SelectField, TextField } from "./fields";
 import { NarrationTab } from "./narration";
 import { Properties } from "./properties";
 import { Values } from "./values";
@@ -64,6 +64,7 @@ function Objects({ api, toMedia }: { api: EditorApi; toMedia: () => void }) {
   const panel = slide.panels.find(entry => entry.id === editingPanel);
   const kinds = ADD_KINDS.filter(entry => entry !== "title" || (!panel && !slide.objects.some(object => object.kind === "title")));
   const add = () => change({ do: "add-object", slide: slide.id, kind, ...(panel ? { panel: panel.id } : {}), ...(kind === "picture" ? { media: picture || pictures[0]?.id } : {}) });
+  const names = useMemo(() => mediaNames(course), [course]);
   return <div>
     <h3>{WORDS.objects.heading}</h3>
     <p className="sb-help">{WORDS.objects.lead}</p>
@@ -77,7 +78,7 @@ function Objects({ api, toMedia }: { api: EditorApi; toMedia: () => void }) {
       {kind === "picture" ? pictures.length ? <div className="sb-field">
         <label htmlFor={pictureId}>{WORDS.properties.picture}</label>
         <select id={pictureId} value={picture || pictures[0].id} onChange={event => setPicture(event.target.value)}>
-          {pictures.map(item => <option key={item.id} value={item.id}>{mediaName(item)}</option>)}
+          {pictures.map(item => <option key={item.id} value={item.id}>{names.get(item.id)}</option>)}
         </select>
       </div> : <>
         <p className="sb-help">{WORDS.objects.noPicture}</p>
@@ -300,6 +301,11 @@ function Media({ api }: { api: EditorApi }) {
     else if (result.why === "refused") announce(result.problems.join(" ") || WORDS.uploads.notSiteFile);
   };
 
+  // The names stay while a file is described, and are given again when one comes or goes: a name taken from a picture's
+  // description would otherwise change under the person who is typing it.
+  const listed = course.media.map(item => item.id).join();
+  const names = useMemo(() => mediaNames(course), [listed]); // eslint-disable-line react-hooks/exhaustive-deps
+
   return <div>
     <h3>{WORDS.media.heading}</h3>
     <p className="sb-help">{WORDS.media.lead}</p>
@@ -307,23 +313,24 @@ function Media({ api }: { api: EditorApi }) {
     <ul className="sb-media" data-field="media-list" tabIndex={-1} aria-label={WORDS.media.heading}>
       {course.media.map(item => {
         const uses = mediaUse(course, item.id);
-        const name = mediaName(item);
+        const name = item.title || names.get(item.id)!;
         return <li key={item.id} data-media={item.id}>
+          {item.kind === "picture" && item.src ? <MediaPicture src={media.address(item.src)} /> : null}
           <p className="sb-media-name"><strong>{name}</strong> <span className="sb-kind">({MEDIA_KIND_NAMES[item.kind]}{item.width && item.height ? `, ${item.width} by ${item.height}` : ""}{item.seconds ? `, ${Math.round(item.seconds)} seconds` : ""})</span></p>
           <p className="sb-help">{uses ? WORDS.media.usedOn(uses) : WORDS.media.notUsed}</p>
           {item.kind === "picture" ? <>
-            <TextField label={`${WORDS.media.description}: ${name}`} value={item.alt ?? ""} multiline rows={2} disabled={Boolean(item.decorative)} field={`media-alt:${item.id}`}
+            <TextField label={WORDS.media.description} of={name} value={item.alt ?? ""} multiline rows={2} disabled={Boolean(item.decorative)} field={`media-alt:${item.id}`}
               onType={alt => typed({ do: "edit-media", media: item.id, alt: alt.trim() ? alt : null }, `media-alt:${item.id}`)} onDone={done} />
-            <CheckField label={`${WORDS.media.decorative}: ${name}`} checked={Boolean(item.decorative)} onToggle={decorative => change({ do: "edit-media", media: item.id, decorative })} />
+            <CheckField label={WORDS.media.decorative} of={name} checked={Boolean(item.decorative)} onToggle={decorative => change({ do: "edit-media", media: item.id, decorative })} />
           </> : null}
           {item.kind === "video" ? <>
-            <TextField label={`${WORDS.media.transcript}: ${name}`} value={(item.transcript ?? []).join("\n\n")} multiline rows={4} help={WORDS.media.transcriptHelp} field={`media-transcript:${item.id}`}
+            <TextField label={WORDS.media.transcript} of={name} value={(item.transcript ?? []).join("\n\n")} multiline rows={4} help={WORDS.media.transcriptHelp} field={`media-transcript:${item.id}`}
               onType={transcript => typed({ do: "edit-media", media: item.id, transcript: transcript.trim() ? transcript : null }, `media-transcript:${item.id}`)} onDone={done} />
-            <SelectField label={`${WORDS.media.captions}: ${name}`} value={item.captions ?? ""} help={WORDS.media.captionsHelp} field={`media-captions:${item.id}`}
-              options={[{ value: "", label: WORDS.media.noCaptions }, ...course.media.filter(entry => entry.kind === "captions").map(entry => ({ value: entry.id, label: mediaName(entry) }))]}
+            <SelectField label={WORDS.media.captions} of={name} value={item.captions ?? ""} help={WORDS.media.captionsHelp} field={`media-captions:${item.id}`}
+              options={[{ value: "", label: WORDS.media.noCaptions }, ...course.media.filter(entry => entry.kind === "captions").map(entry => ({ value: entry.id, label: names.get(entry.id)! }))]}
               onChoose={captions => change({ do: "edit-media", media: item.id, captions: captions || null })} />
           </> : null}
-          {item.kind === "document" ? <TextField label={`${WORDS.media.title}: ${name}`} value={item.title ?? ""} field={`media-title:${item.id}`}
+          {item.kind === "document" ? <TextField label={WORDS.media.title} of={name} value={item.title ?? ""} field={`media-title:${item.id}`}
             onType={title => typed({ do: "edit-media", media: item.id, title: title.trim() ? title : null }, `media-title:${item.id}`)} onDone={done} /> : null}
           <button type="button" className="sb-button" onClick={() => change({ do: "remove-media", media: item.id })}>{WORDS.media.remove}<span className="sr-only">: {name}</span></button>
         </li>;

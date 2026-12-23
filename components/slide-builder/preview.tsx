@@ -8,6 +8,11 @@
  * The framed page is the host's (lib/slides/host.ts). On the website a server makes it for the course. Where the
  * page is one fixed file, it asks the page that frames it for the course: this screen offers the learner's copy as
  * `window.slideBuilderPreview()` whenever it is given one.
+ *
+ * The wide screen is larger than the room most windows have. It is then drawn smaller, whole: the learner's page still
+ * has the size chosen and is laid out for it. In a window so low that its words would be too small to read, it takes
+ * the width there is, and the page scrolls. In a window so narrow that even that is too small (or with larger text,
+ * which makes a window small), it keeps its size and scrolls inside its own area, as the others do.
  */
 import { useEffect, useId, useRef, useState } from "react";
 import { WORDS } from "@/lib/slides/builder-words";
@@ -26,6 +31,31 @@ export const PREVIEW_SIZES = {
   narrow: { width: 320, height: 256 },
 } as const;
 type SizeId = keyof typeof PREVIEW_SIZES;
+/** The line around the frame, the room around it in its area, the room under that area, and the least a screen is drawn at. */
+const LINE = 2, AROUND = 24, UNDER = 26, LEAST = 0.55;
+
+/** How large the wide screen is drawn, 1 being its own size: all of it in sight under the controls, or else all of its width. */
+function useWhole(size: SizeId) {
+  const area = useRef<HTMLElement>(null);
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const node = area.current;
+    if (!node || size !== "wide" || typeof ResizeObserver === "undefined") { setScale(1); return; }
+    const fit = () => {
+      const { width, height } = PREVIEW_SIZES[size], top = node.getBoundingClientRect().top + window.scrollY;
+      const across = (node.clientWidth - AROUND) / (width + LINE), down = (window.innerHeight - top - AROUND - UNDER) / (height + LINE);
+      const most = down < LEAST ? across : Math.min(across, down);
+      setScale(most >= 1 || most < LEAST ? 1 : Math.floor(most * 1000) / 1000);
+    };
+    fit();
+    const watch = new ResizeObserver(fit);
+    watch.observe(document.documentElement);
+    if (node.previousElementSibling) watch.observe(node.previousElementSibling);
+    window.addEventListener("resize", fit);
+    return () => { watch.disconnect(); window.removeEventListener("resize", fit); };
+  }, [size]);
+  return { area, scale };
+}
 
 export function SlidePreview({ host, course, start, learner }: {
   host: SlideHost;
@@ -39,6 +69,7 @@ export function SlidePreview({ host, course, start, learner }: {
   const [slide, setSlide] = useState(start);
   const sizeName = useId(), viewName = useId(), slideId = useId(), areaId = useId();
   const { width, height } = PREVIEW_SIZES[size];
+  const { area, scale } = useWhole(size);
   const src = host.frames.preview({ course: course.id, start: slide, view });
 
   // What the framed page is given when it asks: the course, and the slide and view chosen now.
@@ -53,9 +84,10 @@ export function SlidePreview({ host, course, start, learner }: {
   }, [learner]);
 
   return <div id="slide-builder" className="sb-root sb-preview">
-    <p className="sb-back"><PlaceLink host={host} place={{ screen: "editor", course: course.id }}>{W.back}</PlaceLink></p>
-    <h1>{W.title(course.title)}</h1>
-    <p className="sb-help">{W.lead}</p>
+    <div className="sb-topbar">
+      <p className="sb-back"><PlaceLink host={host} place={{ screen: "editor", course: course.id }}>{W.back}</PlaceLink></p>
+      <h1 className="sb-course-title">{W.title(course.title)}</h1>
+    </div>
     <div className="sb-preview-controls">
       <fieldset>
         <legend>{W.size}</legend>
@@ -77,10 +109,13 @@ export function SlidePreview({ host, course, start, learner }: {
           {course.slides.map((entry, index) => <option key={entry.id} value={entry.id}>{`${index + 1}. ${entry.title}`}</option>)}
         </select>
       </div>
+      <p className="sb-help">{W.lead}</p>
     </div>
-    <section className="sb-preview-area" aria-labelledby={areaId} tabIndex={0}>
+    <section ref={area} className="sb-preview-area" aria-labelledby={areaId} tabIndex={0}>
       <h2 id={areaId} className="sr-only">{W.area}</h2>
-      <iframe key={src} src={src} title={W.frame(course.title)} width={width} height={height} style={{ width, height }} data-preview-frame />
+      <div className="sb-preview-screen" style={{ width: (width + LINE) * scale, height: (height + LINE) * scale }}>
+        <iframe key={src} src={src} title={W.frame(course.title)} width={width} height={height} style={{ width, height, ...(scale < 1 ? { transform: `scale(${scale})` } : {}) }} data-preview-frame />
+      </div>
     </section>
   </div>;
 }

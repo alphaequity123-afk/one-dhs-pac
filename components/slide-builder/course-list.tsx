@@ -142,10 +142,13 @@ export function CourseList({ host, initial, place, notes }: {
   };
 
   return <div id="slide-builder" ref={rootRef} className="sb-root sb-list">
-    <h1>{WORDS.list.title}</h1>
-    <p>{WORDS.list.lead}</p>
+    <div className="sb-head">
+      <h1>{WORDS.list.title}</h1>
+      <p>{WORDS.list.lead}</p>
+    </div>
     {notes}
 
+    <div className="sb-home">
     <div className="sb-starts">
       <form className="sb-card" onSubmit={createNew}>
         <h2>{WORDS.list.newCourse}</h2>
@@ -155,15 +158,6 @@ export function CourseList({ host, initial, place, notes }: {
         </div>
         <button type="submit" className="sb-button is-primary" aria-disabled={busy || undefined}>{WORDS.list.create}</button>
       </form>
-      <div className="sb-card">
-        <h2>{WORDS.list.fromScript}</h2>
-        <div className="sb-field">
-          <label htmlFor={scriptId}>{WORDS.list.scriptFiles}</label>
-          <input id={scriptId} ref={scriptInput} type="file" accept=".json,application/json" multiple aria-describedby={`${scriptId}-help`} />
-          <p className="sb-help" id={`${scriptId}-help`}>{WORDS.list.fromScriptHelp}</p>
-        </div>
-        <button type="button" className="sb-button" onClick={() => { void fromScript(); }} aria-disabled={busy || undefined}>{WORDS.list.fromScript}</button>
-      </div>
       <div className="sb-card">
         <h2>{WORDS.list.openFile}</h2>
         {fileWindow ? <>
@@ -178,8 +172,18 @@ export function CourseList({ host, initial, place, notes }: {
           <button type="button" className="sb-button" onClick={() => { void openFile(); }} aria-disabled={busy || undefined}>{WORDS.list.openFile}</button>
         </>}
       </div>
+      <div className="sb-card">
+        <h2>{WORDS.list.fromScript}</h2>
+        <div className="sb-field">
+          <label htmlFor={scriptId}>{WORDS.list.scriptFiles}</label>
+          <input id={scriptId} ref={scriptInput} type="file" accept=".json,application/json" multiple aria-describedby={`${scriptId}-help`} />
+          <p className="sb-help" id={`${scriptId}-help`}>{WORDS.list.fromScriptHelp}</p>
+        </div>
+        <button type="button" className="sb-button" onClick={() => { void fromScript(); }} aria-disabled={busy || undefined}>{WORDS.list.fromScript}</button>
+      </div>
     </div>
 
+    <div className="sb-home-courses">
     {problems.length ? <div className="sb-problems" id={problemsId}>
       <ul>{problems.slice(0, 12).map((problem, index) => <li key={index}>{problem}</li>)}</ul>
     </div> : null}
@@ -188,7 +192,7 @@ export function CourseList({ host, initial, place, notes }: {
       <ul>{added.notes.map((note, index) => <li key={index}>{note}</li>)}</ul>
     </div> : null}
 
-    <h2 data-list-heading="" tabIndex={-1}>{WORDS.list.title}</h2>
+    <h2 data-list-heading="" tabIndex={-1}>{WORDS.list.heading}</h2>
     {listed === "asking" ? <p role="status" data-list-status="asking">{WORDS.shell.loading}</p>
       : listed === "failed" ? <div className="sb-problems" data-list-status="failed">
         <p>{WORDS.shell.listFailed}{unlisted ? ` ${unlisted}` : ""}</p>
@@ -223,6 +227,8 @@ export function CourseList({ host, initial, place, notes }: {
         </li>)}
       </ul>}
     </> : null}
+    </div>
+    </div>
 
     <div className={message.shown ? "sb-notice" : "sr-only"} aria-live="polite" aria-atomic="true" data-live>{message.text}</div>
   </div>;

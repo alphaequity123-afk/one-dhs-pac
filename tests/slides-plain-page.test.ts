@@ -90,7 +90,18 @@ describe("The builder's style sheet", () => {
 
   it("changes its layout by the size of the text, so large text gets the narrow layout", () => {
     const queries = [...withoutComments(css).matchAll(/@media\s*([^{]+)\{/g)].map(match => match[1].trim());
-    expect(queries).toEqual(["(max-width: 50em)", "(max-width: 48rem)", "(max-width: 43.75em)", "(max-width: 68.75em)", "(prefers-reduced-motion: reduce)"]);
+    expect(queries).toEqual(["(max-width: 50em)", "(max-width: 48rem)", "(min-width: 60em)", "(min-width: 60em)", "(max-width: 43.75em)", "(min-width: 68.76em) and (min-height: 34em)", "(max-width: 68.75em)", "(prefers-reduced-motion: reduce)"]);
+  });
+
+  it("fills the window only where the builder has the window to itself, never on a website's page", () => {
+    const filling = /@media \(min-width: 68\.76em\) and \(min-height: 34em\) \{([\s\S]*?)\n\}/.exec(withoutComments(css))?.[1] ?? "";
+    const selectors = rules(filling).flatMap(rule => rule.selectors);
+    expect(selectors.length).toBeGreaterThan(5);
+    expect(selectors.filter(selector => !selector.startsWith(".sb-app"))).toEqual([]);
+  });
+
+  it("keeps the words only screen readers hear inside what scrolls, so they never make the page longer", () => {
+    for (const area of [".sb-map-list", ".sb-tabpanel", ".sb-main"]) expect(rules(css).some(rule => rule.selectors.includes(area) && /position: relative;/.test(rule.body)), area).toBe(true);
   });
 
   it("moves nothing for a person who asked for less motion", () => {

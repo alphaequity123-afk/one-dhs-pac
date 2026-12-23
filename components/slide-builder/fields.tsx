@@ -19,6 +19,8 @@ export function Problem({ id, text }: { id: string; text: string | null }) {
   return text ? <p className="sb-problem" id={id}>{text}</p> : null;
 }
 
+const Of = ({ name }: { name?: string }) => name ? <span className="sr-only">: {name}</span> : null;
+
 /**
  * A whole-number field that changes the course when the owner presses Enter or leaves it. A refused value shows its
  * reason and the field goes back to the number the course has.
@@ -65,8 +67,11 @@ export function NumberField({ label, value, onCommit, disabled, help, min, max, 
  * A text field that changes the course as the owner types; all the typing in one visit to the field is one step of
  * Undo. Words that cannot be kept (an empty title, say) stay in the field with the reason beside it.
  */
-export function TextField({ label, value, onType, onDone, multiline, help, rows, disabled, required, field }: {
-  label: string; value: string; onType: (text: string) => Tried; onDone: () => void; multiline?: boolean; help?: string; rows?: number; disabled?: boolean; required?: boolean;
+export function TextField({ label, of, value, onType, onDone, multiline, help, rows, disabled, required, field }: {
+  label: string;
+  /** What the field belongs to, where a list has the same field for each of its items: said by screen readers after the label. */
+  of?: string;
+  value: string; onType: (text: string) => Tried; onDone: () => void; multiline?: boolean; help?: string; rows?: number; disabled?: boolean; required?: boolean;
   field?: string;
 }) {
   const id = useId();
@@ -85,7 +90,7 @@ export function TextField({ label, value, onType, onDone, multiline, help, rows,
   const describedBy = [problem ? `${id}-problem` : "", help ? `${id}-help` : ""].filter(Boolean).join(" ") || undefined;
   const common = { id, value: draft ?? value, disabled, "aria-invalid": problem ? true : undefined, "aria-describedby": describedBy, "aria-required": required || undefined, onBlur: leave, "data-field": field };
   return <div className="sb-field">
-    <label htmlFor={id}>{label}</label>
+    <label htmlFor={id}>{label}<Of name={of} /></label>
     {multiline
       ? <textarea {...common} rows={rows ?? 3} onChange={event => change(event.target.value)} />
       : <input {...common} type="text" onChange={event => change(event.target.value)} />}
@@ -94,13 +99,13 @@ export function TextField({ label, value, onType, onDone, multiline, help, rows,
   </div>;
 }
 
-export function SelectField<T extends string>({ label, value, options, onChoose, help, disabled, field }: {
-  label: string; value: T; options: { value: T; label: string }[]; onChoose: (value: T) => Tried; help?: string; disabled?: boolean; field?: string;
+export function SelectField<T extends string>({ label, of, value, options, onChoose, help, disabled, field }: {
+  label: string; of?: string; value: T; options: { value: T; label: string }[]; onChoose: (value: T) => Tried; help?: string; disabled?: boolean; field?: string;
 }) {
   const id = useId();
   const [problem, setProblem] = useState<string | null>(null);
   return <div className="sb-field">
-    <label htmlFor={id}>{label}</label>
+    <label htmlFor={id}>{label}<Of name={of} /></label>
     <select id={id} value={value} disabled={disabled} data-field={field} aria-describedby={[problem ? `${id}-problem` : "", help ? `${id}-help` : ""].filter(Boolean).join(" ") || undefined}
       onChange={event => setProblem(onChoose(event.target.value as T))}>
       {options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
@@ -110,16 +115,21 @@ export function SelectField<T extends string>({ label, value, options, onChoose,
   </div>;
 }
 
-export function CheckField({ label, checked, onToggle, help, disabled, field }: { label: string; checked: boolean; onToggle: (checked: boolean) => Tried; help?: string; disabled?: boolean; field?: string }) {
+export function CheckField({ label, of, checked, onToggle, help, disabled, field }: { label: string; of?: string; checked: boolean; onToggle: (checked: boolean) => Tried; help?: string; disabled?: boolean; field?: string }) {
   const id = useId();
   const [problem, setProblem] = useState<string | null>(null);
   return <div className="sb-check">
     <input id={id} type="checkbox" checked={checked} disabled={disabled} data-field={field} onChange={event => setProblem(onToggle(event.target.checked))}
       aria-describedby={[problem ? `${id}-problem` : "", help ? `${id}-help` : ""].filter(Boolean).join(" ") || undefined} />
-    <label htmlFor={id}>{label}</label>
+    <label htmlFor={id}>{label}<Of name={of} /></label>
     {help ? <p className="sb-help" id={`${id}-help`}>{help}</p> : null}
     <Problem id={`${id}-problem`} text={problem} />
   </div>;
+}
+
+/** A picture of the course's, whole and small, beside the fields about it. What it shows is in those fields. */
+export function MediaPicture({ src }: { src: string }) {
+  return <img className="sb-media-picture" src={src} alt="" loading="lazy" decoding="async" />;
 }
 
 /** A group of colour choices, each a radio button with the colour's name. */
@@ -201,7 +211,8 @@ export function MenuButton({ label, items, className, focusKey }: { label: strin
     if (!entries?.length) return;
     entries[(index + entries.length) % entries.length].focus();
   };
-  useEffect(() => { if (open) focusItem(0); }, [open]);
+  // Low in a list that scrolls, a menu opens past the part in sight: what scrolls is moved until all of it shows.
+  useEffect(() => { if (open) { focusItem(0); menu.current?.scrollIntoView?.({ block: "nearest", inline: "nearest" }); } }, [open]);
   useEffect(() => {
     if (!open) return;
     const away = (event: PointerEvent) => {

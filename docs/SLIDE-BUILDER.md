@@ -176,8 +176,16 @@ the course still fits the format; otherwise nothing changes and the owner is tol
 
 ## The editor
 
-- **Course map.** Sections and slides in order, each with its design, "Extra slide: off the main path" when it is one,
-  and "Goes to: <title>" for each slide its buttons go to. Add slide (by design), Add section; each slide's "More" menu
+- **The window.** In the desktop application, in a window at least 1100 by 544, the editor takes exactly the window:
+  the bar, the three columns and nothing below them. The course map and the open tab scroll inside their own columns, so
+  the slide stays in sight. The slide is as large as the room allows. An open check takes at most two fifths of the
+  height. In a smaller window, with larger text, and on the website, the page scrolls as any page does.
+- **Course map.** Sections and slides in order, each slide with a small picture of itself, "Extra slide: off the main
+  path" when it is one, and "Goes to: <title>" for each slide its buttons go to; its design is read by screen readers.
+  The picture is the slide drawn by the learner player (`thumbnail.tsx`), made when its row comes near the part of the
+  list in sight. A section's heading says how many slides it has, and opens and closes them. A course of more than 40
+  slides (`FOLDED_FROM`) starts with only the open slide's section open; going to a slide opens the section it is in.
+  Add slide (by design) and Add section stay above the list; each slide's "More" menu
   has Open, Rename, Duplicate, Move up, Move down, Move to section, Change design and Delete. Checkboxes select several
   slides to duplicate, move, change design or delete together. There is no dragging in the map.
 - **Canvas.** A same-origin frame (`/manage/slide-builder/api/canvas`) draws the slide with the learner player's own
@@ -188,7 +196,8 @@ the course still fits the format; otherwise nothing changes and the owner is tol
   - keyboard: arrows move 1 unit (Shift 10), Alt+arrows resize, Delete removes, Ctrl+D duplicates, Esc goes to the
     Objects list, Enter goes to the first field, Ctrl+Z undoes, Ctrl+Shift+Z redoes;
   - each move, resize, deletion, undo and redo is announced politely: "Picture 1 moved to 128, 96".
-  There is no rotation.
+  There is no rotation. Under the slide is a line that says what is selected; "How to work on the slide" opens the list
+  of keys, which screen readers have as the canvas's description either way.
 - **Tabs beside the canvas.**
   - Properties: name, X, Y, Width and Height in units of a 1280 by 720 slide, then each kind's own fields, then the
     slide's title, design (Change design, Reset to design), background and "Extra slide". Words take **bold**,
@@ -211,7 +220,7 @@ the course still fits the format; otherwise nothing changes and the owner is tol
   - Panels: the base slide and each panel or dialog: show while editing, name, heading, kind, area, "Opened by" (an
     existing button or a new one), delete.
   - Reading order: automatic or custom, Move up and Move down, Skip, each picture's description in place, and numbers
-    on the canvas.
+    on the canvas, which can stay there in the other tabs.
   - Narration, for the slide and each panel: the script (exactly what the recording says; learners read it as the
     slide's text), the recording (upload an MP3 or M4A here or in Course media; its length is read), "Make captions
     from the script" (a cue at every sentence, two lines of about 42 characters, timed by length), import WebVTT or
@@ -220,7 +229,10 @@ the course still fits the format; otherwise nothing changes and the owner is tol
   - Values: each yes-or-no, number or short-text value with its name, kind, start value and "Used in" list; the
     values the player keeps itself (slide number, slides in course, slides viewed). Values last for one visit: the
     player never saves or sends them.
-  - Course media: each item's description, decorative, document title; uploads; files the site already serves.
+  - Course media: each picture shown whole, each item's description, decorative, document title; uploads; files the site
+    already serves. Here and in every list of pictures or recordings a file goes by a name a person can tell it by
+    (`mediaNames` in `lib/slides/draft.ts`): its own title or file name, else the first words of its description, else
+    the slide a recording is on. Two of the same name are told apart by a number.
   - Course: title, short name for addresses, summary, and the application the course is for (One DSD or One DHS).
 - **Narrow screens and 200% zoom.** Below 1100 px the three columns stack: canvas, course map, tabs.
 - **Focus stays in place** (`components/slide-builder/focus.ts`). When a change removes the control that had focus
@@ -379,8 +391,10 @@ The framed page is the host's (`frames.preview`). Where it is one fixed page and
 course, it asks the page that frames it for the course: the preview screen offers the learner's copy, the slide and
 the view as `window.slideBuilderPreview()` whenever it is given them (`PreviewGive` in `lib/slides/host.ts`).
 
-- **Size:** Wide (1280 by 800), Tablet (820 by 1180), Phone (390 by 844), 200% text (640 wide, the layout at 200%
-  zoom) and Narrow (320 wide). A frame wider than the screen scrolls inside its own area.
+- **Size:** Wide screen (1280 by 800), Tablet (820 by 1180), Phone (390 by 844), Text at 200 percent (640 wide, the
+  layout at 200% zoom) and Narrow (320 wide). In a window with less room than the wide screen, it is drawn smaller: all
+  of it, or all of its width where the window is low. The learner's page keeps its 1280 by 800 and is laid out for it.
+  Where even its width would come out at under 55 percent, it keeps its size and scrolls inside its own area.
 - **View:** slide view or reading view. **Start at:** any slide.
 - A preview keeps the place and the viewed slides in memory only: nothing is written to the browser's storage, so it
   never changes a learner's saved place or settings, and it never reaches a learning system.

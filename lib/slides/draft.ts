@@ -16,7 +16,7 @@
  * Imports here are relative, so scripts can load this file with Node as it is.
  */
 import { APPLICATIONS, type Application } from "./applications.ts";
-import { KIND_NAMES, QUESTION_KIND_NAMES, VALUE_KIND_NAMES, WORDS } from "./builder-words.ts";
+import { KIND_NAMES, MEDIA_KIND_NAMES, QUESTION_KIND_NAMES, VALUE_KIND_NAMES, WORDS } from "./builder-words.ts";
 import { captionsFromScript, readVtt, splitSentences, srtToVtt, writeVtt, type Cue } from "./captions.ts";
 import { DESIGNS, type DesignId, type PlaceholderRole } from "./designs.ts";
 import { BUILT_IN_VALUES, collectIds, newId } from "./ids.ts";
@@ -289,12 +289,18 @@ const mediaLookup = (course: SlideCourse): MediaLookup => {
 
 /** How many slides use a media item, as a picture, a look's picture, a recording or captions. */
 export function mediaUse(course: SlideCourse, mediaId: string): number {
-  let slides = 0;
-  for (const slide of allSlides(course)) {
+  return allSlides(course).filter(slide => namedOn(slide).has(mediaId)).length;
+}
+
+/** The ids a slide's parts name. Found once for each state of a slide: a change to a slide is made on a copy of it. */
+const NAMED = new WeakMap<Slide, Set<string>>();
+function namedOn(slide: Slide): Set<string> {
+  let named = NAMED.get(slide);
+  if (!named) {
     const text = JSON.stringify({ objects: slide.objects, panels: slide.panels, narration: slide.narration });
-    if (text.includes(`"${mediaId}"`)) slides++;
+    NAMED.set(slide, named = new Set(Array.from(text.matchAll(/"([a-z][a-z0-9]{7,15})"/g), match => match[1])));
   }
-  return slides;
+  return named;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -1519,11 +1525,39 @@ export const PATCH_FIELDS: Record<SlideObject["kind"], (keyof ObjectPatch)[]> = 
   video: [...COMMON],
 };
 
-/** A media item's name in announcements: its title, or the last part of its address. */
-export function mediaName(item: Pick<MediaItem, "src" | "title" | "kind">): string {
-  if (item.title) return item.title;
+/** A media item's name in announcements: its title, the last part of its address, or what the picture shows. */
+export function mediaName(item: Pick<MediaItem, "src" | "title" | "kind" | "alt">): string {
+  return ownName(item) ?? shows(item) ?? item.kind;
+}
+
+/** The name a file came with. An added file is kept under a name made from what it holds, which says nothing to a person. */
+function ownName(item: Pick<MediaItem, "src" | "title">): string | undefined {
   const last = item.src?.split("/").pop() ?? "";
-  return last.startsWith("bucket:") ? item.kind : last || item.kind;
+  return item.title || (last.startsWith("bucket:") ? undefined : last || undefined);
+}
+
+/** The first sentence of a picture's description, cut between words where it is long. */
+function shows(item: Pick<MediaItem, "alt">): string | undefined {
+  const first = /^.*?[.!?](?=\s|$)/.exec(item.alt?.trim().replace(/\s+/g, " ") ?? "")?.[0].slice(0, -1) ?? item.alt?.trim();
+  if (!first || first.length <= 64) return first || undefined;
+  return `${first.slice(0, 64).replace(/[\s,;:]+\S*$/, "")}…`;
+}
+
+/**
+ * A name for each of a course's files, for choosing one from a list: something a person can tell it by, and no two the
+ * same. A file that came with a name goes by that. One without goes by what the picture shows, or by its kind and the
+ * first slide it is on.
+ */
+export function mediaNames(course: SlideCourse): Map<string, string> {
+  const names = new Map<string, string>(), given = new Map<string, number>(), slides = allSlides(course);
+  for (const item of course.media) {
+    const kind = MEDIA_KIND_NAMES[item.kind], on = () => slides.find(slide => namedOn(slide).has(item.id))?.title;
+    const plain = ownName(item) ?? shows(item) ?? [kind, on()].filter(Boolean).join(": ");
+    const times = (given.get(plain) ?? 0) + 1;
+    given.set(plain, times);
+    names.set(item.id, times > 1 ? `${plain} (${times})` : plain);
+  }
+  return names;
 }
 
 /** A text's or a shape's paragraphs, for changing them. */

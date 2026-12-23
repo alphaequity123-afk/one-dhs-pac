@@ -323,7 +323,7 @@ try {
     await kb.tabTo("Slide view", { back: true });
     await kb.press("ArrowDown");
     await until(async () => (await player(page())).url(), address => address.includes("view=reading"), "the arrow keys choose reading view");
-    await kb.tabTo("Wide screen, 1280 by 800", { back: true });
+    await kb.tabTo("Wide screen", { back: true });
     await kb.press("ArrowDown", 2);
     same(await page().locator("[data-preview-frame]").evaluate(node => [node.clientWidth, node.clientHeight]), [390, 844], "and the size of a phone");
     frame = await player(page());

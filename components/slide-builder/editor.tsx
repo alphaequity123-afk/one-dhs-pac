@@ -29,6 +29,7 @@ import { PlaceLink } from "./nav";
 import { PublishDialog } from "./publish";
 import { createSaver, saveWords, type Saver, type SaveView } from "./saver";
 import { SidePanel } from "./side";
+import { painterFrom, type Painter, type PlayerWindow } from "./thumbnail";
 
 export type { Saving } from "./saver";
 
@@ -64,6 +65,9 @@ export function SlideEditor({ host, store }: { host: SlideHost; store: SlideStor
   const raise = (next: SlideCourse) => { floor.current = Math.max(floor.current, next.nextNumber); };
   const rootRef = useRef<HTMLDivElement>(null);
   useFocusKeeper(rootRef);
+  // The learner player, once the canvas has it: the course map draws its small slides with it.
+  const [painter, setPainter] = useState<Painter | null>(null);
+  const onPlayer = useCallback((page: PlayerWindow) => setPainter(painterFrom(page)), []);
 
   // What is announced: set to empty first, so the same words said twice are read twice. While a dialog is open, its
   // own live region says it too, since screen readers hear only the dialog.
@@ -335,14 +339,14 @@ export function SlideEditor({ host, store }: { host: SlideHost; store: SlideStor
 
     <div className="sb-work">
       <section className="sb-map" aria-labelledby="sb-map-heading" data-focus-home='[data-slide-button][aria-current="true"]'>
-        <CourseMap api={api} slideId={slide.id} />
+        <CourseMap api={api} slideId={slide.id} learner={learner} painter={painter} />
       </section>
 
       <section className="sb-main" aria-labelledby="sb-slide-heading">
         <h2 id="sb-slide-heading" className="sb-slide-heading">{WORDS.editor.regions.canvas}: {slide.title}</h2>
         <Canvas page={host.frames.canvas} learner={learner} learnerSlide={learnerSlide} slide={slide} editingPanel={editingPanel} selection={selection}
           hiddenWhileEditing={hiddenWhileEditing} numbers={numbers || tab === "reading" ? order : null}
-          select={setSelection} change={change} announce={announce}
+          select={setSelection} change={change} announce={announce} onPlayer={onPlayer}
           onEscape={() => {
             setTab("objects");
             focusLater(selection.length ? `[data-object-button="${selection[0]}"]` : "#sb-tab-objects");

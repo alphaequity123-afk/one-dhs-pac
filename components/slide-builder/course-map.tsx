@@ -5,16 +5,24 @@
  * slides, a button that opens the slide (with a small drawing of it, its title and its design), and a menu: Open,
  * Rename, Duplicate, Move up, Move down, Move to section, Change design and Delete (with Undo). Everything here works
  * by keyboard; nothing needs dragging.
+ *
+ * A section's heading opens and closes its slides, so a long course can be looked over and moved through a section at
+ * a time. A course of more than FOLDED_FROM slides starts with only the section of the slide being worked on open;
+ * going to a slide opens the section it is in. The controls for adding stay in place above the list as it scrolls.
  */
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { WORDS, BACKGROUND_NAMES } from "@/lib/slides/builder-words";
 import { DESIGN_IDS, DESIGNS, type DesignId } from "@/lib/slides/designs";
 import { allSlides, findSlide } from "@/lib/slides/draft";
-import { STAGE } from "@/lib/slides/look";
+import type { LearnerCourse } from "@/lib/slides/learner";
 import { goesTo } from "@/lib/slides/rules";
 import type { Slide } from "@/lib/slides/schema";
 import type { EditorApi } from "./context";
 import { Dialog, MenuButton, Problem } from "./fields";
+import { Thumbnail, type Painter } from "./thumbnail";
+
+/** A course with more slides than this starts with its other sections closed. */
+export const FOLDED_FROM = 40;
 
 type Asking =
   | { what: "rename-slide"; slide: string }
@@ -23,16 +31,7 @@ type Asking =
   | { what: "design"; slides: string[] }
   | null;
 
-/** A small drawing of the slide's boxes, for finding a slide by its shape. Hidden from screen readers. */
-function Thumbnail({ slide }: { slide: Slide }) {
-  const pct = (value: number, of: number) => `${(value / of) * 100}%`;
-  return <span className={`sb-thumb bg-${slide.background}`} aria-hidden="true">
-    {slide.objects.map(object => <span key={object.id} className={`sb-thumb-box is-${object.kind}`}
-      style={{ left: pct(object.box.x, STAGE.width), top: pct(object.box.y, STAGE.height), width: pct(object.box.w, STAGE.width), height: pct(object.box.h, STAGE.height) }} />)}
-  </span>;
-}
-
-export function CourseMap({ api, slideId }: { api: EditorApi; slideId: string }) {
+export function CourseMap({ api, slideId, learner, painter }: { api: EditorApi; slideId: string; learner: LearnerCourse; painter: Painter | null }) {
   const { course, change, openSlide } = api;
   const [checked, setChecked] = useState<string[]>([]);
   const [design, setDesign] = useState<DesignId>("title-and-text");
@@ -43,6 +42,21 @@ export function CourseMap({ api, slideId }: { api: EditorApi; slideId: string })
   const slides = allSlides(course);
   const stillChecked = checked.filter(id => findSlide(course, id));
   const current = findSlide(course, slideId);
+
+  // The sections whose slides are not shown. One added later is not among them, so it starts open.
+  const [folded, setFolded] = useState<ReadonlySet<string>>(() => new Set(slides.length > FOLDED_FROM ? course.sections.filter(section => section.id !== current?.section.id).map(section => section.id) : []));
+  const fold = (id: string, away: boolean) => setFolded(set => { if (set.has(id) === away) return set; const next = new Set(set); if (away) next.add(id); else next.delete(id); return next; });
+  const here = current?.section.id;
+  useEffect(() => { if (here) fold(here, false); }, [here, slideId]);
+  // The open slide's row is brought into sight in the list, where the list is what scrolls. The page is left alone.
+  const list = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = list.current?.querySelector(`[data-slide-button="${CSS.escape(slideId)}"]`)?.closest("li");
+    if (!row || !list.current || list.current.scrollHeight <= list.current.clientHeight) return;
+    const view = list.current.getBoundingClientRect(), at = row.getBoundingClientRect(), top = view.top + (row.closest(".sb-section")?.firstElementChild?.clientHeight ?? 0);
+    if (at.top < top) list.current.scrollTop -= top - at.top + 8;
+    else if (at.bottom > view.bottom) list.current.scrollTop += at.bottom - view.bottom + 8;
+  }, [slideId, folded]);
 
   const ask = (next: Asking) => { setProblem(null); setAsking(next); };
   const finish = (tried: string | null) => { setProblem(tried); if (!tried) setAsking(null); };
@@ -74,8 +88,8 @@ export function CourseMap({ api, slideId }: { api: EditorApi; slideId: string })
   const askingSection = asking?.what === "rename-section" ? course.sections.find(section => section.id === asking.section) : undefined;
 
   return <>
-    <h2 id="sb-map-heading">{WORDS.map.heading}</h2>
     <div className="sb-map-add">
+      <h2 id="sb-map-heading">{WORDS.map.heading}</h2>
       <div className="sb-field">
         <label htmlFor={designId}>{WORDS.map.addSlideDesign}</label>
         <select id={designId} value={design} onChange={event => setDesign(event.target.value as DesignId)}>
@@ -101,37 +115,44 @@ export function CourseMap({ api, slideId }: { api: EditorApi; slideId: string })
       </div>
     </div> : null}
 
-    {course.sections.map((section, s) => <div className="sb-section" key={section.id}>
-      <div className="sb-section-head">
-        <h3 id={`sb-section-${section.id}`}>{section.title}</h3>
-        <MenuButton label={WORDS.map.sectionMenu(section.title)} focusKey={`section-menu:${section.id}`} items={[
-          { label: WORDS.map.renameSection, onSelect: () => ask({ what: "rename-section", section: section.id }) },
-          { label: WORDS.map.moveUp, onSelect: () => change({ do: "move-section", section: section.id, by: -1 }), disabled: s === 0 },
-          { label: WORDS.map.moveDown, onSelect: () => change({ do: "move-section", section: section.id, by: 1 }), disabled: s === course.sections.length - 1 },
-          { label: WORDS.map.deleteSection, onSelect: () => change({ do: "delete-section", section: section.id }), disabled: course.sections.length < 2 },
-        ]} />
-      </div>
-      <ol className="sb-slides" aria-labelledby={`sb-section-${section.id}`}>
-        {section.slides.map(slide => {
-          const open = slide.id === slideId;
-          return <li key={slide.id} className={`sb-slide-row${open ? " is-open" : ""}`}>
-            <input type="checkbox" id={`sb-check-${slide.id}`} checked={stillChecked.includes(slide.id)}
-              onChange={event => setChecked(list => event.target.checked ? [...list, slide.id] : list.filter(id => id !== slide.id))} />
-            <label htmlFor={`sb-check-${slide.id}`} className="sr-only">{WORDS.map.select(slide.title)}</label>
-            <button type="button" className="sb-slide-button" aria-current={open ? "true" : undefined} onClick={() => openSlide(slide.id)} data-slide-button={slide.id} data-focus-first data-focus-key={`slide:${slide.id}`}>
-              <Thumbnail slide={slide} />
-              <span className="sb-slide-words">
-                <span className="sb-slide-title">{slide.number}. {slide.title}</span>
-                <span className="sb-slide-design">{WORDS.map.designOf(DESIGNS[slide.design].name)}{slide.background !== "white" ? `, ${BACKGROUND_NAMES[slide.background]}` : ""}</span>
-                {slide.extra ? <span className="sb-slide-extra">{WORDS.map.extraHelp}</span> : null}
-                {goesTo(slide).map(id => findSlide(course, id)?.slide).filter(Boolean).map(target => <span className="sb-slide-goes" key={target!.id}>{WORDS.map.goesTo(target!.title)}</span>)}
-              </span>
+    <div ref={list} className="sb-map-list" data-map-list="">
+      {course.sections.map((section, s) => <div className={`sb-section${folded.has(section.id) ? " is-folded" : ""}`} key={section.id}>
+        <div className="sb-section-head">
+          <h3 id={`sb-section-${section.id}`}>
+            <button type="button" className="sb-section-button" data-focus-key={`section:${section.id}`} aria-expanded={!folded.has(section.id)}
+              aria-controls={folded.has(section.id) ? undefined : `sb-slides-${section.id}`} onClick={() => fold(section.id, !folded.has(section.id))}>
+              <span className="sb-section-title">{section.title}</span> <span className="sb-section-count">{WORDS.map.slides(section.slides.length)}</span>
             </button>
-            <MenuButton label={WORDS.map.slideMenu(slide.title)} focusKey={`slide-menu:${slide.id}`} items={slideMenu(slide)} />
-          </li>;
-        })}
-      </ol>
-    </div>)}
+          </h3>
+          <MenuButton label={WORDS.map.sectionMenu(section.title)} focusKey={`section-menu:${section.id}`} items={[
+            { label: WORDS.map.renameSection, onSelect: () => ask({ what: "rename-section", section: section.id }) },
+            { label: WORDS.map.moveUp, onSelect: () => change({ do: "move-section", section: section.id, by: -1 }), disabled: s === 0 },
+            { label: WORDS.map.moveDown, onSelect: () => change({ do: "move-section", section: section.id, by: 1 }), disabled: s === course.sections.length - 1 },
+            { label: WORDS.map.deleteSection, onSelect: () => change({ do: "delete-section", section: section.id }), disabled: course.sections.length < 2 },
+          ]} />
+        </div>
+        {folded.has(section.id) ? null : <ol className="sb-slides" id={`sb-slides-${section.id}`} aria-labelledby={`sb-section-${section.id}`}>
+          {section.slides.map(slide => {
+            const open = slide.id === slideId;
+            return <li key={slide.id} className={`sb-slide-row${open ? " is-open" : ""}`}>
+              <input type="checkbox" id={`sb-check-${slide.id}`} checked={stillChecked.includes(slide.id)}
+                onChange={event => setChecked(list => event.target.checked ? [...list, slide.id] : list.filter(id => id !== slide.id))} />
+              <label htmlFor={`sb-check-${slide.id}`} className="sr-only">{WORDS.map.select(slide.title)}</label>
+              <button type="button" className="sb-slide-button" aria-current={open ? "true" : undefined} onClick={() => openSlide(slide.id)} data-slide-button={slide.id} data-focus-first data-focus-key={`slide:${slide.id}`}>
+                <Thumbnail slide={slide} learner={learner} painter={painter} />
+                <span className="sb-slide-words">
+                  <span className="sb-slide-title">{slide.number}. {slide.title}</span>
+                  <span className="sb-slide-design sr-only">{WORDS.map.designOf(DESIGNS[slide.design].name)}{slide.background !== "white" ? `, ${BACKGROUND_NAMES[slide.background]}` : ""}</span>
+                  {slide.extra ? <span className="sb-slide-extra">{WORDS.map.extraHelp}</span> : null}
+                  {goesTo(slide).map(id => findSlide(course, id)?.slide).filter(Boolean).map(target => <span className="sb-slide-goes" key={target!.id}>{WORDS.map.goesTo(target!.title)}</span>)}
+                </span>
+              </button>
+              <MenuButton label={WORDS.map.slideMenu(slide.title)} focusKey={`slide-menu:${slide.id}`} items={slideMenu(slide)} />
+            </li>;
+          })}
+        </ol>}
+      </div>)}
+    </div>
 
     <Dialog open={asking !== null} title={askingTitle} onClose={() => setAsking(null)}>
       {asking ? <form onSubmit={submit} noValidate>

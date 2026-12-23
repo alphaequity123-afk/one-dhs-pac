@@ -128,6 +128,8 @@ export const WORDS = {
 
   list: {
     title: "Your slide courses",
+    /** Over the list itself, under the screen's heading. */
+    heading: "Courses",
     lead: "Write courses made of slides here. Each course is saved as you work.",
     newCourse: "New course",
     newTitleLabel: "Title of the new course",
@@ -143,7 +145,7 @@ export const WORDS = {
     openFileNotes: (title: string) => `${quoted(title)} was added. About its files:`,
     empty: "There are no slide courses yet. Start a new course, or start from a slide script.",
     columns: { title: "Course", changed: "Last changed", version: "Published version", actions: "Actions" },
-    caption: "Your slide courses, most recently changed first",
+    caption: "Most recently changed first",
     notPublished: "Not published yet",
     open: "Open",
     duplicate: "Duplicate",
@@ -222,6 +224,8 @@ export const WORDS = {
     addSection: "Add section",
     section: (n: number) => `Section ${n}`,
     sectionTitle: "Section title",
+    /** How many slides a section has, said after its title. */
+    slides: (n: number) => plural(n, "slide"),
     sectionMenu: (title: string) => `More for section ${title}`,
     slideMenu: (title: string) => `More for slide ${title}`,
     select: (title: string) => `Select ${title}`,
@@ -259,10 +263,11 @@ export const WORDS = {
     picture: "Drawing of the slide",
     editingPanel: (name: string) => `Showing ${name} for editing`,
     nothingSelected: "Nothing is selected. Choose an object in the Objects list, or press Tab and use the arrow keys after selecting one.",
+    keys: "How to work on the slide",
     handle: (where: string) => `Resize from the ${where}`,
     handles: { n: "top", s: "bottom", e: "right", w: "left", ne: "top right corner", nw: "top left corner", se: "bottom right corner", sw: "bottom left corner" },
     snapping: "Snap to the grid and guides",
-    numbers: "Number the objects in reading order",
+    numbers: "Show these numbers on the slide in every tab",
   },
 
   objects: {
@@ -592,11 +597,11 @@ export const WORDS = {
     back: "Back to the editor",
     size: "Screen size",
     sizes: {
-      wide: "Wide screen, 1280 by 800",
-      tablet: "Tablet, 820 by 1180",
-      phone: "Phone, 390 by 844",
-      zoomed: "Text at 200 percent, 640 wide",
-      narrow: "Narrow, 320 wide",
+      wide: "Wide screen",
+      tablet: "Tablet",
+      phone: "Phone",
+      zoomed: "Text at 200 percent",
+      narrow: "Narrow",
     },
     view: "View",
     views: { slide: "Slide view", reading: "Reading view" },

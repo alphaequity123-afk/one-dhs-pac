@@ -5,11 +5,11 @@
  * has (words, shape, picture, what a button does, cards, practice, looks) and when it appears during narration, then
  * the slide's own fields: title, design, background and whether it is an extra slide.
  */
-import { useId, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { WORDS, SHAPE_NAMES, STYLE_NAMES, BACKGROUND_NAMES, KIND_NAMES } from "@/lib/slides/builder-words";
 import { splitSentences } from "@/lib/slides/captions";
 import { DESIGN_IDS, DESIGNS, type DesignId } from "@/lib/slides/designs";
-import { locate, mediaName, type Box, type ObjectPatch, type ParagraphStyle } from "@/lib/slides/draft";
+import { locate, mediaNames, type Box, type ObjectPatch, type ParagraphStyle } from "@/lib/slides/draft";
 import { BUILT_IN_VALUES } from "@/lib/slides/ids";
 import { writeMarks } from "@/lib/slides/inline";
 import { valueName } from "@/lib/slides/rules";
@@ -17,7 +17,7 @@ import { SLIDE_BACKGROUNDS, SWATCH, SWATCHES, type SlideBackground } from "@/lib
 import type { Panel, SlideObject } from "@/lib/slides/schema";
 import { ActionsEditor } from "./actions";
 import type { EditorApi } from "./context";
-import { CheckField, NumberField, SelectField, SwatchField, TextField } from "./fields";
+import { CheckField, MediaPicture, NumberField, SelectField, SwatchField, TextField } from "./fields";
 import { QuestionFields } from "./practice";
 
 const STYLES = Object.keys(STYLE_NAMES) as ParagraphStyle[];
@@ -125,8 +125,10 @@ function PictureKind({ api, object, edit }: { api: EditorApi; object: Extract<Sl
   const { course, done } = api;
   const pictures = course.media.filter(item => item.kind === "picture");
   const item = course.media.find(entry => entry.id === object.media);
+  const names = useMemo(() => mediaNames(course), [course]);
   return <>
-    <SelectField label={WORDS.properties.picture} value={object.media} options={pictures.map(entry => ({ value: entry.id, label: mediaName(entry) }))}
+    {item?.src ? <MediaPicture src={api.media.address(item.src)} /> : null}
+    <SelectField label={WORDS.properties.picture} value={object.media} options={pictures.map(entry => ({ value: entry.id, label: names.get(entry.id)! }))}
       onChoose={media => edit({ media })} help={WORDS.media.lead} />
     <TextField label={WORDS.properties.pictureDescription} value={object.alt ?? item?.alt ?? ""} help={WORDS.properties.pictureDescriptionHelp} multiline rows={2} field="alt"
       onType={text => edit({ alt: text.trim() ? text : null }, "alt")} onDone={done} disabled={Boolean(object.decorative)} />
@@ -207,6 +209,7 @@ function Looks({ api, object }: { api: EditorApi; object: SlideObject }) {
   const { course, slide, change, typed, done } = api;
   const at = { slide: slide.id, object: object.id };
   const pictures = course.media.filter(item => item.kind === "picture");
+  const names = useMemo(() => mediaNames(course), [course]);
   return <fieldset className="sb-group">
     <legend>{WORDS.properties.looks}</legend>
     <p className="sb-help">{WORDS.properties.looksLead}</p>
@@ -217,7 +220,7 @@ function Looks({ api, object }: { api: EditorApi; object: SlideObject }) {
       {object.kind === "text" ? <TextField label={WORDS.properties.lookWords} value={look.paragraphs ? look.paragraphs.map(paragraph => writeMarks(paragraph.runs, id => valueName(course, id))).join("\n\n") : ""} multiline rows={2}
         onType={text => typed({ do: "edit-look", ...at, look: look.id, text }, `look-text:${look.id}`)} onDone={done} help={WORDS.properties.marksWithValues} /> : null}
       {object.kind === "picture" ? <SelectField label={WORDS.properties.lookPicture} value={look.media ?? ""}
-        options={[{ value: "", label: WORDS.properties.actionNone }, ...pictures.map(item => ({ value: item.id, label: mediaName(item) }))]}
+        options={[{ value: "", label: WORDS.properties.actionNone }, ...pictures.map(item => ({ value: item.id, label: names.get(item.id)! }))]}
         onChoose={media => media ? change({ do: "edit-look", ...at, look: look.id, media }) : null} /> : null}
       {object.kind === "picture" && look.media ? <TextField label={WORDS.properties.lookDescription} value={look.alt ?? ""} help={WORDS.properties.lookDescriptionHelp} multiline rows={2} field={`look-alt:${look.id}`}
         onType={alt => typed({ do: "edit-look", ...at, look: look.id, alt }, `look-alt:${look.id}`)} onDone={done} /> : null}

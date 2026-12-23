@@ -17,8 +17,7 @@ import type { LearnerCourse, LearnerSlide } from "@/lib/slides/learner";
 import { MIN_BUTTON_UNITS, STAGE } from "@/lib/slides/look";
 import type { Panel, Slide, SlideObject } from "@/lib/slides/schema";
 import type { Tried } from "./fields";
-
-type PlayerWindow = Window & { SlidePlayer?: { drawSlide(container: HTMLElement, slide: LearnerSlide, options?: Record<string, unknown>): HTMLElement } };
+import type { PlayerWindow } from "./thumbnail";
 
 type Drag =
   | { mode: "move"; pointer: number; startX: number; startY: number; lead: string; starts: Record<string, Box>; moved: boolean; boxes?: Record<string, Box> }
@@ -39,6 +38,8 @@ export type CanvasProps = {
   announce: (text: string) => void;
   onEscape: () => void;
   onEnter: () => void;
+  /** Given the canvas page once it has loaded, so the course map can draw its slides with the same player. */
+  onPlayer: (page: PlayerWindow) => void;
 };
 
 /** Every object on the slide with the panel it is in, top-most first: the panel shown for editing, then the slide. */
@@ -51,7 +52,7 @@ function hitOrder(slide: Slide, editingPanel: string | null): { object: SlideObj
 const inside = (box: Box, x: number, y: number) => x >= box.x && x <= box.x + box.w && y >= box.y && y <= box.y + box.h;
 
 export function Canvas(props: CanvasProps) {
-  const { page, learner, learnerSlide, slide, editingPanel, selection, hiddenWhileEditing, numbers, select, change, announce, onEscape, onEnter } = props;
+  const { page, learner, learnerSlide, slide, editingPanel, selection, hiddenWhileEditing, numbers, select, change, announce, onEscape, onEnter, onPlayer } = props;
   const frame = useRef<HTMLIFrameElement>(null);
   const layer = useRef<HTMLDivElement>(null);
   const helpId = useId();
@@ -85,11 +86,14 @@ export function Canvas(props: CanvasProps) {
   useEffect(() => {
     const node = frame.current;
     if (!node) return;
-    const loaded = () => { if ((node.contentWindow as PlayerWindow | null)?.SlidePlayer) setReady(true); };
+    const loaded = () => {
+      const page = node.contentWindow as PlayerWindow | null;
+      if (page?.SlidePlayer) { setReady(true); onPlayer(page); }
+    };
     loaded();
     node.addEventListener("load", loaded);
     return () => node.removeEventListener("load", loaded);
-  }, []);
+  }, [onPlayer]);
 
   useEffect(() => { if (ready) draw(); }, [ready, draw, redraw]);
 
@@ -241,7 +245,7 @@ export function Canvas(props: CanvasProps) {
     <div className="sb-canvas-stage">
       <iframe ref={frame} src={page} title={WORDS.canvas.picture} aria-hidden="true" tabIndex={-1} />
       <div ref={layer} className="sb-canvas-layer" role="application" tabIndex={0} aria-label={`${WORDS.canvas.label}: ${slide.title}`}
-        aria-describedby={helpId} aria-roledescription={WORDS.canvas.label}
+        aria-describedby={`${helpId} ${helpId}-keys`} aria-roledescription={WORDS.canvas.label}
         onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onKeyDown={onKeyDown}>
         {panel ? <div className="sb-panel-area" style={place(panel.area)} aria-hidden="true" /> : null}
         {selection.map(id => {
@@ -260,7 +264,11 @@ export function Canvas(props: CanvasProps) {
         }) : null}
       </div>
     </div>
-    <p className="sb-help" id={helpId}>{selection.length ? `${WORDS.editor.selection.count(selection.length)}: ${selectedNames}. ` : `${WORDS.editor.selection.none}. `}{WORDS.canvas.help}</p>
+    <p className="sb-help" id={helpId}>{selection.length ? `${WORDS.editor.selection.count(selection.length)}: ${selectedNames}.` : `${WORDS.editor.selection.none}.`}</p>
     {panel ? <p className="sb-help">{WORDS.canvas.editingPanel(panel.name)}</p> : null}
+    <details className="sb-keys">
+      <summary>{WORDS.canvas.keys}</summary>
+      <p id={`${helpId}-keys`}>{WORDS.canvas.help}</p>
+    </details>
   </div>;
 }
