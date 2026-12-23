@@ -56,12 +56,15 @@ function Close-Program([string] $Name) {
   for ($i = 0; $i -lt 40; $i++) { Start-Sleep -Milliseconds 500; if (-not (Get-Process -Name $Name -ErrorAction SilentlyContinue)) { break } }
   Test-Right "$Name closed the ordinary way" (-not (Get-Process -Name $Name -ErrorAction SilentlyContinue))
 }
-# A PowerShell window as Windows gives it to a person: scripts from files are not allowed in it.
-function Invoke-Line([string] $Title) {
+# The line, typed into each kind of window a person's computer may open: Windows PowerShell as Windows sets it up (scripts
+# from files are not allowed in it), the Command Prompt, and PowerShell 7.
+function Invoke-Line([string] $Title, [string] $Window) {
   $script:said = @()
-  Write-Host ''; Write-Host "################ $Title"; Write-Host "PS> $line"
+  Write-Host ''; Write-Host "################ $Title, in $Window"; Write-Host "> $line"
   $began = Get-Date
-  & powershell.exe -NoProfile -ExecutionPolicy Restricted -Command $line | ForEach-Object { $script:said += $_; Write-Host "    $_" }
+  if ($Window -eq 'Windows PowerShell') { $line | & powershell.exe -NoProfile -ExecutionPolicy Restricted -Command - | ForEach-Object { $script:said += $_; Write-Host "    $_" } }
+  elseif ($Window -eq 'PowerShell 7') { $line | & pwsh.exe -NoProfile -Command - | ForEach-Object { $script:said += $_; Write-Host "    $_" } }
+  else { $line | & cmd.exe /q | ForEach-Object { $script:said += $_; Write-Host "    $_" } }
   Write-Host "---- $([int] ((Get-Date) - $began).TotalSeconds) seconds"
   $script:said = $script:said -join "`n"
 }
@@ -71,7 +74,7 @@ Test-Right 'the earlier Course Builder is there' ($LASTEXITCODE -eq 0)
 Expand-Archive -LiteralPath (Join-Path $here 'earlier-courses.zip') -DestinationPath $docs -Force
 $prints = Get-Prints
 
-Invoke-Line 'THE LINE, THE FIRST TIME'
+Invoke-Line 'THE LINE, THE FIRST TIME' 'Windows PowerShell'
 Test-Right 'it says Slide Builder is there' ($said -like '*Done. Slide Builder is open now*')
 Test-Right 'it says Course Builder is up to date' ($said -like '*Course Builder is up to date too*')
 Test-Sent 'Slide Builder' 'slide-builder' $both.slides.payloadHash
@@ -86,14 +89,14 @@ Show-Picture 'line-2-slide-builder.png' (Join-Path $env:TEMP 'slide-builder-wind
 
 $was = Read-Whole $slideMarker
 $now = Read-Whole $courseMarker
-Invoke-Line 'AGAIN, WITH SLIDE BUILDER STILL OPEN'
+Invoke-Line 'AGAIN, WITH SLIDE BUILDER STILL OPEN' 'the Command Prompt'
 Test-Right 'it asks for Slide Builder to be closed' ($said -like '*Slide Builder is open. Close it, and paste the same line again.*')
 Test-Right 'and changed nothing' (((Read-Whole $slideMarker) -eq $was) -and ((Read-Whole $courseMarker) -eq $now) -and (Test-Window 'Slide Builder'))
 Close-Program 'Slide Builder'
 
 Start-Process -FilePath $courseExe
 Start-Sleep -Seconds 8
-Invoke-Line 'AGAIN, WITH COURSE BUILDER OPEN'
+Invoke-Line 'AGAIN, WITH COURSE BUILDER OPEN' 'PowerShell 7'
 Test-Right 'it says Slide Builder is there' ($said -like '*Done. Slide Builder is open now*')
 Test-Right 'it says Course Builder was left as it is' ($said -like '*Course Builder is open, so it was left as it is*')
 Test-Right 'Course Builder is still open' (Test-Window 'Course Builder')
