@@ -47,6 +47,7 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .stage.bg-navy{background:var(--bg-navy);color:var(--bg-navy-text);--heading:var(--bg-navy-heading);--link:var(--bg-navy-link);--primary:var(--bg-navy-primary);--primary-text:var(--bg-navy-primary-text);--secondary:var(--bg-navy-secondary);--secondary-text:var(--bg-navy-secondary-text);--outline:var(--bg-navy-secondary-outline)}
 .stage.bg-navy :focus-visible{outline-color:var(--p-focus-on-dark);box-shadow:none}
 .stage a{color:var(--link)}
+.stage .o-shape:is([data-fill="navy"],[data-fill="blue"],[data-fill="green"],[data-fill="ink"]) a{color:inherit}
 .stage :is(h1,h2,h3,h4){color:var(--heading)}
 .stage:not(.is-reading) .o{position:absolute;left:calc(var(--x) * var(--unit));top:calc(var(--y) * var(--unit));width:calc(var(--w) * var(--unit));height:calc(var(--h) * var(--unit));margin:0;overflow:hidden}
 .stage:not(.is-reading) .o-title.is-unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -121,7 +122,8 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .shape-arrow.to-down{clip-path:polygon(32% 0,32% 68%,0 68%,50% 100%,100% 68%,68% 68%,68% 0)}
 .shape-arrow.to-up{clip-path:polygon(32% 100%,32% 32%,0 32%,50% 0,100% 32%,68% 32%,68% 100%)}
 /* Fields side by side, or words on a field of the same colour, meet without a hairline of the slide between them. */
-.stage:not(.is-reading) .shape-rectangle[data-fill]:not([style*="--shape-outline"]){box-shadow:0 0 0 .5px var(--fill)}
+.stage:not(.is-reading) :is(.shape-rectangle,.shape-rounded)[data-fill]:not([style*="--shape-outline"]){box-shadow:0 0 0 .5px var(--fill)}
+.stage:not(.is-reading).title-green-bar #slide-title:not(.is-unseen){box-shadow:0 0 0 .5px var(--bar-green)}
 /* Words on a field that runs to the slide's edge line up with the title, 80 units in, and keep clear of the field beside it. */
 .stage:not(.is-reading) .o-shape.at-left{padding-left:calc(76 * var(--unit));padding-right:calc(48 * var(--unit))}
 .stage:not(.is-reading) .o-shape.at-right{padding-left:calc(48 * var(--unit));padding-right:calc(76 * var(--unit))}
@@ -152,8 +154,8 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 
 /* Buttons on a slide. */
 .o-button{font-size:calc(var(--u-body) * var(--unit));min-height:calc(var(--button-min) * var(--unit));border-width:calc(3 * var(--unit));border-radius:calc(8 * var(--unit));padding:0 calc(24 * var(--unit))}
-/* A tall button is a place to press: its label is as large as a heading, at the left. */
-.stage:not(.is-reading) .o-button.is-tall{justify-content:flex-start;padding:0 calc(40 * var(--unit));font-size:calc(40 * var(--unit));text-align:left;line-height:1.15}
+/* A tall button is a place to press: its label is as large as a heading and grows with the button, at the left. */
+.stage:not(.is-reading) .o-button.is-tall{justify-content:flex-start;padding:0 calc(40 * var(--unit));font-size:calc(clamp(40, var(--h) * .2, 52) * var(--unit));text-align:left;line-height:1.15}
 /* A "Viewed" mark takes its own line inside the button, so a selected button keeps its size. */
 .stage:not(.is-reading) .o-button,.stage:not(.is-reading) .card-front{flex-wrap:wrap;row-gap:0;line-height:1.05}
 .stage:not(.is-reading) .viewed-mark{margin-left:.4em;font-size:calc(var(--u-minimum) * var(--unit));line-height:1.1;border-width:max(1px,calc(2 * var(--unit)))}

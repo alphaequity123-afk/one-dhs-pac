@@ -15,9 +15,15 @@ const WIDTHS = JSON.parse(readFileSync(join(here, "font-widths.json"), "utf8"));
 export const STAGE = { w: 1280, h: 720 };
 /** The stage's line height, and a little room so rounding in the browser never cuts a line. */
 export const LINE = 1.3;
+/** How far apart lines are at a size, as a share of it: large words are set closer, as in style.css (.is-display, .is-poster). */
+export const lineOf = size => (size >= 72 ? 1.08 : size >= 36 ? 1.2 : LINE);
 const SAFETY = 1.035;
 /** The narrowest the words could come out in the browser, against the widths measured: kerning draws letters in. */
 const TIGHT = 0.965;
+/** A word with a hyphen in it stays on one line in the player unless it is longer than this (browser/slide-player/app.ts). */
+const WHOLE_WORD = 18;
+/** The parts a word can be broken into at the end of a line. */
+const partsOf = word => (word.length <= WHOLE_WORD ? [word] : word.split(/(?<=[A-Za-z]-)(?=[A-Za-z])/));
 
 // ---------------------------------------------------------------------------------------------------------------
 // Words
@@ -28,10 +34,16 @@ export function paragraphs(content, style = "body") {
   return content.map(entry => (typeof entry === "string" ? { style, runs: runsOf(entry) } : entry));
 }
 
+/** Straight quotation marks and apostrophes, set as print sets them. The words themselves stay as they are. */
+export const typeset = text => text
+  .replace(/(^|[\s([])"/g, "$1“").replace(/"/g, "”")
+  .replace(/(^|[\s([“])'/g, "$1‘").replace(/'/g, "’");
+
 /** Runs from a string. "**words**" marks strong words; nothing else is special. */
 export function runsOf(text) {
   const runs = [];
-  for (const [i, piece] of text.split("**").entries()) if (piece) runs.push(i % 2 ? { text: piece, strong: true } : { text: piece });
+  // A step keeps its number beside it: the line never turns between the two.
+  for (const [i, piece] of text.replace(/\b([Ss]teps?|[Ll]essons?) (?=\d)/g, "$1\u00a0").split("**").entries()) if (piece) runs.push(i % 2 ? { text: piece, strong: true } : { text: piece });
   return runs;
 }
 
@@ -52,24 +64,29 @@ export function textWidth(text, size, weight = 400, spacing = 0, factor = SAFETY
 
 /** How many lines a paragraph's runs take in a box `width` wide. */
 export function lineCount(runs, size, width, strongWeight = 700, baseWeight = 400, spacing = 0, factor = SAFETY) {
+  // A line turns at a space, and after a hyphen inside a long word: the player keeps the short ones whole.
   const words = [];
-  let carry = null;
+  let carry = null, spaced = false;
+  const close = () => { if (carry) words.push(carry); carry = null; };
   for (const run of runs) {
     const weight = run.strong ? strongWeight : baseWeight;
-    const pieces = run.text.split(/(\s+)/);
+    const pieces = run.text.split(/([ \n\t]+)/).flatMap(partsOf);
     for (const piece of pieces) {
-      if (!piece) continue;
-      if (/^\s+$/.test(piece)) { if (carry) { words.push(carry); carry = null; } continue; }
+      if (piece === "") { if (carry?.hyphen) close(); continue; }
+      if (/^[ \n\t]+$/.test(piece)) { close(); spaced = true; continue; }
+      if (carry?.hyphen) close();
       const w = textWidth(piece, size, weight, spacing, factor);
-      carry = carry ? carry + w : w;
+      if (carry) carry.w += w; else { carry = { w, spaced }; spaced = false; }
+      carry.hyphen = /[A-Za-z]-$/.test(piece);
     }
   }
-  if (carry) words.push(carry);
+  close();
   const space = charWidth(" ", baseWeight) * size;
   let lines = 1, used = 0;
-  for (const w of words) {
+  for (const { w, spaced: apart } of words) {
+    const before = apart ? space : 0;
     if (used === 0) used = w;
-    else if (used + space + w <= width) used += space + w;
+    else if (used + before + w <= width) used += before + w;
     else { lines++; used = w; }
   }
   return lines;
@@ -82,7 +99,7 @@ export function blockHeight(list, size, width, { bold = false } = {}) {
     const last = i === list.length - 1;
     const isList = p.style === "list" || p.style === "numbered";
     const own = p.style === "heading" ? 48 : p.style === "subheading" ? 36 : p.style === "quote" ? 32 : size;
-    const lineHeight = p.style === "heading" || p.style === "subheading" ? 1.2 : LINE;
+    const lineHeight = p.style === "heading" || p.style === "subheading" ? 1.2 : lineOf(size);
     const inner = width - (isList ? 1.3 * size : 0) - (p.style === "quote" ? 0.8 * own + 6 : 0);
     const weight = bold || p.style === "heading" || p.style === "subheading" ? 700 : 400;
     const lines = lineCount(p.runs, own, inner, 700, weight);
@@ -117,11 +134,10 @@ export function certainWidth(list, size, width, { bold = false } = {}) {
   return agrees(w) ? w : width;
 }
 
-/** The largest size on the ladder at which the paragraphs fit the box. */
-export function fitSize(list, width, height, ladder = [32, 30, 28, 26, 24], options) {
-  for (const size of ladder) if (blockHeight(list, size, width, options) <= height) return size;
-  return ladder.at(-1);
-}
+/** How tall Draw.words sets these paragraphs at a size in a width, where they are not ruled: their lines, and a little room. */
+export const setHeight = (list, size, width) => blockHeight(list, size, setWidth(list, size, width)) + 4;
+/** The width it gives them: a little under the room there is, where a line might or might not turn, so it always turns the same way. */
+const setWidth = (list, size, width) => Math.max(certainWidth(list, size, width), width - 24);
 
 /** The room a ruled row's mark takes before its words: a square, an open box, or a number half as large again. */
 const rowInset = (style, size, marks) => (style === "numbered" ? 2.35 : style === "list" ? (marks === "box" ? 1.65 : 1.06) : 0) * size;
@@ -131,7 +147,7 @@ const ownSize = (p, size) => (p.style === "heading" ? 48 : p.style === "subheadi
 export function rowHeights(list, size, width, { marks } = {}) {
   return list.map(p => {
     const head = p.style === "heading" || p.style === "subheading";
-    return Math.ceil(lineCount(p.runs, ownSize(p, size), width - rowInset(p.style, size, marks), 700, head ? 700 : 400) * ownSize(p, size) * (head ? 1.2 : LINE));
+    return Math.ceil(lineCount(p.runs, ownSize(p, size), width - rowInset(p.style, size, marks), 700, head ? 700 : 400) * ownSize(p, size) * (head ? 1.2 : lineOf(size)));
   });
 }
 
@@ -227,8 +243,11 @@ export class Draw {
     return this.put(object, read);
   }
 
-  /** A field of colour, or any plain filled block: it holds no words of its own. */
-  field(name, at, fill) { return this.deco(name, at, { fill, stroke: 1 }); }
+  /** A field of colour, or any plain filled block (or, with `shape`, a rounded one): it holds no words of its own. */
+  field(name, at, fill, { shape = "rectangle" } = {}) {
+    (this.fields ??= []).push({ name, at: box(at.x, at.y, at.w, at.h), fill, target: this.target });
+    return this.deco(name, at, { shape, fill, stroke: 1 });
+  }
 
   /**
    * Words set exactly where `at` says, on a field of the colour `on`: x, y and w are the words' own edges, not a box's.
@@ -242,21 +261,36 @@ export class Draw {
   words(name, at, content, { on = "white", style = "body", size, ladder = [40, 36, 32, 30, 28], bold = false, ruled = false, marks, start, most, air, valign = "top", align, role, skip } = {}) {
     const list = strongIf(paragraphs(content, style), bold);
     const room = at.h ?? Infinity;
-    const steps = size ? [size] : ladder;
+    // A word wider than its box would run past it at any height.
+    const widest = (step, parts) => Math.max(...list.flatMap(p => p.runs.flatMap(run => run.text.split(/[ \n\t]+/).flatMap(parts).map(word => textWidth(word, step, run.strong ? 700 : 400))))) + (list.some(p => p.style !== "body") ? rowInset(style, step, marks) : 0);
+    const asked = size ? [size] : ladder;
+    // A smaller size that keeps a long word with a hyphen on one line is better than a line that turns inside it.
+    const whole = asked.filter(step => widest(step, word => [word]) <= at.w);
+    const steps = whole.length ? whole : asked.filter(step => widest(step, partsOf) <= at.w);
+    if (!steps.length) throw new Error(`${this.id}: "${name}" has a word wider than its ${Math.round(at.w)} units at size ${size ?? ladder.at(-1)}.`);
     const chosen = ruled ? fitRows(list, at.w, room, steps, { marks, air }) : steps.find(step => blockHeight(list, step, at.w) <= room) ?? null;
     if (!chosen) {
       const need = ruled ? rowHeights(list, steps.at(-1), at.w, { marks }).reduce((a, b) => a + b + (air ?? 28), 0) : blockHeight(list, steps.at(-1), at.w);
       throw new Error(`${this.id}: the words of "${name}" need ${need} units of height at size ${steps.at(-1)}, and there are ${room}.`);
     }
-    // A plain text is cut a little under its width where a line might or might not turn, so it always turns the same way.
-    const sure = ruled || align === "center" ? at.w : Math.max(certainWidth(list, chosen, at.w), at.w - 24);
+    const sure = ruled || align === "center" ? at.w : setWidth(list, chosen, at.w);
     const need = ruled ? Math.min(room, most ? most * list.length : room) : blockHeight(list, chosen, sure) + 4;
     const y = valign === "top" || room === Infinity ? at.y : valign === "middle" ? at.y + (room - need) / 2 : at.y + room - need;
-    const taken = box(at.x, y, sure, need);
+    // The largest words are set so close that their last line hangs a little under its own height. A shape's margin holds that.
+    const hang = chosen >= 72 && on === (this.background ?? "white") ? Math.ceil(chosen * 0.12) : 0;
+    const taken = box(at.x, y, sure, Math.min(need + hang, STAGE.h - y));
     if (on !== (this.background ?? "white")) {
       const outer = box(taken.x - PAD.x, taken.y - PAD.y, taken.w + PAD.x * 2, taken.h + PAD.y * 2);
+      // Under 96 units a shape is a mark, with its words in its middle, so this one is never that low.
+      if (outer.h < 96) { outer.y -= Math.floor((96 - outer.h) / 2); outer.h = 96; }
       if (outer.x <= 0 || outer.x + outer.w >= STAGE.w || outer.y < 0 || outer.y + outer.h > STAGE.h) throw new Error(`${this.id}: "${name}" sits too near the slide's edge.`);
-      // The shape is filled, so its margin would cover words already set under it.
+      // The shape is filled: past the edge of the field it stands on, its margin would show as a step in that edge.
+      const cx = taken.x + taken.w / 2, cy = taken.y + taken.h / 2;
+      const field = (this.fields ?? []).findLast(({ at: f, target }) => target === this.target && f.x <= cx && f.x + f.w >= cx && f.y <= cy && f.y + f.h >= cy);
+      if (!field || field.fill !== on) throw new Error(`${this.id}: "${name}" is set to stand on ${on}, and ${field ? `the field under it is ${field.fill}` : "there is no field under it"}.`);
+      const past = Math.max(field.at.x - outer.x, field.at.y - outer.y, outer.x + outer.w - field.at.x - field.at.w, outer.y + outer.h - field.at.y - field.at.h);
+      if (past > 0) throw new Error(`${this.id}: "${name}" goes ${past} units past the edge of "${field.name}": leave ${PAD.y} units above and below its words, and ${PAD.x} at the sides.`);
+      // Its margin would cover words already set under it, too.
       const under = (this.set ??= []).find(before => before.target === this.target && meet(before.at, outer));
       if (under) throw new Error(`${this.id}: "${name}" would cover "${under.name}": leave ${PAD.y} units between them, or ${PAD.x} side by side.`);
       const object = { kind: "shape", id: this.newId(), name, box: outer, shape: "rectangle", fill: on, paragraphs: list };
@@ -268,7 +302,7 @@ export class Draw {
       this.put(object, !skip);
     }
     // What a later field must not cover: the lines without the slack over and under them, which is more where no letter hangs below its line.
-    const over = 0.12 * chosen, below = (/[gjpqy,;()]/.test(list.at(-1).runs.map(run => run.text).join("")) ? 0.12 : 0.3) * chosen;
+    const slack = (lineOf(chosen) - 1.06) / 2, over = Math.max(0, slack) * chosen, below = (Math.max(0, slack) + (/[gjpqy,;()]/.test(list.at(-1).runs.map(run => run.text).join("")) ? 0 : 0.18)) * chosen;
     (this.set ??= []).push({ name, at: ruled ? taken : box(taken.x, taken.y + over, taken.w, Math.max(1, taken.h - over - below)), target: this.target });
     return { ...taken, size: chosen };
   }
@@ -325,101 +359,6 @@ export class Draw {
 // ---------------------------------------------------------------------------------------------------------------
 // Parts used on many slides
 
-/** A thin rule. */
-export function rule(d, x, y, w, colour = "green", h = 6) {
-  return d.deco("Rule", box(x, y, w, h), { shape: "line", outline: colour });
-}
-
-/** A filled bar of any size, however small: a marker, an edge, a bar in a chart. */
-export function bar(d, name, at, colour = "navy") {
-  return d.deco(name, at, { shape: "line", outline: colour });
-}
-
-/** An open square drawn from four bars. */
-export function frameBox(d, name, at, colour = "navy", thick = 3) {
-  bar(d, `${name} top`, box(at.x, at.y, at.w, thick), colour);
-  bar(d, `${name} bottom`, box(at.x, at.y + at.h - thick, at.w, thick), colour);
-  bar(d, `${name} left`, box(at.x, at.y, thick, at.h), colour);
-  bar(d, `${name} right`, box(at.x + at.w - thick, at.y, thick, at.h), colour);
-}
-
-/**
- * Points down a column, each with a small marker at its first line. Returns the y below the last point.
- * `marker` is "square" (a small green square), "box" (an open tick box), "number" (a numbered circle) or "none".
- * `planPoints` works out the size and the heights without drawing, for a layout that needs them first.
- */
-export function planPoints(items, w, h, { ladder = [32, 30, 28, 26, 24], marker = "square", gapScale = 0.7, bold = false } = {}) {
-  const inset = marker === "none" ? 0 : marker === "number" ? 88 : marker === "box" ? 52 : 40;
-  const width = w - inset;
-  const lists = items.map(item => strongIf(paragraphs(item), bold));
-  let size = ladder.at(-1), heights = [], widths = [], gap = 0;
-  const sum = () => heights.reduce((a, b, i) => a + (marker === "number" ? Math.max(b, 64) : b), 0) + gap * (items.length - 1);
-  for (const candidate of ladder) {
-    widths = lists.map(list => certainWidth(list, candidate, width));
-    heights = lists.map((list, i) => blockHeight(list, candidate, widths[i]) + 4);
-    gap = Math.round(candidate * gapScale);
-    size = candidate;
-    if (sum() <= h) break;
-  }
-  return { inset, lists, size, heights, widths, gap, total: sum() };
-}
-
-export function points(d, items, x, y, w, h, options = {}) {
-  const { marker = "square", markerFill = "green", readNumbers = false, center = false, name = "Point" } = options;
-  const { inset, lists, size, heights, widths, gap, total } = planPoints(items, w, h, options);
-  let top = center ? y + Math.max(0, Math.floor((h - total) / 2)) : y;
-  const line = size * LINE;
-  lists.forEach((list, i) => {
-    const rowHeight = marker === "number" ? Math.max(heights[i], 64) : heights[i];
-    const textTop = marker === "number" ? top + Math.max(0, Math.round((64 - heights[i]) / 2)) : top;
-    if (marker === "square") bar(d, "Marker", box(x + 4, textTop + line / 2 - 7, 14, 14), markerFill);
-    if (marker === "box") frameBox(d, "Tick box", box(x, textTop + line / 2 - 16, 32, 32), "navy");
-    if (marker === "number") {
-      d.deco("Number circle", box(x, top, 64, 64), { shape: "circle", fill: "light", outline: "navy" });
-      d.text(`Number ${i + 1}`, box(x, top + 12, 64, 40), `**${i + 1}**`, { size: 30, align: "center", skip: !readNumbers });
-    }
-    d.text(`${name} ${i + 1}`, box(x + inset, textTop, widths[i], heights[i]), list, { size });
-    top += rowHeight + gap;
-  });
-  return top - gap;
-}
-
-/**
- * A card drawn from a plain shape with words set on it, so the words can be any size. `tone` picks the colours:
- * "pale" (pale fill, line outline), "light" (light blue fill), "white" (white, navy outline), "now" (light blue with
- * a navy outline: the one in view), "done" (pale with a green outline) or "later" (white with a line outline).
- */
-const TONES = {
-  pale: { fill: "pale", outline: "line" },
-  light: { fill: "light", outline: "light" },
-  white: { fill: "white", outline: "navy" },
-  now: { fill: "light", outline: "navy" },
-  done: { fill: "pale", outline: "green" },
-  later: { fill: "white", outline: "line" },
-  dashed: { fill: "white", outline: "line" },
-};
-
-export function plate(d, name, at, tone = "pale", shape = "rectangle") {
-  return d.deco(name, at, { shape, ...TONES[tone] });
-}
-
-/** Words set on a plate, fitted to it. Returns the text object. */
-export function plateText(d, name, at, content, { tone = "pale", shape = "rectangle", ladder = [28, 26, 24], align, skip, pad = 24, padY = Math.min(pad, 20), top = false, topBar, bold = false, blockH } = {}) {
-  plate(d, `${name} card`, at, tone, shape);
-  if (topBar) bar(d, `${name} edge`, box(at.x, at.y, at.w, 10), topBar);
-  const list = strongIf(paragraphs(content), bold);
-  const edge = topBar ? 10 : 0;
-  const innerW = at.w - pad * 2, innerH = at.h - padY * 2 - edge;
-  const size = fitSize(list, innerW, innerH, ladder);
-  const sureW = certainWidth(list, size, innerW);
-  const height = blockHeight(list, size, sureW) + 4;
-  if (height > at.h - edge - 8) throw new Error(`${d.id}: the words of "${name}" need ${height} units and its card has ${at.h - edge - 8}.`);
-  // `blockH` is the height of the tallest words in a row of cards: every card then starts its words at the same line.
-  const y = top ? at.y + padY + edge : at.y + edge + Math.round((at.h - edge - Math.max(height, blockH ?? 0)) / 2);
-  const x = at.x + pad + (align === "center" ? Math.round((innerW - sureW) / 2) : 0);
-  return d.text(name, box(x, y, sureW, height), list, { size, align, skip });
-}
-
 /** The same paragraphs with every run strong, when `bold` is set. */
 export function strongIf(list, bold) {
   return bold ? list.map(p => ({ ...p, runs: p.runs.map(r => ({ ...r, strong: true })) })) : list;
@@ -429,63 +368,4 @@ export function strongIf(list, bold) {
 export function across(n, x, y, w, h, gap = 24) {
   const each = Math.floor((w - gap * (n - 1)) / n);
   return Array.from({ length: n }, (_, i) => box(x + i * (each + gap), y, each, h));
-}
-
-/**
- * A strip of labelled chips with one or more in view, read as one described drawing. `state(i)` gives each chip's
- * tone: "now", "done" or "later". Returns the y below the strip.
- */
-export function strip(d, labels, x, y, w, state, description, { size = labels.length <= 3 ? 28 : labels.length === 4 ? 26 : 24, gap = 16, numbered = false } = {}) {
-  const boxes = across(labels.length, x, y, w, 10, gap);
-  const inner = boxes[0].w - 24;
-  const chips = labels.map((label, i) => {
-    const text = numbered ? `${i + 1}. ${label}` : label;
-    const list = strongIf(paragraphs(text), state(i) === "now");
-    const sure = certainWidth(list, size, inner);
-    return { list, sure, height: blockHeight(list, size, sure) + 2 };
-  });
-  const h = Math.max(...chips.map(chip => chip.height)) + 26;
-  d.described("Strip", box(x, y, w, h + 10), description);
-  chips.forEach((chip, i) => {
-    const tone = state(i);
-    const at = box(boxes[i].x, y, boxes[i].w, h);
-    plate(d, `Chip ${i + 1}`, at, tone, "rounded");
-    d.text(`Chip ${i + 1} words`, box(at.x + 12 + Math.round((inner - chip.sure) / 2), y + Math.round((h - chip.height) / 2), chip.sure, chip.height), chip.list, { size, align: "center", skip: true });
-    if (tone === "now") rule(d, at.x + 28, y + h + 4, at.w - 56, "green", 6);
-  });
-  return y + h + 10;
-}
-
-/**
- * A row of numbered circles joined by a line, read as one described drawing. `state(i)` is "now", "done" or
- * "later"; `labels` (optional) sit under the circles. Returns the y below the track.
- */
-export function track(d, count, x, y, w, state, description, { labels, size = 72, labelSize = 24, last } = {}) {
-  const step = (w - size) / (count - 1);
-  const labelWidth = Math.min(Math.floor(step) - 8, 220);
-  const labelLines = labels ? Math.max(...labels.map(label => lineCount(runsOf(label), labelSize, labelWidth))) : 0;
-  const labelHeight = labels ? Math.ceil(labelLines * labelSize * LINE) + 4 : 0;
-  const height = size + (labels ? 12 + labelHeight : 0);
-  d.described("Track", box(x, y, w, height), description);
-  rule(d, x + size / 2, y + size / 2 - 3, w - size, "line", 6);
-  for (let i = 0; i < count; i++) {
-    const cx = x + i * step;
-    plate(d, `Circle ${i + 1}`, box(cx, y, size, size), state(i), "circle");
-    const mark = last && i === count - 1 ? last : String(i + 1);
-    const markSize = mark.length > 2 ? 24 : 32;
-    d.text(`Circle ${i + 1} number`, box(cx, y + Math.round((size - markSize * LINE) / 2), size, Math.ceil(markSize * LINE) + 2), `**${mark}**`, { size: markSize, align: "center", skip: true });
-    if (labels) {
-      const lx = Math.max(x - 40 < 0 ? 0 : x - 40, Math.min(cx + size / 2 - labelWidth / 2, STAGE.w - labelWidth));
-      d.text(`Circle ${i + 1} label`, box(lx, y + size + 12, labelWidth, labelHeight), state(i) === "now" ? `**${labels[i]}**` : labels[i], { size: labelSize, align: "center", skip: true });
-    }
-  }
-  return y + height;
-}
-
-/** A small label above the words: "Requirement 1 of 4". Returns the y below it. */
-export function tag(d, words, x, y) {
-  const w = Math.ceil(textWidth(words, 24, 700)) + 8;
-  d.text("Tag", box(x, y, Math.min(w, 1120), 34), `**${words}**`, { size: 24 });
-  rule(d, x, y + 38, 72, "green", 6);
-  return y + 60;
 }

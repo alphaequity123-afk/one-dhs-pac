@@ -20,10 +20,10 @@ import { captionsFromScript } from "../../../lib/slides/captions.ts";
 import { automaticOrder, panelsOpenedBy } from "../../../lib/slides/reading-order.ts";
 import { checkSlideFile } from "../../../lib/slides/schema.ts";
 import * as compose from "./compose.mjs";
-import { Draw } from "./kit.mjs";
+import { Draw, typeset } from "./kit.mjs";
 import * as layouts from "./layouts.mjs";
-import { GOALS, KEEP, SLIDES } from "./lessons.mjs";
-import { COVER, PHOTOS } from "./photos.mjs";
+import { GOALS, KEEP, OPENERS, SLIDES } from "./lessons.mjs";
+import { COVER, PHOTOS, SHEET } from "./photos.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 const storyboard = join(root, "docs/slide-courses/toolkit-storyboard");
@@ -34,6 +34,12 @@ const two = n => String(n).padStart(2, "0");
 // storyboard.json is the finished storyboard: it names each slide's layout. The lesson-NN.json files beside it are in
 // the importer's simpler shape and are not read here.
 const { lessons } = JSON.parse(readFileSync(join(storyboard, "storyboard.json"), "utf8"));
+
+/** The storyboard types straight quotation marks and apostrophes: on a slide they are set as print sets them. */
+const set = value => (typeof value === "string" ? typeset(value)
+  : Array.isArray(value) ? value.map(set)
+    : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, set(entry)])) : value);
+const onSlide = board => board && { ...board, title: set(board.title), on_screen: set(board.on_screen), practice: set(board.practice) };
 
 // ---------------------------------------------------------------------------------------------------------------
 // The page course's own files
@@ -60,53 +66,27 @@ for (const file of Object.values(DOWNLOADS)) {
 // ---------------------------------------------------------------------------------------------------------------
 // One slide
 
-/** The design and background each kind of storyboard slide is drawn on. */
-function designOf(s) {
-  const key = `${s.kind}|${s.layout}`;
-  switch (key) {
-    case "title|course cover": case "summary|course cover": case "statement|statement": return ["title", "navy"];
-    case "title|lesson title": return ["opener", "navy"];
-    case "summary|closing": return ["title", "white"];
-    case "summary|summary": return ["summary", "light"];
-    case "photo|photo": return ["picture-with-caption", "white"];
-    case "photo|photo half": return ["text-and-picture", "white"];
-    case "practice|flip cards": case "practice|question": case "practice|sorting": return ["practice", "white"];
-    default: return ["title-and-text", "white"];
-  }
-}
-
+/**
+ * Draws a slide. Most have a composition of their own in lessons.mjs; the rest are the slides every lesson has. Each
+ * composition names the engine's design it stands on.
+ */
 function drawSlide(d, s, lesson, before) {
   if (SLIDES[s.id]) return SLIDES[s.id](d, s, before);
-  if (s.layout === "objectives") { const [name, at] = GOALS[lesson]; return compose.goals(d, s, PHOTOS[name], { at }); }
-  if (s.layout === "summary" && KEEP[lesson]) { const [name, at] = KEEP[lesson]; return compose.summary(d, s, PHOTOS[name], { at }); }
-  if (s.layout === "your turn") return compose.yourTurn(d, s);
-  const shared = { cover: COVER, photos: Object.fromEntries(Object.entries(PHOTOS).map(([name, photo]) => [Number(name) || name, photo])) };
-  switch (`${s.kind}|${s.layout}`) {
-    case "title|course cover": return layouts.cover(d, s, shared);
-    case "summary|course cover": return layouts.cover(d, s, shared, true);
-    case "title|lesson title": return layouts.lessonTitle(d, s, lesson, shared);
-    case "photo|photo": return layouts.photo(d, s, lesson, shared);
-    case "photo|photo half": return layouts.photoHalf(d, s, lesson, shared);
-    case "content|objectives": return layouts.objectives(d, s);
-    case "statement|statement": return layouts.statement(d, s);
-    case "summary|summary": return layouts.summary(d, s);
-    case "summary|closing": return layouts.closing(d, s);
-    case "your_turn|your turn": return layouts.yourTurn(d, s);
-    case "download|download": return layouts.download(d, s, DOWNLOADS[s.id]);
-    case "credit|credit": return layouts.credit(d, s);
-    case "practice|flip cards": return layouts.flipCards(d, s);
-    case "practice|question": return layouts.question(d, s);
-    case "practice|sorting": return layouts.sorting(d, s);
-    case "content|designed": {
-      const draw = layouts.DESIGNED[s.id];
-      if (!draw) throw new Error(`${s.id} has no layout.`);
-      return draw(d, s, before);
-    }
-    default: throw new Error(`${s.id}: no layout for a "${s.kind}" slide with the "${s.layout}" layout.`);
+  switch (s.layout) {
+    case "course cover": return layouts.cover(d, s, COVER, s.kind === "summary");
+    case "lesson title": return layouts.lessonTitle(d, s, lesson, PHOTOS[two(lesson)], OPENERS[lesson]);
+    case "objectives": { const [name, trim] = GOALS[lesson]; return compose.goals(d, s, PHOTOS[name], trim); }
+    case "summary": { const [name, trim] = KEEP[lesson]; return compose.summary(d, s, PHOTOS[name], trim); }
+    case "statement": return compose.statement(d, s);
+    case "your turn": return compose.yourTurn(d, s);
+    case "flip cards": return layouts.flipCards(d, s);
+    case "question": return layouts.question(d, s);
+    case "sorting": return layouts.sorting(d, s);
+    default: throw new Error(`${s.id} has no composition in lessons.mjs, and no slide of the "${s.layout}" kind has one.`);
   }
 }
 
-const lookup = id => media.find(item => item.id === id) ?? (id === COVER.id ? COVER : Object.values(PHOTOS).find(photo => photo.id === id));
+const lookup = id => media.find(item => item.id === id) ?? (id === COVER.id ? COVER : [...Object.values(PHOTOS), ...SHEET].find(picture => picture.id === id));
 const report = { slides: 0, recordings: 0, ownOrder: 0, perLesson: [] };
 let number = 0;
 /** Slides whose words do not fit where they are put: all of them are named at once, and nothing is written. */
@@ -114,13 +94,13 @@ const unfit = [];
 
 const sections = lessons.map((lesson, l) => {
   const lessonNumber = l + 1;
-  const slides = lesson.slides.map((s, i) => {
-    const d = new Draw(lessonNumber, i + 1);
-    try { drawSlide(d, s, lessonNumber, lesson.slides[i - 1]); } catch (error) { unfit.push(error.message.startsWith(d.id) ? `${s.id}: ${error.message}` : `${s.id}: ${error.stack.split("\n").slice(0, 3).join(" ")}`); }
-    const [design, background] = d.design ? [d.design, d.background] : designOf(s);
+  const slides = lesson.slides.map((board, i) => {
+    const d = new Draw(lessonNumber, i + 1), s = onSlide(board);
+    try { drawSlide(d, s, lessonNumber, onSlide(lesson.slides[i - 1])); } catch (error) { unfit.push(error.message.startsWith(d.id) ? `${s.id}: ${error.message}` : `${s.id}: ${error.stack.split("\n").slice(0, 3).join(" ")}`); }
+    if (!d.design) unfit.push(`${s.id}: its composition names no design.`);
 
     const panels = d.panels.map(({ order, ...panel }) => panel);
-    const slide = { id: d.id, number: ++number, title: s.title, design, background, objects: d.objects, panels };
+    const slide = { id: d.id, number: ++number, title: s.title, design: d.design, background: d.background, objects: d.objects, panels };
 
     // Narration: the storyboard's words, and its recording where the page course has it.
     const narration = { script: s.narration };
@@ -157,7 +137,7 @@ const sections = lessons.map((lesson, l) => {
     const note = [`Storyboard ${s.id} (${s.kind}, ${s.layout}).`];
     if (s.visual) note.push(`Visual: ${s.visual}`);
     if (s.note) note.push(`Note: ${s.note}`);
-    if (s.practice) note.push(`On screen in the storyboard: ${s.on_screen.join(" / ")}`, `Practice prompt in the storyboard: ${s.practice.prompt}`);
+    if (s.practice) note.push(`On screen in the storyboard: ${board.on_screen.join(" / ")}`, `Practice prompt in the storyboard: ${board.practice.prompt}`);
     if (s.reuse_audio) note.push(`Recording named in the storyboard: ${s.reuse_audio}. Linked to the page course's file ${recording}.mp3; its captions were made from the script.`);
     if (s.source_blocks?.length) note.push(`Source blocks: ${s.source_blocks.join(", ")}`);
     slide.authorNote = note.join("\n");
@@ -165,7 +145,22 @@ const sections = lessons.map((lesson, l) => {
     return slide;
   });
   report.perLesson.push(slides.length);
-  return { id: `lesson${two(lessonNumber)}sec`, title: `Lesson ${lessonNumber}: ${lesson.title}`, slides };
+  return { id: `lesson${two(lessonNumber)}sec`, title: `Lesson ${lessonNumber}: ${set(lesson.title)}`, slides };
+});
+
+// A photograph tires when it comes back too soon: never on two slides in a row, and at most twice in a lesson.
+sections.forEach((section, l) => {
+  const times = new Map();
+  let before = [];
+  section.slides.forEach((slide, i) => {
+    const now = slide.objects.filter(object => object.kind === "picture" && !SHEET.some(page => page.id === object.media)).map(object => object.media);
+    for (const id of now) {
+      times.set(id, (times.get(id) ?? 0) + 1);
+      if (before.includes(id)) unfit.push(`L${l + 1}-S${two(i + 1)}: ${id} is on the slide before it, too.`);
+      if (times.get(id) > 2) unfit.push(`L${l + 1}-S${two(i + 1)}: ${id} is on a third slide of the lesson.`);
+    }
+    before = now;
+  });
 });
 
 if (unfit.length) {
@@ -174,7 +169,7 @@ if (unfit.length) {
 }
 
 // The pictures the slides use, in the order they first use them.
-const known = new Map([COVER, ...Object.values(PHOTOS)].map(picture => [picture.id, picture]));
+const known = new Map([COVER, ...Object.values(PHOTOS), ...SHEET].map(picture => [picture.id, picture]));
 const used = new Set([COVER.id, ...sections.flatMap(section => section.slides).flatMap(slide => slide.objects.flatMap(object => (object.kind === "picture" ? [object.media] : [])))]);
 const pictureItems = [...used].map(id => {
   const { src, width, height, alt } = known.get(id);
