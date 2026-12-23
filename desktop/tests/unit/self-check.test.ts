@@ -204,15 +204,15 @@ describe("what the page gives back", () => {
 
 /** A net log as the engine writes one, with the names this check goes by. */
 const netLog = (events: { type: number; source: number; params?: Record<string, unknown> }[], whole = true) => {
-  const start = `{"constants":{"logEventTypes":{"REQUEST_ALIVE":1,"URL_REQUEST_START_JOB":2,"HOST_RESOLVER_MANAGER_REQUEST":3,"COOKIE_STORE_ALIVE":4,"TCP_CONNECT":5,"PROXY_CONFIG_CHANGED":6,"WPAD_DHCP_WIN_FETCH":7,"PAC_FILE_DECIDER_FETCH_PAC_SCRIPT":8,"UDP_CONNECT":9},"logSourceType":{"NONE":0,"URL_REQUEST":1,"COOKIE_STORE":2,"SOCKET":3,"PAC_FILE_DECIDER":4,"UDP_SOCKET":5}},\n"events":[\n`;
+  const start = `{"constants":{"logEventTypes":{"REQUEST_ALIVE":1,"URL_REQUEST_START_JOB":2,"HOST_RESOLVER_MANAGER_REQUEST":3,"COOKIE_STORE_ALIVE":4,"TCP_CONNECT":5,"PROXY_CONFIG_CHANGED":6,"WPAD_DHCP_WIN_FETCH":7,"PAC_FILE_DECIDER_FETCH_PAC_SCRIPT":8,"UDP_CONNECT":9,"NETWORK_QUALITY_CHANGED":10},"logSourceType":{"NONE":0,"URL_REQUEST":1,"COOKIE_STORE":2,"SOCKET":3,"PAC_FILE_DECIDER":4,"UDP_SOCKET":5,"NETWORK_QUALITY_ESTIMATOR":6}},\n"events":[\n`;
   const lines = events.map(event => JSON.stringify({ type: event.type, source: { type: event.source, id: 1 }, phase: 0, time: "1", ...(event.params ? { params: event.params } : {}) }));
   return whole ? `${start}${lines.join(",\n")}]}` : `${start}${lines.map(line => `${line},\n`).join("")}`;
 };
 
 describe("the engine's own record of its network use", () => {
   it("holds no network use when it holds only housekeeping", () => {
-    expect(parseNetRecord(netLog([{ type: 4, source: 2 }, { type: 4, source: 2 }]))).toEqual({ events: 2, network: [], addresses: [] });
-    expect(parseNetRecord(netLog([]))).toEqual({ events: 0, network: [], addresses: [] });
+    expect(parseNetRecord(netLog([{ type: 4, source: 2 }, { type: 4, source: 2 }]))).toEqual({ events: 2, network: [], noted: [], addresses: [] });
+    expect(parseNetRecord(netLog([]))).toEqual({ events: 0, network: [], noted: [], addresses: [] });
   });
 
   it("names every request, name looked up and connection, and every address", () => {
@@ -230,7 +230,8 @@ describe("the engine's own record of its network use", () => {
   it("counts the engine's note of its proxy settings only when the settings are anything but a direct connection", () => {
     // Nothing is sent when the engine notes its settings. Settings that say to connect directly ask nothing of the network.
     const direct = parseNetRecord(netLog([{ type: 6, source: 0, params: { new_config: {} } }, { type: 6, source: 0, params: { old_config: { auto_detect: true }, new_config: { from_system: true } } }]));
-    expect(direct).toEqual({ events: 2, network: [], addresses: [] });
+    const directly = "PROXY_CONFIG_CHANGED (NONE): settings that say to connect directly";
+    expect(direct).toEqual({ events: 2, network: [], noted: [directly, directly], addresses: [] });
     // Any other settings are what send the engine looking for a proxy, and a note with no settings in it proves nothing.
     const looking = parseNetRecord(netLog([
       { type: 6, source: 0, params: { new_config: { auto_detect: true } } },
@@ -246,6 +247,20 @@ describe("the engine's own record of its network use", () => {
       "PROXY_CONFIG_CHANGED (NONE): the settings were []",
       "PROXY_CONFIG_CHANGED (NONE): the settings were not written down",
     ]);
+  });
+
+  it("names the engine's own estimate of the connection and does not count it, and counts every other entry about the network's quality", () => {
+    const estimate = "NETWORK_QUALITY_CHANGED (NETWORK_QUALITY_ESTIMATOR)";
+    // What the second run on Windows recorded: the one entry, with housekeeping around it.
+    const windows = parseNetRecord(netLog([{ type: 4, source: 2 }, { type: 10, source: 6, params: { effective_connection_type: "4G", http_rtt: "175 ms", transport_rtt: "125 ms", downstream_throughput: "1600 kbps" } }, { type: 4, source: 2 }]));
+    expect(windows).toEqual({ events: 3, network: [], noted: [estimate], addresses: [] });
+    // Only that entry from that source is set aside: the same entry from anything else counts, and so does any other entry of the estimator's.
+    const others = parseNetRecord(netLog([{ type: 10, source: 0 }, { type: 4, source: 6 }, { type: 10, source: 3 }]));
+    expect(others.network).toEqual(["NETWORK_QUALITY_CHANGED (NONE)", "COOKIE_STORE_ALIVE (NETWORK_QUALITY_ESTIMATOR)", "NETWORK_QUALITY_CHANGED (SOCKET)"]);
+    expect(others.noted).toEqual([]);
+    // It never stands in for the traffic that would change an estimate: a request beside it is counted as ever.
+    const used = parseNetRecord(netLog([{ type: 2, source: 1, params: { url: "https://example.org/" } }, { type: 10, source: 6 }, { type: 5, source: 3, params: { address: "203.0.113.5:443" } }]));
+    expect([used.network, used.noted, used.addresses]).toEqual([["URL_REQUEST_START_JOB (URL_REQUEST)", "TCP_CONNECT (SOCKET)"], [estimate], ["https://example.org/", "203.0.113.5:443"]]);
   });
 
   it("counts every step of a search for a proxy, as the first run on Windows recorded one", () => {
@@ -280,10 +295,10 @@ describe("the engine's own record of its network use", () => {
     expect([seen.events, seen.network, seen.addresses]).toEqual([2, ["URL_REQUEST_START_JOB (URL_REQUEST)"], ["https://example.org/"]]);
     // Cut before the first entry was whole: nothing was recorded, and that reads as an empty record, not as a failure.
     const start = unfinished.indexOf('"events":[') + '"events":[\n'.length;
-    expect(parseNetRecord(unfinished.slice(0, start + 12))).toEqual({ events: 0, network: [], addresses: [] });
-    expect(parseNetRecord(unfinished.slice(0, start))).toEqual({ events: 0, network: [], addresses: [] });
+    expect(parseNetRecord(unfinished.slice(0, start + 12))).toEqual({ events: 0, network: [], noted: [], addresses: [] });
+    expect(parseNetRecord(unfinished.slice(0, start))).toEqual({ events: 0, network: [], noted: [], addresses: [] });
     // Cut before its names were all written: no entry had been written yet.
-    expect(parseNetRecord(unfinished.slice(0, 40))).toEqual({ events: 0, network: [], addresses: [] });
+    expect(parseNetRecord(unfinished.slice(0, 40))).toEqual({ events: 0, network: [], noted: [], addresses: [] });
   });
 
   it("reads a record stopped while it was being finished: every entry counts, whatever came after the list was closed", () => {
@@ -313,7 +328,7 @@ describe("the engine's own record of its network use", () => {
 });
 
 describe("the network step and the report", () => {
-  const quiet = { events: 2, network: [], addresses: [] };
+  const quiet = { events: 2, network: [], noted: [], addresses: [] };
   const about: About = { name: "Course Builder", version: "0.1.0", electron: "45.8.2", chromium: "156.0.0.0", node: "24.0.0", platform: "win32", arch: "x64", system: "10.0.26100", packaged: true };
   const pass = { step: "A course is created and kept", result: "pass" as const, reason: "Kept." };
 
@@ -322,20 +337,33 @@ describe("the network step and the report", () => {
     const refused = networkStep(["https://example.org/a"], quiet);
     expect(refused.outbound).toBe(1);
     expect(refused.step).toMatchObject({ result: "fail", reason: "The application refused 1 request to other addresses, and the engine's own network record holds 0 entries of the network being used or asked. Refused: https://example.org/a." });
-    const recorded = networkStep([], { events: 9, network: ["URL_REQUEST_START_JOB (URL_REQUEST)", "TCP_CONNECT (SOCKET)"], addresses: ["https://example.org/"] });
+    const recorded = networkStep([], { events: 9, network: ["URL_REQUEST_START_JOB (URL_REQUEST)", "TCP_CONNECT (SOCKET)"], noted: [], addresses: ["https://example.org/"] });
     expect([recorded.outbound, recorded.step.result]).toEqual([2, "fail"]);
     expect(recorded.step.reason).toBe("The application refused 0 requests to other addresses, and the engine's own network record holds 2 entries of the network being used or asked. In the record: URL_REQUEST_START_JOB (URL_REQUEST); TCP_CONNECT (SOCKET). Addresses named there: https://example.org/.");
   });
 
   it("says what was counted: entries of the record, not requests, and the first ten of a long list", () => {
     const many = Array.from({ length: 54 }, (_, at) => `PAC_FILE_DECIDER (PAC_FILE_DECIDER) ${at + 1}`);
-    const searched = networkStep([], { events: 80, network: many, addresses: ["wpad:80"] });
+    const searched = networkStep([], { events: 80, network: many, noted: [], addresses: ["wpad:80"] });
     expect(searched.outbound).toBe(54);
     expect(searched.step.reason).toContain("holds 54 entries of the network being used or asked. In the record, the first 10 of 54: PAC_FILE_DECIDER (PAC_FILE_DECIDER) 1; ");
     expect(searched.step.reason).not.toContain("PAC_FILE_DECIDER (PAC_FILE_DECIDER) 11");
     expect(searched.step.reason).not.toContain("requests were seen");
     expect(searched.step.reason.endsWith("Addresses named there: wpad:80.")).toBe(true);
-    expect(networkStep([], { events: 3, network: [], addresses: [] }).step.reason).toBe("The application refused 0 requests to other addresses, and the engine's own network record (3 entries) holds no request, no search for a proxy, no name looked up and no connection.");
+    expect(networkStep([], { events: 3, network: [], noted: [], addresses: [] }).step.reason).toBe("The application refused 0 requests to other addresses, and the engine's own network record (3 entries) holds no request, no search for a proxy, no name looked up and no connection.");
+  });
+
+  it("names what was seen and not counted, when it passes and when it does not", () => {
+    const estimate = "NETWORK_QUALITY_CHANGED (NETWORK_QUALITY_ESTIMATOR)", directly = "PROXY_CONFIG_CHANGED (NONE): settings that say to connect directly";
+    // The second run on Windows: one entry, the engine's own estimate of the connection. Nothing was sent.
+    const windows = networkStep([], { events: 13, network: [], noted: [estimate], addresses: [] });
+    expect([windows.outbound, windows.step.result]).toEqual([0, "pass"]);
+    expect(windows.step.reason).toBe(`The application refused 0 requests to other addresses, and the engine's own network record (13 entries) holds no request, no search for a proxy, no name looked up and no connection. Seen and not counted, because nothing is sent when the engine writes them: ${estimate}.`);
+    expect(networkStep([], { events: 9, network: [], noted: [estimate, directly, estimate], addresses: [] }).step.reason).toContain(`Seen and not counted, because nothing is sent when the engine writes them: ${estimate}, 2 times; ${directly}.`);
+    // They are named beside what did count, and change nothing about it.
+    const used = networkStep([], { events: 9, network: ["URL_REQUEST_START_JOB (URL_REQUEST)"], noted: [estimate], addresses: ["https://example.org/"] });
+    expect([used.outbound, used.step.result]).toEqual([1, "fail"]);
+    expect(used.step.reason).toBe(`The application refused 0 requests to other addresses, and the engine's own network record holds 1 entry of the network being used or asked. In the record: URL_REQUEST_START_JOB (URL_REQUEST). Addresses named there: https://example.org/. Seen and not counted, because nothing is sent when the engine writes them: ${estimate}.`);
   });
 
   it("does not pass when the record could not be read, because nothing was proved", () => {

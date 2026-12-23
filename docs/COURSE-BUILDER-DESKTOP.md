@@ -209,7 +209,10 @@ operating system. A full disk reaches the builder as the same "no room" message 
 
 By default it is `Course Builder` inside the person's Documents folder. Its place is kept in `settings.json` in the
 application's data folder, with the window's size and the text size, and with the folder that was last opened
-(`lastFolder`), so a folder that has gone missing is noticed.
+(`lastFolder`), so a folder that has gone missing is noticed. That file is written like every file here, whole or
+not at all. The application waits for a change to it to be written before it ends (the window's place is written as
+the window closes), and a start removes an unfinished `settings.json.<twelve letters and digits>.tmp` that an earlier
+run left in the data folder, and no other file there (`desktop/main/settings.ts`).
 
 ```
 Course Builder/
@@ -453,8 +456,15 @@ courses or their screen. `--self-check=<folder>` is read the same way.
   name of what made it, is that of a request, a search for a proxy, a lookup, a socket or a connection. One entry is
   read by what it holds: the engine's note of the proxy settings it was given (`PROXY_CONFIG_CHANGED`). Nothing is
   sent when that note is written, so it does not count when the settings say to connect directly, and it counts when
-  they say anything else. When the step fails, its reason gives the number of entries, the first ten, and the
-  addresses they name. An entry is not a request: one search for a proxy writes dozens.
+  they say anything else. One entry from one source is not counted at all: `NETWORK_QUALITY_CHANGED` from
+  `NETWORK_QUALITY_ESTIMATOR`, the engine's own estimate of how good the computer's connection is. It is written when
+  the system says what kind of connection the computer has, which Windows does a moment after the engine starts, from
+  a table of usual figures for that kind; the estimator makes no request, opens no socket and sends nothing to
+  measure with (`net/nqe/network_quality_estimator.cc` in Chromium 156). The same entry from anything else, and any
+  other entry of the estimator's, still counts. Both kinds of entry that are not counted are named in the step's
+  reason as seen and not counted, whether the step passes or not. When the step fails, its reason gives the number
+  of entries, the first ten, and the addresses they name. An entry is not a request: one search for a proxy writes
+  dozens.
 
 `<folder>/self-check.json` is written last, whole or not at all:
 
@@ -584,8 +594,9 @@ Nearly all of the testing was done with no Windows computer. What stands in for 
   unpacked into `resources/app` under this computer's Electron renamed to `Course Builder`, and that copy's
   `--self-check` must pass with `packaged` true. So a file missing from the zip fails here.
 
-**Tried on a Windows 11 computer**, once, with the delivery as it was before the three network settings in "The
-session's rules" were added (Windows 10.0.26300, Electron 45.8.2):
+**Tried on a Windows 11 computer** (Windows 10.0.26300, Electron 45.8.2, Documents inside OneDrive), twice.
+
+The first time, with the delivery as it was before the three network settings in "The session's rules" were added:
 
 - The install by script works: it ended with code 0 in 9 seconds.
 - The installed copy starts.
@@ -596,22 +607,37 @@ session's rules" were added (Windows 10.0.26300, Electron 45.8.2):
   network's address service for a proxy script (`WPAD_DHCP_WIN_FETCH`) and, when that gave none, looked up the name
   `wpad`. The other two addresses belong to that lookup: before a lookup the engine points a socket at a public IPv6
   address to learn whether the computer can reach IPv6 at all, which sends nothing, and the third is the computer's
-  own end of that socket. No address of a page or a file was named. The three settings were
-  added because of this run, and the end-to-end run now makes the same search happen on Linux and fails without
-  them. The self-check has not been run on Windows since.
+  own end of that socket. No address of a page or a file was named. The three settings were added because of this
+  run, and the end-to-end run now makes the same search happen on Linux and fails without them.
+
+The second time, with the three settings:
+
+- The install script as it is now, over the copy already installed: code 0 in 10 seconds, both shortcuts kept, the
+  courses as they were. With Course Builder open, the script refused and changed nothing.
+- `--self-check`: 17 of 18 again, and the search for a proxy was gone: no search, no lookup, no socket. The engine's
+  record held one entry, `NETWORK_QUALITY_CHANGED` from `NETWORK_QUALITY_ESTIMATOR`, the engine's own estimate of the
+  connection, which sends nothing. That entry is now named in the step's reason and not counted (see "The check of
+  itself").
+- An ordinary start: the window showed in 1.2 seconds with the title Course Builder, the first page drew as it
+  should, `Documents\Course Builder\Courses` was made inside OneDrive, and closing the window ended every process.
+- `%APPDATA%\Course Builder` held `settings.json.414e8ea1807d.tmp` beside `settings.json`, and two more starts did
+  not remove it. The window's place is written as the window closes, and the application could end before that
+  write was done. It now waits for the write before it ends, and a start removes any such file an earlier run left.
 
 What none of that reaches, and must be seen on a Windows computer:
 
-- `--self-check` from an installed copy that has the three network settings: all 18 steps, the network step among
-  them. On Windows the proxy setting comes from the computer a moment after the engine has started, which Linux
-  cannot reproduce.
-
-- Windows PowerShell 5.1 itself running the scripts (PowerShell 7 on Linux read and ran them).
+- `--self-check` from an installed copy as the application is now: all 18 steps, with the estimate named in the
+  network step's reason as seen and not counted.
+- That an ordinary close leaves no `settings.json.….tmp` behind, and that the one already there is gone after a
+  start.
+- The uninstall script on Windows PowerShell 5.1 (the install script has run there; PowerShell 7 on Linux read and
+  ran both), and a first install by the script as it is now.
 - `curl.exe` as Windows ships it, on the person's own network.
-- The two shortcuts: making them, their icon, removing them, and the Desktop inside OneDrive.
+- The two shortcuts: making them, their icon, removing them, and the Desktop inside OneDrive (an update kept both).
 - A file held open by a running copy or by a virus checker when the folders are swapped.
-- Course Builder itself on Windows, beyond starting: the window, the menu and its Alt letters, the icon in the
-  taskbar, spell check, the system's Open and Save windows, and Documents inside OneDrive.
+- Course Builder itself on Windows, beyond starting, drawing its first page and making its courses folder: the menu
+  and its Alt letters, the icon in the taskbar, spell check, the system's Open and Save windows, and writing and
+  publishing a course in Documents inside OneDrive.
 - Closing and quitting on Windows while a course cannot be kept, and while a large file is still being written.
 - That the folder Course Builder is installed in is recognized from the real program's path (`app.getPath("exe")`),
   so it is refused as a place for courses.
@@ -665,10 +691,18 @@ What none of that reaches, and must be seen on a Windows computer:
     fails with the lookup in the record.
   - The record of a run that was stopped dead is not whole. It is read a line at a time: every whole entry is
     counted, and only a last entry that was cut off part-way is left out (`desktop/main/net-record.ts`).
+  - The engine's estimate of the connection, the one entry the second run on Windows recorded, is not written on
+    Linux, where nothing tells the engine what kind of connection the computer has. That it is named and not
+    counted, and that the same entry from another source and every other entry of the estimator's still count, is
+    shown by the unit tests of the record, on entries written as the engine writes them.
 
   Linux cannot give the engine its proxy settings the way Windows does, a moment after it has started, so the step
   above gives them at the start and makes the engine act on them. The settings that prevent the search are read
   before the engine starts, on any system.
+- An unfinished settings file: a run starts with one already in its data folder, beside two files with other names.
+  After the start the unfinished file is gone and the other two are as they were; after an ordinary close the folder
+  holds no unfinished settings file and `settings.json` reads whole, with the window's place in it. Closing a window
+  from another program in the middle of a write, as happened on Windows, is not something this run does.
 
 ## Not in this application
 

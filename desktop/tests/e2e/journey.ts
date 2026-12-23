@@ -344,7 +344,10 @@ try {
 
   // ---- Preview ---------------------------------------------------------------------------------------------------------
   // The frame is made again whenever what it shows changes, so it is looked for afresh each time.
-  const player = async (hash = "") => { const frame = await until(() => page().frames().find(one => one.url().includes("/preview.html") && one.url().endsWith(hash) && !one.isDetached()), Boolean, `the preview has a frame${hash ? ` at ${hash}` : ""}`); return frame!; };
+  // The preview's own frame, by its address (preview.html?v=...). The builder also draws each lesson for a moment in a
+  // frame kept off screen, to measure contrast (preview.html?measure=...#lesson-N): that one is 1280 pixels wide, holds
+  // the same lesson and is gone a tenth of a second later, so it must never be taken for the preview.
+  const player = async (hash = "") => { const frame = await until(() => page().frames().find(one => one.url().includes("/preview.html?v=") && one.url().endsWith(hash) && !one.isDetached()), Boolean, `the preview has a frame${hash ? ` at ${hash}` : ""}`); return frame!; };
   const previewed = async (width: number, name: string) => {
     await page().locator(`iframe[title="Preview at ${name} width"]`).waitFor();
     await until(async () => (await player("#lesson-1")).evaluate(() => window.innerWidth).catch(() => 0), got => got === width, `the preview is ${width} pixels wide`);
@@ -1463,6 +1466,21 @@ try {
     same(offered.filter(kind => !kindsShown.has(kind)), [], "each of them was in a course this run previewed lesson by lesson and published");
     console.log(`      ${kindsShown.size} kinds: ${[...kindsShown].sort().join(", ")}`);
   });
+  await step("a start clears the unfinished settings file an earlier run left in the application's own data folder and no other file, and an ordinary close leaves none", async () => {
+    const own = placesFor("left-settings");
+    // What a run leaves when it ends in the middle of writing its settings, beside two files that are not the application's.
+    const left = join(own.data, "settings.json.414e8ea1807d.tmp"), others = [join(own.data, "settings.json.tmp"), join(own.data, "notes.414e8ea1807d.tmp")];
+    writeFileSync(left, '{ "window": {');
+    for (const other of others) writeFileSync(other, "not the application's");
+    const running = await beginIn(own);
+    ok(!existsSync(left), "the file the writer left is gone once the application has started");
+    same(others.map(path => readFileSync(path, "utf8")), ["not the application's", "not the application's"], "files with other names are as they were");
+    // Closed as a person closes it. The window's place is written as it closes, and the application waits for that.
+    await quit(running);
+    same(readdirSync(own.data).filter(name => /^settings\.json\.[0-9a-f]{12}\.tmp$/.test(name)), [], "closing left no unfinished settings file");
+    const kept = JSON.parse(readFileSync(join(own.data, "settings.json"), "utf8")) as { coursesFolder?: string; window?: { width: number } };
+    ok(kept.coursesFolder === own.courses && (kept.window?.width ?? 0) > 0, `the settings file is whole and holds the window's place: ${JSON.stringify(kept)}`);
+  });
   await step("told to find a proxy, as Windows tells every program unless a person has turned that off, the engine looks for none: no proxy script is asked for and no name is looked up, in the application and in its self-check", async () => {
     // A run with folders of its own, started with the switch that tells the engine to detect a proxy. On Windows that
     // setting comes from the computer and reaches the engine a moment after it starts; here it is given at the start,
@@ -1475,6 +1493,7 @@ try {
     const seen = readNetLog(running.netLog);
     same(seen.network, [], "the engine's record holds no search for a proxy, no name looked up and no socket");
     same(seen.addresses, [], "and names no address (a search looks up the name wpad)");
+    same(seen.noted, ["PROXY_CONFIG_CHANGED (NONE): settings that say to connect directly"], "what the record names and does not count is the engine's note that it connects directly");
     same(netLogEntries(running.netLog, "PROXY_CONFIG_CHANGED").map(entry => JSON.stringify(entry.new_config)), ["{}"], "the engine noted its proxy settings once, and they say to connect directly");
     for (const settings of netLogEntries(running.netLog, "DNS_CONFIG_CHANGED")) same([settings.secure_dns_mode, (settings.doh_config as { servers: unknown[] }).servers], [0, []], "names are not looked up over a secure channel to a name service");
     // The self-check, told the same thing: its own record, and a record kept from the very start of its run.
