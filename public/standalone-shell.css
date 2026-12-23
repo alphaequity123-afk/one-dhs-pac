@@ -26,7 +26,7 @@
 }
 
 .dsd-tool-panel {
-  background: #f5f8fa;
+  background: #fff;
   color: #183247;
   border-bottom: 1px solid #b9cddd;
   padding-block: 16px 20px;
@@ -98,7 +98,7 @@
   .dsd-calm .dsd-header .dsd-menu { padding-inline: 7px; }
 }
 
-.dsd-tool-panel[hidden]{display:none!important}.standalone-frame iframe{display:block;width:100%;height:55vh;min-height:330px;border:0;background:#f3f5f8}.dsd-tool-heading button{color:#003865;border:0;background:transparent;font:inherit}.dsd-calm .dsd-header{position:static}.dsd-calm .dsd-header *{box-sizing:border-box}.dsd-calm .dsd-utilities button{font:inherit}.dsd-calm .dsd-brand strong{font-weight:600}.dsd-calm .dsd-brand-row{max-width:1000px}.dsd-calm .dsd-header .dsd-nav > div{max-width:1000px}.standalone-topic[hidden]{display:none}.standalone-topic{max-width:52rem;margin:2.5rem auto}.standalone-contents{margin:2rem 0;border-block:1px solid #a9bbce;padding:1rem}.standalone-contents summary{cursor:pointer;min-height:44px}.standalone-contents button,.standalone-topic-pager button{min-height:44px;background:transparent;color:#003865;border:0;text-decoration:underline;font:inherit;cursor:pointer;padding:.6rem}.standalone-contents ol{padding-left:1.3rem}.standalone-topic-pager{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid #a9bbce;margin-block:2rem}.standalone-topic-pager button:disabled{color:#687785;text-decoration:none;cursor:default}.standalone-topic h2{border-top:2px solid #a9bbce;padding-top:1rem}@media(max-width:700px){body[data-page-purpose] main .grid2,body[data-page-purpose] main .grid3{grid-template-columns:minmax(0,1fr)}body[data-page-purpose] main .wrap{padding-inline:0}}@media print{.standalone-topic[hidden]{display:block}.standalone-contents,.standalone-topic-pager{display:none}}
+.dsd-tool-panel[hidden]{display:none!important}.standalone-frame iframe{display:block;width:100%;height:55vh;min-height:330px;border:0;background:#fff}.dsd-tool-heading button{color:#003865;border:0;background:transparent;font:inherit}.dsd-calm .dsd-header{position:static}.dsd-calm .dsd-header *{box-sizing:border-box}.dsd-calm .dsd-utilities button{font:inherit}.dsd-calm .dsd-brand strong{font-weight:600}.dsd-calm .dsd-brand-row{max-width:1000px}.dsd-calm .dsd-header .dsd-nav > div{max-width:1000px}.standalone-topic[hidden]{display:none}.standalone-topic{max-width:52rem;margin:2.5rem auto}.standalone-contents{margin:2rem 0;border-block:1px solid #a9bbce;padding:1rem}.standalone-contents summary{cursor:pointer;min-height:44px}.standalone-contents button,.standalone-topic-pager button{min-height:44px;background:transparent;color:#003865;border:0;text-decoration:underline;font:inherit;cursor:pointer;padding:.6rem}.standalone-contents ol{padding-left:1.3rem}.standalone-topic-pager{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid #a9bbce;margin-block:2rem}.standalone-topic-pager button:disabled{color:#687785;text-decoration:none;cursor:default}.standalone-topic h2{border-top:2px solid #a9bbce;padding-top:1rem}@media(max-width:700px){body[data-page-purpose] main .grid2,body[data-page-purpose] main .grid3{grid-template-columns:minmax(0,1fr)}body[data-page-purpose] main .wrap{padding-inline:0}}@media print{.standalone-topic[hidden]{display:block}.standalone-contents,.standalone-topic-pager{display:none}}
 
 
 /* Match the shared program typography in standalone courses and tools. */
@@ -158,13 +158,13 @@ html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, [role="main"], 
    white-page rule). Page containers let it show through; cards keep the subtle 3D finish. Titles stay Google Sans Flex,
    one step lighter (semibold) for a more refined, polished look. */
 :root {
-  --sheen-face: linear-gradient(180deg, #ffffff 0%, #fbfcfe 55%, #f5f8fb 100%);
+  --sheen-face: #fff;
   --sheen-line: rgba(205, 217, 229, .9);
   --sheen-shadow: 0 1px 0 rgba(255,255,255,.95) inset, 0 -1px 0 rgba(11,42,74,.04) inset, 0 1px 2px rgba(11,42,74,.06), 0 4px 8px -2px rgba(11,42,74,.07), 0 18px 36px -18px rgba(11,42,74,.28);
-  --sheen-satin: radial-gradient(1200px 600px at 15% -10%, rgba(255,255,255,.95), rgba(255,255,255,0) 60%), radial-gradient(900px 500px at 100% 20%, rgba(214,226,238,.55), rgba(214,226,238,0) 65%), linear-gradient(165deg, #f7f9fc 0%, #eef2f7 38%, #f6f8fb 62%, #ebeff5 100%);
+  --sheen-satin: #fff;
 }
 html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) {
-  background-color: #f1f4f8 !important; background-image: var(--sheen-satin) !important; background-attachment: fixed !important;
+  background-color: #fff !important; background-image: var(--sheen-satin) !important; background-attachment: fixed !important;
 }
 html body:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(main, main > div, .internal-page, .editable-surface-region, .community-editorial, .page-intro, .dsd-home, .shell, .leadership-shell, .article-layout, .reading, .standalone-topic) {
   background-color: transparent !important; background-image: none !important;
