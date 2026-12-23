@@ -5,10 +5,10 @@ import { speakable } from "@/components/ask-speech";
 import { AskVoice, JOHN_ROUTE, PcmDecoder } from "@/components/ask-voice";
 
 type Played = { at: number; stopped: boolean };
-let played: Played[], clock: { currentTime: number };
+let played: Played[], clock: { currentTime: number } | undefined;
 class FakeContext {
   state = "running"; destination = {}; currentTime = 0;
-  constructor() { clock = this; }
+  constructor() { clock ??= this; }
   resume() { return Promise.resolve(); }
   createBuffer(_: number, length: number, rate: number) { return { duration: length / rate, getChannelData: () => new Float32Array(length) }; }
   createBufferSource() {
@@ -31,7 +31,7 @@ function reader(status = 200) {
 }
 
 beforeEach(() => {
-  played = [];
+  played = []; clock = undefined;
   vi.stubGlobal("AudioContext", FakeContext);
   vi.stubGlobal("window", { AudioContext: FakeContext });
   vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -75,7 +75,7 @@ describe("John reads while the answer is written", () => {
     expect(said).toEqual(["Ask the person what matters most.", "Then write down what they said."]);
     expect(new Set(urls)).toEqual(new Set([JOHN_ROUTE]));
     expect(played[1].at).toBeCloseTo(played[0].at + 0.1, 3);
-    clock.currentTime = 9;
+    clock!.currentTime = 9;
     await settle(500);
     expect(log.at(-1)).toBe("silent");
   });
