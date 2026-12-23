@@ -14,3 +14,9 @@
 .step li { margin-bottom: .6rem; }
 .step li p { margin: .1rem 0 0; }
 .step a { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  /* The comparison fits a phone without scrolling sideways. */
+  .step table { width: 100% !important; min-width: 0 !important; table-layout: fixed; font-size: .875rem; }
+  .step table :is(th, td) { min-width: 0 !important; padding: .45rem .4rem !important; overflow-wrap: break-word; }
+  .step thead td { width: 27%; }
+}

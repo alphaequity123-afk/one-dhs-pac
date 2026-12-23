@@ -222,15 +222,17 @@ public file byte for byte. It prints what is left for a person to read.
    must be there before the build, because the build decides which pages and files are included.
 3. In each service's Settings, under Source, change only the branch. Keep the start command, the pre-deploy command and
    every other variable.
-4. Deploy `web` first. It is the one that runs `npm run deploy:prepare`. The catalog it loads is the same as before, and
-   this branch adds no migration.
+4. Deploy `web` first. It is the one that runs `npm run deploy:prepare`. It also
+   sets levels and areas on 55 courses, and adds one new table, `editorial_steps` (migration 0025), for the owner's
+   review and approval dates. Nothing existing in the database is changed or removed by the migration.
 5. Look at `web`: Home, `/learn/equity-toolkit` (lessons play, and the course is the one with One DHS's recordings),
    `/community-briefs`, `/areas`. `/learn/community-stories` and `/learn/equity-in-practice/course` say page not found, as today.
 6. Deploy `dsd-web` and look at Home, `/learn/equity-toolkit` (the Rise course), `/learn/community-stories`,
    `/learn/equity-in-practice/course` and Ask.
 
 **Pointing back.** Change the service's branch back to `release/one-dhs-2027` or `release/one-dsd-2027`, or redeploy the
-deployment noted in step 1. Each service goes back on its own, and nothing in the database needs undoing. Keep both release
+deployment noted in step 1. Each service goes back on its own. The new table can stay: the earlier releases do not read it. The 55 course
+levels and areas stay as set until the earlier release prepares its catalog again. Keep both release
 branches, unchanged, until the shared branch has served both applications for a while. A change made only on the
 shared branch in the meantime is not on them.
 
