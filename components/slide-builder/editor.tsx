@@ -77,11 +77,15 @@ export function SlideEditor({ host, store }: { host: SlideHost; store: SlideStor
   const slide = found.slide;
 
   // Keep the open slide, the selection and the panel shown for editing pointing at things that still exist.
+  //
+  // What runs after each change asks for another drawing only when there is something new to show. Keys can come faster
+  // than the page draws (one held down, or words put in by dictation), and React stops a page that asks for one more
+  // drawing after each of fifty in a row.
   useEffect(() => {
     if (!findSlide(course, slideId)) setSlideId(allSlides(course)[Math.min(found.l, allSlides(course).length - 1)]?.id ?? allSlides(course)[0].id);
-    setSelection(ids => { const kept = ids.filter(id => locate(slide, id)); return kept.length === ids.length ? ids : kept; });
+    if (selection.some(id => !locate(slide, id))) setSelection(selection.filter(id => locate(slide, id)));
     if (editingPanel && !slide.panels.some(panel => panel.id === editingPanel)) setEditingPanel(null);
-  }, [course, slideId, slide, editingPanel, found.l]);
+  }, [course, slideId, slide, selection, editingPanel, found.l]);
 
   const openSlide = useCallback((id: string) => {
     setSlideId(id);
@@ -189,7 +193,8 @@ export function SlideEditor({ host, store }: { host: SlideHost; store: SlideStor
   const fileInput = useRef<HTMLInputElement>(null);
   // What became of saving or opening a file: one line under the tools, until the course changes or a file is tried again.
   const [notice, setNotice] = useState("");
-  useEffect(() => { setNotice(""); }, [course]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { if (notice) setNotice(""); }, [course]);
   const tell = (text: string) => { setNotice(text); announce(text); };
   const download = async () => {
     setNotice("");

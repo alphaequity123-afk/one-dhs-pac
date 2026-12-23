@@ -15,12 +15,14 @@ import { zipFile, zipFiles } from "../../main/zip-read.ts";
 import { CALLS, GLOBAL } from "../../slides/shared/bridge.ts";
 import {
   answer, axe, axePath, axeResults, controls, desktop, focus, keys, makePhotograph, menu, netLogEntries, ok, quit, readNetLog, refusingProxy, repo, report, run, same,
-  stateOf, step, stepCount, system, until, within, type Places, type Running,
+  stateOf, step as numbered, stepCount, system, until, within, type Places, type Running,
 } from "./harness.ts";
-import { choose, edges, fits, gone, heading, hears, menuDialog, notFound, outOfSight, player, program, said, saved, saving, start, still, tabInto, toTab, windowOf } from "./slides-harness.ts";
+import { allAtOnce, choose, drag, edges, fits, gone, heading, hears, menuDialog, notFound, onSlide, outOfSight, player, program, realKeys, said, saved, saving, start, still, tabInto, toTab, windowOf } from "./slides-harness.ts";
 import { mainSide } from "./slides-main.ts";
 
-const work = mkdtempSync(join(tmpdir(), "slide-builder-e2e-"));
+const work = mkdtempSync(join(tmpdir(), "slides-e2e-"));
+/** Where the courses are moved to. Its path is short: a folder is turned down when files in it could have paths longer than Windows programs open. */
+const elsewhere = mkdtempSync(join(tmpdir(), "e-"));
 /** Folders of a run's own: the program's data, and a Documents folder its courses are kept in. */
 const placesFor = (name: string): Places => {
   const own: Places = { work, data: join(work, name, "application data"), courses: join(work, name, "Documents", "Slide Builder") };
@@ -62,6 +64,8 @@ let app: Running | undefined, failed: unknown;
 const every: Running[] = [];
 const begin = async (own = places) => { const running = await start(own, watch); every.push(running); return running; };
 const page = () => app!.page;
+/** One numbered step. The page must come through it with no error of its own, whatever else the step looks for. */
+const step = <T>(name: string, act: () => Promise<T>, limit?: number) => numbered(name, async () => { const made = await act(); same(app?.errors ?? [], [], "the page's own errors"); return made; }, limit);
 /** The screen that is showing, as a person meets it: axe finds nothing, everything fits the window, and a picture is kept when it has a name. */
 const screen = async (name: string, file?: string) => { await still(page()); await axe(page(), name); await fits(page(), name); if (file) await picture(app!, file); };
 
@@ -127,7 +131,7 @@ try {
   await step("screen: the list of courses, with none in it (axe)", async () => { await screen("The list, empty", "01-list-empty"); });
 
   // ---- A course written by keyboard alone ------------------------------------------------------------------------------------
-  const kb = keys(page());
+  let kb = keys(page());
   const id = await step("keyboard: a course is started from its title, opens, and is on the disk", async () => {
     await kb.fill("Title of the new course", TITLE);
     await kb.press("Enter");
@@ -274,6 +278,28 @@ try {
     same(await edges(app!, ".sb-canvas-stage", [93, 107, 120]), ["top", "right", "bottom", "left"], "a line shows where the slide ends, on every side");
   });
 
+  await step("an arrow key held down, and words that come faster than the page can draw them, are all taken", async () => {
+    const third = () => slidesOf(course())[2], words = () => third().objects.find(object => object.kind === "text")!;
+    await kb.push(/^3\. New slide/, { back: true });
+    await toTab(page(), kb, "Objects");
+    await kb.push(/^Select Words: /);
+    await toTab(page(), kb, "Properties", { back: true });
+    await kb.tabTo(/^Slide canvas: /, { back: true });
+    const from = words().box;
+    await allAtOnce(page(), { held: "ArrowRight", times: 75 });
+    await until(() => words().box, box => box.x === from.x + 75, "each of the 75 moves is made");
+    await allAtOnce(page(), { held: "ArrowLeft", times: 75 });
+    await until(() => words().box, box => box.x === from.x, "and each of the 75 back");
+    const said = "Write to them before their first day. Say who will meet them, where, and at what time. Ask if there is anything they would like in place when they arrive, and see that it is there.";
+    await kb.tabTo("Words");
+    await kb.press("Control+a");
+    await allAtOnce(page(), { words: said });
+    same((await focus(page())).value, said, "every letter is in the field");
+    await until(() => wordsOf(third())[0], now => now === said, "and on the disk");
+    await saved(page(), "and the page says so");
+    await kb.push(/^2\. Their first week/, { back: true });
+  });
+
   // ---- The preview ----------------------------------------------------------------------------------------------------------
   await step("keyboard: the preview plays the course as learners will see it, and its question is answered (axe, the frame included)", async () => {
     await kb.push("Preview", { back: true });
@@ -349,6 +375,346 @@ try {
     await kb.press("Escape");
     await until(() => focus(page()), now => now.name === "Publish", "closing the dialog gives the keyboard back to its button");
   });
+
+  // ---- The same course by mouse --------------------------------------------------------------------------------------------------
+  // Each click here is the pointer's own, at the middle of what is clicked, and what is there has to take it.
+  const pictureOn = () => slidesOf(course())[1].objects.find(object => object.kind === "picture")!.box;
+  const undo = page().getByRole("button", { name: "Undo", exact: true });
+  await step("by mouse: the picture is chosen on the slide, moved and made smaller, and Undo puts it back", async () => {
+    await page().locator(`[data-slide-button="${slidesOf(course())[1].id}"]`).click();
+    await until(() => page().locator("#sb-slide-heading").innerText(), words => words === "Slide: Their first week", "a click opens the slide");
+    await page().locator(".sb-canvas-stage").scrollIntoViewIfNeeded();
+    const from = pictureOn(), middle = [from.x + from.w / 2, from.y + from.h / 2] as const;
+    await page().mouse.click(...await onSlide(page(), middle));
+    await until(() => page().locator(".sb-canvas-stage .sb-selected").count(), count => count === 1, "a click on the picture chooses it");
+    ok((await page().locator(".sb-editor").innerText()).includes("1 object selected: Picture 1."), "and the page says so in words");
+    // Dragged as it is, it goes to the nearest line of the grid, or in line with something else on the slide.
+    await drag(page(), await onSlide(page(), middle), await onSlide(page(), [middle[0] - 43, middle[1] + 5]));
+    const moved = await until(pictureOn, box => box.x !== from.x, "it moves with the pointer");
+    ok(Math.abs(moved.x - (from.x - 43)) <= 12 && Math.abs(moved.y - (from.y + 5)) <= 12 && moved.w === from.w && moved.h === from.h, `it is where it was dropped, the same size: ${JSON.stringify(moved)}`);
+    // Its lower right corner is dragged with Alt held, so it stops exactly where the pointer does.
+    const corner = [moved.x + moved.w, moved.y + moved.h] as const;
+    await drag(page(), await onSlide(page(), corner), await onSlide(page(), [corner[0] - 120, corner[1] - 100]), { free: true });
+    const smaller = await until(pictureOn, box => box.w !== moved.w, "its corner moves with the pointer");
+    ok(smaller.x === moved.x && smaller.y === moved.y && Math.abs(smaller.w - (moved.w - 120)) <= 2 && Math.abs(smaller.h - (moved.h - 100)) <= 2, `its corner is where it was dropped: ${JSON.stringify(smaller)}`);
+    await undo.click();
+    await until(pictureOn, box => JSON.stringify(box) === JSON.stringify(moved), "Undo gives it its size back");
+    await undo.click();
+    await until(pictureOn, box => JSON.stringify(box) === JSON.stringify(from), "and then its place");
+  });
+
+  await step("by mouse: a slide is duplicated, renamed and deleted from its menu, and Undo brings it back (axe on the menu and the dialog)", async () => {
+    const titles = () => slidesOf(course()).map(slide => slide.title), before = titles();
+    const choose = async (slide: string, item: string) => {
+      await page().getByRole("button", { name: `More for slide ${slide}`, exact: true }).click();
+      await page().getByRole("menuitem", { name: item, exact: true }).click();
+    };
+    await choose("What would you do?", "Duplicate");
+    await until(titles, now => now.length === before.length + 1, "Duplicate makes another slide like it");
+    const [copy] = titles().slice(-1);
+    await page().getByRole("button", { name: `More for slide ${copy}`, exact: true }).last().click();
+    await page().getByRole("menuitem", { name: "Rename", exact: true }).waitFor();
+    await screen("The editor, a slide's menu", "13-slide-menu");
+    await page().getByRole("menuitem", { name: "Rename", exact: true }).click();
+    await until(() => heading(page()), words => words === "Rename the slide", "Rename asks for the new title");
+    await screen("Rename the slide");
+    await page().locator("dialog[open]").getByLabel("Slide title", { exact: true }).fill("What would you ask?");
+    await page().locator("dialog[open]").getByRole("button", { name: "Apply", exact: true }).click();
+    await until(titles, now => now.at(-1) === "What would you ask?", "the slide has its new title");
+    await choose("New slide", "Delete");
+    await until(titles, now => !now.includes("New slide"), "Delete takes the slide away");
+    await hears(page(), "Deleted slide “New slide”. Undo is available", "and the page says so, and how it is brought back");
+    await undo.click();
+    await until(titles, now => now.includes("New slide"), "Undo brings it back");
+    await choose("New slide", "Delete");
+    await until(titles, now => JSON.stringify(now) === JSON.stringify([TITLE, "Their first week", "What would you do?", "What would you ask?"]), "and it is deleted for good");
+    await saved(page(), "the course is saved");
+  });
+
+  await step("by mouse: the course is for One DHS now, is published again, and its packages say One DHS; version 1 still says One DSD", async () => {
+    await page().getByRole("tab", { name: "Course", exact: true }).click();
+    await page().getByLabel("One DHS", { exact: true }).click();
+    await until(() => course().application, value => value === "dhs", "the course file says which application the course is for");
+    await saved(page(), "the course is saved");
+    await page().getByRole("button", { name: "Publish", exact: true }).click();
+    await hears(page(), /^Nothing stops publishing\. /, "nothing stops publishing");
+    await page().getByRole("button", { name: "Publish a new version", exact: true }).click();
+    await hears(page(), "Version 2 is published. It will not change; publishing again makes a new version.", "version 2 is published", 60000);
+    same([front(join(published, names[0])), front(join(published, names[1]))], [DHS, DHS], "both packages are One DHS's, in their header and their links");
+    same(await page().locator("[data-version]").evaluateAll(rows => rows.map(row => (row as HTMLElement).dataset.version)), ["2", "1"], "both versions are listed, newest first");
+    const first = join(work, "mine", "Version 1.zip");
+    await answer(app!, { save: first });
+    await page().locator('[data-version="1"] [data-download="web"]').click();
+    await hears(page(), `Saved ${NAME}-web.zip.`, "version 1 is saved again");
+    same(front(first), DSD, "it is as it was published");
+    await page().locator("dialog[open]").getByRole("button", { name: "Close", exact: true }).click();
+    same(halfMade(), [], "no file is half-made");
+  });
+
+  await step("the packages are the ones the website's own export makes from the same course, byte for byte", async () => {
+    const version = JSON.parse(readFileSync(join(folderOf(id), "published", "2.json"), "utf8")) as { file: unknown }, source = join(work, `${NAME}.slides.json`), out = join(repo, "dist", "courses");
+    writeFileSync(source, JSON.stringify(version.file));
+    const had = existsSync(out);
+    const made = await run(process.execPath, ["scripts/courses/export.ts", source, "--media", join(folderOf(id), "files")], { cwd: repo, wait: 120000 });
+    same(made.code, 0, `the export finished:\n${made.out.slice(-1500)}`);
+    const mine = names.slice(0, 2).map(name => sha256(readFileSync(join(published, name)))), theirs = names.slice(0, 2).map(name => sha256(readFileSync(join(out, name))));
+    for (const name of names.slice(0, 2)) rmSync(join(out, name), { force: true });
+    if (!had) rmSync(join(repo, "dist"), { recursive: true, force: true });
+    same(mine, theirs, "the TrainLink file and the web copy");
+  });
+  await step("a learner can take the published course, by keyboard, in both packages (scripts/slides/check-packages.mjs)", async () => {
+    const checked = await run(process.execPath, ["scripts/slides/check-packages.mjs", join(work, `${NAME}.slides.json`), "--media", join(folderOf(id), "files")], { cwd: repo, wait: 600000, env: { PLAYWRIGHT: join(desktop, "tests/e2e/browser.cjs"), AXE: axePath } });
+    same(checked.code, 0, `the package checker passed:\n${checked.out.slice(-3000)}`);
+    console.log(`      ${checked.out.trim().split("\n").at(-1)}`);
+  }, 600000);
+
+  // ---- A course file ------------------------------------------------------------------------------------------------------------------
+  const file = join(work, "mine", "To send to a colleague.slide-course.zip");
+  const list = async () => { await kb.push("Your slide courses", { back: true }); await until(() => heading(page()), words => words === "Your slide courses", "the list is showing"); await page().locator("[data-course-table]").waitFor(); };
+  const secondId = await step("keyboard: the course is saved as a file, and the file opens as a second course, the same as the first, with its picture", async () => {
+    await answer(app!, { save: file, open: file });
+    await kb.push("Download the course file");
+    await hears(page(), "The course file is saved.", "the page says the file is saved");
+    ok((await system(app!)).asked.at(-1)!.startsWith("save: Save the course file | ") && existsSync(file), "it is where the system's Save window said");
+    await list();
+    await kb.push("Open a course file");
+    await until(() => heading(page()), words => words === `Course: ${TITLE}`, "the course file opened as a course");
+    const other = kept().find(one => one !== id);
+    ok(other && kept().length === 2, `there are two courses now: ${kept().join(", ")}`);
+    // An id of its own is all that is different.
+    const { id: mine, ...was } = course(), { id: theirs, ...now } = onDisk(other);
+    same([mine, theirs], [id, other], "each course has its own id");
+    same(now, was, "the second course is the same as the first");
+    same(prints(join(folderOf(other), "files")), prints(join(folderOf(id), "files")), "with the author's picture, byte for byte");
+    same(existsSync(join(folderOf(other), "published")), false, "and it starts with no published version of its own");
+    return other;
+  });
+
+  await step("a course file that cannot be opened says why, as text and nothing else, from the list and from the menu (axe)", async () => {
+    await list();
+    // A file from someone else, with markup where its words should be, and a box that is no box.
+    const strange = join(work, "mine", "From someone else.slides.json"), mark = "<img src=x onerror=\"window.marked=1\"><b>bold</b>";
+    const broken = JSON.parse(JSON.stringify({ format: "slides", ...(JSON.parse(readFileSync(join(folderOf(id), "course.json"), "utf8")) as { file: object }).file })) as { course: SlideCourse };
+    slidesOf(broken.course)[1].title = mark;
+    slidesOf(broken.course)[1].objects[0].box = { x: -9000, y: 0, w: 10, h: 10 };
+    writeFileSync(strange, JSON.stringify(broken));
+    await answer(app!, { open: strange });
+    await kb.push("Open a course file");
+    const words = await until(() => page().locator(".sb-problems").innerText(), said => said.length > 0, "the page says why");
+    ok(words.includes(mark), `it quotes the file, markup and all: ${words}`);
+    same(await page().evaluate(() => [document.querySelectorAll(".sb-problems img, .sb-problems b").length, "marked" in window]), [0, false], "and the markup is words on the page, not a part of it");
+    await screen("The list, a course file refused", "14-file-refused");
+    await menu(app!, "File", "Open a course file");
+    await until(() => heading(page()), title => title === "The course file was not opened", "from the menu it is said in a dialog");
+    ok((await page().locator("dialog[open]").innerText()).includes(mark), "in the same words");
+    same(await page().evaluate(() => [document.querySelectorAll("dialog[open] img, dialog[open] b").length, "marked" in window]), [0, false], "as text there too");
+    await screen("A course file refused, from the menu");
+    await kb.press("Escape");
+    same(kept().length, 2, "nothing was added");
+  });
+
+  await step("by mouse: in the list, a course is duplicated, deleted and restored, and each time the page says so (axe)", async () => {
+    const rows = page().locator("[data-course-table] tbody tr");
+    const click = (which: string, name: string) => rows.filter({ has: page().locator(`[data-course-link="${which}"]`) }).getByRole("button", { name: new RegExp(`^${name}`) }).click();
+    same(await rows.count(), 2, "two courses are listed");
+    await click(id, "Duplicate");
+    await hears(page(), `Made a copy: “${TITLE} (copy)”.`, "a copy is made, and the page says what it is called");
+    same([await rows.count(), kept().length], [3, 3], "it is in the list and on the disk");
+    const copy = kept().find(one => one !== id && one !== secondId)!;
+    same(prints(join(folderOf(copy), "files")), prints(join(folderOf(id), "files")), "with the picture");
+    await click(copy, "Delete");
+    await hears(page(), `Deleted “${TITLE} (copy)”. You can restore it from Deleted courses.`, "it is deleted, and the page says how it is brought back");
+    same(await rows.count(), 2, "it is not in the list");
+    await screen("The list, with a deleted course", "15-list");
+    await page().locator(`[data-restore="${copy}"]`).click();
+    await hears(page(), `Restored “${TITLE} (copy)”.`, "it is restored");
+    same(await rows.count(), 3, "it is in the list again");
+    await click(copy, "Delete");
+    await until(() => rows.count(), count => count === 2, "and is deleted again");
+  });
+
+  // ---- The menu ------------------------------------------------------------------------------------------------------------------------
+  await step("the menu is plain: File, Edit, View and Help, each command with a letter or a key of its own", async () => {
+    const shown = await app!.app.evaluate(({ Menu }) => Menu.getApplicationMenu()!.items.map(top => ({ label: top.label, items: top.submenu!.items.filter(item => item.visible && item.type !== "separator").map(item => `${item.label}${item.accelerator ? ` [${item.accelerator}]` : ""}`) })));
+    same(shown.map(top => top.label), ["&File", "&Edit", "&View", "&Help"], "the menus");
+    same(shown[0].items, ["&New course [CmdOrCtrl+N]", "&Open a course file… [CmdOrCtrl+O]", "Open the &courses folder", "&Where courses are kept", "&Quit [CmdOrCtrl+Q]"], "File");
+    same(shown[1].items.map(item => item.replace(/&/g, "").replace(/ \[.*$/, "")), ["Undo", "Redo", "Cut", "Copy", "Paste", "Delete", "Select All"], "Edit");
+    same(shown[2].items.map(item => item.replace(/^(&?)Toggle Full Screen.*$|^&Full screen.*$/, "&Full screen")), ["&Larger text [CmdOrCtrl+Plus]", "&Smaller text [CmdOrCtrl+-]", "&Actual size [CmdOrCtrl+0]", "&Full screen"], "View");
+    same(shown[3].items, ["&About Slide Builder"], "Help");
+  });
+  const zoom = () => app!.app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].webContents.getZoomFactor());
+  /** Opens a course from the list, by keyboard. Two courses here have the same title, so the one wanted is found by where its link goes. */
+  const openCourse = async (which: string, title = TITLE) => {
+    const at = await page().locator("[data-course-link]").evaluateAll((links, wanted) => links.findIndex(link => (link as HTMLElement).dataset.courseLink === wanted), which);
+    ok(at >= 0, "the course is in the list");
+    for (let n = 0; n <= at; n++) { if (n) await kb.press("Tab"); await kb.tabTo(title); }
+    await kb.press("Enter");
+    await until(() => heading(page()), words => words === `Course: ${title}`, "the course opened");
+  };
+  await step("real keys: Ctrl+Z undoes on the slide, Ctrl+N goes to a new course, Ctrl+O shows the Open window, and Ctrl with plus, minus and zero change the text size", async () => {
+    await openCourse(id);
+    await kb.push(/^2\. Their first week/);
+    await toTab(page(), kb, "Objects");
+    await kb.push(/^Select Picture 1: /);
+    await kb.tabTo(/^Slide canvas: /, { back: true });
+    const from = pictureOn();
+    await kb.press("ArrowRight");
+    await until(pictureOn, box => box.x === from.x + 1, "an arrow key moves the picture");
+    // The keys below are pressed on the window itself, so they meet the program's menu before the page.
+    await realKeys(app!, "ctrl+z");
+    await until(pictureOn, box => box.x === from.x, "Ctrl+Z puts it back");
+    await realKeys(app!, "ctrl+n");
+    await until(() => heading(page()), words => words === "Your slide courses", "Ctrl+N shows the list");
+    await until(() => focus(page()), now => now.name === "Title of the new course", "with the keyboard in the title of a new course");
+    await realKeys(app!, "ctrl+equal");
+    await until(zoom, factor => Math.abs(factor - 1.1) < 0.001, "Ctrl and = makes the text larger");
+    await realKeys(app!, "ctrl+shift+plus");
+    await until(zoom, factor => Math.abs(factor - 1.25) < 0.001, "Ctrl and + makes it larger again");
+    await realKeys(app!, "ctrl+minus");
+    await until(zoom, factor => Math.abs(factor - 1.1) < 0.001, "Ctrl and - makes it smaller");
+    await realKeys(app!, "ctrl+0");
+    await until(zoom, factor => factor === 1, "Ctrl and 0 is the actual size");
+    const asked = (await system(app!)).asked.length;
+    await answer(app!, { open: undefined });
+    await realKeys(app!, "ctrl+o");
+    await until(async () => (await system(app!)).asked, all => all.length === asked + 1 && all.at(-1) === "open: Open a course file", "Ctrl+O shows the system's Open window");
+    same([await heading(page()), await page().locator("dialog[open]").count()], ["Your slide courses", 0], "and closing it without a choice changes nothing");
+  });
+  await step("menu: the courses folder is handed to the system to open, and About says the program's name and version (axe)", async () => {
+    await menu(app!, "File", "Open the courses folder");
+    await until(async () => (await system(app!)).opened, opened => opened.at(-1) === places.courses, "Open the courses folder");
+    await menuDialog(app!, "Help", "About Slide Builder", "About Slide Builder");
+    ok((await page().locator("dialog[open]").innerText()).includes("Slide Builder, version 0.1.0"), "the name and the version");
+    await screen("About", "16-about");
+    await kb.press("Escape");
+    await until(() => page().locator("dialog[open]").count(), open => open === 0, "Esc closes it");
+  });
+
+  // ---- Where courses are kept ----------------------------------------------------------------------------------------------------------
+  const settings = join(places.data, "settings.json");
+  await step("menu: Where courses are kept shows the folder; the courses are moved only when none is open, and only after the person is told what will happen (axe)", async () => {
+    await openCourse(id);
+    await menuDialog(app!, "File", "Where courses are kept", "Where courses are kept");
+    const dialog = page().locator("dialog[open]");
+    same(await page().locator("[data-where-path]").innerText(), places.courses, "the folder is shown");
+    ok((await dialog.innerText()).includes("To move the courses to another place, close the open course first.") && await page().locator("[data-plan-move]").count() === 0, "with a course open, no move is offered, and the page says why");
+    await kb.press("Escape");
+    await list();
+    await menuDialog(app!, "File", "Where courses are kept", "Where courses are kept");
+    await screen("Where courses are kept", "17-where-courses-are-kept");
+    await answer(app!, { folder: undefined });
+    await kb.push("Move the courses to another place");
+    await until(() => page().locator("[data-where-said]").innerText(), words => words === "No folder was chosen.", "closing the folder window changes nothing");
+    // The folder chosen has something else in it, so the courses get a folder of their own inside it.
+    writeFileSync(join(elsewhere, "Something else.txt"), "Not a course.");
+    await answer(app!, { folder: elsewhere });
+    await kb.push("Move the courses to another place", { back: true });
+    await page().locator("[data-move-plan]").waitFor();
+    const plan = await page().locator("[data-move-plan]").innerText();
+    ok(plan.startsWith("Move the courses?") && plan.includes(places.courses) && plan.includes(join(elsewhere, "Slide Builder")) && plan.includes("Your 2 courses, with their versions and files, and everything you have published, will be copied to the folder you chose."), `the plan is spelled out: ${plan}`);
+    await screen("Where courses are kept, before a move", "18-before-a-move");
+    await kb.push("Leave the courses where they are");
+    await until(() => page().locator("[data-move-plan]").count(), count => count === 0, "the plan is put away");
+    same([existsSync(join(elsewhere, "Slide Builder")), kept().length], [false, 3], "and nothing was moved");
+  });
+  await step("keyboard: the courses are moved to another folder, every file the same, and the old copies are taken away", async () => {
+    const before = prints(places.courses), from = places.courses, to = join(elsewhere, "Slide Builder");
+    await kb.push("Move the courses to another place", { back: true });
+    await page().locator("[data-move-plan]").waitFor();
+    await kb.push("Move the courses there");
+    await until(() => page().locator("[data-where-said]").innerText(), words => words === "Your courses are now kept in this folder.", "the page says they are moved", 60000);
+    places.courses = to;
+    same(prints(to), before, "every file is in the new folder, the same as it was");
+    same(everyFile(from), [], "nothing is left in the old one");
+    same((JSON.parse(readFileSync(settings, "utf8")) as { coursesFolder: string }).coursesFolder, to, "the program remembers the new folder");
+    same(await page().locator("[data-where-path]").innerText(), to, "and shows it");
+    same(readFileSync(join(elsewhere, "Something else.txt"), "utf8"), "Not a course.", "what else was there is as it was");
+    await kb.press("Escape");
+    same(await page().locator("[data-course-link]").count(), 2, "the courses are still in the list");
+  });
+
+  // ---- Closed, and started again -----------------------------------------------------------------------------------------------------------
+  await step("the program is closed while words are being typed, started again, and everything is there", async () => {
+    await openCourse(id);
+    await kb.push(/^3\. What would you do\?/);
+    await toTab(page(), kb, "Properties");
+    await kb.fill("Slide title", "What would you do first?");
+    // At once, with nothing saved yet: the last words are kept on the way out.
+    const typed = slidesOf(course())[2].title;
+    await quit(app!); app = undefined;
+    ok(typed !== "What would you do first?", "the program was closed before the words were saved");
+    const was = course();
+    same(slidesOf(was).map(slide => slide.title), [TITLE, "Their first week", "What would you do first?", "What would you ask?"], "the words typed last are on the disk");
+    same([halfMade(), existsSync(join(places.data, "Courses not kept")) ? readdirSync(join(places.data, "Courses not kept")) : []], [[], []], "with nothing half-made, and nothing put aside");
+    app = await begin();
+    await windowOf(app, 1440, 900);
+    same([await heading(page()), await page().locator("[data-course-link]").count(), await page().locator("[data-found]").count()], ["Your slide courses", 2, 0], "the courses are listed, and there is nothing to be told");
+  });
+  kb = keys(page());
+  await step("keyboard: the course opens as it was left: its words, its picture, its question and its published versions", async () => {
+    await openCourse(id);
+    await kb.push(/^2\. Their first week/);
+    const drawn = page().frameLocator(".sb-canvas-stage iframe").locator("#frame");
+    await until(() => drawn.locator("img").evaluate((node: HTMLImageElement) => [node.complete, node.naturalWidth]), seen => JSON.stringify(seen) === "[true,1600]", "the author's picture is drawn");
+    ok((await drawn.innerText()).includes("Ask what would help, and listen to the answer."), "with the words beside it");
+    await kb.push(/^3\. What would you do first\?/);
+    await toTab(page(), kb, "Objects");
+    await kb.push(/^Select Practice question: /);
+    await toTab(page(), kb, "Properties", { back: true });
+    await kb.tabTo("Question");
+    same((await focus(page())).value, "A new colleague looks unsure on their first day. What would you do first?", "the question is in its field");
+    await kb.push("Publish", { back: true });
+    await until(() => page().locator("[data-version]").count(), count => count === 2, "both published versions are listed");
+    await kb.press("Escape");
+    await saved(page(), "and nothing was changed by opening it");
+    await list();
+    await picture(app!, "19-list-with-courses");
+  });
+
+  // ---- Larger text -------------------------------------------------------------------------------------------------------------------------
+  await step("a small screen and larger text: in a window of 1280 by 720 at 200%, every screen fits, starts in sight, and has nothing cut off (axe on each)", async () => {
+    await windowOf(app!, 1280, 720);
+    for (let n = 0; n < 5; n++) await menu(app!, "View", "Larger text");
+    await until(zoom, factor => factor === 2, "the text is at 200%");
+    const large = async (name: string) => { same(await outOfSight(page()), undefined, `${name}: what has the keyboard is in sight`); await screen(`${name}, at 200%`, `20-200-${name.toLowerCase().replace(/[^a-z]+/g, "-")}`); };
+    /** Every control the Tab key lands on is in sight: none is left under the edge of the window, or of the panel it is in. */
+    const inSight = async (name: string, times: number) => {
+      const hidden: string[] = [];
+      for (let n = 0; n < times; n++) { await kb.press("Tab"); const where = await outOfSight(page()); if (where) hidden.push(where); }
+      same(hidden, [], `${name}: each of the next ${times} controls the Tab key landed on was in sight`);
+    };
+    await large("The list");
+    await inSight("The list", 20);
+    await menuDialog(app!, "File", "Where courses are kept", "Where courses are kept");
+    await large("Where courses are kept");
+    await kb.press("Escape");
+    await openCourse(id);
+    await large("The editor");
+    await inSight("The editor", 60);
+    await kb.push(/^2\. Their first week/, { back: true });
+    for (const tab of ["Objects", "Panels", "Reading order", "Narration", "Values", "Course media", "Course", "Properties"]) { await toTab(page(), kb, tab, { back: tab !== "Objects" }); await large(`The editor, ${tab}`); }
+    await kb.push(/More for slide Their first week$/, { back: true });
+    await large("A slide's menu");
+    await kb.press("Escape");
+    await kb.push("Check", { back: true });
+    await until(() => focus(page()), now => now.tag === "h2", "the check opens");
+    await large("The check");
+    await kb.push("Close the check");
+    await kb.push("Publish");
+    await hears(page(), /^Nothing stops publishing\. /, "the Publish dialog is ready");
+    await large("Publish");
+    await kb.press("Escape");
+    await kb.push("Preview", { back: true });
+    await until(() => heading(page()), words => words === `Preview: ${TITLE}`, "the preview opens");
+    await player(page());
+    await large("The preview");
+    await kb.push("Back to the editor", { back: true });
+    await until(() => heading(page()), words => words === `Course: ${TITLE}`, "the editor is back");
+    await list();
+    await menu(app!, "View", "Actual size");
+    await until(zoom, factor => factor === 1, "the text is its actual size again");
+  }, 600000);
+  await step("the program quits from its menu", async () => { await quit(app!); app = undefined; });
 } catch (error) {
   failed = error;
   console.log(`\n${error instanceof Error ? error.stack ?? error.message : String(error)}`);
@@ -366,8 +732,9 @@ try {
 }
 for (const running of every) await running.app.close().catch(() => undefined);
 await watch.stop();
-if (!failed && !process.env.KEEP_WORK) rmSync(work, { recursive: true, force: true }); else console.log(`Kept: ${work}`);
+if (failed && process.env.KEEP) console.log(`Kept: ${work} and ${elsewhere}`);
+else for (const folder of [work, elsewhere]) rmSync(folder, { recursive: true, force: true });
 console.log(`\naxe: ${axeResults.length} screens checked, ${axeResults.reduce((sum, one) => sum + one.violations, 0)} violations.`);
 console.log(`${stepCount()} steps, ${report().failures.length} failed.`);
-void [axePath, desktop, menu, menuDialog, mainSide, netLogEntries, outOfSight, quit, readNetLog, renameSync, repo, run, saving, gone, prints];
+void [mainSide, netLogEntries, readNetLog, renameSync, saving, gone];
 process.exit(failed ? 1 : 0);

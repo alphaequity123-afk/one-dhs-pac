@@ -62,6 +62,17 @@ beforeEach(() => { vi.useFakeTimers(); });
 afterEach(() => { vi.useRealTimers(); });
 
 describe("Keeping a change", () => {
+  it("is shown as waiting once, however many changes follow each other: the page is not drawn again to say the same", async () => {
+    const t = saverFor([KEPT]);
+    for (let n = 0; n < 60; n++) t.change(`A new title ${n}`);
+    expect(states(t.views)).toEqual(["waiting"]);
+    expect(t.aside).toHaveLength(60);
+    await vi.advanceTimersByTimeAsync(700);
+    expect(states(t.views)).toEqual(["waiting", "saving", "saved"]);
+    expect(t.puts).toHaveLength(1);
+    expect(t.puts[0].file.course.title).toBe("A new title 59");
+  });
+
   it("is asked of the store 0.7 seconds after the change, and reads Saved only once the store has it", async () => {
     const t = saverFor([KEPT]);
     t.change("A new title");
