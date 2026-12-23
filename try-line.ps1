@@ -28,6 +28,29 @@ function Get-Prints { return (@(Get-ChildItem -LiteralPath $courses -Recurse -Fi
 function Read-Whole([string] $Path) { if (Test-Path -LiteralPath $Path) { return (Get-Content -LiteralPath $Path -Raw) } else { return 'not there' } }
 function Test-Right([string] $What, [bool] $Is) { "$(if ($Is) { 'right' } else { 'NOT RIGHT' })   $What"; if (-not $Is) { $script:bad += $What } }
 function Test-Window([string] $Name) { return [bool] (Get-Process -Name $Name -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero }) }
+# Every file of the program that was sent, compared with the one that is installed.
+function Test-Sent([string] $Name, [string] $Short, [string] $Hash) {
+  $zip = Join-Path $env:LOCALAPPDATA ($Name + ' delivery\' + $Short + '-app-0.1.0.zip')
+  $folder = Join-Path $env:LOCALAPPDATA ('Programs\' + $Name + '\resources\app')
+  $wrong = @()
+  $count = 0
+  if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $Hash) { $wrong += 'the file that was sent' }
+  Add-Type -AssemblyName System.IO.Compression.FileSystem
+  $sha = [Security.Cryptography.SHA256]::Create()
+  $open = [IO.Compression.ZipFile]::OpenRead($zip)
+  try {
+    foreach ($entry in $open.Entries) {
+      if ($entry.FullName.EndsWith('/')) { continue }
+      $count++
+      $to = Join-Path $folder ($entry.FullName.Replace('/', '\'))
+      if (-not (Test-Path -LiteralPath $to)) { $wrong += ($entry.FullName + ' (not there)'); continue }
+      $stream = $entry.Open()
+      try { $sent = [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-', '') } finally { $stream.Dispose() }
+      if ((Get-FileHash -LiteralPath $to -Algorithm SHA256).Hash -ne $sent) { $wrong += $entry.FullName }
+    }
+  } finally { $open.Dispose() }
+  Test-Right "$Name is the one that was sent: $count files compared, $($wrong.Count) not the same $($wrong -join ', ')" (($count -gt 5) -and ($wrong.Count -eq 0))
+}
 function Close-Program([string] $Name) {
   Get-Process -Name $Name -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero } | ForEach-Object { $_.CloseMainWindow() | Out-Null }
   for ($i = 0; $i -lt 40; $i++) { Start-Sleep -Milliseconds 500; if (-not (Get-Process -Name $Name -ErrorAction SilentlyContinue)) { break } }
@@ -51,8 +74,8 @@ $prints = Get-Prints
 Invoke-Line 'THE LINE, THE FIRST TIME'
 Test-Right 'it says Slide Builder is there' ($said -like '*Done. Slide Builder is open now*')
 Test-Right 'it says Course Builder is up to date' ($said -like '*Course Builder is up to date too*')
-Test-Right 'Slide Builder is the one that was sent' ((Read-Whole $slideMarker).ToLowerInvariant().Contains($both.slides.payloadHash))
-Test-Right 'Course Builder is the one that was sent' ((Read-Whole $courseMarker).ToLowerInvariant().Contains($both.courses.payloadHash))
+Test-Sent 'Slide Builder' 'slide-builder' $both.slides.payloadHash
+Test-Sent 'Course Builder' 'course-builder' $both.courses.payloadHash
 Test-Right 'every course file is as it was' ((Get-Prints) -eq $prints)
 Test-Right 'Slide Builder is open' (Test-Window 'Slide Builder')
 Test-Right 'Course Builder is not' (-not (Test-Window 'Course Builder'))

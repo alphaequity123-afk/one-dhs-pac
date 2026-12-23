@@ -36,6 +36,29 @@ function Start-Part([string] $Title, [string] $File, [string[]] $More, [int] $Ex
   "---- exit $code, expected $Expect"
   if ($code -ne $Expect) { $script:bad += "$Title (exit $code)" }
 }
+# Every file of the program that was sent, compared with the one that is installed.
+function Test-Sent([string] $Name, [string] $Short, [string] $Hash) {
+  $zip = Join-Path $env:LOCALAPPDATA ($Name + ' delivery\' + $Short + '-app-0.1.0.zip')
+  $folder = Join-Path $env:LOCALAPPDATA ('Programs\' + $Name + '\resources\app')
+  $wrong = @()
+  $count = 0
+  if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $Hash) { $wrong += 'the file that was sent' }
+  Add-Type -AssemblyName System.IO.Compression.FileSystem
+  $sha = [Security.Cryptography.SHA256]::Create()
+  $open = [IO.Compression.ZipFile]::OpenRead($zip)
+  try {
+    foreach ($entry in $open.Entries) {
+      if ($entry.FullName.EndsWith('/')) { continue }
+      $count++
+      $to = Join-Path $folder ($entry.FullName.Replace('/', '\'))
+      if (-not (Test-Path -LiteralPath $to)) { $wrong += ($entry.FullName + ' (not there)'); continue }
+      $stream = $entry.Open()
+      try { $sent = [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-', '') } finally { $stream.Dispose() }
+      if ((Get-FileHash -LiteralPath $to -Algorithm SHA256).Hash -ne $sent) { $wrong += $entry.FullName }
+    }
+  } finally { $open.Dispose() }
+  Test-Right "$Name is the one that was sent: $count files compared, $($wrong.Count) not the same $($wrong -join ', ')" (($count -gt 5) -and ($wrong.Count -eq 0))
+}
 function Close-Program([string] $Name) {
   Get-Process -Name $Name -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero } | ForEach-Object { $_.CloseMainWindow() | Out-Null }
   for ($i = 0; $i -lt 40; $i++) { Start-Sleep -Milliseconds 500; if (-not (Get-Process -Name $Name -ErrorAction SilentlyContinue)) { break } }
@@ -57,8 +80,8 @@ Test-Right 'looking left Course Builder as it was' ((Read-Whole $courseMarker) -
 Start-Part 'BOTH PROGRAMS' 'claude-both.ps1' @() 0
 Show-Picture 'both-2-slide-builder.png' (Join-Path $env:TEMP 'slide-builder-window.png')
 Show-Picture 'both-3-course-builder.png' (Join-Path $env:TEMP 'course-builder-window.png')
-Test-Right 'Slide Builder is the one that was sent' ((Read-Whole $slideMarker).ToLowerInvariant().Contains($both.slides.payloadHash))
-Test-Right 'Course Builder is the one that was sent' ((Read-Whole $courseMarker).ToLowerInvariant().Contains($both.courses.payloadHash))
+Test-Sent 'Slide Builder' 'slide-builder' $both.slides.payloadHash
+Test-Sent 'Course Builder' 'course-builder' $both.courses.payloadHash
 Test-Right 'every course file is as it was' ((Get-Prints) -eq $prints)
 foreach ($where in @('DesktopDirectory', 'Programs')) { foreach ($one in @('Course Builder', 'Slide Builder')) { Test-Right "$one has its icon in $where" (Test-Path -LiteralPath (Join-Path ([Environment]::GetFolderPath($where)) ($one + '.lnk'))) } }
 try { $s = Join-Path $env:TEMP 'desktop-both.png'; Save-Screen $s; Show-Picture 'both-4-desktop.png' $s } catch { "no picture of the desktop: $($_.Exception.Message)" }
