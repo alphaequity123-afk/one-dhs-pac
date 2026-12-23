@@ -36,8 +36,10 @@ export function sentencesToSpeak(text: string, clean: (piece: string) => string,
   const body = spokenPart(text);
   const pieces: string[] = [];
   let start = 0;
-  // A sentence ends at . ! or ? (with any closing marks and citation numbers) before a space, or at a line break.
-  const boundary = /([.!?]["'”’)\]*_]*(?:[ \t]*\[\d+(?:\s*[,;]\s*\d+)*\])*)([ \t]+)|(\n+)/g;
+  // A sentence ends at . ! or ? (with any closing marks and citation numbers) before a space, at a line break, or at the
+  // end of the text: the server sends only whole checked sentences and trims them, so waiting for a space would hold
+  // each one back until the next was written.
+  const boundary = /([.!?]["'”’)\]*_]*(?:[ \t]*\[\d+(?:\s*[,;]\s*\d+)*\])*)([ \t]+|$)|(\n+)/g;
   for (let m: RegExpExecArray | null; (m = boundary.exec(body));) {
     const candidate = body.slice(start, m.index + (m[1]?.length ?? 0));
     if (m[1] && (ABBREVIATION.test(candidate.trimEnd()) || /^\s*\d+\.$/.test(candidate))) continue;
