@@ -58,13 +58,14 @@ function Close-Program([string] $Name) {
 }
 # The line, typed into each kind of window a person's computer may open: Windows PowerShell as Windows sets it up (scripts
 # from files are not allowed in it), the Command Prompt, and PowerShell 7.
+# For the last two the line is put in a file first: handing it over directly puts an invisible mark before its first word.
 function Invoke-Line([string] $Title, [string] $Window) {
   $script:said = @()
   Write-Host ''; Write-Host "################ $Title, in $Window"; Write-Host "> $line"
   $began = Get-Date
   if ($Window -eq 'Windows PowerShell') { $line | & powershell.exe -NoProfile -ExecutionPolicy Restricted -Command - | ForEach-Object { $script:said += $_; Write-Host "    $_" } }
-  elseif ($Window -eq 'PowerShell 7') { $line | & pwsh.exe -NoProfile -Command - | ForEach-Object { $script:said += $_; Write-Host "    $_" } }
-  else { $line | & cmd.exe /q | ForEach-Object { $script:said += $_; Write-Host "    $_" } }
+  elseif ($Window -eq 'PowerShell 7') { $typed = Join-Path $env:TEMP 'typed.ps1'; Set-Content -LiteralPath $typed -Value $line -Encoding ASCII; & pwsh.exe -NoProfile -File $typed | ForEach-Object { $script:said += $_; Write-Host "    $_" } }
+  else { $typed = Join-Path $env:TEMP 'typed.cmd'; Set-Content -LiteralPath $typed -Value ('@' + $line) -Encoding ASCII; & cmd.exe /d /c $typed | ForEach-Object { $script:said += $_; Write-Host "    $_" } }
   Write-Host "---- $([int] ((Get-Date) - $began).TotalSeconds) seconds"
   $script:said = $script:said -join "`n"
 }
