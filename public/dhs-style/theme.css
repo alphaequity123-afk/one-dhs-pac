@@ -166,8 +166,6 @@
     .dhs-menu .dhs-menu-title { max-width: none !important; }
     @media (max-width: 40rem) {
       main :is(p, li, a, dd, td, h2, h3, h4) { overflow-wrap: anywhere; }
-      /* The waiver comparison's narrow columns break a long word at a syllable, with a hyphen. */
-      main #next-step td { overflow-wrap: break-word; hyphens: auto; }
       main :is(audio, video, input) { max-width: 100% !important; box-sizing: border-box; }
       main .button { white-space: normal !important; max-width: 100%; }
     }
