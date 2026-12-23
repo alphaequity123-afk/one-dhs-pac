@@ -32,6 +32,10 @@ html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8
 /* On course pages the folded sections had no room inside, so their arrow sat on the border. */
 html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main :is(.pac-more, aside details) { padding-inline: 16px; }
 html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main:has([class*="rise-"]) :is(.pac-more, aside details) > summary { padding-block: 8px; }
+/* The waiver comparison on a phone: small enough that its longest words fit their column. */
+@media (max-width: 600px) {
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main #next-step table :is(th, td) { font-size: .875rem !important; }
+}
 /* A recording's controls stay inside a narrow page. */
 @media (max-width: 40rem) {
   html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main :is(audio, video) { max-width: 100%; box-sizing: border-box; }
