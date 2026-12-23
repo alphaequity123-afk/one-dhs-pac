@@ -16,8 +16,8 @@ import { allSlides, apply, fileText, findSlide, openCourse, type Change } from "
 import type { PublishedVersion, SlideStore } from "@/lib/slides/host";
 import type { SlideCourse, SlideObject } from "@/lib/slides/schema";
 import type { PageResult, Step } from "../../shared/self-check";
-import { GLOBAL, slideFileOf, type SlideKeptVersion } from "../shared/bridge";
-import { slideDesktopHost, type DesktopBridge, type LaterCalls } from "./slide-host";
+import { GLOBAL, slideFileOf, type PageBridge, type SlideKeptVersion, type SlidePublishedNow } from "../shared/bridge";
+import { slideDesktopHost } from "./slide-host";
 
 /** The name this has on the page, for the main process to call (main/main.ts). */
 export const RUN = "slideBuilderSelfCheck";
@@ -45,14 +45,12 @@ export const STEPS = [
 ] as const;
 
 class Failed extends Error {}
-/** A part of the program that is not written yet. Its step does not pass, and the steps after it are run all the same. */
-class NotThereYet extends Error {}
 function sure(value: unknown, words: string): asserts value { if (!value) throw new Failed(words); }
 const several = (count: number, one: string, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
 const sha256 = async (bytes: ArrayBuffer) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map(byte => byte.toString(16).padStart(2, "0")).join("");
 
 /** Runs the page's part of the self-check. A step that does not pass stops the ones after it, which are reported as not run. */
-export async function selfCheck(bridge: DesktopBridge): Promise<PageResult> {
+export async function selfCheck(bridge: PageBridge): Promise<PageResult> {
   const steps: Step[] = [];
   const result: PageResult = { steps };
   let stopped = false, at = 0;
@@ -60,19 +58,18 @@ export async function selfCheck(bridge: DesktopBridge): Promise<PageResult> {
     const name = STEPS[at++];
     if (stopped) { steps.push({ step: name, result: "fail", reason: "Not run, because an earlier step did not pass." }); return; }
     try { steps.push({ step: name, result: "pass", reason: await work() }); } catch (error) {
-      if (!(error instanceof NotThereYet)) stopped = true;
-      steps.push({ step: name, result: "fail", reason: error instanceof Failed ? error.message : error instanceof NotThereYet ? `Not there yet: ${error.message}` : `It stopped with: ${error instanceof Error ? error.message : String(error)}` });
+      stopped = true;
+      steps.push({ step: name, result: "fail", reason: error instanceof Failed ? error.message : `It stopped with: ${error instanceof Error ? error.message : String(error)}` });
     }
   };
 
   // What the main process answers to a publishing holds more than the screens show: each file's kind and size. It is
   // heard here on its way to the host, which is asked to publish as the Publish screen asks it.
-  let answered: Awaited<ReturnType<LaterCalls["slidePublishNow"]>> | undefined;
-  const publishNow = "slidePublishNow" in bridge ? bridge.slidePublishNow : undefined;
+  let answered: SlidePublishedNow | undefined;
   // The check shows no window, so a file of the author's own is handed over as a page's own field would hand it.
-  const hostOf = () => slideDesktopHost(publishNow ? { ...bridge, slidePublishNow: async (id, since) => answered = await publishNow(id, since) } : bridge, { adding: "field" });
+  const hostOf = () => slideDesktopHost({ ...bridge, slidePublishNow: async (id, since) => answered = await bridge.slidePublishNow(id, since) }, { adding: "field" });
   const host = hostOf();
-  let store!: SlideStore, saver!: Saver, course!: SlideCourse, view: SaveView | undefined, version!: SlideKeptVersion, published: PublishedVersion | undefined, slide = "", picture = "", bytes = new Uint8Array<ArrayBuffer>(new ArrayBuffer(0));
+  let store!: SlideStore, saver!: Saver, course!: SlideCourse, view: SaveView | undefined, version!: SlideKeptVersion, published!: PublishedVersion, slide = "", picture = "", bytes = new Uint8Array<ArrayBuffer>(new ArrayBuffer(0));
 
   // One change, made as the editor makes it. A change that is refused stops the step.
   const used = new Set<string>();
@@ -212,7 +209,6 @@ export async function selfCheck(bridge: DesktopBridge): Promise<PageResult> {
   });
 
   await step(async () => {
-    if (!publishNow) throw new NotThereYet("this copy of Slide Builder cannot publish a course.");
     const done = await store.publishing.publish();
     if (!done.ok) throw new Failed(`The course was not published. ${done.problems.join(" ")}`);
     sure(done.version.number === 1 && done.versions.length === 1, `The first published version is number ${done.version.number}, of ${done.versions.length}.`);
@@ -221,7 +217,7 @@ export async function selfCheck(bridge: DesktopBridge): Promise<PageResult> {
     const files = answered?.published ? answered.files : [];
     for (const [kind, called] of [["web", "web copy"], ["scorm", "TrainLink file"], ["course", "course file"]]) sure(files.some(file => file.kind === kind && done.folder?.files.some(shown => shown.name === file.name)), `The page was not told of the ${called}.`);
     published = done.version;
-    result.published = { folder: done.folder.where, files: files.map(({ kind, name, bytes: size }) => ({ kind: kind as "web" | "scorm" | "course", name, bytes: size })) };
+    result.published = { folder: done.folder.where, files: files.map(({ kind, name, bytes: size }) => ({ kind, name, bytes: size })) };
     return `Version 1 is kept, and its files were written into ${done.folder.where}: ${files.map(file => `${file.name} (${file.bytes} bytes)`).join(", ")}.`;
   });
 
@@ -229,7 +225,7 @@ export async function selfCheck(bridge: DesktopBridge): Promise<PageResult> {
     const before = fileText(course), again = hostOf();
     // Everything this page holds of the course is let go, and the course is opened afresh.
     const list = await again.courses.list(), opened = await again.open(course.id);
-    sure(list.ok && list.courses.length === 1 && list.courses[0].shownVersion === (published?.number ?? null), "The list of courses does not show the course as it was left.");
+    sure(list.ok && list.courses.length === 1 && list.courses[0].shownVersion === published.number, "The list of courses does not show the course as it was left.");
     if (!opened.ok) throw new Failed(`The course could not be opened again. ${opened.problems.join(" ")}`);
     const read = openCourse(opened.store.file);
     sure(read.ok && opened.store.file === before && fileText(read.course) === before, "The course opened again is not the course that was kept.");
@@ -237,7 +233,7 @@ export async function selfCheck(bridge: DesktopBridge): Promise<PageResult> {
     await readPicture(opened.store);
     const kept = await bridge.slideListVersions(course.id), out = await opened.store.publishing.versions();
     sure(kept.some(item => item.name === NAME), "The kept version was not found when the course was opened again.");
-    sure(out.versions.length === (published ? 1 : 0), "The published version was not found when the course was opened again.");
+    sure(out.versions.length === 1 && out.versions[0].number === published.number, "The published version was not found when the course was opened again.");
     return `Opened again from the disk: the same course (${several(allSlides(read.course).length, "slide")}), the same picture, ${several(kept.length, "kept version")} and ${several(out.versions.length, "published version")}.`;
   });
 
@@ -247,6 +243,6 @@ export async function selfCheck(bridge: DesktopBridge): Promise<PageResult> {
 
 // The main process asks for the run, and waits for what it gives back (main/shell.ts).
 if (typeof window !== "undefined") {
-  const page = window as unknown as Record<string, unknown>, bridge = page[GLOBAL] as DesktopBridge | undefined;
+  const page = window as unknown as Record<string, unknown>, bridge = page[GLOBAL] as PageBridge | undefined;
   page[RUN] = async (): Promise<PageResult> => bridge ? selfCheck(bridge) : { steps: [{ step: STEPS[0], result: "fail", reason: "The page was not given the application's bridge." }] };
 }

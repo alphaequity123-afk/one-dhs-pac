@@ -5,15 +5,14 @@
 import { createRoot } from "react-dom/client";
 import "@/components/slide-builder/slide-builder.css";
 import { keepInSight } from "../../renderer/in-sight";
-import { GLOBAL } from "../shared/bridge";
+import { GLOBAL, type PageBridge } from "../shared/bridge";
 import { pageControl } from "./control";
 import "./page.css";
 import { SlideProgram } from "./program";
-import type { DesktopBridge } from "./slide-host";
 import { PAGE } from "./words";
 
 const root = document.getElementById("root")!;
-const bridge = (window as unknown as Record<string, DesktopBridge | undefined>)[GLOBAL];
+const bridge = (window as unknown as Record<string, PageBridge | undefined>)[GLOBAL];
 if (bridge) {
   keepInSight();
   createRoot(root).render(<SlideProgram control={pageControl(bridge, { dialogOpen: () => document.querySelector("dialog[open]") !== null })} />);

@@ -17,6 +17,7 @@ const folder = scratch();
 const SLIDE_CALLS = [
   "slideList", "slideUnread", "slideStart", "slideOpenFile", "slideRemove", "slideRestore", "slideOpen", "slidePut", "slideAsideGet", "slideAsidePut", "slideAsideClear",
   "slideKeepVersion", "slideListVersions", "slideGetVersion", "slideRemoveVersion", "slidePublishedList", "slidePublishedGet", "slidePublish",
+  "slidePublishNow", "slideSavePackage", "slideSaveCourseFile",
   "slideAddChosen", "slideAddBegin", "slideAddChunk", "slideAddEnd", "slideAddCancel", "slideFiles", "slideFileRemove", "slideCaptions", "slideChooseSave", "slideChoosePublish",
 ] as const;
 const FOLDER_CALLS = ["writeBegin", "writeChunk", "writeEnd", "writeCancel", "where", "opened", "room", "trouble", "startEmpty", "useUsual", "useLast", "openFolder", "planMove", "move", "about", "closeReady", "closeHeld"] as const;
@@ -58,7 +59,7 @@ describe("Slide Builder's calls", () => {
     const withId: [string, (id: unknown) => unknown[]][] = [
       ["slideRemove", id => [id]], ["slideRestore", id => [id]], ["slideOpen", id => [id]], ["slidePut", id => [id, first.text, sha]], ["slideAsideGet", id => [id]], ["slideAsidePut", id => [id, first.text, sha]],
       ["slideAsideClear", id => [id]], ["slideKeepVersion", id => [id]], ["slideListVersions", id => [id]], ["slideGetVersion", id => [id, 5]], ["slideRemoveVersion", id => [id, 5]], ["slidePublishedList", id => [id]],
-      ["slidePublishedGet", id => [id, 1]], ["slidePublish", id => [id, 1, first.text]], ["slideAddChosen", id => [id]], ["slideAddBegin", id => [id, "Photo.png", 64]], ["slideFiles", id => [id]],
+      ["slidePublishedGet", id => [id, 1]], ["slidePublish", id => [id, 1, first.text]], ["slidePublishNow", id => [id, sha]], ["slideSavePackage", id => [id, 1, "web"]], ["slideSaveCourseFile", id => [id, sha]], ["slideAddChosen", id => [id]], ["slideAddBegin", id => [id, "Photo.png", 64]], ["slideFiles", id => [id]],
       ["slideFileRemove", id => [id, `${sha}.png`]], ["slideCaptions", id => [id, `${sha}.vtt`]], ["slideStart", id => [first.text, id === undefined ? "" : id]], ["slideChoosePublish", id => [{ id, title: "T" }, false]],
     ];
     for (const [name, args] of withId) for (const id of NOT_IDS) expect(await said(p[name](...args(id))), `${name} ${JSON.stringify(id)}`).toBe(NOT_UNDERSTOOD);
@@ -69,6 +70,8 @@ describe("Slide Builder's calls", () => {
       ["slideKeepVersion", [first.id, { name: 5 }]], ["slideKeepVersion", [first.id, { reason: "because" }]], ["slideKeepVersion", [first.id, { name: "x", path: "/tmp" }]],
       ["slideAddBegin", [first.id, "../Photo.png", 64]], ["slideAddBegin", [first.id, "C:\\Photo.png", 64]], ["slideAddBegin", [first.id, "Photo.png", -1]], ["slideAddBegin", [first.id, "Photo.png", 64, ["video"]]], ["slideAddChosen", [first.id, "picture"]],
       ["slideAddChunk", ["not a writer", new Uint8Array(4)]], ["slideAddEnd", [5]], ["slideFileRemove", [first.id, "../course.json"]], ["slideFileRemove", [first.id, "course.json"]], ["slideCaptions", [first.id, `../${sha}.vtt`]],
+      ["slidePublishNow", [first.id]], ["slidePublishNow", [first.id, "not a print"]], ["slidePublishNow", [first.id, 5]], ["slideSaveCourseFile", [first.id]], ["slideSaveCourseFile", [first.id, "C:\\mine.zip"]],
+      ["slideSavePackage", [first.id, 0, "web"]], ["slideSavePackage", [first.id, "1", "web"]], ["slideSavePackage", [first.id, 1, "scorm"]], ["slideSavePackage", [first.id, 1]], ["slideSavePackage", [first.id, 1, "../web"]],
       ["slideOpenFile", ["not a token"]], ["slideOpenFile", ["C:\\meeting.slide-course.zip"]], ["slideOpenFile", ["../meeting.slide-course.zip"]], ["slideOpenFile", [5]], ["slideOpenFile", [null]],
       ["slideChooseSave", ["../meeting.slides.json"]], ["slideChooseSave", ["meeting.exe"]], ["slideChooseSave", ["C:\\meeting-web.zip"]], ["slideChooseSave", ["con.vtt"]], ["slideChoosePublish", [{ id: first.id, title: "T", path: "/tmp" }, false]],
       ["writeBegin", ["/tmp/somewhere"]], ["writeChunk", ["../x", new Uint8Array(4)]], ["openFolder", ["/tmp"]], ["move", ["/tmp", "move"]],

@@ -7,7 +7,7 @@
 import { ID_PATTERN } from "../../../lib/slides/ids";
 import { isSafeName } from "../../main/names";
 import { RECORD_LIMIT, Refused } from "../../main/validate";
-import { SLIDE_FILE, type SlideFileKind, type SlideVersionReason } from "../shared/bridge";
+import { SLIDE_FILE, type SlideFileKind, type SlidePackageKind, type SlideVersionReason } from "../shared/bridge";
 
 export { chunk, flag, how, nothing, token, versionTime } from "../../main/validate";
 
@@ -24,6 +24,8 @@ export const slideId = (value: unknown): string => typeof value === "string" && 
 export const print = (value: unknown): string => typeof value === "string" && /^[a-f0-9]{64}$/.test(value) ? value : refuse();
 /** The number of a published version: 1 and up. */
 export const number = (value: unknown): number => typeof value === "number" && Number.isSafeInteger(value) && value >= 1 && value <= 999_999_999 ? value : refuse();
+/** Which of a published version's two packages. */
+export const packageKind = (value: unknown): SlidePackageKind => value === "web" || value === "scorm12" ? value : refuse();
 /** The name a kept file has in its course's folder: the SHA-256 of its bytes and an ending a slide course takes. */
 export const fileName = (value: unknown): string => typeof value === "string" && SLIDE_FILE.test(value) ? value : refuse();
 /** The kinds of file wanted: none named (every kind), or some of the four, each once. */

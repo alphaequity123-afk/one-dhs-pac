@@ -1,5 +1,5 @@
 /**
- * Publishing a slide course where there is no server: in Course Builder on a person's own computer, in a page, or in a
+ * Publishing a slide course where there is no server: in Slide Builder on a person's own computer, in a page, or in a
  * test. The website does the same work in three places (the versions handler checks and numbers a version, the store
  * keeps it, lib/slides/server/packages.ts makes each download); this is that work in one place with nothing of the
  * website in it. Whoever calls it hands over the course, the versions published before, a way to read each of the
@@ -9,7 +9,7 @@
  * compression (tests/slides-desktop-publish.test.ts): the kept version's text, the web copy and the TrainLink file
  * (SCORM 1.2). Both packages come from scripts/courses/package/slides.ts, the one packager for slide courses. It
  * gives a third file the website does not: the course file, one zip with the course and every file the author added
- * (lib/slides/course-file.ts), which opens in Course Builder again.
+ * (lib/slides/course-file.ts), which opens in Slide Builder again.
  *
  * - Nothing here needs Node, a server or a database, and nothing is fetched: every byte comes through `read` and
  *   `fixed`.
@@ -52,7 +52,7 @@ export { APPLICATIONS, type Application } from "./applications.ts";
 export const FILE_USES = {
   web: "The web copy. Unzip it and open index.html to see the course in a browser, or put its files on any web server.",
   scorm: "The TrainLink file (SCORM 1.2). Add it to a learning system such as TrainLink as it is, without unzipping it.",
-  course: "The course file. Keep it: it opens in Course Builder again at any time, with everything in the course.",
+  course: "The course file. Keep it: it opens in Slide Builder again at any time, with everything in the course.",
 } as const;
 
 /** Each zip is handed over in pieces of this many bytes (4 MB), the last one perhaps shorter. */
@@ -289,10 +289,19 @@ async function gather(items: readonly MediaItem[], own: ReadonlyMap<string, OwnF
   return { ok: true, seen, captions };
 }
 
+/** A file the course names changed or went away after it was checked, while a zip was being made. `src` is the course's name for it. */
+export class FileMoved extends Error {
+  readonly src: string;
+  constructor(src: string) {
+    super(PUBLISH_WORDS.moved(tidy(src, 120)));
+    this.src = src;
+  }
+}
+
 /**
  * Reading a file a second time, for a zip. `again` gives the file's bytes when they are the bytes the first reading
- * found, and stops the zip when they are not. `tools` are the zip's tools: the checksum `again` has just worked out
- * is handed to the writer rather than worked out twice.
+ * found, and stops the zip when they are not (FileMoved). `tools` are the zip's tools: the checksum `again` has just
+ * worked out is handed to the writer rather than worked out twice.
  */
 function reading(read: ReadFile, seen: ReadonlyMap<string, Seen>, zip: AsyncZipTools): { again(item: MediaItem): Promise<Uint8Array>; tools: AsyncZipTools } {
   let last: Uint8Array | undefined, value = 0;
@@ -301,7 +310,7 @@ function reading(read: ReadFile, seen: ReadonlyMap<string, Seen>, zip: AsyncZipT
       // Only a file the first reading passed is read again.
       const first = seen.get(item.src!), data = first ? await read(item) : undefined;
       const crc = isBytes(data) ? zip.crc32(data) >>> 0 : 0;
-      if (!isBytes(data) || !first || data.length !== first.bytes || crc !== first.crc) throw new Error(PUBLISH_WORDS.moved(tidy(item.src!, 120)));
+      if (!isBytes(data) || !first || data.length !== first.bytes || crc !== first.crc) throw new FileMoved(item.src!);
       last = data;
       value = crc;
       return data;
@@ -424,7 +433,7 @@ export type CourseFileInput = Pick<PackageInput, "file" | "read" | "zip" | "prog
 };
 
 /**
- * The course file of a course: one zip with the course and every file the author added to it, which opens in Course
+ * The course file of a course: one zip with the course and every file the author added to it, which opens in Slide
  * Builder again (lib/slides/course-file.ts). Only the author's own files are read; a file the application has is not
  * part of a course file. A course need not pass the check to be kept this way.
  *

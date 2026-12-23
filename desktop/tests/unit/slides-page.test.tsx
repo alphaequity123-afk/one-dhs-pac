@@ -6,9 +6,8 @@ import { describe, expect, it } from "vitest";
 import { fileText, newCourse } from "@/lib/slides/draft";
 import { pageControl, type Control } from "../../slides/renderer/control";
 import { LeaveDialog, ListNotes, SlideProgram, ToldDialog, TroubleScreen, WhereDialog } from "../../slides/renderer/program";
-import type { DesktopBridge } from "../../slides/renderer/slide-host";
 import { troubleWords } from "../../slides/renderer/words";
-import type { MoveOffer, Trouble } from "../../slides/shared/bridge";
+import type { MoveOffer, PageBridge, Trouble } from "../../slides/shared/bridge";
 import { scratch } from "./help";
 import { joined } from "./slides-joined";
 
@@ -23,11 +22,11 @@ const program = (options: Parameters<typeof joined>[1] & { root?: string } = {})
   return { ...joined(root, { aside: join(place, "own data"), ...options }), place, root };
 };
 /** The page's control on a joined bridge, with its courses folder looked for. */
-const open = async (program: { page: DesktopBridge }, options: Parameters<typeof pageControl>[1] = {}) => { const control = pageControl(program.page, options); await control.look(); return control; };
+const open = async (program: { page: PageBridge }, options: Parameters<typeof pageControl>[1] = {}) => { const control = pageControl(program.page, options); await control.look(); return control; };
 const course = (title: string) => { const made = newCourse(title); return { id: made.id, course: made, text: fileText(made) }; };
 const refusedBy = (words: string) => new Error(`Error invoking remote method 'slide-builder:call': Refused: ${words}`);
 /** The bridge with some of its calls answered by the test. */
-const answering = (page: DesktopBridge, answers: { [Name in keyof DesktopBridge]?: (...args: never[]) => unknown }): DesktopBridge => ({ ...page, ...answers }) as DesktopBridge;
+const answering = (page: PageBridge, answers: { [Name in keyof PageBridge]?: (...args: never[]) => unknown }): PageBridge => ({ ...page, ...answers }) as PageBridge;
 const drawn = (element: ReactElement) => renderToStaticMarkup(element);
 /** What a person reads: the page's words, with what a reader would see for each letter that stands for another. */
 const read = (html: string) => html.replace(/<[^>]*>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();

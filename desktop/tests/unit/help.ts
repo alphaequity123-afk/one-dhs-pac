@@ -5,10 +5,10 @@ import { join } from "node:path";
 import { afterAll } from "vitest";
 import { disk, type Files } from "../../main/atomic";
 
-/** A new, empty folder, removed when the test file is done. */
+/** A new, empty folder, removed when the test file is done, and with it the program's own data kept beside it (slides-joined.ts). */
 export function scratch(): () => string {
   const made: string[] = [];
-  afterAll(() => { for (const folder of made) rmSync(folder, { recursive: true, force: true }); });
+  afterAll(() => { for (const folder of made) for (const each of [folder, `${folder}-own-data`]) rmSync(each, { recursive: true, force: true }); });
   return () => { const folder = mkdtempSync(join(tmpdir(), "course-builder-test-")); made.push(folder); return folder; };
 }
 

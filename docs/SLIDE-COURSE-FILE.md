@@ -1,7 +1,7 @@
 # Slide courses: publishing without a server, and the slide course file
 
 This is the part of the slide builder's packaging that needs no website and no desktop application: code that takes a
-course and a way to read its files and gives back files to write. Course Builder on a person's own computer calls it;
+course and a way to read its files and gives back files to write. Slide Builder on a person's own computer calls it;
 so can a page or a script. The website's own packaging is unchanged and still makes its downloads the way it did.
 
 | Part | Where |
@@ -160,6 +160,22 @@ course: under its own id when no course there has it, listed or deleted, and und
 read in the main process. The files it holds are written first and the course last, so a stop part-way never leaves a
 course without its files. A course may name the player's own kit files (`SLIDE_KIT`) and no other path.
 
+`desktop/slides/main/publish.ts` publishes a course as it is kept, and saves one of a version's packages, or the
+course as a course file, where the person chooses. All of it runs in the main process, with Node's compression, so the
+packages are the website's byte for byte. It keeps to this order:
+
+1. The course kept now must be the one the page has. A course kept again from somewhere else is not published unseen.
+2. The check, the versions published before, every file the course names, and the room on the disk. Whatever stops the
+   course here, nothing has been kept or written.
+3. The version is kept in the course's own folder.
+4. The three files are written, a piece at a time, beside the places they go in `Published/<course name>/`. They take
+   those places only when all three are whole. If they cannot be written, the version is still kept, what was in the
+   folder stays, and the person is told which files are missing and what to do.
+
+Files that earlier versions left in that folder under another short name are not taken away; the person is told of
+them. A sentence that names one of the course's own files says the title the person knows it by, or the kind of file
+and the slide it is on, in place of the SHA-256 the course has for it (`desktop/slides/main/words.ts`).
+
 ## The zip reader's limits
 
 `openZip` opens the plain kind of zip that `zip.ts` writes and refuses everything else before a single file is
@@ -230,8 +246,9 @@ moment (its resident set). The process held about 100 MB before publishing began
   was opened by `openCourseFile` and every file read again (peak 361 MB).
 - **Tested ceiling:** 3,900 MB of added files for the two packages (each zip just under its 4 GB limit) and 2,000 MB
   for the course file (its limit is 2,048 MB), in files of up to 60 MB.
-- Not measured: publishing inside the desktop application, where a page uses the browser's compression and the bytes
-  cross to the main process to be written. That belongs with the wiring.
+- Slide Builder's own publishing (`desktop/slides/main/publish.ts`), run in Node on a course with four recordings of
+  50 MB: 2.8 seconds for the version and its three files (700 MB written), a peak of 268 MB, and never more than 38
+  milliseconds at a time in which the program could not answer its window. Not measured inside the program itself.
 
 ## Checking the packages
 

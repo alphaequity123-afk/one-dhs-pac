@@ -1,45 +1,30 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fileText, newCourse } from "@/lib/slides/draft";
 import { readPageResult } from "../../main/self-check";
 import { RUN, selfCheck, STEPS } from "../../slides/renderer/self-check";
-import type { DesktopBridge } from "../../slides/renderer/slide-host";
-import type { SlidePublishedVersion } from "../../slides/shared/bridge";
+import type { PageBridge } from "../../slides/shared/bridge";
 import { scratch } from "./help";
+import { programFiles } from "./slides-authored";
 import { joined, type Joined } from "./slides-joined";
 
 // "Slide Builder.exe" --self-check <folder>, the page's part (slides/renderer/self-check.ts). It is run here on a
 // folder of its own, joined to the main process's side as the program joins them, with no window and no engine.
 const folder = scratch();
+const app = programFiles(folder());
 afterEach(() => { vi.unstubAllGlobals(); });
 
 /** A courses folder with the program around it, and the page's own way of reading an address of the program. */
-function program(): Joined & { root: string; bridge: DesktopBridge } {
-  const root = folder(), at = joined(root);
+function program(): Joined & { root: string; bridge: PageBridge } {
+  const root = folder(), at = joined(root, { app });
   vi.stubGlobal("fetch", (address: string) => at.ask(address));
   return { ...at, root, bridge: at.page };
 }
 const failed = (steps: { step: string; result: string; reason: string }[]) => steps.filter(step => step.result !== "pass").map(step => `${step.step}: ${step.reason}`);
 const PUBLISHED = "The course is published", NOT_RUN = "Not run, because an earlier step did not pass.";
-/** A bridge that publishes, for as long as the main process does not: the version is really kept, and three files are named. */
-const publishing = (at: Joined, change: (answer: Record<string, unknown>) => Record<string, unknown> = answer => answer): DesktopBridge => ({
-  ...at.page,
-  slidePublishNow: async (id: string) => {
-    const kept = await at.page.slideOpen(id), answer = await at.page.slidePublish(id, 1, kept!.file);
-    if (!answer.published) throw new Error("The stand-in could not keep the version.");
-    const versions: SlidePublishedVersion[] = await at.page.slidePublishedList(id);
-    return change({
-      published: true, version: answer.version, versions, renumbered: 0, notes: [],
-      folder: { grant: "0123456789abcdef0123456789abcdef", path: join(at.place().path, "Published", "Self-check slide course") },
-      files: [
-        { kind: "web", name: "self-check-slide-course-v1-web.zip", use: "For a website.", bytes: 3000 },
-        { kind: "scorm", name: "self-check-slide-course-v1-scorm12.zip", use: "For a learning system.", bytes: 4000 },
-        { kind: "course", name: "self-check-slide-course.slide-course.zip", use: "To open it again.", bytes: 2000 },
-      ],
-    }) as never;
-  },
-});
+/** The bridge, with its answer to a publishing changed on its way to the page. */
+const publishing = (at: Joined, change: (answer: Record<string, unknown>) => Record<string, unknown>): PageBridge => ({ ...at.page, slidePublishNow: async (id, since) => change(await at.page.slidePublishNow(id, since)) as never });
 
 describe("the page's part of Slide Builder's check of itself", () => {
   it("has the name the main process calls it by, on the page the main process opens", () => {
@@ -48,12 +33,11 @@ describe("the page's part of Slide Builder's check of itself", () => {
     expect(main).toContain(`page: "self-check.html"`);
   });
 
-  it("writes a course in an empty folder, changes it, restores it and opens it again, by the program's own calls", async () => {
+  it("writes a course in an empty folder, changes it, restores it, publishes it and opens it again, by the program's own calls", async () => {
     const { bridge, root, asked, shown } = program();
     const result = await selfCheck(bridge);
     expect(result.steps.map(step => step.step)).toEqual([...STEPS]);
-    // Until the main process publishes, that one step says so and does not pass. Every other one is run all the same.
-    expect(failed(result.steps)).toEqual("slidePublishNow" in bridge ? [] : [`${PUBLISHED}: Not there yet: this copy of Slide Builder cannot publish a course.`]);
+    expect(failed(result.steps)).toEqual([]);
     for (const step of result.steps) expect(step.reason, step.step).toMatch(/\.$/);
     // It is a check with nobody at the computer: no window is asked for, and no folder is shown.
     expect([asked, shown]).toEqual([[], []]);
@@ -71,21 +55,11 @@ describe("the page's part of Slide Builder's check of itself", () => {
     // The version it was restored to, and the course as it was just before that.
     expect(readdirSync(join(place, "versions")).filter(name => name.endsWith(".json"))).toHaveLength(2);
     expect(JSON.stringify(slides)).not.toContain("changed after");
+    // The three files it was published as, each where it says and as large as it says.
+    const into = join(root, "Published", "Self-check slide course");
+    expect(result.published).toEqual({ folder: into, files: (["web", "scorm", "course"] as const).map((kind, n) => { const name = `self-check-slide-course${["-web.zip", "-scorm12.zip", ".slide-course.zip"][n]}`; return { kind, name, bytes: statSync(join(into, name)).size }; }) });
+    expect(readdirSync(into)).toHaveLength(3);
     // The main process looks at the disk with what the page gave back, and takes it as it is.
-    expect(readPageResult(result)).toEqual(result);
-  });
-
-  it("publishes as the screens do, and says where each file went", async () => {
-    const at = program(), result = await selfCheck(publishing(at));
-    expect(failed(result.steps)).toEqual([]);
-    expect(result.published).toEqual({
-      folder: join(at.root, "Published", "Self-check slide course"),
-      files: [
-        { kind: "web", name: "self-check-slide-course-v1-web.zip", bytes: 3000 },
-        { kind: "scorm", name: "self-check-slide-course-v1-scorm12.zip", bytes: 4000 },
-        { kind: "course", name: "self-check-slide-course.slide-course.zip", bytes: 2000 },
-      ],
-    });
     expect(readPageResult(result)).toEqual(result);
   });
 

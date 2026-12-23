@@ -18,36 +18,17 @@ import { newId } from "@/lib/slides/ids";
 import { importChecked, isScriptLesson, type ScriptLesson } from "@/lib/slides/import-script";
 import { SLIDE_PAGES } from "@/lib/slides/preview";
 import type { MediaItem, SlideCourse } from "@/lib/slides/schema";
-import { CHUNK, SLIDE_KEPT, slideFileOf, slideKeptAddress, type Granted, type PageBridge, type SlideListed, type SlidePublishedVersion } from "../shared/bridge";
+import { CHUNK, SLIDE_KEPT, slideFileOf, slideKeptAddress, type PageBridge } from "../shared/bridge";
 
 /** The program's name, where the builder's screens say what they are. */
 const PRODUCT = "Slide Builder";
 /** Said when a call failed and the main process gave no words for it. What the system itself said is never shown. */
 const COULD_NOT = "Slide Builder could not finish that. Try again.";
 const GONE = "This course is not kept here any more.";
-const CANNOT_PUBLISH = "Slide Builder cannot publish a course yet.";
 /** The address of a file that is not this program's to load: an empty one, so the page shows the file as missing. */
 const NOWHERE = "data:,";
 /** How many ids are tried for a new course before it is given up on. */
 const TRIES = 5;
-
-/** Publishing a course, and saving a version's package or the course itself as a file: calls of the bridge the page asks for only where they are there. */
-export type LaterCalls = {
-  /** Publishes the course as it is kept, when that is still the course `since` stands for. */
-  slidePublishNow(id: string, since: string): Promise<
-    | {
-      published: true; version: SlidePublishedVersion; versions: SlidePublishedVersion[]; renumbered: number;
-      /** The folder the version's files were written into: where it is, and the word that has it shown. */
-      folder: Granted; files: { kind: string; name: string; use: string; bytes: number }[]; notes: string[];
-    }
-    | { published: false; stage: "not-written"; problems: string[]; version: SlidePublishedVersion; versions: SlidePublishedVersion[] }
-    | { published: false; stage: string; problems: string[] }>;
-  /** Makes a version's package and writes it where the person chooses. */
-  slideSavePackage(id: string, number: number, kind: PackageKind): Promise<{ saved: true } | { saved: false; why: "canceled" } | { saved: false; why: "failed"; problem: string }>;
-  /** Saves the course as it is kept, with its files, as a course file where the person chooses. */
-  slideSaveCourseFile(id: string, since: string): Promise<{ saved: true } | { saved: false; why: "canceled" } | { saved: false; why: "failed"; problem: string }>;
-};
-export type DesktopBridge = PageBridge & Partial<LaterCalls>;
 
 export type DesktopOptions = {
   /**
@@ -144,10 +125,15 @@ function publishedVersion(value: unknown): PublishedVersion | null {
 }
 
 /** What saving a file through a window of the main process's came to. */
-function savedAs(answer: unknown): Saved {
-  if (isObject(answer) && answer.saved === true) return { saved: true };
-  if (isObject(answer) && answer.saved === false && answer.why === "canceled") return { saved: false, why: "canceled" };
-  return { saved: false, why: "failed", problem: isObject(answer) && answer.saved === false && typeof answer.problem === "string" && answer.problem ? answer.problem : COULD_NOT };
+async function savedAs(call: Promise<unknown>): Promise<Saved> {
+  try {
+    const answer = await call;
+    if (isObject(answer) && answer.saved === true) return { saved: true };
+    if (isObject(answer) && answer.saved === false && answer.why === "canceled") return { saved: false, why: "canceled" };
+    return { saved: false, why: "failed", problem: isObject(answer) && answer.saved === false && typeof answer.problem === "string" && answer.problem ? answer.problem : COULD_NOT };
+  } catch (error) {
+    return { saved: false, why: "failed", problem: said(error) };
+  }
 }
 
 const notAdded = (...problems: string[]): Added => ({ ok: false, why: "refused", problems });
@@ -166,7 +152,7 @@ type LastTry = { id: string; why: string; copy: string | null };
 /** A file of the program's own, by its address: plain names between single slashes, and nothing that climbs or leads elsewhere. */
 const OWN_FILE = /^(?:\/[A-Za-z0-9_-][A-Za-z0-9._-]*)+$/;
 
-export function slideDesktopHost(bridge: DesktopBridge, options: DesktopOptions = {}): SlideDesktopHost {
+export function slideDesktopHost(bridge: PageBridge, options: DesktopOptions = {}): SlideDesktopHost {
   const adding = options.adding ?? "window";
 
   // ---------------------------------------------------------------------------------------------------------------
@@ -358,10 +344,8 @@ export function slideDesktopHost(bridge: DesktopBridge, options: DesktopOptions 
         return { ok: false, problem: said(error) };
       }
     },
-    // The main process makes the file, with the course's own files in it. Without that the page saves the course's text.
-    ...("slideSaveCourseFile" in bridge && bridge.slideSaveCourseFile ? {
-      async saveFile(): Promise<Saved> { try { return savedAs(await bridge.slideSaveCourseFile!(id, print)); } catch (error) { return { saved: false, why: "failed", problem: said(error) }; } },
-    } : {}),
+    // The main process makes the file, with the course's own files in it.
+    saveFile: () => savedAs(bridge.slideSaveCourseFile(id, print)),
     aside: {
       async get() {
         try {
@@ -382,7 +366,6 @@ export function slideDesktopHost(bridge: DesktopBridge, options: DesktopOptions 
       },
       async publish(): Promise<Published> {
         const failed = (...problems: string[]): Published => ({ ok: false, why: "failed", problems });
-        if (!("slidePublishNow" in bridge) || !bridge.slidePublishNow) return failed(CANNOT_PUBLISH);
         try {
           const answer: unknown = await bridge.slidePublishNow(id, print);
           if (!isObject(answer)) return failed(COULD_NOT);
@@ -398,17 +381,7 @@ export function slideDesktopHost(bridge: DesktopBridge, options: DesktopOptions 
           return failed(said(error));
         }
       },
-      ...("slideSavePackage" in bridge && bridge.slideSavePackage ? {
-        packages: {
-          async save(number: number, kind: PackageKind): Promise<Saved> {
-            try {
-              return savedAs(await bridge.slideSavePackage!(id, number, kind));
-            } catch (error) {
-              return { saved: false, why: "failed", problem: said(error) };
-            }
-          },
-        },
-      } : {}),
+      packages: { save: (number: number, kind: PackageKind) => savedAs(bridge.slideSavePackage(id, number, kind)) },
     },
   });
 

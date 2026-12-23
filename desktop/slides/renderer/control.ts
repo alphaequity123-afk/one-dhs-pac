@@ -6,8 +6,8 @@
  *
  * Sentences from the main process are kept here as text, and drawn as text.
  */
-import type { BridgeEvent, FolderNote, MoveOffer, Trouble } from "../shared/bridge";
-import { said, slideDesktopHost, type DesktopBridge, type NotKept } from "./slide-host";
+import type { BridgeEvent, FolderNote, MoveOffer, PageBridge, Trouble } from "../shared/bridge";
+import { said, slideDesktopHost, type NotKept } from "./slide-host";
 import { PAGE, type Way } from "./words";
 
 export type Panel =
@@ -44,7 +44,7 @@ export type PageState = {
 export type Control = ReturnType<typeof pageControl>;
 
 /** @param options.dialogOpen Whether one of the builder's own dialogs is open: it is finished with before the menu starts a course. */
-export function pageControl(bridge: DesktopBridge, options: { dialogOpen?: () => boolean } = {}) {
+export function pageControl(bridge: PageBridge, options: { dialogOpen?: () => boolean } = {}) {
   let state: PageState = { folder: { is: "looking" }, found: "", unread: [], short: false, opening: "", panel: null, asking: null, wanted: 0 };
   const watching = new Set<() => void>();
   const set = (change: Partial<PageState>) => { state = { ...state, ...change }; for (const changed of [...watching]) changed(); };

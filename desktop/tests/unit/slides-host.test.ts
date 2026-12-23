@@ -1,23 +1,26 @@
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { crc32, deflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { createSaver, type SaveView } from "@/components/slide-builder/saver";
 import { WORDS } from "@/lib/slides/builder-words";
+import { runChecks } from "@/lib/slides/checks";
 import { fileText, newCourse, openCourse, toFile } from "@/lib/slides/draft";
 import type { OpenWork, SlideStore } from "@/lib/slides/host";
 import { courseFile } from "@/lib/slides/publish";
 import type { SlideCourse } from "@/lib/slides/schema";
+import { problemCourse } from "@/tests/fixtures/slides/check-courses";
 import { isSlideFrame } from "../../slides/main/slide-pages";
-import { pieces, said, slideDesktopHost, type DesktopBridge, type DesktopOptions, type NotKept } from "../../slides/renderer/slide-host";
-import { CHUNK, SLIDE_FILE, type SlideListed, type SlidePublishedVersion } from "../../slides/shared/bridge";
+import { pieces, said, slideDesktopHost, type DesktopOptions, type NotKept } from "../../slides/renderer/slide-host";
+import { CHUNK, SLIDE_FILE, type PageBridge, type SlideListed, type SlidePublishedVersion } from "../../slides/shared/bridge";
 import { scratch } from "./help";
+import { authored, programFiles, put, written } from "./slides-authored";
 import { joined } from "./slides-joined";
 
 // The slide builder's host in Slide Builder (slides/renderer/slide-host.ts). Most of these tests join it straight to
 // the main process's own side of the bridge, on a courses folder of their own, as the program joins them. Where a
-// test needs the bridge to fail, or to give an answer the main process does not give yet, a stand-in answers.
+// test needs the bridge to fail, or to give an answer the main process does not give, a stand-in answers.
 const folder = scratch();
 
 /** A courses folder, Slide Builder's own data folder beside it, and the page's bridge joined to the main process. */
@@ -36,7 +39,7 @@ const refusedBy = (words: string) => new Error(`Error invoking remote method 'sl
  * A stand-in for the bridge: it answers the calls it is given answers for and fails any other, and it keeps every
  * call made, in order, so a test can say exactly what the page asked of the main process.
  */
-function standIn(answers: { [Name in keyof DesktopBridge]?: (...args: never[]) => unknown } = {}) {
+function standIn(answers: { [Name in keyof PageBridge]?: (...args: never[]) => unknown } = {}) {
   const calls: { name: string; args: unknown[] }[] = [];
   let hear: ((event: { type: string }) => void) | undefined;
   const bridge = new Proxy({}, {
@@ -44,8 +47,7 @@ function standIn(answers: { [Name in keyof DesktopBridge]?: (...args: never[]) =
       : name in answers ? async (...args: unknown[]) => { calls.push({ name, args }); return (answers as Record<string, (...values: unknown[]) => unknown>)[name](...args); }
       : name === "then" ? undefined
       : async (...args: unknown[]) => { calls.push({ name, args }); throw new Error(`Error invoking remote method 'slide-builder:${name}': Error: the stand-in has no answer for ${name}`); },
-    has: (_, name: string) => name === "listen" || name in answers,
-  }) as DesktopBridge;
+  }) as PageBridge;
   return { bridge, calls, names: () => calls.map(call => call.name), say: (type: string) => hear?.({ type }) };
 }
 const listedAs = (id: string, title: string, changed = 1_800_000_000_000, published: number | null = null): SlideListed => ({ id, title, slides: 1, changed, published });
@@ -599,16 +601,53 @@ describe("Publishing", () => {
     expect(oddPackages && "save" in oddPackages && await oddPackages.save(1, "web")).toEqual({ saved: false, why: "failed", problem: "Slide Builder could not finish that. Try again." });
   });
 
-  it("where the main process cannot publish yet, says so and offers no packages: nothing is made in the page in its place", async () => {
-    const { page } = program(), host = slideDesktopHost(page), course = made("A course to publish");
-    await page.slideStart(course.text);
+  it("joined to the main process, publishes the course with its files, and saves a version's package again where the person chooses", async () => {
+    const { page, place, root, answers, asked, shown } = program({ app: programFiles(folder()) }), host = slideDesktopHost(page), course = authored();
+    answers.courseFile = put(place, "course.slide-course.zip", await written(course));
+    expect((await host.courses.openFile!()).ok).toBe(true);
     const opened = await host.open(course.id);
     if (!opened.ok) throw new Error(opened.problems.join(" "));
-    // The bridge as the main process answers it today.
-    if ("slidePublishNow" in page) return;
-    expect(await opened.store.publishing.publish()).toEqual({ ok: false, why: "failed", problems: ["Slide Builder cannot publish a course yet."] });
-    expect(opened.store.publishing.packages).toBeUndefined();
-    expect(await page.slidePublishedList(course.id)).toEqual([]);
+    const { publishing } = opened.store, done = await publishing.publish();
+    if (!done.ok || !done.folder) throw new Error("the course was not published into a folder");
+    expect(done).toMatchObject({ version: { number: 1, title: course.title, slug: course.slug, slides: 2 }, versions: [{ number: 1 }], renumbered: 0 });
+    expect(done.notes).toBeUndefined();
+    // Where the page is told the files are is where they are: those three, each with what it is for.
+    const { where, files } = done.folder;
+    expect(where).toBe(join(root, "Published", course.title));
+    expect(readdirSync(where).sort()).toEqual(files.map(file => file.name).sort());
+    for (const file of files) expect(file.use, file.name).toMatch(/^The (web copy|TrainLink file \(SCORM 1\.2\)|course file)\. /);
+    expect(await done.folder.open()).toEqual({ ok: true });
+    expect(shown).toEqual([where]);
+    expect(await publishing.versions()).toMatchObject({ versions: [{ number: 1 }], shown: null });
+    const list = await host.courses.list();
+    expect(list.ok && list.courses).toMatchObject([{ id: course.id, shownVersion: 1 }]);
+    // Each package of that version can be had again: the bytes Publish wrote.
+    if (!publishing.packages || !("save" in publishing.packages)) throw new Error("the host offers no packages to save");
+    for (const [kind, name] of [["web", `${course.slug}-web.zip`], ["scorm12", `${course.slug}-scorm12.zip`]] as const) {
+      answers.save = join(place, `saved again ${name}`);
+      expect(await publishing.packages.save(1, kind)).toEqual({ saved: true });
+      expect(readFileSync(answers.save).equals(readFileSync(join(where, name))), name).toBe(true);
+    }
+    answers.save = undefined;
+    expect(await publishing.packages.save(1, "web")).toEqual({ saved: false, why: "canceled" });
+    expect(await publishing.packages.save(7, "web")).toEqual({ saved: false, why: "failed", problem: "Version 7 of this course is not here, or cannot be read." });
+    expect(asked).toEqual(["open a course file", `save ${course.slug}-web.zip`, `save ${course.slug}-scorm12.zip`, `save ${course.slug}-web.zip`]);
+  });
+
+  it("joined to the main process, says what stops a course, and publishes no course kept again from somewhere else", async () => {
+    const { page, root } = program({ app: programFiles(folder()) }), host = slideDesktopHost(page), course = problemCourse();
+    await page.slideStart(fileText(course));
+    const opened = await host.open(course.id);
+    if (!opened.ok) throw new Error(opened.problems.join(" "));
+    // The screen's own check finds the same before the button is pressed: here it is the main process that says it.
+    const stops = runChecks(course).filter(item => item.stops).map(item => `${item.where}: ${item.words}`);
+    expect(stops.length).toBeGreaterThan(1);
+    expect(await opened.store.publishing.publish()).toEqual({ ok: false, why: "failed", problems: stops });
+    const kept = await page.slideOpen(course.id);
+    expect(await page.slidePut(course.id, fileText(renamed(course, "Kept from another window")), kept!.print)).toMatchObject({ kept: true });
+    expect(await opened.store.publishing.publish()).toMatchObject({ ok: false, why: "not-kept", problems: [expect.stringContaining("has changed since it was opened here, so nothing was published")] });
+    expect(await opened.store.publishing.versions()).toEqual({ versions: [], shown: null });
+    expect(readdirSync(root)).toEqual(["Slide courses"]);
   });
 });
 
@@ -639,7 +678,7 @@ describe("Opening a course file", () => {
     }
   });
 
-  it("the open course is saved as a course file, with its files, by the main process where it can: the page makes no zip", async () => {
+  it("the open course is saved as a course file, with its files, by the main process: the page makes no zip", async () => {
     const answers: unknown[] = [{ saved: true }, { saved: false, why: "canceled" }, { saved: false, why: "failed", problem: "A file this course names is not there: photo.webp." }, { saved: "yes" }];
     const { store, course, calls } = await openOn({ slideSaveCourseFile: async () => answers.shift() });
     expect(await store.saveFile!()).toEqual({ saved: true });
@@ -647,8 +686,27 @@ describe("Opening a course file", () => {
     expect(await store.saveFile!()).toEqual({ saved: false, why: "failed", problem: "A file this course names is not there: photo.webp." });
     expect(await store.saveFile!()).toEqual({ saved: false, why: "failed", problem: "Slide Builder could not finish that. Try again." });
     expect(calls.map(call => [call.name, ...call.args])).toEqual(Array(4).fill(["slideSaveCourseFile", course.id, "print-1"]));
-    // Where it cannot yet, the course's text is saved through the usual Save window.
-    expect((await openOn({})).store.saveFile).toBeUndefined();
+    const failing = await openOn({ slideSaveCourseFile: async () => { throw refusedBy("The courses folder, or a file in it, is no longer where it was."); } });
+    expect(await failing.store.saveFile!()).toEqual({ saved: false, why: "failed", problem: "The courses folder, or a file in it, is no longer where it was." });
+  });
+
+  it("joined to the main process, a course saved as a course file opens again as the same course with its files", async () => {
+    const { page, place, answers, asked } = program({ app: programFiles(folder()) }), host = slideDesktopHost(page), course = authored();
+    answers.courseFile = put(place, "course.slide-course.zip", await written(course));
+    await host.courses.openFile!();
+    const opened = await host.open(course.id);
+    if (!opened.ok) throw new Error(opened.problems.join(" "));
+    const path = answers.save = join(place, "saved by the person.slide-course.zip");
+    expect(await opened.store.saveFile!()).toEqual({ saved: true });
+    expect(asked).toEqual(["open a course file", `save ${course.slug}.slide-course.zip`]);
+    answers.courseFile = path;
+    const again = await host.courses.openFile!();
+    expect(again).toMatchObject({ ok: true, course: { title: course.title } });
+    expect(again.ok && again.notes).toBeUndefined();
+    // It is a second course, with a copy of every file of the first.
+    if (!again.ok) return;
+    expect(again.course.id).not.toBe(course.id);
+    expect((await page.slideFiles(again.course.id)).map(file => file.src).sort()).toEqual((await page.slideFiles(course.id)).map(file => file.src).sort());
   });
 
   it("a file that is refused is said so with the main process's sentence, as it is", async () => {

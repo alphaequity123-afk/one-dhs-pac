@@ -75,6 +75,30 @@ export type SlideKeptVersion = { time: number; title: string; slides: number; na
 export type SlidePublishedVersion = { number: number; time: number; title: string; slug: string; slides: number };
 /** "number": that number is not the next one (`next` is). "gone": no such course is kept here. Nothing was kept in either case. */
 export type SlidePublishedAnswer = { published: true; version: SlidePublishedVersion } | { published: false; why: "number"; next: number } | { published: false; why: "gone" };
+/** A file Publish wrote: which of the three it is, its name in the folder, a sentence that says what it is for, and its size. */
+export type SlidePublishedFile = { kind: "web" | "scorm" | "course"; name: string; use: string; bytes: number };
+/**
+ * What became of publishing a course. Published, `version` is kept, `versions` are all of them, newest first,
+ * `renumbered` is how many slides were given a new number so that no earlier slide's is used twice, `folder` is where
+ * the files are (openFolder shows it, by its grant) and `notes` are sentences for the person, or none.
+ *
+ * Otherwise `problems` are lines for the person, and `stage` is what stopped it. Nothing was kept or written for:
+ * - "changed": the kept course is no longer the one `since` stands for; "gone": no such course is kept here;
+ * - "check": the check stops it, in its own words; "format": it is not a whole slide course;
+ * - "files": a file it names is not there, is not the one that was added, or cannot be in a package;
+ * - "earlier": a version published before cannot be read, so the slides' numbers cannot be kept.
+ * For "not-written" the version is kept, and its files could not all be written: the lines say which, why and what to do.
+ *
+ * Any line can quote the course, which may be a stranger's: show them as text, never as markup.
+ */
+export type SlidePublishedNow =
+  | { published: true; version: SlidePublishedVersion; versions: SlidePublishedVersion[]; renumbered: number; folder: Granted; files: SlidePublishedFile[]; notes: string[] }
+  | { published: false; stage: "changed" | "gone" | "check" | "format" | "files" | "earlier"; problems: string[] }
+  | { published: false; stage: "not-written"; problems: string[]; version: SlidePublishedVersion; versions: SlidePublishedVersion[] };
+/** A published version's two packages: the web copy, and the SCORM 1.2 file for a learning system. */
+export type SlidePackageKind = "web" | "scorm12";
+/** What became of saving a file where the person chooses. `problem` is a sentence, or a few, to show as text. */
+export type SlideSaved = { saved: true } | { saved: false; why: "canceled" } | { saved: false; why: "failed"; problem: string };
 
 /**
  * Why the courses folder was not opened, as Course Builder's own trouble says it, with one more kind and the reason in
@@ -143,6 +167,15 @@ export interface Bridge {
    * latest, or 1. The number is taken in the course's own turn, so two publishes never share one.
    */
   slidePublish(id: string, number: number, file: string): Promise<SlidePublishedAnswer>;
+  /**
+   * Publishes the course as it is kept now, all of it in the main process: runs the check, keeps the course as its
+   * next version, and writes that version's web copy, TrainLink file and course file into the course's folder under
+   * Published. `since` is the `print` the page last had for the course: a course kept again from somewhere else is
+   * not published unseen.
+   */
+  slidePublishNow(id: string, since: string): Promise<SlidePublishedNow>;
+  /** Shows the system's Save window, makes one of a published version's packages again and writes it in the place chosen. */
+  slideSavePackage(id: string, number: number, kind: SlidePackageKind): Promise<SlideSaved>;
   // A slide course's own files. The main process reads each one, checks what it really holds, and names it by its bytes.
   /**
    * Shows the system's Open window, offering the kinds wanted (every kind when none is named), and copies the chosen
@@ -169,6 +202,12 @@ export interface Bridge {
   /** The text of a captions file the course keeps (at most 1 MB), by its name in the folder. Null when it is not there. */
   slideCaptions(id: string, file: string): Promise<string | null>;
   // Files that leave the courses folder.
+  /**
+   * Shows the system's Save window, and writes the course as it is kept now, with every file added to it, as a slide
+   * course file (.slide-course.zip) in the place chosen. The course need not pass the check. `since` is as in
+   * slidePublishNow.
+   */
+  slideSaveCourseFile(id: string, since: string): Promise<SlideSaved>;
   /**
    * Shows the system's Save window for a file a slide course gives: a course file (.slides.json or
    * .slide-course.zip), captions (.vtt) or a package (-web.zip, -scorm12.zip). The grant is written through
@@ -222,6 +261,7 @@ export interface Bridge {
 export const CALLS = [
   "slideList", "slideUnread", "slideStart", "slideOpenFile", "slideRemove", "slideRestore", "slideOpen", "slidePut", "slideAsideGet", "slideAsidePut", "slideAsideClear",
   "slideKeepVersion", "slideListVersions", "slideGetVersion", "slideRemoveVersion", "slidePublishedList", "slidePublishedGet", "slidePublish",
+  "slidePublishNow", "slideSavePackage", "slideSaveCourseFile",
   "slideAddChosen", "slideAddBegin", "slideAddChunk", "slideAddEnd", "slideAddCancel", "slideFiles", "slideFileRemove", "slideCaptions", "slideChooseSave", "slideChoosePublish",
   "writeBegin", "writeChunk", "writeEnd", "writeCancel",
   "where", "opened", "room", "trouble", "startEmpty", "useUsual", "useLast", "openFolder", "planMove", "move", "about", "closeReady", "closeHeld",

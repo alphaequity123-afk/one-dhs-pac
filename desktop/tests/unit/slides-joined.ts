@@ -14,7 +14,7 @@ import { CALLS, CHANNEL, type BridgeEvent, type PageBridge } from "../../slides/
 
 export type Joined = ReturnType<typeof joined>;
 
-export function joined(root: string, options: { windows?: Partial<Windows>; fs?: Files; app?: string; own?: string[]; aside?: string; last?: string; usual?: string; apart?: Apart; limits?: Limits } = {}) {
+export function joined(root: string, options: { windows?: Partial<Windows>; fs?: Files; app?: string; own?: string[]; aside?: string; last?: string; usual?: string; apart?: Apart; limits?: Limits; most?: number; waits?: number[] } = {}) {
   const usual = options.usual ?? root;
   let place = { path: root, usual: root === usual }, last = options.last, closed = 0, held = 0;
   const shown: string[] = [], asked: string[] = [];
@@ -30,7 +30,8 @@ export function joined(root: string, options: { windows?: Partial<Windows>; fs?:
   /** Course files chosen from the menu, by the word the page is told: each is handed over once, as the program does it. */
   const chosen = new Map<string, { path: string; name: string }>();
   const deps: Deps = {
-    windows, fs: options.fs, limits: options.limits,
+    windows, fs: options.fs, limits: options.limits, most: options.most, waits: options.waits,
+    app: options.app ?? join(root, "no-program-files"),
     chosen: token => { const found = chosen.get(token); chosen.delete(token); return found; },
     place: () => place,
     setPlace: async path => { place = { path, usual: path === usual }; },
