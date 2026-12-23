@@ -1,0 +1,157 @@
+/**
+ * The pattern every slide course follows (program owner, December 23, 2026): one or two ideas on a slide, in few words;
+ * a work situation and a short practice in every part; and a Resources page at the end.
+ *
+ * What a slide does not show is behind its "Learn more" button, whole and as written, so nothing the page course said is
+ * lost and nobody needs a recording to reach it. `SlideCourse.finish` still stops when a word of it is nowhere.
+ */
+import * as c from "../toolkit/compose.mjs";
+import { RIGHT, W, X } from "../toolkit/compose.mjs";
+import { box, setHeight, STAGE, textWidth } from "../toolkit/kit.mjs";
+import { link, sentences, set, SlideCourse } from "./course-kit.mjs";
+import { viewOf } from "../toolkit/photos.mjs";
+
+const SIZE = 28, PANEL = box(16, 120, 1248, 584), INSIDE = 1184, NEXT = 68;
+const altFor = (p, w, h) => (viewOf(p, w, h).shown >= 0.9 ? undefined : ["A meeting room.", "A person at work.", "Two people at work together.", "Three people at work together."][viewOf(p, w, h).people] ?? "People at work together.");
+const wide = (label, size = 28) => Math.max(220, Math.ceil(textWidth(set(label), size, 700)) + 96);
+const head = text => ({ style: "body", runs: [{ text: set(text), strong: true }] });
+const plain = text => ({ style: "body", runs: [{ text: set(text) }] });
+const wordsOf = list => list.map(p => p.runs.map(run => run.text).join("")).join("\n\n");
+
+/** Texts on as many pages as they need at a size that reads well. A page breaks between paragraphs, or between sentences in a long one. */
+function pagesOf(parts) {
+  const room = more => PANEL.h - 100 - (more ? NEXT + 32 : 24);
+  const pages = [];
+  let page = [];
+  const fits = (list, more) => setHeight(list, SIZE, INSIDE) <= room(more);
+  const flush = () => { if (page.length) pages.push(page); page = []; };
+  parts.forEach(({ title, texts }, n) => {
+    const lead = title && parts.length > 1 ? [head(title)] : [];
+    // A new part starts on the page before it only when a good piece of it fits there.
+    texts.forEach((text, i) => {
+      const add = i === 0 ? [...lead, plain(text)] : [plain(text)];
+      if (fits([...page, ...add], true)) { page.push(...add); return; }
+      if (i === 0 && n) flush();
+      if (page.length && fits(add, true)) { flush(); page.push(...add); return; }
+      if (i === 0) page.push(...lead);
+      let run = "";
+      for (const sentence of sentences(text)) {
+        const next = run ? `${run} ${sentence}` : sentence;
+        if (fits([...page, plain(next)], true)) { run = next; continue; }
+        if (run) page.push(plain(run));
+        flush();
+        run = sentence;
+      }
+      if (run) page.push(plain(run));
+    });
+  });
+  flush();
+  return pages;
+}
+
+export class LessonCourse extends SlideCourse {
+  /** Panels with `parts` on them, one after the other. Returns the first one's id. */
+  layers(d, heading, parts) {
+    const pages = pagesOf(parts), made = [];
+    let then;
+    for (let i = pages.length - 1; i >= 0; i--) {
+      const name = pages.length > 1 ? `${heading} (${i + 1} of ${pages.length})` : heading, onward = then;
+      const panel = d.panel(set(name), set(name), PANEL, () => {
+        d.text("Words", box(PANEL.x + 32, PANEL.y + 88, INSIDE, PANEL.h - 100 - (onward ? NEXT + 32 : 24)), pages[i], { size: SIZE });
+        // Each button says where it goes, so no two on a slide read alike.
+        const label = `${heading}, page ${i + 2}`, w = wide(label, 28);
+        if (onward) d.button("Next page", box(PANEL.x + PANEL.w - 32 - w, PANEL.y + PANEL.h - NEXT - 24, w, NEXT), set(label), onward, "primary");
+      });
+      panel.narration = { script: wordsOf(pages[i]) };
+      then = [{ do: "show-panel", panel: panel.id }];
+      made.unshift(panel);
+    }
+    // The panels stand in the file in the order they are read.
+    d.panels.splice(d.panels.length - made.length, made.length, ...made);
+    return made[0].id;
+  }
+  more(d, at, heading, parts, style = "secondary") {
+    if (parts?.length) d.button("Learn more", box(at.x, at.y, 220, 68), "Learn more", [{ do: "show-panel", panel: this.layers(d, heading, parts) }], style);
+  }
+
+  /**
+   * One idea, or two. `lines`: what the slide shows. `parts`: { title, texts } for "Learn more".
+   * `as`: "photo" beside a photograph, "pair" two fields, "big" one line on navy, "over" the ideas one above the other.
+   */
+  idea(title, { say, lines, parts, as, pictures }) {
+    const turn = this.turn++, items = set(lines), way = as ?? (lines.length === 1 ? ["photo", "big"][turn % 2] : ["photo", "pair", "photo", "over"][turn % 4]);
+    const foot = 588;
+    const strip = d => { d.field("Foot", box(0, foot, STAGE.w, STAGE.h - foot), "white"); this.more(d, { x: X, y: foot + 32 }, title, parts, "primary"); };
+    const photo = (w, side) => (d, s, p) => {
+      const top = c.open(d, s, { design: "words-on-navy" }), h = STAGE.h - top, x = side === "left" ? 0 : STAGE.w - w;
+      if (!p) throw new Error("no picture");
+      const show = () => c.photo(d, box(side === "left" ? w : 0, top, STAGE.w - w, h), p, { alt: altFor(p, STAGE.w - w, h) });
+      if (side === "right") show();
+      d.field("Field", box(x, top, w, h), "navy");
+      const left = side === "left" ? X : x + 56;
+      d.words("Words", { x: left, y: top + 24, w: w - X - 56, h: h - 48 - (parts?.length ? 104 : 0) }, items, { on: "navy", ruled: true, ladder: [52, 48, 44, 40, 38, 36, 34, 32], role: "body" });
+      this.more(d, { x: left, y: STAGE.h - 108 }, title, parts);
+      if (side === "left") show();
+    };
+    const pair = (d, s) => {
+      c.thoughts(d, items.map((words, i) => ({ fill: i ? "light" : "navy", words })), c.open(d, s, { design: "two-halves" }), { foot, ladder: [52, 48, 44, 40, 38, 36, 34, 32] });
+      strip(d);
+    };
+    const over = (d, s) => {
+      c.stacked(d, items.map((words, i) => ({ fill: ["navy", "blue", "light", "navy"][i], words, bold: true })), c.open(d, s), { foot, ladder: [52, 48, 44, 40, 38, 36, 34, 32] });
+      strip(d);
+    };
+    const big = (d, s) => {
+      const top = c.open(d, s, { background: "navy" });
+      const [first, ...rest] = items, under = rest.length ? 96 : 0;
+      d.words("Statement", { x: X, y: top + 40, w: W, h: STAGE.h - top - 40 - under - 148 }, first, { on: "navy", bold: true, ladder: [96, 88, 80, 72, 64, 56, 52, 48], valign: "middle", role: "body" });
+      if (rest.length) d.words("Line 2", { x: X, y: STAGE.h - 132 - under, w: W, h: under }, rest, { on: "navy", ladder: [40, 36, 34, 32], role: "second" });
+      this.more(d, { x: X, y: STAGE.h - 108 }, title, parts);
+    };
+    const side = turn % 3 === 1 ? "right" : "left", photos = [photo(600, side), photo(700, side)];
+    const ways = { photo: [...photos, items.length > 1 ? over : big], pair: [pair, over], over: [over, ...photos], big: [big, ...photos] }[way];
+    return this.slide(title, say ?? lines, ways, { pictures: this.photos(pictures) });
+  }
+
+  /** Up to eight things to open, each with its own words: a person reads the ones they want. `items`: [label, parts]. */
+  explore(title, line, items, say = line) {
+    this.slide(title, [say].flat(), (d, s) => {
+      const top = c.open(d, s, { background: "navy" }), cols = items.length > 4 ? 2 : 1, rows = Math.ceil(items.length / cols);
+      const first = top + 128, h = Math.min(96, Math.floor((STAGE.h - first - 40 - 20 * (rows - 1)) / rows)), w = cols === 2 ? 548 : W;
+      d.words("What to do", { x: X, y: top + 32, w: W, h: 84 }, set(line), { on: "navy", ladder: [36, 34, 32, 30, 28], role: "body" });
+      // Drawn down the columns' rows, so the buttons are read in the order they stand.
+      items.forEach(([label, parts], i) => d.button(`Open ${set(label)}`, box(X + (i % cols) * (548 + 24), first + Math.floor(i / cols) * (h + 20), w, h), set(label), [{ do: "show-panel", panel: this.layers(d, label, parts) }], "primary"));
+    });
+  }
+
+  /** A work situation, on its own slide, before its question. */
+  situation(title, text, lines = [text]) { return this.idea(title, { say: text, lines, as: "photo" }); }
+
+  /**
+   * The Resources page: working links and files. `rows`: { label, note, href } or { label, note, files: [[button, download id]] }.
+   * An address that starts with "/" opens in the application, and in a package at the application's public address.
+   */
+  resources(title, rows, { size = 4 } = {}) {
+    const first = this.next();
+    for (let i = 0; i < rows.length; i += size) {
+      const some = rows.slice(i, i + size), name = rows.length > size ? `${title} (${i / size + 1} of ${Math.ceil(rows.length / size)})` : title;
+      this.slide(name, some.map(row => `${row.label}. ${row.note}`), (d, s) => {
+        const top = c.open(d, s), h = Math.floor((STAGE.h - top) / Math.max(3, some.length));
+        some.forEach((row, k) => {
+          const fill = k % 2 ? "white" : "light", y = top + k * h, last = k === some.length - 1 && some.length >= 3;
+          if (fill === "light") d.field(`Row ${k + 1}`, box(0, y, STAGE.w, last ? STAGE.h - y : h), fill);
+          const buttons = row.files ?? [], room = buttons.reduce((sum, [label]) => sum + wide(label) + 20, 0);
+          d.words(`Resource ${k + 1}`, { x: X, y: y + 24, w: W - room, h: h - 48 }, [row.href ? link(set(row.label), row.href) : head(row.label), plain(row.note)], { on: fill, ladder: [34, 32, 30, 28], valign: "middle", role: k === 0 ? "body" : undefined });
+          let x = RIGHT - room + 20;
+          for (const [label, file] of buttons) { d.button(`${row.label}: ${label}`, box(x, y + Math.round((h - 68) / 2), wide(label), 68), label, [{ do: "download", file }], "primary"); x += wide(label) + 20; }
+        });
+      });
+    }
+    return first;
+  }
+  /** A file learners can take away. */
+  file(id, title, src, type, bytes) {
+    this.files = [...(this.files ?? []), { id: `${id}doc`, kind: "document", src, type, bytes, title }];
+    this.downloads.push({ id, title, media: `${id}doc` });
+  }
+}

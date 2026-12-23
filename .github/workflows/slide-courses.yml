@@ -6,7 +6,7 @@ name: Slide courses
 on:
   push:
     branches: ["claude/lean-elearning-*"]
-  workflow_dispatch:
+  workflow_dispatch: # walks every course
 
 permissions:
   contents: read
@@ -23,8 +23,19 @@ jobs:
       list: ${{ steps.list.outputs.list }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # A push walks the courses whose files it changed, or every course when the player or its style changed.
       - id: list
-        run: echo "list=$(jq -c . docs/slide-courses/order.json)" >> "$GITHUB_OUTPUT"
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          list=$(jq -c . docs/slide-courses/order.json)
+          if [ "$GITHUB_EVENT_NAME" = push ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null && git diff --quiet "$BEFORE" HEAD -- browser/slide-player public/slide-player lib/slides app/learn/slides; then
+            changed=$(git diff --name-only "$BEFORE" HEAD -- docs/slide-courses | sed -n 's|.*/\(.*\)\.slides\.json$|\1|p' | jq -R . | jq -sc .)
+            list=$(jq -c --argjson changed "$changed" 'map(select(. as $c | $changed | index($c)))' docs/slide-courses/order.json)
+          fi
+          echo "list=$list" >> "$GITHUB_OUTPUT"
   build:
     strategy:
       fail-fast: false
@@ -53,6 +64,7 @@ jobs:
           compression-level: 1
   walk:
     needs: [courses, build]
+    if: needs.courses.outputs.list != '[]'
     strategy:
       fail-fast: false
       matrix:

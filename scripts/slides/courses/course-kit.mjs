@@ -266,6 +266,8 @@ export class SlideCourse {
           try { draw(d, { title: spec.title }, picture); break drawing; } catch (e) { error = e; if (/too|fit|long/i.test(e.message) && !/photograph|head|people/i.test(e.message)) break; }
         }
         if (error) { failures.push(`lesson ${l + 1} slide ${i + 1} "${spec.title}": ${error.message.split("\n")[0]}`); return null; }
+        // A button may name a slide that was not drawn yet when it was written.
+        for (const object of [d, ...d.panels].flatMap(holder => holder.objects)) for (const rule of object.when ?? []) for (const act of rule.then) if (this.aim?.[act.slide]) act.slide = this.aim[act.slide];
         const shown = d.objects.find(o => o.kind === "picture")?.media;
         before = shown ?? before;
         if (shown) { times.set(shown, (times.get(shown) ?? 0) + 1); used.set(shown, picture); }
@@ -284,6 +286,7 @@ export class SlideCourse {
     }));
     if (failures.length) throw new Error(`${failures.length} slides cannot be drawn:\n  ${failures.join("\n  ")}`);
     media.unshift(...[...used.values()].map(({ id, src, width, height, alt }) => ({ id, kind: "picture", src, type: "image/webp", bytes: statSync(join(root, "public", src)).size, width, height, alt })));
+    media.push(...(this.files ?? []));
     const cover = sections[0].slides[0].objects.find(o => o.kind === "picture");
     const file = { format: "slide-course", version: 1, course: {
       id: this.id, slug: this.slug, title: set(this.title), summary: set(this.summary), minutes, language: this.language,
@@ -295,7 +298,7 @@ export class SlideCourse {
     writeFileSync(path, `${JSON.stringify(file, null, 1)}\n`);
 
     const slides = sections.flatMap(section => section.slides);
-    const said = tidy(slides.flatMap(s => [s.title, s.narration.script, ...s.panels.map(panel => panel.narration?.script ?? ""), ...s.objects.flatMap(o => o.paragraphs?.map(p => p.runs.map(run => run.text).join("")) ?? []), ...s.objects.flatMap(o => (o.kind === "question" ? (o.question.choices?.map(choice => choice.feedback ?? "") ?? o.question.items.map(item => item.text)) : []))]).join(" "));
+    const said = tidy(slides.flatMap(s => [s.title, s.narration.script, ...s.panels.map(panel => panel.narration?.script ?? ""), ...s.panels.map(panel => panel.heading), ...s.objects.map(o => o.label ?? ""), ...s.objects.flatMap(o => o.paragraphs?.map(p => p.runs.map(run => run.text).join("")) ?? []), ...s.objects.flatMap(o => (o.kind === "question" ? (o.question.choices?.map(choice => choice.feedback ?? "") ?? o.question.items.map(item => item.text)) : []))]).join(" "));
     const missing = expected.filter(text => !said.includes(tidy(set(text))));
     const found = runChecks(file.course), kinds = {};
     for (const item of found) kinds[item.kind] = (kinds[item.kind] ?? 0) + 1;

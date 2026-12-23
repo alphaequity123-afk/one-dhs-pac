@@ -41,7 +41,7 @@ async function walk(name, viewport, each) {
     await page.waitForFunction(() => [...document.images].every(image => image.complete), null, { timeout: 8000 }).catch(() => found.push(`${name}: slide ${n + 1}: a picture did not load`));
     // Loaded is not yet drawn: a large picture is decoded first, and a slide without it would look empty on the sheet.
     await page.evaluate(async () => { await Promise.all([...document.images].map(image => image.decode().catch(() => {}))); await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))); });
-    for (const problem of await page.evaluate(() => {
+    const problems = () => page.evaluate(() => {
       const out = [];
       if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`the page slides sideways (${document.documentElement.scrollWidth} in ${innerWidth})`);
       for (const image of document.images) if (image.complete && !image.naturalWidth) out.push(`a picture is broken: ${image.getAttribute("src")}`);
@@ -68,10 +68,25 @@ async function walk(name, viewport, each) {
         if (past > 4) out.push(`words run past their box by ${Math.round(past)}: ${box.textContent.trim().slice(0, 60)}`);
       }
       return out;
-    })) {
+    });
+    for (const problem of await problems()) {
       found.push(`${name}: slide ${n + 1} "${slide.title}": ${problem}`);
       // A finding is kept with its picture, so a person can judge it.
       if (name === "phone") writeFileSync(join(folder, `${slug}-phone-${n + 1}.jpg`), await page.screenshot({ type: "jpeg", quality: 70, fullPage: true }));
+    }
+    // Every panel a button opens, page by page, on the wide screen.
+    if (name === "wide") for (const button of slide.objects.filter(object => object.kind === "button")) {
+      let opens = button;
+      while (opens) {
+        const id = opens.when.flatMap(rule => rule.then).find(act => act.do === "show-panel")?.panel, panel = slide.panels.find(entry => entry.id === id);
+        if (!panel) break;
+        await page.evaluate(of => { const at = document.querySelector(`[data-object="${of}"]`); (at.matches("button") ? at : at.querySelector("button")).click(); }, opens.id);
+        await page.locator(`.panel[data-panel="${id}"]`).waitFor({ state: "visible" }).catch(() => found.push(`${name}: slide ${n + 1} "${slide.title}": "${panel.name}" does not open`));
+        for (const problem of await problems()) found.push(`${name}: slide ${n + 1} "${slide.title}", "${panel.name}": ${problem}`);
+        panels.push(await page.locator(".stage").screenshot({ type: "jpeg", quality: 55 }));
+        opens = panel.objects.find(object => object.kind === "button" && object.when.some(rule => rule.then.some(act => act.do === "show-panel")));
+      }
+      await page.keyboard.press("Escape");
     }
     await each?.(page, n);
     await press(["next"]);
@@ -80,19 +95,26 @@ async function walk(name, viewport, each) {
   await context.close();
 }
 
-const shots = [];
+const shots = [], panels = [];
 await walk("wide", { width: 1366, height: 900 }, async (page, n) => { shots[n] = await page.locator(".stage").screenshot({ type: "jpeg", quality: 60 }); });
 const sheet = await browser.newPage({ viewport: { width: 1600, height: 1200 } });
-for (let from = 0; from < shots.length; from += 20) {
-  await sheet.setContent(`<style>body{margin:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font:14px Arial}img{width:100%;display:block}</style>${shots.slice(from, from + 20).map((shot, i) => `<div>${from + i + 1}<img src="data:image/jpeg;base64,${shot.toString("base64")}"></div>`).join("")}`);
-  await sheet.screenshot({ path: join(folder, `${slug}-${String(from / 20 + 1).padStart(2, "0")}.jpg`), type: "jpeg", quality: 62, fullPage: true });
+for (const [kind, shown] of [["", shots], ["-panels", panels]]) for (let from = 0; from < shown.length; from += 20) {
+  await sheet.setContent(`<style>body{margin:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font:14px Arial}img{width:100%;display:block}</style>${shown.slice(from, from + 20).map((shot, i) => `<div>${from + i + 1}<img src="data:image/jpeg;base64,${shot.toString("base64")}"></div>`).join("")}`);
+  await sheet.screenshot({ path: join(folder, `${slug}${kind}-${String(from / 20 + 1).padStart(2, "0")}.jpg`), type: "jpeg", quality: 62, fullPage: true });
 }
 let phone;
 await walk("phone", { width: 390, height: 844 }, async (page, n) => { if (n === 3) phone = await page.screenshot({ type: "jpeg", quality: 70, fullPage: true }); });
 if (phone) writeFileSync(join(folder, `${slug}-phone.jpg`), phone);
 await browser.close();
+// Every address in the course answers. A site outside the application may turn a robot away, so only "not there" counts.
+const addresses = [...new Set(JSON.stringify(course).match(/(?<="href":")[^"]+/g) ?? [])], answers = [];
+await Promise.all(addresses.map(async href => {
+  const inside = href.startsWith("/"), status = await fetch(inside ? origin + href : href, { redirect: "follow", signal: AbortSignal.timeout(20000) }).then(response => response.status, error => error.name);
+  answers.push(`${status} ${href}`);
+  if (inside ? status !== 200 : status === 404 || status === 410) found.push(`link: ${status} ${href}`);
+}));
 const all = [...new Set(found)];
-writeFileSync(join(folder, `${slug}.txt`), `${course.title}: ${slides.length} slides, by keyboard, wide and on a phone: ${all.length} things found\n${all.join("\n")}\n`);
+writeFileSync(join(folder, `${slug}.txt`), `${course.title}: ${slides.length} slides, by keyboard, wide and on a phone: ${all.length} things found\n${all.join("\n")}\n${answers.map(line => `address ${line}`).join("\n")}\n`);
 console.log(readFileSync(join(folder, `${slug}.txt`), "utf8"));
 // The pictures in the log too, for a reader who can open the log and not the artifact.
 if (process.env.SHEETS_IN_LOG) for (const name of readdirSync(folder).filter(file => file.endsWith(".jpg"))) {
