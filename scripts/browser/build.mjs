@@ -6,6 +6,8 @@
 //
 // Runs before `next build` and `next dev` (npm prebuild and predev) and before the tests (vitest.config.ts), so the
 // served files always come from the sources. The compiled files are listed in .gitignore and are never edited by hand.
+// A script that One DHS serves in its own version is written under browser/dhs/<area>/ and compiled into
+// public-dhs/<area>/, which takes the place of the shared file when One DHS is built (scripts/units/public.mjs).
 // The type check is separate: `npm run typecheck` and tests/browser-typescript.test.ts check each area against its
 // own browser/<area>/tsconfig.json.
 //
@@ -29,17 +31,24 @@ export function browserSources(base = root) {
       if (!name.endsWith(".ts") || name.endsWith(".d.ts")) continue;
       sources.push({
         source: join(base, "browser", area, name),
-        output: join(base, "public", area, name.replace(/\.ts$/, ".js")),
+        output: join(base, ...publicFolder(area), name.replace(/\.ts$/, ".js")),
       });
     }
   }
   return sources;
 }
 
-/** The folders under browser/: one per public folder, each with its own tsconfig.json. */
+/** Where an area's scripts are served from: public/<area>, or public-dhs/<area> for One DHS's own version. */
+function publicFolder(area) {
+  return area.startsWith("dhs/") ? ["public-dhs", area.slice("dhs/".length)] : ["public", area];
+}
+
+/** The folders under browser/ (and browser/dhs/): one per public folder, each with its own tsconfig.json. */
 export function browserAreas(base = root) {
   const dir = join(base, "browser");
-  return readdirSync(dir).sort().filter(area => statSync(join(dir, area)).isDirectory() && existsSync(join(dir, area, "tsconfig.json")));
+  const areas = readdirSync(dir).sort();
+  if (existsSync(join(dir, "dhs"))) areas.push(...readdirSync(join(dir, "dhs")).sort().map(area => `dhs/${area}`));
+  return areas.filter(area => statSync(join(dir, area)).isDirectory() && existsSync(join(dir, area, "tsconfig.json")));
 }
 
 /** The served script for one source: the same text with its types blanked out. */
@@ -133,6 +142,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     } catch (error) {
       console.warn(`Browser type-check library not prepared: ${error.message}`);
     }
-    console.log(check ? `${count} browser scripts match their TypeScript sources.` : `Compiled ${count} browser scripts from browser/ into public/.`);
+    console.log(check ? `${count} browser scripts match their TypeScript sources.` : `Compiled ${count} browser scripts from browser/ into public/ and public-dhs/.`);
   }
 }

@@ -6,8 +6,9 @@ folder of the same name, at the same address the pages have always loaded:
 | Source | Served as | Loaded by |
 | --- | --- | --- |
 | `essentials/app.ts`, `essentials/guides.ts` | `/essentials/app.js`, `/essentials/guides.js` | the compact pages (`lib/essentials/render.ts`) |
-| `equity-analysis/*.ts` | `/equity-analysis/*.js` | community stories (`public/equity-analysis/index.html`, served by `app/learn/community-stories/route.ts`) |
-| `equity-toolkit-player/app.ts` | `/equity-toolkit-player/app.js` | the toolkit player (`public/equity-toolkit-player/index.html`, served by `app/learn/equity-toolkit/route.ts`) |
+| `equity-analysis/*.ts` | `/equity-analysis/*.js` | One DSD's community stories (`public/equity-analysis/index.html`, served by `app/learn/community-stories/route.dsd.ts`) |
+| `equity-toolkit-player/app.ts`, `equity-toolkit-player/rise.ts` | `/equity-toolkit-player/app.js`, `/equity-toolkit-player/rise.js` | One DSD's toolkit player (`public/equity-toolkit-player/index.html`, served by `app/learn/equity-toolkit/route.ts`) |
+| `dhs/equity-toolkit-player/app.ts` | `/equity-toolkit-player/app.js` | One DHS's toolkit player, the same page and address; compiled into `public-dhs/`, which replaces the shared file when One DHS is built (`scripts/units/public.mjs`) |
 | `ask-voice/*.ts` | `/ask-voice/*.js` | spoken Ask, as AudioWorklet modules (`components/ask-voice.tsx`) |
 
 **Compiling** (`scripts/browser/build.mjs`) only removes the types: each one is replaced by spaces, so the served
