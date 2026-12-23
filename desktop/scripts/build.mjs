@@ -5,21 +5,26 @@
 //     self-check.html, self-check.js        the page the application's check of itself runs (--self-check)
 //     preview.html                          the preview, made from the course player's own page (lib/courses/builder/preview.ts)
 //     preview-before.js, preview-after.js, preview.css   the two scripts and the style the preview adds, as files
+//     slide-canvas.html, slide-canvas.css   the page the slide builder's canvas draws a slide in (lib/slides/preview.ts)
+//     slide-preview.html, slide-preview.js  the slide builder's preview, made from the slide player's own page
 //     media.json, toolkit-course.json       the program's own media, listed, and the Equity Analysis Toolkit course
 //     equity-toolkit-player/, equity-toolkit-additions/, course-copy/   the player's fixed files and the media the
 //                                           builder offers, at the addresses they have in the websites, so packages
 //                                           are made from the same files the command line uses. Only what the
 //                                           application reads is brought: the websites' other pages and their media
 //                                           (the briefs, the readings, the people) are not part of it.
+//     slide-player/                         the slide player, as its folder is found, with the fixed files a published
+//                                           slide course holds (scripts/slide-kit.ts)
 //   dist/dictionaries/, dist/icon.png, dist/icon.ico   the spell check dictionary and the application's icon
 //   dist/package.json                 the application's name, version and starting file, for an installed copy
 // There is no server inside: the payload is static files. dist/ is what an installed copy runs from (scripts/package.mjs).
 // Usage: node desktop/scripts/build.mjs
 import { build } from "esbuild";
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { bringFiles, slideKit, writeSlidePages } from "./slide-kit.ts";
 
 const desktop = join(dirname(fileURLToPath(import.meta.url)), "..");
 const root = join(desktop, "..");
@@ -83,14 +88,17 @@ writeFileSync(join(app, "self-check.html"), `<!doctype html>
 writeFileSync(join(app, "preview.html"), previewDocument(readFileSync(join(root, "public/equity-toolkit-player/index.html"), "utf8")));
 // The preview's two scripts and its style are files beside it, so the page is served with a policy that runs no script written into a page.
 for (const [name, words] of Object.entries(previewFiles())) writeFileSync(join(app, name), words);
+// The slide builder's two framed pages, made from the slide player's own page in the same way: nothing written inside them.
+writeSlidePages(app);
 const media = readMedia(root);
 writeFileSync(join(app, "media.json"), JSON.stringify(media));
 const toolkit = readFileSync(join(root, "data/courses/equity-analysis-toolkit.json"), "utf8");
 writeFileSync(join(app, "toolkit-course.json"), toolkit);
 
 // The files the application reads, each at its own address: the player's fixed files that every package is made from
-// (the kit), every photograph, recording, portrait and document the builder offers (media.json), and whatever else the
-// Toolkit course names, so that course can be published from here.
+// (the kit), every photograph, recording, portrait and document the builder offers (media.json), whatever else the
+// Toolkit course names, so that course can be published from here, and the slide player with the fixed files a
+// published slide course holds. The build stops here, naming each one, when a file it needs is not in public/.
 const opened = openFile(JSON.parse(toolkit));
 if (!opened.ok) throw new Error(`The Toolkit course could not be read: ${opened.problem}`);
 const photographs = readdirSync(join(root, "public/equity-toolkit-player/photos"));
@@ -101,15 +109,9 @@ const wanted = new Set([
   ...media.portraits.map(castAddress),
   ...media.downloads,
   ...courseFiles(toFile(opened.draft).course),
+  ...slideKit(join(root, "public")),
 ]);
-const missing = [];
-for (const address of wanted) {
-  const from = join(root, "public", address), to = join(app, address);
-  if (!existsSync(from)) { missing.push(address); continue; }
-  mkdirSync(dirname(to), { recursive: true });
-  cpSync(from, to);
-}
-if (missing.length) throw new Error(`The application needs files that are not in public/:\n${missing.join("\n")}`);
+bringFiles(join(root, "public"), app, wanted);
 
 cpSync(join(desktop, "assets/dictionaries"), join(dist, "dictionaries"), { recursive: true });
 for (const icon of ["icon.png", "icon.ico"]) cpSync(join(desktop, "assets", icon), join(dist, icon));
