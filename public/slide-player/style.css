@@ -46,12 +46,12 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .stage.bg-light{background:var(--bg-light);color:var(--bg-light-text);--heading:var(--bg-light-heading);--link:var(--bg-light-link);--primary:var(--bg-light-primary);--primary-text:var(--bg-light-primary-text);--secondary:var(--bg-light-secondary);--secondary-text:var(--bg-light-secondary-text);--outline:var(--bg-light-secondary-outline)}
 .stage.bg-navy{background:var(--bg-navy);color:var(--bg-navy-text);--heading:var(--bg-navy-heading);--link:var(--bg-navy-link);--primary:var(--bg-navy-primary);--primary-text:var(--bg-navy-primary-text);--secondary:var(--bg-navy-secondary);--secondary-text:var(--bg-navy-secondary-text);--outline:var(--bg-navy-secondary-outline)}
 /* The ring of a control has a band of the slide's colour inside it, so it shows on a field of any colour. */
-.stage.bg-navy:not(.is-reading) :focus-visible{outline-color:var(--p-focus-on-dark);box-shadow:0 0 0 5px var(--sw-navy)}
+.stage.bg-navy :focus-visible{outline-color:var(--p-focus-on-dark);box-shadow:0 0 0 5px var(--sw-navy)}
 .stage :is(.panel,.o-question) :focus-visible{outline-color:var(--p-focus);box-shadow:0 0 0 5px white}
 .stage a{color:var(--link)}
 .stage .o-shape:is([data-fill="navy"],[data-fill="blue"],[data-fill="green"],[data-fill="ink"]) a{color:inherit}
 .stage :is(h1,h2,h3,h4){color:var(--heading)}
-.stage:not(.is-reading) .o{position:absolute;left:calc(var(--x) * var(--unit));top:calc(var(--y) * var(--unit));width:calc(var(--w) * var(--unit));height:calc(var(--h) * var(--unit));margin:0;overflow:hidden}
+:is(.stage:not(.is-reading),.figure) .o{position:absolute;left:calc(var(--x) * var(--unit));top:calc(var(--y) * var(--unit) * var(--tall,1));width:calc(var(--w) * var(--unit));height:calc(var(--h) * var(--unit) * var(--tall,1));margin:0;overflow:hidden}
 /* What holds links, buttons or answers cuts nothing off at its edge, so a focus ring shows whole. */
 .stage:not(.is-reading) :is(.o-text,.o-cards,.o-question,.o-video){overflow:visible}
 .stage:not(.is-reading) .o-title.is-unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -79,13 +79,16 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 :is(.o-text,.o-shape)[style*="--size"]{font-size:calc(var(--size) * var(--unit))}
 :is(.o-text,.o-shape).align-center{text-align:center}
 /* No word is left alone on a last line. Words as large as a heading take its colour, and share their lines evenly. */
-.stage:not(.is-reading) :is(.o-text,.o-shape){text-wrap:pretty}
+:is(.stage:not(.is-reading),.figure) :is(.o-text,.o-shape){text-wrap:pretty}
 .whole{white-space:nowrap}
+/* In a column a word is parted only where it is wider than the column. */
+.stage.is-reading .whole:not(.figure *){display:inline-block;max-width:100%;white-space:normal}
 /* The player breaks the lines of shorter texts where they read best. The words themselves are not changed. */
-.stage:not(.is-reading) .line-break::before{content:'\a';white-space:pre}
+:is(.stage:not(.is-reading),.figure) .line-break::before{content:'\a';white-space:pre}
+.stage:not(.is-reading) wbr{display:none}
 .title-words{min-width:0}
-.stage:not(.is-reading) .is-display{line-height:1.2;text-wrap:balance}
-.stage:not(.is-reading) .is-poster{line-height:1.08;letter-spacing:-.015em}
+:is(.stage:not(.is-reading),.figure) .is-display{line-height:1.2;text-wrap:balance}
+:is(.stage:not(.is-reading),.figure) .is-poster{line-height:1.08;letter-spacing:-.015em}
 .o-text.is-display{color:var(--heading)}
 .o-shape.is-display{color:var(--on-fill,var(--heading))}
 .o-shape.is-display:is([data-fill="light"],[data-fill="pale"],[data-fill="white"],[data-fill="line"]){color:var(--sw-navy)}
@@ -105,18 +108,18 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .stage.bg-navy{--rule:rgb(255 255 255 / 32%);--mark:var(--bar-rule)}
 .o-shape:is([data-fill="navy"],[data-fill="blue"],[data-fill="green"],[data-fill="ink"]){--rule:rgb(255 255 255 / 32%);--mark:white;--number:white}
 .o-shape:is([data-fill="light"],[data-fill="pale"],[data-fill="white"],[data-fill="line"]){--rule:rgb(0 56 101 / 24%);--mark:var(--bar-green);--number:var(--sw-navy)}
-.stage:not(.is-reading) .is-ruled{display:flex;flex-direction:column}
-.stage:not(.is-reading) .is-ruled > *{flex:1 1 auto;display:flex;align-items:center;margin:0;border-top:calc(2 * var(--unit)) solid var(--rule)}
-.stage:not(.is-reading) .is-ruled > :first-child{border-top:0}
-.stage:not(.is-reading) .is-ruled > :is(ul,ol){flex-grow:var(--rows,1);flex-direction:column;align-items:stretch;padding:0;list-style:none;counter-reset:row calc(var(--start,1) - 1)}
-.stage:not(.is-reading) .is-ruled li{flex:1 1 auto;display:flex;align-items:center;gap:.7em;margin:0;border-top:calc(2 * var(--unit)) solid var(--rule);counter-increment:row}
-.stage:not(.is-reading) .is-ruled li:first-child{border-top:0}
-.stage:not(.is-reading) .is-level > *,.stage:not(.is-reading) .is-level li{flex-basis:0;align-items:baseline;padding-top:.6em}
-.stage:not(.is-reading) .is-level > :is(ul,ol){align-items:stretch;padding-top:0}
+:is(.stage:not(.is-reading),.figure) .is-ruled{display:flex;flex-direction:column}
+:is(.stage:not(.is-reading),.figure) .is-ruled > *{flex:1 1 auto;display:flex;align-items:center;margin:0;border-top:calc(2 * var(--unit)) solid var(--rule)}
+:is(.stage:not(.is-reading),.figure) .is-ruled > :first-child{border-top:0}
+:is(.stage:not(.is-reading),.figure) .is-ruled > :is(ul,ol){flex-grow:var(--rows,1);flex-direction:column;align-items:stretch;padding:0;list-style:none;counter-reset:row calc(var(--start,1) - 1)}
+:is(.stage:not(.is-reading),.figure) .is-ruled li{flex:1 1 auto;display:flex;align-items:center;gap:.7em;margin:0;border-top:calc(2 * var(--unit)) solid var(--rule);counter-increment:row}
+:is(.stage:not(.is-reading),.figure) .is-ruled li:first-child{border-top:0}
+:is(.stage:not(.is-reading),.figure) .is-level > *,:is(.stage:not(.is-reading),.figure) .is-level li{flex-basis:0;align-items:baseline;padding-top:.6em}
+:is(.stage:not(.is-reading),.figure) .is-level > :is(ul,ol){align-items:stretch;padding-top:0}
 .is-ruled .row-words{flex:1;min-width:0}
-.stage:not(.is-reading) .is-ruled ul > li::before{content:'';flex:none;width:.36em;height:.36em;background:var(--mark)}
-.stage:not(.is-reading) .is-ruled ol > li::before{content:counter(row);flex:none;min-width:1.1em;margin-block:-.2em;color:var(--number);font-size:1.5em;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
-.stage:not(.is-reading) .marks-box.is-ruled ul > li::before{width:.95em;height:.95em;background:none;border:calc(3 * var(--unit)) solid var(--number)}
+:is(.stage:not(.is-reading),.figure) .is-ruled ul > li::before{content:'';flex:none;width:.36em;height:.36em;background:var(--mark)}
+:is(.stage:not(.is-reading),.figure) .is-ruled ol > li::before{content:counter(row);flex:none;min-width:1.1em;margin-block:-.2em;color:var(--number);font-size:1.5em;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+:is(.stage:not(.is-reading),.figure) .marks-box.is-ruled ul > li::before{width:.95em;height:.95em;background:none;border:calc(3 * var(--unit)) solid var(--number)}
 
 /* Shapes and pictures. */
 .o-shape{display:flex;flex-direction:column;justify-content:center;padding:calc(20 * var(--unit)) calc(28 * var(--unit));background:var(--fill,transparent);color:var(--on-fill,inherit);border:calc(4 * var(--unit)) solid var(--shape-outline,var(--fill,transparent))}
@@ -129,30 +132,30 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .shape-arrow.to-down{clip-path:polygon(32% 0,32% 68%,0 68%,50% 100%,100% 68%,68% 68%,68% 0)}
 .shape-arrow.to-up{clip-path:polygon(32% 100%,32% 32%,0 32%,50% 0,100% 32%,68% 32%,68% 100%)}
 /* Fields side by side, or words on a field of the same colour, meet without a hairline of the slide between them. */
-.stage:not(.is-reading) :is(.shape-rectangle,.shape-rounded)[data-fill]:not([style*="--shape-outline"]){box-shadow:0 0 0 .5px var(--fill)}
+:is(.stage:not(.is-reading),.figure) :is(.shape-rectangle,.shape-rounded)[data-fill]:not([style*="--shape-outline"]){box-shadow:0 0 0 .5px var(--fill)}
 .stage:not(.is-reading).title-green-bar #slide-title:not(.is-unseen){box-shadow:0 0 0 .5px var(--bar-green)}
 /* Words on a field that runs to the slide's edge line up with the title, 80 units in, and keep clear of the field beside it. */
-.stage:not(.is-reading) .o-shape.at-left{padding-left:calc(76 * var(--unit));padding-right:calc(48 * var(--unit))}
-.stage:not(.is-reading) .o-shape.at-right{padding-left:calc(48 * var(--unit));padding-right:calc(76 * var(--unit))}
-.stage:not(.is-reading) .o-shape.at-left.at-right{padding-inline:calc(76 * var(--unit))}
+:is(.stage:not(.is-reading),.figure) .o-shape.at-left{padding-left:calc(76 * var(--unit));padding-right:calc(48 * var(--unit))}
+:is(.stage:not(.is-reading),.figure) .o-shape.at-right{padding-left:calc(48 * var(--unit));padding-right:calc(76 * var(--unit))}
+:is(.stage:not(.is-reading),.figure) .o-shape.at-left.at-right{padding-inline:calc(76 * var(--unit))}
 /* Finer drawing: an outline of a chosen thickness, a dashed outline or line, a mark with its words in the middle,
    and an arrow drawn as a thin shaft with a head. */
-.stage:not(.is-reading) .o-shape[style*="--stroke"]{border-width:calc(var(--stroke) * var(--unit))}
-.stage:not(.is-reading) .o-shape.is-dashed{border-style:dashed}
-.stage:not(.is-reading) .o-shape.is-small{padding:0;align-items:center;line-height:1}
-.stage:not(.is-reading) .o-shape.is-small > *{margin:0}
-.stage:not(.is-reading) .shape-line.is-dashed{background:repeating-linear-gradient(90deg,var(--shape-outline,currentColor) 0 calc(10 * var(--unit)),transparent calc(10 * var(--unit)) calc(18 * var(--unit)))}
-.stage:not(.is-reading) .shape-line.is-dashed.is-upright{background:repeating-linear-gradient(180deg,var(--shape-outline,currentColor) 0 calc(10 * var(--unit)),transparent calc(10 * var(--unit)) calc(18 * var(--unit)))}
-.stage:not(.is-reading) .shape-arrow.is-thin{--head:calc(var(--stroke) * 4.5 * var(--unit));padding:0;background:none;clip-path:none;color:var(--fill,var(--shape-outline,currentColor))}
-.stage:not(.is-reading) .shape-arrow.is-thin::before,.stage:not(.is-reading) .shape-arrow.is-thin::after{content:'';position:absolute;background:currentColor}
-.stage:not(.is-reading) .shape-arrow.is-thin::before{left:0;right:calc(var(--head) * .8);top:50%;height:calc(var(--stroke) * var(--unit));transform:translateY(-50%)}
-.stage:not(.is-reading) .shape-arrow.is-thin::after{right:0;top:50%;width:var(--head);height:var(--head);transform:translateY(-50%);clip-path:polygon(0 0,100% 50%,0 100%)}
-.stage:not(.is-reading) .shape-arrow.is-thin.to-left::before{left:calc(var(--head) * .8);right:0}
-.stage:not(.is-reading) .shape-arrow.is-thin.to-left::after{right:auto;left:0;clip-path:polygon(100% 0,0 50%,100% 100%)}
-.stage:not(.is-reading) .shape-arrow.is-thin:is(.to-down,.to-up)::before{left:50%;right:auto;top:0;bottom:calc(var(--head) * .8);width:calc(var(--stroke) * var(--unit));height:auto;transform:translateX(-50%)}
-.stage:not(.is-reading) .shape-arrow.is-thin:is(.to-down,.to-up)::after{right:auto;left:50%;top:auto;bottom:0;transform:translateX(-50%);clip-path:polygon(0 0,100% 0,50% 100%)}
-.stage:not(.is-reading) .shape-arrow.is-thin.to-up::before{top:calc(var(--head) * .8);bottom:0}
-.stage:not(.is-reading) .shape-arrow.is-thin.to-up::after{bottom:auto;top:0;clip-path:polygon(0 100%,50% 0,100% 100%)}
+:is(.stage:not(.is-reading),.figure) .o-shape[style*="--stroke"]{border-width:calc(var(--stroke) * var(--unit))}
+:is(.stage:not(.is-reading),.figure) .o-shape.is-dashed{border-style:dashed}
+:is(.stage:not(.is-reading),.figure) .o-shape.is-small{padding:0;align-items:center;line-height:1}
+:is(.stage:not(.is-reading),.figure) .o-shape.is-small > *{margin:0}
+:is(.stage:not(.is-reading),.figure) .shape-line.is-dashed{background:repeating-linear-gradient(90deg,var(--shape-outline,currentColor) 0 calc(10 * var(--unit)),transparent calc(10 * var(--unit)) calc(18 * var(--unit)))}
+:is(.stage:not(.is-reading),.figure) .shape-line.is-dashed.is-upright{background:repeating-linear-gradient(180deg,var(--shape-outline,currentColor) 0 calc(10 * var(--unit)),transparent calc(10 * var(--unit)) calc(18 * var(--unit)))}
+:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin{--head:calc(var(--stroke) * 4.5 * var(--unit));padding:0;background:none;clip-path:none;color:var(--fill,var(--shape-outline,currentColor))}
+:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin::before,:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin::after{content:'';position:absolute;background:currentColor}
+:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin::before{left:0;right:calc(var(--head) * .8);top:50%;height:calc(var(--stroke) * var(--unit));transform:translateY(-50%)}
+:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin::after{right:0;top:50%;width:var(--head);height:var(--head);transform:translateY(-50%);clip-path:polygon(0 0,100% 50%,0 100%)}
+:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin.to-left::before{left:calc(var(--head) * .8);right:0}
+:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin.to-left::after{right:auto;left:0;clip-path:polygon(100% 0,0 50%,100% 100%)}
+:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin:is(.to-down,.to-up)::before{left:50%;right:auto;top:0;bottom:calc(var(--head) * .8);width:calc(var(--stroke) * var(--unit));height:auto;transform:translateX(-50%)}
+:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin:is(.to-down,.to-up)::after{right:auto;left:50%;top:auto;bottom:0;transform:translateX(-50%);clip-path:polygon(0 0,100% 0,50% 100%)}
+:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin.to-up::before{top:calc(var(--head) * .8);bottom:0}
+:is(.stage:not(.is-reading),.figure) .shape-arrow.is-thin.to-up::after{bottom:auto;top:0;clip-path:polygon(0 100%,50% 0,100% 100%)}
 .stage:not(.is-reading) .shape-words{display:none}
 .o-picture{display:block;object-fit:contain}
 .o-picture.fit-fill{object-fit:cover}
@@ -180,7 +183,7 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 :is(.o-cards,.o-question){--px:var(--unit);--edge:32}
 .o .q-label{display:block;margin:0 0 calc(8 * var(--px));font-size:calc(var(--u-minimum) * var(--px));line-height:1.2}
 /* On a practice slide the title bar says "Optional practice" for the eye. */
-.stage:not(.is-reading).has-practice-tag .q-label{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stage.has-practice-tag .o .q-label{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* Practice whose words do not fit at the smallest size says so as any other object does: it runs past its box. */
 .stage:not(.is-reading) .is-overfull::after{content:'';position:absolute;left:0;top:100%;width:1px;height:8px;visibility:hidden}
 
@@ -300,38 +303,112 @@ dialog.panel{padding:0;max-width:none;max-height:none}
 .stage:not(.is-reading) dialog.panel:modal{position:fixed;inset:0;margin:auto;font-size:calc(var(--u-body) * var(--unit))}
 dialog.panel::backdrop{background:rgb(0 25 50 / 55%)}
 
-/* Reading view: the same elements, one column, in reading order. */
-.stage.is-reading{aspect-ratio:auto;overflow:visible;padding:1.25rem 1.25rem 1.5rem;font-size:var(--r-body);line-height:1.55;background:white;color:var(--p-text);--heading:var(--p-heading);--link:var(--p-link);--primary:var(--sw-navy);--primary-text:white;--secondary:white;--secondary-text:var(--p-link);--outline:var(--bg-white-secondary-outline)}
+/* Reading view: the same slide as one column, in reading order. The title keeps its bar, fields keep their colours and
+   run from edge to edge, a photograph is whole and as wide as the column, and a drawing is drawn again as wide as there
+   is room for. The player says what each part stands on (data-on) and how it joins the one before it (data-join): it
+   opens a field, follows in the same one, is another of the same kind (a hairline), or belongs to louder words before it. */
+.stage.is-reading{--side:min(6cqw,max(1.25rem,4cqw));--room:1.25rem;isolation:isolate;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;aspect-ratio:auto;overflow:clip;font-size:var(--r-body);line-height:1.5}
+.stage.is-reading>*{grid-column:1/-1}
 .stage.is-reading .decor{display:none!important}
-.stage.is-reading .o{position:static;width:auto;height:auto;margin:0 0 1rem;overflow:visible;min-width:0;overflow-wrap:break-word}
-.stage.is-reading .o-title{font-size:var(--r-title);color:var(--p-heading);padding:0 0 .4em;border-bottom:5px solid var(--bar-rule);margin-bottom:1.25rem}
-.stage.is-reading .o-text,.stage.is-reading .o-shape,.stage.is-reading .o-button{font-size:var(--r-body)}
-.stage.is-reading .o-text.size-large,.stage.is-reading .o blockquote{font-size:var(--r-large)}
-.stage.is-reading .o-text[style*="--size"]{font-size:max(var(--r-body),calc(var(--size) / var(--u-body) * var(--r-body)))}
-.stage.is-reading .o .p-heading{font-size:var(--r-heading)}
-.stage.is-reading .o .p-subheading,.stage.is-reading .panel-heading{font-size:var(--r-subheading)}
-.stage.is-reading .o-shape{border-width:3px;padding:1rem 1.25rem;border-radius:8px}
-.stage.is-reading .o-shape.shape-arrow,.stage.is-reading .o-shape.shape-line{width:8rem;height:2.5rem}
-/* A drawing is not drawn in reading view: its description takes its place as a line of words, and leaves no gap. */
-.stage.is-reading .o-shape[role="img"]{width:auto;height:auto;padding:0 0 0 .875rem;border:0;border-left:4px solid var(--p-line);border-radius:0;background:none;clip-path:none;color:var(--p-muted)}
-.stage.is-reading .o-picture{max-width:100%;height:auto;max-height:70vh}
-.stage.is-reading .o-video video{height:auto;aspect-ratio:16/9}
-.stage.is-reading .o-button{display:flex;width:fit-content;min-height:44px;padding:.5em 1.1em;border-width:2px;border-radius:6px;max-width:100%}
-/* Practice in reading view: the same colours and the same turn, in a column. */
+[data-on="white"]{--on:var(--sw-white);--on-text:var(--sw-white-text)}
+[data-on="pale"]{--on:var(--sw-pale);--on-text:var(--sw-pale-text)}
+[data-on="line"]{--on:var(--sw-line);--on-text:var(--sw-line-text)}
+[data-on="light"]{--on:var(--sw-light);--on-text:var(--sw-light-text)}
+[data-on="blue"]{--on:var(--sw-blue);--on-text:var(--sw-blue-text)}
+[data-on="navy"]{--on:var(--sw-navy);--on-text:var(--sw-navy-text)}
+[data-on="green"]{--on:var(--bar-green);--on-text:var(--sw-green-text)}
+[data-on="ink"]{--on:var(--sw-ink);--on-text:var(--sw-ink-text)}
+.stage.is-reading>:is([data-on="navy"],[data-on="blue"],[data-on="green"],[data-on="ink"]){--heading:white;--link:white;--rule:rgb(255 255 255 / 32%);--mark:white;--number:white}
+.stage.is-reading>:is([data-on="white"],[data-on="pale"],[data-on="line"],[data-on="light"]){--heading:var(--sw-navy);--link:var(--bg-light-link);--rule:rgb(0 56 101 / 24%);--mark:var(--bar-green);--number:var(--sw-navy)}
+
+/* The parts of the column. */
+.stage.is-reading>:is(.o,.practice-tag):where(:not(.o-button)){position:relative;z-index:auto!important;min-width:0;margin:0;padding:var(--room) var(--side);border:0;border-radius:0;background:var(--on);color:var(--on-text);overflow-wrap:break-word}
+.stage.is-reading>:is([data-join="next"],[data-join="rule"]){margin-top:calc(1rem - var(--room));padding-top:0}
+.stage.is-reading>[data-join="near"]{margin-top:calc(.5rem - var(--room));padding-top:0}
+.stage.is-reading>[data-join="rule"]::before{content:'';display:block;height:1px;margin-bottom:1rem;background:var(--rule)}
+/* Boxes, buttons and panels stand inside the margins, on the colour under them. */
+.stage.is-reading>:is(.is-boxed,.o-button,.panel){position:relative;z-index:auto!important;margin:var(--room) var(--side)}
+.stage.is-reading>:is(.is-boxed,.o-button,.panel)[data-join="next"]{margin-top:calc(1rem - var(--room))}
+.stage.is-reading>:is(.is-boxed,.o-button,.panel)::before{content:'';position:absolute;z-index:-1;inset:calc(-3px - var(--room)) -100vw;background:var(--on)}
+.stage.is-reading>.is-boxed{padding:1rem 1.25rem;border:3px solid var(--shape-outline,var(--fill,transparent));border-radius:8px;background:var(--fill,var(--on));color:var(--on-fill,var(--on-text))}
+.stage.is-reading>.is-boxed.is-dashed{border-style:dashed}
+.stage.is-reading>.is-heard{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);border:0}
+
+/* Titles. */
+.stage.is-reading>.o-title{font-size:clamp(1.5rem,1.1rem + 2.2cqw,2.25rem);line-height:1.15;color:var(--heading)}
+.stage.is-reading.title-green-bar>.o-title:not(.is-unseen){--on:var(--bar-green);color:var(--sw-green-text)}
+.stage.is-reading.title-navy-bar>.o-title:not(.is-unseen){--on:var(--bar-navy);border-bottom:5px solid var(--bar-rule);color:var(--sw-navy-text)}
+.stage.is-reading:is(.title-large,.title-band)>.o-title[data-join="start"]{padding-top:1.75rem}
+.stage.is-reading:is(.title-large,.title-band)>.o-title::after{content:'';display:block;width:3.5rem;height:4px;margin-top:.875rem;background:var(--bar-green)}
+.stage.is-reading.bg-navy:is(.title-large,.title-band)>.o-title::after{background:var(--bar-rule)}
+.stage.is-reading>.practice-tag{display:block;margin-top:calc(.75rem - var(--room));padding-top:0;font-size:1rem;font-weight:600;line-height:1.2}
+.practice-tag span{display:inline-block}
+.stage.is-reading>.practice-tag span{padding:.3em .8em;border:2px solid currentColor;border-radius:99px}
+
+/* Words: body text is never smaller than --r-body, and larger words keep their weight, as far as the column has room.
+   These reach the column's own parts, and those of an open panel, but not the copies inside a drawing. */
+:is(.stage.is-reading,.stage.is-reading>.panel)>:is(.o-text,.o-shape){font-size:var(--r-body)}
+:is(.stage.is-reading,.stage.is-reading>.panel)>:is(.o-text,.o-shape).size-large,:is(.stage.is-reading,.stage.is-reading>.panel)>.o>blockquote{font-size:var(--r-large)}
+:is(.stage.is-reading,.stage.is-reading>.panel)>:is(.o-text,.o-shape)[style*="--size"]{font-size:max(var(--r-body),min(calc(var(--r-body) * (1 + (var(--size) - 32) / 64)),calc(max(var(--r-body),8.5cqw) + max(0px,(var(--size) - 96) * .5px))))}
+.stage.is-reading>:is(.o-text,.o-shape){text-align:left}
+.stage.is-reading>.is-display{line-height:1.3}
+.stage.is-reading>.is-poster{line-height:1.1;letter-spacing:-.015em}
+:is(.stage.is-reading,.stage.is-reading>.panel)>.o>.p-heading{font-size:clamp(1.35rem,1rem + 1.6cqw,var(--r-heading))}
+:is(.stage.is-reading,.stage.is-reading>.panel)>.o>.p-subheading,.stage.is-reading .panel-heading{font-size:clamp(1.25rem,1rem + 1cqw,var(--r-subheading))}
+.stage.is-reading>.is-ruled>*,.stage.is-reading>.is-ruled>*>li{margin:0;padding-block:.75rem;border-top:1px solid var(--rule)}
+.stage.is-reading>.is-ruled>:first-child,.stage.is-reading>.is-ruled>*>li:first-child{border-top:0}
+.stage.is-reading>.is-ruled>:is(ul,ol){padding:0;list-style:none;counter-reset:row calc(var(--start,1) - 1)}
+.stage.is-reading>.is-ruled>:first-child:not(ul,ol),.stage.is-reading>.is-ruled>:is(ul,ol):first-child>:first-child{padding-top:0}
+.stage.is-reading>.is-ruled>:last-child:not(ul,ol),.stage.is-reading>.is-ruled>:is(ul,ol):last-child>:last-child{padding-bottom:0}
+.stage.is-reading>.is-ruled>*>li{display:flex;align-items:baseline;gap:.7em;counter-increment:row}
+.stage.is-reading>.is-ruled>ul>li::before{content:'';flex:none;width:.4em;height:.4em;margin-bottom:.12em;background:var(--mark)}
+.stage.is-reading>.is-ruled>ol>li::before{content:counter(row);flex:none;min-width:1.1em;color:var(--number);font-size:1.5em;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.stage.is-reading>.marks-box.is-ruled>ul>li::before{align-self:flex-start;width:.95em;height:.95em;margin:.275em 0 0;border:2px solid var(--number);background:none}
+
+/* Pictures, and drawings drawn again. */
+.stage.is-reading>.o-picture{width:100%;max-width:calc(var(--w) * .0625rem + 2 * var(--side));height:auto;max-height:90vh;object-fit:contain}
+.stage.is-reading>.o-picture.is-wide{max-width:none;margin-top:0;padding:0}
+.stage.is-reading>.o-picture.is-small{grid-column:span 2;margin-top:0;padding:.625rem}
+.stage.is-reading>.o-video video{height:auto;aspect-ratio:16/9}
+.stage.is-reading>[role="img"]{display:block;container-type:inline-size;clip-path:none}
+.stage.is-reading>.is-bled{padding-inline:clamp(.5rem,calc((100cqw - var(--figure) * .046875rem) / 2),var(--side))}
+.stage.is-reading>.is-across.is-drawn{padding:0}
+.figure{display:none}
+.is-drawn>.shape-words{display:none}
+.stage.is-reading>.is-drawn>.figure{--unit:min(calc(100cqw / var(--w)),.046875rem);position:relative;display:block;width:calc(var(--w) * var(--unit));height:calc(var(--h) * var(--unit) * var(--tall,1));overflow:hidden;font-size:calc(var(--u-body) * var(--unit));line-height:1.3;overflow-wrap:normal}
+.stage.is-reading>.is-across.is-drawn>.figure{--unit:calc(100cqw / var(--w))}
+.figure>.is-grown{background:var(--on)}
+.figure.is-taller>.o-text{display:flex;flex-direction:column;justify-content:center}
+@container (min-width:35.01rem){.stage.is-reading>.o-picture.is-small{grid-column:span 1}}
+
+/* Buttons and practice in the column: the same colours and the same turn. */
+.stage.is-reading .o-button{display:flex;width:fit-content;max-width:calc(100% - 2 * var(--side));min-height:44px;padding:.5em min(1.1em,6cqw);border-width:2px;border-radius:6px;font-size:var(--r-body)}
+.stage.is-reading .o-button.is-tall{justify-content:flex-start;width:auto;padding:.8em min(1.1em,6cqw);font-size:var(--r-large);text-align:left}
 .stage.is-reading :is(.o-cards,.o-question){--px:calc(var(--r-body) / var(--u-body))}
-.stage.is-reading{--card-back:var(--sw-light)}
 .stage.is-reading .o .q-label,.stage.is-reading .card-front .viewed-mark,.stage.is-reading .o-question .q-note{font-size:1rem}
-.stage.is-reading .o-cards .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));grid-auto-rows:minmax(11rem,auto);gap:.875rem}
+.stage.is-reading .o-cards .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));grid-auto-rows:minmax(9rem,auto);gap:.875rem}
 .stage.is-reading .card-face{font-size:var(--r-subheading)}
 .stage.is-reading .o-cards .card-back,.stage.is-reading .o-question :is(.q-choice,.q-item,.q-feedback),.stage.is-reading .q-how-many,.stage.is-reading .q-actions .button{font-size:var(--r-body)}
-.stage.is-reading .o-question{--inset-left:28!important;--inset-right:28!important}
+.stage.is-reading>.o-question{--pad:0 var(--side);padding:0;background:var(--sw-light);color:var(--sw-light-text)}
 .stage.is-reading .q-prompt{font-size:var(--r-subheading)}
-.stage.is-reading .panel{position:static;margin:0 0 1rem;padding:1rem;border-width:3px}
-.stage.is-reading dialog.panel[open]{display:block;position:static;width:auto;inset:auto}
+.stage.is-reading .q-places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr))}
+.stage.is-reading :is(.o-button .label,.q-cell,.q-cell label,.q-choice label){min-width:0;overflow-wrap:anywhere}
+/* However large the text is, the room beside it never takes more than a small part of the column. */
+.stage.is-reading .o-question .q-item{padding-inline:min(calc(20 * var(--px)),3cqw)}
+.stage.is-reading .o-question .q-cell{padding-inline:min(calc(14 * var(--px)),3cqw) min(calc(18 * var(--px)),3cqw)}
+.stage.is-reading .o-question .q-choice{padding-inline:min(calc(20 * var(--px)),3.6cqw) min(calc(24 * var(--px)),3.6cqw)}
+
+/* Panels in the column: a panel opens straight after its button. */
+.stage.is-reading .panel{padding:1rem;border-width:3px}
+.stage.is-reading .panel .o{position:static;margin:0 0 1rem;overflow-wrap:break-word}
+.stage.is-reading .panel .o-picture{max-width:100%;height:auto;max-height:70vh}
+.stage.is-reading .panel .o-shape{border-width:3px;padding:1rem 1.25rem;border-radius:8px}
+.stage.is-reading .panel .o-question{--pad:0 1.25rem}
+.stage.is-reading dialog.panel[open]{display:block;width:auto;inset:auto}
 .stage.is-reading .panel-head{margin-bottom:1rem;flex-wrap:wrap}
 .stage.is-reading .panel-foot{margin-top:.5rem}
 .stage.is-reading .video-words{margin-top:.5rem}
-.stage.is-reading .video-words summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--p-link);font-weight:600}
+.stage.is-reading .video-words summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--link);font-weight:600}
 
 /* The line under the slide: the section and the slide's place in it, with a thin line along the sheet's foot that fills
    as the section goes. While a recording plays, its captions take the section's place, so nothing moves and nothing
@@ -339,7 +416,7 @@ dialog.panel::backdrop{background:rgb(0 25 50 / 55%)}
 .under{position:relative;display:flex;align-items:center;gap:.25rem 1.5rem;min-height:2.875rem;padding:.5rem 1.25rem .625rem}
 .section-progress{position:absolute;inset:auto 0 0;height:4px;background:var(--p-line)}
 .section-progress span{display:block;height:100%;background:var(--sw-navy)}
-.player-section{flex:1;min-width:0;margin:0;color:var(--p-heading);font-weight:600;overflow-wrap:anywhere}
+.player-section{flex:1;min-width:0;margin:0;color:var(--p-heading);font-weight:600;overflow-wrap:anywhere;text-wrap:balance}
 .slide-count{margin:0 0 0 auto;color:var(--p-muted);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .caption-band{flex:1;min-width:0;color:var(--p-text);font-size:1.25rem;line-height:1.35}
 .caption-band.size-large{font-size:1.5rem}
@@ -369,11 +446,11 @@ main>.page{max-width:46rem;margin:1.5rem auto 0;box-shadow:var(--lift)}
 .page .minutes{margin:0;color:var(--p-muted)}
 /* The start page: the cover whole and wide, then the course's name beside the way in. */
 .start-page{padding:0}
-.start-page .cover{display:block;width:100%;height:auto;max-height:calc(100vh - 21rem);min-height:12rem;object-fit:cover;object-position:50% 25%}
+.start-page .cover{display:block;width:100%;height:auto;max-height:calc(100vh - 21rem);min-height:14rem;object-fit:cover;object-position:50% 18%}
 .start-body{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.25rem 3rem;padding:1.75rem 2.5rem 2rem}
 .start-words{flex:1 1 24rem;min-width:0}
 .start-words h1{margin:0 0 1rem}
-.start-words .summary{margin:0}
+.start-words .summary{margin:0;text-wrap:pretty}
 .start-begin{flex:none;max-width:100%}
 .start-begin .button-row{margin:.5rem 0 0}
 .resume{padding:1rem 2.5rem;background:var(--p-pale);border-bottom:1px solid var(--p-line)}
@@ -389,9 +466,12 @@ main>.page{max-width:46rem;margin:1.5rem auto 0;box-shadow:var(--lift)}
 .dialog-body{padding:1rem 1.25rem 1.5rem}
 .dialog-body h3{font-size:1.15rem;margin-top:1rem}
 .contents-list{margin:0 0 1rem;padding:0;list-style:none}
-.contents-item{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem;width:100%;min-height:44px;padding:.4rem .5rem;border:0;border-radius:4px;background:none;color:var(--p-link);font:inherit;text-align:left;cursor:pointer;text-decoration:underline}
-.contents-item[aria-current="page"]{background:var(--sw-light);color:var(--p-heading);font-weight:700;text-decoration:none}
-.contents-number{min-width:2em;color:var(--p-muted);text-decoration:none}
+.contents-item{display:flex;align-items:baseline;gap:.25rem;width:100%;min-height:44px;padding:.6rem .5rem;border:0;border-radius:4px;background:none;color:var(--p-link);font:inherit;text-align:left;cursor:pointer}
+.contents-item[aria-current="page"]{background:var(--sw-light);color:var(--p-heading);font-weight:700}
+.contents-item:not([aria-current="page"])>:not(.contents-number,.viewed-mark){text-decoration:underline}
+.contents-item>*{min-width:0}
+.contents-item>.viewed-mark{flex:none}
+.contents-item>.contents-number{flex:none;min-width:2em;color:var(--p-muted);text-decoration:none}
 .settings-form{display:flex;flex-direction:column;gap:1rem}
 .setting{margin:0;padding:.75rem 1rem;border:1px solid var(--p-line);border-radius:6px}
 .setting legend{font-weight:700;color:var(--p-heading);padding:0 .25rem}
@@ -406,5 +486,6 @@ main>.page{max-width:46rem;margin:1.5rem auto 0;box-shadow:var(--lift)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* A short window gives the height to the slide: the header and the bar draw closer. */
 @media (max-height:820px){body[data-slide-player] .dhs-header__row{padding-block:7px}body[data-slide-player] .dhs-header__logo{width:150px;padding:6px 11px}}
-@media (max-width:560px){main{padding:0 0 1.25rem}.player-bar{padding:.25rem .75rem}.player-tools{margin:0 -.7em}.controls{padding:0 .75rem}.under{flex-wrap:wrap;padding:.625rem .75rem .5rem}.stage.is-reading{padding:1rem .75rem}.page{padding:1.25rem .75rem 1.5rem}.start-body,.resume{padding-inline:.75rem}.page h1{font-size:1.75rem}#next{min-width:6rem}}
+@media (max-width:560px){main{padding:0 0 1.25rem}.player-bar{padding:.25rem 1.25rem}.player-tools{margin:0 -.5em}.player-tools .button{padding-inline:.5em}.controls{padding:0 1.25rem}.under{flex-wrap:wrap;padding:.625rem 1.25rem .5rem}.page:not(.start-page){padding:1.25rem 1.25rem 1.5rem}.start-page .cover{max-height:none;min-height:0}.start-body,.resume{padding-inline:1.25rem}.page h1{font-size:1.75rem}#next{min-width:6rem}}
+@media (max-width:380px){.player-tools{margin:0 -.3em}.player-tools .button{padding-inline:.3em}}
 @media (forced-colors:active){.button,.card-face,.o-cards .card-back,.o-shape,.q-choice,.q-cell{border:2px solid ButtonText}:is(.q-choice,.q-cell):has(input:checked){border:4px solid Highlight}.q-choice input,.q-cell input{appearance:auto}:is(.q-choice,.q-cell) input::before,.card-face::after,.card-back::after{display:none}.viewed-mark{border-color:CanvasText}.slide-area,main>.page{border:1px solid CanvasText}.section-progress span{background:Highlight}#captions-toggle[aria-pressed="true"]::before{background:ButtonText}}

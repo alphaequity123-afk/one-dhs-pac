@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { effectiveOrder } from "../lib/slides/reading-order";
 import type { Slide, SlideCourseFile } from "../lib/slides/schema";
 import { typeset } from "../scripts/slides/toolkit/kit.mjs";
 
@@ -66,6 +67,16 @@ describe("the Equity Analysis Toolkit slide course", () => {
     expect(straight).toEqual([]);
   });
 
+  it("says where a slide stands in its set right after its title", () => {
+    const late = pairs.flatMap(({ board, slide }) => {
+      const title = slide.objects.findIndex(object => object.kind === "title"), place = slide.objects.findIndex(object => object.name === "Place");
+      if (place < 0) return [];
+      const order = effectiveOrder(slide);
+      return order.indexOf(slide.objects[place].id) === order.indexOf(slide.objects[title].id) + 1 ? [] : [board.id];
+    });
+    expect(late).toEqual([]);
+  });
+
   it("never shows one photograph on two slides in a row, nor more than twice in a lesson", () => {
     const pages = new Set(course.media.flatMap(item => (item.kind === "picture" && item.src?.includes("planning-sheet") ? [item.id] : [])));
     for (const section of course.sections) {
@@ -81,6 +92,12 @@ describe("the Equity Analysis Toolkit slide course", () => {
         before = now;
       }
     }
+  });
+
+  it("puts no guess about the people in a photograph into its file name", () => {
+    // A package names each picture file by its id, so the id says no more than which picture it is.
+    const pictures = course.media.filter(item => item.kind === "picture").map(item => item.id);
+    expect(pictures.filter(id => !/^pic(?:cover|photo|people|sheet)\d\d[a-z]?$/.test(id))).toEqual([]);
   });
 });
 

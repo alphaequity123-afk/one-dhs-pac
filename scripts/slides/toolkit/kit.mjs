@@ -197,6 +197,12 @@ export class Draw {
 
   title(at) { return this.put({ kind: "title", id: this.newId(), name: "Title", box: at, role: "title" }); }
 
+  /** Has an object read right after the slide's title, however late it was drawn. */
+  readAfterTitle(object) {
+    this.order.splice(this.order.indexOf(object.id), 1);
+    this.order.splice(this.order.indexOf(this.objects.find(entry => entry.kind === "title").id) + 1, 0, object.id);
+  }
+
   /**
    * Words. `size` is in units; `skip` keeps them out of the reading order (they are part of a described drawing).
    * `ruled` makes the engine's ruled list of them, and `start` is the number its first numbered row carries.

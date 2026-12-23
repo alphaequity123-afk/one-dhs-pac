@@ -170,8 +170,9 @@ The kinds:
   `stroke` (1 to 16 units) is how thick the outline is drawn, or a line, or an arrow's shaft; without it an outline is
   4 units and a line or an arrow fills its box. `"dashed": true` dashes the outline or the line: something missing, or
   still to come. `direction` (`right`, `left`, `up`, `down`) turns an arrow. A shape less than 96 units across or high
-  is a mark: its words sit in its middle. In reading view a drawing is not drawn: its description takes its place, in
-  words.
+  is a mark: its words sit in its middle. A shape with a description and no words of its own stands for a drawing: the
+  shapes and words that lie inside its box. Reading view draws it again, or puts its description in its place
+  ([The player](#the-player)).
 - **`picture`**: `media`, `fit` (`fill` or `fit`), `focus` (the part kept in view when trimmed, such as `"50% 20%"`),
   `alt`, or `decorative`. Without its own `alt`, a picture uses its media item's description.
 - **`button`**: `label`, `style` (`primary` or `secondary`), and `when`, its action rules. A button 110 units or more
@@ -353,6 +354,24 @@ words, every file's address the one the page can load). The same page and the sa
 - **Reading view:** one column, objects in reading order, text at least 16 pixels. It opens when the space is
   narrower than 854 pixels, when the learner chooses it, when text is set above 100% in Settings, or when a slide's
   words would not fit the stage.
+
+Reading view keeps the look of the slide. Nothing has to be set for it, and nothing in a course file is about it:
+
+- The slide's background, its title bar and the fields of colour under its words stay. Words that stood on a field
+  stand on a band of that colour, from edge to edge of the column, and all words start at the left.
+- A picture is shown whole, even where the slide trims it. One that reaches the slide's edge runs from edge to edge of
+  the column; pictures less than 320 units wide share a row.
+- A drawing (a shape with a `description` and no words) is drawn again at the column's width, on the field under it.
+  One that runs from edge to edge of the slide runs from edge to edge of the column too. Its words are at least three
+  quarters as large as the text around it, and at least 13.5 pixels. Where the drawing has no room for words that
+  large, its description stands there instead, as a line of text. So write descriptions that can stand on their own.
+- Ruled, numbered and marked rows keep their lines, numbers and marks. A thin line parts texts of one kind that follow
+  each other, and quieter words stay close to the louder line they belong to.
+- Decorative shapes and pictures that belong to no drawing are left out.
+- A word is parted at the end of a line only where it is wider than the column, as a long one can be on a small phone
+  with text at 200%.
+- A button 110 units or more high is as wide as the words. Reveal cards, and the groups of a sort question, stand side
+  by side where the column has room, and one under the other where it does not.
 
 Around the slide: Contents (every slide, by section, with "Viewed"), Settings (text size, reading view, narration on
 each slide, captions and their size, less motion), More (downloads and links, and the narration of every slide as

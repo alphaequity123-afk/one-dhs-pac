@@ -206,14 +206,30 @@ async function readingChecks(width, address) {
   await page.goto(address);
   const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   same(await overflow(), 0, `${width}px: the start slide does not scroll sideways`);
+  if (width <= 560 && course.cover) {
+    const cover = await page.locator(".start-page .cover").evaluate(image => ({ ...image.getBoundingClientRect().toJSON(), shape: image.naturalWidth / image.naturalHeight }));
+    same([Math.round(cover.x), Math.round(cover.width), Math.abs(cover.width / cover.height - cover.shape) < .02], [0, width, true], `${width}px: the start slide's picture runs across the screen, whole`);
+  }
   await begin(page);
+  for (const narrow of width === 390 ? [390, 360] : []) {
+    await page.setViewportSize({ width: narrow, height: 800 });
+    same(await page.locator(".player-tools > *").evaluateAll(nodes => new Set(nodes.filter(node => node.getClientRects().length).map(node => Math.round(node.getBoundingClientRect().y))).size), 1, `${narrow}px: what can be opened at any time stands in one row`);
+  }
+  await page.setViewportSize({ width, height: 800 });
+  await page.locator("#open-contents").click();
+  const apart = await page.locator("#contents .contents-item").evaluateAll(items => items.filter(item => {
+    const [number, name] = [...item.children].map(part => part.getClientRects()[0]);
+    return Math.abs(number.top - name.top) > 2 || name.left < number.right;
+  }).map(item => item.textContent));
+  same(apart, [], `${width}px: in Contents every slide's name starts beside its number`);
+  await page.keyboard.press("Escape");
   for (const [n, slide] of slides.entries()) {
     await page.locator(`.stage[data-slide="${slide.id}"]`).waitFor();
     ok(await page.locator(".stage").evaluate(s => s.classList.contains("is-reading")), `${width}px: slide ${n + 1} is in reading view`);
     same(await page.locator(".stage [data-object]:not(.decor)").evaluateAll(nodes => nodes.map(node => node.dataset.object)), slide.order, `${width}px: slide ${n + 1} is in reading order`);
     same(await page.locator(".stage .decor").evaluateAll(nodes => nodes.filter(node => getComputedStyle(node).display !== "none").length), 0, `${width}px: slide ${n + 1}: decorative objects are left out`);
-    const small = await page.locator(".stage :is(p,li,label,button,legend,summary,select)").evaluateAll(nodes => nodes.filter(node => node.getClientRects().length && !node.closest(".sr-only,.viewed-mark") && parseFloat(getComputedStyle(node).fontSize) < 16).map(node => node.textContent.slice(0, 30)));
-    same(small, [], `${width}px: slide ${n + 1}: text is at least 16 pixels`);
+    const small = await page.locator(".stage :is(p,li,label,button,legend,summary,select)").evaluateAll(nodes => nodes.filter(node => node.getClientRects().length && !node.closest(".sr-only,.viewed-mark") && parseFloat(getComputedStyle(node).fontSize) < (node.closest(".figure") ? 13.5 : 16)).map(node => node.textContent.slice(0, 30)));
+    same(small, [], `${width}px: slide ${n + 1}: text is at least 16 pixels, and 13.5 in a drawing`);
     for (const panel of slide.panels) {
       const opener = slide.objects.find(object => object.kind === "button" && object.when.some(rule => rule.then.some(action => action.do === "show-panel" && action.panel === panel.id)));
       await page.locator(`[data-object="${opener.id}"]`).click();
@@ -227,6 +243,11 @@ async function readingChecks(width, address) {
     }
     for (const card of await page.locator(".card-front").all()) await card.click();
     same(await overflow(), 0, `${width}px: slide ${n + 1} does not scroll sideways, with everything open`);
+    const cut = await page.locator(".stage").evaluate(stage => {
+      const { left, right } = stage.getBoundingClientRect();
+      return [...stage.querySelectorAll("*")].filter(node => node.getClientRects().length && !node.closest(".sr-only,.is-heard,.q-label,.q-cell-name,.figure *,svg")).filter(node => { const box = node.getBoundingClientRect(); return box.left < left - 1 || box.right > right + 1; }).map(node => `${node.className}: ${node.textContent.slice(0, 30)}`);
+    });
+    same(cut, [], `${width}px: slide ${n + 1}: nothing runs past the column's edge`);
     await snap(page, `reading-${width}-${n + 1}`);
     await page.locator("#next").click();
   }
@@ -387,7 +408,7 @@ async function practiceChecks(address) {
 }
 
 const near = (a, b) => Math.abs(a - b) < 1.5;
-const NAVY = "rgb(0, 56, 101)", LIME = "rgb(120, 190, 32)", GREEN = "rgb(59, 104, 18)", LIGHT = "rgb(211, 229, 243)", WHITE = "rgb(255, 255, 255)";
+const NAVY = "rgb(0, 56, 101)", BLUE = "rgb(0, 91, 144)", LIME = "rgb(120, 190, 32)", GREEN = "rgb(59, 104, 18)", LIGHT = "rgb(211, 229, 243)", WHITE = "rgb(255, 255, 255)";
 
 /** What a page shows, measured: where things sit on the stage in slide units, their styles, and how close their lines are. */
 function ruler(page) {
@@ -523,19 +544,291 @@ async function drawingChecks(address) {
   ok(tag.y >= bar.y && tag.y + tag.h <= bar.y + bar.h, "the label stays inside the title bar");
   ok(await page.locator(".o-title").evaluate((node, left) => { const words = document.createRange(); words.selectNodeContents(node); return words.getBoundingClientRect().right <= left; }, await page.locator(".practice-tag").evaluate(node => node.getBoundingClientRect().left)), "the title keeps clear of the label");
 
-  // The same drawing as words, where the slide is read as a column.
+  same(problems, [], "drawing: no errors");
   await context.close();
-  const narrow = await open({ viewport: { width: 390, height: 844 } });
-  await narrow.page.goto(address);
-  await begin(narrow.page);
-  await goTo(narrow.page, "slidedraw1");
-  same(await narrow.page.locator("[data-object=d13path001]").innerText(), "Three steps in a row. Step 1 is done, step 2 is under way, and step 3 is still to come.", "in reading view a drawing is its description, in words");
-  same(await narrow.page.locator(".stage [data-object]").evaluateAll(nodes => nodes.filter(node => getComputedStyle(node).display !== "none").map(node => node.dataset.object)), ["d13title01", "d13path001", "d13rows001", "d13figure1"], "in reading view a drawing's lines and marks are left out");
-  await noViolations(narrow.page, "reading view: drawing");
-  await goTo(narrow.page, "slidechoo1");
-  ok(await narrow.page.locator(".practice-tag").isHidden(), "in reading view the question alone carries the practice label");
-  same([...problems, ...narrow.problems], [], "drawing: no errors");
-  await narrow.context.close();
+}
+
+/**
+ * The column a phone shows: the slide's own title bar, colours, photographs and drawings, one under the other from edge
+ * to edge, with the sizes of its words in proportion. Nothing leaves a gap, and nothing is a box that is not one.
+ */
+async function columnChecks(address) {
+  const { context, page, problems } = await open({ viewport: { width: 390, height: 844 } });
+  await page.goto(address);
+  await begin(page);
+  const { style } = ruler(page);
+  /** Where each thing the column shows sits, in pixels from the stage's corner, in the order it is read. */
+  const column = () => page.locator(".stage").evaluate(stage => {
+    const at = stage.getBoundingClientRect();
+    return [...stage.children].filter(node => getComputedStyle(node).display !== "none" && !node.matches(".is-heard")).map(node => {
+      const box = node.getBoundingClientRect(), look = getComputedStyle(node);
+      return { id: node.dataset.object ?? node.className, x: box.x - at.x, y: box.y - at.y, w: box.width, h: box.height, foot: box.bottom - at.y, colour: look.backgroundColor, words: look.color, size: parseFloat(look.fontSize) };
+    });
+  });
+  const wide = part => near(part.x, 0) && near(part.w, 390);
+  /** Each part starts where the one before it ends. */
+  const joined = parts => parts.every((part, i) => !i || part.y <= parts[i - 1].foot + 0.6);
+
+  // The title keeps its bar, and a drawing is drawn again as wide as the column allows.
+  await goTo(page, "slidedraw1");
+  let parts = await column();
+  same(parts.map(part => part.id), ["d13title01", "d13path001", "d13rows001", "d13figure1"], "in a column a drawing's loose lines and marks are left out");
+  ok(wide(parts[0]) && near(parts[0].y, 0), "in a column the title bar runs from edge to edge, at the top");
+  same([parts[0].colour, parts[0].words, await style(".o-title", "border-bottom-width")], [GREEN, WHITE, "0px"], "in a column the title is white on its green bar, with no lime rule");
+  ok(parts.every(wide) && joined(parts), "in a column every part runs from edge to edge, and nothing leaves a gap");
+  const drawing = page.locator("[data-object=d13path001]");
+  const drawn = await drawing.evaluate(node => {
+    const box = node.getBoundingClientRect(), marks = [...node.querySelectorAll(".figure > .shape-circle")].map(mark => ({ box: mark.getBoundingClientRect(), size: parseFloat(getComputedStyle(mark).fontSize), text: mark.innerText.trim(), dashed: getComputedStyle(mark).borderTopStyle }));
+    return { marks: marks.map(({ box, ...rest }) => ({ ...rest, w: Math.round(box.width), h: Math.round(box.height), x: Math.round(box.x), y: Math.round(box.y) })), left: box.left, right: box.right, height: box.height, ids: node.querySelectorAll(".figure [id], .figure [data-object]").length, hidden: node.querySelector(".figure")?.getAttribute("aria-hidden") };
+  });
+  same(drawn.marks.map(mark => [mark.text, mark.dashed, mark.w === mark.h, mark.size >= 13.5]), [["1", "solid", true, true], ["2", "solid", true, true], ["3", "dashed", true, true]], "in a column a drawing is drawn again, with words large enough to read");
+  ok(drawn.marks[0].x >= 8 && drawn.marks[2].x + drawn.marks[2].w <= 382 && drawn.marks[0].x < drawn.marks[1].x && drawn.marks.every(mark => mark.y === drawn.marks[0].y), "the drawing keeps its shape, inside the column");
+  same([await drawing.getAttribute("role"), await drawing.getAttribute("aria-label"), await drawing.locator(".shape-words").isVisible(), drawn.hidden, drawn.ids], ["img", "Three steps in a row. Step 1 is done, step 2 is under way, and step 3 is still to come.", false, "true", 0], "a screen reader hears the drawing's description, once");
+  const body = parseFloat(await style("[data-object=d13rows001] li", "font-size"));
+  ok(body >= 18 && parts[3].size > body * 1.5, `in a column a large figure is still large (${parts[3].size} beside ${body})`);
+  const [first, second] = await page.locator("[data-object=d13rows001] li").evaluateAll(nodes => nodes.map(node => [getComputedStyle(node).borderTopStyle === "solid" ? parseFloat(getComputedStyle(node).borderTopWidth) : 0, getComputedStyle(node, "::before").content]));
+  ok(first[0] === 0 && second[0] > 0 && second[1].includes("counter"), "in a column a ruled list keeps its lines and its numbers");
+  await noViolations(page, "reading view: drawing");
+  await snap(page, "column-drawing");
+
+  // Text at 200% sets the drawing's words larger, where their shapes have room for them. On the narrowest screen they
+  // have none: there the drawing's description stands in its place, as a line of words.
+  await page.locator("#open-settings").click();
+  await page.getByLabel("200%").check();
+  await page.locator("#settings .dialog-close").click();
+  const grown = await drawing.locator(".figure > .shape-circle").evaluateAll(nodes => nodes.map(node => [parseFloat(getComputedStyle(node).fontSize) >= 26.9, node.scrollWidth <= node.clientWidth + 1]));
+  same(grown, [[true, true], [true, true], [true, true]], "text at 200% makes a drawing's words larger too, inside their marks");
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.waitForFunction(() => document.querySelector("[data-object=d13path001] .shape-words").getClientRects().length > 0);
+  same([await drawing.innerText(), await drawing.locator(".figure").isVisible()], ["Three steps in a row. Step 1 is done, step 2 is under way, and step 3 is still to come.", false], "a drawing whose words would be too small is its description, in words");
+  same(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, "200% text at 320 does not scroll sideways");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator("#open-settings").click();
+  await page.getByLabel("100%").check();
+  await page.locator("#settings .dialog-close").click();
+  ok(await drawing.locator(".figure").isVisible(), "at 100% the drawing is back");
+
+  // Fields of colour meet, as they do on the slide.
+  await goTo(page, "slidehalf1");
+  parts = await column();
+  same(parts.map(part => part.colour), [GREEN, NAVY, LIGHT], "in a column fields keep their colours");
+  ok(parts.every(wide) && joined(parts), "in a column two halves are two fields that meet");
+  same(await page.locator(".o-shape").evaluateAll(nodes => nodes.map(node => getComputedStyle(node).borderRadius)), ["0px", "0px"], "a field in a column has no rounded corners");
+
+  // A photograph is as wide as the screen, and whole.
+  await goTo(page, "slideacro1");
+  parts = await column();
+  ok(parts.every(wide) && joined(parts), "in a column a photograph runs from edge to edge, and the field under it meets it");
+  ok(await page.locator(".o-picture").evaluate(image => Math.abs(image.clientWidth / image.clientHeight - image.naturalWidth / image.naturalHeight) < 0.02), "in a column a photograph is shown whole");
+
+  // An opening slide stays navy, with the lime rule under its title.
+  await goTo(page, "slideopen1");
+  same([await style(".stage", "background-color"), await style(".o-title", "color"), await style(".o-title", "background-color", "::after")], [NAVY, WHITE, LIME], "in a column an opening slide is navy, with a lime rule under its title");
+  await noViolations(page, "reading view: opening photograph");
+  await goTo(page, "slidestat1");
+  parts = await column();
+  ok(parts.find(part => part.id === "s19words01").size > body * 1.3 && parts.find(part => part.id === "s19figur01").size > parts.find(part => part.id === "s19words01").size * 1.5, "in a column a statement and its figure keep their weight");
+  await goTo(page, "slidesumm1");
+  same([await style(".o-title", "background-color"), await style(".o-title", "color"), await style(".o-title", "border-bottom-color"), await style(".stage", "background-color")], [NAVY, WHITE, LIME, LIGHT], "in a column a summary keeps its navy bar and its light page");
+  await noViolations(page, "reading view: summary");
+
+  // A box that stands on a field stays a box: inside the column, with its corners.
+  await goTo(page, "slidelook1");
+  parts = await column();
+  const box = parts.find(part => part.id === "l3callout1");
+  ok(box.x >= 12 && box.x + box.w <= 378 && box.colour === NAVY && parseFloat(await style("[data-object=l3callout1]", "border-top-left-radius")) > 0, "in a column a box is still a box, inside the margins");
+
+  // Practice says that it is optional in the title bar, once, and the question is on navy from edge to edge.
+  await goTo(page, "slidechoo1");
+  const [bar, tag] = await column();
+  ok(tag.id.includes("practice-tag") && wide(tag) && joined([bar, tag]) && tag.foot > bar.foot && tag.colour === GREEN && await page.locator(".practice-tag").innerText() === "Optional practice", "in a column practice is labelled in the title bar");
+  same(await page.locator(".q-label").first().evaluate(node => [node.textContent, node.getBoundingClientRect().width <= 1, node.closest("[aria-hidden]")]), ["Optional practice", true, null], "the question says the same words for screen readers, and shows them once");
+  const legend = await page.locator(".q-legend").boundingBox();
+  ok(near(legend.x, 0) && near(legend.width, 390) && near(legend.y, await page.locator(".practice-tag").evaluate(node => node.getBoundingClientRect().bottom)), "in a column the question meets the title bar, from edge to edge");
+  // Buttons keep their own colours. A tall one, as on a slide of choices, is a card as wide as the words.
+  await goTo(page, "slidelook1");
+  const button = (await column()).find(part => part.id === "l3findbtn1");
+  same([await style(".o-button", "background-color"), await style(".o-button", "color"), await style(".o-button", "border-top-width")], [NAVY, WHITE, "2px"], "in a column a button still looks like a button");
+  ok(button.h >= 44 && button.x >= 12 && button.x + button.w <= 378, "in a column a button is large enough to press, inside the margins");
+
+  // Slides made up here, for what the example course has no slide for.
+  await page.evaluate(() => {
+    const all = window.SLIDE_COURSE.sections.flatMap(section => section.slides);
+    const box = (x, y, w, h) => ({ x, y, w, h });
+    const says = (text, strong) => [{ style: "body", runs: [strong ? { text, strong: true } : { text }] }];
+    const field = (id, at, fill, more = {}) => ({ kind: "shape", shape: "rectangle", id, name: "Field", box: at, fill, ...more });
+    const words = (id, at, text, more = {}) => ({ kind: "text", id, name: "Words", box: at, paragraphs: says(text, more.strong), size: more.size ?? 36, ...(more.align ? { align: more.align } : {}) });
+    const make = (id, background, objects, read) => {
+      const slide = all.find(entry => entry.id === id), title = { ...slide.objects.find(entry => entry.kind === "title"), box: box(0, 0, 1280, 112) };
+      Object.assign(slide, { background, titleBar: "green-bar", panels: [], objects: [title, ...objects], order: [title.id, ...read] });
+    };
+    // Three tabs, from edge to edge of the slide, and words under them.
+    make("slidehalf1", "light", [
+      { kind: "shape", shape: "rectangle", id: "made1tabs1", name: "Tabs", box: box(80, 112, 1120, 96), description: "Tribal Consultation, Civil Rights, Labor Relations. This slide is on Tribal Consultation." },
+      field("made1tab01", box(0, 112, 426, 96), "light"), words("made1name1", box(80, 136, 314, 48), "Tribal Consultation", { strong: true }),
+      field("made1tab02", box(426, 112, 426, 96), "navy"), field("made1name2", box(450, 112, 402, 96), "navy", { paragraphs: says("Civil Rights"), size: 36 }),
+      field("made1tab03", box(852, 112, 428, 96), "navy"), field("made1name3", box(876, 112, 402, 96), "navy", { paragraphs: says("Labor Relations"), size: 36 }),
+      words("made1words", box(80, 260, 1120, 80), "In the middle of its box", { size: 40, align: "center" }),
+    ], ["made1tabs1", "made1words"]);
+    // One box above the ground and one under it, and four fields that fill the other half.
+    make("slidekeyp1", "light", [
+      field("made2earth", box(0, 360, 560, 360), "navy"),
+      { kind: "shape", shape: "rectangle", id: "made2draw1", name: "Above and below", box: box(80, 176, 424, 448), description: "One box above the ground, and one under it." },
+      field("made2above", box(80, 176, 424, 88), "blue", { paragraphs: says("How it shows up"), size: 40 }),
+      field("made2below", box(80, 528, 424, 96), "white", { paragraphs: says("Why it exists"), size: 40 }),
+      { kind: "shape", shape: "rectangle", id: "made2draw2", name: "Four fields", box: box(640, 112, 640, 608), description: "Four fields that fill half the slide." },
+      ...["navy", "light", "light", "navy"].map((fill, n) => field(`made2quar${n}`, box(640 + 320 * (n % 2), 112 + 304 * Math.floor(n / 2), 320, 304), fill, { paragraphs: says(String(n + 1)), size: 96 })),
+    ], ["made2draw1", "made2draw2"]);
+    // Six marks in a row, two of them with a name over them.
+    make("slideacro1", "white", [
+      { kind: "shape", shape: "rectangle", id: "made4marks", name: "Six marks", box: box(80, 200, 1150, 150), description: "Six marks in a row. The third and the sixth are missing." },
+      ...[0, 1, 2, 3, 4, 5].map(n => ({ kind: "shape", shape: "circle", id: `made4mark${n}`, name: "Mark", box: box(80 + 200 * n, 200, 150, 150), fill: "blue" })),
+      ...[2, 5].map(n => words(`made4name${n}`, box(80 + 200 * n, 260, 150, 40), "Missing", { size: 24, strong: true })),
+    ], ["made4marks"]);
+    // Two boxes with one word each. One of them has just enough room for its word when that is set larger, and none to spare.
+    make("slidenavy1", "white", [
+      { kind: "shape", shape: "rectangle", id: "made5boxes", name: "Two boxes", box: box(80, 200, 1120, 80), description: "Two weeks, and then the approval." },
+      field("made5weeks", box(80, 200, 900, 80), "light", { paragraphs: says("Two weeks"), size: 24 }), field("made5final", box(1018, 200, 182, 80), "navy", { paragraphs: says("Approval", true), size: 24 }),
+    ], ["made5boxes"]);
+    // A title with long words, one of them with a hyphen in it.
+    make("slidephot1", "white", [
+      words("made7words", box(80, 200, 1120, 80), "A pre-decision meeting on accountability", { size: 40 }),
+      { kind: "button", id: "made7press", name: "Button", label: "Accessible accountability", style: "primary", box: box(80, 320, 548, 200), when: [{ then: [{ do: "go-to", slide: "next" }] }] },
+    ], ["made7words", "made7press"]);
+    all.find(entry => entry.id === "slidesort1").objects.find(entry => entry.kind === "question").question.groups.forEach((group, i) => { group.name = ["Organizational outcome", "Vague promise"][i]; });
+    all.find(entry => entry.id === "slidephot1").title = "Accountability, Communication, or a Compliance-Only Approach";
+    // Three lines of one kind. The first two begin with a strong word, and the third does not.
+    const line = (id, y, name, rest) => ({ ...field(id, box(80, y, 1120, 64), "navy"), size: 32, paragraphs: [{ style: "body", runs: [...(name ? [{ text: name, strong: true }] : []), { text: rest }] }] });
+    make("slidelist1", "white", [
+      field("made6field", box(0, 112, 1280, 608), "navy"),
+      line("made6line1", 160, "Results: ", "changes in the community"), line("made6line2", 240, "Outcomes: ", "changes for the department"), line("made6line3", 320, "", "Name the groups a change touches first"),
+    ], ["made6line1", "made6line2", "made6line3"]);
+    // A quiet label that announces louder words, twice; and a web address that is longer than a line.
+    make("slidestat1", "white", [
+      field("made3half1", box(0, 112, 640, 608), "navy"), field("made3who01", box(48, 136, 568, 64), "navy", { paragraphs: says("Program manager"), size: 32 }), field("made3line1", box(48, 208, 568, 120), "navy", { paragraphs: says("“Access for all”", true), size: 52 }),
+      field("made3who02", box(48, 440, 568, 64), "navy", { paragraphs: says("Community engagement specialist"), size: 32 }), field("made3line2", box(48, 512, 568, 120), "navy", { paragraphs: says("“Let’s open the briefs”", true), size: 52 }),
+      { kind: "text", id: "made3link1", name: "Address", box: box(700, 200, 540, 300), size: 40, paragraphs: [{ style: "body", runs: [{ text: "See " }, { text: "creativecommons.org/licenses/by/deed/4.0", href: "https://creativecommons.org/licenses/by/4.0" }] }] },
+    ], ["made3who01", "made3line1", "made3who02", "made3line2", "made3link1"]);
+  });
+  await goTo(page, "slidehalf1");
+  parts = await column();
+  same(parts.map(part => part.id), ["h17title01", "made1tabs1", "made1words"], "tabs are one drawing in a column");
+  const tabs = await page.locator("[data-object=made1tabs1] .figure").evaluate(figure => {
+    const edge = figure.getBoundingClientRect();
+    return { x: edge.x, w: edge.width, y: edge.y, h: edge.height, words: [...figure.querySelectorAll("p")].map(node => {
+      const range = document.createRange(), own = node.parentElement;
+      range.selectNodeContents(node.firstChild.nodeType === 3 ? node : node.firstChild);
+      const line = range.getBoundingClientRect();
+      return [parseFloat(getComputedStyle(node).fontSize) >= 13.5, line.left >= edge.left + 20 && line.top >= edge.top && line.bottom <= edge.bottom && line.right <= edge.right, own.scrollHeight <= own.clientHeight + 1];
+    }) };
+  });
+  ok(near(tabs.x, 0) && near(tabs.w, 390) && joined(parts), "fields that run across the slide run across the column too");
+  ok(tabs.words.length === 3 && tabs.words.flat().every(Boolean), "tabs are as tall as their words need, at a size that can be read");
+  same(await style("[data-object=made1words]", "text-align"), "left", "in a column all words start at the left");
+  await noViolations(page, "reading view: tabs");
+  await goTo(page, "slidekeyp1");
+  parts = await column();
+  const above = await page.locator("[data-object=made2draw1] .figure > .o").evaluateAll(nodes => nodes.map(node => { const box = node.getBoundingClientRect(); return { colour: getComputedStyle(node).backgroundColor, y: box.y, foot: box.bottom }; }));
+  same([parts[1].colour, above.map(part => part.colour)], [LIGHT, [NAVY, BLUE, WHITE]], "a drawing stands on what is under its first corner, and a field that crosses it is drawn with it");
+  ok(above[0].y > above[1].foot && above[0].foot >= above[2].foot, "the ground is under one box and behind the other, as on the slide");
+  ok(near(parts[2].x, 0) && near(parts[2].w, 390) && near(await page.locator("[data-object=made2draw2] .figure").evaluate(node => node.getBoundingClientRect().width), 390), "fields that fill a drawing at the slide's edge fill the column");
+  await page.setViewportSize({ width: 740, height: 900 });
+  await page.waitForTimeout(200);
+  const [wideFigure, wideColumn] = await page.locator("[data-object=made2draw2] .figure").evaluate(node => [node, node.closest(".stage")].map(part => { const box = part.getBoundingClientRect(); return { x: box.x, w: box.width, h: box.height }; }));
+  ok(near(wideFigure.x, wideColumn.x) && near(wideFigure.w, wideColumn.w) && wideFigure.h <= 481, "in a wide column they still fill it, and are no taller than they need to be");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(200);
+  await goTo(page, "slideacro1");
+  const marks = page.locator("[data-object=made4marks] .figure"), textSize = async size => {
+    await page.locator("#open-settings").click();
+    await page.getByLabel(size).check();
+    await page.locator("#settings .dialog-close").click();
+  };
+  const covered = await marks.evaluate(figure => {
+    const names = [...figure.querySelectorAll(".o-text")].map(node => node.getBoundingClientRect()), shapes = [...figure.querySelectorAll(".shape-circle")].map(node => node.getBoundingClientRect());
+    return names.map(name => shapes.filter(shape => shape.left < name.right - 1 && name.left < shape.right - 1).length);
+  });
+  same([await marks.isVisible(), covered], [true, [1, 1]], "a name set larger in a drawing covers nothing but what it names");
+  await textSize("200%");
+  same([await marks.isVisible(), await page.locator("[data-object=made4marks]").innerText()], [false, "Six marks in a row. The third and the sixth are missing."], "where it would cover the mark beside it, the drawing's description stands there instead");
+  await goTo(page, "slidenavy1");
+  const boxes = page.locator("[data-object=made5boxes] .figure"), roomBeside = () => boxes.evaluate(figure => Math.min(...[...figure.querySelectorAll("p")].map(node => {
+    const range = document.createRange(), own = node.closest(".o-shape").getBoundingClientRect();
+    range.selectNodeContents(node);
+    const line = range.getBoundingClientRect();
+    return Math.min(line.left - own.left, own.right - line.right);
+  })));
+  for (const size of ["100%", "125%", "150%", "200%"]) {
+    await textSize(size);
+    ok(!(await boxes.isVisible()) || await roomBeside() >= 3, `at ${size} the words in a drawing never touch the sides of their boxes`);
+  }
+  await textSize("100%");
+  await goTo(page, "slidephot1");
+  /** The lines that words are set in, each with how far it stays inside the column. */
+  const linesOf = text => page.locator(text).first().evaluate(node => {
+    const column = node.closest(".stage").getBoundingClientRect(), texts = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), range = document.createRange(), lines = [];
+    while (texts.nextNode()) for (let i = 0; i < texts.currentNode.data.length; i++) {
+      range.setStart(texts.currentNode, i);
+      range.setEnd(texts.currentNode, i + 1);
+      const box = range.getBoundingClientRect(), last = lines.at(-1);
+      if (last && Math.abs(last.y - box.y) < box.height / 2) { last.text += texts.currentNode.data[i]; if (box.width && texts.currentNode.data[i].trim()) last.room = Math.min(last.room, column.right - box.right); } else lines.push({ y: box.y, text: texts.currentNode.data[i], room: column.right - box.right });
+    }
+    return lines.map(entry => [entry.text.trim(), Math.floor(entry.room)]);
+  });
+  ok((await linesOf(".o-title .title-words")).some(([text]) => text.includes("Compliance-Only")), "a word with a hyphen in it stays whole where the column has room for it");
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    await textSize("200%");
+    const cut = [...await linesOf(".o-title .title-words"), ...await linesOf("[data-object=made7words]"), ...await linesOf("[data-object=made7press]")].filter(([, room]) => room < 0);
+    same(cut, [], `${width}px, text at 200%: no word runs past the column's edge, however long it is`);
+    ok((await linesOf("[data-object=made7press]")).some(([text]) => text === "Accessible"), `${width}px, text at 200%: the room beside a button's words gives way before a word is parted`);
+    await goTo(page, "slidesort1");
+    const places = await linesOf(".q-places");
+    same(places.filter(([, room]) => room < 0), [], `${width}px, text at 200%: nor out of the places of a sort question`);
+    ok(places.some(([text]) => /promise$/.test(text)), `${width}px, text at 200%: and a word that has room in a place stays whole`);
+    await textSize("100%");
+    await goTo(page, "slidephot1");
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  const lined = () => page.locator(".stage > .o-shape").evaluateAll(nodes => nodes.filter(node => getComputedStyle(node).display !== "none").map(node => [node.dataset.object, getComputedStyle(node, "::before").content !== "none"]));
+  await goTo(page, "slidelist1");
+  same(await lined(), [["made6line1", false], ["made6line2", true], ["made6line3", true]], "lines of one kind all have a line between them, whether or not they begin with a strong word");
+  await goTo(page, "slidestat1");
+  const before = await lined();
+  same(before, [["made3who01", false], ["made3line1", false], ["made3who02", true], ["made3line2", false]], "a line stands between one label with its words and the next, never between a label and its words");
+  const address1 = await page.locator("[data-object=made3link1] a").evaluate(link => {
+    const texts = document.createTreeWalker(link, NodeFilter.SHOW_TEXT), range = document.createRange(), lines = [];
+    while (texts.nextNode()) {
+      if (texts.currentNode.parentElement.closest(".sr-only")) continue;
+      for (let i = 0; i < texts.currentNode.data.length; i++) {
+        range.setStart(texts.currentNode, i);
+        range.setEnd(texts.currentNode, i + 1);
+        const { y } = range.getBoundingClientRect();
+        if (lines.length && Math.abs(lines.at(-1).y - y) < 4) lines.at(-1).text += texts.currentNode.data[i]; else lines.push({ y, text: texts.currentNode.data[i] });
+      }
+    }
+    return lines.map(line => line.text);
+  });
+  ok(address1.length > 1 && address1.slice(0, -1).every(line => line.endsWith("/")) && address1.join("") === "creativecommons.org/licenses/by/deed/4.0", `a long web address breaks after a slash (${address1.join(" | ")})`);
+  same(problems, [], "column: no errors");
+  await context.close();
+
+  // Going to the column and back leaves the slide as it was.
+  const large = await open();
+  await large.page.goto(address);
+  await begin(large.page);
+  for (const id of ["slidedraw1", "slidelook1", "slidechoo1", "slidekeyp1"]) {
+    await goTo(large.page, id);
+    const now = () => large.page.locator(".stage").evaluate(stage => [...stage.querySelectorAll("*")].map(node => { const box = node.getBoundingClientRect(); return [node.className, ...[box.x, box.y, box.width, box.height].map(Math.round)].join(" "); }));
+    const before = await now();
+    await large.page.getByRole("button", { name: "Reading view", exact: true }).click();
+    ok(await large.page.locator(".stage.is-reading").count() === 1, `${id}: reading view opens by choice`);
+    if (id === "slidedraw1") ok(await large.page.locator("[data-object=d13path001] .figure").isVisible(), "a drawing is drawn in a wide column too");
+    await large.page.getByRole("button", { name: "Slide view", exact: true }).click();
+    same(await now(), before, `${id}: back in slide view, everything is where it was`);
+  }
+  same(large.problems, [], "column and back: no errors");
+  await large.context.close();
 }
 
 /**
@@ -545,6 +838,17 @@ async function drawingChecks(address) {
 async function lineChecks(address) {
   const { context, page, problems } = await open();
   await page.goto(address);
+  // The start page's summary: no word is left alone on its last line, at a computer or on a phone.
+  await page.locator(".start-page .summary").evaluate(node => { node.textContent = "Bring equity into your everyday work. Use evidence and people’s experiences to make decisions that improve access."; });
+  for (const width of [1440, 1024, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const last = await page.locator(".start-page .summary").evaluate(node => {
+      const range = document.createRange(), text = node.firstChild, tops = [...text.data.matchAll(/\S+/g)].map(word => { range.setStart(text, word.index); range.setEnd(text, word.index + word[0].length); return Math.round(range.getBoundingClientRect().top); });
+      return tops.filter(top => top === tops.at(-1)).length;
+    });
+    ok(last > 1, `${width}px: the start page's summary leaves no word alone on its last line`);
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
   await begin(page);
   const title = "Closing the Loop: Making Equity Accountable and Measurable";
   const words = [
@@ -1017,6 +1321,7 @@ try {
   await accessibilityChecks(`${http}/web/index.html`);
   await practiceChecks(`${http}/web/index.html`);
   await drawingChecks(`${http}/web/index.html`);
+  await columnChecks(`${http}/web/index.html`);
   await lineChecks(`${http}/web/index.html`);
   await practiceLookChecks(`${http}/web/index.html`);
   await ringChecks(`${http}/web/index.html`);

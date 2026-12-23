@@ -305,7 +305,7 @@
          "w": 480,
          "h": 608
         },
-        "media": "piclminnesota",
+        "media": "picpeople01",
         "fit": "fill",
         "role": "picture",
         "focus": "29% 50%",
@@ -2870,7 +2870,7 @@
          "w": 688,
          "h": 608
         },
-        "media": "piclliberian",
+        "media": "picpeople13",
         "fit": "fill",
         "role": "picture",
         "focus": "63% 50%",
@@ -3113,9 +3113,9 @@
         "name": "Point 1",
         "box": {
          "x": 48,
-         "y": 452,
-         "w": 520,
-         "h": 225
+         "y": 480,
+         "w": 564,
+         "h": 168
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -3138,9 +3138,9 @@
         "id": "l01s14x012",
         "name": "Reasons",
         "box": {
-         "x": 584,
+         "x": 592,
          "y": 416,
-         "w": 648,
+         "w": 640,
          "h": 296
         },
         "shape": "rectangle",
@@ -3663,7 +3663,7 @@
          "w": 760,
          "h": 608
         },
-        "media": "piclethiopian",
+        "media": "picpeople02",
         "fit": "fill",
         "role": "picture",
         "focus": "63% 50%",
@@ -6265,7 +6265,7 @@
          "w": 416,
          "h": 608
         },
-        "media": "piclchinese",
+        "media": "picpeople16",
         "fit": "fill",
         "role": "picture",
         "focus": "24% 50%",
@@ -6796,7 +6796,7 @@
          "w": 1280,
          "h": 383
         },
-        "media": "piclamerican",
+        "media": "picpeople03",
         "fit": "fill",
         "role": "picture",
         "focus": "50% 28%",
@@ -7671,12 +7671,6 @@
       "narration": {
        "script": "Does the team represent the organization? Include the process owner and the roles that will carry out the change, such as county staff and the people who answer the phone. Make sure the team reflects the parts of the organization that will be responsible for implementing the proposal."
       },
-      "readingOrder": [
-       "l03s06x001",
-       "l03s06x003",
-       "l03s06x005",
-       "l03s06x006"
-      ],
       "authorNote": "Storyboard L3-S06 (content, designed).\nVisual: Layout: '1 of 4' marker above the question; points on the left; on the right, three simple role chips in navy outline: 'Process owner', 'County staff', 'People who answer the phone'.\nNote: One item of the Rise accordion (block 8): the question is spoken first, then its full answer.\nSource blocks: 8"
      },
      {
@@ -9070,7 +9064,7 @@
          "w": 576,
          "h": 608
         },
-        "media": "picltribalnation",
+        "media": "picpeople04",
         "fit": "fill",
         "role": "picture",
         "focus": "4% 50%",
@@ -9939,7 +9933,7 @@
          "w": 744,
          "h": 608
         },
-        "media": "piclmexican",
+        "media": "picpeople05",
         "fit": "fill",
         "role": "picture",
         "focus": "52% 50%",
@@ -11146,12 +11140,6 @@
       "narration": {
        "script": "Who is usually missing from proposals? Expand each heading to learn more about groups that are often overlooked in proposals and why it’s important to consider their unique needs and perspectives. People the design assumes away. Designs often assume everyone has broadband, a private device, speaks English, or is available during daytime hours. Think about who doesn’t have these things—these are the people most likely to be missed by your proposal. The workforce carrying the change. Don’t overlook the staff who will implement the change, such as night staff, county workers, or those answering phones. If a form or process doesn’t work for them, it’s an equity issue, not just an operational one."
       },
-      "readingOrder": [
-       "l04s08x001",
-       "l04s08x004",
-       "l04s08x005",
-       "l04s08x006"
-      ],
       "authorNote": "Storyboard L4-S08 (content, designed).\nVisual: Expandable-row layout matching L4-S05 (navy headers, plus signs, green highlight on the open row), with a small '1 and 2 of 4' marker above the rows; rows open in step with the narration and learners can select any row.\nNote: Rise accordion block 11, items 1 and 2 of 4; items 3 and 4 continue on L4-S09.\nSource blocks: 10, 11"
      },
      {
@@ -11908,7 +11896,7 @@
          "w": 416,
          "h": 608
         },
-        "media": "piclecuadorian",
+        "media": "picpeople24",
         "fit": "fill",
         "role": "picture",
         "focus": "72% 50%",
@@ -12481,7 +12469,7 @@
          "w": 744,
          "h": 608
         },
-        "media": "piclthai",
+        "media": "picpeople07",
         "fit": "fill",
         "role": "picture",
         "focus": "50% 50%",
@@ -13091,9 +13079,9 @@
       },
       "readingOrder": [
        "l05s06x001",
+       "l05s06x007",
        "l05s06x004",
-       "l05s06x006",
-       "l05s06x007"
+       "l05s06x006"
       ],
       "authorNote": "Storyboard L5-S06 (content, designed).\nVisual: Layout: small tag 'Requirement 1 of 4' above the title, three short points with simple line icons, green on the tag.\nSource blocks: 8"
      },
@@ -13278,12 +13266,6 @@
       "narration": {
        "script": "Numbers alone don’t tell the whole story. Include qualitative evidence, such as complaints, appeals, call-backs, case reviews, and what people have said in engagement sessions.\n\nCombining quantitative and qualitative data gives a fuller picture of what’s really happening and why."
       },
-      "readingOrder": [
-       "l05s07x001",
-       "l05s07x003",
-       "l05s07x005",
-       "l05s07x006"
-      ],
       "authorNote": "Storyboard L5-S07 (content, designed).\nVisual: Layout: small tag 'Requirement 2 of 4' above the title, three short points with simple line icons, green on the tag.\nSource blocks: 8"
      },
      {
@@ -13485,9 +13467,9 @@
       },
       "readingOrder": [
        "l05s08x001",
+       "l05s08x007",
        "l05s08x004",
-       "l05s08x006",
-       "l05s08x007"
+       "l05s08x006"
       ],
       "authorNote": "Storyboard L5-S08 (content, designed).\nVisual: Layout: small tag 'Requirement 3 of 4' above the title, three short points with simple line icons, green on the tag.\nSource blocks: 8"
      },
@@ -14723,7 +14705,7 @@
          "w": 680,
          "h": 608
         },
-        "media": "piclkhmer",
+        "media": "picpeople11",
         "fit": "fill",
         "role": "picture",
         "focus": "43% 50%",
@@ -14846,12 +14828,6 @@
       "narration": {
        "script": "If you had to suppress or combine data, write down what you did and explain what the data can and can’t show. This transparency helps others understand the limits of your analysis and builds trust.\n\nAlways follow your role’s data sharing rules and the guidance of your data steward."
       },
-      "readingOrder": [
-       "l05s14x001",
-       "l05s14x003",
-       "l05s14x005",
-       "l05s14x006"
-      ],
       "authorNote": "Storyboard L5-S14 (content, designed).\nVisual: Layout: small tag 'Small numbers 3 of 3' above the title, three short points with simple line icons.\nSource blocks: 11"
      },
      {
@@ -18080,7 +18056,7 @@
          "w": 1280,
          "h": 380
         },
-        "media": "piclbosnian",
+        "media": "picpeople08",
         "fit": "fill",
         "role": "picture",
         "focus": "50% 24%",
@@ -18646,7 +18622,7 @@
          "w": 720,
          "h": 608
         },
-        "media": "piclsomali",
+        "media": "picpeople14",
         "fit": "fill",
         "role": "picture",
         "focus": "60% 50%",
@@ -18753,12 +18729,6 @@
       "narration": {
        "script": "Read the community brief.\n\nCommunity briefs help you understand the history, languages, and preferred approaches of each group you hope to engage. They provide essential context about past experiences, barriers, and what has worked—or not worked—before.\n\nReviewing these briefs ensures your engagement is relevant and respectful, and helps you avoid repeating past mistakes."
       },
-      "readingOrder": [
-       "l06s06x001",
-       "l06s06x004",
-       "l06s06x005",
-       "l06s06x006"
-      ],
       "authorNote": "Storyboard L6-S06 (content, designed).\nVisual: Three-tile row at the top (from L6-S05) with tile 1 highlighted; the short points below in navy on white with small line icons.\nSource blocks: 8"
      },
      {
@@ -19297,9 +19267,9 @@
       },
       "readingOrder": [
        "l06s08x001",
+       "l06s08x007",
        "l06s08x004",
-       "l06s08x006",
-       "l06s08x007"
+       "l06s08x006"
       ],
       "authorNote": "Storyboard L6-S08 (content, designed).\nVisual: Three-tile row at the top (from L6-S05) with tile 3 highlighted; the short points below in navy on white with small line icons.\nSource blocks: 8"
      },
@@ -20203,7 +20173,7 @@
          "w": 592,
          "h": 512
         },
-        "media": "piclliberian",
+        "media": "picpeople13",
         "fit": "fill",
         "role": "picture",
         "focus": "64% 50%",
@@ -21883,12 +21853,6 @@
       "narration": {
        "script": "Involve the most affected people, where they are.\n\nEngagement must reach beyond those who can attend at convenient times or formats. Go to the places and use the methods that work for the people most affected by your proposal.\n\nThis ensures that your analysis reflects real needs and experiences, not just the voices that are easiest to reach."
       },
-      "readingOrder": [
-       "l06s17x001",
-       "l06s17x003",
-       "l06s17x005",
-       "l06s17x006"
-      ],
       "authorNote": "Storyboard L6-S17 (content, designed).\nVisual: Tip cards row at the top (from L6-S16) with tip 1 highlighted; the short points below in navy on white.\nSource blocks: 16"
      },
      {
@@ -22290,9 +22254,9 @@
       },
       "readingOrder": [
        "l06s19x001",
+       "l06s19x007",
        "l06s19x004",
-       "l06s19x006",
-       "l06s19x007"
+       "l06s19x006"
       ],
       "authorNote": "Storyboard L6-S19 (content, designed).\nVisual: Tip cards row at the top (from L6-S16) with tip 3 highlighted; the short points below in navy on white.\nSource blocks: 16"
      },
@@ -22991,7 +22955,7 @@
          "w": 1280,
          "h": 383
         },
-        "media": "piclindian",
+        "media": "picpeople12",
         "fit": "fill",
         "role": "picture",
         "focus": "50% 3%",
@@ -24284,12 +24248,6 @@
       "narration": {
        "script": "Who would benefit, and who would carry the burden?\n\nName both the groups who gain and those who pay a cost—whether it’s time, money, access, dignity, or risk. Use both data and community feedback to be as specific as possible.\n\nFor example, most callers might get faster service, but rural households without broadband or people needing interpreters could face new barriers."
       },
-      "readingOrder": [
-       "l07s07x001",
-       "l07s07x003",
-       "l07s07x005",
-       "l07s07x006"
-      ],
       "authorNote": "Storyboard L7-S07 (content, designed).\nVisual: Five-tile row at the top (from L7-S05) with tile 2 highlighted; the question as the slide title; the three short points below in navy on white.\nSource blocks: 8"
      },
      {
@@ -25453,7 +25411,7 @@
          "w": 816,
          "h": 608
         },
-        "media": "piclguatemalan",
+        "media": "picpeople26",
         "fit": "fill",
         "role": "picture",
         "focus": "77% 50%",
@@ -25535,12 +25493,6 @@
       "narration": {
        "script": "Who pays?\n\nName the group and the cost—whether it’s time, money, access, dignity, or risk. Be specific about who is affected and how.\n\nFor example, rural families may pay with lost access, or night staff may face extra work with limited resources."
       },
-      "readingOrder": [
-       "l07s13x001",
-       "l07s13x004",
-       "l07s13x005",
-       "l07s13x006"
-      ],
       "authorNote": "Storyboard L7-S13 (content, designed).\nVisual: The 2 by 2 question grid from L7-S12, small at the left with card 1 highlighted; card 1 open on the right with the three short points.\nSource blocks: 11"
      },
      {
@@ -25979,9 +25931,9 @@
       },
       "readingOrder": [
        "l07s15x001",
+       "l07s15x007",
        "l07s15x004",
-       "l07s15x006",
-       "l07s15x007"
+       "l07s15x006"
       ],
       "authorNote": "Storyboard L7-S15 (content, designed).\nVisual: The 2 by 2 question grid from L7-S12, small at the left with card 3 highlighted; card 3 open on the right with the three short points.\nSource blocks: 11"
      },
@@ -26903,7 +26855,7 @@
          "w": 680,
          "h": 568
         },
-        "media": "piclukrainian",
+        "media": "picpeople19",
         "fit": "fill",
         "role": "picture",
         "focus": "38% 50%",
@@ -27026,12 +26978,6 @@
       "narration": {
        "script": "Name both benefits and burdens, and for whom\n\nBe specific about who gains and who pays. Honest analysis requires naming groups and impacts clearly, not hiding behind generalities.\n\nThis clarity helps ensure that no group’s experience is overlooked or minimized."
       },
-      "readingOrder": [
-       "l07s22x001",
-       "l07s22x003",
-       "l07s22x005",
-       "l07s22x006"
-      ],
       "authorNote": "Storyboard L7-S22 (content, designed).\nVisual: The three tip cards from L7-S21 as a slim strip at the top with tip 1 highlighted; the tip title large and the three short points below.\nSource blocks: 19"
      },
      {
@@ -27446,9 +27392,9 @@
       },
       "readingOrder": [
        "l07s24x001",
+       "l07s24x007",
        "l07s24x004",
-       "l07s24x006",
-       "l07s24x007"
+       "l07s24x006"
       ],
       "authorNote": "Storyboard L7-S24 (content, designed).\nVisual: The three tip cards from L7-S21 as a slim strip at the top with tip 3 highlighted; the tip title large and the three short points below.\nSource blocks: 19"
      },
@@ -27836,7 +27782,7 @@
          "w": 680,
          "h": 568
         },
-        "media": "piclpuertorican",
+        "media": "picpeople10",
         "fit": "fill",
         "role": "picture",
         "focus": "39% 50%",
@@ -30373,7 +30319,7 @@
          "w": 1280,
          "h": 380
         },
-        "media": "piclkenyan",
+        "media": "picpeople18",
         "fit": "fill",
         "role": "picture",
         "focus": "50% 3%",
@@ -34306,7 +34252,7 @@
          "w": 688,
          "h": 568
         },
-        "media": "piclalaskanative",
+        "media": "picpeople21",
         "fit": "fill",
         "role": "picture",
         "focus": "39% 50%",
@@ -34460,7 +34406,7 @@
          "w": 416,
          "h": 608
         },
-        "media": "piclethiopian",
+        "media": "picpeople02",
         "fit": "fill",
         "role": "picture",
         "focus": "92% 50%",
@@ -34759,7 +34705,7 @@
          "w": 672,
          "h": 568
         },
-        "media": "piclchinese",
+        "media": "picpeople16",
         "fit": "fill",
         "role": "picture",
         "focus": "49% 50%",
@@ -38076,12 +38022,6 @@
       "narration": {
        "script": "Effective alignment conversations can help ensure your work fits within broader policies and plans. Here are some key tips to guide these discussions:\n\nMeet before the decision is final. Timing is everything. Meeting before the decision is final gives you the chance to make real changes and address any gaps while it still matters.\n\nDon’t wait until after approval—by then, it’s too late to fix issues."
       },
-      "readingOrder": [
-       "l10s17x001",
-       "l10s17x004",
-       "l10s17x005",
-       "l10s17x006"
-      ],
       "authorNote": "Storyboard L10-S17 (content, designed).\nVisual: Layout: a three-part header strip reading Meet before | Document the fit | Formal paths stay formal, with 'Meet before' highlighted; the three points below.\nNote: Rise block 17 (heading and introduction) and the first tip of Rise block 18 (accordion); the other two tips follow on the next two slides.\nSource blocks: 17, 18"
      },
      {
@@ -38268,9 +38208,9 @@
       },
       "readingOrder": [
        "l10s18x001",
+       "l10s18x007",
        "l10s18x004",
-       "l10s18x006",
-       "l10s18x007"
+       "l10s18x006"
       ],
       "authorNote": "Storyboard L10-S18 (content, designed).\nVisual: Same layout as the previous slide: a three-part header strip reading Meet before | Document the fit | Formal paths stay formal, with 'Document the fit' highlighted; three points below.\nNote: Second tip of Rise block 18 (accordion).\nSource blocks: 18"
      },
@@ -38912,7 +38852,7 @@
          "w": 720,
          "h": 568
         },
-        "media": "piclafricanameri",
+        "media": "picpeople15",
         "fit": "fill",
         "role": "picture",
         "focus": "49% 50%",
@@ -41764,7 +41704,7 @@
          "w": 760,
          "h": 608
         },
-        "media": "picloromo",
+        "media": "picpeople22",
         "fit": "fill",
         "role": "picture",
         "focus": "47% 50%",
@@ -41925,12 +41865,6 @@
       "narration": {
        "script": "Identify Ongoing Data Needs. List what data you’ll need to keep collecting and reporting. Make sure you have a plan for how and who will do this work."
       },
-      "readingOrder": [
-       "l11s14x001",
-       "l11s14x004",
-       "l11s14x005",
-       "l11s14x006"
-      ],
       "authorNote": "Storyboard L11-S14 (content, designed).\nVisual: Five-step strip across the top with step 2 highlighted; the points below on a white background, each appearing as it is spoken.\nNote: Rise block 10, step 2 of 5.\nSource blocks: 10"
      },
      {
@@ -43926,7 +43860,7 @@
          "w": 416,
          "h": 608
         },
-        "media": "picllebanese",
+        "media": "picpeople25",
         "fit": "fill",
         "role": "picture",
         "focus": "16% 50%",
@@ -44511,7 +44445,7 @@
          "w": 704,
          "h": 568
         },
-        "media": "picllatino",
+        "media": "picpeople20",
         "fit": "fill",
         "role": "picture",
         "focus": "62% 50%",
@@ -47335,7 +47269,7 @@
          "w": 416,
          "h": 608
         },
-        "media": "piclnigerian",
+        "media": "picpeople09",
         "fit": "fill",
         "role": "picture",
         "focus": "98% 50%",
@@ -47655,7 +47589,7 @@
          "w": 704,
          "h": 568
         },
-        "media": "piclecuadorian",
+        "media": "picpeople24",
         "fit": "fill",
         "role": "picture",
         "focus": "40% 50%",
@@ -49490,12 +49424,6 @@
       "narration": {
        "script": "When a mistake or oversight occurs, it's important to address it transparently and take concrete steps to repair the harm. Follow these steps to ensure effective and equitable repair. Name the miss. Be direct about what was overlooked or done too late. Avoid minimizing or hiding the issue—clarity is the first step to repair. Name the affected groups. Specify exactly who was impacted by the miss. This ensures that those most affected are centered in the repair process. Restore access now if people lost it. Take immediate action to correct harm. If access or opportunity was lost, restore it as quickly as possible before moving on."
       },
-      "readingOrder": [
-       "l13s09x001",
-       "l13s09x003",
-       "l13s09x005",
-       "l13s09x006"
-      ],
       "authorNote": "Storyboard L13-S09 (content, designed).\nVisual: Layout: six numbered repair steps in two rows of three; steps 1 to 3 highlight in turn as each is spoken, steps 4 to 6 stay dimmed for the next slide.\nNote: Rise block 12 is an accordion of six repair steps, split across this slide and the next. Every step is shown and spoken.\nSource blocks: 11, 12"
      },
      {
@@ -52755,7 +52683,7 @@
     "alt": "Three colleagues talk through a proposal at a table with a laptop."
    },
    {
-    "id": "piclminnesota",
+    "id": "picpeople01",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/minnesota.webp",
     "type": "image/webp",
@@ -52775,7 +52703,7 @@
     "alt": "Two people talk at a table while a form on a clipboard lies pushed aside."
    },
    {
-    "id": "piclliberian",
+    "id": "picpeople13",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/liberian.webp",
     "type": "image/webp",
@@ -52795,7 +52723,7 @@
     "alt": "Two colleagues work through a document together."
    },
    {
-    "id": "piclethiopian",
+    "id": "picpeople02",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/ethiopian.webp",
     "type": "image/webp",
@@ -52815,7 +52743,7 @@
     "alt": "A staff member speaks to a laptop in a room of empty chairs."
    },
    {
-    "id": "piclchinese",
+    "id": "picpeople16",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/chinese.webp",
     "type": "image/webp",
@@ -52835,7 +52763,7 @@
     "alt": "Three colleagues plan an analysis around a laptop."
    },
    {
-    "id": "piclamerican",
+    "id": "picpeople03",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/american.webp",
     "type": "image/webp",
@@ -52855,7 +52783,7 @@
     "alt": "A call-taker with a headset explains the work to a colleague at a desk."
    },
    {
-    "id": "picltribalnation",
+    "id": "picpeople04",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/tribal-nations.webp",
     "type": "image/webp",
@@ -52875,7 +52803,7 @@
     "alt": "Two colleagues write a list together at a table."
    },
    {
-    "id": "piclmexican",
+    "id": "picpeople05",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/mexican.webp",
     "type": "image/webp",
@@ -52895,7 +52823,7 @@
     "alt": "Two people talk over tea at a kitchen table during a home visit."
    },
    {
-    "id": "piclecuadorian",
+    "id": "picpeople24",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/ecuadorian.webp",
     "type": "image/webp",
@@ -52915,7 +52843,7 @@
     "alt": "A presenter points to bar charts on a screen while two colleagues take notes."
    },
    {
-    "id": "piclthai",
+    "id": "picpeople07",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/thai.webp",
     "type": "image/webp",
@@ -52935,7 +52863,7 @@
     "alt": "Two colleagues sort cards into groups on a big table."
    },
    {
-    "id": "piclkhmer",
+    "id": "picpeople11",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/khmer.webp",
     "type": "image/webp",
@@ -52965,7 +52893,7 @@
     "alt": "Two people smile and talk in a community kitchen."
    },
    {
-    "id": "piclbosnian",
+    "id": "picpeople08",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/bosnian.webp",
     "type": "image/webp",
@@ -52975,7 +52903,7 @@
     "alt": "One person explains while another listens and takes notes."
    },
    {
-    "id": "piclsomali",
+    "id": "picpeople14",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/somali.webp",
     "type": "image/webp",
@@ -53015,7 +52943,7 @@
     "alt": "Three colleagues compare options together at a table."
    },
    {
-    "id": "piclindian",
+    "id": "picpeople12",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/indian.webp",
     "type": "image/webp",
@@ -53035,7 +52963,7 @@
     "alt": "Two people talk while they wait at a bus stop in winter."
    },
    {
-    "id": "piclguatemalan",
+    "id": "picpeople26",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/guatemalan.webp",
     "type": "image/webp",
@@ -53045,7 +52973,7 @@
     "alt": "A visitor asks about a page at a front desk."
    },
    {
-    "id": "piclukrainian",
+    "id": "picpeople19",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/ukrainian.webp",
     "type": "image/webp",
@@ -53065,7 +52993,7 @@
     "alt": "Three colleagues talk at a table with a laptop and notebooks."
    },
    {
-    "id": "piclpuertorican",
+    "id": "picpeople10",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/puerto-rican.webp",
     "type": "image/webp",
@@ -53095,7 +53023,7 @@
     "alt": "Two colleagues work together at a laptop."
    },
    {
-    "id": "piclkenyan",
+    "id": "picpeople18",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/kenyan.webp",
     "type": "image/webp",
@@ -53115,7 +53043,7 @@
     "alt": "Three colleagues sort notes into columns on a wall."
    },
    {
-    "id": "piclalaskanative",
+    "id": "picpeople21",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/alaska-native.webp",
     "type": "image/webp",
@@ -53165,7 +53093,7 @@
     "alt": "Two colleagues review a printed chart at a table."
    },
    {
-    "id": "piclafricanameri",
+    "id": "picpeople15",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/african-american.webp",
     "type": "image/webp",
@@ -53175,7 +53103,7 @@
     "alt": "One person talks over a map while a colleague takes notes."
    },
    {
-    "id": "picloromo",
+    "id": "picpeople22",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/oromo.webp",
     "type": "image/webp",
@@ -53195,7 +53123,7 @@
     "alt": "Two colleagues work through one page of a plan at a table."
    },
    {
-    "id": "picllebanese",
+    "id": "picpeople25",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/lebanese.webp",
     "type": "image/webp",
@@ -53215,7 +53143,7 @@
     "alt": "Three colleagues talk around a table with a laptop."
    },
    {
-    "id": "picllatino",
+    "id": "picpeople20",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/latino.webp",
     "type": "image/webp",
@@ -53235,7 +53163,7 @@
     "alt": "A staff member talks with two people on a sofa in their living room."
    },
    {
-    "id": "piclnigerian",
+    "id": "picpeople09",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/nigerian.webp",
     "type": "image/webp",
