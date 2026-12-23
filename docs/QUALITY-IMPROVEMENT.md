@@ -56,3 +56,15 @@ The report lists, for each application, how many of the ten finish, where search
 **2. Look at the feedback.** `/manage/quality` shows the last 30 days of "Help improve this page" totals. `/manage/inside-dsd` shows the ideas staff shared. Choose one or two pages to improve.
 
 **3. Tell staff what changed.** On `/manage/inside-dsd`, under "Publish a follow-up", write a title and one or two plain sentences: what people said, and what is different now. It appears at once under "You said, we heard" on Inside DSD (`/one-dsd/amplify/inside-dsd`), newest first, on both applications, because they share one database. The heading stays hidden until the first update is published. Write about the theme. Leave out anyone's own words, and any total under ten.
+
+## Review and approval dates
+
+The section "Review and approval" on `/manage/quality` keeps one record for each item: when it was sent for review, when it was reviewed, whether it needed changes, and when it was approved. For a published library resource it also shows the publication date the library already holds. Review and approval are two separate actions with their own dates. The page lists what is waiting for each step and shows the middle wait in days for each step.
+
+- **Owner only.** The page and every action ask for the owner sign-in first. The dates sit in their own table, `editorial_steps`, which is not joined to `resources`. No staff page, export, Ask answer, search result or public address reads it, and `tests/editorial-steps.test.ts` fails if one starts to. Staff never see when something was reviewed or approved.
+- **Steps, not people.** The two roles are stored as `reviewer` and `approver`. There is no column for a name and no count for a person. If one person fills a role, the middle wait still describes the step.
+- **It blocks nothing.** Items can be published with either step missing. Requiring approval would be a separate owner decision.
+- **Shared.** Both applications use one database, so a record made in either one shows in both.
+- **Corrections.** The latest step can be taken back and recorded again with the right date.
+
+Migration `0025_editorial_steps.sql` creates the table. It adds one table and one index and touches nothing that exists, so a version that does not know about it is unaffected. It runs once, in the `db:migrate` step of `npm run deploy:prepare`, which only the One DHS service (`web`) runs before it deploys. Until then the section says that it is not set up yet and the rest of the page works. If the feature is ever removed, the table can stay unused or be dropped on its own.
