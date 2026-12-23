@@ -21,6 +21,15 @@ html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8
 html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main > :not(.shell, .od) > .shell:first-child:not(:has(.pac-band)) > :first-child:is(.crumbs, nav, h1, p, header),
 html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main > .shell:not(.page-ask):not(:has(.pac-band)) > :first-child:is(article, div, section, header) > :first-child:is(.crumbs, nav, h1, p, header),
 html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main > .shell:not(.page-ask):not(:has(.pac-band)) > :first-child:is(article, div, section) > :first-child:is(article, div, section, header) > :first-child:is(.crumbs, nav, h1, p) { margin-top: 0 !important; }
+/* The page header (components/page-band.tsx) reaches both edges of the window. Its width is worked out from the
+   window, which includes the scroll bar where one takes up room, so it came out a few pixels too wide and the page
+   slid sideways. What passes the edge is cut off there, and on a narrow screen the title lines up with the text. */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main:has(.pac-band) { overflow-x: clip; }
+@media (max-width: 800px) {
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main .shell > .pac-band { margin-inline: calc(-1 * var(--shell-pad, 24px)); }
+}
+/* On course pages the folded sections had no room inside, so their arrow sat on the border. */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main :is(.pac-more, aside details) { padding-inline: 16px; }
 /* A breadcrumb above a banner keeps a little air on both sides. */
 html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main .shell:has(> .pac-band) > .crumbs:first-child { margin-block: 14px 12px !important; }
 
@@ -36,6 +45,16 @@ html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8
 /* The logo and the buttons share the menu's left and right edges. */
 @media screen and (min-width: 601px) {
   html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .brand-row { max-width: var(--r-site); padding-inline: 24px; }
+}
+/* The site's name keeps its full width. When the buttons no longer fit beside it they move to their own line, so
+   Ask never covers the name. */
+@media screen and (min-width: 481px) {
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .brand-row { flex-wrap: wrap !important; }
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .brand-row .brand { flex: 0 0 auto !important; min-width: max-content !important; }
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .brand-row .utilities { margin-left: auto !important; }
+}
+@media screen and (min-width: 481px) and (max-width: 760px) {
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .brand-row { padding-block: 12px !important; }
 }
 @media screen and (max-width: 850px) {
   html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .main-menu ul { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 .35rem; }
