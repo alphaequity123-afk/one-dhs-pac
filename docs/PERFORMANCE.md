@@ -168,3 +168,19 @@ So a deployment that skips `deploy:prepare` leaves new resources out of the data
 that runs it but not `kb:embed` leaves new passages findable by keyword only. On Railway only the `web` service
 runs `deploy:prepare`. On Google Cloud the build (`deploy/google/cloudbuild*.yaml`) does not run it at all: it is a
 separate Cloud Run job, run by hand. `GET /api/health/index` shows which of these has happened.
+
+## Ask read aloud (December 22, 2026)
+
+The owner asked by microphone on a phone and waited almost 90 seconds for John. Measured on the live sites that night:
+the answer took 8 to 18 seconds, and John started 1 minute 55 seconds (One DHS, Listen) to 2 minutes 25 seconds (One DSD,
+automatic reading) after that request began. John's service made sound at less than half the speed it plays, and the
+page waited for the whole answer and then for enough sound to play it without a pause.
+
+- **John starts on the first finished sentence.** `components/ask-voice.ts` sends each checked sentence to
+  `/api/ask/john` as it is written and plays its first sound at once. It needs the quick voice service:
+  `JOHN_LIVE_VOICE_URL` and `JOHN_LIVE_VOICE_TOKEN`. Without them the earlier John service reads the finished answer.
+- **The opening does not wait for the web** when the answer is read aloud and the library already answers
+  (`lib/ask/opening.ts`). The rest continues from it with every source. Answers that are not read aloud are unchanged.
+- **The library search is made ready when Ask opens** (`lib/ask/warm-library.ts`, migration `0024_pg_prewarm.sql`).
+- **The knowledge graph is read while the web search runs**, not after it.
+- One log line per answer, `ask_first_words`, gives the wait for the first words and its parts. Numbers only.

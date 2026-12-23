@@ -6,7 +6,8 @@ import { askCitationHref, isEquityPolicyCitation, isResearchCitation, isWebCitat
 import { useEffect, useRef, useState } from "react";
 import { AnswerText } from "./answer-text";
 import "./ask-chat.css";
-import { KellySpeaker, Listener } from "./ask-speech";
+import { Listener } from "./ask-speech";
+import { AskVoice } from "./ask-voice";
 import { captureScreen } from "@/lib/ask/screen-context";
 import { stageMessage } from "@/lib/ask/stage-messages";
 import { MAX_ASK_FEEDBACK_SOURCES, ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
@@ -46,7 +47,8 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   // written answer can be read aloud in John's approved voice (owner, 2026-12-20: John is the voice of Ask; no other voice stands in for him). There is no live voice conversation.
   const [dictating, setDictating] = useState(false);
   const [reading, setReading] = useState<number | null>(null);
-  const speaker = useRef<KellySpeaker | null>(null);
+  const speaker = useRef<AskVoice | null>(null);
+  const speakingTurn = useRef(0);
   const listener = useRef<Listener | null>(null);
   // The Ask page exists to take a question, so the cursor starts in the box. Only there:
   // the compact Ask that sits at the foot of every other page must not steal focus from
@@ -60,6 +62,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   function toggleDictation() {
     if (dictating) { listener.current?.pause(); setDictating(false); return; }
     setError("");
+    getReady();
     const before = question.trim();
     const join = (text: string) => before ? `${before} ${text}` : text;
     listener.current = new Listener(text => takeQuestion(join(text)), text => { takeQuestion(join(text)); setDictating(false); }, message => { setError(message); setDictating(false); }, 4000);
@@ -67,12 +70,29 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
     // Where the browser has no speech recognition, starting reports that in the message area and nothing is listening.
     setDictating(listener.current.listening);
   }
+  /** John, for every answer in Ask (lib/voice-areas.ts). */
+  function voice() { return speaker.current ??= new AskVoice(on => { if (!on) setReading(null); }, speechError, () => setActionNote(null)); }
+  function speechError() {
+    setReading(null);
+    setActionNote({ turn: speakingTurn.current, text: "This answer couldn't be read aloud right now. The written answer is here." });
+  }
+  // John and the library search are made ready when the person turns to Ask, so the first question is as quick as the next.
+  const warmed = useRef(false);
+  function getReady() {
+    if (warmed.current) return;
+    warmed.current = true;
+    try { voice().warm(); } catch { /* Ask works without it. */ }
+  }
+  useEffect(() => { if (!compact) getReady(); }, [compact]);
   function readAloud(turn: Turn, i: number) {
-    if (!speaker.current) speaker.current = new KellySpeaker(on => { if (!on) setReading(null); }, () => { setReading(null); setActionNote({ turn: i, text: "This answer couldn't be read aloud right now. The written answer is here." }); }, "ask", () => setActionNote(null));
-    if (reading === i) { speaker.current.stop(); setReading(null); setActionNote(null); return; }
-    speaker.current.unlock(); setActionNote({ turn: i, text: "Preparing John’s voice… The written answer is ready to read." });
-    void speaker.current.speak(turn.answer);
-    setReading(i);
+    if (reading === i) { speaker.current?.stop(); setReading(null); setActionNote(null); return; }
+    speakingTurn.current = i;
+    try {
+      voice().unlock();
+      setActionNote({ turn: i, text: "Preparing John’s voice… The written answer is ready to read." });
+      setReading(i);
+      voice().speak(turn.answer);
+    } catch { speechError(); }
   }
   const form = useRef<HTMLFormElement>(null);
   const pendingSubmit = useRef<string | null>(null);
@@ -259,7 +279,7 @@ export function AskForm({ reviewBeforeSend = false, compact = false, initialQues
   return <div data-ask-panel className="ask-chat">
     <form ref={form} onSubmit={submit} className="ask-composer">
       <label htmlFor="ask-question" className="ask-sr">Ask anything</label>
-      <textarea id="ask-question" value={question} onChange={e => takeQuestion(e.target.value)} rows={2}
+      <textarea id="ask-question" value={question} onFocus={getReady} onChange={e => takeQuestion(e.target.value)} rows={2}
         aria-describedby={[error ? "ask-error" : "", note ? "ask-note" : "", nearLimit ? "ask-count" : ""].filter(Boolean).join(" ") || undefined} aria-invalid={error && !question.trim() ? true : undefined}
         placeholder={dictating ? "Listening…" : compact ? "Ask about this page. Leave out names and case details." : "Ask anything. Leave out names and case details."}
         onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
