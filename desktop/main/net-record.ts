@@ -12,6 +12,8 @@ export type NetRecord = {
   events: number;
   /** The entries that show the network was used or asked: a request, a search for a proxy, a name looked up, a connection. */
   network: string[];
+  /** The entries that are named and not counted: the engine writing down something it was told or worked out, with nothing sent. */
+  noted: string[];
   /** Every address an entry names. */
   addresses: string[];
 };
@@ -24,13 +26,25 @@ export type NetRecord = {
 const NETWORK = /URL_REQUEST|REQUEST_ALIVE|HOST_RESOLVER|DNS_TRANSACTION|DNS_OVER|SOCKET|CONNECT_JOB|TRANSPORT_CONNECT|SSL|TCP_|UDP_|HTTP_STREAM|HTTP_TRANSACTION|HTTP2_SESSION|QUIC_SESSION(?!_POOL)|PROXY|PAC_|WPAD|WEBSOCKET|WEB_TRANSPORT|CERT_VERIFIER|NETWORK_QUALITY|DOWNLOAD/;
 
 /**
- * One entry is read by what it holds and not by its name: the engine's note of the proxy settings it was given.
- * Nothing is sent when that note is written. Settings that say to connect directly ask nothing of the network, so
- * that note is housekeeping. Any other settings (find a proxy, fetch a proxy script, use a proxy server) are what
- * send the engine looking, so that note counts, and the entry says what the settings were. A note with no settings
- * written in it proves nothing, so it counts too.
+ * Two kinds of entry are the engine writing down something it was told or worked out, with nothing sent. Each is
+ * named in what the check says (`noted`), never passed over, and is not counted as the network being used or asked.
+ *
+ * PROXY_CONFIG_CHANGED, the engine's note of the proxy settings it was given, is read by what it holds. Settings that
+ * say to connect directly ask nothing of the network, so that note is not counted. Any other settings (find a proxy,
+ * fetch a proxy script, use a proxy server) are what send the engine looking, so that note counts, and the entry says
+ * what the settings were. A note with no settings written in it proves nothing, so it counts too.
+ *
+ * NETWORK_QUALITY_CHANGED from NETWORK_QUALITY_ESTIMATOR is the engine's own estimate of how good the computer's
+ * connection is. It is written when the system says what kind of connection the computer has, which Windows does a
+ * moment after the engine starts, and the figures in it then come from a table of usual figures for that kind (or
+ * from figures the estimator kept for that network before). The estimator makes no request, opens no socket and
+ * sends nothing to measure with (net/nqe/network_quality_estimator.cc in Chromium 156, and it is the only entry that
+ * file's source writes): beyond the system's word, all it goes by is the timing of requests and sockets that
+ * something else made, and those have entries of their own, which count. Only this entry from this source is set
+ * aside. The same entry from anything else, and any other entry of the estimator's, still counts.
  */
 const SETTINGS_NOTE = "PROXY_CONFIG_CHANGED";
+const ESTIMATE_NOTE = "NETWORK_QUALITY_CHANGED (NETWORK_QUALITY_ESTIMATOR)";
 /** Whether proxy settings say to connect directly. The engine writes nothing for that, or only where they came from. */
 const direct = (settings: unknown) => !!settings && typeof settings === "object" && !Array.isArray(settings) && Object.keys(settings).every(key => key === "from_system");
 
@@ -70,24 +84,27 @@ function whole(text: string): Log {
 }
 
 /**
- * What a net log's text holds. `network` is every entry that shows the network was used or asked (see NETWORK and
- * SETTINGS_NOTE above); what is left is housekeeping the engine does with no network at all, such as noting that its
- * cookie store exists or that it read the computer's list of name servers.
+ * What a net log's text holds. `network` is every entry that shows the network was used or asked (see NETWORK
+ * above), and `noted` the two kinds that are named and not counted (see SETTINGS_NOTE and ESTIMATE_NOTE). What is
+ * left is housekeeping the engine does with no network at all, such as noting that its cookie store exists or that it
+ * read the computer's list of name servers.
  */
 export function parseNetRecord(written: string): NetRecord {
   const log = whole(written.trim());
   const names = Object.fromEntries(Object.entries(log.constants.logEventTypes).map(([name, id]) => [id, name]));
   const sources = Object.fromEntries(Object.entries(log.constants.logSourceType).map(([name, id]) => [id, name]));
-  const network: string[] = [], addresses = new Set<string>();
+  const network: string[] = [], noted: string[] = [], addresses = new Set<string>();
   for (const event of log.events ?? []) {
     const kind = String(names[event.type] ?? event.type), name = `${kind} (${sources[event.source?.type ?? -1] ?? "?"})`;
     if (kind === SETTINGS_NOTE) {
       const settings = event.params?.new_config;
-      if (!direct(settings)) network.push(`${name}: the settings were ${settings === undefined ? "not written down" : JSON.stringify(settings).slice(0, 300)}`);
-    } else if (NETWORK.test(name)) network.push(name);
+      if (direct(settings)) noted.push(`${name}: settings that say to connect directly`);
+      else network.push(`${name}: the settings were ${settings === undefined ? "not written down" : JSON.stringify(settings).slice(0, 300)}`);
+    } else if (name === ESTIMATE_NOTE) noted.push(name);
+    else if (NETWORK.test(name)) network.push(name);
     for (const key of ["url", "host", "original_url", "group_id", "address"]) { const value = event.params?.[key]; if (typeof value === "string") addresses.add(value); }
   }
-  return { events: (log.events ?? []).length, network, addresses: [...addresses] };
+  return { events: (log.events ?? []).length, network, noted, addresses: [...addresses] };
 }
 
 /** What each entry of one kind in the net log at `path` holds, in the order they were written. */
