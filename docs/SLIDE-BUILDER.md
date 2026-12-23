@@ -193,7 +193,8 @@ the course still fits the format; otherwise nothing changes and the owner is tol
   - Properties: name, X, Y, Width and Height in units of a 1280 by 720 slide, then each kind's own fields, then the
     slide's title, design (Change design, Reset to design), background and "Extra slide". Words take **bold**,
     *italic*, [words](address) and {{Value name}}; "Insert a value" adds a value's name to the words.
-    - A text has its size, its alignment and "A line between the rows"; with a numbered list, also its first number. A
+    - A text, or a shape with words, has its size, its alignment and "A line between the rows"; with a numbered list,
+      also its first number, and with a bulleted one "Open boxes before the rows", for a list of things to do. A
       shape has its fill and outline, how thick the line is, "Dashed", which way an arrow points and, when it holds
       words, their size and alignment.
     - A button's actions read as sentences: "When the learner selects this", then each rule as a group named "Rule 1:

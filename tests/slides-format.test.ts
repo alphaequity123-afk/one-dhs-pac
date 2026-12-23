@@ -168,7 +168,9 @@ describe("the course look", () => {
       const objects: SlideObject[] = design.placeholders.flatMap((p): SlideObject[] => {
         const common = { id: newId(used), name: p.name, role: p.role, box: { ...p.box } };
         if (p.kind === "title") return [{ ...common, kind: "title" }];
-        if (p.kind === "text") return [{ ...common, kind: "text", paragraphs: [{ style: "body", runs: [{ text: p.starter ?? "Words" }] }] }];
+        const paragraphs = [{ style: "body" as const, runs: [{ text: p.starter ?? "Words" }] }];
+        if (p.kind === "text") return [{ ...common, kind: "text", paragraphs }];
+        if (p.kind === "shape") return [{ ...common, kind: "shape", shape: "rectangle", fill: p.fill, paragraphs }];
         if (p.kind === "picture") return [{ ...common, kind: "picture", media: "mguidepic1", fit: "fit" }];
         return [{ ...common, kind: "question", question: { type: "choose-one", prompt: "A question?", choices: [{ id: newId(used), text: "Yes", feedback: "Thanks." }, { id: newId(used), text: "No", feedback: "Thanks." }] } }];
       });

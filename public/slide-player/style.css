@@ -1,4 +1,4 @@
-:root{--sw-navy:#003865;--sw-navy-text:#ffffff;--sw-green:#3b6812;--sw-green-text:#ffffff;--sw-blue:#005b90;--sw-blue-text:#ffffff;--sw-ink:#243f52;--sw-ink-text:#ffffff;--sw-light:#d3e5f3;--sw-light-text:#243f52;--sw-pale:#f3f8fb;--sw-pale-text:#243f52;--sw-white:#ffffff;--sw-white-text:#243f52;--sw-line:#cfdee8;--sw-line-text:#243f52;--bg-white:#ffffff;--bg-white-text:#243f52;--bg-white-heading:#003865;--bg-white-link:#005b90;--bg-white-primary:#003865;--bg-white-primary-text:#ffffff;--bg-white-secondary:#ffffff;--bg-white-secondary-text:#005b90;--bg-white-secondary-outline:#5f7f96;--bg-light:#d3e5f3;--bg-light-text:#243f52;--bg-light-heading:#003865;--bg-light-link:#00466f;--bg-light-primary:#003865;--bg-light-primary-text:#ffffff;--bg-light-secondary:#ffffff;--bg-light-secondary-text:#005b90;--bg-light-secondary-outline:#5f7f96;--bg-navy:#003865;--bg-navy-text:#ffffff;--bg-navy-heading:#ffffff;--bg-navy-link:#ffffff;--bg-navy-primary:#ffffff;--bg-navy-primary-text:#003865;--bg-navy-secondary:#003865;--bg-navy-secondary-text:#ffffff;--bg-navy-secondary-outline:#ffffff;--bar-green:#3b6812;--bar-navy:#003865;--bar-rule:#78be20;--p-text:#243f52;--p-heading:#003865;--p-muted:#486277;--p-link:#005b90;--p-line:#cfdee8;--p-pale:#f3f8fb;--p-backdrop:#e9eff4;--p-focus:#036fa5;--p-focus-on-dark:#a2dc51;--p-notice:#fff6e5;--u-title:48;--u-heading:48;--u-subheading:36;--u-large:32;--u-body:28;--u-minimum:24;--u-maximum:96;--r-title:2.25rem;--r-heading:1.75rem;--r-subheading:1.4rem;--r-large:1.25rem;--r-body:1.125rem;--stage-w:1280;--stage-h:720;--stage-max:1920px;--button-min:66}
+:root{--sw-navy:#003865;--sw-navy-text:#ffffff;--sw-green:#3b6812;--sw-green-text:#ffffff;--sw-blue:#005b90;--sw-blue-text:#ffffff;--sw-ink:#243f52;--sw-ink-text:#ffffff;--sw-light:#d3e5f3;--sw-light-text:#243f52;--sw-pale:#f3f8fb;--sw-pale-text:#243f52;--sw-white:#ffffff;--sw-white-text:#243f52;--sw-line:#cfdee8;--sw-line-text:#243f52;--bg-white:#ffffff;--bg-white-text:#243f52;--bg-white-heading:#003865;--bg-white-link:#005b90;--bg-white-primary:#003865;--bg-white-primary-text:#ffffff;--bg-white-secondary:#ffffff;--bg-white-secondary-text:#005b90;--bg-white-secondary-outline:#5f7f96;--bg-light:#d3e5f3;--bg-light-text:#243f52;--bg-light-heading:#003865;--bg-light-link:#00466f;--bg-light-primary:#003865;--bg-light-primary-text:#ffffff;--bg-light-secondary:#ffffff;--bg-light-secondary-text:#005b90;--bg-light-secondary-outline:#5f7f96;--bg-navy:#003865;--bg-navy-text:#ffffff;--bg-navy-heading:#ffffff;--bg-navy-link:#ffffff;--bg-navy-primary:#ffffff;--bg-navy-primary-text:#003865;--bg-navy-secondary:#003865;--bg-navy-secondary-text:#ffffff;--bg-navy-secondary-outline:#ffffff;--bar-green:#3b6812;--bar-navy:#003865;--bar-rule:#78be20;--p-text:#243f52;--p-heading:#003865;--p-muted:#486277;--p-link:#005b90;--p-line:#cfdee8;--p-pale:#f3f8fb;--p-backdrop:#e9eff4;--p-focus:#036fa5;--p-focus-on-dark:#a2dc51;--p-notice:#fff6e5;--u-title:48;--u-heading:48;--u-subheading:36;--u-large:32;--u-body:28;--u-minimum:24;--u-maximum:240;--r-title:2.25rem;--r-heading:1.75rem;--r-subheading:1.4rem;--r-large:1.25rem;--r-body:1.125rem;--stage-w:1280;--stage-h:720;--stage-max:1920px;--button-min:66}
 /* The slide player. The line above is written from lib/slides/look.ts (lookCss) and checked by tests/slides-format.test.ts;
    change colours and sizes there. Slide view sizes everything in stage units: one unit is 1/1280 of the stage's width.
    Reading view is one column in rem. The DHS header comes from course-copy/copy.css.
@@ -81,19 +81,23 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .o .p-subheading{font-size:calc(var(--u-subheading) * var(--unit))}
 .o blockquote{margin-left:0;padding-left:.8em;border-left:calc(6 * var(--unit)) solid var(--bar-rule);font-size:calc(var(--u-large) * var(--unit));font-style:italic}
 .o > :last-child{margin-bottom:0}
-/* A ruled list: the rows share the box's height, each on a hairline, with a square mark or a number at its start. */
-.stage:not(.is-reading) .o-text.is-ruled{display:flex;flex-direction:column}
-.stage:not(.is-reading) .o-text.is-ruled > *{flex:1 1 auto;display:flex;align-items:center;margin:0;border-top:calc(2 * var(--unit)) solid var(--rule,var(--p-line))}
-.stage:not(.is-reading) .o-text.is-ruled > :first-child{border-top:0}
-.stage:not(.is-reading) .o-text.is-ruled > :is(ul,ol){flex-grow:var(--rows,1);flex-direction:column;align-items:stretch;padding:0;list-style:none;counter-reset:row calc(var(--start,1) - 1)}
-.stage:not(.is-reading) .o-text.is-ruled li{flex:1 1 auto;display:flex;align-items:center;gap:.7em;margin:0;border-top:calc(2 * var(--unit)) solid var(--rule,var(--p-line));counter-increment:row}
-.stage:not(.is-reading) .o-text.is-ruled li:first-child{border-top:0}
-.stage:not(.is-reading) .o-text.is-ruled .row-words{flex:1;min-width:0}
-.stage:not(.is-reading) .o-text.is-ruled ul > li::before{content:'';flex:none;width:.36em;height:.36em;background:var(--bar-green)}
-.stage:not(.is-reading) .o-text.is-ruled ol > li::before{content:counter(row);flex:none;min-width:1.1em;color:var(--heading);font-size:1.5em;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
-.stage.bg-navy{--rule:rgb(255 255 255 / 32%)}
+/* A ruled list, in a text or in a shape: the rows share the box's height, each on a hairline, with a square mark, a
+   number or an open box at its start. --rule, --mark and --number take their colours from the slide or the field. */
+.stage{--rule:var(--p-line);--mark:var(--bar-green);--number:var(--heading)}
 .stage.bg-light{--rule:rgb(0 56 101 / 24%)}
-.stage.bg-navy:not(.is-reading) .o-text.is-ruled ul > li::before{background:var(--bar-rule)}
+.stage.bg-navy{--rule:rgb(255 255 255 / 32%);--mark:var(--bar-rule)}
+.o-shape:is([data-fill="navy"],[data-fill="blue"],[data-fill="green"],[data-fill="ink"]){--rule:rgb(255 255 255 / 32%);--mark:white;--number:white}
+.o-shape:is([data-fill="light"],[data-fill="pale"],[data-fill="white"],[data-fill="line"]){--rule:rgb(0 56 101 / 24%);--mark:var(--bar-green);--number:var(--sw-navy)}
+.stage:not(.is-reading) .is-ruled{display:flex;flex-direction:column}
+.stage:not(.is-reading) .is-ruled > *{flex:1 1 auto;display:flex;align-items:center;margin:0;border-top:calc(2 * var(--unit)) solid var(--rule)}
+.stage:not(.is-reading) .is-ruled > :first-child{border-top:0}
+.stage:not(.is-reading) .is-ruled > :is(ul,ol){flex-grow:var(--rows,1);flex-direction:column;align-items:stretch;padding:0;list-style:none;counter-reset:row calc(var(--start,1) - 1)}
+.stage:not(.is-reading) .is-ruled li{flex:1 1 auto;display:flex;align-items:center;gap:.7em;margin:0;border-top:calc(2 * var(--unit)) solid var(--rule);counter-increment:row}
+.stage:not(.is-reading) .is-ruled li:first-child{border-top:0}
+.is-ruled .row-words{flex:1;min-width:0}
+.stage:not(.is-reading) .is-ruled ul > li::before{content:'';flex:none;width:.36em;height:.36em;background:var(--mark)}
+.stage:not(.is-reading) .is-ruled ol > li::before{content:counter(row);flex:none;min-width:1.1em;color:var(--number);font-size:1.5em;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.stage:not(.is-reading) .marks-box.is-ruled ul > li::before{width:.95em;height:.95em;background:none;border:calc(3 * var(--unit)) solid var(--number)}
 
 /* Shapes and pictures. */
 .o-shape{display:flex;flex-direction:column;justify-content:center;padding:calc(20 * var(--unit)) calc(28 * var(--unit));background:var(--fill,transparent);color:var(--on-fill,inherit);border:calc(4 * var(--unit)) solid var(--shape-outline,var(--fill,transparent))}
@@ -105,6 +109,10 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .shape-arrow.to-left{clip-path:polygon(100% 32%,32% 32%,32% 0,0 50%,32% 100%,32% 68%,100% 68%)}
 .shape-arrow.to-down{clip-path:polygon(32% 0,32% 68%,0 68%,50% 100%,100% 68%,68% 68%,68% 0)}
 .shape-arrow.to-up{clip-path:polygon(32% 100%,32% 32%,0 32%,50% 0,100% 32%,68% 32%,68% 100%)}
+/* Words on a field that runs to the slide's edge line up with the title, 80 units in, and keep clear of the field beside it. */
+.stage:not(.is-reading) .o-shape.at-left{padding-left:calc(76 * var(--unit));padding-right:calc(48 * var(--unit))}
+.stage:not(.is-reading) .o-shape.at-right{padding-left:calc(48 * var(--unit));padding-right:calc(76 * var(--unit))}
+.stage:not(.is-reading) .o-shape.at-left.at-right{padding-inline:calc(76 * var(--unit))}
 /* Finer drawing: an outline of a chosen thickness, a dashed outline or line, a mark with its words in the middle,
    and an arrow drawn as a thin shaft with a head. */
 .stage:not(.is-reading) .o-shape[style*="--stroke"]{border-width:calc(var(--stroke) * var(--unit))}

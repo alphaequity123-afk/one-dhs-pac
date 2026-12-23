@@ -262,16 +262,16 @@ describe("the engine runs what the editor wrote", () => {
     const text = learnerButton(played, "c4pathtxt1") as unknown as Extract<SlideObject, { kind: "text" }>;
     const shown = (visit: Visit) => text.paragraphs[0].runs.map(run => run.value ? engine.valueWords(engine.valueOf(visit, run.value, place)) : run.text).join("");
     const visit = engine.newVisit(played);
-    expect(shown(visit)).toBe("Planned ahead: No. Slide 4 of 13.");
+    expect(shown(visit)).toBe("Planned ahead: No. Slide 4 of 19.");
     engine.selectButton(learnerButton(played, check.created!), visit, place);
     expect(engine.currentLook(text, visit)?.id).toBe("c4looknot1");
     engine.selectButton(learnerButton(played, yes.created!), visit, place);
-    expect(shown(visit)).toBe("Planned ahead: Yes. Slide 4 of 13.");
+    expect(shown(visit)).toBe("Planned ahead: Yes. Slide 4 of 19.");
     engine.selectButton(learnerButton(played, check.created!), visit, place);
     expect(engine.currentLook(text, visit)?.id).toBe("c4lookrdy1");
 
     // A new visit starts again, and saved progress holds no values at all.
-    expect(shown(engine.newVisit(played))).toBe("Planned ahead: No. Slide 4 of 13.");
+    expect(shown(engine.newVisit(played))).toBe("Planned ahead: No. Slide 4 of 19.");
     const index = saving.courseIndex(played);
     const progress = saving.emptyProgress();
     progress.at = SLIDE;

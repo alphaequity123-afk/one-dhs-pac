@@ -50,7 +50,7 @@ describe("values", () => {
     const visit = engine.newVisit(course);
     visit.viewed.add("slidewelc1").add("slidehow01");
     const place = placeOf("slidehow01");
-    expect([engine.valueOf(visit, "slidenumber", place), engine.valueOf(visit, "slidecount", place), engine.valueOf(visit, "slidesviewed", place)]).toEqual([2, 13, 2]);
+    expect([engine.valueOf(visit, "slidenumber", place), engine.valueOf(visit, "slidecount", place), engine.valueOf(visit, "slidesviewed", place)]).toEqual([2, 19, 2]);
   });
 
   it("read as words", () => {

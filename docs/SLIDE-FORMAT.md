@@ -12,7 +12,7 @@ how progress is kept. The plan for the whole course platform is in [COURSE-PLATF
 | Opening files saved by an earlier version | `lib/slides/migrate.ts` |
 | The applications a course can be for: their header words and addresses | `lib/slides/applications.ts` |
 | The look: stage, text sizes, colours, the player's style sheet values | `lib/slides/look.ts` |
-| The ten designs and their placeholders | `lib/slides/designs.ts` |
+| The sixteen designs and their placeholders | `lib/slides/designs.ts` |
 | Reading order | `lib/slides/reading-order.ts` |
 | Captions, sentences and timing | `lib/slides/captions.ts` |
 | Words inside a paragraph (bold, italic, links, values) | `lib/slides/inline.ts` |
@@ -78,7 +78,7 @@ A section has an `id`, a `title` (shown in Contents) and at least one slide.
 | `id` | The slide's id. SCORM keeps it as the learner's place. |
 | `number` | Permanent and unique, below `nextNumber`. Saved progress counts viewed slides by this number, so it never changes once given, even when slides move. |
 | `title` | The slide's heading (its `h1`), its Contents entry and part of the window title. |
-| `design` | One of the ten designs. |
+| `design` | One of the sixteen designs. |
 | `background` | `white`, `light` or `navy`. |
 | `extra` | A "go deeper" slide: listed and reachable, but not needed to complete the course. At least one slide is on the main path. |
 | `objects` | The slide's objects, back to front. |
@@ -94,7 +94,8 @@ sits inside the stage. The player draws the stage as large as the window's heigh
 and every size is in container units, so a slide keeps its layout at any width the slide view uses.
 
 Text sizes in units: title 48 (64 in the `title` design), heading 48, subheading 36, large 32, body 28, and never below
-24. Buttons are at least 66 units tall, which keeps them at least 44 pixels high on the smallest slide view.
+24. A figure that is the slide's one point, such as a step's number, can be up to 240, a third of the slide's height.
+Buttons are at least 66 units tall, which keeps them at least 44 pixels high on the smallest slide view.
 
 ## Designs
 
@@ -109,11 +110,22 @@ role; objects with no matching role stay where they are.
 | `title-and-text` | white | green bar | title, body |
 | `text-and-picture` | white | green bar | title, body (left), picture (right) |
 | `text-and-photo` | white | green bar over the words only | title, body (left), picture (the right half, as tall as the slide) |
+| `words-on-navy` | white | green bar | title, body (white words on a navy field at the left), picture (the rest of the slide) |
+| `photo-and-list` | light | green bar | title, picture (the left third, down to the slide's foot), body (a ruled list) |
+| `photo-across` | white | green bar | title, picture (across the slide), body (on a navy field under it) |
+| `two-halves` | white | green bar | title, body (on navy), second (on light blue) |
+| `key-point` | white | green bar | title, body (one large point on navy), second (a ruled list on light blue) |
+| `statement` | navy | at the top, with a short lime rule | title, body (one sentence, 72 units) |
 | `picture-with-caption` | white | green bar | title, picture, caption |
 | `two-columns` | white | green bar | title, body, second |
 | `practice` | white | green bar | title, question; the player adds "Optional practice" at the end of the bar |
 | `summary` | light | navy bar with a lime rule | title, body |
 | `blank` | white | hidden (the heading is still there for screen readers) | none |
+
+The designs from `words-on-navy` to `statement` are for slides with few words. Their fields of colour and photographs
+run from the title bar to the slide's edges, so such a slide is never a bare page. A field is a shape with words: when
+a slide takes one of these designs its words move onto the field, and when it leaves they come off again as a text. A
+size or ruled rows that came with the design go with it; ones the author chose stay.
 
 ## Objects
 
@@ -135,13 +147,15 @@ The kinds:
 
 - **`title`**: draws `slide.title` as the slide's `h1`. At most one on a slide, never in a panel. A slide with no
   title object still has its heading: it is visually hidden in slide view and shown in reading view.
-- **`text`**: `paragraphs`, with `size` (`body`, `large`, or a number from 24 to 96) and `align` (`start` or `center`).
+- **`text`**: `paragraphs`, with `size` (`body`, `large`, or a number from 24 to 240) and `align` (`start` or `center`).
   `"ruled": true` makes a ruled list of it: its paragraphs and rows fill the height of the box, with a thin line
   between them; a bulleted row has a square mark and a numbered row a large number. `start` (1 to 999) is the number
-  the first numbered row carries, for a list that goes on from the slide before.
+  the first numbered row carries, for a list that goes on from the slide before. `"marks": "box"` puts an open box
+  before each bulleted row in place of the square, for a list of things to do.
 - **`shape`**: `shape` (`rectangle`, `rounded`, `circle`, `line`, `arrow`), `fill` and `outline` from the swatches,
-  `description`, and optional `paragraphs` with a `size` and `align` like a text's. A shape with no words and no
-  description is decorative. `stroke` (1 to 16 units) is how thick the outline is drawn, or a line, or an arrow's
+  `description`, and optional `paragraphs` with a `size`, `align`, `ruled`, `start` and `marks` like a text's. The
+  words, lines and marks take the colours that suit the fill. A rectangle that runs to the slide's left or right edge
+  keeps its words in line with the title, 80 units in. A shape with no words and no description is decorative. `stroke` (1 to 16 units) is how thick the outline is drawn, or a line, or an arrow's
   shaft; without it an outline is 4 units and a line or an arrow fills its box. `"dashed": true` dashes the outline or
   the line: something missing, or still to come. `direction` (`right`, `left`, `up`, `down`) turns an arrow. A shape
   less than 96 units across or high is a mark: its words sit in its middle. In reading view a drawing is not drawn:

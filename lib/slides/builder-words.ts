@@ -308,6 +308,8 @@ export const WORDS = {
     aligns: { start: "Start", center: "Centre" },
     ruled: "A line between the rows",
     ruledHelp: "The paragraphs and list rows share the height of the box.",
+    boxes: "Open boxes before the rows",
+    boxesHelp: "For a list of things to do.",
     firstNumber: "First number",
     firstNumberHelp: "Go on from the slide before by starting at a later number.",
     shape: "Shape",

@@ -113,6 +113,16 @@ const common = {
   looks: z.array(look).optional(),
 };
 
+/** How the paragraphs of a text, or of a shape with words, are laid out as rows. */
+const rows = {
+  /** A ruled list: the paragraphs and list rows share the box's height, with a hairline between them. */
+  ruled: z.literal(true).optional(),
+  /** The number the first numbered row carries, for a list that goes on from the slide before. Left out: 1. */
+  start: z.int().min(1).max(999).optional(),
+  /** What stands before each row of a ruled list. "box": an open box, for rows that are things to do. Left out: a small square. */
+  marks: z.enum(["box"]).optional(),
+};
+
 export const OBJECT_KINDS = ["title", "text", "shape", "picture", "button", "cards", "question", "video"] as const;
 export const slideObject = z.discriminatedUnion("kind", [
   /** Draws slide.title as the slide's h1. At most one on a slide. */
@@ -120,13 +130,10 @@ export const slideObject = z.discriminatedUnion("kind", [
   z.strictObject({
     kind: z.literal("text"), ...common,
     paragraphs: z.array(paragraph).min(1, "A text needs at least one paragraph."),
-    /** "body" (28 units) or "large" (32 units); a number sets the size in units, from 24 to 96. */
+    /** "body" (28 units) or "large" (32 units); a number sets the size in units, from 24 to 240. */
     size: z.union([z.enum(["body", "large"]), z.int().min(TEXT_UNITS.minimum, `Text is never smaller than ${TEXT_UNITS.minimum} units.`).max(TEXT_UNITS.maximum, `Text is at most ${TEXT_UNITS.maximum} units.`)]).optional(),
     align: z.enum(["start", "center"]).optional(),
-    /** A ruled list: the paragraphs and list rows share the box's height, with a hairline between them. */
-    ruled: z.literal(true).optional(),
-    /** The number the first numbered row carries, for a list that goes on from the slide before. Left out: 1. */
-    start: z.int().min(1).max(999).optional(),
+    ...rows,
   }),
   z.strictObject({
     kind: z.literal("shape"), ...common,
@@ -146,6 +153,7 @@ export const slideObject = z.discriminatedUnion("kind", [
     size: z.union([z.enum(["body", "large"]), z.int().min(TEXT_UNITS.minimum, `Text is never smaller than ${TEXT_UNITS.minimum} units.`).max(TEXT_UNITS.maximum, `Text is at most ${TEXT_UNITS.maximum} units.`)]).optional(),
     /** How the shape's words sit across it. Left out: at the start, or in the middle of a small shape such as a number mark. */
     align: z.enum(["start", "center"]).optional(),
+    ...rows,
   }),
   z.strictObject({
     kind: z.literal("picture"), ...common,

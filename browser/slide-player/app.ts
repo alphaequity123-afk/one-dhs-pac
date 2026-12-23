@@ -130,18 +130,20 @@ function fillObject(node: HTMLElement, object: SlideObject, context: DrawContext
       node.textContent = context.slide.title;
       return;
     case 'text':
-      node.replaceChildren(...drawParagraphs(look?.paragraphs ?? object.paragraphs, context, level));
+    case 'shape': {
+      const paragraphs = look?.paragraphs ?? object.paragraphs;
+      // A drawing with a description shows that description as words in reading view, where the drawing is not drawn.
+      if (!paragraphs) {
+        node.replaceChildren(...(object.kind === 'shape' && object.description ? [make('span', { class: 'shape-words' }, object.description)] : []));
+        return;
+      }
+      node.replaceChildren(...drawParagraphs(paragraphs, context, level));
       // A numbered list that goes on from the slide before starts at its own number, in both views.
       if (object.start && object.start > 1) {
         const first = node.querySelector('ol');
         if (first) { first.setAttribute('start', String(object.start)); first.style.setProperty('--start', String(object.start)); }
       }
       if (object.ruled) ruleRows(node);
-      return;
-    case 'shape': {
-      const paragraphs = look?.paragraphs ?? object.paragraphs;
-      // A drawing with a description shows that description as words in reading view, where the drawing is not drawn.
-      node.replaceChildren(...(paragraphs ? drawParagraphs(paragraphs, context, level) : object.description ? [make('span', { class: 'shape-words' }, object.description)] : []));
       return;
     }
     case 'picture': {
@@ -243,6 +245,9 @@ function drawVideo(object: Extract<SlideObject, { kind: 'video' }>, context: Dra
   return node;
 }
 
+/** How a text's or a shape's rows are drawn: with a line between them, and with open boxes before them. */
+const rowClasses = (object: { ruled?: true; marks?: 'box' }): string => `${object.ruled ? ' is-ruled' : ''}${object.marks === 'box' ? ' marks-box' : ''}`;
+
 /** One object. `level` is the heading level its own headings start at. */
 function drawObject(object: SlideObject, context: DrawContext, level: number, origin?: { x: number; y: number }): HTMLElement {
   let node: HTMLElement;
@@ -251,7 +256,7 @@ function drawObject(object: SlideObject, context: DrawContext, level: number, or
       node = make('h1', { class: 'o o-title', tabindex: '-1', id: 'slide-title' });
       break;
     case 'text':
-      node = make('div', { class: `o o-text${typeof object.size === 'string' ? ` size-${object.size}` : ''}${object.align === 'center' ? ' align-center' : ''}${object.ruled ? ' is-ruled' : ''}` });
+      node = make('div', { class: `o o-text${typeof object.size === 'string' ? ` size-${object.size}` : ''}${object.align === 'center' ? ' align-center' : ''}${rowClasses(object)}` });
       if (typeof object.size === 'number') node.style.setProperty('--size', String(object.size));
       break;
     case 'shape': {
@@ -267,9 +272,12 @@ function drawObject(object: SlideObject, context: DrawContext, level: number, or
         object.stroke && object.shape === 'arrow' ? 'is-thin' : '',
         object.shape === 'arrow' && object.direction ? `to-${object.direction}` : '',
         object.shape === 'line' && object.box.h > object.box.w ? 'is-upright' : '',
-      ].filter(Boolean).join(' ');
+        // Words on a field that runs to the slide's edge keep to the title's margin.
+        object.paragraphs && !origin && object.shape === 'rectangle' && object.box.x <= 0 ? 'at-left' : '',
+        object.paragraphs && !origin && object.shape === 'rectangle' && object.box.x + object.box.w >= STAGE_UNITS.width ? 'at-right' : '',
+      ].filter(Boolean).join(' ') + rowClasses(object);
       node = make('div', { class: classes, role: described ? 'img' : undefined, 'aria-label': described ? object.description : undefined });
-      if (object.fill) { node.style.setProperty('--fill', `var(--sw-${object.fill})`); node.style.setProperty('--on-fill', `var(--sw-${object.fill}-text)`); }
+      if (object.fill) { node.dataset.fill = object.fill; node.style.setProperty('--fill', `var(--sw-${object.fill})`); node.style.setProperty('--on-fill', `var(--sw-${object.fill}-text)`); }
       if (object.outline) node.style.setProperty('--shape-outline', `var(--sw-${object.outline})`);
       if (object.stroke) node.style.setProperty('--stroke', String(object.stroke));
       if (typeof object.size === 'number') node.style.setProperty('--size', String(object.size));

@@ -90,7 +90,7 @@ function ObjectFields({ api, object, panel }: { api: EditorApi; object: SlideObj
       {object.shape === "arrow" ? <SelectField label={WORDS.properties.direction} value={object.direction ?? "right"}
         options={(["right", "left", "up", "down"] as const).map(value => ({ value, label: WORDS.properties.directions[value] }))}
         onChoose={direction => edit({ direction: direction === "right" ? null : direction })} /> : null}
-      {object.paragraphs ? <WordsLook object={object} edit={edit} /> : null}
+      {object.paragraphs ? <><WordsLook object={object} edit={edit} /><RowsLook object={object} edit={edit} /></> : null}
       <TextField label={WORDS.properties.description} value={object.description ?? ""} help={WORDS.properties.shapeDescriptionHelp} multiline rows={2} field="description"
         onType={text => edit({ description: text.trim() ? text : null }, "description")} onDone={done} />
     </> : null}
@@ -115,11 +115,22 @@ function unitOptions(offered: number[], now: unknown): { value: string; label: s
 function WordsLook({ object, edit }: { object: Extract<SlideObject, { kind: "text" | "shape" }>; edit: Edit }) {
   return <>
     <SelectField label={WORDS.properties.size} value={String(object.size ?? "body")}
-      options={[{ value: "body", label: WORDS.properties.sizes.body }, { value: "large", label: WORDS.properties.sizes.large }, ...unitOptions([24, 36, 40, 48, 64, 88], object.size)]}
+      options={[{ value: "body", label: WORDS.properties.sizes.body }, { value: "large", label: WORDS.properties.sizes.large }, ...unitOptions([24, 36, 40, 48, 64, 88, 120, 160, 240], object.size)]}
       onChoose={size => edit({ size: size === "body" ? null : size === "large" ? size : Number(size) })} />
     <SelectField label={WORDS.properties.align} value={object.align ?? "start"}
       options={[{ value: "start", label: WORDS.properties.aligns.start }, { value: "center", label: WORDS.properties.aligns.center }]}
       onChoose={align => edit({ align: align === "start" ? null : align })} />
+  </>;
+}
+
+/** The rows of a text, or of a shape with words: a line between them, open boxes before them, and the first number. */
+function RowsLook({ object, edit }: { object: Extract<SlideObject, { kind: "text" | "shape" }>; edit: Edit }) {
+  const has = (style: ParagraphStyle) => (object.paragraphs ?? []).some(paragraph => paragraph.style === style);
+  return <>
+    <CheckField label={WORDS.properties.ruled} help={WORDS.properties.ruledHelp} checked={Boolean(object.ruled)} onToggle={ruled => edit({ ruled })} />
+    {object.ruled && has("list") ? <CheckField label={WORDS.properties.boxes} help={WORDS.properties.boxesHelp} checked={object.marks === "box"} onToggle={boxes => edit({ marks: boxes ? "box" : null })} /> : null}
+    {has("numbered") ? <NumberField label={WORDS.properties.firstNumber} help={WORDS.properties.firstNumberHelp} value={object.start ?? 1} min={1} max={999}
+      onCommit={start => edit({ start: start === 1 ? null : start })} /> : null}
   </>;
 }
 
@@ -128,9 +139,7 @@ function TextKind({ api, object, edit }: { api: EditorApi; object: Extract<Slide
   const at = { slide: slide.id, object: object.id };
   return <>
     <WordsLook object={object} edit={edit} />
-    <CheckField label={WORDS.properties.ruled} help={WORDS.properties.ruledHelp} checked={Boolean(object.ruled)} onToggle={ruled => edit({ ruled })} />
-    {object.paragraphs.some(paragraph => paragraph.style === "numbered") ? <NumberField label={WORDS.properties.firstNumber} help={WORDS.properties.firstNumberHelp} value={object.start ?? 1} min={1} max={999}
-      onCommit={start => edit({ start: start === 1 ? null : start })} /> : null}
+    <RowsLook object={object} edit={edit} />
     {object.paragraphs.map((paragraph, index) => <fieldset className="sb-group" key={index}>
       <legend>{WORDS.properties.paragraph(index + 1)}</legend>
       <SelectField<ParagraphStyle> label={WORDS.properties.style} value={paragraph.style as ParagraphStyle}

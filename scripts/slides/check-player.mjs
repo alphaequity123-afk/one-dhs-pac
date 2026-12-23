@@ -437,6 +437,35 @@ async function drawingChecks(address) {
   await noViolations(page, "slide view: drawing");
   await snap(page, "drawing-shapes");
 
+  // Fields of colour: words on them keep to the title's margin, and their rows are ruled in the field's own colours.
+  const wordsAt = selector => page.locator(selector).first().evaluate(node => { const words = document.createRange(); words.selectNodeContents(node); return (words.getBoundingClientRect().x - node.closest(".stage").getBoundingClientRect().x) / (node.closest(".stage").getBoundingClientRect().width / 1280); });
+  const WHITE = "rgb(255, 255, 255)";
+  await goTo(page, "slidenavy1");
+  const [[field], fieldRows, [beside]] = await places([".o-shape", ".o-shape.is-ruled > p, .o-shape.is-ruled li", ".o-picture"]);
+  ok(near(field.x, 0) && near(field.y, 112) && near(field.h, 608) && near(beside.x, field.w) && near(beside.x + beside.w, 1280), "words on navy and their photograph fill the slide under the title bar");
+  // An outline is drawn in whole pixels, so the words can sit part of a pixel off.
+  const margins = [await wordsAt(".o-title"), await wordsAt(".o-shape > p")];
+  ok(margins.every(at => Math.abs(at - 80) < 2), `words on a field that starts at the slide's edge line up with the title (${margins.map(Math.round)})`);
+  ok(fieldRows.length === 3 && fieldRows.every((row, i) => !i || near(row.y, fieldRows[i - 1].y + fieldRows[i - 1].h)) && fieldRows[0].y - field.y < 40 && field.y + field.h - fieldRows[2].y - fieldRows[2].h < 40, "ruled rows fill the height of their field");
+  same([await style(".o-shape.is-ruled li", "background-color", "::before"), await style(".o-shape.is-ruled li + li", "border-top-color")], [WHITE, "rgba(255, 255, 255, 0.32)"], "on navy the marks and the lines between rows are white");
+  await noViolations(page, "slide view: words on navy");
+  await snap(page, "field-words-on-navy");
+
+  await goTo(page, "slidelist1");
+  same([await style(".is-ruled li", "background-color", "::before"), await style(".is-ruled li", "border-top-style", "::before")], ["rgba(0, 0, 0, 0)", "solid"], "a list of things to do has an open box before each row");
+  ok((await page.locator(".is-ruled li").first().evaluate(node => parseFloat(getComputedStyle(node, "::before").width) / (node.closest(".stage").getBoundingClientRect().width / 1280))) >= 28, "the box is large enough to read as one to tick");
+  await noViolations(page, "slide view: photograph beside a list");
+  await snap(page, "field-photo-and-list");
+
+  for (const [slide, name] of [["slideacro1", "photo-across"], ["slidehalf1", "two-halves"], ["slidekeyp1", "key-point"], ["slidestat1", "statement"]]) {
+    await goTo(page, slide);
+    if (name === "two-halves") ok((await places([".o-shape"]))[0].every((half, i) => near(half.x, 640 * i) && near(half.w, 640) && near(half.h, 608)), "two halves fill the slide");
+    if (name === "key-point") same([await style(".o-shape.is-ruled ol > li", "color", "::before"), await page.locator(".o-shape.is-ruled ol").getAttribute("start")], [NAVY, "2"], "numbers on a light field are navy, and go on from a chosen number");
+    if (name === "statement") ok((await style("[data-object=s19figur01]", "font-size").then(parseFloat)) / (await page.locator(".stage").evaluate(node => node.getBoundingClientRect().width / 1280)) > 239, "a figure can be a third of the slide tall");
+    await noViolations(page, `slide view: ${name}`);
+    await snap(page, `field-${name}`);
+  }
+
   // A practice slide says so in its title bar, for the eye; the question says the same words for everyone.
   await goTo(page, "slidechoo1");
   const [[tag], [bar]] = await places([".practice-tag", ".o-title"]);

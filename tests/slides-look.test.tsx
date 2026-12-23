@@ -50,6 +50,26 @@ describe("what the format allows", () => {
     expect(accepts({ kind: "text", paragraphs: LINES, ruled: false })).toBe(false);
   });
 
+  it("rules the words of a shape as it rules a text, so a list can fill a field of colour", () => {
+    const field = { kind: "shape", shape: "rectangle", fill: "navy", paragraphs: LINES };
+    expect(accepts({ ...field, ruled: true })).toBe(true);
+    expect(accepts({ ...field, ruled: true, start: 4 })).toBe(true);
+    expect(accepts({ ...field, ruled: false })).toBe(false);
+    expect(accepts({ ...field, start: 0 })).toBe(false);
+  });
+
+  it("marks the rows of a ruled list with open boxes, where the rows are things to do", () => {
+    for (const kind of [{ kind: "text" }, { kind: "shape", shape: "rectangle" }]) {
+      expect(accepts({ ...kind, paragraphs: LINES, ruled: true, marks: "box" }), kind.kind).toBe(true);
+      expect(accepts({ ...kind, paragraphs: LINES, ruled: true, marks: "star" }), kind.kind).toBe(false);
+    }
+  });
+
+  it("lets a figure stand as tall as a third of the slide", () => {
+    expect(TEXT_UNITS.maximum).toBe(240);
+    expect(accepts({ kind: "text", size: 240, paragraphs: [{ style: "body", runs: [{ text: "3" }] }] })).toBe(true);
+  });
+
   it("draws a line or an outline from 1 to 16 units thick, dashed or not, and an arrow in four directions", () => {
     for (const stroke of [1, 2, 16]) expect(accepts({ kind: "shape", shape: "line", outline: "navy", stroke }), String(stroke)).toBe(true);
     for (const stroke of [0, 17, 2.5]) expect(accepts({ kind: "shape", shape: "line", outline: "navy", stroke }), String(stroke)).toBe(false);
@@ -68,7 +88,7 @@ describe("what the format allows", () => {
   it("still opens a course written before any of this, at the same version", () => {
     const written = JSON.parse(readFileSync("docs/slide-courses/clear-team-check-ins.slides.json", "utf8")) as { version: number; course: SlideCourse };
     expect(written.version).toBe(VERSION);
-    const added = allSlides(written.course).flatMap(slide => slide.objects).flatMap(object => ["ruled", "start", "stroke", "dashed", "direction"].filter(key => key in object));
+    const added = allSlides(written.course).flatMap(slide => slide.objects).flatMap(object => ["ruled", "start", "marks", "stroke", "dashed", "direction"].filter(key => key in object));
     expect(added).toEqual([]);
     expect(readSlideFile("docs/slide-courses/clear-team-check-ins.slides.json").course).toEqual(written.course);
   });
@@ -110,6 +130,68 @@ describe("the designs built on a photograph", () => {
       expect(changed.design).toBe(design);
       expect(changed.objects.find(object => object.id === picture.id)!.box).toEqual(DESIGNS[design].placeholders.find(entry => entry.role === "picture")!.box);
     }
+  });
+});
+
+describe("the designs built on fields of colour", () => {
+  const FIELDS = ["words-on-navy", "photo-and-list", "photo-across", "two-halves", "key-point", "statement"] as const;
+  const place = (design: DesignId, role: string) => DESIGNS[design].placeholders.find(entry => entry.role === role)!;
+
+  it.each(FIELDS.map(id => [id]))("%s leaves no bare white page under its title", id => {
+    const design = DESIGNS[id];
+    const filled = design.placeholders.filter(entry => entry.kind === "picture" || (entry.kind === "shape" && entry.fill)).map(entry => entry.box);
+    const bare: string[] = [];
+    for (let x = 20; x < STAGE.w; x += 40) for (let y = 132; y < STAGE.h; y += 28) {
+      if (!filled.some(box => x > box.x && x < box.x + box.w && y > box.y && y < box.y + box.h)) bare.push(`${x},${y}`);
+    }
+    if (design.background === "white") expect(bare).toEqual([]);
+  });
+
+  it("start their fields where the title bar ends, and run them to the slide's edges", () => {
+    for (const id of FIELDS.filter(name => name !== "statement")) {
+      const bar = place(id, "title").box;
+      expect(bar, id).toMatchObject({ x: 0, y: 0, w: STAGE.w });
+      const boxes = DESIGNS[id].placeholders.filter(entry => entry.kind === "picture" || entry.kind === "shape").map(entry => entry.box);
+      expect(Math.min(...boxes.map(box => box.y)), id).toBe(bar.h);
+      for (const box of boxes) expect(box.x === 0 || box.x + box.w === STAGE.w, `${id}: ${JSON.stringify(box)}`).toBe(true);
+    }
+  });
+
+  it("put a slide's own words on the field when its design changes, and take them off again", () => {
+    let course = newCourse("A", options());
+    course = ok(apply(course, { do: "add-slide", design: "title-and-text" }, options())).course;
+    const slide = course.sections[0].slides[1].id;
+    const words = findSlide(course, slide)!.slide.objects.find(object => object.role === "body")!;
+    course = ok(apply(course, { do: "set-paragraph", slide, object: words.id, index: 0, text: "Our own words." }, options())).course;
+    const change = (from: SlideCourse, design: DesignId) => ok(apply(from, { do: "change-design", slides: [slide], design }, options())).course;
+    const body = (from: SlideCourse) => findSlide(from, slide)!.slide.objects.find(object => object.id === words.id)!;
+
+    const field = change(course, "words-on-navy");
+    expect(body(field)).toMatchObject({ kind: "shape", shape: "rectangle", fill: "navy", role: "body", ruled: true, box: place("words-on-navy", "body").box, paragraphs: [{ runs: [{ text: "Our own words." }] }] });
+    const back = change(field, "title-and-text");
+    expect(body(back)).toEqual({ ...body(course), box: place("title-and-text", "body").box });
+  });
+
+  it("keep a size the author chose, and drop one that came with the design", () => {
+    let course = newCourse("A", options());
+    course = ok(apply(course, { do: "add-slide", design: "statement" }, options())).course;
+    const slide = course.sections[0].slides[1].id;
+    const sentence = findSlide(course, slide)!.slide.objects.find(object => object.role === "body")!;
+    expect(sentence).toMatchObject({ kind: "text", size: place("statement", "body").size });
+    const change = (from: SlideCourse, design: DesignId) => ok(apply(from, { do: "change-design", slides: [slide], design }, options())).course;
+    const body = (from: SlideCourse) => findSlide(from, slide)!.slide.objects.find(object => object.id === sentence.id)!;
+    expect(body(change(course, "title-and-text"))).not.toHaveProperty("size");
+    const chosen = ok(apply(course, { do: "edit-object", slide, object: sentence.id, patch: { size: 64 } }, options())).course;
+    expect(body(change(chosen, "title-and-text"))).toHaveProperty("size", 64);
+  });
+
+  it("start a new slide with its fields in place, and list their starter words until they are replaced", () => {
+    let course = newCourse("A", options());
+    course = ok(apply(course, { do: "add-slide", design: "two-halves" }, options())).course;
+    const slide = course.sections[0].slides[1];
+    expect(slide.objects.map(object => object.kind)).toEqual(["title", "shape", "shape"]);
+    const items = runChecks(course).filter(item => item.kind === "starter" && item.target.slide === slide.id);
+    expect(new Set(items.map(item => item.target.object))).toEqual(new Set(slide.objects.slice(1).map(object => object.id)));
   });
 });
 
@@ -165,13 +247,19 @@ describe("changing it in the builder", () => {
     expect(object(course, slide, shape)).toMatchObject({ shape: "arrow", stroke: 2, dashed: true, direction: "down", size: 40, align: "center" });
     edit(shape, { stroke: null, dashed: false, direction: null, size: null, align: null });
     for (const key of ["stroke", "dashed", "direction", "size", "align"]) expect(object(course, slide, shape)).not.toHaveProperty(key);
+    for (const id of [text, shape]) {
+      edit(id, { ruled: true, start: 2, marks: "box" });
+      expect(object(course, slide, id)).toMatchObject({ ruled: true, start: 2, marks: "box" });
+      edit(id, { ruled: false, start: null, marks: null });
+      for (const key of ["ruled", "start", "marks"]) expect(object(course, slide, id)).not.toHaveProperty(key);
+    }
   });
 
   it("refuses a drawing field on a kind that does not have it, and a number out of range", () => {
     const { course, slide, text, shape } = start();
     const refused = (change: Change) => { const result = apply(course, change, options()); expect(result.ok).toBe(false); };
     refused({ do: "edit-object", slide, object: text, patch: { stroke: 2 } });
-    refused({ do: "edit-object", slide, object: shape, patch: { ruled: true } });
+    refused({ do: "edit-object", slide, object: text, patch: { fill: "navy" } });
     refused({ do: "edit-object", slide, object: shape, patch: { stroke: 40 } });
     refused({ do: "edit-object", slide, object: text, patch: { start: 0 } });
   });
@@ -213,6 +301,25 @@ describe("changing it in the builder", () => {
     // A size the list does not offer still shows as it is.
     Object.assign(made, { size: 37 });
     expect(shown(fields(course, slide, text), P.size)).toBe(P.sizeUnits(37));
+  });
+
+  it("offers a shape with words the same rows as a text: lines between them, a first number, and boxes to tick", () => {
+    const { course, slide, shape } = start();
+    const made = object(course, slide, shape);
+    if (made.kind !== "shape") throw new Error("shape expected");
+    delete made.paragraphs;
+    expect(shown(fields(course, slide, shape), P.ruled)).toBeUndefined();
+    Object.assign(made, { fill: "navy", paragraphs: [{ style: "list", runs: [{ text: "One" }] }] });
+    expect(shown(fields(course, slide, shape), P.ruled)).toBe(false);
+    expect(shown(fields(course, slide, shape), P.boxes)).toBeUndefined();
+    Object.assign(made, { ruled: true });
+    expect(shown(fields(course, slide, shape), P.ruled)).toBe(true);
+    expect(shown(fields(course, slide, shape), P.boxes)).toBe(false);
+    Object.assign(made, { marks: "box" });
+    expect(shown(fields(course, slide, shape), P.boxes)).toBe(true);
+    Object.assign(made, { paragraphs: [{ style: "numbered", runs: [{ text: "Third" }] }], start: 3 });
+    expect(shown(fields(course, slide, shape), P.boxes)).toBeUndefined();
+    expect(shown(fields(course, slide, shape), P.firstNumber)).toBe("3");
   });
 
   it("shows how a shape's line is drawn, which way an arrow points, and the size of a shape's words when it has some", () => {
