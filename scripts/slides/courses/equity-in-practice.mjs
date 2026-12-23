@@ -46,7 +46,7 @@ const thought = (title, say, lines) => slide(title, say, (d, s) => c.statement(d
 const quiz = (title, say, prompt, items, feedback, best) => slide(title, say, (d, s) => layouts.question(d, { ...s, practice: set({ prompt, items, feedback, best_choice: best }) }));
 const goOn = (title, say, words, buttons) => slide(title, say, (d, s) => c.menu(d, s, buttons.map(b => b[0]), buttons.map(b => b[1]), { lead: [words], cols: 1 }));
 const opener = (title, say, label, lines, pictures) => slide(title, say, (d, s, p) => layouts.lessonTitle(d, { ...s, on_screen: [label, ...lines] }, 1, p, p.opens), pictures);
-const objectives = (say, items, pictures, w) => slide("What you’ll be able to do", say, (d, s, p) => c.goals(d, { ...s, on_screen: set(items) }, p, { w, alt: altFor(p, w, 608) }), pictures);
+const objectives = (say, items, pictures, w, title = "What you’ll be able to do") => slide(title, say, (d, s, p) => c.goals(d, { ...s, on_screen: set(items) }, p, { w, alt: altFor(p, w, 608) }), pictures);
 const full = f => `${f.title}. ${f.body}`;
 
 const altFor = (p, w, h) => {
@@ -91,10 +91,10 @@ beside("Decisions you make every week", how.after, ["Agreements, letters, rates,
 
 const why = topic("Why the DHS Equity Policy exists");
 beside("Why the policy exists", [why.title, why.paragraphs[0]], ["It applies to every DHS employee", "Partners take it on through agreements"], pic("documents", "page", "reading", "02"), { side: "right" });
-slide("What the policy sets out", [why.paragraphs[1], why.links[0].label], (d, s, p) => c.besidePhoto(d, s, p, ["Equity committees", "Workforce and contracts", "Community engagement", "CLAS Standards", link(why.links[0].label, why.links[0].href)], { alt: altFor(p, 704, 608), ladder: [40, 36, 32] }), pic("three laptop", "leaflet", "12"));
+slide("What the policy sets out", [why.paragraphs[1], why.links[0].label], (d, s, p) => c.besidePhoto(d, s, p, ["Equity committees", "Workforce and contracts", "Community engagement", "CLAS Standards", link(why.links[0].label, why.links[0].href)], { fill: "light", alt: altFor(p, 704, 608), ladder: [40, 36, 32] }), pic("three laptop", "leaflet", "12"));
 bands("Part of daily work", [why.paragraphs[2], ...why.points], [{ fill: "navy", words: "Not a side assignment", bold: true }, { fill: "light", words: "DHS provides the toolkit, education and training" }]);
 const pc1 = topic("Policy check 1");
-quiz(pc1.title, [pc1.statement, full(pc1.wrong), full(pc1.right)], "The Toolkit only applies to new statewide legislation and formal rule changes.", ["True", "False"], ["Take another look. It also covers everyday choices: forms, procedures and vendor agreements.", "Exactly. It belongs in planning, budgets, hiring and contracts."], 2);
+quiz(pc1.title, [pc1.statement], "The Toolkit only applies to new statewide legislation and formal rule changes.", ["True", "False"], [full(pc1.wrong), full(pc1.right)], 2);
 
 const connect = topic("How equity connects across DHS");
 bands(connect.title, [connect.intro, ...connect.cards.flatMap(card => [card.title, card.body])], [["DHS", "Sets policy and requirements"], ["IID", "Keeps the Equity Outcome Map on track"], ["ADSA", "Turns outcomes into six goals"], ["DSD", "Puts the goals to work every week"]].map(([head, words], i) => ({ fill: FILLS[i], head, words })));
@@ -121,16 +121,17 @@ const one = topic("Practice, part 1: reading the evidence");
 beside("Practice: reading the evidence", [one.title, one.situation[0]], ["Two lead agencies", "How soon do services start?"], pic("05", "figures", "05b"), { ladder: [52, 48, 44] });
 halves("Within 90 days", one.situation.slice(1, 3), [{ fill: "navy", head: "75%", items: ["Metro agency: 36 of 48 people have providers"] }, { fill: "light", head: "50%", items: ["Greater Minnesota agency: 24 of 48"] }]);
 thought("The gap", [one.situation[3]], ["A 25-point gap.", "Numbers for practice. Look at data and engagement."]);
-quiz("Your choice, part 1", [one.prompt, ...one.options.map(o => o.text), full(one.wrong), full(one.right)], "What should the team do first?",
+quiz("Your choice, part 1", [one.prompt, ...one.options.map(o => o.text)], "What should the team do first?",
   ["Retrain Greater Minnesota case managers on data entry", "Find the root cause with families and staff", "Require an 80% start rate within 60 days"],
-  ["Don’t guess. The numbers show where the gap is, not why.", "Yes. Numbers point to the problem; people’s experience explains it.", "Don’t issue blanket orders before you understand the cause."], 2);
+  one.options.map(o => full(o.correct ? one.right : one.wrong)), 2);
 const two = topic("Practice, part 2: benefits, burdens and continuity");
 halves("Practice: a proposed fix", [two.title, ...two.situation], [{ fill: "navy", head: "What they found", items: ["Too few rural care workers", "Records lost in handoffs"] }, { fill: "light", head: "Proposed", items: ["Online-only matching site", "Cases close after 90 days"] }]);
-quiz("Your choice, part 2", [two.prompt, ...two.options.map(o => o.text), full(two.wrong), full(two.right)], "What is the biggest equity problem?",
+quiz("Your choice, part 2", [two.prompt, ...two.options.map(o => o.text)], "What is the biggest equity problem?",
   ["Efficiency is worth any hurdle for families", "It adds hurdles and penalizes people for a shortage", "An online list will solve the staffing shortage"],
-  ["Agency convenience can’t come at people’s cost.", "Yes. People need phone and paper options and must not lose approved support.", "Moving a list online does not add providers."], 2);
+  two.options.map(o => `${(o.correct ? two.right : two.wrong).title}.`), 2);
+bands("What a good check catches", [full(two.wrong), full(two.right)], ["Phone and paper options", "Better case handoffs", "No one loses approved support"].map((words, i) => ({ fill: FILLS[i], words, bold: true })));
 const pc2 = topic("Policy check 2");
-quiz(pc2.title, [pc2.statement, full(pc2.wrong), full(pc2.right)], "Under a tight deadline, a team can decide first and complete the analysis afterward.", ["True", "False"], ["If the decision is final, can a form change anything?", "Right. Check while choices are still open."], 2);
+quiz(pc2.title, [pc2.statement], "Under a tight deadline, a team can decide first and complete the analysis afterward.", ["True", "False"], [full(pc2.wrong), full(pc2.right)], 2);
 
 const res = topic("Resources and your next step"), [tools, next] = res.columns;
 bands("Policy and tools", [res.title, tools.heading, ...tools.links.map(l => `${l.label}: ${l.note}`)], tools.links.map((l, i) => ({ fill: i % 2 ? "white" : "light", words: [link(l.label, l.href)] })));
@@ -162,17 +163,17 @@ goalModules.forEach((m, i) => {
   const [asked, situation, toolkit, check, action] = m.topics;
   startLesson(`${m.label}: ${m.title}`);
   opener(m.title, [`${m.label}: ${m.title}`, `${m.minutes} minutes`, m.summary], m.label, [`${m.minutes} minutes`], intro);
-  objectives(["What you’ll be able to do", ...m.objectives], [`Explain what goal ${n} asks`, "Apply the Toolkit steps", "Take one practical action"], [...(n === 1 ? desk : asks), ...asks, ...desk], 480);
-  thought("What the goal asks", [`ADSA goal ${n}: “${goal.summary}”`, goal.focus], short.asks);
-  beside("An example", [goal.example], short.example, asks, { side: "right" });
-  bands("Questions to ask", goal.questions, short.questions.map((words, k) => ({ fill: FILLS[k], words, bold: true })));
-  beside("At your desk", [situation.title, ...situation.paragraphs], short.desk, desk);
-  bands("Toolkit steps to use", [toolkit.title, ...toolkit.paragraphs, toolkit.links[0].label], [...short.steps.map((words, k) => ({ fill: k ? "blue" : "navy", words, bold: true })), { fill: "light", words: [link(toolkit.links[0].label, toolkit.links[0].href)], h: 136 }]);
-  quiz(check.title, [check.statement, full(check.wrong), full(check.right)], short.myth, ["True", "False"], ["Take another look at everything the goal asks.", `Right, that’s a myth. ${check.right.body}`], 2);
-  slide("Your five-minute action", [...action.paragraphs, action.links[0].label], (d, s) => c.sideBySide(d, set([{ fill: "navy", head: "Your action", items: [short.action] }, { fill: "light", head: "Then", items: ["Add it to your Three-Goal Work Plan", [link(action.links[0].label, action.links[0].href)]] }]), c.open(d, s, { design: "two-halves" }), { ladder: [44, 40, 36, 32, 30] }));
+  objectives(["What you’ll be able to do", ...m.objectives], [`Explain what goal ${n} asks`, "Apply the Toolkit steps", "Take one practical action"], [...(n === 1 ? desk : asks), ...asks, ...desk], 480, `Goal ${n}: what you’ll do`);
+  thought(`Goal ${n}: what it asks`, [asked.title, `ADSA goal ${n}: “${goal.summary}”`, goal.focus], short.asks);
+  beside(`Goal ${n}: an example`, [goal.example], short.example, asks, { side: "right" });
+  bands(`Goal ${n}: questions to ask`, goal.questions, short.questions.map((words, k) => ({ fill: FILLS[k], words, bold: true })));
+  beside(`Goal ${n}: at your desk`, [situation.title, ...situation.paragraphs], short.desk, desk);
+  bands(`Goal ${n}: Toolkit steps`, [toolkit.title, ...toolkit.paragraphs, toolkit.links[0].label], [...short.steps.map((words, k) => ({ fill: k ? "blue" : "navy", words, bold: true })), { fill: "light", words: [link(toolkit.links[0].label, toolkit.links[0].href)], h: 136 }]);
+  quiz(`Goal ${n}: quick check`, [check.title, check.statement], short.myth, ["True", "False"], [full(check.wrong), full(check.right)], 2);
+  slide(`Goal ${n}: your action`, [action.title, ...action.paragraphs, action.links[0].label], (d, s) => c.sideBySide(d, set([{ fill: "navy", head: "Your action", items: [short.action] }, { fill: "light", head: "Then", items: ["Add it to your Three-Goal Work Plan", [link(action.links[0].label, action.links[0].href)]] }]), c.open(d, s, { design: "two-halves" }), { ladder: [44, 40, 36, 32, 30] }));
   const after = goalModules[i + 1];
   const done = after ? "You’ve finished this lesson. Continue to the next goal, or return to the course overview to choose another." : "You’ve finished the last goal module. Return to the course overview to revisit any lesson.";
-  goOn("Lesson finished", [done], after ? "Goal finished." : "That was the last goal.", after ? [[`Next: Goal ${n + 1}, ${after.title}`, idOf(lessonNumber + 1, 1)], ["Course outline", OUTLINE]] : [["Course outline", OUTLINE]]);
+  goOn(`Goal ${n} finished`, [done], after ? "Goal finished." : "That was the last goal.", after ? [[`Next: Goal ${n + 1}, ${after.title}`, idOf(lessonNumber + 1, 1)], ["Course outline", OUTLINE]] : [["Course outline", OUTLINE]]);
 });
 bands("Sources and further reading", course.sources.map(s => s.label), course.sources.map((source, i) => ({ fill: i % 2 ? "white" : "light", words: [link(source.label, source.href)] })));
 
@@ -224,7 +225,7 @@ console.log(`${number} slides in ${sections.length} lessons (${sections.map(s =>
 
 // Every word the page course shows must be on a slide or in its text.
 const tidy = text => text.replace(/\u00a0/g, " ").replace(/\s+/g, " ").toLowerCase();
-const said = tidy(sections.flatMap(section => section.slides.flatMap(s => [s.title, s.narration.script])).join(" "));
+const said = tidy(sections.flatMap(section => section.slides.flatMap(s => [s.title, s.narration.script, ...s.objects.flatMap(o => (o.kind === "question" ? o.question.choices.map(choice => JSON.stringify(choice.feedback)) : []))])).join(" "));
 const shown = [];
 const walk = (v, k) => { if (typeof v === "string") { if (!["id", "kind", "href", "basePath", "answer", "note"].includes(k)) shown.push(v); } else if (Array.isArray(v)) v.forEach(e => walk(e, k)); else if (v && typeof v === "object") Object.entries(v).forEach(([key, e]) => walk(e, key)); };
 walk({ ...course, note: undefined });

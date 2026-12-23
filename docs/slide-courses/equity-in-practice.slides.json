@@ -14,7 +14,7 @@
   },
   "look": "dhs-1",
   "resume": "offer",
-  "nextNumber": 105,
+  "nextNumber": 106,
   "values": [],
   "sections": [
    {
@@ -2100,7 +2100,7 @@
       "number": 18,
       "title": "What the policy sets out",
       "design": "words-on-navy",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -2125,21 +2125,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "light",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l01s18x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 504,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 440,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -2351,13 +2349,13 @@
           {
            "id": "l01s20q002",
            "text": "True",
-           "feedback": "Take another look. It also covers everyday choices: forms, procedures and vendor agreements."
+           "feedback": "Take another look. New laws and formal rules need an equity check, but the policy covers much more than that. Think about the choices your team makes every day, like writing a form, revising a procedure or setting up a vendor agreement."
           },
           {
            "id": "l01s20q003",
            "text": "False",
            "fits": true,
-           "feedback": "Exactly. It belongs in planning, budgets, hiring and contracts."
+           "feedback": "Exactly: it belongs in everyday work. The policy expects the Toolkit in planning meetings, group discussions, and budgeting, hiring and contracting decisions, and it requires a formal analysis for actions with long-term impact that go to a supervisor or leader for approval. If a decision changes how someone gets services, who gets paid, or how hard it is to get support, the Toolkit applies."
           }
          ]
         }
@@ -2365,7 +2363,7 @@
       ],
       "panels": [],
       "narration": {
-       "script": "The DHS Equity Analysis Toolkit only applies to new statewide legislation and formal rule changes.\n\nTake another look. New laws and formal rules need an equity check, but the policy covers much more than that. Think about the choices your team makes every day, like writing a form, revising a procedure or setting up a vendor agreement.\n\nExactly: it belongs in everyday work. The policy expects the Toolkit in planning meetings, group discussions, and budgeting, hiring and contracting decisions, and it requires a formal analysis for actions with long-term impact that go to a supervisor or leader for approval. If a decision changes how someone gets services, who gets paid, or how hard it is to get support, the Toolkit applies."
+       "script": "The DHS Equity Analysis Toolkit only applies to new statewide legislation and formal rule changes."
       }
      },
      {
@@ -5710,18 +5708,18 @@
           {
            "id": "l01s36q002",
            "text": "Retrain Greater Minnesota case managers on data entry",
-           "feedback": "Don’t guess. The numbers show where the gap is, not why."
+           "feedback": "Don’t guess or send down blanket orders. Blaming staff performance or issuing blanket rules without understanding what’s happening skips the Toolkit. The numbers show where a gap is, not why. Look at the day-to-day realities and talk to the people dealing with them first."
           },
           {
            "id": "l01s36q003",
            "text": "Find the root cause with families and staff",
            "fits": true,
-           "feedback": "Yes. Numbers point to the problem; people’s experience explains it."
+           "feedback": "Look beyond the averages and talk to people. The numbers point to the problem, and people’s experience explains it. By looking at provider shortages, driving distances and staff turnover while listening to recipients and case coordinators, the team can find the real roadblocks before trying to fix them."
           },
           {
            "id": "l01s36q004",
            "text": "Require an 80% start rate within 60 days",
-           "feedback": "Don’t issue blanket orders before you understand the cause."
+           "feedback": "Don’t guess or send down blanket orders. Blaming staff performance or issuing blanket rules without understanding what’s happening skips the Toolkit. The numbers show where a gap is, not why. Look at the day-to-day realities and talk to the people dealing with them first."
           }
          ]
         }
@@ -5729,7 +5727,7 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Looking at step 2 (data) and step 3 (community engagement), what should the team do first?\n\nAssume case managers in Greater Minnesota need a refresher course on entering data into the computer system.\n\nDig into the numbers to find the root cause, checking provider availability, travel distance and paperwork handoffs, and talk directly with local families and staff before proposing a solution.\n\nSend a memo requiring every lead agency to reach an 80% start rate within 60 days.\n\nDon’t guess or send down blanket orders. Blaming staff performance or issuing blanket rules without understanding what’s happening skips the Toolkit. The numbers show where a gap is, not why. Look at the day-to-day realities and talk to the people dealing with them first.\n\nLook beyond the averages and talk to people. The numbers point to the problem, and people’s experience explains it. By looking at provider shortages, driving distances and staff turnover while listening to recipients and case coordinators, the team can find the real roadblocks before trying to fix them."
+       "script": "Looking at step 2 (data) and step 3 (community engagement), what should the team do first?\n\nAssume case managers in Greater Minnesota need a refresher course on entering data into the computer system.\n\nDig into the numbers to find the root cause, checking provider availability, travel distance and paperwork handoffs, and talk directly with local families and staff before proposing a solution.\n\nSend a memo requiring every lead agency to reach an 80% start rate within 60 days."
       }
      },
      {
@@ -6005,18 +6003,18 @@
           {
            "id": "l01s38q002",
            "text": "Efficiency is worth any hurdle for families",
-           "feedback": "Agency convenience can’t come at people’s cost."
+           "feedback": "Agency convenience can’t come at the cost of the people we serve."
           },
           {
            "id": "l01s38q003",
            "text": "It adds hurdles and penalizes people for a shortage",
            "fits": true,
-           "feedback": "Yes. People need phone and paper options and must not lose approved support."
+           "feedback": "Spot the roadblocks and protect people’s support."
           },
           {
            "id": "l01s38q004",
            "text": "An online list will solve the staffing shortage",
-           "feedback": "Moving a list online does not add providers."
+           "feedback": "Agency convenience can’t come at the cost of the people we serve."
           }
          ]
         }
@@ -6024,15 +6022,15 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Under step 4 (benefits and burdens) and step 5 (implementation), what is the biggest equity problem with this proposed fix?\n\nAn online portal speeds up internal tracking, so any hurdles for families are worth the extra office efficiency.\n\nThe plan creates hurdles for people without reliable internet or adaptive devices, and closing cases after 90 days penalizes people who can’t find an available provider.\n\nMoving the provider list online will solve the staffing shortage by letting people search on their own.\n\nAgency convenience can’t come at the cost of the people we serve. Step 4 is about finding unintended hurdles before they happen. Moving everything online without other options affects rural families and people without accessible computers. And closing cases when providers aren’t available penalizes people for a shortage they didn’t cause.\n\nSpot the roadblocks and protect people’s support. A good equity check spots how a quick fix can cause new problems. The team needs phone and paper options, a better way to transfer cases between staff, and a plan so nobody loses approved support because local providers are booked up."
+       "script": "Under step 4 (benefits and burdens) and step 5 (implementation), what is the biggest equity problem with this proposed fix?\n\nAn online portal speeds up internal tracking, so any hurdles for families are worth the extra office efficiency.\n\nThe plan creates hurdles for people without reliable internet or adaptive devices, and closing cases after 90 days penalizes people who can’t find an available provider.\n\nMoving the provider list online will solve the staffing shortage by letting people search on their own."
       }
      },
      {
       "id": "l01s39sl",
       "number": 39,
-      "title": "Policy check 2",
-      "design": "practice",
-      "background": "light",
+      "title": "What a good check catches",
+      "design": "title-and-text",
+      "background": "white",
       "objects": [
        {
         "kind": "title",
@@ -6047,46 +6045,136 @@
         "role": "title"
        },
        {
-        "kind": "question",
-        "id": "l01s39x004",
-        "name": "Practice question",
+        "kind": "shape",
+        "id": "l01s39x002",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
          "w": 1280,
-         "h": 608
+         "h": 202
         },
-        "role": "question",
-        "question": {
-         "type": "choose-one",
-         "prompt": "Under a tight deadline, a team can decide first and complete the analysis afterward.",
-         "choices": [
-          {
-           "id": "l01s39q002",
-           "text": "True",
-           "feedback": "If the decision is final, can a form change anything?"
-          },
-          {
-           "id": "l01s39q003",
-           "text": "False",
-           "fits": true,
-           "feedback": "Right. Check while choices are still open."
-          }
-         ]
-        }
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s39x003",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 158,
+         "w": 1184,
+         "h": 110
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Phone and paper options",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l01s39x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 314,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s39x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 360,
+         "w": 1184,
+         "h": 110
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Better case handoffs",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l01s39x006",
+        "name": "Band 3",
+        "box": {
+         "x": 0,
+         "y": 516,
+         "w": 1280,
+         "h": 204
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s39x007",
+        "name": "Words 3",
+        "box": {
+         "x": 48,
+         "y": 563,
+         "w": 1184,
+         "h": 110
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "No one loses approved support",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "size": 48
        }
       ],
       "panels": [],
       "narration": {
-       "script": "If a project is under a tight deadline, a team can make the decision first and complete the equity analysis afterward.\n\nRemember the timing rule. Ask yourself: if the decision is already final, can filling out a form change anything?\n\nRight: check while choices are still open. The policy calls for the analysis before an action goes for approval, while it can still change the decision. Filling out a form after a decision is made turns equity into paperwork. And tracking a gap without naming someone to fix it, and acting, is not enough."
+       "script": "Agency convenience can’t come at the cost of the people we serve. Step 4 is about finding unintended hurdles before they happen. Moving everything online without other options affects rural families and people without accessible computers. And closing cases when providers aren’t available penalizes people for a shortage they didn’t cause.\n\nSpot the roadblocks and protect people’s support. A good equity check spots how a quick fix can cause new problems. The team needs phone and paper options, a better way to transfer cases between staff, and a plan so nobody loses approved support because local providers are booked up."
       }
      },
      {
       "id": "l01s40sl",
       "number": 40,
-      "title": "Policy and tools",
-      "design": "title-and-text",
-      "background": "white",
+      "title": "Policy check 2",
+      "design": "practice",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -6101,8 +6189,62 @@
         "role": "title"
        },
        {
+        "kind": "question",
+        "id": "l01s40x004",
+        "name": "Practice question",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "role": "question",
+        "question": {
+         "type": "choose-one",
+         "prompt": "Under a tight deadline, a team can decide first and complete the analysis afterward.",
+         "choices": [
+          {
+           "id": "l01s40q002",
+           "text": "True",
+           "feedback": "Remember the timing rule. Ask yourself: if the decision is already final, can filling out a form change anything?"
+          },
+          {
+           "id": "l01s40q003",
+           "text": "False",
+           "fits": true,
+           "feedback": "Right: check while choices are still open. The policy calls for the analysis before an action goes for approval, while it can still change the decision. Filling out a form after a decision is made turns equity into paperwork. And tracking a gap without naming someone to fix it, and acting, is not enough."
+          }
+         ]
+        }
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "If a project is under a tight deadline, a team can make the decision first and complete the equity analysis afterward."
+      }
+     },
+     {
+      "id": "l01s41sl",
+      "number": 41,
+      "title": "Policy and tools",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s41x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
         "kind": "shape",
-        "id": "l01s40x002",
+        "id": "l01s41x002",
         "name": "Band 1",
         "box": {
          "x": 0,
@@ -6116,7 +6258,7 @@
        },
        {
         "kind": "shape",
-        "id": "l01s40x003",
+        "id": "l01s41x003",
         "name": "Words 1",
         "box": {
          "x": 48,
@@ -6143,7 +6285,7 @@
        },
        {
         "kind": "shape",
-        "id": "l01s40x004",
+        "id": "l01s41x004",
         "name": "Band 2",
         "box": {
          "x": 0,
@@ -6157,7 +6299,7 @@
        },
        {
         "kind": "text",
-        "id": "l01s40x005",
+        "id": "l01s41x005",
         "name": "Words 2",
         "box": {
          "x": 80,
@@ -6182,7 +6324,7 @@
        },
        {
         "kind": "shape",
-        "id": "l01s40x006",
+        "id": "l01s41x006",
         "name": "Band 3",
         "box": {
          "x": 0,
@@ -6196,7 +6338,7 @@
        },
        {
         "kind": "shape",
-        "id": "l01s40x007",
+        "id": "l01s41x007",
         "name": "Words 3",
         "box": {
          "x": 48,
@@ -6222,7 +6364,7 @@
        },
        {
         "kind": "shape",
-        "id": "l01s40x008",
+        "id": "l01s41x008",
         "name": "Band 4",
         "box": {
          "x": 0,
@@ -6236,7 +6378,7 @@
        },
        {
         "kind": "text",
-        "id": "l01s40x009",
+        "id": "l01s41x009",
         "name": "Words 4",
         "box": {
          "x": 80,
@@ -6265,15 +6407,15 @@
       }
      },
      {
-      "id": "l01s41sl",
-      "number": 41,
+      "id": "l01s42sl",
+      "number": 42,
       "title": "Your next steps",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s41x001",
+        "id": "l01s42x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -6285,7 +6427,7 @@
        },
        {
         "kind": "shape",
-        "id": "l01s41x002",
+        "id": "l01s42x002",
         "name": "Sheet edge",
         "box": {
          "x": 80,
@@ -6299,7 +6441,7 @@
        },
        {
         "kind": "shape",
-        "id": "l01s41x003",
+        "id": "l01s42x003",
         "name": "Sheet",
         "box": {
          "x": 96,
@@ -6313,7 +6455,7 @@
        },
        {
         "kind": "shape",
-        "id": "l01s41x004",
+        "id": "l01s42x004",
         "name": "Things to do",
         "box": {
          "x": 120,
@@ -6361,15 +6503,15 @@
       }
      },
      {
-      "id": "l01s42sl",
-      "number": 42,
+      "id": "l01s43sl",
+      "number": 43,
       "title": "Foundation complete",
       "design": "statement",
       "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s42x001",
+        "id": "l01s43x001",
         "name": "Title",
         "box": {
          "x": 80,
@@ -6381,7 +6523,7 @@
        },
        {
         "kind": "text",
-        "id": "l01s42x002",
+        "id": "l01s43x002",
         "name": "Statement",
         "box": {
          "x": 80,
@@ -6405,7 +6547,7 @@
        },
        {
         "kind": "text",
-        "id": "l01s42x003",
+        "id": "l01s43x003",
         "name": "Line 2",
         "box": {
          "x": 80,
@@ -6432,15 +6574,15 @@
       }
      },
      {
-      "id": "l01s43sl",
-      "number": 43,
+      "id": "l01s44sl",
+      "number": 44,
       "title": "What comes next",
       "design": "title-and-text",
       "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s43x001",
+        "id": "l01s44x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -6452,7 +6594,7 @@
        },
        {
         "kind": "text",
-        "id": "l01s43x002",
+        "id": "l01s44x002",
         "name": "What to do",
         "box": {
          "x": 80,
@@ -6476,7 +6618,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s43b003",
+        "id": "l01s44b003",
         "name": "Open Next: Goal 1, Eliminate Disparities",
         "box": {
          "x": 80,
@@ -6499,7 +6641,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s43b004",
+        "id": "l01s44b004",
         "name": "Open Course outline",
         "box": {
          "x": 80,
@@ -6534,7 +6676,7 @@
     "slides": [
      {
       "id": "l02s01sl",
-      "number": 44,
+      "number": 45,
       "title": "Eliminate Disparities",
       "design": "opener",
       "background": "navy",
@@ -6620,8 +6762,8 @@
      },
      {
       "id": "l02s02sl",
-      "number": 45,
-      "title": "What you’ll be able to do",
+      "number": 46,
+      "title": "Goal 1: what you’ll do",
       "design": "photo-and-list",
       "background": "light",
       "objects": [
@@ -6701,8 +6843,8 @@
      },
      {
       "id": "l02s03sl",
-      "number": 46,
-      "title": "What the goal asks",
+      "number": 47,
+      "title": "Goal 1: what it asks",
       "design": "statement",
       "background": "navy",
       "objects": [
@@ -6767,13 +6909,13 @@
       ],
       "panels": [],
       "narration": {
-       "script": "ADSA goal 1: “Use evidence and affected perspectives to identify differences in access or outcomes, investigate what contributes to them, and decide how to address the barrier with the people authorized to act.”\n\nExamine a specific barrier and its causes before a decision is settled."
+       "script": "What the goal asks\n\nADSA goal 1: “Use evidence and affected perspectives to identify differences in access or outcomes, investigate what contributes to them, and decide how to address the barrier with the people authorized to act.”\n\nExamine a specific barrier and its causes before a decision is settled."
       }
      },
      {
       "id": "l02s04sl",
-      "number": 47,
-      "title": "An example",
+      "number": 48,
+      "title": "Goal 1: an example",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
@@ -6861,8 +7003,8 @@
      },
      {
       "id": "l02s05sl",
-      "number": 48,
-      "title": "Questions to ask",
+      "number": 49,
+      "title": "Goal 1: questions to ask",
       "design": "title-and-text",
       "background": "white",
       "objects": [
@@ -7005,8 +7147,8 @@
      },
      {
       "id": "l02s06sl",
-      "number": 49,
-      "title": "At your desk",
+      "number": 50,
+      "title": "Goal 1: at your desk",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
@@ -7094,8 +7236,8 @@
      },
      {
       "id": "l02s07sl",
-      "number": 50,
-      "title": "Toolkit steps to use",
+      "number": 51,
+      "title": "Goal 1: Toolkit steps",
       "design": "title-and-text",
       "background": "white",
       "objects": [
@@ -7239,8 +7381,8 @@
      },
      {
       "id": "l02s08sl",
-      "number": 51,
-      "title": "Check your understanding",
+      "number": 52,
+      "title": "Goal 1: quick check",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -7274,13 +7416,13 @@
           {
            "id": "l02s08q002",
            "text": "True",
-           "feedback": "Take another look at everything the goal asks."
+           "feedback": "Take another look. Read the goal again and think about everything it asks a team to do."
           },
           {
            "id": "l02s08q003",
            "text": "False",
            "fits": true,
-           "feedback": "Right, that’s a myth. Teams need to investigate the causes and carry out an action plan with the leaders authorized to act. Tracking a disparity alone isn’t enough."
+           "feedback": "Right: that’s a common myth. Teams need to investigate the causes and carry out an action plan with the leaders authorized to act. Tracking a disparity alone isn’t enough."
           }
          ]
         }
@@ -7288,13 +7430,13 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Showing that an access disparity exists is enough to meet the DHS Equity Policy.\n\nTake another look. Read the goal again and think about everything it asks a team to do.\n\nRight: that’s a common myth. Teams need to investigate the causes and carry out an action plan with the leaders authorized to act. Tracking a disparity alone isn’t enough."
+       "script": "Check your understanding\n\nShowing that an access disparity exists is enough to meet the DHS Equity Policy."
       }
      },
      {
       "id": "l02s09sl",
-      "number": 52,
-      "title": "Your five-minute action",
+      "number": 53,
+      "title": "Goal 1: your action",
       "design": "two-halves",
       "background": "white",
       "objects": [
@@ -7480,7 +7622,7 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Pull one report your team uses. Check whether the data is broken down by region or race, and note who is missing from the summary.\n\nConnect this to your team’s Three-Goal Work Plan: note the action, who leads it, and when you’ll review progress.\n\nThe six ADSA goals"
+       "script": "Your five-minute action\n\nPull one report your team uses. Check whether the data is broken down by region or race, and note who is missing from the summary.\n\nConnect this to your team’s Three-Goal Work Plan: note the action, who leads it, and when you’ll review progress.\n\nThe six ADSA goals"
       },
       "readingOrder": [
        "l02s09x001",
@@ -7493,8 +7635,8 @@
      },
      {
       "id": "l02s10sl",
-      "number": 53,
-      "title": "Lesson finished",
+      "number": 54,
+      "title": "Goal 1 finished",
       "design": "title-and-text",
       "background": "navy",
       "objects": [
@@ -7594,7 +7736,7 @@
     "slides": [
      {
       "id": "l03s01sl",
-      "number": 54,
+      "number": 55,
       "title": "Community Engagement",
       "design": "opener",
       "background": "navy",
@@ -7680,8 +7822,8 @@
      },
      {
       "id": "l03s02sl",
-      "number": 55,
-      "title": "What you’ll be able to do",
+      "number": 56,
+      "title": "Goal 2: what you’ll do",
       "design": "photo-and-list",
       "background": "light",
       "objects": [
@@ -7761,8 +7903,8 @@
      },
      {
       "id": "l03s03sl",
-      "number": 56,
-      "title": "What the goal asks",
+      "number": 57,
+      "title": "Goal 2: what it asks",
       "design": "statement",
       "background": "navy",
       "objects": [
@@ -7827,13 +7969,13 @@
       ],
       "panels": [],
       "narration": {
-       "script": "ADSA goal 2: “Partner with people affected by the decision while options remain open. Plan for accessible participation, shared influence and a response to what people contribute.”\n\nMake affected perspectives influential while alternatives are open."
+       "script": "What the goal asks\n\nADSA goal 2: “Partner with people affected by the decision while options remain open. Plan for accessible participation, shared influence and a response to what people contribute.”\n\nMake affected perspectives influential while alternatives are open."
       }
      },
      {
       "id": "l03s04sl",
-      "number": 57,
-      "title": "An example",
+      "number": 58,
+      "title": "Goal 2: an example",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
@@ -7921,8 +8063,8 @@
      },
      {
       "id": "l03s05sl",
-      "number": 58,
-      "title": "Questions to ask",
+      "number": 59,
+      "title": "Goal 2: questions to ask",
       "design": "title-and-text",
       "background": "white",
       "objects": [
@@ -8065,8 +8207,8 @@
      },
      {
       "id": "l03s06sl",
-      "number": 59,
-      "title": "At your desk",
+      "number": 60,
+      "title": "Goal 2: at your desk",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
@@ -8154,8 +8296,8 @@
      },
      {
       "id": "l03s07sl",
-      "number": 60,
-      "title": "Toolkit steps to use",
+      "number": 61,
+      "title": "Goal 2: Toolkit steps",
       "design": "title-and-text",
       "background": "white",
       "objects": [
@@ -8260,8 +8402,8 @@
      },
      {
       "id": "l03s08sl",
-      "number": 61,
-      "title": "Check your understanding",
+      "number": 62,
+      "title": "Goal 2: quick check",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -8295,13 +8437,13 @@
           {
            "id": "l03s08q002",
            "text": "True",
-           "feedback": "Take another look at everything the goal asks."
+           "feedback": "Take another look. Read the goal again and think about everything it asks a team to do."
           },
           {
            "id": "l03s08q003",
            "text": "False",
            "fits": true,
-           "feedback": "Right, that’s a myth. Engagement has to happen while the main choices are still open, meet people’s access needs and include clear follow-up."
+           "feedback": "Right: that’s a common myth. Engagement has to happen while the main choices are still open, meet people’s access needs and include clear follow-up."
           }
          ]
         }
@@ -8309,13 +8451,13 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Sending a finished policy draft out for a 10-day public comment period counts as authentic community engagement.\n\nTake another look. Read the goal again and think about everything it asks a team to do.\n\nRight: that’s a common myth. Engagement has to happen while the main choices are still open, meet people’s access needs and include clear follow-up."
+       "script": "Check your understanding\n\nSending a finished policy draft out for a 10-day public comment period counts as authentic community engagement."
       }
      },
      {
       "id": "l03s09sl",
-      "number": 62,
-      "title": "Your five-minute action",
+      "number": 63,
+      "title": "Goal 2: your action",
       "design": "two-halves",
       "background": "white",
       "objects": [
@@ -8501,7 +8643,7 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Pick an upcoming memo or form revision and write two questions to ask affected recipients or families before drafting changes.\n\nConnect this to your team’s Three-Goal Work Plan: note the action, who leads it, and when you’ll review progress.\n\nThe six ADSA goals"
+       "script": "Your five-minute action\n\nPick an upcoming memo or form revision and write two questions to ask affected recipients or families before drafting changes.\n\nConnect this to your team’s Three-Goal Work Plan: note the action, who leads it, and when you’ll review progress.\n\nThe six ADSA goals"
       },
       "readingOrder": [
        "l03s09x001",
@@ -8514,8 +8656,8 @@
      },
      {
       "id": "l03s10sl",
-      "number": 63,
-      "title": "Lesson finished",
+      "number": 64,
+      "title": "Goal 2 finished",
       "design": "title-and-text",
       "background": "navy",
       "objects": [
@@ -8615,7 +8757,7 @@
     "slides": [
      {
       "id": "l04s01sl",
-      "number": 64,
+      "number": 65,
       "title": "Hiring and Retention",
       "design": "opener",
       "background": "navy",
@@ -8701,8 +8843,8 @@
      },
      {
       "id": "l04s02sl",
-      "number": 65,
-      "title": "What you’ll be able to do",
+      "number": 66,
+      "title": "Goal 3: what you’ll do",
       "design": "photo-and-list",
       "background": "light",
       "objects": [
@@ -8782,8 +8924,8 @@
      },
      {
       "id": "l04s03sl",
-      "number": 66,
-      "title": "What the goal asks",
+      "number": 67,
+      "title": "Goal 3: what it asks",
       "design": "statement",
       "background": "navy",
       "objects": [
@@ -8848,13 +8990,13 @@
       ],
       "panels": [],
       "narration": {
-       "script": "ADSA goal 3: “Examine the full staff experience: recruitment, selection, onboarding, everyday culture, access to opportunity and reasons people stay or leave.”\n\nExamine access to entry, belonging, growth, and staying in the organization."
+       "script": "What the goal asks\n\nADSA goal 3: “Examine the full staff experience: recruitment, selection, onboarding, everyday culture, access to opportunity and reasons people stay or leave.”\n\nExamine access to entry, belonging, growth, and staying in the organization."
       }
      },
      {
       "id": "l04s04sl",
-      "number": 67,
-      "title": "An example",
+      "number": 68,
+      "title": "Goal 3: an example",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
@@ -8942,8 +9084,8 @@
      },
      {
       "id": "l04s05sl",
-      "number": 68,
-      "title": "Questions to ask",
+      "number": 69,
+      "title": "Goal 3: questions to ask",
       "design": "title-and-text",
       "background": "white",
       "objects": [
@@ -9086,8 +9228,8 @@
      },
      {
       "id": "l04s06sl",
-      "number": 69,
-      "title": "At your desk",
+      "number": 70,
+      "title": "Goal 3: at your desk",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
@@ -9175,8 +9317,8 @@
      },
      {
       "id": "l04s07sl",
-      "number": 70,
-      "title": "Toolkit steps to use",
+      "number": 71,
+      "title": "Goal 3: Toolkit steps",
       "design": "title-and-text",
       "background": "white",
       "objects": [
@@ -9320,8 +9462,8 @@
      },
      {
       "id": "l04s08sl",
-      "number": 71,
-      "title": "Check your understanding",
+      "number": 72,
+      "title": "Goal 3: quick check",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -9355,13 +9497,13 @@
           {
            "id": "l04s08q002",
            "text": "True",
-           "feedback": "Take another look at everything the goal asks."
+           "feedback": "Take another look. Read the goal again and think about everything it asks a team to do."
           },
           {
            "id": "l04s08q003",
            "text": "False",
            "fits": true,
-           "feedback": "Right, that’s a myth. The goal asks you to examine the whole staff journey: clear onboarding, a supportive culture, fair access to advancement, and what exit data shows."
+           "feedback": "Right: that’s a common myth. The goal asks you to examine the whole staff journey: clear onboarding, a supportive culture, fair access to advancement, and what exit data shows."
           }
          ]
         }
@@ -9369,13 +9511,13 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Equity in hiring begins and ends with diverse interview panels.\n\nTake another look. Read the goal again and think about everything it asks a team to do.\n\nRight: that’s a common myth. The goal asks you to examine the whole staff journey: clear onboarding, a supportive culture, fair access to advancement, and what exit data shows."
+       "script": "Check your understanding\n\nEquity in hiring begins and ends with diverse interview panels."
       }
      },
      {
       "id": "l04s09sl",
-      "number": 72,
-      "title": "Your five-minute action",
+      "number": 73,
+      "title": "Goal 3: your action",
       "design": "two-halves",
       "background": "white",
       "objects": [
@@ -9561,7 +9703,7 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Check your unit’s onboarding checklist to make sure a new hire is introduced to the Equity Policy, the Toolkit and your team’s ways of working in week one.\n\nConnect this to your team’s Three-Goal Work Plan: note the action, who leads it, and when you’ll review progress.\n\nThe six ADSA goals"
+       "script": "Your five-minute action\n\nCheck your unit’s onboarding checklist to make sure a new hire is introduced to the Equity Policy, the Toolkit and your team’s ways of working in week one.\n\nConnect this to your team’s Three-Goal Work Plan: note the action, who leads it, and when you’ll review progress.\n\nThe six ADSA goals"
       },
       "readingOrder": [
        "l04s09x001",
@@ -9574,8 +9716,8 @@
      },
      {
       "id": "l04s10sl",
-      "number": 73,
-      "title": "Lesson finished",
+      "number": 74,
+      "title": "Goal 3 finished",
       "design": "title-and-text",
       "background": "navy",
       "objects": [
@@ -9675,7 +9817,7 @@
     "slides": [
      {
       "id": "l05s01sl",
-      "number": 74,
+      "number": 75,
       "title": "Learning and Development",
       "design": "opener",
       "background": "navy",
@@ -9761,8 +9903,8 @@
      },
      {
       "id": "l05s02sl",
-      "number": 75,
-      "title": "What you’ll be able to do",
+      "number": 76,
+      "title": "Goal 4: what you’ll do",
       "design": "photo-and-list",
       "background": "light",
       "objects": [
@@ -9842,8 +9984,8 @@
      },
      {
       "id": "l05s03sl",
-      "number": 76,
-      "title": "What the goal asks",
+      "number": 77,
+      "title": "Goal 4: what it asks",
       "design": "statement",
       "background": "navy",
       "objects": [
@@ -9908,13 +10050,13 @@
       ],
       "panels": [],
       "narration": {
-       "script": "ADSA goal 4: “Develop intercultural competence and equitable access to skills and leadership development. Pair learning with an opportunity to practice, feedback and reflection.”\n\nConnect understanding and reflection to rehearsal, support, and application."
+       "script": "What the goal asks\n\nADSA goal 4: “Develop intercultural competence and equitable access to skills and leadership development. Pair learning with an opportunity to practice, feedback and reflection.”\n\nConnect understanding and reflection to rehearsal, support, and application."
       }
      },
      {
       "id": "l05s04sl",
-      "number": 77,
-      "title": "An example",
+      "number": 78,
+      "title": "Goal 4: an example",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
@@ -10002,8 +10144,8 @@
      },
      {
       "id": "l05s05sl",
-      "number": 78,
-      "title": "Questions to ask",
+      "number": 79,
+      "title": "Goal 4: questions to ask",
       "design": "title-and-text",
       "background": "white",
       "objects": [
@@ -10146,8 +10288,8 @@
      },
      {
       "id": "l05s06sl",
-      "number": 79,
-      "title": "At your desk",
+      "number": 80,
+      "title": "Goal 4: at your desk",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
@@ -10235,8 +10377,8 @@
      },
      {
       "id": "l05s07sl",
-      "number": 80,
-      "title": "Toolkit steps to use",
+      "number": 81,
+      "title": "Goal 4: Toolkit steps",
       "design": "title-and-text",
       "background": "white",
       "objects": [
@@ -10380,8 +10522,8 @@
      },
      {
       "id": "l05s08sl",
-      "number": 81,
-      "title": "Check your understanding",
+      "number": 82,
+      "title": "Goal 4: quick check",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -10415,13 +10557,13 @@
           {
            "id": "l05s08q002",
            "text": "True",
-           "feedback": "Take another look at everything the goal asks."
+           "feedback": "Take another look. Read the goal again and think about everything it asks a team to do."
           },
           {
            "id": "l05s08q003",
            "text": "False",
            "fits": true,
-           "feedback": "Right, that’s a myth. Learning needs to be paired with practice, feedback, reflection and time set aside to learn."
+           "feedback": "Right: that’s a common myth. Learning needs to be paired with practice, feedback, reflection and time set aside to learn."
           }
          ]
         }
@@ -10429,13 +10571,13 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Attending one equity webinar a year meets the ADSA learning and development goal.\n\nTake another look. Read the goal again and think about everything it asks a team to do.\n\nRight: that’s a common myth. Learning needs to be paired with practice, feedback, reflection and time set aside to learn."
+       "script": "Check your understanding\n\nAttending one equity webinar a year meets the ADSA learning and development goal."
       }
      },
      {
       "id": "l05s09sl",
-      "number": 82,
-      "title": "Your five-minute action",
+      "number": 83,
+      "title": "Goal 4: your action",
       "design": "two-halves",
       "background": "white",
       "objects": [
@@ -10621,7 +10763,7 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Block 30 minutes on your calendar this month to practice an equity scan on an upcoming project, or to review a colleague’s analysis.\n\nConnect this to your team’s Three-Goal Work Plan: note the action, who leads it, and when you’ll review progress.\n\nThe six ADSA goals"
+       "script": "Your five-minute action\n\nBlock 30 minutes on your calendar this month to practice an equity scan on an upcoming project, or to review a colleague’s analysis.\n\nConnect this to your team’s Three-Goal Work Plan: note the action, who leads it, and when you’ll review progress.\n\nThe six ADSA goals"
       },
       "readingOrder": [
        "l05s09x001",
@@ -10634,8 +10776,8 @@
      },
      {
       "id": "l05s10sl",
-      "number": 83,
-      "title": "Lesson finished",
+      "number": 84,
+      "title": "Goal 4 finished",
       "design": "title-and-text",
       "background": "navy",
       "objects": [
@@ -10735,7 +10877,7 @@
     "slides": [
      {
       "id": "l06s01sl",
-      "number": 84,
+      "number": 85,
       "title": "Contracts and Procurement",
       "design": "opener",
       "background": "navy",
@@ -10821,8 +10963,8 @@
      },
      {
       "id": "l06s02sl",
-      "number": 85,
-      "title": "What you’ll be able to do",
+      "number": 86,
+      "title": "Goal 5: what you’ll do",
       "design": "photo-and-list",
       "background": "light",
       "objects": [
@@ -10902,8 +11044,8 @@
      },
      {
       "id": "l06s03sl",
-      "number": 86,
-      "title": "What the goal asks",
+      "number": 87,
+      "title": "Goal 5: what it asks",
       "design": "statement",
       "background": "navy",
       "objects": [
@@ -10968,13 +11110,13 @@
       ],
       "panels": [],
       "narration": {
-       "script": "ADSA goal 5: “Apply equity analysis across planning, outreach, requirements, selection, delivery and follow-up with the people who hold procurement and contract authority.”\n\nExamine barriers across the contract cycle with the people authorized to change it."
+       "script": "What the goal asks\n\nADSA goal 5: “Apply equity analysis across planning, outreach, requirements, selection, delivery and follow-up with the people who hold procurement and contract authority.”\n\nExamine barriers across the contract cycle with the people authorized to change it."
       }
      },
      {
       "id": "l06s04sl",
-      "number": 87,
-      "title": "An example",
+      "number": 88,
+      "title": "Goal 5: an example",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
@@ -11062,8 +11204,8 @@
      },
      {
       "id": "l06s05sl",
-      "number": 88,
-      "title": "Questions to ask",
+      "number": 89,
+      "title": "Goal 5: questions to ask",
       "design": "title-and-text",
       "background": "white",
       "objects": [
@@ -11206,8 +11348,8 @@
      },
      {
       "id": "l06s06sl",
-      "number": 89,
-      "title": "At your desk",
+      "number": 90,
+      "title": "Goal 5: at your desk",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
@@ -11295,8 +11437,8 @@
      },
      {
       "id": "l06s07sl",
-      "number": 90,
-      "title": "Toolkit steps to use",
+      "number": 91,
+      "title": "Goal 5: Toolkit steps",
       "design": "title-and-text",
       "background": "white",
       "objects": [
@@ -11440,8 +11582,8 @@
      },
      {
       "id": "l06s08sl",
-      "number": 91,
-      "title": "Check your understanding",
+      "number": 92,
+      "title": "Goal 5: quick check",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -11475,13 +11617,13 @@
           {
            "id": "l06s08q002",
            "text": "True",
-           "feedback": "Take another look at everything the goal asks."
+           "feedback": "Take another look. Read the goal again and think about everything it asks a team to do."
           },
           {
            "id": "l06s08q003",
            "text": "False",
            "fits": true,
-           "feedback": "Right, that’s a myth. The goal calls for applying equity analysis together with the people who hold procurement and contract authority."
+           "feedback": "Right: that’s a common myth. The goal calls for applying equity analysis together with the people who hold procurement and contract authority."
           }
          ]
         }
@@ -11489,13 +11631,13 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Contract managers can apply the Equity Analysis Toolkit on their own, without involving the staff who hold procurement authority.\n\nTake another look. Read the goal again and think about everything it asks a team to do.\n\nRight: that’s a common myth. The goal calls for applying equity analysis together with the people who hold procurement and contract authority."
+       "script": "Check your understanding\n\nContract managers can apply the Equity Analysis Toolkit on their own, without involving the staff who hold procurement authority."
       }
      },
      {
       "id": "l06s09sl",
-      "number": 92,
-      "title": "Your five-minute action",
+      "number": 93,
+      "title": "Goal 5: your action",
       "design": "two-halves",
       "background": "white",
       "objects": [
@@ -11681,7 +11823,7 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Review an upcoming grant or RFP notice to see whether the deadlines give culturally specific and smaller Greater Minnesota providers enough time to respond.\n\nConnect this to your team’s Three-Goal Work Plan: note the action, who leads it, and when you’ll review progress.\n\nThe six ADSA goals"
+       "script": "Your five-minute action\n\nReview an upcoming grant or RFP notice to see whether the deadlines give culturally specific and smaller Greater Minnesota providers enough time to respond.\n\nConnect this to your team’s Three-Goal Work Plan: note the action, who leads it, and when you’ll review progress.\n\nThe six ADSA goals"
       },
       "readingOrder": [
        "l06s09x001",
@@ -11694,8 +11836,8 @@
      },
      {
       "id": "l06s10sl",
-      "number": 93,
-      "title": "Lesson finished",
+      "number": 94,
+      "title": "Goal 5 finished",
       "design": "title-and-text",
       "background": "navy",
       "objects": [
@@ -11795,7 +11937,7 @@
     "slides": [
      {
       "id": "l07s01sl",
-      "number": 94,
+      "number": 95,
       "title": "Communication and Accessibility",
       "design": "opener",
       "background": "navy",
@@ -11881,8 +12023,8 @@
      },
      {
       "id": "l07s02sl",
-      "number": 95,
-      "title": "What you’ll be able to do",
+      "number": 96,
+      "title": "Goal 6: what you’ll do",
       "design": "photo-and-list",
       "background": "light",
       "objects": [
@@ -11962,8 +12104,8 @@
      },
      {
       "id": "l07s03sl",
-      "number": 96,
-      "title": "What the goal asks",
+      "number": 97,
+      "title": "Goal 6: what it asks",
       "design": "statement",
       "background": "navy",
       "objects": [
@@ -12028,13 +12170,13 @@
       ],
       "panels": [],
       "narration": {
-       "script": "ADSA goal 6: “Use inclusive language and accessible, understandable formats so people can find information, make decisions and participate. Review both internal and public communications.”\n\nMake information and participation usable, understandable, and responsive."
+       "script": "What the goal asks\n\nADSA goal 6: “Use inclusive language and accessible, understandable formats so people can find information, make decisions and participate. Review both internal and public communications.”\n\nMake information and participation usable, understandable, and responsive."
       }
      },
      {
       "id": "l07s04sl",
-      "number": 97,
-      "title": "An example",
+      "number": 98,
+      "title": "Goal 6: an example",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
@@ -12122,8 +12264,8 @@
      },
      {
       "id": "l07s05sl",
-      "number": 98,
-      "title": "Questions to ask",
+      "number": 99,
+      "title": "Goal 6: questions to ask",
       "design": "title-and-text",
       "background": "white",
       "objects": [
@@ -12266,8 +12408,8 @@
      },
      {
       "id": "l07s06sl",
-      "number": 99,
-      "title": "At your desk",
+      "number": 100,
+      "title": "Goal 6: at your desk",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
@@ -12355,8 +12497,8 @@
      },
      {
       "id": "l07s07sl",
-      "number": 100,
-      "title": "Toolkit steps to use",
+      "number": 101,
+      "title": "Goal 6: Toolkit steps",
       "design": "title-and-text",
       "background": "white",
       "objects": [
@@ -12500,8 +12642,8 @@
      },
      {
       "id": "l07s08sl",
-      "number": 101,
-      "title": "Check your understanding",
+      "number": 102,
+      "title": "Goal 6: quick check",
       "design": "practice",
       "background": "light",
       "objects": [
@@ -12535,13 +12677,13 @@
           {
            "id": "l07s08q002",
            "text": "True",
-           "feedback": "Take another look at everything the goal asks."
+           "feedback": "Take another look. Read the goal again and think about everything it asks a team to do."
           },
           {
            "id": "l07s08q003",
            "text": "False",
            "fits": true,
-           "feedback": "Right, that’s a myth. Accessibility also means plain, understandable language, translation when needed, screen-reader compatibility and respectful, person-first terms."
+           "feedback": "Right: that’s a common myth. Accessibility also means plain, understandable language, translation when needed, screen-reader compatibility and respectful, person-first terms."
           }
          ]
         }
@@ -12549,13 +12691,13 @@
       ],
       "panels": [],
       "narration": {
-       "script": "A document that meets digital contrast requirements automatically meets the ADSA communication and accessibility goal.\n\nTake another look. Read the goal again and think about everything it asks a team to do.\n\nRight: that’s a common myth. Accessibility also means plain, understandable language, translation when needed, screen-reader compatibility and respectful, person-first terms."
+       "script": "Check your understanding\n\nA document that meets digital contrast requirements automatically meets the ADSA communication and accessibility goal."
       }
      },
      {
       "id": "l07s09sl",
-      "number": 102,
-      "title": "Your five-minute action",
+      "number": 103,
+      "title": "Goal 6: your action",
       "design": "two-halves",
       "background": "white",
       "objects": [
@@ -12741,7 +12883,7 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Choose one public notice or email template you use often, run it through a plain-language reading-level check, and remove internal acronyms.\n\nConnect this to your team’s Three-Goal Work Plan: note the action, who leads it, and when you’ll review progress.\n\nThe six ADSA goals"
+       "script": "Your five-minute action\n\nChoose one public notice or email template you use often, run it through a plain-language reading-level check, and remove internal acronyms.\n\nConnect this to your team’s Three-Goal Work Plan: note the action, who leads it, and when you’ll review progress.\n\nThe six ADSA goals"
       },
       "readingOrder": [
        "l07s09x001",
@@ -12754,8 +12896,8 @@
      },
      {
       "id": "l07s10sl",
-      "number": 103,
-      "title": "Lesson finished",
+      "number": 104,
+      "title": "Goal 6 finished",
       "design": "title-and-text",
       "background": "navy",
       "objects": [
@@ -12826,7 +12968,7 @@
      },
      {
       "id": "l07s11sl",
-      "number": 104,
+      "number": 105,
       "title": "Sources and further reading",
       "design": "title-and-text",
       "background": "white",
