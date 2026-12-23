@@ -2,7 +2,9 @@
 const storyFor = (b: Brief) => window.DSD_STORIES[b.slug];
 const storyAudio = (b: Brief) => window.DSD_RECORDINGS?.[b.slug] || '';
 const storyText = (x: Story) => [x.scene,'“'+x.words+'”',x.turn].join(' ');
-const storyPhoto = (b: Brief) => b.slug==='african-american'?'/equity-analysis/denise-jo.webp':pic(b,'-md');
+const storyPhoto = (b: Brief) => b.slug==='african-american'?'/equity-analysis/denise-jo.webp':pic(b);
+// The 4K photo, with smaller copies for smaller screens.
+const storyWidths = (b: Brief) => b.slug==='african-american'?'':` srcset="${pic(b,'-sm')} 768w, ${pic(b,'-md')} 1440w, ${pic(b)} 3840w" sizes="100vw"`;
 const deniseLead='Denise wants to record her neighbors’ stories. The only ride she’s offered leaves before her neighbors can hear their recordings. What would you write in her file?';
 const storyAlt = (b: Brief) => b.slug==='african-american'?'Denise and her aunt Jo sharing a laugh on the front steps.':b.alt;
 const asWords = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/https?:\/\/\S+/g,'').replace(/[#*_]/g,'').replace(/\s+/g,' ').trim();
@@ -76,7 +78,7 @@ function bindStory(b: Brief) {
  photo.onclick=()=>{
   const dialog=$<HTMLDialogElement>('#photo'),image=$<HTMLImageElement>('img',dialog);
   dialog.classList.toggle('portrait-jo',b.slug==='african-american');
-  image.src=b.slug==='african-american'||b.gated?storyPhoto(b):pic(b);
+  image.src=storyPhoto(b);
   image.alt=storyAlt(b);dialog.showModal();
  };
 }
@@ -86,7 +88,7 @@ function storyIntro(b: Brief) {
  const lead=denise?deniseLead:('“'+x.words+'”');
  return `<div class="story-front">
   <button type="button" class="story-photo openphoto${denise?' with-jo':''}" aria-label="View full image">
-   <img src="${storyPhoto(b)}" alt="${esc(storyAlt(b))}" fetchpriority="high"></button>
+   <img src="${storyPhoto(b)}"${storyWidths(b)} alt="${esc(storyAlt(b))}" fetchpriority="high"></button>
   <div class="pac-width">
    <div class="story-heading"><div class="row"><a href="#briefs">Minnesota communities</a>${backCase()}${returnLink()}</div>
     <h1>${esc(b.title)}</h1><p>${esc(lead)}</p>
