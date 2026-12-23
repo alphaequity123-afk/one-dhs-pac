@@ -39,7 +39,7 @@ const altFor = (p, w, h) => {
 };
 
 /** Where a full stop does not end a sentence. */
-const SHORT = /(?:\b(?:Dr|Mr|Mrs|Ms|Rev|St|Jr|Sr|No|vs|Inc|Gen|Gov|Sen|approx|ca|cf|et al|Ph\.D|e\.g|i\.e|a\.m|p\.m)|\b[A-Z]|\b(?:[A-Z]\.)+[A-Z])\.$/;
+const SHORT = /(?:\b(?:Dr|Mr|Mrs|Ms|Rev|St|Jr|Sr|No|vs|Inc|Gen|Gov|Sen|approx|ca|cf|v|et al|Ph\.D|e\.g|i\.e|a\.m|p\.m)|\b[A-Z]|\b(?:[A-Z]\.)+[A-Z])\.$/;
 /** A paragraph's sentences, whole and as written. */
 export function sentences(text) {
   const out = [];
@@ -70,7 +70,9 @@ export function picks(text, { most = 1, room = 26 } = {}) {
     chosen.push(s);
     used += s.n;
   }
-  return chosen.sort((a, b) => a.i - b.i).map(s => s.words);
+  // A quotation of several sentences is shown by one of them: what is shown of it is closed as a quotation is.
+  const closed = words => (words.startsWith("“") && !words.includes("”") ? `${words}”` : words.endsWith("”") && !words.includes("“") ? `“${words}` : words);
+  return chosen.sort((a, b) => a.i - b.i).map(s => closed(s.words));
 }
 
 export class SlideCourse {
@@ -177,7 +179,7 @@ export class SlideCourse {
    */
   decision(title, prompt, options, { extra } = {}) {
     const letter = i => "ABCDEFGH"[i];
-    this.slide(title, [prompt, ...options.map((o, i) => `${letter(i)}. ${o.text}`)], [28, 26, 24].map(size => (d, s) => {
+    this.slide(title, [prompt, ...options.map((o, i) => `${letter(i)}. ${o.text}`)], [[28, 32], [26, 32], [24, 32], [24, 28]].map(([size, asked]) => (d, s) => {
       const top = c.open(d, s), room = STAGE.h - top, area = box(16, top + 4, 1248, room - 12), foot = area.y + area.h - 82;
       const first = options.map((option, i) => {
         let then = [{ do: "go-to", slide: option.next }], label = option.onward ?? "Continue", opens;
@@ -192,17 +194,20 @@ export class SlideCourse {
         }
         return opens.id;
       });
-      const ask = [{ style: "body", runs: [{ text: set(prompt), strong: true }] }], askH = setHeight(ask, 32, 1152) + 6;
+      const ask = [{ style: "body", runs: [{ text: set(prompt), strong: true }] }], askH = setHeight(ask, asked, 1152) + 6;
       const rows = options.map((o, i) => [{ style: "body", runs: [{ text: `${letter(i)}. `, strong: true }, { text: set(o.text) }] }]);
       const tall = rows.map(row => Math.max(68, setHeight(row, size, 928) + 8)), free = room - 16 - askH - 16 - tall.reduce((a, b) => a + b, 0) - 16;
       if (free < 12 * (rows.length - 1)) throw new Error("too long");
-      const gap = Math.min(28, free / Math.max(1, rows.length - 1));
-      d.text("Question", box(64, top + 16, 1152, askH), ask, { size: 32 });
+            d.text("Question", box(64, top + 16, 1152, askH), ask, { size: asked });
+      // Each choice stands on its own row across the slide, light and white in turn, so four of them are told apart at a glance.
       let y = top + 32 + askH;
+      const spare = Math.floor((STAGE.h - y - tall.reduce((a, b) => a + b, 0)) / rows.length);
       rows.forEach((row, i) => {
-        d.text(`Choice ${letter(i)}`, box(64, y, 928, tall[i]), row, { size });
-        d.button(`Choose ${letter(i)}`, box(1016, y, 200, 68), `Choose ${letter(i)}`, [{ do: "show-panel", panel: first[i] }], "primary");
-        y += tall[i] + gap;
+        const h = i === rows.length - 1 ? STAGE.h - y : tall[i] + spare;
+        if (i % 2 === 0) d.field(`Row ${letter(i)}`, box(0, y, STAGE.w, h), "light");
+        d.text(`Choice ${letter(i)}`, box(64, y + Math.floor((h - tall[i]) / 2), 928, tall[i]), row, { size });
+        d.button(`Choose ${letter(i)}`, box(1016, y + Math.floor((h - 68) / 2), 200, 68), `Choose ${letter(i)}`, [{ do: "show-panel", panel: first[i] }], "primary");
+        y += h;
       });
     }), { extra });
   }
@@ -228,7 +233,7 @@ export class SlideCourse {
       const h = Math.min(84, Math.floor((STAGE.h - top - 64 - 16 * (rows - 1)) / rows)), first = top + Math.round((STAGE.h - top - rows * h - 16 * (rows - 1)) / 2);
       buttons.forEach(([label, slide], i) => d.button(`Open ${set(label)}`, box(cols === 2 ? 64 + (i % 2) * 592 : 190, first + Math.floor(i / cols) * (h + 16), w, h), set(label), [{ do: "go-to", slide }], "secondary"));
     };
-    this.slide(title, say, !lead && (buttons.length > 6 || buttons.some(b => b[0].length > 40)) ? plain : large, { extra });
+    this.slide(title, say, !lead && buttons.length > 6 ? plain : !lead && buttons.some(b => b[0].length > 40) ? (buttons.length < 4 ? [large, plain] : plain) : large, { extra });
   }
 
   /** A run of paragraphs, on as many slides as their length asks for. */
@@ -281,10 +286,10 @@ export class SlideCourse {
         if (shown) { times.set(shown, (times.get(shown) ?? 0) + 1); used.set(shown, picture); }
         const made = { id: d.id, number: ++number, title: spec.title, design: d.design, background: d.background, ...(spec.extra ? { extra: true } : {}), objects: d.objects, panels: d.panels.map(({ order, ...panel }) => (void order, panel)), narration: { script: spec.say } };
         if (spec.voice) {
-          const { src = spec.voice, cues, note } = spec.voice, data = readFileSync(join(root, "public", src)), seconds = Math.round(mp3Seconds(data) * 1000) / 1000, key = `${String(l + 1).padStart(2, "0")}s${String(i + 1).padStart(2, "0")}`;
+          const { src = spec.voice, cues, note, checked } = spec.voice, data = readFileSync(join(root, "public", src)), seconds = Math.round(mp3Seconds(data) * 1000) / 1000, key = `${String(l + 1).padStart(2, "0")}s${String(i + 1).padStart(2, "0")}`;
           media.push({ id: `audl${key}`, kind: "audio", src, type: "audio/mpeg", bytes: data.length, seconds });
           media.push({ id: `capl${key}`, kind: "captions", type: "text/vtt", bytes: 0, cues: cues?.map(cue => ({ ...cue, end: Math.min(cue.end, seconds) })) ?? captionsFromScript(spec.say, seconds) });
-          Object.assign(made.narration, { media: `audl${key}`, captions: `capl${key}`, ...(note ? { note } : {}) });
+          Object.assign(made.narration, { media: `audl${key}`, captions: `capl${key}`, ...(checked ? { captionsChecked: checked } : {}), ...(note ? { note } : {}) });
         }
         const automatic = automaticOrder(made, id => used.get(id));
         // A slide with panels is read in the automatic order, which places each panel after the button that opens it.

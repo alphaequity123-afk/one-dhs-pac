@@ -4143,13 +4143,13 @@
         "id": "l02s33b002",
         "name": "Open Next: When and Why to Apply an Equity Analysis",
         "box": {
-         "x": 190,
-         "y": 374,
-         "w": 900,
-         "h": 84
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 512
         },
         "label": "Next: When and Why to Apply an Equity Analysis",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -7911,13 +7911,13 @@
         "id": "l03s35b002",
         "name": "Open Next: Applying the Toolkit: Analyzing Impacts and Addressing Disparities",
         "box": {
-         "x": 190,
-         "y": 374,
-         "w": 900,
-         "h": 84
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 512
         },
         "label": "Next: Applying the Toolkit: Analyzing Impacts and Addressing Disparities",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -13734,13 +13734,13 @@
         "id": "l04s47b002",
         "name": "Open Next: Facilitating Community Engagement in the Equity Analysis Process",
         "box": {
-         "x": 190,
-         "y": 374,
-         "w": 900,
-         "h": 84
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 512
         },
         "label": "Next: Facilitating Community Engagement in the Equity Analysis Process",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -18302,13 +18302,13 @@
         "id": "l05s40b002",
         "name": "Open Next: Recognizing and Addressing Disparities Identified Through the Toolkit",
         "box": {
-         "x": 190,
-         "y": 374,
-         "w": 900,
-         "h": 84
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 512
         },
         "label": "Next: Recognizing and Addressing Disparities Identified Through the Toolkit",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [

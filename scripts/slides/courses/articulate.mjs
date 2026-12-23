@@ -19,7 +19,8 @@ const undated = text => text
   .replace(new RegExp(`\\s*[—–-]\\s*reviewed ${DAY}(?=")`, "g"), "")
   .replace(new RegExp(`; reviewed ${DAY}\\.`, "g"), ".")
   .replace(new RegExp(`\\bReviewed ${DAY}; ([a-z])`, "g"), (_, letter) => letter.toUpperCase())
-  .replace(new RegExp(`\\s*(?:(?:[A-Z][A-Za-z ]*? )?content |Data )?[Rr]eviewed ${DAY}\\.`, "g"), "");
+  .replace(new RegExp(`\\s*(?:(?:[A-Z][A-Za-z ]*? )?content |Data )?[Rr]eviewed ${DAY}\\.`, "g"), "")
+  .replace(/\s*Review again by [A-Z][a-z]+ 20\d\d[^."]*\./g, "");
 /** A source's address that no longer opens, and its official page that does. */
 const moved = text => text.replaceAll("https://www.supremecourt.gov/opinions/14pdf/13-1371_m64o.pdf", "https://www.supremecourt.gov/docketfiles/13-1371.htm");
 const reading = moved(undated(readFileSync(source, "utf8"))), left = reading.match(new RegExp(`.{40}reviewed ${DAY}.{20}`, "i"));
@@ -89,7 +90,7 @@ const course = new ArticulateCourse({ id, slug, title, summary: fitting(desc.joi
 function fitting(text, most) { let kept = ""; for (const next of sentences(text)) { if (`${kept} ${next}`.length > most) break; kept = `${kept} ${next}`.trim(); } return kept; }
 const cited = [], expected = [title, ...desc], taken = new Set();
 /** Each slide has its own name, so a learner can tell them apart in Contents. */
-const own = (words, lesson) => { words = words.length > 104 ? `${words.slice(0, 104).replace(/[\s,;:—-]+\S*$/, "")}` : words; let entry = words, n = 2; if (taken.has(entry)) entry = `Lesson ${lesson}: ${words}`; while (taken.has(entry)) entry = `Lesson ${lesson}: ${words} (${n++})`; taken.add(entry); return entry.slice(0, 118); };
+const own = (words, lesson) => { words = words.length > 104 ? `${words.slice(0, 104).replace(/[\s,;:—-]+\S*$/, "")}` : words; let entry = words, n = 2; if (taken.has(entry) && !words.startsWith(`Lesson ${lesson}:`)) entry = `Lesson ${lesson}: ${words}`; while (taken.has(entry)) entry = `${words.startsWith(`Lesson ${lesson}:`) ? "" : `Lesson ${lesson}: `}${words} (${n++})`; taken.add(entry); return entry.slice(0, 118); };
 
 course.lesson("Welcome");
 course.cover([title, ...desc], picks(desc.join(" "), { most: 1, room: 26 }), "", [...cover, "12", "leaflet"]);

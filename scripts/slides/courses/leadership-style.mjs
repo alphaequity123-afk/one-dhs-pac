@@ -65,14 +65,14 @@ class LeadershipCourse extends LessonCourse {
     this.slide(title, "", [600, 680].map(w => (d, s, p) => {
       const top = c.open(d, s, { design: "words-on-navy" }), h = STAGE.h - top;
       d.field("Field", box(0, top, w, h), "navy");
-      d.words("Words", { x: X, y: top + 28, w: w - X - 56, h: h - 260 }, [line], { on: "navy", ladder: [44, 40, 38, 36, 34, 32], role: "body" });
+      d.words("Words", { x: X, y: top + 28, w: w - X - 56, h: h - 284 }, [line], { on: "navy", ladder: [44, 40, 38, 36, 34, 32], role: "body" });
       const all = this.layers(d, "All 11 roles", ROLES.map(([, name], i) => ({ texts: [`${name}. ${examples[i]}`] })));
       const own = ROLES.map(([, name], i) => this.layers(d, name, [{ texts: [examples[i]] }]));
-      d.button(`Open the ${thing} for my role`, box(X, 720 - 200, 440, 72), `Open the ${thing} for my role`, [], "primary");
+      d.button(`Open the ${thing} for my role`, box(X, 720 - 224, w - X - 56, 96), `Open the ${thing} for my role`, [], "primary");
       const is = to => ({ value: "myrolechosen", is: "equal", to });
       const button = d.objects.at(-1);
       button.when = [...ROLES.map(([id], i) => ({ onlyIf: { all: [is(id)] }, then: [{ do: "show-panel", panel: own[i] }] })), { onlyIf: { any: [is(""), is("other")] }, then: [{ do: "show-panel", panel: all }] }];
-      d.button("See all 11 roles", box(X, 720 - 108, 440, 72), "See all 11 roles", [{ do: "show-panel", panel: all }], "secondary");
+      d.button("See all 11 roles", box(X, 720 - 108, w - X - 56, 72), "See all 11 roles", [{ do: "show-panel", panel: all }], "secondary");
       c.photo(d, box(w, top, STAGE.w - w, h), p, { alt: altFor(p, STAGE.w - w, h) });
     }), { pictures: this.photos() });
   }

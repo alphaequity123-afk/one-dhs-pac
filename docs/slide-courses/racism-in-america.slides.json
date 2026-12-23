@@ -2971,13 +2971,13 @@
         "id": "l02s23b002",
         "name": "Open Next: Historical Milestones: Slavery, Segregation, and Civil Rights",
         "box": {
-         "x": 190,
-         "y": 374,
-         "w": 900,
-         "h": 84
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 512
         },
         "label": "Next: Historical Milestones: Slavery, Segregation, and Civil Rights",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -4963,22 +4963,22 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 180,
          "w": 1120,
-         "h": 247
+         "h": 364
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The mid-20th century saw landmark victories for civil rights, including the Brown v."
+            "text": "While these achievements were world-changing, they did not automatically erase the deep material inequalities created by centuries of exclusion and discrimination."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
+        "size": 60,
         "align": "center"
        },
        {
@@ -5454,8 +5454,8 @@
       "id": "l03s19sl",
       "number": 44,
       "title": "Education",
-      "design": "two-halves",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -5470,104 +5470,36 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l03s19x002",
-        "name": "Field 1",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 640,
-         "h": 476
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l03s19x003",
-        "name": "Field 2",
-        "box": {
-         "x": 640,
-         "y": 112,
-         "w": 640,
-         "h": 476
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l03s19x004",
-        "name": "Words 1",
+        "id": "l03s19x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 175,
-         "w": 504,
-         "h": 350
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "School segregation, both legal and informal, has left a lasting mark on educational opportunities.",
-            "strong": true
+            "text": "School segregation, both legal and informal, has left a lasting mark on educational opportunities."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 48
-       },
-       {
-        "kind": "shape",
-        "id": "l03s19x005",
-        "name": "Words 2",
-        "box": {
-         "x": 664,
-         "y": 295,
-         "w": 568,
-         "h": 110
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Even after Brown v.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 48
-       },
-       {
-        "kind": "shape",
-        "id": "l03s19x006",
-        "name": "Foot",
-        "box": {
-         "x": 0,
-         "y": 588,
-         "w": 1280,
-         "h": 132
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l03s19b009",
+        "id": "l03s19b005",
         "name": "Learn more",
         "box": {
-         "x": 80,
-         "y": 620,
+         "x": 460,
+         "y": 612,
          "w": 360,
          "h": 68
         },
@@ -5578,30 +5510,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l03s19p007"
+            "panel": "l03s19p003"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "shape",
-        "id": "l03s19x010",
-        "name": "Second half, foot",
-        "box": {
-         "x": 640,
-         "y": 588,
-         "w": 640,
-         "h": 132
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
        }
       ],
       "panels": [
        {
-        "id": "l03s19p007",
+        "id": "l03s19p003",
         "name": "Education",
         "kind": "panel",
         "heading": "Education",
@@ -5614,7 +5532,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s19x008",
+          "id": "l03s19x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -6870,13 +6788,13 @@
         "id": "l03s31b002",
         "name": "Open Next: Evidence and Disparities: Wealth, Housing, Justice, and Health",
         "box": {
-         "x": 190,
-         "y": 374,
-         "w": 900,
-         "h": 84
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 512
         },
         "label": "Next: Evidence and Disparities: Wealth, Housing, Justice, and Health",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -10065,13 +9983,13 @@
         "id": "l04s28b002",
         "name": "Open Next: Frameworks for Understanding Racism: Competing Theories and Debates",
         "box": {
-         "x": 190,
-         "y": 374,
-         "w": 900,
-         "h": 84
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 512
         },
         "label": "Next: Frameworks for Understanding Racism: Competing Theories and Debates",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -13315,13 +13233,13 @@
         "id": "l05s28b002",
         "name": "Open Next: Measuring Racism: Methodological Challenges and Approaches",
         "box": {
-         "x": 190,
-         "y": 374,
-         "w": 900,
-         "h": 84
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 512
         },
         "label": "Next: Measuring Racism: Methodological Challenges and Approaches",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -16491,13 +16409,13 @@
         "id": "l06s31b002",
         "name": "Open Next: Contested Remedies and Evidence-Based Institutional Practice",
         "box": {
-         "x": 190,
-         "y": 374,
-         "w": 900,
-         "h": 84
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 512
         },
         "label": "Next: Contested Remedies and Evidence-Based Institutional Practice",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -18016,21 +17934,13 @@
           "style": "body",
           "runs": [
            {
-            "text": "The 2023 Supreme Court decision in Students for Fair Admissions v."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Harvard marked a turning point for affirmative action in higher education."
+            "text": "The 2023 Supreme Court decision in Students for Fair Admissions v. Harvard marked a turning point for affirmative action in higher education."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 40,
+        "size": 44,
         "ruled": true
        },
        {

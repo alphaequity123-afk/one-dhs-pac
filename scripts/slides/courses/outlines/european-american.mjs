@@ -1,5 +1,5 @@
 /** The plan of the European American Minnesota course (see african-american.mjs for what each field means). */
-export const course = { id: "euroamerican1", slug: "european-american-minnesota", minutes: 25, pictures: ["10", "11b", "14", "08b", "10b"] };
+export const course = { id: "euroamerican1", slug: "european-american-minnesota", minutes: 25, pictures: ["12b", "10", "11b", "14", "08b", "10b"] };
 
 export const welcome = [
   { title: "What this brief helps you do", see: ["See these traditions as culture", "Defer to the family in front of you"], as: "pair",

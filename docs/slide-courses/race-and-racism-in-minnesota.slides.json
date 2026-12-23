@@ -7066,13 +7066,13 @@
           "style": "body",
           "runs": [
            {
-            "text": "The mid-20th century saw landmark victories for civil rights, including the Brown v."
+            "text": "While these achievements were world-changing, they did not automatically erase the deep material inequalities created by centuries of exclusion and discrimination."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
+        "size": 40,
         "ruled": true
        },
        {
@@ -7565,18 +7565,10 @@
             "text": "School segregation, both legal and informal, has left a lasting mark on educational opportunities."
            }
           ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Even after Brown v."
-           }
-          ]
          }
         ],
         "role": "body",
-        "size": 36,
+        "size": 48,
         "ruled": true
        },
        {
@@ -14856,13 +14848,13 @@
         "id": "l04s34b002",
         "name": "Open Next: Frameworks for Understanding Racism in Minnesota",
         "box": {
-         "x": 190,
-         "y": 374,
-         "w": 900,
-         "h": 84
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 512
         },
         "label": "Next: Frameworks for Understanding Racism in Minnesota",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -19077,13 +19069,13 @@
         "id": "l05s32b002",
         "name": "Open Next: Measuring Racism in Minnesota: Data, Geography, and Limits",
         "box": {
-         "x": 190,
-         "y": 374,
-         "w": 900,
-         "h": 84
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 512
         },
         "label": "Next: Measuring Racism in Minnesota: Data, Geography, and Limits",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -23654,13 +23646,13 @@
         "id": "l06s35b002",
         "name": "Open Next: Minnesota Remedies and Evidence-Based Institutional Practice",
         "box": {
-         "x": 190,
-         "y": 374,
-         "w": 900,
-         "h": 84
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 512
         },
         "label": "Next: Minnesota Remedies and Evidence-Based Institutional Practice",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -25244,36 +25236,10 @@
         "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 286,
+         "y": 204,
          "w": 504,
-         "h": 129
+         "h": 292
         },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "In Students for Fair Admissions v.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52
-       },
-       {
-        "kind": "shape",
-        "id": "l07s14x005",
-        "name": "Words 2",
-        "box": {
-         "x": 664,
-         "y": 168,
-         "w": 568,
-         "h": 364
-        },
-        "shape": "rectangle",
-        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -25285,8 +25251,34 @@
           ]
          }
         ],
+        "role": "body",
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l07s14x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 180,
+         "w": 568,
+         "h": 340
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The Court expressly did not decide the legality of military-academy admissions policies.",
+            "strong": true
+           }
+          ]
+         }
+        ],
         "role": "second",
-        "size": 52
+        "size": 48
        },
        {
         "kind": "shape",
@@ -27852,22 +27844,22 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 243,
+         "y": 158,
          "w": 1120,
-         "h": 247
+         "h": 408
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Review again by January 2027 or after major court or agency action."
+            "text": "CREDIT: Effective July 21, 2026, CFPB amended Regulation B to remove its effects test and state the agency’s position that ECOA does not authorize disparate-impact liability; that change does not erase intentional-discrimination prohibitions or the separate Fair Housing Act analysis."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
+        "size": 48,
         "align": "center"
        },
        {
@@ -27922,23 +27914,6 @@
             "style": "body",
             "runs": [
              {
-              "text": "CREDIT: Effective July 21, 2026, CFPB amended Regulation B to remove its effects test and state the agency’s position that ECOA does not authorize disparate-impact liability; that change does not erase intentional-discrimination prohibitions or the separate Fair Housing Act analysis. Review again by January 2027 or after major court or agency action."
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Sources",
-              "strong": true
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
               "text": "SFFA opinion",
               "href": "https://www.supremecourt.gov/opinions/22pdf/20-1199_hgdj.pdf",
               "strong": true
@@ -27966,19 +27941,19 @@
             ]
            }
           ],
-          "size": "large"
+          "size": 34
          }
         ]
        }
       ],
       "narration": {
-       "script": "CREDIT: Effective July 21, 2026, CFPB amended Regulation B to remove its effects test and state the agency’s position that ECOA does not authorize disparate-impact liability; that change does not erase intentional-discrimination prohibitions or the separate Fair Housing Act analysis. Review again by January 2027 or after major court or agency action."
+       "script": "CREDIT: Effective July 21, 2026, CFPB amended Regulation B to remove its effects test and state the agency’s position that ECOA does not authorize disparate-impact liability; that change does not erase intentional-discrimination prohibitions or the separate Fair Housing Act analysis."
       }
      },
      {
       "id": "l07s35sl",
       "number": 205,
-      "title": "Lesson 6: Lesson 6: check your understanding",
+      "title": "Lesson 6: check your understanding (2)",
       "design": "practice",
       "background": "light",
       "objects": [

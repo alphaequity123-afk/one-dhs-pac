@@ -61,4 +61,11 @@ describe("no review dates", () => {
     const providers = JSON.parse(readFileSync("data/community-outreach/providers.json", "utf8")) as { categories: Array<{ entries: Array<{ source: { date: string } }> }> };
     expect(providers.categories.flatMap(category => category.entries).filter(entry => /^\d{4}-\d\d-\d\d$/.test(entry.source.date) && entry.source.date >= "2026-10").length).toBe(0);
   });
+
+  it("no slide course says when it was reviewed, or when to review it again", () => {
+    const found: string[] = [];
+    for (const name of readdirSync("docs/slide-courses").filter(file => file.endsWith(".slides.json")))
+      for (const text of strings(JSON.parse(readFileSync(`docs/slide-courses/${name}`, "utf8")))) if (carriesReviewDate(text)) found.push(`${name}: ${near(text)}`);
+    expect(found).toEqual([]);
+  });
 });

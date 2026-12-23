@@ -38,6 +38,7 @@ const RULES: Rule[] = [
   [re("\\b(as the eCFR) showed (it|the regulation) in DATE", "gi"), "$1 shows $2"],
 
   // What a course says about its own currency.
+  [re(" ?\\bReview again (?:by|on|in) DATE[^.\\n]*\\."), ""],
   [re("\\b([Gg]eneral information) as of DATE"), "$1"],
   [re("\\bSave this course's date\\. Legal facts here are as of DATE\\."), "Legal facts can change."],
   [re("\\bLegal facts as of DATE\\."), "Legal facts can change."],

@@ -2431,9 +2431,9 @@
         "name": "Open the example for my role",
         "box": {
          "x": 80,
-         "y": 520,
-         "w": 440,
-         "h": 72
+         "y": 496,
+         "w": 464,
+         "h": 96
         },
         "label": "Open the example for my role",
         "style": "primary",
@@ -2656,7 +2656,7 @@
         "box": {
          "x": 80,
          "y": 612,
-         "w": 440,
+         "w": 464,
          "h": 72
         },
         "label": "See all 11 roles",

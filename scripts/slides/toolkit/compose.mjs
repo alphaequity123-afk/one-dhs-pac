@@ -42,6 +42,8 @@ const STRIP = 380;
  * slide is only a thin strip.
  */
 export function photo(d, place, picture, { at, alt, same = false, name = "Photograph" } = {}) {
+  // A photograph that came with a finished course keeps the place it was held in there, and its own description.
+  if (picture.kept) return d.picture(name, place, picture.id, { alt: picture.alt, focus: picture.kept, role: "picture" });
   const view = viewOf(picture, place.w, place.h, at);
   const wrong = why => { throw new Error(`${d.id}: ${picture.src.split("/").at(-1)} (${place.w} by ${place.h}) ${why}`); };
   if (view.cut) wrong(`cuts ${view.cut} of its heads at an edge.`);
