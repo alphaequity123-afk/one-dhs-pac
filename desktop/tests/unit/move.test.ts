@@ -1,10 +1,10 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, posix, win32 } from "node:path";
 import { describe, expect, it } from "vitest";
 import { addCourse, keepVersion } from "@/lib/courses/builder/store";
 import { newCourse } from "@/lib/courses/builder/draft";
 import { disk } from "../../main/atomic";
-import { clearUnfinished, isInside, moveCourses, planMove, PROGRAM_PROBLEM, readUnfinished, targetFor, UNFINISHED_MOVE } from "../../main/move";
+import { clearUnfinished, isInside, moveCourses, planMove, PROGRAM_PROBLEM, readUnfinished, targetFor, under, UNFINISHED_MOVE } from "../../main/move";
 import { failure, filesWith, scratch } from "./help";
 import { joined } from "./joined";
 
@@ -213,6 +213,35 @@ describe("moving the courses", () => {
     expect(result.cleared).toBe(false);
     expect(tree(to).length).toBe(result.files);
     expect(existsSync(join(from, "Courses", "course-a", "course.json"))).toBe(true);
+  });
+});
+
+describe("one folder inside another, as Windows writes them", () => {
+  const program = "C:\\Users\\A person\\AppData\\Local\\Programs\\Slide Builder";
+  it("is not told by a folder on another drive, or on a shared drive: Windows has no path from one drive to another", () => {
+    // The courses on D and the program on C, the other way round, and a folder on a server.
+    expect(under("D:\\Courses", program, win32)).toBe(false);
+    expect(under(program, "D:\\Courses", win32)).toBe(false);
+    expect(under("D:\\", program, win32)).toBe(false);
+    expect(under("\\\\server\\shared\\Courses", program, win32)).toBe(false);
+    expect(under(program, "\\\\server\\shared", win32)).toBe(false);
+  });
+
+  it("is told whatever capitals either is written with, since Windows takes both for the same folder", () => {
+    expect(under(program, program, win32)).toBe(true);
+    expect(under(`${program}\\Slide courses`, program, win32)).toBe(true);
+    expect(under(`${program}\\Slide courses`.toLowerCase(), program, win32)).toBe(true);
+    expect(under(program.toUpperCase(), program, win32)).toBe(true);
+    expect(under(program, "C:\\", win32)).toBe(true);
+  });
+
+  it("is not told by a name that only begins the same way, and a name may begin with two dots", () => {
+    expect(under(`${program} 2`, program, win32)).toBe(false);
+    expect(under("C:\\Users\\A person\\AppData\\Local\\Programs", program, win32)).toBe(false);
+    expect(under(`${program}\\..notes`, program, win32)).toBe(true);
+    expect(under("/home/a person/..notes/one", "/home/a person", posix)).toBe(true);
+    expect(under("/home/another", "/home/a person", posix)).toBe(false);
+    expect(under("/home/A person", "/home/a person", posix)).toBe(false);
   });
 });
 

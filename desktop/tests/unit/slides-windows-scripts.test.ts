@@ -22,7 +22,9 @@ const INSTALL = "install-slide-builder.ps1", UNINSTALL = "uninstall-slide-builde
 const text = (name: string) => readFileSync(join(windows, name), "utf8");
 const folder = scratch();
 
-const found = process.env.PWSH || (spawnSync("pwsh", ["-NoProfile", "-Command", "exit 0"], { stdio: "ignore" }).status === 0 ? "pwsh" : "");
+// On Windows itself these are not run: there the scripts ask Windows, and not the environment, where a person's folders
+// are, so they would install into the computer's own Programs folder, and remove from it.
+const found = process.platform === "win32" ? "" : process.env.PWSH || (spawnSync("pwsh", ["-NoProfile", "-Command", "exit 0"], { stdio: "ignore" }).status === 0 ? "pwsh" : "");
 const sha256 = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
 const TOOLS = { deflate: (data: Uint8Array) => deflateRawSync(data), crc32: (data: Uint8Array) => crc32(data) };
 const zipOf = (files: Record<string, string>) => zip(Object.entries(files).map(([name, data]) => ({ name, data: new TextEncoder().encode(data) })), TOOLS);

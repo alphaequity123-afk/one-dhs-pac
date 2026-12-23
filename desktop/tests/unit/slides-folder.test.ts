@@ -182,7 +182,7 @@ describe("moving Slide Builder's courses", () => {
     const published = (await page.slideChoosePublish({ id, title: "Meeting a new colleague" }, false))!;
     writeFileSync(join(published.path, "meeting-web.zip"), "a package");
     writeFileSync(join(ours, "My own notes.txt"), "not Slide Builder's");
-    at.answers.folder = join(documents, "On the other disk");
+    at.answers.folder = join(documents, "Other disk");
     mkdirSync(at.answers.folder);
     const plan = (await page.planMove())!;
     expect(plan).toMatchObject({ from: ours, to: at.answers.folder, courses: 1, there: 0, problem: "", unfinished: false });
@@ -195,7 +195,7 @@ describe("moving Slide Builder's courses", () => {
   });
 
   it("that stops part-way is not taken for whole: the folder says so until the move is done again, and Course Builder sees none of it", async () => {
-    const { documents, ours, apart } = await computer(), target = join(documents, "On the other disk");
+    const { documents, ours, apart } = await computer(), target = join(documents, "Other disk");
     const first = joined(ours, { usual: ours, apart });
     for (const title of ["First course", "Second course", "Third course"]) await first.page.slideStart(text(title));
     mkdirSync(target);

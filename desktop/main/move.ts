@@ -17,7 +17,7 @@
  */
 import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
-import { basename, dirname, join, relative, resolve, sep } from "node:path";
+import nodePath, { basename, dirname, join, relative, resolve, sep, type PlatformPath } from "node:path";
 import { codeOf, disk, namesIn, polite, readIfThere, removeFile, writeAtomic, type Files } from "./atomic";
 import { ROOT_LIMIT, sameName, tooLong } from "./names";
 import { courseFolder } from "./store";
@@ -66,10 +66,18 @@ export async function realPlace(path: string, fs: Files = disk): Promise<string>
     }
   }
 }
-const within = (inner: string, outer: string) => { const from = relative(outer, inner); return from === "" || (!from.startsWith("..") && !from.startsWith(sep) && resolve(outer, from) === resolve(inner)); };
+/**
+ * True when `inner` is `outer` or anywhere under it, by how the two paths are written. Windows has no path from one
+ * drive to another, so between two drives the way from `outer` to `inner` comes back as a whole path: that is never
+ * inside. `paths` is the system whose rules they are written by, and is given only by the tests.
+ */
+export function under(inner: string, outer: string, paths: PlatformPath = nodePath): boolean {
+  const from = paths.relative(outer, inner);
+  return !paths.isAbsolute(from) && from !== ".." && !from.startsWith(`..${paths.sep}`);
+}
 /** True when `inner` is `outer` or anywhere under it, by where both really are on the disk. */
 export async function isInside(inner: string, outer: string, fs: Files = disk): Promise<boolean> {
-  return within(await realPlace(inner, fs), await realPlace(outer, fs));
+  return under(await realPlace(inner, fs), await realPlace(outer, fs));
 }
 
 /**
@@ -166,7 +174,7 @@ export async function readUnfinished(to: string, fs: Files = disk, program: Movi
   if (!bytes) return undefined;
   const lines = bytes.toString("utf8").split("\n"), at = lines.indexOf(LISTED);
   // Only a name under Courses or Published, spelled with no step up or out, is taken from the list.
-  const safe = (line: string) => Boolean(line) && !/[\\:\u0000]/.test(line) && !line.split("/").some(part => !part || part === "." || part === "..") && program.parts.includes(line.split("/")[0]) && within(join(to, ...line.split("/")), to);
+  const safe = (line: string) => Boolean(line) && !/[\\:\u0000]/.test(line) && !line.split("/").some(part => !part || part === "." || part === "..") && program.parts.includes(line.split("/")[0]) && under(join(to, ...line.split("/")), to);
   return { from: lines[2] ?? "", copied: at < 0 ? [] : lines.slice(at + 1).filter(safe), complete: lines.includes(COMPLETE) };
 }
 

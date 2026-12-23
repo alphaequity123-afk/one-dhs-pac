@@ -79,6 +79,8 @@ async function fits(page, where) {
     const words = [...node.childNodes].some(child => child.nodeType === 3 && child.textContent.trim());
     if (!words || node.getClientRects().length === 0) return false;
     const style = getComputedStyle(node);
+    // Words kept for a screen reader alone.
+    if (style.clipPath === "inset(50%)") return false;
     const clips = value => value === "hidden" || value === "clip";
     return (clips(style.overflowX) && node.scrollWidth > node.clientWidth + 1) || (clips(style.overflowY) && node.scrollHeight > node.clientHeight + 1);
   }).map(node => `<${node.tagName.toLowerCase()} class="${node.className}"> ${node.textContent.trim().slice(0, 30)}`));
@@ -180,14 +182,16 @@ console.log("The builder's own look, with no other style sheet");
 console.log("What the marks and the narrow columns leave to be read");
 {
   const { context, page } = await open();
-  // The words in a row of the list stand on one line, whatever else is in the row.
-  const middles = await page.evaluate(() => [...document.querySelectorAll("[data-course-table] tbody tr:first-child > :is(th, td)")].map(cell => {
-    const words = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT), range = document.createRange();
-    range.selectNodeContents(words.nextNode());
-    const box = range.getBoundingClientRect();
-    return Math.round((box.top + box.bottom) / 2);
-  }));
-  same(Math.max(...middles) - Math.min(...middles) <= 1, true, `the words in a row of the list line up (${middles.join(", ")})`);
+  // A course in the list: its title first, then what is known of it on one line, with its two buttons side by side at the end.
+  const row = await page.evaluate(() => {
+    const tr = document.querySelector("[data-course-table] tbody tr"), middle = box => Math.round((box.top + box.bottom) / 2);
+    const words = cell => { const range = document.createRange(); range.selectNodeContents(document.createTreeWalker(cell, NodeFilter.SHOW_TEXT).nextNode()); return range.getBoundingClientRect(); };
+    const [title, changed, version] = [...tr.querySelectorAll(":scope > :is(th, td)")].map(words), buttons = [...tr.querySelectorAll(".sb-button")].map(button => button.getBoundingClientRect());
+    return { known: [middle(changed), middle(version)], buttons: buttons.map(middle), titleFirst: title.bottom <= changed.top, buttonsAtEnd: Math.min(...buttons.map(box => box.left)) > Math.max(title.right, version.right) };
+  });
+  same([row.known[0] - row.known[1], row.buttons[0] - row.buttons[1], row.titleFirst, row.buttonsAtEnd], [0, 0, true, true], `a course in the list has its title first, what is known of it on one line, and its buttons at the end (${JSON.stringify(row)})`);
+  same(await page.evaluate(() => [...document.querySelectorAll("[data-course-table] tbody tr:first-child td[data-name]")].map(cell => [cell.dataset.name, getComputedStyle(cell, "::before").content])), [["Last changed", '"Last changed: " / ""']], "the name of what is known stands before it, and is not said twice");
+  same(await page.evaluate(() => ["table", "rowgroup", "row", "columnheader", "rowheader", "cell"].map(role => document.querySelectorAll(`[data-course-table][role="${role}"], [data-course-table] [role="${role}"]`).length > 0)), [true, true, true, true, true, true], "and to a screen reader the list is a table with its columns");
   await openEditor(page);
   // The course map is a narrow column: a title has room for a few words on a line, and no word is broken in two.
   const map = await page.evaluate(() => {
@@ -262,6 +266,133 @@ console.log("What the marks and the narrow columns leave to be read");
   same(await none.page.evaluate(() => [document.querySelector('[role="tab"][aria-selected="true"]').id, document.activeElement.id]), ["sb-tab-media", "sb-tab-media"], "and its button goes there, with the keyboard");
   await none.context.close();
   log("titles in the course map, handles, numbers, rows, the preview, and where a picture is added");
+}
+
+console.log("The windows people have: wide and low, small, and with everything on the screen enlarged");
+// Windows enlarges what is on a sharp screen, and more where a person has asked for larger text, so a large screen can
+// hold a window that is small to a page. The first two are a 3440 by 1440 screen at 150 percent with text half as
+// large again: the window filling it, and the window as it first opens. Then a 1366 by 768 laptop as it is and at 125
+// percent, a 1024 by 768 screen, and a 1920 by 1080 screen at 200 percent.
+for (const [width, height] of [[1512, 560], [1264, 552], [1366, 656], [1093, 514], [1024, 640], [960, 480]]) {
+  const at = `in a window of ${width} by ${height}`, { context, page, problems } = await open("", { width, height });
+  // A course with a long title stands in the list with the others.
+  await page.locator('input[name="title"]').fill("Working with Minnesotans who use disability services: a longer title");
+  await page.locator(".sb-starts .sb-button.is-primary").click();
+  await page.locator(".sb-editor").waitFor();
+  await page.locator(".sb-back").first().locator("a, button").click();
+  await page.locator("[data-course-table]").waitFor();
+  const list = await page.evaluate(() => {
+    const broken = [], rows = [...document.querySelectorAll("[data-course-table] tbody tr")].map(row => Math.round(row.getBoundingClientRect().height));
+    const walk = document.createTreeWalker(document.querySelector("[data-course-table]"), NodeFilter.SHOW_TEXT);
+    for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+      if (node.parentElement.closest(".sr-only")) continue;
+      for (const word of node.textContent.matchAll(/\S+/g)) {
+        const range = document.createRange();
+        range.setStart(node, word.index);
+        range.setEnd(node, word.index + word[0].length);
+        if (new Set([...range.getClientRects()].map(box => Math.round(box.top))).size > 1) broken.push(word[0]);
+      }
+    }
+    const room = document.querySelector(".sb-home-courses").getBoundingClientRect(), table = document.querySelector("[data-course-table]").getBoundingClientRect();
+    return { broken, tallest: Math.max(...rows), over: Math.max(0, Math.round(table.right - room.right)) };
+  });
+  same([list.broken, list.over], [[], 0], `${at}, no word in the list of courses is broken, and the list keeps to its place`);
+  ok(list.tallest <= 160, `${at}, a course takes no more than a few lines of the list (${list.tallest} pixels)`);
+  await fits(page, `the list ${at}`);
+  await shot(page, `window-${width}-list`);
+
+  await page.locator("[data-course-link]").last().click();
+  await page.locator(".sb-canvas-stage iframe").waitFor();
+  await page.waitForFunction(() => document.querySelector(".sb-canvas-stage iframe")?.contentDocument?.querySelector("#frame *") !== null, undefined, { timeout: 30000 });
+  /** Where a part of the page is, and whether all of it is in the window. */
+  const place = selector => page.evaluate(what => { const box = document.querySelector(what).getBoundingClientRect(); return { width: Math.round(box.width), height: Math.round(box.height), whole: box.top >= 0 && box.left >= 0 && Math.floor(box.bottom) <= innerHeight && Math.floor(box.right) <= innerWidth }; }, selector);
+  const steady = () => page.evaluate(() => [document.documentElement.scrollHeight - innerHeight, Math.round(scrollY)]);
+  same(await steady(), [0, 0], `${at}, the editor takes exactly the window`);
+  const editor = { slide: await place(".sb-canvas-stage"), map: await place(".sb-map"), side: await place(".sb-side"), bar: await place(".sb-topbar") };
+  same(Object.values(editor).map(part => part.whole), [true, true, true, true], `${at}, the slide, the course map, the details and the bar are all in sight: ${JSON.stringify(editor)}`);
+  ok(editor.slide.width >= Math.min(width * .34, 560), `${at}, the slide is large enough to work on (${editor.slide.width} pixels wide)`);
+  for (const tab of ["properties", "course", "media"]) { await page.locator(`#sb-tab-${tab}`).click(); await fits(page, `the editor's ${tab} ${at}`); }
+  await page.locator("#sb-tab-properties").click();
+  await shot(page, `window-${width}-editor`);
+  /** Whether a person can press each of these: all of it is in the window, and nothing is drawn over its middle. */
+  const pressed = selector => page.evaluate(what => [...document.querySelectorAll(what)].map(node => {
+    const box = node.getBoundingClientRect(), there = document.elementFromPoint((box.left + box.right) / 2, (box.top + box.bottom) / 2);
+    return [node.textContent.trim().slice(0, 40), box.top >= 0 && box.left >= 0 && box.bottom <= innerHeight && box.right <= innerWidth && (there === node || node.contains(there))];
+  }).filter(([, can]) => !can).map(([name]) => name), selector);
+  // The menu of a slide low in the map: every line of it can be reached, wherever its button is.
+  const menus = page.locator(".sb-slide-row .sb-menu-button");
+  for (const which of [0, 2, await menus.count() - 1]) {
+    await menus.nth(which).click();
+    same([await page.locator('.sb-menu-list [role="menuitem"]').count(), await pressed('.sb-menu-list [role="menuitem"]')], [8, []], `${at}, every line of the menu of slide ${which + 1} can be pressed`);
+    if (which) await shot(page, `window-${width}-menu-${which + 1}`);
+    await page.keyboard.press("Escape");
+    same(await page.evaluate(() => [document.querySelector(".sb-menu-list"), document.activeElement.closest(".sb-menu-button") !== null]), [null, true], `${at}, Esc closes the menu and goes back to its button`);
+  }
+  // Choosing several slides: the next check box is still there to press once the first is ticked, in the same place.
+  await page.evaluate(() => { document.querySelector(".sb-map-list").scrollTop = 0; });
+  const boxOf = n => page.locator(".sb-slide-row > input").nth(n).evaluate(node => { const b = node.getBoundingClientRect(); return Math.round(b.top); });
+  const beforeTick = await boxOf(1);
+  await page.locator(".sb-slide-row > input").nth(0).check();
+  same([await boxOf(1), await pressed(".sb-section:first-child .sb-slide-row:nth-of-type(2) > input")], [beforeTick, []], `${at}, ticking one slide leaves the next one's check box where it was, in sight`);
+  await page.locator(".sb-slide-row > input").nth(1).check();
+  same([await page.locator(".sb-bulk > p").innerText(), await pressed(".sb-bulk button")], ["2 selected", []], `${at}, what can be done with two slides is in sight`);
+  await fits(page, `the editor with two slides chosen ${at}`);
+  await shot(page, `window-${width}-chosen`);
+  await page.locator(".sb-bulk > .sb-button").click();
+  same([await page.locator(".sb-bulk").count(), await page.locator(".sb-slide-row > input:checked").count()], [0, 0], `${at}, Clear lets both go`);
+
+  await page.locator("[data-preview-link]").click();
+  await page.frameLocator(".sb-preview-area iframe").locator("main h1, main h2").first().waitFor({ timeout: 30000 });
+  await page.waitForTimeout(300);
+  same(await steady(), [0, 0], `${at}, the preview takes exactly the window, and opening it scrolls nothing`);
+  const preview = { screen: await place("[data-preview-frame]"), back: await place(".sb-back"), controls: await place(".sb-preview-controls") };
+  same(Object.values(preview).map(part => part.whole), [true, true, true], `${at}, the learner's whole screen, the way back and the controls are all in sight: ${JSON.stringify(preview)}`);
+  await fits(page, `the preview ${at}`);
+  await shot(page, `window-${width}-preview`);
+  // A screen higher than the window scrolls in its own place: the page around it stays where it is.
+  await page.locator('[data-size="phone"]').check();
+  await page.waitForFunction(() => document.querySelector("[data-preview-frame]")?.clientWidth === 390);
+  await page.frameLocator(".sb-preview-area iframe").locator("main h1, main h2").first().waitFor({ timeout: 30000 });
+  await page.waitForTimeout(300);
+  same([await steady(), (await place(".sb-back")).whole], [[0, 0], true], `${at}, with a phone's screen shown the page around it does not move`);
+  same(problems, [], `${at}, the page reports nothing wrong`);
+  await context.close();
+}
+
+console.log("Several slides at once");
+{
+  const { context, page, problems } = await open();
+  await openEditor(page);
+  /** The slides' titles, in order, section by section. */
+  const order = () => page.evaluate(() => [...document.querySelectorAll(".sb-section")].map(section => [...section.querySelectorAll(".sb-slide-title")].map(title => title.textContent.replace(/^\d+\. /, ""))));
+  const tick = n => page.locator(".sb-slide-row > input").nth(n).check();
+  const act = name => page.locator(".sb-bulk .sb-row").getByRole("button", { name, exact: true }).click();
+  const choose = async name => { await page.locator(".sb-bulk .sb-menu-button").click(); await page.getByRole("menuitem", { name, exact: true }).click(); };
+  const start = await order(), [a, b, c] = start[0];
+  same(start[0].length, 3, "the example's first section has three slides");
+  await tick(0); await tick(1);
+  same(await page.locator(".sb-bulk .sb-menu-button").evaluate(node => node.innerText.replace(/\s+/g, " ").trim()), "More More for the selected slides", "the menu says it is for the chosen slides");
+  await act("Move down");
+  same((await order())[0], [c, a, b], "Move down moves both slides one place, side by side");
+  await act("Move up");
+  same((await order())[0], [a, b, c], "Move up takes them back, and they stay chosen for it");
+  await choose("Duplicate");
+  same([(await order())[0].length, (await order()).flat().length], [5, start.flat().length + 2], "Duplicate copies both");
+  await page.getByRole("button", { name: "Undo", exact: true }).click();
+  same(await order(), start, "and one Undo takes both copies away");
+  await choose("Move to section…");
+  await page.locator("dialog[open] select").selectOption({ index: 1 });
+  await page.locator("dialog[open]").getByRole("button", { name: "Apply", exact: true }).click();
+  const moved = await order();
+  same([moved[0], [a, b].every(title => moved.flat().includes(title)), moved.flat().length], [[c], true, start.flat().length], "Move to section takes both to another section, and none is lost");
+  await page.getByRole("button", { name: "Undo", exact: true }).click();
+  await choose("Delete");
+  same([(await order())[0], await page.locator(".sb-bulk").count()], [[c], 0], "Delete takes both away, and nothing is chosen any more");
+  await page.getByRole("button", { name: "Undo", exact: true }).click();
+  same(await order(), start, "and one Undo brings both back");
+  same(problems, [], "the page reports nothing wrong");
+  await context.close();
+  log("move up and down, duplicate, move to a section, delete, each undone in one step");
 }
 
 console.log("Every screen, at the usual size");

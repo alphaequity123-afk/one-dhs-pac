@@ -149,7 +149,10 @@
 
 /* Menus and dialogs. */
 .sb-menu { position: relative; display: inline-block; flex: none; }
-.sb-menu-list { position: absolute; right: 0; top: calc(100% + 4px); z-index: 30; min-width: 14rem; margin: 0; padding: 4px; list-style: none; background: #fff; border: 1px solid var(--sb-navy); border-radius: 6px; box-shadow: 0 8px 24px rgb(0 25 50 / 25%); }
+/* Where the menu stands is worked out as it opens (fields.tsx). */
+.sb-menu-list { position: fixed; inset: auto; z-index: 30; min-width: 14rem; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow: auto; overscroll-behavior: contain; margin: 0; padding: 4px; list-style: none; background: #fff; color: var(--sb-ink); border: 1px solid var(--sb-navy); border-radius: 6px; box-shadow: 0 8px 24px rgb(0 25 50 / 25%); }
+.sb-root .sb-menu-list > li { margin: 0; }
+.sb-root .sb-menu-list button:focus-visible { outline-offset: -3px; }
 .sb-menu-list button { display: block; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; background: none; color: var(--sb-ink); font: inherit; text-align: left; cursor: pointer; }
 .sb-menu-list button:hover, .sb-menu-list button:focus-visible { background: var(--sb-blue); }
 .sb-menu-list button[aria-disabled="true"] { color: #5d6b78; cursor: default; }
@@ -181,9 +184,13 @@
 .sb-app .sb-head h1::before { content: none; }
 .sb-app .sb-head h1:focus-visible { outline-color: #fff; box-shadow: none; }
 .sb-app .sb-head p { margin: 6px 0 0; padding: 0; color: var(--sb-blue); font-size: 1.05rem; }
+@media (max-height: 42em) {
+  .sb-app .sb-head { margin-bottom: 18px; padding: 12px 0 16px; }
+  .sb-app .sb-head p { margin-top: 2px; }
+}
 /* In a wide window the ways to start a course stand beside the courses, so both are in sight at once. */
-.sb-home { display: grid; gap: 20px 28px; align-items: start; }
-.sb-home-courses { min-width: 0; }
+.sb-home { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 28px; align-items: start; }
+.sb-home-courses { min-width: 0; container: courses / inline-size; }
 .sb-home-courses > h2 { font-size: 1.35rem; margin-bottom: 4px; }
 .sb-home-courses > h2:not(:first-child) { margin-top: 28px; }
 @media (min-width: 60em) {
@@ -198,25 +205,34 @@
 div.sb-card { border: 1px solid #b5c9a6; border-radius: 8px; background: linear-gradient(180deg, #fff 0%, #fbfcfe 55%, #f5f8fb 100%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 95%), 0 1px 2px rgb(11 42 74 / 6%), 0 4px 10px -4px rgb(11 42 74 / 12%); }
 .sb-card h2 { font-size: 1.25rem; }
 .sb-problems { border-left: 4px solid var(--sb-warn); padding: 8px 14px; margin: 0 0 16px; background: #fdf3f3; }
-.sb-table { width: 100%; border-collapse: collapse; margin: 0 0 24px; }
-.sb-table caption { text-align: left; color: var(--sb-muted); padding: 0 0 6px; }
-.sb-table :is(th, td) { padding: 10px 12px; border-bottom: 1px solid var(--sb-line); text-align: left; vertical-align: top; }
-.sb-table tbody tr { background: #fff; }
-@media (min-width: 60em) {
-  .sb-table :is(thead th, .sb-button) { white-space: nowrap; }
-  .sb-table .sb-row { flex-wrap: nowrap; margin: 0; }
+/* The courses, one under the other. A course's title has the width of the list, what is known of the course stands in a
+   line under it, and what can be done with it is at the end. The names of the columns are for a screen reader; here each
+   stands before what it names, and is not said twice. Where the list is narrow, one thing stands under the other. */
+.sb-table, .sb-table :is(caption, tbody) { display: block; }
+.sb-table { margin: 0 0 24px; }
+.sb-table caption { padding: 0 0 8px; color: var(--sb-muted); text-align: left; }
+.sb-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sb-table tbody { border-top: 1px solid var(--sb-line); }
+.sb-table tbody tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 24px; padding: 6px 16px 12px; border-bottom: 1px solid var(--sb-line); background: #fff; }
+.sb-table tbody :is(th, td) { padding: 0; text-align: left; }
+.sb-table tbody th { grid-column: 1 / 3; font-size: 1.1rem; line-height: 1.35; overflow-wrap: break-word; }
+.sb-table tbody td { color: var(--sb-muted); }
+.sb-table [data-name]::before { content: attr(data-name) ": "; content: attr(data-name) ": " / ""; }
+.sb-table tbody td:last-child { grid-area: 1 / 3 / 3 / 4; }
+.sb-table .sb-row { flex-wrap: nowrap; margin: 0; }
+.sb-table .sb-button { white-space: nowrap; }
+@container courses (max-width: 45rem) {
+  .sb-table tbody tr { grid-template-columns: minmax(0, 1fr) auto; }
+  .sb-table tbody :is(th, td) { grid-column: 1; }
+  .sb-table tbody td:last-child { grid-area: 1 / 2 / 4 / 3; }
 }
-.sb-table thead th { color: var(--sb-navy); }
-/* The link and the buttons in a row are taller than its words: all of them stand on one line. */
-.sb-table tbody :is(th, td) { vertical-align: middle; }
+@container courses (max-width: 30rem) {
+  .sb-table tbody tr { grid-template-columns: minmax(0, 1fr); padding-inline: 12px; }
+  .sb-table tbody td:last-child { grid-area: auto; margin-top: 10px; }
+  .sb-table .sb-row { flex-wrap: wrap; }
+}
 .sb-deleted { padding-left: 1.2em; }
 .sb-deleted li { margin: 0 0 8px; }
-@media (max-width: 43.75em) {
-  .sb-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .sb-table, .sb-table tbody, .sb-table tr, .sb-table :is(th, td) { display: block; }
-  .sb-table tr { border-bottom: 1px solid var(--sb-line); padding: 8px 0; }
-  .sb-table :is(th, td) { border: 0; padding: 4px 0; }
-}
 
 /* The editor: course map, slide, details. */
 .sb-editor, .sb-preview { padding: 12px var(--sb-gutter) 40px; }
@@ -255,10 +271,10 @@ div.sb-card { border: 1px solid #b5c9a6; border-radius: 8px; background: linear-
 .sb-map-list, .sb-tabpanel { flex: 0 1 auto; min-height: 0; overflow: auto; }
 .sb-main { min-width: 0; }
 .sb-main > h2.sb-slide-heading { margin: 0 0 10px; font-size: 1.15rem; line-height: 1.3; overflow-wrap: anywhere; }
-/* In an application's window that is wide and high enough, the editor fills the window and the window itself does not
+/* In an application's window, unless it is very small, the editor fills the window and the window itself does not
    scroll: the bar, the controls for adding and the tabs are always in sight. The slide is as large as its place allows.
    The space at its sides is for the handles of an object that stands at the slide's edge. */
-@media (min-width: 68.76em) and (min-height: 34em) {
+@media (min-width: 58em) and (min-height: 28em) {
   .sb-app:has(> .sb-editor) { height: 100vh; padding-bottom: 0; }
   .sb-app > .sb-editor { display: flex; flex-direction: column; height: 100%; padding-bottom: 16px; }
   .sb-app > .sb-editor > * { flex: none; }
@@ -270,13 +286,43 @@ div.sb-card { border: 1px solid #b5c9a6; border-radius: 8px; background: linear-
   .sb-app .sb-main { overflow: auto; margin: -4px -16px 0; padding: 4px 18px 0; }
   .sb-app .sb-main > * { max-width: calc((100vh - 12rem) * 16 / 9); margin-inline: auto; }
 }
+/* A small window is common on a large screen: a computer enlarges everything on a sharp screen, and more for a person who
+   asked for larger text, and what is left is wide and low. The map and the details then give the slide some of their
+   width, and what stands in place above and below takes less height. The slide's title and the map's heading, which only
+   repeat what is beside them, are kept for a screen reader. */
+@media (max-width: 68.75em), (max-height: 42em) {
+  .sb-work { grid-template-columns: clamp(15rem, 18vw, 18rem) minmax(0, 1fr) clamp(18.5rem, 25vw, 24rem); gap: 12px; margin-top: 12px; }
+  .sb-app .sb-topbar { row-gap: 2px; padding-block: 6px; }
+  .sb-app #slide-builder .sb-topbar :is(.sb-button, .sb-link-button) { min-height: 40px; padding-block: 5px !important; }
+  .sb-app #slide-builder .sb-topbar .sb-button { padding-inline: 11px !important; }
+  .sb-app .sb-map { padding-top: 8px; }
+  .sb-app :is(.sb-map-add h2, .sb-main > .sb-slide-heading) { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sb-app .sb-map-add { padding: 0 10px 8px; }
+  .sb-app .sb-map-add .sb-field { gap: 2px; margin-bottom: 6px; }
+  .sb-app #slide-builder .sb-map-add .sb-button { padding-inline: 8px !important; }
+  .sb-app .sb-side { padding-top: 8px; }
+  .sb-app .sb-tabs { gap: 3px; padding: 0 8px; }
+  .sb-app #slide-builder .sb-tabs [role="tab"] { min-height: 36px; padding: 3px 6px !important; font-size: .95rem; }
+  /* What is selected and the help for the keyboard share the line under the slide. */
+  .sb-app .sb-canvas { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: center; }
+  .sb-app .sb-canvas > :is(.sb-canvas-stage, .sb-keys[open]) { grid-column: 1 / -1; }
+  .sb-app .sb-canvas > :is(.sb-help, .sb-keys) { margin: 6px 0 0; }
+}
+@media (min-width: 58em) and (min-height: 28em) and (max-width: 68.75em), (min-width: 58em) and (min-height: 28em) and (max-height: 42em) {
+  .sb-app > .sb-editor { padding-bottom: 12px; }
+  .sb-app .sb-main { margin: -4px -12px 0; padding: 4px 14px 0; }
+  .sb-app .sb-main > * { max-width: calc((100vh - 8.25rem) * 16 / 9); }
+}
 /* The widths at which the layout changes are measured in the text's own size (em), not in pixels: a person who set
    a larger text size in the browser gets the narrow layout sooner, as with zoom. 68.75em is 1100 pixels at the usual
-   text size, 50em is 800 and 43.75em is 700. */
-@media (max-width: 68.75em) {
+   text size, 58em is 928 and 50em is 800. In the narrowest the parts stand one under the other: the slide, the map,
+   whose list scrolls in a place of its own so that a long course does not push the rest of the page away, and the
+   details. */
+@media (max-width: 57.99em) {
   .sb-work { grid-template-columns: minmax(0, 1fr); }
   .sb-map, .sb-side { max-height: none; }
-  .sb-map-list, .sb-tabpanel { overflow: visible; }
+  .sb-map-list { max-height: max(60vh, 20rem); }
+  .sb-tabpanel { overflow: visible; }
   .sb-main { order: -1; }
 }
 
@@ -287,13 +333,14 @@ div.sb-card { border: 1px solid #b5c9a6; border-radius: 8px; background: linear-
 .sb-map-add .sb-field { margin-bottom: 8px; }
 .sb-map-add .sb-row { margin: 0; }
 #slide-builder .sb-map-add .sb-button { flex: 1 1 auto; padding-inline: 12px; white-space: nowrap; }
-.sb-bulk { border-bottom: 1px solid var(--sb-line); padding: 10px 12px; background: var(--sb-soft); }
-.sb-bulk p { margin: 0 0 6px; font-weight: 600; }
-.sb-bulk .sb-row { gap: 6px; margin: 0; }
-#slide-builder .sb-bulk .sb-button { flex: 1 1 auto; min-height: 36px; padding: 4px 10px; font-size: .95rem; }
+/* What can be done with the chosen slides, on two short lines, so that the list keeps the most of its room. */
+.sb-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; border-bottom: 1px solid var(--sb-line); padding: 8px 10px; background: var(--sb-soft); }
+.sb-bulk > p { flex: 1 1 auto; margin: 0; font-weight: 600; }
+.sb-bulk .sb-row { flex: 1 1 100%; gap: 6px; margin: 0; }
+.sb-bulk .sb-row > .sb-button { flex: 1 1 auto; }
+#slide-builder .sb-bulk .sb-button { min-height: 36px; padding: 4px 9px !important; font-size: .95rem; white-space: nowrap; }
 .sb-map-list { padding: 0 0 12px; }
 .sb-section-head { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 52px; padding: 4px 10px 4px 0; border-bottom: 1px solid var(--sb-line); background: #fff; }
-.sb-section-head:has(.sb-menu-list) { z-index: 5; }
 .sb-section:not(.is-folded) > .sb-section-head { border-bottom: 3px solid var(--sb-green); }
 .sb-section-head h3 { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 1rem; }
 .sb-section-button { position: relative; display: block; width: 100%; min-height: 44px; padding: 8px 6px 8px 32px; background: none; color: var(--sb-navy); font: inherit; font-weight: 600; line-height: 1.35; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
@@ -310,7 +357,6 @@ div.sb-card { border: 1px solid #b5c9a6; border-radius: 8px; background: linear-
 .sb-slide-row > input[type="checkbox"] { z-index: 1; grid-column: 1; width: 1.5rem; height: 1.5rem; margin: 8px 0 0 7px; accent-color: var(--sb-navy); }
 .sb-slide-row > input[type="checkbox"]::before { width: .85rem; height: .85rem; }
 .sb-slide-row > .sb-menu { z-index: 1; grid-column: 3; margin: 6px 6px 0 0; }
-.sb-slide-row > .sb-menu:has(.sb-menu-list) { z-index: 4; }
 .sb-slide-button { grid-column: 1 / -1; display: block; width: 100%; min-height: 44px; background: none; color: var(--sb-ink); font: inherit; text-align: left; cursor: pointer; }
 .sb-slide-row.is-open > .sb-slide-button { background: var(--sb-blue); }
 .sb-slide-row :is(button, input) { scroll-margin-block: 7rem 8px; }
@@ -459,6 +505,29 @@ div.sb-card { border: 1px solid #b5c9a6; border-radius: 8px; background: linear-
    screen too large for the window is drawn smaller, whole (preview.tsx), in a box of the size it then has. */
 .sb-preview-screen { margin: 0 auto; }
 .sb-app:has(> .sb-preview) { padding-bottom: 0; }
+/* In an application's window, unless it is very small, the preview fills the window and the window does not scroll. The
+   choices stand at the side and the learner's screen has all the height under the bar, which a window has least of.
+   --sb-held says to preview.tsx that the area's height is the window's to give, not the screen's in it. */
+@media (min-width: 58em) and (min-height: 28em) {
+  .sb-app:has(> .sb-preview) { height: 100vh; }
+  .sb-app > .sb-preview { display: grid; grid-template: auto minmax(0, 1fr) / 18rem minmax(0, 1fr); gap: 16px; height: 100%; padding-bottom: 16px; }
+  .sb-app .sb-preview > .sb-topbar { grid-column: 1 / -1; }
+  .sb-app .sb-preview-controls { flex-flow: column nowrap; align-items: stretch; gap: 14px; margin: 0; padding: 14px 16px; overflow: auto; border: 1px solid var(--sb-line); border-radius: 8px; background: #fff; }
+  .sb-app .sb-preview-controls > * { flex: none; }
+  .sb-app .sb-preview-controls fieldset { gap: 0 16px; }
+  .sb-app .sb-preview-controls legend { width: 100%; margin: 0; line-height: 1.55; }
+  .sb-app .sb-preview-controls fieldset:first-of-type .sb-radio { flex-basis: 100%; }
+  .sb-app .sb-preview-controls .sb-radio { min-height: 40px; }
+  .sb-app .sb-preview-controls .sb-field { flex-flow: column nowrap; align-items: stretch; gap: 4px; }
+  .sb-app .sb-preview-controls .sb-field select { width: 100%; max-width: none; }
+  .sb-app .sb-preview-area { --sb-held: 1; }
+}
+@media (min-width: 58em) and (min-height: 28em) and (max-height: 42em) {
+  .sb-app > .sb-preview { gap: 12px; padding-bottom: 12px; }
+  .sb-app .sb-preview-controls { gap: 8px; padding: 10px 14px; }
+  .sb-app .sb-preview-controls .sb-radio { min-height: 32px; }
+  .sb-app .sb-preview-controls > .sb-help { line-height: 1.4; }
+}
 .sb-preview-area iframe { display: block; box-sizing: content-box; border: 1px solid #5d6b78; background: #fff; transform-origin: 0 0; }
 
 /* For a person who asked for less motion: nothing slides or lifts. Marked important so it holds over the rules above

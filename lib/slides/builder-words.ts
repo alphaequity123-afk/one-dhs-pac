@@ -243,9 +243,13 @@ export const WORDS = {
     delete: "Delete",
     deleteSection: "Delete section",
     renameSection: "Rename section",
-    selected: (n: number) => `${plural(n, "slide")} selected`,
+    /** How many slides are chosen, in the course map, where only slides can be. */
+    selected: (n: number) => `${n} selected`,
     withSelected: "With the selected slides",
-    clearSelection: "Clear the selection",
+    selectedMenu: "More for the selected slides",
+    /** The button says "Clear"; a screen reader hears what is cleared as well. */
+    clear: "Clear",
+    clearWhat: "the selection",
     renameTitle: "Rename the slide",
     renameLabel: "Slide title",
     moveTitle: "Move to another section",

@@ -129,6 +129,7 @@ export async function fits(page: Page, screen: string): Promise<void> {
       if (node.matches(".sr-only, .sr-only *, .sb-measure, option, .sb-thumb, .sb-thumb *, iframe") || !node.getClientRects().length) continue;
       if (![...node.childNodes].some(child => child.nodeType === 3 && child.textContent?.trim())) continue;
       const box = node.getBoundingClientRect(), style = getComputedStyle(node), name = `${node.tagName.toLowerCase()} “${node.textContent?.trim().slice(0, 40)}”`;
+      if (style.clipPath === "inset(50%)") continue; // Words kept for a screen reader alone.
       if (box.right > view.clientWidth + 1 || box.left < -1) found.push(`${name} runs off the side (${Math.round(box.left)} to ${Math.round(box.right)} of ${view.clientWidth})`);
       if ((clips(style.overflowX) && node.scrollWidth > node.clientWidth + 1) || (clips(style.overflowY) && node.scrollHeight > node.clientHeight + 1)) found.push(`${name} has words cut off`);
     }

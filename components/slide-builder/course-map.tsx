@@ -10,7 +10,7 @@
  * a time. A course of more than FOLDED_FROM slides starts with only the section of the slide being worked on open;
  * going to a slide opens the section it is in. The controls for adding stay in place above the list as it scrolls.
  */
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { WORDS, BACKGROUND_NAMES } from "@/lib/slides/builder-words";
 import { DESIGN_IDS, DESIGNS, type DesignId } from "@/lib/slides/designs";
 import { allSlides, findSlide } from "@/lib/slides/draft";
@@ -58,6 +58,15 @@ export function CourseMap({ api, slideId, learner, painter }: { api: EditorApi; 
     else if (at.bottom > view.bottom) list.current.scrollTop += at.bottom - view.bottom + 8;
   }, [slideId, folded]);
 
+  // What can be done with the chosen slides takes its room from the list. The rows stay where they are on the screen, so
+  // the next check box is still under the pointer.
+  const choosing = stillChecked.length > 0, bulk = useRef<HTMLDivElement>(null), taken = useRef(0);
+  useLayoutEffect(() => {
+    const height = bulk.current?.offsetHeight ?? 0;
+    if (list.current) list.current.scrollTop += height - taken.current;
+    taken.current = height;
+  }, [choosing]);
+
   const ask = (next: Asking) => { setProblem(null); setAsking(next); };
   const finish = (tried: string | null) => { setProblem(tried); if (!tried) setAsking(null); };
 
@@ -102,16 +111,18 @@ export function CourseMap({ api, slideId, learner, painter }: { api: EditorApi; 
       </div>
     </div>
 
-    {stillChecked.length ? <div className="sb-bulk" role="group" aria-label={WORDS.map.withSelected}>
+    {stillChecked.length ? <div ref={bulk} className="sb-bulk" role="group" aria-label={WORDS.map.withSelected}>
       <p>{WORDS.map.selected(stillChecked.length)}</p>
+      <MenuButton label={WORDS.map.selectedMenu} items={[
+        { label: WORDS.map.duplicate, onSelect: () => change({ do: "duplicate-slides", slides: stillChecked }) },
+        { label: WORDS.map.moveToSection, onSelect: () => ask({ what: "move", slides: stillChecked }), disabled: course.sections.length < 2 },
+        { label: WORDS.map.changeDesign, onSelect: () => ask({ what: "design", slides: stillChecked }) },
+        { label: WORDS.map.delete, onSelect: () => { if (!change({ do: "delete-slides", slides: stillChecked })) setChecked([]); } },
+      ]} />
+      <button type="button" className="sb-button" onClick={() => setChecked([])}>{WORDS.map.clear}<span className="sr-only"> {WORDS.map.clearWhat}</span></button>
       <div className="sb-row">
-        <button type="button" className="sb-button" onClick={() => change({ do: "duplicate-slides", slides: stillChecked })}>{WORDS.map.duplicate}</button>
         <button type="button" className="sb-button" onClick={() => change({ do: "move-slides", slides: stillChecked, by: -1 })}>{WORDS.map.moveUp}</button>
         <button type="button" className="sb-button" onClick={() => change({ do: "move-slides", slides: stillChecked, by: 1 })}>{WORDS.map.moveDown}</button>
-        <button type="button" className="sb-button" aria-disabled={course.sections.length < 2 || undefined} onClick={() => { if (course.sections.length > 1) ask({ what: "move", slides: stillChecked }); }}>{WORDS.map.moveToSection}</button>
-        <button type="button" className="sb-button" onClick={() => ask({ what: "design", slides: stillChecked })}>{WORDS.map.changeDesign}</button>
-        <button type="button" className="sb-button" onClick={() => { if (!change({ do: "delete-slides", slides: stillChecked })) setChecked([]); }}>{WORDS.map.delete}</button>
-        <button type="button" className="sb-button" onClick={() => setChecked([])}>{WORDS.map.clearSelection}</button>
       </div>
     </div> : null}
 

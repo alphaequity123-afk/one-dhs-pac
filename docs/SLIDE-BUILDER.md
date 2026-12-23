@@ -176,10 +176,13 @@ the course still fits the format; otherwise nothing changes and the owner is tol
 
 ## The editor
 
-- **The window.** In the desktop application, in a window at least 1100 by 544, the editor takes exactly the window:
+- **The window.** In the desktop application, in a window at least 928 by 448, the editor takes exactly the window:
   the bar, the three columns and nothing below them. The course map and the open tab scroll inside their own columns, so
   the slide stays in sight. The slide is as large as the room allows. An open check takes at most two fifths of the
-  height. In a smaller window, with larger text, and on the website, the page scrolls as any page does.
+  height. Under 1100 wide or 672 high, which a large screen has too when its computer enlarges everything on it, the
+  bar, the map and the details take less room, so the slide has more. In a still smaller window, with larger text, and
+  on the website, the page scrolls as any page does. These sizes are written in em in the style sheet, so larger text
+  counts as a smaller window.
 - **Course map.** Sections and slides in order, each slide with a small picture of itself, "Extra slide: off the main
   path" when it is one, and "Goes to: <title>" for each slide its buttons go to; its design is read by screen readers.
   The picture is the slide drawn by the learner player (`thumbnail.tsx`), made when its row comes near the part of the
@@ -187,7 +190,9 @@ the course still fits the format; otherwise nothing changes and the owner is tol
   slides (`FOLDED_FROM`) starts with only the open slide's section open; going to a slide opens the section it is in.
   Add slide (by design) and Add section stay above the list; each slide's "More" menu
   has Open, Rename, Duplicate, Move up, Move down, Move to section, Change design and Delete. Checkboxes select several
-  slides to duplicate, move, change design or delete together. There is no dragging in the map.
+  slides to move, duplicate, change design or delete together: a bar above the list says how many are selected, and the
+  rows stay where they were when it appears. A menu opens over the whole window, so no edge of the list cuts it off.
+  There is no dragging in the map.
 - **Canvas.** A same-origin frame (`/manage/slide-builder/api/canvas`) draws the slide with the learner player's own
   `SlidePlayer.drawSlide`, made inert, so the canvas looks as learners see it. Objects hidden at start show faintly.
   A layer over it is the one Tab stop for the canvas:
@@ -394,7 +399,9 @@ the view as `window.slideBuilderPreview()` whenever it is given them (`PreviewGi
 - **Size:** Wide screen (1280 by 800), Tablet (820 by 1180), Phone (390 by 844), Text at 200 percent (640 wide, the
   layout at 200% zoom) and Narrow (320 wide). In a window with less room than the wide screen, it is drawn smaller: all
   of it, or all of its width where the window is low. The learner's page keeps its 1280 by 800 and is laid out for it.
-  Where even its width would come out at under 55 percent, it keeps its size and scrolls inside its own area.
+  Where even its width would come out at under 55 percent, it keeps its size and scrolls inside its own area. In the
+  desktop application, in a window at least 928 by 448, the preview takes exactly the window: these choices stand at
+  the left, and the learner's screen, all of it, has the height beside them.
 - **View:** slide view or reading view. **Start at:** any slide.
 - **Back to the editor** opens the slide the preview was opened at, or the one chosen under Start at since
   (`?slide=<slide id>` on the editor's address).

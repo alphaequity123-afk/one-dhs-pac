@@ -5,7 +5,7 @@
  * field, a confirm-style dialog, and a menu button. Each field has a visible label, shows why a change was not made
  * next to it, and keeps its own text while the owner types, so a refused value never jumps back mid-word.
  */
-import { createContext, useContext, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { WORDS } from "@/lib/slides/builder-words";
 import { findPlace, placeOf, type Place } from "./focus";
 
@@ -197,6 +197,9 @@ export type MenuItem = { label: string; onSelect: () => void; disabled?: boolean
 /**
  * A button that opens a short menu. Arrow keys move through the items, Enter chooses, Esc closes and returns to the
  * button.
+ *
+ * The menu is drawn over the whole window (a popover), so the list its button is in, which scrolls, never cuts it off.
+ * It opens under its button, or above it where there is no room under it, or beside it in a window too low for either.
  */
 export function MenuButton({ label, items, className, focusKey }: { label: string; items: MenuItem[]; className?: string;
   /** Names the button for ./focus.ts, so focus finds it again when its part is drawn again elsewhere. */
@@ -211,8 +214,27 @@ export function MenuButton({ label, items, className, focusKey }: { label: strin
     if (!entries?.length) return;
     entries[(index + entries.length) % entries.length].focus();
   };
-  // Low in a list that scrolls, a menu opens past the part in sight: what scrolls is moved until all of it shows.
-  useEffect(() => { if (open) { focusItem(0); menu.current?.scrollIntoView?.({ block: "nearest", inline: "nearest" }); } }, [open]);
+  useLayoutEffect(() => {
+    const list = menu.current, from = button.current;
+    if (!open || !list || !from) return;
+    list.showPopover?.();
+    const GAP = 4, EDGE = 8;
+    const put = () => {
+      const at = from.getBoundingClientRect(), width = list.offsetWidth, height = list.offsetHeight;
+      const lowest = window.innerHeight - EDGE - height, furthest = window.innerWidth - EDGE - width;
+      const under = at.bottom + GAP, over = at.top - GAP - height;
+      const top = under <= lowest ? under : over >= EDGE ? over : undefined;
+      const left = top !== undefined ? at.right - width : at.right + GAP <= furthest ? at.right + GAP : at.left - GAP - width;
+      list.style.top = `${top ?? Math.max(EDGE, lowest)}px`;
+      list.style.left = `${Math.max(EDGE, Math.min(left, furthest))}px`;
+    };
+    put();
+    focusItem(0);
+    // The button moves when what it is in scrolls: the menu goes with it.
+    window.addEventListener("scroll", put, true);
+    window.addEventListener("resize", put);
+    return () => { window.removeEventListener("scroll", put, true); window.removeEventListener("resize", put); };
+  }, [open]);
   useEffect(() => {
     if (!open) return;
     const away = (event: PointerEvent) => {
@@ -238,7 +260,7 @@ export function MenuButton({ label, items, className, focusKey }: { label: strin
       onKeyDown={event => { if (event.key === "ArrowDown" && !open) { event.preventDefault(); setOpen(true); } }}>
       <span aria-hidden="true">More</span><span className="sr-only">{label}</span>
     </button>
-    {open ? <ul ref={menu} id={id} role="menu" aria-label={label} className="sb-menu-list" onKeyDown={onKey}>
+    {open ? <ul ref={menu} id={id} role="menu" aria-label={label} className="sb-menu-list" popover="manual" onKeyDown={onKey}>
       {items.map(item => <li role="none" key={item.label}>
         <button type="button" role="menuitem" aria-disabled={item.disabled || undefined} tabIndex={-1}
           onClick={() => { if (item.disabled) return; close(); item.onSelect(); }}>{item.label}</button>

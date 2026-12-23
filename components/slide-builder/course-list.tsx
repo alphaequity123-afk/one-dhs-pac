@@ -7,6 +7,10 @@
  *
  * The courses are the host's (lib/slides/host.ts). A page whose server has already read the list hands it over as
  * `initial`; without it the list is asked for once the screen is shown.
+ *
+ * The courses are a table, drawn as a list: each has its title on a line of its own, whatever its length, with what is
+ * known of it under the title. A browser may stop treating a table drawn so as a table, so each part's role is written
+ * out for a screen reader, which goes on reading it by its columns.
  */
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import { WORDS } from "@/lib/slides/builder-words";
@@ -198,19 +202,19 @@ export function CourseList({ host, initial, place, notes }: {
         <p>{WORDS.shell.listFailed}{unlisted ? ` ${unlisted}` : ""}</p>
         <button type="button" className="sb-button" onClick={() => { void ask(); }}>{WORDS.shell.tryAgain}</button>
       </div>
-      : !courses.length ? <p>{WORDS.list.empty}</p> : <table className="sb-table" data-course-table>
+      : !courses.length ? <p>{WORDS.list.empty}</p> : <table className="sb-table" role="table" data-course-table>
       <caption>{WORDS.list.caption}</caption>
-      <thead><tr>
-        <th scope="col">{WORDS.list.columns.title}</th>
-        <th scope="col">{WORDS.list.columns.changed}</th>
-        <th scope="col">{WORDS.list.columns.version}</th>
-        <th scope="col">{WORDS.list.columns.actions}</th>
+      <thead role="rowgroup"><tr role="row">
+        <th role="columnheader" scope="col">{WORDS.list.columns.title}</th>
+        <th role="columnheader" scope="col">{WORDS.list.columns.changed}</th>
+        <th role="columnheader" scope="col">{WORDS.list.columns.version}</th>
+        <th role="columnheader" scope="col">{WORDS.list.columns.actions}</th>
       </tr></thead>
-      <tbody>{courses.map(course => <tr key={course.id}>
-        <th scope="row"><PlaceLink host={host} place={{ screen: "editor", course: course.id }} data-course-link={course.id}>{course.title}</PlaceLink></th>
-        <td>{when(course.updatedAt)}</td>
-        <td>{course.shownVersion ?? WORDS.list.notPublished}</td>
-        <td><div className="sb-row">
+      <tbody role="rowgroup">{courses.map(course => <tr key={course.id} role="row">
+        <th role="rowheader" scope="row"><PlaceLink host={host} place={{ screen: "editor", course: course.id }} data-course-link={course.id}>{course.title}</PlaceLink></th>
+        <td role="cell" data-name={WORDS.list.columns.changed}>{when(course.updatedAt)}</td>
+        {course.shownVersion ? <td role="cell" data-name={WORDS.list.columns.version}>{course.shownVersion}</td> : <td role="cell">{WORDS.list.notPublished}</td>}
+        <td role="cell"><div className="sb-row">
           <button type="button" className="sb-button" onClick={once(() => start({ start: "copy", id: course.id }, false))}>{WORDS.list.duplicate}<span className="sr-only">: {course.title}</span></button>
           <button type="button" className="sb-button" onClick={once(() => remove(course))}>{WORDS.list.delete}<span className="sr-only">: {course.title}</span></button>
         </div></td>

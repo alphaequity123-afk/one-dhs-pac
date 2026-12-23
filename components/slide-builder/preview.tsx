@@ -10,9 +10,10 @@
  * `window.slideBuilderPreview()` whenever it is given one.
  *
  * The wide screen is larger than the room most windows have. It is then drawn smaller, whole: the learner's page still
- * has the size chosen and is laid out for it. In a window so low that its words would be too small to read, it takes
- * the width there is, and the page scrolls. In a window so narrow that even that is too small (or with larger text,
- * which makes a window small), it keeps its size and scrolls inside its own area, as the others do.
+ * has the size chosen and is laid out for it. In an application's window the preview fills the window (the sheet's
+ * --sb-held), so the whole screen is always in sight there. On a page that scrolls, in a window so low that its words
+ * would be too small to read, it takes the width there is. In a window so narrow that even that is too small (or with
+ * larger text, which makes a window small), it keeps its size and scrolls inside its own area, as the others do.
  */
 import { useEffect, useId, useRef, useState } from "react";
 import { WORDS } from "@/lib/slides/builder-words";
@@ -31,8 +32,8 @@ export const PREVIEW_SIZES = {
   narrow: { width: 320, height: 256 },
 } as const;
 type SizeId = keyof typeof PREVIEW_SIZES;
-/** The line around the frame, the room around it in its area, the room under that area, and the least a screen is drawn at. */
-const LINE = 2, AROUND = 24, UNDER = 26, LEAST = 0.55;
+/** The line around the frame, the room around it in its area, the room under that area, and the least a screen is drawn at: on a page that scrolls, and where the area has the window's height. */
+const LINE = 2, AROUND = 24, UNDER = 26, LEAST = 0.55, LEAST_HELD = 0.4;
 
 /** How large the wide screen is drawn, 1 being its own size: all of it in sight under the controls, or else all of its width. */
 function useWhole(size: SizeId) {
@@ -43,13 +44,16 @@ function useWhole(size: SizeId) {
     if (!node || size !== "wide" || typeof ResizeObserver === "undefined") { setScale(1); return; }
     const fit = () => {
       const { width, height } = PREVIEW_SIZES[size], top = node.getBoundingClientRect().top + window.scrollY;
-      const across = (node.clientWidth - AROUND) / (width + LINE), down = (window.innerHeight - top - AROUND - UNDER) / (height + LINE);
-      const most = down < LEAST ? across : Math.min(across, down);
-      setScale(most >= 1 || most < LEAST ? 1 : Math.floor(most * 1000) / 1000);
+      // The area's own size is read with its line and without what is in it, so a scroll bar never changes the answer.
+      const held = getComputedStyle(node).getPropertyValue("--sb-held").trim() === "1", least = held ? LEAST_HELD : LEAST;
+      const across = (node.offsetWidth - LINE - AROUND) / (width + LINE), down = ((held ? node.offsetHeight - LINE : window.innerHeight - top - UNDER) - AROUND) / (height + LINE);
+      const most = down < least ? across : Math.min(across, down);
+      setScale(most >= 1 || most < least ? 1 : Math.floor(most * 1000) / 1000);
     };
     fit();
     const watch = new ResizeObserver(fit);
     watch.observe(document.documentElement);
+    watch.observe(node);
     if (node.previousElementSibling) watch.observe(node.previousElementSibling);
     window.addEventListener("resize", fit);
     return () => { watch.disconnect(); window.removeEventListener("resize", fit); };
