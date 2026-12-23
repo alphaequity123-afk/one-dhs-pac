@@ -167,8 +167,8 @@ export const SLIDES = {
     const field = 408;
     d.field("Field", box(0, field, STAGE.w, STAGE.h - field), "navy");
     const [first, ...rest] = s.on_screen;
-    d.words("Point 1", { x: X, y: field, w: 480, h: STAGE.h - field }, first, { on: "navy", size: 48, bold: true, valign: "middle", role: "body" });
-    d.words("Reasons", { x: 616, y: field + 32, w: RIGHT - 616, h: STAGE.h - field - 64 }, rest, { on: "navy", size: 34, ruled: true, role: "second" });
+    d.words("Point 1", { x: X, y: field, w: 500, h: STAGE.h - field }, first, { on: "navy", size: 48, bold: true, valign: "middle", role: "body" });
+    d.words("Reasons", { x: 624, y: field + 32, w: RIGHT - 624, h: STAGE.h - field - 64 }, rest, { on: "navy", size: 34, ruled: true, role: "second" });
   },
 
   // ----- Lesson 2 -----

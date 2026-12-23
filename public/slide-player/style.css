@@ -450,7 +450,7 @@ main>.page{max-width:46rem;margin:1.5rem auto 0;box-shadow:var(--lift)}
 .start-body{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.25rem 3rem;padding:1.75rem 2.5rem 2rem}
 .start-words{flex:1 1 24rem;min-width:0}
 .start-words h1{margin:0 0 1rem}
-.start-words .summary{margin:0}
+.start-words .summary{margin:0;text-wrap:pretty}
 .start-begin{flex:none;max-width:100%}
 .start-begin .button-row{margin:.5rem 0 0}
 .resume{padding:1rem 2.5rem;background:var(--p-pale);border-bottom:1px solid var(--p-line)}

@@ -838,6 +838,17 @@ async function columnChecks(address) {
 async function lineChecks(address) {
   const { context, page, problems } = await open();
   await page.goto(address);
+  // The start page's summary: no word is left alone on its last line, at a computer or on a phone.
+  await page.locator(".start-page .summary").evaluate(node => { node.textContent = "Bring equity into your everyday work. Use evidence and people’s experiences to make decisions that improve access."; });
+  for (const width of [1440, 1024, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const last = await page.locator(".start-page .summary").evaluate(node => {
+      const range = document.createRange(), text = node.firstChild, tops = [...text.data.matchAll(/\S+/g)].map(word => { range.setStart(text, word.index); range.setEnd(text, word.index + word[0].length); return Math.round(range.getBoundingClientRect().top); });
+      return tops.filter(top => top === tops.at(-1)).length;
+    });
+    ok(last > 1, `${width}px: the start page's summary leaves no word alone on its last line`);
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
   await begin(page);
   const title = "Closing the Loop: Making Equity Accountable and Measurable";
   const words = [
