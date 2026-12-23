@@ -115,9 +115,19 @@
   .sb-root input[type="radio"]::before { width: .75rem; height: .75rem; }
 }
 .sb-root input[type="file"] { font: inherit; max-width: 100%; }
+/* The browser's own part of a file field is drawn as the builder's other buttons are. */
+.sb-root input[type="file"]::file-selector-button {
+  min-height: 44px; margin: 3px 12px 6px 3px; padding: 8px 20px; border: 1px solid var(--sb-edge); border-radius: 999px; box-shadow: 0 1px 3px rgb(11 42 74 / 24%);
+  background: #fff; color: var(--sb-navy); font: inherit; font-weight: 600; cursor: pointer;
+}
+.sb-root input[type="file"]::file-selector-button:hover { background: var(--sb-blue); }
 .sb-root [aria-invalid="true"] { border-color: var(--sb-warn); border-width: 2px; }
 .sb-help { color: var(--sb-muted); }
 .sb-problem { color: var(--sb-warn); font-weight: 600; }
+/* One line that says what was just done, or what went wrong with it. */
+.sb-notice { margin: 12px 0 0; padding: 12px 16px; border: 1px solid var(--sb-line); border-left: 6px solid var(--sb-navy); border-radius: 6px; background: #fff; box-shadow: 0 4px 16px rgb(0 25 50 / 16%); font-weight: 600; overflow-wrap: anywhere; }
+/* A place on the person's computer: long, with few places to break. */
+.sb-where { padding: 8px 12px; border: 1px solid var(--sb-line); border-radius: 6px; background: var(--sb-soft); overflow-wrap: anywhere; }
 .sb-check { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: center; margin: 0 0 10px; }
 .sb-check input { margin: 0; accent-color: var(--sb-navy); }
 .sb-check :is(.sb-help, .sb-problem) { grid-column: 2; }
@@ -154,8 +164,11 @@
 .sb-dialog .sb-button.is-primary { background: #003865; color: #fff; }
 .sb-dialog .sb-problem { color: #8b1c1c; font-weight: 600; }
 
-/* The course list. */
+/* The course list. What was just done is said at the foot of the window, in sight whichever list the keyboard is in;
+   what the keyboard lands on keeps clear of it. */
 .sb-list { padding: 24px 0 48px; }
+.sb-list .sb-notice { position: sticky; bottom: 12px; z-index: 5; }
+.sb-list :is(button, input, a) { scroll-margin-block-end: 6rem; }
 .sb-starts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 16px; margin: 20px 0; }
 .sb-card { border: 1px solid var(--sb-line); border-top: 4px solid var(--sb-navy); border-radius: 6px; padding: 14px 16px; background: #fff; }
 /* A card that is not a form has the websites' card look: a soft face, a green-gray edge and a little shadow. */

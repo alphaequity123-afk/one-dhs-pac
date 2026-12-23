@@ -9,13 +9,19 @@
  *   ?put=refused       every save is refused, with a reason
  *   ?adding=window     a file is added through the host's own window (here: a small text file stands in)
  *   ?adding=none       no file can be added
+ *   ?leaving=asked     the page's own question is asked before changes that could not be kept are left for the list
  *   ?deleting=asked    a deleted course is gone for good, once the page's own question is answered
+ *   ?list=failed       the list of courses cannot be read the first time it is asked for
+ *   ?opening=window    a course file is opened through the host's own window: closed the first time, then a file that is
+ *                      refused, one with something to know about it, and one that opens
+ *   ?publish=folder    publishing also writes the files into a folder: all of them the first time, not all the next
+ * Every sentence these give back holds markup, as a sentence that quotes a stranger's course can: it is shown as text.
  */
 import { createRoot } from "react-dom/client";
 import { SlideBuilderApp } from "@/components/slide-builder/app";
 import "@/components/slide-builder/slide-builder.css";
 import { WORDS } from "@/lib/slides/builder-words";
-import type { Kept } from "@/lib/slides/host";
+import type { FileOpened, Kept, Opened } from "@/lib/slides/host";
 import { memoryHost, type MemoryOptions } from "@/lib/slides/memory-host";
 import example from "@/tests/fixtures/slides/example.slides.json";
 
@@ -35,6 +41,52 @@ if (adding === "window") {
 if (asked.get("deleting") === "asked") options.deleting = { ask: title => window.confirm(`Delete "${title}" for good?`) };
 
 const host = memoryHost(options);
+
+if (asked.get("leaving") === "asked") host.mayLeave = async () => window.confirm("Leave without the changes?");
+
+if (asked.get("list") === "failed") {
+  const list = host.courses.list;
+  let tried = false;
+  host.courses.list = async () => { if (tried) return list(); tried = true; return { ok: false, problem: "The folder <b>Courses</b> & its files could not be read." }; };
+}
+
+if (asked.get("opening") === "window") {
+  const add = async (notes?: string[]): Promise<FileOpened> => {
+    const kept = await host.courses.list();
+    const made = kept.ok ? await host.courses.start({ start: "copy", id: kept.courses[0].id }) : null;
+    return made?.ok ? { ok: true, course: made.course, ...(notes ? { notes } : {}) } : { ok: false, problems: [] };
+  };
+  const answers: (() => Promise<FileOpened>)[] = [
+    async () => ({ ok: false, canceled: true }),
+    async () => ({ ok: false, problems: ["This course file cannot be opened. It names the file <img src=x onerror=alert(1)> & holds no such file."] }),
+    () => add(["The picture <b>harbor.png</b> did not come with this file."]),
+  ];
+  host.courses.openFile = () => (answers.shift() ?? add)();
+}
+
+if (asked.get("publish") === "folder") {
+  const open = host.open;
+  let times = 0;
+  host.open = async (id): Promise<Opened> => {
+    const opened = await open(id);
+    if (!opened.ok) return opened;
+    const publish = opened.store.publishing.publish;
+    opened.store.publishing.publish = async () => {
+      const done = await publish();
+      if (!done.ok) return done;
+      if (++times > 1) return { ok: false, why: "not-written", problems: ["The disk is full. <b>Free some room</b> & publish again."], version: done.version, versions: done.versions };
+      return {
+        ...done, notes: ["No course file was made: a file named <i>film.mp4</i> cannot go in one."],
+        folder: {
+          where: "C:\\Users\\Someone\\Documents\\Slide Builder\\Published\\An example slide course",
+          files: [{ name: `${done.version.slug}-web.zip`, use: "The web copy <b>opens</b> in a browser." }],
+          open: async () => ({ ok: false, problem: "The folder <b>is gone</b>." }),
+        },
+      };
+    };
+    return opened;
+  };
+}
 // For the check: the host itself, to read what was kept and what was saved.
 Object.assign(window, { plainHost: host });
 createRoot(document.getElementById("root") as HTMLElement).render(<SlideBuilderApp host={host} />);

@@ -2,12 +2,13 @@
 
 /**
  * The owner's slide courses: start a new course, start from a slide script, open a course file, and open, duplicate,
- * delete or restore a course. Each action says what happened in a polite announcement.
+ * delete or restore a course. Each action says what happened, in one line that is shown at the foot of the window and
+ * announced politely.
  *
  * The courses are the host's (lib/slides/host.ts). A page whose server has already read the list hands it over as
  * `initial`; without it the list is asked for once the screen is shown.
  */
-import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import { WORDS } from "@/lib/slides/builder-words";
 import type { ListedCourse, SlideHost, Start } from "@/lib/slides/host";
 import { firstUsable, useFocusKeeper } from "./focus";
@@ -16,15 +17,27 @@ import { PlaceLink } from "./nav";
 export type { ListedCourse } from "@/lib/slides/host";
 
 const when = (iso: string) => new Date(iso).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
+/** A click that acts once: the second click of a double click could land on the row that has moved into this one's place. */
+const once = (act: () => Promise<void>) => (event: MouseEvent) => { if (event.detail < 2) void act(); };
 
-export function CourseList({ host, initial }: { host: SlideHost; initial?: { courses: ListedCourse[]; deleted: ListedCourse[] } }) {
+export function CourseList({ host, initial, notes }: {
+  host: SlideHost; initial?: { courses: ListedCourse[]; deleted: ListedCourse[] };
+  /** What the page around the builder has to say about the courses, shown under the heading. */
+  notes?: ReactNode;
+}) {
   const [courses, setCourses] = useState(initial?.courses ?? []);
   const [deleted, setDeleted] = useState(initial?.deleted ?? []);
   // Whether the list is here: handed over, asked for and answered, or asked for and not answered.
   const [listed, setListed] = useState<"yes" | "asking" | "failed">(initial ? "yes" : "asking");
-  const [message, setMessage] = useState("");
+  // Why the list could not be read, where the host said why.
+  const [unlisted, setUnlisted] = useState("");
+  // What was last said. It is shown as well as announced, unless a box on the screen shows it already.
+  const [message, setMessage] = useState({ text: "", shown: false });
   const [problems, setProblems] = useState<string[]>([]);
+  // The course a file was added as, when there is something to know about the files that came with it.
+  const [added, setAdded] = useState<{ title: string; notes: string[] } | null>(null);
   const [busy, setBusy] = useState(false);
+  const starting = useRef(false);
   const titleId = useId(), scriptId = useId(), fileId = useId(), problemsId = useId();
   const scriptInput = useRef<HTMLInputElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -39,43 +52,38 @@ export function CourseList({ host, initial }: { host: SlideHost; initial?: { cou
   // Whether a deleted course can be brought back here. Where it cannot, no list of deleted courses is shown.
   const restorable = Boolean(host.courses.restore);
 
-  const say = (text: string) => { setMessage(""); window.setTimeout(() => setMessage(text), 30); };
+  // Emptied first, so the same words said twice are announced twice.
+  const say = (text: string, shown = true) => { setMessage({ text: "", shown: false }); window.setTimeout(() => setMessage({ text, shown }), 30); };
+  /** What went wrong with starting a course: in the box under the ways to start one, and announced. */
+  const refuse = (said: string[]) => { setProblems(said); say(said.slice(0, 3).join(" "), false); };
   const refresh = useCallback(async () => {
     const body = await host.courses.list().catch(() => null);
-    if (!body?.ok) return false;
+    if (!body?.ok) { setUnlisted(body?.problem ?? ""); setListed("failed"); return; }
     setCourses(body.courses);
     setDeleted(body.deleted);
-    return true;
+    setListed("yes");
   }, [host]);
-  const ask = useCallback(async () => {
-    setListed("asking");
-    setListed(await refresh() ? "yes" : "failed");
-  }, [refresh]);
+  const ask = useCallback(async () => { setListed("asking"); await refresh(); }, [refresh]);
   useEffect(() => { if (!initial) void ask(); }, [initial, ask]);
 
-  const start = async (body: Start, open = true) => {
+  /** One course is started at a time, however often its button is pressed. */
+  const begin = async (work: () => Promise<void>) => {
+    if (starting.current) return;
+    starting.current = true;
     setBusy(true);
     setProblems([]);
+    setAdded(null);
     say(WORDS.list.working);
-    try {
-      const answer = await host.courses.start(body);
-      if (!answer.ok) {
-        const said = answer.problems.length ? answer.problems : [WORDS.list.failed];
-        setProblems(said);
-        say(said.slice(0, 3).join(" "));
-        return;
-      }
-      if (body.start === "copy") { say(WORDS.list.duplicated(answer.course.title)); await refresh(); return; }
-      const brought = body.start === "script" ? `${WORDS.list.imported(answer.slides ?? 0, answer.sections ?? 0, answer.notes ?? 0)} ` : "";
-      say(`${brought}${WORDS.list.created(answer.course.title)}`);
-      if (open) host.nav.go({ screen: "editor", course: answer.course.id });
-    } catch {
-      setProblems([WORDS.list.failed]);
-      say(WORDS.list.failed);
-    } finally {
-      setBusy(false);
-    }
+    try { await work(); } catch { refuse([WORDS.list.failed]); } finally { starting.current = false; setBusy(false); }
   };
+  const start = (body: Start, open = true) => begin(async () => {
+    const answer = await host.courses.start(body);
+    if (!answer.ok) { refuse(answer.problems.length ? answer.problems : [WORDS.list.failed]); return; }
+    if (body.start === "copy") { say(WORDS.list.duplicated(answer.course.title)); await refresh(); return; }
+    const brought = body.start === "script" ? `${WORDS.list.imported(answer.slides ?? 0, answer.sections ?? 0, answer.notes ?? 0)} ` : "";
+    say(`${brought}${WORDS.list.created(answer.course.title)}`);
+    if (open) host.nav.go({ screen: "editor", course: answer.course.id });
+  });
 
   const createNew = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -83,25 +91,37 @@ export function CourseList({ host, initial }: { host: SlideHost; initial?: { cou
   };
   const fromScript = async () => {
     const files = [...(scriptInput.current?.files ?? [])];
-    if (!files.length) { setProblems([WORDS.uploads.noFile]); say(WORDS.uploads.noFile); return; }
+    if (!files.length) { refuse([WORDS.uploads.noFile]); return; }
     try {
       const lessons = await Promise.all(files.map(async file => JSON.parse(await file.text()) as unknown));
       await start({ start: "script", lessons });
     } catch {
-      setProblems([WORDS.list.scriptUnreadable]);
-      say(WORDS.list.scriptUnreadable);
+      refuse([WORDS.list.scriptUnreadable]);
     }
   };
   const openFile = async () => {
     const file = fileInput.current?.files?.[0];
-    if (!file) { setProblems([WORDS.uploads.noFile]); say(WORDS.uploads.noFile); return; }
+    if (!file) { refuse([WORDS.uploads.noFile]); return; }
     try {
       await start({ start: "file", file: JSON.parse(await file.text()) as unknown });
     } catch {
-      setProblems([WORDS.list.unreadable]);
-      say(WORDS.list.unreadable);
+      refuse([WORDS.list.unreadable]);
     }
   };
+  // Where the host opens a course file itself: it shows the system's own window, reads the file and adds the course.
+  const fileWindow = host.courses.openFile;
+  const openInWindow = (choose: NonNullable<typeof fileWindow>) => begin(async () => {
+    const answer = await choose();
+    if (!answer.ok) {
+      if ("canceled" in answer) say("", false);
+      else refuse(answer.problems.length ? answer.problems : [WORDS.list.failed]);
+      return;
+    }
+    // With something to know about its files, the course is listed here and the person opens it once they have read it.
+    if (answer.notes?.length) { setAdded({ title: answer.course.title, notes: answer.notes }); say([WORDS.list.openFileNotes(answer.course.title), ...answer.notes].join(" "), false); await refresh(); return; }
+    say(WORDS.list.created(answer.course.title));
+    host.nav.go({ screen: "editor", course: answer.course.id });
+  });
   const remove = async (course: ListedCourse) => {
     const done = await host.courses.remove(course.id).catch(() => null);
     // The host asked, and the person kept the course.
@@ -122,6 +142,7 @@ export function CourseList({ host, initial }: { host: SlideHost; initial?: { cou
   return <div id="slide-builder" ref={rootRef} className="sb-root sb-list">
     <h1>{WORDS.list.title}</h1>
     <p>{WORDS.list.lead}</p>
+    {notes}
 
     <div className="sb-starts">
       <form className="sb-card" onSubmit={createNew}>
@@ -143,23 +164,32 @@ export function CourseList({ host, initial }: { host: SlideHost; initial?: { cou
       </div>
       <div className="sb-card">
         <h2>{WORDS.list.openFile}</h2>
-        <div className="sb-field">
-          <label htmlFor={fileId}>{WORDS.list.courseFile}</label>
-          <input id={fileId} ref={fileInput} type="file" accept=".json,application/json" aria-describedby={`${fileId}-help`} />
-          <p className="sb-help" id={`${fileId}-help`}>{WORDS.list.openFileHelp}</p>
-        </div>
-        <button type="button" className="sb-button" onClick={() => { void openFile(); }} aria-disabled={busy || undefined}>{WORDS.list.openFile}</button>
+        {fileWindow ? <>
+          <p className="sb-help" id={`${fileId}-help`}>{WORDS.list.openFileHelpWindow}</p>
+          <button type="button" className="sb-button" data-open-file="" aria-describedby={`${fileId}-help`} onClick={() => { void openInWindow(fileWindow); }} aria-disabled={busy || undefined}>{WORDS.list.openFile}</button>
+        </> : <>
+          <div className="sb-field">
+            <label htmlFor={fileId}>{WORDS.list.courseFile}</label>
+            <input id={fileId} ref={fileInput} type="file" accept=".json,application/json" aria-describedby={`${fileId}-help`} />
+            <p className="sb-help" id={`${fileId}-help`}>{WORDS.list.openFileHelp}</p>
+          </div>
+          <button type="button" className="sb-button" onClick={() => { void openFile(); }} aria-disabled={busy || undefined}>{WORDS.list.openFile}</button>
+        </>}
       </div>
     </div>
 
     {problems.length ? <div className="sb-problems" id={problemsId}>
       <ul>{problems.slice(0, 12).map((problem, index) => <li key={index}>{problem}</li>)}</ul>
     </div> : null}
+    {added ? <div className="sb-problems" data-added-notes="">
+      <p>{WORDS.list.openFileNotes(added.title)}</p>
+      <ul>{added.notes.map((note, index) => <li key={index}>{note}</li>)}</ul>
+    </div> : null}
 
     <h2 data-list-heading="" tabIndex={-1}>{WORDS.list.title}</h2>
     {listed === "asking" ? <p role="status" data-list-status="asking">{WORDS.shell.loading}</p>
       : listed === "failed" ? <div className="sb-problems" data-list-status="failed">
-        <p>{WORDS.shell.listFailed}</p>
+        <p>{WORDS.shell.listFailed}{unlisted ? ` ${unlisted}` : ""}</p>
         <button type="button" className="sb-button" onClick={() => { void ask(); }}>{WORDS.shell.tryAgain}</button>
       </div>
       : !courses.length ? <p>{WORDS.list.empty}</p> : <table className="sb-table" data-course-table>
@@ -175,8 +205,8 @@ export function CourseList({ host, initial }: { host: SlideHost; initial?: { cou
         <td>{when(course.updatedAt)}</td>
         <td>{course.shownVersion ?? WORDS.list.notPublished}</td>
         <td><div className="sb-row">
-          <button type="button" className="sb-button" onClick={() => { void start({ start: "copy", id: course.id }, false); }}>{WORDS.list.duplicate}<span className="sr-only">: {course.title}</span></button>
-          <button type="button" className="sb-button" onClick={() => { void remove(course); }}>{WORDS.list.delete}<span className="sr-only">: {course.title}</span></button>
+          <button type="button" className="sb-button" onClick={once(() => start({ start: "copy", id: course.id }, false))}>{WORDS.list.duplicate}<span className="sr-only">: {course.title}</span></button>
+          <button type="button" className="sb-button" onClick={once(() => remove(course))}>{WORDS.list.delete}<span className="sr-only">: {course.title}</span></button>
         </div></td>
       </tr>)}</tbody>
     </table>}
@@ -187,11 +217,11 @@ export function CourseList({ host, initial }: { host: SlideHost; initial?: { cou
       {!deleted.length ? <p>{WORDS.list.noDeleted}</p> : <ul className="sb-deleted" data-deleted-list>
         {deleted.map(course => <li key={course.id}>
           <span>{course.title}</span>{" "}
-          <button type="button" className="sb-button" data-restore={course.id} onClick={() => { void restore(course); }}>{WORDS.list.restore}<span className="sr-only">: {course.title}</span></button>
+          <button type="button" className="sb-button" data-restore={course.id} onClick={once(() => restore(course))}>{WORDS.list.restore}<span className="sr-only">: {course.title}</span></button>
         </li>)}
       </ul>}
     </> : null}
 
-    <div className="sr-only" aria-live="polite" aria-atomic="true" data-live>{message}</div>
+    <div className={message.shown ? "sb-notice" : "sr-only"} aria-live="polite" aria-atomic="true" data-live>{message.text}</div>
   </div>;
 }

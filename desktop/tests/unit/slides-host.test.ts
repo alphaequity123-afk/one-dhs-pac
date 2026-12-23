@@ -7,7 +7,7 @@ import { fileText, newCourse, openCourse, toFile } from "@/lib/slides/draft";
 import type { OpenWork, SlideStore } from "@/lib/slides/host";
 import type { SlideCourse } from "@/lib/slides/schema";
 import { isSlideFrame } from "../../slides/main/slide-pages";
-import { pieces, said, slideDesktopHost, type DesktopBridge, type DesktopOptions } from "../../slides/renderer/slide-host";
+import { pieces, said, slideDesktopHost, type DesktopBridge, type DesktopOptions, type NotKept } from "../../slides/renderer/slide-host";
 import { CHUNK, SLIDE_FILE, type SlideListed, type SlidePublishedVersion } from "../../slides/shared/bridge";
 import { scratch } from "./help";
 import { joined } from "./slides-joined";
@@ -89,6 +89,16 @@ describe("The list of courses", () => {
     });
     await host.courses.list();
     expect(stand.names()).toEqual(["slideList", "slideList"]);
+  });
+
+  it("tells the page each time the list was asked for, and whether it could be read: what the folder holds may have changed", async () => {
+    const told: boolean[] = [];
+    let fails = false;
+    const host = slideDesktopHost(standIn({ slideList: async () => { if (fails) throw refusedBy("The courses folder cannot be opened."); return { courses: [], deleted: [] }; } }).bridge, { listed: read => { told.push(read); } });
+    await host.courses.list();
+    fails = true;
+    await host.courses.list();
+    expect(told).toEqual([true, false]);
   });
 
   it("a list that cannot be read is said so in plain words, and is never shown as an empty list", async () => {
@@ -527,6 +537,39 @@ describe("Publishing", () => {
     }
   });
 
+  it("says where the version's files were written, what each is for and what to know about them, and shows the folder when asked", async () => {
+    const sentences = ["The picture <b>harbor.png</b> & one more are used twice.", "No course file was made."];
+    const shown: unknown[] = [];
+    let gone = false;
+    const { store } = await openOn({
+      slidePublishNow: async () => ({
+        published: true, version: version(1), versions: [version(1)], renumbered: 0, notes: sentences,
+        folder: { grant: "0123456789abcdef0123456789abcdef", path: "C:\\Users\\Someone\\Documents\\Slide Builder\\Published\\A <course>" },
+        files: [{ kind: "web", name: "a-course-to-publish-web.zip", use: "The web copy.", bytes: 5 }, { kind: "scorm", name: "a-course-to-publish-scorm12.zip", use: "For TrainLink.", bytes: 6 }],
+      }),
+      openFolder: async (grant: string) => { shown.push(grant); if (gone) throw refusedBy("The folder could not be opened."); },
+    });
+    const published = await store.publishing.publish();
+    if (!published.ok || !published.folder) throw new Error("the version was not published into a folder");
+    expect(published.notes).toEqual(sentences);
+    expect(published.folder.where).toBe("C:\\Users\\Someone\\Documents\\Slide Builder\\Published\\A <course>");
+    expect(published.folder.files).toEqual([{ name: "a-course-to-publish-web.zip", use: "The web copy." }, { name: "a-course-to-publish-scorm12.zip", use: "For TrainLink." }]);
+    // Where the folder is, is words to read. The main process is asked to show it by the word it gave for it.
+    expect(await published.folder.open()).toEqual({ ok: true });
+    gone = true;
+    expect(await published.folder.open()).toEqual({ ok: false, problem: "The folder could not be opened." });
+    expect(shown).toEqual(["0123456789abcdef0123456789abcdef", "0123456789abcdef0123456789abcdef"]);
+  });
+
+  it("a version that is kept, whose files could not all be written, is neither called published nor called not published", async () => {
+    const problems = ["This computer's disk is full. Make room on it, then try again."];
+    const { store } = await openOn({ slidePublishNow: async () => ({ published: false, stage: "not-written", problems, version: version(2), versions: [version(2), version(1)] }) });
+    expect(await store.publishing.publish()).toMatchObject({ ok: false, why: "not-written", problems, version: { number: 2 }, versions: [{ number: 2 }, { number: 1 }] });
+    // Without the version it speaks of, it is a failure like any other.
+    const odd = await openOn({ slidePublishNow: async () => ({ published: false, stage: "not-written", problems }) });
+    expect(await odd.store.publishing.publish()).toEqual({ ok: false, why: "failed", problems });
+  });
+
   it("publishes against the course as it was last kept from this window", async () => {
     const { store, course, calls } = await openOn({ slidePut: async () => ({ kept: true, print: "print-2", changed: 6 }), slidePublishNow: async () => ({ published: false, stage: "changed", problems: [] }) });
     await store.put(toFile(course.course));
@@ -582,6 +625,27 @@ describe("Opening a course file", () => {
     const host = slideDesktopHost(stand.bridge);
     expect(await host.openCourseFile("0123456789abcdef0123456789abcdef")).toMatchObject({ ok: true, course: { title: "Opened from the menu" } });
     expect(stand.calls.map(call => call.args)).toEqual([["0123456789abcdef0123456789abcdef"]]);
+  });
+
+  it("hands on what there is to know about the files that came with it", async () => {
+    const notes = ["The picture <b>harbor.png</b> did not come with this file."];
+    for (const [given, handed] of [[notes, notes], [[], undefined], [undefined, undefined], ["none", undefined]] as const) {
+      const host = slideDesktopHost(standIn({ slideOpenFile: async () => ({ opened: true, course: listedAs("abcd1234ef", "Opened from a file"), notes: given }) }).bridge);
+      const opened = await host.courses.openFile!();
+      expect(opened.ok && opened.notes, JSON.stringify(given)).toEqual(handed);
+    }
+  });
+
+  it("the open course is saved as a course file, with its files, by the main process where it can: the page makes no zip", async () => {
+    const answers: unknown[] = [{ saved: true }, { saved: false, why: "canceled" }, { saved: false, why: "failed", problem: "A file this course names is not there: photo.webp." }, { saved: "yes" }];
+    const { store, course, calls } = await openOn({ slideSaveCourseFile: async () => answers.shift() });
+    expect(await store.saveFile!()).toEqual({ saved: true });
+    expect(await store.saveFile!()).toEqual({ saved: false, why: "canceled" });
+    expect(await store.saveFile!()).toEqual({ saved: false, why: "failed", problem: "A file this course names is not there: photo.webp." });
+    expect(await store.saveFile!()).toEqual({ saved: false, why: "failed", problem: "Slide Builder could not finish that. Try again." });
+    expect(calls.map(call => [call.name, ...call.args])).toEqual(Array(4).fill(["slideSaveCourseFile", course.id, "print-1"]));
+    // Where it cannot yet, the course's text is saved through the usual Save window.
+    expect((await openOn({})).store.saveFile).toBeUndefined();
   });
 
   it("a file that is refused is said so with the main process's sentence, as it is", async () => {
@@ -678,10 +742,10 @@ describe("Closing the window with a course open", () => {
   });
 
   it("with changes that cannot be kept, the window stays open and the person is asked; it closes only if they say so", async () => {
-    for (const [keep, choice, closes] of [[async () => false, "stay", 0], [async () => false, "close", 1], [async () => { throw new Error("keeping failed"); }, "stay", 0], [async () => "yes" as unknown as boolean, "stay", 0]] as const) {
+    for (const [keep, choice, closes] of [[async () => false, "stay", 0], [async () => false, "go", 1], [async () => { throw new Error("keeping failed"); }, "stay", 0], [async () => "yes" as unknown as boolean, "stay", 0]] as const) {
       const { page, say, closed, held } = program();
       let asked = 0;
-      const host = slideDesktopHost(page, { askToClose: async () => { asked++; expect(held()).toBe(1); return choice; } });
+      const host = slideDesktopHost(page, { ask: async () => { asked++; expect(held()).toBe(1); return choice; } });
       const open = work(true, keep);
       host.leaving(open);
       say({ type: "closing" });
@@ -700,10 +764,10 @@ describe("Closing the window with a course open", () => {
 
   it("closed a second time while the person is being asked, the window stays open until they have chosen", async () => {
     // The main process waits eight seconds for an answer to each closing, and then closes the window whatever is unkept.
-    for (const [choice, closes] of [["stay", 0], ["close", 1]] as const) {
+    for (const [choice, closes] of [["stay", 0], ["go", 1]] as const) {
       const { page, say, closed, held } = program();
-      let asked = 0, choose: (choice: "stay" | "close") => void = () => undefined;
-      const host = slideDesktopHost(page, { askToClose: () => { asked++; return new Promise(resolve => { choose = resolve; }); } });
+      let asked = 0, choose: (choice: "stay" | "go") => void = () => undefined;
+      const host = slideDesktopHost(page, { ask: () => { asked++; return new Promise(resolve => { choose = resolve; }); } });
       const open = work(true, async () => false);
       host.leaving(open);
       say({ type: "closing" });
@@ -717,10 +781,47 @@ describe("Closing the window with a course open", () => {
       await settled();
       expect([closed(), held(), asked]).toEqual([closes, 3, 1]);
       // The next time the window is closed, everything is asked again from the start.
-      if (choice === "close") continue;
+      if (choice === "go") continue;
       say({ type: "closing" });
       await settled();
       expect([closed(), held(), asked, open.asked]).toEqual([0, 4, 2, 2]);
+    }
+  });
+
+  it("the person can have it tried again: kept this time, the window closes as was asked; if not, they are asked again", async () => {
+    const { page, say, closed, held } = program();
+    const about: NotKept[] = [], choices: ("again" | "stay")[] = ["again", "again", "stay"];
+    let keeps = false;
+    const host = slideDesktopHost(page, { ask: async one => { about.push(one); if (about.length === 2) keeps = true; return choices.shift()!; } });
+    const open = work(true, async () => keeps);
+    host.leaving(open);
+    say({ type: "closing" });
+    await settled();
+    expect([about.length, open.asked, closed()]).toEqual([2, 3, 1]);
+    // The window was held open each time the person was asked.
+    expect(held()).toBe(2);
+    expect(about.map(one => one.going)).toEqual(["close", "close"]);
+  });
+
+  it("the person is told why it could not be kept, and whether a copy of the course as it is now is put aside", async () => {
+    // `holds`: what the main process gives back as the copy put aside. Only the very text handed over counts as the copy.
+    for (const [holds, aside] of [["the latest", true], ["an older one", false], ["nothing", false], ["a failure", false]] as const) {
+      let text = "";
+      const about: NotKept[] = [];
+      const { store, host, course, say, names } = await openOn({
+        slidePut: async () => { throw refusedBy("This computer's disk is full. Make room on it, then try again."); },
+        slideAsidePut: async (_id: string, file: string) => { text = file; },
+        slideAsideGet: async () => { if (holds === "a failure") throw refusedBy("The copy could not be read."); return holds === "the latest" ? text : holds === "an older one" ? "{}" : null; },
+        closeHeld: async () => undefined, closeReady: async () => undefined,
+      }, { ask: async one => { about.push(one); return "stay"; } });
+      const changed = renamed(course.course, "Changed");
+      await store.aside.put(fileText(changed));
+      host.leaving({ unkept: () => true, keep: async () => (await store.put(toFile(changed))).kept });
+      say("closing");
+      await settled();
+      expect(about, holds).toEqual([{ going: "close", why: "This computer's disk is full. Make room on it, then try again.", aside }]);
+      expect(names()).toContain("closeHeld");
+      expect(names()).not.toContain("closeReady");
     }
   });
 
@@ -756,6 +857,55 @@ describe("Closing the window with a course open", () => {
   });
 });
 
+describe("Leaving a course for another screen", () => {
+  const settled = () => new Promise(resolve => setTimeout(resolve, 20));
+
+  it("is let go at once when everything is kept, and is kept first when it is not", async () => {
+    const asked: NotKept[] = [];
+    const host = slideDesktopHost(standIn().bridge, { ask: async one => { asked.push(one); return "stay"; } });
+    expect(await host.leaveCourse()).toBe(true);
+    let kept = 0, unkept = false;
+    host.leaving({ unkept: () => unkept, keep: async () => { kept++; unkept = false; return true; } });
+    expect([await host.leaveCourse(), kept]).toEqual([true, 0]);
+    unkept = true;
+    expect([await host.leaveCourse(), kept]).toEqual([true, 1]);
+    expect(asked).toEqual([]);
+  });
+
+  it("with changes that could not be kept, the person is asked before they are left behind", async () => {
+    for (const [choice, leaves] of [["stay", false], ["go", true]] as const) {
+      const asked: NotKept[] = [];
+      const host = slideDesktopHost(standIn().bridge, { ask: async one => { asked.push(one); return choice; } });
+      let tried = 0;
+      host.leaving({ unkept: () => true, keep: async () => { tried++; return false; } });
+      expect(await host.leaveCourse()).toBe(leaves);
+      expect([tried, asked]).toEqual([1, [{ going: "leave", why: "", aside: false }]]);
+      // The editor's own way out has just tried to keep the course: the person is asked at once.
+      expect(await host.mayLeave()).toBe(leaves);
+      expect([tried, asked.length]).toEqual([1, 2]);
+    }
+    // With nobody to ask, the course stays open.
+    const alone = slideDesktopHost(standIn().bridge);
+    alone.leaving({ unkept: () => true, keep: async () => false });
+    expect([await alone.leaveCourse(), await alone.mayLeave()]).toEqual([false, false]);
+  });
+
+  it("closing the window while the person is being asked keeps it open, and asks nothing more", async () => {
+    let choose: (choice: "stay") => void = () => undefined, asked = 0;
+    const stand = standIn({ closeHeld: async () => undefined, closeReady: async () => undefined });
+    const host = slideDesktopHost(stand.bridge, { ask: () => { asked++; return new Promise(resolve => { choose = resolve; }); } });
+    host.leaving({ unkept: () => true, keep: async () => false });
+    const leaving = host.mayLeave();
+    stand.say("closing");
+    await settled();
+    expect([asked, stand.names()]).toEqual([1, ["closeHeld"]]);
+    choose("stay");
+    expect(await leaving).toBe(false);
+    await settled();
+    expect(stand.names()).toEqual(["closeHeld"]);
+  });
+});
+
 describe("The host as the screens meet it", () => {
   it("shows every screen in one page, and frames the two pages the program serves for a frame", () => {
     const host = slideDesktopHost(standIn().bridge);
@@ -768,8 +918,8 @@ describe("The host as the screens meet it", () => {
 
   it("says where work is kept as a program on this computer says it, and goes by the program's name", () => {
     const host = slideDesktopHost(standIn().bridge);
-    expect(host.words).toEqual({ keptAgain: WORDS.shell.keptAgain, asideBody: WORDS.shell.asideBody, product: "Slide Builder" });
-    expect(JSON.stringify(host.words)).not.toMatch(/server|browser|website/i);
+    expect(host.words).toEqual({ keptAgain: WORDS.shell.keptAgain, asideBody: WORDS.shell.asideBody, newer: WORDS.shell.newer, product: "Slide Builder" });
+    expect(JSON.stringify(host.words)).not.toMatch(/server|browser|website|another window/i);
   });
 
   it("names no application a course is for: that is the course's own to say", () => {

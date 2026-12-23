@@ -5,12 +5,13 @@
  * nothing else does. Publishing keeps the saved course as the next numbered version, which never changes. Each version
  * then offers what the host has for it (lib/slides/host.ts): its web copy and its TrainLink file (SCORM 1.2), as links
  * to download or as files the host saves, and, on the website, "Show in One DSD", which puts it at an address
- * learners open; the owner can stop showing it at any time.
+ * learners open; the owner can stop showing it at any time. Where the host writes a version's files into a folder on
+ * the person's computer as it publishes, the dialog says which files, where they are and what each is for.
  */
 import { useCallback, useEffect, useId, useState } from "react";
 import { WORDS } from "@/lib/slides/builder-words";
 import { PACKAGE_WARNING_BYTES, type CheckItem } from "@/lib/slides/checks";
-import type { PackageKind, Published, PublishedVersion as Version, SlidePublishing } from "@/lib/slides/host";
+import type { PackageKind, Published, PublishedFolder, PublishedVersion as Version, SlidePublishing } from "@/lib/slides/host";
 import { CheckList } from "./check";
 import { Dialog } from "./fields";
 import type { Saving } from "./saver";
@@ -29,6 +30,9 @@ export function PublishDialog({ open, onClose, publishing, items, measuring, byt
   onGo: (item: CheckItem) => void; announce: (text: string) => void;
 }) {
   const [versions, setVersions] = useState<Version[] | null>(null);
+  const [unread, setUnread] = useState(false);
+  // Where the version published just now was written, and anything to know about its files.
+  const [written, setWritten] = useState<{ number: number; folder?: PublishedFolder; notes: string[] } | null>(null);
   const [shown, setShown] = useState<number | null>(null);
   const [busy, setBusy] = useState<"saving" | "publishing" | null>(null);
   const [message, setMessage] = useState("");
@@ -41,15 +45,17 @@ export function PublishDialog({ open, onClose, publishing, items, measuring, byt
       const body = await publishing.versions();
       setVersions(body.versions);
       setShown(body.shown);
-    } catch { setVersions([]); }
+      setUnread(false);
+    } catch { setVersions(null); setUnread(true); }
   }, [publishing]);
-  useEffect(() => { if (open) { setMessage(""); setProblems([]); void load(); } }, [open, load]);
+  useEffect(() => { if (open) { setMessage(""); setProblems([]); setWritten(null); void load(); } }, [open, load]);
 
   const say = (text: string) => { setMessage(text); announce(text); };
 
   const publish = async () => {
     if (busy || stops.length || measuring) return;
     setProblems([]);
+    setWritten(null);
     setBusy("saving");
     const saving = await saveFirst();
     if (!("kept" in saving)) { setBusy(null); say(saving.problem); return; }
@@ -57,12 +63,26 @@ export function PublishDialog({ open, onClose, publishing, items, measuring, byt
     try {
       let body: Published;
       try { body = await publishing.publish(); } catch { body = { ok: false, why: "failed", problems: [] }; }
-      if (!body.ok) { setProblems(body.problems); say(body.why === "not-kept" ? P.notSaved : P.failed); return; }
+      if (!body.ok) {
+        setProblems(body.problems);
+        if (body.why === "not-written") { setVersions(body.versions); setUnread(false); say(P.notWritten(body.version.number)); return; }
+        say(body.why === "not-kept" ? P.notSaved : P.failed);
+        return;
+      }
       setVersions(body.versions);
+      setUnread(false);
+      if (body.folder || body.notes?.length) setWritten({ number: body.version.number, folder: body.folder, notes: body.notes ?? [] });
       say(body.renumbered ? `${P.published(body.version.number)} ${P.renumbered(body.renumbered)}` : P.published(body.version.number));
     } finally {
       setBusy(null);
     }
+  };
+
+  const openFolder = async (folder: PublishedFolder) => {
+    try {
+      const done = await folder.open();
+      if (!done.ok) say(done.problem);
+    } catch { say(P.folderNotOpened); }
   };
 
   const showing = publishing.showing;
@@ -103,7 +123,16 @@ export function PublishDialog({ open, onClose, publishing, items, measuring, byt
       <p className="sb-help">{P.checkLead}</p>
       <p id={statusId} role="status" data-publish-status>{busy === "saving" ? P.saving : busy === "publishing" ? P.publishing
         : message || (measuring ? WORDS.check.measuring : stops.length ? P.blocked(stops.length) : `${P.ready} ${P.advice(items.length)}`)}</p>
-      {problems.length ? <ul className="sb-problem">{problems.map(problem => <li key={problem}>{problem}</li>)}</ul> : null}
+      {problems.length ? <ul className="sb-problem">{problems.map((problem, index) => <li key={index}>{problem}</li>)}</ul> : null}
+      {written ? <div className="sb-written" data-published-folder="">
+        {written.folder ? <>
+          <p>{P.folder(written.number)}</p>
+          <p className="sb-where">{written.folder.where}</p>
+          <ul className="sb-plain-list">{written.folder.files.map((file, index) => <li key={index}><strong>{file.name}</strong> {file.use}</li>)}</ul>
+        </> : null}
+        {written.notes.map((note, index) => <p key={index}>{note}</p>)}
+        {written.folder ? <div className="sb-row"><button type="button" className="sb-button" data-open-folder="" onClick={() => { void openFolder(written.folder!); }}>{P.openFolder}</button></div> : null}
+      </div> : null}
       {!measuring ? <CheckList items={items} onGo={item => { onClose(); onGo(item); }} adviceOpen={false} /> : null}
       {bytes > PACKAGE_WARNING_BYTES ? <p className="sb-warning" data-size-warning>{P.large(Math.round(bytes / 1e6))}</p> : null}
       <div className="sb-row">
@@ -116,7 +145,7 @@ export function PublishDialog({ open, onClose, publishing, items, measuring, byt
       {showing ? <p>{shownVersion ? P.showing(shownVersion.number) : P.notShowing}</p> : null}
       {showing && shownVersion ? <p>{P.address}: <a href={showing.address(shownVersion.slug)} data-shown-link>{showing.address(shownVersion.slug)}</a></p> : null}
       {showing && shownVersion ? <div className="sb-row"><button type="button" className="sb-button" data-stop-showing onClick={() => { void showVersion(null); }}>{P.stopShowing}</button></div> : null}
-      {versions && !versions.length ? <p>{P.none}</p> : null}
+      {unread ? <p className="sb-problem">{P.versionsFailed}</p> : versions && !versions.length ? <p>{P.none}</p> : null}
       {versions?.length ? <>
         {packages ? <p className="sb-help">{P.downloadHelp}</p> : null}
         <ol className="sb-plain-list sb-versions" aria-labelledby={versionsId} reversed>

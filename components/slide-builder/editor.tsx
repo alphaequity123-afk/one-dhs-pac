@@ -150,7 +150,7 @@ export function SlideEditor({ host, store }: { host: SlideHost; store: SlideStor
 
   // The saver is made once for this editor. It reads the course as it is now, so a save sends the latest.
   const saverRef = useRef<Saver | null>(null);
-  saverRef.current ??= createSaver({ store, course: () => historyRef.current.course, show: setSaveView, announce, keptAgain: host.words?.keptAgain });
+  saverRef.current ??= createSaver({ store, course: () => historyRef.current.course, show: setSaveView, announce, keptAgain: host.words?.keptAgain, newerBody: host.words?.newer?.body });
   const saver = saverRef.current;
 
   // The course as the store has it is the one opened. Told once mounted, so a second render in development (which
@@ -187,16 +187,28 @@ export function SlideEditor({ host, store }: { host: SlideHost; store: SlideStor
   // Files
 
   const fileInput = useRef<HTMLInputElement>(null);
+  // What became of saving or opening a file: one line under the tools, until the course changes or a file is tried again.
+  const [notice, setNotice] = useState("");
+  useEffect(() => { setNotice(""); }, [course]);
+  const tell = (text: string) => { setNotice(text); announce(text); };
   const download = async () => {
-    const saved = await host.save(`${course.slug}.slides.json`, "application/json", () => fileText(course));
-    if (!saved.saved && saved.why === "failed") announce(WORDS.editor.notDownloaded(saved.problem));
+    setNotice("");
+    // A host that saves the course with its files saves it as it is kept, so what is not kept yet is kept first.
+    const first = store.saveFile ? await saver.saveFirst() : null;
+    if (first && !("kept" in first)) { tell(WORDS.editor.notDownloaded(first.problem)); return; }
+    const saved = await (store.saveFile ? store.saveFile() : host.save(`${course.slug}.slides.json`, "application/json", () => fileText(course)));
+    if (!saved.saved && saved.why === "failed") tell(WORDS.editor.notDownloaded(saved.problem));
+    else if (saved.saved && store.saveFile) tell(WORDS.editor.downloaded);
   };
+  // Where the host opens a course file itself it adds a new course, from the list of courses: nothing here replaces this one.
+  const opensHere = !host.courses.openFile;
   const openFile = async (file: File | undefined) => {
     if (!file) return;
+    setNotice("");
     let value: unknown;
-    try { value = JSON.parse(await file.text()); } catch { announce(WORDS.list.unreadable); return; }
+    try { value = JSON.parse(await file.text()); } catch { tell(WORDS.list.unreadable); return; }
     const opened = openCourse(value);
-    if (!opened.ok) { announce(`${WORDS.list.unreadable} ${opened.problems.slice(0, 3).join(" ")}`); return; }
+    if (!opened.ok) { tell(`${WORDS.list.unreadable} ${opened.problems.slice(0, 3).join(" ")}`); return; }
     const problem = change({ do: "replace-course", course: { ...opened.course, id: course.id } });
     if (!problem) { openSlide(allSlides(opened.course)[0].id); announce(WORDS.editor.opened); }
   };
@@ -275,8 +287,13 @@ export function SlideEditor({ host, store }: { host: SlideHost; store: SlideStor
     announce(WORDS.preview.saving);
     const result = await saver.saveFirst();
     if ("kept" in result) return true;
-    announce(result.problem);
+    tell(result.problem);
     return false;
+  };
+  /** One more try at keeping any changes before the list. The host asks the person when that fails, where it can. */
+  const beforeList = async () => {
+    await saver.flush();
+    return !saver.unkept() || !host.mayLeave || host.mayLeave();
   };
 
   const saveState = saveView.state;
@@ -284,10 +301,10 @@ export function SlideEditor({ host, store }: { host: SlideHost; store: SlideStor
 
   return <AnnounceContext.Provider value={announce}><div id="slide-builder" ref={rootRef} className="sb-root sb-editor" onKeyDown={onKeyDown}>
     <div className="sb-topbar">
-      <p className="sb-back"><PlaceLink host={host} place={{ screen: "list" }} before={async () => { await saver.flush(); return true; }}>{WORDS.editor.backToList}</PlaceLink></p>
+      <p className="sb-back"><PlaceLink host={host} place={{ screen: "list" }} before={beforeList}>{WORDS.editor.backToList}</PlaceLink></p>
       <h1 className="sb-course-title"><span className="sr-only">{WORDS.editor.courseLabel}: </span>{course.title}</h1>
       <p className={`sb-save is-${saveState}`} data-save={saveState}>{saveWords(saveView)}</p>
-      <div className="sb-tools" role="group" aria-label={WORDS.product}>
+      <div className="sb-tools" role="group" aria-label={host.words?.product ?? WORDS.product}>
         <button type="button" className="sb-button" onClick={undoNow} aria-disabled={!nextUndo || undefined} title={nextUndo}>{WORDS.editor.undo}</button>
         <button type="button" className="sb-button" onClick={redoNow} aria-disabled={!nextRedo || undefined} title={nextRedo}>{WORDS.editor.redo}</button>
         <PlaceLink host={host} place={{ screen: "preview", course: store.id, slide: slide.id }} before={keepBeforePreview} className="sb-button" data-preview-link="">{WORDS.preview.open}</PlaceLink>
@@ -298,11 +315,14 @@ export function SlideEditor({ host, store }: { host: SlideHost; store: SlideStor
           }}>{WORDS.check.open}</button>
         <button type="button" className="sb-button is-primary" aria-haspopup="dialog" data-publish-open onClick={() => { measure(); setPublishOpen(true); }}>{WORDS.publish.open}</button>
         <button type="button" className="sb-button" onClick={() => { void download(); }}>{WORDS.editor.download}</button>
-        <button type="button" className="sb-button" onClick={() => fileInput.current?.click()}>{WORDS.editor.openFile}</button>
-        <input ref={fileInput} type="file" accept=".json,application/json" className="sr-only" tabIndex={-1} aria-hidden="true"
-          onChange={event => { void openFile(event.target.files?.[0]); event.target.value = ""; }} />
+        {opensHere ? <>
+          <button type="button" className="sb-button" onClick={() => fileInput.current?.click()}>{WORDS.editor.openFile}</button>
+          <input ref={fileInput} type="file" accept=".json,application/json" className="sr-only" tabIndex={-1} aria-hidden="true"
+            onChange={event => { void openFile(event.target.files?.[0]); event.target.value = ""; }} />
+        </> : null}
       </div>
     </div>
+    {notice ? <p className="sb-notice" data-editor-notice="">{notice}</p> : null}
 
     {checkOpen ? <CheckPanel items={checks} measuring={measuring} onGo={goTo} onAgain={measure}
       onClose={() => { setCheckOpen(false); window.setTimeout(() => document.querySelector<HTMLElement>("[data-check-open]")?.focus(), 30); }} /> : null}
@@ -338,8 +358,8 @@ export function SlideEditor({ host, store }: { host: SlideHost; store: SlideStor
     <PublishDialog open={publishOpen} onClose={() => setPublishOpen(false)} publishing={store.publishing} items={checks} measuring={measuring}
       bytes={packageBytes(course)} saveFirst={saver.saveFirst} onGo={goTo} announce={announce} />
 
-    <Dialog open={saveState === "conflict"} title={WORDS.editor.conflict.title} onClose={() => { /* a choice is needed */ }} describedBy="sb-conflict-body">
-      <p id="sb-conflict-body">{WORDS.editor.conflict.body}</p>
+    <Dialog open={saveState === "conflict"} title={(host.words?.newer ?? WORDS.editor.conflict).title} onClose={() => { /* a choice is needed */ }} describedBy="sb-conflict-body">
+      <p id="sb-conflict-body">{(host.words?.newer ?? WORDS.editor.conflict).body}</p>
       <div className="sb-row">
         <button type="button" className="sb-button is-primary" onClick={() => { void openNewer(); }}>{WORDS.editor.conflict.newer}</button>
         <button type="button" className="sb-button" onClick={() => { void saver.keepThis(); }}>{WORDS.editor.conflict.keep}</button>

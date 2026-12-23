@@ -11,9 +11,10 @@
  * - the desktop application's, written against a folder on the person's disk through its bridge.
  *
  * Rules every host keeps, and every call here is shaped for:
- * - No call takes or gives a place on disk. A file of the person's own is chosen in the system's own window, run by
- *   the host (`media.adding: "window"`), or handed over as the file a page's own field chose. A file is saved through
- *   `save`, where the host asks the person where it goes.
+ * - No call takes a place on disk, and none gives one but as words for the person to read (`PublishedFolder.where`).
+ *   A file of the person's own is chosen in the system's own window, run by the host (`media.adding: "window"`), or
+ *   handed over as the file a page's own field chose. A file is saved through `save`, where the host asks the person
+ *   where it goes.
  * - A large file never has to pass whole through the page: a recording is played and a picture drawn from an address
  *   (`media.address`), a file from the page is a Blob the host reads in pieces, and what `save` writes may be a list
  *   of pieces.
@@ -83,8 +84,11 @@ export type Done = { ok: true } | { ok: false; problem: string };
 /** "canceled": the host asked the person first, and they said no. */
 export type Removed = Done | { ok: false; canceled: true };
 
-/** A course file opened as a new course; why it was not, in plain sentences; or that the person chose no file. */
-export type FileOpened = { ok: true; course: ListedCourse } | { ok: false; problems: string[] } | { ok: false; canceled: true };
+/**
+ * A course file opened as a new course, with anything the person should know about it (`notes`); why it was not, in
+ * plain sentences; or that the person chose no file.
+ */
+export type FileOpened = { ok: true; course: ListedCourse; notes?: string[] } | { ok: false; problems: string[] } | { ok: false; canceled: true };
 
 export type SlideCourses = {
   list(): Promise<Listed>;
@@ -141,6 +145,11 @@ export type SlideStore = {
   put(file: SlideCourseFile, how?: { over: true }): Promise<Kept>;
   /** The newer copy, after `put` answered "newer". */
   newer?(): Promise<{ ok: true; file: string } | { ok: false; problem: string }>;
+  /**
+   * Saves the course as it is kept now, with the files added to it, as one file where the person chooses. A host
+   * without this is given the course's text to save (`SlideHost.save`), which holds no pictures or recordings.
+   */
+  saveFile?(): Promise<Saved>;
   aside: SlideAside;
   media: SlideMedia;
   publishing: SlidePublishing;
@@ -188,10 +197,25 @@ export type SlideMedia = {
 
 export type PublishedVersion = { number: number; createdAt: string; title: string; slug: string; slides: number };
 
-/** "not-kept": the course has changes that are not kept yet. `problems` are plain sentences, when there are any. */
+/** Where a host on the person's own computer wrote a version's files when it was published. */
+export type PublishedFolder = {
+  /** Where the folder is, for the person to read. */
+  where: string;
+  /** Each file by its name, with a sentence that says what it is for. */
+  files: { name: string; use: string }[];
+  /** Shows the folder in the system's own file window. */
+  open(): Promise<Done>;
+};
+
+/**
+ * What publishing came to. `problems` and `notes` are plain sentences, when there are any.
+ * - "not-kept": the course has changes that are not kept yet.
+ * - "not-written": the version is kept, and its files could not all be written into the folder.
+ */
 export type Published =
-  | { ok: true; version: PublishedVersion; versions: PublishedVersion[]; renumbered: number }
-  | { ok: false; why: "not-kept" | "failed"; problems: string[] };
+  | { ok: true; version: PublishedVersion; versions: PublishedVersion[]; renumbered: number; folder?: PublishedFolder; notes?: string[] }
+  | { ok: false; why: "not-kept" | "failed"; problems: string[] }
+  | { ok: false; why: "not-written"; problems: string[]; version: PublishedVersion; versions: PublishedVersion[] };
 
 /** A version's two packages: the web copy, and the SCORM 1.2 file for a learning system. */
 export type PackageKind = "web" | "scorm12";
@@ -268,6 +292,8 @@ export type HostWords = {
   asideBody?: string;
   /** What the builder is called: at the top of the list, and in the page's title. */
   product?: string;
+  /** Said when newer work on the open course was kept from somewhere else, and the person chooses which copy to keep. */
+  newer?: { title: string; body: string };
 };
 
 export type SlideHost = {
@@ -284,4 +310,10 @@ export type SlideHost = {
   save(name: string, type: string, data: () => FileData): Promise<Saved>;
   /** Called while a course is open. Answers how to stop. */
   leaving(work: OpenWork): () => void;
+  /**
+   * Asked when the person leaves the open course for another screen with changes that could not be kept, after the
+   * editor has tried to keep them: true to leave them behind. A host with an address for each screen leaves this out:
+   * there, the browser asks as the page goes away.
+   */
+  mayLeave?(): Promise<boolean>;
 };
