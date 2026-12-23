@@ -368,7 +368,7 @@ async function practiceChecks(address) {
     same(await page.locator(".o-question select").evaluateAll(nodes => nodes.map(node => node.value)), ["q8groupst1", "q8groupgp1", "q8groupst1"], `${view}: sort: every statement shows its group`);
     await tabTo(page, page, f => f.id === "next", "Next");
     await page.keyboard.press("Enter");
-    await page.locator('.stage[data-slide="slideclip1"]').waitFor();
+    await page.locator(`.stage[data-slide="${slides[at("slidesort1") + 1].id}"]`).waitFor();
     same(await page.evaluate(() => window.__pointer), pointer, `${view}: practice used no pointer`);
 
     // Nothing scored, shown or kept.
@@ -379,6 +379,84 @@ async function practiceChecks(address) {
     same(problems, [], `${view}: practice: no errors`);
     await context.close();
   }
+}
+
+/**
+ * What the designs and the shapes draw, measured on the stage: a photograph across the slide or down one side of it,
+ * a ruled list whose rows share the height, and lines, marks and arrows. In reading view a drawing is its description.
+ */
+async function drawingChecks(address) {
+  const { context, page, problems } = await open();
+  await page.goto(address);
+  await begin(page);
+  const near = (a, b) => Math.abs(a - b) < 1.5;
+  /** Where things sit on the stage, in slide units. */
+  const places = selectors => page.locator(".stage").evaluate((stage, wanted) => {
+    const at = stage.getBoundingClientRect(), unit = at.width / 1280;
+    return wanted.map(selector => [...stage.querySelectorAll(selector)].map(node => {
+      const box = node.getBoundingClientRect();
+      return { x: (box.x - at.x) / unit, y: (box.y - at.y) / unit, w: box.width / unit, h: box.height / unit };
+    }));
+  }, selectors);
+  const style = (selector, name, part) => page.locator(selector).first().evaluate((node, [name, part]) => getComputedStyle(node, part).getPropertyValue(name), [name, part]);
+  const NAVY = "rgb(0, 56, 101)", LIME = "rgb(120, 190, 32)", GREEN = "rgb(59, 104, 18)";
+
+  await goTo(page, "slideopen1");
+  let [[photo], [title]] = await places([".o-picture", ".o-title"]);
+  ok(near(photo.x, 0) && near(photo.y, 0) && near(photo.w, 1280), "an opening photograph is as wide as the slide");
+  ok(title.y >= photo.y + photo.h, "the title sits under the opening photograph, never over it");
+  same([await style(".stage", "background-color"), await style(".o-title", "background-color", "::after")], [NAVY, LIME], "an opening slide is navy, with a lime rule under its title");
+  await noViolations(page, "slide view: opening photograph");
+  await snap(page, "drawing-opener");
+
+  await goTo(page, "slidephot1");
+  [[photo], [title]] = await places([".o-picture", ".o-title"]);
+  ok(near(photo.y, 0) && near(photo.h, 720) && near(photo.x + photo.w, 1280), "a photograph beside words is as tall as the slide");
+  ok(near(title.x + title.w, photo.x), "the title bar stops where the photograph starts");
+  const [rows, [words]] = await places([".is-ruled li", ".o-text"]);
+  ok(rows.length === 3 && near(rows[0].y, words.y) && near(rows[2].y + rows[2].h, words.y + words.h), "a ruled list fills the height of its box");
+  same([await style(".is-ruled li", "border-top-width"), await style(".is-ruled li + li", "border-top-style"), await style(".is-ruled li", "background-color", "::before")], ["0px", "solid", GREEN], "a ruled list has a line between its rows, none above the first, and a green mark on each");
+  await noViolations(page, "slide view: words beside a photograph");
+  await snap(page, "drawing-photograph");
+
+  await goTo(page, "slidedraw1");
+  const [[mark], [between], [upright], [arrow], numbered, [list]] = await places(["[data-object=d13mark001]", "[data-object=d13line001]", "[data-object=d13upright]", "[data-object=d13arrow01]", "[data-object=d13rows001] li", "[data-object=d13rows001]"]);
+  ok(near(mark.w, 48) && near(mark.h, 48) && near(between.h, 2) && near(upright.w, 2) && near(upright.h, 464), "marks and lines are drawn at the size they are given");
+  same([await style("[data-object=d13mark001]", "border-top-style"), await style("[data-object=d13mark003]", "border-top-style")], ["solid", "dashed"], "a step still to come has a dashed outline");
+  // A browser leaves the angle out when the dashes run downwards, its usual direction.
+  const dashes = [await style("[data-object=d13line002]", "background-image"), await style("[data-object=d13upright]", "background-image")];
+  ok(dashes[0].startsWith("repeating-linear-gradient(90deg") && /^repeating-linear-gradient\((180deg|rgb)/.test(dashes[1]), `a dashed line runs along its own length (${dashes.map(value => value.slice(0, 40)).join(" / ")})`);
+  const middle = await page.locator("[data-object=d13mark002]").evaluate(node => { const box = node.getBoundingClientRect(), words = document.createRange(); words.selectNodeContents(node); const text = words.getBoundingClientRect(); return [text.x + text.width / 2 - box.x - box.width / 2, text.y + text.height / 2 - box.y - box.height / 2]; });
+  ok(middle.every(off => Math.abs(off) < 3), `a mark's words sit in its middle (${middle.map(Math.round)})`);
+  same([await style("[data-object=d13arrow01]", "clip-path"), await style("[data-object=d13arrow01]", "clip-path", "::after")], ["none", "polygon(0px 0px, 100% 0px, 50% 100%)"], "an arrow with a thickness is a thin shaft with a head, pointing the way it is told");
+  ok(near(arrow.w, 48), "an arrow keeps its box");
+  same(await page.locator("[data-object=d13rows001] ol").getAttribute("start"), "2", "a numbered list says the number it starts at");
+  ok(numbered.length === 2 && near(numbered[0].y, list.y) && near(numbered[1].y + numbered[1].h, list.y + list.h), "numbered rows fill the height of their box");
+  ok(await page.locator("[data-object=d13path001] .shape-words").evaluate(node => getComputedStyle(node).display) === "none", "on the slide a drawing's description is not shown beside it");
+  same(await page.locator("[data-object=d13path001]").evaluate(node => [node.getAttribute("role"), node.getAttribute("aria-label").startsWith("Three steps in a row.")]), ["img", true], "a drawing says what it shows to a screen reader");
+  await noViolations(page, "slide view: drawing");
+  await snap(page, "drawing-shapes");
+
+  // A practice slide says so in its title bar, for the eye; the question says the same words for everyone.
+  await goTo(page, "slidechoo1");
+  const [[tag], [bar]] = await places([".practice-tag", ".o-title"]);
+  same([await page.locator(".practice-tag").innerText(), await page.locator(".practice-tag").getAttribute("aria-hidden")], ["Optional practice", "true"], "a practice slide is labelled in its title bar");
+  ok(tag.y >= bar.y && tag.y + tag.h <= bar.y + bar.h, "the label stays inside the title bar");
+  ok(await page.locator(".o-title").evaluate((node, left) => { const words = document.createRange(); words.selectNodeContents(node); return words.getBoundingClientRect().right <= left; }, await page.locator(".practice-tag").evaluate(node => node.getBoundingClientRect().left)), "the title keeps clear of the label");
+
+  // The same drawing as words, where the slide is read as a column.
+  await context.close();
+  const narrow = await open({ viewport: { width: 390, height: 844 } });
+  await narrow.page.goto(address);
+  await begin(narrow.page);
+  await goTo(narrow.page, "slidedraw1");
+  same(await narrow.page.locator("[data-object=d13path001]").innerText(), "Three steps in a row. Step 1 is done, step 2 is under way, and step 3 is still to come.", "in reading view a drawing is its description, in words");
+  same(await narrow.page.locator(".stage [data-object]").evaluateAll(nodes => nodes.filter(node => getComputedStyle(node).display !== "none").map(node => node.dataset.object)), ["d13title01", "d13path001", "d13rows001", "d13figure1"], "in reading view a drawing's lines and marks are left out");
+  await noViolations(narrow.page, "reading view: drawing");
+  await goTo(narrow.page, "slidechoo1");
+  ok(await narrow.page.locator(".practice-tag").isHidden(), "in reading view the question alone carries the practice label");
+  same([...problems, ...narrow.problems], [], "drawing: no errors");
+  await narrow.context.close();
 }
 
 /** Narration: no sound until the learner chooses it; captions under the slide; timed objects follow the sentences. */
@@ -504,6 +582,7 @@ try {
   await textSizeCheck(`${http}/web/index.html`);
   await accessibilityChecks(`${http}/web/index.html`);
   await practiceChecks(`${http}/web/index.html`);
+  await drawingChecks(`${http}/web/index.html`);
   await narrationChecks("file", `${fileUrl}/web/index.html`);
   await narrationChecks("http", `${http}/web/index.html`);
   await webSavingCheck(`${http}/web/index.html`);

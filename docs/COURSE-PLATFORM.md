@@ -509,7 +509,7 @@ type Choice = { id: Id; text: string; fits?: true; feedback: string };
 
 **How a question looks.**
 
-- The Practice design labels the slide "Practice (optional)".
+- The Practice design labels the slide "Optional practice".
 - A choose question is a native radio group or checkbox group inside a `fieldset`, with the prompt as its `legend`.
 - Sort items each have a labelled select of groups ("Put in group"). Dragging is not part of the first release.
 

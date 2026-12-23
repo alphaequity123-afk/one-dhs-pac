@@ -14,6 +14,8 @@ const STAGE_UNITS = { width: 1280, height: 720 };
 const STAGE_MAX = 1920;
 /** Below this width the slide's smallest text would be under 16 pixels, so the slide is read as a column. */
 const READING_BELOW = 854;
+/** A shape under this many units across or high is a mark: its words sit in its middle, with no room kept around them. */
+const SMALL_SHAPE = 96;
 const SETTINGS_KEY = 'slide-player:settings';
 const DEFAULT_SETTINGS: PlayerSettings = { textSize: 100, reading: 'auto', narrateEach: true, captions: true, captionSize: 'normal', reduceMotion: false };
 
@@ -97,6 +99,24 @@ function drawParagraphs(paragraphs: readonly Paragraph[], context: DrawContext, 
   return nodes;
 }
 
+/**
+ * A ruled list's rows: each row's words become one piece, so the row can set them in its middle beside its mark, and
+ * each list says how many rows it has, so every row of the text gets the same share of the box's height.
+ */
+function ruleRows(node: HTMLElement): void {
+  const wrap = (row: Element) => {
+    const words = make('span', { class: 'row-words' });
+    words.append(...row.childNodes);
+    row.append(words);
+  };
+  for (const child of [...node.children] as HTMLElement[]) {
+    if (child.tagName === 'UL' || child.tagName === 'OL') {
+      child.style.setProperty('--rows', String(child.children.length));
+      [...child.children].forEach(wrap);
+    } else if (child.tagName !== 'BLOCKQUOTE') wrap(child);
+  }
+}
+
 function mediaAlt(object: { alt?: string; decorative?: true }, item: LearnerMedia | undefined, look: ObjectLook | undefined): string {
   if (object.decorative) return '';
   return look?.alt ?? object.alt ?? item?.alt ?? '';
@@ -111,10 +131,17 @@ function fillObject(node: HTMLElement, object: SlideObject, context: DrawContext
       return;
     case 'text':
       node.replaceChildren(...drawParagraphs(look?.paragraphs ?? object.paragraphs, context, level));
+      // A numbered list that goes on from the slide before starts at its own number, in both views.
+      if (object.start && object.start > 1) {
+        const first = node.querySelector('ol');
+        if (first) { first.setAttribute('start', String(object.start)); first.style.setProperty('--start', String(object.start)); }
+      }
+      if (object.ruled) ruleRows(node);
       return;
     case 'shape': {
       const paragraphs = look?.paragraphs ?? object.paragraphs;
-      node.replaceChildren(...(paragraphs ? drawParagraphs(paragraphs, context, level) : []));
+      // A drawing with a description shows that description as words in reading view, where the drawing is not drawn.
+      node.replaceChildren(...(paragraphs ? drawParagraphs(paragraphs, context, level) : object.description ? [make('span', { class: 'shape-words' }, object.description)] : []));
       return;
     }
     case 'picture': {
@@ -224,14 +251,28 @@ function drawObject(object: SlideObject, context: DrawContext, level: number, or
       node = make('h1', { class: 'o o-title', tabindex: '-1', id: 'slide-title' });
       break;
     case 'text':
-      node = make('div', { class: `o o-text${typeof object.size === 'string' ? ` size-${object.size}` : ''}${object.align === 'center' ? ' align-center' : ''}` });
+      node = make('div', { class: `o o-text${typeof object.size === 'string' ? ` size-${object.size}` : ''}${object.align === 'center' ? ' align-center' : ''}${object.ruled ? ' is-ruled' : ''}` });
       if (typeof object.size === 'number') node.style.setProperty('--size', String(object.size));
       break;
     case 'shape': {
       const described = !object.paragraphs && object.description;
-      node = make('div', { class: `o o-shape shape-${object.shape}`, role: described ? 'img' : undefined, 'aria-label': described ? object.description : undefined });
+      // A small shape (a number mark, a dot) holds its words in its middle; a line knows which way it runs.
+      const small = Math.min(object.box.w, object.box.h) < SMALL_SHAPE;
+      const classes = [
+        `o o-shape shape-${object.shape}`,
+        typeof object.size === 'string' ? `size-${object.size}` : '',
+        small ? 'is-small' : '',
+        object.align === 'center' || (small && object.align !== 'start') ? 'align-center' : '',
+        object.dashed ? 'is-dashed' : '',
+        object.stroke && object.shape === 'arrow' ? 'is-thin' : '',
+        object.shape === 'arrow' && object.direction ? `to-${object.direction}` : '',
+        object.shape === 'line' && object.box.h > object.box.w ? 'is-upright' : '',
+      ].filter(Boolean).join(' ');
+      node = make('div', { class: classes, role: described ? 'img' : undefined, 'aria-label': described ? object.description : undefined });
       if (object.fill) { node.style.setProperty('--fill', `var(--sw-${object.fill})`); node.style.setProperty('--on-fill', `var(--sw-${object.fill}-text)`); }
       if (object.outline) node.style.setProperty('--shape-outline', `var(--sw-${object.outline})`);
+      if (object.stroke) node.style.setProperty('--stroke', String(object.stroke));
+      if (typeof object.size === 'number') node.style.setProperty('--size', String(object.size));
       break;
     }
     case 'picture':
@@ -344,8 +385,14 @@ function drawSlide(container: HTMLElement, slide: LearnerSlide, options: DrawOpt
   for (const panel of slide.panels) for (const object of panel.objects) panelOf.set(object.id, panel);
 
   for (const object of slide.objects) if (!order.has(object.id)) stage.append(decorative(drawObject(object, context, 2)));
-  if (!slide.objects.some(object => object.kind === 'title' && order.has(object.id))) {
-    stage.append(make('h1', { class: 'o o-title is-unseen', tabindex: '-1', id: 'slide-title' }, slide.title));
+  const title = slide.objects.find(object => object.kind === 'title' && order.has(object.id));
+  if (!title) stage.append(make('h1', { class: 'o o-title is-unseen', tabindex: '-1', id: 'slide-title' }, slide.title));
+  // A practice slide says so at the end of its title bar. The question or the cards carry the same words for
+  // screen readers and for reading view, so the tag itself is for the eye only.
+  if (slide.design === 'practice' && title) {
+    stage.style.setProperty('--title-h', String(title.box.h));
+    stage.classList.add('has-practice-tag');
+    stage.append(make('p', { class: 'practice-tag', 'aria-hidden': 'true' }, WORDS.practice));
   }
   const drawn = new Set<string>();
   const base = new Map(slide.objects.map(object => [object.id, object]));

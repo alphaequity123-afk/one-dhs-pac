@@ -123,6 +123,10 @@ export const slideObject = z.discriminatedUnion("kind", [
     /** "body" (28 units) or "large" (32 units); a number sets the size in units, from 24 to 96. */
     size: z.union([z.enum(["body", "large"]), z.int().min(TEXT_UNITS.minimum, `Text is never smaller than ${TEXT_UNITS.minimum} units.`).max(TEXT_UNITS.maximum, `Text is at most ${TEXT_UNITS.maximum} units.`)]).optional(),
     align: z.enum(["start", "center"]).optional(),
+    /** A ruled list: the paragraphs and list rows share the box's height, with a hairline between them. */
+    ruled: z.literal(true).optional(),
+    /** The number the first numbered row carries, for a list that goes on from the slide before. Left out: 1. */
+    start: z.int().min(1).max(999).optional(),
   }),
   z.strictObject({
     kind: z.literal("shape"), ...common,
@@ -132,6 +136,16 @@ export const slideObject = z.discriminatedUnion("kind", [
     /** What the shape means. A shape with no words and no description is decorative. */
     description: words(300).optional(),
     paragraphs: z.array(paragraph).min(1).optional(),
+    /** How thick the outline, or a line or an arrow's shaft, is drawn, in units. Left out: 4 for an outline; a line or a block arrow fills its box. */
+    stroke: z.int().min(1).max(16).optional(),
+    /** A dashed outline or line: something missing, or still to come. */
+    dashed: z.literal(true).optional(),
+    /** Which way an arrow points. Left out: right. */
+    direction: z.enum(["right", "left", "up", "down"]).optional(),
+    /** The size of the shape's words, as for a text. Left out: body. */
+    size: z.union([z.enum(["body", "large"]), z.int().min(TEXT_UNITS.minimum, `Text is never smaller than ${TEXT_UNITS.minimum} units.`).max(TEXT_UNITS.maximum, `Text is at most ${TEXT_UNITS.maximum} units.`)]).optional(),
+    /** How the shape's words sit across it. Left out: at the start, or in the middle of a small shape such as a number mark. */
+    align: z.enum(["start", "center"]).optional(),
   }),
   z.strictObject({
     kind: z.literal("picture"), ...common,

@@ -37,22 +37,27 @@ const { lessons } = JSON.parse(readFileSync(join(storyboard, "storyboard.json"),
 
 const bytes = src => statSync(join(publicFolder, src)).size;
 
-/** Each lesson's photograph: what it shows, and the part to keep in view when it is trimmed wide or tall. */
+/**
+ * Each lesson's photograph: what it shows, and where its people are, so no face is cut when it is trimmed.
+ * `faces` is the band the faces take, from the top of the highest head to the lowest chin, as shares of the height.
+ * `tall` is the share of the width to centre on when the photograph is trimmed to a tall half.
+ */
 const PHOTOS = {
-  1: { alt: "Three colleagues talk through a proposal at a table with a laptop.", wide: "50% 30%", half: "50% 30%" },
-  2: { alt: "Two colleagues work through a document together.", wide: "50% 10%", half: "50% 10%" },
-  3: { alt: "Three colleagues plan an analysis around a laptop.", wide: "50% 15%", half: "50% 15%" },
-  4: { alt: "Two colleagues write a list together at a table.", wide: "50% 15%", half: "50% 15%" },
-  5: { alt: "A presenter points to bar charts on a screen while two colleagues take notes.", wide: "50% 0%", half: "50% 0%" },
-  6: { alt: "Two people smile and talk in a community kitchen.", wide: "50% 5%", half: "50% 5%" },
-  7: { alt: "Three colleagues compare options together at a table.", wide: "50% 10%", half: "50% 10%" },
-  8: { alt: "Three colleagues talk at a table with a laptop and notebooks.", wide: "50% 15%", half: "50% 15%" },
-  9: { alt: "Two colleagues work together at a laptop.", wide: "50% 0%", half: "50% 0%" },
-  10: { alt: "Two colleagues review notes together at a desk.", wide: "50% 10%", half: "50% 10%" },
-  11: { alt: "Two colleagues review a printed chart at a table.", wide: "50% 0%", half: "50% 0%" },
-  12: { alt: "Three colleagues talk around a table with a laptop.", wide: "50% 35%", half: "50% 35%" },
-  13: { alt: "Two colleagues plan next steps together at a table.", wide: "50% 10%", half: "50% 10%" },
+  1: { alt: "Three colleagues talk through a proposal at a table with a laptop.", faces: [0.17, 0.53], tall: 0.62 },
+  2: { alt: "Two colleagues work through a document together.", faces: [0.07, 0.48], tall: 0.56 },
+  3: { alt: "Three colleagues plan an analysis around a laptop.", faces: [0.16, 0.56], tall: 0.3 },
+  4: { alt: "Two colleagues write a list together at a table.", faces: [0.08, 0.44], tall: 0.5 },
+  5: { alt: "A presenter points to bar charts on a screen while two colleagues take notes.", faces: [0.01, 0.38], tall: 0.72 },
+  6: { alt: "Two people smile and talk in a community kitchen.", faces: [0.05, 0.5], tall: 0.5 },
+  7: { alt: "Three colleagues compare options together at a table.", faces: [0.08, 0.48], tall: 0.6 },
+  8: { alt: "Three colleagues talk at a table with a laptop and notebooks.", faces: [0.1, 0.5], tall: 0.5 },
+  9: { alt: "Two colleagues work together at a laptop.", faces: [0.03, 0.54], tall: 0.5 },
+  10: { alt: "Two colleagues review notes together at a desk.", faces: [0.07, 0.54], tall: 0.52 },
+  11: { alt: "Two colleagues review a printed chart at a table.", faces: [0.04, 0.43], tall: 0.5 },
+  12: { alt: "Three colleagues talk around a table with a laptop.", faces: [0.17, 0.53], tall: 0.5 },
+  13: { alt: "Two colleagues plan next steps together at a table.", faces: [0.07, 0.53], tall: 0.5 },
 };
+const PHOTO_SHAPE = 2560 / 1707;
 
 const media = [];
 const coverSrc = "/equity-toolkit-player/images/cover.webp";
@@ -63,7 +68,7 @@ for (const [lesson, photo] of Object.entries(PHOTOS)) {
   const src = `/equity-toolkit-player/photos/lesson-${two(lesson)}-2560.webp`;
   const id = `picphoto${two(lesson)}`;
   media.push({ id, kind: "picture", src, type: "image/webp", bytes: bytes(src), width: 2560, height: 1707, alt: photo.alt });
-  photos[lesson] = { id, ...photo };
+  photos[lesson] = { id, ...photo, shape: PHOTO_SHAPE };
 }
 
 /** The recordings the storyboard names, under the names the page course keeps them by. */
@@ -89,7 +94,8 @@ for (const file of Object.values(DOWNLOADS)) {
 function designOf(s) {
   const key = `${s.kind}|${s.layout}`;
   switch (key) {
-    case "title|course cover": case "summary|course cover": case "title|lesson title": case "statement|statement": return ["title", "navy"];
+    case "title|course cover": case "summary|course cover": case "statement|statement": return ["title", "navy"];
+    case "title|lesson title": return ["opener", "navy"];
     case "summary|closing": return ["title", "white"];
     case "summary|summary": return ["summary", "light"];
     case "photo|photo": return ["picture-with-caption", "white"];

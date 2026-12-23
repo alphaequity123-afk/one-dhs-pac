@@ -5,7 +5,7 @@
  * The words on a slide are the storyboard's: its title, its on-screen lines, its practice content and the labels its
  * "visual" description names. Drawings are made of the format's own shapes and are described for screen readers.
  */
-import { across, bar, blockHeight, box, certainWidth, fitSize, frameBox, lead, lineCount, LINE, paragraphs, planPoints, plate, plateText, points, rule, runsOf, strip, strongIf, tag, track } from "./kit.mjs";
+import { across, bar, blockHeight, box, certainWidth, fitSize, frameBox, lead, lineCount, LINE, paragraphs, planPoints, plate, plateText, points, rule, runsOf, strip, strongIf, tag, textWidth, track } from "./kit.mjs";
 
 export const X = 80, W = 1120, RIGHT = 1200, BOTTOM = 688;
 
@@ -23,13 +23,33 @@ function told(kind, labels, now = [], done = []) {
   return parts.join(" ");
 }
 
+/** The room the player's "Optional practice" label takes at the end of a practice slide's title bar. */
+const TAG_ROOM = 280;
+
 /** The title in its bar. Returns the y below the bar. */
-export function frame(d, s, { slim = false } = {}) {
-  const lines = lineCount(runsOf(s.title), 56, 1120, 700, 700, -0.01);
-  // A title is 56 units at a line height of 1.15: two lines need 129 units and three need 194, with room above and below.
-  const h = lines <= 1 ? (slim ? 96 : 136) : lines === 2 ? 156 : 224;
+export function frame(d, s, { practice = false } = {}) {
+  // A title is 48 units at a line height of 1.12: two lines need 108 units and three need 162, with room above and below.
+  const lines = lineCount(runsOf(s.title), 48, W - (practice ? TAG_ROOM : 0), 700, 700, -0.015);
+  const h = lines <= 1 ? (practice ? 96 : 112) : lines === 2 ? 152 : 208;
   d.title(box(0, 0, 1280, h));
   return h;
+}
+
+/**
+ * Points as the engine's ruled list. The words are as large as the room allows, one size for the whole list, and the
+ * rows share the height between hairlines: a row is never taller than `most`, so a short list stays a list.
+ * Returns the y below the last row.
+ */
+function ruled(d, items, at, { ladder = [40, 36, 32, 30, 28], numbered = false, start, name = "Points", role = "body", most = 176 } = {}) {
+  const style = numbered ? "numbered" : "list";
+  const lists = items.map(text => (typeof text === "string" ? { style, runs: runsOf(text) } : { style, ...text }));
+  // A row's words start after its mark: a square, or the number at half as large again.
+  const inset = size => (numbered ? 2.35 * size : 1.06 * size);
+  const heightOf = (entry, size) => lineCount(entry.runs, size, at.w - inset(size)) * size * LINE + 28;
+  const size = ladder.find(candidate => lists.every(entry => heightOf(entry, candidate) <= at.h / lists.length)) ?? ladder.find(candidate => lists.reduce((sum, entry) => sum + heightOf(entry, candidate), 0) <= at.h) ?? ladder.at(-1);
+  const h = Math.min(at.h, Math.max(most * lists.length, Math.ceil(lists.reduce((sum, entry) => sum + heightOf(entry, size), 0))));
+  d.text(name, box(at.x, at.y, at.w, h), lists, { size, ruled: true, start, role });
+  return at.y + h;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -114,41 +134,95 @@ function page(d, at, description, lines = 5) {
 // ---------------------------------------------------------------------------------------------------------------
 // The kinds every lesson has
 
+/**
+ * Where to hold a photograph when it is trimmed to a box, so its faces stay whole: the band of faces sits a little
+ * above the middle of what is left in view, and there is always a little room over the highest head. Returns a focus
+ * for the picture ("50% 12%").
+ */
+function wideFocus(photo, w, h) {
+  const shown = Math.min(1, (h / w) * photo.shape);
+  const [top, bottom] = photo.faces;
+  const from = Math.max(0, Math.min(1 - shown, top - 0.015, (top + bottom) / 2 - shown * 0.46));
+  return `50% ${shown >= 1 ? 50 : Math.round((from / (1 - shown)) * 100)}%`;
+}
+function tallFocus(photo, w, h) {
+  const shown = Math.min(1, (w / h) / photo.shape);
+  const from = Math.max(0, Math.min(1 - shown, photo.tall - shown / 2));
+  return `${shown >= 1 ? 50 : Math.round((from / (1 - shown)) * 100)}% 50%`;
+}
+
+/** The stops of the Toolkit's path, and the lessons whose title names one of them. */
+const STOPS = ["Preparation", "1", "2", "3", "4", "5", "6"];
+const STOP_OF = { 3: 0, 4: 1, 5: 2, 6: 3, 7: 4, 9: 5, 12: 6 };
+const stopName = i => (i === 0 ? "Preparation" : `Step ${i}`);
+
+/**
+ * The Toolkit's path on a navy slide: Preparation, then Steps 1 to 6, joined by a line. The stop in view is filled
+ * white; the stops still to come have a dashed edge. Its right end sits at `right`; returns nothing.
+ */
+function pathOnNavy(d, right, y, now) {
+  const mark = 40, gap = 18, first = 176;
+  const width = first + 6 * (mark + gap);
+  let x = right - width;
+  d.described("Path", box(x, y, width, mark), `The path of the Toolkit: Preparation, then Steps 1 to 6. This lesson is ${stopName(now)}.`);
+  STOPS.forEach((stop, i) => {
+    const w = i === 0 ? first : mark;
+    if (i > 0) { d.deco(`Join ${i}`, box(x, y + mark / 2 - 1, gap, 2), { shape: "line", outline: "white" }); x += gap; }
+    const look = i === now ? { fill: "white" } : { fill: "navy", outline: "white", stroke: 2, dashed: i > now };
+    d.mark(`Stop ${stop}`, box(x, y, w, mark), i === now ? strong(stop) : stop, { shape: i === 0 ? "rounded" : "circle", size: 24, ...look });
+    x += w;
+  });
+}
+
 export function cover(d, s, media, closing = false) {
-  // The picture keeps the whole whiteboard line in view: the trim is taken from the bottom of the photograph.
-  d.picture("Cover picture", box(0, 0, 1280, closing ? 300 : 400), media.cover.id, { alt: media.cover.alt, focus: closing ? "50% 8%" : "50% 6%", role: "picture" });
+  // The photograph is held at its top: the line on the whiteboard and every face stay in view, and the trim comes
+  // off the table.
+  const top = closing ? 400 : 456;
+  d.picture("Cover picture", box(0, 0, 1280, top), media.cover.id, { alt: media.cover.alt, focus: "50% 0%", role: "picture" });
   if (closing) {
-    d.title(box(80, 312, 1120, 86));
-    rule(d, 80, 404, 96, "light", 6);
-    points(d, s.on_screen, 80, 428, 1120, 268, { ladder: [30, 28, 26], markerFill: "light", gapScale: 0.45 });
+    // The closing words sit beside the title: the title at the left, the four lines as a ruled list at the right.
+    d.title(box(X, top + 36, 440, 100));
+    const listX = 600, listW = RIGHT - listX;
+    const size = [28, 26, 24].find(candidate => s.on_screen.every(text => lineCount(runsOf(text), candidate, listW - 1.1 * candidate) === 1)) ?? 24;
+    d.text("Closing lines", box(listX, top + 24, listW, 720 - top - 24 - 28), s.on_screen.map(text => ({ style: "list", runs: runsOf(text) })), { size, ruled: true, role: "subtitle" });
     return;
   }
-  d.title(box(80, 406, 1120, 90));
-  rule(d, 80, 508, 96, "light", 6);
-  d.text("Course line", box(80, 528, 1120, 50), s.on_screen[0], { size: 36, role: "subtitle" });
-  d.text("Welcome", box(80, 594, 1120, 40), s.on_screen[1], { size: 28 });
-  d.text("Lesson", box(80, 640, 1120, 44), strong(s.on_screen[2]), { size: 30 });
+  d.title(box(X, top + 28, W, 100));
+  // Two columns under the title, their first lines on one baseline: what the course is for, and where it starts.
+  const y = top + 28 + 100 + 16;
+  d.text("Course line", box(X, y, 620, 44), s.on_screen[0], { size: 32, role: "subtitle" });
+  d.text("Welcome", box(760, y + 6, RIGHT - 760, 88), [s.on_screen[1], strong(s.on_screen[2])], { size: 26 });
 }
 
 export function lessonTitle(d, s, lesson, media) {
   const label = s.on_screen[0], lines = s.on_screen.slice(1);
-  const wide = 528;
-  const titleLines = lineCount(runsOf(s.title), 64, wide, 700, 700, -0.01);
-  const titleH = Math.ceil(titleLines * 64 * 1.15) + 12;
-  const subs = paragraphs(lines.length ? lines : []);
-  const subH = lines.length ? blockHeight(subs, 28, wide) + 6 : 0;
-  const total = 44 + 20 + titleH + 28 + 6 + (lines.length ? 28 + subH : 0);
-  let y = Math.max(40, Math.round((720 - total) / 2));
-  d.text("Lesson label", box(64, y, wide, 44), strong(label), { size: 30 });
-  y += 44 + 12;
-  d.title(box(64, y, wide, titleH));
-  y += titleH + 28;
-  rule(d, 64, y, 96, "light", 6);
-  y += 6 + 28;
-  if (lines.length) d.text("Lesson lines", box(64, y, wide, subH), subs, { size: 28, role: "subtitle" });
   const photo = media.photos[lesson];
-  if (photo) d.picture("Lesson picture", box(640, 0, 640, 720), photo.id, { alt: photo.alt, focus: photo.half, role: "picture" });
-  else toolkitPath(d, box(640, 0, 640, 720), true);
+  const titleLines = lineCount(runsOf(s.title), 48, W, 700, 700, -0.015);
+  // The title's lines, then the short rule the player draws under them.
+  const titleH = titleLines * 54 + 30;
+  // The lines under the title sit side by side: each as wide as its words where they all fit on one line, and in
+  // equal columns where they do not.
+  const lists = lines.map(text => paragraphs(lead(text)));
+  const natural = lists.map(l => Math.ceil(l[0].runs.reduce((sum, run) => sum + textWidth(run.text, 26, run.strong ? 700 : 400), 0)) + 10);
+  const natW = natural.reduce((sum, w) => sum + w, 0);
+  const gap = [64, 48].find(space => natW + space * (lines.length - 1) <= W);
+  const fits = gap !== undefined;
+  let at = X;
+  const boxes = fits ? natural.map(w => { const made = box(at, 0, w, 10); at += w + gap; return made; }) : across(lines.length, X, 0, W, 10, 48);
+  const widths = fits ? natural : lists.map((l, i) => certainWidth(l, 26, boxes[i].w));
+  const linesH = lines.length ? Math.max(...lists.map((l, i) => blockHeight(l, 26, widths[i]))) + 4 : 0;
+  const footH = 28 + 40 + 12 + titleH + (lines.length ? 14 + linesH : 0) + 36;
+  const top = 720 - footH;
+  // The last lesson has no photograph of its own: it opens on the cover's, the whole team at the table.
+  if (photo) d.picture("Lesson picture", box(0, 0, 1280, top), photo.id, { alt: photo.alt, focus: wideFocus(photo, 1280, top), role: "picture" });
+  else d.picture("Lesson picture", box(0, 0, 1280, top), media.cover.id, { alt: media.cover.alt, focus: "50% 0%", role: "picture" });
+  let y = top + 28;
+  d.text("Lesson label", box(X, y + 2, 320, 36), label, { size: 26 });
+  if (lesson in STOP_OF) pathOnNavy(d, RIGHT, y, STOP_OF[lesson]);
+  y += 40 + 12;
+  d.title(box(X, y, W, titleH));
+  y += titleH + 14;
+  lists.forEach((l, i) => d.text(`Lesson line ${i + 1}`, box(boxes[i].x, y, widths[i], linesH), l, { size: 26, role: i === 0 ? "subtitle" : undefined }));
 }
 
 /**
@@ -183,13 +257,13 @@ function toolkitPath(d, at, onNavy) {
 
 export function photo(d, s, lesson, media) {
   const item = media.photos[lesson];
-  const titleLines = lineCount(runsOf(s.title), 56, 1120, 700, 700, -0.01);
+  const titleLines = lineCount(runsOf(s.title), 48, W, 700, 700, -0.015);
   const barH = titleLines > 1 ? 152 : 104;
   const lists = s.on_screen.map(text => paragraphs(text));
   const need = size => lists.reduce((sum, l) => sum + blockHeight(l, size, 1080) + 4, 0) + Math.round(size * 0.45) * (lists.length - 1);
   const size = [32, 30, 28].find(candidate => need(candidate) <= 720 - 300 - barH - 56) ?? 28;
   const picH = Math.min(400, 720 - barH - need(size) - 64);
-  const picture = d.picture("Lesson picture", box(0, 0, 1280, picH), item.id, { alt: item.alt, focus: item.wide, role: "picture" });
+  const picture = d.picture("Lesson picture", box(0, 0, 1280, picH), item.id, { alt: item.alt, focus: wideFocus(item, 1280, picH), role: "picture" });
   const title = d.title(box(0, picH, 1280, barH));
   // The heading is read first, then the picture, then the points.
   d.order = [title.id, picture.id];
@@ -200,29 +274,28 @@ export function photo(d, s, lesson, media) {
 export function photoHalf(d, s, lesson, media) {
   const item = media.photos[lesson];
   const top = frame(d, s);
-  d.picture("Lesson picture", box(0, top, 520, 720 - top), item.id, { alt: item.alt, focus: item.half, role: "picture" });
+  d.picture("Lesson picture", box(0, top, 520, 720 - top), item.id, { alt: item.alt, focus: tallFocus(item, 520, 720 - top), role: "picture" });
   points(d, s.on_screen.map(lead), 592, top + 40, 608, BOTTOM - top - 40, { center: true });
 }
 
 export function objectives(d, s) {
-  const top = frame(d, s) + 44;
+  const top = frame(d, s) + 40;
   const items = s.on_screen.map(text => text.replace(/^\d+\.\s+/, ""));
-  points(d, items, X, top, W, BOTTOM - top, { ladder: [38, 36, 32, 30, 28], center: true, marker: "number", readNumbers: true, gapScale: 0.9 });
+  ruled(d, items, box(X, top, W, BOTTOM - top), { numbered: true });
 }
 
 export function statement(d, s) {
   const lists = s.on_screen.map(text => paragraphs(text));
-  const titleLines = lineCount(runsOf(s.title), 64, 1088, 700, 700, -0.01);
-  const titleH = Math.ceil(titleLines * 64 * 1.15) + 12;
-  const size = [40, 36, 32].find(candidate => lists.reduce((sum, l) => sum + blockHeight(l, candidate, 1088) + 6, 0) + 20 * (lists.length - 1) + titleH + 80 <= 600) ?? 32;
-  const heights = lists.map(l => blockHeight(l, size, 1088) + 6);
-  const total = titleH + 32 + 6 + 40 + heights.reduce((a, b) => a + b, 0) + 20 * (lists.length - 1);
+  const titleLines = lineCount(runsOf(s.title), 64, W, 700, 700, -0.015);
+  // The title's lines, then the short lime rule the player draws under them.
+  const titleH = Math.ceil(titleLines * 64 * 1.08) + 30;
+  const size = [40, 36, 32].find(candidate => lists.reduce((sum, l) => sum + blockHeight(l, candidate, W) + 6, 0) + 20 * (lists.length - 1) + titleH + 48 <= 592) ?? 32;
+  const heights = lists.map(l => blockHeight(l, size, W) + 6);
+  const total = titleH + 44 + heights.reduce((a, b) => a + b, 0) + 20 * (lists.length - 1);
   let y = Math.round((720 - total) / 2);
-  d.title(box(96, y, 1088, titleH));
-  y += titleH + 32;
-  rule(d, 96, y, 120, "light", 6);
-  y += 6 + 40;
-  lists.forEach((l, i) => { d.text(`Line ${i + 1}`, box(96, y, 1088, heights[i]), l, { size, role: i === 0 ? "subtitle" : undefined }); y += heights[i] + 20; });
+  d.title(box(X, y, W, titleH));
+  y += titleH + 44;
+  lists.forEach((l, i) => { d.text(`Line ${i + 1}`, box(X, y, W, heights[i]), l, { size, role: i === 0 ? "subtitle" : undefined }); y += heights[i] + 20; });
 }
 
 export function summary(d, s) {
@@ -238,13 +311,11 @@ export function yourTurn(d, s) {
 export function closing(d, s) {
   const lists = s.on_screen.map(text => paragraphs(text));
   const heights = lists.map(l => blockHeight(l, 34, 1040) + 4);
-  const total = 8 + 28 + 92 + 44 + heights.reduce((a, b) => a + b, 0) + 24 * (lists.length - 1);
+  const total = 100 + 44 + heights.reduce((a, b) => a + b, 0) + 24 * (lists.length - 1);
   let y = Math.round((720 - total) / 2);
-  rule(d, 96, y, 120, "green", 8);
-  y += 8 + 28;
-  d.title(box(96, y, 1088, 92));
-  y += 92 + 44;
-  points(d, s.on_screen, 96, y, 1088, 720 - y - 40, { ladder: [34], gapScale: 0.7 });
+  d.title(box(X, y, W, 100));
+  y += 100 + 44;
+  points(d, s.on_screen, X, y, W, 720 - y - 40, { ladder: [34], gapScale: 0.7 });
 }
 
 export function download(d, s, file) {
@@ -279,7 +350,7 @@ export function credit(d, s) {
 // Practice
 
 export function flipCards(d, s) {
-  const top = frame(d, s, { slim: true });
+  const top = frame(d, s, { practice: true });
   const p = s.practice;
   plate(d, "Practice panel", box(40, top + 24, 1200, 720 - top - 48), "light");
   d.text("Practice label", box(X, top + 48, W, 36), strong(s.on_screen[0]), { size: 26 });
@@ -292,14 +363,14 @@ export function flipCards(d, s) {
 
 export function question(d, s) {
   const p = s.practice;
-  const top = frame(d, s, { slim: true });
+  const top = frame(d, s, { practice: true });
   const choices = p.items.map((text, i) => ({ id: d.newId("q"), text, ...(i + 1 === p.best_choice ? { fits: true } : {}), feedback: p.feedback[i] }));
   d.put({ kind: "question", id: d.newId(), name: "Practice question", box: box(X, top + 24, W, 720 - top - 36), role: "question", question: { type: "choose-one", prompt: p.prompt, choices } });
 }
 
 export function sorting(d, s) {
   const p = s.practice;
-  const top = frame(d, s, { slim: true });
+  const top = frame(d, s, { practice: true });
   const groups = p.categories.map(name => ({ id: d.newId("g"), name }));
   const items = p.items.map((text, i) => ({ id: d.newId("q"), text, group: groups[p.categories.indexOf(p.feedback[i])].id }));
   d.put({ kind: "question", id: d.newId(), name: "Practice sorting", box: box(56, top + 16, 1168, 720 - top - 24), role: "question", question: { type: "sort", prompt: s.on_screen[1], groups, items } });

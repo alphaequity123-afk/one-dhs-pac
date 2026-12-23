@@ -25,7 +25,7 @@ export const STAGE_MAX_PX = 1920;
 export const READING_VIEW_BELOW_PX = 854;
 
 /** Text sizes in design units. Nothing is smaller than `minimum`. Text never shrinks to fit its box. */
-export const TEXT_UNITS = { title: 56, heading: 48, subheading: 36, large: 32, body: 28, minimum: 24, maximum: 96 } as const;
+export const TEXT_UNITS = { title: 48, heading: 48, subheading: 36, large: 32, body: 28, minimum: 24, maximum: 96 } as const;
 /** Reading view sizes text in rem, so it follows the browser's own text size. */
 export const READING_REM = { title: 2.25, heading: 1.75, subheading: 1.4, large: 1.25, body: 1.125 } as const;
 

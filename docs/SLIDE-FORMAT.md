@@ -11,7 +11,7 @@ how progress is kept. The plan for the whole course platform is in [COURSE-PLATF
 | Ids, the built-in values and slide numbers | `lib/slides/ids.ts` |
 | Opening files saved by an earlier version | `lib/slides/migrate.ts` |
 | The look: stage, text sizes, colours, the player's style sheet values | `lib/slides/look.ts` |
-| The eight designs and their placeholders | `lib/slides/designs.ts` |
+| The ten designs and their placeholders | `lib/slides/designs.ts` |
 | Reading order | `lib/slides/reading-order.ts` |
 | Captions, sentences and timing | `lib/slides/captions.ts` |
 | Words inside a paragraph (bold, italic, links, values) | `lib/slides/inline.ts` |
@@ -76,7 +76,7 @@ A section has an `id`, a `title` (shown in Contents) and at least one slide.
 | `id` | The slide's id. SCORM keeps it as the learner's place. |
 | `number` | Permanent and unique, below `nextNumber`. Saved progress counts viewed slides by this number, so it never changes once given, even when slides move. |
 | `title` | The slide's heading (its `h1`), its Contents entry and part of the window title. |
-| `design` | One of the eight designs. |
+| `design` | One of the ten designs. |
 | `background` | `white`, `light` or `navy`. |
 | `extra` | A "go deeper" slide: listed and reachable, but not needed to complete the course. At least one slide is on the main path. |
 | `objects` | The slide's objects, back to front. |
@@ -88,11 +88,11 @@ A section has an `id`, a `title` (shown in Contents) and at least one slide.
 ## The stage
 
 Slides are laid out on a stage 1280 units wide and 720 tall (16:9). Every box is `{ x, y, w, h }` in whole units and
-sits inside the stage. The player draws the stage at most 1024 CSS pixels wide, and every size is in container units,
-so a slide keeps its layout at any width the slide view uses.
+sits inside the stage. The player draws the stage as large as the window's height allows, up to 1920 CSS pixels wide,
+and every size is in container units, so a slide keeps its layout at any width the slide view uses.
 
-Text sizes in units: title 56, heading 48, subheading 36, large 32, body 28, and never below 24. Buttons are at least
-66 units tall, which keeps them at least 44 pixels high on the smallest slide view.
+Text sizes in units: title 48 (64 in the `title` design), heading 48, subheading 36, large 32, body 28, and never below
+24. Buttons are at least 66 units tall, which keeps them at least 44 pixels high on the smallest slide view.
 
 ## Designs
 
@@ -102,12 +102,14 @@ role; objects with no matching role stay where they are.
 
 | Design | Background | Title | Placeholders |
 | --- | --- | --- | --- |
-| `title` | navy | large | title, subtitle |
+| `title` | navy | large, with a short rule under it | title, subtitle |
+| `opener` | navy | under the photograph, with a short lime rule | picture (across the slide), title, subtitle |
 | `title-and-text` | white | green bar | title, body |
 | `text-and-picture` | white | green bar | title, body (left), picture (right) |
+| `text-and-photo` | white | green bar over the words only | title, body (left), picture (the right half, as tall as the slide) |
 | `picture-with-caption` | white | green bar | title, picture, caption |
 | `two-columns` | white | green bar | title, body, second |
-| `practice` | white | green bar | title, question; the player adds "Practice (optional)" |
+| `practice` | white | green bar | title, question; the player adds "Optional practice" at the end of the bar |
 | `summary` | light | navy bar with a lime rule | title, body |
 | `blank` | white | hidden (the heading is still there for screen readers) | none |
 
@@ -132,8 +134,16 @@ The kinds:
 - **`title`**: draws `slide.title` as the slide's `h1`. At most one on a slide, never in a panel. A slide with no
   title object still has its heading: it is visually hidden in slide view and shown in reading view.
 - **`text`**: `paragraphs`, with `size` (`body`, `large`, or a number from 24 to 96) and `align` (`start` or `center`).
+  `"ruled": true` makes a ruled list of it: its paragraphs and rows fill the height of the box, with a thin line
+  between them; a bulleted row has a square mark and a numbered row a large number. `start` (1 to 999) is the number
+  the first numbered row carries, for a list that goes on from the slide before.
 - **`shape`**: `shape` (`rectangle`, `rounded`, `circle`, `line`, `arrow`), `fill` and `outline` from the swatches,
-  `description`, and optional `paragraphs`. A shape with no words and no description is decorative.
+  `description`, and optional `paragraphs` with a `size` and `align` like a text's. A shape with no words and no
+  description is decorative. `stroke` (1 to 16 units) is how thick the outline is drawn, or a line, or an arrow's
+  shaft; without it an outline is 4 units and a line or an arrow fills its box. `"dashed": true` dashes the outline or
+  the line: something missing, or still to come. `direction` (`right`, `left`, `up`, `down`) turns an arrow. A shape
+  less than 96 units across or high is a mark: its words sit in its middle. In reading view a drawing is not drawn:
+  its description takes its place, in words.
 - **`picture`**: `media`, `fit` (`fill` or `fit`), `focus` (the part kept in view when trimmed, such as `"50% 20%"`),
   `alt`, or `decorative`. Without its own `alt`, a picture uses its media item's description.
 - **`button`**: `label`, `style` (`primary` or `secondary`), and `when`, its action rules.
@@ -289,7 +299,7 @@ to date one step at a time when opened, then checked.
 One page draws one slide at a time, from `window.SLIDE_COURSE` (the learner's copy: no author notes, no "say as"
 words, every file's address the one the page can load). The same page and the same objects serve two views:
 
-- **Slide view:** the 16:9 stage, at most 1024 CSS pixels wide.
+- **Slide view:** the 16:9 stage, as large as the window's height allows, up to 1920 CSS pixels wide.
 - **Reading view:** one column, objects in reading order, text at least 16 pixels. It opens when the space is
   narrower than 854 pixels, when the learner chooses it, when text is set above 100% in Settings, or when a slide's
   words would not fit the stage.

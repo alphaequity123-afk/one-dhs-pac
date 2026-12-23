@@ -1,5 +1,5 @@
 /**
- * The eight built-in slide designs. Each names its background, its title bar and its placeholders: where the title,
+ * The ten built-in slide designs. Each names its background, its title bar and its placeholders: where the title,
  * words, picture, caption or question sit, by role. "Change design" in the editor moves objects to the new design's
  * placeholders by role; objects with no matching role stay where they are.
  *
@@ -8,7 +8,7 @@
  */
 import type { SlideBackground } from "./look.ts";
 
-export const DESIGN_IDS = ["title", "title-and-text", "text-and-picture", "picture-with-caption", "two-columns", "practice", "summary", "blank"] as const;
+export const DESIGN_IDS = ["title", "opener", "title-and-text", "text-and-picture", "text-and-photo", "picture-with-caption", "two-columns", "practice", "summary", "blank"] as const;
 export type DesignId = (typeof DESIGN_IDS)[number];
 
 export const PLACEHOLDER_ROLES = ["title", "subtitle", "body", "second", "picture", "caption", "question"] as const;
@@ -32,9 +32,12 @@ export type Design = {
   name: string;
   /** The background a new slide of this design starts with. */
   background: SlideBackground;
-  /** How the title is drawn: in a green bar, in a navy bar with a lime rule, large on the slide, or visually hidden. */
-  title: "green-bar" | "navy-bar" | "large" | "hidden";
-  /** Practice slides carry the player's "Practice (optional)" label. */
+  /**
+   * How the title is drawn: in a green bar, in a navy bar with a lime rule, large on the slide with a rule under it,
+   * as the heading under an opening photograph ("band"), or visually hidden.
+   */
+  title: "green-bar" | "navy-bar" | "large" | "band" | "hidden";
+  /** Practice slides carry the player's "Optional practice" label, at the end of the title bar. */
   practice?: true;
   placeholders: Placeholder[];
 };
@@ -47,6 +50,15 @@ export const DESIGNS: Record<DesignId, Design> = {
     placeholders: [
       { role: "title", kind: "title", box: { x: 96, y: 176, w: 1088, h: 208 }, name: "Title" },
       { role: "subtitle", kind: "text", box: { x: 96, y: 432, w: 1088, h: 160 }, name: "Subtitle", starter: "A sentence on what this course offers." },
+    ],
+  },
+  // A section opens on its photograph across the stage. The title and a line or two sit under it, on the slide's navy.
+  opener: {
+    id: "opener", name: "Opening photograph", background: "navy", title: "band",
+    placeholders: [
+      { role: "picture", kind: "picture", box: { x: 0, y: 0, w: 1280, h: 496 }, name: "Photograph" },
+      { role: "title", kind: "title", box: { x: 80, y: 528, w: 1120, h: 80 }, name: "Title" },
+      { role: "subtitle", kind: "text", box: { x: 80, y: 624, w: 1120, h: 64 }, name: "Subtitle", starter: "A sentence on what this section is about." },
     ],
   },
   "title-and-text": {
@@ -62,6 +74,15 @@ export const DESIGNS: Record<DesignId, Design> = {
       TITLE_BAR,
       { role: "body", kind: "text", box: { x: 80, y: 184, w: 544, h: 480 }, name: "Words", starter: "The words for this slide." },
       { role: "picture", kind: "picture", box: { x: 672, y: 184, w: 528, h: 480 }, name: "Picture" },
+    ],
+  },
+  // The photograph takes the full height of the stage beside the words; the title bar stops where it starts.
+  "text-and-photo": {
+    id: "text-and-photo", name: "Words beside a photograph", background: "white", title: "green-bar",
+    placeholders: [
+      { role: "title", kind: "title", box: { x: 0, y: 0, w: 640, h: 136 }, name: "Title" },
+      { role: "body", kind: "text", box: { x: 80, y: 184, w: 480, h: 480 }, name: "Words", starter: "The words for this slide." },
+      { role: "picture", kind: "picture", box: { x: 640, y: 0, w: 640, h: 720 }, name: "Photograph" },
     ],
   },
   "picture-with-caption": {

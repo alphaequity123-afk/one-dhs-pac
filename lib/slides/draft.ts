@@ -52,9 +52,16 @@ export type ObjectPatch = {
   startHidden?: boolean;
   size?: "body" | "large" | number | null;
   align?: "start" | "center" | null;
+  /** A text's rows with a line between them, and the number its first numbered row carries. */
+  ruled?: boolean;
+  start?: number | null;
   shape?: "rectangle" | "rounded" | "circle" | "line" | "arrow";
   fill?: string | null;
   outline?: string | null;
+  /** How a shape's outline, a line or an arrow is drawn: its thickness in units, dashed or not, and which way an arrow points. */
+  stroke?: number | null;
+  dashed?: boolean;
+  direction?: "right" | "left" | "up" | "down" | null;
   description?: string | null;
   media?: string;
   fit?: "fill" | "fit";
@@ -1502,8 +1509,8 @@ export const scriptSentences = (script: string) => splitSentences(script);
 const COMMON: (keyof ObjectPatch)[] = ["name", "locked", "skip", "startHidden", "cue"];
 export const PATCH_FIELDS: Record<SlideObject["kind"], (keyof ObjectPatch)[]> = {
   title: [...COMMON],
-  text: [...COMMON, "size", "align"],
-  shape: [...COMMON, "shape", "fill", "outline", "description"],
+  text: [...COMMON, "size", "align", "ruled", "start"],
+  shape: [...COMMON, "shape", "fill", "outline", "stroke", "dashed", "direction", "size", "align", "description"],
   picture: [...COMMON, "media", "fit", "focus", "alt", "decorative"],
   button: [...COMMON, "label", "style"],
   cards: [...COMMON, "prompt"],

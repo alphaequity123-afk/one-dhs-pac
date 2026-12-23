@@ -1,4 +1,4 @@
-:root{--sw-navy:#003865;--sw-navy-text:#ffffff;--sw-green:#3b6812;--sw-green-text:#ffffff;--sw-blue:#005b90;--sw-blue-text:#ffffff;--sw-ink:#243f52;--sw-ink-text:#ffffff;--sw-light:#d3e5f3;--sw-light-text:#243f52;--sw-pale:#f3f8fb;--sw-pale-text:#243f52;--sw-white:#ffffff;--sw-white-text:#243f52;--sw-line:#cfdee8;--sw-line-text:#243f52;--bg-white:#ffffff;--bg-white-text:#243f52;--bg-white-heading:#003865;--bg-white-link:#005b90;--bg-white-primary:#003865;--bg-white-primary-text:#ffffff;--bg-white-secondary:#ffffff;--bg-white-secondary-text:#005b90;--bg-white-secondary-outline:#5f7f96;--bg-light:#d3e5f3;--bg-light-text:#243f52;--bg-light-heading:#003865;--bg-light-link:#00466f;--bg-light-primary:#003865;--bg-light-primary-text:#ffffff;--bg-light-secondary:#ffffff;--bg-light-secondary-text:#005b90;--bg-light-secondary-outline:#5f7f96;--bg-navy:#003865;--bg-navy-text:#ffffff;--bg-navy-heading:#ffffff;--bg-navy-link:#ffffff;--bg-navy-primary:#ffffff;--bg-navy-primary-text:#003865;--bg-navy-secondary:#003865;--bg-navy-secondary-text:#ffffff;--bg-navy-secondary-outline:#ffffff;--bar-green:#3b6812;--bar-navy:#003865;--bar-rule:#78be20;--p-text:#243f52;--p-heading:#003865;--p-muted:#486277;--p-link:#005b90;--p-line:#cfdee8;--p-pale:#f3f8fb;--p-backdrop:#e9eff4;--p-focus:#036fa5;--p-focus-on-dark:#a2dc51;--p-notice:#fff6e5;--u-title:56;--u-heading:48;--u-subheading:36;--u-large:32;--u-body:28;--u-minimum:24;--u-maximum:96;--r-title:2.25rem;--r-heading:1.75rem;--r-subheading:1.4rem;--r-large:1.25rem;--r-body:1.125rem;--stage-w:1280;--stage-h:720;--stage-max:1920px;--button-min:66}
+:root{--sw-navy:#003865;--sw-navy-text:#ffffff;--sw-green:#3b6812;--sw-green-text:#ffffff;--sw-blue:#005b90;--sw-blue-text:#ffffff;--sw-ink:#243f52;--sw-ink-text:#ffffff;--sw-light:#d3e5f3;--sw-light-text:#243f52;--sw-pale:#f3f8fb;--sw-pale-text:#243f52;--sw-white:#ffffff;--sw-white-text:#243f52;--sw-line:#cfdee8;--sw-line-text:#243f52;--bg-white:#ffffff;--bg-white-text:#243f52;--bg-white-heading:#003865;--bg-white-link:#005b90;--bg-white-primary:#003865;--bg-white-primary-text:#ffffff;--bg-white-secondary:#ffffff;--bg-white-secondary-text:#005b90;--bg-white-secondary-outline:#5f7f96;--bg-light:#d3e5f3;--bg-light-text:#243f52;--bg-light-heading:#003865;--bg-light-link:#00466f;--bg-light-primary:#003865;--bg-light-primary-text:#ffffff;--bg-light-secondary:#ffffff;--bg-light-secondary-text:#005b90;--bg-light-secondary-outline:#5f7f96;--bg-navy:#003865;--bg-navy-text:#ffffff;--bg-navy-heading:#ffffff;--bg-navy-link:#ffffff;--bg-navy-primary:#ffffff;--bg-navy-primary-text:#003865;--bg-navy-secondary:#003865;--bg-navy-secondary-text:#ffffff;--bg-navy-secondary-outline:#ffffff;--bar-green:#3b6812;--bar-navy:#003865;--bar-rule:#78be20;--p-text:#243f52;--p-heading:#003865;--p-muted:#486277;--p-link:#005b90;--p-line:#cfdee8;--p-pale:#f3f8fb;--p-backdrop:#e9eff4;--p-focus:#036fa5;--p-focus-on-dark:#a2dc51;--p-notice:#fff6e5;--u-title:48;--u-heading:48;--u-subheading:36;--u-large:32;--u-body:28;--u-minimum:24;--u-maximum:96;--r-title:2.25rem;--r-heading:1.75rem;--r-subheading:1.4rem;--r-large:1.25rem;--r-body:1.125rem;--stage-w:1280;--stage-h:720;--stage-max:1920px;--button-min:66}
 /* The slide player. The line above is written from lib/slides/look.ts (lookCss) and checked by tests/slides-format.test.ts;
    change colours and sizes there. Slide view sizes everything in stage units: one unit is 1/1280 of the stage's width.
    Reading view is one column in rem. The DHS header comes from course-copy/copy.css.
@@ -53,17 +53,26 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .stage:not(.is-reading) .is-waiting{visibility:hidden}
 
 /* Titles, as each design shows them. */
-.o-title{font-size:calc(var(--u-title) * var(--unit));font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.o-title{font-size:calc(var(--u-title) * var(--unit));font-weight:700;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
 .stage:not(.is-reading) .o-title:not(.is-unseen){overflow:visible}
 .stage:not(.is-reading).title-green-bar .o-title{display:flex;align-items:center;padding:0 calc(80 * var(--unit));background:var(--bar-green);color:var(--sw-green-text)}
 .stage:not(.is-reading).title-navy-bar .o-title{display:flex;align-items:center;padding:0 calc(80 * var(--unit));background:var(--bar-navy);color:var(--sw-navy-text);border-bottom:calc(8 * var(--unit)) solid var(--bar-rule)}
-.stage:not(.is-reading).title-large .o-title{display:flex;align-items:flex-end;font-size:calc(64 * var(--unit))}
+/* A large title stands on the slide itself, at the foot of its box, with a short rule under it: lime on navy, green elsewhere. */
+.stage:not(.is-reading).title-large .o-title{display:flex;flex-direction:column;justify-content:flex-end;font-size:calc(64 * var(--unit));line-height:1.08}
+/* Under an opening photograph the title starts at the top of its box, so a second line grows downwards. */
+.stage:not(.is-reading).title-band .o-title{display:flex;flex-direction:column;justify-content:flex-start;font-size:calc(var(--u-heading) * var(--unit))}
+.stage:not(.is-reading):is(.title-large,.title-band) .o-title::after{content:'';flex:none;width:calc(72 * var(--unit));height:calc(6 * var(--unit));margin-top:calc(18 * var(--unit));background:var(--bar-green)}
+.stage:not(.is-reading).bg-navy:is(.title-large,.title-band) .o-title::after{background:var(--bar-rule)}
+/* A practice slide says so at the end of its title bar; the title keeps clear of it. */
+.practice-tag{display:none}
+.stage:not(.is-reading).has-practice-tag .practice-tag{display:block;position:absolute;z-index:1000;right:calc(80 * var(--unit));top:calc(var(--title-h) / 2 * var(--unit));transform:translateY(-50%);margin:0;padding:calc(7 * var(--unit)) calc(18 * var(--unit));border:calc(2 * var(--unit)) solid currentColor;border-radius:calc(999 * var(--unit));color:white;font-size:calc(var(--u-minimum) * var(--unit));font-weight:600;line-height:1.2;white-space:nowrap}
+.stage:not(.is-reading).has-practice-tag .o-title{padding-right:calc(360 * var(--unit))}
 
 /* Words. */
 .o-text,.o-shape{font-size:calc(var(--u-body) * var(--unit))}
-.o-text.size-large{font-size:calc(var(--u-large) * var(--unit))}
-.o-text[style*="--size"]{font-size:calc(var(--size) * var(--unit))}
-.o-text.align-center{text-align:center}
+:is(.o-text,.o-shape).size-large{font-size:calc(var(--u-large) * var(--unit))}
+:is(.o-text,.o-shape)[style*="--size"]{font-size:calc(var(--size) * var(--unit))}
+:is(.o-text,.o-shape).align-center{text-align:center}
 .o :is(p,ul,ol,blockquote){margin:0 0 .5em}
 .o :is(ul,ol){padding-left:1.3em}
 .o :is(.q-choices,.q-items,.cards){padding:0;margin:0}
@@ -72,6 +81,19 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .o .p-subheading{font-size:calc(var(--u-subheading) * var(--unit))}
 .o blockquote{margin-left:0;padding-left:.8em;border-left:calc(6 * var(--unit)) solid var(--bar-rule);font-size:calc(var(--u-large) * var(--unit));font-style:italic}
 .o > :last-child{margin-bottom:0}
+/* A ruled list: the rows share the box's height, each on a hairline, with a square mark or a number at its start. */
+.stage:not(.is-reading) .o-text.is-ruled{display:flex;flex-direction:column}
+.stage:not(.is-reading) .o-text.is-ruled > *{flex:1 1 auto;display:flex;align-items:center;margin:0;border-top:calc(2 * var(--unit)) solid var(--rule,var(--p-line))}
+.stage:not(.is-reading) .o-text.is-ruled > :first-child{border-top:0}
+.stage:not(.is-reading) .o-text.is-ruled > :is(ul,ol){flex-grow:var(--rows,1);flex-direction:column;align-items:stretch;padding:0;list-style:none;counter-reset:row calc(var(--start,1) - 1)}
+.stage:not(.is-reading) .o-text.is-ruled li{flex:1 1 auto;display:flex;align-items:center;gap:.7em;margin:0;border-top:calc(2 * var(--unit)) solid var(--rule,var(--p-line));counter-increment:row}
+.stage:not(.is-reading) .o-text.is-ruled li:first-child{border-top:0}
+.stage:not(.is-reading) .o-text.is-ruled .row-words{flex:1;min-width:0}
+.stage:not(.is-reading) .o-text.is-ruled ul > li::before{content:'';flex:none;width:.36em;height:.36em;background:var(--bar-green)}
+.stage:not(.is-reading) .o-text.is-ruled ol > li::before{content:counter(row);flex:none;min-width:1.1em;color:var(--heading);font-size:1.5em;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.stage.bg-navy{--rule:rgb(255 255 255 / 32%)}
+.stage.bg-light{--rule:rgb(0 56 101 / 24%)}
+.stage.bg-navy:not(.is-reading) .o-text.is-ruled ul > li::before{background:var(--bar-rule)}
 
 /* Shapes and pictures. */
 .o-shape{display:flex;flex-direction:column;justify-content:center;padding:calc(20 * var(--unit)) calc(28 * var(--unit));background:var(--fill,transparent);color:var(--on-fill,inherit);border:calc(4 * var(--unit)) solid var(--shape-outline,var(--fill,transparent))}
@@ -80,6 +102,28 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .shape-circle{border-radius:50%}
 .shape-line{padding:0;border:0;background:var(--shape-outline,currentColor)}
 .shape-arrow{border:0;background:var(--fill,currentColor);clip-path:polygon(0 32%,68% 32%,68% 0,100% 50%,68% 100%,68% 68%,0 68%)}
+.shape-arrow.to-left{clip-path:polygon(100% 32%,32% 32%,32% 0,0 50%,32% 100%,32% 68%,100% 68%)}
+.shape-arrow.to-down{clip-path:polygon(32% 0,32% 68%,0 68%,50% 100%,100% 68%,68% 68%,68% 0)}
+.shape-arrow.to-up{clip-path:polygon(32% 100%,32% 32%,0 32%,50% 0,100% 32%,68% 32%,68% 100%)}
+/* Finer drawing: an outline of a chosen thickness, a dashed outline or line, a mark with its words in the middle,
+   and an arrow drawn as a thin shaft with a head. */
+.stage:not(.is-reading) .o-shape[style*="--stroke"]{border-width:calc(var(--stroke) * var(--unit))}
+.stage:not(.is-reading) .o-shape.is-dashed{border-style:dashed}
+.stage:not(.is-reading) .o-shape.is-small{padding:0;align-items:center;line-height:1}
+.stage:not(.is-reading) .o-shape.is-small > *{margin:0}
+.stage:not(.is-reading) .shape-line.is-dashed{background:repeating-linear-gradient(90deg,var(--shape-outline,currentColor) 0 calc(10 * var(--unit)),transparent calc(10 * var(--unit)) calc(18 * var(--unit)))}
+.stage:not(.is-reading) .shape-line.is-dashed.is-upright{background:repeating-linear-gradient(180deg,var(--shape-outline,currentColor) 0 calc(10 * var(--unit)),transparent calc(10 * var(--unit)) calc(18 * var(--unit)))}
+.stage:not(.is-reading) .shape-arrow.is-thin{--head:calc(var(--stroke) * 4.5 * var(--unit));padding:0;background:none;clip-path:none;color:var(--fill,var(--shape-outline,currentColor))}
+.stage:not(.is-reading) .shape-arrow.is-thin::before,.stage:not(.is-reading) .shape-arrow.is-thin::after{content:'';position:absolute;background:currentColor}
+.stage:not(.is-reading) .shape-arrow.is-thin::before{left:0;right:calc(var(--head) * .8);top:50%;height:calc(var(--stroke) * var(--unit));transform:translateY(-50%)}
+.stage:not(.is-reading) .shape-arrow.is-thin::after{right:0;top:50%;width:var(--head);height:var(--head);transform:translateY(-50%);clip-path:polygon(0 0,100% 50%,0 100%)}
+.stage:not(.is-reading) .shape-arrow.is-thin.to-left::before{left:calc(var(--head) * .8);right:0}
+.stage:not(.is-reading) .shape-arrow.is-thin.to-left::after{right:auto;left:0;clip-path:polygon(100% 0,0 50%,100% 100%)}
+.stage:not(.is-reading) .shape-arrow.is-thin:is(.to-down,.to-up)::before{left:50%;right:auto;top:0;bottom:calc(var(--head) * .8);width:calc(var(--stroke) * var(--unit));height:auto;transform:translateX(-50%)}
+.stage:not(.is-reading) .shape-arrow.is-thin:is(.to-down,.to-up)::after{right:auto;left:50%;top:auto;bottom:0;transform:translateX(-50%);clip-path:polygon(0 0,100% 0,50% 100%)}
+.stage:not(.is-reading) .shape-arrow.is-thin.to-up::before{top:calc(var(--head) * .8);bottom:0}
+.stage:not(.is-reading) .shape-arrow.is-thin.to-up::after{bottom:auto;top:0;clip-path:polygon(0 100%,50% 0,100% 100%)}
+.stage:not(.is-reading) .shape-words{display:none}
 .o-picture{display:block;object-fit:contain}
 .o-picture.fit-fill{object-fit:cover}
 .o-video video{display:block;width:100%;height:100%;background:black}
@@ -150,6 +194,8 @@ dialog.panel::backdrop{background:rgb(0 25 50 / 55%)}
 .stage.is-reading .o .p-subheading,.stage.is-reading .panel-heading{font-size:var(--r-subheading)}
 .stage.is-reading .o-shape{border-width:3px;padding:1rem 1.25rem;border-radius:8px}
 .stage.is-reading .o-shape.shape-arrow,.stage.is-reading .o-shape.shape-line{width:8rem;height:2.5rem}
+/* A drawing is not drawn in reading view: its description takes its place as a line of words, and leaves no gap. */
+.stage.is-reading .o-shape[role="img"]{width:auto;height:auto;padding:0 0 0 .875rem;border:0;border-left:4px solid var(--p-line);border-radius:0;background:none;clip-path:none;color:var(--p-muted)}
 .stage.is-reading .o-picture{max-width:100%;height:auto;max-height:70vh}
 .stage.is-reading .o-video video{height:auto;aspect-ratio:16/9}
 .stage.is-reading .o-button{display:flex;width:fit-content;min-height:44px;padding:.5em 1.1em;border-width:2px;border-radius:6px;max-width:100%}
@@ -166,10 +212,11 @@ dialog.panel::backdrop{background:rgb(0 25 50 / 55%)}
 .stage.is-reading .video-words{margin-top:.5rem}
 .stage.is-reading .video-words summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--p-link);font-weight:600}
 
-/* The line under the slide: the section and the slide's place in it, with a thin line that fills as the section goes.
-   While a recording plays, its captions take the section's place, so nothing moves and nothing sits empty. */
-.under{position:relative;display:flex;align-items:center;gap:.25rem 1.5rem;min-height:2.875rem;padding:.5rem 1.25rem}
-.section-progress{position:absolute;inset:0 0 auto;height:3px;background:var(--p-line)}
+/* The line under the slide: the section and the slide's place in it, with a thin line along the sheet's foot that fills
+   as the section goes. While a recording plays, its captions take the section's place, so nothing moves and nothing
+   sits empty. */
+.under{position:relative;display:flex;align-items:center;gap:.25rem 1.5rem;min-height:2.875rem;padding:.5rem 1.25rem .625rem}
+.section-progress{position:absolute;inset:auto 0 0;height:4px;background:var(--p-line)}
 .section-progress span{display:block;height:100%;background:var(--sw-navy)}
 .player-section{flex:1;min-width:0;margin:0;color:var(--p-heading);font-weight:600;overflow-wrap:anywhere}
 .slide-count{margin:0 0 0 auto;color:var(--p-muted);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}

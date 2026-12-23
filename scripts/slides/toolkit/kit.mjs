@@ -154,28 +154,50 @@ export class Draw {
 
   title(at) { return this.put({ kind: "title", id: this.newId(), name: "Title", box: at, role: "title" }); }
 
-  /** Words. `size` is in units; `skip` keeps them out of the reading order (they are part of a described drawing). */
-  text(name, at, content, { size = 28, align, skip, role } = {}) {
+  /**
+   * Words. `size` is in units; `skip` keeps them out of the reading order (they are part of a described drawing).
+   * `ruled` makes the engine's ruled list of them, and `start` is the number its first numbered row carries.
+   */
+  text(name, at, content, { size = 28, align, skip, role, ruled, start } = {}) {
     const object = { kind: "text", id: this.newId(), name, box: at, paragraphs: paragraphs(content) };
     if (role) object.role = role;
     if (skip) object.reading = "skip";
     if (size === 32) object.size = "large"; else if (size !== 28) object.size = size;
     if (align === "center") object.align = "center";
+    if (ruled) object.ruled = true;
+    if (start && start > 1) object.start = start;
     return this.put(object, !skip);
   }
 
   /**
-   * A shape with no words: part of the drawing, not read. The player gives every shape but a line its padding and
-   * border, so a rectangle, rounded box or circle is never drawn smaller than 64 by 48 units, nor an arrow smaller
-   * than 56 by 40: anything smaller is drawn as a bar (see `bar`).
+   * A shape with no words: part of the drawing, not read. `stroke` is how thick its outline (or a line, or an arrow's
+   * shaft) is drawn, `dashed` dashes it, and `direction` turns an arrow. A shape is never smaller than its own outline.
    */
-  deco(name, at, { shape = "rectangle", fill, outline } = {}) {
-    const [minW, minH] = shape === "line" ? [1, 1] : shape === "arrow" ? [56, 40] : [64, 48];
-    if (at.w < minW || at.h < minH) throw new Error(`${this.id}: the ${shape} "${name}" is ${at.w} by ${at.h}; the player draws it at least ${minW} by ${minH}.`);
+  deco(name, at, { shape = "rectangle", fill, outline, stroke, dashed, direction } = {}) {
+    const least = shape === "line" || shape === "arrow" ? 1 : 2 * (stroke ?? 4);
+    if (at.w < least || at.h < least) throw new Error(`${this.id}: the ${shape} "${name}" is ${at.w} by ${at.h}; its outline alone needs ${least} by ${least}.`);
     const object = { kind: "shape", id: this.newId(), name, box: at, shape };
     if (fill) object.fill = fill;
     if (outline) object.outline = outline;
+    if (stroke) object.stroke = stroke;
+    if (dashed) object.dashed = true;
+    if (direction && direction !== "right") object.direction = direction;
     return this.put(object, false);
+  }
+
+  /**
+   * A mark: a small shape with a word or a number in its middle, such as a stop on a path. Part of a drawing, so it is
+   * not read unless `read` is set. The words take the colour of the fill (white on navy, green and blue).
+   */
+  mark(name, at, words, { shape = "circle", fill, outline, stroke, dashed, size = 24, read = false } = {}) {
+    const object = { kind: "shape", id: this.newId(), name, box: at, shape, paragraphs: paragraphs(words), align: "center" };
+    if (fill) object.fill = fill;
+    if (outline) object.outline = outline;
+    if (stroke) object.stroke = stroke;
+    if (dashed) object.dashed = true;
+    if (size === 32) object.size = "large"; else if (size !== 28) object.size = size;
+    if (!read) object.reading = "skip";
+    return this.put(object, read);
   }
 
   /** A drawing's description: an unseen shape over it that screen readers meet as one image. */

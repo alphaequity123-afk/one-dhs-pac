@@ -83,6 +83,14 @@ function ObjectFields({ api, object, panel }: { api: EditorApi; object: SlideObj
       <SwatchField legend={WORDS.properties.outline} value={object.outline ?? null}
         options={[{ value: null, label: WORDS.properties.noColour }, ...SWATCHES.map(id => ({ value: id, label: SWATCH[id].name, hex: SWATCH[id].hex }))]}
         onChoose={outline => edit({ outline })} />
+      <SelectField label={WORDS.properties.stroke} value={object.stroke ? String(object.stroke) : ""}
+        options={[{ value: "", label: WORDS.properties.strokeUsual }, ...unitOptions([1, 2, 3, 4, 6, 8, 12, 16], object.stroke)]}
+        onChoose={stroke => edit({ stroke: stroke ? Number(stroke) : null })} />
+      <CheckField label={WORDS.properties.dashed} help={WORDS.properties.dashedHelp} checked={Boolean(object.dashed)} onToggle={dashed => edit({ dashed })} />
+      {object.shape === "arrow" ? <SelectField label={WORDS.properties.direction} value={object.direction ?? "right"}
+        options={(["right", "left", "up", "down"] as const).map(value => ({ value, label: WORDS.properties.directions[value] }))}
+        onChoose={direction => edit({ direction: direction === "right" ? null : direction })} /> : null}
+      {object.paragraphs ? <WordsLook object={object} edit={edit} /> : null}
       <TextField label={WORDS.properties.description} value={object.description ?? ""} help={WORDS.properties.shapeDescriptionHelp} multiline rows={2} field="description"
         onType={text => edit({ description: text.trim() ? text : null }, "description")} onDone={done} />
     </> : null}
@@ -97,16 +105,32 @@ function ObjectFields({ api, object, panel }: { api: EditorApi; object: SlideObj
 
 type Edit = (patch: ObjectPatch, field?: string) => string | null;
 
+/** Numbers of units to choose from, with the one in use among them even when it is not one of ours. */
+function unitOptions(offered: number[], now: unknown): { value: string; label: string }[] {
+  const all = typeof now === "number" && !offered.includes(now) ? [...offered, now].sort((a, b) => a - b) : offered;
+  return all.map(n => ({ value: String(n), label: WORDS.properties.sizeUnits(n) }));
+}
+
+/** The size and alignment of the words in a text or in a shape. */
+function WordsLook({ object, edit }: { object: Extract<SlideObject, { kind: "text" | "shape" }>; edit: Edit }) {
+  return <>
+    <SelectField label={WORDS.properties.size} value={String(object.size ?? "body")}
+      options={[{ value: "body", label: WORDS.properties.sizes.body }, { value: "large", label: WORDS.properties.sizes.large }, ...unitOptions([24, 36, 40, 48, 64, 88], object.size)]}
+      onChoose={size => edit({ size: size === "body" ? null : size === "large" ? size : Number(size) })} />
+    <SelectField label={WORDS.properties.align} value={object.align ?? "start"}
+      options={[{ value: "start", label: WORDS.properties.aligns.start }, { value: "center", label: WORDS.properties.aligns.center }]}
+      onChoose={align => edit({ align: align === "start" ? null : align })} />
+  </>;
+}
+
 function TextKind({ api, object, edit }: { api: EditorApi; object: Extract<SlideObject, { kind: "text" }>; edit: Edit }) {
   const { slide, change, typed, done } = api;
   const at = { slide: slide.id, object: object.id };
   return <>
-    <SelectField label={WORDS.properties.size} value={typeof object.size === "string" ? object.size : "body"}
-      options={[{ value: "body", label: WORDS.properties.sizes.body }, { value: "large", label: WORDS.properties.sizes.large }]}
-      onChoose={size => edit({ size: size === "body" ? null : size })} />
-    <SelectField label={WORDS.properties.align} value={object.align ?? "start"}
-      options={[{ value: "start", label: WORDS.properties.aligns.start }, { value: "center", label: WORDS.properties.aligns.center }]}
-      onChoose={align => edit({ align: align === "start" ? null : align })} />
+    <WordsLook object={object} edit={edit} />
+    <CheckField label={WORDS.properties.ruled} help={WORDS.properties.ruledHelp} checked={Boolean(object.ruled)} onToggle={ruled => edit({ ruled })} />
+    {object.paragraphs.some(paragraph => paragraph.style === "numbered") ? <NumberField label={WORDS.properties.firstNumber} help={WORDS.properties.firstNumberHelp} value={object.start ?? 1} min={1} max={999}
+      onCommit={start => edit({ start: start === 1 ? null : start })} /> : null}
     {object.paragraphs.map((paragraph, index) => <fieldset className="sb-group" key={index}>
       <legend>{WORDS.properties.paragraph(index + 1)}</legend>
       <SelectField<ParagraphStyle> label={WORDS.properties.style} value={paragraph.style as ParagraphStyle}

@@ -104,7 +104,7 @@ describe("packed progress", () => {
     expect(saving.unpackProgress("not json", "slidewelc1", index).viewed.size).toBe(0);
     expect(saving.unpackProgress('{"v":2,"seen":"B"}', "", index).viewed.size).toBe(0);
     // A slide number no longer in the course is ignored.
-    expect([...saving.unpackProgress('{"v":1,"seen":"__"}', "", index).viewed]).toHaveLength(order.slides.length);
+    expect([...saving.unpackProgress('{"v":1,"seen":"____"}', "", index).viewed]).toHaveLength(order.slides.length);
   });
 
   it("fits a 600-slide course within 4,096 characters, and keeps the viewed slides first when space runs out", () => {

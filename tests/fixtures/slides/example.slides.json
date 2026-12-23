@@ -12,7 +12,7 @@
     "cover": { "media": "mcoverpic1" },
     "look": "dhs-1",
     "resume": "offer",
-    "nextNumber": 11,
+    "nextNumber": 14,
     "values": [
       { "id": "vreadyyes1", "name": "Ready to try", "type": "yes-no", "start": false },
       { "id": "vopened001", "name": "Notes opened", "type": "number", "start": 0 },
@@ -24,6 +24,7 @@
     "media": [
       { "id": "mcoverpic1", "kind": "picture", "src": "/images/welcome/opening-dsd.webp", "type": "image/webp", "bytes": 36784, "width": 1496, "height": 825, "alt": "The Department of Human Services logo above a navy band that reads One DSD People, Access and Culture: a place to learn, plan and act." },
       { "id": "mguidepic1", "kind": "picture", "src": "/images/leading-others/guides/5.webp", "type": "image/webp", "bytes": 27614, "width": 461, "height": 820, "alt": "A colleague in a blue blouse explains something with open hands." },
+      { "id": "mteampic01", "kind": "picture", "src": "/images/home/featured-leadership.webp", "type": "image/webp", "bytes": 94598, "width": 1200, "height": 800, "alt": "Five colleagues talk together in an open office. One of them uses a wheelchair." },
       { "id": "mnarrate01", "kind": "audio", "src": "/audio/organizational-culture/c1.mp3", "type": "audio/mpeg", "bytes": 89613, "seconds": 10.416 },
       { "id": "mcapsfile1", "kind": "captions", "src": "/slides-example/narration.vtt", "type": "text/vtt", "bytes": 419 },
       { "id": "mcapsmade1", "kind": "captions", "type": "text/vtt", "bytes": 0, "cues": [
@@ -258,6 +259,51 @@
                     { "id": "q8itemtwo1", "text": "No one on the team uses the service.", "group": "q8groupgp1" },
                     { "id": "q8itemthr1", "text": "The team includes front-line staff.", "group": "q8groupst1" }
                   ] } }
+            ],
+            "panels": []
+          },
+          {
+            "id": "slideopen1", "number": 11, "title": "An opening photograph", "design": "opener", "background": "navy", "extra": true,
+            "objects": [
+              { "id": "o11photo01", "name": "Photograph", "role": "picture", "kind": "picture", "media": "mteampic01", "fit": "fill", "focus": "50% 12%", "box": { "x": 0, "y": 0, "w": 1280, "h": 496 } },
+              { "id": "o11title01", "name": "Title", "role": "title", "kind": "title", "box": { "x": 80, "y": 528, "w": 1120, "h": 80 } },
+              { "id": "o11subtit1", "name": "Subtitle", "role": "subtitle", "kind": "text", "box": { "x": 80, "y": 624, "w": 1120, "h": 64 },
+                "paragraphs": [{ "style": "body", "runs": [{ "text": "A section can open on a photograph across the slide, with its title set below." }] }] }
+            ],
+            "panels": []
+          },
+          {
+            "id": "slidephot1", "number": 12, "title": "Words beside a photograph", "design": "text-and-photo", "background": "white", "extra": true,
+            "objects": [
+              { "id": "p12title01", "name": "Title", "role": "title", "kind": "title", "box": { "x": 0, "y": 0, "w": 640, "h": 164 } },
+              { "id": "p12words01", "name": "Words", "role": "body", "kind": "text", "ruled": true, "size": "large", "box": { "x": 80, "y": 208, "w": 480, "h": 416 },
+                "paragraphs": [
+                  { "style": "list", "runs": [{ "text": "A photograph can take the full height of the slide." }] },
+                  { "style": "list", "runs": [{ "text": "Choose its focus, so faces stay in view." }] },
+                  { "style": "list", "runs": [{ "text": "The title bar stops where the photograph starts." }] }
+                ] },
+              { "id": "p12photo01", "name": "Photograph", "role": "picture", "kind": "picture", "media": "mguidepic1", "fit": "fill", "focus": "50% 15%", "box": { "x": 640, "y": 0, "w": 640, "h": 720 } }
+            ],
+            "panels": []
+          },
+          {
+            "id": "slidedraw1", "number": 13, "title": "A drawing made of shapes", "design": "title-and-text", "background": "white", "extra": true,
+            "objects": [
+              { "id": "d13title01", "name": "Title", "role": "title", "kind": "title", "box": { "x": 0, "y": 0, "w": 1280, "h": 112 } },
+              { "id": "d13path001", "name": "Path", "kind": "shape", "shape": "rectangle", "description": "Three steps in a row. Step 1 is done, step 2 is under way, and step 3 is still to come.", "box": { "x": 80, "y": 160, "w": 480, "h": 48 } },
+              { "id": "d13line001", "name": "Line from 1 to 2", "kind": "shape", "shape": "line", "outline": "navy", "stroke": 2, "reading": "skip", "box": { "x": 128, "y": 183, "w": 168, "h": 2 } },
+              { "id": "d13line002", "name": "Line from 2 to 3", "kind": "shape", "shape": "line", "outline": "navy", "stroke": 2, "dashed": true, "reading": "skip", "box": { "x": 344, "y": 183, "w": 168, "h": 2 } },
+              { "id": "d13mark001", "name": "Mark 1", "kind": "shape", "shape": "circle", "outline": "navy", "stroke": 2, "reading": "skip", "box": { "x": 80, "y": 160, "w": 48, "h": 48 }, "paragraphs": [{ "style": "body", "runs": [{ "text": "1" }] }] },
+              { "id": "d13mark002", "name": "Mark 2", "kind": "shape", "shape": "circle", "fill": "navy", "reading": "skip", "box": { "x": 296, "y": 160, "w": 48, "h": 48 }, "paragraphs": [{ "style": "body", "runs": [{ "text": "2" }] }] },
+              { "id": "d13mark003", "name": "Mark 3", "kind": "shape", "shape": "circle", "outline": "navy", "stroke": 2, "dashed": true, "reading": "skip", "box": { "x": 512, "y": 160, "w": 48, "h": 48 }, "paragraphs": [{ "style": "body", "runs": [{ "text": "3" }] }] },
+              { "id": "d13arrow01", "name": "Arrow", "kind": "shape", "shape": "arrow", "fill": "navy", "stroke": 4, "direction": "down", "reading": "skip", "box": { "x": 296, "y": 224, "w": 48, "h": 64 } },
+              { "id": "d13rows001", "name": "Steps", "role": "body", "kind": "text", "ruled": true, "start": 2, "box": { "x": 80, "y": 304, "w": 640, "h": 320 },
+                "paragraphs": [
+                  { "style": "numbered", "runs": [{ "text": "Rows share the height of their box, with a thin line between them." }] },
+                  { "style": "numbered", "runs": [{ "text": "The numbers can go on from the slide before." }] }
+                ] },
+              { "id": "d13upright", "name": "Line down", "kind": "shape", "shape": "line", "outline": "line", "stroke": 2, "dashed": true, "reading": "skip", "box": { "x": 800, "y": 160, "w": 2, "h": 464 } },
+              { "id": "d13figure1", "name": "Figure", "kind": "shape", "shape": "rectangle", "size": 88, "align": "center", "box": { "x": 840, "y": 304, "w": 360, "h": 160 }, "paragraphs": [{ "style": "body", "runs": [{ "text": "2 of 3", "strong": true }] }] }
             ],
             "panels": []
           }
