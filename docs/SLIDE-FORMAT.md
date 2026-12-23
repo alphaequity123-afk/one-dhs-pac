@@ -364,6 +364,8 @@ Reading view keeps the look of the slide. Nothing has to be set for it, and noth
 - Ruled, numbered and marked rows keep their lines, numbers and marks. A thin line parts texts of one kind that follow
   each other, and quieter words stay close to the louder line they belong to.
 - Decorative shapes and pictures that belong to no drawing are left out.
+- A word is parted at the end of a line only where it is wider than the column, as a long one can be on a small phone
+  with text at 200%.
 - A button 110 units or more high is as wide as the words. Reveal cards, and the groups of a sort question, stand side
   by side where the column has room, and one under the other where it does not.
 
