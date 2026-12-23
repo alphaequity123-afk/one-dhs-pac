@@ -6,7 +6,8 @@ import { askCitationHref, isEquityPolicyCitation, isResearchCitation, isWebCitat
 import { useEffect, useRef, useState } from "react";
 import { AnswerText } from "./answer-text";
 import "./ask-chat.css";
-import { KellySpeaker, Listener } from "./ask-speech";
+import { Listener } from "./ask-speech";
+import { AskVoice } from "./ask-voice";
 import { captureScreen } from "@/lib/ask/screen-context";
 import { stageMessage } from "@/lib/ask/stage-messages";
 import { MAX_ASK_FEEDBACK_SOURCES, ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
@@ -55,7 +56,7 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
       try { setAutoRead(localStorage.getItem("dsd-ask-auto-read") !== "off"); } catch { /* optional */ }
     }
   }, [automaticVoice]);
-  const speaker = useRef<KellySpeaker | null>(null);
+  const speaker = useRef<AskVoice | null>(null);
   const listener = useRef<Listener | null>(null);
   // The Ask page exists to take a question, so the cursor starts in the box. Only there:
   // the compact Ask that sits at the foot of every other page must not steal focus from
@@ -69,6 +70,7 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
   function toggleDictation() {
     if (dictating) { listener.current?.pause(); setDictating(false); return; }
     setError("");
+    getReady();
     stopReading();
     const before = question.trim();
     const join = (text: string) => before ? `${before} ${text}` : text;
@@ -89,9 +91,10 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
     setActionNote({ turn: speakingTurn.current, text: "Audio couldn’t start. Select Listen to try again." });
   }
   function prepareSpeaker() {
-    if (!speaker.current) speaker.current = new KellySpeaker(on => { if (!on) setReading(null); }, speechError, "ask", () => setActionNote(null));
-    speaker.current.unlock();
+    voice().unlock();
   }
+  /** John, for every answer in Ask (lib/voice-areas.ts). */
+  function voice() { return speaker.current ??= new AskVoice(on => { if (!on) setReading(null); }, speechError, () => setActionNote(null)); }
   // Unlock audio in the initiating gesture. A page-load requestSubmit must stay silent.
   function armSpeech() {
     nextSpeech.current = automaticVoice && autoRead;
@@ -99,14 +102,28 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
       try { prepareSpeaker(); } catch { /* Report missing audio after the answer arrives. */ }
     }
   }
+  // John and the library search are made ready when the person turns to Ask, so the first question is as quick as the next.
+  const warmed = useRef(false);
+  function getReady() {
+    if (warmed.current) return;
+    warmed.current = true;
+    try { voice().warm(); } catch { /* Ask works without it. */ }
+  }
+  useEffect(() => { if (!compact) getReady(); }, [compact]);
   function startReading(text: string, i: number) {
     speakingTurn.current = i;
     try {
       prepareSpeaker();
       setActionNote({ turn: i, text: "Preparing John’s voice… The written answer is ready to read." });
       setReading(i);
-      void speaker.current!.speak(text).catch(speechError);
+      speaker.current!.speak(text);
     } catch { speechError(); }
+  }
+  /** The answer is complete: John reads what is left of it, or says that he is still getting ready. */
+  function finishReading(text: string, i: number) {
+    if (!text.trim()) { stopReading(); return; }
+    if (!speaker.current?.heard) setActionNote({ turn: i, text: "Preparing John’s voice… The written answer is ready to read." });
+    speaker.current?.finish(text);
   }
   function readAloud(turn: Turn, i: number) {
     stopReading();
@@ -167,7 +184,7 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
-    const readOnCompletion = nextSpeech.current;
+    const aloud = nextSpeech.current;
     nextSpeech.current = false;
     const q = question.trim();
     if (busy) return;
@@ -176,8 +193,10 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
     setBusy(true); setError(""); setNote(""); setStatus(file && !attachment ? "Reading your attachment…" : "Thinking…");
     listener.current?.pause(); setDictating(false); stopReading();
     const version = speechVersion.current;
-    let finalAnswer = "";
     const earlier = turns;
+    // John reads along while the answer is written. Selecting Stop, or anything else that ends the reading, ends it for this answer.
+    const listening = () => aloud && version === speechVersion.current;
+    if (aloud) { speakingTurn.current = earlier.length; setReading(earlier.length); voice().begin(); }
     const controller = new AbortController();
     request.current = controller; stoppedByPerson.current = false;
     let written = "";
@@ -200,7 +219,7 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
       }
       const screen = screenContext ?? captureScreen();
       const response = await fetch("/api/ask", { method: "POST", signal: controller.signal, headers: { "content-type": "application/json", accept: "application/x-ndjson" },
-        body: JSON.stringify({ question: q, history: earlier.filter(t => t.outcome !== "stopped").slice(-3).map(t => ({ question: t.question, answer: t.answer })), ...(material ? { attachment: material } : {}), ...(leadershipModule ? { leadershipModule } : {}), ...(learningTopic ? { learningTopic } : {}), ...(screen ? { screen } : {}) }) });
+        body: JSON.stringify({ question: q, history: earlier.filter(t => t.outcome !== "stopped").slice(-3).map(t => ({ question: t.question, answer: t.answer })), ...(material ? { attachment: material } : {}), ...(leadershipModule ? { leadershipModule } : {}), ...(learningTopic ? { learningTopic } : {}), ...(screen ? { screen } : {}), ...(aloud ? { aloud: true } : {}) }) });
       if (!response.ok || !response.body) {
         const data = await response.json().catch(() => ({}));
         throw new Error(data.error || "An answer could not be completed. Please try again.");
@@ -211,11 +230,11 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
       const handle = (line: string) => {
         if (!line.trim()) return;
         const event = JSON.parse(line);
-        if (event.type === "text") { written += event.delta; show(visibleWhileWriting(written)); }
+        if (event.type === "text") { written += event.delta; show(visibleWhileWriting(written)); if (listening()) speaker.current?.follow(written); }
         else if (event.type === "restart") { written = ""; show(""); }
         // The server says where the answer is; the same status line that said "Thinking…" says it in plain words.
         else if (event.type === "stage") { const message = stageMessage(event.stage); if (message) setStatus(message); }
-        else if (event.type === "done") { finished = true; finalAnswer = event.answer; show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : [], event.navigation); }
+        else if (event.type === "done") { finished = true; if (listening()) finishReading(event.answer, earlier.length); show(event.answer, event.citations, event.outcome, event.related ?? [], Array.isArray(event.followUps) ? event.followUps.filter((f: unknown): f is string => typeof f === "string").slice(0, 3) : [], event.navigation); }
         else if (event.type === "error") throw new Error(event.error || "An answer could not be completed. Please try again.");
       };
       for (;;) {
@@ -229,11 +248,8 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
       if (!finished) throw new Error("An answer could not be completed. Please try again.");
       setQuestion("");
       setStatus("Answer ready.");
-      if (readOnCompletion && version === speechVersion.current && finalAnswer.trim()) {
-        startReading(finalAnswer, earlier.length);
-      }
     } catch (e) {
-      speaker.current?.stop();
+      if (aloud) stopReading();
       if (stoppedByPerson.current) {
         // Stopping is the person's choice, not a failure: keep what was written, and keep their question in the box.
         const partial = visibleWhileWriting(written).trim();
@@ -305,7 +321,7 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
   return <div data-ask-panel className="ask-chat">
     <form ref={form} onSubmit={submit} className="ask-composer">
       <label htmlFor="ask-question" className="ask-sr">Ask anything</label>
-      <textarea id="ask-question" value={question} onChange={e => takeQuestion(e.target.value)} rows={2}
+      <textarea id="ask-question" value={question} onFocus={getReady} onChange={e => takeQuestion(e.target.value)} rows={2}
         aria-describedby={[error ? "ask-error" : "", note ? "ask-note" : "", nearLimit ? "ask-count" : ""].filter(Boolean).join(" ") || undefined} aria-invalid={error && !question.trim() ? true : undefined}
         placeholder={dictating ? "Listening…" : compact ? "Ask about this page. Leave out names and case details." : "Ask anything. Leave out names and case details."}
         onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); armSpeech(); e.currentTarget.form?.requestSubmit(); } }} />
@@ -352,6 +368,8 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
             {turn.answer ? <AnswerText text={turn.answer} turn={i} /> : <p className="ask-thinking">{status || "Thinking…"}</p>}
             {turn.attachmentNote ? <p className="ask-note">{turn.attachmentNote}</p> : null}
             {turn.outcome === "stopped" ? <p className="ask-note">You stopped this answer before it was finished, so it has no sources.</p> : null}
+            {/* While John reads along, the person can silence him without stopping the answer. */}
+            {writing && turn.answer && reading === i ? <div className="ask-tools"><button type="button" className="ask-read" aria-pressed="true" onClick={stopReading}>Stop listening</button></div> : null}
             {turn.outcome !== "writing" && !writing ? <div className="ask-tools">
               <button type="button" className="ask-read" aria-pressed={reading === i} onClick={() => readAloud(turn, i)}>{reading === i ? "Stop listening" : "Listen"}</button>
               <button type="button" onClick={() => void copyAnswer(turn, i)}>Copy</button>

@@ -26,6 +26,8 @@ const Body = z.object({
   question: z.string().trim().min(2).max(2000),
   /** Asked by voice: the answer is written to be heard (owner, 2026-11-30). */
   spoken: z.boolean().optional(),
+  /** The page reads the answer aloud as it is written (owner, 2026-12-22), so its first sentence comes first. */
+  aloud: z.boolean().optional(),
   history: z.array(z.object({ question: z.string().max(2000), answer: z.string().max(12000) })).max(3).default([]),
   screen: z.object({ path: z.string().regex(/^\/\S{0,299}$/), title: z.string().max(300), focus: z.string().max(1500).optional(), text: z.string().max(24000).optional() }).strict().optional()
     // A screen from a personal page (the journal, settings, Ask itself) is dropped, never answered from.
@@ -77,7 +79,7 @@ export async function POST(request: Request) {
         const send = (line: unknown) => { if (open) { try { controller.enqueue(encoder.encode(JSON.stringify(line) + "\n")); } catch { open = false; } } };
         try {
           // Every database statement of this answer has a time limit (lib/db-interactive.ts).
-          const result = await withInteractiveDb(() => ask(parsed.data.question, parsed.data.history, (event: AskProgress) => send(event), { family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen, spoken: parsed.data.spoken }));
+          const result = await withInteractiveDb(() => ask(parsed.data.question, parsed.data.history, (event: AskProgress) => send(event), { aloud: parsed.data.aloud, family, area, attachment: parsed.data.attachment, leadershipModule: parsed.data.leadershipModule, learningTopic: parsed.data.learningTopic, screen: parsed.data.screen, spoken: parsed.data.spoken }));
           send({ type: "done", ...links, answer: result.answer, citations: result.citations, related: result.related, followUps: result.followUps, outcome: result.outcome, timings: { ...result.timings, build: buildId() } });
         } catch (error) {
           logFailure("ask_failed", error, parsed.data.question);

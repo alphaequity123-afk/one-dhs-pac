@@ -25,6 +25,7 @@ import { researchEnabled, searchResearch, type ResearchWork } from "./openalex";
 import { lookalikeCommunityFilter, matchCanonicalSources, waiverChangeGuidance, withPinnedPassages } from "./canonical-evidence";
 import { SITE_PAGE_GUIDANCE, sitePagePassages } from "./site-pages";
 import { checkedStream, type CheckedSink, type StreamedEvent } from "./checked-stream";
+import { CONTINUE_GUIDANCE, OPENING_GUIDANCE, afterOpening, openingGiven, opensFirst } from "./opening";
 import { APPLICATION_GUIDANCE, applicationPassage, asksAboutApplication } from "./application-evidence";
 import { WORKING_GROUP_GUIDANCE, neutralFinding, neutralPassage, neutralResult, neutralStream } from "./working-group-guard";
 import { neutralWorkingGroupName } from "@/lib/kb/working-group-wording";
@@ -62,7 +63,7 @@ const rerankBudgetMs = () => Math.max(0, Number(process.env.ASK_RERANK_BUDGET_MS
 /** A ceiling on the length of an answer, so a complete answer arrives within a few seconds. */
 const answerTokens = () => Math.min(4096, Math.max(1600, Number(process.env.ASK_MAX_OUTPUT_TOKENS ?? 1600) || 1600));
 
-export type AskOptions = { family?: string | null; area?: string | null; leadershipModule?: string; learningTopic?: string; attachment?: { title: string; text: string; note?: string }; screen?: AskScreen; spoken?: boolean };
+export type AskOptions = { family?: string | null; area?: string | null; leadershipModule?: string; learningTopic?: string; attachment?: { title: string; text: string; note?: string }; screen?: AskScreen; spoken?: boolean; /** The page reads this answer aloud as it is written (lib/ask/opening.ts). */ aloud?: boolean };
 
 /**
  * Ask Live (owner decision 2026-11-27): what the person is looking at when they ask, read from the page itself
@@ -110,7 +111,11 @@ export function noPageNote(question: string, options: { screen?: unknown; attach
   return "\n\nThe person refers to a page, lesson or screen, but no page came with this question, so you cannot see it. Say so in one short sentence at the start, and ask which page or topic they mean (or suggest asking from that page, where Ask can read it). Do not guess or describe a page. Then, if the question also has a general part you can help with, help with that.";
 }
 
-export async function ask(question: string, history: Array<{ question: string; answer: string }> = [], pageProgress?: (event: AskProgress) => void, options: AskOptions = {}): Promise<AskResult> {
+export async function ask(question: string, history: Array<{ question: string; answer: string }> = [], toPage?: (event: AskProgress) => void, options: AskOptions = {}): Promise<AskResult> {
+  // How long the person waited for the first words, a number only.
+  const asked = Date.now();
+  let firstWords = 0;
+  const pageProgress = toPage && ((event: AskProgress) => { if (event.type === "text" && !firstWords) firstWords = Date.now() - asked; toPage(event); });
   // Words shown while the answer is written pass the same working-group wording as the finished answer.
   const onProgress = neutralStream(pageProgress);
   const frameworkAnswer = !options.attachment && !history.length ? understandingIntoActionAnswer(question) : null;
@@ -218,10 +223,79 @@ export async function ask(question: string, history: Array<{ question: string; a
   // The web gets its full time when the person asked for current or outside information or the library found little.
   const webWait = webWaitMs({ configuredMs: WEB_WAIT_MS(), requested: wantsWeb && aiConfigured(), explicit: asksForCurrentOrOutside(question), libraryPassages: passages.length + (policy ? EVIDENCE_COUNT : 0), enoughPassages: EVIDENCE_COUNT });
   const researchWait = researchTopic ? RESEARCH_WAIT_MS() : 0;
-  if (Math.max(webWait, researchWait) > Date.now() - webStarted) onProgress?.({ type: "stage", stage: "sources" });
-  const [webResult, researchResult] = await Promise.all([
+  // Without re-ranking, a passage supplied on purpose (pinned) still reaches the writer (lib/ask/canonical-evidence.ts).
+  let chosen = withPinnedPassages(passages, EVIDENCE_COUNT, RERANK_POOL);
+  const budget = rerankBudgetMs();
+  // The knowledge graph around the evidence is read while the outside searches finish. Re-ranking can change the evidence, so then it waits.
+  const graphOf = (found: RetrievedPassage[]) => bounded(graphContext(found.map(p => p.resourceId), family), 600, []);
+  const graphPending = budget > 0 || !aiConfigured() ? null : graphOf(chosen);
+  const reader = {
+    family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null,
+    area: area ? areaTitle(area) : null,
+    functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null,
+    occupationalContext: occupationalContext(searchQuestion),
+    functionSignals: workFunctionSignals(searchQuestion),
+    routing: routing(),
+  };
+  const fromChosen = (): EvidencePassage[] => withPolicyEvidence(chosen.map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl })), policy);
+  const guidanceFor = () => (aboutApplication ? APPLICATION_GUIDANCE : "") + (chosen.some(p => sitePages.includes(p)) ? SITE_PAGE_GUIDANCE : "") + waiverChangeGuidance(question, chosen);
+  /** What the writer may cite: the library's passages, then the outside ones once they have arrived, numbered after them. */
+  let evidence: EvidencePassage[] = fromChosen().map(neutralPassage);
+  // The checks every answer passes before a reader sees it. `final` is false while the answer is still being
+  // written: then nothing is recorded and nothing that belongs at the end of the answer is added yet.
+  // The figures the sources state are read once, however many times the answer is checked while it is written.
+  let figures: { evidence: EvidencePassage[]; value: PreparedSpecifics } | undefined;
+  const figuresIn = (sources: EvidencePassage[]) => () => (figures?.evidence === sources ? figures : (figures = { evidence: sources, value: prepareSpecifics(sources, curriculum + attachment + screen) })).value;
+  const check = (answerText: string, final: boolean) => {
+    const watch = (name: string, before: string, after: string) => final ? observeGuard(name, before, after, timings) : after;
+    const skip = (name: string) => { if (final) skipGuard(name, timings); };
+    const scoped = policy ? watch("stated_scope", answerText, keepStatedScope(answerText, scope)) : (skip("stated_scope"), answerText);
+    const cased = watch("case_facts", scoped, applyCaseFacts(scoped, final));
+    const attributed = watch("policy_attribution", cased, clarifyPolicyAttribution(cased, policy));
+    const complete = completePolicyAnswer(attributed, evidence, topics, { appendMissing: final });
+    watch("policy_notes", attributed, complete.answer);
+    // A date, amount or percentage that no source given to the writer states is taken out before the answer is shown.
+    const grounded = dropUnsupportedSpecifics(complete.answer, complete.evidence, curriculum + attachment + screen, figuresIn(complete.evidence));
+    watch("unsupported_specifics", complete.answer, grounded.text);
+    const cited = checkCitations(grounded.text, complete.evidence);
+    watch("citations", grounded.text, cited.text);
+    // Owner rule (2026-12-20): Ask never says the program owner's name or the retired "digital" + "twin" term.
+    const ownerless = watch("owner_name", cited.text, withoutOwnerName(cited.text));
+    // Owner rule (2026-12-21): nor the case management working group's formal name or acronym (lib/ask/working-group-guard.ts).
+    const unnamed = watch("working_group", ownerless, neutralWorkingGroupName(ownerless));
+    // Tribal matters keep their deference to the responsible offices, checked on the answer as it will be shown.
+    const text = tribal ? (final ? watch("tribal_deference", unnamed, keepTribalDeference(unnamed)) : unnamed) : (skip("tribal_deference"), unnamed);
+    return { ...cited, text, dropped: grounded.dropped };
+  };
+  // The answer appears as it is written, a checked sentence at a time (lib/ask/checked-stream.ts).
+  const shown = pageProgress ? checkedStream(pageProgress, settled => check(settled.trim(), false).text) : undefined;
+  const outsideWait = Math.max(webWait, researchWait);
+  // Someone who is listening hears the opening, written from the library, while the web search finishes (lib/ask/opening.ts).
+  const openFirst = opensFirst({
+    aloud: options.aloud === true, streaming: Boolean(shown), writer: aiConfigured() && budget === 0, waiting: outsideWait > Date.now() - webStarted,
+    enoughFromLibrary: passages.length >= EVIDENCE_COUNT, asksOutside: Boolean(researchTopic) || asksForCurrentOrOutside(question) || asksForOutsideCheck(question),
+    ownRules: Boolean(policy) || tribal, attachment: Boolean(options.attachment),
+  });
+  const writeOpening = async (): Promise<string> => {
+    const from = Date.now();
+    onProgress?.({ type: "stage", stage: "writing" });
+    try {
+      const text = splitFollowUps(await respondStream({ model: MODELS.answer(), instructions: ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + WORKING_GROUP_GUIDANCE + leadershipGuidance + guidanceFor() + OPENING_GUIDANCE, input: answerInput(question, evidence, answerHistory, reader) + curriculum + screen, maxOutputTokens: 1200, timeoutMs: 8000, onDelta: delta => shown!({ type: "text", delta }) })).answer;
+      if (text) shown!({ type: "text", delta: "\n\n" });
+      timings.opening_ms = Date.now() - from;
+      return text;
+    } catch (error) {
+      // Without an opening the answer is written in one piece, as it is for everyone else.
+      logFailure("ask_opening_skipped", error, question);
+      shown!({ type: "restart" });
+      return "";
+    }
+  };
+  if (!openFirst && outsideWait > Date.now() - webStarted) onProgress?.({ type: "stage", stage: "sources" });
+  const [webResult, researchResult, opening] = await Promise.all([
     bounded(webPending, webWait - (Date.now() - webStarted), [] as WebFinding[]),
     bounded(researchPending, researchWait - (Date.now() - webStarted), [] as ResearchWork[]),
+    openFirst ? writeOpening() : "",
   ]);
   const web = webResult.value, research = researchResult.value;
   timings.research_sources = research.length;
@@ -278,9 +352,6 @@ export async function ask(question: string, history: Array<{ question: string; a
   }
 
   t = Date.now();
-  // Without re-ranking, a passage supplied on purpose (pinned) still reaches the writer (lib/ask/canonical-evidence.ts).
-  let chosen = withPinnedPassages(passages, EVIDENCE_COUNT, RERANK_POOL);
-  const budget = rerankBudgetMs();
   if (budget > 0 && passages.length) {
     try {
       const pool = passages.slice(0, RERANK_POOL);
@@ -297,55 +368,22 @@ export async function ask(question: string, history: Array<{ question: string; a
 
   // The graph around the evidence, so the answer can reason across job families and areas. Bounded so it never slows the answer.
   t = Date.now();
-  const graph = await bounded(graphContext(chosen.map(p => p.resourceId), family), 600, []);
+  const graph = await (graphPending ?? graphOf(chosen));
   const nodes = graph.value;
   mark("graph_ms", t);
   recordStage(timings, "graph", graph.outcome, timings.graph_ms, graph.error);
   const context = {
-    family: familyInfo ? { title: familyInfo.title, roles: familyInfo.typical_roles } : null,
-    area: area ? areaTitle(area) : null,
-    functionalContext: familyInfo ? functionalContexts[familyInfo.id] : null,
-    occupationalContext: occupationalContext(searchQuestion),
-    functionSignals: workFunctionSignals(searchQuestion),
-    routing: routing(),
+    ...reader,
     connections: connectionsBlock(nodes, { family: id => JOB_FAMILIES.find(f => f.id === id)?.title ?? id, competency: id => COMPETENCIES.find(c => c.id === id)?.title ?? id, area: areaTitle }),
   };
-  const libraryEvidence: EvidencePassage[] = withPolicyEvidence(chosen.map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl })), policy);
+  const libraryEvidence = fromChosen();
   // Nothing the writer reads names the case management working group formally (owner rule, 2026-12-21).
-  const evidence: EvidencePassage[] = [...libraryEvidence, ...webPassages(web, libraryEvidence.length + 1), ...researchPassages(research, libraryEvidence.length + web.length + 1)].map(neutralPassage);
-  const evidenceGuidance = (aboutApplication ? APPLICATION_GUIDANCE : "") + (chosen.some(p => sitePages.includes(p)) ? SITE_PAGE_GUIDANCE : "") + waiverChangeGuidance(question, chosen);
-  // The checks every answer passes before a reader sees it. `final` is false while the answer is still being
-  // written: then nothing is recorded and nothing that belongs at the end of the answer is added yet.
-  // The figures the sources state are read once, however many times the answer is checked while it is written.
-  let figures: { evidence: EvidencePassage[]; value: PreparedSpecifics } | undefined;
-  const figuresIn = (sources: EvidencePassage[]) => () => (figures?.evidence === sources ? figures : (figures = { evidence: sources, value: prepareSpecifics(sources, curriculum + attachment + screen) })).value;
-  const check = (answerText: string, final: boolean) => {
-    const watch = (name: string, before: string, after: string) => final ? observeGuard(name, before, after, timings) : after;
-    const skip = (name: string) => { if (final) skipGuard(name, timings); };
-    const scoped = policy ? watch("stated_scope", answerText, keepStatedScope(answerText, scope)) : (skip("stated_scope"), answerText);
-    const cased = watch("case_facts", scoped, applyCaseFacts(scoped, final));
-    const attributed = watch("policy_attribution", cased, clarifyPolicyAttribution(cased, policy));
-    const complete = completePolicyAnswer(attributed, evidence, topics, { appendMissing: final });
-    watch("policy_notes", attributed, complete.answer);
-    // A date, amount or percentage that no source given to the writer states is taken out before the answer is shown.
-    const grounded = dropUnsupportedSpecifics(complete.answer, complete.evidence, curriculum + attachment + screen, figuresIn(complete.evidence));
-    watch("unsupported_specifics", complete.answer, grounded.text);
-    const cited = checkCitations(grounded.text, complete.evidence);
-    watch("citations", grounded.text, cited.text);
-    // Owner rule (2026-12-20): Ask never says the program owner's name or the retired "digital" + "twin" term.
-    const ownerless = watch("owner_name", cited.text, withoutOwnerName(cited.text));
-    // Owner rule (2026-12-21): nor the case management working group's formal name or acronym (lib/ask/working-group-guard.ts).
-    const unnamed = watch("working_group", ownerless, neutralWorkingGroupName(ownerless));
-    // Tribal matters keep their deference to the responsible offices, checked on the answer as it will be shown.
-    const text = tribal ? (final ? watch("tribal_deference", unnamed, keepTribalDeference(unnamed)) : unnamed) : (skip("tribal_deference"), unnamed);
-    return { ...cited, text, dropped: grounded.dropped };
-  };
+  evidence = [...libraryEvidence, ...webPassages(web, libraryEvidence.length + 1), ...researchPassages(research, libraryEvidence.length + web.length + 1)].map(neutralPassage);
+  const evidenceGuidance = guidanceFor();
   t = Date.now();
   onProgress?.({ type: "stage", stage: "writing" });
-  // The answer appears as it is written, a checked sentence at a time (lib/ask/checked-stream.ts).
-  const shown = pageProgress ? checkedStream(pageProgress, settled => check(settled.trim(), false).text) : undefined;
   let draft: string;
-  try { draft = await write(ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + WORKING_GROUP_GUIDANCE + leadershipGuidance + evidenceGuidance + webGuidance + researchGuidance + "\n" + shape.guidance, answerInput(question, evidence, answerHistory, context) + curriculum + attachment + screen, shown, shape.detailed); }
+  try { draft = await write(ANSWER_INSTRUCTIONS + REASONING_GUIDANCE + WORKING_GROUP_GUIDANCE + leadershipGuidance + evidenceGuidance + webGuidance + researchGuidance + "\n" + shape.guidance + (opening ? CONTINUE_GUIDANCE : ""), answerInput(question, evidence, answerHistory, context) + curriculum + attachment + screen + (opening ? openingGiven(opening) : ""), opening ? afterOpening(shown!, opening) : shown, shape.detailed); }
   catch (error) {
     // Writing failed after every attempt: give what the library itself says, and say plainly that this happened,
     // so the quoted passages are never mistaken for a written answer (owner, 2026-12-04).
@@ -358,7 +396,10 @@ export async function ask(question: string, history: Array<{ question: string; a
     return finish(question, { answer: answerFailedNotice(error) + library.text, citations: library.citations, outcome: "answered", timings, retrieved: passages.length, related: [], followUps: [] }, started, passages, family);
   }
   mark("answer_ms", t);
-  const split = splitFollowUps(draft);
+  timings.opening = opening ? 1 : 0;
+  timings.first_words_ms = firstWords;
+  console.info(JSON.stringify({ event: "ask_first_words", ms: firstWords, search_ms: timings.search_ms, embedding_ms: timings.embedding_ms, retrieval_db_ms: timings.retrieval_db_ms, web_ms: timings.web_ms, opening: timings.opening, answer_ms: timings.answer_ms }));
+  const split = splitFollowUps(opening ? opening + "\n\n" + draft : draft);
   // Each safeguard is recorded as fired, silent or not applicable, so a guarantee that quietly did not match the
   // wording can be told from one that was not needed.
   const checked = check(split.answer, true);
