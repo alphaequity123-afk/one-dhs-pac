@@ -10,14 +10,13 @@
  */
 import { app } from "electron";
 import { join } from "node:path";
-import type { PageResult, Step } from "../../shared/self-check";
 import { run, type Offered } from "../../main/shell";
-import type { Places } from "../../main/self-check";
 import { CALLS, CHANNEL, EVENTS, FOLDER_NAME, SCHEME, type SlideFileKind } from "../shared/bridge";
 import { addAsked, addWithNoWindow } from "./add-course-file";
 import { bridge } from "./bridge";
 import { courseBuilderPlaces } from "./program";
 import { mayShow, respond } from "./scheme";
+import { checkOnDisk } from "./self-check";
 
 /** The kinds of file a course takes, as the Open window offers them: the name endings lib/slides/file-types.ts takes for each. */
 const OFFERED: Record<SlideFileKind, Offered[number]> = {
@@ -63,9 +62,8 @@ run({
   mayShow,
   saveWindow,
   courseFiles: COURSE_FILES,
-  // The check Slide Builder makes of itself is not written yet (its page is slides/renderer/self-check.ts): until it
-  // is, the check says so and does not pass.
-  selfCheck: { page: "self-check.html", run: "slideBuilderSelfCheck", onDisk: (_places: Places, _page: PageResult): Step[] => [] },
+  // --self-check: the page writes and publishes a course (slides/renderer/self-check.ts), and the disk is then looked at from here.
+  selfCheck: { page: "self-check.html", run: "slideBuilderSelfCheck", onDisk: checkOnDisk },
   // --add-course-file: a course is put in the person's list, and nothing is shown.
   quiet: argv => { const asked = addAsked(argv); return asked && ("problem" in asked ? asked : { work: open => addWithNoWindow(asked, open) }); },
 });

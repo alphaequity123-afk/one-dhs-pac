@@ -479,6 +479,25 @@ The application ends with code 0 only when every step passed, the network was no
 shown (`outboundRequests` is the count the network step gives, and must be 0); with 1
 when a step failed; with 2 when `--self-check` was given no folder. The whole check has four minutes.
 
+### Slide Builder's
+
+`"Slide Builder.exe" --self-check <folder>` is the same check of the other program, by the same code: the same folder,
+report, codes, four minutes, count of network use and hidden window. The report's first line reads
+`"check": "Slide Builder self-check"`. What is Slide Builder's own:
+
+- Its page (`desktop/slides/renderer/self-check.ts`) writes a slide course of three slides, with a picture of the
+  author's own and a practice question, keeps a version, restores it, publishes, and opens the course again.
+- Its look at the disk (`desktop/slides/main/self-check.ts`) asks that the web copy hold `index.html` and the player's
+  code; that the TrainLink file hold `imsmanifest.xml` and the page it starts; that both hold the picture, byte for
+  byte; that the course file hold the course and each of its files under the SHA-256 of its bytes; that the course as
+  it is kept, version 1 of it and the course file be one course; that no temporary file, and no course part-way
+  through being written or removed, be left.
+- It then opens the course file as a person would, with the program's own code, and asks that the same course come
+  out. That copy goes into a folder of its own under `<folder>/user-data`, not among the check's courses.
+
+`desktop/tests/e2e/slides-main.ts` runs it in the real program, beside an open copy and again from the delivery
+unpacked as the installer unpacks it.
+
 ## The Windows delivery
 
 `npm run desktop:package` writes five files into `desktop/out/`:

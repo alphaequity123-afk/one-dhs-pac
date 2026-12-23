@@ -85,7 +85,7 @@ export type Program<Made extends Link = Link> = {
   /** The kinds of file the menu's "Open a course file" offers. */
   courseFiles: Offered;
   /** Its check of itself: the page that runs the first part, the name that part has on the page, and the look at the disk afterwards. */
-  selfCheck: { page: string; run: string; onDisk(places: Places, page: PageResult): Step[] };
+  selfCheck: { page: string; run: string; onDisk(places: Places, page: PageResult): Step[] | Promise<Step[]> };
   /** What the command line asks it to do with no window, for a program that takes such a command. */
   quiet?(argv: readonly string[]): Quiet<Made> | undefined;
 };
@@ -367,19 +367,20 @@ async function start(): Promise<Made | undefined> {
   // The self-check: the page writes and publishes a course with the builder's own code, and the disk is then looked at from here.
   const checking = check, steps: Step[] = [checking.ready];
   let page: PageResult = { steps: [] }, timer: NodeJS.Timeout | undefined;
+  const late = new Promise<never>((_resolve, reject) => { timer = setTimeout(() => reject(new Error(`It did not finish in ${TIME_LIMIT / 60000} minutes.`)), TIME_LIMIT); });
   try {
-    const stopped = new Promise<never>((_resolve, reject) => {
-      timer = setTimeout(() => reject(new Error(`It did not finish in ${TIME_LIMIT / 60000} minutes.`)), TIME_LIMIT);
-      own.webContents.once("render-process-gone", (_event, details) => reject(new Error(`The page stopped working (${details.reason}).`)));
-    });
+    const stopped = Promise.race([late, new Promise<never>((_resolve, reject) => { own.webContents.once("render-process-gone", (_event, details) => reject(new Error(`The page stopped working (${details.reason}).`))); })]);
     await Promise.race([own.loadURL(`${ORIGIN}/${program.selfCheck.page}`), stopped]);
     page = readPageResult(await Promise.race([own.webContents.executeJavaScript(`window.${program.selfCheck.run}()`), stopped]));
     steps.push(...page.steps);
     if (!page.steps.length) steps.push({ step: "The page wrote and published a course", result: "fail", reason: "The page gave back no steps." });
   } catch (error) {
     steps.push({ step: "The page wrote and published a course", result: "fail", reason: `The page did not finish. ${error instanceof Error ? error.message : String(error)}` });
+  }
+  // The look at the disk has what is left of the same time. A look that is over at once is reported even when there is none left.
+  try { steps.push(...await Promise.race([program.selfCheck.onDisk(checking.places, page), late])); } catch (error) {
+    steps.push({ step: "The files on the disk were looked at", result: "fail", reason: error instanceof Error ? error.message : String(error) });
   } finally { clearTimeout(timer); }
-  steps.push(...program.selfCheck.onDisk(checking.places, page));
   await link.stop().catch(() => undefined);
   let record: NetRecord | { problem: string };
   try {

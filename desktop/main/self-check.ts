@@ -1,5 +1,5 @@
 /**
- * The self-check, main side: "Course Builder.exe" --self-check <folder>.
+ * The self-check, main side: "Course Builder.exe" --self-check <folder>, and the same for Slide Builder.
  *
  * It proves an installed copy works without touching a person's courses or their screen. The application runs with a
  * courses folder and a data folder of its own inside <folder>, in a window that is never shown. The page writes and
@@ -7,6 +7,10 @@
  * itself: the web copy holds index.html, the TrainLink file holds imsmanifest.xml and the page it starts, the course in
  * the courses folder is the course that was published, and nothing was left half-written. It writes
  * <folder>/self-check.json, and the application ends with code 0 only when every step passed.
+ *
+ * The command, its folder, the network record and the report are the same for both programs, and so are the looks at
+ * the two packages. What else is looked for on the disk is each program's own: checkOnDisk here is Course Builder's,
+ * and Slide Builder's is in slides/main/self-check.ts.
  *
  * This module knows nothing of Electron: main.ts hands it what the page gave back and what the session saw, so the
  * tests call it directly.
@@ -81,13 +85,53 @@ export function readPageResult(value: unknown): PageResult {
 }
 
 class Problem extends Error {}
-function sure(value: unknown, words: string): asserts value { if (!value) throw new Problem(words); }
+/** Goes on when `value` is there; otherwise the look at the disk stops with these words. */
+export function sure(value: unknown, words: string): asserts value { if (!value) throw new Problem(words); }
+/** What became of one look at the disk: what it saw, or the words it stopped with. */
+export const passed = (step: string, reason: string): Step => ({ step, result: "pass", reason });
+export const didNotPass = (step: string, error: unknown): Step => ({ step, result: "fail", reason: error instanceof Problem ? error.message : `It could not be checked: ${error instanceof Error ? error.message : String(error)}` });
 const inside = (folder: string, path: string) => { const from = relative(folder, path); return Boolean(from) && !from.startsWith("..") && !isAbsolute(from); };
-const everyFile = (folder: string): string[] => existsSync(folder) ? readdirSync(folder, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? everyFile(join(folder, entry.name)) : [join(folder, entry.name)]) : [];
-function read(path: string): Buffer {
+export const everyFile = (folder: string): string[] => existsSync(folder) ? readdirSync(folder, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? everyFile(join(folder, entry.name)) : [join(folder, entry.name)]) : [];
+export function read(path: string): Buffer {
   sure(existsSync(path), `${basename(path)} is not there.`);
   sure(statSync(path).size <= READ_LIMIT, `${basename(path)} is too large for this check to read.`);
   return readFileSync(path);
+}
+
+/** One of the three files the page published, read from the disk: inside the check's own courses folder, and nowhere else. */
+export function published(places: Places, page: PageResult, kind: "web" | "scorm" | "course"): { path: string; name: string; bytes: Buffer } {
+  sure(page.published, "The page did not publish, so there is no file to look at.");
+  sure(inside(join(places.courses, "Published"), resolve(page.published.folder)), "The files were published outside the self-check's own courses folder.");
+  const file = page.published.files.find(one => one.kind === kind);
+  sure(file, "The page did not name this file.");
+  const path = join(page.published.folder, file.name);
+  return { path, name: file.name, bytes: read(path) };
+}
+/** The web copy, once it is seen to be a zip file that holds a page to start from. */
+export function webCopy(places: Places, page: PageResult): { name: string; bytes: Buffer; names: string[] } {
+  const { name, bytes } = published(places, page, "web");
+  const names = zipFiles(bytes).map(file => file.name);
+  sure(names.includes("index.html"), `${name} holds no index.html.`);
+  const first = zipFile(bytes, "index.html");
+  sure(first && /<html/i.test(Buffer.from(first).toString("utf8", 0, 2000)), `index.html in ${name} is not a page.`);
+  return { name, bytes, names };
+}
+/** The TrainLink file, once it is seen to hold imsmanifest.xml and the page that starts. */
+export function trainLinkFile(places: Places, page: PageResult): { name: string; bytes: Buffer; names: string[]; starts: string } {
+  const { name, bytes } = published(places, page, "scorm");
+  const names = zipFiles(bytes).map(file => file.name);
+  const manifest = zipFile(bytes, "imsmanifest.xml");
+  sure(manifest, `${name} holds no imsmanifest.xml.`);
+  const starts = /<resource\b[^>]*\bhref="([^"]+)"/.exec(Buffer.from(manifest).toString("utf8"))?.[1];
+  sure(starts, `imsmanifest.xml in ${name} does not say which page starts the course.`);
+  sure(names.includes(starts), `imsmanifest.xml in ${name} starts ${starts}, which is not in the file.`);
+  return { name, bytes, names, starts };
+}
+/** That no temporary file is left in the courses folder, in words. */
+export function nothingUnfinished(places: Places): string {
+  const left = everyFile(places.courses).filter(path => path.endsWith(".tmp"));
+  sure(left.length === 0, `${left.length === 1 ? "A temporary file was" : `${left.length} temporary files were`} left behind: ${left.map(path => relative(places.courses, path)).join(", ")}.`);
+  return `The courses folder holds ${everyFile(places.courses).length} files, and none of them is a temporary file.`;
 }
 
 /**
@@ -96,36 +140,15 @@ function read(path: string): Buffer {
  */
 export function checkOnDisk(places: Places, page: PageResult): Step[] {
   const steps: Step[] = [];
-  const step = (name: string, work: () => string) => {
-    try { steps.push({ step: name, result: "pass", reason: work() }); } catch (error) {
-      steps.push({ step: name, result: "fail", reason: error instanceof Problem ? error.message : `It could not be checked: ${error instanceof Error ? error.message : String(error)}` });
-    }
-  };
-  const published = (kind: "web" | "scorm" | "course") => {
-    sure(page.published, "The page did not publish, so there is no file to look at.");
-    sure(inside(join(places.courses, "Published"), resolve(page.published.folder)), "The files were published outside the self-check's own courses folder.");
-    const file = page.published.files.find(one => one.kind === kind);
-    sure(file, "The page did not name this file.");
-    return { name: file.name, bytes: read(join(page.published.folder, file.name)) };
-  };
+  const step = (name: string, work: () => string) => { try { steps.push(passed(name, work())); } catch (error) { steps.push(didNotPass(name, error)); } };
 
   step("The web copy is a zip file that holds index.html", () => {
-    const { name, bytes } = published("web");
-    const names = zipFiles(bytes).map(file => file.name);
-    sure(names.includes("index.html"), `${name} holds no index.html.`);
-    const first = zipFile(bytes, "index.html");
-    sure(first && /<html/i.test(Buffer.from(first).toString("utf8", 0, 2000)), `index.html in ${name} is not a page.`);
+    const { name, bytes, names } = webCopy(places, page);
     return `${name} (${bytes.length} bytes) holds index.html and ${names.length - 1} other files.`;
   });
 
   step("The TrainLink file (SCORM 1.2) holds imsmanifest.xml and the page it starts", () => {
-    const { name, bytes } = published("scorm");
-    const names = zipFiles(bytes).map(file => file.name);
-    const manifest = zipFile(bytes, "imsmanifest.xml");
-    sure(manifest, `${name} holds no imsmanifest.xml.`);
-    const starts = /<resource\b[^>]*\bhref="([^"]+)"/.exec(Buffer.from(manifest).toString("utf8"))?.[1];
-    sure(starts, `imsmanifest.xml in ${name} does not say which page starts the course.`);
-    sure(names.includes(starts), `imsmanifest.xml in ${name} starts ${starts}, which is not in the file.`);
+    const { name, bytes, names, starts } = trainLinkFile(places, page);
     return `${name} (${bytes.length} bytes) holds imsmanifest.xml, which starts ${starts}, and that page is in the file with ${names.length - 2} others.`;
   });
 
@@ -133,7 +156,7 @@ export function checkOnDisk(places: Places, page: PageResult): Step[] {
     sure(page.course, "The page did not say which course it wrote.");
     const folder = join(places.courses, "Courses", page.course.id);
     const kept = JSON.parse(read(join(folder, "course.json")).toString("utf8")) as { title?: string; file?: { course?: { lessons?: { blocks?: unknown[] }[] } } };
-    const file = JSON.parse(published("course").bytes.toString("utf8")) as { format?: string; course?: unknown; media?: Record<string, { data?: string }> };
+    const file = JSON.parse(published(places, page, "course").bytes.toString("utf8")) as { format?: string; course?: unknown; media?: Record<string, { data?: string }> };
     sure(file.format === "course-builder", "The published course file is not in the form Course Builder writes.");
     sure(kept.file?.course && isDeepStrictEqual(kept.file.course, file.course), "The course in the courses folder and the published course file do not hold the same course.");
     const media = Object.entries(file.media ?? {});
@@ -146,11 +169,7 @@ export function checkOnDisk(places: Places, page: PageResult): Step[] {
     return `“${kept.title}” in ${folder} and the published course file hold the same course: ${lessons.length} lessons, ${lessons.reduce((sum, lesson) => sum + (lesson.blocks?.length ?? 0), 0)} blocks, and the photograph, byte for byte.`;
   });
 
-  step("Nothing was left half-written", () => {
-    const left = everyFile(places.courses).filter(path => path.endsWith(".tmp"));
-    sure(left.length === 0, `${left.length === 1 ? "A temporary file was" : `${left.length} temporary files were`} left behind: ${left.map(path => relative(places.courses, path)).join(", ")}.`);
-    return `The courses folder holds ${everyFile(places.courses).length} files, and none of them is a temporary file.`;
-  });
+  step("Nothing was left half-written", () => nothingUnfinished(places));
   return steps;
 }
 
@@ -185,7 +204,7 @@ export type Report = {
 /** The report, from everything that was checked. It passes only when every step passed and nothing left the computer. */
 export function makeReport(about: About, places: Places, started: number, steps: Step[], outbound: number, windowShown: boolean, now = Date.now()): Report {
   return {
-    check: "Course Builder self-check", passed: steps.length > 0 && steps.every(step => step.result === "pass") && outbound === 0 && !windowShown,
+    check: `${about.name} self-check`, passed: steps.length > 0 && steps.every(step => step.result === "pass") && outbound === 0 && !windowShown,
     application: about.name, version: about.version, electron: about.electron, chromium: about.chromium, node: about.node,
     platform: about.platform, arch: about.arch, system: about.system, packaged: about.packaged,
     started: new Date(started).toISOString(), milliseconds: now - started, outboundRequests: outbound, windowShown, folder: places.folder, steps,
