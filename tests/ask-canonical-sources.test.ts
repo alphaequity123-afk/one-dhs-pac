@@ -262,7 +262,7 @@ describe("retrieval with a database", () => {
     fixture.search = noise();
     const result = await retrieve("What does the Hmong community brief say about history in Minnesota?", { limit: 40, semantic: false });
     expect(fixture.calls.unsafe).toEqual([["community-hmong"]]);
-    expect(fixture.calls.search).toBe(1);
+    expect(fixture.calls.search).toBe(2); // the keyword half, then the details of what it found
     expect(result.canonical).toEqual(["community-hmong"]);
     expect(result.passages[0].slug).toBe("community-hmong");
     expect(result.passages.map(p => p.slug)).toContain("cultural-intelligence-hmong--art");
