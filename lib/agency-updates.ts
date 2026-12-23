@@ -4,12 +4,11 @@
  * they change often, so the original page is the authority.
  * Links re-verified December 4, 2026: leadership, news releases, News from DHS, Tribal and Urban Indian Relations,
  * rulemaking, employment and the MHCP provider types index. MHCP lists provider types as sections of that one index
- * page, so the provider cards share it. The summaries were not re-checked that day, so CHECKED_ON is unchanged.
+ * page, so the provider cards share it. The summaries were not re-checked that day.
+ * Owner rule: pages never say when these were checked, so the dates stay in this comment.
  */
 export type AgencyEntry = { title: string; summary: string; url: string; source: string };
 export type AgencyGroup = { id: string; title: string; intro: string; entries: AgencyEntry[] };
-
-export const CHECKED_ON = "December 3, 2026";
 
 const NEWS = "https://mn.gov/dhs/about-us/legislative-media/media/news/";
 const NEWSLETTER = "https://mn.gov/dhs/about-us/outreach-engagement/news-from-human-services/";

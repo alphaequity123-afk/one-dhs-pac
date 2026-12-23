@@ -10,6 +10,6 @@ describe('manual companion publication',()=>{
  it('does not preload unverified limits or present draft equity ratings as confirmed findings',()=>{
   expect(manualCatalog.limits).toEqual([]);
   for(const p of reviewedManualPages)for(const rating of Object.values(p.equity??{}))expect(rating[0]).toBe('Needs review');
-  expect(manualCatalog.checkedOn).toBe('2026-11-26');
+  expect(manualCatalog).not.toHaveProperty('checkedOn');
  });
 });
