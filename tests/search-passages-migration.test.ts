@@ -4,9 +4,11 @@
  * or index use, because the test engine has no pgvector (see docs/PERFORMANCE.md for the measurements, and the
  * optional test at the end for a real PostgreSQL).
  */
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+vi.mock("server-only", () => ({}));
 import type { PGlite } from "@electric-sql/pglite";
 import { readFileSync } from "node:fs";
+import { fuseHits } from "@/lib/ask/retrieve";
 import { applySearchMigration, knowledgeBase, loadCorpus, seeded, unitVector, vectorText, SEARCH_ARGUMENTS, type Corpus } from "./helpers/kb-test-database";
 
 type Hit = { passage_id: number; resource_id: string; score: number; keyword_rank: number | null; semantic_rank: number | null };
@@ -116,6 +118,21 @@ describe("search_passages after migration 0022", () => {
       await expectSame({ keywords, vector, count: 40 });
       await expectSame({ keywords, vector, count: 40, family: "fam-a" });
       await expectSame({ keywords, vector, count: 8, family: "fam-b", area: "no-such-area" });
+    }
+  });
+
+  it("gives the same results when Ask runs the keyword half and the meaning half at the same time and joins them", async () => {
+    const text = (hits: Hit[]) => hits.map(h => ({ ...h, passage_id: String(h.passage_id), keyword_rank: h.keyword_rank === null ? null : String(h.keyword_rank), semantic_rank: h.semantic_rank === null ? null : String(h.semantic_rank) }));
+    for (const keywords of [...KEYWORDS, ""]) for (const family of [null, "fam-a"]) {
+      const vector = questionVector();
+      const whole = text(await search("search_passages", { keywords, vector, count: 40, family }));
+      const joined = fuseHits(text(await search("search_passages", { keywords, vector: null, count: 120, family })), text(await search("search_passages", { keywords: "", vector, count: 120, family })), 40);
+      // Exact ties may be written in either order by the last digit of the database's own sum; the scores settle that.
+      const order = (hits: typeof joined) => [...hits].sort((a, b) => Math.round(b.score * 1e12) - Math.round(a.score * 1e12) || Number(a.passage_id) - Number(b.passage_id));
+      expect(joined.map(h => h.score.toFixed(12))).toEqual(order(whole).map(h => h.score.toFixed(12)));
+      const lowest = Math.round(joined.at(-1)!.score * 1e12);
+      const settled = (hits: typeof joined) => order(hits).filter(h => Math.round(h.score * 1e12) > lowest).map(h => [h.passage_id, h.resource_id, h.keyword_rank, h.semantic_rank]);
+      expect(settled(joined)).toEqual(settled(whole));
     }
   });
 

@@ -184,3 +184,5 @@ page waited for the whole answer and then for enough sound to play it without a 
 - **The library search is made ready when Ask opens** (`lib/ask/warm-library.ts`, migration `0024_pg_prewarm.sql`).
 - **The knowledge graph is read while the web search runs**, not after it.
 - One log line per answer, `ask_first_words`, gives the wait for the first words and its parts. Numbers only.
+- **The two halves of the library search run at the same time** (`lib/ask/retrieve.ts`). The keyword half no longer
+  waits for the question's vector. The results are the same (`tests/search-passages-migration.test.ts`).
