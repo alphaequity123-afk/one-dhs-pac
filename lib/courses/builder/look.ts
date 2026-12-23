@@ -19,7 +19,7 @@ export type Background = (typeof BACKGROUNDS)[number];
 export type Look = { backgrounds: Record<string, Background[]> };
 
 /**
- * The file the builder saves and opens: `{ format, version, id, course, look, media }` (docs/COURSE-BUILDER.md).
+ * The file the builder saves and opens: `{ format, version, id, course, look, media }` (docs/COURSE-BUILDER-REFERENCE.md).
  * Version 1 had no `media`; version 2 holds the photographs, recordings and documents the author added.
  */
 export const FILE_FORMAT = "course-builder";
@@ -77,6 +77,13 @@ export type CourseFileParts = {
   files: Record<string, InFile>;
   /** What is wrong with those files: one not in the form the builder saves, or of a kind a course cannot hold. */
   filesProblem?: string;
+  /** The number of the file's form, when it is later than the one this Course Builder writes: the file is not opened. */
+  newer?: number;
+  /**
+   * Files the course names that the builder knew it did not have when it wrote the file (`absent`): they were not kept
+   * in that browser. A file with such a list opens, and the checks name each one so it can be added again.
+   */
+  absent: string[];
 };
 
 /**
@@ -91,9 +98,12 @@ export function readCourseFile(value: unknown): CourseFileParts | null {
   const wrapped = value.format === FILE_FORMAT;
   const course = wrapped ? value.course : value;
   if (!isRecord(course)) return null;
-  if (!wrapped) return { course, look: { backgrounds: {} }, wrapped, files: {} };
+  if (!wrapped) return { course, look: { backgrounds: {} }, wrapped, files: {}, absent: [] };
+  // A file written by a later Course Builder may hold parts this one does not know, and would drop: it is named, not read.
+  if (typeof value.version === "number" && value.version > FILE_VERSION) return { course, look: { backgrounds: {} }, wrapped, files: {}, absent: [], newer: value.version };
   const { files, problem: filesProblem } = readFiles(value.media);
-  const read = { files, ...(filesProblem ? { filesProblem } : {}) };
+  const absent = Array.isArray(value.absent) ? value.absent.filter((name): name is string => typeof name === "string") : [];
+  const read = { files, absent, ...(filesProblem ? { filesProblem } : {}) };
   const look = lookSchema.safeParse(value.look ?? {});
   if (!look.success) return { course, look: { backgrounds: {} }, wrapped, lookProblem: z.prettifyError(look.error), ...read };
   const withCover = look.data.cover && !("cover" in course) ? { ...course, cover: look.data.cover } : course;

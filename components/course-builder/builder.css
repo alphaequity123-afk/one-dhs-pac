@@ -21,6 +21,13 @@
 .cb-bar, .cb-row, .cb-tools, .cb-item-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .cb-row { gap: 12px 20px; align-items: end; }
 .cb-saved { margin: 10px 0 0 !important; color: var(--cb-muted); font-size: .92rem; min-height: 1.4em; }
+/* A course that could not be kept is said where the kept time is said, and cannot be missed. */
+.course-builder .cb-saved.cb-unkept { max-width: 80ch; padding: 10px 14px; border-left: 4px solid var(--cb-warn); background: #fdf3f3; color: var(--cb-warn); font-size: 1rem; font-weight: 700; }
+.course-builder .cb-trouble { border-left-color: var(--cb-warn); }
+.course-builder .cb-note :is(h2, h3) { margin-bottom: 6px; font-size: 1.1rem; }
+.course-builder .cb-note ul { margin: 6px 0; padding-left: 1.2em; }
+.course-builder .cb-note .cb-versions { padding-left: 0; }
+.course-builder .cb-note .cb-path { display: block; overflow-wrap: anywhere; }
 .cb-status { margin: 4px 0 0 !important; min-height: 1.55em; font-weight: 600; color: var(--cb-navy); }
 
 .course-builder :is(.cb-small, .cb-file) {
@@ -43,6 +50,8 @@
 .cb-body.cb-wide { grid-template-columns: minmax(0, 1fr); }
 .cb-main { min-width: 0; }
 .course-builder .cb-nav-select { display: none; }
+.cb-go-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cb-go-row select { flex: 1 1 12em; min-width: 0; max-width: 100%; }
 .cb-nav-list { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; padding: 4px; }
 .cb-nav ol { list-style: none; margin: 8px 0 0; padding: 0; }
 .course-builder .cb-nav button { display: flex; gap: 10px; width: 100%; min-height: 40px; padding: 8px 10px; border: 0; border-left: 4px solid transparent; border-radius: 0 6px 6px 0; background: none; color: var(--cb-ink); font: inherit; text-align: left; cursor: pointer; }
@@ -55,12 +64,16 @@
 /* Words edited where they stand. */
 .cb-field { display: grid; gap: 4px; margin: 0 0 14px; min-width: 0; flex: 1 1 260px; }
 .cb-field.cb-short { flex: 0 1 220px; }
+/* The list of lessons on the Preview screen: wide enough to read a lesson's name in. */
+.cb-field.cb-shown { flex: 0 1 26rem; }
 .course-builder label { display: block; margin: 0; color: var(--cb-muted); font-size: .9rem; font-weight: 600; }
 .cb-optional { font-weight: 400; }
 .course-builder :is(input[type=text], textarea, select) {
   width: 100%; min-height: 42px; margin: 0; padding: 8px 10px; border: 1px solid #7b8c9a; border-radius: 6px; background: #fff; color: var(--cb-ink); font: inherit; line-height: 1.5;
 }
 .course-builder textarea { min-height: 0; resize: vertical; field-sizing: content; }
+/* A field or button the Tab key lands on is shown whole, with room around it, not cut off at the window's edge. */
+.course-builder :is(input, textarea, select, button, summary, a) { scroll-margin-block: 16px; }
 .course-builder :is(input[type=text], textarea, select):hover { border-color: var(--cb-navy); }
 .course-builder .cb-title { font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; color: var(--cb-navy); letter-spacing: -.015em; }
 .course-builder .cb-heading { font-size: 1.2rem; font-weight: 700; color: var(--cb-navy); }
@@ -81,7 +94,7 @@
 .course-builder input:is([type=radio], [type=checkbox]) { width: 20px; height: 20px; margin: 0; accent-color: var(--cb-navy); flex: none; }
 .cb-choice { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 10px; align-items: center; margin: 0 0 10px; }
 .cb-choice .cb-help { grid-column: 2; }
-.cb-portrait { display: flex; gap: 12px; align-items: end; }
+.cb-portrait { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
 .cb-face { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; flex: none; border: 1px solid var(--cb-line); margin-bottom: 14px; background: #fff; }
 .cb-face img { width: 222%; max-width: none; height: auto; margin: -1% 0 0 -58%; display: block; }
 
@@ -276,3 +289,14 @@ html body:not(#cb1):not(#cb2):not(#cb3):not(#cb4) main .course-builder :is(.cb-s
 html body:not(#cb1):not(#cb2):not(#cb3):not(#cb4) main .course-builder .cb-item-name { margin-block: 0 6px !important; }
 html body:not(#cb1):not(#cb2):not(#cb3):not(#cb4) main .course-builder .cb-block-head h3 { margin-block: 0 !important; }
 html body:not(#cb1):not(#cb2):not(#cb3):not(#cb4) main .course-builder .cb-lesson-row .cb-count { margin-block: 0 24px !important; }
+
+/* Where courses are kept, and what publishing wrote: places on the person's own computer, shown as they are. */
+.course-builder .cb-path { font-family: Consolas, "Courier New", monospace; font-size: .95rem; overflow-wrap: anywhere; background: var(--cb-soft); border: 1px solid var(--cb-line); border-radius: 6px; padding: 6px 10px; display: block; margin: 0 0 12px; }
+.course-builder span.cb-path { display: inline; padding: 2px 6px; }
+.course-builder .cb-where { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--cb-line); }
+.course-builder .cb-move { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0 0 12px; }
+.course-builder .cb-move dt { color: var(--cb-muted); }
+.course-builder .cb-move dd { margin: 0; }
+.course-builder .cb-published-list { padding-left: 1.2em; margin: 0 0 12px; }
+.course-builder .cb-published-list li { margin-bottom: 8px; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .course-builder .cb-move { grid-template-columns: 1fr; } }

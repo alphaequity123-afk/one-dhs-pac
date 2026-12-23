@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { COURSE_PATTERNS, type CoursePattern } from "@/lib/courses/builder/patterns";
 import { changedSinceDownload, CHANGED_MESSAGE, ONE_COURSE_MESSAGE, ROOM_MESSAGE, type CourseRecord, type VersionRecord } from "@/lib/courses/builder/store";
+import type { FolderNote, FoundCopy } from "@/lib/courses/builder/host";
 import { Panel } from "./dialogs";
 
 /** When something was kept or changed, as a person reads it. */
@@ -13,7 +14,7 @@ const about = (words: string) => <span className="cb-visually-hidden">{words}</s
 
 export type CoursesProps = {
   courses: CourseRecord[];
-  /** "one": this browser keeps one course; "shared": nothing is kept between visits. */
+  /** "one": one course is kept at a time; "shared": nothing is kept once the application closes. */
   mode: "kept" | "one" | "shared";
   room: boolean;
   /** A new course: one blank lesson, or the lessons of a starting pattern. */
@@ -28,7 +29,7 @@ export type CoursesProps = {
   say: (message: string) => void;
 };
 
-/** The builder's start page: the courses kept in this browser, and three ways to add one. */
+/** The builder's start page: the courses kept on this computer, and three ways to add one. */
 export function Courses({ courses, mode, room, onStart, onOpenFile, onToolkit, onOpen, onDownload, onCopy, onVersions, onDelete, say }: CoursesProps) {
   const [title, setTitle] = useState("");
   const [pattern, setPattern] = useState<CoursePattern | "">("");
@@ -36,7 +37,7 @@ export function Courses({ courses, mode, room, onStart, onOpenFile, onToolkit, o
     <section aria-labelledby="cb-courses-title">
       <h2 id="cb-courses-title">Your courses</h2>
       {mode === "one" ? <p className="cb-note">{ONE_COURSE_MESSAGE}</p> : null}
-      {mode === "shared" ? <p className="cb-note">This device does not keep drafts between visits. Download the course file to keep your work.</p> : null}
+      {mode === "shared" ? <p className="cb-note">Drafts are not kept here after Course Builder closes. Download the course file to keep your work.</p> : null}
       {room ? <p className="cb-note">{ROOM_MESSAGE}</p> : null}
       {courses.length ? <ul className="cb-courses">
         {courses.map(course => <li key={course.id} className="cb-course">
@@ -82,12 +83,12 @@ export function Courses({ courses, mode, room, onStart, onOpenFile, onToolkit, o
       </section>
       <section aria-labelledby="cb-start-file">
         <h2 id="cb-start-file">Open a course file</h2>
-        <p>A course file you downloaded from here is added to your courses. It never takes the place of another course.</p>
+        <p>A course file saved from Course Builder is added to your courses. It never takes the place of another course.</p>
         <label className="cb-small cb-file">Open a course file<input type="file" accept=".json,application/json" className="cb-visually-hidden" onChange={event => { const file = event.target.files?.[0]; if (file) onOpenFile(file); event.target.value = ""; }} /></label>
       </section>
       <section aria-labelledby="cb-start-toolkit">
         <h2 id="cb-start-toolkit">Open the Equity Analysis Toolkit course</h2>
-        <p>A copy of the course already in the application is added to your courses. The course in the application stays as it is.</p>
+        <p>A copy of the Equity Analysis Toolkit course, which comes with Course Builder, is added to your courses. The course in One DSD stays as it is.</p>
         <button type="button" className="cb-small" onClick={onToolkit}>Open the Equity Analysis Toolkit course</button>
       </section>
     </div>
@@ -98,7 +99,7 @@ export function Courses({ courses, mode, room, onStart, onOpenFile, onToolkit, o
 export function versionName(version: VersionRecord) {
   if (version.name) return version.name;
   if (!version.reason) return "Kept without a name";
-  return `Kept automatically${{ restore: ", before a restore", replace: ", before a course file replaced it", daily: ", at the start of a day’s changes" }[version.reason]}`;
+  return `Kept automatically${{ restore: ", before a restore", replace: ", before a course file replaced it", daily: ", at the start of a day’s changes", elsewhere: ", as it was left somewhere else" }[version.reason]}`;
 }
 
 export type VersionsProps = {
@@ -107,6 +108,11 @@ export type VersionsProps = {
   /** The version kept just before the last restore, while that restore can be undone. */
   undo: VersionRecord | null;
   status: string;
+  /** Other copies of the course that a sync program left beside it: each can be kept as a version. */
+  copies?: FoundCopy[];
+  /** Kept versions that cannot be read just now, each with where it is and why. */
+  unread?: FolderNote[];
+  onKeepCopy?: (copy: FoundCopy) => void;
   onClose: () => void;
   onKeep: (name: string) => void;
   onRestore: (version: VersionRecord) => void;
@@ -116,7 +122,7 @@ export type VersionsProps = {
 };
 
 /** A course's versions: keep one now, and restore, download or delete an earlier one. */
-export function Versions({ course, versions, undo, status, onClose, onKeep, onRestore, onUndo, onDownload, onDelete }: VersionsProps) {
+export function Versions({ course, versions, undo, status, copies = [], unread = [], onKeepCopy, onClose, onKeep, onRestore, onUndo, onDownload, onDelete }: VersionsProps) {
   const [name, setName] = useState("");
   return <Panel open={Boolean(course)} id="cb-versions-title" title={course ? `Versions of “${course.title}”` : "Versions"} onClose={() => { setName(""); onClose(); }} status={status} first="#cb-version-name">
     <p className="cb-help">A version is the course as it was at one time. Versions are also kept automatically: before a restore, before a course file takes the course’s place, and once a day while the course is written. Up to 20 of those are kept; versions you name stay until you delete them.</p>
@@ -125,6 +131,21 @@ export function Versions({ course, versions, undo, status, onClose, onKeep, onRe
       <button type="submit" className="cb-small cb-strong">Keep this version</button>
     </form>
     {undo ? <div className="cb-row"><button type="button" className="cb-small" data-tool="undo-restore" onClick={onUndo}>Undo the restore</button></div> : null}
+    {copies.length ? <section className="cb-note" aria-labelledby="cb-copies-title">
+      <h3 id="cb-copies-title">{copies.length === 1 ? "Another copy of this course was found" : `${copies.length} other copies of this course were found`}</h3>
+      <p>A sync program such as OneDrive makes a second copy when a course is changed on two computers at once. Course Builder opens only one. Keep the other as a version, so nothing written in it is lost; you can then restore it or download it.</p>
+      <ul className="cb-versions">
+        {copies.map(copy => <li key={`${copy.where}/${copy.name}`} className="cb-version">
+          <p className="cb-version-name"><strong>{copy.title || "A copy with no title"}</strong></p>
+          <p className="cb-course-facts">{copy.where === "course" ? "A copy of the course" : "A copy of a kept version"}{copy.changed ? `, changed ${when(copy.changed)}` : ""}. File: {copy.name}</p>
+          <div className="cb-row"><button type="button" className="cb-small" data-tool="keep-copy" onClick={() => onKeepCopy?.(copy)}>Keep as a version{about(`: ${copy.title || copy.name}`)}</button></div>
+        </li>)}
+      </ul>
+    </section> : null}
+    {unread.length ? <section className="cb-note" aria-labelledby="cb-unread-versions">
+      <h3 id="cb-unread-versions">{unread.length === 1 ? "One kept version could not be read just now" : `${unread.length} kept versions could not be read just now`}</h3>
+      <ul>{unread.map(note => <li key={note.file}><span className="cb-path">{note.file}</span> {note.why}</li>)}</ul>
+    </section> : null}
     <h3>Kept versions ({versions.length})</h3>
     {versions.length ? <ul className="cb-versions">
       {versions.map(version => {
@@ -143,8 +164,11 @@ export function Versions({ course, versions, undo, status, onClose, onKeep, onRe
   </Panel>;
 }
 
-/** Asks for the copy's title before making it. */
-export function CopyDialog({ course, onClose, onCopy }: { course: CourseRecord | null; onClose: () => void; onCopy: (title: string) => void }) {
+/**
+ * Asks for the copy's title before making it. A title that cannot be used is said inside the dialog, beside the field,
+ * as the rest of the page is set aside while the dialog is open.
+ */
+export function CopyDialog({ course, onClose, onCopy }: { course: CourseRecord | null; onClose: () => void; onCopy: (title: string) => string }) {
   // Until the author changes it, the title offered is the course's own with "(copy)" after it.
   const [title, setTitle] = useState<string | null>(null);
   const [problem, setProblem] = useState("");
@@ -153,14 +177,15 @@ export function CopyDialog({ course, onClose, onCopy }: { course: CourseRecord |
     <form onSubmit={event => {
       event.preventDefault();
       const next = shown.trim();
-      if (!next) { setProblem("Give the copy a title."); return; }
-      onCopy(next);
+      const refused = next ? onCopy(next) : "Give the copy a title.";
+      setProblem(refused);
+      if (refused) document.getElementById("cb-copy-name")?.focus();
     }}>
       <p className="cb-help">The copy has its own title and course file. It keeps the lessons and backgrounds.</p>
       <div className="cb-field">
         <label htmlFor="cb-copy-name">Title of the copy</label>
-        <input id="cb-copy-name" type="text" className="cb-words" value={shown} aria-describedby={problem ? "cb-copy-problem" : undefined} onChange={event => { setTitle(event.target.value); setProblem(""); }} />
-        {problem ? <p id="cb-copy-problem" className="cb-problem">{problem}</p> : null}
+        <input id="cb-copy-name" type="text" className="cb-words" value={shown} aria-describedby="cb-copy-problem" aria-invalid={problem ? true : undefined} onChange={event => { setTitle(event.target.value); setProblem(""); }} />
+        <p id="cb-copy-problem" className="cb-problem" role="alert">{problem}</p>
       </div>
       <div className="cb-row"><button type="submit" className="cb-small cb-strong">Make the copy</button></div>
     </form>

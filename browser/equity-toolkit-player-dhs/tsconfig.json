@@ -1,0 +1,16 @@
+{
+  "extends": "../tsconfig.base.json",
+  // One DHS's Toolkit player, kept as One DHS's release has it (app/learn/equity-toolkit/route.ts). Its own course data
+  // is beside it; the cultural briefs, readings and topics are the shared player's.
+  "compilerOptions": { "allowJs": true, "checkJs": true },
+  "include": [
+    "*.ts",
+    "../../node_modules/.cache/browser-ts/lib.dom.d.ts",
+    "../../node_modules/.cache/browser-ts/lib.dom.iterable.d.ts",
+    "../../public/equity-toolkit-player-dhs/course-data.js",
+    "../../public/equity-toolkit-player/briefs.js",
+    "../../public/equity-toolkit-player/readings.js",
+    "../../public/equity-toolkit-player/topics.js",
+    "../../public/equity-toolkit-additions/introductions.js"
+  ]
+}

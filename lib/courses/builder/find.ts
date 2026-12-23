@@ -2,7 +2,7 @@
  * Find and replace across a course: the course details, section names, lesson titles, every block's words, the words of
  * recordings (transcripts) and the descriptions of photographs. Addresses of files and links, and the parts a course
  * carries that the builder does not edit (such as the Toolkit's worksheets), are never searched or changed. A Replace
- * all is one change, so one Undo puts every match back. See docs/COURSE-BUILDER.md.
+ * all is one change, so one Undo puts every match back. See docs/COURSE-BUILDER-REFERENCE.md.
  */
 import { COURSE_FIELDS, type Action, type Draft, type Path, type Target } from "./draft";
 import { kindEntry, type Field } from "./kinds";

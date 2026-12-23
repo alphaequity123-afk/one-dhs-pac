@@ -81,6 +81,8 @@ interface CourseLook { backgrounds: Record<string, string[]> }
 interface Window {
   COURSE: Course;
   COURSE_COPY?: CourseCopy;
+  /** The public address of the application the course is for, where the page is neither the application nor a copy: Course Builder's preview. */
+  COURSE_SITE?: string;
   COURSE_LOOK?: CourseLook;
   /** The application's cultural briefs; a downloaded copy of a course has none. */
   BRIEFS?: Brief[];

@@ -28,6 +28,7 @@ describe("browser scripts in TypeScript", () => {
       "/equity-analysis/safety.js",
       "/equity-analysis/stories.js",
       "/equity-analysis/workspace.js",
+      "/equity-toolkit-player-dhs/app.js",
       "/equity-toolkit-player/app.js",
       "/equity-toolkit-player/brief-pages.js",
       "/essentials/app.js",
@@ -41,6 +42,8 @@ describe("browser scripts in TypeScript", () => {
     const pages = [
       readFileSync("public/equity-analysis/index.html", "utf8"),
       readFileSync("public/equity-toolkit-player/index.html", "utf8"),
+      // One DHS's copy of the player names its script where the route serves it (app/learn/equity-toolkit/route.ts).
+      readFileSync("app/learn/equity-toolkit/route.ts", "utf8"),
       readFileSync("lib/essentials/render.ts", "utf8"),
       readFileSync("components/ask-voice.tsx", "utf8"),
       // A copied course loads its scripts from beside its page (scripts/courses/package/page.ts).

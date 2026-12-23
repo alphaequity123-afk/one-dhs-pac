@@ -19,6 +19,18 @@ export const inFileAddress = (name: string) => `${IN_FILE}${name}`;
 /** One file can be up to 20 MB, and a note shows when a course's files pass 200 MB (owner choices). */
 export const FILE_LIMIT = 20 * 1024 * 1024;
 export const COURSE_NOTE = 200 * 1024 * 1024;
+/**
+ * The most a course's own files can come to. A course file holds them as base64 text, a third larger than the files,
+ * and a browser opens a course file as one piece of text; past about 380 MB of files some browsers can no longer write
+ * or read it. 300 MB leaves room for the course's words.
+ */
+export const COURSE_LIMIT = 300 * 1024 * 1024;
+
+/** Why one more file cannot be kept with a course, or nothing: `total` is what its files come to now. */
+export function roomProblem(total: number, size: number, name: string): string {
+  if (total + size <= COURSE_LIMIT) return "";
+  return `“${name}” would bring this course’s own files to ${sizeOf(total + size)}. A course file can hold up to ${sizeOf(COURSE_LIMIT)} of them and still be saved and opened again. Use a smaller file, or remove files the course no longer uses.`;
+}
 
 export type FileKind = "picture" | "recording" | "document";
 /** The kinds of file a course can hold, by type: the ending of its name, and what it is. */
@@ -108,9 +120,12 @@ export function readFiles(value: unknown): { files: Record<string, InFile>; prob
   return { files };
 }
 
-/** An address under /course-media/in-file/ with no file beside the course, in words. Empty when every one has its file. */
-export function missingProblem(course: unknown, files: Record<string, unknown>): string {
-  const missing = usedNames(course).filter(name => !(name in files));
+/**
+ * An address under /course-media/in-file/ with no file beside the course, in words. Empty when every one has its file,
+ * or when the file says it was written without it (`absent`: the builder that wrote it did not have it).
+ */
+export function missingProblem(course: unknown, files: Record<string, unknown>, absent: string[] = []): string {
+  const missing = usedNames(course).filter(name => !(name in files) && !absent.includes(name));
   if (!missing.length) return "";
   return missing.length === 1
     ? `The course names a file the course file does not hold: ${missing[0]}.`

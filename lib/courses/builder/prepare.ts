@@ -59,13 +59,13 @@ async function picture(file: File): Promise<Prepared | { problem: string }> {
   const canvas = document.createElement("canvas");
   canvas.width = width; canvas.height = height;
   const context = canvas.getContext("2d");
-  if (!context) return { problem: "This browser could not ready the photograph. Try again in another browser." };
+  if (!context) return { problem: "The photograph could not be readied. Try again, or save it as a JPEG, PNG or WebP picture first." };
   context.drawImage(bitmap, 0, 0, width, height);
   bitmap.close();
   const made = (type: string, quality: number) => new Promise<Blob | null>(done => canvas.toBlob(done, type, quality));
   let blob = await made("image/webp", 0.85);
   if (!blob || blob.type !== "image/webp") blob = await made("image/jpeg", 0.88);
-  if (!blob) return { problem: "This browser could not ready the photograph. Try again in another browser." };
+  if (!blob) return { problem: "The photograph could not be readied. Try again, or save it as a JPEG, PNG or WebP picture first." };
   if (blob.size > FILE_LIMIT) return { problem: `“${file.name}” is still more than ${sizeOf(FILE_LIMIT)} once readied. Make it smaller and add it again.` };
   return { type: blob.type, data: new Uint8Array(await blob.arrayBuffer()), width, height };
 }

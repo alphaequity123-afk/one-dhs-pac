@@ -2,7 +2,7 @@
  * Notes for authors: what a reviewer or a co-author writes on a lesson or a block, for the people writing the course.
  * Notes are never part of the course. They are kept in the course file beside the look (`notes`), lesson by lesson and
  * in step with each lesson's blocks, as backgrounds are; toCourse(), the export and both packages never carry them, so
- * no learner ever sees one. See docs/COURSE-BUILDER.md.
+ * no learner ever sees one. See docs/COURSE-BUILDER-REFERENCE.md.
  *
  * In the working copy a lesson's notes sit on the lesson and a block's notes on the block, so they follow a block
  * when it moves, is copied, or changes its kind. This file reads and writes them; it imports only types from draft.ts,
@@ -32,13 +32,25 @@ export type Notes = Record<string, { lesson: Note[]; blocks: Note[][] }>;
  */
 export type Review = { of?: string; name?: string };
 
+/** A new note can be up to this many characters (draft.ts refuses a longer one, saying so). */
+export const NOTE_LIMIT = 5000;
+/** The longest name shown on a note, and the longest line saying where a note was. */
+export const BY_LIMIT = 80;
+export const WAS_LIMIT = 300;
+/** Words cut to a length, with an ellipsis where they were cut. */
+export const shortened = (words: string, most: number) => [...words].length <= most ? words : `${[...words].slice(0, most - 1).join("").trimEnd()}…`;
+
+/**
+ * A note as a course file gives it. A note is never left out for being long: a name or a "was" line that is longer than
+ * the builder writes is shortened, and the words of a note are kept whole (an earlier builder took notes of any length).
+ */
 const note = z.object({
   id: z.string().regex(/^[\w-]{1,80}$/),
-  text: z.string().trim().min(1).max(5000),
-  by: z.string().trim().min(1).max(80).optional(),
+  text: z.string().trim().min(1),
+  by: z.string().trim().min(1).transform(by => shortened(by, BY_LIMIT)).optional(),
   time: z.number().int().nonnegative(),
   resolved: z.boolean().optional(),
-  was: z.string().trim().min(1).max(300).optional(),
+  was: z.string().trim().min(1).transform(was => shortened(was, WAS_LIMIT)).optional(),
 });
 /** The notes a file gives, each read on its own: one in a shape the builder does not know is left out, and the rest kept. */
 function readGiven(value: unknown): Record<string, { lesson: Note[]; blocks: Note[][] }> {
@@ -141,7 +153,7 @@ export function bringIn(current: Draft, returned: Draft): { placed: Placed[]; al
       for (const item of [...(lesson.notes ?? []), ...lesson.blocks.flatMap(entry => entry.notes ?? [])]) {
         if (have.has(item.id)) { already++; continue; }
         moved++;
-        add(first.id, { ...item, was: `This note was on the lesson “${lesson.title}”, which this course no longer has.` });
+        add(first.id, { ...item, was: `This note was on the lesson “${shortened(lesson.title, 120)}”, which this course no longer has.` });
       }
       continue;
     }

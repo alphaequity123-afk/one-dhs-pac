@@ -2,7 +2,7 @@
  * Pasted text into blocks. The builder reads what was copied as HTML when there is any (from a word processor or a web
  * page) and as plain text otherwise. Headings, paragraphs and lists are kept as they were written, word for word;
  * pictures are not brought in, and each is listed as a photograph to add. Nothing here uses the page: it runs on the
- * server, in tests and in the browser alike. See docs/COURSE-BUILDER.md.
+ * server, in tests and in the browser alike. See docs/COURSE-BUILDER-REFERENCE.md.
  */
 import type { Block } from "@/lib/courses/schema";
 import { STARTER, type Action, type Path, type Target } from "./draft";

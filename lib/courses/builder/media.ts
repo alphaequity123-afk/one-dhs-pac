@@ -1,7 +1,8 @@
 /**
  * The pictures, recordings and documents the application already serves for courses, read from public/ when the
- * builder page is drawn. The builder offers these to choose from; it cannot add a file, because this first version
- * keeps nothing on the server (docs/COURSE-BUILDER.md).
+ * builder page is drawn. The builder offers these to choose from. An author's own photographs, recordings and
+ * documents are added in the builder and kept inside the course, in the browser and in the course file, never on the
+ * server (in-file.ts, components/course-builder/own-files.tsx, docs/COURSE-BUILDER-REFERENCE.md).
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";

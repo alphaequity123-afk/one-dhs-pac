@@ -7,7 +7,7 @@ import { page } from "../scripts/courses/package/page";
 import { apply, FILE_FORMAT, newCourse, openFile, starterBlock, toCourse, toFile, type Action, type Draft } from "@/lib/courses/builder/draft";
 import { KINDS, type Field } from "@/lib/courses/builder/kinds";
 import { backgroundCss, hasBackgrounds, lookProblems, readCourseFile } from "@/lib/courses/builder/look";
-import { previewDocument } from "@/lib/courses/builder/preview";
+import { PREVIEW_FILES, previewFiles } from "@/lib/courses/builder/preview";
 import type { Course } from "@/lib/courses/schema";
 import { openPlayer, smallCourse } from "./course-player-page";
 
@@ -160,11 +160,11 @@ describe("the player draws the look it is given", () => {
   });
 
   it("is given the same look and style in the builder's preview", () => {
-    const preview = previewDocument(readFileSync("public/equity-toolkit-player/index.html", "utf8"));
+    const files = previewFiles(), preview = files[PREVIEW_FILES.before];
     expect(preview).toContain("window.COURSE_LOOK=give.look;");
     // The course is given as it is, with nothing added, so a lesson draws as it does in an exported copy.
     expect(preview).toContain("window.COURSE=give.course;");
-    expect(preview).toContain(`<style>${backgroundCss()}</style>`);
+    expect(files[PREVIEW_FILES.style].startsWith(`${backgroundCss()}\n`)).toBe(true);
     // The export's page takes the same two parts: the look before the player, and the style.
     const copied = page({ id: "a", course, site: { name: "One DSD", organization: "Disability Services Division", address: "https://example.org" }, home: "", scorm: false, look: true });
     expect(copied).toContain('<script src="course-copy/look.js"></script>');

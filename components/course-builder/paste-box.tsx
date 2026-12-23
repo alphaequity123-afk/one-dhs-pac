@@ -38,7 +38,7 @@ export function PasteBox({ onChange, kinds = true }: { onChange: (made: Pasted |
       }
       setPasted({ text: await navigator.clipboard.readText() }); setNote("Read from the clipboard.");
     } catch {
-      setNote("This browser did not let the page read the clipboard. Paste into the box instead: Ctrl+V, or Command+V on a Mac.");
+      setNote("The clipboard could not be read. Paste into the box instead: Ctrl+V, or Command+V on a Mac.");
     }
   }
 

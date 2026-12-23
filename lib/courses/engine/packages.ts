@@ -17,8 +17,21 @@ import { castAddress, PHOTO_WIDTHS, picturesOf, WEBP_WIDTHS, type Course } from 
 
 export type { ZipEntry } from "../../../scripts/courses/package/zip.ts";
 
-/** Whose course it is: the header of every package says One DSD, Disability Services Division (owner choice). */
-export const SITE_NAME = { name: "One DSD", organization: "Disability Services Division" } as const;
+/**
+ * The applications a course can be for. Each gives the words in the header of every package and the public address
+ * the package's links to the application open. One DSD says One DSD, Disability Services Division (owner choice); One
+ * DHS says what that application's own header says, One DHS, People, Access and Culture. A course names its
+ * application in `application`; one that names none is for One DSD.
+ */
+export const APPLICATIONS = {
+  dsd: { name: "One DSD", organization: "Disability Services Division", address: "https://dsd.peopleaccessculture.com" },
+  dhs: { name: "One DHS", organization: "People, Access and Culture", address: "https://dhs.peopleaccessculture.com" },
+} as const;
+export type Application = keyof typeof APPLICATIONS;
+/** The application a course is for. */
+export const applicationOf = (course: { application?: Application }): Application => course.application ?? "dsd";
+/** The header words of a course for One DSD. */
+export const SITE_NAME = { name: APPLICATIONS.dsd.name, organization: APPLICATIONS.dsd.organization } as const;
 
 /** SCORM 1.2 keeps 4,096 characters for a course. Finished lessons may use this many; the rest is for places in recordings. */
 export const FINISHED_LIMIT = 3900;
@@ -88,8 +101,8 @@ export type PackageInput = {
   look: Look;
   /** The page of the application the course is on, if it has one; its links to that page stay in the copy. */
   home: string;
-  /** The address of the application, for the copy's links to its other parts. */
-  address: string;
+  /** The address the copy's links to the application open, when it is not the public address of the course's application. */
+  address?: string;
   /** The bytes of a file the course names (an address from courseFiles), or undefined when there is none. */
   file: (address: string) => Uint8Array | undefined;
   kit: Kit;
@@ -100,7 +113,8 @@ const bytes = (text: string) => encoder.encode(text);
 
 /** Both packages, as the files each one holds, in the order they are zipped. */
 export function packages({ id, course, look, home, address, file, kit }: PackageInput): { web: ZipEntry[]; scorm: ZipEntry[] } {
-  const site: CourseSite = { ...SITE_NAME, address };
+  const application = APPLICATIONS[applicationOf(course)];
+  const site: CourseSite = { name: application.name, organization: application.organization, address: address ?? application.address };
   const addresses = courseFiles(course);
   const media = addresses.map(at => ({ name: at.slice(1), data: file(at) }));
   const missing = media.filter(entry => !entry.data).map(entry => `/${entry.name}`);

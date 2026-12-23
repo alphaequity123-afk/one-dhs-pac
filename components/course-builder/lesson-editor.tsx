@@ -221,7 +221,7 @@ export function Selected({ lesson, chosen, onDone, onAsk }: { lesson: DraftLesso
   function remove() {
     onAsk({
       title: `Delete ${n === 1 ? "1 block" : `${n} blocks`}?`,
-      body: `${numbers(picked).replace(/^b/, "B")} of this lesson will be deleted. Undo brings ${them} back while this page stays open.`,
+      body: `${numbers(picked).replace(/^b/, "B")} of this lesson will be deleted. Undo brings ${them} back while the course stays open.`,
       yes: n === 1 ? "Delete the block" : `Delete ${n} blocks`,
       act: () => {
         const result = edit({ type: "deleteBlocks", lesson: lesson.id, blocks: chosen });
@@ -231,7 +231,7 @@ export function Selected({ lesson, chosen, onDone, onAsk }: { lesson: DraftLesso
     });
   }
   return <div className="cb-selected" role="group" aria-labelledby={`${id}-count`}>
-    <p id={`${id}-count`} className="cb-selected-count">{n ? `${n} of ${lesson.blocks.length} blocks selected: ${numbers(picked)}` : "No blocks selected. Tick the box on each block to choose it."}</p>
+    <p id={`${id}-count`} className="cb-selected-count">{n ? `${n} of ${lesson.blocks.length} blocks selected: ${numbers(picked)}` : "No blocks selected. Check the box on each block to choose it."}</p>
     {n ? <>
       <div className="cb-row">
         <div className="cb-field cb-short">
@@ -372,7 +372,7 @@ export function LessonEditor({ lesson, number, total }: { lesson: DraftLesson; n
       <h3 className="cb-stack-title">Blocks</h3>
       <button type="button" className="cb-small" data-tool="select-blocks" aria-pressed={selecting} onClick={() => {
         setSelecting(!selecting); setChosen([]);
-        say(selecting ? "Selecting blocks is off." : "Selecting blocks: tick the box on each block you want, then choose what to do with them above the blocks.");
+        say(selecting ? "Selecting blocks is off." : "Selecting blocks: check the box on each block you want, then choose what to do with them above the blocks.");
         if (!selecting) focusSoon("[data-select]");
       }}>Select blocks</button>
     </div>

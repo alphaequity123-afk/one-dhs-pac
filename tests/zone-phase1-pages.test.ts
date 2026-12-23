@@ -75,8 +75,9 @@ describe("pages moved from the original One DSD app (zone retirement phase 1)", 
     const dhs = await html(Hub());
     expect(hubTitle.title).toBe("Equity Analysis Toolkit resources");
     const agency = await (await toolkit()).text();
-    // The owner's toolkit player replaced the earlier interactive toolkit here on 2026-12-20.
-    expect(agency).toContain('src="/equity-toolkit-player/app.js"');
+    // The owner's toolkit player replaced the earlier interactive toolkit here on 2026-12-20. One DHS is served the player
+    // as its release has it (app/learn/equity-toolkit/route.ts).
+    expect(agency).toContain('src="/equity-toolkit-player-dhs/app.js"');
     expect(agency).toContain("One DHS · Learn");
     expect(agency).not.toContain(">Private<");
     // The earlier toolkit's files came back on 2026-12-21 only to carry the community stories (/learn/community-stories);

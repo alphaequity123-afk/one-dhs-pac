@@ -10,6 +10,12 @@ A course is written once, as data. The course engine makes three things from it:
 
 All three use the same player, so a change to the player or to a lesson reaches all of them.
 
+One DHS's Equity Analysis Toolkit page keeps the player as One DHS's release has it. The One DSD course (spoken
+introductions, full-width photographs, the planning sheet) changed the shared player, so One DHS is served its own copy
+of the files that changed: `public/equity-toolkit-player-dhs/` and `browser/equity-toolkit-player-dhs/`
+(`app/learn/equity-toolkit/route.ts`). `tests/equity-toolkit-dhs.test.ts` checks the copy against the release, file by
+file. A change meant for One DHS's player is made there.
+
 ## Export a course
 
 ```
@@ -33,7 +39,7 @@ not hold, a file of a kind a course cannot hold, or a file that is not in `publi
 
 A course file from the builder also holds block backgrounds. They come through to both packages: the page loads
 `course-copy/look.js`, which gives the player the backgrounds, and `course-copy/look.css`, their style. The builder's
-preview gives the player the same two things, so the course looks the same in all three. A course with no coloured
+preview gives the player the same two things, so the course looks the same in all three. A course with no colored
 block is exported exactly as a course on its own.
 
 To take the exported course in a browser from start to finish, and check it for accessibility:
@@ -42,7 +48,7 @@ To take the exported course in a browser from start to finish, and check it for 
 node scripts/courses/check-packages.mjs equity-analysis-toolkit
 ```
 
-For a course file from the builder, give the same `<name>`. Packages downloaded from the builder's Publish dialog are
+For a course file from the builder, give the same `<name>`. Packages published from Course Builder are
 checked the same way: put them in `dist/courses/` as `<name>-web.zip` and `<name>-scorm12.zip` first. This needs
 Playwright, axe-core and `unzip`; the top of the script says how to point to them. It opens the SCORM file with a
 small stand-in for a learning system. **That is not TrainLink.** Try each new package on a TrainLink test course
@@ -50,15 +56,21 @@ before people use it.
 
 ## Publish from the course builder
 
-The builder's Publish dialog makes the same two packages in the browser: **Download the web copy** and **Download the
-TrainLink file (SCORM 1.2)** ([COURSE-BUILDER.md](COURSE-BUILDER.md)). There is one packaging code for both places,
+Course Builder's Publish dialog makes the same two packages on the author's computer and writes them, with the course
+file, into one folder ([COURSE-BUILDER.md](COURSE-BUILDER.md) says what each file is for). Both places check a course the same way
+(`schemaFor` in `lib/courses/schema.ts`): the Equity Analysis Toolkit course with its worksheets and the table that ties
+the analysis tool to its lessons, any other course on its own. Both also keep a link in the Toolkit course to its own
+page in the application inside the package, as the course overview (`homeFor`). So the Toolkit course opened in the
+builder publishes the same packages as `npm run course:export -- equity-analysis-toolkit`, file for file and byte for
+byte, but for one thing: the builder names packages after the course's title, so its `index.html` names the course
+`dhs-equity-analysis-toolkit`. There is one packaging code for both places,
 `lib/courses/engine/packages.ts`. It needs no Node: whoever calls it hands over the course, its look, the bytes of each
 file the course names, and the fixed files every package holds (`KIT`).
 
 | Where | Reads the files from | Zips with |
 | --- | --- | --- |
 | `npm run course:export` (`scripts/courses/export.ts`) | This repository: `public/`, and the scripts compiled from `browser/` | Node's deflate |
-| Publish, in the builder (`lib/courses/builder/publish.ts`) | The application, by fetching each address; own files from the browser | The browser's `CompressionStream` |
+| Publish, in the builder (`lib/courses/builder/publish.ts`) | Course Builder's own copy of the same files, by fetching each address from itself; own files from the courses folder | The browser engine's `CompressionStream` |
 
 Both use `scripts/courses/package/zip.ts`, which takes bytes (`Uint8Array`) and the deflate and CRC-32 to use. For the
 same course, the two places make packages that hold the same files, byte for byte (`tests/course-builder-files.test.ts`
@@ -66,7 +78,9 @@ holds this for the Equity Analysis Toolkit course). The fixed files a package ho
 the application serves them: `public/course-copy/copy.css` and the SCORM 1.2 definitions in
 `public/course-copy/scorm12/`.
 
-Every package carries the One DSD header, Disability Services Division.
+Every package carries the header of the application its course is for: One DSD, Disability Services Division (what a
+course is for when it does not say), or One DHS, People, Access and Culture (`application` in
+[COURSE-FORMAT.md](COURSE-FORMAT.md)). Links in the package to that application open its public address.
 
 ## Slide courses: the second kind of course
 
@@ -191,13 +205,42 @@ In TrainLink, set the course to be complete when its status is completed, with n
 
 ## Writing a course
 
-Lesson courses are written in the course builder, `/learn/course-builder` ([COURSE-BUILDER.md](COURSE-BUILDER.md)); slide
-courses in the Slide builder, `/manage/slide-builder` ([SLIDE-BUILDER.md](SLIDE-BUILDER.md)). It keeps
-several courses, their versions and their own files in the author's browser, saves each as a course file, and
-publishes both packages; the export takes the course file as it is (above).
+Lesson courses are written in Course Builder, an application of its own on the author's computer
+([COURSE-BUILDER.md](COURSE-BUILDER.md) for the person who uses it, [COURSE-BUILDER-REFERENCE.md](COURSE-BUILDER-REFERENCE.md)
+for each of its parts, [COURSE-BUILDER-DESKTOP.md](COURSE-BUILDER-DESKTOP.md) for the application around it). Neither
+website has a page for writing lesson courses. It keeps several courses, their versions and their own files as files in a
+folder, saves each as a course file, and publishes both packages; the export takes the course file as it is (above).
 
-Still to decide:
+Slide courses are written in the Slide builder ([SLIDE-BUILDER.md](SLIDE-BUILDER.md)). It is still a page of the
+website, `/manage/slide-builder`; its screens ask a host for everything outside themselves (`lib/slides/host.ts`), so
+that Course Builder can hold them as well.
 
-- Who may write a course, who reviews it and who may publish it.
-- Whether some courses should carry One DHS. Every package carries the One DSD header for now (`SITE_NAME` in
-  `lib/courses/engine/packages.ts`).
+What is built:
+
+- Courses, sections, lessons and 28 kinds of block, each with a button for every change, Undo and Redo, and
+  nothing that needs dragging.
+- The author's own photographs, recordings and documents, kept inside the course file, never on a server.
+- Your courses, versions, copies, notes for authors and a copy for review.
+- The checks, the preview, and Publish: the web copy, the TrainLink file and the course file, written into one folder.
+- Keeping work safe: kept a moment after each change and before the window closes, each file written whole or not at
+  all; a course file that opens again even when some of its files were not kept.
+
+What is left, and why:
+
+- **Trying each package in TrainLink.** The stand-in learning system in `check-packages.mjs` is not TrainLink, and
+  TrainLink's largest accepted upload is not known.
+- **The owner's choices below.** Each changes what authors see, so none is made here.
+  - Size limits for files kept inside a course: proposed 20 MB per file and a note when a course passes 200 MB.
+  - The second line of the One DHS header in packages. It reads "People, Access and Culture", as the One DHS site's
+    own header does (`APPLICATIONS` in `lib/courses/engine/packages.ts`).
+  - A look for a course that is for neither application: its header words, logo, public address, and what its link
+    back to "the application" says. Nothing is built for it.
+  - When a SCORM course reports completed: when every lesson is finished (now), or whether authors may choose "most
+    lessons".
+  - How review works, and whether a reviewer's name is shown on their notes.
+  - Whether courses made in the builder get their own page in One DSD or One DHS, or are offered only as web copies
+    and TrainLink files. `npm run course:add` brings a course file into the repository, but no page plays an added
+    course yet ([COURSE-BUILDER-DESKTOP.md](COURSE-BUILDER-DESKTOP.md)).
+  - Cover layouts, block background colors beyond white, light blue and navy, the next kinds of block, courses in other
+    languages, and whether drafting help or generated speech is wanted at all (either would need an outside service).
+  - A name for the builder and the engine. The plain label "Course builder" is kept.

@@ -3,7 +3,8 @@
  * Undo put back, and the builder can move to the place that changed. Typing in one place is one step, not one for every
  * letter. Several changes made at once (a Replace all, blocks moved together) are one step.
  */
-import { changeKind, type Action, type Draft } from "./draft";
+import { changeKind, toCourse, type Action, type Draft } from "./draft";
+import { usedNames } from "./in-file";
 import { kindEntry } from "./kinds";
 
 /** The place a step changed: a lesson, a block in it, or the outline and course details. */
@@ -128,4 +129,16 @@ export function changeNote(action: Extract<Action, { type: "changeKind" }>, draf
   const entry = draft.course.lessons.find(lesson => lesson.id === action.lesson)?.blocks.find(item => item.key === action.block);
   const made = entry && changeKind(entry.block, action.kind);
   return made ? { lost: made.lost, added: made.added } : null;
+}
+
+/** The own files each state of the course names, worked out once for each: states never change once made. */
+const named = new WeakMap<Draft, string[]>();
+const namesIn = (draft: Draft) => named.get(draft) ?? (named.set(draft, usedNames(toCourse(draft))), named.get(draft)!);
+
+/**
+ * The author's own files that Undo or Redo can bring back: those named in any earlier or later state of the course. They
+ * are not offered for removal while the page is open, so Undo never brings back a block whose file is gone.
+ */
+export function historyFiles(history: History): Set<string> {
+  return new Set([...history.past, ...history.future].flatMap(step => namesIn(step.draft)));
 }

@@ -34,7 +34,7 @@ export const photo = z.strictObject({
 
 /**
  * A picture kept as one file, in one size: `src` is its address. An author's own photograph is kept this way, inside
- * the course file (docs/COURSE-BUILDER.md); the player draws it as one picture.
+ * the course file (docs/COURSE-BUILDER-REFERENCE.md); the player draws it as one picture.
  */
 export const picture = z.strictObject({
   src: file,
@@ -229,6 +229,11 @@ const courseFields = z.strictObject({
    * top, or `none`, with no picture even when the course has one.
    */
   coverLayout: z.enum(["beside", "above", "none"]).optional(),
+  /**
+   * Which application the course is for: `dsd` (One DSD, the default, when this is left out) or `dhs` (One DHS). The
+   * header of every package, and the address its links to the application open, follow it.
+   */
+  application: z.enum(["dsd", "dhs"]).optional(),
   summary: text,
   description: z.array(text).min(1),
   outcomes: z.array(text).min(1),
@@ -305,6 +310,26 @@ export const toolkitCourse = z.strictObject({
   /** For each step of the analysis tool, the number of the lesson it belongs to. */
   mapping: z.array(z.int().positive()),
 }).superRefine(checkCourse);
+
+/** The three parts the Equity Analysis Toolkit course carries beside a course, on their own. */
+export const toolkitParts = z.strictObject({ full: instrument, scan: instrument, mapping: z.array(z.int().positive()) });
+
+/**
+ * The format a course is checked against before it is packaged: the Equity Analysis Toolkit's, when the course carries
+ * the analysis tool's worksheets, otherwise the general one. The command line (scripts/courses/export.ts) and the
+ * builder's Publish both choose this way, so the same course makes the same packages in either place.
+ */
+export const schemaFor = (value: object): z.ZodType<Course> => "full" in value ? toolkitCourse : course;
+
+/** The Equity Analysis Toolkit course's page in the application. */
+export const TOOLKIT_PAGE = "/learn/equity-toolkit";
+
+/**
+ * The application page a package treats as the course's own overview, so a link to it stays inside the package: the
+ * Toolkit's page for a course with the Toolkit's worksheets, none for any other course. The command line and the
+ * builder's Publish both ask here.
+ */
+export const homeFor = (value: object): string => "full" in value ? TOOLKIT_PAGE : "";
 
 export type Photo = z.infer<typeof photo>;
 export type Picture = z.infer<typeof picture>;

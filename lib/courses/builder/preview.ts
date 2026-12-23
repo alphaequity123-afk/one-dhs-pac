@@ -3,13 +3,14 @@
  * course being written instead of the published one. The player's page, style and script are used as they are, so
  * a lesson in the preview is drawn by the same code a learner's lesson is.
  *
- * Three things are added around the player, none of them inside it:
+ * Three things are added around the player, none of them inside it, as two fixed scripts and one style served as
+ * files beside the page (`previewFiles`):
  * - the course comes from the builder page that frames this one (`window.parent.courseBuilderPreview()`), with its
  *   look (`window.COURSE_LOOK`), so the player draws the block backgrounds as the exported copies do (look.ts);
  * - the player's saved progress is kept in this page's memory, so previewing never touches a person's own place in
  *   the published course;
  * - after the player draws, the window's title says it is a preview, and the links to the application's other
- *   parts beside the course are left out.
+ *   parts beside the course are left out; a download link says that it saves its file in the published course.
  * With ?measure=1 the page also opens everything a block can hide and measures the contrast of the words on
  * coloured blocks, and tells the builder what it found (the checks list).
  */
@@ -21,7 +22,7 @@ const SCRIPTS = /<script src="\/equity-toolkit-player\/course-data\.js"><\/scrip
 /** Runs before the player: gives it the course and a place for its progress that is this page only. */
 const BEFORE = `(()=>{"use strict";
 const give=window.parent!==window&&typeof window.parent.courseBuilderPreview==="function"?window.parent.courseBuilderPreview():null;
-if(!give){document.getElementById("view").innerHTML='<div class="wrap"><h1>Preview</h1><p>This page shows a course while it is being written. Open it from the course builder.</p><p><a href="/learn/course-builder">Open the course builder</a></p></div>';return}
+if(!give){document.getElementById("view").innerHTML='<div class="wrap"><h1>Preview</h1><p>This page shows a course while it is being written. It opens inside Course Builder.</p></div>';return}
 const KEY="dhs-toolkit-player-v1";let kept=null;const get=Storage.prototype.getItem,set=Storage.prototype.setItem;
 Storage.prototype.getItem=function(k){return k===KEY?kept:get.call(this,k)};
 Storage.prototype.setItem=function(k,v){if(k===KEY){kept=String(v);return}set.call(this,k,v)};
@@ -32,6 +33,8 @@ HTMLElement.prototype.focus=function(o){if(used)focus.call(this,o)};
 window.COURSE=give.course;
 window.BRIEFS=[];
 window.COURSE_LOOK=give.look;
+// Links to pages of the application the course is for open at that application's public address.
+window.COURSE_SITE=give.site;
 window.PREVIEW=give;
 const here=()=>/^#lesson-\\d+$/.test(location.hash)||location.hash==="#overview"||location.hash===""||location.hash==="#main";
 let last=here()?location.hash:"#overview";if(!here())history.replaceState(null,"",last);
@@ -48,6 +51,7 @@ function dress(){
 const give=window.PREVIEW;if(!give)return;
 const course=give.course,m=location.hash.match(/^#lesson-(\\d+)$/),lesson=m?course.lessons[Math.min(course.lessons.length,Math.max(1,+m[1]))-1]:null;
 document.title=(lesson?lesson.title+" | ":"")+course.title+" | Preview";
+const whose=document.querySelector(".brand small");if(whose)whose.textContent="As a learner sees it, for "+(course.application==="dhs"?"One DHS":"One DSD");
 view.querySelector(".resources")?.remove();
 if(measure&&lesson)setTimeout(()=>report(lesson),60);
 }
@@ -72,17 +76,32 @@ const style=getComputedStyle(mark),paint=style.fill&&style.fill!=="none"?style.f
 if(ratio<3&&!seen.has(text)){seen.add(text);failures.push({block:i,text,ratio:Math.round(ratio*100)/100,needs:3})}}});
 window.parent.postMessage({type:"course-builder-contrast",lesson:lesson.id,token:new URLSearchParams(location.search).get("measure"),failures},location.origin);
 }
+// A download link saves nothing here: Course Builder switches the browser engine's own downloads off. The author is told so, in the preview and in the builder's status line.
+addEventListener("click",e=>{const link=e.target instanceof Element?e.target.closest("a[download]"):null;if(!link)return;e.preventDefault();
+const words="A download link saves its file in the published course. The preview does not save files.";
+const note=document.getElementById("preview-note");if(note){note.textContent="";setTimeout(()=>{note.textContent=words},30)}
+window.parent.postMessage({type:"course-builder-preview-said",words},location.origin)});
 new MutationObserver(dress).observe(view,{childList:true});
 addEventListener("preview-ready",dress);
 })();`;
 
-/** The preview page, made from the player's own page (public/equity-toolkit-player/index.html). */
+/**
+ * The two scripts and the style the preview adds, as files beside the page. They are files, never words written into
+ * the page, so the page can be served with a policy that runs no script and reads no style written into a page: a
+ * course is drawn from a file a person opened, and nothing in such a file is ever run as script.
+ */
+export const PREVIEW_FILES = { before: "preview-before.js", after: "preview-after.js", style: "preview.css" } as const;
+export function previewFiles(): Record<string, string> {
+  return { [PREVIEW_FILES.before]: `${BEFORE}\n`, [PREVIEW_FILES.after]: `${AFTER}\n`, [PREVIEW_FILES.style]: `${backgroundCss()}\n.preview-note{margin:0;padding:0 var(--gutter)}\n` };
+}
+
+/** The preview page, made from the player's own page (public/equity-toolkit-player/index.html). `previewFiles()` go beside it. */
 export function previewDocument(playerPage: string): string {
-  const header = `<header class="top"><div class="topin"><span class="brand"><img src="/equity-toolkit-player/logo-3x.webp" alt="Minnesota Department of Human Services"><span><b>Preview</b><small>As a learner sees it</small></span></span></div></header><p id="preview-note" role="status" class="muted" style="margin:0;padding:0 var(--gutter)"></p>`;
+  const header = `<header class="top"><div class="topin"><span class="brand"><img src="/equity-toolkit-player/logo-3x.webp" alt="Minnesota Department of Human Services"><span><b>Preview</b><small>As a learner sees it</small></span></span></div></header><p id="preview-note" role="status" class="muted preview-note"></p>`;
   if (!HEADER.test(playerPage) || !SCRIPTS.test(playerPage)) throw new Error("The player's page has changed. Update lib/courses/builder/preview.ts to match public/equity-toolkit-player/index.html.");
   return playerPage
     .replace("<title>DHS Equity Analysis Toolkit</title>", "<title>Preview</title>")
-    .replace("</head>", `<style>${backgroundCss()}</style></head>`)
+    .replace("</head>", `<link rel="stylesheet" href="/${PREVIEW_FILES.style}"></head>`)
     .replace(HEADER, header)
-    .replace(SCRIPTS, `<script>${BEFORE}</script><script>${AFTER}</script>`);
+    .replace(SCRIPTS, `<script src="/${PREVIEW_FILES.before}"></script><script src="/${PREVIEW_FILES.after}"></script>`);
 }

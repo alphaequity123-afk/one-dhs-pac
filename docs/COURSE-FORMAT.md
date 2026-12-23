@@ -30,7 +30,10 @@ tests stop when it does not match the JSON.
   what the course builder chooses from the program's photographs;
 - `coverLayout`, how the first page shows that picture: `beside` the title (the default, when it is left out), `above`
   it across the top, or `none`, with no picture. A course laid out with `none` carries no cover picture in its
-  exported copies. Each layout stacks to one column on a narrow screen.
+  exported copies. Each layout stacks to one column on a narrow screen;
+- `application`, which application the course is for: `dsd`, One DSD (the default, when it is left out), or `dhs`,
+  One DHS. The preview and both packages follow it: the words in the header, and the public address that links to the
+  application open (`APPLICATIONS` in `lib/courses/engine/packages.ts`). No other value is allowed.
 
 ## What a lesson holds
 
@@ -89,6 +92,6 @@ picture.
 A photograph can also be one file in a single size: `{ src, alt, width, height, focus? }`, the same shape as a cover
 with `src`. The player draws it as one picture, with `focus` as above. This is what an author's own photograph is in
 the course builder: the builder turns it into one WebP up to 2,560 pixels wide, and keeps it inside the course under
-`/course-media/in-file/<name>` (see [COURSE-BUILDER.md](COURSE-BUILDER.md)). A photograph in a single size is not made
+`/course-media/in-file/<name>` (see [COURSE-BUILDER-REFERENCE.md](COURSE-BUILDER-REFERENCE.md)). A photograph in a single size is not made
 again in other sizes, so `node scripts/courses/photos.ts` leaves it alone. Recordings, photographs and downloads for this course are in the repository beside the player, as its earlier
 recordings are; nothing needs the media bucket.
