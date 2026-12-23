@@ -67,6 +67,11 @@
     main .bg-navy-deep a:hover { text-decoration-thickness: 2px !important; }
     main .bg-navy-deep :is(a, button):focus-visible { outline: 3px solid #fff !important; outline-offset: 2px !important; box-shadow: none !important; }
 
+    /* ---------- Recordings ---------- */
+    /* No voices-over-cards videos on the copy (owner, 2026-12-23). A panel keeps its title and "Read the full
+       transcript". The older landing page's silent photograph in motion is a hero image and stays. */
+    main video:not(.home-hero-video) { display: none !important; }
+
     /* ---------- Focus ---------- */
     main :is(a[href], button, summary, input, select, textarea, [role="tab"], [tabindex="0"]):not(.bg-navy-deep *):focus-visible { outline: 3px solid #005a9c !important; outline-offset: 3px !important; }
 
