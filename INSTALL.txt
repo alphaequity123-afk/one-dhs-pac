@@ -1,0 +1,82 @@
+Slide Builder 0.1.0 for Windows
+===============================
+
+What is in this folder
+  slide-builder-app-0.1.0.zip               Slide Builder itself: the application's own files.
+  slide-builder-app-0.1.0.zip.sha256        The SHA-256 of that file, for a check that it is not damaged.
+  install-slide-builder.ps1                 Installs Slide Builder, or updates a copy that is already installed.
+  uninstall-slide-builder.ps1               Removes it.
+  INSTALL.txt                               This file.
+
+Slide Builder runs on Electron 45.8.2. The installer downloads that one file (about 160 MB) once, from the
+Electron project's own release page, and checks it before using it:
+  https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-win32-x64.zip
+  SHA-256 995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3
+
+If Course Builder is installed on this computer and keeps that same file, the installer copies it from there in
+place of downloading it, after the same check. Nothing of Course Builder's is changed.
+
+You do not need administrator rights. Nothing here touches the folder your courses are kept in.
+
+To install
+  1. Put the files of this folder together in one folder on the computer, for example in Downloads.
+  2. Open that folder in File Explorer. Click the address bar at the top, type  powershell  and press Enter.
+     A PowerShell window opens in that folder.
+  3. Copy this line, paste it into the PowerShell window, and press Enter:
+
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\install-slide-builder.ps1" -Payload ".\slide-builder-app-0.1.0.zip" -PayloadSha256 "58056e6ce06438ba3626f8dbff7c2aa7154291a6d692c143daaefef10d1a8a8e"
+
+  4. Read what it prints. It ends by saying that Slide Builder 0.1.0 is installed, and where.
+  5. Start Slide Builder from its shortcut on the Desktop or in the Start menu.
+
+  The long row of letters and numbers at the end of that line is the SHA-256 of the application's file. The
+  installer checks the file against it before it installs anything, and installs nothing without it. Use the line as
+  it is written here, in the INSTALL.txt that was given to you with the files.
+
+To check that the installed copy works
+  Slide Builder can check itself. It writes a small slide course, keeps it, publishes it and opens it again, in a
+  new folder of its own. It shows no window and does not touch your courses. Paste these three lines, one at a
+  time, pressing Enter after each:
+
+$check = Join-Path $env:TEMP ("slide-builder-check-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
+$run = Start-Process -FilePath "$env:LOCALAPPDATA\Programs\Slide Builder\Slide Builder.exe" -ArgumentList "--self-check", ('"' + $check + '"') -Wait -PassThru
+"Code " + $run.ExitCode + ". The report is " + (Join-Path $check "self-check.json")
+
+  Code 0 means every step passed. The report is a text file that lists each step and why it passed or did not. The
+  folder it is in can be deleted afterwards.
+
+To update
+  Close Slide Builder. Then do the same as to install, with the new files. The copy you have is replaced only when
+  the new one is complete, and the Electron file is not downloaded again unless the new version needs another one.
+
+If an install or an update was interrupted
+  If the PowerShell window was closed, or the computer went to sleep or lost power, while the install line was
+  running, the shortcuts can stop opening Slide Builder. Nothing is lost. Run the install line again: it puts back
+  the copy you had before it does anything else, says so, and then installs. Your courses are not part of this.
+
+To remove
+  Close Slide Builder, then paste this line and press Enter:
+
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\uninstall-slide-builder.ps1"
+
+  It removes the installed copy, the kept Electron file and the two shortcuts. Your courses stay where they are.
+  Course Builder, if it is installed too, is another program and is left exactly as it is.
+
+Never keep courses in the folder Slide Builder is installed in
+  An update or a removal replaces everything in that folder. Slide Builder does not let you choose it as the place
+  for courses, and the install and remove lines stop, changing nothing, if they find a folder named Courses,
+  Slide courses or Published in it. They then say where those folders are, so you can move them first.
+
+If you want it in another folder
+  Add  -InstallTo "<the folder>"  to the install line, and the same to the remove line. Not the folder your courses
+  are kept in (Documents\Slide Builder), and not a folder inside it: the installer refuses those.
+
+If the download does not work
+  Download the file at the address above in a browser. Then add  -Runtime "<where you saved it>"  to the install line.
+
+Where things are
+  Slide Builder        %LOCALAPPDATA%\Programs\Slide Builder
+  The Electron file    %LOCALAPPDATA%\Programs\Slide Builder runtime
+  Your courses         Documents\Slide Builder, unless you chose another place in Slide Builder
+  Its own data         %APPDATA%\Slide Builder  (the size of its window and where your courses are kept; and,
+                       in "Courses not kept", a copy of a course it could not keep when it last closed, if any)

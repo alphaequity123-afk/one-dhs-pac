@@ -1,0 +1,75 @@
+# A trial of Slide Builder on a real Windows computer: this branch holds the delivery files and nothing else, and this
+# runs only when it is pushed. The first job installs the program the way it is installed on a person's computer. The
+# other two run the program's own tests, from the commit named below.
+name: Slide Builder on Windows
+on:
+  push:
+    branches: [claude/slide-builder-windows-check]
+permissions:
+  contents: read
+concurrency:
+  group: slide-builder-on-windows
+  cancel-in-progress: true
+env:
+  SOURCE: 19b0cfed72dec3b6086ea90407b22b590c91b79c
+jobs:
+  install:
+    name: Install, open, update, remove
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - name: The whole install, as on a person's computer
+        shell: powershell
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\try-install.ps1 -Commit $env:GITHUB_SHA; exit $LASTEXITCODE
+  tests:
+    name: ${{ matrix.part }}
+    runs-on: windows-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [unit, journey]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          path: check
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          path: source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            source/package-lock.json
+            source/desktop/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: source
+      - run: npm ci --no-audit --no-fund --prefix desktop
+        working-directory: source
+      - name: Unit tests
+        if: matrix.part == 'unit'
+        working-directory: source
+        run: node desktop/scripts/run.mjs unit slide-builder
+      - name: The end-to-end run
+        if: matrix.part == 'journey'
+        working-directory: source
+        run: SHOTS="$RUNNER_TEMP/shots" node desktop/scripts/run.mjs e2e slide-builder
+      - name: The real course in the real program
+        if: matrix.part == 'journey' && !cancelled()
+        working-directory: source
+        run: |
+          cp ../check/windows-trial.ts desktop/tests/e2e/windows-trial.ts
+          [ -d desktop/slides/dist ] || node desktop/scripts/run.mjs build slide-builder
+          node desktop/tests/e2e/windows-trial.ts "$RUNNER_TEMP/trial" ../check/equity-analysis-toolkit.slide-course.zip
+      - name: Pictures
+        if: matrix.part == 'journey' && !cancelled()
+        run: |
+          for f in "$RUNNER_TEMP"/trial/shots/*.jpg; do [ -f "$f" ] || continue; echo "PICTURE-BEGIN $(basename "$f")"; base64 -w 4000 "$f"; echo "PICTURE-END"; done
