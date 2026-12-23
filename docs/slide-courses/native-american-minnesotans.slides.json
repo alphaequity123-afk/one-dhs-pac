@@ -1,0 +1,935 @@
+{
+ "format": "slide-course",
+ "version": 1,
+ "course": {
+  "id": "nativeamerican",
+  "slug": "native-american-minnesotans",
+  "title": "Native American Minnesotans",
+  "summary": "This page is shorter than the briefs, on purpose. This program does not write its own account of Native people or cultures. We defer to the Office of Indian Affairs and to the Department of Human Services offices that handle Tribal relations and consultation.",
+  "minutes": 5,
+  "language": "en",
+  "cover": {
+   "media": "picphoto10",
+   "alt": "Two colleagues look down at their work, side by side."
+  },
+  "look": "dhs-1",
+  "resume": "offer",
+  "nextNumber": 8,
+  "values": [],
+  "sections": [
+   {
+    "id": "lesson01sec",
+    "title": "Welcome",
+    "slides": [
+     {
+      "id": "l01s01sl",
+      "number": 1,
+      "title": "Native American Minnesotans",
+      "design": "title",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "picture",
+        "id": "l01s01x001",
+        "name": "Cover picture",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 440
+        },
+        "media": "picphoto10",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 11%",
+        "alt": "Two colleagues look down at their work, side by side."
+       },
+       {
+        "kind": "title",
+        "id": "l01s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 460,
+         "w": 1120,
+         "h": 146
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s01x003",
+        "name": "Course line",
+        "box": {
+         "x": 80,
+         "y": 616,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Thank you for opening this page on Native American Minnesotans."
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Hello. Thank you for opening this page on Native American Minnesotans.\n\nThis page is shorter than the briefs, on purpose. This program does not write its own account of Native people or cultures. We defer to the Office of Indian Affairs and to the Department of Human Services offices that handle Tribal relations and consultation.\n\nThe page does include a short story about Jamie. Jamie is not a real person. The story shows a single moment in this work.\n\nJamie came early to a listening session to show the organizers a sketch of the entrance. A sign by the elevator would have saved Jamie two trips around the building. In the visitor lounge, Jamie reads the introduction the facilitator plans to use, and asks for a minute together.\n\nWhile you listen, notice what Jamie came to share, and how Jamie is about to be introduced. Ask yourself what one person’s experience can tell you, and what it cannot.\n\nKeep that question as you read. Ask the person in front of you about their own life, and listen. When a question is larger than one person, refer it to the responsible Tribal relations office.\n\nThank you for approaching this with respect.",
+       "media": "audl01s01",
+       "captions": "capl01s01"
+      }
+     },
+     {
+      "id": "l01s02sl",
+      "number": 2,
+      "title": "Meet Jamie",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 576,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 504,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "“A staff member asked me to speak for a whole community.”"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l01s02x004",
+        "name": "Photograph",
+        "box": {
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
+        },
+        "media": "picphoto02",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "58% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Jamie came early to a listening session to show the organizers a sketch of the entrance. A sign by the elevator would have saved Jamie two trips around the building. In the visitor lounge, Jamie reads the introduction the facilitator plans to use and asks for a minute together. “A staff member asked me to speak for a whole community.” The printed agenda lists Jamie as a community representative. The facilitator still has time to change the introduction and clarify whose perspective the meeting notes will describe.",
+       "media": "audl01s02",
+       "captions": "capl01s02"
+      }
+     },
+     {
+      "id": "l01s03sl",
+      "number": 3,
+      "title": "What would you do first?",
+      "design": "practice",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "question",
+        "id": "l01s03x004",
+        "name": "Practice question",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "role": "question",
+        "question": {
+         "type": "choose-one",
+         "prompt": "What would you do first?",
+         "choices": [
+          {
+           "id": "l01s03q002",
+           "text": "Clarify the request and refer formal questions to the appropriate Tribal relations office.",
+           "fits": true,
+           "feedback": "An individual’s experience does not establish a Nation’s position."
+          },
+          {
+           "id": "l01s03q003",
+           "text": "Treat Jamie’s individual perspective as an official position.",
+           "feedback": "An individual’s experience does not establish a Nation’s position."
+          }
+         ]
+        }
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "“A staff member asked me to speak for a whole community.”\n\nWhat would you do first?\n\nClarify the request and refer formal questions to the appropriate Tribal relations office.\n\nTreat Jamie’s individual perspective as an official position."
+      }
+     },
+     {
+      "id": "l01s04sl",
+      "number": 4,
+      "title": "Two questions to carry with you",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x003",
+        "name": "Heading 1",
+        "box": {
+         "x": 48,
+         "y": 212,
+         "w": 464,
+         "h": 105
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "1",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "size": 44
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x004",
+        "name": "Words 1",
+        "box": {
+         "x": 504,
+         "y": 166,
+         "w": 704,
+         "h": 196
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "What would you like us to understand as your own experience?"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 40
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x005",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x006",
+        "name": "Heading 2",
+        "box": {
+         "x": 48,
+         "y": 516,
+         "w": 464,
+         "h": 105
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "2",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "size": 44
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x007",
+        "name": "Words 2",
+        "box": {
+         "x": 504,
+         "y": 470,
+         "w": 728,
+         "h": 196
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "How would you like us to describe your contribution without implying you speak for others?"
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 40
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "What would you like us to understand as your own experience?\n\nHow would you like us to describe your contribution without implying you speak for others?"
+      },
+      "readingOrder": [
+       "l01s04x001",
+       "l01s04x003",
+       "l01s04x004",
+       "l01s04x006",
+       "l01s04x007"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "Tribal relations and consultation",
+    "slides": [
+     {
+      "id": "l02s01sl",
+      "number": 5,
+      "title": "Tribal relations and consultation",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s01x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "We defer to the Office of Indian Affairs and the responsible Department of Human Services offices."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 48,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s01b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s01p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s01x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto06",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "54% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s01p004",
+        "name": "Tribal relations and consultation",
+        "kind": "panel",
+        "heading": "Tribal relations and consultation",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s01x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For Tribal relations and consultation, we defer to the Office of Indian Affairs and the responsible Department of Human Services offices."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "We defer to the Office of Indian Affairs and the responsible Department of Human Services offices."
+      }
+     },
+     {
+      "id": "l02s02sl",
+      "number": 6,
+      "title": "You’ve reached the end",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "button",
+        "id": "l02s02b002",
+        "name": "Open Resources",
+        "box": {
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Resources",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l02s03sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s02b003",
+        "name": "Open Return to the first slide",
+        "box": {
+         "x": 80,
+         "y": 428,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Return to the first slide",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l01s01sl"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You’ve reached the end. Open the Resources, or go back to the first slide."
+      }
+     },
+     {
+      "id": "l02s03sl",
+      "number": 7,
+      "title": "Resources",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s03x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s03x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 134,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "DHS Equity Analysis Toolkit",
+            "href": "/learn/equity-toolkit",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Work through who a decision affects and how."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       },
+       {
+        "kind": "text",
+        "id": "l02s03x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 360,
+         "w": 1120,
+         "h": 110
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Native American Minnesotans",
+            "href": "/learn/equity-toolkit#brief/native-american",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "This page in the application."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nNative American Minnesotans. This page in the application."
+      }
+     }
+    ]
+   }
+  ],
+  "downloads": [],
+  "media": [
+   {
+    "id": "picphoto10",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-10-2560.webp",
+    "type": "image/webp",
+    "bytes": 168154,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues review notes together at a desk."
+   },
+   {
+    "id": "picphoto02",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-02-2560.webp",
+    "type": "image/webp",
+    "bytes": 201844,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues work through a document together."
+   },
+   {
+    "id": "picphoto06",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-06-2560.webp",
+    "type": "image/webp",
+    "bytes": 176934,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two people smile and talk in a community kitchen."
+   },
+   {
+    "id": "audl01s01",
+    "kind": "audio",
+    "src": "/equity-toolkit-additions/audio/native-american.mp3",
+    "type": "audio/mpeg",
+    "bytes": 806967,
+    "seconds": 80.692
+   },
+   {
+    "id": "capl01s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 0.433,
+      "text": "Hello."
+     },
+     {
+      "start": 0.433,
+      "end": 4.98,
+      "text": "Thank you for opening this page on Native\nAmerican Minnesotans."
+     },
+     {
+      "start": 4.98,
+      "end": 8.517,
+      "text": "This page is shorter than the briefs, on\npurpose."
+     },
+     {
+      "start": 8.517,
+      "end": 13.785,
+      "text": "This program does not write its own\naccount of Native people or cultures."
+     },
+     {
+      "start": 13.785,
+      "end": 19.56,
+      "text": "We defer to the Office of Indian Affairs\nand to the Department of Human Services"
+     },
+     {
+      "start": 19.56,
+      "end": 23.457,
+      "text": "offices that handle Tribal relations and\nconsultation."
+     },
+     {
+      "start": 23.457,
+      "end": 26.921,
+      "text": "The page does include a short story about\nJamie."
+     },
+     {
+      "start": 26.921,
+      "end": 28.87,
+      "text": "Jamie is not a real person."
+     },
+     {
+      "start": 28.87,
+      "end": 32.118,
+      "text": "The story shows a single moment in this\nwork."
+     },
+     {
+      "start": 32.118,
+      "end": 37.748,
+      "text": "Jamie came early to a listening session to\nshow the organizers a sketch of the"
+     },
+     {
+      "start": 37.748,
+      "end": 38.397,
+      "text": "entrance."
+     },
+     {
+      "start": 38.397,
+      "end": 43.883,
+      "text": "A sign by the elevator would have saved\nJamie two trips around the building."
+     },
+     {
+      "start": 43.883,
+      "end": 49.729,
+      "text": "In the visitor lounge, Jamie reads the\nintroduction the facilitator plans to use,"
+     },
+     {
+      "start": 49.729,
+      "end": 51.966,
+      "text": "and asks for a minute together."
+     },
+     {
+      "start": 51.966,
+      "end": 57.668,
+      "text": "While you listen, notice what Jamie came\nto share, and how Jamie is about to be"
+     },
+     {
+      "start": 57.668,
+      "end": 58.462,
+      "text": "introduced."
+     },
+     {
+      "start": 58.462,
+      "end": 63.875,
+      "text": "Ask yourself what one person’s experience\ncan tell you, and what it cannot."
+     },
+     {
+      "start": 63.875,
+      "end": 66.113,
+      "text": "Keep that question as you read."
+     },
+     {
+      "start": 66.113,
+      "end": 70.732,
+      "text": "Ask the person in front of you about their\nown life, and listen."
+     },
+     {
+      "start": 70.732,
+      "end": 76.289,
+      "text": "When a question is larger than one person,\nrefer it to the responsible Tribal"
+     },
+     {
+      "start": 76.289,
+      "end": 77.516,
+      "text": "relations office."
+     },
+     {
+      "start": 77.516,
+      "end": 80.692,
+      "text": "Thank you for approaching this with\nrespect."
+     }
+    ]
+   },
+   {
+    "id": "audl01s02",
+    "kind": "audio",
+    "src": "/equity-toolkit-additions/audio/story-native-american.mp3",
+    "type": "audio/mpeg",
+    "bytes": 328927,
+    "seconds": 32.888
+   },
+   {
+    "id": "capl01s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.02,
+      "text": "Jamie came early to a listening session to\nshow the organizers a sketch of the"
+     },
+     {
+      "start": 5.02,
+      "end": 5.599,
+      "text": "entrance."
+     },
+     {
+      "start": 5.599,
+      "end": 10.491,
+      "text": "A sign by the elevator would have saved\nJamie two trips around the building."
+     },
+     {
+      "start": 10.491,
+      "end": 15.639,
+      "text": "In the visitor lounge, Jamie reads the\nintroduction the facilitator plans to use"
+     },
+     {
+      "start": 15.639,
+      "end": 17.635,
+      "text": "and asks for a minute together."
+     },
+     {
+      "start": 17.635,
+      "end": 21.303,
+      "text": "“A staff member asked me to speak for a\nwhole community.”"
+     },
+     {
+      "start": 21.303,
+      "end": 25.229,
+      "text": "The printed agenda lists Jamie as a\ncommunity representative."
+     },
+     {
+      "start": 25.229,
+      "end": 30.056,
+      "text": "The facilitator still has time to change\nthe introduction and clarify whose"
+     },
+     {
+      "start": 30.056,
+      "end": 32.888,
+      "text": "perspective the meeting notes will\ndescribe."
+     }
+    ]
+   }
+  ]
+ }
+}

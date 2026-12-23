@@ -76,9 +76,10 @@ export class LessonCourse extends SlideCourse {
 
   /**
    * One idea, or two. `lines`: what the slide shows. `parts`: { title, texts } for "Learn more".
+   * `voice`: a recording, or { src, cues } where its own captions are known.
    * `as`: "photo" beside a photograph, "pair" two fields, "big" one line on navy, "over" the ideas one above the other.
    */
-  idea(title, { say, lines, parts, as, pictures }) {
+  idea(title, { say, lines, parts, as, pictures, voice }) {
     const turn = this.turn++, items = set(lines), way = as ?? (lines.length === 1 ? ["photo", "big"][turn % 2] : ["photo", "pair", "photo", "over"][turn % 4]);
     const foot = 588;
     const strip = d => { d.field("Foot", box(0, foot, STAGE.w, STAGE.h - foot), "white"); this.more(d, { x: X, y: foot + 32 }, title, parts, "primary"); };
@@ -110,7 +111,7 @@ export class LessonCourse extends SlideCourse {
     };
     const side = turn % 3 === 1 ? "right" : "left", photos = [photo(600, side), photo(700, side)];
     const ways = { photo: [...photos, items.length > 1 ? over : big], pair: [pair, over], over: [over, ...photos], big: [big, ...photos] }[way];
-    return this.slide(title, say ?? lines, ways, { pictures: this.photos(pictures) });
+    return this.slide(title, say ?? lines, ways, { pictures: this.photos(pictures), voice });
   }
 
   /** Up to eight things to open, each with its own words: a person reads the ones they want. `items`: [label, parts]. */

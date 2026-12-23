@@ -1,0 +1,4067 @@
+{
+ "format": "slide-course",
+ "version": 1,
+ "course": {
+  "id": "styleauthority",
+  "slug": "leadership-authoritarian",
+  "title": "Authoritarian leadership",
+  "summary": "Authority held for its own sake, with obedience treated as loyalty.",
+  "minutes": 16,
+  "language": "en",
+  "cover": {
+   "media": "picpeople03",
+   "alt": "Three people at work together."
+  },
+  "look": "dhs-1",
+  "resume": "offer",
+  "nextNumber": 24,
+  "values": [],
+  "sections": [
+   {
+    "id": "lesson01sec",
+    "title": "Listen and look",
+    "slides": [
+     {
+      "id": "l01s01sl",
+      "number": 1,
+      "title": "Authoritarian leadership",
+      "design": "title",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "picture",
+        "id": "l01s01x001",
+        "name": "Cover picture",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 440
+        },
+        "media": "picpeople03",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 24%",
+        "alt": "Three people at work together."
+       },
+       {
+        "kind": "title",
+        "id": "l01s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 460,
+         "w": 1120,
+         "h": 146
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s01x003",
+        "name": "Course line",
+        "box": {
+         "x": 80,
+         "y": 616,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Authority held for its own sake, with obedience treated as loyalty."
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Authority held for its own sake, with obedience treated as loyalty.\n\nMost leaders who drift toward this style do so under pressure, not by design. If some of these patterns feel familiar, this page is a place to look at them honestly and choose a different path."
+      }
+     },
+     {
+      "id": "l01s02sl",
+      "number": 2,
+      "title": "What it means for staff",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Staff learn that silence is safer than candor, so problems reach the leader late or not at all."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s02b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s02p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s02x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto05",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "Three people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s02p004",
+        "name": "What it means for staff",
+        "kind": "panel",
+        "heading": "What it means for staff",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s02x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "At a glance",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Authority held for its own sake, with obedience treated as loyalty."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Why it matters",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Most leaders who drift toward this style do so under pressure, not by design. If some of these patterns feel familiar, this page is a place to look at them honestly and choose a different path."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Staff learn that silence is safer than candor, so problems reach the leader late or not at all."
+      }
+     },
+     {
+      "id": "l01s03sl",
+      "number": 3,
+      "title": "The room goes quiet",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s03x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 328
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "What happens to someone who disagrees?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Host: Picture a team meeting. A newer colleague raises a concern about a plan to change how reviews are scheduled. She points out, carefully, that the change could slow things down for people who rely on interpreters. The room goes quiet. Everyone is watching the leader, and everyone is waiting to see what happens to someone who disagrees.",
+       "media": "audl01s03",
+       "captions": "capl01s03"
+      }
+     },
+     {
+      "id": "l01s04sl",
+      "number": 4,
+      "title": "Authority for its own sake",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Compliance becomes the goal"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s04b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s04p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s04x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto02b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s04p006",
+        "name": "Authority for its own sake (1 of 2)",
+        "kind": "panel",
+        "heading": "Authority for its own sake (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Authoritarian leadership is defined by the absolute centralization of power, decision-making authority, and institutional control in a single individual. While it is frequently conflated with autocratic or directive leadership, authoritarianism is distinct in its underlying motivation and relational posture. Where directive leadership is a tactical method for issuing clear orders when speed or precision is required, authoritarian leadership is a power-preserving orientation. Compliance is not merely a means to accomplish a task; obedience is treated as an end in itself and as the primary indicator of loyalty and competence."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s04b008",
+          "name": "Next page",
+          "box": {
+           "x": 662,
+           "y": 612,
+           "w": 570,
+           "h": 68
+          },
+          "label": "Authority for its own sake, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s04p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s04p004",
+        "name": "Authority for its own sake (2 of 2)",
+        "kind": "panel",
+        "heading": "Authority for its own sake (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "In an authoritarian structure, communication flows almost exclusively downward. Policies, priorities, and operational changes are decided behind closed doors and handed down as non-negotiable mandates. Questioning the rationale behind a decision—even constructively or with supporting data—is routinely interpreted as insubordination, disloyalty, or a personal challenge to the leader’s authority. Consequently, information flowing upward becomes heavily filtered. Subordinates quickly learn that delivering unwelcome news, flagging operational risks, or surfacing frontline friction carries personal consequences, so they either withhold bad news or sugarcoat reports to protect themselves."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: That silence says a lot, doesn’t it? People in that room already know something about how this leader responds. So tell me, what are we actually talking about today when we use the phrase authoritarian leadership?\n\nHost: Authoritarian leadership is authority held for its own sake. Decisions, information and control all sit with one person, and obedience is treated as a sign of loyalty and competence. The important word is purpose. Here, compliance is not only a way to get work done. It becomes the goal.",
+       "media": "audl01s04",
+       "captions": "capl01s04"
+      }
+     },
+     {
+      "id": "l01s05sl",
+      "number": 5,
+      "title": "Firm is not the same",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x003",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 174,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Directive: firm because the work needs it",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Authoritarian: firm to keep power",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: I want to be careful here, because plenty of good leaders are firm and decisive. Giving clear orders is sometimes exactly what a team needs. How is that different from what you are describing?\n\nHost: That is the right question, and the page draws the line clearly. Directive leadership gives firm direction because speed or precision really matters, and then it steps back. Authoritarian leadership is a power-preserving posture. Questions are heard as challenges. Disagreement is treated as disloyalty. The firmness is about the leader, not the work.",
+       "media": "audl01s05",
+       "captions": "capl01s05"
+      }
+     },
+     {
+      "id": "l01s06sl",
+      "number": 6,
+      "title": "What you might notice",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l01s06x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto10b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "18% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Information is rationed"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Questions are heard as challenges"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: So if I worked for someone like that, what would I actually notice from day to day? I imagine it isn’t always shouting or dramatic moments in meetings.\n\nHost: Often it is quieter than that. Expectations change without explanation. Information is rationed, so people depend on the leader for every piece of context. Mistakes are handled through reprimands or being left out of meetings, rather than through coaching. Good assignments tend to go to people who agree, not necessarily to people with the strongest judgment. And conversations between teams are discouraged unless they go through the top.",
+       "media": "audl01s06",
+       "captions": "capl01s06"
+      }
+     },
+     {
+      "id": "l01s07sl",
+      "number": 7,
+      "title": "Five things to look for",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s07x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 49
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Observable behavioral markers in an organizational setting include:"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b005",
+        "name": "Open Unilateral rule-setting and shifting goalposts",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Unilateral rule-setting and shifting goalposts",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b008",
+        "name": "Open Control through fear and consequence",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Control through fear and consequence",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b011",
+        "name": "Open Information hoarding",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Information hoarding",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b014",
+        "name": "Open Loyalty over capability",
+        "box": {
+         "x": 652,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Loyalty over capability",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b017",
+        "name": "Open Suppression of horizontal collaboration",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Suppression of horizontal collaboration",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s07p003",
+        "name": "Unilateral rule-setting and shifting goalposts",
+        "kind": "panel",
+        "heading": "Unilateral rule-setting and shifting goalposts",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The leader sets expectations without consultation and may alter standards or priorities abruptly without explaining the reasoning."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p006",
+        "name": "Control through fear and consequence",
+        "kind": "panel",
+        "heading": "Control through fear and consequence",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Accountability relies heavily on reprimands, public criticism, exclusion from key meetings, demotions, or threats to job security rather than coaching or mutual problem-solving."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p009",
+        "name": "Information hoarding",
+        "kind": "panel",
+        "heading": "Information hoarding",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Context, budget realities, strategic plans, and cross-departmental updates are tightly rationed. Keeping staff in the dark reinforces dependence on the leader as the sole source of truth."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p012",
+        "name": "Loyalty over capability",
+        "kind": "panel",
+        "heading": "Loyalty over capability",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Access, promotions, and favorable assignments are disproportionately awarded to individuals who affirm the leader’s views rather than those who demonstrate independent judgment or technical excellence."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p015",
+        "name": "Suppression of horizontal collaboration",
+        "kind": "panel",
+        "heading": "Suppression of horizontal collaboration",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Cross-team communication without the leader’s direct oversight is discouraged, ensuring all decisions and relationships route through the top."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Observable behavioral markers in an organizational setting include:"
+      }
+     },
+     {
+      "id": "l01s08sl",
+      "number": 8,
+      "title": "A pattern, never a person",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s08x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 256,
+         "w": 1120,
+         "h": 224
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Every approach can change.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: I suspect some listeners will recognize a little of themselves in that list, especially on a hard week. Is that something people should feel ashamed of, or is there a more useful way to think about it?\n\nHost: There is a more useful way. These are patterns, and patterns often show up under pressure: a deadline, a crisis, a leader who was managed this way and learned it as normal. Recognizing the pattern is the first step out of it. This page describes an approach, never a person, and every approach can change.",
+       "media": "audl01s08",
+       "captions": "capl01s08"
+      }
+     },
+     {
+      "id": "l01s09sl",
+      "number": 9,
+      "title": "Where it helps",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s09x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s09x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s09x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Rarely: an immediate threat, one clear line of authority"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s09b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s09p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s09x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople05",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "52% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s09p006",
+        "name": "Where it helps (1 of 2)",
+        "kind": "panel",
+        "heading": "Where it helps (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s09x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Where it helps",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Authoritarian leadership eliminates ambiguity about who holds final authority. In rare scenarios involving acute misconduct, regulatory receivership, or immediate physical safety threats where negotiation is impossible, unilateral control can force rapid compliance. Decisions are not delayed by committee politics or competing departmental agendas, and external stakeholders see a single, unified line of command."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s09b008",
+          "name": "Next page",
+          "box": {
+           "x": 822,
+           "y": 612,
+           "w": 410,
+           "h": 68
+          },
+          "label": "Where it helps, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s09p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s09p004",
+        "name": "Where it helps (2 of 2)",
+        "kind": "panel",
+        "heading": "Where it helps (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s09x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When to use it on purpose",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "From an organizational development standpoint, authoritarianism does not generate long-term strategic opportunities. The only viable opportunity arises when an organization recognizes authoritarian pockets within its own management ranks and uses that diagnosis as a catalyst for leadership accountability—introducing 360-degree feedback, governance checks, and clear behavioral standards for supervisors."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: To be fair to the style, is there ever a moment when that kind of tight control actually helps an organization, even briefly?\n\nHost: The page is honest about this. In rare situations, such as an immediate threat to physical safety or serious misconduct where negotiation is impossible, one clear line of authority can force fast compliance. Nobody wonders who is in charge. But those are exceptions, and the healthier tool for them is directive leadership, which explains its reasons and hands control back when the danger has passed.",
+       "media": "audl01s09",
+       "captions": "capl01s09"
+      }
+     },
+     {
+      "id": "l01s10sl",
+      "number": 10,
+      "title": "Where it falls short",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s10x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s10x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 256,
+         "w": 1120,
+         "h": 224
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Bad news stops traveling up",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       },
+       {
+        "kind": "button",
+        "id": "l01s10b008",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s10p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s10p005",
+        "name": "Where it falls short (1 of 2)",
+        "kind": "panel",
+        "heading": "Where it falls short (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s10x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Where it falls short",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The structural weaknesses of authoritarianism compound over time. Because employees are penalized for independent judgment, they default to defensive compliance—doing only what is explicitly instructed and nothing more. Problem-solving stalls whenever the leader is unavailable, creating severe operational bottlenecks. More dangerously, the leader becomes insulated from ground-level reality. When staff are afraid to report flawed assumptions, budget overruns, or service-delivery failures, small issues fester into institutional crises."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s10b007",
+          "name": "Next page",
+          "box": {
+           "x": 758,
+           "y": 612,
+           "w": 474,
+           "h": 68
+          },
+          "label": "Where it falls short, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s10p003"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s10p003",
+        "name": "Where it falls short (2 of 2)",
+        "kind": "panel",
+        "heading": "Where it falls short (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s10x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Over time, the organization experiences a “talent inversion”: high-performing, principled professionals leave for healthier environments, while those who remain are often risk-averse conformists."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "What it puts at risk",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "In modern public-sector and mission-driven institutions, authoritarian leadership carries serious institutional risk. It fuels formal HR complaints, hostile work environment claims, and collective bargaining disputes. It also undermines public trust: when internal dissent is shut down, staff who witness unethical or harmful practices often bypass internal channels altogether, leading to external leaks, audit findings, or legislative scrutiny."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: So what happens over time, when this becomes the normal way a team is led? What does it do to the work and to the people doing it?\n\nHost: The costs build slowly. People do exactly what they are told and nothing more. Problem solving stops whenever the leader is away. Most seriously, the leader loses touch with reality, because staff learn that bad news is dangerous to deliver. Small problems grow into large ones before anyone at the top hears about them. And the strongest, most principled people often leave for healthier places to work.",
+       "media": "audl01s10",
+       "captions": "capl01s10"
+      }
+     },
+     {
+      "id": "l01s11sl",
+      "number": 11,
+      "title": "What it does to fairness",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s11x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s11x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s11x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Silence becomes the safe choice"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l01s11x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople15",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: This program connects every leadership style to fair service and to the experience of staff. Where does authoritarian leadership land on that question?\n\nHost: It works against equity, even when the leader says they support it. Inclusion depends on people feeling safe to raise concerns about bias, inaccessible tools or unfair norms. In a fear-based culture, staff who already face extra scrutiny, including people of color, disabled staff and people whose communication styles differ from the leader’s, will reasonably choose silence. One person’s unexamined assumptions also become policy, because nobody can question them.",
+       "media": "audl01s11",
+       "captions": "capl01s11"
+      }
+     },
+     {
+      "id": "l01s12sl",
+      "number": 12,
+      "title": "It does not stay in the office",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s12x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s12x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 256,
+         "w": 1120,
+         "h": 224
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Staff treated rigidly pass that rigidity on",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: And I imagine the effect does not stay inside the office. People who are treated rigidly at work may carry that rigidity into how they treat the public.\n\nHost: Exactly. Front line staff who are denied any discretion often pass that rigidity on, enforcing rules without room for the real barriers people face. Communities that already have reasons to distrust government notice it quickly. Even equity initiatives become a box to check to avoid trouble, and they fade as soon as the leader’s attention moves on.",
+       "media": "audl01s12",
+       "captions": "capl01s12"
+      }
+     },
+     {
+      "id": "l01s13sl",
+      "number": 13,
+      "title": "How it affects staff and fair service",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s13x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s13x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open each effect."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l01s13b005",
+        "name": "Open Loss of psychological safety and authentic voice",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Loss of psychological safety and authentic voice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s13p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s13b008",
+        "name": "Open Performative compliance instead of cultural change",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Performative compliance instead of cultural change",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s13p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s13b011",
+        "name": "Open Reinforcement of dominant-culture norms and bias",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Reinforcement of dominant-culture norms and bias",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s13p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s13b014",
+        "name": "Open Disproportionate attrition and pipeline damage",
+        "box": {
+         "x": 652,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Disproportionate attrition and pipeline damage",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s13p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s13b017",
+        "name": "Open Harm to external service delivery and community equity",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Harm to external service delivery and community equity",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s13p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s13p003",
+        "name": "Loss of psychological safety and authentic voice",
+        "kind": "panel",
+        "heading": "Loss of psychological safety and authentic voice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s13x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Inclusion requires that employees—particularly those from historically marginalized racial, cultural, disability, or LGBTQ+ communities—feel safe raising concerns about bias, inaccessible workflows, or exclusionary norms. Under an authoritarian leader, speaking truth to power is personally dangerous. Employees from underrepresented groups often carry a disproportionate burden of scrutiny already; in a fear-based culture, they will rationally choose silence over candor to protect their livelihoods. The result is a veneer of harmony masking deep alienation."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s13p006",
+        "name": "Performative compliance instead of cultural change",
+        "kind": "panel",
+        "heading": "Performative compliance instead of cultural change",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s13x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When an authoritarian leader mandates an equity initiative (such as mandatory training, demographic reporting, or equity review checklists), staff treat it as another top-down bureaucratic hurdle to survive rather than a shared value to internalize. People check the required boxes to avoid punishment, while resentment toward the mandate quietly grows. Worse, if the leader loses interest or shifts priorities, the entire effort collapses overnight because no shared ownership was ever built."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s13p009",
+        "name": "Reinforcement of dominant-culture norms and bias",
+        "kind": "panel",
+        "heading": "Reinforcement of dominant-culture norms and bias",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s13x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Because authoritarianism concentrates all judgment in one person’s worldview, that individual’s unexamined biases become institutional policy. Decisions about who is “professional,” who is “ready for leadership,” or which community needs are “valid” go unchallenged. Neurodivergent employees, people with disabilities requesting workplace accommodations, or staff whose communication styles differ from the leader’s norm are frequently mislabeled as “difficult” or “non-compliant.”"
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s13p012",
+        "name": "Disproportionate attrition and pipeline damage",
+        "kind": "panel",
+        "heading": "Disproportionate attrition and pipeline damage",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s13x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Authoritarian environments accelerate turnover among diverse talent. Research and organizational exit data consistently show that employees from marginalized groups exit controlling environments faster when they lack sponsors or safe escalation pathways. This directly erodes representation in mid-level and senior leadership pipelines, forcing the organization into a costly cycle of recruiting diverse staff into a culture that cannot retain them."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s13p015",
+        "name": "Harm to external service delivery and community equity",
+        "kind": "panel",
+        "heading": "Harm to external service delivery and community equity",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s13x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "In human services, healthcare, or public administration, internal authoritarianism mirrors itself externally. Frontline staff who are treated rigidly and denied discretion often pass that rigidity onto the public—strictly enforcing rules without cultural responsiveness or empathy for clients facing complex barriers. Communities already distrustful of government institutions quickly recognize top-down paternalism, eroding partnerships with advocacy groups and disability or cultural communities."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Authoritarian leadership works against genuine equity, access and inclusion work. Even if an authoritarian leader publicly endorses equity goals or mandates compliance with equity initiatives, the mechanics of authoritarianism actively undermine the conditions required for equity and inclusion to take root."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "Your turn",
+    "slides": [
+     {
+      "id": "l02s01sl",
+      "number": 14,
+      "title": "A moment at work",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s01x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s01x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople25",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "In a team meeting, a newer colleague questions your plan to change how eligibility reviews are scheduled. They point out it could slow responses for people who rely on interpreters. The room goes quiet, and your own manager is listening."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 38,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "In a team meeting, a newer colleague questions your plan to change how eligibility reviews are scheduled. They point out it could slow responses for people who rely on interpreters. The room goes quiet, and your own manager is listening."
+      }
+     },
+     {
+      "id": "l02s02sl",
+      "number": 15,
+      "title": "Your choice",
+      "design": "practice",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "question",
+        "id": "l02s02x005",
+        "name": "Practice question",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "role": "question",
+        "question": {
+         "type": "choose-one",
+         "prompt": "How do you respond?",
+         "choices": [
+          {
+           "id": "l02s02q002",
+           "text": "Remind the team that the decision has been made, and move to the next agenda item.",
+           "feedback": "It ends the discussion, but it teaches everyone that raising a concern is risky. The interpreter delay will surface later, from the people it affects."
+          },
+          {
+           "id": "l02s02q003",
+           "text": "Thank them for raising it, ask what they’ve seen, and agree to check the effect on interpreter requests before the change goes ahead.",
+           "fits": true,
+           "feedback": "You keep your authority and use it well. The concern becomes useful information, and the whole team sees that candor is welcome."
+          },
+          {
+           "id": "l02s02q004",
+           "text": "Say you’ll take it offline, and talk with them privately after the meeting.",
+           "feedback": "It’s better than shutting the concern down, but moving it out of the room signals it wasn’t welcome there."
+          }
+         ]
+        }
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "In a team meeting, a newer colleague questions your plan to change how eligibility reviews are scheduled. They point out it could slow responses for people who rely on interpreters. The room goes quiet, and your own manager is listening.\n\nHow do you respond?\n\nRemind the team that the decision has been made, and move to the next agenda item.\n\nThank them for raising it, ask what they’ve seen, and agree to check the effect on interpreter requests before the change goes ahead.\n\nSay you’ll take it offline, and talk with them privately after the meeting."
+      }
+     },
+     {
+      "id": "l02s03sl",
+      "number": 16,
+      "title": "How each choice lands",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s03x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open a choice to see what it does for staff and for the people you serve."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l02s03b005",
+        "name": "Open Choice A",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Choice A",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s03p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s03b008",
+        "name": "Open Choice B",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Choice B",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s03p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s03b011",
+        "name": "Open Choice C",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Choice C",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s03p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s03p003",
+        "name": "Choice A",
+        "kind": "panel",
+        "heading": "Choice A",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Remind the team that the decision has been made, and move to the next agenda item."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: Others learn that silence is safer than candor."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: People who rely on interpreters may wait longer, with no one inside raising it."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l02s03p006",
+        "name": "Choice B",
+        "kind": "panel",
+        "heading": "Choice B",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Thank them for raising it, ask what they’ve seen, and agree to check the effect on interpreter requests before the change goes ahead."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: People learn that speaking up is valued, even when it’s uncomfortable."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: The delay is caught before it reaches the people it would affect."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l02s03p009",
+        "name": "Choice C",
+        "kind": "panel",
+        "heading": "Choice C",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Say you’ll take it offline, and talk with them privately after the meeting."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: One colleague is heard; the rest of the team stays quiet."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: The issue may be addressed, if you follow through."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Open a choice to see what it does for staff and for the people you serve."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 17,
+      "title": "A stronger response",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s04x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1096,
+         "h": 328
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Thank her. Ask what she has seen. Check first.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: Let’s go back to that meeting with the newer colleague and the interpreter concern. What would a different response have looked like in that moment?\n\nHost: Thanking her for raising it, asking what she has seen, and agreeing to check the effect on interpreter requests before the change goes ahead. The leader keeps their authority and uses it well. The whole room learns that candor is welcome, and the delay is caught before it reaches the people it would have affected.",
+       "media": "audl02s04",
+       "captions": "capl02s04"
+      }
+     },
+     {
+      "id": "l02s05sl",
+      "number": 18,
+      "title": "What to do",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Explain the reasons"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Ask one question before you respond"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s05b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s05p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s05x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto04",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "68% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s05p006",
+        "name": "What to do (1 of 2)",
+        "kind": "panel",
+        "heading": "What to do (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s05x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Workshops alone will not change entrenched authoritarian habits. Containing its damage to equity, access and inclusion requires structural guardrails:"
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Separate reporting and escalation channels so employees can report bias, accommodation denials, or retaliatory behavior without routing through their direct supervisor."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Multi-rater evaluations (360-degree reviews) tied directly to supervisory retention and advancement, measuring psychological safety and equitable treatment alongside operational metrics."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s05b008",
+          "name": "Next page",
+          "box": {
+           "x": 870,
+           "y": 612,
+           "w": 362,
+           "h": 68
+          },
+          "label": "What to do, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s05p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s05p004",
+        "name": "What to do (2 of 2)",
+        "kind": "panel",
+        "heading": "What to do (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s05x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Clear decision-making governance that requires documented rationale and stakeholder input for hiring, promotions, and policy changes affecting staff or service recipients."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: For anyone listening who wants to move away from this pattern, or who supervises someone who leads this way, what are some practical first steps?\n\nHost: Start small and visible. Explain the reasons behind decisions. When someone disagrees, thank them before you respond, and ask one question to understand. Share context instead of rationing it. At the organizational level, the page suggests reporting channels that do not route through the direct supervisor, feedback from staff included in how supervisors are evaluated, and documented reasons for decisions about hiring, promotion and policy.\n\nCo-host: Those sound achievable, which I think matters. Change here does not require becoming a different person overnight. It starts with how the next disagreement is handled.",
+       "media": "audl02s05",
+       "captions": "capl02s05"
+      }
+     },
+     {
+      "id": "l02s06sl",
+      "number": 19,
+      "title": "A question to carry with you",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s06x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 153,
+         "w": 1120,
+         "h": 431
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "When someone disagrees with you in front of others, what do you feel first?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Host: That is a good place to end. Here is a question to carry with you. When someone disagrees with you in front of others, what do you feel first, and what do you do with that feeling? Thank you for listening.",
+       "media": "audl02s06",
+       "captions": "capl02s06"
+      }
+     },
+     {
+      "id": "l02s07sl",
+      "number": 20,
+      "title": "Reflect",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s07x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 325
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "When someone disagrees with you in front of others, what do you feel first, and what do you do with that feeling?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 72
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "When someone disagrees with you in front of others, what do you feel first, and what do you do with that feeling?"
+      }
+     },
+     {
+      "id": "l02s08sl",
+      "number": 21,
+      "title": "Try this week",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s08x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s08x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "This week, when someone raises a concern, I’ll thank them before I respond, and ask one question to understand it."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s08x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto08b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "5% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "This week, when someone raises a concern, I’ll thank them before I respond, and ask one question to understand it."
+      }
+     },
+     {
+      "id": "l02s09sl",
+      "number": 22,
+      "title": "You’ve reached the end",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s09x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "button",
+        "id": "l02s09b002",
+        "name": "Open Resources",
+        "box": {
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Resources",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l02s10sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s09b003",
+        "name": "Open Return to the first slide",
+        "box": {
+         "x": 80,
+         "y": 428,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Return to the first slide",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l01s01sl"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You’ve reached the end. Open the Resources, or start again."
+      }
+     },
+     {
+      "id": "l02s10sl",
+      "number": 23,
+      "title": "Resources",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s10x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 1184,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "DHS Equity Analysis Toolkit",
+            "href": "/learn/equity-toolkit",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Work through who a decision affects and how."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l02s10x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 288,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Authoritarian leadership: the full page",
+            "href": "/learn/leadership/styles/authoritarian",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Everything in this course on one page."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x005",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x006",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 416,
+         "w": 704,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Leadership styles guide",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "All 16 styles, to keep."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l02s10b007",
+        "name": "Leadership styles guide: Word",
+        "box": {
+         "x": 740,
+         "y": 458,
+         "w": 220,
+         "h": 68
+        },
+        "label": "Word",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidewordfile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s10b008",
+        "name": "Leadership styles guide: PDF",
+        "box": {
+         "x": 980,
+         "y": 458,
+         "w": 220,
+         "h": 68
+        },
+        "label": "PDF",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidepdffile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l02s10x009",
+        "name": "Resource 4",
+        "box": {
+         "x": 80,
+         "y": 592,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Autocratic or directive leadership",
+            "href": "/learn/leadership/styles/directive",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Often compared with this style."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nAuthoritarian leadership: the full page. Everything in this course on one page.\n\nLeadership styles guide. All 16 styles, to keep.\n\nAutocratic or directive leadership. Often compared with this style."
+      }
+     }
+    ]
+   }
+  ],
+  "downloads": [
+   {
+    "id": "guidewordfile",
+    "title": "Leadership styles guide",
+    "media": "guidewordfiledoc"
+   },
+   {
+    "id": "guidepdffile",
+    "title": "Leadership styles guide",
+    "media": "guidepdffiledoc"
+   }
+  ],
+  "media": [
+   {
+    "id": "picpeople03",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/american.webp",
+    "type": "image/webp",
+    "bytes": 633870,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Three colleagues talk at a table with notebooks."
+   },
+   {
+    "id": "picphoto05",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-05-2560.webp",
+    "type": "image/webp",
+    "bytes": 202666,
+    "width": 2560,
+    "height": 1707,
+    "alt": "A presenter points to bar charts on a screen while two colleagues take notes."
+   },
+   {
+    "id": "picphoto02b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-02-b.webp",
+    "type": "image/webp",
+    "bytes": 127964,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A staff member speaks to a laptop in a room of empty chairs."
+   },
+   {
+    "id": "picphoto10b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-10-b.webp",
+    "type": "image/webp",
+    "bytes": 199232,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues talk over coffee by a library window."
+   },
+   {
+    "id": "picpeople05",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/mexican.webp",
+    "type": "image/webp",
+    "bytes": 765454,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues plan over a calendar."
+   },
+   {
+    "id": "picpeople15",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/african-american.webp",
+    "type": "image/webp",
+    "bytes": 591408,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person talks over a map while a colleague takes notes."
+   },
+   {
+    "id": "picpeople25",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/lebanese.webp",
+    "type": "image/webp",
+    "bytes": 610056,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One colleague explains a point while another listens."
+   },
+   {
+    "id": "picphoto04",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-04-2560.webp",
+    "type": "image/webp",
+    "bytes": 109284,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues write a list together at a table."
+   },
+   {
+    "id": "picphoto08b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-08-b.webp",
+    "type": "image/webp",
+    "bytes": 153050,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues go over a one-page draft at a desk."
+   },
+   {
+    "id": "audl01s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/authoritarian/slides/part-01.mp3",
+    "type": "audio/mpeg",
+    "bytes": 227520,
+    "seconds": 18.96
+   },
+   {
+    "id": "capl01s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.43,
+      "end": 4.05,
+      "text": "Picture a team meeting. A newer colleague raises a concern"
+     },
+     {
+      "start": 4.05,
+      "end": 7.53,
+      "text": "about a plan to change how reviews are scheduled. She"
+     },
+     {
+      "start": 7.53,
+      "end": 10.23,
+      "text": "points out, carefully, that the change could slow things down"
+     },
+     {
+      "start": 10.23,
+      "end": 13.67,
+      "text": "for people who rely on interpreters. The room goes quiet."
+     },
+     {
+      "start": 14.19,
+      "end": 16.75,
+      "text": "Everyone is watching the leader, and everyone is waiting to"
+     },
+     {
+      "start": 16.75,
+      "end": 18.45,
+      "text": "see what happens to someone who disagrees."
+     }
+    ]
+   },
+   {
+    "id": "audl01s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/authoritarian/slides/part-02.mp3",
+    "type": "audio/mpeg",
+    "bytes": 325728,
+    "seconds": 27.144
+   },
+   {
+    "id": "capl01s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.485,
+      "end": 2.765,
+      "text": "That silence says a lot, doesn't it? People in that"
+     },
+     {
+      "start": 2.765,
+      "end": 5.565,
+      "text": "room already know something about how this leader responds. So"
+     },
+     {
+      "start": 5.565,
+      "end": 8.085,
+      "text": "tell me, what are we actually talking about today when"
+     },
+     {
+      "start": 8.085,
+      "end": 9.765,
+      "text": "we use the phrase authoritarian leadership?"
+     },
+     {
+      "start": 11.555,
+      "end": 15.175,
+      "text": "Authoritarian leadership is authority held for its own sake. Decisions,"
+     },
+     {
+      "start": 15.515,
+      "end": 18.875,
+      "text": "information and control all sit with one person, and obedience"
+     },
+     {
+      "start": 18.875,
+      "end": 21.935,
+      "text": "is treated as a sign of loyalty and competence. The"
+     },
+     {
+      "start": 21.935,
+      "end": 24.855,
+      "text": "important word is purpose. Here, compliance is not only a"
+     },
+     {
+      "start": 24.855,
+      "end": 26.775,
+      "text": "way to get work done. It becomes the goal."
+     }
+    ]
+   },
+   {
+    "id": "audl01s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/authoritarian/slides/part-03.mp3",
+    "type": "audio/mpeg",
+    "bytes": 380448,
+    "seconds": 31.704
+   },
+   {
+    "id": "capl01s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.345,
+      "end": 3.485,
+      "text": "I want to be careful here, because plenty of good"
+     },
+     {
+      "start": 3.485,
+      "end": 7.345,
+      "text": "leaders are firm and decisive. Giving clear orders is sometimes"
+     },
+     {
+      "start": 7.345,
+      "end": 10.605,
+      "text": "exactly what a team needs. How is that different from"
+     },
+     {
+      "start": 10.605,
+      "end": 11.305,
+      "text": "what you are describing?"
+     },
+     {
+      "start": 11.995,
+      "end": 14.575,
+      "text": "That is the right question, and the page draws the"
+     },
+     {
+      "start": 14.575,
+      "end": 18.335,
+      "text": "line clearly. Directive leadership gives firm direction because speed or"
+     },
+     {
+      "start": 18.335,
+      "end": 22.175,
+      "text": "precision really matters, and then it steps back. Authoritarian leadership"
+     },
+     {
+      "start": 22.175,
+      "end": 27.035,
+      "text": "is a power-preserving posture. Questions are heard as challenges. Disagreement"
+     },
+     {
+      "start": 27.035,
+      "end": 30.515,
+      "text": "is treated as disloyalty. The firmness is about the leader,"
+     },
+     {
+      "start": 30.935,
+      "end": 31.395,
+      "text": "not the work."
+     }
+    ]
+   },
+   {
+    "id": "audl01s06",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/authoritarian/slides/part-04.mp3",
+    "type": "audio/mpeg",
+    "bytes": 378144,
+    "seconds": 31.512
+   },
+   {
+    "id": "capl01s06",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.285,
+      "end": 2.605,
+      "text": "So if I worked for someone like that, what would"
+     },
+     {
+      "start": 2.605,
+      "end": 5.405,
+      "text": "I actually notice from day to day? I imagine it"
+     },
+     {
+      "start": 5.405,
+      "end": 7.905,
+      "text": "isn't always shouting or dramatic moments in meetings."
+     },
+     {
+      "start": 8.735,
+      "end": 12.675,
+      "text": "Often it is quieter than that. Expectations change without explanation."
+     },
+     {
+      "start": 13.395,
+      "end": 15.895,
+      "text": "Information is rationed, so people depend on the leader for"
+     },
+     {
+      "start": 15.895,
+      "end": 19.435,
+      "text": "every piece of context. Mistakes are handled through reprimands or"
+     },
+     {
+      "start": 19.435,
+      "end": 22.395,
+      "text": "being left out of meetings, rather than through coaching. Good"
+     },
+     {
+      "start": 22.395,
+      "end": 24.795,
+      "text": "assignments tend to go to people who agree, not necessarily"
+     },
+     {
+      "start": 24.795,
+      "end": 26.135,
+      "text": "to people with the strongest judgment."
+     },
+     {
+      "start": 26.535,
+      "end": 30.835,
+      "text": "And conversations between teams are discouraged unless they go through"
+     },
+     {
+      "start": 30.835,
+      "end": 31.155,
+      "text": "the top."
+     }
+    ]
+   },
+   {
+    "id": "audl01s08",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/authoritarian/slides/part-05.mp3",
+    "type": "audio/mpeg",
+    "bytes": 333504,
+    "seconds": 27.792
+   },
+   {
+    "id": "capl01s08",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.315,
+      "end": 3.395,
+      "text": "I suspect some listeners will recognize a little of themselves"
+     },
+     {
+      "start": 3.395,
+      "end": 6.235,
+      "text": "in that list, especially on a hard week. Is that"
+     },
+     {
+      "start": 6.235,
+      "end": 8.495,
+      "text": "something people should feel ashamed of, or is there a"
+     },
+     {
+      "start": 8.495,
+      "end": 9.855,
+      "text": "more useful way to think about it?"
+     },
+     {
+      "start": 10.445,
+      "end": 13.245,
+      "text": "There is a more useful way. These are patterns, and"
+     },
+     {
+      "start": 13.245,
+      "end": 16.625,
+      "text": "patterns often show up under pressure: a deadline, a crisis,"
+     },
+     {
+      "start": 17.285,
+      "end": 19.485,
+      "text": "a leader who was managed this way and learned it"
+     },
+     {
+      "start": 19.485,
+      "end": 22.665,
+      "text": "as normal. Recognizing the pattern is the first step out"
+     },
+     {
+      "start": 22.665,
+      "end": 25.705,
+      "text": "of it. This page describes an approach, never a person,"
+     },
+     {
+      "start": 26.125,
+      "end": 27.385,
+      "text": "and every approach can change."
+     }
+    ]
+   },
+   {
+    "id": "audl01s09",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/authoritarian/slides/part-06.mp3",
+    "type": "audio/mpeg",
+    "bytes": 384192,
+    "seconds": 32.016
+   },
+   {
+    "id": "capl01s09",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.395,
+      "end": 3.195,
+      "text": "To be fair to the style, is there ever a"
+     },
+     {
+      "start": 3.195,
+      "end": 6.015,
+      "text": "moment when that kind of tight control actually helps an"
+     },
+     {
+      "start": 6.015,
+      "end": 7.115,
+      "text": "organization, even briefly?"
+     },
+     {
+      "start": 7.885,
+      "end": 11.905,
+      "text": "The page is honest about this. In rare situations, such"
+     },
+     {
+      "start": 11.905,
+      "end": 15.365,
+      "text": "as an immediate threat to physical safety or serious misconduct"
+     },
+     {
+      "start": 15.365,
+      "end": 18.965,
+      "text": "where negotiation is impossible, one clear line of authority can"
+     },
+     {
+      "start": 18.965,
+      "end": 22.125,
+      "text": "force fast compliance. Nobody wonders who is in charge."
+     },
+     {
+      "start": 22.565,
+      "end": 26.165,
+      "text": "But those are exceptions, and the healthier tool for them"
+     },
+     {
+      "start": 26.165,
+      "end": 30.025,
+      "text": "is directive leadership, which explains its reasons and hands control"
+     },
+     {
+      "start": 30.025,
+      "end": 31.585,
+      "text": "back when the danger has passed."
+     }
+    ]
+   },
+   {
+    "id": "audl01s10",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/authoritarian/slides/part-07.mp3",
+    "type": "audio/mpeg",
+    "bytes": 372384,
+    "seconds": 31.032
+   },
+   {
+    "id": "capl01s10",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.395,
+      "end": 3.775,
+      "text": "So what happens over time, when this becomes the normal"
+     },
+     {
+      "start": 3.775,
+      "end": 6.155,
+      "text": "way a team is led? What does it do to"
+     },
+     {
+      "start": 6.155,
+      "end": 7.635,
+      "text": "the work and to the people doing it?"
+     },
+     {
+      "start": 8.205,
+      "end": 11.905,
+      "text": "The costs build slowly. People do exactly what they are"
+     },
+     {
+      "start": 11.905,
+      "end": 15.505,
+      "text": "told and nothing more. Problem solving stops whenever the leader"
+     },
+     {
+      "start": 15.505,
+      "end": 18.645,
+      "text": "is away. Most seriously, the leader loses touch with reality,"
+     },
+     {
+      "start": 18.645,
+      "end": 21.785,
+      "text": "because staff learn that bad news is dangerous to deliver."
+     },
+     {
+      "start": 22.645,
+      "end": 24.945,
+      "text": "Small problems grow into large ones before anyone at the"
+     },
+     {
+      "start": 24.945,
+      "end": 25.805,
+      "text": "top hears about them."
+     },
+     {
+      "start": 26.085,
+      "end": 29.585,
+      "text": "And the strongest, most principled people often leave for healthier"
+     },
+     {
+      "start": 29.585,
+      "end": 30.525,
+      "text": "places to work."
+     }
+    ]
+   },
+   {
+    "id": "audl01s11",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/authoritarian/slides/part-08.mp3",
+    "type": "audio/mpeg",
+    "bytes": 440640,
+    "seconds": 36.72
+   },
+   {
+    "id": "capl01s11",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.485,
+      "end": 4.745,
+      "text": "This program connects every leadership style to fair service and"
+     },
+     {
+      "start": 4.745,
+      "end": 8.005,
+      "text": "to the experience of staff. Where does authoritarian leadership land"
+     },
+     {
+      "start": 8.005,
+      "end": 8.625,
+      "text": "on that question?"
+     },
+     {
+      "start": 9.335,
+      "end": 12.495,
+      "text": "It works against equity, even when the leader says they"
+     },
+     {
+      "start": 12.495,
+      "end": 15.815,
+      "text": "support it. Inclusion depends on people feeling safe to raise"
+     },
+     {
+      "start": 15.815,
+      "end": 20.395,
+      "text": "concerns about bias, inaccessible tools or unfair norms. In a"
+     },
+     {
+      "start": 20.575,
+      "end": 24.115,
+      "text": "fear-based culture, staff who already face extra scrutiny, including people"
+     },
+     {
+      "start": 24.115,
+      "end": 27.715,
+      "text": "of color, disabled staff and people whose communication styles differ"
+     },
+     {
+      "start": 27.715,
+      "end": 30.275,
+      "text": "from the leader's, will reasonably choose silence."
+     },
+     {
+      "start": 30.735,
+      "end": 35.695,
+      "text": "One person's unexamined assumptions also become policy, because nobody can"
+     },
+     {
+      "start": 35.695,
+      "end": 36.355,
+      "text": "question them."
+     }
+    ]
+   },
+   {
+    "id": "audl01s12",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/authoritarian/slides/part-09.mp3",
+    "type": "audio/mpeg",
+    "bytes": 347328,
+    "seconds": 28.944
+   },
+   {
+    "id": "capl01s12",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.335,
+      "end": 3.095,
+      "text": "And I imagine the effect does not stay inside the"
+     },
+     {
+      "start": 3.095,
+      "end": 6.235,
+      "text": "office. People who are treated rigidly at work may carry"
+     },
+     {
+      "start": 6.235,
+      "end": 8.075,
+      "text": "that rigidity into how they treat the public."
+     },
+     {
+      "start": 8.785,
+      "end": 13.405,
+      "text": "Exactly. Front line staff who are denied any discretion often"
+     },
+     {
+      "start": 13.405,
+      "end": 16.945,
+      "text": "pass that rigidity on, enforcing rules without room for the"
+     },
+     {
+      "start": 16.945,
+      "end": 20.345,
+      "text": "real barriers people face. Communities that already have reasons to"
+     },
+     {
+      "start": 20.345,
+      "end": 23.965,
+      "text": "distrust government notice it quickly. Even equity initiatives become a"
+     },
+     {
+      "start": 23.965,
+      "end": 27.045,
+      "text": "box to check to avoid trouble, and they fade as"
+     },
+     {
+      "start": 27.045,
+      "end": 28.645,
+      "text": "soon as the leader's attention moves on."
+     }
+    ]
+   },
+   {
+    "id": "audl02s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/authoritarian/slides/part-10.mp3",
+    "type": "audio/mpeg",
+    "bytes": 279648,
+    "seconds": 23.304
+   },
+   {
+    "id": "capl02s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.295,
+      "end": 2.555,
+      "text": "Let's go back to that meeting with the newer colleague"
+     },
+     {
+      "start": 2.555,
+      "end": 5.675,
+      "text": "and the interpreter concern. What would a different response have"
+     },
+     {
+      "start": 5.675,
+      "end": 6.695,
+      "text": "looked like in that moment?"
+     },
+     {
+      "start": 7.225,
+      "end": 10.265,
+      "text": "Thanking her for raising it, asking what she has seen,"
+     },
+     {
+      "start": 10.345,
+      "end": 13.165,
+      "text": "and agreeing to check the effect on interpreter requests before"
+     },
+     {
+      "start": 13.165,
+      "end": 16.245,
+      "text": "the change goes ahead. The leader keeps their authority and"
+     },
+     {
+      "start": 16.245,
+      "end": 19.405,
+      "text": "uses it well. The whole room learns that candor is"
+     },
+     {
+      "start": 19.405,
+      "end": 21.885,
+      "text": "welcome, and the delay is caught before it reaches the"
+     },
+     {
+      "start": 21.885,
+      "end": 22.845,
+      "text": "people it would have affected."
+     }
+    ]
+   },
+   {
+    "id": "audl02s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/authoritarian/slides/part-11.mp3",
+    "type": "audio/mpeg",
+    "bytes": 510912,
+    "seconds": 42.576
+   },
+   {
+    "id": "capl02s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.415,
+      "end": 2.635,
+      "text": "For anyone listening who wants to move away from this"
+     },
+     {
+      "start": 2.635,
+      "end": 5.895,
+      "text": "pattern, or who supervises someone who leads this way, what"
+     },
+     {
+      "start": 5.895,
+      "end": 7.175,
+      "text": "are some practical first steps?"
+     },
+     {
+      "start": 7.905,
+      "end": 12.445,
+      "text": "Start small and visible. Explain the reasons behind decisions. When"
+     },
+     {
+      "start": 12.445,
+      "end": 15.765,
+      "text": "someone disagrees, thank them before you respond, and ask one"
+     },
+     {
+      "start": 15.765,
+      "end": 20.125,
+      "text": "question to understand. Share context instead of rationing it. At"
+     },
+     {
+      "start": 20.125,
+      "end": 23.105,
+      "text": "the organizational level, the page suggests reporting channels that do"
+     },
+     {
+      "start": 23.105,
+      "end": 26.385,
+      "text": "not route through the direct supervisor, feedback from staff included"
+     },
+     {
+      "start": 26.385,
+      "end": 30.165,
+      "text": "in how supervisors are evaluated, and documented reasons for decisions"
+     },
+     {
+      "start": 30.665,
+      "end": 33.045,
+      "text": "about hiring, promotion and policy."
+     },
+     {
+      "start": 34.235,
+      "end": 37.515,
+      "text": "Those sound achievable, which I think matters. Change here does"
+     },
+     {
+      "start": 37.515,
+      "end": 40.535,
+      "text": "not require becoming a different person overnight. It starts with"
+     },
+     {
+      "start": 40.535,
+      "end": 41.975,
+      "text": "how the next disagreement is handled."
+     }
+    ]
+   },
+   {
+    "id": "audl02s06",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/authoritarian/slides/part-12.mp3",
+    "type": "audio/mpeg",
+    "bytes": 127872,
+    "seconds": 10.656
+   },
+   {
+    "id": "capl02s06",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.595,
+      "end": 2.375,
+      "text": "That is a good place to end. Here is a"
+     },
+     {
+      "start": 2.375,
+      "end": 5.115,
+      "text": "question to carry with you. When someone disagrees with you"
+     },
+     {
+      "start": 5.115,
+      "end": 7.815,
+      "text": "in front of others, what do you feel first, and"
+     },
+     {
+      "start": 7.815,
+      "end": 9.715,
+      "text": "what do you do with that feeling? Thank you for"
+     },
+     {
+      "start": 9.715,
+      "end": 10.015,
+      "text": "listening."
+     }
+    ]
+   },
+   {
+    "id": "guidewordfiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.docx",
+    "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "bytes": 84422,
+    "title": "Leadership styles guide"
+   },
+   {
+    "id": "guidepdffiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.pdf",
+    "type": "application/pdf",
+    "bytes": 568146,
+    "title": "Leadership styles guide"
+   }
+  ]
+ }
+}

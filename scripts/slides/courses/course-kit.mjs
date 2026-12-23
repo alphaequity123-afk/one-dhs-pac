@@ -273,9 +273,9 @@ export class SlideCourse {
         if (shown) { times.set(shown, (times.get(shown) ?? 0) + 1); used.set(shown, picture); }
         const made = { id: d.id, number: ++number, title: spec.title, design: d.design, background: d.background, ...(spec.extra ? { extra: true } : {}), objects: d.objects, panels: d.panels.map(({ order, ...panel }) => (void order, panel)), narration: { script: spec.say } };
         if (spec.voice) {
-          const data = readFileSync(join(root, "public", spec.voice)), seconds = Math.round(mp3Seconds(data) * 1000) / 1000, key = `${String(l + 1).padStart(2, "0")}s${String(i + 1).padStart(2, "0")}`;
-          media.push({ id: `audl${key}`, kind: "audio", src: spec.voice, type: "audio/mpeg", bytes: data.length, seconds });
-          media.push({ id: `capl${key}`, kind: "captions", type: "text/vtt", bytes: 0, cues: captionsFromScript(spec.say, seconds) });
+          const { src = spec.voice, cues } = spec.voice, data = readFileSync(join(root, "public", src)), seconds = Math.round(mp3Seconds(data) * 1000) / 1000, key = `${String(l + 1).padStart(2, "0")}s${String(i + 1).padStart(2, "0")}`;
+          media.push({ id: `audl${key}`, kind: "audio", src, type: "audio/mpeg", bytes: data.length, seconds });
+          media.push({ id: `capl${key}`, kind: "captions", type: "text/vtt", bytes: 0, cues: cues?.map(cue => ({ ...cue, end: Math.min(cue.end, seconds) })) ?? captionsFromScript(spec.say, seconds) });
           Object.assign(made.narration, { media: `audl${key}`, captions: `capl${key}` });
         }
         const automatic = automaticOrder(made, id => used.get(id));

@@ -40,6 +40,70 @@
    "minutes": 52
   },
   {
+   "slug": "minnesota-culture",
+   "title": "Minnesota culture",
+   "summary": "Here, Minnesota culture means the state’s own systems, history and everyday habits that staff bring to their work. You’ll read about Rick Cardenas of Saint Paul, about Paul Wellstone, and about The Arc Minnesota. The brief is background for preparing questions.",
+   "lessons": 6,
+   "slides": 39,
+   "minutes": 25
+  },
+  {
+   "slug": "american-culture",
+   "title": "American culture",
+   "summary": "This brief looks at mainstream ideas about disability as one perspective, not a neutral default. You’ll read about Nellie Stone Johnson, Hubert Humphrey and the Institute on Community Integration at the University of Minnesota. It is background for preparing questions.",
+   "lessons": 6,
+   "slides": 43,
+   "minutes": 30
+  },
+  {
+   "slug": "somali-minnesotans",
+   "title": "Somali Minnesotans",
+   "summary": "Inside, you’ll read about Hussein Samatar, who reached Minneapolis in 1994 and went on to found the African Development Center. You’ll also find the Somali Museum of Minnesota and the newsroom Sahan Journal. The brief is meant to help you prepare questions.",
+   "lessons": 6,
+   "slides": 39,
+   "minutes": 30
+  },
+  {
+   "slug": "hmong-minnesotans",
+   "title": "Hmong Minnesotans",
+   "summary": "Inside are people, places and history. You’ll read about Choua Lee, who won a seat on the Saint Paul School Board in 1991, and about the Hmong Museum and Hmongtown Marketplace. All of it is background for preparing questions. It does not describe any person or family.",
+   "lessons": 6,
+   "slides": 42,
+   "minutes": 30
+  },
+  {
+   "slug": "european-american-minnesota",
+   "title": "European American Minnesota",
+   "summary": "Much of this brief is Minnesota history. You’ll read about Muriel Humphrey, who became an advocate for moving people out of institutions and into group homes in the community. You’ll read about The Arc Minnesota, which began with Minneapolis parents in 1946.",
+   "lessons": 6,
+   "slides": 35,
+   "minutes": 25
+  },
+  {
+   "slug": "rural-and-greater-minnesota",
+   "title": "Rural and Greater Minnesota (place, not a race)",
+   "summary": "In this brief, rural and Greater Minnesota means a place and its systems, such as distance, small towns and a short list of providers. It is not an ethnicity. You’ll read about Coya Knutson of Oklee, the first woman Minnesota sent to Congress.",
+   "lessons": 6,
+   "slides": 36,
+   "minutes": 25
+  },
+  {
+   "slug": "mexican-minnesota",
+   "title": "Mexican Minnesota",
+   "summary": "The brief gathers history, people and organizations. You’ll read about Our Lady of Guadalupe Church, which began in 1931 as a mission on the West Side of Saint Paul. You’ll read about Centro Tyrone Guzman, which began in 1974 in a living room. It is background for preparing questions.",
+   "lessons": 6,
+   "slides": 39,
+   "minutes": 30
+  },
+  {
+   "slug": "native-american-minnesotans",
+   "title": "Native American Minnesotans",
+   "summary": "This page is shorter than the briefs, on purpose. This program does not write its own account of Native people or cultures. We defer to the Office of Indian Affairs and to the Department of Human Services offices that handle Tribal relations and consultation.",
+   "lessons": 2,
+   "slides": 7,
+   "minutes": 5
+  },
+  {
    "slug": "african-american-minnesotans",
    "title": "African American and Black Minnesotans",
    "summary": "This brief gathers history, people and organizations. You’ll read about Fredrick McGhee, the first African American lawyer in Minnesota, and about Penumbra Theatre and Rondo Days. It is background for preparing questions. It does not describe any person or family.",
@@ -62,6 +126,22 @@
    "lessons": 10,
    "slides": 399,
    "minutes": 105
+  },
+  {
+   "slug": "leadership-servant",
+   "title": "Servant leadership",
+   "summary": "The leader’s first job is to remove barriers and help people grow.",
+   "lessons": 2,
+   "slides": 22,
+   "minutes": 15
+  },
+  {
+   "slug": "leadership-authoritarian",
+   "title": "Authoritarian leadership",
+   "summary": "Authority held for its own sake, with obedience treated as loyalty.",
+   "lessons": 2,
+   "slides": 23,
+   "minutes": 16
   }
  ],
  "media": [
@@ -95,10 +175,28 @@
   "audio/cultural-humility/title.mp3",
   "documents/cultural-humility/facilitator-guide.docx",
   "documents/cultural-humility/transcript.docx",
+  "downloads/leadership/one-dhs-leadership-styles-guide.docx",
+  "downloads/leadership/one-dhs-leadership-styles-guide.pdf",
   "equity-toolkit-additions/audio/african-american.mp3",
+  "equity-toolkit-additions/audio/american.mp3",
+  "equity-toolkit-additions/audio/european-american.mp3",
+  "equity-toolkit-additions/audio/hmong.mp3",
   "equity-toolkit-additions/audio/khmer.mp3",
+  "equity-toolkit-additions/audio/mexican.mp3",
+  "equity-toolkit-additions/audio/minnesota.mp3",
+  "equity-toolkit-additions/audio/native-american.mp3",
+  "equity-toolkit-additions/audio/rural.mp3",
+  "equity-toolkit-additions/audio/somali.mp3",
   "equity-toolkit-additions/audio/story-african-american.mp3",
+  "equity-toolkit-additions/audio/story-american.mp3",
+  "equity-toolkit-additions/audio/story-european-american.mp3",
+  "equity-toolkit-additions/audio/story-hmong.mp3",
   "equity-toolkit-additions/audio/story-khmer.mp3",
+  "equity-toolkit-additions/audio/story-mexican.mp3",
+  "equity-toolkit-additions/audio/story-minnesota.mp3",
+  "equity-toolkit-additions/audio/story-native-american.mp3",
+  "equity-toolkit-additions/audio/story-rural.mp3",
+  "equity-toolkit-additions/audio/story-somali.mp3",
   "equity-toolkit-player/audio/course-closing.mp3",
   "equity-toolkit-player/audio/lesson-01-introduction.mp3",
   "equity-toolkit-player/audio/lesson-02-introduction.mp3",
@@ -226,6 +324,29 @@
   "images/leading-others/scenes/lo-48.webp",
   "images/leading-others/scenes/lo-49.webp",
   "images/trainings/assertive-communication.upscaled-4k.webp",
-  "images/trainings/psychological-safety.upscaled-4k.webp"
+  "images/trainings/psychological-safety.upscaled-4k.webp",
+  "learning-media/leadership-styles/authoritarian/slides/part-01.mp3",
+  "learning-media/leadership-styles/authoritarian/slides/part-02.mp3",
+  "learning-media/leadership-styles/authoritarian/slides/part-03.mp3",
+  "learning-media/leadership-styles/authoritarian/slides/part-04.mp3",
+  "learning-media/leadership-styles/authoritarian/slides/part-05.mp3",
+  "learning-media/leadership-styles/authoritarian/slides/part-06.mp3",
+  "learning-media/leadership-styles/authoritarian/slides/part-07.mp3",
+  "learning-media/leadership-styles/authoritarian/slides/part-08.mp3",
+  "learning-media/leadership-styles/authoritarian/slides/part-09.mp3",
+  "learning-media/leadership-styles/authoritarian/slides/part-10.mp3",
+  "learning-media/leadership-styles/authoritarian/slides/part-11.mp3",
+  "learning-media/leadership-styles/authoritarian/slides/part-12.mp3",
+  "learning-media/leadership-styles/servant/slides/part-01.mp3",
+  "learning-media/leadership-styles/servant/slides/part-02.mp3",
+  "learning-media/leadership-styles/servant/slides/part-03.mp3",
+  "learning-media/leadership-styles/servant/slides/part-04.mp3",
+  "learning-media/leadership-styles/servant/slides/part-05.mp3",
+  "learning-media/leadership-styles/servant/slides/part-06.mp3",
+  "learning-media/leadership-styles/servant/slides/part-07.mp3",
+  "learning-media/leadership-styles/servant/slides/part-08.mp3",
+  "learning-media/leadership-styles/servant/slides/part-09.mp3",
+  "learning-media/leadership-styles/servant/slides/part-10.mp3",
+  "learning-media/leadership-styles/servant/slides/part-11.mp3"
  ]
 }

@@ -1,0 +1,7108 @@
+{
+ "format": "slide-course",
+ "version": 1,
+ "course": {
+  "id": "euroamerican1",
+  "slug": "european-american-minnesota",
+  "title": "European American Minnesota",
+  "summary": "Much of this brief is Minnesota history. You’ll read about Muriel Humphrey, who became an advocate for moving people out of institutions and into group homes in the community. You’ll read about The Arc Minnesota, which began with Minneapolis parents in 1946.",
+  "minutes": 25,
+  "language": "en",
+  "cover": {
+   "media": "picphoto10",
+   "alt": "Two colleagues look down at their work, side by side."
+  },
+  "look": "dhs-1",
+  "resume": "offer",
+  "nextNumber": 36,
+  "values": [],
+  "sections": [
+   {
+    "id": "lesson01sec",
+    "title": "Welcome",
+    "slides": [
+     {
+      "id": "l01s01sl",
+      "number": 1,
+      "title": "European American Minnesota",
+      "design": "title",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "picture",
+        "id": "l01s01x001",
+        "name": "Cover picture",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 440
+        },
+        "media": "picphoto10",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 11%",
+        "alt": "Two colleagues look down at their work, side by side."
+       },
+       {
+        "kind": "title",
+        "id": "l01s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 460,
+         "w": 1120,
+         "h": 146
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s01x003",
+        "name": "Course line",
+        "box": {
+         "x": 80,
+         "y": 616,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "You’ve opened the brief on European American Minnesota."
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Hello. You’ve opened the brief on European American Minnesota.\n\nMuch of this brief is Minnesota history. You’ll read about Muriel Humphrey, who became an advocate for moving people out of institutions and into group homes in the community. You’ll read about The Arc Minnesota, which began with Minneapolis parents in 1946. Read it as background for preparing questions. It does not describe any person or family. Here, European American means Minnesotans of many heritages, with many faiths or none.\n\nLet me hand you over to Helen. Helen is made up, and so is the story. It is here to show one ordinary moment at work.\n\nHelen is in the break room over coffee, looking through blank recipe cards for a team gathering. A colleague suggests that everyone bring a dish from childhood and tell the story behind it. Helen likes cooking for the team.\n\nNotice what is being assumed about the people in that room. Ask yourself how much a broad label can tell you about one person’s family.\n\nHold on to that as you come back to the brief. Treat every point in it as something to ask about, and hear the person out.\n\nI appreciate you being here.",
+       "media": "audl01s01",
+       "captions": "capl01s01"
+      }
+     },
+     {
+      "id": "l01s02sl",
+      "number": 2,
+      "title": "Meet Helen",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 576,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 504,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "“People keep saying we all grew up with the same traditions.”"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l01s02x004",
+        "name": "Photograph",
+        "box": {
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
+        },
+        "media": "picphoto11b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Over coffee in the break room, Helen looks through blank recipe cards for the team gathering. A colleague suggests asking everyone to bring a dish from childhood and tell the story behind it. Helen likes cooking for the team and has been looking forward to trying a new recipe. “People keep saying we all grew up with the same traditions.” The organizer has written a family story into every person’s turn on the agenda. Helen is holding a card with a recipe found just last week.",
+       "media": "audl01s02",
+       "captions": "capl01s02"
+      }
+     },
+     {
+      "id": "l01s03sl",
+      "number": 3,
+      "title": "What would you do first?",
+      "design": "practice",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "question",
+        "id": "l01s03x004",
+        "name": "Practice question",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "role": "question",
+        "question": {
+         "type": "choose-one",
+         "prompt": "What would you do first?",
+         "choices": [
+          {
+           "id": "l01s03q002",
+           "text": "Invite Helen to describe what matters to her in this decision.",
+           "fits": true,
+           "feedback": "A broad category tells you little about an individual family."
+          },
+          {
+           "id": "l01s03q003",
+           "text": "Treat the most familiar practice as the shared one.",
+           "feedback": "A broad category tells you little about an individual family."
+          }
+         ]
+        }
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "“People keep saying we all grew up with the same traditions.”\n\nWhat would you do first?\n\nInvite Helen to describe what matters to her in this decision.\n\nTreat the most familiar practice as the shared one."
+      }
+     },
+     {
+      "id": "l01s04sl",
+      "number": 4,
+      "title": "Two questions to carry with you",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x003",
+        "name": "Heading 1",
+        "box": {
+         "x": 48,
+         "y": 212,
+         "w": 464,
+         "h": 105
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "1",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "size": 44
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x004",
+        "name": "Words 1",
+        "box": {
+         "x": 504,
+         "y": 190,
+         "w": 728,
+         "h": 148
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Which traditions, if any, would you like to share?"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 40
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x005",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x006",
+        "name": "Heading 2",
+        "box": {
+         "x": 48,
+         "y": 516,
+         "w": 464,
+         "h": 105
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "2",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "size": 44
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x007",
+        "name": "Words 2",
+        "box": {
+         "x": 504,
+         "y": 470,
+         "w": 728,
+         "h": 196
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "How could we change the activity so people can participate without sharing a family story?"
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 40
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Which traditions, if any, would you like to share?\n\nHow could we change the activity so people can participate without sharing a family story?"
+      },
+      "readingOrder": [
+       "l01s04x001",
+       "l01s04x003",
+       "l01s04x004",
+       "l01s04x006",
+       "l01s04x007"
+      ]
+     },
+     {
+      "id": "l01s05sl",
+      "number": 5,
+      "title": "What this brief helps you do",
+      "design": "two-halves",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x002",
+        "name": "Field 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x003",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x004",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 230,
+         "w": 552,
+         "h": 240
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "See these traditions as culture",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 262,
+         "w": 568,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Defer to the family in front of you",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l01s05b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s05p007"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s05p007",
+        "name": "What this brief helps you do",
+        "kind": "panel",
+        "heading": "What this brief helps you do",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s05x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Always defer to the family in front of you, and open the people brief that matches the household you are actually meeting rather than relying on this page to describe them."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Always defer to the family in front of you, and open the people brief that matches the household you are actually meeting rather than relying on this page to describe them."
+      }
+     },
+     {
+      "id": "l01s06sl",
+      "number": 6,
+      "title": "Who this brief is about",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x003",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 174,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A set of historic cultures, not one people",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1160,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "It does not claim that racism is symmetrical",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l01s06b018",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s06p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s06p015",
+        "name": "Who this brief is about (1 of 4)",
+        "kind": "panel",
+        "heading": "Who this brief is about (1 of 4)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s06x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A Note on This Guide",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "This page offers European American cultural intelligence for Minnesota, and it approaches its subject as a set of historic cultures rather than a single “white people” mash. Norwegian Lutheran farm culture, German civic order, Irish Catholic St. Paul, the Iron Range, Yankee New England, and the later European streams are distinct traditions that cannot be folded into one module, because treating them as one would repeat the same error we refused to make for Black and Asian communities."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s06b017",
+          "name": "Next page",
+          "box": {
+           "x": 707,
+           "y": 612,
+           "w": 525,
+           "h": 68
+          },
+          "label": "Who this brief is about, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s06p012"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s06p012",
+        "name": "Who this brief is about (2 of 4)",
+        "kind": "panel",
+        "heading": "Who this brief is about (2 of 4)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s06x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Who this is",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "People of color have to understand these cultures too, because they shape the rooms everyone works in, while dominant-culture staff have to learn to see these traditions as culture rather than as professionalism. None of this makes white-versus-minority the only frame, and none of it claims that racism is symmetrical, since the record still exists and nothing in this brief asks anyone to set it aside."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s06b014",
+          "name": "Next page",
+          "box": {
+           "x": 707,
+           "y": 612,
+           "w": 525,
+           "h": 68
+          },
+          "label": "Who this brief is about, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s06p009"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s06p009",
+        "name": "Who this brief is about (3 of 4)",
+        "kind": "panel",
+        "heading": "Who this brief is about (3 of 4)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s06x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "People could report more than one ancestry, and the 2024 ACS one-year estimates (Census Bureau, table B04006) count German at about 1,608,999 (plus or minus 22,427); Norwegian at 662,072 (12,215); Irish at 569,161 (14,439); English at 360,916 (11,988); Swedish at 354,188 (10,217); and Polish at 214,308 (8,126). English and Swedish are now about tied within their margins of error, and Irish has grown while German and Norwegian have fallen. About 1.29 million answers were unclassified or not reported, and about 206,000 people wrote “American.” The Minnesota State Demographic Center, drawing on 2018 ACS ancestry data, counted German at about 1,801,700; Norwegian at 810,300; Irish at 516,500; Swedish at 429,800; English at 290,200; and Polish at 248,000. The overlap among these groups is the point, and the figures should be dated to 2018 whenever you use them."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s06b011",
+          "name": "Next page",
+          "box": {
+           "x": 706,
+           "y": 612,
+           "w": 526,
+           "h": 68
+          },
+          "label": "Who this brief is about, page 4",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s06p007"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s06p007",
+        "name": "Who this brief is about (4 of 4)",
+        "kind": "panel",
+        "heading": "Who this brief is about (4 of 4)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s06x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Who this is not",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "This brief does not describe one white people, and it is not a substitute for the briefs on Somali, Hmong, and African American communities or on the eleven nations. Nor is it a claim that racism is symmetrical, a point worth repeating because a page about dominant-culture streams can easily be misread as a balancing of the record."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "This brief does not describe one white people, and it is not a substitute for the briefs on Somali, Hmong, and African American communities or on the eleven nations."
+      }
+     },
+     {
+      "id": "l01s07sl",
+      "number": 7,
+      "title": "Choose where to start",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b002",
+        "name": "Open Name the stream",
+        "box": {
+         "x": 80,
+         "y": 160,
+         "w": 548,
+         "h": 154
+        },
+        "label": "Name the stream",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l02s01sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b003",
+        "name": "Open The unmarked default",
+        "box": {
+         "x": 652,
+         "y": 160,
+         "w": 548,
+         "h": 154
+        },
+        "label": "The unmarked default",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l03s01sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b004",
+        "name": "Open Households and everyday life",
+        "box": {
+         "x": 80,
+         "y": 338,
+         "w": 548,
+         "h": 154
+        },
+        "label": "Households and everyday life",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l04s01sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b005",
+        "name": "Open Health, school, work and the record",
+        "box": {
+         "x": 652,
+         "y": 338,
+         "w": 548,
+         "h": 154
+        },
+        "label": "Health, school, work and the record",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l05s01sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b006",
+        "name": "Open Take it to your work",
+        "box": {
+         "x": 80,
+         "y": 516,
+         "w": 548,
+         "h": 154
+        },
+        "label": "Take it to your work",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l06s01sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b007",
+        "name": "Open Resources",
+        "box": {
+         "x": 652,
+         "y": 516,
+         "w": 548,
+         "h": 154
+        },
+        "label": "Resources",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l06s04sl"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Name the stream\n\nThe unmarked default\n\nHouseholds and everyday life\n\nHealth, school, work and the record\n\nTake it to your work\n\nResources"
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "Name the stream",
+    "slides": [
+     {
+      "id": "l02s01sl",
+      "number": 8,
+      "title": "Which tradition do you mean?",
+      "design": "opener",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "picture",
+        "id": "l02s01x001",
+        "name": "Lesson picture",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 468
+        },
+        "media": "picphoto06b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 0%",
+        "alt": "Three people at work together."
+       },
+       {
+        "kind": "text",
+        "id": "l02s01x002",
+        "name": "Lesson label",
+        "box": {
+         "x": 80,
+         "y": 498,
+         "w": 320,
+         "h": 36
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Name the stream"
+           }
+          ]
+         }
+        ],
+        "size": 26
+       },
+       {
+        "kind": "title",
+        "id": "l02s01x003",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 548,
+         "w": 1120,
+         "h": 84
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s01x004",
+        "name": "Lesson line 1",
+        "box": {
+         "x": 80,
+         "y": 646,
+         "w": 835,
+         "h": 38
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "German, Norwegian, Irish, Finnish and more, each with its own story."
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": 26
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Name the stream\n\nGerman, Norwegian, Irish, Finnish and more, each with its own story."
+      }
+     },
+     {
+      "id": "l02s02sl",
+      "number": 9,
+      "title": "Separate traditions",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "German, Norwegian, Swedish, Finnish, Irish, Czech, Polish"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s02b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s02p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s02x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto10b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "18% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s02p006",
+        "name": "Separate traditions (1 of 2)",
+        "kind": "panel",
+        "heading": "Separate traditions (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s02x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "What people brought",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The full mosaic, stream by stream, is still deepening, but it is already clear that German, Norwegian, Swedish, Finnish, Irish, Czech, and Polish are separate grammars rather than a race poster."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Diaspora and Adjacent",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "There is not one white people, and this brief does not pretend otherwise."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s02b008",
+          "name": "Next page",
+          "box": {
+           "x": 750,
+           "y": 612,
+           "w": 482,
+           "h": 68
+          },
+          "label": "Separate traditions, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s02p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s02p004",
+        "name": "Separate traditions (2 of 2)",
+        "kind": "panel",
+        "heading": "Separate traditions (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s02x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Adjacent doors",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "If the household is not this, open the people brief that matches them, and do not use this door to skip Somali or the eleven nations."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "The full mosaic, stream by stream, is still deepening, but it is already clear that German, Norwegian, Swedish, Finnish, Irish, Czech, and Polish are separate grammars rather than a race poster."
+      }
+     },
+     {
+      "id": "l02s03sl",
+      "number": 10,
+      "title": "The nations were already here",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s03x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 328
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Settler cultures arrived after the Indigenous nations",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       },
+       {
+        "kind": "button",
+        "id": "l02s03b011",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s03p008"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s03p008",
+        "name": "The nations were already here (1 of 3)",
+        "kind": "panel",
+        "heading": "The nations were already here (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x009",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Origins and the Founding of Settler Cultures Here",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The settler cultures of Minnesota arrived in layers after the Indigenous nations who were already here: first the French, then the Yankees, then the large German and Scandinavian streams, followed by Irish, Slavic, and other groups, each of which built its presence through homestead, railroad, church, and cooperative institutions."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s03b010",
+          "name": "Next page",
+          "box": {
+           "x": 599,
+           "y": 612,
+           "w": 633,
+           "h": 68
+          },
+          "label": "The nations were already here, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s03p005"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s03p005",
+        "name": "The nations were already here (2 of 3)",
+        "kind": "panel",
+        "heading": "The nations were already here (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "History for the meeting",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "If you believe you have no culture, you will describe your own form as “neutral,” and this brief exists to name that problem. History is literacy for the desk, and that includes staff of color who did not grow up inside this unmarked system and so have to read it from the outside."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Migration and Foundational Events",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Homestead and railroad brought the first waves, later European streams followed, and people have continued to leave and return ever since."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s03b007",
+          "name": "Next page",
+          "box": {
+           "x": 599,
+           "y": 612,
+           "w": 633,
+           "h": 68
+          },
+          "label": "The nations were already here, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s03p003"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s03p003",
+        "name": "The nations were already here (3 of 3)",
+        "kind": "panel",
+        "heading": "The nations were already here (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Foundational events",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Settler presence here is not empty of 1862."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Who you meet",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Do not tell a Native household that this is “everyone’s immigration story,” because their nations were already here when these streams arrived."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "The settler cultures of Minnesota arrived in layers after the Indigenous nations who were already here: first the French, then the Yankees, then the large German and Scandinavian streams, followed by Irish, Slavic, and other groups, each of which built its presence through homestead, railroad, church, and cooperative institutions."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 11,
+      "title": "Name the stream and the town",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s04x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople05",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "52% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The Iron Range is not a Minneapolis suburb."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s04b010",
+        "name": "Learn more",
+        "box": {
+         "x": 736,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s04p007"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s04p007",
+        "name": "Name the stream and the town (1 of 2)",
+        "kind": "panel",
+        "heading": "Name the stream and the town (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Geography",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "European American Minnesota is spread across farm counties, the Iron Range, the Irish and German civic world of St. Paul, Scandinavian towns, and the later metro suburbs, so it cannot be drawn as one map."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Homeland",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "These streams came from named places in Europe rather than from a blank, which is why the first step is always to name the stream."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s04b009",
+          "name": "Next page",
+          "box": {
+           "x": 589,
+           "y": 612,
+           "w": 643,
+           "h": 68
+          },
+          "label": "Name the stream and the town, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s04p005"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s04p005",
+        "name": "Name the stream and the town (2 of 2)",
+        "kind": "panel",
+        "heading": "Name the stream and the town (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Minnesota",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Name the stream and the town together, since the Iron Range is not a Minneapolis suburb."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Name the stream and the town together, since the Iron Range is not a Minneapolis suburb."
+      }
+     },
+     {
+      "id": "l02s05sl",
+      "number": 12,
+      "title": "Use a count with its date",
+      "design": "two-halves",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x002",
+        "name": "Field 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x003",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x004",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 230,
+         "w": 568,
+         "h": 240
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "One person can appear in more than one count",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 262,
+         "w": 568,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The overlap is the point",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l02s05b015",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s05p012"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s05p012",
+        "name": "Use a count with its date (1 of 3)",
+        "kind": "panel",
+        "heading": "Use a count with its date (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s05x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Statistics",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Using the 2024 ACS one-year estimates (Census Bureau, table B04006) count German at about 1,608,999 (plus or minus 22,427); Norwegian at 662,072 (12,215); Irish at 569,161 (14,439); English at 360,916 (11,988); Swedish at 354,188 (10,217); and Polish at 214,308 (8,126). English and Swedish are now about tied within their margins of error, and Irish has grown while German and Norwegian have fallen. About 1.29 million answers were unclassified or not reported, and about 206,000 people wrote “American.”"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s05b014",
+          "name": "Next page",
+          "box": {
+           "x": 680,
+           "y": 612,
+           "w": 552,
+           "h": 68
+          },
+          "label": "Use a count with its date, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s05p009"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s05p009",
+        "name": "Use a count with its date (2 of 3)",
+        "kind": "panel",
+        "heading": "Use a count with its date (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s05x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The Minnesota State Demographic Center, using 2018 ACS ancestry data, reported German at about 1,801,700; Norwegian at 810,300; Irish at 516,500; Swedish at 429,800; English at 290,200; and Polish at 248,000. Date these figures to 2018, and remember that the overlap is the point."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s05b011",
+          "name": "Next page",
+          "box": {
+           "x": 680,
+           "y": 612,
+           "w": 552,
+           "h": 68
+          },
+          "label": "Use a count with its date, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s05p007"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s05p007",
+        "name": "Use a count with its date (3 of 3)",
+        "kind": "panel",
+        "heading": "Use a count with its date (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s05x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Counts",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "People could report more than one ancestry, which is why one person can appear in more than one of these counts. A Star Tribune chart by MaryJo Webster, using 2018 ACS data, says that about 45 percent of Minnesotans who reported more than one ancestry identified as Scandinavian, but the majority listed German ancestry, and again the overlap is the point."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "What the count is not",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A rate is not the person, and there is not one white people."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "People could report more than one ancestry, which is why one person can appear in more than one of these counts."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson03sec",
+    "title": "The unmarked default",
+    "slides": [
+     {
+      "id": "l03s01sl",
+      "number": 13,
+      "title": "Neutral for whom?",
+      "design": "opener",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "picture",
+        "id": "l03s01x001",
+        "name": "Lesson picture",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 468
+        },
+        "media": "picphoto14",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 3%",
+        "alt": "Three colleagues lay a row of folders along a meeting table."
+       },
+       {
+        "kind": "text",
+        "id": "l03s01x002",
+        "name": "Lesson label",
+        "box": {
+         "x": 80,
+         "y": 498,
+         "w": 320,
+         "h": 36
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The unmarked default"
+           }
+          ]
+         }
+        ],
+        "size": 26
+       },
+       {
+        "kind": "title",
+        "id": "l03s01x003",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 548,
+         "w": 1120,
+         "h": 84
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l03s01x004",
+        "name": "Lesson line 1",
+        "box": {
+         "x": 80,
+         "y": 646,
+         "w": 596,
+         "h": 38
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Fairness, time, disagreement and “professional.”"
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": 26
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "The unmarked default\n\nFairness, time, disagreement and “professional.”"
+      }
+     },
+     {
+      "id": "l03s02sl",
+      "number": 14,
+      "title": "“We treat everyone the same”",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l03s02x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 256,
+         "w": 1120,
+         "h": 224
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Ask who the rule was built for",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       },
+       {
+        "kind": "button",
+        "id": "l03s02b005",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s02p003"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l03s02p003",
+        "name": "“We treat everyone the same”",
+        "kind": "panel",
+        "heading": "“We treat everyone the same”",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s02x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Heart — Unmarked Grammar",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Minnesota Nice is a popular phrase for a style of politeness. It is a label people use, not a measured trait of any group, so ask the household rather than assuming."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "In this state",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When a unit says “we don’t see color, we treat everyone the same,” ask what that rule assumes about the people it serves and who it was built for."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "When a unit says “we don’t see color, we treat everyone the same,” ask what that rule assumes about the people it serves and who it was built for."
+      }
+     },
+     {
+      "id": "l03s03sl",
+      "number": 15,
+      "title": "Four habits to test",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l03s03x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open each one, then look for it in your own unit."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l03s03b005",
+        "name": "Open Fairness",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 95
+        },
+        "label": "Fairness",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s03p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l03s03b008",
+        "name": "Open Disagreement",
+        "box": {
+         "x": 80,
+         "y": 355,
+         "w": 1120,
+         "h": 95
+        },
+        "label": "Disagreement",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s03p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l03s03b011",
+        "name": "Open Time",
+        "box": {
+         "x": 80,
+         "y": 470,
+         "w": 1120,
+         "h": 95
+        },
+        "label": "Time",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s03p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l03s03b014",
+        "name": "Open Restraint",
+        "box": {
+         "x": 80,
+         "y": 585,
+         "w": 1120,
+         "h": 95
+        },
+        "label": "Restraint",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s03p012"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l03s03p003",
+        "name": "Fairness",
+        "kind": "panel",
+        "heading": "Fairness",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s03x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Core Concepts",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "These concepts recur across the streams, but they are hypotheses rather than conclusions, and you still test them against the family in front of you."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Identical process and fairness",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ask whether identical process is being treated as the whole meaning of fairness, even though it is a practice rather than a statute."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l03s03p006",
+        "name": "Disagreement",
+        "kind": "panel",
+        "heading": "Disagreement",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s03x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ask directly, and treat a gentle no as a no."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l03s03p009",
+        "name": "Time",
+        "kind": "panel",
+        "heading": "Time",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s03x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ask what makes a time hard for this household. Other time grammars are not rudeness, and reading them that way turns a habit into a moral judgment."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l03s03p012",
+        "name": "Restraint",
+        "kind": "panel",
+        "heading": "Restraint",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s03x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ask how restraint and difference in public are understood in this household, and do not perform a lutefisk joke as the file."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Open each one, then look for it in your own unit."
+      }
+     },
+     {
+      "id": "l03s04sl",
+      "number": 16,
+      "title": "A gentle no",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l03s04x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople25",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       },
+       {
+        "kind": "shape",
+        "id": "l03s04x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l03s04x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "You suggest a date for a home visit. The person says, “Well, we’ll see,” and changes the subject."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You suggest a date for a home visit. The person says, “Well, we’ll see,” and changes the subject."
+      }
+     },
+     {
+      "id": "l03s05sl",
+      "number": 17,
+      "title": "A gentle no: your choice",
+      "design": "practice",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "question",
+        "id": "l03s05x005",
+        "name": "Practice question",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "role": "question",
+        "question": {
+         "type": "choose-one",
+         "prompt": "What do you do first?",
+         "choices": [
+          {
+           "id": "l03s05q002",
+           "text": "Put the date in the calendar.",
+           "feedback": "Ask directly, and treat a gentle no as a no."
+          },
+          {
+           "id": "l03s05q003",
+           "text": "Ask directly whether the date works, and accept a no.",
+           "fits": true,
+           "feedback": "Say what you mean, and ask directly whether the person agrees."
+          },
+          {
+           "id": "l03s05q004",
+           "text": "Send three more dates by email.",
+           "feedback": "Whether someone answers bluntly or gently, ask whether they agree."
+          }
+         ]
+        }
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You suggest a date for a home visit. The person says, “Well, we’ll see,” and changes the subject.\n\nWhat do you do first?\n\nPut the date in the calendar.\n\nAsk directly whether the date works, and accept a no.\n\nSend three more dates by email."
+      }
+     },
+     {
+      "id": "l03s06sl",
+      "number": 18,
+      "title": "The habits at work",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l03s06x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l03s06x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Name it without mocking it"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l03s06b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s06p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l03s06x013",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto13",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "35% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l03s06p009",
+        "name": "The habits at work (1 of 3)",
+        "kind": "panel",
+        "heading": "The habits at work (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s06x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Minnesota",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ask where unmarked habits run through county desks and church geography in this department."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Places",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Name it without mocking it, and at the same time do not let it write the cap and call that “just being adult,” because an unmarked habit can quietly set limits on a household."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l03s06b011",
+          "name": "Next page",
+          "box": {
+           "x": 765,
+           "y": 612,
+           "w": 467,
+           "h": 68
+          },
+          "label": "The habits at work, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l03s06p006"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s06p006",
+        "name": "The habits at work (2 of 3)",
+        "kind": "panel",
+        "heading": "The habits at work (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s06x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Partners",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Church geography is real, but it is not “the community,” so open the people brief that matches this household rather than treating a congregation as its voice."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Communication",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Say what you mean, and ask directly whether the person agrees."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Language",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Whether someone answers bluntly or gently, ask whether they agree."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l03s06b008",
+          "name": "Next page",
+          "box": {
+           "x": 765,
+           "y": 612,
+           "w": 467,
+           "h": 68
+          },
+          "label": "The habits at work, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l03s06p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l03s06p004",
+        "name": "The habits at work (3 of 3)",
+        "kind": "panel",
+        "heading": "The habits at work (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s06x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Etiquette",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Do not treat lateness or a raised voice as a character issue."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "In the home",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Follow the household’s lead on food."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Time",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Keep to medical and legal timelines. If someone misses an appointment, first check the time, transport, interpreter and work schedule."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Name it without mocking it, and at the same time do not let it write the cap and call that “just being adult,” because an unmarked habit can quietly set limits on a household."
+      }
+     },
+     {
+      "id": "l03s07sl",
+      "number": 19,
+      "title": "Dress and hair",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l03s07x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l03s07x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The unmarked is not neutral"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l03s07b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s07p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l03s07x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto04",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "68% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l03s07p004",
+        "name": "Dress and hair",
+        "kind": "panel",
+        "heading": "Dress and hair",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s07x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Hair and Dress",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ask whether a “professional” hair standard is being applied to someone it was not built for, and remember that the CROWN Act still applies to others in the same building."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Dress",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Do not police dress, and do not treat the unmarked as neutral when it is one culture’s standard."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Do not police dress, and do not treat the unmarked as neutral when it is one culture’s standard."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson04sec",
+    "title": "Households and everyday life",
+    "slides": [
+     {
+      "id": "l04s01sl",
+      "number": 20,
+      "title": "What matters to this household?",
+      "design": "opener",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "picture",
+        "id": "l04s01x001",
+        "name": "Lesson picture",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 468
+        },
+        "media": "picphoto08b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 4%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "text",
+        "id": "l04s01x002",
+        "name": "Lesson label",
+        "box": {
+         "x": 80,
+         "y": 498,
+         "w": 320,
+         "h": 36
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Households and everyday life"
+           }
+          ]
+         }
+        ],
+        "size": 26
+       },
+       {
+        "kind": "title",
+        "id": "l04s01x003",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 548,
+         "w": 1120,
+         "h": 84
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l04s01x004",
+        "name": "Lesson line 1",
+        "box": {
+         "x": 80,
+         "y": 646,
+         "w": 466,
+         "h": 38
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Family, names, faith and the calendar."
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": 26
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Households and everyday life\n\nFamily, names, faith and the calendar."
+      }
+     },
+     {
+      "id": "l04s02sl",
+      "number": 21,
+      "title": "“Just the parents” is a choice",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l04s02x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto05b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "7% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l04s02x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l04s02x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Ask who should be in the room."
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The person who talks may not be the one who decides"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 48,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l04s02b010",
+        "name": "Learn more",
+        "box": {
+         "x": 736,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s02p007"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s02p007",
+        "name": "“Just the parents” is a choice (1 of 2)",
+        "kind": "panel",
+        "heading": "“Just the parents” is a choice (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s02x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Family",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Inviting “just the parents” is already a design choice rather than a neutral default, so ask who should be in the room."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Who is in the household",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ask who should be in the room, and do not treat the nuclear household as professional and the extended one as a deficit, since the nuclear form is one cultural pattern among others."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s02b009",
+          "name": "Next page",
+          "box": {
+           "x": 611,
+           "y": 612,
+           "w": 621,
+           "h": 68
+          },
+          "label": "“Just the parents” is a choice, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s02p005"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s02p005",
+        "name": "“Just the parents” is a choice (2 of 2)",
+        "kind": "panel",
+        "heading": "“Just the parents” is a choice (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s02x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Who speaks",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The person who talks in the lobby may not be the person who decides, so follow this room rather than your assumption about who holds the decision."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Inviting “just the parents” is already a design choice rather than a neutral default, so ask who should be in the room."
+      }
+     },
+     {
+      "id": "l04s03sl",
+      "number": 22,
+      "title": "Greetings and names",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l04s03x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l04s03x003",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 143,
+         "w": 1184,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Ask how this person wants to be greeted and addressed",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l04s03x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l04s03x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Ask which name order this person uses",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l04s03x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l04s03b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s03p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s03p009",
+        "name": "Greetings and names (1 of 2)",
+        "kind": "panel",
+        "heading": "Greetings and names (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s03x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Greetings",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ask how this person wants to be greeted and addressed, whether with a handshake, a first name, or a title."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Titles",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Follow this room, and do not treat first-name speed as the professional standard for every household you serve."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "This room",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Do not mistake closing with “have a good one” for a universal form of warmth."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s03b011",
+          "name": "Next page",
+          "box": {
+           "x": 723,
+           "y": 612,
+           "w": 509,
+           "h": 68
+          },
+          "label": "Greetings and names, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s03p007"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s03p007",
+        "name": "Greetings and names (2 of 2)",
+        "kind": "panel",
+        "heading": "Greetings and names (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s03x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Naming",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ask which name order this person uses, because first, middle, and last is one convention among many."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "How to file",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Patronymics, two surnames, clan names, and three-part Somali names all hit this form as error, which means that a form that only fits Mary Jones is a gate built inside this culture."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Ask how this person wants to be greeted and addressed, whether with a handshake, a first name, or a title.\n\nAsk which name order this person uses, because first, middle, and last is one convention among many."
+      }
+     },
+     {
+      "id": "l04s04sl",
+      "number": 23,
+      "title": "Faith and the calendar",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l04s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Religion and ethnicity are not the same."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l04s04b008",
+        "name": "Open Religion and healing",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Religion and healing",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s04p005"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l04s04b011",
+        "name": "Open Dates and calendar",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Dates and calendar",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s04p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l04s04b014",
+        "name": "Open LGBTQ people",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "LGBTQ people",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s04p012"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s04p005",
+        "name": "Religion and healing (1 of 2)",
+        "kind": "panel",
+        "heading": "Religion and healing (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s04x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Religion and Healing",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Lutheran, Catholic, evangelical, and Jewish religious life are related to ethnicity here, but religion and ethnicity are not the same object and should not be read as one."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Streams",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Open the religion track for the particulars, and do not make the pastor the case plan unless the household asked for that."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s04b007",
+          "name": "Next page",
+          "box": {
+           "x": 739,
+           "y": 612,
+           "w": 493,
+           "h": 68
+          },
+          "label": "Religion and healing, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s04p003"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s04p003",
+        "name": "Religion and healing (2 of 2)",
+        "kind": "panel",
+        "heading": "Religion and healing (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s04x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Practice",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ask whether a congregation is part of how this household’s week runs, and work with it if it is, while you still keep medical and legal time."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s04p009",
+        "name": "Dates and calendar",
+        "kind": "panel",
+        "heading": "Dates and calendar",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s04x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Dates and Calendar",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Which dates matter differs by household, so ask."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Calendar",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Other calendars still have to fit around the household’s own, and while knowing a date is literacy, it is not the same thing as engagement."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s04p012",
+        "name": "LGBTQ people",
+        "kind": "panel",
+        "heading": "LGBTQ people",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s04x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "LGBTQ",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "LGBTQ people live in every one of these streams, and church climates vary by synod and parish."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "This person",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Use the name the person gives you, and do not out someone to a congregation and call it culture."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Religion and ethnicity are not the same."
+      }
+     },
+     {
+      "id": "l04s05sl",
+      "number": 24,
+      "title": "The shared holiday",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l04s05x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l04s05x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Your team plans an end-of-year lunch. A colleague says, “Everyone here grew up with this.”"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l04s05x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto12b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "68% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Your team plans an end-of-year lunch. A colleague says, “Everyone here grew up with this.”"
+      }
+     },
+     {
+      "id": "l04s06sl",
+      "number": 25,
+      "title": "The shared holiday: your choice",
+      "design": "practice",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "question",
+        "id": "l04s06x005",
+        "name": "Practice question",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "role": "question",
+        "question": {
+         "type": "choose-one",
+         "prompt": "What do you do first?",
+         "choices": [
+          {
+           "id": "l04s06q002",
+           "text": "Plan the lunch around the food most people know.",
+           "feedback": "Which dates matter differs by household, so ask."
+          },
+          {
+           "id": "l04s06q003",
+           "text": "Ask the team which dates and foods matter to them.",
+           "fits": true,
+           "feedback": "Which dates matter differs by household, so ask."
+          },
+          {
+           "id": "l04s06q004",
+           "text": "Cancel the lunch.",
+           "feedback": "Name it without mocking it, and at the same time do not let it write the cap and call that “just being adult,” because an unmarked habit can quietly set limits on a household."
+          }
+         ]
+        }
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Your team plans an end-of-year lunch. A colleague says, “Everyone here grew up with this.”\n\nWhat do you do first?\n\nPlan the lunch around the food most people know.\n\nAsk the team which dates and foods matter to them.\n\nCancel the lunch."
+      }
+     },
+     {
+      "id": "l04s07sl",
+      "number": 26,
+      "title": "Music, sport, letters and art",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l04s07x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Ask what, if any, matters to this household."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l04s07b005",
+        "name": "Open Music",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 95
+        },
+        "label": "Music",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s07p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l04s07b008",
+        "name": "Open Sports",
+        "box": {
+         "x": 80,
+         "y": 355,
+         "w": 1120,
+         "h": 95
+        },
+        "label": "Sports",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s07p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l04s07b011",
+        "name": "Open Literature",
+        "box": {
+         "x": 80,
+         "y": 470,
+         "w": 1120,
+         "h": 95
+        },
+        "label": "Literature",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s07p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l04s07b014",
+        "name": "Open Art",
+        "box": {
+         "x": 80,
+         "y": 585,
+         "w": 1120,
+         "h": 95
+        },
+        "label": "Art",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s07p012"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s07p003",
+        "name": "Music",
+        "kind": "panel",
+        "heading": "Music",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s07x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Music",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ask what music, if any, matters to this household."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Variation",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A playlist is not engagement, so do not make lutefisk the file or let a familiar song stand in for knowing the household."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s07p006",
+        "name": "Sports",
+        "kind": "panel",
+        "heading": "Sports",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s07x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Sports",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ask what sport, if any, matters to this person or family, and remember that none of it is a personality."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Not the whole person",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Do not assume the kid plays, and do not make sport the civic test of whether a family belongs."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s07p009",
+        "name": "Literature",
+        "kind": "panel",
+        "heading": "Literature",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s07x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Literature",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "This is a written public, carried through newspapers and church, and it is not a people without letters, and neither is anyone else on this spine."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Literacy in the lobby",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "See the form itself as culture rather than as a neutral page."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s07p012",
+        "name": "Art",
+        "kind": "panel",
+        "heading": "Art",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s07x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Art",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Art spans civic art, church art, state fair, and contemporary work."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Guest",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You are a guest in these spaces, and a festival is not consultation."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Ask what, if any, matters to this household."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson05sec",
+    "title": "Health, school, work and the record",
+    "slides": [
+     {
+      "id": "l05s01sl",
+      "number": 27,
+      "title": "Who do the defaults work for?",
+      "design": "opener",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "picture",
+        "id": "l05s01x001",
+        "name": "Lesson picture",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 468
+        },
+        "media": "picphoto10b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 0%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "text",
+        "id": "l05s01x002",
+        "name": "Lesson label",
+        "box": {
+         "x": 80,
+         "y": 498,
+         "w": 320,
+         "h": 36
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Health, school, work and the record"
+           }
+          ]
+         }
+        ],
+        "size": 26
+       },
+       {
+        "kind": "title",
+        "id": "l05s01x003",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 548,
+         "w": 1120,
+         "h": 84
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l05s01x004",
+        "name": "Lesson line 1",
+        "box": {
+         "x": 80,
+         "y": 646,
+         "w": 634,
+         "h": 38
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The clinic, the school, the workplace and civil rights."
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": 26
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Health, school, work and the record\n\nThe clinic, the school, the workplace and civil rights."
+      }
+     },
+     {
+      "id": "l05s02sl",
+      "number": 28,
+      "title": "The clinic’s defaults",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l05s02x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople08",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       },
+       {
+        "kind": "shape",
+        "id": "l05s02x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s02x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "English, on time, a nuclear family"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Believe reported pain for everyone"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l05s02b010",
+        "name": "Learn more",
+        "box": {
+         "x": 736,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s02p007"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l05s02p007",
+        "name": "The clinic’s defaults (1 of 2)",
+        "kind": "panel",
+        "heading": "The clinic’s defaults (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s02x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Healthcare Encounters",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ask whether the clinic’s defaults of English, on-time, and a nuclear family work for this household."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Language",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "See the default for what it is, without mocking it."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The meeting",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Do not let the default write the cap, because a habit treated as nature can quietly cap the help."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l05s02b009",
+          "name": "Next page",
+          "box": {
+           "x": 745,
+           "y": 612,
+           "w": 487,
+           "h": 68
+          },
+          "label": "The clinic’s defaults, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l05s02p005"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l05s02p005",
+        "name": "The clinic’s defaults (2 of 2)",
+        "kind": "panel",
+        "heading": "The clinic’s defaults (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s02x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Health",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Do not invent a “white health” rate and treat it as a personality, because a rate is not the person."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Access",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Rural hospital facts belong on the rural page, so date whatever you cite there, and believe reported pain for everyone."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Ask whether the clinic’s defaults of English, on-time, and a nuclear family work for this household."
+      }
+     },
+     {
+      "id": "l05s03sl",
+      "number": 29,
+      "title": "School and work",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l05s03x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s03x003",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 143,
+         "w": 1184,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Ask what school and college mean to this family.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l05s03x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s03x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Identity is not a staffing plan",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l05s03x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l05s03b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s03p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l05s03p009",
+        "name": "School and work (1 of 2)",
+        "kind": "panel",
+        "heading": "School and work (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s03x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Education",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ask what school and college mean to this family."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "School and language",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "An English-only IEP is still a gate for someone else’s parent in the same building, and a degree should not be treated as the only kind of intelligence a family brings."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Business and Work",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Farm, cooperative, civic club, corporation, public employment, and the union Iron Range are all part of this picture, so it cannot be described as one economy."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l05s03b011",
+          "name": "Next page",
+          "box": {
+           "x": 792,
+           "y": 612,
+           "w": 440,
+           "h": 68
+          },
+          "label": "School and work, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l05s03p007"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l05s03p007",
+        "name": "School and work (2 of 2)",
+        "kind": "panel",
+        "heading": "School and work (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s03x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Work",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Staff of color still have to navigate this unmarked system simply to get a form through."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Staff",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Identity is not a staffing plan, and this unmarked system is still the system everyone works inside, whoever happens to sit at the desk."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Ask what school and college mean to this family.\n\nIdentity is not a staffing plan, and this unmarked system is still the system everyone works inside, whoever happens to sit at the desk."
+      }
+     },
+     {
+      "id": "l05s04sl",
+      "number": 30,
+      "title": "The record still stands",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l05s04x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 308,
+         "w": 1120,
+         "h": 120
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Racism is a structure",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b008",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l05s04p005",
+        "name": "The record still stands (1 of 2)",
+        "kind": "panel",
+        "heading": "The record still stands (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Other Considerations",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Class runs inside these streams as much as between them, which is why the Iron Range is not Edina."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Named harms",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Racism is a structure rather than a both-sides placement-rate argument. Do not use this brief to say the placement rate is just culture, and do not conclude that white people have no culture worth studying."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l05s04b007",
+          "name": "Next page",
+          "box": {
+           "x": 712,
+           "y": 612,
+           "w": 520,
+           "h": 68
+          },
+          "label": "The record still stands, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l05s04p003"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l05s04p003",
+        "name": "The record still stands (2 of 2)",
+        "kind": "panel",
+        "heading": "The record still stands (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Civil Rights Memory",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "This is a settler state, and 1862 sits in its memory. Civil rights are something this building had to be made to keep, and none of this is a symmetry claim."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The badge",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "360° does not cancel the record, and a DHS badge is not automatically help."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Racism is a structure rather than a both-sides placement-rate argument."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson06sec",
+    "title": "Take it to your work",
+    "slides": [
+     {
+      "id": "l06s01sl",
+      "number": 31,
+      "title": "At DHS",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l06s01x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l06s01x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople23",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "59% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l06s01x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l06s01x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Treating everyone the same can keep the same gates in place"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l06s01b010",
+        "name": "Learn more",
+        "box": {
+         "x": 736,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l06s01p007"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l06s01p007",
+        "name": "At DHS (1 of 2)",
+        "kind": "panel",
+        "heading": "At DHS (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l06s01x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Workplace culture and service delivery are both candidates for where this culture does its work."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "360° does not cancel the record, but it does explain how a majority-white institution that treats everyone the same keeps reproducing the same gates while calling the result professionalism."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For people of color, learning this culture is not extra emotional labor performed for white comfort; it is how you legislate, supervise, and survive the building without confusing it with nature."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l06s01b009",
+          "name": "Next page",
+          "box": {
+           "x": 928,
+           "y": 612,
+           "w": 304,
+           "h": 68
+          },
+          "label": "At DHS, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l06s01p005"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l06s01p005",
+        "name": "At DHS (2 of 2)",
+        "kind": "panel",
+        "heading": "At DHS (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l06s01x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Do not use this page to explain away a placement rate as culture, and do not conclude that white people have no culture worth studying."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "360° does not cancel the record, but it does explain how a majority-white institution that treats everyone the same keeps reproducing the same gates while calling the result professionalism."
+      }
+     },
+     {
+      "id": "l06s02sl",
+      "number": 32,
+      "title": "Read further",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l06s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l06s02x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open the stream this household names rather than the one you assume."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l06s02b005",
+        "name": "Open Where to start",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Where to start",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l06s02p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l06s02b008",
+        "name": "Open Public sources",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Public sources",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l06s02p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l06s02b011",
+        "name": "Open How to use them",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "How to use them",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l06s02p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l06s02p003",
+        "name": "Where to start",
+        "kind": "panel",
+        "heading": "Where to start",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l06s02x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Start with the Minnesota State Demographic Center ancestry tables and the Star Tribune 2020 overlap reporting, then turn to the religion track, the rural place brief, and the eleven."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l06s02p006",
+        "name": "Public sources",
+        "kind": "panel",
+        "heading": "Public sources",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l06s02x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Open the stream this household names rather than the one you assume."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l06s02p009",
+        "name": "How to use them",
+        "kind": "panel",
+        "heading": "How to use them",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l06s02x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Use these resources yourself, and keep the meeting focused on the household."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Open the stream this household names rather than the one you assume."
+      }
+     },
+     {
+      "id": "l06s03sl",
+      "number": 33,
+      "title": "You’ve reached the end",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l06s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "button",
+        "id": "l06s03b002",
+        "name": "Open Resources",
+        "box": {
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Resources",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l06s04sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l06s03b003",
+        "name": "Open Return to the list of parts",
+        "box": {
+         "x": 80,
+         "y": 428,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Return to the list of parts",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l01s07sl"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You’ve reached the end. Open the Resources, or go back to the list of parts."
+      }
+     },
+     {
+      "id": "l06s04sl",
+      "number": 34,
+      "title": "Resources (1 of 2)",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l06s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l06s04x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l06s04x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 1184,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "DHS Equity Analysis Toolkit",
+            "href": "/learn/equity-toolkit",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Work through who a decision affects and how."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l06s04x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 288,
+         "w": 640,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Equity Analysis Planning Sheet",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Fill it in as you plan."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l06s04b005",
+        "name": "Equity Analysis Planning Sheet: Word",
+        "box": {
+         "x": 740,
+         "y": 306,
+         "w": 220,
+         "h": 68
+        },
+        "label": "Word",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "planningword"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l06s04b006",
+        "name": "Equity Analysis Planning Sheet: PDF",
+        "box": {
+         "x": 980,
+         "y": 306,
+         "w": 220,
+         "h": 68
+        },
+        "label": "PDF",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "planningpdf1"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l06s04x007",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l06s04x008",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 416,
+         "w": 1184,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "European American Minnesota: the full brief",
+            "href": "/learn/equity-toolkit#brief/european-american",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Every chapter of this brief on one page."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l06s04x009",
+        "name": "Resource 4",
+        "box": {
+         "x": 80,
+         "y": 592,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Minnesota culture: the full brief",
+            "href": "/learn/equity-toolkit#brief/minnesota",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The state’s own habits and history."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nEquity Analysis Planning Sheet. Fill it in as you plan.\n\nEuropean American Minnesota: the full brief. Every chapter of this brief on one page.\n\nMinnesota culture: the full brief. The state’s own habits and history."
+      }
+     },
+     {
+      "id": "l06s05sl",
+      "number": 35,
+      "title": "Resources (2 of 2)",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l06s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l06s05x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l06s05x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 134,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "American culture: the full brief",
+            "href": "/learn/equity-toolkit#brief/american",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The national habits this one sits in."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "American culture: the full brief. The national habits this one sits in."
+      }
+     }
+    ]
+   }
+  ],
+  "downloads": [
+   {
+    "id": "planningword",
+    "title": "Equity Analysis Planning Sheet",
+    "media": "planningworddoc"
+   },
+   {
+    "id": "planningpdf1",
+    "title": "Equity Analysis Planning Sheet",
+    "media": "planningpdf1doc"
+   }
+  ],
+  "media": [
+   {
+    "id": "picphoto10",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-10-2560.webp",
+    "type": "image/webp",
+    "bytes": 168154,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues review notes together at a desk."
+   },
+   {
+    "id": "picphoto11b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-11-b.webp",
+    "type": "image/webp",
+    "bytes": 173700,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues work through one page of a plan at a table."
+   },
+   {
+    "id": "picphoto06b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-06-b.webp",
+    "type": "image/webp",
+    "bytes": 179800,
+    "width": 2560,
+    "height": 1440,
+    "alt": "An older woman talks with two people in a community room in the evening."
+   },
+   {
+    "id": "picphoto10b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-10-b.webp",
+    "type": "image/webp",
+    "bytes": 199232,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues talk over coffee by a library window."
+   },
+   {
+    "id": "picpeople05",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/mexican.webp",
+    "type": "image/webp",
+    "bytes": 765454,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues plan over a calendar."
+   },
+   {
+    "id": "picphoto14",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-14-2560.webp",
+    "type": "image/webp",
+    "bytes": 189242,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Three colleagues lay a row of folders along a meeting table."
+   },
+   {
+    "id": "picpeople25",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/lebanese.webp",
+    "type": "image/webp",
+    "bytes": 610056,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One colleague explains a point while another listens."
+   },
+   {
+    "id": "picphoto13",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-13-2560.webp",
+    "type": "image/webp",
+    "bytes": 176948,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues plan next steps together at a table."
+   },
+   {
+    "id": "picphoto04",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-04-2560.webp",
+    "type": "image/webp",
+    "bytes": 109284,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues write a list together at a table."
+   },
+   {
+    "id": "picphoto08b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-08-b.webp",
+    "type": "image/webp",
+    "bytes": 153050,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues go over a one-page draft at a desk."
+   },
+   {
+    "id": "picphoto05b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-05-b.webp",
+    "type": "image/webp",
+    "bytes": 222764,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues sort cards into groups on a big table."
+   },
+   {
+    "id": "picphoto12b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-12-b.webp",
+    "type": "image/webp",
+    "bytes": 175806,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A staff member talks with two people on a sofa in their living room."
+   },
+   {
+    "id": "picpeople08",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/bosnian.webp",
+    "type": "image/webp",
+    "bytes": 626238,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person explains while another listens and takes notes."
+   },
+   {
+    "id": "picpeople23",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/french.webp",
+    "type": "image/webp",
+    "bytes": 595646,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people read a leaflet together beside a rack of leaflets."
+   },
+   {
+    "id": "audl01s01",
+    "kind": "audio",
+    "src": "/equity-toolkit-additions/audio/european-american.mp3",
+    "type": "audio/mpeg",
+    "bytes": 812976,
+    "seconds": 81.293
+   },
+   {
+    "id": "capl01s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 0.441,
+      "text": "Hello."
+     },
+     {
+      "start": 0.441,
+      "end": 4.484,
+      "text": "You’ve opened the brief on European\nAmerican Minnesota."
+     },
+     {
+      "start": 4.484,
+      "end": 7.424,
+      "text": "Much of this brief is Minnesota history."
+     },
+     {
+      "start": 7.424,
+      "end": 13.23,
+      "text": "You’ll read about Muriel Humphrey, who\nbecame an advocate for moving people out"
+     },
+     {
+      "start": 13.23,
+      "end": 17.199,
+      "text": "of institutions and into group homes in\nthe community."
+     },
+     {
+      "start": 17.199,
+      "end": 23.227,
+      "text": "You’ll read about The Arc Minnesota, which\nbegan with Minneapolis parents in 1946."
+     },
+     {
+      "start": 23.227,
+      "end": 26.608,
+      "text": "Read it as background for preparing\nquestions."
+     },
+     {
+      "start": 26.608,
+      "end": 29.695,
+      "text": "It does not describe any person or family."
+     },
+     {
+      "start": 29.695,
+      "end": 35.575,
+      "text": "Here, European American means Minnesotans\nof many heritages, with many faiths or"
+     },
+     {
+      "start": 35.575,
+      "end": 35.942,
+      "text": "none."
+     },
+     {
+      "start": 35.942,
+      "end": 38.147,
+      "text": "Let me hand you over to Helen."
+     },
+     {
+      "start": 38.147,
+      "end": 40.941,
+      "text": "Helen is made up, and so is the story."
+     },
+     {
+      "start": 40.941,
+      "end": 44.395,
+      "text": "It is here to show one ordinary moment at\nwork."
+     },
+     {
+      "start": 44.395,
+      "end": 50.275,
+      "text": "Helen is in the break room over coffee,\nlooking through blank recipe cards for a"
+     },
+     {
+      "start": 50.275,
+      "end": 51.378,
+      "text": "team gathering."
+     },
+     {
+      "start": 51.378,
+      "end": 57.331,
+      "text": "A colleague suggests that everyone bring a\ndish from childhood and tell the story"
+     },
+     {
+      "start": 57.331,
+      "end": 58.066,
+      "text": "behind it."
+     },
+     {
+      "start": 58.066,
+      "end": 60.492,
+      "text": "Helen likes cooking for the team."
+     },
+     {
+      "start": 60.492,
+      "end": 64.829,
+      "text": "Notice what is being assumed about the\npeople in that room."
+     },
+     {
+      "start": 64.829,
+      "end": 70.341,
+      "text": "Ask yourself how much a broad label can\ntell you about one person’s family."
+     },
+     {
+      "start": 70.341,
+      "end": 73.722,
+      "text": "Hold on to that as you come back to the\nbrief."
+     },
+     {
+      "start": 73.722,
+      "end": 79.235,
+      "text": "Treat every point in it as something to\nask about, and hear the person out."
+     },
+     {
+      "start": 79.235,
+      "end": 81.293,
+      "text": "I appreciate you being here."
+     }
+    ]
+   },
+   {
+    "id": "audl01s02",
+    "kind": "audio",
+    "src": "/equity-toolkit-additions/audio/story-european-american.mp3",
+    "type": "audio/mpeg",
+    "bytes": 359751,
+    "seconds": 35.971
+   },
+   {
+    "id": "capl01s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 6.249,
+      "text": "Over coffee in the break room, Helen looks\nthrough blank recipe cards for the team"
+     },
+     {
+      "start": 6.249,
+      "end": 7.011,
+      "text": "gathering."
+     },
+     {
+      "start": 7.011,
+      "end": 13.108,
+      "text": "A colleague suggests asking everyone to\nbring a dish from childhood and tell the"
+     },
+     {
+      "start": 13.108,
+      "end": 14.327,
+      "text": "story behind it."
+     },
+     {
+      "start": 14.327,
+      "end": 20.196,
+      "text": "Helen likes cooking for the team and has\nbeen looking forward to trying a new"
+     },
+     {
+      "start": 20.196,
+      "end": 20.729,
+      "text": "recipe."
+     },
+     {
+      "start": 20.729,
+      "end": 25.378,
+      "text": "“People keep saying we all grew up with\nthe same traditions.”"
+     },
+     {
+      "start": 25.378,
+      "end": 31.475,
+      "text": "The organizer has written a family story\ninto every person’s turn on the agenda."
+     },
+     {
+      "start": 31.475,
+      "end": 35.971,
+      "text": "Helen is holding a card with a recipe\nfound just last week."
+     }
+    ]
+   },
+   {
+    "id": "planningworddoc",
+    "kind": "document",
+    "src": "/equity-toolkit-player/downloads/Equity-Analysis-Planning-Sheet.docx",
+    "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "bytes": 164383,
+    "title": "Equity Analysis Planning Sheet"
+   },
+   {
+    "id": "planningpdf1doc",
+    "kind": "document",
+    "src": "/equity-toolkit-player/downloads/Equity-Analysis-Planning-Sheet.pdf",
+    "type": "application/pdf",
+    "bytes": 73062,
+    "title": "Equity Analysis Planning Sheet"
+   }
+  ]
+ }
+}

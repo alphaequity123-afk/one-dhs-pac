@@ -1,0 +1,3944 @@
+{
+ "format": "slide-course",
+ "version": 1,
+ "course": {
+  "id": "styleservantlead",
+  "slug": "leadership-servant",
+  "title": "Servant leadership",
+  "summary": "The leader’s first job is to remove barriers and help people grow.",
+  "minutes": 15,
+  "language": "en",
+  "cover": {
+   "media": "picpeople08",
+   "alt": "Two people at work together."
+  },
+  "look": "dhs-1",
+  "resume": "offer",
+  "nextNumber": 23,
+  "values": [],
+  "sections": [
+   {
+    "id": "lesson01sec",
+    "title": "Listen and look",
+    "slides": [
+     {
+      "id": "l01s01sl",
+      "number": 1,
+      "title": "Servant leadership",
+      "design": "title",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "picture",
+        "id": "l01s01x001",
+        "name": "Cover picture",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 440
+        },
+        "media": "picpeople08",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 19%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "title",
+        "id": "l01s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 460,
+         "w": 1120,
+         "h": 146
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s01x003",
+        "name": "Course line",
+        "box": {
+         "x": 80,
+         "y": 616,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The leader’s first job is to remove barriers and help people grow."
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "The leader’s first job is to remove barriers and help people grow.\n\nServant leadership fits the heart of human services work. This page helps you pair that care with the firmness that fairness sometimes requires."
+      }
+     },
+     {
+      "id": "l01s02sl",
+      "number": 2,
+      "title": "What it means for staff",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Staff feel backed and cared for; kindness without accountability can leave unfair systems in place."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s02b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s02p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s02x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto13b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s02p004",
+        "name": "What it means for staff",
+        "kind": "panel",
+        "heading": "What it means for staff",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s02x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "At a glance",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The leader’s first job is to remove barriers and help people grow."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Why it matters",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Servant leadership fits the heart of human services work. This page helps you pair that care with the firmness that fairness sometimes requires."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Staff feel backed and cared for; kindness without accountability can leave unfair systems in place."
+      }
+     },
+     {
+      "id": "l01s03sl",
+      "number": 3,
+      "title": "The same workaround, again",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s03x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1103,
+         "h": 328
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The system is hard to use with a screen reader",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Host: Imagine a colleague who tells her supervisor, again, that the new case notes system is hard to use with a screen reader. The supervisor has already helped her find workarounds several times. They are both tired of the same conversation.",
+       "media": "audl01s03",
+       "captions": "capl01s03"
+      }
+     },
+     {
+      "id": "l01s04sl",
+      "number": 4,
+      "title": "The pyramid, upside down",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The leader’s first job is to remove barriers"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s04b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s04p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s04x013",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto02b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s04p009",
+        "name": "The pyramid, upside down (1 of 3)",
+        "kind": "panel",
+        "heading": "The pyramid, upside down (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Servant leadership—originally articulated by Robert Greenleaf—fundamentally inverts the traditional organizational pyramid. In conventional hierarchy, frontline staff exist to execute the vision of executives at the top. In servant leadership, the leader sits at the base of the inverted pyramid; their primary responsibility is to remove institutional barriers, safeguard well-being, and provide the resources, clarity, and development their people need to succeed."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s04b011",
+          "name": "Next page",
+          "box": {
+           "x": 653,
+           "y": 612,
+           "w": 579,
+           "h": 68
+          },
+          "label": "The pyramid, upside down, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s04p006"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s04p006",
+        "name": "The pyramid, upside down (2 of 3)",
+        "kind": "panel",
+        "heading": "The pyramid, upside down (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "This style is often misunderstood as softness, people-pleasing, or an absence of high standards. In reality, authentic servant leadership is deeply demanding. The leader serves the growth, capability, and mission-effectiveness of the team—not the team’s short-term comfort. Removing obstacles, securing funding, shielding staff from unproductive organizational politics, and having honest, compassionate conversations about performance are all acts of service."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s04b008",
+          "name": "Next page",
+          "box": {
+           "x": 653,
+           "y": 612,
+           "w": 579,
+           "h": 68
+          },
+          "label": "The pyramid, upside down, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s04p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s04p004",
+        "name": "The pyramid, upside down (3 of 3)",
+        "kind": "panel",
+        "heading": "The pyramid, upside down (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Power in servant leadership is stewardship-based. The leader views their formal authority not as a personal entitlement or status symbol, but as a temporary trust held on behalf of the employees and the public or clients the organization serves. Success is measured by Greenleaf’s classic test: Do those served grow as persons? Do they become healthier, wiser, freer, more autonomous, and more likely themselves to become servants? And what is the effect on the least privileged in society?"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: That supervisor clearly cares, and is showing up for her. And yet something about the situation is not quite right. What does the page mean by servant leadership?\n\nHost: Servant leadership, described by Robert Greenleaf, turns the usual pyramid upside down. The leader’s first job is to remove barriers, protect well being and give people the resources, clarity and development they need. Greenleaf’s test is whether the people served grow healthier, wiser and more capable, and what the effect is on the least privileged in society.",
+       "media": "audl01s04",
+       "captions": "capl01s04"
+      }
+     },
+     {
+      "id": "l01s05sl",
+      "number": 5,
+      "title": "It is not being soft",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s05x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 328
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "It serves growth and mission, not short-term comfort",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: Some people hear servant leadership and think it means being soft, or always saying yes to the team. Is that a fair reading of it?\n\nHost: The page says that is a common misunderstanding. Real servant leadership is demanding. It serves the team’s growth and mission, not its short term comfort. Clearing obstacles, securing resources, shielding people from unproductive politics and having honest conversations about performance are all acts of service.",
+       "media": "audl01s05",
+       "captions": "capl01s05"
+      }
+     },
+     {
+      "id": "l01s06sl",
+      "number": 6,
+      "title": "What you might notice",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l01s06x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto10b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "18% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "“What is getting in your way?”"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: What would I notice about a servant leader in an ordinary week? I imagine it shows up in a lot of small, practical ways.\n\nHost: They regularly ask, what is getting in your way, and what can I clear for you, and then follow through. Credit goes to the team when things go well, and the leader steps forward to absorb scrutiny when they do not. One to one conversations cover workload, goals and well being, not only status updates. They lift up emerging talent and model healthy boundaries.",
+       "media": "audl01s06",
+       "captions": "capl01s06"
+      }
+     },
+     {
+      "id": "l01s07sl",
+      "number": 7,
+      "title": "Five things to look for",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s07x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 49
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Observable behavioral markers in an organizational setting include:"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b005",
+        "name": "Open Obstacle removal as a daily priority",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Obstacle removal as a daily priority",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b008",
+        "name": "Open Humility and shared credit",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Humility and shared credit",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b011",
+        "name": "Open Deep, empathetic listening",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Deep, empathetic listening",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b014",
+        "name": "Open Stewardship of mission over ego",
+        "box": {
+         "x": 652,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Stewardship of mission over ego",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b017",
+        "name": "Open Investing in holistic well-being",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Investing in holistic well-being",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s07p003",
+        "name": "Obstacle removal as a daily priority",
+        "kind": "panel",
+        "heading": "Obstacle removal as a daily priority",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The leader routinely asks, “What is getting in the way of your work right now, and what can I clear for you?”—and follows through on bureaucratic bottlenecks, staffing gaps, or tool failures."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p006",
+        "name": "Humility and shared credit",
+        "kind": "panel",
+        "heading": "Humility and shared credit",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Public recognition flows to the team when projects succeed, while the leader steps forward to absorb scrutiny and protect staff from unfair blame when things go wrong."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p009",
+        "name": "Deep, empathetic listening",
+        "kind": "panel",
+        "heading": "Deep, empathetic listening",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "One-on-one check-ins focus on the whole person—workload sustainability, career goals, and personal stressors—rather than functioning solely as status-report interrogations."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p012",
+        "name": "Stewardship of mission over ego",
+        "kind": "panel",
+        "heading": "Stewardship of mission over ego",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The leader willingly steps back from the spotlight, elevates emerging talent into visible roles, and makes decisions for long-term institutional health rather than personal career optics."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p015",
+        "name": "Investing in holistic well-being",
+        "kind": "panel",
+        "heading": "Investing in holistic well-being",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The leader actively models healthy boundaries, protects PTO, pushes back on unrealistic executive timelines, and treats burnout as a systemic risk rather than an individual weakness."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Observable behavioral markers in an organizational setting include:"
+      }
+     },
+     {
+      "id": "l01s08sl",
+      "number": 8,
+      "title": "Where it helps",
+      "design": "two-halves",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s08x002",
+        "name": "Field 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s08x003",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s08x004",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 262,
+         "w": 568,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "High-stress work with people",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s08x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 262,
+         "w": 568,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Rebuilding trust after a hard period",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s08x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l01s08b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s08p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s08p009",
+        "name": "Where it helps (1 of 2)",
+        "kind": "panel",
+        "heading": "Where it helps (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s08x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Where it helps",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Servant leadership excels in high-burnout, mission-critical, human-centered environments—such as human services, disability support, healthcare, social work, and education—where frontline staff absorb heavy emotional labor every day. When employees know their supervisor genuinely has their back, clears bureaucratic roadblocks, and treats them with dignity, discretionary effort rises and costly turnover drops sharply."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s08b011",
+          "name": "Next page",
+          "box": {
+           "x": 822,
+           "y": 612,
+           "w": 410,
+           "h": 68
+          },
+          "label": "Where it helps, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s08p007"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s08p007",
+        "name": "Where it helps (2 of 2)",
+        "kind": "panel",
+        "heading": "Where it helps (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s08x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When to use it on purpose",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Servant leadership is uniquely effective during organizational recovery. When a division has endured budget cuts, leadership churn, or an authoritarian predecessor, staff arrive cynical and guarded. A servant leader who demonstrates consistent reliability, listens without defensiveness, and delivers tangible early wins (fixing broken workflows, securing needed accommodations, defending realistic caseloads) can rebuild institutional trust faster than any other style."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: Where is this style most valuable? Human services seems like a natural fit, given how demanding the work can be.\n\nHost: Exactly. In high stress, people centered work, staff carry heavy emotional loads every day. When they know their supervisor truly has their back, effort rises and turnover drops. The page also notes it is especially effective after a hard period, such as budget cuts or a difficult previous leader, because consistent reliability rebuilds trust faster than any other style.",
+       "media": "audl01s08",
+       "captions": "capl01s08"
+      }
+     },
+     {
+      "id": "l01s09sl",
+      "number": 9,
+      "title": "Where it falls short",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s09x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s09x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s09x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Empathy without clear standards"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s09b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s09p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s09x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople05",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "52% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s09p006",
+        "name": "Where it falls short (1 of 2)",
+        "kind": "panel",
+        "heading": "Where it falls short (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s09x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Where it falls short",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The primary structural weakness of servant leadership is boundary erosion. Leaders who internalize responsibility for every team member’s emotional state and every institutional failure often absorb unsustainable stress, leading to personal burnout. Second, misapplied servant leadership can slide into conflict avoidance: a supervisor may hesitate to hold a chronically underperforming employee accountable out of fear of causing distress—unfairly shifting extra work onto high-performing teammates in the process."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s09b008",
+          "name": "Next page",
+          "box": {
+           "x": 758,
+           "y": 612,
+           "w": 474,
+           "h": 68
+          },
+          "label": "Where it falls short, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s09p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s09p004",
+        "name": "Where it falls short (2 of 2)",
+        "kind": "panel",
+        "heading": "Where it falls short (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s09x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "What it puts at risk",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "In highly political or rigidly hierarchical agencies, servant leaders can be undervalued or outmaneuvered if senior executives equate leadership presence with dominance and self-promotion. Additionally, if a servant leader fails to pair empathy with clear performance standards, a small number of disengaged employees may take advantage of the leader’s flexibility, eroding fairness and morale across the wider team."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: And where does it fall short? I wonder whether caring this much can wear the leader down over time.\n\nHost: It can. Leaders who take responsibility for every person’s feelings and every institutional failure can burn out. Servant leadership can also slide into avoiding conflict, so a supervisor hesitates to address a colleague who is not meeting expectations, and the extra work quietly lands on others. Empathy without clear standards can erode fairness across the team.",
+       "media": "audl01s09",
+       "captions": "capl01s09"
+      }
+     },
+     {
+      "id": "l01s10sl",
+      "number": 10,
+      "title": "A natural sponsor",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s10x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s10x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 328
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Accommodations are standard tools, not favors",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: The page says this style aligns strongly with equity, but that kindness has to be turned into something more. What does that mean in practice?\n\nHost: The strengths are real. Servant leaders champion accommodations and assistive technology, and treat them as standard tools rather than favors. Their humility makes it safer for staff to speak about bias or unfair workloads. And because they measure success by their people’s growth, they make natural sponsors for underrepresented colleagues, crediting their ideas in rooms they are not in.",
+       "media": "audl01s10",
+       "captions": "capl01s10"
+      }
+     },
+     {
+      "id": "l01s11sl",
+      "number": 11,
+      "title": "Soothing the symptom",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s11x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s11x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s11x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The person is supported"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The system stays the same"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l01s11x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople15",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: And the blind spot. I think our screen reader story points right at it, doesn’t it?\n\nHost: It does. The subtle risk is soothing the symptom while the system stays the same. A caring supervisor can support someone through an unfair process without ever challenging the process itself. And advancing equity sometimes requires friction, such as addressing a colleague’s exclusionary behavior directly. A leader focused on keeping everyone comfortable may protect the person causing harm at the expense of the people experiencing it.",
+       "media": "audl01s11",
+       "captions": "capl01s11"
+      }
+     },
+     {
+      "id": "l01s12sl",
+      "number": 12,
+      "title": "How it affects staff and fair service",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s12x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s12x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open each effect."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b005",
+        "name": "Open Proactive barrier removal and accessibility",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Proactive barrier removal and accessibility",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b008",
+        "name": "Open Psychological safety for vulnerable conversations",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Psychological safety for vulnerable conversations",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b011",
+        "name": "Open Elevating underrepresented talent (sponsorship)",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Elevating underrepresented talent (sponsorship)",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b014",
+        "name": "Open Mistaking interpersonal kindness for systemic equity",
+        "box": {
+         "x": 652,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Mistaking interpersonal kindness for systemic equity",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b017",
+        "name": "Open Avoiding necessary friction on bias and accountability",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Avoiding necessary friction on bias and accountability",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s12p003",
+        "name": "Proactive barrier removal and accessibility",
+        "kind": "panel",
+        "heading": "Proactive barrier removal and accessibility",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "At its core, accessibility and workplace equity are about removing structural friction so every employee can do their best work. A servant leader naturally excels at championing reasonable accommodations, advocating for assistive technology, ensuring accessible meeting formats, and normalizing flexible work arrangements—treating accommodations not as burdensome exceptions, but as standard tools of enablement."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p006",
+        "name": "Psychological safety for vulnerable conversations",
+        "kind": "panel",
+        "heading": "Psychological safety for vulnerable conversations",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "equity, access and inclusion work frequently surfaces discomfort, historical harm, and difficult truths about workplace culture. Because servant leaders practice humility, admit their own mistakes, and listen without ego, they create the emotional safety required for staff from marginalized groups to speak candidly about microaggressions, inequitable workloads, or culturally insensitive policies without fear of retaliation."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p009",
+        "name": "Elevating underrepresented talent (sponsorship)",
+        "kind": "panel",
+        "heading": "Elevating underrepresented talent (sponsorship)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Because servant leaders measure success by the growth of their people rather than their own visibility, they make natural sponsors. They intentionally put underrepresented staff in front of executive stakeholders, credit their ideas accurately in rooms they aren’t in, and advocate for their promotions—directly addressing the sponsorship gap that stalls diverse careers."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p012",
+        "name": "Mistaking interpersonal kindness for systemic equity",
+        "kind": "panel",
+        "heading": "Mistaking interpersonal kindness for systemic equity",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The most subtle equity blind spot in servant leadership is focusing exclusively on individual comfort while leaving unjust systems intact. A warm, caring supervisor might empathetically support an employee who is struggling with an inequitable promotion rubric or biased caseload distribution—without ever challenging the underlying policy that created the disparity. Empathy soothes symptoms; equity requires redesigning the system."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p015",
+        "name": "Avoiding necessary friction on bias and accountability",
+        "kind": "panel",
+        "heading": "Avoiding necessary friction on bias and accountability",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Advancing equity inevitably creates friction. Addressing a veteran employee’s exclusionary behavior, challenging a peer manager’s biased hiring choice, or enforcing new equity standards against vocal pushback requires firmness and willingness to tolerate discomfort. A servant leader who over-indexes on keeping everyone happy may hesitate to confront biased behavior directly—protecting the comfort of the person causing harm at the expense of the people experiencing it."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Servant leadership aligns strongly with the core values of equity, access and inclusion—particularly its emphasis on dignity, listening, barrier removal, and attention to the “least privileged.” However, translating personal kindness into systemic equity requires deliberate discipline."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "Your turn",
+    "slides": [
+     {
+      "id": "l02s01sl",
+      "number": 13,
+      "title": "A moment at work",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s01x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A colleague tells you the new case-notes system is hard to use with a screen reader. You’ve already helped her find workarounds several times."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 48,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s01x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople20",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "20% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "A colleague tells you the new case-notes system is hard to use with a screen reader. You’ve already helped her find workarounds several times."
+      }
+     },
+     {
+      "id": "l02s02sl",
+      "number": 14,
+      "title": "Your choice",
+      "design": "practice",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "question",
+        "id": "l02s02x005",
+        "name": "Practice question",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "role": "question",
+        "question": {
+         "type": "choose-one",
+         "prompt": "What do you do?",
+         "choices": [
+          {
+           "id": "l02s02q002",
+           "text": "Keep helping her with workarounds, as you always have.",
+           "feedback": "It’s caring, but the barrier stays, for her and for anyone else who uses assistive technology."
+          },
+          {
+           "id": "l02s02q003",
+           "text": "Suggest she ask colleagues for help when she’s stuck.",
+           "feedback": "It shifts the burden to her and her colleagues, and leaves the system as it is."
+          },
+          {
+           "id": "l02s02q004",
+           "text": "With her agreement, raise it as an accessibility issue and push for a fix, while supporting her in the meantime.",
+           "fits": true,
+           "feedback": "Removing barriers means fixing systems, not only helping individuals."
+          }
+         ]
+        }
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "A colleague tells you the new case-notes system is hard to use with a screen reader. You’ve already helped her find workarounds several times.\n\nWhat do you do?\n\nKeep helping her with workarounds, as you always have.\n\nSuggest she ask colleagues for help when she’s stuck.\n\nWith her agreement, raise it as an accessibility issue and push for a fix, while supporting her in the meantime."
+      }
+     },
+     {
+      "id": "l02s03sl",
+      "number": 15,
+      "title": "How each choice lands",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s03x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open a choice to see what it does for staff and for the people you serve."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l02s03b005",
+        "name": "Open Choice A",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Choice A",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s03p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s03b008",
+        "name": "Open Choice B",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Choice B",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s03p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s03b011",
+        "name": "Open Choice C",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Choice C",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s03p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s03p003",
+        "name": "Choice A",
+        "kind": "panel",
+        "heading": "Choice A",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Keep helping her with workarounds, as you always have."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: She feels supported, but the problem isn’t solved."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: The barrier remains for everyone who meets it."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l02s03p006",
+        "name": "Choice B",
+        "kind": "panel",
+        "heading": "Choice B",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Suggest she ask colleagues for help when she’s stuck."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: She carries the extra effort."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: Nothing changes."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l02s03p009",
+        "name": "Choice C",
+        "kind": "panel",
+        "heading": "Choice C",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "With her agreement, raise it as an accessibility issue and push for a fix, while supporting her in the meantime."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: She’s supported now, and the problem gets solved."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: The system becomes usable for everyone."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Open a choice to see what it does for staff and for the people you serve."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 16,
+      "title": "A stronger response",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s04x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople25",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Fix the system, not only the day"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: So what should the supervisor do about the screen reader problem? More workarounds clearly are not the answer.\n\nHost: With her agreement, raise it as an accessibility issue and push for a fix, while continuing to support her in the meantime. Removing barriers means fixing systems, not only helping individuals. That way she is supported now, and the system becomes usable for everyone who meets the same barrier.",
+       "media": "audl02s04",
+       "captions": "capl02s04"
+      }
+     },
+     {
+      "id": "l02s05sl",
+      "number": 17,
+      "title": "What to do",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s05x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 256,
+         "w": 1120,
+         "h": 224
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Fix it so the next ten people never meet it",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       },
+       {
+        "kind": "button",
+        "id": "l02s05b008",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s05p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s05p005",
+        "name": "What to do (1 of 2)",
+        "kind": "panel",
+        "heading": "What to do (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s05x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "To maximize servant leadership’s power for equity, access and inclusion without falling into conflict avoidance or burnout, leaders should anchor service to equity and accountability:"
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Pair empathy with clear behavioral standards. Frame direct accountability around exclusionary behavior as an act of service to the entire team and the communities served—not as a departure from caring leadership."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Shift from individual fixes to structural barrier removal. Whenever a servant leader clears an obstacle for one employee (such as an inaccessible form or unclear advancement path), ask: “How do we fix this systemically so the next ten people never hit this wall?”"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s05b007",
+          "name": "Next page",
+          "box": {
+           "x": 870,
+           "y": 612,
+           "w": 362,
+           "h": 68
+          },
+          "label": "What to do, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s05p003"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s05p003",
+        "name": "What to do (2 of 2)",
+        "kind": "panel",
+        "heading": "What to do (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s05x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Protect leader sustainability. Organizations must equip servant leaders with executive backing, clear escalation paths, and peer support so they do not burn out absorbing systemic friction alone."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: What else does the page suggest for leaders who lead this way, and for the organizations that rely on them?\n\nHost: Pair empathy with clear standards, and see accountability for exclusionary behavior as a form of service to the whole team. Whenever you clear an obstacle for one person, ask how to fix it so the next ten people never meet it. And organizations should give servant leaders backing, clear escalation paths and peer support, so they do not carry systemic friction alone.",
+       "media": "audl02s05",
+       "captions": "capl02s05"
+      }
+     },
+     {
+      "id": "l02s06sl",
+      "number": 18,
+      "title": "A question to carry with you",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Which barriers are you helping people work around that you could help remove?"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s06x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto04",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "68% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Host: Here is a question to carry with you. Which barriers are you helping people work around that you could help remove? Thank you for listening.",
+       "media": "audl02s06",
+       "captions": "capl02s06"
+      }
+     },
+     {
+      "id": "l02s07sl",
+      "number": 19,
+      "title": "Reflect",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s07x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 153,
+         "w": 1120,
+         "h": 431
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Which barriers are you helping people work around that you could help remove?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Which barriers are you helping people work around that you could help remove?"
+      }
+     },
+     {
+      "id": "l02s08sl",
+      "number": 20,
+      "title": "Try this week",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s08x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s08x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "This week, I’ll take one recurring workaround, and raise it as a problem to fix."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s08x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto05b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "7% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "This week, I’ll take one recurring workaround, and raise it as a problem to fix."
+      }
+     },
+     {
+      "id": "l02s09sl",
+      "number": 21,
+      "title": "You’ve reached the end",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s09x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "button",
+        "id": "l02s09b002",
+        "name": "Open Resources",
+        "box": {
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Resources",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l02s10sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s09b003",
+        "name": "Open Return to the first slide",
+        "box": {
+         "x": 80,
+         "y": 428,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Return to the first slide",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l01s01sl"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You’ve reached the end. Open the Resources, or start again."
+      }
+     },
+     {
+      "id": "l02s10sl",
+      "number": 22,
+      "title": "Resources",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s10x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 1184,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "DHS Equity Analysis Toolkit",
+            "href": "/learn/equity-toolkit",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Work through who a decision affects and how."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l02s10x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 288,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Servant leadership: the full page",
+            "href": "/learn/leadership/styles/servant",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Everything in this course on one page."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x005",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x006",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 416,
+         "w": 704,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Leadership styles guide",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "All 16 styles, to keep."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l02s10b007",
+        "name": "Leadership styles guide: Word",
+        "box": {
+         "x": 740,
+         "y": 458,
+         "w": 220,
+         "h": 68
+        },
+        "label": "Word",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidewordfile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s10b008",
+        "name": "Leadership styles guide: PDF",
+        "box": {
+         "x": 980,
+         "y": 458,
+         "w": 220,
+         "h": 68
+        },
+        "label": "PDF",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidepdffile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l02s10x009",
+        "name": "Resource 4",
+        "box": {
+         "x": 80,
+         "y": 592,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Coaching or developmental leadership",
+            "href": "/learn/leadership/styles/coaching",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Often compared with this style."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nServant leadership: the full page. Everything in this course on one page.\n\nLeadership styles guide. All 16 styles, to keep.\n\nCoaching or developmental leadership. Often compared with this style."
+      }
+     }
+    ]
+   }
+  ],
+  "downloads": [
+   {
+    "id": "guidewordfile",
+    "title": "Leadership styles guide",
+    "media": "guidewordfiledoc"
+   },
+   {
+    "id": "guidepdffile",
+    "title": "Leadership styles guide",
+    "media": "guidepdffiledoc"
+   }
+  ],
+  "media": [
+   {
+    "id": "picpeople08",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/bosnian.webp",
+    "type": "image/webp",
+    "bytes": 626238,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person explains while another listens and takes notes."
+   },
+   {
+    "id": "picphoto13b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-13-b.webp",
+    "type": "image/webp",
+    "bytes": 176890,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A staff member makes a call while a visitor points to a letter."
+   },
+   {
+    "id": "picphoto02b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-02-b.webp",
+    "type": "image/webp",
+    "bytes": 127964,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A staff member speaks to a laptop in a room of empty chairs."
+   },
+   {
+    "id": "picphoto10b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-10-b.webp",
+    "type": "image/webp",
+    "bytes": 199232,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues talk over coffee by a library window."
+   },
+   {
+    "id": "picpeople05",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/mexican.webp",
+    "type": "image/webp",
+    "bytes": 765454,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues plan over a calendar."
+   },
+   {
+    "id": "picpeople15",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/african-american.webp",
+    "type": "image/webp",
+    "bytes": 591408,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person talks over a map while a colleague takes notes."
+   },
+   {
+    "id": "picpeople20",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/latino.webp",
+    "type": "image/webp",
+    "bytes": 724540,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Three people read a leaflet together."
+   },
+   {
+    "id": "picpeople25",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/lebanese.webp",
+    "type": "image/webp",
+    "bytes": 610056,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One colleague explains a point while another listens."
+   },
+   {
+    "id": "picphoto04",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-04-2560.webp",
+    "type": "image/webp",
+    "bytes": 109284,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues write a list together at a table."
+   },
+   {
+    "id": "picphoto05b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-05-b.webp",
+    "type": "image/webp",
+    "bytes": 222764,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues sort cards into groups on a big table."
+   },
+   {
+    "id": "audl01s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/servant/slides/part-01.mp3",
+    "type": "audio/mpeg",
+    "bytes": 160128,
+    "seconds": 13.344
+   },
+   {
+    "id": "capl01s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.25,
+      "end": 4.03,
+      "text": "Imagine a colleague who tells her supervisor, again, that the"
+     },
+     {
+      "start": 4.03,
+      "end": 6.19,
+      "text": "new case notes system is hard to use with a"
+     },
+     {
+      "start": 6.19,
+      "end": 9.43,
+      "text": "screen reader. The supervisor has already helped her find workarounds"
+     },
+     {
+      "start": 9.43,
+      "end": 12.81,
+      "text": "several times. They are both tired of the same conversation."
+     }
+    ]
+   },
+   {
+    "id": "audl01s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/servant/slides/part-02.mp3",
+    "type": "audio/mpeg",
+    "bytes": 366048,
+    "seconds": 30.504
+   },
+   {
+    "id": "capl01s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.505,
+      "end": 4.005,
+      "text": "That supervisor clearly cares, and is showing up for her."
+     },
+     {
+      "start": 4.685,
+      "end": 7.345,
+      "text": "And yet something about the situation is not quite right."
+     },
+     {
+      "start": 8.065,
+      "end": 9.865,
+      "text": "What does the page mean by servant leadership?"
+     },
+     {
+      "start": 11.275,
+      "end": 14.875,
+      "text": "Servant leadership, described by Robert Greenleaf, turns the usual pyramid"
+     },
+     {
+      "start": 14.875,
+      "end": 18.235,
+      "text": "upside down. The leader's first job is to remove barriers,"
+     },
+     {
+      "start": 18.335,
+      "end": 22.035,
+      "text": "protect well being and give people the resources, clarity and"
+     },
+     {
+      "start": 22.035,
+      "end": 25.235,
+      "text": "development they need. Greenleaf's test is whether the people served"
+     },
+     {
+      "start": 25.235,
+      "end": 28.495,
+      "text": "grow healthier, wiser and more capable, and what the effect"
+     },
+     {
+      "start": 28.495,
+      "end": 30.035,
+      "text": "is on the least privileged in society."
+     }
+    ]
+   },
+   {
+    "id": "audl01s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/servant/slides/part-03.mp3",
+    "type": "audio/mpeg",
+    "bytes": 317952,
+    "seconds": 26.496
+   },
+   {
+    "id": "capl01s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.445,
+      "end": 3.085,
+      "text": "Some people hear servant leadership and think it means being"
+     },
+     {
+      "start": 3.085,
+      "end": 5.445,
+      "text": "soft, or always saying yes to the team. Is that"
+     },
+     {
+      "start": 5.445,
+      "end": 6.385,
+      "text": "a fair reading of it?"
+     },
+     {
+      "start": 6.895,
+      "end": 10.895,
+      "text": "The page says that is a common misunderstanding. Real servant"
+     },
+     {
+      "start": 10.895,
+      "end": 14.635,
+      "text": "leadership is demanding. It serves the team's growth and mission,"
+     },
+     {
+      "start": 15.055,
+      "end": 20.075,
+      "text": "not its short term comfort. Clearing obstacles, securing resources, shielding"
+     },
+     {
+      "start": 20.075,
+      "end": 24.335,
+      "text": "people from unproductive politics and having honest conversations about performance"
+     },
+     {
+      "start": 24.335,
+      "end": 25.795,
+      "text": "are all acts of service."
+     }
+    ]
+   },
+   {
+    "id": "audl01s06",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/servant/slides/part-04.mp3",
+    "type": "audio/mpeg",
+    "bytes": 340416,
+    "seconds": 28.368
+   },
+   {
+    "id": "capl01s06",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.675,
+      "end": 2.735,
+      "text": "What would I notice about a servant leader in an"
+     },
+     {
+      "start": 2.735,
+      "end": 5.675,
+      "text": "ordinary week? I imagine it shows up in a lot"
+     },
+     {
+      "start": 5.675,
+      "end": 7.075,
+      "text": "of small, practical ways."
+     },
+     {
+      "start": 7.885,
+      "end": 10.885,
+      "text": "They regularly ask, what is getting in your way, and"
+     },
+     {
+      "start": 10.885,
+      "end": 13.025,
+      "text": "what can I clear for you, and then follow through."
+     },
+     {
+      "start": 13.625,
+      "end": 16.205,
+      "text": "Credit goes to the team when things go well, and"
+     },
+     {
+      "start": 16.205,
+      "end": 18.725,
+      "text": "the leader steps forward to absorb scrutiny when they do"
+     },
+     {
+      "start": 18.725,
+      "end": 22.105,
+      "text": "not. One to one conversations cover workload, goals and well"
+     },
+     {
+      "start": 22.105,
+      "end": 24.265,
+      "text": "being, not only status updates."
+     },
+     {
+      "start": 24.405,
+      "end": 27.985,
+      "text": "They lift up emerging talent and model healthy boundaries."
+     }
+    ]
+   },
+   {
+    "id": "audl01s08",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/servant/slides/part-05.mp3",
+    "type": "audio/mpeg",
+    "bytes": 333504,
+    "seconds": 27.792
+   },
+   {
+    "id": "capl01s08",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.355,
+      "end": 4.195,
+      "text": "Where is this style most valuable? Human services seems like"
+     },
+     {
+      "start": 4.195,
+      "end": 6.515,
+      "text": "a natural fit, given how demanding the work can be."
+     },
+     {
+      "start": 7.125,
+      "end": 11.685,
+      "text": "Exactly. In high stress, people centered work, staff carry heavy"
+     },
+     {
+      "start": 11.685,
+      "end": 14.905,
+      "text": "emotional loads every day. When they know their supervisor truly"
+     },
+     {
+      "start": 14.905,
+      "end": 18.085,
+      "text": "has their back, effort rises and turnover drops. The page"
+     },
+     {
+      "start": 18.085,
+      "end": 20.705,
+      "text": "also notes it is especially effective after a hard period,"
+     },
+     {
+      "start": 20.705,
+      "end": 24.105,
+      "text": "such as budget cuts or a difficult previous leader, because"
+     },
+     {
+      "start": 24.105,
+      "end": 27.405,
+      "text": "consistent reliability rebuilds trust faster than any other style."
+     }
+    ]
+   },
+   {
+    "id": "audl01s09",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/servant/slides/part-06.mp3",
+    "type": "audio/mpeg",
+    "bytes": 331776,
+    "seconds": 27.648
+   },
+   {
+    "id": "capl01s09",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.365,
+      "end": 2.845,
+      "text": "And where does it fall short? I wonder whether caring"
+     },
+     {
+      "start": 2.845,
+      "end": 4.945,
+      "text": "this much can wear the leader down over time."
+     },
+     {
+      "start": 5.535,
+      "end": 10.295,
+      "text": "It can. Leaders who take responsibility for every person's feelings"
+     },
+     {
+      "start": 10.295,
+      "end": 14.235,
+      "text": "and every institutional failure can burn out. Servant leadership can"
+     },
+     {
+      "start": 14.235,
+      "end": 17.995,
+      "text": "also slide into avoiding conflict, so a supervisor hesitates to"
+     },
+     {
+      "start": 17.995,
+      "end": 20.975,
+      "text": "address a colleague who is not meeting expectations, and the"
+     },
+     {
+      "start": 20.975,
+      "end": 25.075,
+      "text": "extra work quietly lands on others. Empathy without clear standards"
+     },
+     {
+      "start": 25.075,
+      "end": 27.275,
+      "text": "can erode fairness across the team."
+     }
+    ]
+   },
+   {
+    "id": "audl01s10",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/servant/slides/part-07.mp3",
+    "type": "audio/mpeg",
+    "bytes": 346464,
+    "seconds": 28.872
+   },
+   {
+    "id": "capl01s10",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.355,
+      "end": 3.895,
+      "text": "The page says this style aligns strongly with equity, but"
+     },
+     {
+      "start": 3.895,
+      "end": 6.675,
+      "text": "that kindness has to be turned into something more. What"
+     },
+     {
+      "start": 6.675,
+      "end": 7.375,
+      "text": "does that mean in practice?"
+     },
+     {
+      "start": 8.245,
+      "end": 12.565,
+      "text": "The strengths are real. Servant leaders champion accommodations and assistive"
+     },
+     {
+      "start": 12.565,
+      "end": 15.525,
+      "text": "technology, and treat them as standard tools rather than favors."
+     },
+     {
+      "start": 16.305,
+      "end": 18.525,
+      "text": "Their humility makes it safer for staff to speak about"
+     },
+     {
+      "start": 18.525,
+      "end": 22.145,
+      "text": "bias or unfair workloads. And because they measure success by"
+     },
+     {
+      "start": 22.145,
+      "end": 26.185,
+      "text": "their people's growth, they make natural sponsors for underrepresented colleagues,"
+     },
+     {
+      "start": 26.505,
+      "end": 28.525,
+      "text": "crediting their ideas in rooms they are not in."
+     }
+    ]
+   },
+   {
+    "id": "audl01s11",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/servant/slides/part-08.mp3",
+    "type": "audio/mpeg",
+    "bytes": 351072,
+    "seconds": 29.256
+   },
+   {
+    "id": "capl01s11",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.325,
+      "end": 3.205,
+      "text": "And the blind spot. I think our screen reader story"
+     },
+     {
+      "start": 3.205,
+      "end": 4.545,
+      "text": "points right at it, doesn't it?"
+     },
+     {
+      "start": 5.095,
+      "end": 9.255,
+      "text": "It does. The subtle risk is soothing the symptom while"
+     },
+     {
+      "start": 9.255,
+      "end": 12.255,
+      "text": "the system stays the same. A caring supervisor can support"
+     },
+     {
+      "start": 12.255,
+      "end": 15.355,
+      "text": "someone through an unfair process without ever challenging the process"
+     },
+     {
+      "start": 15.355,
+      "end": 19.735,
+      "text": "itself. And advancing equity sometimes requires friction, such as addressing"
+     },
+     {
+      "start": 19.735,
+      "end": 21.795,
+      "text": "a colleague's exclusionary behavior directly."
+     },
+     {
+      "start": 22.335,
+      "end": 25.895,
+      "text": "A leader focused on keeping everyone comfortable may protect the"
+     },
+     {
+      "start": 25.895,
+      "end": 28.595,
+      "text": "person causing harm at the expense of the people experiencing"
+     },
+     {
+      "start": 28.595,
+      "end": 28.955,
+      "text": "it."
+     }
+    ]
+   },
+   {
+    "id": "audl02s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/servant/slides/part-09.mp3",
+    "type": "audio/mpeg",
+    "bytes": 273888,
+    "seconds": 22.824
+   },
+   {
+    "id": "capl02s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.275,
+      "end": 2.835,
+      "text": "So what should the supervisor do about the screen reader"
+     },
+     {
+      "start": 2.835,
+      "end": 5.835,
+      "text": "problem? More workarounds clearly are not the answer."
+     },
+     {
+      "start": 6.485,
+      "end": 10.125,
+      "text": "With her agreement, raise it as an accessibility issue and"
+     },
+     {
+      "start": 10.125,
+      "end": 12.965,
+      "text": "push for a fix, while continuing to support her in"
+     },
+     {
+      "start": 12.965,
+      "end": 16.805,
+      "text": "the meantime. Removing barriers means fixing systems, not only helping"
+     },
+     {
+      "start": 16.805,
+      "end": 19.865,
+      "text": "individuals. That way she is supported now, and the system"
+     },
+     {
+      "start": 19.865,
+      "end": 22.385,
+      "text": "becomes usable for everyone who meets the same barrier."
+     }
+    ]
+   },
+   {
+    "id": "audl02s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/servant/slides/part-10.mp3",
+    "type": "audio/mpeg",
+    "bytes": 330048,
+    "seconds": 27.504
+   },
+   {
+    "id": "capl02s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.395,
+      "end": 2.915,
+      "text": "What else does the page suggest for leaders who lead"
+     },
+     {
+      "start": 2.915,
+      "end": 5.755,
+      "text": "this way, and for the organizations that rely on them?"
+     },
+     {
+      "start": 6.365,
+      "end": 10.385,
+      "text": "Pair empathy with clear standards, and see accountability for exclusionary"
+     },
+     {
+      "start": 10.385,
+      "end": 12.665,
+      "text": "behavior as a form of service to the whole team."
+     },
+     {
+      "start": 13.265,
+      "end": 15.825,
+      "text": "Whenever you clear an obstacle for one person, ask how"
+     },
+     {
+      "start": 15.825,
+      "end": 18.005,
+      "text": "to fix it so the next ten people never meet"
+     },
+     {
+      "start": 18.005,
+      "end": 18.145,
+      "text": "it."
+     },
+     {
+      "start": 18.405,
+      "end": 23.345,
+      "text": "And organizations should give servant leaders backing, clear escalation paths"
+     },
+     {
+      "start": 23.345,
+      "end": 26.725,
+      "text": "and peer support, so they do not carry systemic friction"
+     },
+     {
+      "start": 26.725,
+      "end": 27.105,
+      "text": "alone."
+     }
+    ]
+   },
+   {
+    "id": "audl02s06",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/servant/slides/part-11.mp3",
+    "type": "audio/mpeg",
+    "bytes": 107136,
+    "seconds": 8.928
+   },
+   {
+    "id": "capl02s06",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.395,
+      "end": 3.415,
+      "text": "Here is a question to carry with you. Which barriers"
+     },
+     {
+      "start": 3.415,
+      "end": 6.355,
+      "text": "are you helping people work around that you could help"
+     },
+     {
+      "start": 6.355,
+      "end": 8.115,
+      "text": "remove? Thank you for listening."
+     }
+    ]
+   },
+   {
+    "id": "guidewordfiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.docx",
+    "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "bytes": 84422,
+    "title": "Leadership styles guide"
+   },
+   {
+    "id": "guidepdffiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.pdf",
+    "type": "application/pdf",
+    "bytes": 568146,
+    "title": "Leadership styles guide"
+   }
+  ]
+ }
+}
