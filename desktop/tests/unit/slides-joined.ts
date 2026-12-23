@@ -18,16 +18,20 @@ export function joined(root: string, options: { windows?: Partial<Windows>; fs?:
   const usual = options.usual ?? root;
   let place = { path: root, usual: root === usual }, last = options.last, closed = 0, held = 0;
   const shown: string[] = [], asked: string[] = [];
-  const answers: { save?: string; folder?: string; open?: string } = {};
+  const answers: { save?: string; folder?: string; open?: string; courseFile?: string } = {};
   const windows: Windows = {
     save: async name => { asked.push(`save ${name}`); return answers.save; },
     folder: async title => { asked.push(`folder ${title}`); return answers.folder; },
     open: async kinds => { asked.push(`open ${kinds.join(" ")}`); return answers.open; },
+    courseFile: async () => { asked.push("open a course file"); return answers.courseFile; },
     show: async folder => { shown.push(folder); },
     ...options.windows,
   };
+  /** Course files chosen from the menu, by the word the page is told: each is handed over once, as the program does it. */
+  const chosen = new Map<string, { path: string; name: string }>();
   const deps: Deps = {
     windows, fs: options.fs, limits: options.limits,
+    chosen: token => { const found = chosen.get(token); chosen.delete(token); return found; },
     place: () => place,
     setPlace: async path => { place = { path, usual: path === usual }; },
     usualPath: () => usual,
@@ -47,9 +51,8 @@ export function joined(root: string, options: { windows?: Partial<Windows>; fs?:
     // Electron hands the page an error's words with the call's name in front of them.
     catch (error) { throw new Error(`Error invoking remote method '${CHANNEL}:${name}': ${error instanceof Error ? `${error.name === "Refused" ? "Refused" : "Error"}: ${error.message}` : String(error)}`); }
   };
-  const chosen = new Map<string, { path: string; name: string }>();
   /** Reads an address of the program as the page does: the whole answer, whatever its status. */
-  const ask = (address: string, headers: Record<string, string> = {}) => respond(new Request(`${ORIGIN}${address}`, { headers }), { app: options.app ?? join(root, "no-program-files"), kept: main.kept, chosen: token => { const found = chosen.get(token); chosen.delete(token); return found; } });
+  const ask = (address: string, headers: Record<string, string> = {}) => respond(new Request(`${ORIGIN}${address}`, { headers }), { app: options.app ?? join(root, "no-program-files"), kept: main.kept });
   return {
     main, page: page as unknown as PageBridge, ask, answers, asked, shown, chosen,
     place: () => place, last: () => last, closed: () => closed, held: () => held,

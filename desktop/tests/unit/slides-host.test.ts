@@ -1,10 +1,13 @@
+import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { crc32, deflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { createSaver, type SaveView } from "@/components/slide-builder/saver";
 import { WORDS } from "@/lib/slides/builder-words";
 import { fileText, newCourse, openCourse, toFile } from "@/lib/slides/draft";
 import type { OpenWork, SlideStore } from "@/lib/slides/host";
+import { courseFile } from "@/lib/slides/publish";
 import type { SlideCourse } from "@/lib/slides/schema";
 import { isSlideFrame } from "../../slides/main/slide-pages";
 import { pieces, said, slideDesktopHost, type DesktopBridge, type DesktopOptions, type NotKept } from "../../slides/renderer/slide-host";
@@ -456,7 +459,7 @@ describe("Adding a file of the person's own", () => {
     // A file of the program itself, by its own address.
     expect(store.media.address("/slide-player/poster.png")).toBe("/slide-player/poster.png");
     // Nothing else is ever loaded: not another computer, not a script, not a place on the disk, not another course's folder.
-    for (const src of ["https://example.com/a.png", "http://example.com/a.png", "//example.com/a.png", "/\\example.com/a.png", "\\\\server\\share\\a.png", "javascript:alert(1)", "data:text/html,<p>", "file:///C:/Users/a.png", "C:\\Users\\a.png", "bucket:../../a.png", `bucket:${name}/../x`, "bucket:", "", "a.png", "/a/../../b.png", "/a\\b.png", "/slide-kept/../x", `/slide-kept/bcde2345fg/${name}`, "/chosen/0123456789abcdef0123456789abcdef"]) {
+    for (const src of ["https://example.com/a.png", "http://example.com/a.png", "//example.com/a.png", "/\\example.com/a.png", "\\\\server\\share\\a.png", "javascript:alert(1)", "data:text/html,<p>", "file:///C:/Users/a.png", "C:\\Users\\a.png", "bucket:../../a.png", `bucket:${name}/../x`, "bucket:", "", "a.png", "/a/../../b.png", "/a\\b.png", "/slide-kept/../x", `/slide-kept/bcde2345fg/${name}`]) {
       expect(store.media.address(src), src).toBe("data:,");
     }
     expect(names()).toEqual([]);
@@ -660,11 +663,43 @@ describe("Opening a course file", () => {
     }
   });
 
-  it("where the main process cannot open one yet, says so", async () => {
-    const { page } = program(), host = slideDesktopHost(page);
-    if ("slideOpenFile" in page) return;
-    expect(await host.courses.openFile!()).toEqual({ ok: false, problems: ["Slide Builder cannot open a course file yet."] });
-    expect(await host.openCourseFile("0123456789abcdef0123456789abcdef")).toEqual({ ok: false, problems: ["Slide Builder cannot open a course file yet."] });
+  it("joined to the main process, a course file is a new course with its pictures, from the button and from the menu", async () => {
+    const { page, place, answers, asked, chosen, ask } = program(), host = slideDesktopHost(page);
+    const picture = png(640, 480), src = `bucket:${createHash("sha256").update(picture).digest("hex")}.png`;
+    const sent = made("Sent by a colleague", course => { course.media.push({ id: "mpicture01", kind: "picture", src, type: "image/png", bytes: picture.length, width: 640, height: 480, alt: "A plain picture." }); });
+    const zipped = await courseFile({ file: toFile(sent.course), read: async () => picture, applicationFiles: [], zip: { deflate: async data => deflateRawSync(data), crc32: data => crc32(data) } });
+    if (!zipped.ok) throw new Error(zipped.problems.join(" "));
+    const parts: Uint8Array[] = [];
+    for await (const part of zipped.file.data()) parts.push(part.slice());
+    const path = answers.courseFile = join(place, "sent.slide-course.zip");
+    writeFileSync(path, Buffer.concat(parts));
+    const byButton = await host.courses.openFile!();
+    expect(byButton).toMatchObject({ ok: true, course: { id: sent.id, title: "Sent by a colleague" } });
+    expect(byButton.ok && byButton.notes).toBeUndefined();
+    expect(asked).toEqual(["open a course file"]);
+    const opened = await host.open(sent.id);
+    if (!opened.ok) throw new Error(opened.problems.join(" "));
+    const shown = await ask(opened.store.media.address(src));
+    expect([shown.status, new Uint8Array(await shown.arrayBuffer())]).toEqual([200, picture]);
+    // The same file again, from the menu: a second course, and no window. Its word is good once.
+    const token = "0123456789abcdef0123456789abcdef";
+    chosen.set(token, { path, name: "sent.slide-course.zip" });
+    const byMenu = await host.openCourseFile(token);
+    expect(byMenu).toMatchObject({ ok: true, course: { title: "Sent by a colleague" } });
+    expect(byMenu.ok && byMenu.course.id).not.toBe(sent.id);
+    expect(await host.openCourseFile(token)).toMatchObject({ ok: false, problems: [expect.stringContaining("Choose it again")] });
+    expect(asked).toEqual(["open a course file"]);
+    const list = await host.courses.list();
+    expect(list.ok && list.courses).toHaveLength(2);
+    // A course's words alone open too, and what did not come with them is said. A file that is no course is refused.
+    answers.courseFile = join(place, "words.slides.json");
+    writeFileSync(answers.courseFile, sent.text);
+    const bare = await host.courses.openFile!();
+    expect(bare.ok && bare.notes).toEqual([expect.stringMatching(/^One file this course uses did not come with it/)]);
+    writeFileSync(answers.courseFile, "{ not a course");
+    expect(await host.courses.openFile!()).toMatchObject({ ok: false, problems: [expect.stringMatching(/^This course file cannot be opened\./)] });
+    answers.courseFile = undefined;
+    expect(await host.courses.openFile!()).toEqual({ ok: false, canceled: true });
   });
 });
 

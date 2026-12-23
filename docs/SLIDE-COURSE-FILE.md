@@ -144,6 +144,22 @@ not the text the file held. Each file is checked again every time it is read aft
 has changed. A `ByteSource` that fails gives a refusal; one that never answers is not timed out here, so whoever gives
 the source decides how long to wait.
 
+### A course on its own
+
+`openCourseText(source, { applicationFiles, limits })` opens the course without a zip around it: the text of
+`course.slides.json`, which the slide builder also saves as `<short name>.slides.json`. The course is held to the same
+rules, in the same sentences, with one difference: a file it names need not be there, as such a file holds only the
+words and the layout. The answer lists each file the course names that is not in `applicationFiles` (`missing`), so
+that whoever opens it can say so. An added file is named by its bytes, so once the same file is added to the course
+again it is the one the course already names. A path that is not plain is still refused.
+
+### In Slide Builder
+
+`desktop/slides/main/course-file.ts` opens a course file of either kind and adds it to the courses folder as a new
+course: under its own id when no course there has it, listed or deleted, and under a new one otherwise. The file is
+read in the main process. The files it holds are written first and the course last, so a stop part-way never leaves a
+course without its files. A course may name the player's own kit files (`SLIDE_KIT`) and no other path.
+
 ## The zip reader's limits
 
 `openZip` opens the plain kind of zip that `zip.ts` writes and refuses everything else before a single file is

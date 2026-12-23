@@ -18,7 +18,7 @@ import { newId } from "@/lib/slides/ids";
 import { importChecked, isScriptLesson, type ScriptLesson } from "@/lib/slides/import-script";
 import { SLIDE_PAGES } from "@/lib/slides/preview";
 import type { MediaItem, SlideCourse } from "@/lib/slides/schema";
-import { CHUNK, SLIDE_CHOSEN, SLIDE_KEPT, slideFileOf, slideKeptAddress, type Granted, type PageBridge, type SlideListed, type SlidePublishedVersion } from "../shared/bridge";
+import { CHUNK, SLIDE_KEPT, slideFileOf, slideKeptAddress, type Granted, type PageBridge, type SlideListed, type SlidePublishedVersion } from "../shared/bridge";
 
 /** The program's name, where the builder's screens say what they are. */
 const PRODUCT = "Slide Builder";
@@ -26,13 +26,12 @@ const PRODUCT = "Slide Builder";
 const COULD_NOT = "Slide Builder could not finish that. Try again.";
 const GONE = "This course is not kept here any more.";
 const CANNOT_PUBLISH = "Slide Builder cannot publish a course yet.";
-const CANNOT_OPEN_FILE = "Slide Builder cannot open a course file yet.";
 /** The address of a file that is not this program's to load: an empty one, so the page shows the file as missing. */
 const NOWHERE = "data:,";
 /** How many ids are tried for a new course before it is given up on. */
 const TRIES = 5;
 
-/** Publishing a course, saving a version's package and opening a course file: calls of the bridge the page asks for only where they are there. */
+/** Publishing a course, and saving a version's package or the course itself as a file: calls of the bridge the page asks for only where they are there. */
 export type LaterCalls = {
   /** Publishes the course as it is kept, when that is still the course `since` stands for. */
   slidePublishNow(id: string, since: string): Promise<
@@ -45,8 +44,6 @@ export type LaterCalls = {
     | { published: false; stage: string; problems: string[] }>;
   /** Makes a version's package and writes it where the person chooses. */
   slideSavePackage(id: string, number: number, kind: PackageKind): Promise<{ saved: true } | { saved: false; why: "canceled" } | { saved: false; why: "failed"; problem: string }>;
-  /** Opens a course file as a new course: the one the person chose from the menu, by its token, or one they choose now. */
-  slideOpenFile(token?: string): Promise<{ opened: true; course: SlideListed; notes: string[] } | { opened: false; why: "canceled" } | { opened: false; why: "refused"; problem: string }>;
   /** Saves the course as it is kept, with its files, as a course file where the person chooses. */
   slideSaveCourseFile(id: string, since: string): Promise<{ saved: true } | { saved: false; why: "canceled" } | { saved: false; why: "failed"; problem: string }>;
 };
@@ -240,7 +237,6 @@ export function slideDesktopHost(bridge: DesktopBridge, options: DesktopOptions 
   };
 
   const openFile = async (token?: string): Promise<FileOpened> => {
-    if (!("slideOpenFile" in bridge) || !bridge.slideOpenFile) return { ok: false, problems: [CANNOT_OPEN_FILE] };
     try {
       const answer: unknown = await (token === undefined ? bridge.slideOpenFile() : bridge.slideOpenFile(token));
       if (isObject(answer) && answer.opened === true) {
@@ -282,7 +278,7 @@ export function slideDesktopHost(bridge: DesktopBridge, options: DesktopOptions 
       const file = slideFileOf(src);
       if (file) return slideKeptAddress(id, file);
       // Files kept with a course have only the address above, so a course cannot name another course's.
-      return OWN_FILE.test(src) && !src.startsWith(SLIDE_KEPT) && !src.startsWith(SLIDE_CHOSEN) ? src : NOWHERE;
+      return OWN_FILE.test(src) && !src.startsWith(SLIDE_KEPT) ? src : NOWHERE;
     },
     adding,
     async add(file, wanted): Promise<Added> {

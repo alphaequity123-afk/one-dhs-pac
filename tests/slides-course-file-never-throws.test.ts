@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
 import { COURSE_ENTRY } from "../lib/slides/course-file";
 import { fileText } from "../lib/slides/draft";
-import { openCourseFile } from "../lib/slides/open-course-file";
+import { openCourseFile, openCourseText } from "../lib/slides/open-course-file";
 import { NODE_UNZIP } from "../scripts/courses/package/node-tools";
 import { fromBytes } from "../scripts/courses/package/unzip";
 import { cleanCourse } from "./fixtures/slides/check-courses";
@@ -26,7 +26,7 @@ vi.mock("../lib/slides/migrate", async original => {
 describe("a course file whose course makes the check itself fail", () => {
   const course = cleanCourse();
   const known = course.media.flatMap(item => item.src?.startsWith("/") ? [item.src] : []);
-  const zip = rawZip([{ name: COURSE_ENTRY, data: words(fileText(course)), method: 8 }]);
+  const text = words(fileText(course)), zip = rawZip([{ name: COURSE_ENTRY, data: text, method: 8 }]);
   const opening = () => openCourseFile(fromBytes(zip), NODE_UNZIP, { applicationFiles: known });
 
   it("opens when nothing fails", async () => {
@@ -37,8 +37,9 @@ describe("a course file whose course makes the check itself fail", () => {
   it.each(["check", "upgrade"] as const)("is refused in a sentence, not thrown, when the %s stops with an error", async step => {
     failing[step] = true;
     try {
-      const opened = await opening();
+      const opened = await opening(), alone = await openCourseText(fromBytes(text), { applicationFiles: known });
       expect(opened).toEqual({ ok: false, reason: "course-format", problem: "This course file cannot be opened. Its course could not be checked against the slide course format.", details: [] });
+      expect(alone).toEqual(opened);
     } finally {
       failing[step] = false;
     }

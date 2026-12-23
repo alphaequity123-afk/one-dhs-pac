@@ -47,7 +47,7 @@ run({
   events: EVENTS,
   bridge: deps => bridge({
     ...deps,
-    windows: { ...deps.windows, open: kinds => deps.windows.open(kinds.length === 1 && kinds[0] === "captions" ? "Choose a captions file" : "Choose a file to add", offeredFor(kinds)) },
+    windows: { ...deps.windows, open: kinds => deps.windows.open(kinds.length === 1 && kinds[0] === "captions" ? "Choose a captions file" : "Choose a file to add", offeredFor(kinds)), courseFile: () => deps.windows.open("Open a course file", COURSE_FILES) },
     // Course Builder's files are never Slide Builder's to keep courses among. Where they are is looked up each time
     // it matters, since that program's folder can be moved while this one is open. A check of itself keeps to the
     // check's own folder and asks nothing about the person's own.

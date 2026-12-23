@@ -12,7 +12,7 @@ import { crc32, deflateRawSync } from "node:zlib";
 import { afterAll, describe, expect, it } from "vitest";
 import { COURSE_ENTRY, COURSE_ROOM, courseFileName, courseFileSources, ownFiles, tidy } from "../lib/slides/course-file";
 import { fileText, toFile } from "../lib/slides/draft";
-import { COURSE_FILE_LIMITS, openCourseFile, type CourseFileLimits } from "../lib/slides/open-course-file";
+import { COURSE_FILE_LIMITS, openCourseFile, openCourseText, type CourseFileLimits } from "../lib/slides/open-course-file";
 import { courseFile, FILE_USES, publishSlideCourse, type PackageFile, type ReadFile } from "../lib/slides/publish";
 import type { MediaItem, SlideCourse } from "../lib/slides/schema";
 import { exportSlides } from "../scripts/courses/export";
@@ -672,5 +672,75 @@ describe("a course file made to be slow, large or sly", () => {
       expect(opened.reason, String(failAt)).toBe("read");
       expect(opened.problem).toBe("This course file cannot be opened. It could not be read from where it is kept. Try again, or copy the file to this computer first.");
     }
+  });
+});
+
+describe("a course on its own, as text (.slides.json)", () => {
+  /** Opens a course's text as an application that has the example course's own files would. */
+  const openText = (text: string | Uint8Array | ByteSource, applicationFiles: Iterable<string> = KNOWN, limits: Partial<CourseFileLimits> = {}) =>
+    openCourseText(typeof text === "string" ? fromBytes(words(text)) : text instanceof Uint8Array ? fromBytes(text) : text, { applicationFiles, limits });
+  async function turnedDown(text: string | Uint8Array | ByteSource, limits: Partial<CourseFileLimits> = {}) {
+    const opened = await openText(text, KNOWN, limits);
+    if (opened.ok) throw new Error("The course was opened, and should not have been.");
+    plain(opened.problem);
+    expect(opened.problem.startsWith("This course file cannot be opened. "), opened.problem).toBe(true);
+    return opened;
+  }
+
+  it("opens as the course it is, and says which files it names that are not with it", async () => {
+    const { course, own } = ownCourse();
+    const opened = await openText(fileText(course));
+    if (!opened.ok) throw new Error(opened.problem);
+    expect(opened.text).toBe(fileText(course));
+    expect(opened.file).toEqual(JSON.parse(fileText(course)));
+    expect(opened.upgradedFrom).toBeUndefined();
+    // Each added file once, in the order the course first names them. The application's own files are not missing.
+    expect(opened.missing).toEqual([...own.keys()]);
+    const whole = await openText(fileText(cleanCourse()));
+    expect(whole.ok && whole.missing).toEqual([]);
+    // A plain path the application does not have is missing too: nothing is read by it, and the file can be added again.
+    const none = await openText(fileText(cleanCourse()), []);
+    expect(none.ok && none.missing).toEqual(["/images/leading-others/guides/5.webp", "/audio/organizational-culture/c1.mp3"]);
+    // Saved by a program that puts a mark in front of its text, it is the same course.
+    const marked = await openText(new Uint8Array([0xef, 0xbb, 0xbf, ...words(fileText(course))]));
+    expect(marked.ok && marked.text).toBe(fileText(course));
+  });
+
+  it("is refused by the same rules, in the same sentences, as the course in a course file", async () => {
+    const { course } = ownCourse();
+    const cases: [string, string | Uint8Array][] = [
+      ["course-text", new Uint8Array([0x7b, 0xff, 0xfe, 0xc0, 0x7d])], ["course-text", ""], ["course-text", "{ format: slide-course"],
+      ["course-format", JSON.stringify({ format: "course", version: 2, course: {} })], ["course-format", JSON.stringify(["a", "list"])], ["course-format", JSON.stringify({ format: "slide-course", version: 9, course })],
+      ["course-format", changedText(file => { file.course.onload = "alert(1)"; file.course.sections[0].slides[1].title = ""; })],
+      ["course-shape", changedText(file => { file.course.sections[0].slides[0].narration!.script = "1. ".repeat(100_000); })],
+      ["kind", changedText(file => { file.course.media.push({ id: "mownvid001", kind: "video", src: `bucket:${"a".repeat(64)}.mp4`, type: "video/mp4", bytes: 6, transcript: ["Words."] }); })],
+    ];
+    for (const [reason, text] of cases) {
+      const opened = await turnedDown(text), zipped = await refused(byHand(text, entries(), typeof text === "string" ? packedLoosely(text) : {}));
+      expect(opened.reason).toBe(reason);
+      expect({ problem: opened.problem, details: opened.details }).toEqual({ problem: zipped.problem, details: zipped.details });
+    }
+  });
+
+  it("is refused when it names a path that is not plain, whatever the application has", async () => {
+    for (const src of ["/../package.json", "/..\\..\\Windows\\win.ini", "/C:/Windows/win.ini", "/%2e%2e/secret.html", "/a//b.pdf", "/a/.hidden", "/nul", "/a/b.pdf?x=1"]) {
+      const text = changedText(file => { file.course.media.push({ id: "mtravers01", kind: "document", src, type: "application/pdf", bytes: 10, title: "A sheet" }); });
+      const opened = await openText(text, [...KNOWN, src]);
+      if (opened.ok) throw new Error(`${src} was taken`);
+      expect(opened.reason, src).toBe("path");
+      expect(opened.problem, src).toBe("This course file cannot be opened. Its course names a file that is not one of this application's own files and is not in the course file:");
+      expect(opened.details).toHaveLength(1);
+    }
+  });
+
+  it("is refused when it is larger than a course can be, before any of it is read, and when it cannot be read", async () => {
+    let reads = 0;
+    const large = await turnedDown({ size: 9 * 1024 * 1024, read: () => { reads++; return new Uint8Array(); } });
+    expect(large.reason).toBe("course-size");
+    expect(large.problem).toBe("This course file cannot be opened. Its course is 9 MB. The most a course can be is 8 MB.");
+    expect(reads).toBe(0);
+    const failing = await turnedDown({ size: 100, read: () => { throw new Error("EIO: i/o error, read C:\\Users\\someone\\course.slides.json"); } });
+    expect(failing.reason).toBe("read");
+    expect(failing.problem).toBe("This course file cannot be opened. It could not be read from where it is kept. Try again, or copy the file to this computer first.");
   });
 });
