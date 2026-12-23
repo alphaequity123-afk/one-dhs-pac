@@ -11,7 +11,7 @@ concurrency:
   group: slide-builder-on-windows
   cancel-in-progress: true
 env:
-  SOURCE: 366b19fb48d1cd9629eb859f4c805a56d4bd0c16
+  SOURCE: 6d8e0dcc5d7f1cd46abcb2e21420ec33e01d6559
 jobs:
   install:
     name: Install, open, update, remove
@@ -88,6 +88,14 @@ jobs:
           for scale in 1 1.5 2.25; do echo "==== the engine told to draw at $scale"; size "$scale" --force-device-scale-factor=$scale; done
           powershell -NoProfile -Command "New-Item -Force 'HKCU:\Software\Microsoft\Accessibility' | Out-Null; Set-ItemProperty 'HKCU:\Software\Microsoft\Accessibility' TextScaleFactor 150 -Type DWord"
           echo "==== the computer set to larger text"; size text
+      - name: The two programs, opened five times with nothing changed
+        if: matrix.part == 'window'
+        working-directory: source
+        run: |
+          export DESKTOP="$(pwd -W)/desktop"
+          node desktop/scripts/run.mjs build slide-builder > "$RUNNER_TEMP/build.txt" 2>&1 || { tail -20 "$RUNNER_TEMP/build.txt"; exit 1; }
+          node desktop/scripts/run.mjs build course-builder > "$RUNNER_TEMP/build.txt" 2>&1 || { tail -20 "$RUNNER_TEMP/build.txt"; exit 1; }
+          for program in slides/dist dist; do for scale in 1 1.5 2.25; do echo "==== $program at $scale"; node ../check/grow.ts $scale $program; done; done
       - name: Course Builder's end-to-end run
         if: matrix.part == 'course-journey'
         working-directory: source
