@@ -50,9 +50,9 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 476,
+         "y": 460,
          "w": 1120,
-         "h": 110
+         "h": 146
         },
         "role": "title"
        },
@@ -62,7 +62,7 @@
         "name": "Course line",
         "box": {
          "x": 80,
-         "y": 600,
+         "y": 616,
          "w": 1120,
          "h": 46
         },
@@ -111,10 +111,10 @@
         "id": "l01s02b002",
         "name": "Open Origins, geography and the camps",
         "box": {
-         "x": 80,
-         "y": 160,
-         "w": 548,
-         "h": 83
+         "x": 64,
+         "y": 174,
+         "w": 560,
+         "h": 84
         },
         "label": "Origins, geography and the camps",
         "style": "primary",
@@ -134,10 +134,10 @@
         "id": "l01s02b003",
         "name": "Open Family, Minnesota history and core concepts",
         "box": {
-         "x": 652,
-         "y": 160,
-         "w": 548,
-         "h": 83
+         "x": 656,
+         "y": 174,
+         "w": 560,
+         "h": 84
         },
         "label": "Family, Minnesota history and core concepts",
         "style": "primary",
@@ -157,10 +157,10 @@
         "id": "l01s02b004",
         "name": "Open Religion, greetings, names and dates",
         "box": {
-         "x": 80,
-         "y": 267,
-         "w": 548,
-         "h": 83
+         "x": 64,
+         "y": 274,
+         "w": 560,
+         "h": 84
         },
         "label": "Religion, greetings, names and dates",
         "style": "primary",
@@ -180,10 +180,10 @@
         "id": "l01s02b005",
         "name": "Open Education, etiquette and communication",
         "box": {
-         "x": 652,
-         "y": 267,
-         "w": 548,
-         "h": 83
+         "x": 656,
+         "y": 274,
+         "w": 560,
+         "h": 84
         },
         "label": "Education, etiquette and communication",
         "style": "primary",
@@ -203,10 +203,10 @@
         "id": "l01s02b006",
         "name": "Open Health, LGBTQ, hair, dress and body",
         "box": {
-         "x": 80,
+         "x": 64,
          "y": 374,
-         "w": 548,
-         "h": 83
+         "w": 560,
+         "h": 84
         },
         "label": "Health, LGBTQ, hair, dress and body",
         "style": "primary",
@@ -226,10 +226,10 @@
         "id": "l01s02b007",
         "name": "Open Music, sports, literature and art",
         "box": {
-         "x": 652,
+         "x": 656,
          "y": 374,
-         "w": 548,
-         "h": 83
+         "w": 560,
+         "h": 84
         },
         "label": "Music, sports, literature and art",
         "style": "primary",
@@ -249,10 +249,10 @@
         "id": "l01s02b008",
         "name": "Open Conflict, work and encounters",
         "box": {
-         "x": 80,
-         "y": 481,
-         "w": 548,
-         "h": 83
+         "x": 64,
+         "y": 474,
+         "w": 560,
+         "h": 84
         },
         "label": "Conflict, work and encounters",
         "style": "primary",
@@ -272,10 +272,10 @@
         "id": "l01s02b009",
         "name": "Open Counts, doors and sources",
         "box": {
-         "x": 652,
-         "y": 481,
-         "w": 548,
-         "h": 83
+         "x": 656,
+         "y": 474,
+         "w": 560,
+         "h": 84
         },
         "label": "Counts, doors and sources",
         "style": "primary",
@@ -295,10 +295,10 @@
         "id": "l01s02b010",
         "name": "Open How it hits DHS gates",
         "box": {
-         "x": 80,
-         "y": 588,
-         "w": 548,
-         "h": 83
+         "x": 64,
+         "y": 574,
+         "w": 560,
+         "h": 84
         },
         "label": "How it hits DHS gates",
         "style": "primary",
@@ -763,47 +763,31 @@
       "id": "l02s03sl",
       "number": 8,
       "title": "Who this is",
-      "design": "title-and-text",
-      "background": "white",
+      "design": "statement",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
         "id": "l02s03x001",
         "name": "Title",
         "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
+         "x": 80,
+         "y": 72,
+         "w": 1120,
+         "h": 96
         },
         "role": "title"
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l02s03x002",
-        "name": "Band 1",
+        "name": "Statement",
         "box": {
-         "x": 0,
-         "y": 112,
-         "w": 1280,
-         "h": 304
+         "x": 80,
+         "y": 444,
+         "w": 1120,
+         "h": 224
         },
-        "shape": "rectangle",
-        "fill": "navy",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l02s03x003",
-        "name": "Words 1",
-        "box": {
-         "x": 48,
-         "y": 171,
-         "w": 1160,
-         "h": 187
-        },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -816,47 +800,7 @@
          }
         ],
         "role": "body",
-        "size": 56
-       },
-       {
-        "kind": "shape",
-        "id": "l02s03x004",
-        "name": "Band 2",
-        "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l02s03x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 475,
-         "w": 1184,
-         "h": 187
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "It does not describe the person in front of you.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 56
+        "size": 96
        }
       ],
       "panels": [],
@@ -6731,82 +6675,44 @@
       "id": "l08s05sl",
       "number": 78,
       "title": "Work",
-      "design": "words-on-navy",
-      "background": "light",
+      "design": "statement",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
         "id": "l08s05x001",
         "name": "Title",
         "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
+         "x": 80,
+         "y": 72,
+         "w": 1120,
+         "h": 96
         },
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l08s05x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 704,
-         "h": 608
-        },
-        "media": "picphoto12b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "72% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l08s05x003",
-        "name": "Field",
-        "box": {
-         "x": 704,
-         "y": 112,
-         "w": 576,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l08s05x004",
-        "name": "Words",
+        "id": "l08s05x002",
+        "name": "Statement",
         "box": {
-         "x": 760,
-         "y": 136,
-         "w": 440,
-         "h": 560
+         "x": 80,
+         "y": 340,
+         "w": 1120,
+         "h": 328
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Take time to introduce yourself and explain the plan."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "The first visit may not be the decision, and any required notice still goes out."
+            "text": "Take time to introduce yourself and explain the plan.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 44,
-        "ruled": true
+        "size": 96
        }
       ],
       "panels": [],

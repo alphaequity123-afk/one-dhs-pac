@@ -39,6 +39,8 @@ async function walk(name, viewport, each) {
   for (const [n, slide] of slides.entries()) {
     await page.waitForFunction(title => document.activeElement?.id === "slide-title" && document.activeElement.textContent.trim().replace(/\s+/g, " ") === title.replace(/\s+/g, " "), slide.title).catch(() => found.push(`${name}: slide ${n + 1} "${slide.title}" does not open with the focus on its title`));
     await page.waitForFunction(() => [...document.images].every(image => image.complete), null, { timeout: 8000 }).catch(() => found.push(`${name}: slide ${n + 1}: a picture did not load`));
+    // Loaded is not yet drawn: a large picture is decoded first, and a slide without it would look empty on the sheet.
+    await page.evaluate(async () => { await Promise.all([...document.images].map(image => image.decode().catch(() => {}))); await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))); });
     for (const problem of await page.evaluate(() => {
       const out = [];
       if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`the page slides sideways (${document.documentElement.scrollWidth} in ${innerWidth})`);
@@ -52,6 +54,10 @@ async function walk(name, viewport, each) {
         while (walker.nextNode()) {
           const parent = walker.currentNode.parentElement;
           if (!walker.currentNode.data.trim() || !parent.checkVisibility({ visibilityProperty: true, opacityProperty: true }) || parent.closest(".visually-hidden,.sr-only,.vh")) continue;
+          // Words in a list that scrolls inside its box are reached by scrolling it.
+          let scrolls = false;
+          for (let up = parent; up && up !== box.parentElement; up = up.parentElement) if (/auto|scroll/.test(getComputedStyle(up).overflowY) && up.scrollHeight > up.clientHeight) scrolls = true;
+          if (scrolls) continue;
           range.selectNodeContents(walker.currentNode);
           for (const line of range.getClientRects()) if (line.width > 1) past = Math.max(past, line.bottom - place.bottom, line.right - place.right, place.left - line.left);
         }

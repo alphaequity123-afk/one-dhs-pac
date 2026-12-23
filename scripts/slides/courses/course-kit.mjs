@@ -60,9 +60,11 @@ const LEANS = /^(It|They|This|That|These|Those|He|She|His|Her|Its|Their|But|And|
 export function picks(text, { most = 1, room = 26 } = {}) {
   const all = sentences(text).map((words, i) => ({ words, i, n: wordCount(words) }));
   const rank = s => (s.n > 22 ? -(s.n - 22) * 3 : 0) + (s.n < 4 ? -6 : 0) + (LEANS.test(s.words) ? -7 : 0) + (s.i === 0 ? 6 : 0) + (/\d/.test(s.words) ? 2 : 0) + (/\?$/.test(s.words) ? 2 : 0) + (s.n >= 6 && s.n <= 16 ? 4 : 0);
+  // A sentence that leans on another is only shown where the paragraph has no other kind.
+  const alone = all.filter(s => !LEANS.test(s.words) && s.n >= 4 && s.n <= 34), from = alone.length ? alone : all;
   const chosen = [];
   let used = 0;
-  for (const s of [...all].sort((a, b) => rank(b) - rank(a) || a.i - b.i)) {
+  for (const s of [...from].sort((a, b) => rank(b) - rank(a) || a.i - b.i)) {
     if (chosen.length === most) break;
     if (chosen.length && used + s.n > room) continue;
     chosen.push(s);
@@ -98,9 +100,11 @@ export class SlideCourse {
   cover(say, line, label, pictures, voice) {
     this.slide(this.title, say, (d, s, p) => {
       Object.assign(d, { design: "title", background: "navy" });
-      c.photo(d, box(0, 0, 1280, 440), p, { alt: p.opens ?? altFor(p, 1280, 440), name: "Cover picture" });
-      d.title(box(X, 476, W, 110));
-      d.words("Course line", { x: X, y: 600, w: W, h: 96 }, set(line), { on: "navy", ladder: [32, 30, 28, 26, 24], role: "subtitle" });
+      // A long title takes two lines: the picture gives it the room.
+      const h = textWidth(set(this.title), 64, 700) > W ? 384 : 440;
+      c.photo(d, box(0, 0, 1280, h), p, { alt: p.opens ?? altFor(p, 1280, h), name: "Cover picture" });
+      d.title(box(X, h + 20, W, 586 - h));
+      d.words("Course line", { x: X, y: 616, w: W, h: 88 }, set(line), { on: "navy", ladder: [32, 30, 28, 26, 24], role: "subtitle" });
       void label;
     }, { pictures: pictures.map(entry => (typeof entry === "string" ? pic(entry)[0] : entry)), voice });
   }
@@ -122,7 +126,10 @@ export class SlideCourse {
     this.slide(title, say, [[44, 40, 36, 34, 32, 30, 28]].flatMap(ladder => [576, 720].map(w => (d, s, p) => c.besidePhoto(d, s, p, set(lines), { w, ladder, alt: altFor(p, 1280 - w, 608) }))), { pictures: this.photos(pictures), voice });
   }
   statement(title, say, lines) {
-    this.slide(title, say, (d, s) => c.statement(d, { ...s, on_screen: set(lines) }, { sizes: [112, 104, 96, 88, 80, 72, 64, 56, 52, 48, 44] }));
+    const big = (d, s) => c.statement(d, { ...s, on_screen: set(lines) }, { sizes: [112, 104, 96, 88, 80, 72, 64, 56, 52, 48, 44] });
+    const bands = (d, s) => c.bands(d, set(lines), c.open(d, s), { ladder: [64, 60, 56, 52, 48, 44, 40, 38, 36, 34, 32, 30, 28] });
+    // Beside large words the title has one line. A longer title stands in its bar.
+    this.slide(title, say, textWidth(set(title), 48, 700) > W ? [bands, big] : [big, bands]);
   }
   quiz(title, say, prompt, options) {
     const best = options.findIndex(option => option.fits) + 1;
@@ -133,6 +140,7 @@ export class SlideCourse {
     this.slide(title, say, [
       (d, s) => c.stacked(d, rows.map(([head, words], i) => ({ fill: FILLS[i % 4], head: set(head), words: set(words) })), c.open(d, s), { ladder: [40, 38, 36, 34, 32, 30, 28] }),
       (d, s) => c.stacked(d, rows.map(([head, words], i) => ({ fill: FILLS[i % 4], head: set(head), words: set(words) })), c.open(d, s), { headW: 280, headSizes: [36, 34, 32, 30, 28], gap: 40, ladder: [32, 30, 28, 26, 24] }),
+      (d, s) => c.stacked(d, rows.map(([head, words], i) => ({ fill: FILLS[i % 4], head: set(head), words: set(words) })), c.open(d, s), { headW: 240, headSizes: [28, 26, 24], gap: 32, ladder: [26, 24] }),
     ]);
   }
   /** Whole points, up to four to a slide, one above the other. */
@@ -205,7 +213,14 @@ export class SlideCourse {
     }
   }
   menu(title, say, buttons, lead, { extra } = {}) {
-    this.slide(title, say, (d, s) => c.menu(d, s, buttons.map(b => set(b[0])), buttons.map(b => b[1]), { cols: buttons.length + (lead ? 1 : 0) > 3 ? 2 : 1, ...(lead ? { lead: set([lead].flat()) } : {}) }), { extra });
+    const large = (d, s) => c.menu(d, s, buttons.map(b => set(b[0])), buttons.map(b => b[1]), { cols: buttons.length + (lead ? 1 : 0) > 3 ? 2 : 1, ...(lead ? { lead: set([lead].flat()) } : {}) });
+    // Many places, or long names: buttons of an ordinary height, whose labels are not set as headings.
+    const plain = (d, s) => {
+      const top = c.open(d, s, { background: "navy" }), cols = buttons.length > 6 ? 2 : 1, rows = Math.ceil(buttons.length / cols), w = cols === 2 ? 560 : 900;
+      const h = Math.min(84, Math.floor((STAGE.h - top - 64 - 16 * (rows - 1)) / rows)), first = top + Math.round((STAGE.h - top - rows * h - 16 * (rows - 1)) / 2);
+      buttons.forEach(([label, slide], i) => d.button(`Open ${set(label)}`, box(cols === 2 ? 64 + (i % 2) * 592 : 190, first + Math.floor(i / cols) * (h + 16), w, h), set(label), [{ do: "go-to", slide }], "primary"));
+    };
+    this.slide(title, say, !lead && (buttons.length > 6 || buttons.some(b => b[0].length > 40)) ? plain : large, { extra });
   }
 
   /** A run of paragraphs, on as many slides as their length asks for. */
@@ -230,6 +245,8 @@ export class SlideCourse {
         : turn % 3 === 0 && items.length === 2 ? [fields, roomy, wide, bands]
           : turn % 3 === 1 && items.length > 1 ? [bands, roomy, wide, fields]
             : [roomy, wide, items.length > 1 ? bands : one];
+      // Words that fit at no other size stand a little smaller, before the course is refused.
+      if (items.length > 1) ways.push((d, s) => c.bands(d, set(items), c.open(d, s), { ladder: [27, 26, 25, 24] }));
       this.slide(name, texts, ways, { pictures: this.photos(i ? [] : pictures) });
     });
   }

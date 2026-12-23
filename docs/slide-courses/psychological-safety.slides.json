@@ -50,9 +50,9 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 476,
+         "y": 460,
          "w": 1120,
-         "h": 110
+         "h": 146
         },
         "role": "title"
        },
@@ -62,7 +62,7 @@
         "name": "Course line",
         "box": {
          "x": 80,
-         "y": 600,
+         "y": 616,
          "w": 1120,
          "h": 88
         },
@@ -358,10 +358,10 @@
         "id": "l01s04b002",
         "name": "Open 1. Why an ordinary question carries risk",
         "box": {
-         "x": 80,
-         "y": 160,
-         "w": 548,
-         "h": 110
+         "x": 64,
+         "y": 224,
+         "w": 560,
+         "h": 84
         },
         "label": "1. Why an ordinary question carries risk",
         "style": "primary",
@@ -381,10 +381,10 @@
         "id": "l01s04b003",
         "name": "Open 2. What psychological safety is and is not",
         "box": {
-         "x": 652,
-         "y": 160,
-         "w": 548,
-         "h": 110
+         "x": 656,
+         "y": 224,
+         "w": 560,
+         "h": 84
         },
         "label": "2. What psychological safety is and is not",
         "style": "primary",
@@ -404,10 +404,10 @@
         "id": "l01s04b004",
         "name": "Open 3. Why the risk is not the same for everyone",
         "box": {
-         "x": 80,
-         "y": 294,
-         "w": 548,
-         "h": 110
+         "x": 64,
+         "y": 324,
+         "w": 560,
+         "h": 84
         },
         "label": "3. Why the risk is not the same for everyone",
         "style": "primary",
@@ -427,10 +427,10 @@
         "id": "l01s04b005",
         "name": "Open 4. Raising a question and receiving one",
         "box": {
-         "x": 652,
-         "y": 294,
-         "w": 548,
-         "h": 110
+         "x": 656,
+         "y": 324,
+         "w": 560,
+         "h": 84
         },
         "label": "4. Raising a question and receiving one",
         "style": "primary",
@@ -450,10 +450,10 @@
         "id": "l01s04b006",
         "name": "Open 5. Mistakes and repair",
         "box": {
-         "x": 80,
-         "y": 428,
-         "w": 548,
-         "h": 110
+         "x": 64,
+         "y": 424,
+         "w": 560,
+         "h": 84
         },
         "label": "5. Mistakes and repair",
         "style": "primary",
@@ -473,10 +473,10 @@
         "id": "l01s04b007",
         "name": "Open 6. Team habits and formal routes",
         "box": {
-         "x": 652,
-         "y": 428,
-         "w": 548,
-         "h": 110
+         "x": 656,
+         "y": 424,
+         "w": 560,
+         "h": 84
         },
         "label": "6. Team habits and formal routes",
         "style": "primary",
@@ -496,10 +496,10 @@
         "id": "l01s04b008",
         "name": "Open Practice for your role",
         "box": {
-         "x": 80,
-         "y": 562,
-         "w": 548,
-         "h": 110
+         "x": 64,
+         "y": 524,
+         "w": 560,
+         "h": 84
         },
         "label": "Practice for your role",
         "style": "primary",
@@ -519,10 +519,10 @@
         "id": "l01s04b009",
         "name": "Open Your action plan",
         "box": {
-         "x": 652,
-         "y": 562,
-         "w": 548,
-         "h": 110
+         "x": 656,
+         "y": 524,
+         "w": 560,
+         "h": 84
         },
         "label": "Your action plan",
         "style": "primary",

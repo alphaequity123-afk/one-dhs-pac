@@ -50,9 +50,9 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 476,
+         "y": 460,
          "w": 1120,
-         "h": 110
+         "h": 146
         },
         "role": "title"
        },
@@ -62,7 +62,7 @@
         "name": "Course line",
         "box": {
          "x": 80,
-         "y": 600,
+         "y": 616,
          "w": 1120,
          "h": 46
         },
@@ -109,10 +109,10 @@
         "id": "l01s02b002",
         "name": "Open 1. Start with the person and the purpose",
         "box": {
-         "x": 80,
-         "y": 160,
-         "w": 548,
-         "h": 83
+         "x": 64,
+         "y": 174,
+         "w": 560,
+         "h": 84
         },
         "label": "1. Start with the person and the purpose",
         "style": "primary",
@@ -132,10 +132,10 @@
         "id": "l01s02b003",
         "name": "Open 2. Notice barriers and ask without assumptions",
         "box": {
-         "x": 652,
-         "y": 160,
-         "w": 548,
-         "h": 83
+         "x": 656,
+         "y": 174,
+         "w": 560,
+         "h": 84
         },
         "label": "2. Notice barriers and ask without assumptions",
         "style": "primary",
@@ -155,10 +155,10 @@
         "id": "l01s02b004",
         "name": "Open 3. Make language assistance usable",
         "box": {
-         "x": 80,
-         "y": 267,
-         "w": 548,
-         "h": 83
+         "x": 64,
+         "y": 274,
+         "w": 560,
+         "h": 84
         },
         "label": "3. Make language assistance usable",
         "style": "primary",
@@ -178,10 +178,10 @@
         "id": "l01s02b005",
         "name": "Open 4. Make information accessible and actionable",
         "box": {
-         "x": 652,
-         "y": 267,
-         "w": 548,
-         "h": 83
+         "x": 656,
+         "y": 274,
+         "w": 560,
+         "h": 84
         },
         "label": "4. Make information accessible and actionable",
         "style": "primary",
@@ -201,10 +201,10 @@
         "id": "l01s02b006",
         "name": "Open 5. Connect your role with organizational responsibility",
         "box": {
-         "x": 80,
+         "x": 64,
          "y": 374,
-         "w": 548,
-         "h": 83
+         "w": 560,
+         "h": 84
         },
         "label": "5. Connect your role with organizational responsibility",
         "style": "primary",
@@ -224,10 +224,10 @@
         "id": "l01s02b007",
         "name": "Open 6. Learn with people affected by the work",
         "box": {
-         "x": 652,
+         "x": 656,
          "y": 374,
-         "w": 548,
-         "h": 83
+         "w": 560,
+         "h": 84
         },
         "label": "6. Learn with people affected by the work",
         "style": "primary",
@@ -247,10 +247,10 @@
         "id": "l01s02b008",
         "name": "Open 7. Use evidence to improve access",
         "box": {
-         "x": 80,
-         "y": 481,
-         "w": 548,
-         "h": 83
+         "x": 64,
+         "y": 474,
+         "w": 560,
+         "h": 84
         },
         "label": "7. Use evidence to improve access",
         "style": "primary",
@@ -270,10 +270,10 @@
         "id": "l01s02b009",
         "name": "Open 8. Respond to concerns and share progress",
         "box": {
-         "x": 652,
-         "y": 481,
-         "w": 548,
-         "h": 83
+         "x": 656,
+         "y": 474,
+         "w": 560,
+         "h": 84
         },
         "label": "8. Respond to concerns and share progress",
         "style": "primary",
@@ -293,10 +293,10 @@
         "id": "l01s02b010",
         "name": "Open 9. Bring it together in your work",
         "box": {
-         "x": 80,
-         "y": 588,
-         "w": 548,
-         "h": 83
+         "x": 64,
+         "y": 574,
+         "w": 560,
+         "h": 84
         },
         "label": "9. Bring it together in your work",
         "style": "primary",
@@ -1476,9 +1476,9 @@
         "name": "Words 1",
         "box": {
          "x": 48,
-         "y": 361,
+         "y": 246,
          "w": 568,
-         "h": 110
+         "h": 340
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -1487,7 +1487,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "Welcome.",
+            "text": "You do not need to know every culture or have authority over an entire program to begin.",
             "strong": true
            }
           ]
@@ -1526,12 +1526,7 @@
       "panels": [],
       "narration": {
        "script": "Welcome. This learning is about making the work you already do more understandable, accessible and responsive to people. You do not need to know every culture or have authority over an entire program to begin. You do need a willingness to notice, ask, and follow through."
-      },
-      "readingOrder": [
-       "l02s02x001",
-       "l02s02x004",
-       "l02s02x005"
-      ]
+      }
      },
      {
       "id": "l02s03sl",
@@ -2814,7 +2809,7 @@
       "id": "l02s15sl",
       "number": 20,
       "title": "How the standards connect (2 of 3)",
-      "design": "title-and-text",
+      "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
@@ -2832,12 +2827,12 @@
        {
         "kind": "shape",
         "id": "l02s15x002",
-        "name": "Band 1",
+        "name": "Field",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 1280,
-         "h": 304
+         "w": 576,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -2846,12 +2841,12 @@
        {
         "kind": "shape",
         "id": "l02s15x003",
-        "name": "Words 1",
+        "name": "Words",
         "box": {
          "x": 48,
-         "y": 204,
-         "w": 1184,
-         "h": 120
+         "y": 112,
+         "w": 504,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -2860,54 +2855,30 @@
           "style": "body",
           "runs": [
            {
-            "text": "These are connected responsibilities.",
-            "strong": true
+            "text": "A staff member may recognize that a notice needs a clear offer of language assistance."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 56
+        "size": 44,
+        "ruled": true
        },
        {
-        "kind": "shape",
+        "kind": "picture",
         "id": "l02s15x004",
-        "name": "Band 2",
+        "name": "Photograph",
         "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
         },
-        "shape": "rectangle",
-        "fill": "blue",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l02s15x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 441,
-         "w": 1184,
-         "h": 254
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "A staff member may recognize that a notice needs a clear offer of language assistance.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 56
+        "media": "picphoto13",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "34% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -3837,7 +3808,7 @@
       "id": "l02s24sl",
       "number": 29,
       "title": "Our working example: a service-planning notice",
-      "design": "title-and-text",
+      "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
@@ -3855,12 +3826,12 @@
        {
         "kind": "shape",
         "id": "l02s24x002",
-        "name": "Band 1",
+        "name": "Field",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 1280,
-         "h": 304
+         "w": 576,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -3869,12 +3840,12 @@
        {
         "kind": "shape",
         "id": "l02s24x003",
-        "name": "Words 1",
+        "name": "Words",
         "box": {
          "x": 48,
-         "y": 113,
-         "w": 1184,
-         "h": 302
+         "y": 112,
+         "w": 504,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -3883,54 +3854,30 @@
           "style": "body",
           "runs": [
            {
-            "text": "A notice gives a meeting date, uses several unfamiliar terms and lists a telephone number without explaining how to request communication assistance.",
-            "strong": true
+            "text": "A notice gives a meeting date, uses several unfamiliar terms and lists a telephone number without explaining how to request communication assistance."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52
+        "size": 44,
+        "ruled": true
        },
        {
-        "kind": "shape",
+        "kind": "picture",
         "id": "l02s24x004",
-        "name": "Band 2",
+        "name": "Photograph",
         "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
         },
-        "shape": "rectangle",
-        "fill": "blue",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l02s24x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 511,
-         "w": 1184,
-         "h": 115
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Some recipients do not respond.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 52
+        "media": "picpeople26",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
@@ -4228,7 +4175,7 @@
       "id": "l02s29sl",
       "number": 34,
       "title": "Part 1, decision 2",
-      "design": "title-and-text",
+      "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
@@ -4244,14 +4191,30 @@
         "role": "title"
        },
        {
-        "kind": "shape",
+        "kind": "picture",
         "id": "l02s29x002",
-        "name": "Band 1",
+        "name": "Photograph",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 1280,
-         "h": 304
+         "w": 704,
+         "h": 608
+        },
+        "media": "picpeople18",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s29x003",
+        "name": "Field",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 576,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -4259,13 +4222,13 @@
        },
        {
         "kind": "shape",
-        "id": "l02s29x003",
-        "name": "Words 1",
+        "id": "l02s29x004",
+        "name": "Words",
         "box": {
-         "x": 48,
-         "y": 137,
-         "w": 1160,
-         "h": 254
+         "x": 728,
+         "y": 112,
+         "w": 504,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -4274,54 +4237,14 @@
           "style": "body",
           "runs": [
            {
-            "text": "A colleague has drafted a notice and asks you to look it over before it goes out.",
-            "strong": true
+            "text": "A colleague has drafted a notice and asks you to look it over before it goes out."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 56
-       },
-       {
-        "kind": "shape",
-        "id": "l02s29x004",
-        "name": "Band 2",
-        "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l02s29x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 475,
-         "w": 1184,
-         "h": 187
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "They say it is accurate and went out on time last year.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 56
+        "size": 44,
+        "ruled": true
        }
       ],
       "panels": [],
@@ -4439,18 +4362,10 @@
             "text": "In a team discussion about low responses, one colleague wants to learn how people actually experience the notice."
            }
           ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Another says that will delay action for months."
-           }
-          ]
          }
         ],
         "role": "body",
-        "size": 36,
+        "size": 44,
         "ruled": true
        },
        {
@@ -5651,10 +5566,10 @@
         "id": "l02s44b002",
         "name": "Open Next: Notice barriers and ask without assumptions",
         "box": {
-         "x": 80,
-         "y": 160,
-         "w": 1120,
-         "h": 244
+         "x": 190,
+         "y": 324,
+         "w": 900,
+         "h": 84
         },
         "label": "Next: Notice barriers and ask without assumptions",
         "style": "primary",
@@ -5674,10 +5589,10 @@
         "id": "l02s44b003",
         "name": "Open The nine lessons",
         "box": {
-         "x": 80,
-         "y": 428,
-         "w": 1120,
-         "h": 244
+         "x": 190,
+         "y": 424,
+         "w": 900,
+         "h": 84
         },
         "label": "The nine lessons",
         "style": "primary",
@@ -6283,9 +6198,9 @@
         "name": "Words 1",
         "box": {
          "x": 48,
-         "y": 171,
-         "w": 1167,
-         "h": 187
+         "y": 216,
+         "w": 1184,
+         "h": 96
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -6301,7 +6216,7 @@
          }
         ],
         "role": "body",
-        "size": 56
+        "size": 36
        },
        {
         "kind": "shape",
@@ -6323,9 +6238,9 @@
         "name": "Words 2",
         "box": {
          "x": 48,
-         "y": 441,
-         "w": 1160,
-         "h": 254
+         "y": 434,
+         "w": 1184,
+         "h": 268
         },
         "shape": "rectangle",
         "fill": "blue",
@@ -6334,14 +6249,14 @@
           "style": "body",
           "runs": [
            {
-            "text": "These are possibilities to investigate, not explanations to assign automatically.",
+            "text": "Possible barriers include unfamiliar terminology, information in a format someone cannot access, no interpreter when needed, an inconvenient appointment, transportation, unreliable technology, or previous experiences that make the process difficult to trust.",
             "strong": true
            }
           ]
          }
         ],
         "role": "second",
-        "size": 56
+        "size": 36
        }
       ],
       "panels": [],
@@ -6694,7 +6609,7 @@
       "id": "l03s11sl",
       "number": 60,
       "title": "Culture is a starting point for curiosity (2 of 3)",
-      "design": "title-and-text",
+      "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
@@ -6712,12 +6627,12 @@
        {
         "kind": "shape",
         "id": "l03s11x002",
-        "name": "Band 1",
+        "name": "Field",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 1280,
-         "h": 304
+         "w": 576,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -6726,12 +6641,12 @@
        {
         "kind": "shape",
         "id": "l03s11x003",
-        "name": "Words 1",
+        "name": "Words",
         "box": {
          "x": 48,
-         "y": 137,
-         "w": 1184,
-         "h": 254
+         "y": 112,
+         "w": 504,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -6740,54 +6655,30 @@
           "style": "body",
           "runs": [
            {
-            "text": "Avoid turning general information about a community into a rule about an individual.",
-            "strong": true
+            "text": "Avoid turning general information about a community into a rule about an individual."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 56
+        "size": 44,
+        "ruled": true
        },
        {
-        "kind": "shape",
+        "kind": "picture",
         "id": "l03s11x004",
-        "name": "Band 2",
+        "name": "Photograph",
         "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
         },
-        "shape": "rectangle",
-        "fill": "blue",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l03s11x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 441,
-         "w": 1184,
-         "h": 254
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Instead of interpreting silence as agreement, offer time and a way to ask questions.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 56
+        "media": "picpeople11",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "43% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -7030,7 +6921,7 @@
       "id": "l03s14sl",
       "number": 63,
       "title": "Practice a useful question (1 of 2)",
-      "design": "two-halves",
+      "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
@@ -7048,11 +6939,11 @@
        {
         "kind": "shape",
         "id": "l03s14x002",
-        "name": "Field 1",
+        "name": "Field",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 640,
+         "w": 576,
          "h": 608
         },
         "shape": "rectangle",
@@ -7062,26 +6953,12 @@
        {
         "kind": "shape",
         "id": "l03s14x003",
-        "name": "Field 2",
-        "box": {
-         "x": 640,
-         "y": 112,
-         "w": 640,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l03s14x004",
-        "name": "Words 1",
+        "name": "Words",
         "box": {
          "x": 48,
-         "y": 332,
-         "w": 568,
-         "h": 168
+         "y": 112,
+         "w": 504,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -7090,51 +6967,36 @@
           "style": "body",
           "runs": [
            {
-            "text": "Consider these two openings.",
-            "strong": true
+            "text": "Consider these two openings."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 48
+        "size": 44,
+        "ruled": true
        },
        {
-        "kind": "shape",
-        "id": "l03s14x005",
-        "name": "Words 2",
+        "kind": "picture",
+        "id": "l03s14x004",
+        "name": "Photograph",
         "box": {
-         "x": 664,
-         "y": 304,
-         "w": 568,
-         "h": 225
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
         },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "The first asks, why have you failed to return the form?",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 48
+        "media": "picphoto04b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
        "script": "Consider these two openings. The first asks, why have you failed to return the form? The second explains the purpose of the form, asks whether the person received it, and offers help identifying a usable way to respond. The second opening provides information and creates room for the person’s explanation."
-      },
-      "readingOrder": [
-       "l03s14x001",
-       "l03s14x004",
-       "l03s14x005"
-      ]
+      }
      },
      {
       "id": "l03s15sl",
@@ -7460,10 +7322,10 @@
          "w": 704,
          "h": 608
         },
-        "media": "picphoto04b",
+        "media": "picphoto12b",
         "fit": "fill",
         "role": "picture",
-        "focus": "100% 50%",
+        "focus": "72% 50%",
         "alt": "Two people at work together."
        }
       ],
@@ -12560,7 +12422,7 @@
       "id": "l04s26sl",
       "number": 118,
       "title": "Part 3, decision 1",
-      "design": "title-and-text",
+      "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
@@ -12578,12 +12440,12 @@
        {
         "kind": "shape",
         "id": "l04s26x002",
-        "name": "Band 1",
+        "name": "Field",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 1280,
-         "h": 304
+         "w": 576,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -12592,12 +12454,12 @@
        {
         "kind": "shape",
         "id": "l04s26x003",
-        "name": "Words 1",
+        "name": "Words",
         "box": {
          "x": 48,
-         "y": 171,
-         "w": 1184,
-         "h": 187
+         "y": 112,
+         "w": 504,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -12606,54 +12468,30 @@
           "style": "body",
           "runs": [
            {
-            "text": "You are reviewing the sample notice before it goes out.",
-            "strong": true
+            "text": "You are reviewing the sample notice before it goes out."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 56
+        "size": 44,
+        "ruled": true
        },
        {
-        "kind": "shape",
+        "kind": "picture",
         "id": "l04s26x004",
-        "name": "Band 2",
+        "name": "Photograph",
         "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
         },
-        "shape": "rectangle",
-        "fill": "blue",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l04s26x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 441,
-         "w": 1184,
-         "h": 254
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "It lists a date and a phone number but says nothing about communication assistance.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 56
+        "media": "picphoto10b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "16% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -14208,10 +14046,10 @@
         "id": "l04s43b002",
         "name": "Open Next: Make information accessible and actionable",
         "box": {
-         "x": 80,
-         "y": 160,
-         "w": 1120,
-         "h": 244
+         "x": 190,
+         "y": 324,
+         "w": 900,
+         "h": 84
         },
         "label": "Next: Make information accessible and actionable",
         "style": "primary",
@@ -14231,10 +14069,10 @@
         "id": "l04s43b003",
         "name": "Open The nine lessons",
         "box": {
-         "x": 80,
-         "y": 428,
-         "w": 1120,
-         "h": 244
+         "x": 190,
+         "y": 424,
+         "w": 900,
+         "h": 84
         },
         "label": "The nine lessons",
         "style": "primary",
@@ -17366,61 +17204,31 @@
       "id": "l05s32sl",
       "number": 167,
       "title": "Part 4, decision 4",
-      "design": "two-halves",
-      "background": "white",
+      "design": "statement",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
         "id": "l05s32x001",
         "name": "Title",
         "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
+         "x": 80,
+         "y": 72,
+         "w": 1120,
+         "h": 96
         },
         "role": "title"
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l05s32x002",
-        "name": "Field 1",
+        "name": "Statement",
         "box": {
-         "x": 0,
-         "y": 112,
-         "w": 640,
-         "h": 608
+         "x": 80,
+         "y": 237,
+         "w": 1120,
+         "h": 431
         },
-        "shape": "rectangle",
-        "fill": "navy",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l05s32x003",
-        "name": "Field 2",
-        "box": {
-         "x": 640,
-         "y": 112,
-         "w": 640,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l05s32x004",
-        "name": "Words 1",
-        "box": {
-         "x": 48,
-         "y": 275,
-         "w": 568,
-         "h": 283
-        },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -17433,33 +17241,7 @@
          }
         ],
         "role": "body",
-        "size": 48
-       },
-       {
-        "kind": "shape",
-        "id": "l05s32x005",
-        "name": "Words 2",
-        "box": {
-         "x": 664,
-         "y": 304,
-         "w": 568,
-         "h": 225
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "It does not say how, or what must be done by that date.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 48
+        "size": 96
        }
       ],
       "panels": [],
@@ -17611,7 +17393,7 @@
       "id": "l05s35sl",
       "number": 170,
       "title": "Part 4: The order, and why",
-      "design": "title-and-text",
+      "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
@@ -17629,12 +17411,12 @@
        {
         "kind": "shape",
         "id": "l05s35x002",
-        "name": "Band 1",
+        "name": "Field",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 1280,
-         "h": 304
+         "w": 576,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -17643,12 +17425,12 @@
        {
         "kind": "shape",
         "id": "l05s35x003",
-        "name": "Words 1",
+        "name": "Words",
         "box": {
          "x": 48,
-         "y": 176,
-         "w": 1160,
-         "h": 177
+         "y": 112,
+         "w": 504,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -17657,54 +17439,30 @@
           "style": "body",
           "runs": [
            {
-            "text": "Find, access, understand, then use and act.",
-            "strong": true
+            "text": "Find, access, understand, then use and act."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52
+        "size": 44,
+        "ruled": true
        },
        {
-        "kind": "shape",
+        "kind": "picture",
         "id": "l05s35x004",
-        "name": "Band 2",
+        "name": "Photograph",
         "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
         },
-        "shape": "rectangle",
-        "fill": "blue",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l05s35x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 448,
-         "w": 1184,
-         "h": 240
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Each question only matters if the one before it is answered: nobody can act on information they cannot find or open.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 52
+        "media": "picpeople06",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "70% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -18642,10 +18400,10 @@
         "id": "l05s44b002",
         "name": "Open Next: Connect your role with organizational responsibility",
         "box": {
-         "x": 80,
-         "y": 160,
-         "w": 1120,
-         "h": 244
+         "x": 190,
+         "y": 324,
+         "w": 900,
+         "h": 84
         },
         "label": "Next: Connect your role with organizational responsibility",
         "style": "primary",
@@ -18665,10 +18423,10 @@
         "id": "l05s44b003",
         "name": "Open The nine lessons",
         "box": {
-         "x": 80,
-         "y": 428,
-         "w": 1120,
-         "h": 244
+         "x": 190,
+         "y": 424,
+         "w": 900,
+         "h": 84
         },
         "label": "The nine lessons",
         "style": "primary",
@@ -21412,18 +21170,10 @@
             "text": "You prepare information for a program."
            }
           ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "The same unclear instruction has caused confusion in several encounters this month."
-           }
-          ]
          }
         ],
         "role": "body",
-        "size": 40,
+        "size": 44,
         "ruled": true
        },
        {
@@ -21844,82 +21594,44 @@
       "id": "l06s33sl",
       "number": 212,
       "title": "Part 5, decision 4",
-      "design": "words-on-navy",
-      "background": "light",
+      "design": "statement",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
         "id": "l06s33x001",
         "name": "Title",
         "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
+         "x": 80,
+         "y": 72,
+         "w": 1120,
+         "h": 96
         },
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l06s33x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 704,
-         "h": 608
-        },
-        "media": "picphoto07b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "86% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l06s33x003",
-        "name": "Field",
-        "box": {
-         "x": 704,
-         "y": 112,
-         "w": 576,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s33x004",
-        "name": "Words",
+        "id": "l06s33x002",
+        "name": "Statement",
         "box": {
-         "x": 760,
-         "y": 136,
-         "w": 440,
-         "h": 560
+         "x": 80,
+         "y": 220,
+         "w": 1096,
+         "h": 446
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "You advise leadership."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "A proposal suggests relying on a bilingual employee to interpret informally because of their background."
+            "text": "A proposal suggests relying on a bilingual employee to interpret informally because of their background.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 40,
-        "ruled": true
+        "size": 80
        }
       ],
       "panels": [],
@@ -23034,10 +22746,10 @@
         "id": "l06s44b002",
         "name": "Open Next: Learn with people affected by the work",
         "box": {
-         "x": 80,
-         "y": 160,
-         "w": 1120,
-         "h": 244
+         "x": 190,
+         "y": 324,
+         "w": 900,
+         "h": 84
         },
         "label": "Next: Learn with people affected by the work",
         "style": "primary",
@@ -23057,10 +22769,10 @@
         "id": "l06s44b003",
         "name": "Open The nine lessons",
         "box": {
-         "x": 80,
-         "y": 428,
-         "w": 1120,
-         "h": 244
+         "x": 190,
+         "y": 424,
+         "w": 900,
+         "h": 84
         },
         "label": "The nine lessons",
         "style": "primary",
@@ -23741,7 +23453,7 @@
       "id": "l07s08sl",
       "number": 231,
       "title": "Clarify what can change (2 of 2)",
-      "design": "title-and-text",
+      "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
@@ -23759,12 +23471,12 @@
        {
         "kind": "shape",
         "id": "l07s08x002",
-        "name": "Band 1",
+        "name": "Field",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 1280,
-         "h": 304
+         "w": 576,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -23773,12 +23485,12 @@
        {
         "kind": "shape",
         "id": "l07s08x003",
-        "name": "Words 1",
+        "name": "Words",
         "box": {
          "x": 48,
-         "y": 207,
-         "w": 1184,
-         "h": 115
+         "y": 112,
+         "w": 504,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -23787,54 +23499,30 @@
           "style": "body",
           "runs": [
            {
-            "text": "Also ask whose experience is missing.",
-            "strong": true
+            "text": "People who readily respond to an online survey may not represent those who had difficulty accessing the original information."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52
+        "size": 44,
+        "ruled": true
        },
        {
-        "kind": "shape",
+        "kind": "picture",
         "id": "l07s08x004",
-        "name": "Band 2",
+        "name": "Photograph",
         "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
         },
-        "shape": "rectangle",
-        "fill": "blue",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l07s08x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 417,
-         "w": 1160,
-         "h": 302
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "People who readily respond to an online survey may not represent those who had difficulty accessing the original information.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 52
+        "media": "picpeople23",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "60% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -24951,9 +24639,9 @@
         "name": "Words 1",
         "box": {
          "x": 48,
-         "y": 176,
-         "w": 1160,
-         "h": 177
+         "y": 132,
+         "w": 1184,
+         "h": 264
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -24962,14 +24650,14 @@
           "style": "body",
           "runs": [
            {
-            "text": "Then describe how people would hear back.",
+            "text": "For your work example, write the decision that needs input, the perspectives that may be missing, an accessible way to obtain that input, and the role responsible for arranging it.",
             "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52
+        "size": 44
        },
        {
         "kind": "shape",
@@ -24991,9 +24679,9 @@
         "name": "Words 2",
         "box": {
          "x": 48,
-         "y": 417,
-         "w": 1160,
-         "h": 302
+         "y": 463,
+         "w": 1184,
+         "h": 211
         },
         "shape": "rectangle",
         "fill": "blue",
@@ -25009,7 +24697,7 @@
          }
         ],
         "role": "second",
-        "size": 52
+        "size": 44
        }
       ],
       "panels": [],
@@ -29866,7 +29554,7 @@
       "id": "l08s28sl",
       "number": 292,
       "title": "Part 7, decision 3",
-      "design": "title-and-text",
+      "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
@@ -29884,12 +29572,12 @@
        {
         "kind": "shape",
         "id": "l08s28x002",
-        "name": "Band 1",
+        "name": "Field",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 1280,
-         "h": 304
+         "w": 576,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -29898,12 +29586,12 @@
        {
         "kind": "shape",
         "id": "l08s28x003",
-        "name": "Words 1",
+        "name": "Words",
         "box": {
          "x": 48,
-         "y": 171,
-         "w": 1184,
-         "h": 187
+         "y": 112,
+         "w": 504,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -29912,54 +29600,30 @@
           "style": "body",
           "runs": [
            {
-            "text": "A summary table shows results by neighborhood, language and disability.",
-            "strong": true
+            "text": "A summary table shows results by neighborhood, language and disability."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 56
+        "size": 44,
+        "ruled": true
        },
        {
-        "kind": "shape",
+        "kind": "picture",
         "id": "l08s28x004",
-        "name": "Band 2",
+        "name": "Photograph",
         "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
         },
-        "shape": "rectangle",
-        "fill": "blue",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l08s28x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 508,
-         "w": 1184,
-         "h": 120
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Some cells contain two or three people.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 56
+        "media": "picpeople06",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "70% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -31425,10 +31089,10 @@
         "id": "l08s43b002",
         "name": "Open Next: Respond to concerns and share progress",
         "box": {
-         "x": 80,
-         "y": 160,
-         "w": 1120,
-         "h": 244
+         "x": 190,
+         "y": 324,
+         "w": 900,
+         "h": 84
         },
         "label": "Next: Respond to concerns and share progress",
         "style": "primary",
@@ -31448,10 +31112,10 @@
         "id": "l08s43b003",
         "name": "Open The nine lessons",
         "box": {
-         "x": 80,
-         "y": 428,
-         "w": 1120,
-         "h": 244
+         "x": 190,
+         "y": 424,
+         "w": 900,
+         "h": 84
         },
         "label": "The nine lessons",
         "style": "primary",
@@ -32696,9 +32360,9 @@
         "name": "Words 1",
         "box": {
          "x": 48,
-         "y": 176,
+         "y": 185,
          "w": 1184,
-         "h": 177
+         "h": 158
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -32714,7 +32378,7 @@
          }
         ],
         "role": "body",
-        "size": 52
+        "size": 44
        },
        {
         "kind": "shape",
@@ -32736,9 +32400,9 @@
         "name": "Words 2",
         "box": {
          "x": 48,
-         "y": 448,
+         "y": 436,
          "w": 1184,
-         "h": 240
+         "h": 264
         },
         "shape": "rectangle",
         "fill": "blue",
@@ -32747,14 +32411,14 @@
           "style": "body",
           "runs": [
            {
-            "text": "It should not claim that all communication barriers have been eliminated because one document changed.",
+            "text": "For our notice, a progress update might explain that the wording and assistance information were revised after review, describe how usability is being checked, and identify the next review point.",
             "strong": true
            }
           ]
          }
         ],
         "role": "second",
-        "size": 52
+        "size": 44
        }
       ],
       "panels": [],
@@ -34280,7 +33944,7 @@
       "id": "l09s29sl",
       "number": 336,
       "title": "Part 8, decision 3",
-      "design": "title-and-text",
+      "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
@@ -34298,12 +33962,12 @@
        {
         "kind": "shape",
         "id": "l09s29x002",
-        "name": "Band 1",
+        "name": "Field",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 1280,
-         "h": 304
+         "w": 576,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -34312,12 +33976,12 @@
        {
         "kind": "shape",
         "id": "l09s29x003",
-        "name": "Words 1",
+        "name": "Words",
         "box": {
          "x": 48,
-         "y": 171,
-         "w": 1184,
-         "h": 187
+         "y": 112,
+         "w": 504,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -34326,54 +33990,30 @@
           "style": "body",
           "runs": [
            {
-            "text": "Several people have raised the same unclear instruction this quarter.",
-            "strong": true
+            "text": "Several people have raised the same unclear instruction this quarter."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 56
+        "size": 44,
+        "ruled": true
        },
        {
-        "kind": "shape",
+        "kind": "picture",
         "id": "l09s29x004",
-        "name": "Band 2",
+        "name": "Photograph",
         "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
         },
-        "shape": "rectangle",
-        "fill": "blue",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l09s29x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 475,
-         "w": 1160,
-         "h": 187
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Each concern was resolved individually.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 56
+        "media": "picphoto04b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -40542,6 +40182,16 @@
     "alt": "Two colleagues plan over a calendar."
    },
    {
+    "id": "picphoto13",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-13-2560.webp",
+    "type": "image/webp",
+    "bytes": 176948,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues plan next steps together at a table."
+   },
+   {
     "id": "picphoto04",
     "kind": "picture",
     "src": "/equity-toolkit-player/photos/lesson-04-2560.webp",
@@ -40570,6 +40220,16 @@
     "width": 3840,
     "height": 2160,
     "alt": "Two colleagues talk by an elevator, one with a folder."
+   },
+   {
+    "id": "picpeople18",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/kenyan.webp",
+    "type": "image/webp",
+    "bytes": 684820,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person hands another a card across a desk."
    },
    {
     "id": "picpeople23",
@@ -40620,6 +40280,16 @@
     "width": 3840,
     "height": 2160,
     "alt": "Three people talk over a map at a table."
+   },
+   {
+    "id": "picpeople11",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/khmer.webp",
+    "type": "image/webp",
+    "bytes": 693062,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people look at a page together, and one of them holds a pen."
    },
    {
     "id": "picpeople16",
@@ -40722,6 +40392,16 @@
     "alt": "Two people smile and talk in a community kitchen."
    },
    {
+    "id": "picphoto10b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-10-b.webp",
+    "type": "image/webp",
+    "bytes": 199232,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues talk over coffee by a library window."
+   },
+   {
     "id": "picphoto14b",
     "kind": "picture",
     "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
@@ -40762,6 +40442,16 @@
     "alt": "A man in headphones and a colleague talk while he works at a laptop."
    },
    {
+    "id": "picpeople06",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/hmong.webp",
+    "type": "image/webp",
+    "bytes": 750524,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues look at a planning notebook together."
+   },
+   {
     "id": "picphoto12",
     "kind": "picture",
     "src": "/equity-toolkit-player/photos/lesson-12-2560.webp",
@@ -40772,16 +40462,6 @@
     "alt": "Three colleagues talk around a table with a laptop."
    },
    {
-    "id": "picphoto10b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-b.webp",
-    "type": "image/webp",
-    "bytes": 199232,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two colleagues talk over coffee by a library window."
-   },
-   {
     "id": "picphoto14",
     "kind": "picture",
     "src": "/equity-toolkit-player/photos/lesson-14-2560.webp",
@@ -40790,16 +40470,6 @@
     "width": 2560,
     "height": 1440,
     "alt": "Three colleagues lay a row of folders along a meeting table."
-   },
-   {
-    "id": "picphoto07b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-07-b.webp",
-    "type": "image/webp",
-    "bytes": 246750,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two people talk while they wait at a bus stop in winter."
    },
    {
     "id": "picpeople12",
@@ -40820,16 +40490,6 @@
     "width": 2560,
     "height": 1440,
     "alt": "A staff member speaks to a laptop in a room of empty chairs."
-   },
-   {
-    "id": "picphoto13",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-13-2560.webp",
-    "type": "image/webp",
-    "bytes": 176948,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues plan next steps together at a table."
    },
    {
     "id": "picphoto05",
@@ -40862,14 +40522,14 @@
     "alt": "Two colleagues check figures on a page with a calculator."
    },
    {
-    "id": "picpeople11",
+    "id": "picphoto07b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/khmer.webp",
+    "src": "/equity-toolkit-player/photos/lesson-07-b.webp",
     "type": "image/webp",
-    "bytes": 693062,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people look at a page together, and one of them holds a pen."
+    "bytes": 246750,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two people talk while they wait at a bus stop in winter."
    },
    {
     "id": "picphoto01b",

@@ -36,7 +36,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 440
+         "h": 384
         },
         "media": "picpeople15",
         "fit": "fill",
@@ -50,9 +50,9 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 476,
+         "y": 404,
          "w": 1120,
-         "h": 110
+         "h": 202
         },
         "role": "title"
        },
@@ -62,7 +62,7 @@
         "name": "Course line",
         "box": {
          "x": 80,
-         "y": 600,
+         "y": 616,
          "w": 1096,
          "h": 88
         },
@@ -111,10 +111,10 @@
         "id": "l01s02b002",
         "name": "Open Place and memory",
         "box": {
-         "x": 80,
-         "y": 160,
-         "w": 548,
-         "h": 83
+         "x": 64,
+         "y": 174,
+         "w": 560,
+         "h": 84
         },
         "label": "Place and memory",
         "style": "primary",
@@ -134,10 +134,10 @@
         "id": "l01s02b003",
         "name": "Open Identity and belonging",
         "box": {
-         "x": 652,
-         "y": 160,
-         "w": 548,
-         "h": 83
+         "x": 656,
+         "y": 174,
+         "w": 560,
+         "h": 84
         },
         "label": "Identity and belonging",
         "style": "primary",
@@ -157,10 +157,10 @@
         "id": "l01s02b004",
         "name": "Open Family and faith",
         "box": {
-         "x": 80,
-         "y": 267,
-         "w": 548,
-         "h": 83
+         "x": 64,
+         "y": 274,
+         "w": 560,
+         "h": 84
         },
         "label": "Family and faith",
         "style": "primary",
@@ -180,10 +180,10 @@
         "id": "l01s02b005",
         "name": "Open Voice and storytelling",
         "box": {
-         "x": 652,
-         "y": 267,
-         "w": 548,
-         "h": 83
+         "x": 656,
+         "y": 274,
+         "w": 560,
+         "h": 84
         },
         "label": "Voice and storytelling",
         "style": "primary",
@@ -203,10 +203,10 @@
         "id": "l01s02b006",
         "name": "Open Origins, geography and migration",
         "box": {
-         "x": 80,
+         "x": 64,
          "y": 374,
-         "w": 548,
-         "h": 83
+         "w": 560,
+         "h": 84
         },
         "label": "Origins, geography and migration",
         "style": "primary",
@@ -226,10 +226,10 @@
         "id": "l01s02b007",
         "name": "Open Family",
         "box": {
-         "x": 652,
+         "x": 656,
          "y": 374,
-         "w": 548,
-         "h": 83
+         "w": 560,
+         "h": 84
         },
         "label": "Family",
         "style": "primary",
@@ -249,10 +249,10 @@
         "id": "l01s02b008",
         "name": "Open Minnesota and African American history",
         "box": {
-         "x": 80,
-         "y": 481,
-         "w": 548,
-         "h": 83
+         "x": 64,
+         "y": 474,
+         "w": 560,
+         "h": 84
         },
         "label": "Minnesota and African American history",
         "style": "primary",
@@ -272,10 +272,10 @@
         "id": "l01s02b009",
         "name": "Open Core concepts",
         "box": {
-         "x": 652,
-         "y": 481,
-         "w": 548,
-         "h": 83
+         "x": 656,
+         "y": 474,
+         "w": 560,
+         "h": 84
         },
         "label": "Core concepts",
         "style": "primary",
@@ -295,10 +295,10 @@
         "id": "l01s02b010",
         "name": "Open Religion",
         "box": {
-         "x": 80,
-         "y": 588,
-         "w": 548,
-         "h": 83
+         "x": 64,
+         "y": 574,
+         "w": 560,
+         "h": 84
         },
         "label": "Religion",
         "style": "primary",
@@ -343,10 +343,10 @@
         "id": "l01s03b002",
         "name": "Open Greetings and naming",
         "box": {
-         "x": 80,
-         "y": 160,
-         "w": 548,
-         "h": 110
+         "x": 64,
+         "y": 224,
+         "w": 560,
+         "h": 84
         },
         "label": "Greetings and naming",
         "style": "primary",
@@ -366,10 +366,10 @@
         "id": "l01s03b003",
         "name": "Open Dates of significance and education",
         "box": {
-         "x": 652,
-         "y": 160,
-         "w": 548,
-         "h": 110
+         "x": 656,
+         "y": 224,
+         "w": 560,
+         "h": 84
         },
         "label": "Dates of significance and education",
         "style": "primary",
@@ -389,10 +389,10 @@
         "id": "l01s03b004",
         "name": "Open Etiquette, communication and other considerations",
         "box": {
-         "x": 80,
-         "y": 294,
-         "w": 548,
-         "h": 110
+         "x": 64,
+         "y": 324,
+         "w": 560,
+         "h": 84
         },
         "label": "Etiquette, communication and other considerations",
         "style": "primary",
@@ -412,10 +412,10 @@
         "id": "l01s03b005",
         "name": "Open Health, the Black LGBTQ community, and hair",
         "box": {
-         "x": 652,
-         "y": 294,
-         "w": 548,
-         "h": 110
+         "x": 656,
+         "y": 324,
+         "w": 560,
+         "h": 84
         },
         "label": "Health, the Black LGBTQ community, and hair",
         "style": "primary",
@@ -435,10 +435,10 @@
         "id": "l01s03b006",
         "name": "Open Music, sports, literature and art",
         "box": {
-         "x": 80,
-         "y": 428,
-         "w": 548,
-         "h": 110
+         "x": 64,
+         "y": 424,
+         "w": 560,
+         "h": 84
         },
         "label": "Music, sports, literature and art",
         "style": "primary",
@@ -458,10 +458,10 @@
         "id": "l01s03b007",
         "name": "Open Civil rights, business and healthcare encounters",
         "box": {
-         "x": 652,
-         "y": 428,
-         "w": 548,
-         "h": 110
+         "x": 656,
+         "y": 424,
+         "w": 560,
+         "h": 84
         },
         "label": "Civil rights, business and healthcare encounters",
         "style": "primary",
@@ -481,10 +481,10 @@
         "id": "l01s03b008",
         "name": "Open Diaspora, population and resources",
         "box": {
-         "x": 80,
-         "y": 562,
-         "w": 548,
-         "h": 110
+         "x": 64,
+         "y": 524,
+         "w": 560,
+         "h": 84
         },
         "label": "Diaspora, population and resources",
         "style": "primary",
@@ -504,10 +504,10 @@
         "id": "l01s03b009",
         "name": "Open How it hits DHS gates",
         "box": {
-         "x": 652,
-         "y": 562,
-         "w": 548,
-         "h": 110
+         "x": 656,
+         "y": 524,
+         "w": 560,
+         "h": 84
         },
         "label": "How it hits DHS gates",
         "style": "primary",
@@ -1678,31 +1678,47 @@
       "id": "l02s09sl",
       "number": 15,
       "title": "Place and memory: revisit your first impression",
-      "design": "statement",
-      "background": "navy",
+      "design": "title-and-text",
+      "background": "white",
       "objects": [
        {
         "kind": "title",
         "id": "l02s09x001",
         "name": "Title",
         "box": {
-         "x": 80,
-         "y": 72,
-         "w": 1120,
-         "h": 96
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
         },
         "role": "title"
        },
        {
-        "kind": "text",
+        "kind": "shape",
         "id": "l02s09x002",
-        "name": "Statement",
+        "name": "Band 1",
         "box": {
-         "x": 80,
-         "y": 209,
-         "w": 1103,
-         "h": 301
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 304
         },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s09x003",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 161,
+         "w": 1184,
+         "h": 206
+        },
+        "shape": "rectangle",
+        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -1715,29 +1731,47 @@
          }
         ],
         "role": "body",
-        "size": 88
+        "size": 64
        },
        {
-        "kind": "text",
-        "id": "l02s09x003",
-        "name": "Line 2",
+        "kind": "shape",
+        "id": "l02s09x004",
+        "name": "Band 2",
         "box": {
-         "x": 80,
-         "y": 527,
-         "w": 960,
-         "h": 129
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 304
         },
+        "shape": "rectangle",
+        "fill": "blue",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s09x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 465,
+         "w": 1184,
+         "h": 206
+        },
+        "shape": "rectangle",
+        "fill": "blue",
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "How did that affect your reaction to moving the meeting?"
+            "text": "How did that affect your reaction to moving the meeting?",
+            "strong": true
            }
           ]
          }
         ],
-        "size": 52
+        "role": "second",
+        "size": 64
        }
       ],
       "panels": [],
@@ -2068,9 +2102,9 @@
         "name": "Words 1",
         "box": {
          "x": 48,
-         "y": 171,
+         "y": 144,
          "w": 1184,
-         "h": 187
+         "h": 240
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -2079,14 +2113,14 @@
           "style": "body",
           "runs": [
            {
-            "text": "Some Black Minnesota families have lived here for generations.",
+            "text": "During the Great Migration, Black Americans also moved from the South to northern cities, including the Twin Cities.",
             "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 56
+        "size": 52
        },
        {
         "kind": "shape",
@@ -2108,9 +2142,9 @@
         "name": "Words 2",
         "box": {
          "x": 48,
-         "y": 475,
+         "y": 480,
          "w": 1184,
-         "h": 187
+         "h": 177
         },
         "shape": "rectangle",
         "fill": "blue",
@@ -2126,7 +2160,7 @@
          }
         ],
         "role": "second",
-        "size": 56
+        "size": 52
        }
       ],
       "panels": [],
@@ -2201,18 +2235,10 @@
             "text": "In this fictional example, Denise describes herself as a Black Minnesotan and recalls her grandmother coming from Mississippi."
            }
           ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Those details belong to a fictional family."
-           }
-          ]
          }
         ],
         "role": "body",
-        "size": 34,
+        "size": 44,
         "ruled": true
        }
       ],
@@ -2719,31 +2745,47 @@
       "id": "l03s09sl",
       "number": 25,
       "title": "Identity and belonging: revisit your first impression",
-      "design": "statement",
-      "background": "navy",
+      "design": "title-and-text",
+      "background": "white",
       "objects": [
        {
         "kind": "title",
         "id": "l03s09x001",
         "name": "Title",
         "box": {
-         "x": 80,
-         "y": 72,
-         "w": 1120,
-         "h": 96
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 152
         },
         "role": "title"
        },
        {
-        "kind": "text",
+        "kind": "shape",
         "id": "l03s09x002",
-        "name": "Statement",
+        "name": "Band 1",
         "box": {
-         "x": 80,
-         "y": 220,
-         "w": 1120,
-         "h": 354
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 284
         },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l03s09x003",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 191,
+         "w": 1184,
+         "h": 206
+        },
+        "shape": "rectangle",
+        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -2756,29 +2798,47 @@
          }
         ],
         "role": "body",
-        "size": 104
+        "size": 64
        },
        {
-        "kind": "text",
-        "id": "l03s09x003",
-        "name": "Line 2",
+        "kind": "shape",
+        "id": "l03s09x004",
+        "name": "Band 2",
         "box": {
-         "x": 80,
-         "y": 589,
-         "w": 960,
-         "h": 67
+         "x": 0,
+         "y": 436,
+         "w": 1280,
+         "h": 284
         },
+        "shape": "rectangle",
+        "fill": "blue",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l03s09x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 475,
+         "w": 1160,
+         "h": 206
+        },
+        "shape": "rectangle",
+        "fill": "blue",
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "What did the categories leave out?"
+            "text": "What did the categories leave out?",
+            "strong": true
            }
           ]
          }
         ],
-        "size": 52
+        "role": "second",
+        "size": 64
        }
       ],
       "panels": [],
@@ -4667,31 +4727,47 @@
       "id": "l05s09sl",
       "number": 45,
       "title": "Voice and storytelling: revisit your first impression",
-      "design": "statement",
-      "background": "navy",
+      "design": "title-and-text",
+      "background": "white",
       "objects": [
        {
         "kind": "title",
         "id": "l05s09x001",
         "name": "Title",
         "box": {
-         "x": 80,
-         "y": 72,
-         "w": 1120,
-         "h": 96
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 152
         },
         "role": "title"
        },
        {
-        "kind": "text",
+        "kind": "shape",
         "id": "l05s09x002",
-        "name": "Statement",
+        "name": "Band 1",
         "box": {
-         "x": 80,
-         "y": 220,
-         "w": 1120,
-         "h": 354
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 284
         },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s09x003",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 191,
+         "w": 1184,
+         "h": 206
+        },
+        "shape": "rectangle",
+        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -4704,29 +4780,47 @@
          }
         ],
         "role": "body",
-        "size": 104
+        "size": 64
        },
        {
-        "kind": "text",
-        "id": "l05s09x003",
-        "name": "Line 2",
+        "kind": "shape",
+        "id": "l05s09x004",
+        "name": "Band 2",
         "box": {
-         "x": 80,
-         "y": 589,
-         "w": 960,
-         "h": 67
+         "x": 0,
+         "y": 436,
+         "w": 1280,
+         "h": 284
         },
+        "shape": "rectangle",
+        "fill": "blue",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s09x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 514,
+         "w": 1184,
+         "h": 129
+        },
+        "shape": "rectangle",
+        "fill": "blue",
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "How did you learn to recognize it?"
+            "text": "How did you learn to recognize it?",
+            "strong": true
            }
           ]
          }
         ],
-        "size": 52
+        "role": "second",
+        "size": 64
        }
       ],
       "panels": [],
@@ -5697,7 +5791,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "This is not a brief about every Black person in Minnesota."
+            "text": "Somali, Nigerian, Liberian, Ethiopian, Eritrean, Ghanaian, Haitian, Cuban, and other African and Afro-Caribbean communities have their own pages."
            }
           ]
          },
@@ -5711,7 +5805,7 @@
          }
         ],
         "role": "body",
-        "size": 44,
+        "size": "large",
         "ruled": true
        },
        {
@@ -5740,61 +5834,31 @@
       "id": "l06s05sl",
       "number": 58,
       "title": "How to read this (1 of 3)",
-      "design": "two-halves",
-      "background": "white",
+      "design": "statement",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
         "id": "l06s05x001",
         "name": "Title",
         "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
+         "x": 80,
+         "y": 72,
+         "w": 1120,
+         "h": 96
         },
         "role": "title"
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l06s05x002",
-        "name": "Field 1",
+        "name": "Statement",
         "box": {
-         "x": 0,
-         "y": 112,
-         "w": 640,
-         "h": 608
+         "x": 80,
+         "y": 340,
+         "w": 1120,
+         "h": 328
         },
-        "shape": "rectangle",
-        "fill": "navy",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l06s05x003",
-        "name": "Field 2",
-        "box": {
-         "x": 640,
-         "y": 112,
-         "w": 640,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l06s05x004",
-        "name": "Words 1",
-        "box": {
-         "x": 48,
-         "y": 304,
-         "w": 568,
-         "h": 225
-        },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -5807,50 +5871,19 @@
          }
         ],
         "role": "body",
-        "size": 48
-       },
-       {
-        "kind": "shape",
-        "id": "l06s05x005",
-        "name": "Words 2",
-        "box": {
-         "x": 664,
-         "y": 246,
-         "w": 560,
-         "h": 340
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "There is no single Black culture, so always defer to the person in front of you.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 48
+        "size": 96
        }
       ],
       "panels": [],
       "narration": {
        "script": "Read this as an orientation rather than a profile. A church mother, a physician in St. Paul, a teenager in North Minneapolis, a producer in Atlanta, and a law professor share a history, but they do not live one life. There is no single Black culture, so always defer to the person in front of you."
-      },
-      "readingOrder": [
-       "l06s05x001",
-       "l06s05x004",
-       "l06s05x005"
-      ]
+      }
      },
      {
       "id": "l06s06sl",
       "number": 59,
       "title": "How to read this (2 of 3)",
-      "design": "title-and-text",
+      "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
@@ -5868,12 +5901,12 @@
        {
         "kind": "shape",
         "id": "l06s06x002",
-        "name": "Band 1",
+        "name": "Field",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 1280,
-         "h": 304
+         "w": 576,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -5882,12 +5915,12 @@
        {
         "kind": "shape",
         "id": "l06s06x003",
-        "name": "Words 1",
+        "name": "Words",
         "box": {
          "x": 48,
-         "y": 204,
-         "w": 1184,
-         "h": 120
+         "y": 112,
+         "w": 504,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -5896,54 +5929,30 @@
           "style": "body",
           "runs": [
            {
-            "text": "Counts are dated.",
-            "strong": true
+            "text": "History is here so that the meeting is clearer, not so that you deliver a lecture."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 56
+        "size": 44,
+        "ruled": true
        },
        {
-        "kind": "shape",
+        "kind": "picture",
         "id": "l06s06x004",
-        "name": "Band 2",
+        "name": "Photograph",
         "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
         },
-        "shape": "rectangle",
-        "fill": "blue",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l06s06x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 441,
-         "w": 1160,
-         "h": 254
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "History is here so that the meeting is clearer, not so that you deliver a lecture.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 56
+        "media": "picpeople01",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "16% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -6417,7 +6426,7 @@
       "id": "l06s12sl",
       "number": 65,
       "title": "What they brought",
-      "design": "title-and-text",
+      "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
@@ -6435,12 +6444,12 @@
        {
         "kind": "shape",
         "id": "l06s12x002",
-        "name": "Band 1",
+        "name": "Field",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 1280,
-         "h": 304
+         "w": 576,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -6449,12 +6458,12 @@
        {
         "kind": "shape",
         "id": "l06s12x003",
-        "name": "Words 1",
+        "name": "Words",
         "box": {
          "x": 48,
-         "y": 204,
-         "w": 1184,
-         "h": 120
+         "y": 112,
+         "w": 504,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -6463,54 +6472,30 @@
           "style": "body",
           "runs": [
            {
-            "text": "That inheritance is not a museum label.",
-            "strong": true
+            "text": "History here is literacy for the meeting; it is not a speech you give the household."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 56
+        "size": 44,
+        "ruled": true
        },
        {
-        "kind": "shape",
+        "kind": "picture",
         "id": "l06s12x004",
-        "name": "Band 2",
+        "name": "Photograph",
         "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
         },
-        "shape": "rectangle",
-        "fill": "blue",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l06s12x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 441,
-         "w": 1160,
-         "h": 254
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "History here is literacy for the meeting; it is not a speech you give the household.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 56
+        "media": "picphoto14",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "91% 50%",
+        "alt": "Three people at work together."
        }
       ],
       "panels": [],
@@ -6522,82 +6507,44 @@
       "id": "l06s13sl",
       "number": 66,
       "title": "The Geography of African America",
-      "design": "words-on-navy",
-      "background": "light",
+      "design": "statement",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
         "id": "l06s13x001",
         "name": "Title",
         "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
+         "x": 80,
+         "y": 72,
+         "w": 1120,
+         "h": 96
         },
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l06s13x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 704,
-         "h": 608
-        },
-        "media": "picphoto06b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "3% 50%",
-        "alt": "Three people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l06s13x003",
-        "name": "Field",
-        "box": {
-         "x": 704,
-         "y": 112,
-         "w": 576,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s13x004",
-        "name": "Words",
+        "id": "l06s13x002",
+        "name": "Statement",
         "box": {
-         "x": 760,
-         "y": 136,
-         "w": 440,
-         "h": 560
+         "x": 80,
+         "y": 237,
+         "w": 1120,
+         "h": 431
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "They lived on plantations and in cities, and after 1865 as sharecroppers, tenant farmers, and small landowners."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "In 1910, about 90 percent of Black Americans lived in the South."
+            "text": "In 1910, about 90 percent of Black Americans lived in the South.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 38,
-        "ruled": true
+        "size": 96
        }
       ],
       "panels": [],
@@ -6609,7 +6556,7 @@
       "id": "l06s14sl",
       "number": 67,
       "title": "After the Great Migration",
-      "design": "two-halves",
+      "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
@@ -6627,11 +6574,11 @@
        {
         "kind": "shape",
         "id": "l06s14x002",
-        "name": "Field 1",
+        "name": "Field",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 640,
+         "w": 576,
          "h": 608
         },
         "shape": "rectangle",
@@ -6641,26 +6588,12 @@
        {
         "kind": "shape",
         "id": "l06s14x003",
-        "name": "Field 2",
-        "box": {
-         "x": 640,
-         "y": 112,
-         "w": 640,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l06s14x004",
-        "name": "Words 1",
+        "name": "Words",
         "box": {
          "x": 48,
-         "y": 275,
-         "w": 568,
-         "h": 283
+         "y": 112,
+         "w": 504,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -6669,40 +6602,30 @@
           "style": "body",
           "runs": [
            {
-            "text": "Then came the Great Migration, which is taken up in the next chapter.",
-            "strong": true
+            "text": "By 1970, only about 53 percent of African Americans lived in the South."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 48
+        "size": 44,
+        "ruled": true
        },
        {
-        "kind": "shape",
-        "id": "l06s14x005",
-        "name": "Words 2",
+        "kind": "picture",
+        "id": "l06s14x004",
+        "name": "Photograph",
         "box": {
-         "x": 664,
-         "y": 275,
-         "w": 568,
-         "h": 283
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
         },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "By 1970, only about 53 percent of African Americans lived in the South.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 48
+        "media": "picphoto01b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -7223,7 +7146,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 704,
+         "w": 560,
          "h": 608
         },
         "media": "picpeople09",
@@ -7237,9 +7160,9 @@
         "id": "l06s19x003",
         "name": "Field",
         "box": {
-         "x": 704,
+         "x": 560,
          "y": 112,
-         "w": 576,
+         "w": 720,
          "h": 608
         },
         "shape": "rectangle",
@@ -7251,9 +7174,9 @@
         "id": "l06s19x004",
         "name": "Words",
         "box": {
-         "x": 760,
+         "x": 616,
          "y": 136,
-         "w": 440,
+         "w": 584,
          "h": 560
         },
         "paragraphs": [
@@ -7269,7 +7192,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "It transformed political power."
+            "text": "Black voters in Northern and Midwestern cities became decisive in U.S. elections, shifting from Republican (Lincoln’s party) to Democratic (1936–present) and producing the modern civil rights coalition."
            }
           ]
          },
@@ -7283,6 +7206,7 @@
          }
         ],
         "role": "body",
+        "size": 30,
         "ruled": true
        }
       ],
@@ -8369,7 +8293,7 @@
       "id": "l07s13sl",
       "number": 86,
       "title": "Marriage and homegoing (1 of 3)",
-      "design": "two-halves",
+      "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
@@ -8387,11 +8311,11 @@
        {
         "kind": "shape",
         "id": "l07s13x002",
-        "name": "Field 1",
+        "name": "Field",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 640,
+         "w": 576,
          "h": 608
         },
         "shape": "rectangle",
@@ -8401,26 +8325,12 @@
        {
         "kind": "shape",
         "id": "l07s13x003",
-        "name": "Field 2",
-        "box": {
-         "x": 640,
-         "y": 112,
-         "w": 640,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l07s13x004",
-        "name": "Words 1",
+        "name": "Words",
         "box": {
          "x": 48,
-         "y": 246,
-         "w": 568,
-         "h": 340
+         "y": 112,
+         "w": 504,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -8429,40 +8339,30 @@
           "style": "body",
           "runs": [
            {
-            "text": "When Black couples do marry, the celebrations are often elaborate and multi-generational.",
-            "strong": true
+            "text": "When Black couples do marry, the celebrations are often elaborate and multi-generational."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 48
+        "size": 44,
+        "ruled": true
        },
        {
-        "kind": "shape",
-        "id": "l07s13x005",
-        "name": "Words 2",
+        "kind": "picture",
+        "id": "l07s13x004",
+        "name": "Photograph",
         "box": {
-         "x": 664,
-         "y": 246,
-         "w": 568,
-         "h": 340
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
         },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Some families co-parent across households, so ask who is raising the child.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 48
+        "media": "picpeople23",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "60% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -9661,47 +9561,31 @@
       "id": "l08s11sl",
       "number": 100,
       "title": "The Heart of the People (2 of 2)",
-      "design": "title-and-text",
-      "background": "white",
+      "design": "statement",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
         "id": "l08s11x001",
         "name": "Title",
         "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
+         "x": 80,
+         "y": 72,
+         "w": 1120,
+         "h": 96
         },
         "role": "title"
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l08s11x002",
-        "name": "Band 1",
+        "name": "Statement",
         "box": {
-         "x": 0,
-         "y": 112,
-         "w": 1280,
-         "h": 304
+         "x": 80,
+         "y": 340,
+         "w": 1120,
+         "h": 328
         },
-        "shape": "rectangle",
-        "fill": "navy",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l08s11x003",
-        "name": "Words 1",
-        "box": {
-         "x": 48,
-         "y": 171,
-         "w": 1184,
-         "h": 187
-        },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -9714,47 +9598,7 @@
          }
         ],
         "role": "body",
-        "size": 56
-       },
-       {
-        "kind": "shape",
-        "id": "l08s11x004",
-        "name": "Band 2",
-        "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l08s11x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 441,
-         "w": 1184,
-         "h": 254
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "He would not Africanize America, for America has too much to teach the world and Africa.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 56
+        "size": 96
        }
       ],
       "panels": [],
@@ -10042,7 +9886,7 @@
       "id": "l09s02sl",
       "number": 104,
       "title": "Core Concepts: Blackness (1 of 2)",
-      "design": "title-and-text",
+      "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
@@ -10060,12 +9904,12 @@
        {
         "kind": "shape",
         "id": "l09s02x002",
-        "name": "Band 1",
+        "name": "Field",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 1280,
-         "h": 304
+         "w": 576,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -10074,12 +9918,12 @@
        {
         "kind": "shape",
         "id": "l09s02x003",
-        "name": "Words 1",
+        "name": "Words",
         "box": {
          "x": 48,
-         "y": 204,
-         "w": 1184,
-         "h": 120
+         "y": 112,
+         "w": 504,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -10088,54 +9932,30 @@
           "style": "body",
           "runs": [
            {
-            "text": "Blackness is several things at once.",
-            "strong": true
+            "text": "Blackness is several things at once."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 56
+        "size": 44,
+        "ruled": true
        },
        {
-        "kind": "shape",
+        "kind": "picture",
         "id": "l09s02x004",
-        "name": "Band 2",
+        "name": "Photograph",
         "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
         },
-        "shape": "rectangle",
-        "fill": "blue",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l09s02x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 475,
-         "w": 1184,
-         "h": 187
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "It is a political solidarity that crosses class, region, religion, and generation.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 56
+        "media": "picpeople08",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
@@ -10147,81 +9967,44 @@
       "id": "l09s03sl",
       "number": 105,
       "title": "Core Concepts: Blackness (2 of 2)",
-      "design": "words-on-navy",
-      "background": "light",
+      "design": "statement",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
         "id": "l09s03x001",
         "name": "Title",
         "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
+         "x": 80,
+         "y": 72,
+         "w": 1120,
+         "h": 96
         },
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l09s03x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 704,
-         "h": 608
-        },
-        "media": "picpeople03",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "16% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l09s03x003",
-        "name": "Field",
-        "box": {
-         "x": 704,
-         "y": 112,
-         "w": 576,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l09s03x004",
-        "name": "Words",
+        "id": "l09s03x002",
+        "name": "Statement",
         "box": {
-         "x": 760,
-         "y": 136,
-         "w": 440,
-         "h": 560
+         "x": 80,
+         "y": 444,
+         "w": 1120,
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Blackness is not monolithic."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Some people describe the Black nod, the silent acknowledgment between Black strangers in white spaces, along with shared references and the touchstones of Black history."
+            "text": "Blackness is not monolithic.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "ruled": true
+        "size": 96
        }
       ],
       "panels": [],
@@ -10298,7 +10081,7 @@
          "w": 704,
          "h": 608
         },
-        "media": "picpeople08",
+        "media": "picpeople09",
         "fit": "fill",
         "role": "picture",
         "focus": "0% 50%",
@@ -10728,15 +10511,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "It is not assimilationist."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "It is affirmative, saying look what we have done despite everything."
+            "text": "The term crystallized in the 2010s but expresses a much older sensibility: the celebration of Black achievement in fields where systemic barriers have made achievement extraordinarily hard."
            }
           ]
          }
@@ -11734,9 +11509,9 @@
         "name": "Words 1",
         "box": {
          "x": 48,
-         "y": 144,
-         "w": 1184,
-         "h": 240
+         "y": 118,
+         "w": 1160,
+         "h": 292
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -11745,14 +11520,14 @@
           "style": "body",
           "runs": [
            {
-            "text": "It is doctrinally Methodist, with distinctive theology and praxis, and has about 2.5–3 million members globally.",
+            "text": "The African Methodist Episcopal (AME) Church was founded by Richard Allen in 1816 in Philadelphia after Allen and other Black members of St. George’s Methodist Church walked out in protest of segregated worship.",
             "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52
+        "size": 40
        },
        {
         "kind": "shape",
@@ -11774,9 +11549,9 @@
         "name": "Words 2",
         "box": {
          "x": 48,
-         "y": 448,
+         "y": 494,
          "w": 1184,
-         "h": 240
+         "h": 148
         },
         "shape": "rectangle",
         "fill": "blue",
@@ -11792,7 +11567,7 @@
          }
         ],
         "role": "second",
-        "size": 52
+        "size": 40
        }
       ],
       "panels": [],
@@ -13974,7 +13749,7 @@
       "id": "l11s13sl",
       "number": 147,
       "title": "Distinctive Black American names (1 of 3)",
-      "design": "two-halves",
+      "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
@@ -13990,42 +13765,44 @@
         "role": "title"
        },
        {
-        "kind": "shape",
+        "kind": "picture",
         "id": "l11s13x002",
-        "name": "Field 1",
+        "name": "Photograph",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 640,
+         "w": 704,
          "h": 608
         },
-        "shape": "rectangle",
-        "fill": "navy",
-        "stroke": 1
+        "media": "picphoto02b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
        },
        {
         "kind": "shape",
         "id": "l11s13x003",
-        "name": "Field 2",
+        "name": "Field",
         "box": {
-         "x": 640,
+         "x": 704,
          "y": 112,
-         "w": 640,
+         "w": 576,
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "light",
+        "fill": "navy",
         "stroke": 1
        },
        {
         "kind": "shape",
         "id": "l11s13x004",
-        "name": "Words 1",
+        "name": "Words",
         "box": {
-         "x": 48,
-         "y": 160,
-         "w": 552,
-         "h": 513
+         "x": 728,
+         "y": 112,
+         "w": 504,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -14034,40 +13811,14 @@
           "style": "body",
           "runs": [
            {
-            "text": "Beginning in the 1960s and accelerating in the 1980s–2010s, African Americans developed a distinctive creative naming tradition.",
-            "strong": true
+            "text": "Beginning in the 1960s and accelerating in the 1980s–2010s, African Americans developed a distinctive creative naming tradition."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 48
-       },
-       {
-        "kind": "shape",
-        "id": "l11s13x005",
-        "name": "Words 2",
-        "box": {
-         "x": 664,
-         "y": 246,
-         "w": 560,
-         "h": 340
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "It uses apostrophes and creative spellings (D’Angelo, De’Andre, La’Quan, Mo’Nique).",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 48
+        "size": 44,
+        "ruled": true
        }
       ],
       "panels": [],
@@ -14160,82 +13911,44 @@
       "id": "l11s15sl",
       "number": 149,
       "title": "Distinctive Black American names (3 of 3)",
-      "design": "words-on-navy",
-      "background": "light",
+      "design": "statement",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
         "id": "l11s15x001",
         "name": "Title",
         "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
+         "x": 80,
+         "y": 72,
+         "w": 1120,
+         "h": 96
         },
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l11s15x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 704,
-         "h": 608
-        },
-        "media": "picphoto10b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "16% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l11s15x003",
-        "name": "Field",
-        "box": {
-         "x": 704,
-         "y": 112,
-         "w": 576,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l11s15x004",
-        "name": "Words",
+        "id": "l11s15x002",
+        "name": "Statement",
         "box": {
-         "x": 760,
-         "y": 136,
-         "w": 440,
-         "h": 560
+         "x": 80,
+         "y": 444,
+         "w": 1120,
+         "h": 224
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "They have also produced documented hiring discrimination."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "The names are not the problem."
+            "text": "The names are not the problem.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 44,
-        "ruled": true
+        "size": 96
        }
       ],
       "panels": [],
@@ -15211,87 +14924,31 @@
       "id": "l12s08sl",
       "number": 160,
       "title": "Juneteenth (2 of 3)",
-      "design": "two-halves",
-      "background": "white",
+      "design": "statement",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
         "id": "l12s08x001",
         "name": "Title",
         "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
+         "x": 80,
+         "y": 72,
+         "w": 1120,
+         "h": 96
         },
         "role": "title"
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l12s08x002",
-        "name": "Field 1",
+        "name": "Statement",
         "box": {
-         "x": 0,
-         "y": 112,
-         "w": 640,
-         "h": 608
+         "x": 80,
+         "y": 340,
+         "w": 1120,
+         "h": 328
         },
-        "shape": "rectangle",
-        "fill": "navy",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l12s08x003",
-        "name": "Field 2",
-        "box": {
-         "x": 640,
-         "y": 112,
-         "w": 640,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l12s08x004",
-        "name": "Words 1",
-        "box": {
-         "x": 48,
-         "y": 275,
-         "w": 552,
-         "h": 283
-        },
-        "shape": "rectangle",
-        "fill": "navy",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "It was made a federal holiday in 2021 after decades of advocacy.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 48
-       },
-       {
-        "kind": "shape",
-        "id": "l12s08x005",
-        "name": "Words 2",
-        "box": {
-         "x": 664,
-         "y": 304,
-         "w": 568,
-         "h": 225
-        },
-        "shape": "rectangle",
-        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -15303,8 +14960,8 @@
           ]
          }
         ],
-        "role": "second",
-        "size": 48
+        "role": "body",
+        "size": 96
        }
       ],
       "panels": [],
@@ -17361,87 +17018,31 @@
       "id": "l13s12sl",
       "number": 183,
       "title": "Communication",
-      "design": "title-and-text",
-      "background": "white",
+      "design": "statement",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
         "id": "l13s12x001",
         "name": "Title",
         "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
+         "x": 80,
+         "y": 72,
+         "w": 1120,
+         "h": 96
         },
         "role": "title"
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l13s12x002",
-        "name": "Band 1",
+        "name": "Statement",
         "box": {
-         "x": 0,
-         "y": 112,
-         "w": 1280,
-         "h": 304
+         "x": 80,
+         "y": 340,
+         "w": 1120,
+         "h": 328
         },
-        "shape": "rectangle",
-        "fill": "navy",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l13s12x003",
-        "name": "Words 1",
-        "box": {
-         "x": 48,
-         "y": 171,
-         "w": 1184,
-         "h": 187
-        },
-        "shape": "rectangle",
-        "fill": "navy",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "It is not “broken English,” “incorrect English,” or “slang.”",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 56
-       },
-       {
-        "kind": "shape",
-        "id": "l13s12x004",
-        "name": "Band 2",
-        "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l13s12x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 475,
-         "w": 1184,
-         "h": 187
-        },
-        "shape": "rectangle",
-        "fill": "blue",
         "paragraphs": [
          {
           "style": "body",
@@ -17453,8 +17054,8 @@
           ]
          }
         ],
-        "role": "second",
-        "size": 56
+        "role": "body",
+        "size": 96
        }
       ],
       "panels": [],
@@ -18169,7 +17770,7 @@
       "id": "l13s21sl",
       "number": 192,
       "title": "Other Considerations",
-      "design": "title-and-text",
+      "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
@@ -18187,12 +17788,12 @@
        {
         "kind": "shape",
         "id": "l13s21x002",
-        "name": "Band 1",
+        "name": "Field",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 1280,
-         "h": 304
+         "w": 576,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -18201,12 +17802,12 @@
        {
         "kind": "shape",
         "id": "l13s21x003",
-        "name": "Words 1",
+        "name": "Words",
         "box": {
          "x": 48,
-         "y": 144,
-         "w": 1184,
-         "h": 240
+         "y": 112,
+         "w": 504,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -18215,54 +17816,30 @@
           "style": "body",
           "runs": [
            {
-            "text": "Anti-Black racism remains a daily lived experience for African Americans across all classes, regions, and contexts.",
-            "strong": true
+            "text": "Anti-Black racism remains a daily lived experience for African Americans across all classes, regions, and contexts."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52
+        "size": 44,
+        "ruled": true
        },
        {
-        "kind": "shape",
+        "kind": "picture",
         "id": "l13s21x004",
-        "name": "Band 2",
+        "name": "Photograph",
         "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
         },
-        "shape": "rectangle",
-        "fill": "blue",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l13s21x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 511,
-         "w": 1184,
-         "h": 115
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "This is not history.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 52
+        "media": "picphoto12b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "72% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -18616,18 +18193,10 @@
             "text": "Racial trauma is real, accumulating, and intergenerational."
            }
           ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "There is historical trauma: slavery, Jim Crow, lynching, the Tulsa Race Massacre (1921), and countless others."
-           }
-          ]
          }
         ],
         "role": "body",
-        "size": 36,
+        "size": 44,
         "ruled": true
        },
        {
@@ -18791,7 +18360,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "Follow the law.",
+            "text": "Still see a family.",
             "strong": true
            }
           ]
@@ -21069,61 +20638,31 @@
       "id": "l16s02sl",
       "number": 224,
       "title": "The Civil Rights Movement and Beyond",
-      "design": "two-halves",
-      "background": "white",
+      "design": "statement",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
         "id": "l16s02x001",
         "name": "Title",
         "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
+         "x": 80,
+         "y": 72,
+         "w": 1120,
+         "h": 96
         },
         "role": "title"
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l16s02x002",
-        "name": "Field 1",
+        "name": "Statement",
         "box": {
-         "x": 0,
-         "y": 112,
-         "w": 640,
-         "h": 608
+         "x": 80,
+         "y": 340,
+         "w": 1096,
+         "h": 328
         },
-        "shape": "rectangle",
-        "fill": "navy",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l16s02x003",
-        "name": "Field 2",
-        "box": {
-         "x": 640,
-         "y": 112,
-         "w": 640,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l16s02x004",
-        "name": "Words 1",
-        "box": {
-         "x": 48,
-         "y": 304,
-         "w": 568,
-         "h": 225
-        },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -21136,33 +20675,7 @@
          }
         ],
         "role": "body",
-        "size": 48
-       },
-       {
-        "kind": "shape",
-        "id": "l16s02x005",
-        "name": "Words 2",
-        "box": {
-         "x": 664,
-         "y": 332,
-         "w": 544,
-         "h": 168
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "It is not “in the past.”",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 48
+        "size": 96
        }
       ],
       "panels": [],
@@ -22388,7 +21901,7 @@
       "id": "l17s05sl",
       "number": 238,
       "title": "Afro-Caribbean communities",
-      "design": "title-and-text",
+      "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
@@ -22406,12 +21919,12 @@
        {
         "kind": "shape",
         "id": "l17s05x002",
-        "name": "Band 1",
+        "name": "Field",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 1280,
-         "h": 304
+         "w": 576,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -22420,12 +21933,12 @@
        {
         "kind": "shape",
         "id": "l17s05x003",
-        "name": "Words 1",
+        "name": "Words",
         "box": {
          "x": 48,
-         "y": 132,
-         "w": 1184,
-         "h": 264
+         "y": 112,
+         "w": 504,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -22434,54 +21947,30 @@
           "style": "body",
           "runs": [
            {
-            "text": "African Americans and Afro-Caribbean immigrants (Jamaican, Haitian, Trinidadian, Cuban, Bahamian, and others) similarly share race and have distinct national-origin cultures.",
-            "strong": true
+            "text": "African Americans and Afro-Caribbean immigrants (Jamaican, Haitian, Trinidadian, Cuban, Bahamian, and others) similarly share race and have distinct national-origin cultures."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 44
+        "size": 40,
+        "ruled": true
        },
        {
-        "kind": "shape",
+        "kind": "picture",
         "id": "l17s05x004",
-        "name": "Band 2",
+        "name": "Photograph",
         "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
         },
-        "shape": "rectangle",
-        "fill": "blue",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l17s05x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 516,
-         "w": 1184,
-         "h": 105
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Open those pages.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 44
+        "media": "picphoto01b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -24229,6 +23718,16 @@
     "alt": "A man makes a point with both hands while two people listen at an evening meeting."
    },
    {
+    "id": "picpeople01",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/minnesota.webp",
+    "type": "image/webp",
+    "bytes": 651618,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Three people talk over a map at a table."
+   },
+   {
     "id": "picpeople06",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/hmong.webp",
@@ -24247,6 +23746,26 @@
     "width": 3840,
     "height": 2160,
     "alt": "Two colleagues go over a planning calendar together."
+   },
+   {
+    "id": "picphoto14",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-14-2560.webp",
+    "type": "image/webp",
+    "bytes": 189242,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Three colleagues lay a row of folders along a meeting table."
+   },
+   {
+    "id": "picphoto01b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-01-b.webp",
+    "type": "image/webp",
+    "bytes": 265448,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two people talk at a table while a form on a clipboard lies pushed aside."
    },
    {
     "id": "picphoto09b",
@@ -24319,6 +23838,16 @@
     "alt": "One colleague shares a page with another."
    },
    {
+    "id": "picpeople23",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/french.webp",
+    "type": "image/webp",
+    "bytes": 595646,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people read a leaflet together beside a rack of leaflets."
+   },
+   {
     "id": "picphoto10",
     "kind": "picture",
     "src": "/equity-toolkit-player/photos/lesson-10-2560.webp",
@@ -24369,16 +23898,6 @@
     "alt": "Two colleagues work together at a laptop."
    },
    {
-    "id": "picpeople03",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/american.webp",
-    "type": "image/webp",
-    "bytes": 633870,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three colleagues talk at a table with notebooks."
-   },
-   {
     "id": "picpeople18",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/kenyan.webp",
@@ -24389,26 +23908,6 @@
     "alt": "One person hands another a card across a desk."
    },
    {
-    "id": "picpeople23",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/french.webp",
-    "type": "image/webp",
-    "bytes": 595646,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people read a leaflet together beside a rack of leaflets."
-   },
-   {
-    "id": "picpeople01",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/minnesota.webp",
-    "type": "image/webp",
-    "bytes": 651618,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three people talk over a map at a table."
-   },
-   {
     "id": "picpeople16",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/chinese.webp",
@@ -24417,16 +23916,6 @@
     "width": 3840,
     "height": 2160,
     "alt": "Two people read a page together."
-   },
-   {
-    "id": "picphoto01b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-01-b.webp",
-    "type": "image/webp",
-    "bytes": 265448,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two people talk at a table while a form on a clipboard lies pushed aside."
    },
    {
     "id": "picphoto13b",
@@ -24469,6 +23958,16 @@
     "alt": "One colleague explains a point to another at a desk."
    },
    {
+    "id": "picphoto02b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-02-b.webp",
+    "type": "image/webp",
+    "bytes": 127964,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A staff member speaks to a laptop in a room of empty chairs."
+   },
+   {
     "id": "picphoto14b",
     "kind": "picture",
     "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
@@ -24507,6 +24006,16 @@
     "width": 2560,
     "height": 1440,
     "alt": "Two colleagues sort cards into groups on a big table."
+   },
+   {
+    "id": "picpeople03",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/american.webp",
+    "type": "image/webp",
+    "bytes": 633870,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Three colleagues talk at a table with notebooks."
    },
    {
     "id": "picpeople11",
@@ -24557,16 +24066,6 @@
     "width": 2560,
     "height": 1440,
     "alt": "A man in headphones and a colleague talk while he works at a laptop."
-   },
-   {
-    "id": "picphoto14",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-14-2560.webp",
-    "type": "image/webp",
-    "bytes": 189242,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Three colleagues lay a row of folders along a meeting table."
    },
    {
     "id": "picpeople24",
