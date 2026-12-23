@@ -14,10 +14,10 @@ import type { SlideCourse } from "../../../lib/slides/schema.ts";
 import { zipFile, zipFiles } from "../../main/zip-read.ts";
 import { CALLS, GLOBAL } from "../../slides/shared/bridge.ts";
 import {
-  answer, axe, axePath, axeResults, controls, desktop, focus, keys, makePhotograph, menu, netLogEntries, ok, quit, readNetLog, refusingProxy, repo, report, run, same,
+  answer, axe, axePath, axeResults, controls, desktop, focus, keys, makePhotograph, menu, ok, quit, readNetLog, refusingProxy, repo, report, run, same,
   stateOf, step as numbered, stepCount, system, until, within, type Places, type Running,
 } from "./harness.ts";
-import { allAtOnce, choose, drag, edges, fits, gone, heading, hears, menuDialog, notFound, onSlide, outOfSight, player, program, realKeys, said, saved, saving, start, still, tabInto, toTab, windowOf } from "./slides-harness.ts";
+import { allAtOnce, choose, drag, edges, fillDisk, fits, gone, heading, hears, menuDialog, notFound, onSlide, outOfSight, player, program, realKeys, said, saved, saving, start, still, tabInto, toTab, windowOf } from "./slides-harness.ts";
 import { mainSide } from "./slides-main.ts";
 
 const work = mkdtempSync(join(tmpdir(), "slides-e2e-"));
@@ -61,8 +61,8 @@ const DESCRIPTION = "A green field under a wide blue sky, at the edge of a town.
 
 const watch = await refusingProxy();
 let app: Running | undefined, failed: unknown;
-const every: Running[] = [];
-const begin = async (own = places) => { const running = await start(own, watch); every.push(running); return running; };
+const every: Running[] = [], processes: ReturnType<Running["app"]["process"]>[] = [];
+const begin = async (own = places) => { const running = await start(own, watch); every.push(running); processes.push(running.app.process()); return running; };
 const page = () => app!.page;
 /** One numbered step. The page must come through it with no error of its own, whatever else the step looks for. */
 const step = <T>(name: string, act: () => Promise<T>, limit?: number) => numbered(name, async () => { const made = await act(); same(app?.errors ?? [], [], "the page's own errors"); return made; }, limit);
@@ -611,7 +611,8 @@ try {
     await kb.push("Move the courses to another place", { back: true });
     await page().locator("[data-move-plan]").waitFor();
     const plan = await page().locator("[data-move-plan]").innerText();
-    ok(plan.startsWith("Move the courses?") && plan.includes(places.courses) && plan.includes(join(elsewhere, "Slide Builder")) && plan.includes("Your 2 courses, with their versions and files, and everything you have published, will be copied to the folder you chose."), `the plan is spelled out: ${plan}`);
+    // The deleted course can still be restored, so it goes along with the two that are listed.
+    ok(plan.startsWith("Move the courses?") && plan.includes(places.courses) && plan.includes(join(elsewhere, "Slide Builder")) && plan.includes("Your 3 courses, with their versions and files, and everything you have published, will be copied to the folder you chose."), `the plan is spelled out: ${plan}`);
     await screen("Where courses are kept, before a move", "18-before-a-move");
     await kb.push("Leave the courses where they are");
     await until(() => page().locator("[data-move-plan]").count(), count => count === 0, "the plan is put away");
@@ -636,7 +637,8 @@ try {
   // ---- Closed, and started again -----------------------------------------------------------------------------------------------------------
   await step("the program is closed while words are being typed, started again, and everything is there", async () => {
     await openCourse(id);
-    await kb.push(/^3\. What would you do\?/);
+    // A slide keeps its number for as long as it is in the course: slide 3 was deleted, so this one is still slide 4.
+    await kb.push(/^4\. What would you do\?/);
     await toTab(page(), kb, "Properties");
     await kb.fill("Slide title", "What would you do first?");
     // At once, with nothing saved yet: the last words are kept on the way out.
@@ -657,7 +659,7 @@ try {
     const drawn = page().frameLocator(".sb-canvas-stage iframe").locator("#frame");
     await until(() => drawn.locator("img").evaluate((node: HTMLImageElement) => [node.complete, node.naturalWidth]), seen => JSON.stringify(seen) === "[true,1600]", "the author's picture is drawn");
     ok((await drawn.innerText()).includes("Ask what would help, and listen to the answer."), "with the words beside it");
-    await kb.push(/^3\. What would you do first\?/);
+    await kb.push(/^4\. What would you do first\?/);
     await toTab(page(), kb, "Objects");
     await kb.push(/^Select Practice question: /);
     await toTab(page(), kb, "Properties", { back: true });
@@ -715,6 +717,134 @@ try {
     await until(zoom, factor => factor === 1, "the text is its actual size again");
   }, 600000);
   await step("the program quits from its menu", async () => { await quit(app!); app = undefined; });
+
+  // ---- When the courses folder is not there ---------------------------------------------------------------------------------------------------
+  // Each run below has folders of its own, beside the main run's, so nothing here touches the courses above.
+  /** Starts a course by keyboard, from the list of courses, and gives its id. */
+  const startCourse = async (title: string, own: Places) => {
+    const before = kept(own);
+    await kb.fill("Title of the new course", title);
+    await kb.press("Enter");
+    await until(() => heading(page()), words => words === `Course: ${title}`, `“${title}” opened`);
+    await saved(page(), "it is saved");
+    return kept(own).find(one => !before.includes(one))!;
+  };
+  /** Starts the program in the folders of a run, with the keyboard ready. */
+  const beginIn = async (own: Places) => { app = await begin(own); await windowOf(app, 1440, 900); kb = keys(page()); };
+  await step("a courses folder that is not where it was: the page says so and makes nothing in its place, and Look again opens it once it is back (axe)", async () => {
+    const own = placesFor("missing");
+    await beginIn(own);
+    const course = await startCourse("Kept on a drive", own);
+    await quit(app!); app = undefined;
+    const before = prints(own.courses), away = `${own.courses} (not connected)`;
+    // The drive is unplugged, or the folder is renamed.
+    renameSync(own.courses, away);
+    await beginIn(own);
+    same(await heading(page()), "The courses folder is not where it was", "the page says the folder is not there");
+    const says = await page().locator("[data-trouble]").innerText();
+    ok(says.includes(`Your courses were kept in ${own.courses}. That folder is not there now, and Slide Builder has not made a new one in its place.`), `it says what happened: ${says}`);
+    same([existsSync(own.courses), await page().locator("[data-course-table]").count(), says.includes("There are no slide courses yet")], [false, 0, false], "no empty folder is made, and no empty list is shown");
+    const ways = await page().locator("[data-way]").allInnerTexts();
+    same([ways[0], ways[1], ways.at(-1)], ["Look again", "Choose the folder your courses are in", "Start with an empty courses folder there"], "the ways on, the one that changes nothing first");
+    await screen("The courses folder is not where it was", "21-courses-folder-not-there");
+    await kb.push("Look again");
+    await page().waitForTimeout(500);
+    same([await heading(page()), existsSync(own.courses)], ["The courses folder is not where it was", false], "while it is still gone, looking again asks again, and makes nothing");
+    renameSync(away, own.courses);
+    await kb.push("Look again", { back: true });
+    await page().locator(`[data-course-link="${course}"]`).waitFor();
+    same(prints(own.courses), before, "every file in the folder is as it was");
+    await until(() => focus(page()), now => now.tag === "h1" && now.name === "Your slide courses", "and the keyboard is at the start of the list");
+    await quit(app!); app = undefined;
+  });
+
+  // ---- A course that cannot be saved --------------------------------------------------------------------------------------------------------------
+  await step("a course that cannot be saved is never shown as saved: the program goes on trying, asks before it closes, puts a copy aside, and offers it at the next visit (axe)", async () => {
+    const own = placesFor("not-kept");
+    await beginIn(own);
+    const course = await startCourse("Not lost", own), aside = join(own.data, "Courses not kept", `${course}.slides.json`);
+    const words = "Slide title", first = "Typed while the disk was full", second = "Typed before the window was closed";
+    await toTab(page(), kb, "Properties");
+    await fillDisk(app!, own.courses, true);
+    await kb.fill(words, first);
+    await until(() => page().locator("[data-save]").getAttribute("data-save"), state => state === "error", "the page says the change is not saved", 30000);
+    const line = await saving(page());
+    ok(line.startsWith("Not saved yet.") && line.endsWith("Trying again."), `in words, and that it goes on trying: ${line}`);
+    await until(() => existsSync(aside) ? readFileSync(aside, "utf8") : "", text => text.includes(first), "a copy is put aside in the program's own data");
+    await screen("The editor, a change that is not saved", "22-not-saved");
+    await fillDisk(app!, own.courses, false);
+    await until(() => saving(page()), now => now === "Saved", "once there is room again it saves by itself, and says so", 30000);
+    same([slidesOf(onDisk(course, own))[0].title, existsSync(aside)], [first, false], "the words are in the course, and the copy put aside is gone");
+    // The disk is full again, and the program is closed: it asks, and nothing is lost whatever the answer.
+    await fillDisk(app!, own.courses, true);
+    await kb.fill(words, second);
+    await until(() => page().locator("[data-save]").getAttribute("data-save"), state => state === "error", "it is not saved again", 30000);
+    await menu(app!, "File", "Quit");
+    await until(() => heading(page()), title => title === "Close without the last changes?", "the page asks before the window closes", 30000);
+    const asks = await page().locator("[data-leave]").innerText();
+    ok(asks.includes("The last changes to this course could not be saved.") && asks.includes("A copy of them is put aside on this computer. You are offered it the next time you open this course."), `it says what would happen: ${asks}`);
+    await until(() => focus(page()), now => now.name === "Stay with this course", "the keyboard starts on the choice that loses nothing");
+    await screen("Close without the last changes?", "23-close-without-the-last-changes");
+    await kb.press("Enter");
+    await until(() => page().locator("dialog[open]").count(), open => open === 0, "the question is put away");
+    same([await page().locator('[data-field="slide-title"]').inputValue(), await app!.app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().length)], [second, 1], "and the course is still open, with the words in it");
+    await menu(app!, "File", "Quit");
+    await until(() => heading(page()), title => title === "Close without the last changes?", "it asks again", 30000);
+    const left = gone(app!);
+    await kb.tabTo("Close without saving");
+    // The window closes on this key, before the key is let go.
+    await page().keyboard.press("Enter").catch(() => undefined);
+    await within(30000, left, "The program did not close when it was told to.");
+    app = undefined;
+    ok(readFileSync(aside, "utf8").includes(second), "the copy put aside is there after closing");
+    same([slidesOf(onDisk(course, own))[0].title, halfMade(own)], [first, []], "the course on the disk is as it was last saved, with nothing half-made beside it");
+    await beginIn(own);
+    await kb.push("Not lost");
+    await page().getByRole("heading", { name: "Changes from your last visit" }).waitFor();
+    await screen("The editor, changes from the last visit", "24-changes-from-the-last-visit");
+    await kb.push("Use the kept changes");
+    await until(() => slidesOf(onDisk(course, own))[0].title, title => title === second, "the copy is used, and saved");
+    await until(() => existsSync(aside), there => !there, "and is not kept a second time");
+    await quit(app!); app = undefined;
+  });
+
+  // ---- A course that cannot be read -----------------------------------------------------------------------------------------------------------------
+  await step("a course whose file was cut short is named on the page while the others stay listed, and is listed again once its file is whole (axe)", async () => {
+    const own = placesFor("unread");
+    await beginIn(own);
+    const whole = await startCourse("Reads whole", own);
+    await list();
+    const cut = await startCourse("Cut short", own);
+    await quit(app!); app = undefined;
+    const file = join(folderOf(cut, own), "course.json"), good = readFileSync(file), half = good.subarray(0, Math.floor(good.length / 2));
+    writeFileSync(file, half);
+    await beginIn(own);
+    await page().locator("[data-unread]").waitFor();
+    const says = await page().locator("[data-unread]").innerText();
+    ok(says.startsWith("One course could not be read") && says.includes(file), `the page names the file, and why: ${says}`);
+    same(await page().locator("[data-course-link]").evaluateAll(links => links.map(link => (link as HTMLElement).dataset.courseLink)), [whole], "the course that reads is listed, and the other is not shown as if it were whole");
+    ok(readFileSync(file).equals(half), "the file is as it was");
+    await screen("The list, a course that could not be read", "25-could-not-be-read");
+    writeFileSync(file, good);
+    await kb.push("Try again");
+    await page().locator(`[data-course-link="${cut}"]`).waitFor();
+    same(await page().locator("[data-unread]").count(), 0, "nothing is said to be unread any more");
+    await quit(app!); app = undefined;
+  });
+
+  // ---- In every run above ----------------------------------------------------------------------------------------------------------------------------
+  await step("in every run above, the page had no error of its own, every file it asked for was there, and no network request left the program", async () => {
+    same(every.flatMap(running => running.errors), [], "the pages' own errors");
+    same(notFound, [], "nothing was asked for that the program does not have");
+    const seen = every.map(running => readNetLog(running.netLog));
+    same([seen.flatMap(one => one.network), seen.flatMap(one => one.addresses), watch.asked], [[], [], []], "no request, no name looked up, no connection, and nothing asked of the proxy");
+    same(seen.filter(one => !one.events).length, 0, "each run's own record has entries in it, so an empty one is not taken for a quiet one");
+  });
+
+  // ---- The main process's side (slides-main.ts) ------------------------------------------------------------------------------------------------------------
+  // The command line, a second start, twenty stops in the middle of a write, the check the program makes of itself, and
+  // the delivery as the installer unpacks it.
+  await mainSide({ work, watch });
 } catch (error) {
   failed = error;
   console.log(`\n${error instanceof Error ? error.stack ?? error.message : String(error)}`);
@@ -730,11 +860,11 @@ try {
     await picture(app, "failed").catch(() => undefined);
   }
 }
-for (const running of every) await running.app.close().catch(() => undefined);
+// Every program has been closed by now, unless a step failed. Then one may be asking about changes that are not saved.
+for (const child of processes) child.kill("SIGKILL");
 await watch.stop();
-if (failed && process.env.KEEP) console.log(`Kept: ${work} and ${elsewhere}`);
+if (failed || process.env.KEEP_WORK) console.log(`Kept: ${work} and ${elsewhere}`);
 else for (const folder of [work, elsewhere]) rmSync(folder, { recursive: true, force: true });
 console.log(`\naxe: ${axeResults.length} screens checked, ${axeResults.reduce((sum, one) => sum + one.violations, 0)} violations.`);
 console.log(`${stepCount()} steps, ${report().failures.length} failed.`);
-void [mainSide, netLogEntries, readNetLog, renameSync, saving, gone];
 process.exit(failed ? 1 : 0);
