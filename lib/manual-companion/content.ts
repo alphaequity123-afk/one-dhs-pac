@@ -1,7 +1,7 @@
 import catalog from '../../data/manual-companion/catalog.json' with { type: 'json' };
 export type ManualPage = {
  id:string;title:string;status:string;section:string;doc:string;revised:string;plain?:string;steps?:string[];mistakes?:string[];
- equity?:Record<string,string[]>;check?:string[][];courses?:string[];sourceUrl:string;sourceCheckedOn:string;sourceStatus:string;
+ equity?:Record<string,string[]>;check?:string[][];courses?:string[];sourceUrl:string;sourceStatus:string;
 };
 export const manualCatalog=catalog;
 export const manualPages=catalog.pages as ManualPage[];

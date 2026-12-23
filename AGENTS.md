@@ -49,6 +49,10 @@ A person's own record of a review they themselves carried out, such as the
 date field in their saved page review, is their note about their own work and
 is not covered by this directive.
 
+Correct such a date at its source. For imported library text, whose source is a
+fixed export, `lib/kb/review-dates.ts` removes it when the library is built, and
+`tests/no-review-dates.test.ts` fails if one comes back.
+
 ## One voice for each area
 
 Owner rule, December 20, 2026, for both applications. John answers Ask: written answers read aloud and spoken conversation. The program owner reads the cultural briefs, from the owner's own approved recordings only. Kelly reads trainings and every other read-aloud. `lib/voice-areas.ts` holds this table; a read-aloud control names its area and never a voice. When a voice cannot be reached, tell the reader and keep the written text available. Never substitute another voice, a generated voice or the device voice. Existing recordings with an approved cast (two-voice podcasts and scenario roles) keep that cast. This supersedes earlier notes that name Kelly as the Ask voice, John as the leadership read-aloud voice, or GEFen as the read-aloud voice for new work.
