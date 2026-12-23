@@ -68,16 +68,17 @@ jobs:
         if: matrix.part == 'unit'
         working-directory: source
         run: |
-          node desktop/scripts/run.mjs unit slide-builder; one=$?
-          node desktop/scripts/run.mjs unit course-builder; two=$?
-          exit $((one + two))
+          failed=0
+          node desktop/scripts/run.mjs unit slide-builder || failed=1
+          node desktop/scripts/run.mjs unit course-builder || failed=1
+          exit $failed
       - name: How large Windows makes a window
         if: matrix.part == 'window'
         working-directory: source/desktop
         run: |
-          for scale in 1 1.5 2.25; do echo "==== the engine told to draw at $scale"; OUT="$RUNNER_TEMP/size-$scale.txt" timeout 120 node_modules/electron/dist/electron.exe ../../check/window-size.cjs --force-device-scale-factor=$scale > /dev/null 2>&1; cat "$RUNNER_TEMP/size-$scale.txt"; done
+          for scale in 1 1.5 2.25; do echo "==== the engine told to draw at $scale"; OUT="$RUNNER_TEMP/size-$scale.txt" timeout 120 node_modules/electron/dist/electron.exe ../../check/window-size.cjs --force-device-scale-factor=$scale > /dev/null 2>&1 || echo "ended with $?"; cat "$RUNNER_TEMP/size-$scale.txt"; done
           powershell -NoProfile -Command "New-Item -Force 'HKCU:\Software\Microsoft\Accessibility' | Out-Null; Set-ItemProperty 'HKCU:\Software\Microsoft\Accessibility' TextScaleFactor 150 -Type DWord"
-          echo "==== the computer set to larger text"; OUT="$RUNNER_TEMP/size-text.txt" timeout 120 node_modules/electron/dist/electron.exe ../../check/window-size.cjs > /dev/null 2>&1; cat "$RUNNER_TEMP/size-text.txt"
+          echo "==== the computer set to larger text"; OUT="$RUNNER_TEMP/size-text.txt" timeout 120 node_modules/electron/dist/electron.exe ../../check/window-size.cjs > /dev/null 2>&1 || echo "ended with $?"; cat "$RUNNER_TEMP/size-text.txt"
       - name: Course Builder's end-to-end run
         if: matrix.part == 'course-journey'
         working-directory: source
