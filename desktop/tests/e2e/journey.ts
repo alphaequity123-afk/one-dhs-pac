@@ -1005,8 +1005,9 @@ try {
   await step("the Toolkit course publishes; its packages hold the same files, byte for byte, as the command line makes", async () => {
     await kb5.push("Publish", { back: true });
     await page().locator("dialog[open] h2", { hasText: "Publish" }).waitFor();
+    same(await page().locator("dialog[open] #cb-published").count(), 0, "nothing is said to be published: the files the window named before are another course's");
     await kb5.push("Publish", { next: true });
-    const said = await until(() => page().locator("dialog[open]").innerText(), words => /Published: three files are in |could not|cannot|was not/.test(words), "the Toolkit course was published", 600000);
+    const said = await until(() => page().locator("dialog[open]").innerText(), words => /Published: three files are in |could not|cannot be used|was not/.test(words), "the Toolkit course was published", 600000);
     const folder = /Published: three files are in (.+?)\.(\s|$)/.exec(said)?.[1];
     ok(folder && existsSync(folder), `the Toolkit course was published: ${said.slice(-600)}`);
     const made = readdirSync(folder).sort();
@@ -1432,7 +1433,7 @@ try {
     await kbs.push("Publish", { back: true });
     await page().locator("dialog[open] h2", { hasText: "Publish" }).waitFor();
     await kbs.push("Publish", { next: true });
-    const said = await until(() => page().locator("dialog[open]").innerText(), words => /Published: three files are in |could not|cannot|was not/.test(words), "the sample course was published", 180000);
+    const said = await until(() => page().locator("dialog[open]").innerText(), words => /Published: three files are in |could not|cannot be used|was not/.test(words), "the sample course was published", 180000);
     const folder = /Published: three files are in (.+?)\.(\s|$)/.exec(said)?.[1];
     ok(folder && existsSync(folder), `the sample course was published: ${said.slice(-600)}`);
     const name = readdirSync(folder).find(file => file.endsWith("-web.zip"))!.replace(/-web\.zip$/, "");

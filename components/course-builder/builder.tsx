@@ -455,6 +455,8 @@ export function CourseBuilder({ media, host }: { media: Media; host: BuilderHost
     latest.current = fresh;
     setOpenId(record.id); setHistory(fresh);
     setPlace("course"); setView("write"); setMeasured({}); setSaved(""); setUnkept(false); setStatus(message);
+    // The files the Publish window names are the ones made from the course that was open then.
+    setPublished(null);
     keepFailure.current = "";
     focusSoon("#cb-title");
   }, [say, showFiles, loadFiles]);

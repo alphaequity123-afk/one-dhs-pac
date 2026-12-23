@@ -43,6 +43,8 @@ let starts = 0;
 const records: string[] = [];
 /** The records of runs that were stopped dead, which may have been cut off before the engine wrote anything in them. */
 const stopped = new Set<string>();
+/** The records of second starts: one hands over to the open program and ends, on Windows before the engine's network part has begun. */
+const handedOver = new Set<string>();
 /** What each start is given: its data folder, the proxy that refuses everything, and where the engine keeps that record. */
 function given(own: Own, watch: Watch, record: string): string[] {
   records.push(record);
@@ -144,7 +146,9 @@ async function addingWithNoWindow(work: string, watch: Watch): Promise<{ own: Ow
     same((await ask(running, "slideList")).courses.length, 1, "nothing was added");
 
     // A person who starts it again gets their window, as before.
-    const again = await run(electronPath, [...given(own, watch, join(own.at, "second-start.json")), program.folder], { wait: 30_000 });
+    const record = join(own.at, "second-start.json");
+    handedOver.add(record);
+    const again = await run(electronPath, [...given(own, watch, record), program.folder], { wait: 30_000 });
     same(again.code, 0, `the second start ends by itself: ${again.out.slice(-300)}`);
     same(await until(seen, now => now.shown > 0, "the window came back"), { starts: [{ quiet: true }, null], shown: 1, visible: [true] }, "an ordinary second start shows the one window");
     await quit(running);
@@ -366,10 +370,10 @@ export async function mainSide({ work, watch }: { work: string; watch: Watch }):
   await step("no network request left the program in any of these runs: the proxy they were all given was asked for nothing, and the engine's own record of every run that was left to end holds none", async () => {
     const seen = await Promise.all(records.map(async record => ({ record, ...(await recordOf(record, stopped.has(record))) })));
     same([seen.flatMap(one => one.network), seen.flatMap(one => one.addresses), watch.asked], [[], [], []], "no request, no search for a proxy, no name looked up, no connection, and nothing asked of the proxy");
-    // An empty record would pass for a quiet one. Only a run that was stopped dead may leave one, and the proxy alone speaks for it.
+    // An empty record would pass for a quiet one. Only a run that was stopped dead, or one that handed over, may leave one, and the proxy alone speaks for it.
     const empty = seen.filter(one => !one.events);
-    same(empty.filter(one => !stopped.has(one.record)).map(one => one.record), [], "every run that was left to end has a record with entries in it");
-    console.log(`      ${seen.length} runs: ${seen.length - empty.length} with entries in their record, and ${empty.length} stopped dead before any was written`);
+    same(empty.filter(one => !stopped.has(one.record) && !handedOver.has(one.record)).map(one => one.record), [], "every other run has a record with entries in it");
+    console.log(`      ${seen.length} runs: ${seen.length - empty.length} with entries in their record, and ${empty.length} that ended before any was written`);
   });
 }
 
