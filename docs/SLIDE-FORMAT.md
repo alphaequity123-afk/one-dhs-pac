@@ -363,8 +363,9 @@ Reading view keeps the look of the slide. Nothing has to be set for it, and noth
   the column; pictures less than 320 units wide share a row.
 - A drawing (a shape with a `description` and no words) is drawn again at the column's width, on the field under it.
   One that runs from edge to edge of the slide runs from edge to edge of the column too. Its words are at least three
-  quarters as large as the text around it, and at least 13.5 pixels. Where the drawing has no room for words that
-  large, its description stands there instead, as a line of text. So write descriptions that can stand on their own.
+  quarters as large as the text around it, and at least 13.5 pixels. A label over an outline has clear ground around
+  it, so no line runs into its letters. Where the drawing has no room for words that large, its description stands
+  there instead, as a line of text. So write descriptions that can stand on their own.
 - Ruled, numbered and marked rows keep their lines, numbers and marks. A thin line parts texts of one kind that follow
   each other, and quieter words stay close to the louder line they belong to.
 - Decorative shapes and pictures that belong to no drawing are left out.

@@ -685,6 +685,13 @@ async function columnChecks(address) {
       ...[0, 1, 2, 3, 4, 5].map(n => ({ kind: "shape", shape: "circle", id: `made4mark${n}`, name: "Mark", box: box(80 + 200 * n, 200, 150, 150), fill: "blue" })),
       ...[2, 5].map(n => words(`made4name${n}`, box(80 + 200 * n, 260, 150, 40), "Missing", { size: 24, strong: true })),
     ], ["made4marks"]);
+    // Six marks again, close together, with a field over their lower halves. Two are only outlines, each with a name across it that is nearly as wide as the outline.
+    make("slideclip1", "light", [
+      { kind: "shape", shape: "rectangle", id: "made8marks", name: "Six marks", box: box(80, 200, 1120, 152), description: "Six marks in a row. The third and the sixth are missing." },
+      ...[0, 1, 2, 3, 4, 5].map(n => ({ kind: "shape", shape: "circle", id: `made8mark${n}`, name: "Mark", box: box(80 + 191 * n, 270, 164, 164), ...(n % 3 === 2 ? { outline: "navy", stroke: 5, dashed: true } : { fill: "blue" }) })),
+      ...[2, 5].map(n => words(`made8name${n}`, box(92 + 191 * n, 304, 140, 38), "Missing", { size: 26, strong: true, align: "center" })),
+      field("made8field", box(0, 352, 1280, 368), "navy"),
+    ], ["made8marks"]);
     // Two boxes with one word each. One of them has just enough room for its word when that is set larger, and none to spare.
     make("slidenavy1", "white", [
       { kind: "shape", shape: "rectangle", id: "made5boxes", name: "Two boxes", box: box(80, 200, 1120, 80), description: "Two weeks, and then the approval." },
@@ -751,6 +758,38 @@ async function columnChecks(address) {
   same([await marks.isVisible(), covered], [true, [1, 1]], "a name set larger in a drawing covers nothing but what it names");
   await textSize("200%");
   same([await marks.isVisible(), await page.locator("[data-object=made4marks]").innerText()], [false, "Six marks in a row. The third and the sixth are missing."], "where it would cover the mark beside it, the drawing's description stands there instead");
+  await textSize("100%");
+  await goTo(page, "slideclip1");
+  const outlined = page.locator("[data-object=made8marks] .figure"), paper = await context.newPage();
+  /** Every colour in a part of the screen that is not `colour`. A step or two of rounding is the same colour. */
+  const otherThan = async (colour, clip) => {
+    const picture = (await page.screenshot({ clip })).toString("base64");
+    return paper.evaluate(async ([source, wanted]) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${source}`;
+      await image.decode();
+      const canvas = Object.assign(document.createElement("canvas"), { width: image.width, height: image.height }), ink = canvas.getContext("2d");
+      ink.drawImage(image, 0, 0);
+      const points = ink.getImageData(0, 0, image.width, image.height).data;
+      return [...new Set(Array.from({ length: points.length / 4 }, (_, i) => [...points.slice(i * 4, i * 4 + 3)]).filter(point => point.some((part, n) => Math.abs(part - wanted[n]) > 2)).map(point => `rgb(${point.join(", ")})`))];
+    }, [picture, colour.match(/\d+/g).map(Number)]);
+  };
+  for (const width of [430, 390, 360]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.waitForTimeout(200);
+    const foot = await outlined.evaluate(figure => figure.getBoundingClientRect().bottom);
+    const names = await outlined.locator(".o-text").evaluateAll(nodes => nodes.map(node => { const box = node.getBoundingClientRect(); return { left: box.left, right: box.right, y: box.y }; }));
+    for (const [i, name] of names.entries()) for (const x of [Math.floor(name.left) - 4, ...(i ? [] : [Math.ceil(name.right)])]) {
+      const y = Math.ceil(name.y) + 1;
+      same(await otherThan(LIGHT, { x, y, width: 4, height: Math.floor(foot) - y }), [], `${width}px: a name set larger across an outline has clear ground on both sides, down to the foot of the drawing`);
+    }
+  }
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.waitForTimeout(200);
+  const beside = await outlined.locator(".shape-circle").nth(3).boundingBox();
+  same(await otherThan(BLUE, { x: Math.ceil(beside.x) + 1, y: Math.floor(beside.y + beside.height / 2) - 3, width: 3, height: 2 }), [], "that ground never covers the mark next to it");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await paper.close();
   await goTo(page, "slidenavy1");
   const boxes = page.locator("[data-object=made5boxes] .figure"), roomBeside = () => boxes.evaluate(figure => Math.min(...[...figure.querySelectorAll("p")].map(node => {
     const range = document.createRange(), own = node.closest(".o-shape").getBoundingClientRect();

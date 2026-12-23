@@ -35,7 +35,7 @@ export const OPENERS = {
 export const GOALS = {
   1: ["map", { alt: "Two people listen at a table with a map and a notebook." }],
   2: ["02", { same: true }],
-  3: ["03", { at: 0.278, alt: "Two colleagues look over a laptop together." }],
+  3: ["03", { at: 0.284, alt: "Two colleagues look over a laptop together." }],
   4: ["04", { w: 528, same: true }],
   5: ["05", { w: 520, at: 0.715, alt: "A presenter points to bar charts on a screen." }],
   6: ["06", { w: 560, same: true }],
