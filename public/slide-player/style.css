@@ -73,6 +73,10 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 :is(.o-text,.o-shape).size-large{font-size:calc(var(--u-large) * var(--unit))}
 :is(.o-text,.o-shape)[style*="--size"]{font-size:calc(var(--size) * var(--unit))}
 :is(.o-text,.o-shape).align-center{text-align:center}
+/* Words as large as a heading take its colour. */
+.o-text.is-display{color:var(--heading)}
+.o-shape.is-display{color:var(--on-fill,var(--heading))}
+.o-shape.is-display:is([data-fill="light"],[data-fill="pale"],[data-fill="white"],[data-fill="line"]){color:var(--sw-navy)}
 .o :is(p,ul,ol,blockquote){margin:0 0 .5em}
 .o :is(ul,ol){padding-left:1.3em}
 .o :is(.q-choices,.q-items,.cards){padding:0;margin:0}
@@ -81,7 +85,7 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .o .p-subheading{font-size:calc(var(--u-subheading) * var(--unit))}
 .o blockquote{margin-left:0;padding-left:.8em;border-left:calc(6 * var(--unit)) solid var(--bar-rule);font-size:calc(var(--u-large) * var(--unit));font-style:italic}
 .o > :last-child{margin-bottom:0}
-/* A ruled list, in a text or in a shape: the rows share the box's height, each on a hairline, with a square mark, a
+/* A ruled list, in a text or in a shape: the rows share the box's height evenly, each on a hairline, with a square mark, a
    number or an open box at its start. --rule, --mark and --number take their colours from the slide or the field. */
 .stage{--rule:var(--p-line);--mark:var(--bar-green);--number:var(--heading)}
 .stage.bg-light{--rule:rgb(0 56 101 / 24%)}
@@ -89,10 +93,10 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .o-shape:is([data-fill="navy"],[data-fill="blue"],[data-fill="green"],[data-fill="ink"]){--rule:rgb(255 255 255 / 32%);--mark:white;--number:white}
 .o-shape:is([data-fill="light"],[data-fill="pale"],[data-fill="white"],[data-fill="line"]){--rule:rgb(0 56 101 / 24%);--mark:var(--bar-green);--number:var(--sw-navy)}
 .stage:not(.is-reading) .is-ruled{display:flex;flex-direction:column}
-.stage:not(.is-reading) .is-ruled > *{flex:1 1 auto;display:flex;align-items:center;margin:0;border-top:calc(2 * var(--unit)) solid var(--rule)}
+.stage:not(.is-reading) .is-ruled > *{flex:1 1 0;display:flex;align-items:center;margin:0;border-top:calc(2 * var(--unit)) solid var(--rule)}
 .stage:not(.is-reading) .is-ruled > :first-child{border-top:0}
 .stage:not(.is-reading) .is-ruled > :is(ul,ol){flex-grow:var(--rows,1);flex-direction:column;align-items:stretch;padding:0;list-style:none;counter-reset:row calc(var(--start,1) - 1)}
-.stage:not(.is-reading) .is-ruled li{flex:1 1 auto;display:flex;align-items:center;gap:.7em;margin:0;border-top:calc(2 * var(--unit)) solid var(--rule);counter-increment:row}
+.stage:not(.is-reading) .is-ruled li{flex:1 1 0;display:flex;align-items:center;gap:.7em;margin:0;border-top:calc(2 * var(--unit)) solid var(--rule);counter-increment:row}
 .stage:not(.is-reading) .is-ruled li:first-child{border-top:0}
 .is-ruled .row-words{flex:1;min-width:0}
 .stage:not(.is-reading) .is-ruled ul > li::before{content:'';flex:none;width:.36em;height:.36em;background:var(--mark)}
@@ -109,6 +113,8 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .shape-arrow.to-left{clip-path:polygon(100% 32%,32% 32%,32% 0,0 50%,32% 100%,32% 68%,100% 68%)}
 .shape-arrow.to-down{clip-path:polygon(32% 0,32% 68%,0 68%,50% 100%,100% 68%,68% 68%,68% 0)}
 .shape-arrow.to-up{clip-path:polygon(32% 100%,32% 32%,0 32%,50% 0,100% 32%,68% 32%,68% 100%)}
+/* Fields side by side, or words on a field of the same colour, meet without a hairline of the slide between them. */
+.stage:not(.is-reading) .shape-rectangle[data-fill]:not([style*="--shape-outline"]){box-shadow:0 0 0 .5px var(--fill)}
 /* Words on a field that runs to the slide's edge line up with the title, 80 units in, and keep clear of the field beside it. */
 .stage:not(.is-reading) .o-shape.at-left{padding-left:calc(76 * var(--unit));padding-right:calc(48 * var(--unit))}
 .stage:not(.is-reading) .o-shape.at-right{padding-left:calc(48 * var(--unit));padding-right:calc(76 * var(--unit))}

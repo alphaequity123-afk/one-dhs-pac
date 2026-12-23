@@ -16,6 +16,8 @@ const STAGE_MAX = 1920;
 const READING_BELOW = 854;
 /** A shape under this many units across or high is a mark: its words sit in its middle, with no room kept around them. */
 const SMALL_SHAPE = 96;
+/** Words this large are read as a heading is, and take its colour. */
+const DISPLAY_SIZE = 40;
 const SETTINGS_KEY = 'slide-player:settings';
 const DEFAULT_SETTINGS: PlayerSettings = { textSize: 100, reading: 'auto', narrateEach: true, captions: true, captionSize: 'normal', reduceMotion: false };
 
@@ -78,8 +80,17 @@ function drawRuns(runs: readonly Run[], context: DrawContext): Node[] {
   });
 }
 
+/**
+ * The level of the subheadings in a slide's base or in one of its panels: one under its headings, or, where it has no
+ * headings, the level a heading would have, so that no level is skipped.
+ */
+function subheadingLevel(objects: readonly SlideObject[], level: number): number {
+  const headed = objects.some(object => (object.kind === 'text' || object.kind === 'shape') && object.paragraphs?.some(paragraph => paragraph.style === 'heading'));
+  return headed ? level + 1 : level;
+}
+
 /** Paragraphs as HTML: lists grouped, headings at the level below their container's own heading. */
-function drawParagraphs(paragraphs: readonly Paragraph[], context: DrawContext, level: number): Node[] {
+function drawParagraphs(paragraphs: readonly Paragraph[], context: DrawContext, level: number, under: number): Node[] {
   const nodes: Node[] = [];
   let list: HTMLElement | null = null;
   for (const paragraph of paragraphs) {
@@ -92,7 +103,7 @@ function drawParagraphs(paragraphs: readonly Paragraph[], context: DrawContext, 
     }
     list = null;
     if (paragraph.style === 'heading') nodes.push(make(`h${Math.min(6, level)}` as 'h2', { class: 'p-heading' }, ...runs));
-    else if (paragraph.style === 'subheading') nodes.push(make(`h${Math.min(6, level + 1)}` as 'h3', { class: 'p-subheading' }, ...runs));
+    else if (paragraph.style === 'subheading') nodes.push(make(`h${Math.min(6, under)}` as 'h3', { class: 'p-subheading' }, ...runs));
     else if (paragraph.style === 'quote') nodes.push(make('blockquote', {}, make('p', {}, ...runs)));
     else nodes.push(make('p', {}, ...runs));
   }
@@ -137,7 +148,9 @@ function fillObject(node: HTMLElement, object: SlideObject, context: DrawContext
         node.replaceChildren(...(object.kind === 'shape' && object.description ? [make('span', { class: 'shape-words' }, object.description)] : []));
         return;
       }
-      node.replaceChildren(...drawParagraphs(paragraphs, context, level));
+      const { slide } = context;
+      const around = slide.objects.includes(object) ? slide.objects : slide.panels.find(panel => panel.objects.includes(object))?.objects ?? [];
+      node.replaceChildren(...drawParagraphs(paragraphs, context, level, subheadingLevel(around, level)));
       // A numbered list that goes on from the slide before starts at its own number, in both views.
       if (object.start && object.start > 1) {
         const first = node.querySelector('ol');
@@ -245,8 +258,9 @@ function drawVideo(object: Extract<SlideObject, { kind: 'video' }>, context: Dra
   return node;
 }
 
-/** How a text's or a shape's rows are drawn: with a line between them, and with open boxes before them. */
-const rowClasses = (object: { ruled?: true; marks?: 'box' }): string => `${object.ruled ? ' is-ruled' : ''}${object.marks === 'box' ? ' marks-box' : ''}`;
+/** How the words of a text or a shape are drawn: large enough for the colour of headings, ruled into rows, with open boxes before them. */
+const wordClasses = (object: { size?: string | number; ruled?: true; marks?: 'box' }): string =>
+  `${typeof object.size === 'number' && object.size >= DISPLAY_SIZE ? ' is-display' : ''}${object.ruled ? ' is-ruled' : ''}${object.marks === 'box' ? ' marks-box' : ''}`;
 
 /** One object. `level` is the heading level its own headings start at. */
 function drawObject(object: SlideObject, context: DrawContext, level: number, origin?: { x: number; y: number }): HTMLElement {
@@ -256,7 +270,7 @@ function drawObject(object: SlideObject, context: DrawContext, level: number, or
       node = make('h1', { class: 'o o-title', tabindex: '-1', id: 'slide-title' });
       break;
     case 'text':
-      node = make('div', { class: `o o-text${typeof object.size === 'string' ? ` size-${object.size}` : ''}${object.align === 'center' ? ' align-center' : ''}${rowClasses(object)}` });
+      node = make('div', { class: `o o-text${typeof object.size === 'string' ? ` size-${object.size}` : ''}${object.align === 'center' ? ' align-center' : ''}${wordClasses(object)}` });
       if (typeof object.size === 'number') node.style.setProperty('--size', String(object.size));
       break;
     case 'shape': {
@@ -275,7 +289,7 @@ function drawObject(object: SlideObject, context: DrawContext, level: number, or
         // Words on a field that runs to the slide's edge keep to the title's margin.
         object.paragraphs && !origin && object.shape === 'rectangle' && object.box.x <= 0 ? 'at-left' : '',
         object.paragraphs && !origin && object.shape === 'rectangle' && object.box.x + object.box.w >= STAGE_UNITS.width ? 'at-right' : '',
-      ].filter(Boolean).join(' ') + rowClasses(object);
+      ].filter(Boolean).join(' ') + wordClasses(object);
       node = make('div', { class: classes, role: described ? 'img' : undefined, 'aria-label': described ? object.description : undefined });
       if (object.fill) { node.dataset.fill = object.fill; node.style.setProperty('--fill', `var(--sw-${object.fill})`); node.style.setProperty('--on-fill', `var(--sw-${object.fill}-text)`); }
       if (object.outline) node.style.setProperty('--shape-outline', `var(--sw-${object.outline})`);

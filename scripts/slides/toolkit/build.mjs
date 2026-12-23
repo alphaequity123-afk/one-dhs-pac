@@ -19,8 +19,11 @@ import { mp3Seconds } from "../../../lib/courses/builder/media.ts";
 import { captionsFromScript } from "../../../lib/slides/captions.ts";
 import { automaticOrder, panelsOpenedBy } from "../../../lib/slides/reading-order.ts";
 import { checkSlideFile } from "../../../lib/slides/schema.ts";
+import * as compose from "./compose.mjs";
 import { Draw } from "./kit.mjs";
 import * as layouts from "./layouts.mjs";
+import { GOALS, KEEP, SLIDES } from "./lessons.mjs";
+import { COVER, PHOTOS } from "./photos.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 const storyboard = join(root, "docs/slide-courses/toolkit-storyboard");
@@ -37,40 +40,7 @@ const { lessons } = JSON.parse(readFileSync(join(storyboard, "storyboard.json"),
 
 const bytes = src => statSync(join(publicFolder, src)).size;
 
-/**
- * Each lesson's photograph: what it shows, and where its people are, so no face is cut when it is trimmed.
- * `faces` is the band the faces take, from the top of the highest head to the lowest chin, as shares of the height.
- * `tall` is the share of the width to centre on when the photograph is trimmed to a tall half.
- */
-const PHOTOS = {
-  1: { alt: "Three colleagues talk through a proposal at a table with a laptop.", faces: [0.17, 0.53], tall: 0.62 },
-  2: { alt: "Two colleagues work through a document together.", faces: [0.07, 0.48], tall: 0.56 },
-  3: { alt: "Three colleagues plan an analysis around a laptop.", faces: [0.16, 0.56], tall: 0.3 },
-  4: { alt: "Two colleagues write a list together at a table.", faces: [0.08, 0.44], tall: 0.5 },
-  5: { alt: "A presenter points to bar charts on a screen while two colleagues take notes.", faces: [0.01, 0.38], tall: 0.72 },
-  6: { alt: "Two people smile and talk in a community kitchen.", faces: [0.05, 0.5], tall: 0.5 },
-  7: { alt: "Three colleagues compare options together at a table.", faces: [0.08, 0.48], tall: 0.6 },
-  8: { alt: "Three colleagues talk at a table with a laptop and notebooks.", faces: [0.1, 0.5], tall: 0.5 },
-  9: { alt: "Two colleagues work together at a laptop.", faces: [0.03, 0.54], tall: 0.5 },
-  10: { alt: "Two colleagues review notes together at a desk.", faces: [0.07, 0.54], tall: 0.52 },
-  11: { alt: "Two colleagues review a printed chart at a table.", faces: [0.04, 0.43], tall: 0.5 },
-  12: { alt: "Three colleagues talk around a table with a laptop.", faces: [0.17, 0.53], tall: 0.5 },
-  13: { alt: "Two colleagues plan next steps together at a table.", faces: [0.07, 0.53], tall: 0.5 },
-};
-const PHOTO_SHAPE = 2560 / 1707;
-
 const media = [];
-const coverSrc = "/equity-toolkit-player/images/cover.webp";
-const cover = { id: "piccover01", alt: "A woman leads a meeting at the head of a conference table. The whiteboard reads “Nothing about us without us.”" };
-media.push({ id: cover.id, kind: "picture", src: coverSrc, type: "image/webp", bytes: bytes(coverSrc), width: 3840, height: 1748, alt: cover.alt });
-const photos = {};
-for (const [lesson, photo] of Object.entries(PHOTOS)) {
-  const src = `/equity-toolkit-player/photos/lesson-${two(lesson)}-2560.webp`;
-  const id = `picphoto${two(lesson)}`;
-  media.push({ id, kind: "picture", src, type: "image/webp", bytes: bytes(src), width: 2560, height: 1707, alt: photo.alt });
-  photos[lesson] = { id, ...photo, shape: PHOTO_SHAPE };
-}
-
 /** The recordings the storyboard names, under the names the page course keeps them by. */
 const RECORDINGS = { "L1-S01": "lesson-01-introduction", "L14-S13": "course-closing" };
 for (let lesson = 2; lesson <= 14; lesson++) RECORDINGS[`L${lesson}-S01`] = `lesson-${two(lesson)}-introduction`;
@@ -106,7 +76,11 @@ function designOf(s) {
 }
 
 function drawSlide(d, s, lesson, before) {
-  const shared = { cover, photos };
+  if (SLIDES[s.id]) return SLIDES[s.id](d, s, before);
+  if (s.layout === "objectives") { const [name, at] = GOALS[lesson]; return compose.goals(d, s, PHOTOS[name], { at }); }
+  if (s.layout === "summary" && KEEP[lesson]) { const [name, at] = KEEP[lesson]; return compose.summary(d, s, PHOTOS[name], { at }); }
+  if (s.layout === "your turn") return compose.yourTurn(d, s);
+  const shared = { cover: COVER, photos: Object.fromEntries(Object.entries(PHOTOS).map(([name, photo]) => [Number(name) || name, photo])) };
   switch (`${s.kind}|${s.layout}`) {
     case "title|course cover": return layouts.cover(d, s, shared);
     case "summary|course cover": return layouts.cover(d, s, shared, true);
@@ -132,16 +106,18 @@ function drawSlide(d, s, lesson, before) {
   }
 }
 
-const lookup = id => media.find(item => item.id === id);
+const lookup = id => media.find(item => item.id === id) ?? (id === COVER.id ? COVER : Object.values(PHOTOS).find(photo => photo.id === id));
 const report = { slides: 0, recordings: 0, ownOrder: 0, perLesson: [] };
 let number = 0;
+/** Slides whose words do not fit where they are put: all of them are named at once, and nothing is written. */
+const unfit = [];
 
 const sections = lessons.map((lesson, l) => {
   const lessonNumber = l + 1;
   const slides = lesson.slides.map((s, i) => {
     const d = new Draw(lessonNumber, i + 1);
-    drawSlide(d, s, lessonNumber, lesson.slides[i - 1]);
-    const [design, background] = designOf(s);
+    try { drawSlide(d, s, lessonNumber, lesson.slides[i - 1]); } catch (error) { unfit.push(error.message.startsWith(d.id) ? `${s.id}: ${error.message}` : `${s.id}: ${error.stack.split("\n").slice(0, 3).join(" ")}`); }
+    const [design, background] = d.design ? [d.design, d.background] : designOf(s);
 
     const panels = d.panels.map(({ order, ...panel }) => panel);
     const slide = { id: d.id, number: ++number, title: s.title, design, background, objects: d.objects, panels };
@@ -192,6 +168,19 @@ const sections = lessons.map((lesson, l) => {
   return { id: `lesson${two(lessonNumber)}sec`, title: `Lesson ${lessonNumber}: ${lesson.title}`, slides };
 });
 
+if (unfit.length) {
+  console.error(`${unfit.length} slides cannot be drawn:\n  ${unfit.join("\n  ")}`);
+  process.exit(1);
+}
+
+// The pictures the slides use, in the order they first use them.
+const known = new Map([COVER, ...Object.values(PHOTOS)].map(picture => [picture.id, picture]));
+const used = new Set([COVER.id, ...sections.flatMap(section => section.slides).flatMap(slide => slide.objects.flatMap(object => (object.kind === "picture" ? [object.media] : [])))]);
+const pictureItems = [...used].map(id => {
+  const { src, width, height, alt } = known.get(id);
+  return { id, kind: "picture", src, type: "image/webp", bytes: bytes(src), width, height, alt };
+});
+
 const file = {
   format: "slide-course", version: 1,
   course: {
@@ -201,14 +190,14 @@ const file = {
     shortTitle: "Equity Analysis Toolkit",
     summary: "Bring equity into your everyday work. Use evidence and people’s experiences to make decisions that improve access.",
     language: "en",
-    cover: { media: cover.id, alt: cover.alt },
+    cover: { media: COVER.id, alt: COVER.alt },
     look: "dhs-1",
     resume: "offer",
     nextNumber: number + 1,
     values: [],
     sections,
     downloads,
-    media,
+    media: [...pictureItems, ...media],
   },
 };
 

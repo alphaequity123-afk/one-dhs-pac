@@ -123,6 +123,33 @@ export function fitSize(list, width, height, ladder = [32, 30, 28, 26, 24], opti
   return ladder.at(-1);
 }
 
+/** The room a ruled row's mark takes before its words: a square, an open box, or a number half as large again. */
+const rowInset = (style, size, marks) => (style === "numbered" ? 2.35 : style === "list" ? (marks === "box" ? 1.65 : 1.06) : 0) * size;
+const ownSize = (p, size) => (p.style === "heading" ? 48 : p.style === "subheading" ? 36 : p.style === "quote" ? 32 : size);
+
+/** The height of each row of a ruled list set at `size`, with no room around it. */
+export function rowHeights(list, size, width, { marks } = {}) {
+  return list.map(p => {
+    const head = p.style === "heading" || p.style === "subheading";
+    return Math.ceil(lineCount(p.runs, ownSize(p, size), width - rowInset(p.style, size, marks), 700, head ? 700 : 400) * ownSize(p, size) * (head ? 1.2 : LINE));
+  });
+}
+
+/**
+ * The largest size on the ladder at which a ruled list fits its box: with every row inside an equal share of the
+ * height where that can be, and in any case with `air` units around each row's words.
+ */
+export function fitRows(list, width, height, ladder = [40, 36, 32, 30, 28], { marks, air = 28 } = {}) {
+  const share = height / list.length;
+  const rows = size => rowHeights(list, size, width, { marks }).map(h => h + air);
+  return ladder.find(size => rows(size).every(h => h <= share)) ?? ladder.find(size => rows(size).reduce((a, b) => a + b, 0) <= height) ?? null;
+}
+
+/** Whether two boxes share more than an edge. */
+const meet = (a, b) => a.x < b.x + b.w - 1 && b.x < a.x + a.w - 1 && a.y < b.y + b.h - 1 && b.y < a.y + a.h - 1;
+/** The room the player keeps between a shape's edge and its words (style.css, .o-shape): 32 at the sides, 24 above and below. */
+const PAD = { x: 32, y: 24 };
+
 // ---------------------------------------------------------------------------------------------------------------
 // One slide being drawn
 
@@ -198,6 +225,63 @@ export class Draw {
     if (size === 32) object.size = "large"; else if (size !== 28) object.size = size;
     if (!read) object.reading = "skip";
     return this.put(object, read);
+  }
+
+  /** A field of colour, or any plain filled block: it holds no words of its own. */
+  field(name, at, fill) { return this.deco(name, at, { fill, stroke: 1 }); }
+
+  /**
+   * Words set exactly where `at` says, on a field of the colour `on`: x, y and w are the words' own edges, not a box's.
+   * On a field they are the words of a shape in the field's colour, which sets their colour and the colour of their
+   * lines and marks; on the slide's own background they are a plain text.
+   *
+   * The size is the largest on `ladder` that fits `at.h` (left out: as tall as the words need at the first size).
+   * `valign` sets where shorter words sit in that height: "top", "middle" or "bottom". `ruled` shares the height between
+   * the rows, no row taller than `most`. Returns the box the words take.
+   */
+  words(name, at, content, { on = "white", style = "body", size, ladder = [40, 36, 32, 30, 28], bold = false, ruled = false, marks, start, most, air, valign = "top", align, role, skip } = {}) {
+    const list = strongIf(paragraphs(content, style), bold);
+    const room = at.h ?? Infinity;
+    const steps = size ? [size] : ladder;
+    const chosen = ruled ? fitRows(list, at.w, room, steps, { marks, air }) : steps.find(step => blockHeight(list, step, at.w) <= room) ?? null;
+    if (!chosen) {
+      const need = ruled ? rowHeights(list, steps.at(-1), at.w, { marks }).reduce((a, b) => a + b + (air ?? 28), 0) : blockHeight(list, steps.at(-1), at.w);
+      throw new Error(`${this.id}: the words of "${name}" need ${need} units of height at size ${steps.at(-1)}, and there are ${room}.`);
+    }
+    // A plain text is cut a little under its width where a line might or might not turn, so it always turns the same way.
+    const sure = ruled || align === "center" ? at.w : Math.max(certainWidth(list, chosen, at.w), at.w - 24);
+    const need = ruled ? Math.min(room, most ? most * list.length : room) : blockHeight(list, chosen, sure) + 4;
+    const y = valign === "top" || room === Infinity ? at.y : valign === "middle" ? at.y + (room - need) / 2 : at.y + room - need;
+    const taken = box(at.x, y, sure, need);
+    if (on !== (this.background ?? "white")) {
+      const outer = box(taken.x - PAD.x, taken.y - PAD.y, taken.w + PAD.x * 2, taken.h + PAD.y * 2);
+      if (outer.x <= 0 || outer.x + outer.w >= STAGE.w || outer.y < 0 || outer.y + outer.h > STAGE.h) throw new Error(`${this.id}: "${name}" sits too near the slide's edge.`);
+      // The shape is filled, so its margin would cover words already set under it.
+      const under = (this.set ??= []).find(before => before.target === this.target && meet(before.at, outer));
+      if (under) throw new Error(`${this.id}: "${name}" would cover "${under.name}": leave ${PAD.y} units between them, or ${PAD.x} side by side.`);
+      const object = { kind: "shape", id: this.newId(), name, box: outer, shape: "rectangle", fill: on, paragraphs: list };
+      this.look(object, { size: chosen, align, ruled, marks, start, role, skip });
+      this.put(object, !skip);
+    } else {
+      const object = { kind: "text", id: this.newId(), name, box: taken, paragraphs: list };
+      this.look(object, { size: chosen, align, ruled, marks, start, role, skip });
+      this.put(object, !skip);
+    }
+    // What a later field must not cover: the lines without the slack over and under them, which is more where no letter hangs below its line.
+    const over = 0.12 * chosen, below = (/[gjpqy,;()]/.test(list.at(-1).runs.map(run => run.text).join("")) ? 0.12 : 0.3) * chosen;
+    (this.set ??= []).push({ name, at: ruled ? taken : box(taken.x, taken.y + over, taken.w, Math.max(1, taken.h - over - below)), target: this.target });
+    return { ...taken, size: chosen };
+  }
+
+  /** The fields of an object's look that differ from the engine's own. */
+  look(object, { size, align, ruled, marks, start, role, skip }) {
+    if (role) object.role = role;
+    if (skip) object.reading = "skip";
+    if (size === 32) object.size = "large"; else if (size !== 28) object.size = size;
+    if (align === "center") object.align = "center";
+    if (ruled) object.ruled = true;
+    if (marks) object.marks = marks;
+    if (start && start > 1) object.start = start;
   }
 
   /** A drawing's description: an unseen shape over it that screen readers meet as one image. */

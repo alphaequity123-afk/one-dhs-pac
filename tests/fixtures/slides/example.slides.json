@@ -350,9 +350,9 @@
             "objects": [
               { "id": "h17title01", "name": "Title", "role": "title", "kind": "title", "box": { "x": 0, "y": 0, "w": 1280, "h": 112 } },
               { "id": "h17first01", "name": "First half", "role": "body", "kind": "shape", "shape": "rectangle", "fill": "navy", "size": "large", "box": { "x": 0, "y": 112, "w": 640, "h": 608 },
-                "paragraphs": [{ "style": "heading", "runs": [{ "text": "Before" }] }, { "style": "body", "runs": [{ "text": "We wrote the plan, then asked for comments." }] }] },
+                "paragraphs": [{ "style": "subheading", "runs": [{ "text": "Before" }] }, { "style": "body", "runs": [{ "text": "We wrote the plan, then asked for comments." }] }] },
               { "id": "h17secon01", "name": "Second half", "role": "second", "kind": "shape", "shape": "rectangle", "fill": "light", "size": "large", "box": { "x": 640, "y": 112, "w": 640, "h": 608 },
-                "paragraphs": [{ "style": "heading", "runs": [{ "text": "After" }] }, { "style": "body", "runs": [{ "text": "We asked first, then wrote the plan together." }] }] }
+                "paragraphs": [{ "style": "subheading", "runs": [{ "text": "After" }] }, { "style": "body", "runs": [{ "text": "We asked first, then wrote the plan together." }] }] }
             ],
             "panels": []
           },
