@@ -1,0 +1,3955 @@
+{
+ "format": "slide-course",
+ "version": 1,
+ "course": {
+  "id": "styleethicallead",
+  "slug": "leadership-ethical",
+  "title": "Ethical leadership",
+  "summary": "Leading by clear values, applied the same way to everyone.",
+  "minutes": 15,
+  "language": "en",
+  "cover": {
+   "media": "picphoto14",
+   "alt": "Three colleagues lay a row of folders along a meeting table."
+  },
+  "look": "dhs-1",
+  "resume": "offer",
+  "nextNumber": 23,
+  "values": [],
+  "sections": [
+   {
+    "id": "lesson01sec",
+    "title": "Listen and look",
+    "slides": [
+     {
+      "id": "l01s01sl",
+      "number": 1,
+      "title": "Ethical leadership",
+      "design": "title",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "picture",
+        "id": "l01s01x001",
+        "name": "Cover picture",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 440
+        },
+        "media": "picphoto14",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 7%",
+        "alt": "Three colleagues lay a row of folders along a meeting table."
+       },
+       {
+        "kind": "title",
+        "id": "l01s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 460,
+         "w": 1120,
+         "h": 146
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s01x003",
+        "name": "Course line",
+        "box": {
+         "x": 80,
+         "y": 616,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Leading by clear values, applied the same way to everyone."
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Leading by clear values, applied the same way to everyone.\n\nIntegrity is the foundation of trust in public service. This page explores what it takes to hold that standard consistently, including when the person challenged is you."
+      }
+     },
+     {
+      "id": "l01s02sl",
+      "number": 2,
+      "title": "What it means for staff",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Staff trust that rules apply to everyone; treating every situation the same can miss real differences in need."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 48,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s02b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s02p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s02x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople15",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s02p004",
+        "name": "What it means for staff",
+        "kind": "panel",
+        "heading": "What it means for staff",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s02x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "At a glance",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Leading by clear values, applied the same way to everyone."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Why it matters",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Integrity is the foundation of trust in public service. This page explores what it takes to hold that standard consistently, including when the person challenged is you."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Staff trust that rules apply to everyone; treating every situation the same can miss real differences in need."
+      }
+     },
+     {
+      "id": "l01s03sl",
+      "number": 3,
+      "title": "A rule that feels fair",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s03x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 328
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "It applies to everyone, and it leaves one person out",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Host: Imagine a team rule that everyone presents an update at the weekly meeting. It feels fair, because it applies to everyone. Then a colleague who is Deaf explains that the fast pace of spoken discussion makes it hard to take part fully, even with an interpreter in the room.",
+       "media": "audl01s03",
+       "captions": "capl01s03"
+      }
+     },
+     {
+      "id": "l01s04sl",
+      "number": 4,
+      "title": "Values that hold when it is hard",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The moral person"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The moral manager"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s04b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s04p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s04x013",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto12b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "68% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s04p009",
+        "name": "Values that hold when it is hard (1 of 3)",
+        "kind": "panel",
+        "heading": "Values that hold when it is hard (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ethical leadership is less a standalone operational technique than a foundational moral operating system. It anchors every organizational decision, policy trade-off, and interpersonal interaction in transparent principles—integrity, fairness, honesty, accountability, and public stewardship—especially when upholding those principles is financially costly, politically inconvenient, or personally uncomfortable."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s04b011",
+          "name": "Next page",
+          "box": {
+           "x": 583,
+           "y": 612,
+           "w": 649,
+           "h": 68
+          },
+          "label": "Values that hold when it is hard, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s04p006"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s04p006",
+        "name": "Values that hold when it is hard (2 of 3)",
+        "kind": "panel",
+        "heading": "Values that hold when it is hard (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Research on ethical leadership (Brown, Treviño, & Harrison) identifies two inseparable dimensions: (1) The Moral Person—the leader’s own consistent character, telling the truth even when it exposes a mistake, refusing conflicts of interest, honoring commitments, and treating every individual with basic human dignity regardless of rank; and (2) The Moral Manager—the active, visible use of formal leadership authority to make ethics concrete across the organization, setting explicit standards, communicating ethical expectations openly, rewarding principled conduct, and holding unethical behavior accountable even when the offender is a high performer or senior ally."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s04b008",
+          "name": "Next page",
+          "box": {
+           "x": 583,
+           "y": 612,
+           "w": 649,
+           "h": 68
+          },
+          "label": "Values that hold when it is hard, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s04p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s04p004",
+        "name": "Values that hold when it is hard (3 of 3)",
+        "kind": "panel",
+        "heading": "Values that hold when it is hard (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Power in ethical leadership is trust-based and fiduciary. The leader views institutional authority as a public trust held on behalf of employees, clients, and taxpayers—never as personal leverage. Because ethical leaders make their decision-making criteria visible, staff can predict how they will act under pressure. That predictability builds deep institutional credibility and shields the organization from the quiet moral drift that occurs when short-term metrics or political expediency override core values."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: That is a genuinely interesting puzzle, because the rule really does apply equally to everyone. So what does the page mean by ethical leadership?\n\nHost: Ethical leadership anchors decisions in clear values, such as integrity, fairness, honesty, accountability and stewardship of public trust, especially when that is costly or uncomfortable. Researchers describe two sides. The moral person: telling the truth, avoiding conflicts of interest and treating everyone with dignity. And the moral manager: using authority to make those values real, by setting standards and holding everyone to them.",
+       "media": "audl01s04",
+       "captions": "capl01s04"
+      }
+     },
+     {
+      "id": "l01s05sl",
+      "number": 5,
+      "title": "People can see the reasoning",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s05x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 256,
+         "w": 1120,
+         "h": 224
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Predictable leaders are trusted",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: So it is not only about being a good person privately. It is about how a leader uses their position to shape the whole organization.\n\nHost: Exactly. Because ethical leaders make their reasoning visible, people can predict how they will act under pressure. That predictability builds deep trust, and it protects an organization from slowly drifting away from its values when short term pressures pile up.",
+       "media": "audl01s05",
+       "captions": "capl01s05"
+      }
+     },
+     {
+      "id": "l01s06sl",
+      "number": 6,
+      "title": "What you might notice",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l01s06x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople08",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The same rules for top performers"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: What would I notice about an ethical leader day to day? I imagine it shows most clearly when decisions get difficult.\n\nHost: They name the competing values in a hard trade-off and explain their choice. They apply rules about respect, privacy and conflicts of interest to senior leaders and top performers just as they do to everyone else. They disclose mistakes promptly, without blaming front line staff. They thank and protect people who raise concerns. And they refuse to overlook harmful behavior just because someone hits their numbers.",
+       "media": "audl01s06",
+       "captions": "capl01s06"
+      }
+     },
+     {
+      "id": "l01s07sl",
+      "number": 7,
+      "title": "Five things to look for",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s07x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 49
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Observable behavioral markers in an organizational setting include:"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b005",
+        "name": "Open Transparent decision rationale",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Transparent decision rationale",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b008",
+        "name": "Open Consistent accountability regardless of status",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Consistent accountability regardless of status",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b011",
+        "name": "Open Proactive ownership of mistakes",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Proactive ownership of mistakes",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b014",
+        "name": "Open Protection of truth-tellers",
+        "box": {
+         "x": 652,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Protection of truth-tellers",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b017",
+        "name": "Open Refusal to look away from “convenient” misconduct",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Refusal to look away from “convenient” misconduct",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s07p003",
+        "name": "Transparent decision rationale",
+        "kind": "panel",
+        "heading": "Transparent decision rationale",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When navigating difficult trade-offs (such as budget cuts or competing statutory priorities), the leader openly names the competing values at stake and explains why the chosen path is the most principled option."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p006",
+        "name": "Consistent accountability regardless of status",
+        "kind": "panel",
+        "heading": "Consistent accountability regardless of status",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Rules regarding respect, data privacy, procurement, and conflict of interest are enforced equally for senior executives, top performers, and entry-level staff alike."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p009",
+        "name": "Proactive ownership of mistakes",
+        "kind": "panel",
+        "heading": "Proactive ownership of mistakes",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When the leader or unit makes an error, they disclose it promptly, take responsibility without scapegoating frontline staff, and focus immediately on remediation."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p012",
+        "name": "Protection of truth-tellers",
+        "kind": "panel",
+        "heading": "Protection of truth-tellers",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Employees who flag compliance risks, ethical gray areas, or mistreatment are thanked and protected—never subtly retaliated against or labeled “difficult.”"
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p015",
+        "name": "Refusal to look away from “convenient” misconduct",
+        "kind": "panel",
+        "heading": "Refusal to look away from “convenient” misconduct",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The leader declines to tolerate harmful behavior, corner-cutting, or biased practices simply because an individual hits high operational numbers."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Observable behavioral markers in an organizational setting include:"
+      }
+     },
+     {
+      "id": "l01s08sl",
+      "number": 8,
+      "title": "Where it helps",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s08x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1103,
+         "h": 328
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Public funds, and people in vulnerable situations",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       },
+       {
+        "kind": "button",
+        "id": "l01s08b008",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s08p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s08p005",
+        "name": "Where it helps (1 of 2)",
+        "kind": "panel",
+        "heading": "Where it helps (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s08x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Where it helps",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ethical leadership is essential in every organization, and non-negotiable in government, human services, healthcare, finance, and any institution managing public funds or serving vulnerable populations. When an agency faces legislative scrutiny, media pressure, or sudden operational failure, a track record of ethical leadership is the single strongest asset protecting institutional legitimacy and staff morale."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s08b007",
+          "name": "Next page",
+          "box": {
+           "x": 822,
+           "y": 612,
+           "w": 410,
+           "h": 68
+          },
+          "label": "Where it helps, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s08p003"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s08p003",
+        "name": "Where it helps (2 of 2)",
+        "kind": "panel",
+        "heading": "Where it helps (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s08x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When to use it on purpose",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Embedding ethical leadership into daily operations turns compliance from a defensive legal chore into a proactive cultural advantage. When staff see that leadership genuinely refuses to cut corners on client safety, data integrity, or fair treatment, internal trust rises—and employees surface small risks early, long before they escalate into public scandals."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: Where is this style most important? It seems essential everywhere, but perhaps especially in government.\n\nHost: The page agrees. It is essential everywhere, and non negotiable where public funds and people in vulnerable situations are involved. When an agency faces scrutiny or a sudden failure, a track record of ethical leadership is its strongest protection. And when staff see that leaders will not cut corners, they raise small risks early, before those risks become crises.",
+       "media": "audl01s08",
+       "captions": "capl01s08"
+      }
+     },
+     {
+      "id": "l01s09sl",
+      "number": 9,
+      "title": "Where it falls short",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s09x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s09x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s09x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Every disagreement becomes a moral battle"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s09b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s09p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s09x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople18",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s09p006",
+        "name": "Where it falls short (1 of 2)",
+        "kind": "panel",
+        "heading": "Where it falls short (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s09x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Where it falls short",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ethical leadership falters when it slides into moral rigidity or self-righteousness. Real-world public administration rarely presents neat choices between “pure good” and “pure evil”; most hard decisions involve competing goods (for example, balancing rapid client access against strict fraud prevention, or balancing transparency against individual privacy). A leader who frames every policy disagreement as a moral crusade shuts down nuanced dialogue and alienates pragmatic colleagues."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s09b008",
+          "name": "Next page",
+          "box": {
+           "x": 758,
+           "y": 612,
+           "w": 474,
+           "h": 68
+          },
+          "label": "Where it falls short, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s09p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s09p004",
+        "name": "Where it falls short (2 of 2)",
+        "kind": "panel",
+        "heading": "Where it falls short (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s09x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "What it puts at risk",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The most subtle threat to ethical leadership is moral licensing and blind spots. Leaders who pride themselves on personal honesty and fairness can become defensive when their decisions are challenged—assuming that because they intend to be fair, their policies cannot possibly produce unfair or biased outcomes."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: And where can it go wrong? It is hard to imagine having too much integrity.\n\nHost: Not too much integrity, but rigidity. Most hard decisions in public service involve competing goods, such as quick access and fraud prevention, or transparency and privacy. A leader who frames every disagreement as a moral battle shuts down honest discussion. A subtler risk is that leaders who see themselves as fair may assume their decisions cannot produce unfair results, and become defensive when challenged.",
+       "media": "audl01s09",
+       "captions": "capl01s09"
+      }
+     },
+     {
+      "id": "l01s10sl",
+      "number": 10,
+      "title": "Obligations, not branding",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s10x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s10x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 256,
+         "w": 1120,
+         "h": 224
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Equity holds steady when budgets tighten",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: The page calls ethical leadership the moral backbone of equity. What does that look like in practice for staff and for the public?\n\nHost: It keeps equity and accessibility steady when budgets tighten or attention shifts, because they are treated as obligations, not branding. It ends selective accountability, where a valued high performer is allowed to belittle colleagues or ignore accommodations. And it makes reporting channels genuinely safe, so people who raise concerns about discrimination are protected rather than quietly sidelined.",
+       "media": "audl01s10",
+       "captions": "capl01s10"
+      }
+     },
+     {
+      "id": "l01s11sl",
+      "number": 11,
+      "title": "Equal is not always fair",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s11x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s11x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s11x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Fairness can mean different arrangements to reach the same standard"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l01s11x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto11",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "94% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: And the blind spot. I suspect our weekly meeting story lives right here, in the idea that equal treatment is always fair treatment.\n\nHost: It does. A classic blind spot is equating fairness with identical treatment. In an uneven system, treating everyone exactly the same preserves existing gaps. Fairness sometimes means different arrangements to reach the same standard. And when ethical leaders hear that a policy they championed has an unequal effect, they can take it as a personal accusation, rather than as useful information.",
+       "media": "audl01s11",
+       "captions": "capl01s11"
+      }
+     },
+     {
+      "id": "l01s12sl",
+      "number": 12,
+      "title": "How it affects staff and fair service",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s12x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s12x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open each effect."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b005",
+        "name": "Open Treating equity and accessibility as non-negotiable moral obligations",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Treating equity and accessibility as non-negotiable moral obligations",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b008",
+        "name": "Open Ending “selective accountability” for exclusionary behavior",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Ending “selective accountability” for exclusionary behavior",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b011",
+        "name": "Open Safeguarding whistleblowers and bias reporting",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Safeguarding whistleblowers and bias reporting",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b014",
+        "name": "Open Confusing “formal neutrality” with true equity",
+        "box": {
+         "x": 652,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Confusing “formal neutrality” with true equity",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b017",
+        "name": "Open Defensiveness when challenged on unexamined assumptions",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Defensiveness when challenged on unexamined assumptions",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s12p003",
+        "name": "Treating equity and accessibility as non-negotiable moral obligations",
+        "kind": "panel",
+        "heading": "Treating equity and accessibility as non-negotiable moral obligations",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When political winds shift or budgets tighten, organizations that view equity work purely as a branding exercise quickly abandon it. An ethical leader anchors equity, civil rights, and accessibility in fundamental principles of human dignity, fairness, and public duty—maintaining steady commitment even when external pressure rises."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p006",
+        "name": "Ending “selective accountability” for exclusionary behavior",
+        "kind": "panel",
+        "heading": "Ending “selective accountability” for exclusionary behavior",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "One of the fastest ways to undo an inclusive culture is allowing a high-performing manager or veteran specialist to belittle colleagues, ignore accommodations, or make biased remarks without consequence because they are “too valuable to lose.” Ethical leadership—specifically the Moral Manager dimension—refuses that trade-off, enforcing respectful conduct consistently across every rank."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p009",
+        "name": "Safeguarding whistleblowers and bias reporting",
+        "kind": "panel",
+        "heading": "Safeguarding whistleblowers and bias reporting",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Marginalized employees often hesitate to report discrimination, harassment, or inaccessible practices because they have seen complainants quietly sidelined while perpetrators remain protected. An ethical leader ensures reporting channels are transparent, independent, and genuinely free from retaliation—making psychological safety real rather than theoretical."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p012",
+        "name": "Confusing “formal neutrality” with true equity",
+        "kind": "panel",
+        "heading": "Confusing “formal neutrality” with true equity",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A classic ethical blind spot occurs when a leader equates fairness strictly with identical treatment (“I treat everyone the exact same way, regardless of background”). In an uneven system, treating everyone identically preserves existing disparities. Ethical leadership must evolve beyond narrow procedural neutrality to recognize that fairness requires accounting for real barriers and historical context."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p015",
+        "name": "Defensiveness when challenged on unexamined assumptions",
+        "kind": "panel",
+        "heading": "Defensiveness when challenged on unexamined assumptions",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Because ethical leaders care deeply about being good, fair people, being told that a policy they championed has a racially disparate or ableist impact can feel like a personal moral indictment. If the leader responds defensively rather than curiously, staff stop bringing forward equity blind spots."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Ethical leadership provides the moral backbone for equity, access and inclusion. Without ethical integrity, equity work collapses into public relations; with it, equity is treated as a core obligation of fairness and public trust rather than a passing trend."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "Your turn",
+    "slides": [
+     {
+      "id": "l02s01sl",
+      "number": 13,
+      "title": "A moment at work (1 of 2)",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s01x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Your rule is that everyone presents a case summary at the weekly meeting."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s01x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto02",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "57% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Your rule is that everyone presents a case summary at the weekly meeting."
+      }
+     },
+     {
+      "id": "l02s02sl",
+      "number": 14,
+      "title": "A moment at work (2 of 2)",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s02x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto08",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A colleague who is Deaf has said the fast pace of spoken discussion makes it hard to take part, even with an interpreter."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "A colleague who is Deaf has said the fast pace of spoken discussion makes it hard to take part, even with an interpreter."
+      }
+     },
+     {
+      "id": "l02s03sl",
+      "number": 15,
+      "title": "Your choice",
+      "design": "practice",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "question",
+        "id": "l02s03x005",
+        "name": "Practice question",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "role": "question",
+        "question": {
+         "type": "choose-one",
+         "prompt": "What do you do?",
+         "choices": [
+          {
+           "id": "l02s03q002",
+           "text": "Keep the rule the same for everyone, because that’s what fairness means.",
+           "feedback": "Treating everyone the same can mean treating people unfairly. An equal rule can carry an unequal cost."
+          },
+          {
+           "id": "l02s03q003",
+           "text": "Excuse her from presenting.",
+           "feedback": "It removes the barrier by removing her voice."
+          },
+          {
+           "id": "l02s03q004",
+           "text": "Keep the same expectation, and change the format: written summaries shared beforehand, a slower pace, and turn-taking agreed with her and the interpreter.",
+           "fits": true,
+           "feedback": "The same values, applied fairly: everyone contributes, and the format makes that possible."
+          }
+         ]
+        }
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Your rule is that everyone presents a case summary at the weekly meeting. A colleague who is Deaf has said the fast pace of spoken discussion makes it hard to take part, even with an interpreter.\n\nWhat do you do?\n\nKeep the rule the same for everyone, because that’s what fairness means.\n\nExcuse her from presenting.\n\nKeep the same expectation, and change the format: written summaries shared beforehand, a slower pace, and turn-taking agreed with her and the interpreter."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 16,
+      "title": "How each choice lands",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open a choice to see what it does for staff and for the people you serve."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l02s04b005",
+        "name": "Open The first choice",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The first choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s04p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s04b008",
+        "name": "Open The second choice",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The second choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s04p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s04b011",
+        "name": "Open The third choice",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The third choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s04p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s04p003",
+        "name": "The first choice",
+        "kind": "panel",
+        "heading": "The first choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Keep the rule the same for everyone, because that’s what fairness means."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: Your colleague is excluded from full participation."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: The team loses her insight on cases."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l02s04p006",
+        "name": "The second choice",
+        "kind": "panel",
+        "heading": "The second choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Excuse her from presenting."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: She’s sidelined from an important part of the work."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: Her insight is lost."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l02s04p009",
+        "name": "The third choice",
+        "kind": "panel",
+        "heading": "The third choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Keep the same expectation, and change the format: written summaries shared beforehand, a slower pace, and turn-taking agreed with her and the interpreter."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: Everyone takes part fully."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: Decisions draw on the whole team’s knowledge."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Open a choice to see what it does for staff and for the people you serve."
+      }
+     },
+     {
+      "id": "l02s05sl",
+      "number": 17,
+      "title": "A stronger response",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x003",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 207,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Keep the expectation",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 511,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Change the format",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: So what should the leader do about the weekly updates? Excusing her from presenting would remove the barrier, but it would also remove her voice.\n\nHost: Keep the same expectation, and change the format: written updates shared beforehand, a slower pace, and turn taking agreed with her and the interpreter. The same values, applied fairly. Everyone contributes, and the format makes that possible, so the team keeps the benefit of her insight.",
+       "media": "audl02s05",
+       "captions": "capl02s05"
+      }
+     },
+     {
+      "id": "l02s06sl",
+      "number": 18,
+      "title": "What to do",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Ask who bears the heaviest burden"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s06b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s06p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s06x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto06c",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "8% 50%",
+        "alt": "A person at work."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s06p006",
+        "name": "What to do (1 of 2)",
+        "kind": "panel",
+        "heading": "What to do (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s06x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "To align ethical leadership directly with systemic equity, access and inclusion:"
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Define equity as a core ethical competency. Explicitly include fair access, disability inclusion, and bias mitigation inside the organization’s code of ethics and leadership evaluation standards."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Separate intent from impact. Train ethical leaders to view equity feedback not as an accusation of bad character, but as vital data that helps them live up to their own commitment to fairness."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s06b008",
+          "name": "Next page",
+          "box": {
+           "x": 870,
+           "y": 612,
+           "w": 362,
+           "h": 68
+          },
+          "label": "What to do, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s06p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s06p004",
+        "name": "What to do (2 of 2)",
+        "kind": "panel",
+        "heading": "What to do (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s06x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Use structured ethical decision frameworks. When competing values collide, require leaders to explicitly ask: “Who bears the heaviest burden of this decision, and have the people most affected had a voice in it?”"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: That is a great example of values staying the same while the method changes. What else does the page suggest for leaders?\n\nHost: Include fair access, disability inclusion and attention to bias in the organization’s code of ethics and in how leaders are evaluated. Treat feedback about unequal impact as useful information that helps you keep your own commitment to fairness, not as a charge against your character. And when values collide, ask who bears the heaviest burden of the decision, and whether the people most affected had a voice.",
+       "media": "audl02s06",
+       "captions": "capl02s06"
+      }
+     },
+     {
+      "id": "l02s07sl",
+      "number": 19,
+      "title": "A question to carry with you",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s07x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 153,
+         "w": 1120,
+         "h": 431
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Where does applying the same rule to everyone create unequal results?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Host: Here is a question to carry with you. Where does applying the same rule to everyone create unequal results on your team? Thank you for listening.",
+       "media": "audl02s07",
+       "captions": "capl02s07"
+      }
+     },
+     {
+      "id": "l02s08sl",
+      "number": 20,
+      "title": "Try this week",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s08x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s08x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "This week, I’ll look at one team routine, and ask who it is hardest for."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s08x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople01",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "98% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "This week, I’ll look at one team routine, and ask who it is hardest for."
+      }
+     },
+     {
+      "id": "l02s09sl",
+      "number": 21,
+      "title": "You’ve reached the end",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s09x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "button",
+        "id": "l02s09b002",
+        "name": "Open Resources",
+        "box": {
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Resources",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l02s10sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s09b003",
+        "name": "Open Return to the first slide",
+        "box": {
+         "x": 80,
+         "y": 428,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Return to the first slide",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l01s01sl"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You’ve reached the end. Open the Resources, or start again."
+      }
+     },
+     {
+      "id": "l02s10sl",
+      "number": 22,
+      "title": "Resources",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s10x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 1184,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "DHS Equity Analysis Toolkit",
+            "href": "/learn/equity-toolkit",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Work through who a decision affects and how."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l02s10x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 288,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Ethical leadership: the full page",
+            "href": "/learn/leadership/styles/ethical",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Everything in this course on one page."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x005",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x006",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 416,
+         "w": 704,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Leadership styles guide",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "All 16 styles, to keep."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l02s10b007",
+        "name": "Leadership styles guide: Word",
+        "box": {
+         "x": 740,
+         "y": 458,
+         "w": 220,
+         "h": 68
+        },
+        "label": "Word",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidewordfile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s10b008",
+        "name": "Leadership styles guide: PDF",
+        "box": {
+         "x": 980,
+         "y": 458,
+         "w": 220,
+         "h": 68
+        },
+        "label": "PDF",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidepdffile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l02s10x009",
+        "name": "Resource 4",
+        "box": {
+         "x": 80,
+         "y": 592,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Inclusive leadership",
+            "href": "/learn/leadership/styles/inclusive",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Often compared with this style."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nEthical leadership: the full page. Everything in this course on one page.\n\nLeadership styles guide. All 16 styles, to keep.\n\nInclusive leadership. Often compared with this style."
+      }
+     }
+    ]
+   }
+  ],
+  "downloads": [
+   {
+    "id": "guidewordfile",
+    "title": "Leadership styles guide",
+    "media": "guidewordfiledoc"
+   },
+   {
+    "id": "guidepdffile",
+    "title": "Leadership styles guide",
+    "media": "guidepdffiledoc"
+   }
+  ],
+  "media": [
+   {
+    "id": "picphoto14",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-14-2560.webp",
+    "type": "image/webp",
+    "bytes": 189242,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Three colleagues lay a row of folders along a meeting table."
+   },
+   {
+    "id": "picpeople15",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/african-american.webp",
+    "type": "image/webp",
+    "bytes": 591408,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person talks over a map while a colleague takes notes."
+   },
+   {
+    "id": "picphoto12b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-12-b.webp",
+    "type": "image/webp",
+    "bytes": 175806,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A staff member talks with two people on a sofa in their living room."
+   },
+   {
+    "id": "picpeople08",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/bosnian.webp",
+    "type": "image/webp",
+    "bytes": 626238,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person explains while another listens and takes notes."
+   },
+   {
+    "id": "picpeople18",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/kenyan.webp",
+    "type": "image/webp",
+    "bytes": 684820,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person hands another a card across a desk."
+   },
+   {
+    "id": "picphoto11",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-11-2560.webp",
+    "type": "image/webp",
+    "bytes": 304576,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues review a printed chart at a table."
+   },
+   {
+    "id": "picphoto02",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-02-2560.webp",
+    "type": "image/webp",
+    "bytes": 201844,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues work through a document together."
+   },
+   {
+    "id": "picphoto08",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-08-2560.webp",
+    "type": "image/webp",
+    "bytes": 171860,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Three colleagues talk at a table with a laptop and notebooks."
+   },
+   {
+    "id": "picphoto06c",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-06-c.webp",
+    "type": "image/webp",
+    "bytes": 146136,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A man makes a point with both hands while two people listen at an evening meeting."
+   },
+   {
+    "id": "picpeople01",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/minnesota.webp",
+    "type": "image/webp",
+    "bytes": 651618,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Three people talk over a map at a table."
+   },
+   {
+    "id": "audl01s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/ethical/slides/part-01.mp3",
+    "type": "audio/mpeg",
+    "bytes": 170208,
+    "seconds": 14.184
+   },
+   {
+    "id": "capl01s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.25,
+      "end": 3.41,
+      "text": "Imagine a team rule that everyone presents an update at"
+     },
+     {
+      "start": 3.41,
+      "end": 6.27,
+      "text": "the weekly meeting. It feels fair, because it applies to"
+     },
+     {
+      "start": 6.27,
+      "end": 9.21,
+      "text": "everyone. Then a colleague who is Deaf explains that the"
+     },
+     {
+      "start": 9.21,
+      "end": 11.67,
+      "text": "fast pace of spoken discussion makes it hard to take"
+     },
+     {
+      "start": 11.67,
+      "end": 13.83,
+      "text": "part fully, even with an interpreter in the room."
+     }
+    ]
+   },
+   {
+    "id": "audl01s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/ethical/slides/part-02.mp3",
+    "type": "audio/mpeg",
+    "bytes": 400032,
+    "seconds": 33.336
+   },
+   {
+    "id": "capl01s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.315,
+      "end": 4.155,
+      "text": "That is a genuinely interesting puzzle, because the rule really"
+     },
+     {
+      "start": 4.155,
+      "end": 6.735,
+      "text": "does apply equally to everyone. So what does the page"
+     },
+     {
+      "start": 6.735,
+      "end": 7.855,
+      "text": "mean by ethical leadership?"
+     },
+     {
+      "start": 8.685,
+      "end": 12.705,
+      "text": "Ethical leadership anchors decisions in clear values, such as integrity,"
+     },
+     {
+      "start": 13.185,
+      "end": 17.865,
+      "text": "fairness, honesty, accountability and stewardship of public trust, especially when"
+     },
+     {
+      "start": 17.865,
+      "end": 21.985,
+      "text": "that is costly or uncomfortable. Researchers describe two sides. The"
+     },
+     {
+      "start": 21.985,
+      "end": 24.925,
+      "text": "moral person: telling the truth, avoiding conflicts of interest and"
+     },
+     {
+      "start": 24.925,
+      "end": 26.005,
+      "text": "treating everyone with dignity."
+     },
+     {
+      "start": 26.565,
+      "end": 29.925,
+      "text": "And the moral manager: using authority to make those values"
+     },
+     {
+      "start": 29.925,
+      "end": 32.965,
+      "text": "real, by setting standards and holding everyone to them."
+     }
+    ]
+   },
+   {
+    "id": "audl01s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/ethical/slides/part-03.mp3",
+    "type": "audio/mpeg",
+    "bytes": 284256,
+    "seconds": 23.688
+   },
+   {
+    "id": "capl01s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.345,
+      "end": 2.945,
+      "text": "So it is not only about being a good person"
+     },
+     {
+      "start": 2.945,
+      "end": 6.365,
+      "text": "privately. It is about how a leader uses their position"
+     },
+     {
+      "start": 6.365,
+      "end": 8.085,
+      "text": "to shape the whole organization."
+     },
+     {
+      "start": 9.035,
+      "end": 13.675,
+      "text": "Exactly. Because ethical leaders make their reasoning visible, people can"
+     },
+     {
+      "start": 13.675,
+      "end": 17.035,
+      "text": "predict how they will act under pressure. That predictability builds"
+     },
+     {
+      "start": 17.035,
+      "end": 20.575,
+      "text": "deep trust, and it protects an organization from slowly drifting"
+     },
+     {
+      "start": 20.575,
+      "end": 23.375,
+      "text": "away from its values when short term pressures pile up."
+     }
+    ]
+   },
+   {
+    "id": "audl01s06",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/ethical/slides/part-04.mp3",
+    "type": "audio/mpeg",
+    "bytes": 365472,
+    "seconds": 30.456
+   },
+   {
+    "id": "capl01s06",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.295,
+      "end": 2.635,
+      "text": "What would I notice about an ethical leader day to"
+     },
+     {
+      "start": 2.635,
+      "end": 5.775,
+      "text": "day? I imagine it shows most clearly when decisions get"
+     },
+     {
+      "start": 5.775,
+      "end": 6.095,
+      "text": "difficult."
+     },
+     {
+      "start": 6.825,
+      "end": 10.825,
+      "text": "They name the competing values in a hard trade-off and"
+     },
+     {
+      "start": 10.825,
+      "end": 15.005,
+      "text": "explain their choice. They apply rules about respect, privacy and"
+     },
+     {
+      "start": 15.005,
+      "end": 18.045,
+      "text": "conflicts of interest to senior leaders and top performers just"
+     },
+     {
+      "start": 18.045,
+      "end": 20.945,
+      "text": "as they do to everyone else. They disclose mistakes promptly,"
+     },
+     {
+      "start": 20.945,
+      "end": 24.625,
+      "text": "without blaming front line staff. They thank and protect people"
+     },
+     {
+      "start": 24.625,
+      "end": 25.385,
+      "text": "who raise concerns."
+     },
+     {
+      "start": 25.905,
+      "end": 29.405,
+      "text": "And they refuse to overlook harmful behavior just because someone"
+     },
+     {
+      "start": 29.405,
+      "end": 30.045,
+      "text": "hits their numbers."
+     }
+    ]
+   },
+   {
+    "id": "audl01s08",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/ethical/slides/part-05.mp3",
+    "type": "audio/mpeg",
+    "bytes": 327168,
+    "seconds": 27.264
+   },
+   {
+    "id": "capl01s08",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.395,
+      "end": 3.555,
+      "text": "Where is this style most important? It seems essential everywhere,"
+     },
+     {
+      "start": 3.975,
+      "end": 5.155,
+      "text": "but perhaps especially in government."
+     },
+     {
+      "start": 6.225,
+      "end": 10.285,
+      "text": "The page agrees. It is essential everywhere, and non negotiable"
+     },
+     {
+      "start": 10.285,
+      "end": 13.145,
+      "text": "where public funds and people in vulnerable situations are involved."
+     },
+     {
+      "start": 14.065,
+      "end": 17.385,
+      "text": "When an agency faces scrutiny or a sudden failure, a"
+     },
+     {
+      "start": 17.385,
+      "end": 20.945,
+      "text": "track record of ethical leadership is its strongest protection. And"
+     },
+     {
+      "start": 20.945,
+      "end": 23.485,
+      "text": "when staff see that leaders will not cut corners, they"
+     },
+     {
+      "start": 23.485,
+      "end": 26.585,
+      "text": "raise small risks early, before those risks become crises."
+     }
+    ]
+   },
+   {
+    "id": "audl01s09",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/ethical/slides/part-06.mp3",
+    "type": "audio/mpeg",
+    "bytes": 363168,
+    "seconds": 30.264
+   },
+   {
+    "id": "capl01s09",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.655,
+      "end": 3.195,
+      "text": "And where can it go wrong? It is hard to"
+     },
+     {
+      "start": 3.195,
+      "end": 4.675,
+      "text": "imagine having too much integrity."
+     },
+     {
+      "start": 5.545,
+      "end": 9.905,
+      "text": "Not too much integrity, but rigidity. Most hard decisions in"
+     },
+     {
+      "start": 9.905,
+      "end": 12.985,
+      "text": "public service involve competing goods, such as quick access and"
+     },
+     {
+      "start": 12.985,
+      "end": 17.145,
+      "text": "fraud prevention, or transparency and privacy. A leader who frames"
+     },
+     {
+      "start": 17.145,
+      "end": 20.125,
+      "text": "every disagreement as a moral battle shuts down honest discussion."
+     },
+     {
+      "start": 20.625,
+      "end": 23.905,
+      "text": "A subtler risk is that leaders who see themselves as"
+     },
+     {
+      "start": 23.905,
+      "end": 28.585,
+      "text": "fair may assume their decisions cannot produce unfair results, and"
+     },
+     {
+      "start": 28.585,
+      "end": 29.765,
+      "text": "become defensive when challenged."
+     }
+    ]
+   },
+   {
+    "id": "audl01s10",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/ethical/slides/part-07.mp3",
+    "type": "audio/mpeg",
+    "bytes": 380448,
+    "seconds": 31.704
+   },
+   {
+    "id": "capl01s10",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.455,
+      "end": 4.435,
+      "text": "The page calls ethical leadership the moral backbone of equity."
+     },
+     {
+      "start": 5.155,
+      "end": 7.135,
+      "text": "What does that look like in practice for staff and"
+     },
+     {
+      "start": 7.135,
+      "end": 7.635,
+      "text": "for the public?"
+     },
+     {
+      "start": 8.265,
+      "end": 12.705,
+      "text": "It keeps equity and accessibility steady when budgets tighten or"
+     },
+     {
+      "start": 12.705,
+      "end": 16.185,
+      "text": "attention shifts, because they are treated as obligations, not branding."
+     },
+     {
+      "start": 17.125,
+      "end": 20.685,
+      "text": "It ends selective accountability, where a valued high performer is"
+     },
+     {
+      "start": 20.685,
+      "end": 25.085,
+      "text": "allowed to belittle colleagues or ignore accommodations. And it makes"
+     },
+     {
+      "start": 25.085,
+      "end": 28.445,
+      "text": "reporting channels genuinely safe, so people who raise concerns about"
+     },
+     {
+      "start": 28.445,
+      "end": 31.285,
+      "text": "discrimination are protected rather than quietly sidelined."
+     }
+    ]
+   },
+   {
+    "id": "audl01s11",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/ethical/slides/part-08.mp3",
+    "type": "audio/mpeg",
+    "bytes": 375264,
+    "seconds": 31.272
+   },
+   {
+    "id": "capl01s11",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.395,
+      "end": 3.395,
+      "text": "And the blind spot. I suspect our weekly meeting story"
+     },
+     {
+      "start": 3.395,
+      "end": 6.595,
+      "text": "lives right here, in the idea that equal treatment is"
+     },
+     {
+      "start": 6.595,
+      "end": 7.495,
+      "text": "always fair treatment."
+     },
+     {
+      "start": 8.125,
+      "end": 12.125,
+      "text": "It does. A classic blind spot is equating fairness with"
+     },
+     {
+      "start": 12.125,
+      "end": 16.125,
+      "text": "identical treatment. In an uneven system, treating everyone exactly the"
+     },
+     {
+      "start": 16.125,
+      "end": 20.505,
+      "text": "same preserves existing gaps. Fairness sometimes means different arrangements to"
+     },
+     {
+      "start": 20.505,
+      "end": 21.225,
+      "text": "reach the same standard."
+     },
+     {
+      "start": 21.525,
+      "end": 24.485,
+      "text": "And when ethical leaders hear that a policy they championed"
+     },
+     {
+      "start": 24.485,
+      "end": 27.585,
+      "text": "has an unequal effect, they can take it as a"
+     },
+     {
+      "start": 27.585,
+      "end": 30.565,
+      "text": "personal accusation, rather than as useful information."
+     }
+    ]
+   },
+   {
+    "id": "audl02s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/ethical/slides/part-09.mp3",
+    "type": "audio/mpeg",
+    "bytes": 303840,
+    "seconds": 25.32
+   },
+   {
+    "id": "capl02s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.705,
+      "end": 2.965,
+      "text": "So what should the leader do about the weekly updates?"
+     },
+     {
+      "start": 3.805,
+      "end": 6.745,
+      "text": "Excusing her from presenting would remove the barrier, but it"
+     },
+     {
+      "start": 6.745,
+      "end": 7.745,
+      "text": "would also remove her voice."
+     },
+     {
+      "start": 8.595,
+      "end": 13.055,
+      "text": "Keep the same expectation, and change the format: written updates"
+     },
+     {
+      "start": 13.055,
+      "end": 16.915,
+      "text": "shared beforehand, a slower pace, and turn taking agreed with"
+     },
+     {
+      "start": 16.915,
+      "end": 20.635,
+      "text": "her and the interpreter. The same values, applied fairly. Everyone"
+     },
+     {
+      "start": 20.635,
+      "end": 23.635,
+      "text": "contributes, and the format makes that possible, so the team"
+     },
+     {
+      "start": 23.635,
+      "end": 24.895,
+      "text": "keeps the benefit of her insight."
+     }
+    ]
+   },
+   {
+    "id": "audl02s06",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/ethical/slides/part-10.mp3",
+    "type": "audio/mpeg",
+    "bytes": 375552,
+    "seconds": 31.296
+   },
+   {
+    "id": "capl02s06",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.395,
+      "end": 3.095,
+      "text": "That is a great example of values staying the same"
+     },
+     {
+      "start": 3.095,
+      "end": 5.815,
+      "text": "while the method changes. What else does the page suggest"
+     },
+     {
+      "start": 5.815,
+      "end": 6.455,
+      "text": "for leaders?"
+     },
+     {
+      "start": 7.325,
+      "end": 12.025,
+      "text": "Include fair access, disability inclusion and attention to bias in"
+     },
+     {
+      "start": 12.025,
+      "end": 14.605,
+      "text": "the organization's code of ethics and in how leaders are"
+     },
+     {
+      "start": 14.605,
+      "end": 19.085,
+      "text": "evaluated. Treat feedback about unequal impact as useful information that"
+     },
+     {
+      "start": 19.085,
+      "end": 22.105,
+      "text": "helps you keep your own commitment to fairness, not as"
+     },
+     {
+      "start": 22.105,
+      "end": 23.205,
+      "text": "a charge against your character."
+     },
+     {
+      "start": 23.685,
+      "end": 27.445,
+      "text": "And when values collide, ask who bears the heaviest burden"
+     },
+     {
+      "start": 27.445,
+      "end": 30.565,
+      "text": "of the decision, and whether the people most affected had"
+     },
+     {
+      "start": 30.565,
+      "end": 30.865,
+      "text": "a voice."
+     }
+    ]
+   },
+   {
+    "id": "audl02s07",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/ethical/slides/part-11.mp3",
+    "type": "audio/mpeg",
+    "bytes": 102240,
+    "seconds": 8.52
+   },
+   {
+    "id": "capl02s07",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.395,
+      "end": 2.915,
+      "text": "Here is a question to carry with you. Where does"
+     },
+     {
+      "start": 2.915,
+      "end": 6.395,
+      "text": "applying the same rule to everyone create unequal results on"
+     },
+     {
+      "start": 6.395,
+      "end": 7.895,
+      "text": "your team? Thank you for listening."
+     }
+    ]
+   },
+   {
+    "id": "guidewordfiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.docx",
+    "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "bytes": 84422,
+    "title": "Leadership styles guide"
+   },
+   {
+    "id": "guidepdffiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.pdf",
+    "type": "application/pdf",
+    "bytes": 568146,
+    "title": "Leadership styles guide"
+   }
+  ]
+ }
+}

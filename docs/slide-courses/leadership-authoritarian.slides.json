@@ -395,11 +395,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto02b",
+        "media": "picpeople23",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "focus": "59% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -530,7 +530,7 @@
          "x": 0,
          "y": 112,
          "w": 1280,
-         "h": 238
+         "h": 304
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -542,7 +542,7 @@
         "name": "Words 1",
         "box": {
          "x": 48,
-         "y": 174,
+         "y": 207,
          "w": 1184,
          "h": 115
         },
@@ -568,9 +568,9 @@
         "name": "Band 2",
         "box": {
          "x": 0,
-         "y": 350,
+         "y": 416,
          "w": 1280,
-         "h": 238
+         "h": 304
         },
         "shape": "rectangle",
         "fill": "blue",
@@ -582,7 +582,7 @@
         "name": "Words 2",
         "box": {
          "x": 48,
-         "y": 412,
+         "y": 511,
          "w": 1184,
          "h": 115
         },
@@ -601,20 +601,6 @@
         ],
         "role": "second",
         "size": 52
-       },
-       {
-        "kind": "shape",
-        "id": "l01s05x006",
-        "name": "Foot",
-        "box": {
-         "x": 0,
-         "y": 588,
-         "w": 1280,
-         "h": 132
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
        }
       ],
       "panels": [],
@@ -653,10 +639,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto10b",
+        "media": "picphoto02",
         "fit": "fill",
         "role": "picture",
-        "focus": "18% 50%",
+        "focus": "57% 50%",
         "alt": "Two people at work together."
        },
        {
@@ -1202,10 +1188,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople05",
+        "media": "picphoto03b",
         "fit": "fill",
         "role": "picture",
-        "focus": "52% 50%",
+        "focus": "0% 50%",
         "alt": "Two people at work together."
        }
       ],
@@ -1591,11 +1577,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople15",
+        "media": "picphoto10c",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -2009,7 +1995,7 @@
      {
       "id": "l02s01sl",
       "number": 14,
-      "title": "A moment at work",
+      "title": "A moment at work (1 of 2)",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
@@ -2035,11 +2021,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople25",
+        "media": "picpeople06",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "focus": "69% 50%",
+        "alt": "Two people at work together."
        },
        {
         "kind": "shape",
@@ -2072,27 +2058,27 @@
           "style": "body",
           "runs": [
            {
-            "text": "In a team meeting, a newer colleague questions your plan to change how eligibility reviews are scheduled. They point out it could slow responses for people who rely on interpreters. The room goes quiet, and your own manager is listening."
+            "text": "In a team meeting, a newer colleague questions your plan to change how eligibility reviews are scheduled. They point out it could slow responses for people who rely on interpreters."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 38,
+        "size": 44,
         "ruled": true
        }
       ],
       "panels": [],
       "narration": {
-       "script": "In a team meeting, a newer colleague questions your plan to change how eligibility reviews are scheduled. They point out it could slow responses for people who rely on interpreters. The room goes quiet, and your own manager is listening."
+       "script": "In a team meeting, a newer colleague questions your plan to change how eligibility reviews are scheduled. They point out it could slow responses for people who rely on interpreters."
       }
      },
      {
       "id": "l02s02sl",
       "number": 15,
-      "title": "Your choice",
-      "design": "practice",
-      "background": "light",
+      "title": "A moment at work (2 of 2)",
+      "design": "words-on-navy",
+      "background": "white",
       "objects": [
        {
         "kind": "title",
@@ -2107,51 +2093,73 @@
         "role": "title"
        },
        {
-        "kind": "question",
-        "id": "l02s02x005",
-        "name": "Practice question",
+        "kind": "shape",
+        "id": "l02s02x002",
+        "name": "Field",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 1280,
+         "w": 600,
          "h": 608
         },
-        "role": "question",
-        "question": {
-         "type": "choose-one",
-         "prompt": "How do you respond?",
-         "choices": [
-          {
-           "id": "l02s02q002",
-           "text": "Remind the team that the decision has been made, and move to the next agenda item.",
-           "feedback": "It ends the discussion, but it teaches everyone that raising a concern is risky. The interpreter delay will surface later, from the people it affects."
-          },
-          {
-           "id": "l02s02q003",
-           "text": "Thank them for raising it, ask what they’ve seen, and agree to check the effect on interpreter requests before the change goes ahead.",
-           "fits": true,
-           "feedback": "You keep your authority and use it well. The concern becomes useful information, and the whole team sees that candor is welcome."
-          },
-          {
-           "id": "l02s02q004",
-           "text": "Say you’ll take it offline, and talk with them privately after the meeting.",
-           "feedback": "It’s better than shutting the concern down, but moving it out of the room signals it wasn’t welcome there."
-          }
-         ]
-        }
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The room goes quiet, and your own manager is listening."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s02x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople11",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "43% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "In a team meeting, a newer colleague questions your plan to change how eligibility reviews are scheduled. They point out it could slow responses for people who rely on interpreters. The room goes quiet, and your own manager is listening.\n\nHow do you respond?\n\nRemind the team that the decision has been made, and move to the next agenda item.\n\nThank them for raising it, ask what they’ve seen, and agree to check the effect on interpreter requests before the change goes ahead.\n\nSay you’ll take it offline, and talk with them privately after the meeting."
+       "script": "The room goes quiet, and your own manager is listening."
       }
      },
      {
       "id": "l02s03sl",
       "number": 16,
-      "title": "How each choice lands",
-      "design": "title-and-text",
-      "background": "navy",
+      "title": "Your choice",
+      "design": "practice",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -2166,8 +2174,67 @@
         "role": "title"
        },
        {
+        "kind": "question",
+        "id": "l02s03x005",
+        "name": "Practice question",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "role": "question",
+        "question": {
+         "type": "choose-one",
+         "prompt": "How do you respond?",
+         "choices": [
+          {
+           "id": "l02s03q002",
+           "text": "Remind the team that the decision has been made, and move to the next agenda item.",
+           "feedback": "It ends the discussion, but it teaches everyone that raising a concern is risky. The interpreter delay will surface later, from the people it affects."
+          },
+          {
+           "id": "l02s03q003",
+           "text": "Thank them for raising it, ask what they’ve seen, and agree to check the effect on interpreter requests before the change goes ahead.",
+           "fits": true,
+           "feedback": "You keep your authority and use it well. The concern becomes useful information, and the whole team sees that candor is welcome."
+          },
+          {
+           "id": "l02s03q004",
+           "text": "Say you’ll take it offline, and talk with them privately after the meeting.",
+           "feedback": "It’s better than shutting the concern down, but moving it out of the room signals it wasn’t welcome there."
+          }
+         ]
+        }
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "In a team meeting, a newer colleague questions your plan to change how eligibility reviews are scheduled. They point out it could slow responses for people who rely on interpreters. The room goes quiet, and your own manager is listening.\n\nHow do you respond?\n\nRemind the team that the decision has been made, and move to the next agenda item.\n\nThank them for raising it, ask what they’ve seen, and agree to check the effect on interpreter requests before the change goes ahead.\n\nSay you’ll take it offline, and talk with them privately after the meeting."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 17,
+      "title": "How each choice lands",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
         "kind": "text",
-        "id": "l02s03x002",
+        "id": "l02s04x002",
         "name": "What to do",
         "box": {
          "x": 80,
@@ -2190,22 +2257,22 @@
        },
        {
         "kind": "button",
-        "id": "l02s03b005",
-        "name": "Open Choice A",
+        "id": "l02s04b005",
+        "name": "Open The first choice",
         "box": {
          "x": 80,
          "y": 240,
          "w": 1120,
          "h": 96
         },
-        "label": "Choice A",
+        "label": "The first choice",
         "style": "primary",
         "when": [
          {
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s03p003"
+            "panel": "l02s04p003"
            }
           ]
          }
@@ -2213,22 +2280,22 @@
        },
        {
         "kind": "button",
-        "id": "l02s03b008",
-        "name": "Open Choice B",
+        "id": "l02s04b008",
+        "name": "Open The second choice",
         "box": {
          "x": 80,
          "y": 356,
          "w": 1120,
          "h": 96
         },
-        "label": "Choice B",
+        "label": "The second choice",
         "style": "primary",
         "when": [
          {
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s03p006"
+            "panel": "l02s04p006"
            }
           ]
          }
@@ -2236,22 +2303,22 @@
        },
        {
         "kind": "button",
-        "id": "l02s03b011",
-        "name": "Open Choice C",
+        "id": "l02s04b011",
+        "name": "Open The third choice",
         "box": {
          "x": 80,
          "y": 472,
          "w": 1120,
          "h": 96
         },
-        "label": "Choice C",
+        "label": "The third choice",
         "style": "primary",
         "when": [
          {
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s03p009"
+            "panel": "l02s04p009"
            }
           ]
          }
@@ -2260,10 +2327,10 @@
       ],
       "panels": [
        {
-        "id": "l02s03p003",
-        "name": "Choice A",
+        "id": "l02s04p003",
+        "name": "The first choice",
         "kind": "panel",
-        "heading": "Choice A",
+        "heading": "The first choice",
         "area": {
          "x": 16,
          "y": 120,
@@ -2273,7 +2340,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s03x004",
+          "id": "l02s04x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2312,10 +2379,10 @@
         ]
        },
        {
-        "id": "l02s03p006",
-        "name": "Choice B",
+        "id": "l02s04p006",
+        "name": "The second choice",
         "kind": "panel",
-        "heading": "Choice B",
+        "heading": "The second choice",
         "area": {
          "x": 16,
          "y": 120,
@@ -2325,7 +2392,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s03x007",
+          "id": "l02s04x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2364,10 +2431,10 @@
         ]
        },
        {
-        "id": "l02s03p009",
-        "name": "Choice C",
+        "id": "l02s04p009",
+        "name": "The third choice",
         "kind": "panel",
-        "heading": "Choice C",
+        "heading": "The third choice",
         "area": {
          "x": 16,
          "y": 120,
@@ -2377,7 +2444,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s03x010",
+          "id": "l02s04x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2421,60 +2488,9 @@
       }
      },
      {
-      "id": "l02s04sl",
-      "number": 17,
-      "title": "A stronger response",
-      "design": "title-and-text",
-      "background": "navy",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l02s04x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "text",
-        "id": "l02s04x002",
-        "name": "Statement",
-        "box": {
-         "x": 80,
-         "y": 204,
-         "w": 1096,
-         "h": 328
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Thank her. Ask what she has seen. Check first.",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 96
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: Let’s go back to that meeting with the newer colleague and the interpreter concern. What would a different response have looked like in that moment?\n\nHost: Thanking her for raising it, asking what she has seen, and agreeing to check the effect on interpreter requests before the change goes ahead. The leader keeps their authority and uses it well. The whole room learns that candor is welcome, and the delay is caught before it reaches the people it would have affected.",
-       "media": "audl02s04",
-       "captions": "capl02s04"
-      }
-     },
-     {
       "id": "l02s05sl",
       "number": 18,
-      "title": "What to do",
+      "title": "A stronger response",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
@@ -2512,7 +2528,7 @@
          "x": 48,
          "y": 112,
          "w": 528,
-         "h": 504
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "navy",
@@ -2521,15 +2537,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "Explain the reasons"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Ask one question before you respond"
+            "text": "Thank her. Ask what she has seen. Check first."
            }
           ]
          }
@@ -2539,31 +2547,8 @@
         "ruled": true
        },
        {
-        "kind": "button",
-        "id": "l02s05b009",
-        "name": "Learn more",
-        "box": {
-         "x": 80,
-         "y": 612,
-         "w": 360,
-         "h": 68
-        },
-        "label": "Learn more",
-        "style": "secondary",
-        "when": [
-         {
-          "then": [
-           {
-            "do": "show-panel",
-            "panel": "l02s05p006"
-           }
-          ]
-         }
-        ]
-       },
-       {
         "kind": "picture",
-        "id": "l02s05x010",
+        "id": "l02s05x004",
         "name": "Photograph",
         "box": {
          "x": 600,
@@ -2571,16 +2556,160 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto04",
+        "media": "picpeople16",
         "fit": "fill",
         "role": "picture",
-        "focus": "68% 50%",
+        "focus": "49% 50%",
         "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: Let’s go back to that meeting with the newer colleague and the interpreter concern. What would a different response have looked like in that moment?\n\nHost: Thanking her for raising it, asking what she has seen, and agreeing to check the effect on interpreter requests before the change goes ahead. The leader keeps their authority and uses it well. The whole room learns that candor is welcome, and the delay is caught before it reaches the people it would have affected.",
+       "media": "audl02s05",
+       "captions": "capl02s05"
+      }
+     },
+     {
+      "id": "l02s06sl",
+      "number": 19,
+      "title": "What to do",
+      "design": "two-halves",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x002",
+        "name": "Field 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x003",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x004",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 262,
+         "w": 544,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Explain the reasons",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 230,
+         "w": 544,
+         "h": 240
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Ask one question before you respond",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l02s06b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s06p009"
+           }
+          ]
+         }
+        ]
        }
       ],
       "panels": [
        {
-        "id": "l02s05p006",
+        "id": "l02s06p009",
         "name": "What to do (1 of 2)",
         "kind": "panel",
         "heading": "What to do (1 of 2)",
@@ -2593,7 +2722,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s05x007",
+          "id": "l02s06x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2630,7 +2759,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s05b008",
+          "id": "l02s06b011",
           "name": "Next page",
           "box": {
            "x": 870,
@@ -2645,7 +2774,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s05p004"
+              "panel": "l02s06p007"
              }
             ]
            }
@@ -2654,7 +2783,7 @@
         ]
        },
        {
-        "id": "l02s05p004",
+        "id": "l02s06p007",
         "name": "What to do (2 of 2)",
         "kind": "panel",
         "heading": "What to do (2 of 2)",
@@ -2667,7 +2796,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s05x005",
+          "id": "l02s06x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2691,57 +2820,6 @@
       ],
       "narration": {
        "script": "Co-host: For anyone listening who wants to move away from this pattern, or who supervises someone who leads this way, what are some practical first steps?\n\nHost: Start small and visible. Explain the reasons behind decisions. When someone disagrees, thank them before you respond, and ask one question to understand. Share context instead of rationing it. At the organizational level, the page suggests reporting channels that do not route through the direct supervisor, feedback from staff included in how supervisors are evaluated, and documented reasons for decisions about hiring, promotion and policy.\n\nCo-host: Those sound achievable, which I think matters. Change here does not require becoming a different person overnight. It starts with how the next disagreement is handled.",
-       "media": "audl02s05",
-       "captions": "capl02s05"
-      }
-     },
-     {
-      "id": "l02s06sl",
-      "number": 19,
-      "title": "A question to carry with you",
-      "design": "title-and-text",
-      "background": "navy",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l02s06x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "text",
-        "id": "l02s06x002",
-        "name": "Statement",
-        "box": {
-         "x": 80,
-         "y": 153,
-         "w": 1120,
-         "h": 431
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "When someone disagrees with you in front of others, what do you feel first?",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 96
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Host: That is a good place to end. Here is a question to carry with you. When someone disagrees with you in front of others, what do you feel first, and what do you do with that feeling? Thank you for listening.",
        "media": "audl02s06",
        "captions": "capl02s06"
       }
@@ -2749,9 +2827,9 @@
      {
       "id": "l02s07sl",
       "number": 20,
-      "title": "Reflect",
-      "design": "title-and-text",
-      "background": "navy",
+      "title": "A question to carry with you",
+      "design": "words-on-navy",
+      "background": "white",
       "objects": [
        {
         "kind": "title",
@@ -2766,33 +2844,67 @@
         "role": "title"
        },
        {
-        "kind": "text",
+        "kind": "shape",
         "id": "l02s07x002",
-        "name": "Statement",
+        "name": "Field",
         "box": {
-         "x": 80,
-         "y": 204,
-         "w": 1120,
-         "h": 325
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
         },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s07x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "When someone disagrees with you in front of others, what do you feel first, and what do you do with that feeling?",
-            "strong": true
+            "text": "When someone disagrees with you in front of others, what do you feel first, and what do you do with that feeling?"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s07x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople26",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "When someone disagrees with you in front of others, what do you feel first, and what do you do with that feeling?"
+       "script": "Host: That is a good place to end. Here is a question to carry with you. When someone disagrees with you in front of others, what do you feel first, and what do you do with that feeling? Thank you for listening.",
+       "media": "audl02s07",
+       "captions": "capl02s07"
       }
      },
      {
@@ -2864,10 +2976,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto08b",
+        "media": "picphoto14",
         "fit": "fill",
         "role": "picture",
-        "focus": "5% 50%",
+        "focus": "50% 50%",
         "alt": "Two people at work together."
        }
       ],
@@ -3215,74 +3327,94 @@
     "alt": "A presenter points to bar charts on a screen while two colleagues take notes."
    },
    {
-    "id": "picphoto02b",
+    "id": "picpeople23",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-02-b.webp",
+    "src": "/equity-toolkit-player/people/french.webp",
     "type": "image/webp",
-    "bytes": 127964,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A staff member speaks to a laptop in a room of empty chairs."
-   },
-   {
-    "id": "picphoto10b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-b.webp",
-    "type": "image/webp",
-    "bytes": 199232,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two colleagues talk over coffee by a library window."
-   },
-   {
-    "id": "picpeople05",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/mexican.webp",
-    "type": "image/webp",
-    "bytes": 765454,
+    "bytes": 595646,
     "width": 3840,
     "height": 2160,
-    "alt": "Two colleagues plan over a calendar."
+    "alt": "Two people read a leaflet together beside a rack of leaflets."
    },
    {
-    "id": "picpeople15",
+    "id": "picphoto02",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/african-american.webp",
+    "src": "/equity-toolkit-player/photos/lesson-02-2560.webp",
     "type": "image/webp",
-    "bytes": 591408,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person talks over a map while a colleague takes notes."
-   },
-   {
-    "id": "picpeople25",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/lebanese.webp",
-    "type": "image/webp",
-    "bytes": 610056,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One colleague explains a point while another listens."
-   },
-   {
-    "id": "picphoto04",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-04-2560.webp",
-    "type": "image/webp",
-    "bytes": 109284,
+    "bytes": 201844,
     "width": 2560,
     "height": 1707,
-    "alt": "Two colleagues write a list together at a table."
+    "alt": "Two colleagues work through a document together."
    },
    {
-    "id": "picphoto08b",
+    "id": "picphoto03b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-08-b.webp",
+    "src": "/equity-toolkit-player/photos/lesson-03-b.webp",
     "type": "image/webp",
-    "bytes": 153050,
+    "bytes": 185302,
     "width": 2560,
     "height": 1440,
-    "alt": "Two colleagues go over a one-page draft at a desk."
+    "alt": "A call-taker with a headset explains the work to a colleague at a desk."
+   },
+   {
+    "id": "picphoto10c",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-10-c.webp",
+    "type": "image/webp",
+    "bytes": 135194,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A man in headphones and a colleague talk while he works at a laptop."
+   },
+   {
+    "id": "picpeople06",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/hmong.webp",
+    "type": "image/webp",
+    "bytes": 750524,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues look at a planning notebook together."
+   },
+   {
+    "id": "picpeople11",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/khmer.webp",
+    "type": "image/webp",
+    "bytes": 693062,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people look at a page together, and one of them holds a pen."
+   },
+   {
+    "id": "picpeople16",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/chinese.webp",
+    "type": "image/webp",
+    "bytes": 526402,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people read a page together."
+   },
+   {
+    "id": "picpeople26",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/guatemalan.webp",
+    "type": "image/webp",
+    "bytes": 752628,
+    "width": 3840,
+    "height": 2160,
+    "alt": "A visitor asks about a page at a front desk."
+   },
+   {
+    "id": "picphoto14",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-14-2560.webp",
+    "type": "image/webp",
+    "bytes": 189242,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Three colleagues lay a row of folders along a meeting table."
    },
    {
     "id": "audl01s03",
@@ -3864,7 +3996,7 @@
     ]
    },
    {
-    "id": "audl02s04",
+    "id": "audl02s05",
     "kind": "audio",
     "src": "/learning-media/leadership-styles/authoritarian/slides/part-10.mp3",
     "type": "audio/mpeg",
@@ -3872,7 +4004,7 @@
     "seconds": 23.304
    },
    {
-    "id": "capl02s04",
+    "id": "capl02s05",
     "kind": "captions",
     "type": "text/vtt",
     "bytes": 0,
@@ -3925,7 +4057,7 @@
     ]
    },
    {
-    "id": "audl02s05",
+    "id": "audl02s06",
     "kind": "audio",
     "src": "/learning-media/leadership-styles/authoritarian/slides/part-11.mp3",
     "type": "audio/mpeg",
@@ -3933,7 +4065,7 @@
     "seconds": 42.576
    },
    {
-    "id": "capl02s05",
+    "id": "capl02s06",
     "kind": "captions",
     "type": "text/vtt",
     "bytes": 0,
@@ -4006,7 +4138,7 @@
     ]
    },
    {
-    "id": "audl02s06",
+    "id": "audl02s07",
     "kind": "audio",
     "src": "/learning-media/leadership-styles/authoritarian/slides/part-12.mp3",
     "type": "audio/mpeg",
@@ -4014,7 +4146,7 @@
     "seconds": 10.656
    },
    {
-    "id": "capl02s06",
+    "id": "capl02s07",
     "kind": "captions",
     "type": "text/vtt",
     "bytes": 0,

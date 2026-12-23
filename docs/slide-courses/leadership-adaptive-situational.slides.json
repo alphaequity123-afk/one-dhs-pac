@@ -1,0 +1,3970 @@
+{
+ "format": "slide-course",
+ "version": 1,
+ "course": {
+  "id": "styleadaptive1",
+  "slug": "leadership-adaptive-situational",
+  "title": "Adaptive and situational leadership",
+  "summary": "Matching the approach to the challenge and to each person’s readiness.",
+  "minutes": 15,
+  "language": "en",
+  "cover": {
+   "media": "picphoto10b",
+   "alt": "Two people at work together."
+  },
+  "look": "dhs-1",
+  "resume": "offer",
+  "nextNumber": 23,
+  "values": [],
+  "sections": [
+   {
+    "id": "lesson01sec",
+    "title": "Listen and look",
+    "slides": [
+     {
+      "id": "l01s01sl",
+      "number": 1,
+      "title": "Adaptive and situational leadership",
+      "design": "title",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "picture",
+        "id": "l01s01x001",
+        "name": "Cover picture",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 384
+        },
+        "media": "picphoto10b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 6%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "title",
+        "id": "l01s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 404,
+         "w": 1120,
+         "h": 202
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s01x003",
+        "name": "Course line",
+        "box": {
+         "x": 80,
+         "y": 616,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Matching the approach to the challenge and to each person’s readiness."
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Matching the approach to the challenge and to each person’s readiness.\n\nGood leaders read the moment. This page helps you check that your reading of people’s readiness is fair, and that patience never becomes a reason to wait on urgent fixes."
+      }
+     },
+     {
+      "id": "l01s02sl",
+      "number": 2,
+      "title": "What it means for staff",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Staff get the support that fits them; if readiness is judged through unexamined assumptions, some staff are held back."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 48,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s02b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s02p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s02x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto08b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "5% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s02p004",
+        "name": "What it means for staff",
+        "kind": "panel",
+        "heading": "What it means for staff",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s02x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "At a glance",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Matching the approach to the challenge and to each person’s readiness."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Why it matters",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Good leaders read the moment. This page helps you check that your reading of people’s readiness is fair, and that patience never becomes a reason to wait on urgent fixes."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Staff get the support that fits them; if readiness is judged through unexamined assumptions, some staff are held back."
+      }
+     },
+     {
+      "id": "l01s03sl",
+      "number": 3,
+      "title": "Two new reviewers",
+      "design": "two-halves",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s03x002",
+        "name": "Field 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 640,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s03x003",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s03x004",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 328,
+         "w": 568,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "One comes from finance",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s03x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 265,
+         "w": 568,
+         "h": 302
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "One comes from front-line work and speaks two languages",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Host: Imagine two colleagues who are both new to reviewing grant agreements with community organizations. One has a background in finance. The other recently came from front line work in a county office, and speaks two languages that several grantees use. Their supervisor has to decide how to support each of them.",
+       "media": "audl01s03",
+       "captions": "capl01s03"
+      },
+      "readingOrder": [
+       "l01s03x001",
+       "l01s03x004",
+       "l01s03x005"
+      ]
+     },
+     {
+      "id": "l01s04sl",
+      "number": 4,
+      "title": "Choosing among styles",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Read the person, and read the problem"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s04b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s04p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s04x013",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto01b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s04p009",
+        "name": "Choosing among styles (1 of 3)",
+        "kind": "panel",
+        "heading": "Choosing among styles (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Adaptive and situational leadership functions as a meta-style—a disciplined rejection of any single, rigid leadership formula. While the two concepts are closely linked, each brings a distinct operational lens: Situational Leadership (originally developed by Paul Hersey and Ken Blanchard) focuses on the people and the task, where the leader continuously diagnoses an employee’s current competence and confidence on a specific assignment and calibrates the mix of direction (telling/structuring) and support (coaching/encouraging) accordingly."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s04b011",
+          "name": "Next page",
+          "box": {
+           "x": 696,
+           "y": 612,
+           "w": 536,
+           "h": 68
+          },
+          "label": "Choosing among styles, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s04p006"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s04p006",
+        "name": "Choosing among styles (2 of 3)",
+        "kind": "panel",
+        "heading": "Choosing among styles (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Adaptive Leadership (pioneered by Ronald Heifetz and Marty Linsky) focuses on the nature of the problem, drawing a sharp line between technical problems (which have known playbooks and can be solved by experts or existing procedures) and adaptive challenges (complex, unscripted problems where no manual exists and progress requires people to change their habits, assumptions, or values)."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s04b008",
+          "name": "Next page",
+          "box": {
+           "x": 696,
+           "y": 612,
+           "w": 536,
+           "h": 68
+          },
+          "label": "Choosing among styles, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s04p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s04p004",
+        "name": "Choosing among styles (3 of 3)",
+        "kind": "panel",
+        "heading": "Choosing among styles (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Power in this model is diagnostic and fluid. Rather than clinging to one comfortable posture—always commanding or always collaborating—the leader uses their authority to read the room, name what kind of challenge the team is actually facing, and shift behaviors intentionally. Crucially, an adaptive leader resists the pressure to provide easy, premature answers to complex problems; instead, they hold the team in “productive disequilibrium” long enough to learn, experiment, and co-create new solutions."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: On paper, one looks more ready than the other. But I suspect the page is going to tell us that paper is not the whole story. What is adaptive and situational leadership?\n\nHost: It is less a single style than a discipline for choosing among styles. Situational leadership, from Paul Hersey and Ken Blanchard, matches the amount of direction and support to each person’s skill and confidence on a specific task. Adaptive leadership, from Ronald Heifetz and Marty Linsky, looks at the problem itself, and asks whether it is technical, with a known fix, or adaptive, which requires people to change habits and assumptions.",
+       "media": "audl01s04",
+       "captions": "capl01s04"
+      }
+     },
+     {
+      "id": "l01s05sl",
+      "number": 5,
+      "title": "No quick answers",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s05x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 256,
+         "w": 1120,
+         "h": 224
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Hold the team in productive discomfort",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: So the leader is reading two things at once: the person, and the kind of problem in front of them. That sounds demanding, but also very realistic about how work actually goes.\n\nHost: It is both. An adaptive leader also resists giving quick answers to complex problems. Instead, they hold the team in productive discomfort long enough to learn, test ideas and build a solution together, while keeping the pressure manageable so people do not panic or shut down.",
+       "media": "audl01s05",
+       "captions": "capl01s05"
+      }
+     },
+     {
+      "id": "l01s06sl",
+      "number": 6,
+      "title": "What you might notice",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l01s06x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto09b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Three people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "They say out loud when they shift"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: What would I notice about a leader who works this way? How would I know they are adapting on purpose rather than just being unpredictable?\n\nHost: They pause to ask whether a problem is a known fix or a deeper challenge. They explain out loud when they shift from collaborative to directive, so it feels purposeful. Support is calibrated by task, not by person: an experienced colleague learning new software gets structure, while a newer colleague doing something they have mastered gets room. And on unscripted problems, they run small pilots and adjust quickly.",
+       "media": "audl01s06",
+       "captions": "capl01s06"
+      }
+     },
+     {
+      "id": "l01s07sl",
+      "number": 7,
+      "title": "Five things to look for",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s07x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 49
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Observable behavioral markers in an organizational setting include:"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b005",
+        "name": "Open Explicit diagnosis before action",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Explicit diagnosis before action",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b008",
+        "name": "Open Transparent style-shifting",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Transparent style-shifting",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b011",
+        "name": "Open Calibrated oversight by task, not by person",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Calibrated oversight by task, not by person",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b014",
+        "name": "Open Protecting space for experimentation",
+        "box": {
+         "x": 652,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Protecting space for experimentation",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b017",
+        "name": "Open Regulating organizational distress",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Regulating organizational distress",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s07p003",
+        "name": "Explicit diagnosis before action",
+        "kind": "panel",
+        "heading": "Explicit diagnosis before action",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The leader pauses to ask, “Is this a technical fix we already know how to execute, or an adaptive challenge that requires us to rethink how we work?”"
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p006",
+        "name": "Transparent style-shifting",
+        "kind": "panel",
+        "heading": "Transparent style-shifting",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When the leader shifts from collaborative to directive (or vice versa), they explain why out loud so the change feels purposeful rather than erratic."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p009",
+        "name": "Calibrated oversight by task, not by person",
+        "kind": "panel",
+        "heading": "Calibrated oversight by task, not by person",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A veteran employee tackling a brand-new software migration receives structured guidance, while a newer employee handling a task they already mastered receives high autonomy."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p012",
+        "name": "Protecting space for experimentation",
+        "kind": "panel",
+        "heading": "Protecting space for experimentation",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "On unscripted challenges, the leader runs small, low-risk pilots, gathers real-world feedback, and adjusts course rapidly rather than waiting for a perfect five-year plan."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p015",
+        "name": "Regulating organizational distress",
+        "kind": "panel",
+        "heading": "Regulating organizational distress",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "During major transitions, the leader paces the work—keeping urgency high enough to prevent complacency, but manageable enough to prevent panic or shutdown."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Observable behavioral markers in an organizational setting include:"
+      }
+     },
+     {
+      "id": "l01s08sl",
+      "number": 8,
+      "title": "Where it helps",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s08x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 328
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Laws, budgets and staffing that keep changing",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       },
+       {
+        "kind": "button",
+        "id": "l01s08b008",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s08p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s08p005",
+        "name": "Where it helps (1 of 2)",
+        "kind": "panel",
+        "heading": "Where it helps (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s08x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Where it helps",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Adaptive and situational leadership is unmatched in volatile, ambiguous, and multi-layered environments—such as public human services, healthcare policy, or cross-agency modernization—where statutes, funding streams, community needs, and staffing levels shift constantly. It meets employees where they actually are rather than forcing every person and every crisis into the same management mold."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s08b007",
+          "name": "Next page",
+          "box": {
+           "x": 822,
+           "y": 612,
+           "w": 410,
+           "h": 68
+          },
+          "label": "Where it helps, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s08p003"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s08p003",
+        "name": "Where it helps (2 of 2)",
+        "kind": "panel",
+        "heading": "Where it helps (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s08x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When to use it on purpose",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Adaptive leadership is the ideal framework for long-term organizational resilience. By teaching managers to distinguish technical problems from adaptive challenges, organizations stop wasting budgets on surface-level fixes (like buying new software to solve a cross-team trust issue) and start building genuine problem-solving capacity across every tier."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: Where does this approach shine? Public service seems full of changing rules, funding and community needs.\n\nHost: Exactly there. In volatile, layered work, where laws, budgets and staffing shift constantly, it meets people where they are instead of forcing every person and every problem into one mold. It also saves money and effort, because leaders stop buying technical fixes, like new software, for problems that are really about trust or habits.",
+       "media": "audl01s08",
+       "captions": "capl01s08"
+      }
+     },
+     {
+      "id": "l01s09sl",
+      "number": 9,
+      "title": "Where it falls short",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s09x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s09x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s09x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The wrong diagnosis leads to the wrong fix"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s09b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s09p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s09x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople04",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "99% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s09p006",
+        "name": "Where it falls short (1 of 2)",
+        "kind": "panel",
+        "heading": "Where it falls short (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s09x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Where it falls short",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "This style is difficult to execute well. It demands high emotional intelligence, sharp situational awareness, and the discipline to override one’s own natural comfort zone (for example, a naturally collaborative leader forcing themselves to be crisp and directive during an emergency). If a leader shifts styles without transparently explaining the rationale, staff experience whiplash—never knowing which version of their boss will show up to a meeting."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s09b008",
+          "name": "Next page",
+          "box": {
+           "x": 758,
+           "y": 612,
+           "w": 474,
+           "h": 68
+          },
+          "label": "Where it falls short, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s09p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s09p004",
+        "name": "Where it falls short (2 of 2)",
+        "kind": "panel",
+        "heading": "Where it falls short (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s09x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "What it puts at risk",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The most common failure mode is misdiagnosis. Treating an adaptive challenge (like rebuilding shattered community trust) as a technical problem leads to hollow checklists that fail immediately. Conversely, treating a straightforward technical problem (like a broken payroll system) as an adaptive philosophical debate wastes time and frustrates staff who just need the tool fixed."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: It also sounds hard to do well. Where does the page say adaptive leadership tends to go wrong in practice?\n\nHost: It demands strong self awareness and the discipline to act outside your comfort zone. Without explanation, style shifts feel like whiplash. And the most common failure is misdiagnosis: treating a deep challenge, like rebuilding community trust, as a checklist, or turning a simple technical fix, like a broken payroll system, into a long philosophical debate.",
+       "media": "audl01s09",
+       "captions": "capl01s09"
+      }
+     },
+     {
+      "id": "l01s10sl",
+      "number": 10,
+      "title": "Fairness over sameness",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s10x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s10x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 256,
+         "w": 1120,
+         "h": 224
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Each person gets the support they need",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: Let’s talk about fair service and staff. The page says this style is highly effective for equity. Why is that?\n\nHost: Because equity is the classic adaptive challenge. Some parts are technical, like fixing a document so screen readers can use it. The core work is adaptive: changing mental models and long held habits. Situational leadership also reinforces fairness over sameness, by giving each person the support they actually need, which fits naturally with accommodations, different learning styles and different career stages.",
+       "media": "audl01s10",
+       "captions": "capl01s10"
+      }
+     },
+     {
+      "id": "l01s11sl",
+      "number": 11,
+      "title": "Judged less ready",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s11x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s11x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s11x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "An accent or a quiet style can be misread"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l01s11x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople14",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: And the risk? I am thinking about our two colleagues again, and how quickly one of them might be judged less ready.\n\nHost: That is the risk. Situational leadership depends on the leader’s judgment of readiness, and unexamined assumptions can warp it. An accent, a quieter cultural style or neurodivergent communication can be misread as low readiness, keeping someone in close supervision indefinitely. A second risk is using patience as a reason to delay urgent fixes, like an accommodation or an inaccessible public website.",
+       "media": "audl01s11",
+       "captions": "capl01s11"
+      }
+     },
+     {
+      "id": "l01s12sl",
+      "number": 12,
+      "title": "How it affects staff and fair service",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s12x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s12x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open each effect."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b005",
+        "name": "Open Treating systemic equity as an adaptive challenge",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Treating systemic equity as an adaptive challenge",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b008",
+        "name": "Open Individualized, equitable support (situational calibration)",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Individualized, equitable support (situational calibration)",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b011",
+        "name": "Open Regulating discomfort during cultural change",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Regulating discomfort during cultural change",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b014",
+        "name": "Open Biased “readiness” assessments",
+        "box": {
+         "x": 652,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Biased “readiness” assessments",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b017",
+        "name": "Open Using “adaptive patience” to delay urgent equity fixes",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Using “adaptive patience” to delay urgent equity fixes",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s12p003",
+        "name": "Treating systemic equity as an adaptive challenge",
+        "kind": "panel",
+        "heading": "Treating systemic equity as an adaptive challenge",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Many equity efforts fail because organizations treat racism, ableism, and exclusion as technical problems—assuming a single mandatory webinar or a revised HR memo will fix them. An adaptive leader recognizes immediately that while some parts of equity work are technical (fixing PDF screen-reader tags, updating job-posting templates), the core work is adaptive: shifting mental models, redistributing power, and unlearning legacy habits."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p006",
+        "name": "Individualized, equitable support (situational calibration)",
+        "kind": "panel",
+        "heading": "Individualized, equitable support (situational calibration)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Situational leadership naturally reinforces equity over sameness. Rather than giving every employee identical oversight, a situational leader calibrates direction, coaching, and autonomy to what each individual actually needs to succeed on a given task—creating a natural fit for workplace accommodations, varied learning styles, and diverse career stages."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p009",
+        "name": "Regulating discomfort during cultural change",
+        "kind": "panel",
+        "heading": "Regulating discomfort during cultural change",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Equity work inevitably creates friction and defensive reactions. Adaptive leaders are trained to hold steady in productive tension—neither backing down at the first sign of pushback nor overwhelming the organization so fast that staff shut down and entrench against change."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p012",
+        "name": "Biased “readiness” assessments",
+        "kind": "panel",
+        "heading": "Biased “readiness” assessments",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Situational leadership relies heavily on the leader’s subjective judgment of an employee’s “competence and confidence.” Without rigorous self-auditing, unexamined assumptions can warp that diagnosis—causing a supervisor to misread cultural humility, neurodivergent communication, or accents as “low readiness,” and trapping underrepresented staff in permanent high-direction, low-autonomy management."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p015",
+        "name": "Using “adaptive patience” to delay urgent equity fixes",
+        "kind": "panel",
+        "heading": "Using “adaptive patience” to delay urgent equity fixes",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Because adaptive leadership emphasizes pacing and long-term learning, leaders can inadvertently use it as a rationale to stall urgent, non-negotiable technical fixes—such as delaying an employee’s ADA accommodation or leaving an inaccessible public portal live while “studying the culture.”"
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Adaptive and situational leadership is highly effective for advancing equity, access and inclusion—because systemic equity is the quintessential adaptive challenge, and individualized support is the heart of workplace inclusion."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "Your turn",
+    "slides": [
+     {
+      "id": "l02s01sl",
+      "number": 13,
+      "title": "A moment at work (1 of 2)",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s01x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Two colleagues are new to reviewing grant agreements with community organizations. One has a background in finance."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s01x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople19",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "31% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Two colleagues are new to reviewing grant agreements with community organizations. One has a background in finance."
+      }
+     },
+     {
+      "id": "l02s02sl",
+      "number": 14,
+      "title": "A moment at work (2 of 2)",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s02x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople24",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "42% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The other recently came from front-line work in a county office and speaks two languages that several grantees use."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "The other recently came from front-line work in a county office and speaks two languages that several grantees use."
+      }
+     },
+     {
+      "id": "l02s03sl",
+      "number": 15,
+      "title": "Your choice",
+      "design": "practice",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "question",
+        "id": "l02s03x005",
+        "name": "Practice question",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "role": "question",
+        "question": {
+         "type": "choose-one",
+         "prompt": "How do you support them?",
+         "choices": [
+          {
+           "id": "l02s03q002",
+           "text": "Ask each of them what they know, what they find hard and what support they’d like, then pair them so each can teach the other.",
+           "fits": true,
+           "feedback": "Support fits their real readiness rather than assumptions, and both kinds of expertise are used."
+          },
+          {
+           "id": "l02s03q003",
+           "text": "Give both the same training, and check in monthly.",
+           "feedback": "It’s fair on paper, but one size fits neither of them well."
+          },
+          {
+           "id": "l02s03q004",
+           "text": "Give the colleague with the finance background the complex agreements, and the other colleague the simple ones.",
+           "feedback": "It matches visible experience, but it may hold back the colleague whose strengths don’t fit the usual picture of grant work."
+          }
+         ]
+        }
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Two colleagues are new to reviewing grant agreements with community organizations. One has a background in finance. The other recently came from front-line work in a county office and speaks two languages that several grantees use.\n\nHow do you support them?\n\nAsk each of them what they know, what they find hard and what support they’d like, then pair them so each can teach the other.\n\nGive both the same training, and check in monthly.\n\nGive the colleague with the finance background the complex agreements, and the other colleague the simple ones."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 16,
+      "title": "How each choice lands",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open a choice to see what it does for staff and for the people you serve."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l02s04b005",
+        "name": "Open The first choice",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The first choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s04p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s04b008",
+        "name": "Open The second choice",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The second choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s04p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s04b011",
+        "name": "Open The third choice",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The third choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s04p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s04p003",
+        "name": "The first choice",
+        "kind": "panel",
+        "heading": "The first choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ask each of them what they know, what they find hard and what support they’d like, then pair them so each can teach the other."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: Both colleagues grow, and each feels their knowledge counts."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: Grant reviews benefit from front-line and language insight."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l02s04p006",
+        "name": "The second choice",
+        "kind": "panel",
+        "heading": "The second choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Give both the same training, and check in monthly."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: One is underused, and the other may struggle quietly."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: Learning is slower than it needs to be."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l02s04p009",
+        "name": "The third choice",
+        "kind": "panel",
+        "heading": "The third choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Give the colleague with the finance background the complex agreements, and the other colleague the simple ones."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: One colleague is held back by an assumption."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: Reviews miss language and front-line insight."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Open a choice to see what it does for staff and for the people you serve."
+      }
+     },
+     {
+      "id": "l02s05sl",
+      "number": 17,
+      "title": "A stronger response",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s05x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 256,
+         "w": 1120,
+         "h": 224
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Ask each of them. Then pair them.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: So what should the supervisor do with these two new grant reviewers? Splitting the work by background seems tempting, but probably wrong.\n\nHost: Ask each of them what they know, what they find hard and what support they would like, then pair them so each can teach the other. Support fits their real readiness rather than assumptions, and both kinds of expertise improve the reviews. Giving the finance colleague the complex agreements by default could hold back someone whose strengths simply look different.",
+       "media": "audl02s05",
+       "captions": "capl02s05"
+      }
+     },
+     {
+      "id": "l02s06sl",
+      "number": 18,
+      "title": "What to do",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Fix access barriers now"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Ask what support would help most"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s06b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s06p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s06x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto04",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "68% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s06p006",
+        "name": "What to do (1 of 2)",
+        "kind": "panel",
+        "heading": "What to do (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s06x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "To ensure adaptive and situational leadership strengthens equity, access and inclusion:"
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Separate technical equity floors from adaptive cultural work. Fix technical accessibility and compliance barriers immediately and decisively; apply adaptive learning and dialogue to deeper cultural and behavioral shifts."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ground situational readiness in objective evidence, not gut feel. Base decisions about how much direction or autonomy to give on documented task experience and direct conversation with the employee (“What level of support would be most helpful on this?”) rather than assumptions."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s06b008",
+          "name": "Next page",
+          "box": {
+           "x": 870,
+           "y": 612,
+           "w": 362,
+           "h": 68
+          },
+          "label": "What to do, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s06p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s06p004",
+        "name": "What to do (2 of 2)",
+        "kind": "panel",
+        "heading": "What to do (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s06x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Narrate style shifts clearly. Explain why a situation calls for directive clarity versus open exploration so all staff—especially those navigating unfamiliar institutional norms—experience fairness and predictability."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: That feels like the heart of this style: ask, do not assume. What else does the page suggest leaders try?\n\nHost: Fix technical accessibility and compliance barriers immediately, and save patient dialogue for the deeper cultural shifts. Base decisions about support on documented experience and a direct question to the person, such as what level of support would help most here. And narrate your style shifts, so everyone experiences fairness and predictability.",
+       "media": "audl02s06",
+       "captions": "capl02s06"
+      }
+     },
+     {
+      "id": "l02s07sl",
+      "number": 19,
+      "title": "A question to carry with you",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s07x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 153,
+         "w": 1096,
+         "h": 431
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Whose readiness do you assume, and whose do you ask about?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Host: Here’s a question to carry with you. When do you assume someone is ready, and when do you ask them? Thank you for listening.",
+       "media": "audl02s07",
+       "captions": "capl02s07"
+      }
+     },
+     {
+      "id": "l02s08sl",
+      "number": 20,
+      "title": "Try this week",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s08x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s08x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "This week, I’ll ask one person on my team what support they want, instead of deciding for them."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s08x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto04b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "This week, I’ll ask one person on my team what support they want, instead of deciding for them."
+      }
+     },
+     {
+      "id": "l02s09sl",
+      "number": 21,
+      "title": "You’ve reached the end",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s09x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "button",
+        "id": "l02s09b002",
+        "name": "Open Resources",
+        "box": {
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Resources",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l02s10sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s09b003",
+        "name": "Open Return to the first slide",
+        "box": {
+         "x": 80,
+         "y": 428,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Return to the first slide",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l01s01sl"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You’ve reached the end. Open the Resources, or start again."
+      }
+     },
+     {
+      "id": "l02s10sl",
+      "number": 22,
+      "title": "Resources",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s10x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 1184,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "DHS Equity Analysis Toolkit",
+            "href": "/learn/equity-toolkit",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Work through who a decision affects and how."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l02s10x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 288,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Adaptive and situational leadership: the full page",
+            "href": "/learn/leadership/styles/adaptive-situational",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Everything in this course on one page."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x005",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x006",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 416,
+         "w": 704,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Leadership styles guide",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "All 16 styles, to keep."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l02s10b007",
+        "name": "Leadership styles guide: Word",
+        "box": {
+         "x": 740,
+         "y": 458,
+         "w": 220,
+         "h": 68
+        },
+        "label": "Word",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidewordfile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s10b008",
+        "name": "Leadership styles guide: PDF",
+        "box": {
+         "x": 980,
+         "y": 458,
+         "w": 220,
+         "h": 68
+        },
+        "label": "PDF",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidepdffile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l02s10x009",
+        "name": "Resource 4",
+        "box": {
+         "x": 80,
+         "y": 592,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Autocratic or directive leadership",
+            "href": "/learn/leadership/styles/directive",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Often compared with this style."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nAdaptive and situational leadership: the full page. Everything in this course on one page.\n\nLeadership styles guide. All 16 styles, to keep.\n\nAutocratic or directive leadership. Often compared with this style."
+      }
+     }
+    ]
+   }
+  ],
+  "downloads": [
+   {
+    "id": "guidewordfile",
+    "title": "Leadership styles guide",
+    "media": "guidewordfiledoc"
+   },
+   {
+    "id": "guidepdffile",
+    "title": "Leadership styles guide",
+    "media": "guidepdffiledoc"
+   }
+  ],
+  "media": [
+   {
+    "id": "picphoto10b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-10-b.webp",
+    "type": "image/webp",
+    "bytes": 199232,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues talk over coffee by a library window."
+   },
+   {
+    "id": "picphoto08b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-08-b.webp",
+    "type": "image/webp",
+    "bytes": 153050,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues go over a one-page draft at a desk."
+   },
+   {
+    "id": "picphoto01b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-01-b.webp",
+    "type": "image/webp",
+    "bytes": 265448,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two people talk at a table while a form on a clipboard lies pushed aside."
+   },
+   {
+    "id": "picphoto09b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-09-b.webp",
+    "type": "image/webp",
+    "bytes": 137162,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Three colleagues sort notes into columns on a wall."
+   },
+   {
+    "id": "picpeople04",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/tribal-nations.webp",
+    "type": "image/webp",
+    "bytes": 424860,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Three colleagues talk at a table with a laptop."
+   },
+   {
+    "id": "picpeople14",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/somali.webp",
+    "type": "image/webp",
+    "bytes": 595674,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues work through a page together."
+   },
+   {
+    "id": "picpeople19",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/ukrainian.webp",
+    "type": "image/webp",
+    "bytes": 666104,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues check a page beside a copier."
+   },
+   {
+    "id": "picpeople24",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/ecuadorian.webp",
+    "type": "image/webp",
+    "bytes": 510088,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people go over a page together at a desk."
+   },
+   {
+    "id": "picphoto04",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-04-2560.webp",
+    "type": "image/webp",
+    "bytes": 109284,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues write a list together at a table."
+   },
+   {
+    "id": "picphoto04b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-04-b.webp",
+    "type": "image/webp",
+    "bytes": 208560,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two people talk over tea at a kitchen table during a home visit."
+   },
+   {
+    "id": "audl01s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/adaptive-situational/slides/part-01.mp3",
+    "type": "audio/mpeg",
+    "bytes": 209664,
+    "seconds": 17.472
+   },
+   {
+    "id": "capl01s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.25,
+      "end": 3.31,
+      "text": "Imagine two colleagues who are both new to reviewing grant"
+     },
+     {
+      "start": 3.31,
+      "end": 7.29,
+      "text": "agreements with community organizations. One has a background in finance."
+     },
+     {
+      "start": 8.03,
+      "end": 10.15,
+      "text": "The other recently came from front line work in a"
+     },
+     {
+      "start": 10.15,
+      "end": 13.85,
+      "text": "county office, and speaks two languages that several grantees use."
+     },
+     {
+      "start": 14.51,
+      "end": 16.95,
+      "text": "Their supervisor has to decide how to support each of"
+     },
+     {
+      "start": 16.95,
+      "end": 17.11,
+      "text": "them."
+     }
+    ]
+   },
+   {
+    "id": "audl01s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/adaptive-situational/slides/part-02.mp3",
+    "type": "audio/mpeg",
+    "bytes": 430848,
+    "seconds": 35.904
+   },
+   {
+    "id": "capl01s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.315,
+      "end": 3.395,
+      "text": "On paper, one looks more ready than the other. But"
+     },
+     {
+      "start": 3.395,
+      "end": 5.415,
+      "text": "I suspect the page is going to tell us that"
+     },
+     {
+      "start": 5.415,
+      "end": 8.295,
+      "text": "paper is not the whole story. What is adaptive and"
+     },
+     {
+      "start": 8.295,
+      "end": 9.195,
+      "text": "situational leadership?"
+     },
+     {
+      "start": 9.965,
+      "end": 13.025,
+      "text": "It is less a single style than a discipline for"
+     },
+     {
+      "start": 13.025,
+      "end": 17.245,
+      "text": "choosing among styles. Situational leadership, from Paul Hersey and Ken"
+     },
+     {
+      "start": 17.245,
+      "end": 20.325,
+      "text": "Blanchard, matches the amount of direction and support to each"
+     },
+     {
+      "start": 20.325,
+      "end": 22.705,
+      "text": "person's skill and confidence on a specific task."
+     },
+     {
+      "start": 23.125,
+      "end": 27.665,
+      "text": "Adaptive leadership, from Ronald Heifetz and Marty Linsky, looks at"
+     },
+     {
+      "start": 27.665,
+      "end": 31.125,
+      "text": "the problem itself, and asks whether it is technical, with"
+     },
+     {
+      "start": 31.125,
+      "end": 34.365,
+      "text": "a known fix, or adaptive, which requires people to change"
+     },
+     {
+      "start": 34.365,
+      "end": 35.405,
+      "text": "habits and assumptions."
+     }
+    ]
+   },
+   {
+    "id": "audl01s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/adaptive-situational/slides/part-03.mp3",
+    "type": "audio/mpeg",
+    "bytes": 296352,
+    "seconds": 24.696
+   },
+   {
+    "id": "capl01s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.485,
+      "end": 3.525,
+      "text": "So the leader is reading two things at once: the"
+     },
+     {
+      "start": 3.525,
+      "end": 5.745,
+      "text": "person, and the kind of problem in front of them."
+     },
+     {
+      "start": 5.745,
+      "end": 8.445,
+      "text": "That sounds demanding, but also very realistic about how work"
+     },
+     {
+      "start": 8.445,
+      "end": 9.045,
+      "text": "actually goes."
+     },
+     {
+      "start": 9.815,
+      "end": 13.895,
+      "text": "It is both. An adaptive leader also resists giving quick"
+     },
+     {
+      "start": 13.895,
+      "end": 17.095,
+      "text": "answers to complex problems. Instead, they hold the team in"
+     },
+     {
+      "start": 17.095,
+      "end": 20.135,
+      "text": "productive discomfort long enough to learn, test ideas and build"
+     },
+     {
+      "start": 20.135,
+      "end": 23.155,
+      "text": "a solution together, while keeping the pressure manageable so people"
+     },
+     {
+      "start": 23.155,
+      "end": 24.355,
+      "text": "do not panic or shut down."
+     }
+    ]
+   },
+   {
+    "id": "audl01s06",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/adaptive-situational/slides/part-04.mp3",
+    "type": "audio/mpeg",
+    "bytes": 390528,
+    "seconds": 32.544
+   },
+   {
+    "id": "capl01s06",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.315,
+      "end": 2.575,
+      "text": "What would I notice about a leader who works this"
+     },
+     {
+      "start": 2.575,
+      "end": 5.495,
+      "text": "way? How would I know they are adapting on purpose"
+     },
+     {
+      "start": 5.495,
+      "end": 6.695,
+      "text": "rather than just being unpredictable?"
+     },
+     {
+      "start": 7.725,
+      "end": 10.665,
+      "text": "They pause to ask whether a problem is a known"
+     },
+     {
+      "start": 10.665,
+      "end": 14.005,
+      "text": "fix or a deeper challenge. They explain out loud when"
+     },
+     {
+      "start": 14.005,
+      "end": 17.665,
+      "text": "they shift from collaborative to directive, so it feels purposeful."
+     },
+     {
+      "start": 18.265,
+      "end": 22.305,
+      "text": "Support is calibrated by task, not by person: an experienced"
+     },
+     {
+      "start": 22.305,
+      "end": 25.985,
+      "text": "colleague learning new software gets structure, while a newer colleague"
+     },
+     {
+      "start": 25.985,
+      "end": 27.805,
+      "text": "doing something they have mastered gets room."
+     },
+     {
+      "start": 28.325,
+      "end": 31.685,
+      "text": "And on unscripted problems, they run small pilots and adjust"
+     },
+     {
+      "start": 31.685,
+      "end": 32.125,
+      "text": "quickly."
+     }
+    ]
+   },
+   {
+    "id": "audl01s08",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/adaptive-situational/slides/part-05.mp3",
+    "type": "audio/mpeg",
+    "bytes": 315648,
+    "seconds": 26.304
+   },
+   {
+    "id": "capl01s08",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.405,
+      "end": 4.085,
+      "text": "Where does this approach shine? Public service seems full of"
+     },
+     {
+      "start": 4.085,
+      "end": 6.525,
+      "text": "changing rules, funding and community needs."
+     },
+     {
+      "start": 7.335,
+      "end": 12.435,
+      "text": "Exactly there. In volatile, layered work, where laws, budgets and"
+     },
+     {
+      "start": 12.435,
+      "end": 15.695,
+      "text": "staffing shift constantly, it meets people where they are instead"
+     },
+     {
+      "start": 15.695,
+      "end": 18.475,
+      "text": "of forcing every person and every problem into one mold."
+     },
+     {
+      "start": 19.095,
+      "end": 21.855,
+      "text": "It also saves money and effort, because leaders stop buying"
+     },
+     {
+      "start": 21.855,
+      "end": 24.715,
+      "text": "technical fixes, like new software, for problems that are really"
+     },
+     {
+      "start": 24.715,
+      "end": 25.895,
+      "text": "about trust or habits."
+     }
+    ]
+   },
+   {
+    "id": "audl01s09",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/adaptive-situational/slides/part-06.mp3",
+    "type": "audio/mpeg",
+    "bytes": 319680,
+    "seconds": 26.64
+   },
+   {
+    "id": "capl01s09",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.385,
+      "end": 2.825,
+      "text": "It also sounds hard to do well. Where does the"
+     },
+     {
+      "start": 2.825,
+      "end": 5.465,
+      "text": "page say adaptive leadership tends to go wrong in practice?"
+     },
+     {
+      "start": 6.275,
+      "end": 9.715,
+      "text": "It demands strong self awareness and the discipline to act"
+     },
+     {
+      "start": 9.715,
+      "end": 13.615,
+      "text": "outside your comfort zone. Without explanation, style shifts feel like"
+     },
+     {
+      "start": 13.615,
+      "end": 17.955,
+      "text": "whiplash. And the most common failure is misdiagnosis: treating a"
+     },
+     {
+      "start": 17.955,
+      "end": 21.215,
+      "text": "deep challenge, like rebuilding community trust, as a checklist, or"
+     },
+     {
+      "start": 21.215,
+      "end": 24.235,
+      "text": "turning a simple technical fix, like a broken payroll system,"
+     },
+     {
+      "start": 24.235,
+      "end": 26.035,
+      "text": "into a long philosophical debate."
+     }
+    ]
+   },
+   {
+    "id": "audl01s10",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/adaptive-situational/slides/part-07.mp3",
+    "type": "audio/mpeg",
+    "bytes": 400896,
+    "seconds": 33.408
+   },
+   {
+    "id": "capl01s10",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.565,
+      "end": 3.725,
+      "text": "Let's talk about fair service and staff. The page says"
+     },
+     {
+      "start": 3.725,
+      "end": 6.685,
+      "text": "this style is highly effective for equity. Why is that?"
+     },
+     {
+      "start": 7.295,
+      "end": 11.915,
+      "text": "Because equity is the classic adaptive challenge. Some parts are"
+     },
+     {
+      "start": 11.915,
+      "end": 15.195,
+      "text": "technical, like fixing a document so screen readers can use"
+     },
+     {
+      "start": 15.195,
+      "end": 19.655,
+      "text": "it. The core work is adaptive: changing mental models and"
+     },
+     {
+      "start": 19.655,
+      "end": 20.355,
+      "text": "long held habits."
+     },
+     {
+      "start": 20.695,
+      "end": 25.735,
+      "text": "Situational leadership also reinforces fairness over sameness, by giving each"
+     },
+     {
+      "start": 25.735,
+      "end": 29.555,
+      "text": "person the support they actually need, which fits naturally with"
+     },
+     {
+      "start": 29.555,
+      "end": 33.015,
+      "text": "accommodations, different learning styles and different career stages."
+     }
+    ]
+   },
+   {
+    "id": "audl01s11",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/adaptive-situational/slides/part-08.mp3",
+    "type": "audio/mpeg",
+    "bytes": 364896,
+    "seconds": 30.408
+   },
+   {
+    "id": "capl01s11",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.385,
+      "end": 2.505,
+      "text": "And the risk? I am thinking about our two colleagues"
+     },
+     {
+      "start": 2.505,
+      "end": 4.845,
+      "text": "again, and how quickly one of them might be judged"
+     },
+     {
+      "start": 4.845,
+      "end": 5.545,
+      "text": "less ready."
+     },
+     {
+      "start": 6.195,
+      "end": 10.415,
+      "text": "That is the risk. Situational leadership depends on the leader's"
+     },
+     {
+      "start": 10.415,
+      "end": 14.475,
+      "text": "judgment of readiness, and unexamined assumptions can warp it. An"
+     },
+     {
+      "start": 14.475,
+      "end": 18.375,
+      "text": "accent, a quieter cultural style or neurodivergent communication can be"
+     },
+     {
+      "start": 18.375,
+      "end": 22.395,
+      "text": "misread as low readiness, keeping someone in close supervision indefinitely."
+     },
+     {
+      "start": 23.035,
+      "end": 26.295,
+      "text": "A second risk is using patience as a reason to"
+     },
+     {
+      "start": 26.295,
+      "end": 29.475,
+      "text": "delay urgent fixes, like an accommodation or an inaccessible public"
+     },
+     {
+      "start": 29.475,
+      "end": 29.995,
+      "text": "website."
+     }
+    ]
+   },
+   {
+    "id": "audl02s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/adaptive-situational/slides/part-09.mp3",
+    "type": "audio/mpeg",
+    "bytes": 330912,
+    "seconds": 27.576
+   },
+   {
+    "id": "capl02s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.385,
+      "end": 3.665,
+      "text": "So what should the supervisor do with these two new"
+     },
+     {
+      "start": 3.665,
+      "end": 7.365,
+      "text": "grant reviewers? Splitting the work by background seems tempting, but"
+     },
+     {
+      "start": 7.365,
+      "end": 8.045,
+      "text": "probably wrong."
+     },
+     {
+      "start": 8.675,
+      "end": 11.395,
+      "text": "Ask each of them what they know, what they find"
+     },
+     {
+      "start": 11.395,
+      "end": 14.075,
+      "text": "hard and what support they would like, then pair them"
+     },
+     {
+      "start": 14.075,
+      "end": 16.835,
+      "text": "so each can teach the other. Support fits their real"
+     },
+     {
+      "start": 16.835,
+      "end": 20.435,
+      "text": "readiness rather than assumptions, and both kinds of expertise improve"
+     },
+     {
+      "start": 20.435,
+      "end": 24.235,
+      "text": "the reviews. Giving the finance colleague the complex agreements by"
+     },
+     {
+      "start": 24.235,
+      "end": 27.175,
+      "text": "default could hold back someone whose strengths simply look different."
+     }
+    ]
+   },
+   {
+    "id": "audl02s06",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/adaptive-situational/slides/part-10.mp3",
+    "type": "audio/mpeg",
+    "bytes": 328032,
+    "seconds": 27.336
+   },
+   {
+    "id": "capl02s06",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.375,
+      "end": 4.415,
+      "text": "That feels like the heart of this style: ask, do"
+     },
+     {
+      "start": 4.415,
+      "end": 7.655,
+      "text": "not assume. What else does the page suggest leaders try?"
+     },
+     {
+      "start": 8.425,
+      "end": 13.005,
+      "text": "Fix technical accessibility and compliance barriers immediately, and save patient"
+     },
+     {
+      "start": 13.005,
+      "end": 16.625,
+      "text": "dialogue for the deeper cultural shifts. Base decisions about support"
+     },
+     {
+      "start": 16.625,
+      "end": 19.685,
+      "text": "on documented experience and a direct question to the person,"
+     },
+     {
+      "start": 20.085,
+      "end": 22.385,
+      "text": "such as what level of support would help most here."
+     },
+     {
+      "start": 23.145,
+      "end": 26.285,
+      "text": "And narrate your style shifts, so everyone experiences fairness and"
+     },
+     {
+      "start": 26.285,
+      "end": 26.765,
+      "text": "predictability."
+     }
+    ]
+   },
+   {
+    "id": "audl02s07",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/adaptive-situational/slides/part-11.mp3",
+    "type": "audio/mpeg",
+    "bytes": 96192,
+    "seconds": 8.016
+   },
+   {
+    "id": "capl02s07",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.535,
+      "end": 3.155,
+      "text": "Here's a question to carry with you. When do you"
+     },
+     {
+      "start": 3.155,
+      "end": 6.115,
+      "text": "assume someone is ready, and when do you ask them?"
+     },
+     {
+      "start": 6.675,
+      "end": 7.455,
+      "text": "Thank you for listening."
+     }
+    ]
+   },
+   {
+    "id": "guidewordfiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.docx",
+    "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "bytes": 84422,
+    "title": "Leadership styles guide"
+   },
+   {
+    "id": "guidepdffiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.pdf",
+    "type": "application/pdf",
+    "bytes": 568146,
+    "title": "Leadership styles guide"
+   }
+  ]
+ }
+}

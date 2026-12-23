@@ -1,0 +1,4128 @@
+{
+ "format": "slide-course",
+ "version": 1,
+ "course": {
+  "id": "styledirective",
+  "slug": "leadership-directive",
+  "title": "Autocratic or directive leadership",
+  "summary": "The leader sets the goal, the method and the deadline, and checks the work closely.",
+  "minutes": 15,
+  "language": "en",
+  "cover": {
+   "media": "picphoto05c",
+   "alt": "Two people at work together."
+  },
+  "look": "dhs-1",
+  "resume": "offer",
+  "nextNumber": 23,
+  "values": [],
+  "sections": [
+   {
+    "id": "lesson01sec",
+    "title": "Listen and look",
+    "slides": [
+     {
+      "id": "l01s01sl",
+      "number": 1,
+      "title": "Autocratic or directive leadership",
+      "design": "title",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "picture",
+        "id": "l01s01x001",
+        "name": "Cover picture",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 440
+        },
+        "media": "picphoto05c",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 0%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "title",
+        "id": "l01s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 460,
+         "w": 1120,
+         "h": 146
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s01x003",
+        "name": "Course line",
+        "box": {
+         "x": 80,
+         "y": 616,
+         "w": 1120,
+         "h": 88
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The leader sets the goal, the method and the deadline, and checks the work closely."
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "The leader sets the goal, the method and the deadline, and checks the work closely.\n\nDirective leadership is a tool, and a good one in the right moment. The question this page helps you answer is when to use it, and when to put it down."
+      }
+     },
+     {
+      "id": "l01s02sl",
+      "number": 2,
+      "title": "What it means for staff",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Clear direction steadies staff in a crisis; as a permanent habit, it leaves experienced people waiting for instructions."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 48,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s02b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s02p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s02x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto07b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "84% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s02p004",
+        "name": "What it means for staff",
+        "kind": "panel",
+        "heading": "What it means for staff",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s02x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "At a glance",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The leader sets the goal, the method and the deadline, and checks the work closely."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Why it matters",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Directive leadership is a tool, and a good one in the right moment. The question this page helps you answer is when to use it, and when to put it down."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Clear direction steadies staff in a crisis; as a permanent habit, it leaves experienced people waiting for instructions."
+      }
+     },
+     {
+      "id": "l01s03sl",
+      "number": 3,
+      "title": "The system is down",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s03x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 256,
+         "w": 1120,
+         "h": 224
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Today, by phone, and never at this scale",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Host: Imagine a system outage on a weekday morning. Notices about a service change now have to go out by phone, today. Your team has never made calls at this scale, and people are anxious about getting it wrong. Everyone is looking at you to see what happens next.",
+       "media": "audl01s03",
+       "captions": "capl01s03"
+      }
+     },
+     {
+      "id": "l01s04sl",
+      "number": 4,
+      "title": "A clear goal, method and deadline",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A tool for the moment, not a personality"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s04b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s04p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s04x013",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto11b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s04p009",
+        "name": "A clear goal, method and deadline (1 of 3)",
+        "kind": "panel",
+        "heading": "A clear goal, method and deadline (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Autocratic—or directive—leadership centralizes decision-making in the leader, who determines the objectives, selects the methods, assigns specific tasks, and closely monitors execution. While it sits adjacent to authoritarian leadership on the command-and-control spectrum, the distinction between the two is critical for leadership development."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s04b011",
+          "name": "Next page",
+          "box": {
+           "x": 543,
+           "y": 612,
+           "w": 689,
+           "h": 68
+          },
+          "label": "A clear goal, method and deadline, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s04p006"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s04p006",
+        "name": "A clear goal, method and deadline (2 of 3)",
+        "kind": "panel",
+        "heading": "A clear goal, method and deadline (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Authoritarian leadership is rooted in control for its own sake; directive leadership is rooted in clarity, speed, and operational control. A skilled directive leader does not rely on humiliation, personal loyalty tests, or intimidation. Instead, they step in decisively when ambiguity is dangerous, time is scarce, or a team lacks the technical readiness to self-direct. In healthy organizations, directive leadership is treated as a situational tool rather than a permanent personality trait."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s04b008",
+          "name": "Next page",
+          "box": {
+           "x": 543,
+           "y": 612,
+           "w": 689,
+           "h": 68
+          },
+          "label": "A clear goal, method and deadline, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s04p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s04p004",
+        "name": "A clear goal, method and deadline (3 of 3)",
+        "kind": "panel",
+        "heading": "A clear goal, method and deadline (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "In a directive model, the leader absorbs the cognitive load of planning and risk assessment. They break complex mandates into clear, sequential instructions, define exact quality standards, establish firm deadlines, and verify that work is completed as specified. Input from the team is minimal during the decision phase—not necessarily because the leader devalues their staff, but because the leader judges that rapid, standardized execution outweighs the benefits of consensus-building in that specific moment."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: In that moment, I think most people want someone to take charge and tell them what to do. So is that what directive leadership is, someone stepping up and giving clear orders?\n\nHost: That is the heart of it. A directive leader sets the goal, the method and the deadline, assigns specific tasks, and checks the work closely. The page describes it as a style rooted in clarity and speed. In healthy organizations it is treated as a tool for particular situations, not as a permanent personality.",
+       "media": "audl01s04",
+       "captions": "capl01s04"
+      }
+     },
+     {
+      "id": "l01s05sl",
+      "number": 5,
+      "title": "Directive or authoritarian?",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x003",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 207,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Step in decisively and explain why",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 511,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Step back once the moment has passed",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: People sometimes use the words directive and authoritarian as if they meant the same thing. Is there a real difference, or is it mostly a matter of tone?\n\nHost: There is a real difference. Authoritarian leadership is control for its own sake, where obedience becomes the goal. Directive leadership is about getting something done well when ambiguity is dangerous or time is short. A skilled directive leader does not use intimidation or loyalty tests. They step in decisively, explain why, and step back once the moment has passed.",
+       "media": "audl01s05",
+       "captions": "capl01s05"
+      }
+     },
+     {
+      "id": "l01s06sl",
+      "number": 6,
+      "title": "What the next hour looks like",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l01s06x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople07",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Who calls whom, a short script, a check-in every hour"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: Let’s go back to the outage. If I were on that team with a strong directive leader, what would the next hour actually look like for me?\n\nHost: You would get a clear plan: who calls whom, a short script that includes a line about interpreters, and a check-in every hour. You would know exactly what good looks like and when it is due. And a thoughtful leader would add one more thing: telling the team this is a temporary approach for today, and that the next plan will be made together.",
+       "media": "audl01s06",
+       "captions": "capl01s06"
+      }
+     },
+     {
+      "id": "l01s07sl",
+      "number": 7,
+      "title": "Five things to look for",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s07x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 49
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Observable behavioral markers in an organizational setting include:"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b005",
+        "name": "Open Explicit task specification",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Explicit task specification",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b008",
+        "name": "Open Tight feedback loops and close monitoring",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Tight feedback loops and close monitoring",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b011",
+        "name": "Open Decisive ownership of outcomes",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Decisive ownership of outcomes",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b014",
+        "name": "Open Clear, impersonal communication",
+        "box": {
+         "x": 652,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Clear, impersonal communication",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b017",
+        "name": "Open Low tolerance for drift",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Low tolerance for drift",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s07p003",
+        "name": "Explicit task specification",
+        "kind": "panel",
+        "heading": "Explicit task specification",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The leader clearly articulates the what, how, who, and when of an assignment, leaving little room for interpretation."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p006",
+        "name": "Tight feedback loops and close monitoring",
+        "kind": "panel",
+        "heading": "Tight feedback loops and close monitoring",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Progress is checked frequently against objective milestones, with immediate course-correction when work deviates from the standard."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p009",
+        "name": "Decisive ownership of outcomes",
+        "kind": "panel",
+        "heading": "Decisive ownership of outcomes",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The leader makes the final call quickly and absorbs formal accountability for the result rather than deferring to group consensus."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p012",
+        "name": "Clear, impersonal communication",
+        "kind": "panel",
+        "heading": "Clear, impersonal communication",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Instructions are direct, concise, and task-focused rather than exploratory or open-ended."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p015",
+        "name": "Low tolerance for drift",
+        "kind": "panel",
+        "heading": "Low tolerance for drift",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Scope creep, informal workarounds, or unapproved modifications to established workflows are promptly shut down."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Observable behavioral markers in an organizational setting include:"
+      }
+     },
+     {
+      "id": "l01s08sl",
+      "number": 8,
+      "title": "Where it helps",
+      "design": "two-halves",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s08x002",
+        "name": "Field 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s08x003",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s08x004",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 230,
+         "w": 544,
+         "h": 240
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "When waiting could cause real harm",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s08x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 230,
+         "w": 568,
+         "h": 240
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "When people are brand new to the work",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s08x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l01s08b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s08p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s08p009",
+        "name": "Where it helps (1 of 2)",
+        "kind": "panel",
+        "heading": "Where it helps (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s08x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Where it helps",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Directive leadership excels when ambiguity is the primary enemy. During emergency responses, sudden statutory changes, IT outages, or high-stakes compliance audits, waiting for consensus can cause irreversible harm. It is also genuinely supportive for brand-new employees or staff transitioning into unfamiliar technical roles; clear step-by-step direction reduces overwhelm and prevents early, confidence-shaking mistakes."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s08b011",
+          "name": "Next page",
+          "box": {
+           "x": 822,
+           "y": 612,
+           "w": 410,
+           "h": 68
+          },
+          "label": "Where it helps, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s08p007"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s08p007",
+        "name": "Where it helps (2 of 2)",
+        "kind": "panel",
+        "heading": "Where it helps (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s08x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When to use it on purpose",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Used intentionally and transparently, directive leadership creates valuable organizational stability. A leader can announce clearly: “For the next 30 days, we have a hard federal compliance deadline, so I am going to be highly directive on workflow and daily check-ins. Once we clear this milestone, we will debrief and redesign the process together.” Framing the style as temporary and purpose-driven preserves trust while capturing the speed and clarity of directive execution."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: That sounds genuinely steadying. Beyond emergencies, where else does the page say this kind of leadership is the right tool?\n\nHost: Sudden changes in law, high stakes audits, and moments when waiting for agreement could cause real harm. It also helps brand new staff, or people moving into unfamiliar technical work. Clear, step by step direction reduces overwhelm and prevents early mistakes that can shake someone’s confidence.",
+       "media": "audl01s08",
+       "captions": "capl01s08"
+      }
+     },
+     {
+      "id": "l01s09sl",
+      "number": 9,
+      "title": "Where it falls short",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s09x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s09x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s09x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "People stop thinking ahead and wait"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s09b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s09p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s09x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople17",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s09p006",
+        "name": "Where it falls short (1 of 2)",
+        "kind": "panel",
+        "heading": "Where it falls short (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s09x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Where it falls short",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When directive leadership becomes a leader’s default mode rather than a temporary intervention, its costs mount rapidly. Experienced professionals feel micromanaged and undervalued when their domain knowledge is ignored. Over time, staff stop thinking proactively about how to improve workflows or anticipate edge cases—they wait for instructions. The leader becomes a permanent single point of failure: the team can only move as fast as the leader can review, approve, and direct every task."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s09b008",
+          "name": "Next page",
+          "box": {
+           "x": 758,
+           "y": 612,
+           "w": 474,
+           "h": 68
+          },
+          "label": "Where it falls short, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s09p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s09p004",
+        "name": "Where it falls short (2 of 2)",
+        "kind": "panel",
+        "heading": "Where it falls short (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s09x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "What it puts at risk",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The greatest threat of directive leadership is contextual blindness. Because the leader designs the solution without frontline input, the directive may be technically sound on paper but unworkable in practice. In complex public-service systems, policies drafted at the top without frontline reality-testing frequently break down when they hit real-world caseloads, technology limitations, or diverse community needs."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: And the other side of the coin. What happens when a leader uses this style all the time, even when there is no crisis at all?\n\nHost: Experienced professionals start to feel micromanaged and undervalued. Over time, people stop thinking ahead and simply wait for instructions. The leader becomes the bottleneck, because the team can only move as fast as one person can review and approve every task. And there is a quieter risk: plans designed at the top, without hearing from the people doing the work, can look sound on paper and fall apart in practice.",
+       "media": "audl01s09",
+       "captions": "capl01s09"
+      }
+     },
+     {
+      "id": "l01s10sl",
+      "number": 10,
+      "title": "Say it is temporary",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s10x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s10x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1103,
+         "h": 328
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "“Once we clear it, we will look back together.”",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: I like the idea of naming it out loud. It seems to change how direction feels to the people receiving it. Does the page give an example of what that sounds like?\n\nHost: It does. A leader might say: for the next thirty days we have a hard federal deadline, so I am going to be very directive about workflow and daily check-ins. Once we clear it, we will look back together and redesign the process. Framing it as temporary and purposeful keeps trust while still getting the speed and clarity of firm direction.",
+       "media": "audl01s10",
+       "captions": "capl01s10"
+      }
+     },
+     {
+      "id": "l01s11sl",
+      "number": 11,
+      "title": "Some standards are not up for a vote",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s11x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s11x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s11x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Accessibility"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Protection from harassment"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l01s11x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto10",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "64% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: Let’s turn to fair service and the experience of staff. The page calls directive leadership double-edged on equity. What makes it double-edged rather than simply good or bad?\n\nHost: It depends on what is being directed and when. Some standards should never be up for a vote, such as accessibility requirements, timely responses to accommodation requests, and protections against harassment. A leader who says every public document will meet accessibility standards before it goes out, no exceptions, can close gaps much faster than one who waits for everyone to agree.",
+       "media": "audl01s11",
+       "captions": "capl01s11"
+      }
+     },
+     {
+      "id": "l01s12sl",
+      "number": 12,
+      "title": "Clear direction can be fair",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s12x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s12x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 256,
+         "w": 1120,
+         "h": 224
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "It makes the hidden rules visible",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: There is also something in the page about new staff and unwritten rules. That one surprised me a little, because direction is not usually described as a tool for fairness.\n\nHost: Many workplaces run on expectations nobody ever writes down. Those hidden rules are hardest on people without insider networks, including staff who are the first in their families in this kind of work, neurodivergent colleagues and newer staff from underrepresented groups. Clear, explicit direction about what good work looks like and how decisions move makes those rules visible to everyone.",
+       "media": "audl01s12",
+       "captions": "capl01s12"
+      }
+     },
+     {
+      "id": "l01s13sl",
+      "number": 13,
+      "title": "Who gets told, and who gets trusted?",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s13x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l01s13x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto06",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "54% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l01s13x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s13x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Look for the pattern"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: So where does it go wrong on equity? I imagine it has to do with who gets told what to do, and who gets trusted to decide.\n\nHost: Exactly. Directive leadership harms equity in design work, when a leader decides alone how an outreach plan or a program change should be built, without the people it affects. And it harms careers when some staff are always told what to do while others get autonomy and coaching. If that pattern follows race, disability or background, people are quietly locked out of the experience that leads to promotion.",
+       "media": "audl01s13",
+       "captions": "capl01s13"
+      }
+     },
+     {
+      "id": "l01s14sl",
+      "number": 14,
+      "title": "How it affects staff and fair service",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s14x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s14x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open each effect."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l01s14b005",
+        "name": "Open Enforcing non-negotiable equity and accessibility standards",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Enforcing non-negotiable equity and accessibility standards",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s14p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s14b008",
+        "name": "Open Reducing “hidden curriculum” bias for new staff",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Reducing “hidden curriculum” bias for new staff",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s14p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s14b011",
+        "name": "Open Excluding lived experience from design and policy",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Excluding lived experience from design and policy",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s14p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s14b014",
+        "name": "Open Stifling career advancement and leadership representation",
+        "box": {
+         "x": 652,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Stifling career advancement and leadership representation",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s14p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s14b017",
+        "name": "Open Triggering resistance to inclusion initiatives",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Triggering resistance to inclusion initiatives",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s14p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s14p003",
+        "name": "Enforcing non-negotiable equity and accessibility standards",
+        "kind": "panel",
+        "heading": "Enforcing non-negotiable equity and accessibility standards",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s14x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "There are moments in equity, access and inclusion work where consensus is the wrong tool. Accessibility compliance (such as WCAG digital accessibility standards or timely ADA reasonable accommodations), anti-harassment protocols, and equitable data-collection requirements are non-negotiable baseline standards, not optional suggestions to be voted on. A directive leader who sets unmistakable, enforceable expectations—”Every public document and meeting deck will meet accessibility standards before release, no exceptions”—can close equity gaps far faster than a leader who waits indefinitely for voluntary buy-in."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s14p006",
+        "name": "Reducing “hidden curriculum” bias for new staff",
+        "kind": "panel",
+        "heading": "Reducing “hidden curriculum” bias for new staff",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s14x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "In many workplaces, unwritten rules and vague expectations disproportionately disadvantage first-generation professionals, neurodivergent employees, and staff from underrepresented backgrounds who may lack informal insider networks. Clear, explicit, directive guidance on how work is evaluated, what “good” looks like, and how decisions are escalated levels the playing field by making implicit norms explicit."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s14p009",
+        "name": "Excluding lived experience from design and policy",
+        "kind": "panel",
+        "heading": "Excluding lived experience from design and policy",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s14x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Where directive leadership harms equity work is in design, strategy, and problem-solving. If a leader unilaterally directs how a cultural outreach campaign, a disability services waiver redesign, or an internal equity initiative should be built without consulting the diverse staff and communities affected, the resulting product will almost certainly carry blind spots. Even well-intentioned directives made in isolation reproduce institutional bias because no single leader possesses the lived experience of every group they serve."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s14p012",
+        "name": "Stifling career advancement and leadership representation",
+        "kind": "panel",
+        "heading": "Stifling career advancement and leadership representation",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s14x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Long-term reliance on directive management quietly stalls diverse talent pipelines. Staff who are only ever told what to do and how to do it never get the stretch opportunities, strategic visibility, or decision-making reps required to qualify for supervisory and executive roles. If a leader is disproportionately directive with employees from underrepresented groups—often driven by unexamined assumptions or lower initial trust—those employees are effectively locked out of advancement while peers who resemble the leader are granted autonomy and coaching."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s14p015",
+        "name": "Triggering resistance to inclusion initiatives",
+        "kind": "panel",
+        "heading": "Triggering resistance to inclusion initiatives",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s14x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When equity work is rolled out exclusively through directive mandates without dialogue, context, or space for honest questions, staff often experience it as compliance policing. People may comply publicly while disengaging privately, missing the deeper behavioral and cultural shifts that make inclusion real."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Unlike authoritarian leadership—which is inherently hostile to equity, access and inclusion—directive leadership has a mixed, double-edged impact on equity, access and inclusion. Its effect depends entirely on when it is used, what it is enforcing, and whether the leader steps back once baseline standards are established."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "Your turn",
+    "slides": [
+     {
+      "id": "l02s01sl",
+      "number": 15,
+      "title": "A moment at work",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s01x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A system outage means that notices about a service change must go out by phone today. Your team has never made calls at this scale, and people are anxious about getting it wrong."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s01x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto02b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "A system outage means that notices about a service change must go out by phone today. Your team has never made calls at this scale, and people are anxious about getting it wrong."
+      }
+     },
+     {
+      "id": "l02s02sl",
+      "number": 16,
+      "title": "Your choice",
+      "design": "practice",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "question",
+        "id": "l02s02x005",
+        "name": "Practice question",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "role": "question",
+        "question": {
+         "type": "choose-one",
+         "prompt": "How do you lead the next hour?",
+         "choices": [
+          {
+           "id": "l02s02q002",
+           "text": "Set a clear plan: who calls whom, a short script with an interpreter line, and a check-in every hour. Tell the team it’s a temporary approach, and that you’ll plan the next one together.",
+           "fits": true,
+           "feedback": "In a crisis, clear direction steadies people. Naming it as temporary, and inviting input next time, keeps it from becoming a habit."
+          },
+          {
+           "id": "l02s02q003",
+           "text": "Write every call script yourself, and ask staff to check each call with you before moving on.",
+           "feedback": "Close control slows everything down, and it tells experienced staff that you don’t trust their judgment."
+          },
+          {
+           "id": "l02s02q004",
+           "text": "Tell the team the goal, and let them work out how to reach everyone.",
+           "feedback": "It respects their skill, but in a crisis without a plan, calls get duplicated or missed."
+          }
+         ]
+        }
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "A system outage means that notices about a service change must go out by phone today. Your team has never made calls at this scale, and people are anxious about getting it wrong.\n\nHow do you lead the next hour?\n\nSet a clear plan: who calls whom, a short script with an interpreter line, and a check-in every hour. Tell the team it’s a temporary approach, and that you’ll plan the next one together.\n\nWrite every call script yourself, and ask staff to check each call with you before moving on.\n\nTell the team the goal, and let them work out how to reach everyone."
+      }
+     },
+     {
+      "id": "l02s03sl",
+      "number": 17,
+      "title": "How each choice lands",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s03x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open a choice to see what it does for staff and for the people you serve."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l02s03b005",
+        "name": "Open The first choice",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The first choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s03p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s03b008",
+        "name": "Open The second choice",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The second choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s03p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s03b011",
+        "name": "Open The third choice",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The third choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s03p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s03p003",
+        "name": "The first choice",
+        "kind": "panel",
+        "heading": "The first choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Set a clear plan: who calls whom, a short script with an interpreter line, and a check-in every hour. Tell the team it’s a temporary approach, and that you’ll plan the next one together."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: Staff feel steady and clear, and their experience is respected."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: People get timely, consistent information, including those who need an interpreter."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l02s03p006",
+        "name": "The second choice",
+        "kind": "panel",
+        "heading": "The second choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write every call script yourself, and ask staff to check each call with you before moving on."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: Experienced people end up waiting for instructions."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: The people called last hear about the change late."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l02s03p009",
+        "name": "The third choice",
+        "kind": "panel",
+        "heading": "The third choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Tell the team the goal, and let them work out how to reach everyone."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: Some people thrive, and others struggle without a shared plan."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: Some people are called twice, and others not at all, including those who need an interpreter."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Open a choice to see what it does for staff and for the people you serve."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 18,
+      "title": "What to do",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Explain the reason behind every directive"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s04b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s04p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s04x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto06b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "6% 50%",
+        "alt": "Three people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s04p006",
+        "name": "What to do (1 of 2)",
+        "kind": "panel",
+        "heading": "What to do (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "To harness the clarity of directive leadership without undermining inclusion, leaders should apply a clear boundary rule: Be directive on non-negotiable equity and accessibility standards; be participatory and inclusive on how to design, adapt, and improve the work."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Explain the “why” behind every directive so staff understand the statutory, safety, or equity rationale rather than experiencing the order as arbitrary control."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Audit who receives directive management versus autonomy across teams to ensure unexamined assumptions is not causing supervisors to micromanage diverse staff while empowering others."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s04b008",
+          "name": "Next page",
+          "box": {
+           "x": 870,
+           "y": 612,
+           "w": 362,
+           "h": 68
+          },
+          "label": "What to do, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s04p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s04p004",
+        "name": "What to do (2 of 2)",
+        "kind": "panel",
+        "heading": "What to do (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Pair directive execution with structured post-mortems where frontline staff can safely critique what worked, what created barriers, and how the next cycle should be redesigned."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: For someone listening who leans on this style, maybe because they are good in a crisis, what does the page suggest they try?\n\nHost: Three things. Explain the reason behind every directive, so it feels purposeful rather than arbitrary. Look honestly at who on your team gets close direction and who gets room to decide, and ask whether that pattern is fair. And after a directive stretch, hold a short review where front line staff can safely say what worked, what created barriers and how to do it better next time.\n\nCo-host: That makes directive leadership sound less like a personality and more like a skill you choose to use. Which seems like a hopeful way to look at it.",
+       "media": "audl02s04",
+       "captions": "capl02s04"
+      }
+     },
+     {
+      "id": "l02s05sl",
+      "number": 19,
+      "title": "A question to carry with you",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s05x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 153,
+         "w": 1120,
+         "h": 431
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Which of your directions this month were truly needed, and which were habit?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Host: It is. Here is a question to carry with you. Which of your directions this month were truly needed, and which were simply habit? Thank you for listening.",
+       "media": "audl02s05",
+       "captions": "capl02s05"
+      }
+     },
+     {
+      "id": "l02s06sl",
+      "number": 20,
+      "title": "Try this week",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "This week, I’ll name one decision I usually make alone, and ask the team how they would approach it."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s06x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto14b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "98% 50%",
+        "alt": "Three people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "This week, I’ll name one decision I usually make alone, and ask the team how they would approach it."
+      }
+     },
+     {
+      "id": "l02s07sl",
+      "number": 21,
+      "title": "You’ve reached the end",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "button",
+        "id": "l02s07b002",
+        "name": "Open Resources",
+        "box": {
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Resources",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l02s08sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s07b003",
+        "name": "Open Return to the first slide",
+        "box": {
+         "x": 80,
+         "y": 428,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Return to the first slide",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l01s01sl"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You’ve reached the end. Open the Resources, or start again."
+      }
+     },
+     {
+      "id": "l02s08sl",
+      "number": 22,
+      "title": "Resources",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s08x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s08x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 1184,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "DHS Equity Analysis Toolkit",
+            "href": "/learn/equity-toolkit",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Work through who a decision affects and how."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l02s08x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 288,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Autocratic or directive leadership: the full page",
+            "href": "/learn/leadership/styles/directive",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Everything in this course on one page."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s08x005",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s08x006",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 416,
+         "w": 704,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Leadership styles guide",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "All 16 styles, to keep."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l02s08b007",
+        "name": "Leadership styles guide: Word",
+        "box": {
+         "x": 740,
+         "y": 458,
+         "w": 220,
+         "h": 68
+        },
+        "label": "Word",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidewordfile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s08b008",
+        "name": "Leadership styles guide: PDF",
+        "box": {
+         "x": 980,
+         "y": 458,
+         "w": 220,
+         "h": 68
+        },
+        "label": "PDF",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidepdffile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l02s08x009",
+        "name": "Resource 4",
+        "box": {
+         "x": 80,
+         "y": 592,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Authoritarian leadership",
+            "href": "/learn/leadership/styles/authoritarian",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Often compared with this style."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nAutocratic or directive leadership: the full page. Everything in this course on one page.\n\nLeadership styles guide. All 16 styles, to keep.\n\nAuthoritarian leadership. Often compared with this style."
+      }
+     }
+    ]
+   }
+  ],
+  "downloads": [
+   {
+    "id": "guidewordfile",
+    "title": "Leadership styles guide",
+    "media": "guidewordfiledoc"
+   },
+   {
+    "id": "guidepdffile",
+    "title": "Leadership styles guide",
+    "media": "guidepdffiledoc"
+   }
+  ],
+  "media": [
+   {
+    "id": "picphoto05c",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-05-c.webp",
+    "type": "image/webp",
+    "bytes": 219444,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A man listens to a young woman who has a tablet in front of her."
+   },
+   {
+    "id": "picphoto07b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-07-b.webp",
+    "type": "image/webp",
+    "bytes": 246750,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two people talk while they wait at a bus stop in winter."
+   },
+   {
+    "id": "picphoto11b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-11-b.webp",
+    "type": "image/webp",
+    "bytes": 173700,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues work through one page of a plan at a table."
+   },
+   {
+    "id": "picpeople07",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/thai.webp",
+    "type": "image/webp",
+    "bytes": 839548,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues check figures on a page with a calculator."
+   },
+   {
+    "id": "picpeople17",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/arabic-speaking.webp",
+    "type": "image/webp",
+    "bytes": 734788,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One colleague shares a page with another."
+   },
+   {
+    "id": "picphoto10",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-10-2560.webp",
+    "type": "image/webp",
+    "bytes": 168154,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues review notes together at a desk."
+   },
+   {
+    "id": "picphoto06",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-06-2560.webp",
+    "type": "image/webp",
+    "bytes": 176934,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two people smile and talk in a community kitchen."
+   },
+   {
+    "id": "picphoto02b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-02-b.webp",
+    "type": "image/webp",
+    "bytes": 127964,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A staff member speaks to a laptop in a room of empty chairs."
+   },
+   {
+    "id": "picphoto06b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-06-b.webp",
+    "type": "image/webp",
+    "bytes": 179800,
+    "width": 2560,
+    "height": 1440,
+    "alt": "An older woman talks with two people in a community room in the evening."
+   },
+   {
+    "id": "picphoto14b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
+    "type": "image/webp",
+    "bytes": 198474,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Three colleagues laugh together as they leave a building in the snow."
+   },
+   {
+    "id": "audl01s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/directive/slides/part-01.mp3",
+    "type": "audio/mpeg",
+    "bytes": 181728,
+    "seconds": 15.144
+   },
+   {
+    "id": "capl01s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.25,
+      "end": 4.23,
+      "text": "Imagine a system outage on a weekday morning. Notices about"
+     },
+     {
+      "start": 4.23,
+      "end": 6.59,
+      "text": "a service change now have to go out by phone,"
+     },
+     {
+      "start": 7.17,
+      "end": 9.83,
+      "text": "today. Your team has never made calls at this scale,"
+     },
+     {
+      "start": 10.21,
+      "end": 13.15,
+      "text": "and people are anxious about getting it wrong. Everyone is"
+     },
+     {
+      "start": 13.15,
+      "end": 14.73,
+      "text": "looking at you to see what happens next."
+     }
+    ]
+   },
+   {
+    "id": "audl01s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/directive/slides/part-02.mp3",
+    "type": "audio/mpeg",
+    "bytes": 314784,
+    "seconds": 26.232
+   },
+   {
+    "id": "capl01s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.385,
+      "end": 2.785,
+      "text": "In that moment, I think most people want someone to"
+     },
+     {
+      "start": 2.785,
+      "end": 4.685,
+      "text": "take charge and tell them what to do. So is"
+     },
+     {
+      "start": 4.685,
+      "end": 7.385,
+      "text": "that what directive leadership is, someone stepping up and giving"
+     },
+     {
+      "start": 7.385,
+      "end": 8.005,
+      "text": "clear orders?"
+     },
+     {
+      "start": 8.755,
+      "end": 11.715,
+      "text": "That is the heart of it. A directive leader sets"
+     },
+     {
+      "start": 11.715,
+      "end": 15.215,
+      "text": "the goal, the method and the deadline, assigns specific tasks,"
+     },
+     {
+      "start": 15.215,
+      "end": 18.515,
+      "text": "and checks the work closely. The page describes it as"
+     },
+     {
+      "start": 18.515,
+      "end": 21.555,
+      "text": "a style rooted in clarity and speed. In healthy organizations"
+     },
+     {
+      "start": 21.775,
+      "end": 24.715,
+      "text": "it is treated as a tool for particular situations, not"
+     },
+     {
+      "start": 24.715,
+      "end": 25.755,
+      "text": "as a permanent personality."
+     }
+    ]
+   },
+   {
+    "id": "audl01s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/directive/slides/part-03.mp3",
+    "type": "audio/mpeg",
+    "bytes": 362304,
+    "seconds": 30.192
+   },
+   {
+    "id": "capl01s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.445,
+      "end": 4.065,
+      "text": "People sometimes use the words directive and authoritarian as if"
+     },
+     {
+      "start": 4.065,
+      "end": 6.285,
+      "text": "they meant the same thing. Is there a real difference,"
+     },
+     {
+      "start": 6.285,
+      "end": 8.005,
+      "text": "or is it mostly a matter of tone?"
+     },
+     {
+      "start": 8.655,
+      "end": 12.355,
+      "text": "There is a real difference. Authoritarian leadership is control for"
+     },
+     {
+      "start": 12.355,
+      "end": 15.935,
+      "text": "its own sake, where obedience becomes the goal. Directive leadership"
+     },
+     {
+      "start": 15.935,
+      "end": 19.115,
+      "text": "is about getting something done well when ambiguity is dangerous"
+     },
+     {
+      "start": 19.115,
+      "end": 22.335,
+      "text": "or time is short. A skilled directive leader does not"
+     },
+     {
+      "start": 22.335,
+      "end": 26.855,
+      "text": "use intimidation or loyalty tests. They step in decisively, explain"
+     },
+     {
+      "start": 26.855,
+      "end": 29.535,
+      "text": "why, and step back once the moment has passed."
+     }
+    ]
+   },
+   {
+    "id": "audl01s06",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/directive/slides/part-04.mp3",
+    "type": "audio/mpeg",
+    "bytes": 344736,
+    "seconds": 28.728
+   },
+   {
+    "id": "capl01s06",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.635,
+      "end": 2.755,
+      "text": "Let's go back to the outage. If I were on"
+     },
+     {
+      "start": 2.755,
+      "end": 5.715,
+      "text": "that team with a strong directive leader, what would the"
+     },
+     {
+      "start": 5.715,
+      "end": 7.335,
+      "text": "next hour actually look like for me?"
+     },
+     {
+      "start": 8.155,
+      "end": 11.035,
+      "text": "You would get a clear plan: who calls whom, a"
+     },
+     {
+      "start": 11.035,
+      "end": 14.695,
+      "text": "short script that includes a line about interpreters, and a"
+     },
+     {
+      "start": 14.855,
+      "end": 18.175,
+      "text": "check-in every hour. You would know exactly what good looks"
+     },
+     {
+      "start": 18.175,
+      "end": 19.375,
+      "text": "like and when it is due."
+     },
+     {
+      "start": 19.745,
+      "end": 23.245,
+      "text": "And a thoughtful leader would add one more thing: telling"
+     },
+     {
+      "start": 23.245,
+      "end": 26.545,
+      "text": "the team this is a temporary approach for today, and"
+     },
+     {
+      "start": 26.545,
+      "end": 28.325,
+      "text": "that the next plan will be made together."
+     }
+    ]
+   },
+   {
+    "id": "audl01s08",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/directive/slides/part-05.mp3",
+    "type": "audio/mpeg",
+    "bytes": 274176,
+    "seconds": 22.848
+   },
+   {
+    "id": "capl01s08",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.375,
+      "end": 4.715,
+      "text": "That sounds genuinely steadying. Beyond emergencies, where else does the"
+     },
+     {
+      "start": 4.715,
+      "end": 7.015,
+      "text": "page say this kind of leadership is the right tool?"
+     },
+     {
+      "start": 7.625,
+      "end": 10.885,
+      "text": "Sudden changes in law, high stakes audits, and moments when"
+     },
+     {
+      "start": 10.885,
+      "end": 13.745,
+      "text": "waiting for agreement could cause real harm. It also helps"
+     },
+     {
+      "start": 13.745,
+      "end": 17.125,
+      "text": "brand new staff, or people moving into unfamiliar technical work."
+     },
+     {
+      "start": 17.485,
+      "end": 20.665,
+      "text": "Clear, step by step direction reduces overwhelm and prevents early"
+     },
+     {
+      "start": 20.665,
+      "end": 22.385,
+      "text": "mistakes that can shake someone's confidence."
+     }
+    ]
+   },
+   {
+    "id": "audl01s09",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/directive/slides/part-06.mp3",
+    "type": "audio/mpeg",
+    "bytes": 389376,
+    "seconds": 32.448
+   },
+   {
+    "id": "capl01s09",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.445,
+      "end": 2.665,
+      "text": "And the other side of the coin. What happens when"
+     },
+     {
+      "start": 2.665,
+      "end": 5.645,
+      "text": "a leader uses this style all the time, even when"
+     },
+     {
+      "start": 5.645,
+      "end": 6.745,
+      "text": "there is no crisis at all?"
+     },
+     {
+      "start": 8.015,
+      "end": 12.835,
+      "text": "Experienced professionals start to feel micromanaged and undervalued. Over time,"
+     },
+     {
+      "start": 13.055,
+      "end": 16.715,
+      "text": "people stop thinking ahead and simply wait for instructions. The"
+     },
+     {
+      "start": 16.715,
+      "end": 19.475,
+      "text": "leader becomes the bottleneck, because the team can only move"
+     },
+     {
+      "start": 19.475,
+      "end": 22.155,
+      "text": "as fast as one person can review and approve every"
+     },
+     {
+      "start": 22.155,
+      "end": 22.475,
+      "text": "task."
+     },
+     {
+      "start": 22.855,
+      "end": 26.255,
+      "text": "And there is a quieter risk: plans designed at the"
+     },
+     {
+      "start": 26.255,
+      "end": 29.535,
+      "text": "top, without hearing from the people doing the work, can"
+     },
+     {
+      "start": 29.535,
+      "end": 31.955,
+      "text": "look sound on paper and fall apart in practice."
+     }
+    ]
+   },
+   {
+    "id": "audl01s10",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/directive/slides/part-07.mp3",
+    "type": "audio/mpeg",
+    "bytes": 343008,
+    "seconds": 28.584
+   },
+   {
+    "id": "capl01s10",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.475,
+      "end": 3.415,
+      "text": "I like the idea of naming it out loud. It"
+     },
+     {
+      "start": 3.415,
+      "end": 5.975,
+      "text": "seems to change how direction feels to the people receiving"
+     },
+     {
+      "start": 5.975,
+      "end": 8.415,
+      "text": "it. Does the page give an example of what that"
+     },
+     {
+      "start": 8.415,
+      "end": 9.015,
+      "text": "sounds like?"
+     },
+     {
+      "start": 9.565,
+      "end": 12.385,
+      "text": "It does. A leader might say: for the next thirty"
+     },
+     {
+      "start": 12.385,
+      "end": 15.225,
+      "text": "days we have a hard federal deadline, so I am"
+     },
+     {
+      "start": 15.225,
+      "end": 18.045,
+      "text": "going to be very directive about workflow and daily check-ins."
+     },
+     {
+      "start": 18.365,
+      "end": 20.685,
+      "text": "Once we clear it, we will look back together and"
+     },
+     {
+      "start": 20.685,
+      "end": 21.705,
+      "text": "redesign the process."
+     },
+     {
+      "start": 22.165,
+      "end": 26.125,
+      "text": "Framing it as temporary and purposeful keeps trust while still"
+     },
+     {
+      "start": 26.125,
+      "end": 28.145,
+      "text": "getting the speed and clarity of firm direction."
+     }
+    ]
+   },
+   {
+    "id": "audl01s11",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/directive/slides/part-08.mp3",
+    "type": "audio/mpeg",
+    "bytes": 411264,
+    "seconds": 34.272
+   },
+   {
+    "id": "capl01s11",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.395,
+      "end": 3.175,
+      "text": "Let's turn to fair service and the experience of staff."
+     },
+     {
+      "start": 3.875,
+      "end": 7.255,
+      "text": "The page calls directive leadership double-edged on equity. What makes"
+     },
+     {
+      "start": 7.255,
+      "end": 9.615,
+      "text": "it double-edged rather than simply good or bad?"
+     },
+     {
+      "start": 10.285,
+      "end": 13.945,
+      "text": "It depends on what is being directed and when. Some"
+     },
+     {
+      "start": 13.945,
+      "end": 17.185,
+      "text": "standards should never be up for a vote, such as"
+     },
+     {
+      "start": 17.185,
+      "end": 22.885,
+      "text": "accessibility requirements, timely responses to accommodation requests, and protections against"
+     },
+     {
+      "start": 22.885,
+      "end": 23.185,
+      "text": "harassment."
+     },
+     {
+      "start": 23.685,
+      "end": 27.065,
+      "text": "A leader who says every public document will meet accessibility"
+     },
+     {
+      "start": 27.065,
+      "end": 31.125,
+      "text": "standards before it goes out, no exceptions, can close gaps"
+     },
+     {
+      "start": 31.125,
+      "end": 33.885,
+      "text": "much faster than one who waits for everyone to agree."
+     }
+    ]
+   },
+   {
+    "id": "audl01s12",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/directive/slides/part-09.mp3",
+    "type": "audio/mpeg",
+    "bytes": 373248,
+    "seconds": 31.104
+   },
+   {
+    "id": "capl01s12",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.365,
+      "end": 2.905,
+      "text": "There is also something in the page about new staff"
+     },
+     {
+      "start": 2.905,
+      "end": 6.005,
+      "text": "and unwritten rules. That one surprised me a little, because"
+     },
+     {
+      "start": 6.005,
+      "end": 8.485,
+      "text": "direction is not usually described as a tool for fairness."
+     },
+     {
+      "start": 9.375,
+      "end": 14.195,
+      "text": "Many workplaces run on expectations nobody ever writes down. Those"
+     },
+     {
+      "start": 14.195,
+      "end": 17.795,
+      "text": "hidden rules are hardest on people without insider networks, including"
+     },
+     {
+      "start": 17.795,
+      "end": 19.895,
+      "text": "staff who are the first in their families in this"
+     },
+     {
+      "start": 19.895,
+      "end": 23.675,
+      "text": "kind of work, neurodivergent colleagues and newer staff from underrepresented"
+     },
+     {
+      "start": 23.675,
+      "end": 27.695,
+      "text": "groups. Clear, explicit direction about what good work looks like"
+     },
+     {
+      "start": 27.695,
+      "end": 30.735,
+      "text": "and how decisions move makes those rules visible to everyone."
+     }
+    ]
+   },
+   {
+    "id": "audl01s13",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/directive/slides/part-10.mp3",
+    "type": "audio/mpeg",
+    "bytes": 365760,
+    "seconds": 30.48
+   },
+   {
+    "id": "capl01s13",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.345,
+      "end": 3.185,
+      "text": "So where does it go wrong on equity? I imagine"
+     },
+     {
+      "start": 3.185,
+      "end": 5.425,
+      "text": "it has to do with who gets told what to"
+     },
+     {
+      "start": 5.425,
+      "end": 7.645,
+      "text": "do, and who gets trusted to decide."
+     },
+     {
+      "start": 8.395,
+      "end": 13.235,
+      "text": "Exactly. Directive leadership harms equity in design work, when a"
+     },
+     {
+      "start": 13.235,
+      "end": 15.995,
+      "text": "leader decides alone how an outreach plan or a program"
+     },
+     {
+      "start": 15.995,
+      "end": 18.695,
+      "text": "change should be built, without the people it affects. And"
+     },
+     {
+      "start": 18.695,
+      "end": 21.075,
+      "text": "it harms careers when some staff are always told what"
+     },
+     {
+      "start": 21.075,
+      "end": 22.755,
+      "text": "to do while others get autonomy and coaching."
+     },
+     {
+      "start": 23.505,
+      "end": 27.445,
+      "text": "If that pattern follows race, disability or background, people are"
+     },
+     {
+      "start": 27.445,
+      "end": 29.985,
+      "text": "quietly locked out of the experience that leads to promotion."
+     }
+    ]
+   },
+   {
+    "id": "audl02s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/directive/slides/part-11.mp3",
+    "type": "audio/mpeg",
+    "bytes": 476064,
+    "seconds": 39.672
+   },
+   {
+    "id": "capl02s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.49,
+      "end": 3.61,
+      "text": "For someone listening who leans on this style, maybe because"
+     },
+     {
+      "start": 3.61,
+      "end": 5.73,
+      "text": "they are good in a crisis, what does the page"
+     },
+     {
+      "start": 5.73,
+      "end": 6.53,
+      "text": "suggest they try?"
+     },
+     {
+      "start": 7.58,
+      "end": 11.28,
+      "text": "Three things. Explain the reason behind every directive, so it"
+     },
+     {
+      "start": 11.28,
+      "end": 15.22,
+      "text": "feels purposeful rather than arbitrary. Look honestly at who on"
+     },
+     {
+      "start": 15.22,
+      "end": 17.82,
+      "text": "your team gets close direction and who gets room to"
+     },
+     {
+      "start": 17.82,
+      "end": 20.08,
+      "text": "decide, and ask whether that pattern is fair."
+     },
+     {
+      "start": 20.58,
+      "end": 24.56,
+      "text": "And after a directive stretch, hold a short review where"
+     },
+     {
+      "start": 24.56,
+      "end": 28.36,
+      "text": "front line staff can safely say what worked, what created"
+     },
+     {
+      "start": 28.36,
+      "end": 30.54,
+      "text": "barriers and how to do it better next time."
+     },
+     {
+      "start": 31.19,
+      "end": 35.31,
+      "text": "That makes directive leadership sound less like a personality and"
+     },
+     {
+      "start": 35.31,
+      "end": 37.91,
+      "text": "more like a skill you choose to use. Which seems"
+     },
+     {
+      "start": 37.91,
+      "end": 39.11,
+      "text": "like a hopeful way to look at it."
+     }
+    ]
+   },
+   {
+    "id": "audl02s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/directive/slides/part-12.mp3",
+    "type": "audio/mpeg",
+    "bytes": 107136,
+    "seconds": 8.928
+   },
+   {
+    "id": "capl02s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.525,
+      "end": 2.965,
+      "text": "It is. Here is a question to carry with you."
+     },
+     {
+      "start": 3.125,
+      "end": 6.165,
+      "text": "Which of your directions this month were truly needed, and"
+     },
+     {
+      "start": 6.165,
+      "end": 8.205,
+      "text": "which were simply habit? Thank you for listening."
+     }
+    ]
+   },
+   {
+    "id": "guidewordfiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.docx",
+    "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "bytes": 84422,
+    "title": "Leadership styles guide"
+   },
+   {
+    "id": "guidepdffiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.pdf",
+    "type": "application/pdf",
+    "bytes": 568146,
+    "title": "Leadership styles guide"
+   }
+  ]
+ }
+}

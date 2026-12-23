@@ -1,0 +1,4008 @@
+{
+ "format": "slide-course",
+ "version": 1,
+ "course": {
+  "id": "stylelaissez",
+  "slug": "leadership-laissez-faire",
+  "title": "Laissez-faire leadership",
+  "summary": "Little direction, little feedback and decisions left to drift.",
+  "minutes": 15,
+  "language": "en",
+  "cover": {
+   "media": "picphoto12b",
+   "alt": "Three people at work together."
+  },
+  "look": "dhs-1",
+  "resume": "offer",
+  "nextNumber": 22,
+  "values": [],
+  "sections": [
+   {
+    "id": "lesson01sec",
+    "title": "Listen and look",
+    "slides": [
+     {
+      "id": "l01s01sl",
+      "number": 1,
+      "title": "Laissez-faire leadership",
+      "design": "title",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "picture",
+        "id": "l01s01x001",
+        "name": "Cover picture",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 440
+        },
+        "media": "picphoto12b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 0%",
+        "alt": "Three people at work together."
+       },
+       {
+        "kind": "title",
+        "id": "l01s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 460,
+         "w": 1120,
+         "h": 146
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s01x003",
+        "name": "Course line",
+        "box": {
+         "x": 80,
+         "y": 616,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Little direction, little feedback and decisions left to drift."
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Little direction, little feedback and decisions left to drift.\n\nHands-off leadership often grows from overload or a wish to avoid conflict, not from indifference. This page helps you notice it early and move toward real, supported delegation."
+      }
+     },
+     {
+      "id": "l01s02sl",
+      "number": 2,
+      "title": "What it means for staff",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Without guidance, informal power fills the gap, and the staff with the least insider knowledge pay the most."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s02b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s02p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s02x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto05",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "Three people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s02p004",
+        "name": "What it means for staff",
+        "kind": "panel",
+        "heading": "What it means for staff",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s02x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "At a glance",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Little direction, little feedback and decisions left to drift."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Why it matters",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Hands-off leadership often grows from overload or a wish to avoid conflict, not from indifference. This page helps you notice it early and move toward real, supported delegation."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Without guidance, informal power fills the gap, and the staff with the least insider knowledge pay the most."
+      }
+     },
+     {
+      "id": "l01s03sl",
+      "number": 3,
+      "title": "Nobody knows how it happened",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s03x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1096,
+         "h": 328
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Newer and remote staff get the hardest cases",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Host: Imagine a supervisor who trusts the team to sort out case assignments among themselves. It sounds respectful. A few months later, the supervisor hears that newer staff and colleagues who work remotely are consistently getting the hardest cases, and nobody quite knows how that happened.",
+       "media": "audl01s03",
+       "captions": "capl01s03"
+      }
+     },
+     {
+      "id": "l01s04sl",
+      "number": 4,
+      "title": "Letting things happen",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Stepping back from the leadership role itself"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s04b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s04p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s04x013",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto10",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "64% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s04p009",
+        "name": "Letting things happen (1 of 3)",
+        "kind": "panel",
+        "heading": "Letting things happen (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Laissez-faire leadership—literally “let do” or “hands-off”—is characterized by minimal leader intervention, absent direction, and passive oversight. Unlike empowering or delegative leadership (where the leader intentionally sets clear goals, provides resources, clarifies boundaries, and stays available for coaching), laissez-faire leadership is largely the abdication of active leadership responsibilities."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s04b011",
+          "name": "Next page",
+          "box": {
+           "x": 713,
+           "y": 612,
+           "w": 519,
+           "h": 68
+          },
+          "label": "Letting things happen, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s04p006"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s04p006",
+        "name": "Letting things happen (2 of 3)",
+        "kind": "panel",
+        "heading": "Letting things happen (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "In a laissez-faire environment, the leader provides little to no guidance on priorities, rarely offers structured feedback, avoids resolving interpersonal or cross-unit conflicts, and delays making necessary decisions. Authority is not purposefully distributed through clear governance; instead, it is left sitting in a vacuum. Staff are left to figure out their own priorities, invent their own standards, and navigate organizational politics on their own."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s04b008",
+          "name": "Next page",
+          "box": {
+           "x": 713,
+           "y": 612,
+           "w": 519,
+           "h": 68
+          },
+          "label": "Letting things happen, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s04p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s04p004",
+        "name": "Letting things happen (3 of 3)",
+        "kind": "panel",
+        "heading": "Letting things happen (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Power in a laissez-faire system does not disappear—it migrates informally. Because the formal leader steps back, unofficial power dynamics rush in to fill the void. The loudest voices, the longest-tenured staff, or those with the strongest informal networks quietly dictate team norms, workload distribution, and acceptable behavior, with no formal accountability checking their influence."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: That is such a familiar story, and nobody in it set out to be unfair. So what is the name for this kind of leadership, and how does the page describe it?\n\nHost: It is called laissez-faire leadership, which roughly means letting things happen. The leader gives little direction, little feedback, and leaves decisions to drift. The page is careful to separate it from empowering leadership. When a leader truly delegates, they set clear goals, provide resources and stay available. Laissez-faire is stepping back from the leadership role itself.",
+       "media": "audl01s04",
+       "captions": "capl01s04"
+      }
+     },
+     {
+      "id": "l01s05sl",
+      "number": 5,
+      "title": "What is missing?",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x003",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 176,
+         "w": 1184,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Delegation: the goal, the limits, and where to get help",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 511,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Laissez-faire: none of these",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: And yet, from the outside, the two can look alike. In both cases the leader is not in the middle of every decision. How would a team tell the difference?\n\nHost: By what is missing. With real delegation, people know the goal, the limits and where to go for help. With laissez-faire leadership, priorities are unclear, strong work goes unrecognized, problems go unaddressed, and requests sit unanswered. When colleagues clash, they are told to work it out among themselves. Then, when a complaint finally reaches the top, the leader suddenly steps in, and the team feels whiplash.",
+       "media": "audl01s05",
+       "captions": "capl01s05"
+      }
+     },
+     {
+      "id": "l01s06sl",
+      "number": 6,
+      "title": "Five things to look for",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s06x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 49
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Observable behavioral markers in an organizational setting include:"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l01s06b005",
+        "name": "Open Chronic absence of clarity",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Chronic absence of clarity",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s06p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s06b008",
+        "name": "Open Avoidance of feedback and accountability",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Avoidance of feedback and accountability",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s06p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s06b011",
+        "name": "Open Delayed or non-existent decisions",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Delayed or non-existent decisions",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s06p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s06b014",
+        "name": "Open Hands-off conflict posture",
+        "box": {
+         "x": 652,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Hands-off conflict posture",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s06p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s06b017",
+        "name": "Open Reactive-only engagement",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Reactive-only engagement",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s06p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s06p003",
+        "name": "Chronic absence of clarity",
+        "kind": "panel",
+        "heading": "Chronic absence of clarity",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s06x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Team members are unsure how their work connects to broader organizational goals, what success looks like, or which competing tasks take priority."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s06p006",
+        "name": "Avoidance of feedback and accountability",
+        "kind": "panel",
+        "heading": "Avoidance of feedback and accountability",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s06x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Strong performance goes unrecognized, and underperformance or harmful behavior goes unaddressed because the leader avoids uncomfortable conversations."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s06p009",
+        "name": "Delayed or non-existent decisions",
+        "kind": "panel",
+        "heading": "Delayed or non-existent decisions",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s06x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Requests for budget approval, policy interpretation, or cross-team alignment sit unanswered, forcing staff to either stall or guess."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s06p012",
+        "name": "Hands-off conflict posture",
+        "kind": "panel",
+        "heading": "Hands-off conflict posture",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s06x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When friction erupts between teammates or units, the leader tells staff to “work it out among yourselves” without providing mediation, guardrails, or clear role boundaries."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s06p015",
+        "name": "Reactive-only engagement",
+        "kind": "panel",
+        "heading": "Reactive-only engagement",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s06x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The leader only intervenes once a crisis, external complaint, or executive escalation forces their hand—often creating whiplash for staff who previously received zero oversight."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Observable behavioral markers in an organizational setting include:"
+      }
+     },
+     {
+      "id": "l01s07sl",
+      "number": 7,
+      "title": "Power does not disappear",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l01s07x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto06",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "54% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l01s07x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s07x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "It moves to the loudest and the longest-serving"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: You said something earlier that stayed with me: nobody knew how the hardest cases ended up where they did. Where does the decision making actually go when the leader steps away?\n\nHost: Power does not disappear. It moves to whoever has the most informal influence: the loudest voices, the longest tenure, the strongest networks. Those people quietly set the norms and divide the work, and no one holds them accountable for it. That is how the hardest cases end up with the people who have the least insider knowledge.",
+       "media": "audl01s07",
+       "captions": "capl01s07"
+      }
+     },
+     {
+      "id": "l01s08sl",
+      "number": 8,
+      "title": "A signal, not a flaw",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s08x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 328
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Overwhelmed, untrained, avoiding conflict, or worn out",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: I don’t think most leaders choose this on purpose. It often looks like trust, or like being too busy. Why do people end up leading this way?\n\nHost: The page treats it as a signal rather than a character flaw. A supervisor drifting into laissez-faire may be overwhelmed, may never have been trained to manage, may find conflict deeply uncomfortable, or may simply be worn out. Each of those has a different remedy. Naming the reason is the first helpful step.",
+       "media": "audl01s08",
+       "captions": "capl01s08"
+      }
+     },
+     {
+      "id": "l01s09sl",
+      "number": 9,
+      "title": "Where it helps",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s09x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s09x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s09x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A few senior experts who work alone"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s09b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s09p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s09x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto06b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "6% 50%",
+        "alt": "Three people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s09p006",
+        "name": "Where it helps (1 of 2)",
+        "kind": "panel",
+        "heading": "Where it helps (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s09x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Where it helps",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "In very rare, tightly bounded contexts—such as tenured academic research, senior independent advisory roles, or elite creative specialists who already possess deep mastery, clear external standards, and zero need for coordination—a hands-off posture prevents bureaucratic interference and gives experts room to produce original work."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s09b008",
+          "name": "Next page",
+          "box": {
+           "x": 822,
+           "y": 612,
+           "w": 410,
+           "h": 68
+          },
+          "label": "Where it helps, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s09p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s09p004",
+        "name": "Where it helps (2 of 2)",
+        "kind": "panel",
+        "heading": "Where it helps (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s09x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When to use it on purpose",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Laissez-faire leadership is rarely a strategic opportunity to adopt; rather, it is a diagnostic signal for organizations to intervene. When an executive notices a unit operating in laissez-faire drift, the opportunity is to clarify whether the supervisor is overwhelmed, untrained in management, conflict-avoidant, or checked out—and transition the unit toward structured, empowering delegation."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: Is there ever a setting where stepping all the way back is the right call? I imagine some highly skilled experts want very little interference.\n\nHost: In a few narrow cases, yes. Senior experts with deep mastery, clear outside standards and no need to coordinate with others can benefit from being left alone to do original work. But across almost every team in public service, research links hands-off leadership to the lowest job satisfaction, productivity and clarity about roles.",
+       "media": "audl01s09",
+       "captions": "capl01s09"
+      }
+     },
+     {
+      "id": "l01s10sl",
+      "number": 10,
+      "title": "Where it falls short",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s10x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s10x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 256,
+         "w": 1120,
+         "h": 224
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Unwritten rules start to decide everything",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       },
+       {
+        "kind": "button",
+        "id": "l01s10b008",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s10p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s10p005",
+        "name": "Where it falls short (1 of 2)",
+        "kind": "panel",
+        "heading": "Where it falls short (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s10x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Where it falls short",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Across almost all operational, collaborative, and public-service teams, laissez-faire leadership is consistently linked in organizational research to the lowest levels of job satisfaction, productivity, and role clarity. High performers become resentful when they see chronic underperformance ignored; newer employees flounder without mentorship; and cross-functional work collapses because no one is coordinating dependencies or clearing roadblocks."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s10b007",
+          "name": "Next page",
+          "box": {
+           "x": 758,
+           "y": 612,
+           "w": 474,
+           "h": 68
+          },
+          "label": "Where it falls short, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s10p003"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s10p003",
+        "name": "Where it falls short (2 of 2)",
+        "kind": "panel",
+        "heading": "Where it falls short (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s10x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "What it puts at risk",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "In regulated environments like human services, healthcare, or government agencies, laissez-faire leadership creates serious operational and legal exposure. Unmonitored workflows lead to missed statutory deadlines, inconsistent client eligibility determinations, data privacy breaches, and formal HR grievances over unaddressed workplace hostility."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: Let’s talk about who pays the price. The summary on the page says the staff with the least insider knowledge pay the most. What does that mean in practice?\n\nHost: It means unwritten rules start to decide everything. Newer staff, people who are the first in their family to work in a large organization, and neurodivergent colleagues who do best with clear, explicit expectations are left guessing, and then judged at review time against standards nobody ever explained. Colleagues who share the background of the informal leaders tend to thrive, while others are quietly left out of projects and mentoring.",
+       "media": "audl01s10",
+       "captions": "capl01s10"
+      }
+     },
+     {
+      "id": "l01s11sl",
+      "number": 11,
+      "title": "Where the harm is sharpest",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s11x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s11x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s11x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The burden falls on the person who was harmed"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l01s11x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto14b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "98% 50%",
+        "alt": "Three people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: What about the harder situations, when someone experiences disrespect from a colleague, or needs an accommodation to do their job?\n\nHost: That is where the harm is sharpest. When disrespect goes unaddressed and the person is told to handle it directly, the whole burden falls on the person who was harmed. Accommodation requests also need a supervisor who actively pushes them through, and without one they can sit in a queue for months. And equity goals for the unit simply gather dust, because nobody is setting expectations or tracking progress.",
+       "media": "audl01s11",
+       "captions": "capl01s11"
+      }
+     },
+     {
+      "id": "l01s12sl",
+      "number": 12,
+      "title": "How it affects staff and fair service",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s12x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s12x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open each effect."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b005",
+        "name": "Open Unchecked informal power and “in-group” dominance",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Unchecked informal power and “in-group” dominance",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b008",
+        "name": "Open Unaddressed microaggressions and hostile dynamics",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Unaddressed microaggressions and hostile dynamics",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b011",
+        "name": "Open A heavier burden on newer, first-generation, and neurodivergent staff",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "A heavier burden on newer, first-generation, and neurodivergent staff",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b014",
+        "name": "Open Stalled accessibility and accommodation follow-through",
+        "box": {
+         "x": 652,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Stalled accessibility and accommodation follow-through",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b017",
+        "name": "Open Equity goals that never gain traction",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Equity goals that never gain traction",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s12p003",
+        "name": "Unchecked informal power and “in-group” dominance",
+        "kind": "panel",
+        "heading": "Unchecked informal power and “in-group” dominance",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When a formal leader abdicates responsibility for setting norms and managing group dynamics, dominant-culture defaults and informal cliques take over. Employees who share the background, communication style, or social networks of the informal power brokers thrive; employees from underrepresented racial, cultural, or disability groups are quietly sidelined from key projects, informal mentoring, and unwritten institutional knowledge."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p006",
+        "name": "Unaddressed microaggressions and hostile dynamics",
+        "kind": "panel",
+        "heading": "Unaddressed microaggressions and hostile dynamics",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Inclusion requires active stewardship of workplace norms. Under a laissez-faire leader who avoids conflict, microaggressions, dismissive meeting behavior, and exclusionary comments go unchallenged. When marginalized staff raise concerns and are told to “just work it out directly,” the burden of policing workplace respect falls entirely on the person experiencing harm—eroding psychological safety rapidly."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p009",
+        "name": "A heavier burden on newer, first-generation, and neurodivergent staff",
+        "kind": "panel",
+        "heading": "A heavier burden on newer, first-generation, and neurodivergent staff",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Vague expectations and absent feedback disproportionately harm employees who do not already hold informal insider capital. Neurodivergent employees who thrive with clear structure and explicit communication, early-career professionals, and staff navigating unfamiliar bureaucratic systems are left guessing at invisible rules—and then penalized during annual reviews for missing standards that were never articulated."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p012",
+        "name": "Stalled accessibility and accommodation follow-through",
+        "kind": "panel",
+        "heading": "Stalled accessibility and accommodation follow-through",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Securing workplace accommodations, accessible software, or culturally responsive client resources requires active supervisory advocacy to navigate HR, IT, and procurement bottlenecks. A passive, hands-off leader lets accommodation requests languish in bureaucratic queues, leaving disabled employees unsupported and exposing the organization to legal and ethical failure."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p015",
+        "name": "Equity goals that never gain traction",
+        "kind": "panel",
+        "heading": "Equity goals that never gain traction",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Equity never happens by accident; systems default to their historical baselines unless actively redirected. In a laissez-faire unit, organizational equity goals—equitable hiring panels, accessible document standards, culturally responsive service reviews—simply gather dust because no one is setting expectations, tracking progress, or modeling commitment."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Laissez-faire leadership is quietly and steadily harmful to equity, access and inclusion. Because it rarely looks overtly hostile or tyrannical, its damage to equity is often overlooked until attrition, grievances, or service disparities surface."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "Your turn",
+    "slides": [
+     {
+      "id": "l02s01sl",
+      "number": 13,
+      "title": "A moment at work",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s01x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "You’ve left your team to sort out case assignments among themselves. Now you hear that newer staff and those working remotely are getting the hardest cases."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 48,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s01x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople05",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "52% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You’ve left your team to sort out case assignments among themselves. Now you hear that newer staff and those working remotely are getting the hardest cases."
+      }
+     },
+     {
+      "id": "l02s02sl",
+      "number": 14,
+      "title": "Your choice",
+      "design": "practice",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "question",
+        "id": "l02s02x005",
+        "name": "Practice question",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "role": "question",
+        "question": {
+         "type": "choose-one",
+         "prompt": "What do you do?",
+         "choices": [
+          {
+           "id": "l02s02q002",
+           "text": "Send a note asking everyone to be fair with assignments.",
+           "feedback": "It shows you’re aware, but without a process nothing really changes."
+          },
+          {
+           "id": "l02s02q003",
+           "text": "Let them work it out, since they’re professionals.",
+           "feedback": "Without guidance, informal power decides, and those with the least insider knowledge carry the most."
+          },
+          {
+           "id": "l02s02q004",
+           "text": "Step in: set a clear, open approach to assignments with the team, and check it regularly for fairness.",
+           "fits": true,
+           "feedback": "Leadership is needed here. Clear criteria protect everyone, especially those with the least influence."
+          }
+         ]
+        }
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You’ve left your team to sort out case assignments among themselves. Now you hear that newer staff and those working remotely are getting the hardest cases.\n\nWhat do you do?\n\nSend a note asking everyone to be fair with assignments.\n\nLet them work it out, since they’re professionals.\n\nStep in: set a clear, open approach to assignments with the team, and check it regularly for fairness."
+      }
+     },
+     {
+      "id": "l02s03sl",
+      "number": 15,
+      "title": "How each choice lands",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s03x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open a choice to see what it does for staff and for the people you serve."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l02s03b005",
+        "name": "Open The first choice",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The first choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s03p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s03b008",
+        "name": "Open The second choice",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The second choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s03p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s03b011",
+        "name": "Open The third choice",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The third choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s03p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s03p003",
+        "name": "The first choice",
+        "kind": "panel",
+        "heading": "The first choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Send a note asking everyone to be fair with assignments."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: The same people keep carrying the most."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: Nothing changes for the people being served."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l02s03p006",
+        "name": "The second choice",
+        "kind": "panel",
+        "heading": "The second choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Let them work it out, since they’re professionals."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: The least-connected staff are overloaded."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: The hardest cases go to the least-supported staff."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l02s03p009",
+        "name": "The third choice",
+        "kind": "panel",
+        "heading": "The third choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Step in: set a clear, open approach to assignments with the team, and check it regularly for fairness."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: Assignments feel fair, and the load is shared."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: Cases are matched to the support people need."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Open a choice to see what it does for staff and for the people you serve."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 16,
+      "title": "A stronger response",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s04x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople10",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "40% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Set clear criteria, and check them for fairness"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: So let’s return to the supervisor with the uneven case assignments. What would stepping back in look like, without swinging all the way into micromanaging?\n\nHost: Setting a clear, open approach to assignments with the team, and checking it regularly for fairness. That is not taking control of everyone’s work. It is taking responsibility for the rules everyone works within. Clear criteria protect everyone, especially the people with the least influence.",
+       "media": "audl02s04",
+       "captions": "capl02s04"
+      }
+     },
+     {
+      "id": "l02s05sl",
+      "number": 17,
+      "title": "What to do",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x003",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 174,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Hold regular one-on-one conversations",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Follow through on accommodations",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l02s05b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s05p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s05p009",
+        "name": "What to do (1 of 2)",
+        "kind": "panel",
+        "heading": "What to do (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s05x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Because laissez-faire leadership is often rooted in avoidance rather than malice, organizations must replace passive drift with clear supervisory minimums:"
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Establish non-negotiable supervisory baselines. Require regular structured one-on-ones, documented role expectations, timely feedback, and active management of accommodation requests across every unit."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Train leaders on the difference between empowering delegation and abandonment. Clarify that stepping back from how work is done never means stepping back from goals, standards, barrier removal, or team culture."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s05b011",
+          "name": "Next page",
+          "box": {
+           "x": 870,
+           "y": 612,
+           "w": 362,
+           "h": 68
+          },
+          "label": "What to do, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s05p007"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s05p007",
+        "name": "What to do (2 of 2)",
+        "kind": "panel",
+        "heading": "What to do (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s05x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Monitor unit-level climate and equity metrics. Track unexplained spikes in turnover, accommodation delays, or engagement drops by supervisor to catch laissez-faire pockets early."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: That is encouraging, because the fix is not to become controlling. It is to become present. What else does the page suggest for leaders and for organizations?\n\nHost: For leaders: regular one-on-one conversations, written expectations for each role, timely feedback, and active follow-through on accommodation requests. Remember that stepping back from how the work is done never means stepping back from goals, standards, barrier removal or team culture. For organizations: watch for unexplained turnover, slow accommodations or falling engagement by unit, so drift is noticed early and supervisors get support.\n\nCo-host: And for someone listening who realizes they have drifted into this, the message seems hopeful. You do not have to change your personality. You have to show up a little more on purpose.",
+       "media": "audl02s05",
+       "captions": "capl02s05"
+      }
+     },
+     {
+      "id": "l02s06sl",
+      "number": 18,
+      "title": "A question to carry with you",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Where has your hands-off approach left a gap that someone else is filling?"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s06x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople20",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "20% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Host: That is it exactly. Here is a question to carry with you. Where has a hands-off approach left a gap that someone else is quietly filling? Thank you for listening.",
+       "media": "audl02s06",
+       "captions": "capl02s06"
+      }
+     },
+     {
+      "id": "l02s07sl",
+      "number": 19,
+      "title": "Try this week",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s07x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople25",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s07x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s07x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "This week, I’ll check one area I’ve left to the team, and ask who it is working for."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "This week, I’ll check one area I’ve left to the team, and ask who it is working for."
+      }
+     },
+     {
+      "id": "l02s08sl",
+      "number": 20,
+      "title": "You’ve reached the end",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "button",
+        "id": "l02s08b002",
+        "name": "Open Resources",
+        "box": {
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Resources",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l02s09sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s08b003",
+        "name": "Open Return to the first slide",
+        "box": {
+         "x": 80,
+         "y": 428,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Return to the first slide",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l01s01sl"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You’ve reached the end. Open the Resources, or start again."
+      }
+     },
+     {
+      "id": "l02s09sl",
+      "number": 21,
+      "title": "Resources",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s09x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s09x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s09x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 1184,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "DHS Equity Analysis Toolkit",
+            "href": "/learn/equity-toolkit",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Work through who a decision affects and how."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l02s09x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 288,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Laissez-faire leadership: the full page",
+            "href": "/learn/leadership/styles/laissez-faire",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Everything in this course on one page."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s09x005",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s09x006",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 416,
+         "w": 704,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Leadership styles guide",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "All 16 styles, to keep."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l02s09b007",
+        "name": "Leadership styles guide: Word",
+        "box": {
+         "x": 740,
+         "y": 458,
+         "w": 220,
+         "h": 68
+        },
+        "label": "Word",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidewordfile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s09b008",
+        "name": "Leadership styles guide: PDF",
+        "box": {
+         "x": 980,
+         "y": 458,
+         "w": 220,
+         "h": 68
+        },
+        "label": "PDF",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidepdffile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l02s09x009",
+        "name": "Resource 4",
+        "box": {
+         "x": 80,
+         "y": 592,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Empowering or delegative leadership",
+            "href": "/learn/leadership/styles/empowering",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Often compared with this style."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nLaissez-faire leadership: the full page. Everything in this course on one page.\n\nLeadership styles guide. All 16 styles, to keep.\n\nEmpowering or delegative leadership. Often compared with this style."
+      }
+     }
+    ]
+   }
+  ],
+  "downloads": [
+   {
+    "id": "guidewordfile",
+    "title": "Leadership styles guide",
+    "media": "guidewordfiledoc"
+   },
+   {
+    "id": "guidepdffile",
+    "title": "Leadership styles guide",
+    "media": "guidepdffiledoc"
+   }
+  ],
+  "media": [
+   {
+    "id": "picphoto12b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-12-b.webp",
+    "type": "image/webp",
+    "bytes": 175806,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A staff member talks with two people on a sofa in their living room."
+   },
+   {
+    "id": "picphoto05",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-05-2560.webp",
+    "type": "image/webp",
+    "bytes": 202666,
+    "width": 2560,
+    "height": 1707,
+    "alt": "A presenter points to bar charts on a screen while two colleagues take notes."
+   },
+   {
+    "id": "picphoto10",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-10-2560.webp",
+    "type": "image/webp",
+    "bytes": 168154,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues review notes together at a desk."
+   },
+   {
+    "id": "picphoto06",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-06-2560.webp",
+    "type": "image/webp",
+    "bytes": 176934,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two people smile and talk in a community kitchen."
+   },
+   {
+    "id": "picphoto06b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-06-b.webp",
+    "type": "image/webp",
+    "bytes": 179800,
+    "width": 2560,
+    "height": 1440,
+    "alt": "An older woman talks with two people in a community room in the evening."
+   },
+   {
+    "id": "picphoto14b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
+    "type": "image/webp",
+    "bytes": 198474,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Three colleagues laugh together as they leave a building in the snow."
+   },
+   {
+    "id": "picpeople05",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/mexican.webp",
+    "type": "image/webp",
+    "bytes": 765454,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues plan over a calendar."
+   },
+   {
+    "id": "picpeople10",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/puerto-rican.webp",
+    "type": "image/webp",
+    "bytes": 660284,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people read a folder together."
+   },
+   {
+    "id": "picpeople20",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/latino.webp",
+    "type": "image/webp",
+    "bytes": 724540,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Three people read a leaflet together."
+   },
+   {
+    "id": "picpeople25",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/lebanese.webp",
+    "type": "image/webp",
+    "bytes": 610056,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One colleague explains a point while another listens."
+   },
+   {
+    "id": "audl01s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/laissez-faire/slides/part-01.mp3",
+    "type": "audio/mpeg",
+    "bytes": 177696,
+    "seconds": 14.808
+   },
+   {
+    "id": "capl01s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.25,
+      "end": 3.23,
+      "text": "Imagine a supervisor who trusts the team to sort out"
+     },
+     {
+      "start": 3.23,
+      "end": 7.51,
+      "text": "case assignments among themselves. It sounds respectful. A few months"
+     },
+     {
+      "start": 7.51,
+      "end": 10.23,
+      "text": "later, the supervisor hears that newer staff and colleagues who"
+     },
+     {
+      "start": 10.23,
+      "end": 13.29,
+      "text": "work remotely are consistently getting the hardest cases, and nobody"
+     },
+     {
+      "start": 13.29,
+      "end": 14.43,
+      "text": "quite knows how that happened."
+     }
+    ]
+   },
+   {
+    "id": "audl01s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/laissez-faire/slides/part-02.mp3",
+    "type": "audio/mpeg",
+    "bytes": 362016,
+    "seconds": 30.168
+   },
+   {
+    "id": "capl01s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.335,
+      "end": 3.155,
+      "text": "That is such a familiar story, and nobody in it"
+     },
+     {
+      "start": 3.155,
+      "end": 5.315,
+      "text": "set out to be unfair. So what is the name"
+     },
+     {
+      "start": 5.315,
+      "end": 7.475,
+      "text": "for this kind of leadership, and how does the page"
+     },
+     {
+      "start": 7.475,
+      "end": 8.155,
+      "text": "describe it?"
+     },
+     {
+      "start": 8.705,
+      "end": 12.685,
+      "text": "It is called laissez-faire leadership, which roughly means letting things"
+     },
+     {
+      "start": 12.685,
+      "end": 16.625,
+      "text": "happen. The leader gives little direction, little feedback, and leaves"
+     },
+     {
+      "start": 16.625,
+      "end": 19.885,
+      "text": "decisions to drift. The page is careful to separate it"
+     },
+     {
+      "start": 19.885,
+      "end": 23.345,
+      "text": "from empowering leadership. When a leader truly delegates, they set"
+     },
+     {
+      "start": 23.345,
+      "end": 28.085,
+      "text": "clear goals, provide resources and stay available. Laissez-faire is stepping"
+     },
+     {
+      "start": 28.085,
+      "end": 29.785,
+      "text": "back from the leadership role itself."
+     }
+    ]
+   },
+   {
+    "id": "audl01s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/laissez-faire/slides/part-03.mp3",
+    "type": "audio/mpeg",
+    "bytes": 421344,
+    "seconds": 35.112
+   },
+   {
+    "id": "capl01s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.365,
+      "end": 2.945,
+      "text": "And yet, from the outside, the two can look alike."
+     },
+     {
+      "start": 3.325,
+      "end": 5.245,
+      "text": "In both cases the leader is not in the middle"
+     },
+     {
+      "start": 5.245,
+      "end": 7.745,
+      "text": "of every decision. How would a team tell the difference?"
+     },
+     {
+      "start": 8.575,
+      "end": 13.295,
+      "text": "By what is missing. With real delegation, people know the"
+     },
+     {
+      "start": 13.295,
+      "end": 16.495,
+      "text": "goal, the limits and where to go for help. With"
+     },
+     {
+      "start": 17.055,
+      "end": 21.815,
+      "text": "laissez-faire leadership, priorities are unclear, strong work goes unrecognized, problems"
+     },
+     {
+      "start": 21.815,
+      "end": 26.155,
+      "text": "go unaddressed, and requests sit unanswered. When colleagues clash, they"
+     },
+     {
+      "start": 26.155,
+      "end": 27.755,
+      "text": "are told to work it out among themselves."
+     },
+     {
+      "start": 28.935,
+      "end": 31.735,
+      "text": "Then, when a complaint finally reaches the top, the leader"
+     },
+     {
+      "start": 31.735,
+      "end": 34.695,
+      "text": "suddenly steps in, and the team feels whiplash."
+     }
+    ]
+   },
+   {
+    "id": "audl01s07",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/laissez-faire/slides/part-04.mp3",
+    "type": "audio/mpeg",
+    "bytes": 333216,
+    "seconds": 27.768
+   },
+   {
+    "id": "capl01s07",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.385,
+      "end": 2.905,
+      "text": "You said something earlier that stayed with me: nobody knew"
+     },
+     {
+      "start": 2.905,
+      "end": 5.525,
+      "text": "how the hardest cases ended up where they did. Where"
+     },
+     {
+      "start": 5.525,
+      "end": 8.045,
+      "text": "does the decision making actually go when the leader steps"
+     },
+     {
+      "start": 8.045,
+      "end": 8.465,
+      "text": "away?"
+     },
+     {
+      "start": 9.075,
+      "end": 12.915,
+      "text": "Power does not disappear. It moves to whoever has the"
+     },
+     {
+      "start": 12.915,
+      "end": 16.735,
+      "text": "most informal influence: the loudest voices, the longest tenure, the"
+     },
+     {
+      "start": 16.735,
+      "end": 20.375,
+      "text": "strongest networks. Those people quietly set the norms and divide"
+     },
+     {
+      "start": 20.375,
+      "end": 23.235,
+      "text": "the work, and no one holds them accountable for it."
+     },
+     {
+      "start": 23.635,
+      "end": 25.615,
+      "text": "That is how the hardest cases end up with the"
+     },
+     {
+      "start": 25.615,
+      "end": 27.355,
+      "text": "people who have the least insider knowledge."
+     }
+    ]
+   },
+   {
+    "id": "audl01s08",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/laissez-faire/slides/part-05.mp3",
+    "type": "audio/mpeg",
+    "bytes": 306720,
+    "seconds": 25.56
+   },
+   {
+    "id": "capl01s08",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.405,
+      "end": 3.385,
+      "text": "I don't think most leaders choose this on purpose. It"
+     },
+     {
+      "start": 3.385,
+      "end": 6.065,
+      "text": "often looks like trust, or like being too busy. Why"
+     },
+     {
+      "start": 6.065,
+      "end": 7.285,
+      "text": "do people end up leading this way?"
+     },
+     {
+      "start": 7.895,
+      "end": 10.655,
+      "text": "The page treats it as a signal rather than a"
+     },
+     {
+      "start": 10.655,
+      "end": 14.595,
+      "text": "character flaw. A supervisor drifting into laissez-faire may be overwhelmed,"
+     },
+     {
+      "start": 15.315,
+      "end": 18.055,
+      "text": "may never have been trained to manage, may find conflict"
+     },
+     {
+      "start": 18.055,
+      "end": 21.535,
+      "text": "deeply uncomfortable, or may simply be worn out. Each of"
+     },
+     {
+      "start": 21.535,
+      "end": 24.255,
+      "text": "those has a different remedy. Naming the reason is the"
+     },
+     {
+      "start": 24.255,
+      "end": 25.215,
+      "text": "first helpful step."
+     }
+    ]
+   },
+   {
+    "id": "audl01s09",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/laissez-faire/slides/part-06.mp3",
+    "type": "audio/mpeg",
+    "bytes": 337536,
+    "seconds": 28.128
+   },
+   {
+    "id": "capl01s09",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.325,
+      "end": 2.985,
+      "text": "Is there ever a setting where stepping all the way"
+     },
+     {
+      "start": 2.985,
+      "end": 5.985,
+      "text": "back is the right call? I imagine some highly skilled"
+     },
+     {
+      "start": 5.985,
+      "end": 7.745,
+      "text": "experts want very little interference."
+     },
+     {
+      "start": 8.535,
+      "end": 12.435,
+      "text": "In a few narrow cases, yes. Senior experts with deep"
+     },
+     {
+      "start": 12.435,
+      "end": 15.875,
+      "text": "mastery, clear outside standards and no need to coordinate with"
+     },
+     {
+      "start": 15.875,
+      "end": 18.435,
+      "text": "others can benefit from being left alone to do original"
+     },
+     {
+      "start": 18.435,
+      "end": 22.435,
+      "text": "work. But across almost every team in public service, research"
+     },
+     {
+      "start": 22.435,
+      "end": 26.255,
+      "text": "links hands-off leadership to the lowest job satisfaction, productivity and"
+     },
+     {
+      "start": 26.255,
+      "end": 27.375,
+      "text": "clarity about roles."
+     }
+    ]
+   },
+   {
+    "id": "audl01s10",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/laissez-faire/slides/part-07.mp3",
+    "type": "audio/mpeg",
+    "bytes": 428256,
+    "seconds": 35.688
+   },
+   {
+    "id": "capl01s10",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.715,
+      "end": 3.975,
+      "text": "Let's talk about who pays the price. The summary on"
+     },
+     {
+      "start": 3.975,
+      "end": 6.375,
+      "text": "the page says the staff with the least insider knowledge"
+     },
+     {
+      "start": 6.375,
+      "end": 8.515,
+      "text": "pay the most. What does that mean in practice?"
+     },
+     {
+      "start": 9.425,
+      "end": 14.065,
+      "text": "It means unwritten rules start to decide everything. Newer staff,"
+     },
+     {
+      "start": 14.705,
+      "end": 16.705,
+      "text": "people who are the first in their family to work"
+     },
+     {
+      "start": 16.705,
+      "end": 20.105,
+      "text": "in a large organization, and neurodivergent colleagues who do best"
+     },
+     {
+      "start": 20.105,
+      "end": 24.085,
+      "text": "with clear, explicit expectations are left guessing, and then judged"
+     },
+     {
+      "start": 24.085,
+      "end": 26.845,
+      "text": "at review time against standards nobody ever explained."
+     },
+     {
+      "start": 28.105,
+      "end": 31.265,
+      "text": "Colleagues who share the background of the informal leaders tend"
+     },
+     {
+      "start": 31.265,
+      "end": 34.465,
+      "text": "to thrive, while others are quietly left out of projects"
+     },
+     {
+      "start": 34.465,
+      "end": 35.325,
+      "text": "and mentoring."
+     }
+    ]
+   },
+   {
+    "id": "audl01s11",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/laissez-faire/slides/part-08.mp3",
+    "type": "audio/mpeg",
+    "bytes": 364032,
+    "seconds": 30.336
+   },
+   {
+    "id": "capl01s11",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.335,
+      "end": 4.315,
+      "text": "What about the harder situations, when someone experiences disrespect from"
+     },
+     {
+      "start": 4.315,
+      "end": 7.035,
+      "text": "a colleague, or needs an accommodation to do their job?"
+     },
+     {
+      "start": 7.665,
+      "end": 11.065,
+      "text": "That is where the harm is sharpest. When disrespect goes"
+     },
+     {
+      "start": 11.065,
+      "end": 13.365,
+      "text": "unaddressed and the person is told to handle it directly,"
+     },
+     {
+      "start": 14.025,
+      "end": 15.905,
+      "text": "the whole burden falls on the person who was harmed."
+     },
+     {
+      "start": 16.645,
+      "end": 19.585,
+      "text": "Accommodation requests also need a supervisor who actively pushes them"
+     },
+     {
+      "start": 19.585,
+      "end": 22.005,
+      "text": "through, and without one they can sit in a queue"
+     },
+     {
+      "start": 22.005,
+      "end": 22.425,
+      "text": "for months."
+     },
+     {
+      "start": 22.905,
+      "end": 27.025,
+      "text": "And equity goals for the unit simply gather dust, because"
+     },
+     {
+      "start": 27.025,
+      "end": 29.845,
+      "text": "nobody is setting expectations or tracking progress."
+     }
+    ]
+   },
+   {
+    "id": "audl02s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/laissez-faire/slides/part-09.mp3",
+    "type": "audio/mpeg",
+    "bytes": 304704,
+    "seconds": 25.392
+   },
+   {
+    "id": "capl02s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.475,
+      "end": 3.555,
+      "text": "So let's return to the supervisor with the uneven case"
+     },
+     {
+      "start": 3.555,
+      "end": 7.175,
+      "text": "assignments. What would stepping back in look like, without swinging"
+     },
+     {
+      "start": 7.175,
+      "end": 8.595,
+      "text": "all the way into micromanaging?"
+     },
+     {
+      "start": 9.245,
+      "end": 12.585,
+      "text": "Setting a clear, open approach to assignments with the team,"
+     },
+     {
+      "start": 12.585,
+      "end": 16.165,
+      "text": "and checking it regularly for fairness. That is not taking"
+     },
+     {
+      "start": 16.165,
+      "end": 19.125,
+      "text": "control of everyone's work. It is taking responsibility for the"
+     },
+     {
+      "start": 19.125,
+      "end": 23.765,
+      "text": "rules everyone works within. Clear criteria protect everyone, especially the"
+     },
+     {
+      "start": 23.765,
+      "end": 24.865,
+      "text": "people with the least influence."
+     }
+    ]
+   },
+   {
+    "id": "audl02s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/laissez-faire/slides/part-10.mp3",
+    "type": "audio/mpeg",
+    "bytes": 545184,
+    "seconds": 45.432
+   },
+   {
+    "id": "capl02s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.495,
+      "end": 4.175,
+      "text": "That is encouraging, because the fix is not to become"
+     },
+     {
+      "start": 4.175,
+      "end": 7.235,
+      "text": "controlling. It is to become present. What else does the"
+     },
+     {
+      "start": 7.235,
+      "end": 9.475,
+      "text": "page suggest for leaders and for organizations?"
+     },
+     {
+      "start": 10.545,
+      "end": 15.645,
+      "text": "For leaders: regular one-on-one conversations, written expectations for each role,"
+     },
+     {
+      "start": 16.005,
+      "end": 19.985,
+      "text": "timely feedback, and active follow-through on accommodation requests. Remember that"
+     },
+     {
+      "start": 19.985,
+      "end": 21.945,
+      "text": "stepping back from how the work is done never means"
+     },
+     {
+      "start": 21.945,
+      "end": 25.045,
+      "text": "stepping back from goals, standards, barrier removal or team culture."
+     },
+     {
+      "start": 25.625,
+      "end": 30.645,
+      "text": "For organizations: watch for unexplained turnover, slow accommodations or falling"
+     },
+     {
+      "start": 30.645,
+      "end": 34.345,
+      "text": "engagement by unit, so drift is noticed early and supervisors"
+     },
+     {
+      "start": 34.345,
+      "end": 35.165,
+      "text": "get support."
+     },
+     {
+      "start": 35.915,
+      "end": 38.775,
+      "text": "And for someone listening who realizes they have drifted into"
+     },
+     {
+      "start": 38.775,
+      "end": 41.935,
+      "text": "this, the message seems hopeful. You do not have to"
+     },
+     {
+      "start": 41.935,
+      "end": 44.155,
+      "text": "change your personality. You have to show up a little"
+     },
+     {
+      "start": 44.155,
+      "end": 44.735,
+      "text": "more on purpose."
+     }
+    ]
+   },
+   {
+    "id": "audl02s06",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/laissez-faire/slides/part-11.mp3",
+    "type": "audio/mpeg",
+    "bytes": 123264,
+    "seconds": 10.272
+   },
+   {
+    "id": "capl02s06",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.675,
+      "end": 3.335,
+      "text": "That is it exactly. Here is a question to carry"
+     },
+     {
+      "start": 3.335,
+      "end": 6.715,
+      "text": "with you. Where has a hands-off approach left a gap"
+     },
+     {
+      "start": 6.715,
+      "end": 9.635,
+      "text": "that someone else is quietly filling? Thank you for listening."
+     }
+    ]
+   },
+   {
+    "id": "guidewordfiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.docx",
+    "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "bytes": 84422,
+    "title": "Leadership styles guide"
+   },
+   {
+    "id": "guidepdffiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.pdf",
+    "type": "application/pdf",
+    "bytes": 568146,
+    "title": "Leadership styles guide"
+   }
+  ]
+ }
+}

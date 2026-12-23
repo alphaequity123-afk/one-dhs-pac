@@ -1,0 +1,4202 @@
+{
+ "format": "slide-course",
+ "version": 1,
+ "course": {
+  "id": "styletransaction",
+  "slug": "leadership-transactional",
+  "title": "Transactional leadership",
+  "summary": "Clear expectations, measured results and consequences that follow from them.",
+  "minutes": 15,
+  "language": "en",
+  "cover": {
+   "media": "picphoto10b",
+   "alt": "Two people at work together."
+  },
+  "look": "dhs-1",
+  "resume": "offer",
+  "nextNumber": 24,
+  "values": [],
+  "sections": [
+   {
+    "id": "lesson01sec",
+    "title": "Listen and look",
+    "slides": [
+     {
+      "id": "l01s01sl",
+      "number": 1,
+      "title": "Transactional leadership",
+      "design": "title",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "picture",
+        "id": "l01s01x001",
+        "name": "Cover picture",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 440
+        },
+        "media": "picphoto10b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 0%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "title",
+        "id": "l01s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 460,
+         "w": 1120,
+         "h": 146
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s01x003",
+        "name": "Course line",
+        "box": {
+         "x": 80,
+         "y": 616,
+         "w": 1103,
+         "h": 88
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Clear expectations, measured results and consequences that follow from them."
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Clear expectations, measured results and consequences that follow from them.\n\nClear expectations are a kindness to staff. This page looks at how to keep that clarity while making sure the measures reward the work that matters most."
+      }
+     },
+     {
+      "id": "l01s02sl",
+      "number": 2,
+      "title": "What it means for staff",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Staff know exactly what counts; work that is not measured, including much of the care in the job, can go unseen."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 48,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s02b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s02p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s02x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto12b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "68% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s02p004",
+        "name": "What it means for staff",
+        "kind": "panel",
+        "heading": "What it means for staff",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s02x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "At a glance",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Clear expectations, measured results and consequences that follow from them."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Why it matters",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Clear expectations are a kindness to staff. This page looks at how to keep that clarity while making sure the measures reward the work that matters most."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Staff know exactly what counts; work that is not measured, including much of the care in the job, can go unseen."
+      }
+     },
+     {
+      "id": "l01s03sl",
+      "number": 3,
+      "title": "Her numbers are lower",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s03x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 328
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "She is arranging interpreters and accessible formats",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Host: Picture a unit that is measured on how many applications it processes each month. One colleague’s numbers are noticeably lower than everyone else’s. When her supervisor looks closer, she learns why. This colleague spends extra time arranging interpreters and accessible formats, so people can complete the process fully.",
+       "media": "audl01s03",
+       "captions": "capl01s03"
+      }
+     },
+     {
+      "id": "l01s04sl",
+      "number": 4,
+      "title": "A clear exchange",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Clear goals, and recognition when they are met"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s04b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s04p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s04x013",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople25",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s04p009",
+        "name": "A clear exchange (1 of 3)",
+        "kind": "panel",
+        "heading": "A clear exchange (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Transactional leadership is built on explicit, structured exchange. The leader defines clear operational goals, measurable performance standards, and exact expectations—and ties them directly to contingent rewards (compensation, bonuses, promotions, formal recognition, preferred assignments) or corrective consequences when standards are missed."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s04b011",
+          "name": "Next page",
+          "box": {
+           "x": 783,
+           "y": 612,
+           "w": 449,
+           "h": 68
+          },
+          "label": "A clear exchange, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s04p006"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s04p006",
+        "name": "A clear exchange (2 of 3)",
+        "kind": "panel",
+        "heading": "A clear exchange (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Rather than trying to reshape organizational culture, inspire deep emotional transformation, or redesign systemic power structures, transactional leadership focuses on making the existing system run reliably, predictably, and efficiently. It operates on the practical premise that clear agreements, objective metrics, and consistent follow-through create fairness and operational stability."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s04b008",
+          "name": "Next page",
+          "box": {
+           "x": 783,
+           "y": 612,
+           "w": 449,
+           "h": 68
+          },
+          "label": "A clear exchange, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s04p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s04p004",
+        "name": "A clear exchange (3 of 3)",
+        "kind": "panel",
+        "heading": "A clear exchange (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "In organizational research (Bass & Avolio), transactional leadership operates through two primary mechanisms: (1) Contingent Reward—clarifying exactly what is expected and reliably delivering agreed-upon recognition or rewards when those benchmarks are met; and (2) Management by Exception—monitoring performance against objective standards and intervening promptly when errors, compliance breaches, or performance drops occur (either proactively before failure, or reactively after a standard is missed). Power in transactional leadership is contractual and positional."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: So the measure says she is behind, and the reality says she may be doing some of the most important work on the team. That tension seems to sit right at the center of today’s style.\n\nHost: It does. Transactional leadership is built on clear exchange. The leader sets clear goals and measurable standards, recognizes people when they meet them, and steps in promptly when work falls short. It does not try to reshape the culture or inspire deep change. It makes the existing system run reliably, predictably and fairly.",
+       "media": "audl01s04",
+       "captions": "capl01s04"
+      }
+     },
+     {
+      "id": "l01s05sl",
+      "number": 5,
+      "title": "Two parts to it",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x003",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 207,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Reward: recognize what was delivered",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 511,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Exception: step in when something slips",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: That sounds a little dry when you say it out loud. But I suspect many people actually appreciate knowing exactly where they stand with their supervisor.\n\nHost: Many do. Researchers describe two parts to it. One is contingent reward: being clear about what is expected and reliably recognizing people when they deliver it. The other is management by exception: watching performance against standards and stepping in when something slips. When the measures are fair and visible, people know exactly what success looks like.",
+       "media": "audl01s05",
+       "captions": "capl01s05"
+      }
+     },
+     {
+      "id": "l01s06sl",
+      "number": 6,
+      "title": "What you might notice",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l01s06x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto04",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "68% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Targets, deadlines, and quick, specific feedback"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: Give me a picture of a transactional leader on a typical week. What would I see in their meetings and in their feedback?\n\nHost: Clear targets for each role, such as turnaround times, accuracy rates or project milestones. Prompt recognition for people who meet them. Quick, specific feedback when something misses the standard, based on the written expectation rather than personal criticism. Meetings that focus on deliverables and deadlines. And a preference for proven procedures over untested experiments.",
+       "media": "audl01s06",
+       "captions": "capl01s06"
+      }
+     },
+     {
+      "id": "l01s07sl",
+      "number": 7,
+      "title": "Five things to look for",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s07x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 49
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Observable behavioral markers in an organizational setting include:"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b005",
+        "name": "Open Crystal-clear KPIs and service-level agreements (SLAs)",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Crystal-clear KPIs and service-level agreements (SLAs)",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b008",
+        "name": "Open Direct link between performance and recognition",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Direct link between performance and recognition",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b011",
+        "name": "Open Prompt, objective corrective feedback",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Prompt, objective corrective feedback",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b014",
+        "name": "Open Focus on short-to-medium-term execution",
+        "box": {
+         "x": 652,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Focus on short-to-medium-term execution",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b017",
+        "name": "Open Stability over experimentation",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Stability over experimentation",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s07p003",
+        "name": "Crystal-clear KPIs and service-level agreements (SLAs)",
+        "kind": "panel",
+        "heading": "Crystal-clear KPIs and service-level agreements (SLAs)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Every role has quantifiable targets—case processing turnaround times, audit accuracy rates, call volumes, or project milestones."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p006",
+        "name": "Direct link between performance and recognition",
+        "kind": "panel",
+        "heading": "Direct link between performance and recognition",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "High performers who hit targets receive prompt, visible acknowledgment, favorable evaluations, or tangible incentives."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p009",
+        "name": "Prompt, objective corrective feedback",
+        "kind": "panel",
+        "heading": "Prompt, objective corrective feedback",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Deviations from policy or quality benchmarks are addressed quickly using documented standards rather than personal or emotional critiques."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p012",
+        "name": "Focus on short-to-medium-term execution",
+        "kind": "panel",
+        "heading": "Focus on short-to-medium-term execution",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Meetings center on dashboards, deliverables, deadlines, and variance from plan rather than broad philosophical visioning."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p015",
+        "name": "Stability over experimentation",
+        "kind": "panel",
+        "heading": "Stability over experimentation",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Proven procedures are protected; unapproved deviations are discouraged unless they demonstrably improve measurable output."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Observable behavioral markers in an organizational setting include:"
+      }
+     },
+     {
+      "id": "l01s08sl",
+      "number": 8,
+      "title": "Where it helps",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s08x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1096,
+         "h": 328
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "High-volume work with rules and deadlines",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       },
+       {
+        "kind": "button",
+        "id": "l01s08b008",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s08p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s08p005",
+        "name": "Where it helps (1 of 2)",
+        "kind": "panel",
+        "heading": "Where it helps (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s08x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Where it helps",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Transactional leadership is indispensable for operational reliability. In high-volume, regulated, or deadline-driven environments—such as benefits eligibility processing, payroll, IT service desks, grant compliance, or logistics—staff need unambiguous standards and consistent accountability. When metrics are fair and transparent, employees know exactly where they stand and what is required to succeed."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s08b007",
+          "name": "Next page",
+          "box": {
+           "x": 822,
+           "y": 612,
+           "w": 410,
+           "h": 68
+          },
+          "label": "Where it helps, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s08p003"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s08p003",
+        "name": "Where it helps (2 of 2)",
+        "kind": "panel",
+        "heading": "Where it helps (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s08x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When to use it on purpose",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Transactional leadership is most powerful as the operational backbone supporting higher-order styles. Even the most inspiring transformational or equity-centered strategy will collapse without transactional discipline—clear milestones, assigned owners, measurable KPIs, and consistent follow-through."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: Where does this approach genuinely shine? I imagine there are kinds of work where it is not just useful but necessary.\n\nHost: High volume, regulated, deadline driven work: processing benefits, payroll, technical help desks, grant compliance. People need clear standards and consistent accountability there. And the page makes a striking point: even the most inspiring strategy will collapse without this discipline underneath it, meaning clear milestones, named owners and consistent follow-through.",
+       "media": "audl01s08",
+       "captions": "capl01s08"
+      }
+     },
+     {
+      "id": "l01s09sl",
+      "number": 9,
+      "title": "Where it falls short",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s09x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s09x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s09x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "It buys compliance, not commitment."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s09b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s09p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s09x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto05b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "7% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s09p006",
+        "name": "Where it falls short (1 of 2)",
+        "kind": "panel",
+        "heading": "Where it falls short (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s09x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Where it falls short",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Pure transactional leadership has a strict ceiling: it buys compliance, not commitment. Staff rarely go above and beyond, challenge broken systems, or collaborate generously across silos if those behaviors aren’t explicitly rewarded. Furthermore, in government and nonprofit settings where union contracts, fixed pay scales, and tight budgets limit financial rewards, a leader who relies solely on extrinsic incentives quickly runs out of levers."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s09b008",
+          "name": "Next page",
+          "box": {
+           "x": 758,
+           "y": 612,
+           "w": 474,
+           "h": 68
+          },
+          "label": "Where it falls short, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s09p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s09p004",
+        "name": "Where it falls short (2 of 2)",
+        "kind": "panel",
+        "heading": "Where it falls short (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s09x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "What it puts at risk",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The classic failure mode of transactional management is Goodhart’s Law: “When a measure becomes a target, it ceases to be a good measure.” If a human services unit is evaluated purely on speed of case closure, staff may rush through complex client needs or avoid difficult cases to protect their numbers—achieving green dashboards while real-world client outcomes deteriorate."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: And yet there is a ceiling, isn’t there? What can this style not do, no matter how well it is run?\n\nHost: The page puts it simply: it buys compliance, not commitment. People rarely go above and beyond, challenge broken systems or help across teams if those things are not rewarded. And in public service, where pay scales and budgets limit rewards, a leader who relies only on incentives runs out of levers quickly.",
+       "media": "audl01s09",
+       "captions": "capl01s09"
+      }
+     },
+     {
+      "id": "l01s10sl",
+      "number": 10,
+      "title": "When a measure becomes a target",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s10x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s10x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s10x003",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 207,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The dashboard turns green",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s10x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s10x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 511,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The outcomes for real people get worse",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: There is a famous idea about measures that seems to apply here. Can you explain it in plain terms for listeners who have not heard of it?\n\nHost: It is often called Goodhart’s law: when a measure becomes a target, it stops being a good measure. If a unit is judged only on how fast cases close, people may rush complex situations or avoid hard cases to protect their numbers. The dashboard turns green while the outcomes for real people get worse.",
+       "media": "audl01s10",
+       "captions": "capl01s10"
+      }
+     },
+     {
+      "id": "l01s11sl",
+      "number": 11,
+      "title": "Fair when it is written down",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s11x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s11x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s11x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Clear criteria protect people from vague judgments"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l01s11x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto12b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "68% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: Which brings us back to the colleague arranging interpreters. How does the page describe transactional leadership’s effect on fair service and on staff?\n\nHost: As double-edged, and surprisingly important. On the helpful side, it can turn equity from good intentions into real accountability, by building things like timely accommodations or accessible documents into how performance is measured. And clear, written criteria protect people from vague judgments, such as someone just not feeling like leadership material, which is exactly where bias tends to hide.",
+       "media": "audl01s11",
+       "captions": "capl01s11"
+      }
+     },
+     {
+      "id": "l01s12sl",
+      "number": 12,
+      "title": "When the measure punishes care",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s12x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s12x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 328
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Extra time with someone looks like a slow day",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: And on the harmful side, I suspect the opening story is the clearest example we could ask for. Measures that quietly punish the people doing the most careful work.\n\nHost: Exactly. If a worker is measured only on calls closed per hour, spending extra time with someone who uses an interpreter or has a cognitive disability makes her numbers look worse. Poorly designed measures can reward unequal service. They can also miss invisible work entirely, such as mentoring newer colleagues or working around tools that are not accessible.",
+       "media": "audl01s12",
+       "captions": "capl01s12"
+      }
+     },
+     {
+      "id": "l01s13sl",
+      "number": 13,
+      "title": "How it affects staff and fair service",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s13x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s13x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open each effect."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l01s13b005",
+        "name": "Open Turning equity from vague values into measurable accountability",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Turning equity from vague values into measurable accountability",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s13p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s13b008",
+        "name": "Open Reducing subjective bias through objective criteria",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Reducing subjective bias through objective criteria",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s13p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s13b011",
+        "name": "Open “Check-the-box” compliance without cultural change",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "“Check-the-box” compliance without cultural change",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s13p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s13b014",
+        "name": "Open Biased metrics that penalize equity-centered work",
+        "box": {
+         "x": 652,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Biased metrics that penalize equity-centered work",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s13p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s13b017",
+        "name": "Open Ignoring invisible emotional and accessibility labor",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Ignoring invisible emotional and accessibility labor",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s13p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s13p003",
+        "name": "Turning equity from vague values into measurable accountability",
+        "kind": "panel",
+        "heading": "Turning equity from vague values into measurable accountability",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s13x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "One of the most common reasons organizational equity efforts fail is that no one is held accountable for results. Transactional leadership solves this by embedding equity directly into operational KPIs, supervisory performance evaluations, and vendor contracts—for example, measuring timely ADA accommodation fulfillment, accessibility compliance rates on public documents, or structured rubric adherence in hiring. What gets measured and tied to evaluation actually gets done."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s13p006",
+        "name": "Reducing subjective bias through objective criteria",
+        "kind": "panel",
+        "heading": "Reducing subjective bias through objective criteria",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s13x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Unstructured, subjective performance reviews (“she just doesn’t feel like leadership material”) are breeding grounds for racial, gender, and disability bias. Transactional leadership’s insistence on explicit, observable, pre-defined performance criteria protects marginalized employees from shifting goalposts and informal favoritism."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s13p009",
+        "name": "“Check-the-box” compliance without cultural change",
+        "kind": "panel",
+        "heading": "“Check-the-box” compliance without cultural change",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s13x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When equity work is managed exclusively through transactional incentives—such as tracking training completion percentages or numerical quotas without addressing underlying culture—staff treat equity as an administrative chore to clear rather than a mindset to embody. People hit the metric while resentment or disengagement grows underneath."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s13p012",
+        "name": "Biased metrics that penalize equity-centered work",
+        "kind": "panel",
+        "heading": "Biased metrics that penalize equity-centered work",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s13x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Standard transactional KPIs frequently punish the exact behaviors that serve marginalized communities well. For example, if a frontline caseworker is measured strictly on calls closed per hour, spending extra time with a client who uses an interpreter, has a cognitive disability, or faces complex systemic barriers makes the worker’s numbers look “worse” than a peer who rushes clients off the phone. In this way, poorly designed transactional metrics actively incentivize inequitable service delivery."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s13p015",
+        "name": "Ignoring invisible emotional and accessibility labor",
+        "kind": "panel",
+        "heading": "Ignoring invisible emotional and accessibility labor",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s13x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Purely output-focused metrics rarely capture the invisible labor of mentoring underrepresented peers, serving on equity committees, or navigating inaccessible internal systems—creating unfair performance comparisons unless workloads are explicitly adjusted."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Transactional leadership has a surprisingly important—yet double-edged—role in equity, access and inclusion. On its own, it cannot build a deeply inclusive culture; however, without transactional accountability, equity initiatives almost always stall into voluntary good intentions."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "Your turn",
+    "slides": [
+     {
+      "id": "l02s01sl",
+      "number": 14,
+      "title": "A moment at work (1 of 2)",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s01x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s01x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople08",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Your unit is measured on how many applications are processed each month."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Your unit is measured on how many applications are processed each month."
+      }
+     },
+     {
+      "id": "l02s02sl",
+      "number": 15,
+      "title": "A moment at work (2 of 2)",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "One colleague’s numbers are lower, and you learn why: she spends extra time arranging interpreters and accessible formats so people can complete the process fully."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s02x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople13",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "63% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "One colleague’s numbers are lower, and you learn why: she spends extra time arranging interpreters and accessible formats so people can complete the process fully."
+      }
+     },
+     {
+      "id": "l02s03sl",
+      "number": 16,
+      "title": "Your choice",
+      "design": "practice",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "question",
+        "id": "l02s03x005",
+        "name": "Practice question",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "role": "question",
+        "question": {
+         "type": "choose-one",
+         "prompt": "What do you do?",
+         "choices": [
+          {
+           "id": "l02s03q002",
+           "text": "Remind her of the target, and ask her to speed up.",
+           "feedback": "The number improves, but the care that makes assessments fair is lost. The team learns that access work doesn’t count."
+          },
+          {
+           "id": "l02s03q003",
+           "text": "Quietly excuse her from the target this month.",
+           "feedback": "It’s kind, but it treats access work as an exception rather than part of the job, and the measure that hid it stays the same."
+          },
+          {
+           "id": "l02s03q004",
+           "text": "Recognize the access work openly, and propose adding it to how the unit measures quality, alongside the count.",
+           "fits": true,
+           "feedback": "Clear expectations stay, but now they reward the work that makes assessments fair."
+          }
+         ]
+        }
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Your unit is measured on how many applications are processed each month. One colleague’s numbers are lower, and you learn why: she spends extra time arranging interpreters and accessible formats so people can complete the process fully.\n\nWhat do you do?\n\nRemind her of the target, and ask her to speed up.\n\nQuietly excuse her from the target this month.\n\nRecognize the access work openly, and propose adding it to how the unit measures quality, alongside the count."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 17,
+      "title": "How each choice lands",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open a choice to see what it does for staff and for the people you serve."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l02s04b005",
+        "name": "Open The first choice",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The first choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s04p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s04b008",
+        "name": "Open The second choice",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The second choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s04p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s04b011",
+        "name": "Open The third choice",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The third choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s04p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s04p003",
+        "name": "The first choice",
+        "kind": "panel",
+        "heading": "The first choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Remind her of the target, and ask her to speed up."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: The care in the job goes unseen and unrewarded."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: People who need interpreters or accessible formats are rushed or left out."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l02s04p006",
+        "name": "The second choice",
+        "kind": "panel",
+        "heading": "The second choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Quietly excuse her from the target this month."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: She’s protected, while everyone else still feels the pressure."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: Her cases benefit; nothing changes for anyone else."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l02s04p009",
+        "name": "The third choice",
+        "kind": "panel",
+        "heading": "The third choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Recognize the access work openly, and propose adding it to how the unit measures quality, alongside the count."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: Care becomes visible and valued across the team."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: Access becomes the standard, not one person’s extra effort."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Open a choice to see what it does for staff and for the people you serve."
+      }
+     },
+     {
+      "id": "l02s05sl",
+      "number": 18,
+      "title": "A stronger response",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Count the access work too"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s05x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople18",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: So what should that supervisor actually do? Telling her to speed up feels wrong, but simply excusing her from the target does not feel quite right either.\n\nHost: Recognize the access work openly, and propose adding it to how the unit measures quality, alongside the count. Clear expectations stay, but now they reward the work that makes the process fair. Access becomes the standard for everyone, rather than one person’s extra effort.",
+       "media": "audl02s05",
+       "captions": "capl02s05"
+      }
+     },
+     {
+      "id": "l02s06sl",
+      "number": 19,
+      "title": "What to do",
+      "design": "two-halves",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x002",
+        "name": "Field 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x003",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x004",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 262,
+         "w": 568,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Balance speed with quality",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 262,
+         "w": 568,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Pair the measures with purpose",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l02s06b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s06p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s06p009",
+        "name": "What to do (1 of 2)",
+        "kind": "panel",
+        "heading": "What to do (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s06x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "To harness transactional clarity for equity, access and inclusion without reducing equity to hollow box-checking:"
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Audit every KPI for equity side effects. Ask of every performance metric: “Does hitting this number encourage staff to rush past clients with language, disability, or complex access needs?” Balance speed metrics with quality and equity-outcome metrics."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Include inclusive behaviors in supervisory evaluations. Make equitable people management, accessibility compliance, and psychological safety formal components of manager performance reviews—not optional extras."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s06b011",
+          "name": "Next page",
+          "box": {
+           "x": 870,
+           "y": 612,
+           "w": 362,
+           "h": 68
+          },
+          "label": "What to do, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s06p007"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s06p007",
+        "name": "What to do (2 of 2)",
+        "kind": "panel",
+        "heading": "What to do (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s06x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Pair transactional accountability with transformational purpose. Use clear metrics to guarantee baseline fairness and execution, while grounding the team in why those standards matter to human dignity and community trust."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: That feels like the real lesson of the style: keep the clarity, but measure the right things. What else does the page recommend for leaders who rely on measures?\n\nHost: Look at every measure and ask whether hitting it encourages people to rush past someone with language, disability or complex needs, and balance speed with quality. Include fair people management and accessibility in how supervisors themselves are evaluated. And pair the measures with purpose, so the team understands why the standards matter to people’s dignity and to public trust.",
+       "media": "audl02s06",
+       "captions": "capl02s06"
+      }
+     },
+     {
+      "id": "l02s07sl",
+      "number": 20,
+      "title": "A question to carry with you",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s07x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s07x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "What important work on your team doesn’t show up in any measure?"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s07x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto11",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "94% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Host: Here is a question to carry with you. What important work on your team does not show up in any measure, and who is doing it? Thank you for listening.",
+       "media": "audl02s07",
+       "captions": "capl02s07"
+      }
+     },
+     {
+      "id": "l02s08sl",
+      "number": 21,
+      "title": "Try this week",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s08x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s08x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "This week, I’ll name one piece of unmeasured work out loud, and thank the person who does it."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s08x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto02",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "57% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "This week, I’ll name one piece of unmeasured work out loud, and thank the person who does it."
+      }
+     },
+     {
+      "id": "l02s09sl",
+      "number": 22,
+      "title": "You’ve reached the end",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s09x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "button",
+        "id": "l02s09b002",
+        "name": "Open Resources",
+        "box": {
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Resources",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l02s10sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s09b003",
+        "name": "Open Return to the first slide",
+        "box": {
+         "x": 80,
+         "y": 428,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Return to the first slide",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l01s01sl"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You’ve reached the end. Open the Resources, or start again."
+      }
+     },
+     {
+      "id": "l02s10sl",
+      "number": 23,
+      "title": "Resources",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s10x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 1184,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "DHS Equity Analysis Toolkit",
+            "href": "/learn/equity-toolkit",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Work through who a decision affects and how."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l02s10x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 288,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Transactional leadership: the full page",
+            "href": "/learn/leadership/styles/transactional",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Everything in this course on one page."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x005",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x006",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 416,
+         "w": 704,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Leadership styles guide",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "All 16 styles, to keep."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l02s10b007",
+        "name": "Leadership styles guide: Word",
+        "box": {
+         "x": 740,
+         "y": 458,
+         "w": 220,
+         "h": 68
+        },
+        "label": "Word",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidewordfile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s10b008",
+        "name": "Leadership styles guide: PDF",
+        "box": {
+         "x": 980,
+         "y": 458,
+         "w": 220,
+         "h": 68
+        },
+        "label": "PDF",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidepdffile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l02s10x009",
+        "name": "Resource 4",
+        "box": {
+         "x": 80,
+         "y": 592,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Bureaucratic or procedural leadership",
+            "href": "/learn/leadership/styles/procedural",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Often compared with this style."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nTransactional leadership: the full page. Everything in this course on one page.\n\nLeadership styles guide. All 16 styles, to keep.\n\nBureaucratic or procedural leadership. Often compared with this style."
+      }
+     }
+    ]
+   }
+  ],
+  "downloads": [
+   {
+    "id": "guidewordfile",
+    "title": "Leadership styles guide",
+    "media": "guidewordfiledoc"
+   },
+   {
+    "id": "guidepdffile",
+    "title": "Leadership styles guide",
+    "media": "guidepdffiledoc"
+   }
+  ],
+  "media": [
+   {
+    "id": "picphoto10b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-10-b.webp",
+    "type": "image/webp",
+    "bytes": 199232,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues talk over coffee by a library window."
+   },
+   {
+    "id": "picphoto12b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-12-b.webp",
+    "type": "image/webp",
+    "bytes": 175806,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A staff member talks with two people on a sofa in their living room."
+   },
+   {
+    "id": "picpeople25",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/lebanese.webp",
+    "type": "image/webp",
+    "bytes": 610056,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One colleague explains a point while another listens."
+   },
+   {
+    "id": "picphoto04",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-04-2560.webp",
+    "type": "image/webp",
+    "bytes": 109284,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues write a list together at a table."
+   },
+   {
+    "id": "picphoto05b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-05-b.webp",
+    "type": "image/webp",
+    "bytes": 222764,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues sort cards into groups on a big table."
+   },
+   {
+    "id": "picpeople08",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/bosnian.webp",
+    "type": "image/webp",
+    "bytes": 626238,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person explains while another listens and takes notes."
+   },
+   {
+    "id": "picpeople13",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/liberian.webp",
+    "type": "image/webp",
+    "bytes": 560354,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues talk by an elevator, one with a folder."
+   },
+   {
+    "id": "picpeople18",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/kenyan.webp",
+    "type": "image/webp",
+    "bytes": 684820,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person hands another a card across a desk."
+   },
+   {
+    "id": "picphoto11",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-11-2560.webp",
+    "type": "image/webp",
+    "bytes": 304576,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues review a printed chart at a table."
+   },
+   {
+    "id": "picphoto02",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-02-2560.webp",
+    "type": "image/webp",
+    "bytes": 201844,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues work through a document together."
+   },
+   {
+    "id": "audl01s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transactional/slides/part-01.mp3",
+    "type": "audio/mpeg",
+    "bytes": 209952,
+    "seconds": 17.496
+   },
+   {
+    "id": "capl01s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.36,
+      "end": 3.22,
+      "text": "Picture a unit that is measured on how many applications"
+     },
+     {
+      "start": 3.22,
+      "end": 7.3,
+      "text": "it processes each month. One colleague's numbers are noticeably lower"
+     },
+     {
+      "start": 7.3,
+      "end": 10.56,
+      "text": "than everyone else's. When her supervisor looks closer, she learns"
+     },
+     {
+      "start": 10.56,
+      "end": 14.38,
+      "text": "why. This colleague spends extra time arranging interpreters and accessible"
+     },
+     {
+      "start": 14.38,
+      "end": 17.08,
+      "text": "formats, so people can complete the process fully."
+     }
+    ]
+   },
+   {
+    "id": "audl01s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transactional/slides/part-02.mp3",
+    "type": "audio/mpeg",
+    "bytes": 345600,
+    "seconds": 28.8
+   },
+   {
+    "id": "capl01s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.37,
+      "end": 2.87,
+      "text": "So the measure says she is behind, and the reality"
+     },
+     {
+      "start": 2.87,
+      "end": 5.21,
+      "text": "says she may be doing some of the most important"
+     },
+     {
+      "start": 5.21,
+      "end": 7.91,
+      "text": "work on the team. That tension seems to sit right"
+     },
+     {
+      "start": 7.91,
+      "end": 9.09,
+      "text": "at the center of today's style."
+     },
+     {
+      "start": 9.7,
+      "end": 14.44,
+      "text": "It does. Transactional leadership is built on clear exchange. The"
+     },
+     {
+      "start": 14.44,
+      "end": 18.06,
+      "text": "leader sets clear goals and measurable standards, recognizes people when"
+     },
+     {
+      "start": 18.06,
+      "end": 20.32,
+      "text": "they meet them, and steps in promptly when work falls"
+     },
+     {
+      "start": 20.32,
+      "end": 23.02,
+      "text": "short. It does not try to reshape the culture or"
+     },
+     {
+      "start": 23.02,
+      "end": 26.66,
+      "text": "inspire deep change. It makes the existing system run reliably,"
+     },
+     {
+      "start": 27.26,
+      "end": 28.36,
+      "text": "predictably and fairly."
+     }
+    ]
+   },
+   {
+    "id": "audl01s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transactional/slides/part-03.mp3",
+    "type": "audio/mpeg",
+    "bytes": 320832,
+    "seconds": 26.736
+   },
+   {
+    "id": "capl01s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.415,
+      "end": 2.455,
+      "text": "That sounds a little dry when you say it out"
+     },
+     {
+      "start": 2.455,
+      "end": 5.535,
+      "text": "loud. But I suspect many people actually appreciate knowing exactly"
+     },
+     {
+      "start": 5.535,
+      "end": 7.155,
+      "text": "where they stand with their supervisor."
+     },
+     {
+      "start": 7.985,
+      "end": 11.465,
+      "text": "Many do. Researchers describe two parts to it. One is"
+     },
+     {
+      "start": 11.465,
+      "end": 14.545,
+      "text": "contingent reward: being clear about what is expected and reliably"
+     },
+     {
+      "start": 14.545,
+      "end": 17.525,
+      "text": "recognizing people when they deliver it. The other is management"
+     },
+     {
+      "start": 17.525,
+      "end": 21.165,
+      "text": "by exception: watching performance against standards and stepping in when"
+     },
+     {
+      "start": 21.165,
+      "end": 24.445,
+      "text": "something slips. When the measures are fair and visible, people"
+     },
+     {
+      "start": 24.445,
+      "end": 26.305,
+      "text": "know exactly what success looks like."
+     }
+    ]
+   },
+   {
+    "id": "audl01s06",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transactional/slides/part-04.mp3",
+    "type": "audio/mpeg",
+    "bytes": 341280,
+    "seconds": 28.44
+   },
+   {
+    "id": "capl01s06",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.425,
+      "end": 3.045,
+      "text": "Give me a picture of a transactional leader on a"
+     },
+     {
+      "start": 3.045,
+      "end": 5.785,
+      "text": "typical week. What would I see in their meetings and"
+     },
+     {
+      "start": 5.785,
+      "end": 6.245,
+      "text": "in their feedback?"
+     },
+     {
+      "start": 7.115,
+      "end": 11.135,
+      "text": "Clear targets for each role, such as turnaround times, accuracy"
+     },
+     {
+      "start": 11.135,
+      "end": 15.015,
+      "text": "rates or project milestones. Prompt recognition for people who meet"
+     },
+     {
+      "start": 15.015,
+      "end": 18.675,
+      "text": "them. Quick, specific feedback when something misses the standard, based"
+     },
+     {
+      "start": 18.675,
+      "end": 22.375,
+      "text": "on the written expectation rather than personal criticism. Meetings that"
+     },
+     {
+      "start": 22.375,
+      "end": 25.815,
+      "text": "focus on deliverables and deadlines. And a preference for proven"
+     },
+     {
+      "start": 25.815,
+      "end": 27.755,
+      "text": "procedures over untested experiments."
+     }
+    ]
+   },
+   {
+    "id": "audl01s08",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transactional/slides/part-05.mp3",
+    "type": "audio/mpeg",
+    "bytes": 343008,
+    "seconds": 28.584
+   },
+   {
+    "id": "capl01s08",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.655,
+      "end": 3.995,
+      "text": "Where does this approach genuinely shine? I imagine there are"
+     },
+     {
+      "start": 3.995,
+      "end": 6.215,
+      "text": "kinds of work where it is not just useful but"
+     },
+     {
+      "start": 6.215,
+      "end": 6.535,
+      "text": "necessary."
+     },
+     {
+      "start": 7.605,
+      "end": 13.025,
+      "text": "High volume, regulated, deadline driven work: processing benefits, payroll, technical"
+     },
+     {
+      "start": 13.025,
+      "end": 16.905,
+      "text": "help desks, grant compliance. People need clear standards and consistent"
+     },
+     {
+      "start": 16.905,
+      "end": 20.605,
+      "text": "accountability there. And the page makes a striking point: even"
+     },
+     {
+      "start": 20.605,
+      "end": 24.045,
+      "text": "the most inspiring strategy will collapse without this discipline underneath"
+     },
+     {
+      "start": 24.045,
+      "end": 28.245,
+      "text": "it, meaning clear milestones, named owners and consistent follow-through."
+     }
+    ]
+   },
+   {
+    "id": "audl01s09",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transactional/slides/part-06.mp3",
+    "type": "audio/mpeg",
+    "bytes": 276480,
+    "seconds": 23.04
+   },
+   {
+    "id": "capl01s09",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.305,
+      "end": 3.105,
+      "text": "And yet there is a ceiling, isn't there? What can"
+     },
+     {
+      "start": 3.105,
+      "end": 5.385,
+      "text": "this style not do, no matter how well it is"
+     },
+     {
+      "start": 5.385,
+      "end": 5.605,
+      "text": "run?"
+     },
+     {
+      "start": 6.275,
+      "end": 10.155,
+      "text": "The page puts it simply: it buys compliance, not commitment."
+     },
+     {
+      "start": 10.915,
+      "end": 13.775,
+      "text": "People rarely go above and beyond, challenge broken systems or"
+     },
+     {
+      "start": 13.775,
+      "end": 16.555,
+      "text": "help across teams if those things are not rewarded. And"
+     },
+     {
+      "start": 16.555,
+      "end": 19.335,
+      "text": "in public service, where pay scales and budgets limit rewards,"
+     },
+     {
+      "start": 19.995,
+      "end": 22.155,
+      "text": "a leader who relies only on incentives runs out of"
+     },
+     {
+      "start": 22.155,
+      "end": 22.595,
+      "text": "levers quickly."
+     }
+    ]
+   },
+   {
+    "id": "audl01s10",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transactional/slides/part-07.mp3",
+    "type": "audio/mpeg",
+    "bytes": 298368,
+    "seconds": 24.864
+   },
+   {
+    "id": "capl01s10",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.425,
+      "end": 3.325,
+      "text": "There is a famous idea about measures that seems to"
+     },
+     {
+      "start": 3.325,
+      "end": 6.185,
+      "text": "apply here. Can you explain it in plain terms for"
+     },
+     {
+      "start": 6.185,
+      "end": 7.445,
+      "text": "listeners who have not heard of it?"
+     },
+     {
+      "start": 7.915,
+      "end": 11.575,
+      "text": "It is often called Goodhart's law: when a measure becomes"
+     },
+     {
+      "start": 11.575,
+      "end": 13.995,
+      "text": "a target, it stops being a good measure. If a"
+     },
+     {
+      "start": 13.995,
+      "end": 17.055,
+      "text": "unit is judged only on how fast cases close, people"
+     },
+     {
+      "start": 17.055,
+      "end": 20.255,
+      "text": "may rush complex situations or avoid hard cases to protect"
+     },
+     {
+      "start": 20.255,
+      "end": 23.475,
+      "text": "their numbers. The dashboard turns green while the outcomes for"
+     },
+     {
+      "start": 23.475,
+      "end": 24.435,
+      "text": "real people get worse."
+     }
+    ]
+   },
+   {
+    "id": "audl01s11",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transactional/slides/part-08.mp3",
+    "type": "audio/mpeg",
+    "bytes": 372096,
+    "seconds": 31.008
+   },
+   {
+    "id": "capl01s11",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.405,
+      "end": 4.425,
+      "text": "Which brings us back to the colleague arranging interpreters. How"
+     },
+     {
+      "start": 4.425,
+      "end": 8.285,
+      "text": "does the page describe transactional leadership's effect on fair service"
+     },
+     {
+      "start": 8.285,
+      "end": 8.965,
+      "text": "and on staff?"
+     },
+     {
+      "start": 9.655,
+      "end": 14.095,
+      "text": "As double-edged, and surprisingly important. On the helpful side, it"
+     },
+     {
+      "start": 14.095,
+      "end": 17.535,
+      "text": "can turn equity from good intentions into real accountability, by"
+     },
+     {
+      "start": 17.535,
+      "end": 21.335,
+      "text": "building things like timely accommodations or accessible documents into how"
+     },
+     {
+      "start": 21.335,
+      "end": 25.295,
+      "text": "performance is measured. And clear, written criteria protect people from"
+     },
+     {
+      "start": 25.295,
+      "end": 27.975,
+      "text": "vague judgments, such as someone just not feeling like leadership"
+     },
+     {
+      "start": 27.975,
+      "end": 30.675,
+      "text": "material, which is exactly where bias tends to hide."
+     }
+    ]
+   },
+   {
+    "id": "audl01s12",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transactional/slides/part-09.mp3",
+    "type": "audio/mpeg",
+    "bytes": 352224,
+    "seconds": 29.352
+   },
+   {
+    "id": "capl01s12",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.315,
+      "end": 2.915,
+      "text": "And on the harmful side, I suspect the opening story"
+     },
+     {
+      "start": 2.915,
+      "end": 5.975,
+      "text": "is the clearest example we could ask for. Measures that"
+     },
+     {
+      "start": 5.975,
+      "end": 8.375,
+      "text": "quietly punish the people doing the most careful work."
+     },
+     {
+      "start": 8.925,
+      "end": 12.565,
+      "text": "Exactly. If a worker is measured only on calls closed"
+     },
+     {
+      "start": 12.565,
+      "end": 15.585,
+      "text": "per hour, spending extra time with someone who uses an"
+     },
+     {
+      "start": 15.585,
+      "end": 18.845,
+      "text": "interpreter or has a cognitive disability makes her numbers look"
+     },
+     {
+      "start": 18.845,
+      "end": 22.885,
+      "text": "worse. Poorly designed measures can reward unequal service. They can"
+     },
+     {
+      "start": 22.885,
+      "end": 26.445,
+      "text": "also miss invisible work entirely, such as mentoring newer colleagues"
+     },
+     {
+      "start": 26.445,
+      "end": 28.885,
+      "text": "or working around tools that are not accessible."
+     }
+    ]
+   },
+   {
+    "id": "audl02s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transactional/slides/part-10.mp3",
+    "type": "audio/mpeg",
+    "bytes": 333216,
+    "seconds": 27.768
+   },
+   {
+    "id": "capl02s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.445,
+      "end": 4.445,
+      "text": "So what should that supervisor actually do? Telling her to"
+     },
+     {
+      "start": 4.445,
+      "end": 7.705,
+      "text": "speed up feels wrong, but simply excusing her from the"
+     },
+     {
+      "start": 7.705,
+      "end": 9.545,
+      "text": "target does not feel quite right either."
+     },
+     {
+      "start": 10.935,
+      "end": 14.495,
+      "text": "Recognize the access work openly, and propose adding it to"
+     },
+     {
+      "start": 14.495,
+      "end": 18.615,
+      "text": "how the unit measures quality, alongside the count. Clear expectations"
+     },
+     {
+      "start": 18.615,
+      "end": 21.755,
+      "text": "stay, but now they reward the work that makes the"
+     },
+     {
+      "start": 21.755,
+      "end": 26.095,
+      "text": "process fair. Access becomes the standard for everyone, rather than"
+     },
+     {
+      "start": 26.095,
+      "end": 27.355,
+      "text": "one person's extra effort."
+     }
+    ]
+   },
+   {
+    "id": "audl02s06",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transactional/slides/part-11.mp3",
+    "type": "audio/mpeg",
+    "bytes": 375840,
+    "seconds": 31.32
+   },
+   {
+    "id": "capl02s06",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.395,
+      "end": 3.435,
+      "text": "That feels like the real lesson of the style: keep"
+     },
+     {
+      "start": 3.435,
+      "end": 6.315,
+      "text": "the clarity, but measure the right things. What else does"
+     },
+     {
+      "start": 6.315,
+      "end": 8.555,
+      "text": "the page recommend for leaders who rely on measures?"
+     },
+     {
+      "start": 9.405,
+      "end": 12.925,
+      "text": "Look at every measure and ask whether hitting it encourages"
+     },
+     {
+      "start": 12.925,
+      "end": 16.925,
+      "text": "people to rush past someone with language, disability or complex"
+     },
+     {
+      "start": 16.925,
+      "end": 21.085,
+      "text": "needs, and balance speed with quality. Include fair people management"
+     },
+     {
+      "start": 21.085,
+      "end": 24.985,
+      "text": "and accessibility in how supervisors themselves are evaluated. And pair"
+     },
+     {
+      "start": 24.985,
+      "end": 28.065,
+      "text": "the measures with purpose, so the team understands why the"
+     },
+     {
+      "start": 28.065,
+      "end": 30.865,
+      "text": "standards matter to people's dignity and to public trust."
+     }
+    ]
+   },
+   {
+    "id": "audl02s07",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transactional/slides/part-12.mp3",
+    "type": "audio/mpeg",
+    "bytes": 106272,
+    "seconds": 8.856
+   },
+   {
+    "id": "capl02s07",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.415,
+      "end": 3.375,
+      "text": "Here is a question to carry with you. What important"
+     },
+     {
+      "start": 3.375,
+      "end": 5.435,
+      "text": "work on your team does not show up in any"
+     },
+     {
+      "start": 5.435,
+      "end": 8.235,
+      "text": "measure, and who is doing it? Thank you for listening."
+     }
+    ]
+   },
+   {
+    "id": "guidewordfiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.docx",
+    "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "bytes": 84422,
+    "title": "Leadership styles guide"
+   },
+   {
+    "id": "guidepdffiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.pdf",
+    "type": "application/pdf",
+    "bytes": 568146,
+    "title": "Leadership styles guide"
+   }
+  ]
+ }
+}

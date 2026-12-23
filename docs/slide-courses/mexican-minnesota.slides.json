@@ -9,7 +9,7 @@
   "minutes": 30,
   "language": "en",
   "cover": {
-   "media": "picphoto08b",
+   "media": "picpeople05",
    "alt": "Two people at work together."
   },
   "look": "dhs-1",
@@ -38,10 +38,10 @@
          "w": 1280,
          "h": 440
         },
-        "media": "picphoto08b",
+        "media": "picpeople05",
         "fit": "fill",
         "role": "picture",
-        "focus": "50% 8%",
+        "focus": "50% 0%",
         "alt": "Two people at work together."
        },
        {
@@ -1117,11 +1117,11 @@
          "w": 1280,
          "h": 468
         },
-        "media": "picphoto06b",
+        "media": "picpeople13",
         "fit": "fill",
         "role": "picture",
         "focus": "50% 0%",
-        "alt": "Three people at work together."
+        "alt": "Two people at work together."
        },
        {
         "kind": "text",
@@ -1604,11 +1604,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto14b",
+        "media": "picpeople23",
         "fit": "fill",
         "role": "picture",
-        "focus": "98% 50%",
-        "alt": "Three people at work together."
+        "focus": "59% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -2367,10 +2367,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople10",
+        "media": "picphoto02",
         "fit": "fill",
         "role": "picture",
-        "focus": "40% 50%",
+        "focus": "57% 50%",
         "alt": "Two people at work together."
        }
       ],
@@ -2758,10 +2758,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople20",
+        "media": "picphoto03b",
         "fit": "fill",
         "role": "picture",
-        "focus": "20% 50%",
+        "focus": "0% 50%",
         "alt": "Two people at work together."
        }
       ],
@@ -3078,10 +3078,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople25",
+        "media": "picphoto06c",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
+        "focus": "8% 50%",
         "alt": "A person at work."
        },
        {
@@ -4366,10 +4366,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto08b",
+        "media": "picpeople16",
         "fit": "fill",
         "role": "picture",
-        "focus": "5% 50%",
+        "focus": "49% 50%",
         "alt": "Two people at work together."
        }
       ],
@@ -4766,10 +4766,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto12b",
+        "media": "picpeople21",
         "fit": "fill",
         "role": "picture",
-        "focus": "68% 50%",
+        "focus": "41% 50%",
         "alt": "Two people at work together."
        }
       ],
@@ -6045,7 +6045,7 @@
          "w": 1280,
          "h": 468
         },
-        "media": "picpeople14",
+        "media": "picpeople10",
         "fit": "fill",
         "role": "picture",
         "focus": "50% 0%",
@@ -6557,11 +6557,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople13",
+        "media": "picphoto05",
         "fit": "fill",
         "role": "picture",
-        "focus": "63% 50%",
-        "alt": "Two people at work together."
+        "focus": "0% 50%",
+        "alt": "Three people at work together."
        }
       ],
       "panels": [
@@ -6750,11 +6750,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople18",
+        "media": "picphoto01b",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -6850,10 +6850,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople23",
+        "media": "picphoto05c",
         "fit": "fill",
         "role": "picture",
-        "focus": "59% 50%",
+        "focus": "100% 50%",
         "alt": "Two people at work together."
        },
        {
@@ -8609,10 +8609,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto08",
+        "media": "picpeople04",
         "fit": "fill",
         "role": "picture",
-        "focus": "100% 50%",
+        "focus": "99% 50%",
         "alt": "Two people at work together."
        },
        {
@@ -8963,11 +8963,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto03b",
+        "media": "picpeople09",
         "fit": "fill",
         "role": "picture",
         "focus": "0% 50%",
-        "alt": "Two people at work together."
+        "alt": "A person at work."
        }
       ],
       "panels": [
@@ -9633,14 +9633,14 @@
   ],
   "media": [
    {
-    "id": "picphoto08b",
+    "id": "picpeople05",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-08-b.webp",
+    "src": "/equity-toolkit-player/people/mexican.webp",
     "type": "image/webp",
-    "bytes": 153050,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two colleagues go over a one-page draft at a desk."
+    "bytes": 765454,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues plan over a calendar."
    },
    {
     "id": "picphoto07b",
@@ -9653,86 +9653,6 @@
     "alt": "Two people talk while they wait at a bus stop in winter."
    },
    {
-    "id": "picphoto06b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-06-b.webp",
-    "type": "image/webp",
-    "bytes": 179800,
-    "width": 2560,
-    "height": 1440,
-    "alt": "An older woman talks with two people in a community room in the evening."
-   },
-   {
-    "id": "picphoto14b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
-    "type": "image/webp",
-    "bytes": 198474,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Three colleagues laugh together as they leave a building in the snow."
-   },
-   {
-    "id": "picpeople10",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/puerto-rican.webp",
-    "type": "image/webp",
-    "bytes": 660284,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people read a folder together."
-   },
-   {
-    "id": "picpeople08",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/bosnian.webp",
-    "type": "image/webp",
-    "bytes": 626238,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person explains while another listens and takes notes."
-   },
-   {
-    "id": "picpeople20",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/latino.webp",
-    "type": "image/webp",
-    "bytes": 724540,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three people read a leaflet together."
-   },
-   {
-    "id": "picpeople25",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/lebanese.webp",
-    "type": "image/webp",
-    "bytes": 610056,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One colleague explains a point while another listens."
-   },
-   {
-    "id": "picphoto12b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-12-b.webp",
-    "type": "image/webp",
-    "bytes": 175806,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A staff member talks with two people on a sofa in their living room."
-   },
-   {
-    "id": "picpeople14",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/somali.webp",
-    "type": "image/webp",
-    "bytes": 595674,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues work through a page together."
-   },
-   {
     "id": "picpeople13",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/liberian.webp",
@@ -9741,16 +9661,6 @@
     "width": 3840,
     "height": 2160,
     "alt": "Two colleagues talk by an elevator, one with a folder."
-   },
-   {
-    "id": "picpeople18",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/kenyan.webp",
-    "type": "image/webp",
-    "bytes": 684820,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person hands another a card across a desk."
    },
    {
     "id": "picpeople23",
@@ -9763,14 +9673,24 @@
     "alt": "Two people read a leaflet together beside a rack of leaflets."
    },
    {
-    "id": "picphoto08",
+    "id": "picphoto02",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-08-2560.webp",
+    "src": "/equity-toolkit-player/photos/lesson-02-2560.webp",
     "type": "image/webp",
-    "bytes": 171860,
+    "bytes": 201844,
     "width": 2560,
     "height": 1707,
-    "alt": "Three colleagues talk at a table with a laptop and notebooks."
+    "alt": "Two colleagues work through a document together."
+   },
+   {
+    "id": "picpeople08",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/bosnian.webp",
+    "type": "image/webp",
+    "bytes": 626238,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person explains while another listens and takes notes."
    },
    {
     "id": "picphoto03b",
@@ -9781,6 +9701,106 @@
     "width": 2560,
     "height": 1440,
     "alt": "A call-taker with a headset explains the work to a colleague at a desk."
+   },
+   {
+    "id": "picphoto06c",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-06-c.webp",
+    "type": "image/webp",
+    "bytes": 146136,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A man makes a point with both hands while two people listen at an evening meeting."
+   },
+   {
+    "id": "picphoto12b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-12-b.webp",
+    "type": "image/webp",
+    "bytes": 175806,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A staff member talks with two people on a sofa in their living room."
+   },
+   {
+    "id": "picpeople16",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/chinese.webp",
+    "type": "image/webp",
+    "bytes": 526402,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people read a page together."
+   },
+   {
+    "id": "picpeople21",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/alaska-native.webp",
+    "type": "image/webp",
+    "bytes": 498472,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues go over a planning calendar together."
+   },
+   {
+    "id": "picpeople10",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/puerto-rican.webp",
+    "type": "image/webp",
+    "bytes": 660284,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people read a folder together."
+   },
+   {
+    "id": "picphoto05",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-05-2560.webp",
+    "type": "image/webp",
+    "bytes": 202666,
+    "width": 2560,
+    "height": 1707,
+    "alt": "A presenter points to bar charts on a screen while two colleagues take notes."
+   },
+   {
+    "id": "picphoto01b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-01-b.webp",
+    "type": "image/webp",
+    "bytes": 265448,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two people talk at a table while a form on a clipboard lies pushed aside."
+   },
+   {
+    "id": "picphoto05c",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-05-c.webp",
+    "type": "image/webp",
+    "bytes": 219444,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A man listens to a young woman who has a tablet in front of her."
+   },
+   {
+    "id": "picpeople04",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/tribal-nations.webp",
+    "type": "image/webp",
+    "bytes": 424860,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Three colleagues talk at a table with a laptop."
+   },
+   {
+    "id": "picpeople09",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/nigerian.webp",
+    "type": "image/webp",
+    "bytes": 709330,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues compare documents at a desk."
    },
    {
     "id": "audl01s01",

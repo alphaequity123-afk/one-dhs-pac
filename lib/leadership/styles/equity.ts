@@ -11,9 +11,9 @@ export const EQUITY_ZONES: EquityZone[] = [
   { id: "advances", label: "Most directly advances equity", note: "Changes systems and daily experience.", styles: ["transformative", "inclusive"] },
 ];
 
-/** One video course per style, numbered in the order of the scale. The course pages come from the program application. */
+/** One slide course per style, with its recorded conversation (owner, 2026-12-23: sound only, in place of the video
+ * courses). The video courses' records and files are kept; the applications no longer lead to them from here. */
 const COURSE_ORDER = EQUITY_ZONES.flatMap(zone => zone.styles);
 export function styleCourseHref(slug: string) {
-  const position = COURSE_ORDER.indexOf(slug);
-  return position < 0 ? null : `/courses/ls-${String(position + 1).padStart(2, "0")}-${slug}`;
+  return COURSE_ORDER.includes(slug) ? `/learn/slides/leadership-${slug}` : null;
 }

@@ -1,0 +1,3951 @@
+{
+ "format": "slide-course",
+ "version": 1,
+ "course": {
+  "id": "styletransform1",
+  "slug": "leadership-transformational",
+  "title": "Transformational leadership",
+  "summary": "Connecting daily work to a shared purpose while developing the people who carry it.",
+  "minutes": 15,
+  "language": "en",
+  "cover": {
+   "media": "picphoto06",
+   "alt": "Two people smile and talk in a community kitchen."
+  },
+  "look": "dhs-1",
+  "resume": "offer",
+  "nextNumber": 22,
+  "values": [],
+  "sections": [
+   {
+    "id": "lesson01sec",
+    "title": "Listen and look",
+    "slides": [
+     {
+      "id": "l01s01sl",
+      "number": 1,
+      "title": "Transformational leadership",
+      "design": "title",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "picture",
+        "id": "l01s01x001",
+        "name": "Cover picture",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 440
+        },
+        "media": "picphoto06",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 7%",
+        "alt": "Two people smile and talk in a community kitchen."
+       },
+       {
+        "kind": "title",
+        "id": "l01s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 460,
+         "w": 1120,
+         "h": 146
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s01x003",
+        "name": "Course line",
+        "box": {
+         "x": 80,
+         "y": 616,
+         "w": 1120,
+         "h": 88
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Connecting daily work to a shared purpose while developing the people who carry it."
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Connecting daily work to a shared purpose while developing the people who carry it.\n\nTransformational leadership is one of the most studied and effective approaches. This page also names the blind spot it shares with good intentions: a vision that does not look at who is left out."
+      }
+     },
+     {
+      "id": "l01s02sl",
+      "number": 2,
+      "title": "What it means for staff",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Staff grow and find meaning in the work; without limits on pace, the same staff can wear out from constant change."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 48,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s02b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s02p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s02x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto11b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s02p004",
+        "name": "What it means for staff",
+        "kind": "panel",
+        "heading": "What it means for staff",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s02x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "At a glance",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Connecting daily work to a shared purpose while developing the people who carry it."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Why it matters",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Transformational leadership is one of the most studied and effective approaches. This page also names the blind spot it shares with good intentions: a vision that does not look at who is left out."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Staff grow and find meaning in the work; without limits on pace, the same staff can wear out from constant change."
+      }
+     },
+     {
+      "id": "l01s03sl",
+      "number": 3,
+      "title": "Another change is coming",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s03x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 328
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Two of the most committed people seem exhausted",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Host: Picture a team that has taken up a new trauma informed approach to working with the public, with real enthusiasm. People are proud of the change. Now another big change is coming, and two of the most committed people on the team seem exhausted.",
+       "media": "audl01s03",
+       "captions": "capl01s03"
+      }
+     },
+     {
+      "id": "l01s04sl",
+      "number": 4,
+      "title": "Purpose, and the people who carry it",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Daily work connects to a shared purpose"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s04b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s04p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s04x013",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto01b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s04p009",
+        "name": "Purpose, and the people who carry it (1 of 3)",
+        "kind": "panel",
+        "heading": "Purpose, and the people who carry it (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Transformational leadership—formalized by James MacGregor Burns and Bernard Bass—focuses on elevating both the organization and its people to a higher level of purpose, capability, and performance. While often grouped alongside charismatic leadership, transformational leadership is far more disciplined and sustainable. Charismatic leadership centers on the leader; transformational leadership centers on the shared mission and the growth of the people carrying it out."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s04b011",
+          "name": "Next page",
+          "box": {
+           "x": 508,
+           "y": 612,
+           "w": 724,
+           "h": 68
+          },
+          "label": "Purpose, and the people who carry it, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s04p006"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s04p006",
+        "name": "Purpose, and the people who carry it (2 of 3)",
+        "kind": "panel",
+        "heading": "Purpose, and the people who carry it (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Research defines transformational leadership through four core behavioral pillars (often called the “Four I’s”): (1) Idealized Influence (Modeling)—the leader earns deep trust by living the organization’s values consistently, especially when doing so is inconvenient; (2) Inspirational Motivation (Purpose)—the leader connects daily, sometimes tedious operational work to a clear, meaningful future state; (3) Intellectual Stimulation (Innovation)—the leader actively encourages staff to question outdated assumptions, challenge inefficient legacy processes, and test better approaches without fear of blame; and (4) Individualized Consideration (Development)—the leader treats each employee as a distinct individual, mentoring, coaching, and tailoring stretch opportunities to their unique strengths and career aspirations."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s04b008",
+          "name": "Next page",
+          "box": {
+           "x": 508,
+           "y": 612,
+           "w": 724,
+           "h": 68
+          },
+          "label": "Purpose, and the people who carry it, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s04p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s04p004",
+        "name": "Purpose, and the people who carry it (3 of 3)",
+        "kind": "panel",
+        "heading": "Purpose, and the people who carry it (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Power in transformational leadership is generative and developmental. Rather than hoarding authority or creating dependence on their own persona, the transformational leader builds institutional capacity—deliberately developing other leaders so the organization grows stronger, more resilient, and more capable over time."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: That is a good problem and a hard problem at the same time. The team clearly believes in the work. So what does the page mean by transformational leadership?\n\nHost: Transformational leadership connects daily work to a shared purpose, while developing the people who carry it out. Researchers describe four parts. Living the values consistently. Linking routine work to a meaningful future. Encouraging people to question old assumptions without fear of blame. And treating each person as an individual, with coaching and stretch opportunities that fit them.",
+       "media": "audl01s04",
+       "captions": "capl01s04"
+      }
+     },
+     {
+      "id": "l01s05sl",
+      "number": 5,
+      "title": "Not the same as charismatic",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x003",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 207,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Charismatic centers on the leader",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s05x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 511,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Transformational centers on the mission",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: That sounds close to charismatic leadership, which also inspires people. What makes the two different from each other?\n\nHost: The center of gravity. Charismatic leadership centers on the leader. Transformational leadership centers on the shared mission and the growth of the people doing the work. Rather than creating dependence on one person, it deliberately builds other leaders, so the organization gets stronger over time.",
+       "media": "audl01s05",
+       "captions": "capl01s05"
+      }
+     },
+     {
+      "id": "l01s06sl",
+      "number": 6,
+      "title": "What you might notice",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l01s06x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto09b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Three people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Calendar and budget match what they say matters"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: What would I notice day to day with a transformational leader? I am curious how purpose shows up in an ordinary week, not only in big announcements.\n\nHost: Their calendar and budget match what they say matters. They regularly ask whether a process still serves people well, or whether it continues out of habit, and they reward honest critique. Updates connect to real human impact. They invest time in mentoring and in building depth for the future. And they set high expectations paired with real support.",
+       "media": "audl01s06",
+       "captions": "capl01s06"
+      }
+     },
+     {
+      "id": "l01s07sl",
+      "number": 7,
+      "title": "Five things to look for",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s07x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 49
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Observable behavioral markers in an organizational setting include:"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b005",
+        "name": "Open Consistent alignment between words and actions",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Consistent alignment between words and actions",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b008",
+        "name": "Open Constructive disruption of the status quo",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Constructive disruption of the status quo",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b011",
+        "name": "Open Purpose-anchored communication",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Purpose-anchored communication",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b014",
+        "name": "Open Deliberate capability building",
+        "box": {
+         "x": 652,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Deliberate capability building",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b017",
+        "name": "Open High expectations paired with high support",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 548,
+         "h": 96
+        },
+        "label": "High expectations paired with high support",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s07p003",
+        "name": "Consistent alignment between words and actions",
+        "kind": "panel",
+        "heading": "Consistent alignment between words and actions",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The leader’s calendar, budget allocations, and daily decisions visibly reflect the stated mission and values."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p006",
+        "name": "Constructive disruption of the status quo",
+        "kind": "panel",
+        "heading": "Constructive disruption of the status quo",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The leader regularly asks, “Does this process still serve our clients well, or are we only doing it out of habit?” and rewards staff who bring forward honest critiques."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p009",
+        "name": "Purpose-anchored communication",
+        "kind": "panel",
+        "heading": "Purpose-anchored communication",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Routine operational updates are framed around real human impact—connecting caseloads, policy changes, or data systems directly to improved outcomes for the people served."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p012",
+        "name": "Deliberate capability building",
+        "kind": "panel",
+        "heading": "Deliberate capability building",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The leader invests real time in mentoring staff, delegating meaningful strategic work, and building succession depth across every tier of the organization."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p015",
+        "name": "High expectations paired with high support",
+        "kind": "panel",
+        "heading": "High expectations paired with high support",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The leader sets ambitious standards for excellence while ensuring teams have the tools, training, and psychological safety required to meet them."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Observable behavioral markers in an organizational setting include:"
+      }
+     },
+     {
+      "id": "l01s08sl",
+      "number": 8,
+      "title": "Where it helps",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s08x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 256,
+         "w": 1120,
+         "h": 224
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Major shifts, when purpose has to hold",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       },
+       {
+        "kind": "button",
+        "id": "l01s08b008",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s08p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s08p005",
+        "name": "Where it helps (1 of 2)",
+        "kind": "panel",
+        "heading": "Where it helps (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s08x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Where it helps",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Transformational leadership is one of the most consistently validated styles for long-term organizational effectiveness. It excels during major strategic pivots, cultural overhauls, and mission-driven work where compliance alone cannot produce excellence. By combining clear purpose with individualized coaching, it unlocks intrinsic motivation—producing teams that solve problems proactively even when no one is watching."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s08b007",
+          "name": "Next page",
+          "box": {
+           "x": 822,
+           "y": 612,
+           "w": 410,
+           "h": 68
+          },
+          "label": "Where it helps, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s08p003"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s08p003",
+        "name": "Where it helps (2 of 2)",
+        "kind": "panel",
+        "heading": "Where it helps (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s08x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When to use it on purpose",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Transformational leadership is ideally suited for bridging strategy and culture. When an organization needs to move from siloed, rule-bound administration to integrated, person-centered service delivery, transformational leaders create the psychological safety and shared purpose needed for staff to let go of legacy habits and co-create modern workflows."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: Where does this style do its best work? It sounds especially suited to moments of big change.\n\nHost: It is one of the most consistently supported styles for long term effectiveness. It helps during major shifts, such as moving from rule bound, siloed work to service that is centered on the person. By combining clear purpose with individual coaching, it builds motivation that comes from within, so teams solve problems even when no one is watching.",
+       "media": "audl01s08",
+       "captions": "capl01s08"
+      }
+     },
+     {
+      "id": "l01s09sl",
+      "number": 9,
+      "title": "Where it falls short",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s09x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s09x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s09x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Urgency that never ends burns people out"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s09b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s09p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s09x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople04",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "99% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s09p006",
+        "name": "Where it falls short (1 of 2)",
+        "kind": "panel",
+        "heading": "Where it falls short (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s09x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Where it falls short",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The primary weakness of transformational leadership is operational and human overextension. Because transformational leaders are naturally drawn to big-picture vision and continuous improvement, they can inadvertently overlook the unglamorous transactional backbone—accurate timekeeping, routine compliance audits, clear SOPs, and realistic workload caps. Worse, when “transformation” becomes a permanent state of urgency, even deeply committed staff burn out from constant change fatigue."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s09b008",
+          "name": "Next page",
+          "box": {
+           "x": 758,
+           "y": 612,
+           "w": 474,
+           "h": 68
+          },
+          "label": "Where it falls short, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s09p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s09p004",
+        "name": "Where it falls short (2 of 2)",
+        "kind": "panel",
+        "heading": "Where it falls short (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s09x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "What it puts at risk",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "In public-sector environments with frequent executive turnover or shifting legislative mandates, “transformation” can trigger deep cynicism if frontline workers have lived through three previous rebrands that changed nothing about their caseloads. Additionally, if a transformational leader fails to pair vision with clear transactional boundaries, high-performing staff may quietly shoulder unsustainable workloads out of loyalty to the mission until they abruptly resign."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: Which brings us back to those two exhausted colleagues. Where does the page say this style tends to struggle?\n\nHost: Overextension. Leaders drawn to vision and constant improvement can overlook the steady basics: realistic workloads, clear procedures, routine checks. When transformation becomes a permanent state of urgency, even deeply committed people burn out. And in agencies that have lived through several rebrands that changed nothing, a new transformation can meet real cynicism.",
+       "media": "audl01s09",
+       "captions": "capl01s09"
+      }
+     },
+     {
+      "id": "l01s10sl",
+      "number": 10,
+      "title": "A strong platform for equity",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s10x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s10x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 256,
+         "w": 1120,
+         "h": 224
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Fair service becomes part of excellent work",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: Let’s turn to fair service. The page calls transformational leadership a strong platform for equity, but it also names one blind spot. What is it?\n\nHost: First the strengths. Because these leaders connect work to purpose, staff come to see accessibility and fair service as part of doing excellent work, not as a checklist. Inviting people to question old habits opens the door to rethinking hiring practices, credential rules, inaccessible forms and meeting norms. And individual coaching, offered fairly, helps build a more diverse group of future leaders.",
+       "media": "audl01s10",
+       "captions": "capl01s10"
+      }
+     },
+     {
+      "id": "l01s11sl",
+      "number": 11,
+      "title": "“We are all one team”",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s11x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s11x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s11x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A shared vision can cover real differences in outcomes"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l01s11x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople14",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: And the blind spot? I suspect it has something to do with that phrase, we are all one team, which can sound wonderful and still hide something important.\n\nHost: Exactly. This style focuses on improving the organization, not automatically on examining who holds power. A unifying vision can unintentionally paper over real differences in outcomes by race, disability or income. And individual attention can drift toward people who share the leader’s background or communication style, widening gaps while the leader believes they are developing everyone.",
+       "media": "audl01s11",
+       "captions": "capl01s11"
+      }
+     },
+     {
+      "id": "l01s12sl",
+      "number": 12,
+      "title": "How it affects staff and fair service",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s12x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s12x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open each effect."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b005",
+        "name": "Open Moving equity from compliance to intrinsic commitment",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Moving equity from compliance to intrinsic commitment",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b008",
+        "name": "Open Challenging outdated, biased norms (intellectual stimulation)",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Challenging outdated, biased norms (intellectual stimulation)",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b011",
+        "name": "Open Closing advancement gaps through individualized consideration",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Closing advancement gaps through individualized consideration",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b014",
+        "name": "Open “Colorblind” or power-neutral vision",
+        "box": {
+         "x": 652,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "“Colorblind” or power-neutral vision",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b017",
+        "name": "Open Uneven application of individualized consideration",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Uneven application of individualized consideration",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s12p003",
+        "name": "Moving equity from compliance to intrinsic commitment",
+        "kind": "panel",
+        "heading": "Moving equity from compliance to intrinsic commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Because transformational leaders excel at connecting daily work to deeper human purpose, they help staff see equity and accessibility not as mandatory HR checklists, but as core expressions of professional excellence and public service. Staff internalize why accessible design, cultural humility, and equitable service delivery matter."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p006",
+        "name": "Challenging outdated, biased norms (intellectual stimulation)",
+        "kind": "panel",
+        "heading": "Challenging outdated, biased norms (intellectual stimulation)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Transformational leaders actively invite staff to question “how we’ve always done it.” This creates a natural opening to examine legacy hiring practices, rigid credential requirements, inaccessible forms, or exclusionary meeting norms—treating bias reduction as smart organizational improvement rather than a personal attack."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p009",
+        "name": "Closing advancement gaps through individualized consideration",
+        "kind": "panel",
+        "heading": "Closing advancement gaps through individualized consideration",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "By tailoring mentorship, coaching, and stretch assignments to each employee’s unique strengths and aspirations, transformational leaders directly counter the informal “like-me” sponsorship bias that stalls diverse talent. When practiced equitably across the entire team, individualized consideration builds a genuinely diverse leadership bench."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p012",
+        "name": "“Colorblind” or power-neutral vision",
+        "kind": "panel",
+        "heading": "“Colorblind” or power-neutral vision",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A transformational leader can inspire a team around a compelling shared vision—without ever examining who holds power, whose voices are missing, or which communities experience disparate outcomes. If the leader’s vision of “excellence” is defined solely through dominant-culture norms, transformational rhetoric (“we are all one team rowing in the same direction”) can unintentionally erase real racial, disability, or socioeconomic disparities under a blanket of unity."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p015",
+        "name": "Uneven application of individualized consideration",
+        "kind": "panel",
+        "heading": "Uneven application of individualized consideration",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Individualized consideration is vulnerable to unexamined assumptions. Without deliberate self-auditing, a transformational leader may naturally invest more mentoring time, informal feedback, and high-visibility stretch assignments in employees who share their background or communication style—widening equity gaps even while believing they are developing everyone."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Transformational leadership provides a strong, constructive platform for equity, access and inclusion—far stronger than command-and-control or purely charismatic models. However, it has one critical blind spot that distinguishes it from transformative (equity-centered) leadership: transformational leadership focuses on improving the organization, not automatically on dismantling systemic power inequities."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "Your turn",
+    "slides": [
+     {
+      "id": "l02s01sl",
+      "number": 13,
+      "title": "A moment at work",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s01x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Your team has taken up a new trauma-informed approach to working with the public with real enthusiasm. Now another big change is coming, and two of your most committed people seem exhausted."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 40,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s01x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople19",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "31% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Your team has taken up a new trauma-informed approach to working with the public with real enthusiasm. Now another big change is coming, and two of your most committed people seem exhausted."
+      }
+     },
+     {
+      "id": "l02s02sl",
+      "number": 14,
+      "title": "Your choice",
+      "design": "practice",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "question",
+        "id": "l02s02x005",
+        "name": "Practice question",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "role": "question",
+        "question": {
+         "type": "choose-one",
+         "prompt": "How do you lead into the next change?",
+         "choices": [
+          {
+           "id": "l02s02q002",
+           "text": "Share an inspiring vision for the new change, and ask everyone to rise to it.",
+           "feedback": "Inspiration on top of exhaustion leads to burnout, often among the most committed people."
+          },
+          {
+           "id": "l02s02q003",
+           "text": "Give the two exhausted colleagues time off, then move ahead as planned.",
+           "feedback": "Rest helps them, but the pace stays the same, and the strain moves to others."
+          },
+          {
+           "id": "l02s02q004",
+           "text": "Talk openly about pace, ask what the team needs to finish current work well, and stage the new change so no one carries both.",
+           "fits": true,
+           "feedback": "The purpose stays, and people are protected. Staging the change keeps growth sustainable."
+          }
+         ]
+        }
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Your team has taken up a new trauma-informed approach to working with the public with real enthusiasm. Now another big change is coming, and two of your most committed people seem exhausted.\n\nHow do you lead into the next change?\n\nShare an inspiring vision for the new change, and ask everyone to rise to it.\n\nGive the two exhausted colleagues time off, then move ahead as planned.\n\nTalk openly about pace, ask what the team needs to finish current work well, and stage the new change so no one carries both."
+      }
+     },
+     {
+      "id": "l02s03sl",
+      "number": 15,
+      "title": "How each choice lands",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s03x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open a choice to see what it does for staff and for the people you serve."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l02s03b005",
+        "name": "Open The first choice",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The first choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s03p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s03b008",
+        "name": "Open The second choice",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The second choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s03p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s03b011",
+        "name": "Open The third choice",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The third choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s03p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s03p003",
+        "name": "The first choice",
+        "kind": "panel",
+        "heading": "The first choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Share an inspiring vision for the new change, and ask everyone to rise to it."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: The people who care most wear out first."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: Quality slips while everyone is stretched."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l02s03p006",
+        "name": "The second choice",
+        "kind": "panel",
+        "heading": "The second choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Give the two exhausted colleagues time off, then move ahead as planned."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: Relief for two people, more strain for the rest."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: The risk of mistakes rises during the change."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l02s03p009",
+        "name": "The third choice",
+        "kind": "panel",
+        "heading": "The third choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Talk openly about pace, ask what the team needs to finish current work well, and stage the new change so no one carries both."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: People feel valued, not used up."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: Quality holds through both changes."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Open a choice to see what it does for staff and for the people you serve."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 16,
+      "title": "A stronger response",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s04x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople24",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "42% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Talk about pace"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Stage the change so no one carries both"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: So what should the leader in our opening story do about the next change, with two committed people already worn down?\n\nHost: Talk openly about pace. Ask the team what they need to finish the current work well, and stage the new change so no one carries both at once. The purpose stays, and people are protected. Another inspiring vision on top of exhaustion would most likely cost the team its most committed members first.",
+       "media": "audl02s04",
+       "captions": "capl02s04"
+      }
+     },
+     {
+      "id": "l02s05sl",
+      "number": 17,
+      "title": "What to do",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x003",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 143,
+         "w": 1160,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Use data that shows where outcomes differ",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Retire old work before adding new",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l02s05b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s05p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s05p009",
+        "name": "What to do (1 of 2)",
+        "kind": "panel",
+        "heading": "What to do (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s05x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "To ensure transformational leadership genuinely advances equity rather than bypassing structural equity, leaders should embed equity explicitly into all four transformational pillars:"
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Anchor the vision in disaggregated reality. Pair inspirational purpose with clear data showing where disparities exist in hiring, promotion, retention, and community service outcomes."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Audit individualized development. Track who receives stretch assignments, executive visibility, and formal mentorship across demographic and disability lines so development is equitable, not accidental."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s05b011",
+          "name": "Next page",
+          "box": {
+           "x": 870,
+           "y": 612,
+           "w": 362,
+           "h": 68
+          },
+          "label": "What to do, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s05p007"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s05p007",
+        "name": "What to do (2 of 2)",
+        "kind": "panel",
+        "heading": "What to do (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s05x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Pace change sustainably. Protect frontline staff—especially those carrying heavy emotional labor—from permanent change fatigue by sequencing transformation initiatives realistically and retiring old work before adding new mandates."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: That is a generous and practical answer. What does the page suggest for leaders who want to use this style well over time?\n\nHost: Ground the vision in real data that shows where outcomes differ in hiring, promotion, retention and service. Track who receives stretch assignments, visibility and mentoring, so development is fair rather than accidental. And pace change sustainably, retiring old work before adding new demands, especially for staff who carry heavy emotional work.",
+       "media": "audl02s05",
+       "captions": "capl02s05"
+      }
+     },
+     {
+      "id": "l02s06sl",
+      "number": 18,
+      "title": "A question to carry with you",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Who on your team is carrying the most change right now, and do they know you see it?"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s06x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto04",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "68% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Host: Here is a question to carry with you. Who on your team is carrying the most change right now, and do they know you see it? Thank you for listening.",
+       "media": "audl02s06",
+       "captions": "capl02s06"
+      }
+     },
+     {
+      "id": "l02s07sl",
+      "number": 19,
+      "title": "Try this week",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s07x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto08",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s07x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s07x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "This week, I’ll ask one person what they would stop doing if they could, and help make that possible."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "This week, I’ll ask one person what they would stop doing if they could, and help make that possible."
+      }
+     },
+     {
+      "id": "l02s08sl",
+      "number": 20,
+      "title": "You’ve reached the end",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "button",
+        "id": "l02s08b002",
+        "name": "Open Resources",
+        "box": {
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Resources",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l02s09sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s08b003",
+        "name": "Open Return to the first slide",
+        "box": {
+         "x": 80,
+         "y": 428,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Return to the first slide",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l01s01sl"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You’ve reached the end. Open the Resources, or start again."
+      }
+     },
+     {
+      "id": "l02s09sl",
+      "number": 21,
+      "title": "Resources",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s09x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s09x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s09x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 1184,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "DHS Equity Analysis Toolkit",
+            "href": "/learn/equity-toolkit",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Work through who a decision affects and how."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l02s09x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 288,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Transformational leadership: the full page",
+            "href": "/learn/leadership/styles/transformational",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Everything in this course on one page."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s09x005",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s09x006",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 416,
+         "w": 704,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Leadership styles guide",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "All 16 styles, to keep."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l02s09b007",
+        "name": "Leadership styles guide: Word",
+        "box": {
+         "x": 740,
+         "y": 458,
+         "w": 220,
+         "h": 68
+        },
+        "label": "Word",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidewordfile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s09b008",
+        "name": "Leadership styles guide: PDF",
+        "box": {
+         "x": 980,
+         "y": 458,
+         "w": 220,
+         "h": 68
+        },
+        "label": "PDF",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidepdffile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l02s09x009",
+        "name": "Resource 4",
+        "box": {
+         "x": 80,
+         "y": 592,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Transformative or equity-centered leadership",
+            "href": "/learn/leadership/styles/transformative",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Often compared with this style."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nTransformational leadership: the full page. Everything in this course on one page.\n\nLeadership styles guide. All 16 styles, to keep.\n\nTransformative or equity-centered leadership. Often compared with this style."
+      }
+     }
+    ]
+   }
+  ],
+  "downloads": [
+   {
+    "id": "guidewordfile",
+    "title": "Leadership styles guide",
+    "media": "guidewordfiledoc"
+   },
+   {
+    "id": "guidepdffile",
+    "title": "Leadership styles guide",
+    "media": "guidepdffiledoc"
+   }
+  ],
+  "media": [
+   {
+    "id": "picphoto06",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-06-2560.webp",
+    "type": "image/webp",
+    "bytes": 176934,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two people smile and talk in a community kitchen."
+   },
+   {
+    "id": "picphoto11b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-11-b.webp",
+    "type": "image/webp",
+    "bytes": 173700,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues work through one page of a plan at a table."
+   },
+   {
+    "id": "picphoto01b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-01-b.webp",
+    "type": "image/webp",
+    "bytes": 265448,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two people talk at a table while a form on a clipboard lies pushed aside."
+   },
+   {
+    "id": "picphoto09b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-09-b.webp",
+    "type": "image/webp",
+    "bytes": 137162,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Three colleagues sort notes into columns on a wall."
+   },
+   {
+    "id": "picpeople04",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/tribal-nations.webp",
+    "type": "image/webp",
+    "bytes": 424860,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Three colleagues talk at a table with a laptop."
+   },
+   {
+    "id": "picpeople14",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/somali.webp",
+    "type": "image/webp",
+    "bytes": 595674,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues work through a page together."
+   },
+   {
+    "id": "picpeople19",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/ukrainian.webp",
+    "type": "image/webp",
+    "bytes": 666104,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues check a page beside a copier."
+   },
+   {
+    "id": "picpeople24",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/ecuadorian.webp",
+    "type": "image/webp",
+    "bytes": 510088,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people go over a page together at a desk."
+   },
+   {
+    "id": "picphoto04",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-04-2560.webp",
+    "type": "image/webp",
+    "bytes": 109284,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues write a list together at a table."
+   },
+   {
+    "id": "picphoto08",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-08-2560.webp",
+    "type": "image/webp",
+    "bytes": 171860,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Three colleagues talk at a table with a laptop and notebooks."
+   },
+   {
+    "id": "audl01s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transformational/slides/part-01.mp3",
+    "type": "audio/mpeg",
+    "bytes": 163296,
+    "seconds": 13.608
+   },
+   {
+    "id": "capl01s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.59,
+      "end": 2.93,
+      "text": "Picture a team that has taken up a new trauma"
+     },
+     {
+      "start": 2.93,
+      "end": 5.95,
+      "text": "informed approach to working with the public, with real enthusiasm."
+     },
+     {
+      "start": 5.95,
+      "end": 9.61,
+      "text": "People are proud of the change. Now another big change"
+     },
+     {
+      "start": 9.61,
+      "end": 12.03,
+      "text": "is coming, and two of the most committed people on"
+     },
+     {
+      "start": 12.03,
+      "end": 13.17,
+      "text": "the team seem exhausted."
+     }
+    ]
+   },
+   {
+    "id": "audl01s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transformational/slides/part-02.mp3",
+    "type": "audio/mpeg",
+    "bytes": 375552,
+    "seconds": 31.296
+   },
+   {
+    "id": "capl01s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.405,
+      "end": 2.945,
+      "text": "That is a good problem and a hard problem at"
+     },
+     {
+      "start": 2.945,
+      "end": 5.565,
+      "text": "the same time. The team clearly believes in the work."
+     },
+     {
+      "start": 6.225,
+      "end": 8.725,
+      "text": "So what does the page mean by transformational leadership?"
+     },
+     {
+      "start": 10.275,
+      "end": 14.175,
+      "text": "Transformational leadership connects daily work to a shared purpose, while"
+     },
+     {
+      "start": 14.175,
+      "end": 17.715,
+      "text": "developing the people who carry it out. Researchers describe four"
+     },
+     {
+      "start": 17.715,
+      "end": 21.635,
+      "text": "parts. Living the values consistently. Linking routine work to a"
+     },
+     {
+      "start": 21.635,
+      "end": 25.535,
+      "text": "meaningful future. Encouraging people to question old assumptions without fear"
+     },
+     {
+      "start": 25.535,
+      "end": 28.775,
+      "text": "of blame. And treating each person as an individual, with"
+     },
+     {
+      "start": 28.775,
+      "end": 30.935,
+      "text": "coaching and stretch opportunities that fit them."
+     }
+    ]
+   },
+   {
+    "id": "audl01s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transformational/slides/part-03.mp3",
+    "type": "audio/mpeg",
+    "bytes": 264960,
+    "seconds": 22.08
+   },
+   {
+    "id": "capl01s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.345,
+      "end": 4.085,
+      "text": "That sounds close to charismatic leadership, which also inspires people."
+     },
+     {
+      "start": 4.545,
+      "end": 6.065,
+      "text": "What makes the two different from each other?"
+     },
+     {
+      "start": 6.715,
+      "end": 10.575,
+      "text": "The center of gravity. Charismatic leadership centers on the leader."
+     },
+     {
+      "start": 11.355,
+      "end": 14.115,
+      "text": "Transformational leadership centers on the shared mission and the growth"
+     },
+     {
+      "start": 14.115,
+      "end": 16.795,
+      "text": "of the people doing the work. Rather than creating dependence"
+     },
+     {
+      "start": 16.795,
+      "end": 19.995,
+      "text": "on one person, it deliberately builds other leaders, so the"
+     },
+     {
+      "start": 19.995,
+      "end": 21.455,
+      "text": "organization gets stronger over time."
+     }
+    ]
+   },
+   {
+    "id": "audl01s06",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transformational/slides/part-04.mp3",
+    "type": "audio/mpeg",
+    "bytes": 346752,
+    "seconds": 28.896
+   },
+   {
+    "id": "capl01s06",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.585,
+      "end": 2.865,
+      "text": "What would I notice day to day with a transformational"
+     },
+     {
+      "start": 2.865,
+      "end": 5.705,
+      "text": "leader? I am curious how purpose shows up in an"
+     },
+     {
+      "start": 5.705,
+      "end": 7.745,
+      "text": "ordinary week, not only in big announcements."
+     },
+     {
+      "start": 8.695,
+      "end": 12.635,
+      "text": "Their calendar and budget match what they say matters. They"
+     },
+     {
+      "start": 12.635,
+      "end": 16.475,
+      "text": "regularly ask whether a process still serves people well, or"
+     },
+     {
+      "start": 16.475,
+      "end": 19.215,
+      "text": "whether it continues out of habit, and they reward honest"
+     },
+     {
+      "start": 19.215,
+      "end": 23.155,
+      "text": "critique. Updates connect to real human impact. They invest time"
+     },
+     {
+      "start": 23.155,
+      "end": 26.075,
+      "text": "in mentoring and in building depth for the future. And"
+     },
+     {
+      "start": 26.075,
+      "end": 28.515,
+      "text": "they set high expectations paired with real support."
+     }
+    ]
+   },
+   {
+    "id": "audl01s08",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transformational/slides/part-05.mp3",
+    "type": "audio/mpeg",
+    "bytes": 307296,
+    "seconds": 25.608
+   },
+   {
+    "id": "capl01s08",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.355,
+      "end": 3.615,
+      "text": "Where does this style do its best work? It sounds"
+     },
+     {
+      "start": 3.615,
+      "end": 5.535,
+      "text": "especially suited to moments of big change."
+     },
+     {
+      "start": 6.325,
+      "end": 9.505,
+      "text": "It is one of the most consistently supported styles for"
+     },
+     {
+      "start": 9.505,
+      "end": 13.065,
+      "text": "long term effectiveness. It helps during major shifts, such as"
+     },
+     {
+      "start": 13.065,
+      "end": 16.185,
+      "text": "moving from rule bound, siloed work to service that is"
+     },
+     {
+      "start": 16.185,
+      "end": 19.385,
+      "text": "centered on the person. By combining clear purpose with individual"
+     },
+     {
+      "start": 19.385,
+      "end": 23.365,
+      "text": "coaching, it builds motivation that comes from within, so teams"
+     },
+     {
+      "start": 23.365,
+      "end": 25.225,
+      "text": "solve problems even when no one is watching."
+     }
+    ]
+   },
+   {
+    "id": "audl01s09",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transformational/slides/part-06.mp3",
+    "type": "audio/mpeg",
+    "bytes": 331488,
+    "seconds": 27.624
+   },
+   {
+    "id": "capl01s09",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.375,
+      "end": 3.975,
+      "text": "Which brings us back to those two exhausted colleagues. Where"
+     },
+     {
+      "start": 3.975,
+      "end": 6.195,
+      "text": "does the page say this style tends to struggle?"
+     },
+     {
+      "start": 7.925,
+      "end": 11.165,
+      "text": "Overextension. Leaders drawn to vision and constant improvement can overlook"
+     },
+     {
+      "start": 11.165,
+      "end": 16.265,
+      "text": "the steady basics: realistic workloads, clear procedures, routine checks. When"
+     },
+     {
+      "start": 16.265,
+      "end": 19.745,
+      "text": "transformation becomes a permanent state of urgency, even deeply committed"
+     },
+     {
+      "start": 19.745,
+      "end": 22.665,
+      "text": "people burn out. And in agencies that have lived through"
+     },
+     {
+      "start": 22.665,
+      "end": 26.525,
+      "text": "several rebrands that changed nothing, a new transformation can meet"
+     },
+     {
+      "start": 26.525,
+      "end": 27.185,
+      "text": "real cynicism."
+     }
+    ]
+   },
+   {
+    "id": "audl01s10",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transformational/slides/part-07.mp3",
+    "type": "audio/mpeg",
+    "bytes": 429696,
+    "seconds": 35.808
+   },
+   {
+    "id": "capl01s10",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.405,
+      "end": 4.645,
+      "text": "Let's turn to fair service. The page calls transformational leadership"
+     },
+     {
+      "start": 4.645,
+      "end": 8.585,
+      "text": "a strong platform for equity, but it also names one"
+     },
+     {
+      "start": 8.585,
+      "end": 10.165,
+      "text": "blind spot. What is it?"
+     },
+     {
+      "start": 10.695,
+      "end": 14.775,
+      "text": "First the strengths. Because these leaders connect work to purpose,"
+     },
+     {
+      "start": 15.435,
+      "end": 18.395,
+      "text": "staff come to see accessibility and fair service as part"
+     },
+     {
+      "start": 18.395,
+      "end": 22.035,
+      "text": "of doing excellent work, not as a checklist. Inviting people"
+     },
+     {
+      "start": 22.035,
+      "end": 25.135,
+      "text": "to question old habits opens the door to rethinking hiring"
+     },
+     {
+      "start": 25.135,
+      "end": 28.995,
+      "text": "practices, credential rules, inaccessible forms and meeting norms."
+     },
+     {
+      "start": 29.455,
+      "end": 34.035,
+      "text": "And individual coaching, offered fairly, helps build a more diverse"
+     },
+     {
+      "start": 34.035,
+      "end": 35.355,
+      "text": "group of future leaders."
+     }
+    ]
+   },
+   {
+    "id": "audl01s11",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transformational/slides/part-08.mp3",
+    "type": "audio/mpeg",
+    "bytes": 368640,
+    "seconds": 30.72
+   },
+   {
+    "id": "capl01s11",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.435,
+      "end": 3.355,
+      "text": "And the blind spot? I suspect it has something to"
+     },
+     {
+      "start": 3.355,
+      "end": 6.135,
+      "text": "do with that phrase, we are all one team, which"
+     },
+     {
+      "start": 6.135,
+      "end": 8.335,
+      "text": "can sound wonderful and still hide something important."
+     },
+     {
+      "start": 9.045,
+      "end": 14.205,
+      "text": "Exactly. This style focuses on improving the organization, not automatically"
+     },
+     {
+      "start": 14.205,
+      "end": 18.065,
+      "text": "on examining who holds power. A unifying vision can unintentionally"
+     },
+     {
+      "start": 18.065,
+      "end": 21.945,
+      "text": "paper over real differences in outcomes by race, disability or"
+     },
+     {
+      "start": 21.945,
+      "end": 25.185,
+      "text": "income. And individual attention can drift toward people who share"
+     },
+     {
+      "start": 25.185,
+      "end": 28.625,
+      "text": "the leader's background or communication style, widening gaps while the"
+     },
+     {
+      "start": 28.625,
+      "end": 30.285,
+      "text": "leader believes they are developing everyone."
+     }
+    ]
+   },
+   {
+    "id": "audl02s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transformational/slides/part-09.mp3",
+    "type": "audio/mpeg",
+    "bytes": 289728,
+    "seconds": 24.144
+   },
+   {
+    "id": "capl02s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.405,
+      "end": 3.265,
+      "text": "So what should the leader in our opening story do"
+     },
+     {
+      "start": 3.265,
+      "end": 6.565,
+      "text": "about the next change, with two committed people already worn"
+     },
+     {
+      "start": 6.565,
+      "end": 6.845,
+      "text": "down?"
+     },
+     {
+      "start": 7.495,
+      "end": 10.795,
+      "text": "Talk openly about pace. Ask the team what they need"
+     },
+     {
+      "start": 10.795,
+      "end": 13.455,
+      "text": "to finish the current work well, and stage the new"
+     },
+     {
+      "start": 13.455,
+      "end": 16.315,
+      "text": "change so no one carries both at once. The purpose"
+     },
+     {
+      "start": 16.315,
+      "end": 19.935,
+      "text": "stays, and people are protected. Another inspiring vision on top"
+     },
+     {
+      "start": 19.935,
+      "end": 22.655,
+      "text": "of exhaustion would most likely cost the team its most"
+     },
+     {
+      "start": 22.655,
+      "end": 23.715,
+      "text": "committed members first."
+     }
+    ]
+   },
+   {
+    "id": "audl02s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transformational/slides/part-10.mp3",
+    "type": "audio/mpeg",
+    "bytes": 329184,
+    "seconds": 27.432
+   },
+   {
+    "id": "capl02s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.395,
+      "end": 4.215,
+      "text": "That is a generous and practical answer. What does the"
+     },
+     {
+      "start": 4.215,
+      "end": 6.895,
+      "text": "page suggest for leaders who want to use this style"
+     },
+     {
+      "start": 6.895,
+      "end": 7.755,
+      "text": "well over time?"
+     },
+     {
+      "start": 8.365,
+      "end": 11.605,
+      "text": "Ground the vision in real data that shows where outcomes"
+     },
+     {
+      "start": 11.605,
+      "end": 15.725,
+      "text": "differ in hiring, promotion, retention and service. Track who receives"
+     },
+     {
+      "start": 15.725,
+      "end": 20.045,
+      "text": "stretch assignments, visibility and mentoring, so development is fair rather"
+     },
+     {
+      "start": 20.045,
+      "end": 23.705,
+      "text": "than accidental. And pace change sustainably, retiring old work before"
+     },
+     {
+      "start": 23.705,
+      "end": 26.725,
+      "text": "adding new demands, especially for staff who carry heavy emotional"
+     },
+     {
+      "start": 26.725,
+      "end": 27.085,
+      "text": "work."
+     }
+    ]
+   },
+   {
+    "id": "audl02s06",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/transformational/slides/part-11.mp3",
+    "type": "audio/mpeg",
+    "bytes": 95040,
+    "seconds": 7.92
+   },
+   {
+    "id": "capl02s06",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.345,
+      "end": 2.945,
+      "text": "Here is a question to carry with you. Who on"
+     },
+     {
+      "start": 2.945,
+      "end": 5.405,
+      "text": "your team is carrying the most change right now, and"
+     },
+     {
+      "start": 5.405,
+      "end": 7.345,
+      "text": "do they know you see it? Thank you for listening."
+     }
+    ]
+   },
+   {
+    "id": "guidewordfiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.docx",
+    "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "bytes": 84422,
+    "title": "Leadership styles guide"
+   },
+   {
+    "id": "guidepdffiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.pdf",
+    "type": "application/pdf",
+    "bytes": 568146,
+    "title": "Leadership styles guide"
+   }
+  ]
+ }
+}

@@ -1,0 +1,3917 @@
+{
+ "format": "slide-course",
+ "version": 1,
+ "course": {
+  "id": "styleempowering",
+  "slug": "leadership-empowering",
+  "title": "Empowering or delegative leadership",
+  "summary": "Handing over real authority, with clear goals, resources and support.",
+  "minutes": 15,
+  "language": "en",
+  "cover": {
+   "media": "picphoto06c",
+   "alt": "Three people at work together."
+  },
+  "look": "dhs-1",
+  "resume": "offer",
+  "nextNumber": 22,
+  "values": [],
+  "sections": [
+   {
+    "id": "lesson01sec",
+    "title": "Listen and look",
+    "slides": [
+     {
+      "id": "l01s01sl",
+      "number": 1,
+      "title": "Empowering or delegative leadership",
+      "design": "title",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "picture",
+        "id": "l01s01x001",
+        "name": "Cover picture",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 384
+        },
+        "media": "picphoto06c",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 0%",
+        "alt": "Three people at work together."
+       },
+       {
+        "kind": "title",
+        "id": "l01s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 404,
+         "w": 1120,
+         "h": 202
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s01x003",
+        "name": "Course line",
+        "box": {
+         "x": 80,
+         "y": 616,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Handing over real authority, with clear goals, resources and support."
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Handing over real authority, with clear goals, resources and support.\n\nReal delegation is one of the strongest ways to grow people. This page looks at how to extend that trust fairly, and how to set people up to succeed."
+      }
+     },
+     {
+      "id": "l01s02sl",
+      "number": 2,
+      "title": "What it means for staff",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Staff grow by owning real decisions; trust that is extended unevenly holds some of them back."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 48,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s02b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s02p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s02x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto14b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "98% 50%",
+        "alt": "Three people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s02p004",
+        "name": "What it means for staff",
+        "kind": "panel",
+        "heading": "What it means for staff",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s02x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "At a glance",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Handing over real authority, with clear goals, resources and support."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Why it matters",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Real delegation is one of the strongest ways to grow people. This page looks at how to extend that trust fairly, and how to set people up to succeed."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Staff grow by owning real decisions; trust that is extended unevenly holds some of them back."
+      }
+     },
+     {
+      "id": "l01s03sl",
+      "number": 3,
+      "title": "Who gets the lead?",
+      "design": "two-halves",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s03x002",
+        "name": "Field 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 640,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s03x003",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s03x004",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 296,
+         "w": 544,
+         "h": 240
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A trusted colleague of many years",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s03x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 296,
+         "w": 568,
+         "h": 240
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A newer colleague from the community",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Host: Imagine a supervisor who wants to hand someone the lead on a community listening session. Two colleagues are interested. One is a trusted colleague of many years. The other is newer, and comes from the community the session is meant to reach.",
+       "media": "audl01s03",
+       "captions": "capl01s03"
+      }
+     },
+     {
+      "id": "l01s04sl",
+      "number": 4,
+      "title": "Real authority, with support",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The leader sets the destination and the limits"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s04b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s04p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s04x013",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople05",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "52% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s04p009",
+        "name": "Real authority, with support (1 of 3)",
+        "kind": "panel",
+        "heading": "Real authority, with support (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Empowering—or delegative—leadership intentionally transfers genuine decision-making authority, ownership, and autonomy over how work is accomplished to the people closest to the execution. Unlike laissez-faire leadership (which is passive abdication without clarity or support), empowering leadership is highly structured and actively supported. The leader defines the destination, clarifies the non-negotiable guardrails (budget, statutory compliance, deadlines, quality standards), ensures the employee has the authority and resources required, and then steps back from micromanaging the path."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s04b011",
+          "name": "Next page",
+          "box": {
+           "x": 630,
+           "y": 612,
+           "w": 602,
+           "h": 68
+          },
+          "label": "Real authority, with support, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s04p006"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s04p006",
+        "name": "Real authority, with support (2 of 3)",
+        "kind": "panel",
+        "heading": "Real authority, with support (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The core premise of this style is that autonomy paired with accountability unlocks judgment, speed, and professional mastery. Rather than acting as the bottleneck through which every routine approval must pass, the leader shifts their energy toward strategic alignment, cross-departmental coordination, coaching when requested, and providing institutional air cover so staff can make real decisions without fear of second-guessing."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s04b008",
+          "name": "Next page",
+          "box": {
+           "x": 630,
+           "y": 612,
+           "w": 602,
+           "h": 68
+          },
+          "label": "Real authority, with support, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s04p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s04p004",
+        "name": "Real authority, with support (3 of 3)",
+        "kind": "panel",
+        "heading": "Real authority, with support (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Power in empowering leadership is deliberately decentralized within clear boundaries. The leader retains ultimate stewardship of the unit’s mission, but actively shares operational power so employees experience true ownership rather than rented tasks. When done well, staff do not merely execute assignments—they own outcomes, anticipate problems early, and develop the decision-making judgment required for senior leadership."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: That decision looks small, but it says a lot about how trust works on a team. So what does the page mean by empowering, or delegative, leadership?\n\nHost: It means handing over real decision making authority, with clear goals, resources and support. The leader sets the destination and the limits, such as budget, legal requirements, deadlines and quality, makes sure the person has the authority and tools they need, and then steps back from managing every step of the path.",
+       "media": "audl01s04",
+       "captions": "capl01s04"
+      }
+     },
+     {
+      "id": "l01s05sl",
+      "number": 5,
+      "title": "Not the same as leaving people alone",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s05x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 256,
+         "w": 1120,
+         "h": 224
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Structured, and actively supported",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: How is that different from a leader who simply leaves people alone? From the outside, both seem hands off.\n\nHost: That is the key distinction. Laissez-faire leadership is stepping back without clarity or support. Empowering leadership is structured and actively supported. The leader stays involved in alignment, coordination and coaching when asked, and gives people cover so they can make real decisions without being second guessed.",
+       "media": "audl01s05",
+       "captions": "capl01s05"
+      }
+     },
+     {
+      "id": "l01s06sl",
+      "number": 6,
+      "title": "What you might notice",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l01s06x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople15",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "You know what you can decide alone"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: What would I notice day to day with an empowering leader? What makes delegation feel like genuine trust rather than just more work landing on my desk?\n\nHost: You would be given whole, meaningful pieces of work, not only the tedious tasks. You would know exactly what you can decide alone, what needs a quick heads up, and what needs sign off. The leader would back your authority in front of others. Check-ins would happen at agreed milestones, not hourly. And when a reasonable call falls short, it becomes a chance to learn, not a reason to take the authority back.",
+       "media": "audl01s06",
+       "captions": "capl01s06"
+      }
+     },
+     {
+      "id": "l01s07sl",
+      "number": 7,
+      "title": "Five things to look for",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s07x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 49
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Observable behavioral markers in an organizational setting include:"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b005",
+        "name": "Open Outcome-based delegation (not task-dumping)",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Outcome-based delegation (not task-dumping)",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b008",
+        "name": "Open Explicit “decision boundaries”",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Explicit “decision boundaries”",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b011",
+        "name": "Open Resource and authority alignment",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Resource and authority alignment",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b014",
+        "name": "Open Structured check-ins without hover-management",
+        "box": {
+         "x": 652,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Structured check-ins without hover-management",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b017",
+        "name": "Open Safe learning from well-reasoned mistakes",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Safe learning from well-reasoned mistakes",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s07p003",
+        "name": "Outcome-based delegation (not task-dumping)",
+        "kind": "panel",
+        "heading": "Outcome-based delegation (not task-dumping)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The leader delegates complete, meaningful pieces of work with clear success criteria and decision rights—not just tedious administrative chores while hoarding all strategic judgment."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p006",
+        "name": "Explicit “decision boundaries”",
+        "kind": "panel",
+        "heading": "Explicit “decision boundaries”",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Staff know exactly what they can decide independently, what requires a quick heads-up, and what requires formal sign-off before proceeding."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p009",
+        "name": "Resource and authority alignment",
+        "kind": "panel",
+        "heading": "Resource and authority alignment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When assigning responsibility, the leader publicly backs the employee’s authority with peers and external stakeholders so the employee is not left responsible for outcomes they lack the power to influence."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p012",
+        "name": "Structured check-ins without hover-management",
+        "kind": "panel",
+        "heading": "Structured check-ins without hover-management",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Progress is reviewed at agreed-upon milestones focused on outcomes, risks, and support needs rather than daily step-by-step surveillance."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p015",
+        "name": "Safe learning from well-reasoned mistakes",
+        "kind": "panel",
+        "heading": "Safe learning from well-reasoned mistakes",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When an empowered employee makes a good-faith call that falls short, the leader treats it as a debriefing and calibration moment rather than snatching back authority in panic."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Observable behavioral markers in an organizational setting include:"
+      }
+     },
+     {
+      "id": "l01s08sl",
+      "number": 8,
+      "title": "Where it helps",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s08x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 328
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Experienced people move faster without bottlenecks",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       },
+       {
+        "kind": "button",
+        "id": "l01s08b008",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s08p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s08p005",
+        "name": "Where it helps (1 of 2)",
+        "kind": "panel",
+        "heading": "Where it helps (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s08x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Where it helps",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Empowering leadership excels with experienced, capable, and motivated professionals—and in complex organizations where senior leaders cannot possibly hold all technical expertise. In human services, IT, policy analysis, or clinical operations, delegating decision rights to knowledgeable staff eliminates approval bottlenecks, speeds up responsiveness to clients, and builds deep pride in the work."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s08b007",
+          "name": "Next page",
+          "box": {
+           "x": 822,
+           "y": 612,
+           "w": 410,
+           "h": 68
+          },
+          "label": "Where it helps, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s08p003"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s08p003",
+        "name": "Where it helps (2 of 2)",
+        "kind": "panel",
+        "heading": "Where it helps (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s08x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When to use it on purpose",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Used strategically, empowering leadership is one of the strongest tools for organizational scalability and succession. By progressively expanding an employee’s decision rights—from routine operational calls to cross-unit project ownership—leaders build a resilient bench of decision-makers who can step into higher roles smoothly when turnover occurs."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: Where does this style work best? It sounds especially valuable in complex organizations where no single leader can know everything.\n\nHost: Exactly there. With experienced, motivated professionals, delegating decisions removes approval bottlenecks, speeds up responses to the public and builds pride in the work. Over time, gradually widening people’s decision rights builds a bench of colleagues who can step into larger roles when turnover comes.",
+       "media": "audl01s08",
+       "captions": "capl01s08"
+      }
+     },
+     {
+      "id": "l01s09sl",
+      "number": 9,
+      "title": "Where it falls short",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s09x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s09x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s09x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Responsibility without authority"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s09b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s09p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s09x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople25",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s09p006",
+        "name": "Where it falls short (1 of 2)",
+        "kind": "panel",
+        "heading": "Where it falls short (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s09x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Where it falls short",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Delegation is only empowering when the recipient is ready and resourced. Handing a high-stakes, ambiguous project to a brand-new employee or an overwhelmed specialist without training, context, or clear boundaries does not empower them—it sets them up to fail and spikes anxiety. Additionally, leaders who delegate responsibility without delegating authority (requiring staff to deliver results while still forcing them to beg for every minor approval) create intense frustration."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s09b008",
+          "name": "Next page",
+          "box": {
+           "x": 758,
+           "y": 612,
+           "w": 474,
+           "h": 68
+          },
+          "label": "Where it falls short, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s09p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s09p004",
+        "name": "Where it falls short (2 of 2)",
+        "kind": "panel",
+        "heading": "Where it falls short (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s09x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "What it puts at risk",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The primary threat is unequal or politicized delegation. When a leader defaults to delegating high-visibility, career-advancing work only to a small inner circle of trusted “go-to” staff, two problems emerge simultaneously: the inner circle burns out from overload, while the rest of the team stagnates and disengages."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: And where does it go wrong? I imagine handing over authority too early could feel more like being abandoned than empowered.\n\nHost: Delegation only empowers when the person is ready and resourced. Handing a high stakes, unclear project to someone brand new, without training or boundaries, sets them up to struggle. Delegating responsibility without authority, so people must deliver results while asking permission for every small thing, is deeply frustrating. And giving the best opportunities only to a small inner circle burns that circle out while everyone else disengages.",
+       "media": "audl01s09",
+       "captions": "capl01s09"
+      }
+     },
+     {
+      "id": "l01s10sl",
+      "number": 10,
+      "title": "It builds a track record",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s10x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s10x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 256,
+         "w": 1120,
+         "h": 224
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Shared fairly, it opens the way to promotion",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: The page says this style can accelerate equity or amplify bias, depending on who gets empowered. That seems like the crux of the whole conversation.\n\nHost: It is. Fairly distributed authority directly builds the track record people need for promotion, which helps close gaps in who reaches leadership. It lets front line staff with lived experience adapt how they serve people in real time. And focusing on outcomes rather than methods gives neurodivergent colleagues, disabled colleagues and caregivers flexibility to work in the way that suits them best.",
+       "media": "audl01s10",
+       "captions": "capl01s10"
+      }
+     },
+     {
+      "id": "l01s11sl",
+      "number": 11,
+      "title": "Whom do we trust first?",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s11x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s11x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s11x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Often, people who resemble us"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l01s11x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto04",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "68% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: And the risks? I suspect they relate to whom we naturally trust first, without really noticing that we are doing it.\n\nHost: Yes. People tend to extend trust faster to those who resemble them, and apply closer scrutiny to others with the same qualifications. When that happens, empowerment itself becomes unequal. The page also describes the glass cliff: giving underrepresented staff risky, underfunded projects without backing, so they absorb the blame when the project struggles.",
+       "media": "audl01s11",
+       "captions": "capl01s11"
+      }
+     },
+     {
+      "id": "l01s12sl",
+      "number": 12,
+      "title": "How it affects staff and fair service",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s12x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s12x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open each effect."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b005",
+        "name": "Open Closing the representation gap in leadership pipelines",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Closing the representation gap in leadership pipelines",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b008",
+        "name": "Open Enabling culturally responsive and accessible frontline adaptation",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Enabling culturally responsive and accessible frontline adaptation",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b011",
+        "name": "Open Honoring diverse work styles and neurodiversity",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Honoring diverse work styles and neurodiversity",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b014",
+        "name": "Open The “trust tax” and biased delegation",
+        "box": {
+         "x": 652,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "The “trust tax” and biased delegation",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b017",
+        "name": "Open The “glass cliff” (setting diverse staff up to fail)",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 548,
+         "h": 96
+        },
+        "label": "The “glass cliff” (setting diverse staff up to fail)",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s12p003",
+        "name": "Closing the representation gap in leadership pipelines",
+        "kind": "panel",
+        "heading": "Closing the representation gap in leadership pipelines",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "One of the most persistent barriers to diverse executive representation is the opportunity gap: employees from underrepresented racial, cultural, or disability groups are frequently kept in narrow execution roles while peers are given autonomous, high-visibility strategic ownership. Deliberate, equitable delegation—giving underrepresented staff real budget, project, and stakeholder authority—directly builds the track record required for promotion."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p006",
+        "name": "Enabling culturally responsive and accessible frontline adaptation",
+        "kind": "panel",
+        "heading": "Enabling culturally responsive and accessible frontline adaptation",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Frontline staff who share lived experience with diverse or disabled communities often recognize immediately when a rigid workflow is failing a client. Empowering leadership gives those staff the bounded discretion to adapt communication, coordinate flexible supports, and solve barriers in real time rather than waiting weeks for top-down permission."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p009",
+        "name": "Honoring diverse work styles and neurodiversity",
+        "kind": "panel",
+        "heading": "Honoring diverse work styles and neurodiversity",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Because empowering leaders focus on clear outcomes rather than rigid micromanagement of methods, neurodivergent employees, disabled staff, and professionals with caregiving responsibilities have the flexibility to structure their work processes in ways that maximize their productivity and well-being."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p012",
+        "name": "The “trust tax” and biased delegation",
+        "kind": "panel",
+        "heading": "The “trust tax” and biased delegation",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Research consistently shows that leaders unconsciously extend high-trust autonomy faster to employees who resemble them (“affinity bias”), while applying tighter scrutiny and directive oversight to women, people of color, and employees with disabilities. If a leader empowers some team members while micromanaging others with identical qualifications, empowerment itself becomes an engine of workplace inequity."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p015",
+        "name": "The “glass cliff” (setting diverse staff up to fail)",
+        "kind": "panel",
+        "heading": "The “glass cliff” (setting diverse staff up to fail)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A well-documented equity failure occurs when leaders delegate high-risk, underfunded, or politically doomed initiatives—including under-resourced equity committees—to underrepresented employees without executive backing or authority. When the initiative predictably struggles, the employee absorbs the reputational damage."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Empowering leadership can be a powerful accelerator of equity and career advancement—or a subtle amplifier of bias—depending entirely on who gets empowered and how decision rights are distributed."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "Your turn",
+    "slides": [
+     {
+      "id": "l02s01sl",
+      "number": 13,
+      "title": "A moment at work",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s01x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "You want to hand someone the lead on a community listening session. Two colleagues are interested: one you’ve worked with for years, and a newer colleague from the community the session will reach."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s01x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto09",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "42% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You want to hand someone the lead on a community listening session. Two colleagues are interested: one you’ve worked with for years, and a newer colleague from the community the session will reach."
+      }
+     },
+     {
+      "id": "l02s02sl",
+      "number": 14,
+      "title": "Your choice",
+      "design": "practice",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "question",
+        "id": "l02s02x005",
+        "name": "Practice question",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "role": "question",
+        "question": {
+         "type": "choose-one",
+         "prompt": "What do you do?",
+         "choices": [
+          {
+           "id": "l02s02q002",
+           "text": "Offer it to the newer colleague, with clear goals, resources and a check-in, and invite the experienced colleague to support them.",
+           "fits": true,
+           "feedback": "Real authority with real support develops a new leader, and brings community connection into the room."
+          },
+          {
+           "id": "l02s02q003",
+           "text": "Give it to the colleague you know well, since you trust their work.",
+           "feedback": "It feels safe, but trust extended only to familiar people holds others back, and misses relevant community knowledge."
+          },
+          {
+           "id": "l02s02q004",
+           "text": "Hand it to the newer colleague, and step back entirely.",
+           "feedback": "Handing over authority without support sets someone up to struggle."
+          }
+         ]
+        }
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You want to hand someone the lead on a community listening session. Two colleagues are interested: one you’ve worked with for years, and a newer colleague from the community the session will reach.\n\nWhat do you do?\n\nOffer it to the newer colleague, with clear goals, resources and a check-in, and invite the experienced colleague to support them.\n\nGive it to the colleague you know well, since you trust their work.\n\nHand it to the newer colleague, and step back entirely."
+      }
+     },
+     {
+      "id": "l02s03sl",
+      "number": 15,
+      "title": "How each choice lands",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s03x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open a choice to see what it does for staff and for the people you serve."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l02s03b005",
+        "name": "Open The first choice",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The first choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s03p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s03b008",
+        "name": "Open The second choice",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The second choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s03p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s03b011",
+        "name": "Open The third choice",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The third choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s03p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s03p003",
+        "name": "The first choice",
+        "kind": "panel",
+        "heading": "The first choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Offer it to the newer colleague, with clear goals, resources and a check-in, and invite the experienced colleague to support them."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: Both colleagues grow, and the team sees trust extended fairly."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: The session is better connected to the people it serves."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l02s03p006",
+        "name": "The second choice",
+        "kind": "panel",
+        "heading": "The second choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Give it to the colleague you know well, since you trust their work."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: The newer colleague is overlooked."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: The session is less connected to the community."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l02s03p009",
+        "name": "The third choice",
+        "kind": "panel",
+        "heading": "The third choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Hand it to the newer colleague, and step back entirely."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: The newer colleague may feel overwhelmed and alone."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: The session is put at risk."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Open a choice to see what it does for staff and for the people you serve."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 16,
+      "title": "A stronger response",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s04x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto05b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "7% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Offer the newer colleague the lead"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Invite the experienced one to support"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: So back to the listening session. What should the supervisor do with the two interested colleagues?\n\nHost: Offer the lead to the newer colleague, with clear goals, resources and a check-in, and invite the experienced colleague to support them. Real authority with real support develops a new leader and brings community connection into the room. Handing it over and stepping away entirely would leave the newer colleague exposed.",
+       "media": "audl02s04",
+       "captions": "capl02s04"
+      }
+     },
+     {
+      "id": "l02s05sl",
+      "number": 17,
+      "title": "What to do",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x003",
+        "name": "Words 1",
+        "box": {
+         "x": 48,
+         "y": 174,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Review who gets the visible work",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "blue",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Affirm their authority in public",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l02s05b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s05p007"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s05p007",
+        "name": "What to do",
+        "kind": "panel",
+        "heading": "What to do",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s05x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "To ensure empowering leadership advances equity fairly:"
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Audit delegation patterns. Periodically review who receives high-visibility, autonomous stretch assignments versus routine support tasks across demographic and disability lines."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Pair delegation with explicit air cover. When empowering underrepresented staff to lead cross-unit or equity-sensitive work, publicly affirm their authority and ensure they have the budget, time, and executive backing to succeed."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Calibrate support to readiness, not assumptions. Ask every employee what level of context, check-ins, and resources they need to succeed—never assume someone needs more or less oversight based on identity or background."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: That answer shows trust and support working together rather than against each other. What else does the page suggest leaders try?\n\nHost: Regularly review who receives high visibility, independent assignments and who receives routine tasks. When you empower someone to lead sensitive or cross unit work, affirm their authority publicly and make sure they have the budget, time and backing to succeed. And ask every person what context and check-ins they need, rather than assuming based on identity or background.",
+       "media": "audl02s05",
+       "captions": "capl02s05"
+      }
+     },
+     {
+      "id": "l02s06sl",
+      "number": 18,
+      "title": "A question to carry with you",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Who do you trust with real decisions, and why them?"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s06x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto12b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "68% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Host: Here is a question to carry with you. Who do you trust with real decisions, and why them? Thank you for listening.",
+       "media": "audl02s06",
+       "captions": "capl02s06"
+      }
+     },
+     {
+      "id": "l02s07sl",
+      "number": 19,
+      "title": "Try this week",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s07x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople03",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "18% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s07x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s07x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "This week, I’ll hand one real decision to someone I don’t usually delegate to, with clear support."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "This week, I’ll hand one real decision to someone I don’t usually delegate to, with clear support."
+      }
+     },
+     {
+      "id": "l02s08sl",
+      "number": 20,
+      "title": "You’ve reached the end",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "button",
+        "id": "l02s08b002",
+        "name": "Open Resources",
+        "box": {
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Resources",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l02s09sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s08b003",
+        "name": "Open Return to the first slide",
+        "box": {
+         "x": 80,
+         "y": 428,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Return to the first slide",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l01s01sl"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You’ve reached the end. Open the Resources, or start again."
+      }
+     },
+     {
+      "id": "l02s09sl",
+      "number": 21,
+      "title": "Resources",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s09x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s09x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s09x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 1184,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "DHS Equity Analysis Toolkit",
+            "href": "/learn/equity-toolkit",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Work through who a decision affects and how."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l02s09x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 288,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Empowering or delegative leadership: the full page",
+            "href": "/learn/leadership/styles/empowering",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Everything in this course on one page."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s09x005",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s09x006",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 416,
+         "w": 704,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Leadership styles guide",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "All 16 styles, to keep."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l02s09b007",
+        "name": "Leadership styles guide: Word",
+        "box": {
+         "x": 740,
+         "y": 458,
+         "w": 220,
+         "h": 68
+        },
+        "label": "Word",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidewordfile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s09b008",
+        "name": "Leadership styles guide: PDF",
+        "box": {
+         "x": 980,
+         "y": 458,
+         "w": 220,
+         "h": 68
+        },
+        "label": "PDF",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidepdffile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l02s09x009",
+        "name": "Resource 4",
+        "box": {
+         "x": 80,
+         "y": 592,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Laissez-faire leadership",
+            "href": "/learn/leadership/styles/laissez-faire",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Often compared with this style."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nEmpowering or delegative leadership: the full page. Everything in this course on one page.\n\nLeadership styles guide. All 16 styles, to keep.\n\nLaissez-faire leadership. Often compared with this style."
+      }
+     }
+    ]
+   }
+  ],
+  "downloads": [
+   {
+    "id": "guidewordfile",
+    "title": "Leadership styles guide",
+    "media": "guidewordfiledoc"
+   },
+   {
+    "id": "guidepdffile",
+    "title": "Leadership styles guide",
+    "media": "guidepdffiledoc"
+   }
+  ],
+  "media": [
+   {
+    "id": "picphoto06c",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-06-c.webp",
+    "type": "image/webp",
+    "bytes": 146136,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A man makes a point with both hands while two people listen at an evening meeting."
+   },
+   {
+    "id": "picphoto14b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
+    "type": "image/webp",
+    "bytes": 198474,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Three colleagues laugh together as they leave a building in the snow."
+   },
+   {
+    "id": "picpeople05",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/mexican.webp",
+    "type": "image/webp",
+    "bytes": 765454,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues plan over a calendar."
+   },
+   {
+    "id": "picpeople15",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/african-american.webp",
+    "type": "image/webp",
+    "bytes": 591408,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person talks over a map while a colleague takes notes."
+   },
+   {
+    "id": "picpeople25",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/lebanese.webp",
+    "type": "image/webp",
+    "bytes": 610056,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One colleague explains a point while another listens."
+   },
+   {
+    "id": "picphoto04",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-04-2560.webp",
+    "type": "image/webp",
+    "bytes": 109284,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues write a list together at a table."
+   },
+   {
+    "id": "picphoto09",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-09-2560.webp",
+    "type": "image/webp",
+    "bytes": 139230,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues work together at a laptop."
+   },
+   {
+    "id": "picphoto05b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-05-b.webp",
+    "type": "image/webp",
+    "bytes": 222764,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues sort cards into groups on a big table."
+   },
+   {
+    "id": "picphoto12b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-12-b.webp",
+    "type": "image/webp",
+    "bytes": 175806,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A staff member talks with two people on a sofa in their living room."
+   },
+   {
+    "id": "picpeople03",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/american.webp",
+    "type": "image/webp",
+    "bytes": 633870,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Three colleagues talk at a table with notebooks."
+   },
+   {
+    "id": "audl01s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/empowering/slides/part-01.mp3",
+    "type": "audio/mpeg",
+    "bytes": 161280,
+    "seconds": 13.44
+   },
+   {
+    "id": "capl01s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.71,
+      "end": 3.49,
+      "text": "Imagine a supervisor who wants to hand someone the lead"
+     },
+     {
+      "start": 3.49,
+      "end": 7.03,
+      "text": "on a community listening session. Two colleagues are interested. One"
+     },
+     {
+      "start": 7.03,
+      "end": 9.81,
+      "text": "is a trusted colleague of many years. The other is"
+     },
+     {
+      "start": 9.81,
+      "end": 12.61,
+      "text": "newer, and comes from the community the session is meant"
+     },
+     {
+      "start": 12.61,
+      "end": 12.97,
+      "text": "to reach."
+     }
+    ]
+   },
+   {
+    "id": "audl01s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/empowering/slides/part-02.mp3",
+    "type": "audio/mpeg",
+    "bytes": 334656,
+    "seconds": 27.888
+   },
+   {
+    "id": "capl01s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.425,
+      "end": 3.025,
+      "text": "That decision looks small, but it says a lot about"
+     },
+     {
+      "start": 3.025,
+      "end": 5.485,
+      "text": "how trust works on a team. So what does the"
+     },
+     {
+      "start": 5.485,
+      "end": 7.905,
+      "text": "page mean by empowering, or delegative, leadership?"
+     },
+     {
+      "start": 8.635,
+      "end": 12.615,
+      "text": "It means handing over real decision making authority, with clear"
+     },
+     {
+      "start": 12.615,
+      "end": 17.155,
+      "text": "goals, resources and support. The leader sets the destination and"
+     },
+     {
+      "start": 17.155,
+      "end": 21.075,
+      "text": "the limits, such as budget, legal requirements, deadlines and quality,"
+     },
+     {
+      "start": 21.655,
+      "end": 24.235,
+      "text": "makes sure the person has the authority and tools they"
+     },
+     {
+      "start": 24.235,
+      "end": 27.255,
+      "text": "need, and then steps back from managing every step of"
+     },
+     {
+      "start": 27.255,
+      "end": 27.535,
+      "text": "the path."
+     }
+    ]
+   },
+   {
+    "id": "audl01s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/empowering/slides/part-03.mp3",
+    "type": "audio/mpeg",
+    "bytes": 281088,
+    "seconds": 23.424
+   },
+   {
+    "id": "capl01s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.335,
+      "end": 2.635,
+      "text": "How is that different from a leader who simply leaves"
+     },
+     {
+      "start": 2.635,
+      "end": 5.215,
+      "text": "people alone? From the outside, both seem hands off."
+     },
+     {
+      "start": 5.905,
+      "end": 10.045,
+      "text": "That is the key distinction. Laissez-faire leadership is stepping back"
+     },
+     {
+      "start": 10.045,
+      "end": 14.125,
+      "text": "without clarity or support. Empowering leadership is structured and actively"
+     },
+     {
+      "start": 14.125,
+      "end": 18.445,
+      "text": "supported. The leader stays involved in alignment, coordination and coaching"
+     },
+     {
+      "start": 18.445,
+      "end": 21.245,
+      "text": "when asked, and gives people cover so they can make"
+     },
+     {
+      "start": 21.245,
+      "end": 23.105,
+      "text": "real decisions without being second guessed."
+     }
+    ]
+   },
+   {
+    "id": "audl01s06",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/empowering/slides/part-04.mp3",
+    "type": "audio/mpeg",
+    "bytes": 395424,
+    "seconds": 32.952
+   },
+   {
+    "id": "capl01s06",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.305,
+      "end": 2.745,
+      "text": "What would I notice day to day with an empowering"
+     },
+     {
+      "start": 2.745,
+      "end": 6.505,
+      "text": "leader? What makes delegation feel like genuine trust rather than"
+     },
+     {
+      "start": 6.505,
+      "end": 8.005,
+      "text": "just more work landing on my desk?"
+     },
+     {
+      "start": 9.335,
+      "end": 12.315,
+      "text": "You would be given whole, meaningful pieces of work, not"
+     },
+     {
+      "start": 12.315,
+      "end": 15.035,
+      "text": "only the tedious tasks. You would know exactly what you"
+     },
+     {
+      "start": 15.035,
+      "end": 17.675,
+      "text": "can decide alone, what needs a quick heads up, and"
+     },
+     {
+      "start": 17.675,
+      "end": 20.715,
+      "text": "what needs sign off. The leader would back your authority"
+     },
+     {
+      "start": 20.715,
+      "end": 24.235,
+      "text": "in front of others. Check-ins would happen at agreed milestones,"
+     },
+     {
+      "start": 24.235,
+      "end": 25.335,
+      "text": "not hourly."
+     },
+     {
+      "start": 25.835,
+      "end": 29.255,
+      "text": "And when a reasonable call falls short, it becomes a"
+     },
+     {
+      "start": 29.255,
+      "end": 32.235,
+      "text": "chance to learn, not a reason to take the authority"
+     },
+     {
+      "start": 32.235,
+      "end": 32.615,
+      "text": "back."
+     }
+    ]
+   },
+   {
+    "id": "audl01s08",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/empowering/slides/part-05.mp3",
+    "type": "audio/mpeg",
+    "bytes": 307872,
+    "seconds": 25.656
+   },
+   {
+    "id": "capl01s08",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.315,
+      "end": 4.375,
+      "text": "Where does this style work best? It sounds especially valuable"
+     },
+     {
+      "start": 4.375,
+      "end": 8.035,
+      "text": "in complex organizations where no single leader can know everything."
+     },
+     {
+      "start": 8.765,
+      "end": 14.485,
+      "text": "Exactly there. With experienced, motivated professionals, delegating decisions removes approval"
+     },
+     {
+      "start": 14.485,
+      "end": 17.865,
+      "text": "bottlenecks, speeds up responses to the public and builds pride"
+     },
+     {
+      "start": 17.865,
+      "end": 21.725,
+      "text": "in the work. Over time, gradually widening people's decision rights"
+     },
+     {
+      "start": 21.725,
+      "end": 24.005,
+      "text": "builds a bench of colleagues who can step into larger"
+     },
+     {
+      "start": 24.005,
+      "end": 25.225,
+      "text": "roles when turnover comes."
+     }
+    ]
+   },
+   {
+    "id": "audl01s09",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/empowering/slides/part-06.mp3",
+    "type": "audio/mpeg",
+    "bytes": 393120,
+    "seconds": 32.76
+   },
+   {
+    "id": "capl01s09",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.395,
+      "end": 3.255,
+      "text": "And where does it go wrong? I imagine handing over"
+     },
+     {
+      "start": 3.255,
+      "end": 5.835,
+      "text": "authority too early could feel more like being abandoned than"
+     },
+     {
+      "start": 5.835,
+      "end": 6.035,
+      "text": "empowered."
+     },
+     {
+      "start": 7.665,
+      "end": 10.605,
+      "text": "Delegation only empowers when the person is ready and resourced."
+     },
+     {
+      "start": 11.305,
+      "end": 14.305,
+      "text": "Handing a high stakes, unclear project to someone brand new,"
+     },
+     {
+      "start": 14.305,
+      "end": 18.185,
+      "text": "without training or boundaries, sets them up to struggle. Delegating"
+     },
+     {
+      "start": 18.185,
+      "end": 22.145,
+      "text": "responsibility without authority, so people must deliver results while asking"
+     },
+     {
+      "start": 22.145,
+      "end": 24.925,
+      "text": "permission for every small thing, is deeply frustrating."
+     },
+     {
+      "start": 25.525,
+      "end": 28.865,
+      "text": "And giving the best opportunities only to a small inner"
+     },
+     {
+      "start": 28.865,
+      "end": 32.305,
+      "text": "circle burns that circle out while everyone else disengages."
+     }
+    ]
+   },
+   {
+    "id": "audl01s10",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/empowering/slides/part-07.mp3",
+    "type": "audio/mpeg",
+    "bytes": 385056,
+    "seconds": 32.088
+   },
+   {
+    "id": "capl01s10",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.435,
+      "end": 4.035,
+      "text": "The page says this style can accelerate equity or amplify"
+     },
+     {
+      "start": 4.035,
+      "end": 7.275,
+      "text": "bias, depending on who gets empowered. That seems like the"
+     },
+     {
+      "start": 7.275,
+      "end": 8.195,
+      "text": "crux of the whole conversation."
+     },
+     {
+      "start": 9.045,
+      "end": 13.385,
+      "text": "It is. Fairly distributed authority directly builds the track record"
+     },
+     {
+      "start": 13.385,
+      "end": 16.765,
+      "text": "people need for promotion, which helps close gaps in who"
+     },
+     {
+      "start": 16.765,
+      "end": 20.325,
+      "text": "reaches leadership. It lets front line staff with lived experience"
+     },
+     {
+      "start": 20.325,
+      "end": 22.645,
+      "text": "adapt how they serve people in real time."
+     },
+     {
+      "start": 23.085,
+      "end": 27.425,
+      "text": "And focusing on outcomes rather than methods gives neurodivergent colleagues,"
+     },
+     {
+      "start": 27.425,
+      "end": 30.885,
+      "text": "disabled colleagues and caregivers flexibility to work in the way"
+     },
+     {
+      "start": 30.885,
+      "end": 31.725,
+      "text": "that suits them best."
+     }
+    ]
+   },
+   {
+    "id": "audl01s11",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/empowering/slides/part-08.mp3",
+    "type": "audio/mpeg",
+    "bytes": 355680,
+    "seconds": 29.64
+   },
+   {
+    "id": "capl01s11",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.345,
+      "end": 3.325,
+      "text": "And the risks? I suspect they relate to whom we"
+     },
+     {
+      "start": 3.325,
+      "end": 6.545,
+      "text": "naturally trust first, without really noticing that we are doing"
+     },
+     {
+      "start": 6.545,
+      "end": 6.745,
+      "text": "it."
+     },
+     {
+      "start": 7.275,
+      "end": 11.375,
+      "text": "Yes. People tend to extend trust faster to those who"
+     },
+     {
+      "start": 11.375,
+      "end": 14.735,
+      "text": "resemble them, and apply closer scrutiny to others with the"
+     },
+     {
+      "start": 14.735,
+      "end": 20.115,
+      "text": "same qualifications. When that happens, empowerment itself becomes unequal. The"
+     },
+     {
+      "start": 20.115,
+      "end": 24.315,
+      "text": "page also describes the glass cliff: giving underrepresented staff risky,"
+     },
+     {
+      "start": 24.675,
+      "end": 28.435,
+      "text": "underfunded projects without backing, so they absorb the blame when"
+     },
+     {
+      "start": 28.435,
+      "end": 29.275,
+      "text": "the project struggles."
+     }
+    ]
+   },
+   {
+    "id": "audl02s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/empowering/slides/part-09.mp3",
+    "type": "audio/mpeg",
+    "bytes": 264672,
+    "seconds": 22.056
+   },
+   {
+    "id": "capl02s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.345,
+      "end": 3.225,
+      "text": "So back to the listening session. What should the supervisor"
+     },
+     {
+      "start": 3.225,
+      "end": 5.525,
+      "text": "do with the two interested colleagues?"
+     },
+     {
+      "start": 6.235,
+      "end": 9.195,
+      "text": "Offer the lead to the newer colleague, with clear goals,"
+     },
+     {
+      "start": 9.235,
+      "end": 12.415,
+      "text": "resources and a check-in, and invite the experienced colleague to"
+     },
+     {
+      "start": 12.415,
+      "end": 15.415,
+      "text": "support them. Real authority with real support develops a new"
+     },
+     {
+      "start": 15.415,
+      "end": 18.715,
+      "text": "leader and brings community connection into the room. Handing it"
+     },
+     {
+      "start": 18.715,
+      "end": 21.355,
+      "text": "over and stepping away entirely would leave the newer colleague"
+     },
+     {
+      "start": 21.355,
+      "end": 21.675,
+      "text": "exposed."
+     }
+    ]
+   },
+   {
+    "id": "audl02s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/empowering/slides/part-10.mp3",
+    "type": "audio/mpeg",
+    "bytes": 343584,
+    "seconds": 28.632
+   },
+   {
+    "id": "capl02s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.345,
+      "end": 4.365,
+      "text": "That answer shows trust and support working together rather than"
+     },
+     {
+      "start": 4.365,
+      "end": 7.245,
+      "text": "against each other. What else does the page suggest leaders"
+     },
+     {
+      "start": 7.245,
+      "end": 7.605,
+      "text": "try?"
+     },
+     {
+      "start": 8.995,
+      "end": 12.875,
+      "text": "Regularly review who receives high visibility, independent assignments and who"
+     },
+     {
+      "start": 12.875,
+      "end": 16.355,
+      "text": "receives routine tasks. When you empower someone to lead sensitive"
+     },
+     {
+      "start": 16.355,
+      "end": 19.935,
+      "text": "or cross unit work, affirm their authority publicly and make"
+     },
+     {
+      "start": 19.935,
+      "end": 22.375,
+      "text": "sure they have the budget, time and backing to succeed."
+     },
+     {
+      "start": 22.935,
+      "end": 25.695,
+      "text": "And ask every person what context and check-ins they need,"
+     },
+     {
+      "start": 25.695,
+      "end": 28.035,
+      "text": "rather than assuming based on identity or background."
+     }
+    ]
+   },
+   {
+    "id": "audl02s06",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/empowering/slides/part-11.mp3",
+    "type": "audio/mpeg",
+    "bytes": 86112,
+    "seconds": 7.176
+   },
+   {
+    "id": "capl02s06",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.565,
+      "end": 3.365,
+      "text": "Here is a question to carry with you. Who do"
+     },
+     {
+      "start": 3.365,
+      "end": 6.225,
+      "text": "you trust with real decisions, and why them? Thank you"
+     },
+     {
+      "start": 6.225,
+      "end": 6.645,
+      "text": "for listening."
+     }
+    ]
+   },
+   {
+    "id": "guidewordfiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.docx",
+    "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "bytes": 84422,
+    "title": "Leadership styles guide"
+   },
+   {
+    "id": "guidepdffiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.pdf",
+    "type": "application/pdf",
+    "bytes": 568146,
+    "title": "Leadership styles guide"
+   }
+  ]
+ }
+}

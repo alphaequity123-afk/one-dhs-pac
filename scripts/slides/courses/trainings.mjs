@@ -1,7 +1,8 @@
 /**
  * Puts a training that was written as pages onto slides: every scene, its check and reflection, the workplace practice
  * for all eleven roles with every choice, what happens and the coaching, the action plan and the sources. The words are
- * read from data/trainings/built/, so none is retyped, and the course is laid out like the Cultural Humility slide course.
+ * read from data/trainings/built/, so none is retyped. A slide holds one idea, or two (lesson-kit.mjs): a scene's full
+ * wording is behind "Learn more", a situation is told over as many slides as it needs, and the course ends with Resources.
  *
  * A role's spoken introduction is left out: the page leaves it out too (app/trainings/[id]/page.tsx, 2026-12-20).
  *
@@ -12,7 +13,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { stableShuffle } from "../../../lib/trainings/order.ts";
 import { JOB_FAMILIES } from "../../../lib/workforce/matrix.ts";
-import { sentences, SlideCourse } from "./course-kit.mjs";
+import { sentences } from "./course-kit.mjs";
+import { LessonCourse } from "./lesson-kit.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 const id = process.argv[2];
@@ -37,7 +39,8 @@ const listed = list => list.map(text => ({ style: "list", runs: [{ text }] }));
 const said = sentences(t.summary);
 let summary = "";
 for (const next of said) { if (`${summary} ${next}`.length > 290) break; summary = `${summary} ${next}`.trim(); }
-const course = new SlideCourse({ id: own.id, slug: id, title: t.title, summary });
+const course = new LessonCourse({ id: own.id, slug: id, title: t.title, summary });
+course.aim = {};
 const hero = { id: "pichero01", src: t.hero.src.replace(".png", ".upscaled-4k.webp"), alt: t.hero.alt, heads: own.heads, shape: 1.5, width: 3840, height: 2560 };
 const expected = [t.title, t.subtitle, t.summary, ...t.objectives, CHOOSE];
 
@@ -61,15 +64,21 @@ function inOrder(sim) {
   return order.map(entry => by[entry]);
 }
 
+/** Whole items, two to a slide, one above the other. */
+const pairs = (title, items, { extra, as = "over", pictures } = {}) => {
+  const total = Math.ceil(items.length / 2);
+  for (let i = 0; i < total; i++) { const some = items.slice(i * 2, i * 2 + 2); course.idea(total > 1 ? `${title} (${i + 1} of ${total})` : title, { say: some, lines: some, as: some.length > 1 ? as : "photo", pictures, extra }); }
+};
 const scene = (entry, pictures) => {
   const [title, ...points] = entry.on_screen;
-  course.recorded(title === t.title ? `Welcome to ${title}` : title, entry.narration, points.length ? points : [entry.on_screen[0]], pictures);
+  course.idea(title === t.title ? `Welcome to ${title}` : title, { say: entry.narration, lines: points.length ? points : [title], parts: [{ texts: [entry.narration] }], pictures });
   expected.push(...entry.on_screen, entry.narration);
 };
 
 course.lesson("Start");
 course.coverWith(hero, [t.title, t.subtitle, t.summary], [t.subtitle]);
-course.points("What you will practice", t.objectives);
+pairs("What you will practice", t.objectives);
+course.aim.MENU = course.next();
 course.menu("Course menu", [...t.segments.map((s, i) => `${i + 1}. ${s.title}`), "Practice for your role", "Your action plan"], [...t.segments.map((s, i) => [`${i + 1}. ${s.title}`, course.idOf(i + 2, 1)]), ["Practice for your role", course.idOf(PRACTICE, 1)], ["Your action plan", course.idOf(END, 1)]]);
 
 t.segments.forEach((segment, i) => {
@@ -78,7 +87,7 @@ t.segments.forEach((segment, i) => {
   const { check } = segment, options = stableShuffle(check.options, check.prompt);
   course.decision(`Check: ${segment.title}`, check.prompt, options.map(option => ({ text: option.text, next: "next", panels: [{ paragraphs: [led("You chose:", option.text), ...option.feedback.map(f => plain(f.text))] }] })));
   expected.push(segment.title, check.prompt, ...check.options.flatMap(option => [option.text, ...option.feedback.map(f => f.text)]));
-  if (segment.reflection.length) { course.reading(`Reflect: ${segment.title}`, segment.reflection, listed(segment.reflection), { ladder: [44, 40, 36, 34, 32, 30, 28] }); expected.push(...segment.reflection); }
+  if (segment.reflection.length) { pairs(`Reflect: ${segment.title}`, segment.reflection); expected.push(...segment.reflection); }
 });
 
 const roles = extra => [...t.simulations].filter(sim => !extra || sim.version !== "all-staff").map(sim => [SHORT[sim.version], course.idOf(lessonOf(sim.version), 1)]);
@@ -88,30 +97,40 @@ course.chooser("Practice for your role", CHOOSE, roles());
 const practice = sim => {
   const name = `${SHORT[sim.version]} practice`, lesson = lessonOf(sim.version), extra = true;
   course.lesson(`Practice: ${family(sim.version)}`);
-  const order = inOrder(sim), at = Object.fromEntries(order.map((d, k) => [d.id, course.idOf(lesson, 3 + k * 2)])), done = course.idOf(lesson, 3 + order.length * 2);
-  course.reading(`${name}: ${sim.title}`, ["Your role.", sim.learner_role], [strong(`${LEVEL[sim.level]} · ${family(sim.version)}`), led("Your role.", sim.learner_role)], { extra });
-  course.reading(`${name}: background`, [sim.background, `In this example: ${sim.cast.map(who => who.label).join("; ")}`], [plain(sim.background), led("In this example:", sim.cast.map(who => who.label).join("; "))], { extra });
+  // A decision's address is known once the slides before it are made, so the buttons name it by this until then.
+  const order = inOrder(sim), key = part => `${sim.version}:${part}`, at = Object.fromEntries(order.map(d => [d.id, key(d.id)])), done = key("done"), cast = sim.cast.map(who => who.label).join("; ");
+  course.idea(`${name}: ${sim.title}`, { say: ["Your role.", sim.learner_role], lines: [sentences(sim.learner_role)[0]], as: "photo", extra, parts: [{ title: "Your role", texts: [sim.learner_role] }, { title: "Background", texts: [sim.background] }, { title: "In this example", texts: [cast] }] });
   let met = 0, again = 0;
   const names = Object.fromEntries(order.map(d => [d.id, d.recovery ? `adjust your approach ${++again}` : `situation ${++met}`]));
   for (const d of order) {
-    course.reading(`${name}: ${names[d.id]}`, d.setup, [...(d.recovery ? [strong("An opportunity to adjust your approach")] : []), plain(d.setup)], { extra });
+    course.aim[key(d.id)] = course.next();
+    course.told(`${name}: ${names[d.id]}`, d.setup, { extra, first: d.recovery ? "An opportunity to adjust your approach" : undefined });
     course.decision(`${name}: ${d.recovery ? `${names[d.id]}, decision` : names[d.id].replace("situation", "decision")}`, d.prompt, stableShuffle(d.choices, d.id).map(choice => ({
       text: choice.text, next: choice.next === "end" ? done : at[choice.next], onward: choice.next === "end" ? "See what you practiced" : `Continue: ${names[choice.next]}`,
       panels: [{ name: "what happens", paragraphs: [led("You chose:", choice.text), plain(choice.consequence)] }, { name: "coaching", paragraphs: choice.feedback.map(f => led(`${STYLE[f.style] ?? "Coaching"}.`, f.text)) }],
     })), { extra });
-    expected.push(d.setup, d.prompt, ...d.choices.flatMap(choice => [choice.text, choice.consequence, ...choice.feedback.map(f => f.text)]));
+    expected.push(...sentences(d.setup), d.prompt, ...d.choices.flatMap(choice => [choice.text, choice.consequence, ...choice.feedback.map(f => f.text)]));
   }
-  course.reading(`${name}: what you practiced`, sim.practiced, listed(sim.practiced), { extra });
-  course.reading(`${name}: apply this in your work`, sim.this_week, listed(sim.this_week), { extra });
+  course.aim[key("done")] = course.next();
+  pairs(`${name}: what you practiced`, sim.practiced, { extra });
+  pairs(`${name}: apply this in your work`, sim.this_week, { extra });
   course.menu(`${name}: what next`, ["See another path", "Choose another role", "Go to your action plan"], [["See another path", at[order[0].id]], ["Choose another role", course.idOf(PRACTICE, 1)], ["Go to your action plan", course.idOf(END, 1)]], undefined, { extra });
   expected.push(sim.title, sim.learner_role, sim.background, ...sim.cast.map(who => who.label), ...sim.practiced, ...sim.this_week);
 };
 practice(t.simulations[0]);
 
 course.lesson("Action plan and closing");
-course.points("Your action plan", t.action_plan);
+pairs("Your action plan", t.action_plan);
 scene(t.closing);
-course.links("Sources and guides", ["Each title opens the reading in a new tab."], [...t.sources.map(s => ({ href: `/r/${s.slug}`, label: s.title, say: s.title })), { href: `/trainings/${id}/facilitator`, label: "Facilitator guide", say: "Facilitator guide" }, { href: `/trainings/${id}/transcript`, label: "Transcript", say: "Transcript" }]);
+const rows = [
+  { label: "DHS Equity Analysis Toolkit", note: "Work through who a decision affects and how.", href: "/learn/equity-toolkit" },
+  { label: "Facilitator guide", note: "Lead a conversation about this training.", href: `/trainings/${id}/facilitator` },
+  { label: "Transcript", note: "Every word of the training.", href: `/trainings/${id}/transcript` },
+  ...t.sources.map(s => ({ label: s.title, note: "A source of this training.", href: `/r/${s.slug}` })),
+];
+course.aim.RESOURCES = course.next(1);
+course.menu("You’ve reached the end", "You’ve reached the end. Open the Resources, or go back to the course menu.", [["Resources", "RESOURCES"], ["Return to the course menu", "MENU"]]);
+course.resources("Resources", rows, { size: 3 });
 expected.push(...t.action_plan, ...t.sources.map(s => s.title));
 
 course.lesson("More practice");

@@ -9,8 +9,8 @@
   "minutes": 30,
   "language": "en",
   "cover": {
-   "media": "picphoto06",
-   "alt": "Two people smile and talk in a community kitchen."
+   "media": "picpeople06",
+   "alt": "Two people at work together."
   },
   "look": "dhs-1",
   "resume": "offer",
@@ -38,11 +38,11 @@
          "w": 1280,
          "h": 440
         },
-        "media": "picphoto06",
+        "media": "picpeople06",
         "fit": "fill",
         "role": "picture",
-        "focus": "50% 7%",
-        "alt": "Two people smile and talk in a community kitchen."
+        "focus": "50% 1%",
+        "alt": "Two people at work together."
        },
        {
         "kind": "title",
@@ -1082,11 +1082,11 @@
          "w": 1280,
          "h": 468
         },
-        "media": "picphoto06b",
+        "media": "picphoto08b",
         "fit": "fill",
         "role": "picture",
-        "focus": "50% 0%",
-        "alt": "Three people at work together."
+        "focus": "50% 4%",
+        "alt": "Two people at work together."
        },
        {
         "kind": "text",
@@ -1660,8 +1660,8 @@
       "id": "l02s04sl",
       "number": 11,
       "title": "The airlift and the walk",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -1676,67 +1676,35 @@
         "role": "title"
        },
        {
-        "kind": "picture",
+        "kind": "text",
         "id": "l02s04x002",
-        "name": "Photograph",
+        "name": "Statement",
         "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 328
         },
-        "media": "picpeople05",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "52% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l02s04x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "navy",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l02s04x004",
-        "name": "Words",
-        "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 504
-        },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Most people were not on the planes; they walked"
+            "text": "Most people were not on the planes; they walked",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 96
        },
        {
         "kind": "button",
-        "id": "l02s04b010",
+        "id": "l02s04b008",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1748,7 +1716,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s04p007"
+            "panel": "l02s04p005"
            }
           ]
          }
@@ -1757,7 +1725,7 @@
       ],
       "panels": [
        {
-        "id": "l02s04p007",
+        "id": "l02s04p005",
         "name": "The airlift and the walk (1 of 2)",
         "kind": "panel",
         "heading": "The airlift and the walk (1 of 2)",
@@ -1770,7 +1738,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x008",
+          "id": "l02s04x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1800,7 +1768,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s04b009",
+          "id": "l02s04b007",
           "name": "Next page",
           "box": {
            "x": 703,
@@ -1815,7 +1783,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s04p005"
+              "panel": "l02s04p003"
              }
             ]
            }
@@ -1824,7 +1792,7 @@
         ]
        },
        {
-        "id": "l02s04p005",
+        "id": "l02s04p003",
         "name": "The airlift and the walk (2 of 2)",
         "kind": "panel",
         "heading": "The airlift and the walk (2 of 2)",
@@ -1837,7 +1805,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x006",
+          "id": "l02s04x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2318,7 +2286,7 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople15",
+        "media": "picpeople18",
         "fit": "fill",
         "role": "picture",
         "focus": "0% 50%",
@@ -3327,10 +3295,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto04",
+        "media": "picphoto08",
         "fit": "fill",
         "role": "picture",
-        "focus": "68% 50%",
+        "focus": "100% 50%",
         "alt": "Two people at work together."
        }
       ],
@@ -4570,10 +4538,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto12b",
+        "media": "picpeople01",
         "fit": "fill",
         "role": "picture",
-        "focus": "68% 50%",
+        "focus": "98% 50%",
         "alt": "Two people at work together."
        }
       ],
@@ -5177,10 +5145,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople03",
+        "media": "picpeople06",
         "fit": "fill",
         "role": "picture",
-        "focus": "18% 50%",
+        "focus": "69% 50%",
         "alt": "Two people at work together."
        },
        {
@@ -6537,10 +6505,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto11",
+        "media": "picphoto14",
         "fit": "fill",
         "role": "picture",
-        "focus": "94% 50%",
+        "focus": "50% 50%",
         "alt": "Two people at work together."
        }
       ],
@@ -6700,11 +6668,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto02",
+        "media": "picphoto05",
         "fit": "fill",
         "role": "picture",
-        "focus": "57% 50%",
-        "alt": "Two people at work together."
+        "focus": "0% 50%",
+        "alt": "Three people at work together."
        }
       ],
       "panels": [
@@ -6804,7 +6772,7 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto08",
+        "media": "picphoto01b",
         "fit": "fill",
         "role": "picture",
         "focus": "100% 50%",
@@ -7424,11 +7392,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto06c",
+        "media": "picphoto09b",
         "fit": "fill",
         "role": "picture",
-        "focus": "8% 50%",
-        "alt": "A person at work."
+        "focus": "100% 50%",
+        "alt": "Three people at work together."
        }
       ],
       "panels": [
@@ -8032,10 +8000,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople01",
+        "media": "picpeople04",
         "fit": "fill",
         "role": "picture",
-        "focus": "98% 50%",
+        "focus": "99% 50%",
         "alt": "Two people at work together."
        }
       ],
@@ -8256,11 +8224,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople06",
+        "media": "picpeople09",
         "fit": "fill",
         "role": "picture",
-        "focus": "69% 50%",
-        "alt": "Two people at work together."
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [
@@ -8793,14 +8761,14 @@
   ],
   "media": [
    {
-    "id": "picphoto06",
+    "id": "picpeople06",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-06-2560.webp",
+    "src": "/equity-toolkit-player/people/hmong.webp",
     "type": "image/webp",
-    "bytes": 176934,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two people smile and talk in a community kitchen."
+    "bytes": 750524,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues look at a planning notebook together."
    },
    {
     "id": "picphoto10b",
@@ -8813,34 +8781,24 @@
     "alt": "Two colleagues talk over coffee by a library window."
    },
    {
-    "id": "picphoto06b",
+    "id": "picphoto08b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-06-b.webp",
+    "src": "/equity-toolkit-player/photos/lesson-08-b.webp",
     "type": "image/webp",
-    "bytes": 179800,
+    "bytes": 153050,
     "width": 2560,
     "height": 1440,
-    "alt": "An older woman talks with two people in a community room in the evening."
+    "alt": "Two colleagues go over a one-page draft at a desk."
    },
    {
-    "id": "picpeople05",
+    "id": "picpeople18",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/mexican.webp",
+    "src": "/equity-toolkit-player/people/kenyan.webp",
     "type": "image/webp",
-    "bytes": 765454,
+    "bytes": 684820,
     "width": 3840,
     "height": 2160,
-    "alt": "Two colleagues plan over a calendar."
-   },
-   {
-    "id": "picpeople15",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/african-american.webp",
-    "type": "image/webp",
-    "bytes": 591408,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person talks over a map while a colleague takes notes."
+    "alt": "One person hands another a card across a desk."
    },
    {
     "id": "picphoto05c",
@@ -8853,14 +8811,14 @@
     "alt": "A man listens to a young woman who has a tablet in front of her."
    },
    {
-    "id": "picphoto04",
+    "id": "picphoto08",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-04-2560.webp",
+    "src": "/equity-toolkit-player/photos/lesson-08-2560.webp",
     "type": "image/webp",
-    "bytes": 109284,
+    "bytes": 171860,
     "width": 2560,
     "height": 1707,
-    "alt": "Two colleagues write a list together at a table."
+    "alt": "Three colleagues talk at a table with a laptop and notebooks."
    },
    {
     "id": "picphoto14",
@@ -8873,24 +8831,14 @@
     "alt": "Three colleagues lay a row of folders along a meeting table."
    },
    {
-    "id": "picphoto12b",
+    "id": "picpeople01",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-12-b.webp",
+    "src": "/equity-toolkit-player/people/minnesota.webp",
     "type": "image/webp",
-    "bytes": 175806,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A staff member talks with two people on a sofa in their living room."
-   },
-   {
-    "id": "picpeople03",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/american.webp",
-    "type": "image/webp",
-    "bytes": 633870,
+    "bytes": 651618,
     "width": 3840,
     "height": 2160,
-    "alt": "Three colleagues talk at a table with notebooks."
+    "alt": "Three people talk over a map at a table."
    },
    {
     "id": "picpeople08",
@@ -8903,64 +8851,54 @@
     "alt": "One person explains while another listens and takes notes."
    },
    {
-    "id": "picphoto11",
+    "id": "picphoto05",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-11-2560.webp",
+    "src": "/equity-toolkit-player/photos/lesson-05-2560.webp",
     "type": "image/webp",
-    "bytes": 304576,
+    "bytes": 202666,
     "width": 2560,
     "height": 1707,
-    "alt": "Two colleagues review a printed chart at a table."
+    "alt": "A presenter points to bar charts on a screen while two colleagues take notes."
    },
    {
-    "id": "picphoto02",
+    "id": "picphoto01b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-02-2560.webp",
+    "src": "/equity-toolkit-player/photos/lesson-01-b.webp",
     "type": "image/webp",
-    "bytes": 201844,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues work through a document together."
-   },
-   {
-    "id": "picphoto08",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-08-2560.webp",
-    "type": "image/webp",
-    "bytes": 171860,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Three colleagues talk at a table with a laptop and notebooks."
-   },
-   {
-    "id": "picphoto06c",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-06-c.webp",
-    "type": "image/webp",
-    "bytes": 146136,
+    "bytes": 265448,
     "width": 2560,
     "height": 1440,
-    "alt": "A man makes a point with both hands while two people listen at an evening meeting."
+    "alt": "Two people talk at a table while a form on a clipboard lies pushed aside."
    },
    {
-    "id": "picpeople01",
+    "id": "picphoto09b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/minnesota.webp",
+    "src": "/equity-toolkit-player/photos/lesson-09-b.webp",
     "type": "image/webp",
-    "bytes": 651618,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three people talk over a map at a table."
+    "bytes": 137162,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Three colleagues sort notes into columns on a wall."
    },
    {
-    "id": "picpeople06",
+    "id": "picpeople04",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/hmong.webp",
+    "src": "/equity-toolkit-player/people/tribal-nations.webp",
     "type": "image/webp",
-    "bytes": 750524,
+    "bytes": 424860,
     "width": 3840,
     "height": 2160,
-    "alt": "Two colleagues look at a planning notebook together."
+    "alt": "Three colleagues talk at a table with a laptop."
+   },
+   {
+    "id": "picpeople09",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/nigerian.webp",
+    "type": "image/webp",
+    "bytes": 709330,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues compare documents at a desk."
    },
    {
     "id": "audl01s01",

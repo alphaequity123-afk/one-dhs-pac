@@ -45,6 +45,8 @@ const own = (lines, title) => { for (const line of lines) if (!all.includes(flat
 
 const course = new LessonCourse({ id: plan.course.id, slug: plan.course.slug, title: card.title, summary: sentences(introduction.transcript[1]).reduce((text, words) => ((text + words).length < 295 ? `${text} ${words}`.trim() : text), "") });
 const pictures = plan.course.pictures;
+// Each course meets the photographs in an order of its own.
+if (slug !== "african-american") course.photoTurn = [...slug].reduce((sum, letter) => sum * 7 + letter.charCodeAt(0), 0) % 50;
 const draw = (slide, more = slide.more ? take(slide.more) : undefined) => {
   if (slide.explore) return course.explore(slide.title, slide.explore, slide.items.map(([label, keys]) => [label, take(keys)]));
   for (const line of slide.see) if (!all.includes(flat(line))) condensed.push([slide.title, line]);

@@ -14,7 +14,7 @@
   },
   "look": "dhs-1",
   "resume": "offer",
-  "nextNumber": 23,
+  "nextNumber": 22,
   "values": [],
   "sections": [
    {
@@ -395,11 +395,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto02b",
+        "media": "picphoto14b",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "focus": "98% 50%",
+        "alt": "Three people at work together."
        }
       ],
       "panels": [
@@ -641,11 +641,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto10b",
+        "media": "picpeople09",
         "fit": "fill",
         "role": "picture",
-        "focus": "18% 50%",
-        "alt": "Two people at work together."
+        "focus": "0% 50%",
+        "alt": "A person at work."
        },
        {
         "kind": "shape",
@@ -1387,10 +1387,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople05",
+        "media": "picpeople19",
         "fit": "fill",
         "role": "picture",
-        "focus": "52% 50%",
+        "focus": "31% 50%",
         "alt": "Two people at work together."
        }
       ],
@@ -1641,11 +1641,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople15",
+        "media": "picphoto12",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "focus": "91% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -1877,7 +1877,7 @@
             "style": "body",
             "runs": [
              {
-              "text": "equity, access and inclusion work frequently surfaces discomfort, historical harm, and difficult truths about workplace culture. Because servant leaders practice humility, admit their own mistakes, and listen without ego, they create the emotional safety required for staff from marginalized groups to speak candidly about microaggressions, inequitable workloads, or culturally insensitive policies without fear of retaliation."
+              "text": "Equity, access and inclusion work frequently surfaces discomfort, historical harm, and difficult truths about workplace culture. Because servant leaders practice humility, admit their own mistakes, and listen without ego, they create the emotional safety required for staff from marginalized groups to speak candidly about microaggressions, inequitable workloads, or culturally insensitive policies without fear of retaliation."
              }
             ]
            }
@@ -2074,10 +2074,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople20",
+        "media": "picphoto04",
         "fit": "fill",
         "role": "picture",
-        "focus": "20% 50%",
+        "focus": "68% 50%",
         "alt": "Two people at work together."
        }
       ],
@@ -2190,14 +2190,14 @@
        {
         "kind": "button",
         "id": "l02s03b005",
-        "name": "Open Choice A",
+        "name": "Open The first choice",
         "box": {
          "x": 80,
          "y": 240,
          "w": 1120,
          "h": 96
         },
-        "label": "Choice A",
+        "label": "The first choice",
         "style": "primary",
         "when": [
          {
@@ -2213,14 +2213,14 @@
        {
         "kind": "button",
         "id": "l02s03b008",
-        "name": "Open Choice B",
+        "name": "Open The second choice",
         "box": {
          "x": 80,
          "y": 356,
          "w": 1120,
          "h": 96
         },
-        "label": "Choice B",
+        "label": "The second choice",
         "style": "primary",
         "when": [
          {
@@ -2236,14 +2236,14 @@
        {
         "kind": "button",
         "id": "l02s03b011",
-        "name": "Open Choice C",
+        "name": "Open The third choice",
         "box": {
          "x": 80,
          "y": 472,
          "w": 1120,
          "h": 96
         },
-        "label": "Choice C",
+        "label": "The third choice",
         "style": "primary",
         "when": [
          {
@@ -2260,9 +2260,9 @@
       "panels": [
        {
         "id": "l02s03p003",
-        "name": "Choice A",
+        "name": "The first choice",
         "kind": "panel",
-        "heading": "Choice A",
+        "heading": "The first choice",
         "area": {
          "x": 16,
          "y": 120,
@@ -2312,9 +2312,9 @@
        },
        {
         "id": "l02s03p006",
-        "name": "Choice B",
+        "name": "The second choice",
         "kind": "panel",
-        "heading": "Choice B",
+        "heading": "The second choice",
         "area": {
          "x": 16,
          "y": 120,
@@ -2364,9 +2364,9 @@
        },
        {
         "id": "l02s03p009",
-        "name": "Choice C",
+        "name": "The third choice",
         "kind": "panel",
-        "heading": "Choice C",
+        "heading": "The third choice",
         "area": {
          "x": 16,
          "y": 120,
@@ -2448,11 +2448,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople25",
+        "media": "picphoto08",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
        },
        {
         "kind": "shape",
@@ -2755,10 +2755,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto04",
+        "media": "picphoto07b",
         "fit": "fill",
         "role": "picture",
-        "focus": "68% 50%",
+        "focus": "84% 50%",
         "alt": "Two people at work together."
        }
       ],
@@ -2772,9 +2772,9 @@
      {
       "id": "l02s07sl",
       "number": 19,
-      "title": "Reflect",
-      "design": "title-and-text",
-      "background": "navy",
+      "title": "Try this week",
+      "design": "words-on-navy",
+      "background": "white",
       "objects": [
        {
         "kind": "title",
@@ -2789,60 +2789,27 @@
         "role": "title"
        },
        {
-        "kind": "text",
+        "kind": "picture",
         "id": "l02s07x002",
-        "name": "Statement",
-        "box": {
-         "x": 80,
-         "y": 153,
-         "w": 1120,
-         "h": 431
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Which barriers are you helping people work around that you could help remove?",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 96
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Which barriers are you helping people work around that you could help remove?"
-      }
-     },
-     {
-      "id": "l02s08sl",
-      "number": 20,
-      "title": "Try this week",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l02s08x001",
-        "name": "Title",
+        "name": "Photograph",
         "box": {
          "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
+         "y": 112,
+         "w": 680,
+         "h": 608
         },
-        "role": "title"
+        "media": "picphoto11b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
        },
        {
         "kind": "shape",
-        "id": "l02s08x002",
+        "id": "l02s07x003",
         "name": "Field",
         "box": {
-         "x": 0,
+         "x": 680,
          "y": 112,
          "w": 600,
          "h": 608
@@ -2853,10 +2820,10 @@
        },
        {
         "kind": "shape",
-        "id": "l02s08x003",
+        "id": "l02s07x004",
         "name": "Words",
         "box": {
-         "x": 48,
+         "x": 704,
          "y": 112,
          "w": 528,
          "h": 608
@@ -2876,22 +2843,6 @@
         "role": "body",
         "size": 52,
         "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l02s08x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto05b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "7% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -2900,15 +2851,15 @@
       }
      },
      {
-      "id": "l02s09sl",
-      "number": 21,
+      "id": "l02s08sl",
+      "number": 20,
       "title": "You’ve reached the end",
       "design": "title-and-text",
       "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s09x001",
+        "id": "l02s08x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2920,7 +2871,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s09b002",
+        "id": "l02s08b002",
         "name": "Open Resources",
         "box": {
          "x": 80,
@@ -2935,7 +2886,7 @@
           "then": [
            {
             "do": "go-to",
-            "slide": "l02s10sl"
+            "slide": "l02s09sl"
            }
           ]
          }
@@ -2943,7 +2894,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s09b003",
+        "id": "l02s08b003",
         "name": "Open Return to the first slide",
         "box": {
          "x": 80,
@@ -2971,15 +2922,15 @@
       }
      },
      {
-      "id": "l02s10sl",
-      "number": 22,
+      "id": "l02s09sl",
+      "number": 21,
       "title": "Resources",
       "design": "title-and-text",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s10x001",
+        "id": "l02s09x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2991,7 +2942,7 @@
        },
        {
         "kind": "shape",
-        "id": "l02s10x002",
+        "id": "l02s09x002",
         "name": "Row 1",
         "box": {
          "x": 0,
@@ -3005,7 +2956,7 @@
        },
        {
         "kind": "shape",
-        "id": "l02s10x003",
+        "id": "l02s09x003",
         "name": "Resource 1",
         "box": {
          "x": 48,
@@ -3040,7 +2991,7 @@
        },
        {
         "kind": "text",
-        "id": "l02s10x004",
+        "id": "l02s09x004",
         "name": "Resource 2",
         "box": {
          "x": 80,
@@ -3072,7 +3023,7 @@
        },
        {
         "kind": "shape",
-        "id": "l02s10x005",
+        "id": "l02s09x005",
         "name": "Row 3",
         "box": {
          "x": 0,
@@ -3086,7 +3037,7 @@
        },
        {
         "kind": "shape",
-        "id": "l02s10x006",
+        "id": "l02s09x006",
         "name": "Resource 3",
         "box": {
          "x": 48,
@@ -3119,7 +3070,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s10b007",
+        "id": "l02s09b007",
         "name": "Leadership styles guide: Word",
         "box": {
          "x": 740,
@@ -3142,7 +3093,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s10b008",
+        "id": "l02s09b008",
         "name": "Leadership styles guide: PDF",
         "box": {
          "x": 980,
@@ -3165,7 +3116,7 @@
        },
        {
         "kind": "text",
-        "id": "l02s10x009",
+        "id": "l02s09x009",
         "name": "Resource 4",
         "box": {
          "x": 80,
@@ -3238,64 +3189,44 @@
     "alt": "A staff member makes a call while a visitor points to a letter."
    },
    {
-    "id": "picphoto02b",
+    "id": "picphoto14b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-02-b.webp",
+    "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
     "type": "image/webp",
-    "bytes": 127964,
+    "bytes": 198474,
     "width": 2560,
     "height": 1440,
-    "alt": "A staff member speaks to a laptop in a room of empty chairs."
+    "alt": "Three colleagues laugh together as they leave a building in the snow."
    },
    {
-    "id": "picphoto10b",
+    "id": "picpeople09",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-b.webp",
+    "src": "/equity-toolkit-player/people/nigerian.webp",
     "type": "image/webp",
-    "bytes": 199232,
+    "bytes": 709330,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues compare documents at a desk."
+   },
+   {
+    "id": "picpeople19",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/ukrainian.webp",
+    "type": "image/webp",
+    "bytes": 666104,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues check a page beside a copier."
+   },
+   {
+    "id": "picphoto12",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-12-2560.webp",
+    "type": "image/webp",
+    "bytes": 224768,
     "width": 2560,
-    "height": 1440,
-    "alt": "Two colleagues talk over coffee by a library window."
-   },
-   {
-    "id": "picpeople05",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/mexican.webp",
-    "type": "image/webp",
-    "bytes": 765454,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues plan over a calendar."
-   },
-   {
-    "id": "picpeople15",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/african-american.webp",
-    "type": "image/webp",
-    "bytes": 591408,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person talks over a map while a colleague takes notes."
-   },
-   {
-    "id": "picpeople20",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/latino.webp",
-    "type": "image/webp",
-    "bytes": 724540,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three people read a leaflet together."
-   },
-   {
-    "id": "picpeople25",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/lebanese.webp",
-    "type": "image/webp",
-    "bytes": 610056,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One colleague explains a point while another listens."
+    "height": 1707,
+    "alt": "Three colleagues talk around a table with a laptop."
    },
    {
     "id": "picphoto04",
@@ -3308,14 +3239,34 @@
     "alt": "Two colleagues write a list together at a table."
    },
    {
-    "id": "picphoto05b",
+    "id": "picphoto08",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-05-b.webp",
+    "src": "/equity-toolkit-player/photos/lesson-08-2560.webp",
     "type": "image/webp",
-    "bytes": 222764,
+    "bytes": 171860,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Three colleagues talk at a table with a laptop and notebooks."
+   },
+   {
+    "id": "picphoto07b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-07-b.webp",
+    "type": "image/webp",
+    "bytes": 246750,
     "width": 2560,
     "height": 1440,
-    "alt": "Two colleagues sort cards into groups on a big table."
+    "alt": "Two people talk while they wait at a bus stop in winter."
+   },
+   {
+    "id": "picphoto11b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-11-b.webp",
+    "type": "image/webp",
+    "bytes": 173700,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues work through one page of a plan at a table."
    },
    {
     "id": "audl01s03",

@@ -14,6 +14,7 @@ import { existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { momentFor } from "../../../lib/leadership/in-the-moment.ts";
+import { sentences } from "./course-kit.mjs";
 import { LessonCourse } from "./lesson-kit.mjs";
 import { STYLES } from "./outlines/leadership-styles.mjs";
 
@@ -51,7 +52,7 @@ function clip(slug, podcast, { cues, ends }, from, to, n) {
 export function build(slug) {
   const style = guide.styles.find(entry => entry.slug === slug), podcast = podcasts[slug], plan = STYLES[slug], moment = momentFor(slug, "dhs"), { look, swot, impact } = style;
   const expected = [style.summary, style.staff, style.opener, ...look.paragraphs, look.behaviors_intro, ...look.behaviors.flatMap(b => [b.label, b.text]), ...Object.values(swot).flat(), ...impact.intro, ...impact.points.flatMap(p => [p.title, ...p.text]), impact.what_to_do_intro, ...impact.what_to_do.flatMap(d => [d.label, d.text]),
-    moment.situation, moment.question, ...moment.responses.flatMap(r => [r.text, r.feedback, r.staff, r.service]), moment.reflection, moment.tryThisWeek, ...podcast.turns.map(turn => turn.text)].filter(Boolean);
+    ...sentences(moment.situation), moment.question, ...moment.responses.flatMap(r => [r.text, r.feedback, r.staff, r.service]), moment.reflection, moment.tryThisWeek, ...podcast.turns.map(turn => turn.text)].filter(Boolean);
   const course = new LessonCourse({ id: plan.id, slug: `leadership-${slug}`, title: style.name, summary: style.summary });
   const labeled = items => items.map(({ label, text }) => ({ texts: [label ? `${label}. ${text}` : text] }));
   const times = timed(podcast);
@@ -65,22 +66,22 @@ export function build(slug) {
   course.cover([style.summary, style.opener], style.summary, "", plan.pictures);
   course.idea("What it means for staff", { say: style.staff, lines: [style.staff], as: "photo", pictures: plan.pictures.slice(1), parts: [{ title: "At a glance", texts: [style.summary] }, { title: "Why it matters", texts: [style.opener] }] });
   let from = 0, part = 0;
+  course.photoTurn = [...slug].reduce((sum, letter) => sum * 7 + letter.charCodeAt(0), 0) % 50;
   for (const row of plan.slides) {
     if (row === "?") {
-      course.explore("How it affects staff and fair service", "Open each effect.", impact.points.map(point => [point.title, [{ texts: point.text }]]), [impact.intro[0]]);
+      course.explore("How it affects staff and fair service", "Open each effect.", impact.points.map(point => [point.title, [{ texts: [cap(point.text[0]), ...point.text.slice(1)] }]]), [impact.intro[0]]);
       course.lesson("Your turn");
-      course.situation("A moment at work", moment.situation);
+      course.told("A moment at work", moment.situation);
       course.quiz("Your choice", moment.situation, moment.question, moment.responses.map(r => ({ text: r.text, feedback: r.feedback, fits: r.fit === "strong" })));
-      course.explore("How each choice lands", "Open a choice to see what it does for staff and for the people you serve.", moment.responses.map((r, i) => [`Choice ${"ABC"[i]}`, [{ texts: [r.text, `For staff: ${r.staff}`, `For the people you serve: ${r.service}`] }]]));
+      course.explore("How each choice lands", "Open a choice to see what it does for staff and for the people you serve.", moment.responses.map((r, i) => [`The ${["first", "second", "third"][i]} choice`, [{ texts: [r.text, `For staff: ${r.staff}`, `For the people you serve: ${r.service}`] }]]));
       continue;
     }
     const [to, title, lines, more] = row, turns = podcast.turns.slice(from, to + 1);
-    course.idea(title, { say: turns.map(turn => `${turn.speaker}: ${turn.text}`), lines, parts: title && part === 1 ? [{ texts: look.paragraphs }] : behind[more]?.(), voice: clip(slug, podcast, times, from, to, ++part) });
+    course.idea(title, { say: turns.map(turn => `${turn.speaker}: ${turn.text}`), lines: to === podcast.turns.length - 1 ? [moment.reflection] : lines, parts: part === 1 ? [{ texts: look.paragraphs }] : behind[more]?.(), voice: clip(slug, podcast, times, from, to, ++part) });
     if (more === "behaviors") course.explore("Five things to look for", look.behaviors_intro || "Open each one, then think about where you have seen it.", look.behaviors.map(({ label, text }) => [label, [{ texts: [text] }]]));
     from = to + 1;
   }
   if (from !== podcast.turns.length) throw new Error(`${slug}: the slides stop at turn ${from} of ${podcast.turns.length}.`);
-  course.idea("Reflect", { say: moment.reflection, lines: [moment.reflection], as: "big" });
   course.idea("Try this week", { say: moment.tryThisWeek, lines: [moment.tryThisWeek], as: "photo" });
   course.menu("You’ve reached the end", "You’ve reached the end. Open the Resources, or start again.", [["Resources", "RESOURCES"], ["Return to the first slide", course.idOf(1, 1)]]);
   const files = kind => `/downloads/leadership/one-dhs-leadership-styles-guide.${kind}`, bytes = path => statSync(join(root, "public", path)).size;

@@ -79,10 +79,10 @@ export class LessonCourse extends SlideCourse {
    * `voice`: a recording, or { src, cues } where its own captions are known.
    * `as`: "photo" beside a photograph, "pair" two fields, "big" one line on navy, "over" the ideas one above the other.
    */
-  idea(title, { say, lines, parts, as, pictures, voice }) {
+  idea(title, { say, lines, parts, as, pictures, voice, extra }) {
     const turn = this.turn++, items = set(lines), way = as ?? (lines.length === 1 ? ["photo", "big"][turn % 2] : ["photo", "pair", "photo", "over"][turn % 4]);
     const foot = 588;
-    const strip = d => { d.field("Foot", box(0, foot, STAGE.w, STAGE.h - foot), "white"); this.more(d, { x: X, y: foot + 32 }, title, parts, "primary"); };
+    const strip = d => { if (!parts?.length) return; d.field("Foot", box(0, foot, STAGE.w, STAGE.h - foot), "white"); this.more(d, { x: X, y: foot + 32 }, title, parts, "primary"); };
     const photo = (w, side) => (d, s, p) => {
       const top = c.open(d, s, { design: "words-on-navy" }), h = STAGE.h - top, x = side === "left" ? 0 : STAGE.w - w;
       if (!p) throw new Error("no picture");
@@ -95,11 +95,11 @@ export class LessonCourse extends SlideCourse {
       if (side === "left") show();
     };
     const pair = (d, s) => {
-      c.thoughts(d, items.map((words, i) => ({ fill: i ? "light" : "navy", words })), c.open(d, s, { design: "two-halves" }), { foot, ladder: [52, 48, 44, 40, 38, 36, 34, 32] });
+      c.thoughts(d, items.map((words, i) => ({ fill: i ? "light" : "navy", words })), c.open(d, s, { design: "two-halves" }), { foot: parts?.length ? foot : STAGE.h, ladder: [52, 48, 44, 40, 38, 36, 34, 32] });
       strip(d);
     };
     const over = (d, s) => {
-      c.stacked(d, items.map((words, i) => ({ fill: ["navy", "blue", "light", "navy"][i], words, bold: true })), c.open(d, s), { foot, ladder: [52, 48, 44, 40, 38, 36, 34, 32] });
+      c.stacked(d, items.map((words, i) => ({ fill: ["navy", "blue", "light", "navy"][i], words, bold: true })), c.open(d, s), { foot: parts?.length ? foot : STAGE.h, ladder: [52, 48, 44, 40, 38, 36, 34, 32] });
       strip(d);
     };
     const big = (d, s) => {
@@ -111,7 +111,7 @@ export class LessonCourse extends SlideCourse {
     };
     const side = turn % 3 === 1 ? "right" : "left", photos = [photo(600, side), photo(700, side)];
     const ways = { photo: [...photos, items.length > 1 ? over : big], pair: [pair, over], over: [over, ...photos], big: [big, ...photos] }[way];
-    return this.slide(title, say ?? lines, ways, { pictures: this.photos(pictures), voice });
+    return this.slide(title, say ?? lines, ways, { pictures: this.photos(pictures), voice, extra });
   }
 
   /** Up to eight things to open, each with its own words: a person reads the ones they want. `items`: [label, parts]. */
@@ -123,6 +123,14 @@ export class LessonCourse extends SlideCourse {
       // Drawn down the columns' rows, so the buttons are read in the order they stand.
       items.forEach(([label, parts], i) => d.button(`Open ${set(label)}`, box(X + (i % cols) * (548 + 24), first + Math.floor(i / cols) * (h + 20), w, h), set(label), [{ do: "show-panel", panel: this.layers(d, label, parts) }], "primary"));
     });
+  }
+
+  /** A situation told in its own sentences, on as many slides as its length asks for. What a person says is not parted. */
+  told(title, text, { extra, first, room = 34 } = {}) {
+    const count = words => words.split(/\s+/).length, open = said => (said.match(/“/g) ?? []).length > (said.match(/”/g) ?? []).length, whole = [], groups = [];
+    for (const sentence of sentences(set(text))) if (whole.length && open(whole.at(-1))) whole[whole.length - 1] += ` ${sentence}`; else whole.push(sentence);
+    for (const sentence of whole) { const last = groups.at(-1); if (last && count(last.join(" ")) + count(sentence) <= room) last.push(sentence); else groups.push([sentence]); }
+    groups.forEach((lines, i) => { const shown = i || !first ? [lines.join(" ")] : [first, lines.join(" ")]; this.idea(groups.length > 1 ? `${title} (${i + 1} of ${groups.length})` : title, { say: shown, lines: shown, as: "photo", extra }); });
   }
 
   /** A work situation, on its own slide, before its question. */

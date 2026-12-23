@@ -1,0 +1,3967 @@
+{
+ "format": "slide-course",
+ "version": 1,
+ "course": {
+  "id": "styleprocedural",
+  "slug": "leadership-procedural",
+  "title": "Bureaucratic or procedural leadership",
+  "summary": "Leadership through rules, procedures and documented process.",
+  "minutes": 15,
+  "language": "en",
+  "cover": {
+   "media": "picpeople15",
+   "alt": "Two people at work together."
+  },
+  "look": "dhs-1",
+  "resume": "offer",
+  "nextNumber": 23,
+  "values": [],
+  "sections": [
+   {
+    "id": "lesson01sec",
+    "title": "Listen and look",
+    "slides": [
+     {
+      "id": "l01s01sl",
+      "number": 1,
+      "title": "Bureaucratic or procedural leadership",
+      "design": "title",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "picture",
+        "id": "l01s01x001",
+        "name": "Cover picture",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 384
+        },
+        "media": "picpeople15",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 0%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "title",
+        "id": "l01s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 404,
+         "w": 1120,
+         "h": 202
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s01x003",
+        "name": "Course line",
+        "box": {
+         "x": 80,
+         "y": 616,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Leadership through rules, procedures and documented process."
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Leadership through rules, procedures and documented process.\n\nIn public service, procedure protects people. This page helps you tell the rules that protect from the rules that only protect the routine."
+      }
+     },
+     {
+      "id": "l01s02sl",
+      "number": 2,
+      "title": "What it means for staff",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Consistent rules protect staff and the public from favoritism; rigid rules can turn people into case numbers."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 48,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s02b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s02p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s02x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto10",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "64% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s02p004",
+        "name": "What it means for staff",
+        "kind": "panel",
+        "heading": "What it means for staff",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s02x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "At a glance",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Leadership through rules, procedures and documented process."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Why it matters",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "In public service, procedure protects people. This page helps you tell the rules that protect from the rules that only protect the routine."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Consistent rules protect staff and the public from favoritism; rigid rules can turn people into case numbers."
+      }
+     },
+     {
+      "id": "l01s03sl",
+      "number": 3,
+      "title": "The letter went to an old address",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s03x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 256,
+         "w": 1120,
+         "h": 224
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The rule says: back of the line",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Host: Imagine someone applying for services who missed a paperwork deadline. The reminder letter went to an old address, after they moved into supported housing. The rule is clear: late applications go to the back of the line. And the person responsible for the decision has to choose what to do.",
+       "media": "audl01s03",
+       "captions": "capl01s03"
+      }
+     },
+     {
+      "id": "l01s04sl",
+      "number": 4,
+      "title": "Rules, not preferences",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s04x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Predictable and fair, no matter who holds the job"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s04b012",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s04p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s04x013",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople13",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "63% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s04p009",
+        "name": "Rules, not preferences (1 of 3)",
+        "kind": "panel",
+        "heading": "Rules, not preferences (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Bureaucratic—or procedural—leadership places supreme authority not in the personality, charisma, or personal preference of the leader, but in written rules, statutes, standard operating procedures (SOPs), and formal chains of command. Originally theorized by sociologist Max Weber as an antidote to nepotism and arbitrary rule, bureaucracy was designed to ensure that institutions operate with predictability, impartiality, documented accountability, and continuity regardless of who holds a particular title."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s04b011",
+          "name": "Next page",
+          "box": {
+           "x": 707,
+           "y": 612,
+           "w": 525,
+           "h": 68
+          },
+          "label": "Rules, not preferences, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s04p006"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s04p006",
+        "name": "Rules, not preferences (2 of 3)",
+        "kind": "panel",
+        "heading": "Rules, not preferences (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "In a procedural leadership model, the leader functions primarily as a steward and enforcer of established systems. Decisions are made by consulting policy manuals, federal or state statutes, collective bargaining agreements, and documented precedent. Importantly, unlike an authoritarian or autocratic leader who stands above the rules, a genuine bureaucratic leader is just as bound by the procedures as their staff. Their legitimacy comes from applying the rules accurately, consistently, and transparently."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s04b008",
+          "name": "Next page",
+          "box": {
+           "x": 707,
+           "y": 612,
+           "w": 525,
+           "h": 68
+          },
+          "label": "Rules, not preferences, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s04p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s04p004",
+        "name": "Rules, not preferences (3 of 3)",
+        "kind": "panel",
+        "heading": "Rules, not preferences (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s04x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Power in this model is institutional and positional, tied strictly to the formal authority granted to a role. Communication tends to be formal, documented, and routed through official channels so that an auditable record exists for every major action. While bureaucracy is often criticized in popular culture as slow or soulless, in high-stakes public administration, healthcare, finance, and human services, procedural rigor is the structural backbone that protects public funds, safeguards legal rights, and prevents arbitrary favoritism."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: Most people listening have probably lived some version of that, on one side of the desk or the other. So what is procedural leadership, and why does a moment like this test it?\n\nHost: Procedural leadership, sometimes called bureaucratic leadership, places authority in written rules, laws, standard procedures and a clear chain of command, rather than in one person’s preferences. The sociologist Max Weber described bureaucracy as a remedy for favoritism and arbitrary rule. The goal is that institutions act predictably and fairly, no matter who holds a particular job.",
+       "media": "audl01s04",
+       "captions": "capl01s04"
+      }
+     },
+     {
+      "id": "l01s05sl",
+      "number": 5,
+      "title": "It begins with respect",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s05x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 328
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The leader is bound by the rules like everyone else",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: The word bureaucracy has a pretty poor reputation in everyday conversation. Is the page defending it, or is it more balanced than that?\n\nHost: It is balanced, and it begins with respect. A genuine procedural leader is bound by the rules just like everyone else, and their legitimacy comes from applying them accurately and openly. In public service, that discipline protects public funds, safeguards legal rights and prevents favoritism. It means two people in the same situation should receive the same fair decision.",
+       "media": "audl01s05",
+       "captions": "capl01s05"
+      }
+     },
+     {
+      "id": "l01s06sl",
+      "number": 6,
+      "title": "What you might notice",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l01s06x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople23",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "59% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s06x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Check the rule first"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Write the decision down"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: What would I notice about a leader who works this way? How do they respond when a question or an unusual case comes up?\n\nHost: Their first instinct is to check the governing rule or procedure. Decisions and conversations are documented, so they can stand up to an audit or an appeal. Roles are clear, and people are expected to follow the same steps so results do not vary from one worker to the next. And changes to a process go through a formal review rather than informal experiments.",
+       "media": "audl01s06",
+       "captions": "capl01s06"
+      }
+     },
+     {
+      "id": "l01s07sl",
+      "number": 7,
+      "title": "Five things to look for",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s07x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 49
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Observable behavioral markers in an organizational setting include:"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b005",
+        "name": "Open Policy-first decision-making",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Policy-first decision-making",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b008",
+        "name": "Open Rigorous documentation and audit trails",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Rigorous documentation and audit trails",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b011",
+        "name": "Open Strict adherence to chain of command and role boundaries",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Strict adherence to chain of command and role boundaries",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b014",
+        "name": "Open Standardized, uniform execution",
+        "box": {
+         "x": 652,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Standardized, uniform execution",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s07b017",
+        "name": "Open Cautious, structured change management",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Cautious, structured change management",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s07p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s07p003",
+        "name": "Policy-first decision-making",
+        "kind": "panel",
+        "heading": "Policy-first decision-making",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When a question or exception arises, the leader’s first instinct is to check the governing statute, administrative rule, or written SOP before determining a response."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p006",
+        "name": "Rigorous documentation and audit trails",
+        "kind": "panel",
+        "heading": "Rigorous documentation and audit trails",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Approvals, performance conversations, policy interpretations, and client determinations are recorded systematically so decisions can withstand external audits, appeals, or legal review."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p009",
+        "name": "Strict adherence to chain of command and role boundaries",
+        "kind": "panel",
+        "heading": "Strict adherence to chain of command and role boundaries",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Responsibilities are clearly delineated in job descriptions; bypassing formal approval tiers or improvising outside established workflows is discouraged."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p012",
+        "name": "Standardized, uniform execution",
+        "kind": "panel",
+        "heading": "Standardized, uniform execution",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Every team member is expected to follow the same intake, review, and reporting steps so that outcomes do not vary arbitrarily from one worker or unit to another."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s07p015",
+        "name": "Cautious, structured change management",
+        "kind": "panel",
+        "heading": "Cautious, structured change management",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s07x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Modifications to existing processes require formal proposals, legal or compliance review, and written sign-off rather than informal frontline experimentation."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Observable behavioral markers in an organizational setting include:"
+      }
+     },
+     {
+      "id": "l01s08sl",
+      "number": 8,
+      "title": "Where it helps",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s08x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 256,
+         "w": 1120,
+         "h": 224
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Public dollars, civil rights, high stakes",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       },
+       {
+        "kind": "button",
+        "id": "l01s08b008",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s08p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s08p005",
+        "name": "Where it helps (1 of 2)",
+        "kind": "panel",
+        "heading": "Where it helps (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s08x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Where it helps",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Procedural leadership is indispensable in heavily regulated, high-liability environments—including state human services agencies, Medicaid/waiver administration, legal compliance, finance, and safety-critical operations. When millions of public dollars or legally protected civil rights are at stake, improvisation is dangerous. Clear procedures ensure that two citizens in identical circumstances receive the same fair determination, and that institutional knowledge does not vanish when a veteran manager retires."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s08b007",
+          "name": "Next page",
+          "box": {
+           "x": 822,
+           "y": 612,
+           "w": 410,
+           "h": 68
+          },
+          "label": "Where it helps, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s08p003"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s08p003",
+        "name": "Where it helps (2 of 2)",
+        "kind": "panel",
+        "heading": "Where it helps (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s08x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When to use it on purpose",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Bureaucratic leadership creates its greatest value when paired with continuous process improvement. Once an organization discovers a genuinely better, fairer, or more accessible way to deliver a service, procedural leadership is the mechanism that locks that improvement into permanent SOPs, training manuals, and compliance checklists—ensuring it becomes the new organizational baseline rather than a temporary pilot."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: So where is this approach at its best? I suspect state government is close to the top of that list.\n\nHost: It is indispensable in heavily regulated, high stakes work, where public dollars or protected civil rights are involved and improvising is risky. It also keeps knowledge from disappearing when an experienced manager retires. And the page highlights a powerful pairing: when a team discovers a better, fairer or more accessible way to do something, procedural leadership is how that improvement becomes the new standard for everyone.",
+       "media": "audl01s08",
+       "captions": "capl01s08"
+      }
+     },
+     {
+      "id": "l01s09sl",
+      "number": 9,
+      "title": "Where it falls short",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s09x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s09x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s09x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The rule matters more than its purpose"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l01s09b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s09p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l01s09x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto02",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "57% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s09p006",
+        "name": "Where it falls short (1 of 2)",
+        "kind": "panel",
+        "heading": "Where it falls short (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s09x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Where it falls short",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The core weakness of bureaucratic leadership is rigidity in the face of complexity. Real human lives and fast-changing social conditions rarely fit neatly into pre-written boxes. When a leader treats every procedure as sacred and unchangeable, frontline staff spend more time documenting compliance than solving actual client problems. Over time, creative problem-solvers either burn out from fighting red tape or leave, while remaining staff default to passive rule-following."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l01s09b008",
+          "name": "Next page",
+          "box": {
+           "x": 758,
+           "y": 612,
+           "w": 474,
+           "h": 68
+          },
+          "label": "Where it falls short, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l01s09p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l01s09p004",
+        "name": "Where it falls short (2 of 2)",
+        "kind": "panel",
+        "heading": "Where it falls short (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s09x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "What it puts at risk",
+              "strong": true
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The most serious failure mode of bureaucracy is goal displacement—when following the rule becomes more important than achieving the purpose the rule was created to serve. In public human services, this manifests as denying eligible people vital support over minor clerical technicalities, or taking months to fix an obviously broken form because it requires seven layers of sign-off."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: Now the harder side. When does following the rules start to work against the people the rules were meant to protect?\n\nHost: When following the rule becomes more important than the purpose behind it. The page calls this goal displacement. Real lives rarely fit neatly into prewritten boxes. When every procedure is treated as untouchable, staff spend more time documenting than solving problems, eligible people are denied support over small clerical issues, and obviously broken forms take months to fix because of layers of sign off.",
+       "media": "audl01s09",
+       "captions": "capl01s09"
+      }
+     },
+     {
+      "id": "l01s10sl",
+      "number": 10,
+      "title": "A shield against bias",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s10x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s10x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 328
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Structured questions, open pay ranges, clear timelines",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: The page describes procedural leadership’s relationship with equity as a paradox. That is a strong word. What makes it a paradox?\n\nHost: Well designed procedures are one of the strongest shields against personal bias. Structured interview questions with scoring guides, transparent pay ranges and clear timelines for accommodations all reduce gut feel favoritism. Civil rights protections, language access and accessibility standards also depend on procedural rigor. At the same time, outdated procedures can be one of the main sources of unequal results.",
+       "media": "audl01s10",
+       "captions": "capl01s10"
+      }
+     },
+     {
+      "id": "l01s11sl",
+      "number": 11,
+      "title": "Neutral, and still shutting people out",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s11x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l01s11x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l01s11x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Fairness is not sameness"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l01s11x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto03b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: How can a rule that applies the same way to everyone produce unequal results? I think some listeners will find that idea counterintuitive at first.\n\nHost: Rules carry the assumptions of the time they were written. Requiring a four year degree for a role built on lived experience, offering only in person office hours that exclude hourly workers or people with mobility barriers, or using complex English only forms can all look neutral and still shut people out. And a leader who confuses fairness with sameness may refuse flexibility, saying if we do it for one person we have to do it for everyone.",
+       "media": "audl01s11",
+       "captions": "capl01s11"
+      }
+     },
+     {
+      "id": "l01s12sl",
+      "number": 12,
+      "title": "How it affects staff and fair service",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l01s12x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s12x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open each effect."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b005",
+        "name": "Open Neutralizing interpersonal bias through standardized rubrics",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Neutralizing interpersonal bias through standardized rubrics",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b008",
+        "name": "Open Enforcing statutory civil rights and accessibility floors",
+        "box": {
+         "x": 652,
+         "y": 240,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Enforcing statutory civil rights and accessibility floors",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b011",
+        "name": "Open Codifying historical and structural bias (“neutral” rules, unequal impact)",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Codifying historical and structural bias (“neutral” rules, unequal impact)",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b014",
+        "name": "Open Dehumanizing service delivery and rigid accommodation denials",
+        "box": {
+         "x": 652,
+         "y": 356,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Dehumanizing service delivery and rigid accommodation denials",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p012"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s12b017",
+        "name": "Open Slowing down urgent equity repairs",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 548,
+         "h": 96
+        },
+        "label": "Slowing down urgent equity repairs",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l01s12p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l01s12p003",
+        "name": "Neutralizing interpersonal bias through standardized rubrics",
+        "kind": "panel",
+        "heading": "Neutralizing interpersonal bias through standardized rubrics",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Unstructured discretion is where unexamined assumptions thrives. When bureaucratic leadership enforces standardized, documented procedures—such as structured interview questions with pre-defined scoring rubrics, blind resume screening, transparent pay bands, and uniform reasonable-accommodation timelines—it strips away informal “gut-feel” favoritism and protects underrepresented applicants and employees."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p006",
+        "name": "Enforcing statutory civil rights and accessibility floors",
+        "kind": "panel",
+        "heading": "Enforcing statutory civil rights and accessibility floors",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "ADA compliance, Title VI language access, digital accessibility (WCAG), and anti-discrimination protections depend heavily on procedural rigor. A bureaucratic leader who treats accessibility sign-off as a mandatory gate before any public document, portal, or procurement contract is approved ensures that inclusion is enforced systematically rather than left to individual goodwill."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p009",
+        "name": "Codifying historical and structural bias (“neutral” rules, unequal impact)",
+        "kind": "panel",
+        "heading": "Codifying historical and structural bias (“neutral” rules, unequal impact)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Procedures are only as equitable as the assumptions baked into them when they were written. Legacy bureaucratic rules—such as requiring four-year degrees for roles that rely on lived experience, mandating rigid in-person intake hours that exclude hourly workers or people with mobility barriers, or requiring complex English-only paperwork—routinely produce disparate impact while appearing completely “neutral” and “by the book.” A rigid procedural leader who refuses to question who a rule excludes actively perpetuates systemic inequity."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p012",
+        "name": "Dehumanizing service delivery and rigid accommodation denials",
+        "kind": "panel",
+        "heading": "Dehumanizing service delivery and rigid accommodation denials",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Inclusion and disability justice require flexibility—recognizing that equity means giving people what they need to succeed, not forcing everyone through an identical mold. A bureaucratic leader who confuses equity (fair outcomes) with sameness (identical treatment) may resist flexible schedules, assistive workflows, or culturally responsive client adaptations simply because “if we do it for one person, we have to do it for everyone.”"
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l01s12p015",
+        "name": "Slowing down urgent equity repairs",
+        "kind": "panel",
+        "heading": "Slowing down urgent equity repairs",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l01s12x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When marginalized staff or community partners identify a harmful barrier—such as an inaccessible online application or a biased policy interpretation—excessive bureaucratic layers can delay simple fixes for months or years, signaling to affected communities that institutional convenience matters more than their access."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Bureaucratic leadership has a profoundly paradoxical relationship with equity, access and inclusion. Well-designed procedures are one of the strongest shields against interpersonal bias; poorly designed or outdated procedures are the primary engine of institutionalized inequity."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "Your turn",
+    "slides": [
+     {
+      "id": "l02s01sl",
+      "number": 13,
+      "title": "A moment at work (1 of 2)",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s01x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A person applying for services missed a paperwork deadline. The reminder letter went to an old address after they moved into supported housing."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 48,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s01x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto06c",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "8% 50%",
+        "alt": "A person at work."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "A person applying for services missed a paperwork deadline. The reminder letter went to an old address after they moved into supported housing."
+      }
+     },
+     {
+      "id": "l02s02sl",
+      "number": 14,
+      "title": "A moment at work (2 of 2)",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s02x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto10c",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x004",
+        "name": "Words",
+        "box": {
+         "x": 704,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The rule says late applications go to the back of the queue."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "The rule says late applications go to the back of the queue."
+      }
+     },
+     {
+      "id": "l02s03sl",
+      "number": 15,
+      "title": "Your choice",
+      "design": "practice",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "question",
+        "id": "l02s03x005",
+        "name": "Practice question",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "role": "question",
+        "question": {
+         "type": "choose-one",
+         "prompt": "What do you do?",
+         "choices": [
+          {
+           "id": "l02s03q002",
+           "text": "Apply the rule, and call the person to explain what happened and how to reapply.",
+           "feedback": "It’s consistent and courteous, but the person pays for a process failure that wasn’t theirs."
+          },
+          {
+           "id": "l02s03q003",
+           "text": "Move the application up quietly, without recording why.",
+           "feedback": "It’s kind in the moment, but undocumented exceptions look like favoritism, and the address problem stays hidden."
+          },
+          {
+           "id": "l02s03q004",
+           "text": "Use the exception the rules allow, document why, and flag the address problem so it’s fixed for everyone.",
+           "fits": true,
+           "feedback": "Rules exist to be fair. A documented exception keeps both consistency and fairness, and fixing the cause protects the next person."
+          }
+         ]
+        }
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "A person applying for services missed a paperwork deadline. The reminder letter went to an old address after they moved into supported housing. The rule says late applications go to the back of the queue.\n\nWhat do you do?\n\nApply the rule, and call the person to explain what happened and how to reapply.\n\nMove the application up quietly, without recording why.\n\nUse the exception the rules allow, document why, and flag the address problem so it’s fixed for everyone."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 16,
+      "title": "How each choice lands",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open a choice to see what it does for staff and for the people you serve."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l02s04b005",
+        "name": "Open The first choice",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The first choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s04p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s04b008",
+        "name": "Open The second choice",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The second choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s04p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s04b011",
+        "name": "Open The third choice",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The third choice",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s04p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s04p003",
+        "name": "The first choice",
+        "kind": "panel",
+        "heading": "The first choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Apply the rule, and call the person to explain what happened and how to reapply."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: Staff see consistency, and learn not to question a rule even when it misfires."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: The person waits longer because the system had the wrong address."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l02s04p006",
+        "name": "The second choice",
+        "kind": "panel",
+        "heading": "The second choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Move the application up quietly, without recording why."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: Staff can’t tell which rules really apply."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: It’s unfair to others waiting, and the cause is never fixed."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l02s04p009",
+        "name": "The third choice",
+        "kind": "panel",
+        "heading": "The third choice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s04x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Use the exception the rules allow, document why, and flag the address problem so it’s fixed for everyone."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For staff: Staff see that rules are there to serve people."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "For the people you serve: The person keeps their place, and others are protected from the same mistake."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Open a choice to see what it does for staff and for the people you serve."
+      }
+     },
+     {
+      "id": "l02s05sl",
+      "number": 17,
+      "title": "A stronger response",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s05x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 328
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Use the exception. Document why. Fix the cause.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 96
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Co-host: So let’s return to the person whose reminder went to the old address. What would a strong procedural leader actually do in that case?\n\nHost: Use the exception the rules allow, document why, and flag the address problem so it is fixed for everyone. That keeps both consistency and fairness. Quietly moving the application up without a record would look like favoritism. Applying the rule rigidly would make the person pay for a mistake that was not theirs.",
+       "media": "audl02s05",
+       "captions": "capl02s05"
+      }
+     },
+     {
+      "id": "l02s06sl",
+      "number": 18,
+      "title": "What to do",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 504
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Ask who a procedure screens out"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Say where staff may adapt"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s06b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s06p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s06x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople06",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "69% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s06p006",
+        "name": "What to do (1 of 2)",
+        "kind": "panel",
+        "heading": "What to do (1 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s06x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "To make procedural leadership a force for equity rather than a barrier to it:"
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Conduct routine equity audits of existing SOPs. Treat every policy manual as a living document. Periodically review legacy rules and ask: “Who does this procedure unintentionally screen out, delay, or burden?”"
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Build “bounded flexibility” into procedures. Clearly define which rules are non-negotiable statutory floors and where frontline staff have documented authority to adapt methods for accessibility, language, or cultural responsiveness."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l02s06b008",
+          "name": "Next page",
+          "box": {
+           "x": 870,
+           "y": 612,
+           "w": 362,
+           "h": 68
+          },
+          "label": "What to do, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l02s06p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l02s06p004",
+        "name": "What to do (2 of 2)",
+        "kind": "panel",
+        "heading": "What to do (2 of 2)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s06x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Hardwire equity into the bureaucracy. Embed accessibility checks, plain-language standards, and demographic impact reviews directly into standard approval workflows so equity becomes the default procedure."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Co-host: That example shows how rules and judgment can work together instead of against each other. What does the page suggest leaders do to keep procedures fair over time?\n\nHost: Treat every policy manual as a living document, and regularly ask who a procedure unintentionally screens out, delays or burdens. Build in bounded flexibility, meaning a clear statement of which rules are fixed by law and where staff have documented authority to adapt for accessibility, language or culture. And make equity part of the procedure itself, with accessibility checks and plain language built into standard approvals.\n\nCo-host: I like that last idea. Instead of treating equity as an exception to the process, you make it part of the process, so it happens every time without anyone having to ask.",
+       "media": "audl02s06",
+       "captions": "capl02s06"
+      }
+     },
+     {
+      "id": "l02s07sl",
+      "number": 19,
+      "title": "A question to carry with you",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s07x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 170,
+         "w": 1120,
+         "h": 396
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Which of your procedures has a hidden cost for people whose lives don’t fit the form?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 88
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Host: That is the strength of this style, used well. Here is a question to carry with you. Which of the procedures you rely on has a hidden cost for people whose lives do not fit the form? Thank you for listening.",
+       "media": "audl02s07",
+       "captions": "capl02s07"
+      }
+     },
+     {
+      "id": "l02s08sl",
+      "number": 20,
+      "title": "Try this week",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s08x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s08x003",
+        "name": "Words",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 528,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "navy",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "This week, I’ll look at one rule we enforce, and ask who it is hardest on."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s08x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople16",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "49% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "This week, I’ll look at one rule we enforce, and ask who it is hardest on."
+      }
+     },
+     {
+      "id": "l02s09sl",
+      "number": 21,
+      "title": "You’ve reached the end",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s09x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "button",
+        "id": "l02s09b002",
+        "name": "Open Resources",
+        "box": {
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Resources",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l02s10sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s09b003",
+        "name": "Open Return to the first slide",
+        "box": {
+         "x": 80,
+         "y": 428,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Return to the first slide",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l01s01sl"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You’ve reached the end. Open the Resources, or start again."
+      }
+     },
+     {
+      "id": "l02s10sl",
+      "number": 22,
+      "title": "Resources",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s10x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 112,
+         "w": 1184,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "DHS Equity Analysis Toolkit",
+            "href": "/learn/equity-toolkit",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Work through who a decision affects and how."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "text",
+        "id": "l02s10x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 288,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Bureaucratic or procedural leadership: the full page",
+            "href": "/learn/leadership/styles/procedural",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Everything in this course on one page."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x005",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x006",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 416,
+         "w": 704,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Leadership styles guide",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "All 16 styles, to keep."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l02s10b007",
+        "name": "Leadership styles guide: Word",
+        "box": {
+         "x": 740,
+         "y": 458,
+         "w": 220,
+         "h": 68
+        },
+        "label": "Word",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidewordfile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s10b008",
+        "name": "Leadership styles guide: PDF",
+        "box": {
+         "x": 980,
+         "y": 458,
+         "w": 220,
+         "h": 68
+        },
+        "label": "PDF",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "guidepdffile"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "text",
+        "id": "l02s10x009",
+        "name": "Resource 4",
+        "box": {
+         "x": 80,
+         "y": 592,
+         "w": 1120,
+         "h": 104
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Transactional leadership",
+            "href": "/learn/leadership/styles/transactional",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Often compared with this style."
+           }
+          ]
+         }
+        ],
+        "size": "large"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nBureaucratic or procedural leadership: the full page. Everything in this course on one page.\n\nLeadership styles guide. All 16 styles, to keep.\n\nTransactional leadership. Often compared with this style."
+      }
+     }
+    ]
+   }
+  ],
+  "downloads": [
+   {
+    "id": "guidewordfile",
+    "title": "Leadership styles guide",
+    "media": "guidewordfiledoc"
+   },
+   {
+    "id": "guidepdffile",
+    "title": "Leadership styles guide",
+    "media": "guidepdffiledoc"
+   }
+  ],
+  "media": [
+   {
+    "id": "picpeople15",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/african-american.webp",
+    "type": "image/webp",
+    "bytes": 591408,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person talks over a map while a colleague takes notes."
+   },
+   {
+    "id": "picphoto10",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-10-2560.webp",
+    "type": "image/webp",
+    "bytes": 168154,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues review notes together at a desk."
+   },
+   {
+    "id": "picpeople13",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/liberian.webp",
+    "type": "image/webp",
+    "bytes": 560354,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues talk by an elevator, one with a folder."
+   },
+   {
+    "id": "picpeople23",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/french.webp",
+    "type": "image/webp",
+    "bytes": 595646,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people read a leaflet together beside a rack of leaflets."
+   },
+   {
+    "id": "picphoto02",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-02-2560.webp",
+    "type": "image/webp",
+    "bytes": 201844,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues work through a document together."
+   },
+   {
+    "id": "picphoto03b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-03-b.webp",
+    "type": "image/webp",
+    "bytes": 185302,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A call-taker with a headset explains the work to a colleague at a desk."
+   },
+   {
+    "id": "picphoto06c",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-06-c.webp",
+    "type": "image/webp",
+    "bytes": 146136,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A man makes a point with both hands while two people listen at an evening meeting."
+   },
+   {
+    "id": "picphoto10c",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-10-c.webp",
+    "type": "image/webp",
+    "bytes": 135194,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A man in headphones and a colleague talk while he works at a laptop."
+   },
+   {
+    "id": "picpeople06",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/hmong.webp",
+    "type": "image/webp",
+    "bytes": 750524,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues look at a planning notebook together."
+   },
+   {
+    "id": "picpeople16",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/chinese.webp",
+    "type": "image/webp",
+    "bytes": 526402,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people read a page together."
+   },
+   {
+    "id": "audl01s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/procedural/slides/part-01.mp3",
+    "type": "audio/mpeg",
+    "bytes": 192096,
+    "seconds": 16.008
+   },
+   {
+    "id": "capl01s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.73,
+      "end": 4.03,
+      "text": "Imagine someone applying for services who missed a paperwork deadline."
+     },
+     {
+      "start": 4.83,
+      "end": 7.55,
+      "text": "The reminder letter went to an old address, after they"
+     },
+     {
+      "start": 7.55,
+      "end": 11.23,
+      "text": "moved into supported housing. The rule is clear: late applications"
+     },
+     {
+      "start": 11.23,
+      "end": 13.29,
+      "text": "go to the back of the line. And the person"
+     },
+     {
+      "start": 13.29,
+      "end": 15.65,
+      "text": "responsible for the decision has to choose what to do."
+     }
+    ]
+   },
+   {
+    "id": "audl01s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/procedural/slides/part-02.mp3",
+    "type": "audio/mpeg",
+    "bytes": 404064,
+    "seconds": 33.672
+   },
+   {
+    "id": "capl01s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.325,
+      "end": 3.925,
+      "text": "Most people listening have probably lived some version of that,"
+     },
+     {
+      "start": 3.925,
+      "end": 6.065,
+      "text": "on one side of the desk or the other. So"
+     },
+     {
+      "start": 6.065,
+      "end": 9.145,
+      "text": "what is procedural leadership, and why does a moment like"
+     },
+     {
+      "start": 9.145,
+      "end": 9.845,
+      "text": "this test it?"
+     },
+     {
+      "start": 10.645,
+      "end": 15.605,
+      "text": "Procedural leadership, sometimes called bureaucratic leadership, places authority in written"
+     },
+     {
+      "start": 15.605,
+      "end": 19.245,
+      "text": "rules, laws, standard procedures and a clear chain of command,"
+     },
+     {
+      "start": 19.725,
+      "end": 23.365,
+      "text": "rather than in one person's preferences. The sociologist Max Weber"
+     },
+     {
+      "start": 23.365,
+      "end": 27.405,
+      "text": "described bureaucracy as a remedy for favoritism and arbitrary rule."
+     },
+     {
+      "start": 28.065,
+      "end": 31.665,
+      "text": "The goal is that institutions act predictably and fairly, no"
+     },
+     {
+      "start": 31.665,
+      "end": 33.265,
+      "text": "matter who holds a particular job."
+     }
+    ]
+   },
+   {
+    "id": "audl01s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/procedural/slides/part-03.mp3",
+    "type": "audio/mpeg",
+    "bytes": 353376,
+    "seconds": 29.448
+   },
+   {
+    "id": "capl01s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.38,
+      "end": 3.84,
+      "text": "The word bureaucracy has a pretty poor reputation in everyday"
+     },
+     {
+      "start": 3.84,
+      "end": 7.28,
+      "text": "conversation. Is the page defending it, or is it more"
+     },
+     {
+      "start": 7.28,
+      "end": 8.02,
+      "text": "balanced than that?"
+     },
+     {
+      "start": 8.59,
+      "end": 12.37,
+      "text": "It is balanced, and it begins with respect. A genuine"
+     },
+     {
+      "start": 12.37,
+      "end": 15.27,
+      "text": "procedural leader is bound by the rules just like everyone"
+     },
+     {
+      "start": 15.27,
+      "end": 18.87,
+      "text": "else, and their legitimacy comes from applying them accurately and"
+     },
+     {
+      "start": 18.87,
+      "end": 23.47,
+      "text": "openly. In public service, that discipline protects public funds, safeguards"
+     },
+     {
+      "start": 23.47,
+      "end": 26.77,
+      "text": "legal rights and prevents favoritism. It means two people in"
+     },
+     {
+      "start": 26.77,
+      "end": 29.03,
+      "text": "the same situation should receive the same fair decision."
+     }
+    ]
+   },
+   {
+    "id": "audl01s06",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/procedural/slides/part-04.mp3",
+    "type": "audio/mpeg",
+    "bytes": 346464,
+    "seconds": 28.872
+   },
+   {
+    "id": "capl01s06",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.405,
+      "end": 2.705,
+      "text": "What would I notice about a leader who works this"
+     },
+     {
+      "start": 2.705,
+      "end": 5.205,
+      "text": "way? How do they respond when a question or an"
+     },
+     {
+      "start": 5.205,
+      "end": 6.445,
+      "text": "unusual case comes up?"
+     },
+     {
+      "start": 7.015,
+      "end": 10.255,
+      "text": "Their first instinct is to check the governing rule or"
+     },
+     {
+      "start": 10.255,
+      "end": 14.575,
+      "text": "procedure. Decisions and conversations are documented, so they can stand"
+     },
+     {
+      "start": 14.575,
+      "end": 17.355,
+      "text": "up to an audit or an appeal. Roles are clear,"
+     },
+     {
+      "start": 17.355,
+      "end": 20.055,
+      "text": "and people are expected to follow the same steps so"
+     },
+     {
+      "start": 20.055,
+      "end": 22.215,
+      "text": "results do not vary from one worker to the next."
+     },
+     {
+      "start": 22.655,
+      "end": 26.335,
+      "text": "And changes to a process go through a formal review"
+     },
+     {
+      "start": 26.335,
+      "end": 28.255,
+      "text": "rather than informal experiments."
+     }
+    ]
+   },
+   {
+    "id": "audl01s08",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/procedural/slides/part-05.mp3",
+    "type": "audio/mpeg",
+    "bytes": 354816,
+    "seconds": 29.568
+   },
+   {
+    "id": "capl01s08",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.585,
+      "end": 3.045,
+      "text": "So where is this approach at its best? I suspect"
+     },
+     {
+      "start": 3.045,
+      "end": 4.925,
+      "text": "state government is close to the top of that list."
+     },
+     {
+      "start": 5.515,
+      "end": 9.855,
+      "text": "It is indispensable in heavily regulated, high stakes work, where"
+     },
+     {
+      "start": 9.855,
+      "end": 13.095,
+      "text": "public dollars or protected civil rights are involved and improvising"
+     },
+     {
+      "start": 13.095,
+      "end": 16.235,
+      "text": "is risky. It also keeps knowledge from disappearing when an"
+     },
+     {
+      "start": 16.235,
+      "end": 17.595,
+      "text": "experienced manager retires."
+     },
+     {
+      "start": 18.115,
+      "end": 21.935,
+      "text": "And the page highlights a powerful pairing: when a team"
+     },
+     {
+      "start": 21.935,
+      "end": 24.495,
+      "text": "discovers a better, fairer or more accessible way to do"
+     },
+     {
+      "start": 24.495,
+      "end": 28.215,
+      "text": "something, procedural leadership is how that improvement becomes the new"
+     },
+     {
+      "start": 28.215,
+      "end": 29.175,
+      "text": "standard for everyone."
+     }
+    ]
+   },
+   {
+    "id": "audl01s09",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/procedural/slides/part-06.mp3",
+    "type": "audio/mpeg",
+    "bytes": 383616,
+    "seconds": 31.968
+   },
+   {
+    "id": "capl01s09",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.375,
+      "end": 4.655,
+      "text": "Now the harder side. When does following the rules start"
+     },
+     {
+      "start": 4.655,
+      "end": 7.375,
+      "text": "to work against the people the rules were meant to"
+     },
+     {
+      "start": 7.375,
+      "end": 7.655,
+      "text": "protect?"
+     },
+     {
+      "start": 8.505,
+      "end": 11.405,
+      "text": "When following the rule becomes more important than the purpose"
+     },
+     {
+      "start": 11.405,
+      "end": 15.005,
+      "text": "behind it. The page calls this goal displacement. Real lives"
+     },
+     {
+      "start": 15.005,
+      "end": 18.785,
+      "text": "rarely fit neatly into prewritten boxes. When every procedure is"
+     },
+     {
+      "start": 18.785,
+      "end": 22.325,
+      "text": "treated as untouchable, staff spend more time documenting than solving"
+     },
+     {
+      "start": 22.325,
+      "end": 26.685,
+      "text": "problems, eligible people are denied support over small clerical issues,"
+     },
+     {
+      "start": 26.685,
+      "end": 29.845,
+      "text": "and obviously broken forms take months to fix because of"
+     },
+     {
+      "start": 29.985,
+      "end": 31.605,
+      "text": "layers of sign off."
+     }
+    ]
+   },
+   {
+    "id": "audl01s10",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/procedural/slides/part-07.mp3",
+    "type": "audio/mpeg",
+    "bytes": 394560,
+    "seconds": 32.88
+   },
+   {
+    "id": "capl01s10",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.335,
+      "end": 4.775,
+      "text": "The page describes procedural leadership's relationship with equity as a"
+     },
+     {
+      "start": 4.775,
+      "end": 7.695,
+      "text": "paradox. That is a strong word. What makes it a"
+     },
+     {
+      "start": 7.695,
+      "end": 7.955,
+      "text": "paradox?"
+     },
+     {
+      "start": 8.865,
+      "end": 12.385,
+      "text": "Well designed procedures are one of the strongest shields against"
+     },
+     {
+      "start": 12.385,
+      "end": 17.365,
+      "text": "personal bias. Structured interview questions with scoring guides, transparent pay"
+     },
+     {
+      "start": 17.365,
+      "end": 21.045,
+      "text": "ranges and clear timelines for accommodations all reduce gut feel"
+     },
+     {
+      "start": 21.045,
+      "end": 26.245,
+      "text": "favoritism. Civil rights protections, language access and accessibility standards also"
+     },
+     {
+      "start": 26.245,
+      "end": 29.965,
+      "text": "depend on procedural rigor. At the same time, outdated procedures"
+     },
+     {
+      "start": 29.965,
+      "end": 32.465,
+      "text": "can be one of the main sources of unequal results."
+     }
+    ]
+   },
+   {
+    "id": "audl01s11",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/procedural/slides/part-08.mp3",
+    "type": "audio/mpeg",
+    "bytes": 410400,
+    "seconds": 34.2
+   },
+   {
+    "id": "capl01s11",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.385,
+      "end": 2.785,
+      "text": "How can a rule that applies the same way to"
+     },
+     {
+      "start": 2.785,
+      "end": 6.185,
+      "text": "everyone produce unequal results? I think some listeners will find"
+     },
+     {
+      "start": 6.185,
+      "end": 7.845,
+      "text": "that idea counterintuitive at first."
+     },
+     {
+      "start": 8.595,
+      "end": 11.295,
+      "text": "Rules carry the assumptions of the time they were written."
+     },
+     {
+      "start": 12.235,
+      "end": 14.875,
+      "text": "Requiring a four year degree for a role built on"
+     },
+     {
+      "start": 14.875,
+      "end": 18.395,
+      "text": "lived experience, offering only in person office hours that exclude"
+     },
+     {
+      "start": 18.395,
+      "end": 21.995,
+      "text": "hourly workers or people with mobility barriers, or using complex"
+     },
+     {
+      "start": 21.995,
+      "end": 24.675,
+      "text": "English only forms can all look neutral and still shut"
+     },
+     {
+      "start": 24.675,
+      "end": 25.135,
+      "text": "people out."
+     },
+     {
+      "start": 25.435,
+      "end": 29.535,
+      "text": "And a leader who confuses fairness with sameness may refuse"
+     },
+     {
+      "start": 29.535,
+      "end": 32.395,
+      "text": "flexibility, saying if we do it for one person we"
+     },
+     {
+      "start": 32.395,
+      "end": 33.555,
+      "text": "have to do it for everyone."
+     }
+    ]
+   },
+   {
+    "id": "audl02s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/procedural/slides/part-09.mp3",
+    "type": "audio/mpeg",
+    "bytes": 304128,
+    "seconds": 25.344
+   },
+   {
+    "id": "capl02s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.615,
+      "end": 3.375,
+      "text": "So let's return to the person whose reminder went to"
+     },
+     {
+      "start": 3.375,
+      "end": 6.695,
+      "text": "the old address. What would a strong procedural leader actually"
+     },
+     {
+      "start": 6.695,
+      "end": 7.655,
+      "text": "do in that case?"
+     },
+     {
+      "start": 8.405,
+      "end": 11.805,
+      "text": "Use the exception the rules allow, document why, and flag"
+     },
+     {
+      "start": 11.805,
+      "end": 14.685,
+      "text": "the address problem so it is fixed for everyone. That"
+     },
+     {
+      "start": 14.685,
+      "end": 18.945,
+      "text": "keeps both consistency and fairness. Quietly moving the application up"
+     },
+     {
+      "start": 18.945,
+      "end": 22.085,
+      "text": "without a record would look like favoritism. Applying the rule"
+     },
+     {
+      "start": 22.085,
+      "end": 24.385,
+      "text": "rigidly would make the person pay for a mistake that"
+     },
+     {
+      "start": 24.385,
+      "end": 24.925,
+      "text": "was not theirs."
+     }
+    ]
+   },
+   {
+    "id": "audl02s06",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/procedural/slides/part-10.mp3",
+    "type": "audio/mpeg",
+    "bytes": 539424,
+    "seconds": 44.952
+   },
+   {
+    "id": "capl02s06",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.405,
+      "end": 3.805,
+      "text": "That example shows how rules and judgment can work together"
+     },
+     {
+      "start": 4.265,
+      "end": 7.145,
+      "text": "instead of against each other. What does the page suggest"
+     },
+     {
+      "start": 7.145,
+      "end": 9.705,
+      "text": "leaders do to keep procedures fair over time?"
+     },
+     {
+      "start": 10.375,
+      "end": 14.175,
+      "text": "Treat every policy manual as a living document, and regularly"
+     },
+     {
+      "start": 14.175,
+      "end": 18.415,
+      "text": "ask who a procedure unintentionally screens out, delays or burdens."
+     },
+     {
+      "start": 18.955,
+      "end": 22.615,
+      "text": "Build in bounded flexibility, meaning a clear statement of which"
+     },
+     {
+      "start": 22.615,
+      "end": 25.115,
+      "text": "rules are fixed by law and where staff have documented"
+     },
+     {
+      "start": 25.115,
+      "end": 28.195,
+      "text": "authority to adapt for accessibility, language or culture."
+     },
+     {
+      "start": 28.575,
+      "end": 32.175,
+      "text": "And make equity part of the procedure itself, with accessibility"
+     },
+     {
+      "start": 32.175,
+      "end": 34.975,
+      "text": "checks and plain language built into standard approvals."
+     },
+     {
+      "start": 35.905,
+      "end": 39.165,
+      "text": "I like that last idea. Instead of treating equity as"
+     },
+     {
+      "start": 39.165,
+      "end": 41.405,
+      "text": "an exception to the process, you make it part of"
+     },
+     {
+      "start": 41.405,
+      "end": 44.145,
+      "text": "the process, so it happens every time without anyone having"
+     },
+     {
+      "start": 44.145,
+      "end": 44.545,
+      "text": "to ask."
+     }
+    ]
+   },
+   {
+    "id": "audl02s07",
+    "kind": "audio",
+    "src": "/learning-media/leadership-styles/procedural/slides/part-11.mp3",
+    "type": "audio/mpeg",
+    "bytes": 151200,
+    "seconds": 12.6
+   },
+   {
+    "id": "capl02s07",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0.385,
+      "end": 3.625,
+      "text": "That is the strength of this style, used well. Here"
+     },
+     {
+      "start": 3.625,
+      "end": 5.905,
+      "text": "is a question to carry with you. Which of the"
+     },
+     {
+      "start": 5.905,
+      "end": 8.925,
+      "text": "procedures you rely on has a hidden cost for people"
+     },
+     {
+      "start": 8.925,
+      "end": 11.645,
+      "text": "whose lives do not fit the form? Thank you for"
+     },
+     {
+      "start": 11.645,
+      "end": 11.965,
+      "text": "listening."
+     }
+    ]
+   },
+   {
+    "id": "guidewordfiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.docx",
+    "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "bytes": 84422,
+    "title": "Leadership styles guide"
+   },
+   {
+    "id": "guidepdffiledoc",
+    "kind": "document",
+    "src": "/downloads/leadership/one-dhs-leadership-styles-guide.pdf",
+    "type": "application/pdf",
+    "bytes": 568146,
+    "title": "Leadership styles guide"
+   }
+  ]
+ }
+}

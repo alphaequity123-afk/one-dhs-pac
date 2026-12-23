@@ -83,7 +83,7 @@ export class SlideCourse {
   get last() { return this.lessons.at(-1); }
   /** The id the next slide will have, for buttons that lead to it. */
   idOf(lesson, slide) { return `l${String(lesson).padStart(2, "0")}s${String(slide).padStart(2, "0")}sl`; }
-  next() { return this.idOf(this.lessons.length, this.last.slides.length + 1); }
+  next(after = 0) { return this.idOf(this.lessons.length, this.last.slides.length + 1 + after); }
 
   /** A slide. `draws` are the ways to draw it, best first: the first whose words fit is used. */
   slide(title, say, draws, { pictures, voice, extra } = {}) {
@@ -178,7 +178,6 @@ export class SlideCourse {
             d.text("Words", box(area.x + 28, area.y + 92, 1192, foot - area.y - 104), set(words), { size: [32, 30, 28, 26, 24].find(step => setHeight(set(words), step, 1192) <= foot - area.y - 104) ?? tooLong(`${heading} on "${title}"`) });
             d.button("Onward", box(1236 - w, foot, w, 68), label, then, "primary");
           });
-          opens.narration = { script: set(words).map(p => p.runs.map(run => run.text).join("")).join("\n\n") };
           then = [{ do: "show-panel", panel: opens.id }];
           label = more ?? `See the coaching for choice ${letter(i)}`;
         }
