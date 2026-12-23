@@ -10,6 +10,7 @@ how progress is kept. The plan for the whole course platform is in [COURSE-PLATF
 | The format, and the checks that reach across a course | `lib/slides/schema.ts` |
 | Ids, the built-in values and slide numbers | `lib/slides/ids.ts` |
 | Opening files saved by an earlier version | `lib/slides/migrate.ts` |
+| The applications a course can be for: their header words and addresses | `lib/slides/applications.ts` |
 | The look: stage, text sizes, colours, the player's style sheet values | `lib/slides/look.ts` |
 | The eight designs and their placeholders | `lib/slides/designs.ts` |
 | Reading order | `lib/slides/reading-order.ts` |
@@ -55,6 +56,7 @@ Every object in the format is strict: a field the format does not have is an err
 | `id` | Permanent. The SCORM manifest's identifier is `course-<id>`, and the browser keeps progress under it. |
 | `slug` | 3 to 60 small letters, numbers and hyphens. Names the packages and the One DSD address. May change. |
 | `title`, `shortTitle` | The course's name, and an optional shorter one for the player bar. |
+| `application` | Optional. Which application the course is for: `"dsd"`, One DSD (the default, when it is left out), or `"dhs"`, One DHS. The header of every published copy names that application, and the copy's links to the application open at its address. Both packages, the page the website serves and the preview follow it. Whoever makes the packages may name another (`application` in `lib/slides/publish.ts`, `site` in the packager); the course itself is not changed by that. |
 | `summary` | One or two sentences for the start slide (at most 300 characters). |
 | `minutes` | Optional: about how long the course takes. Shown on the start slide. |
 | `language` | `"en"`. |
@@ -283,6 +285,12 @@ Beyond the shape of each field, `checkSlideFile` refuses a course when:
 `format` is always `"slide-course"` and `version` is 1. When a later version changes the format in a way older files
 do not fit, it raises `VERSION` in `schema.ts` and adds one step to `UPGRADES` in `migrate.ts`. Files are brought up
 to date one step at a time when opened, then checked.
+
+A field that may be left out does not raise the version: every older file still fits. `application` was added that
+way. A file without it opens as it was, is for One DSD, and is written again as the very text it was. A file that
+holds it is refused by a copy of the Slide builder made before the field was there, in the format's own words (`"application"
+is not a field of the slide course format`), because every object in the format is strict. A course for One DSD
+leaves the field out, so its file opens in every copy.
 
 ## The player
 

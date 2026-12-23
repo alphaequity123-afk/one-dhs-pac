@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { mediaOrigins } from "@/lib/security-headers";
+import { applicationOf, siteOf } from "@/lib/slides/applications";
 import { readMediaFile } from "@/lib/slides/media-files";
 import type { MediaItem, SlideCourse } from "@/lib/slides/schema";
 import type { CourseSite } from "@/scripts/courses/package/page";
@@ -15,6 +16,13 @@ import { mediaSources } from "./packages";
 
 /** Inside the site, addresses such as "/learn" open on the site itself. */
 const IN_SITE: CourseSite = { name: "One DSD", organization: "Disability Services Division", address: "" };
+
+/**
+ * Whose course the page says it is. A course for One DSD is at home here. A course that names another application
+ * says that application in its header, and its links to the application open at that application's own address, as
+ * they do in the course's packages.
+ */
+const siteFor = (course: SlideCourse): CourseSite => applicationOf(course) === "dsd" ? IN_SITE : siteOf(course);
 
 /** A media file's name under /learn/course/<slug>/media/: its id and its ending. */
 export const servedName = (item: MediaItem) => `${item.id}${ending(item.src ?? "")}`;
@@ -39,7 +47,7 @@ export async function servedPage(course: SlideCourse, src: (item: MediaItem) => 
   const captions = await captionFiles(course);
   const learner = learnerCopy(course, item => captions.get(item.id), src, "leave-out");
   const inline = courseData(learner);
-  const html = playerPage({ course: learner, site: IN_SITE, scorm: false, assets: "/", data: { inline }, ...(preview ? { preview } : {}) });
+  const html = playerPage({ course: learner, site: siteFor(course), scorm: false, assets: "/", data: { inline }, ...(preview ? { preview } : {}) });
   const hash = createHash("sha256").update(inline).digest("base64");
   const media = mediaOrigins().join(" ");
   return {
