@@ -299,6 +299,15 @@ export function slideFolder(root: string, fs: Files = disk, waits: number[] = WA
     },
     async publishedGet(id: string, number: number): Promise<string | null> { const found = await one(id, "published", number, publishedOf); return found ? text(found.file) : null; },
     /**
+     * Every published version as it was kept, oldest first: what the next one needs, so that each slide keeps the
+     * number they gave it. The list ends with null at the first that is missing or cannot be read.
+     */
+    async publishedTexts(id: string): Promise<(string | null)[]> {
+      const last = Math.max(0, ...await numbersOf(id)), found: (string | null)[] = [];
+      while (found.length < last && found.at(-1) !== null) found.push(await this.publishedGet(id, found.length + 1));
+      return found;
+    },
+    /**
      * The kept files a course still names: as it is kept now, in a kept version, or in a published version. It fails
      * when any of those cannot be read, so a file is never taken for unused on half the facts.
      */

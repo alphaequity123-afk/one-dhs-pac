@@ -19,9 +19,10 @@ import { PUBLISH_LIMIT, tooLong } from "../../main/names";
 import { within } from "../../main/scheme";
 import { isObject, text } from "../../main/store";
 import { Refused } from "../../main/validate";
-import type { Bridge, SlideFileKind, SlideFileOpened, Trouble } from "../shared/bridge";
+import type { Bridge, SlideFileKind, SlideFileOpened, SlidePublishedNow, Trouble } from "../shared/bridge";
 import { addCourseFile } from "./course-file";
 import { SLIDE_BUILDER } from "./program";
+import { GONE, publisher } from "./publish";
 import { slideFiles, type Adding, type Limits } from "./slide-files";
 import { namedIn, slideFolder, type SlideFolder } from "./slide-store";
 import * as check from "./validate";
@@ -36,12 +37,18 @@ export type Windows = FolderDeps["windows"] & {
 };
 export type Deps = FolderDeps & {
   windows: Windows;
+  /** The folder of the program's own files, where the player's files that go into a published course are. */
+  app: string;
   /** The course file the person chose in the menu's Open window, by the word the page was told. It is handed over once. */
   chosen?(token: string): { path: string; name: string } | undefined;
   /** A folder of Slide Builder's own, outside the courses folder, for changes that are not kept yet. */
   aside?: string;
   /** The most each kind of file may hold, when it is not what a slide course takes everywhere (a test of a very large file). */
   limits?: Limits;
+  /** The most one published file may hold, when it is not what a zip can (a test of a very large course). */
+  most?: number;
+  /** How long to wait before each further try of a file another program holds, when it is not the usual (a test of one it never lets go). */
+  waits?: number[];
 };
 
 /** Slide Builder, as the folder's own code knows a program (main/folder.ts): its name, its folders, its store. */
@@ -50,13 +57,13 @@ const PROGRAM: Program<SlideFolder> = { name: SLIDE_BUILDER.name, moving: SLIDE_
 export const refusal = refusalFor(PROGRAM.name);
 const WHY = whyWords(PROGRAM.name), TROUBLE = troubleWords(PROGRAM.name, COURSE_BUILDER.name);
 const KINDS: readonly SlideFileKind[] = ["picture", "audio", "captions", "document"];
-const GONE = "This course is not kept here any more.";
 const CHOOSE_AGAIN = "That course file was chosen too long ago, or has been opened already. Choose it again.";
 
 export function bridge(deps: Deps) {
   const kept = keptFolder(deps, PROGRAM);
   const { fs, grant } = kept, courses = kept.open;
-  const filesIn = (folder: SlideFolder) => slideFiles(folder, fs, undefined, deps.limits);
+  const filesIn = (folder: SlideFolder) => slideFiles(folder, fs, deps.waits, deps.limits);
+  const publishing = publisher({ app: deps.app, fs, waits: deps.waits, most: deps.most });
   const asideName = (id: string) => join(deps.aside ?? "", `${id}.slides.json`);
   /** The copy put aside for a course, when the file there is one the program put there for that course. */
   const aside = async (id: string): Promise<{ against: string; text: string } | undefined> => {
@@ -140,6 +147,21 @@ export function bridge(deps: Deps) {
       const course = check.slideId(id), next = check.number(number);
       return (await courses()).publish(check.slideFile(file, course), next);
     },
+    slidePublishNow: async (id, since) => {
+      const course = check.slideId(id), print = check.print(since);
+      return atWork(async (): Promise<SlidePublishedNow> => {
+        const done = await publishing.publish(await courses(), course, print);
+        return done.published ? { ...done, folder: { grant: grant({ kind: "folder", path: done.folder }, Infinity), path: done.folder } } : done;
+      });
+    },
+    slideSavePackage: async (id, number, kind) => {
+      const course = check.slideId(id), version = check.number(number), which = check.packageKind(kind);
+      return atWork(async () => publishing.savePackage(await courses(), course, version, which, deps.windows.save));
+    },
+    slideSaveCourseFile: async (id, since) => {
+      const course = check.slideId(id), print = check.print(since);
+      return atWork(async () => publishing.saveCourseFile(await courses(), course, print, deps.windows.save));
+    },
 
     slideAddChosen: async (id, wanted) => {
       const course = check.slideId(id), kinds = check.kinds(wanted), folder = await courses();
@@ -206,6 +228,6 @@ export function bridge(deps: Deps) {
     /** Settles when no call is at work any more. */
     idle: kept.idle,
     /** Stops every file on its way in, and every write of a saved or published file, leaving what they would have replaced as it is. */
-    async stop() { for (const [id, adding] of adders) { adders.delete(id); await adding.cancel().catch(() => undefined); } await kept.stop(); },
+    async stop() { for (const [id, adding] of adders) { adders.delete(id); await adding.cancel().catch(() => undefined); } await publishing.stop(); await kept.stop(); },
   };
 }

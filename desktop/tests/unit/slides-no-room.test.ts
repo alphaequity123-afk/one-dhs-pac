@@ -7,7 +7,8 @@ import { fileText, newCourse } from "@/lib/slides/draft";
 import { rawZip, words } from "@/tests/zip-raw";
 import { SLIDES } from "../../slides/main/slide-store";
 import { scratch } from "./help";
-import { joined } from "./slides-joined";
+import { authored, programFiles, put, written } from "./slides-authored";
+import { joined, saidBy } from "./slides-joined";
 
 // A disk with little room left on it. How much there is is asked of the system, so it is answered here instead.
 const free = vi.hoisted(() => ({ bytes: 0 }));
@@ -29,5 +30,22 @@ describe("a disk without room", () => {
     }
     free.bytes = 1024 * 1024;
     expect(await page.slideOpenFile()).toMatchObject({ opened: true, course: { id: course.id } });
+  });
+
+  it("is found before a course is published: the person is told, and no version is kept", async () => {
+    free.bytes = 1024 * 1024 * 1024;
+    const root = folder(), at = joined(root, { app: programFiles(folder()) }), { page } = at, course = authored();
+    at.answers.courseFile = put(folder(), "course.slide-course.zip", await written(course));
+    await page.slideOpenFile();
+    const { print } = (await page.slideOpen(course.id))!;
+    // The three files come to about 600 KB together.
+    for (const bytes of [0, 400_000]) {
+      free.bytes = bytes;
+      expect(await page.slidePublishNow(course.id, print).then(() => "it was not refused", saidBy), String(bytes)).toBe("There is not enough room on this computer's disk for this course's files. Make room on it, then try again.");
+      expect(readdirSync(root)).toEqual([SLIDES]);
+      expect(await page.slidePublishedList(course.id)).toEqual([]);
+    }
+    free.bytes = 10 * 1024 * 1024;
+    expect(await page.slidePublishNow(course.id, print)).toMatchObject({ published: true, version: { number: 1 } });
   });
 });

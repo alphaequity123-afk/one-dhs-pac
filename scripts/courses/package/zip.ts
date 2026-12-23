@@ -89,9 +89,9 @@ function assemble(entries: Packed[]): Uint8Array {
 }
 
 const encoder = new TextEncoder();
-const TOO_LARGE = "A course package can be at most 4 GB.";
+export const TOO_LARGE = "A course package can be at most 4 GB.";
 /** The largest number a zip of this kind can write for a size or a place. 0xffffffff itself means "look elsewhere" (zip64). */
-const MOST_BYTES = 0xfffffffe;
+export const MOST_BYTES = 0xfffffffe;
 
 /**
  * What the list says of a file, from its bytes. Anything that is not bytes is refused in a sentence: text or a list

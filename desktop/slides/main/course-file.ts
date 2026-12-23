@@ -28,6 +28,7 @@ import type { SlideFileOpened } from "../shared/bridge";
 import { aboutFile } from "./slide-files";
 import type { SlideFolder } from "./slide-store";
 import { slideFile } from "./validate";
+import { inOne } from "./words";
 
 export type Added = Exclude<SlideFileOpened, { why: "canceled" }>;
 
@@ -40,10 +41,7 @@ const KIT = new Set<string>(Object.values(SLIDE_KIT));
 const TRIES = 5;
 
 const refused = (problem: string): Added => ({ opened: false, why: "refused", problem });
-/** A refusal as one piece of text: what it lists follows its colon, with a comma between names and a full stop at the end. */
-function sentence({ problem, details }: NotOpened): string {
-  return [problem, ...details.map((line, at) => /[.…]$/.test(line) ? line : `${line}${details[at + 1] === undefined || /^And [\d,]+ more\.$/.test(details[at + 1]) ? "." : ","}`)].join(" ");
-}
+const sentence = ({ problem, details }: NotOpened) => inOne([problem, ...details]);
 /** What is said when a course on its own names files that did not come with it. */
 const without = (files: number) => files === 0 ? [] : [files === 1
   ? "One file this course uses did not come with it: a .slides.json file holds only the words and the layout. Add that file again in the course, or open the course's .slide-course.zip file, which holds everything."

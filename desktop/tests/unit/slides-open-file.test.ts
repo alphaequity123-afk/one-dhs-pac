@@ -1,21 +1,16 @@
-import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { crc32, deflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { COURSE_ENTRY, ENDINGS } from "@/lib/slides/course-file";
 import { fileText, toFile } from "@/lib/slides/draft";
-import { courseFile } from "@/lib/slides/publish";
-import type { MediaItem, SlideCourse } from "@/lib/slides/schema";
-import { SLIDE_KIT } from "@/scripts/courses/package/slides";
-import { cleanCourse } from "@/tests/fixtures/slides/check-courses";
-import { rawZip, words, type RawEntry } from "@/tests/zip-raw";
+import { rawZip, words } from "@/tests/zip-raw";
 import { FULL } from "../../shared/bridge";
 import { disk } from "../../main/atomic";
 import { REMOVING } from "../../main/store";
 import { SLIDES } from "../../slides/main/slide-store";
 import { SLIDE_FILE, slideKeptAddress } from "../../slides/shared/bridge";
 import { failure, filesWith, scratch } from "./help";
+import { ADDED, authored, byHand, held, nameOf, NAMES, put, sha, written } from "./slides-authored";
 import { joined, saidBy } from "./slides-joined";
 
 // Opening a course file in Slide Builder. The main process reads the file, checks all of it, writes what it holds as
@@ -25,43 +20,6 @@ const folder = scratch();
 const TOKEN = "0123456789abcdef0123456789abcdef";
 const CANNOT = "This course file cannot be opened.";
 const UNREAD = `${CANNOT} It could not be read from where it is kept. Try again, or copy the file to this computer first.`;
-const sha = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
-const png = (width: number, height: number) => { const bytes = Buffer.alloc(64, 7); bytes.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52]); bytes.writeUInt32BE(width, 16); bytes.writeUInt32BE(height, 20); return new Uint8Array(bytes); };
-
-/** What the author of the course below added to it: a picture, a recording, a captions file and a document. */
-const ADDED = {
-  png: { bytes: png(640, 480), type: "image/png", is: { kind: "picture", width: 640, height: 480 } },
-  mp3: { bytes: new Uint8Array(readFileSync(new URL("../../../public/audio/organizational-culture/c1.mp3", import.meta.url))), type: "audio/mpeg", is: { kind: "audio", seconds: expect.closeTo(10.4, 0) } },
-  vtt: { bytes: words("WEBVTT\n\n00:00.000 --> 00:10.416\nChoose a time that works for the people\nwho most need to be there.\n"), type: "text/vtt", is: { kind: "captions" } },
-  pdf: { bytes: words("%PDF-1.4\n% a planning sheet\n"), type: "application/pdf", is: { kind: "document", title: "Planning sheet" } },
-} as const;
-const nameOf = (ending: keyof typeof ADDED) => `${sha(ADDED[ending].bytes)}.${ending}`;
-const NAMES = (["mp3", "png", "vtt", "pdf"] as const).map(nameOf);
-
-/** A course that names only its author's own files. */
-function authored(change: (course: SlideCourse) => void = () => undefined): SlideCourse {
-  const course = cleanCourse(), at = (id: string) => course.media.find(item => item.id === id)!;
-  const own = (item: MediaItem, ending: keyof typeof ADDED) => Object.assign(item, { src: `bucket:${nameOf(ending)}`, type: ADDED[ending].type, bytes: ADDED[ending].bytes.length });
-  own(at("mpicture01"), "png");
-  own(at("maudio0001"), "mp3");
-  delete own(at("mcaption02"), "vtt").cues;
-  course.media.push(own({ id: "mowndoc001", kind: "document", type: "", bytes: 0, title: "Planning sheet" }, "pdf"));
-  course.downloads.push({ id: "download01", title: "Planning sheet", media: "mowndoc001" });
-  change(course);
-  return course;
-}
-const held = new Map(Object.entries(ADDED).map(([ending, file]) => [`bucket:${nameOf(ending as keyof typeof ADDED)}`, file.bytes as Uint8Array]));
-/** The course file Publish writes for a course. */
-async function written(course: SlideCourse): Promise<Uint8Array> {
-  const made = await courseFile({ file: toFile(course), read: async item => held.get(item.src!), applicationFiles: Object.values(SLIDE_KIT), zip: { deflate: async data => deflateRawSync(data, { level: 9 }), crc32: data => crc32(data) } });
-  if (!made.ok) throw new Error(made.problems.join("\n"));
-  const parts: Uint8Array[] = [];
-  for await (const part of made.file.data()) parts.push(part.slice());
-  return new Uint8Array(Buffer.concat(parts));
-}
-/** A course file made by hand, to be wrong in one way. */
-const byHand = (course: SlideCourse | string, media: RawEntry[] = NAMES.map(name => ({ name: `media/${name}`, data: held.get(`bucket:${name}`)! }))) => rawZip([{ name: COURSE_ENTRY, data: words(typeof course === "string" ? course : fileText(course)), method: 8 }, ...media]);
-const put = (at: string, name: string, bytes: Uint8Array | string) => { writeFileSync(join(at, name), bytes); return join(at, name); };
 /** What is in the folder of courses: nothing but the courses that were opened. */
 const inFolder = (root: string) => readdirSync(join(root, SLIDES)).sort();
 const said = (call: Promise<unknown>) => call.then(() => "it was not refused", saidBy);
