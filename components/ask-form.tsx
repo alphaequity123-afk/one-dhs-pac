@@ -9,6 +9,7 @@ import "./ask-chat.css";
 import { KellySpeaker, Listener } from "./ask-speech";
 import { captureScreen } from "@/lib/ask/screen-context";
 import { stageMessage } from "@/lib/ask/stage-messages";
+import { unitId } from "@/lib/unit";
 import { MAX_ASK_FEEDBACK_SOURCES, ASK_REVIEW_DRAFT_KEY, askFeedbackKey, readAskReviewDraft } from "@/lib/learning/applied-learning";
 
 type Citation = { n: number; slug: string; title: string; parentTitle: string | null; excerpt: string; sourceUrl: string | null; openAccessUrl?: string | null };
@@ -19,6 +20,8 @@ type Turn = { question: string; answer: string; citations: Citation[]; outcome: 
 const visibleWhileWriting = (text: string) => text.split(/^[ \t]*[*_#]*[ \t]*Questions to explore next/im)[0];
 
 const PENDING = "ask-pending-question";
+/** One DSD and One DHS share this form. How reading aloud starts, stops and reports a problem differs, and is chosen here. */
+const DSD = unitId() === "dsd";
 /** The longest question Ask accepts. The server applies the same limit. */
 const MAX_QUESTION = 2000;
 const SHORTENED = "Your question was shortened to 2,000 characters, the most Ask can take. Check how it ends before you send it.";
@@ -69,7 +72,7 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
   function toggleDictation() {
     if (dictating) { listener.current?.pause(); setDictating(false); return; }
     setError("");
-    stopReading();
+    if (DSD) stopReading();
     const before = question.trim();
     const join = (text: string) => before ? `${before} ${text}` : text;
     listener.current = new Listener(text => takeQuestion(join(text)), text => { takeQuestion(join(text)); setDictating(false); }, message => { setError(message); setDictating(false); }, 4000);
@@ -109,6 +112,14 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
     } catch { speechError(); }
   }
   function readAloud(turn: Turn, i: number) {
+    if (!DSD) {
+      if (!speaker.current) speaker.current = new KellySpeaker(on => { if (!on) setReading(null); }, () => { setReading(null); setActionNote({ turn: i, text: "This answer couldn't be read aloud right now. The written answer is here." }); }, "ask", () => setActionNote(null));
+      if (reading === i) { speaker.current.stop(); setReading(null); setActionNote(null); return; }
+      speaker.current.unlock(); setActionNote({ turn: i, text: "Preparing John’s voice… The written answer is ready to read." });
+      void speaker.current.speak(turn.answer);
+      setReading(i);
+      return;
+    }
     stopReading();
     if (reading !== i) startReading(turn.answer, i);
   }
@@ -174,7 +185,8 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
     if (!q) { setError("Type or say your question first."); form.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); return; }
     keepFocusInAsk();
     setBusy(true); setError(""); setNote(""); setStatus(file && !attachment ? "Reading your attachment…" : "Thinking…");
-    listener.current?.pause(); setDictating(false); stopReading();
+    listener.current?.pause(); setDictating(false);
+    if (DSD) stopReading(); else { speaker.current?.stop(); setReading(null); }
     const version = speechVersion.current;
     let finalAnswer = "";
     const earlier = turns;

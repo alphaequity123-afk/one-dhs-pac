@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { LearningReturn } from "./learning-return";
+import { currentUnit } from "@/lib/unit";
 
 const SECTIONS: Array<[string, string]> = [["Home", "/"], ["Your work", "/work"], ["Across DHS", "/areas"], ["Learn", "/learn"], ["Navigator", "/culture-navigator"], ["Workplace", "/one-dsd/workplace"], ["Leadership", "/learn/leadership"], ["Library", "/library"], ["Topics A–Z", "/topics"], ["Communities", "/minnesota-communities"]];
 /** One DSD shows these in a row under the banner on wide screens; there the Menu lists only the pages this row lacks. */
@@ -18,8 +19,9 @@ function navigation(short: string) {
 }
 
 export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, Access and Culture" }: { owner?: string; short?: string; name?: string }) {
-  // Load DSD hubs as documents so Next does not substitute the long-form RSC view.
-  const HubLink = short === "One DSD" ? "a" : Link;
+  // Load each application's own hubs as documents so Next does not substitute the long-form RSC view.
+  const HubLink = short === currentUnit().short ? "a" : Link;
+  const dsd = short === "One DSD";
   const pathname = usePathname();
   // The menu remembers the page it was opened on, so moving to another page closes it.
   const [openOn, setOpenOn] = useState<string | null>(null);
@@ -42,7 +44,7 @@ export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, A
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
-  return <><header ref={header} className="site-header" data-unit={short === "One DSD" ? "dsd" : "dhs"}>
+  return <><header ref={header} className="site-header" data-unit={dsd ? "dsd" : undefined}>
     <a className="skip" href="#main">Skip to main content</a>
     <div className="shell brand-row">
       <HubLink href="/" className="brand">
@@ -56,9 +58,9 @@ export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, A
         <button ref={menuButton} type="button" className="tool menu-button" aria-expanded={open} aria-controls="site-nav" onClick={() => { openedByPerson.current = !open; setOpenOn(open ? null : pathname); }}>Menu</button>
       </div>
     </div>
-    {short === "One DSD" ? <nav className="dsd-quick-nav" aria-label="Main navigation"><ul className="shell">{QUICK.map(([label, href], index) => <li key={label} className={`dsd-quick-${index}`}><HubLink href={href} aria-current={pathname === href ? "page" : undefined}>{label}</HubLink></li>)}</ul></nav> : null}
+    {dsd ? <nav className="dsd-quick-nav" aria-label="Main navigation"><ul className="shell">{QUICK.map(([label, href], index) => <li key={label} className={`dsd-quick-${index}`}><HubLink href={href} aria-current={pathname === href ? "page" : undefined}>{label}</HubLink></li>)}</ul></nav> : null}
     <nav id="site-nav" aria-label="Program" className={open ? "nav is-open" : "nav"}>
-      <ul className="shell">{navigation(short).map(([label, href]) => <li key={label} className={QUICK.some(([, quick]) => quick === href) ? "in-quick-row" : undefined}><HubLink href={href} aria-current={pathname === href ? "page" : undefined}>{label}</HubLink></li>)}</ul>
+      <ul className="shell">{navigation(short).map(([label, href]) => <li key={label} className={dsd && QUICK.some(([, quick]) => quick === href) ? "in-quick-row" : undefined}><HubLink href={href} aria-current={pathname === href ? "page" : undefined}>{label}</HubLink></li>)}</ul>
     </nav>
   </header><Suspense fallback={null}><LearningReturn /></Suspense></>;
 }
