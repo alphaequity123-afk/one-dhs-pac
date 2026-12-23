@@ -10,14 +10,17 @@ import { across, blockHeight, box, certainWidth, lead, lineCount, paragraphs, ru
 /** The room the player's "Optional practice" label takes at the end of a practice slide's title bar. */
 const TAG_ROOM = 280;
 
-/** The title of a practice slide in its bar. Returns the y below the bar. */
-function frame(d, s) {
-  Object.assign(d, { design: "practice", background: "white" });
+/**
+ * The title of a practice slide in its bar, and the field under it, from edge to edge, where the practice goes. The
+ * player says "Optional practice" in the bar, and lays the question or the cards out in the field.
+ */
+function practiceField(d, s) {
+  Object.assign(d, { design: "practice", background: "light" });
   // A title is 48 units at a line height of 1.12: two lines need 108 units and three need 162, with room above and below.
   const lines = lineCount(runsOf(s.title), 48, W - TAG_ROOM, 700, 700, -0.015);
-  const h = lines <= 1 ? 96 : lines === 2 ? 152 : 208;
+  const h = lines <= 1 ? 112 : lines === 2 ? 152 : 208;
   d.title(box(0, 0, 1280, h));
-  return h;
+  return box(0, h, 1280, 720 - h);
 }
 
 /** The stops of the Toolkit's path, and the lessons whose title names one of them. */
@@ -98,28 +101,20 @@ export function lessonTitle(d, s, lesson, photo, alt) {
 }
 
 export function flipCards(d, s) {
-  const top = frame(d, s);
-  const p = s.practice;
-  d.deco("Practice panel", box(40, top + 24, 1200, 720 - top - 48), { fill: "light", outline: "light" });
-  d.text("Practice label", box(X, top + 48, W, 36), strong(s.on_screen[0]), { size: 26 });
-  const y = top + 96;
-  d.put({
-    kind: "cards", id: d.newId(), name: "Cards", box: box(X, y, W, 720 - 40 - y), prompt: s.on_screen[1],
-    cards: p.items.map((front, i) => ({ id: d.newId("c"), front, back: p.feedback[i] })),
-  });
+  const { items, feedback } = s.practice, field = practiceField(d, s);
+  const cards = items.map((front, i) => ({ id: d.newId("c"), front, back: feedback[i] }));
+  d.put({ kind: "cards", id: d.newId(), name: "Cards", box: field, role: "question", prompt: s.on_screen[1], cards });
 }
 
 export function question(d, s) {
-  const p = s.practice;
-  const top = frame(d, s);
-  const choices = p.items.map((text, i) => ({ id: d.newId("q"), text, ...(i + 1 === p.best_choice ? { fits: true } : {}), feedback: p.feedback[i] }));
-  d.put({ kind: "question", id: d.newId(), name: "Practice question", box: box(X, top + 24, W, 720 - top - 36), role: "question", question: { type: "choose-one", prompt: p.prompt, choices } });
+  const { prompt, items, feedback, best_choice: best } = s.practice, field = practiceField(d, s);
+  const choices = items.map((text, i) => ({ id: d.newId("q"), text, ...(i + 1 === best ? { fits: true } : {}), feedback: feedback[i] }));
+  d.put({ kind: "question", id: d.newId(), name: "Practice question", box: field, role: "question", question: { type: "choose-one", prompt, choices } });
 }
 
 export function sorting(d, s) {
-  const p = s.practice;
-  const top = frame(d, s);
-  const groups = p.categories.map(name => ({ id: d.newId("g"), name }));
-  const items = p.items.map((text, i) => ({ id: d.newId("q"), text, group: groups[p.categories.indexOf(p.feedback[i])].id }));
-  d.put({ kind: "question", id: d.newId(), name: "Practice sorting", box: box(56, top + 16, 1168, 720 - top - 24), role: "question", question: { type: "sort", prompt: s.on_screen[1], groups, items } });
+  const { items: statements, categories, feedback } = s.practice, field = practiceField(d, s);
+  const groups = categories.map(name => ({ id: d.newId("g"), name }));
+  const items = statements.map((text, i) => ({ id: d.newId("q"), text, group: groups[categories.indexOf(feedback[i])].id }));
+  d.put({ kind: "question", id: d.newId(), name: "Practice sorting", box: field, role: "question", question: { type: "sort", prompt: s.on_screen[1], groups, items } });
 }

@@ -164,11 +164,13 @@ export const DESIGNS: Record<DesignId, Design> = {
       { role: "second", kind: "text", box: { x: 664, y: 160, w: 536, h: 520 }, name: "Second column", starter: "The second column." },
     ],
   },
+  // Practice has all of the slide under its title bar. The player sets the question on navy and the answers on light
+  // blue there, and keeps both to the title's margins.
   practice: {
-    id: "practice", name: "Practice", background: "white", title: "green-bar", practice: true,
+    id: "practice", name: "Practice", background: "light", title: "green-bar", practice: true,
     placeholders: [
       TITLE_BAR,
-      { role: "question", kind: "question", box: { x: 80, y: 144, w: 1120, h: 552 }, name: "Practice question" },
+      { role: "question", kind: "question", box: { x: 0, y: BAR, w: 1280, h: 720 - BAR }, name: "Practice question" },
     ],
   },
   summary: {

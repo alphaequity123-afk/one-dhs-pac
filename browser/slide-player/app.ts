@@ -22,6 +22,17 @@ const TALL_BUTTON = 110;
 const DISPLAY_SIZE = 36, POSTER_SIZE = 72;
 /** A word with a hyphen in it, such as "pre-decision", stays on one line unless it is longer than this. */
 const WHOLE_WORD = 18;
+/** The margin the title keeps, and the room a question keeps inside its own edge, in stage units. */
+const STAGE_MARGIN = 80, QUESTION_INSET = 32;
+/** A question at least this wide has what it asks beside its answers, or its groups as the columns of a table. */
+const WIDE_QUESTION = 880;
+/** The sizes tried for the words of practice, the largest first; each list ends at the smallest text the look allows. */
+const PROMPT_SIZES = [44, 40, 36, 32, 28, 26, 24], ANSWER_SIZES = [30, 28, 26, 24];
+const FRONT_SIZES = [48, 44, 40, 36, 32, 28, 26, 24], BACK_SIZES = [36, 34, 32, 30, 28, 26, 24];
+/** The room a focus ring needs around a control where the stage is smallest; a panel's own outline takes some more. */
+const RING_ROOM = 8, RING_ROOM_IN_PANEL = 17;
+/** The narrowest card, the height of a row under which cards keep less room, and the widths tried for a sorting table's columns, the narrowest first. */
+const NARROWEST_CARD = 240, LOW_CARD = 260, COLUMN_WIDTHS = [160, 170, 180, 192, 208, 224, 240];
 const SETTINGS_KEY = 'slide-player:settings';
 const DEFAULT_SETTINGS: PlayerSettings = { textSize: 100, reading: 'auto', narrateEach: true, captions: true, captionSize: 'normal', reduceMotion: false };
 
@@ -67,9 +78,9 @@ function linkAddress(href: string, site: string): string {
   return href.startsWith('/') && site ? site.replace(/\/$/, '') + href : href;
 }
 
-/** Text in which a short word with a hyphen in it is never parted at the end of a line. */
+/** Text in which a short word with a hyphen in it is never parted at the end of a line, and no line starts with a dash. */
 function drawWords(text: string): Node {
-  const pieces = text.split(/(\S*\p{L}-\p{L}\S*)/u);
+  const pieces = text.split(/(\S*\p{L}-\p{L}[^\s—]*—?|[^\s—]+—)/u);
   if (pieces.length === 1) return document.createTextNode(text);
   const node = document.createDocumentFragment();
   pieces.forEach((piece, i) => { if (piece) node.append(i % 2 && piece.length <= WHOLE_WORD ? make('span', { class: 'whole' }, piece) : piece); });
@@ -193,17 +204,42 @@ function fillObject(node: HTMLElement, object: SlideObject, context: DrawContext
   }
 }
 
-function drawCards(object: Extract<SlideObject, { kind: 'cards' }>, context: DrawContext): HTMLElement {
-  const node = make('div', { class: 'o o-cards' });
-  if (object.prompt) node.append(make('p', { class: 'cards-prompt' }, object.prompt));
+/**
+ * The room a question or a set of cards keeps at its left and right. One that runs to the slide's edge keeps its words
+ * to the title's margin, as a field of colour does.
+ */
+function setInsets(node: HTMLElement, box: SlideObject['box'], least: number, inPanel: boolean): void {
+  const left = inPanel ? least : Math.max(least, STAGE_MARGIN - box.x);
+  const right = inPanel ? least : Math.max(least, box.x + box.w - (STAGE_UNITS.width - STAGE_MARGIN));
+  node.style.setProperty('--inset-left', String(left));
+  node.style.setProperty('--inset-right', String(right));
+}
+
+/** Up to four cards in a row, where the row has room for them; more than four share two rows. */
+const cardColumns = (cards: number, width: number) => Math.min(Math.max(1, Math.floor(width / NARROWEST_CARD)), cards > 4 ? Math.ceil(cards / 2) : cards);
+
+/**
+ * Reveal cards. Each card is one button as large as the card, with its answer on the back: the face and the back share
+ * the card's place, and pressing the card turns it over there. The back follows its button in reading order.
+ */
+function drawCards(object: Extract<SlideObject, { kind: 'cards' }>, context: DrawContext, inPanel: boolean): HTMLElement {
+  const { box, cards } = object;
+  const full = !inPanel && box.x <= 0 && box.x + box.w >= STAGE_UNITS.width;
+  const columns = cardColumns(cards.length, box.w);
+  const small = box.h / Math.ceil(cards.length / columns) < LOW_CARD;
+  const node = make('div', { class: `o o-cards${full ? ' is-full' : ''}${small ? ' is-small-cards' : ''}` });
+  setInsets(node, box, 0, inPanel);
+  if (context.slide.design === 'practice') node.append(make('p', { class: 'q-label' }, WORDS.practice));
+  if (object.prompt) node.append(make('p', { class: 'cards-prompt' }, drawWords(object.prompt)));
   const list = make('ul', { class: 'cards', role: 'list' });
-  for (const card of object.cards) {
+  list.style.setProperty('--columns', String(columns));
+  for (const card of cards) {
     const backId = `back-${card.id}`;
-    const marked = context.marks.has(card.id);
     list.append(make('li', { class: 'card' },
-      make('button', { type: 'button', class: `card-front${marked ? ' is-viewed' : ''}`, 'aria-expanded': 'false', 'aria-controls': backId, 'data-card': card.id },
-        make('span', { class: 'label' }, card.front), marked ? make('span', { class: 'viewed-mark' }, WORDS.viewed) : ''),
-      make('p', { class: 'card-back', id: backId, hidden: true }, card.back)));
+      make('button', { type: 'button', class: 'card-front', 'aria-expanded': 'false', 'aria-controls': backId, 'data-card': card.id },
+        make('span', { class: 'card-face' }, make('span', { class: 'label' }, drawWords(card.front)),
+          make('span', { class: 'viewed-mark', hidden: !context.marks.has(card.id) }, WORDS.viewed))),
+      make('p', { class: 'card-back', id: backId }, make('span', { class: 'label' }, drawWords(card.back)))));
   }
   node.append(list);
   return node;
@@ -220,46 +256,226 @@ function choiceOrder<T>(choices: readonly T[], shuffle: boolean): T[] {
   return list;
 }
 
-function drawQuestion(object: Extract<SlideObject, { kind: 'question' }>, level: number, still: boolean): HTMLElement {
-  const question = object.question;
-  const node = make('div', { class: 'o o-question', 'data-question': object.id });
-  const promptId = `prompt-${object.id}`;
-  const fieldset = make('fieldset', { class: 'q-set' },
-    make('legend', { class: 'q-legend' },
-      make('span', { class: 'q-label' }, WORDS.practice),
-      make('span', { class: 'q-prompt', id: promptId }, question.prompt)));
-  if (question.type === 'choose-one' || question.type === 'choose-all') {
-    const fits = question.choices.filter(choice => choice.fits).length;
-    if (question.type === 'choose-all' && question.sayHowMany) fieldset.append(make('p', { class: 'q-how-many' }, WORDS.chooseHowMany(fits)));
+/**
+ * A practice question: native radio buttons or tick boxes in a fieldset whose legend is the question. For sorting, each
+ * statement has its own set of radio buttons, one for each group; on the slide they are the columns of a table, with
+ * the groups' names over them, and in reading view each button says its group.
+ */
+function drawQuestion(object: Extract<SlideObject, { kind: 'question' }>, still: boolean, inPanel: boolean): HTMLElement {
+  const question = object.question, sort = question.type === 'sort';
+  const node = make('div', { class: `o o-question${sort ? ' is-sort' : ''}${object.box.w >= WIDE_QUESTION ? ' is-wide' : ''}`, 'data-question': object.id });
+  setInsets(node, object.box, QUESTION_INSET, inPanel);
+  const legend = make('legend', { class: 'q-legend' },
+    make('span', { class: 'q-label' }, WORDS.practice), ' ',
+    make('span', { class: 'q-prompt' }, drawWords(question.prompt)));
+  const fieldset = make('fieldset', { class: 'q-set' }, legend);
+  if (question.type === 'sort') {
+    node.style.setProperty('--groups', String(question.groups.length));
+    fieldset.append(make('div', { class: 'q-heads', 'aria-hidden': 'true' }, ...question.groups.map(group => make('span', { class: 'q-head' }, drawWords(group.name)))));
+    const list = make('ul', { class: 'q-items', role: 'list' });
+    for (const item of question.items) {
+      const textId = `item-text-${item.id}`, putId = `item-put-${item.id}`;
+      list.append(make('li', { class: 'q-item', 'data-item': item.id },
+        make('p', { class: 'q-item-text', id: textId }, drawWords(item.text)),
+        make('div', { class: 'q-places', role: 'radiogroup', 'aria-labelledby': `${textId} ${putId}` },
+          make('span', { class: 'sr-only', id: putId }, WORDS.putInGroup),
+          ...question.groups.map(group => {
+            const id = `group-${item.id}-${group.id}`;
+            return make('span', { class: 'q-cell', 'data-group': group.id },
+              make('input', { type: 'radio', id, name: `item-${item.id}`, value: group.id }),
+              make('label', { for: id }, make('span', { class: 'q-cell-name' }, group.name)),
+              make('span', { class: 'q-mark', 'aria-hidden': 'true' }));
+          })),
+        // On the slide the table's places say the verdict; a statement's own feedback is a line under it.
+        make('p', { class: `q-feedback${item.feedback ? '' : ' is-in-table'}`, id: `feedback-${item.id}`, hidden: true })));
+    }
+    fieldset.append(list);
+  } else {
+    if (question.type === 'choose-all' && question.sayHowMany) legend.append(' ', make('span', { class: 'q-how-many' }, WORDS.chooseHowMany(question.choices.filter(choice => choice.fits).length)));
     const list = make('ul', { class: 'q-choices', role: 'list' });
     for (const choice of choiceOrder(question.choices, Boolean(question.shuffle) && !still)) {
       const inputId = `choice-${choice.id}`;
       list.append(make('li', { class: 'q-choice', 'data-choice': choice.id },
         make('input', { type: question.type === 'choose-one' ? 'radio' : 'checkbox', id: inputId, name: `q-${object.id}`, value: choice.id }),
-        make('label', { for: inputId }, choice.text),
+        make('label', { for: inputId }, drawWords(choice.text)),
         make('p', { class: 'q-feedback', id: `feedback-${choice.id}`, hidden: true })));
-    }
-    fieldset.append(list);
-  } else {
-    const list = make('ul', { class: 'q-items', role: 'list' });
-    for (const item of question.items) {
-      const selectId = `item-${item.id}`;
-      const select = make('select', { id: selectId, 'data-item': item.id },
-        make('option', { value: '' }, WORDS.chooseGroup),
-        ...question.groups.map(group => make('option', { value: group.id }, group.name)));
-      list.append(make('li', { class: 'q-item', 'data-item': item.id },
-        make('label', { for: selectId }, make('span', { class: 'q-item-text' }, item.text), make('span', { class: 'sr-only' }, ` ${WORDS.putInGroup}`)),
-        select,
-        make('p', { class: 'q-feedback', id: `feedback-${item.id}`, hidden: true })));
     }
     fieldset.append(list);
   }
   node.append(fieldset, make('div', { class: 'q-actions' },
     make('button', { type: 'button', class: 'button primary q-check' }, WORDS.check),
-    make('button', { type: 'button', class: 'button secondary q-show', hidden: true }, WORDS.showAnswer)),
-    make('p', { class: 'q-note', hidden: true }));
-  void level;
+    make('button', { type: 'button', class: 'button secondary q-show', hidden: true }, WORDS.showAnswer),
+    make('p', { class: 'q-note', hidden: true })));
   return node;
+}
+
+/** Sets a CSS variable to the first of `sizes` at which `fits` finds room for the words, or else to the last. Says whether they fit. */
+function firstThatFits(node: HTMLElement, name: string, sizes: readonly number[], fits: () => boolean): boolean {
+  for (const size of sizes) {
+    node.style.setProperty(name, String(size));
+    if (fits()) return true;
+  }
+  return false;
+}
+
+/** Runs `measure` with an object, and the panel it is in, on show: what is not shown yet has no size to measure. */
+function onShow(node: HTMLElement, measure: () => void): void {
+  const panel = node.closest<HTMLElement>('.panel');
+  const closed = panel instanceof HTMLDialogElement && !panel.open ? panel : null;
+  const hidden = [node, panel].filter(entry => entry?.hidden);
+  for (const entry of hidden) entry!.hidden = false;
+  closed?.setAttribute('open', '');
+  measure();
+  closed?.removeAttribute('open');
+  for (const entry of hidden) entry!.hidden = true;
+}
+
+/** Runs `measure` with other words in some parts of a question, then puts back what was there. */
+function withWords(parts: readonly (readonly [HTMLElement | null, string])[], measure: () => void): void {
+  const kept = parts.flatMap(([part, words]) => {
+    if (!part) return [];
+    const was = { part, nodes: [...part.childNodes], hidden: part.hidden };
+    part.hidden = false;
+    part.textContent = words;
+    return [was];
+  });
+  measure();
+  for (const { part, nodes, hidden } of kept) { part.replaceChildren(...nodes); part.hidden = hidden; }
+}
+
+type ChoiceQuestion = Exclude<Extract<SlideObject, { kind: 'question' }>['question'], { type: 'sort' }>;
+
+/** The most feedback a learner can have open at once: every choice's, or, where one is chosen, the answer's and the longest other. */
+function mostFeedback(question: ChoiceQuestion): ChoiceQuestion['choices'] {
+  if (question.type === 'choose-all') return question.choices;
+  const longest = [...question.choices].sort((a, b) => b.feedback.length - a.feedback.length);
+  const answer = question.choices.find(choice => choice.fits);
+  return [answer, longest.find(choice => choice !== answer)].filter(choice => choice !== undefined);
+}
+
+/** Whether some words are broken badly: a line in their middle holds only a word as short as "this", or the last only one as short as "is…". */
+function breaksBadly(node: HTMLElement): boolean {
+  const lines = new Map<number, string>(), range = document.createRange(), words = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+  while (words.nextNode()) {
+    const text = words.currentNode as Text;
+    for (const word of text.data.matchAll(/\S+/g)) {
+      range.setStart(text, word.index);
+      range.setEnd(text, word.index + word[0].length);
+      const top = Math.round(range.getBoundingClientRect().top);
+      lines.set(top, (lines.get(top) ?? '') + word[0]);
+    }
+  }
+  const all = [...lines.values()];
+  return all.some((line, i) => all.length > 1 && line.length <= (i < all.length - 1 ? 4 : 3));
+}
+
+/**
+ * Sets a few large words to the first of `sizes` at which they fit and no line of `parts` breaks badly, as long as that
+ * is `least` or more; or else to the first at which they fit.
+ */
+function firstThatBreaksWell(node: HTMLElement, name: string, sizes: readonly number[], least: number, parts: readonly HTMLElement[], fits: () => boolean): boolean {
+  return firstThatFits(node, name, sizes.filter(size => size >= least), () => fits() && !parts.some(breaksBadly)) || firstThatFits(node, name, sizes, fits);
+}
+
+/** Whether nothing in a box reaches past its right edge. */
+const across = (node: HTMLElement) => node.scrollWidth <= node.clientWidth + 1;
+/** The height a box has for what is in it, between its own paddings. */
+function heightInside(node: HTMLElement): number {
+  const { paddingTop, paddingBottom } = getComputedStyle(node);
+  return node.clientHeight - parseFloat(paddingTop) - parseFloat(paddingBottom);
+}
+
+/**
+ * Sets the words of both sides of a set of cards as large as every card has room for. Cards in a small box stand in
+ * the columns that leave the words most room, down to one column of low, wide cards.
+ */
+function fitCards(node: HTMLElement): boolean {
+  const list = node.querySelector<HTMLElement>('.cards')!;
+  const hasRoom = (side: string) => () => [...node.querySelectorAll<HTMLElement>(side)].every(face => {
+    const words = face.querySelector<HTMLElement>('.label')!;
+    return words.offsetHeight <= heightInside(face) + 1 && across(words);
+  });
+  const arrange = (columns: number) => {
+    list.style.setProperty('--columns', String(columns));
+    node.classList.toggle('is-one-column', columns === 1 && node.classList.contains('is-small-cards'));
+    const front = firstThatBreaksWell(node, '--front', FRONT_SIZES, 32, [...node.querySelectorAll<HTMLElement>('.card-face .label')], hasRoom('.card-face'));
+    const back = firstThatFits(node, '--back', BACK_SIZES, hasRoom('.card-back'));
+    return { columns, fits: front && back, size: Math.min(Number(node.style.getPropertyValue('--front')), Number(node.style.getPropertyValue('--back')) + 8) };
+  };
+  const most = cardColumns(node.querySelectorAll('.card').length, Number(node.style.getPropertyValue('--w')));
+  if (!node.classList.contains('is-small-cards')) return arrange(most).fits;
+  const ways = Array.from({ length: most }, (_, n) => arrange(most - n));
+  const best = ways.reduce((a, b) => (Number(b.fits) - Number(a.fits) || b.size - a.size) > 0 ? b : a);
+  return arrange(best.columns).fits;
+}
+
+/**
+ * Sets the words of a question as large as they fit, with its feedback open and both its buttons and its note showing,
+ * so checking an answer never runs out of room.
+ */
+function fitQuestion(node: HTMLElement, object: Extract<SlideObject, { kind: 'question' }>): boolean {
+  const question = object.question;
+  const find = (selector: string) => node.querySelector<HTMLElement>(selector)!;
+  const all = (selector: string) => [...node.querySelectorAll<HTMLElement>(selector)];
+  const feedback = (id: string, words: string) => [node.querySelector<HTMLElement>(`#feedback-${id}`), `${WORDS.notFit}. ${words}`] as const;
+  const legend = find('.q-legend'), prompt = find('.q-prompt'), list = find('.q-choices,.q-items'), actions = find('.q-actions'), show = find('.q-show');
+  const wide = node.classList.contains('is-wide'), sort = question.type === 'sort';
+  const checked = question.type === 'sort'
+    ? [...question.items.flatMap(item => (item.feedback || !wide ? [feedback(item.id, `${WORDS.belongsIn(question.groups[0].name)} ${item.feedback ?? ''}`)] : [])),
+      ...all('.q-mark').map(mark => [mark, WORDS.belongsHere] as const)]
+    : [[find('.q-note'), WORDS.alsoFits] as const, ...mostFeedback(question).map(choice => feedback(choice.id, choice.feedback))];
+  if (!wide) {
+    const inBox = () => node.scrollHeight <= node.clientHeight + 1 && across(node);
+    let fits = false;
+    withWords(checked, () => { fits = firstThatFits(node, '--answers', ANSWER_SIZES, inBox); });
+    // In a small box the question itself comes first; reading view opens if its feedback then runs past the box.
+    return fits || firstThatFits(node, '--answers', ANSWER_SIZES, inBox);
+  }
+  const rows = [...list.children] as HTMLElement[], gap = parseFloat(getComputedStyle(list).rowGap) || 0;
+  const units = (count: number) => count * node.clientWidth / object.box.w;
+  const listHasRoom = (spare = 0) => rows.reduce((sum, row) => sum + row.getBoundingClientRect().height + gap + units(spare), -gap) <= heightInside(list) + 1 && rows.every(across);
+  const hidden = show.hidden, results: boolean[] = [];
+  show.hidden = false;
+  // Rows share out the height that is left; while they are measured each is only as high as its words.
+  node.classList.add('is-measured');
+  withWords(checked, () => {
+    if (sort) {
+      // A column has room for its group's name and for every verdict; the question keeps clear of the band's edges.
+      results.push(firstThatFits(node, '--column', COLUMN_WIDTHS, () => all('.q-head').every(across) && all('.q-mark').every(mark => mark.offsetWidth + units(16) <= mark.parentElement!.clientWidth)));
+      results.push(firstThatFits(node, '--prompt', PROMPT_SIZES.slice(2), () => prompt.offsetHeight + units(20) <= legend.clientHeight && across(prompt)));
+    } else results.push(firstThatBreaksWell(node, '--prompt', PROMPT_SIZES, 32, [prompt], () => legend.offsetTop + legend.offsetHeight <= actions.offsetTop && across(prompt)));
+    if (!sort) results.push(firstThatFits(node, '--answers', ANSWER_SIZES, () => listHasRoom()));
+    else {
+      // A table reads best with each statement on one line, so a size with fewer lines comes before a larger one. Its
+      // rows stand close only where the smallest size needs it.
+      const lines = () => all('.q-item-text').reduce((sum, text) => sum + Math.round(text.offsetHeight / parseFloat(getComputedStyle(text).lineHeight)), 0);
+      let best = ANSWER_SIZES[ANSWER_SIZES.length - 1], fewest = Infinity;
+      for (const size of ANSWER_SIZES.slice(0, -1)) {
+        node.style.setProperty('--answers', String(size));
+        if (listHasRoom(8) && lines() < fewest) { best = size; fewest = lines(); }
+      }
+      results.push(firstThatFits(node, '--answers', [best], () => listHasRoom()));
+    }
+  });
+  node.classList.remove('is-measured');
+  show.hidden = hidden;
+  return results.every(Boolean);
+}
+
+/**
+ * Sets the words of a slide's practice as large as they fit on the stage; in reading view every size comes from the
+ * learner's own text size. Practice with too many words for the smallest size is marked and then runs past its box,
+ * which is what checkFit and the builder's check look for.
+ */
+function fitPractice(stage: HTMLElement, slide: LearnerSlide): void {
+  if (stage.classList.contains('is-reading') || !stage.clientWidth) return;
+  const objects = [...slide.objects, ...slide.panels.flatMap(panel => panel.objects)];
+  for (const node of stage.querySelectorAll<HTMLElement>('.o-cards,.o-question')) onShow(node, () => {
+    const object = objects.find(entry => entry.id === node.dataset.object);
+    node.classList.remove('is-overfull');
+    const fits = object?.kind === 'question' ? fitQuestion(node, object) : fitCards(node);
+    node.classList.toggle('is-overfull', !fits);
+  });
 }
 
 function drawVideo(object: Extract<SlideObject, { kind: 'video' }>, context: DrawContext): HTMLElement {
@@ -286,8 +502,14 @@ const wordClasses = (object: Extract<SlideObject, { kind: 'text' | 'shape' }>, s
   object.marks === 'box' ? ' marks-box' : '',
 ].join('');
 
-/** One object. `level` is the heading level its own headings start at. */
-function drawObject(object: SlideObject, context: DrawContext, level: number, origin?: { x: number; y: number }): HTMLElement {
+/** Whether an object is so close to the edge of the slide, or of the panel it is in, that a focus ring around it would be cut. */
+function atEdge({ box }: SlideObject, panel?: SlideObject['box']): boolean {
+  const { x, y, w, h } = panel ?? { x: 0, y: 0, w: STAGE_UNITS.width, h: STAGE_UNITS.height };
+  return Math.min(box.x - x, box.y - y, x + w - box.x - box.w, y + h - box.y - box.h) < (panel ? RING_ROOM_IN_PANEL : RING_ROOM);
+}
+
+/** One object. `level` is the heading level its own headings start at; `panel` is the area of the panel it is in. */
+function drawObject(object: SlideObject, context: DrawContext, level: number, panel?: SlideObject['box']): HTMLElement {
   let node: HTMLElement;
   switch (object.kind) {
     case 'title':
@@ -311,8 +533,8 @@ function drawObject(object: SlideObject, context: DrawContext, level: number, or
         object.shape === 'arrow' && object.direction ? `to-${object.direction}` : '',
         object.shape === 'line' && object.box.h > object.box.w ? 'is-upright' : '',
         // Words on a field that runs to the slide's edge keep to the title's margin.
-        object.paragraphs && !origin && object.shape === 'rectangle' && object.box.x <= 0 ? 'at-left' : '',
-        object.paragraphs && !origin && object.shape === 'rectangle' && object.box.x + object.box.w >= STAGE_UNITS.width ? 'at-right' : '',
+        object.paragraphs && !panel && object.shape === 'rectangle' && object.box.x <= 0 ? 'at-left' : '',
+        object.paragraphs && !panel && object.shape === 'rectangle' && object.box.x + object.box.w >= STAGE_UNITS.width ? 'at-right' : '',
       ].filter(Boolean).join(' ') + wordClasses(object, context.slide);
       node = make('div', { class: classes, role: described ? 'img' : undefined, 'aria-label': described ? object.description : undefined });
       if (object.fill) { node.dataset.fill = object.fill; node.style.setProperty('--fill', `var(--sw-${object.fill})`); node.style.setProperty('--on-fill', `var(--sw-${object.fill}-text)`); }
@@ -327,20 +549,20 @@ function drawObject(object: SlideObject, context: DrawContext, level: number, or
       break;
     case 'button': {
       const opens = object.when.flatMap(rule => [...rule.then, ...(rule.otherwise ?? [])]).find(action => action.do === 'show-panel');
-      const panel = opens && opens.do === 'show-panel' ? context.slide.panels.find(entry => entry.id === opens.panel) : undefined;
+      const opened = opens && opens.do === 'show-panel' ? context.slide.panels.find(entry => entry.id === opens.panel) : undefined;
       node = make('button', {
         type: 'button', class: `o o-button button ${object.style}${object.box.h >= TALL_BUTTON ? ' is-tall' : ''}`, 'data-button': object.id,
-        'aria-controls': panel ? `panel-${panel.id}` : undefined,
-        'aria-expanded': panel?.kind === 'panel' ? 'false' : undefined,
-        'aria-haspopup': panel?.kind === 'dialog' ? 'dialog' : undefined,
+        'aria-controls': opened ? `panel-${opened.id}` : undefined,
+        'aria-expanded': opened?.kind === 'panel' ? 'false' : undefined,
+        'aria-haspopup': opened?.kind === 'dialog' ? 'dialog' : undefined,
       });
       break;
     }
     case 'cards':
-      node = drawCards(object, context);
+      node = drawCards(object, context, Boolean(panel));
       break;
     case 'question':
-      node = drawQuestion(object, level, context.inert);
+      node = drawQuestion(object, context.inert, Boolean(panel));
       break;
     case 'video':
       node = drawVideo(object, context);
@@ -348,7 +570,8 @@ function drawObject(object: SlideObject, context: DrawContext, level: number, or
   }
   node.dataset.object = object.id;
   node.dataset.kind = object.kind;
-  placeBox(node, object.box, origin);
+  placeBox(node, object.box, panel);
+  if (atEdge(object, panel)) node.classList.add('at-edge');
   if (object.cue) node.dataset.cue = String(object.cue);
   if (!isShown(object, context.visit)) node.hidden = true;
   fillObject(node, object, context, level);
@@ -361,16 +584,15 @@ function drawPanel(panel: LearnerPanel, context: DrawContext, reached: readonly 
     ? make('dialog', { class: 'panel is-dialog', id: `panel-${panel.id}`, 'aria-labelledby': headingId, 'data-panel': panel.id })
     : make('div', { class: 'panel', id: `panel-${panel.id}`, role: 'region', 'aria-labelledby': headingId, 'data-panel': panel.id, hidden: true });
   placeBox(node, panel.area);
-  const origin = { x: panel.area.x, y: panel.area.y };
   // The heading and Close come first, so the learner hears what opened and can leave at once.
   node.append(make('div', { class: 'panel-head' },
     make('h2', { class: 'panel-heading', id: headingId, tabindex: '-1' }, panel.heading),
     make('button', { type: 'button', class: 'button secondary panel-close', 'data-close': panel.id }, WORDS.close)));
   const objects = new Map(panel.objects.map(object => [object.id, object]));
-  for (const object of panel.objects) if (!reached.includes(object.id)) node.append(decorative(drawObject(object, context, 3, origin)));
+  for (const object of panel.objects) if (!reached.includes(object.id)) node.append(decorative(drawObject(object, context, 3, panel.area)));
   for (const id of reached) {
     const object = objects.get(id);
-    if (object) node.append(drawObject(object, context, 3, origin));
+    if (object) node.append(drawObject(object, context, 3, panel.area));
   }
   if (panel.narration) {
     node.append(make('div', { class: 'panel-foot' }, make('button', { type: 'button', class: 'button secondary panel-play', 'data-panel-play': panel.id }, WORDS.panelNarration)));
@@ -455,6 +677,9 @@ function drawSlide(container: HTMLElement, slide: LearnerSlide, options: DrawOpt
   stackObjects(stage, slide);
   if (context.inert) stage.inert = true;
   container.replaceChildren(stage);
+  // The words of practice are measured in the course's own letters: once more, if these were still on their way.
+  fitPractice(stage, slide);
+  if (document.fonts.status === 'loading') void document.fonts.ready.then(() => { if (stage.isConnected) fitPractice(stage, slide); });
   return stage;
 }
 
@@ -650,6 +875,8 @@ function startPlayer(): void {
     viewButton.textContent = reading ? WORDS.slideView : WORDS.readingView;
     fitStage();
     if (changed) refreshPanels();
+    // A slide first read as a column has not measured its practice yet.
+    if (changed && !reading) fitPractice(stage, slideNow());
     return changed;
   }
 
@@ -1052,20 +1279,18 @@ function startPlayer(): void {
     window.requestAnimationFrame(checkFit);
   }
 
+  /** Turns a card over in its own place, or back again. Both sides were measured when the slide was drawn, so nothing else moves. */
   function turnCard(node: HTMLButtonElement): void {
-    const back = document.getElementById(node.getAttribute('aria-controls') ?? '');
-    if (!back) return;
     const open = node.getAttribute('aria-expanded') !== 'true';
     node.setAttribute('aria-expanded', String(open));
-    back.hidden = !open;
+    node.closest('.card')?.classList.toggle('is-turned', open);
     const id = node.dataset.card ?? '';
     if (open && !progress.marks.has(id)) {
       progress.marks.add(id);
-      node.classList.add('is-viewed');
-      node.append(make('span', { class: 'viewed-mark' }, WORDS.viewed));
+      const mark = node.querySelector<HTMLElement>('.viewed-mark');
+      if (mark) mark.hidden = false;
       save();
     }
-    window.requestAnimationFrame(checkFit);
   }
 
   // What checking said, gathered for one polite announcement.
@@ -1075,6 +1300,9 @@ function startPlayer(): void {
     if (!node) return;
     node.replaceChildren(...(verdict ? [make('strong', {}, `${verdict}.`), ' '] : []), words ?? '');
     node.hidden = !verdict && !words;
+    const row = node.closest('li');
+    if (row && verdict) row.dataset.verdict = verdict === WORDS.fits ? 'fits' : 'not-fit';
+    else delete row?.dataset.verdict;
     if (label && (verdict || words)) spoken.push(`${label.trim().replace(/[.!?]+$/, '')}: ${verdict ? `${verdict}. ` : ''}${words ?? ''}`.trim());
   }
 
@@ -1088,18 +1316,22 @@ function startPlayer(): void {
     let message = '';
     spoken = [];
     if (question.type === 'sort') {
-      const answers = question.items.map(item => ({ item, group: node.querySelector<HTMLSelectElement>(`select[data-item="${item.id}"]`)?.value ?? '' }));
+      const answers = question.items.map(item => ({ item, group: node.querySelector<HTMLInputElement>(`input[name="item-${item.id}"]:checked`)?.value ?? '' }));
       if (!showAll && answers.every(answer => !answer.group)) { message = WORDS.sortFirst; }
       else {
         for (const { item, group } of answers) {
           const right = question.groups.find(entry => entry.id === item.group)?.name ?? '';
-          if (showAll) {
-            const select = node.querySelector<HTMLSelectElement>(`select[data-item="${item.id}"]`);
-            if (select) select.value = item.group;
-            setFeedback(item.id, WORDS.fits, [WORDS.belongsIn(right), item.feedback].filter(Boolean).join(' '), item.text);
-          } else if (group) {
-            setFeedback(item.id, group === item.group ? WORDS.fits : WORDS.notFit, group === item.group ? item.feedback : [WORDS.belongsIn(right), item.feedback].filter(Boolean).join(' '), item.text);
-          } else setFeedback(item.id, '', undefined);
+          const answer = node.querySelector<HTMLInputElement>(`input[name="item-${item.id}"][value="${item.group}"]`);
+          if (showAll && answer) answer.checked = true;
+          const chosen = showAll ? item.group : group, fits = chosen === item.group;
+          // The table says it in the places themselves: whether the chosen one fits, and where the statement belongs.
+          for (const cell of node.querySelectorAll<HTMLElement>(`li[data-item="${item.id}"] .q-cell`)) {
+            const verdict = !chosen ? undefined : cell.dataset.group === chosen ? (fits ? 'fits' : 'not-fit') : !fits && cell.dataset.group === item.group ? 'here' : undefined;
+            if (verdict) cell.dataset.verdict = verdict; else delete cell.dataset.verdict;
+            cell.querySelector('.q-mark')!.textContent = verdict ? { fits: WORDS.fits, 'not-fit': WORDS.notFit, here: WORDS.belongsHere }[verdict] : '';
+          }
+          if (!chosen) setFeedback(item.id, '', undefined);
+          else setFeedback(item.id, fits ? WORDS.fits : WORDS.notFit, [showAll || !fits ? WORDS.belongsIn(right) : '', item.feedback].filter(Boolean).join(' '), item.text);
         }
         showButton.hidden = showAll || answers.every(answer => answer.group === answer.item.group);
       }
@@ -1127,7 +1359,8 @@ function startPlayer(): void {
     // Said politely while the focus stays on "Check my answer": each answer's verdict and feedback, then any note.
     const heard = [showAll ? `${WORDS.theAnswer}.` : '', ...spoken, message].filter(Boolean).join(' ');
     say(heard || WORDS.check);
-    if (showAll) node.querySelector<HTMLElement>('input,select')?.focus();
+    // "Show the answer" goes once it is pressed: the focus moves to the answer.
+    if (showAll) node.querySelector<HTMLElement>('input:checked')?.focus();
     window.requestAnimationFrame(checkFit);
   }
 

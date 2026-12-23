@@ -1242,7 +1242,7 @@
       "number": 7,
       "title": "Full Analysis vs. Scan: Flashcard Review",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -1257,66 +1257,30 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s07x002",
-        "name": "Practice panel",
-        "box": {
-         "x": 40,
-         "y": 176,
-         "w": 1200,
-         "h": 520
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "outline": "light"
-       },
-       {
-        "kind": "text",
-        "id": "l01s07x003",
-        "name": "Practice label",
-        "box": {
-         "x": 80,
-         "y": 200,
-         "w": 1120,
-         "h": 36
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Optional practice",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "size": 26
-       },
-       {
         "kind": "cards",
-        "id": "l01s07x004",
+        "id": "l01s07x005",
         "name": "Cards",
         "box": {
-         "x": 80,
-         "y": 248,
-         "w": 1120,
-         "h": 432
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
         },
+        "role": "question",
         "prompt": "Select a card to turn it over",
         "cards": [
          {
-          "id": "l01s07c005",
+          "id": "l01s07c002",
           "front": "Formal analysis is required",
           "back": "An action will have a prolonged or long-term impact and needs leadership approval."
          },
          {
-          "id": "l01s07c006",
+          "id": "l01s07c003",
           "front": "Equity scan is appropriate",
           "back": "Current guidance says a scan fits or to check work that already had a full analysis."
          },
          {
-          "id": "l01s07c007",
+          "id": "l01s07c004",
           "front": "Short timeline means scan",
           "back": "False. A short timeline alone doesn’t make a scan enough."
          }
@@ -3221,7 +3185,7 @@
       "number": 15,
       "title": "Check Your Understanding",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -3231,7 +3195,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -3240,10 +3204,10 @@
         "id": "l01s15x006",
         "name": "Practice question",
         "box": {
-         "x": 80,
-         "y": 120,
-         "w": 1120,
-         "h": 588
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {
@@ -3286,7 +3250,7 @@
       "number": 16,
       "title": "One More Check",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -3296,7 +3260,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -3305,10 +3269,10 @@
         "id": "l01s16x006",
         "name": "Practice question",
         "box": {
-         "x": 80,
-         "y": 120,
-         "w": 1120,
-         "h": 588
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {
@@ -5842,7 +5806,7 @@
       "number": 32,
       "title": "Match Statements to Failure Patterns",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -5861,10 +5825,10 @@
         "id": "l02s14x011",
         "name": "Practice sorting",
         "box": {
-         "x": 56,
-         "y": 168,
-         "w": 1168,
-         "h": 544
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
         },
         "role": "question",
         "question": {
@@ -6156,7 +6120,7 @@
       "number": 34,
       "title": "Check Your Understanding",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -6166,7 +6130,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -6175,10 +6139,10 @@
         "id": "l02s16x006",
         "name": "Practice question",
         "box": {
-         "x": 80,
-         "y": 120,
-         "w": 1120,
-         "h": 588
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {
@@ -8642,7 +8606,7 @@
       "number": 47,
       "title": "Team Preparation Principles: Knowledge Check",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -8657,66 +8621,30 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l03s11x002",
-        "name": "Practice panel",
-        "box": {
-         "x": 40,
-         "y": 176,
-         "w": 1200,
-         "h": 520
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "outline": "light"
-       },
-       {
-        "kind": "text",
-        "id": "l03s11x003",
-        "name": "Practice label",
-        "box": {
-         "x": 80,
-         "y": 200,
-         "w": 1120,
-         "h": 36
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Optional practice",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "size": 26
-       },
-       {
         "kind": "cards",
-        "id": "l03s11x004",
+        "id": "l03s11x005",
         "name": "Cards",
         "box": {
-         "x": 80,
-         "y": 248,
-         "w": 1120,
-         "h": 432
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
         },
+        "role": "question",
         "prompt": "Select a card to turn it over",
         "cards": [
          {
-          "id": "l03s11c005",
+          "id": "l03s11c002",
           "front": "Leadership alone means complete",
           "back": "False. Leadership matters, but the team can’t see the burden without the people who carry it."
          },
          {
-          "id": "l03s11c006",
+          "id": "l03s11c003",
           "front": "Missing perspectives—what to do?",
           "back": "List what’s missing and plan how to reach those perspectives."
          },
          {
-          "id": "l03s11c007",
+          "id": "l03s11c004",
           "front": "Engagement done vs. planned",
           "back": "No. Both belong in the analysis, but only one is done."
          }
@@ -9053,7 +8981,7 @@
       "number": 49,
       "title": "Check Your Understanding",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -9063,7 +8991,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -9072,10 +9000,10 @@
         "id": "l03s13x006",
         "name": "Practice question",
         "box": {
-         "x": 80,
-         "y": 120,
-         "w": 1120,
-         "h": 588
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {
@@ -9219,7 +9147,7 @@
       "number": 51,
       "title": "Sorting Activity: Strong Preparation vs. Gaps",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -9238,10 +9166,10 @@
         "id": "l03s15x009",
         "name": "Practice sorting",
         "box": {
-         "x": 56,
-         "y": 168,
-         "w": 1168,
-         "h": 544
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
         },
         "role": "question",
         "question": {
@@ -11350,7 +11278,7 @@
       "number": 63,
       "title": "Test Your Knowledge: Results, Outcomes, and Missed Opportunities",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -11365,66 +11293,30 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l04s10x002",
-        "name": "Practice panel",
-        "box": {
-         "x": 40,
-         "y": 232,
-         "w": 1200,
-         "h": 464
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "outline": "light"
-       },
-       {
-        "kind": "text",
-        "id": "l04s10x003",
-        "name": "Practice label",
-        "box": {
-         "x": 80,
-         "y": 256,
-         "w": 1120,
-         "h": 36
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Optional practice",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "size": 26
-       },
-       {
         "kind": "cards",
-        "id": "l04s10x004",
+        "id": "l04s10x005",
         "name": "Cards",
         "box": {
-         "x": 80,
-         "y": 304,
-         "w": 1120,
-         "h": 376
+         "x": 0,
+         "y": 208,
+         "w": 1280,
+         "h": 512
         },
+        "role": "question",
         "prompt": "Select a card to turn it over",
         "cards": [
          {
-          "id": "l04s10c005",
+          "id": "l04s10c002",
           "front": "True or False: Listing every protected class",
           "back": "False. A list isn’t an analysis; name who this specific change affects."
          },
          {
-          "id": "l04s10c006",
+          "id": "l04s10c003",
           "front": "Community result vs. organizational outcome",
           "back": "Community results are changes for the community; organizational outcomes are changes for DHS or its workforce."
          },
          {
-          "id": "l04s10c007",
+          "id": "l04s10c004",
           "front": "How community briefs help",
           "back": "They help you name groups precisely and identify who might be missed."
          }
@@ -11642,7 +11534,7 @@
       "number": 65,
       "title": "Check Your Understanding",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -11652,7 +11544,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -11661,10 +11553,10 @@
         "id": "l04s12x006",
         "name": "Practice question",
         "box": {
-         "x": 80,
-         "y": 120,
-         "w": 1120,
-         "h": 588
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {
@@ -11707,7 +11599,7 @@
       "number": 66,
       "title": "Sorting Activity: Result, Outcome, or Miss?",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -11726,10 +11618,10 @@
         "id": "l04s13x010",
         "name": "Practice sorting",
         "box": {
-         "x": 56,
-         "y": 168,
-         "w": 1168,
-         "h": 544
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
         },
         "role": "question",
         "question": {
@@ -16190,7 +16082,7 @@
       "number": 88,
       "title": "Test Your Knowledge: Data Challenges and Solutions",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -16205,66 +16097,30 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l05s19x002",
-        "name": "Practice panel",
-        "box": {
-         "x": 40,
-         "y": 176,
-         "w": 1200,
-         "h": 520
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "outline": "light"
-       },
-       {
-        "kind": "text",
-        "id": "l05s19x003",
-        "name": "Practice label",
-        "box": {
-         "x": 80,
-         "y": 200,
-         "w": 1120,
-         "h": 36
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Optional practice",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "size": 26
-       },
-       {
         "kind": "cards",
-        "id": "l05s19x004",
+        "id": "l05s19x005",
         "name": "Cards",
         "box": {
-         "x": 80,
-         "y": 248,
-         "w": 1120,
-         "h": 432
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
         },
+        "role": "question",
         "prompt": "Select a card to turn it over",
         "cards": [
          {
-          "id": "l05s19c005",
+          "id": "l05s19c002",
           "front": "True or False: Small numbers matter",
           "back": "False. Small numbers still matter; find another way to see the barrier."
          },
          {
-          "id": "l05s19c006",
+          "id": "l05s19c003",
           "front": "Combining or suppressing data",
           "back": "Document what you did and what the data can and can’t show."
          },
          {
-          "id": "l05s19c007",
+          "id": "l05s19c004",
           "front": "Difference in numbers vs. causes",
           "back": "No. Separate documented causes from assumptions."
          }
@@ -16643,7 +16499,7 @@
       "number": 91,
       "title": "Check Your Understanding",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -16653,7 +16509,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -16662,10 +16518,10 @@
         "id": "l05s22x006",
         "name": "Practice question",
         "box": {
-         "x": 80,
-         "y": 120,
-         "w": 1120,
-         "h": 588
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {
@@ -16708,7 +16564,7 @@
       "number": 92,
       "title": "One More Check",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -16718,7 +16574,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -16727,10 +16583,10 @@
         "id": "l05s23x006",
         "name": "Practice question",
         "box": {
-         "x": 80,
-         "y": 120,
-         "w": 1120,
-         "h": 588
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {
@@ -20381,7 +20237,7 @@
       "number": 109,
       "title": "Test Your Knowledge: Engagement vs. Formal Process",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -20396,66 +20252,30 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l06s13x002",
-        "name": "Practice panel",
-        "box": {
-         "x": 40,
-         "y": 176,
-         "w": 1200,
-         "h": 520
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "outline": "light"
-       },
-       {
-        "kind": "text",
-        "id": "l06s13x003",
-        "name": "Practice label",
-        "box": {
-         "x": 80,
-         "y": 200,
-         "w": 1120,
-         "h": 36
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Optional practice",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "size": 26
-       },
-       {
         "kind": "cards",
-        "id": "l06s13x004",
+        "id": "l06s13x005",
         "name": "Cards",
         "box": {
-         "x": 80,
-         "y": 248,
-         "w": 1120,
-         "h": 432
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
         },
+        "role": "question",
         "prompt": "Select a card to turn it over",
         "cards": [
          {
-          "id": "l06s13c005",
+          "id": "l06s13c002",
           "front": "Tribal consultation",
           "back": "False. Tribal consultation is a formal, government-to-government process."
          },
          {
-          "id": "l06s13c006",
+          "id": "l06s13c003",
           "front": "Civil rights process",
           "back": "Use the civil rights process, not a listening session."
          },
          {
-          "id": "l06s13c007",
+          "id": "l06s13c004",
           "front": "Labor relations",
           "back": "Labor relations."
          }
@@ -21668,7 +21488,7 @@
       "number": 111,
       "title": "Check Your Understanding",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -21678,7 +21498,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -21687,10 +21507,10 @@
         "id": "l06s15x006",
         "name": "Practice question",
         "box": {
-         "x": 80,
-         "y": 120,
-         "w": 1120,
-         "h": 588
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {
@@ -22464,7 +22284,7 @@
       "number": 116,
       "title": "Sorting Activity: Authentic Engagement vs. Compliance-Only Approach",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -22483,10 +22303,10 @@
         "id": "l06s20x009",
         "name": "Practice sorting",
         "box": {
-         "x": 56,
-         "y": 224,
-         "w": 1168,
-         "h": 488
+         "x": 0,
+         "y": 208,
+         "w": 1280,
+         "h": 512
         },
         "role": "question",
         "question": {
@@ -26411,7 +26231,7 @@
       "number": 135,
       "title": "Test Your Knowledge: Turning Burdens into Real Change",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -26426,66 +26246,30 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l07s17x002",
-        "name": "Practice panel",
-        "box": {
-         "x": 40,
-         "y": 176,
-         "w": 1200,
-         "h": 520
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "outline": "light"
-       },
-       {
-        "kind": "text",
-        "id": "l07s17x003",
-        "name": "Practice label",
-        "box": {
-         "x": 80,
-         "y": 200,
-         "w": 1120,
-         "h": 36
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Optional practice",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "size": 26
-       },
-       {
         "kind": "cards",
-        "id": "l07s17x004",
+        "id": "l07s17x005",
         "name": "Cards",
         "box": {
-         "x": 80,
-         "y": 248,
-         "w": 1120,
-         "h": 432
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
         },
+        "role": "question",
         "prompt": "Select a card to turn it over",
         "cards": [
          {
-          "id": "l07s17c005",
+          "id": "l07s17c002",
           "front": "Monitoring after launch",
           "back": "False. Monitoring later doesn’t move the burden; you must change the proposal now."
          },
          {
-          "id": "l07s17c006",
+          "id": "l07s17c003",
           "front": "Reaching the root cause",
           "back": "Address why the burden exists, not just how it appears."
          },
          {
-          "id": "l07s17c007",
+          "id": "l07s17c004",
           "front": "Checking alignment with Step 1",
           "back": "Ensure the change supports the community results and outcomes you set earlier."
          }
@@ -26771,7 +26555,7 @@
       "number": 137,
       "title": "Check Your Understanding",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -26781,7 +26565,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -26790,10 +26574,10 @@
         "id": "l07s19x006",
         "name": "Practice question",
         "box": {
-         "x": 80,
-         "y": 120,
-         "w": 1120,
-         "h": 588
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {
@@ -26836,7 +26620,7 @@
       "number": 138,
       "title": "Sorting Activity: Real Change, Burden, or Promise to Monitor?",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -26855,10 +26639,10 @@
         "id": "l07s20x010",
         "name": "Practice sorting",
         "box": {
-         "x": 56,
-         "y": 168,
-         "w": 1168,
-         "h": 544
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
         },
         "role": "question",
         "question": {
@@ -29382,7 +29166,7 @@
       "number": 154,
       "title": "Flashcards: What Belongs in a Strong Impact Summary?",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -29397,66 +29181,30 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l08s10x002",
-        "name": "Practice panel",
-        "box": {
-         "x": 40,
-         "y": 176,
-         "w": 1200,
-         "h": 520
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "outline": "light"
-       },
-       {
-        "kind": "text",
-        "id": "l08s10x003",
-        "name": "Practice label",
-        "box": {
-         "x": 80,
-         "y": 200,
-         "w": 1120,
-         "h": 36
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Optional practice",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "size": 26
-       },
-       {
         "kind": "cards",
-        "id": "l08s10x004",
+        "id": "l08s10x005",
         "name": "Cards",
         "box": {
-         "x": 80,
-         "y": 248,
-         "w": 1120,
-         "h": 432
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
         },
+        "role": "question",
         "prompt": "Select a card to turn it over",
         "cards": [
          {
-          "id": "l08s10c005",
+          "id": "l08s10c002",
           "front": "True or False: Only inspiring language belongs in a strong impact summary.",
           "back": "False. Inspiring language without specifics hides the burden."
          },
          {
-          "id": "l08s10c006",
+          "id": "l08s10c003",
           "front": "What should you do about the remaining risk in an impact summary?",
           "back": "State it clearly; don’t hide it."
          },
          {
-          "id": "l08s10c007",
+          "id": "l08s10c004",
           "front": "How can you make an impact summary unique to this work?",
           "back": "Name the action, groups, evidence, benefit, burden, change, and risk—specific to this work."
          }
@@ -29572,7 +29320,7 @@
       "number": 156,
       "title": "Check Your Understanding",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -29582,7 +29330,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -29591,10 +29339,10 @@
         "id": "l08s12x005",
         "name": "Practice question",
         "box": {
-         "x": 80,
-         "y": 120,
-         "w": 1120,
-         "h": 588
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {
@@ -29632,7 +29380,7 @@
       "number": 157,
       "title": "Sorting Activity: Proposal Specific or Generic Slogan?",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -29651,10 +29399,10 @@
         "id": "l08s13x008",
         "name": "Practice sorting",
         "box": {
-         "x": 56,
-         "y": 168,
-         "w": 1168,
-         "h": 544
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
         },
         "role": "question",
         "question": {
@@ -33288,7 +33036,7 @@
       "number": 173,
       "title": "Test Your Knowledge: Building a Complete Implementation Plan",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -33303,66 +33051,30 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l09s12x002",
-        "name": "Practice panel",
-        "box": {
-         "x": 40,
-         "y": 176,
-         "w": 1200,
-         "h": 520
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "outline": "light"
-       },
-       {
-        "kind": "text",
-        "id": "l09s12x003",
-        "name": "Practice label",
-        "box": {
-         "x": 80,
-         "y": 200,
-         "w": 1120,
-         "h": 36
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Optional practice",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "size": 26
-       },
-       {
         "kind": "cards",
-        "id": "l09s12x004",
+        "id": "l09s12x005",
         "name": "Cards",
         "box": {
-         "x": 80,
-         "y": 248,
-         "w": 1120,
-         "h": 432
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
         },
+        "role": "question",
         "prompt": "Select a card to turn it over",
         "cards": [
          {
-          "id": "l09s12c005",
+          "id": "l09s12c002",
           "front": "Why are listing actions alone not enough in an implementation plan?",
           "back": "Because each action must also have a responsible role, a deadline, and allocated resources to ensure successful completion."
          },
          {
-          "id": "l09s12c006",
+          "id": "l09s12c003",
           "front": "What should you do if your plan is not fully funded or staffed?",
           "back": "You should change the work or the date until the plan is realistic and fully resourced."
          },
          {
-          "id": "l09s12c007",
+          "id": "l09s12c004",
           "front": "Why is it important to assign roles instead of just names in an implementation plan?",
           "back": "Assigning roles ensures accountability even if staff members change, maintaining clarity about responsibilities."
          }
@@ -33969,7 +33681,7 @@
       "number": 175,
       "title": "Check Your Understanding",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -33979,7 +33691,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -33988,10 +33700,10 @@
         "id": "l09s14x006",
         "name": "Practice question",
         "box": {
-         "x": 80,
-         "y": 120,
-         "w": 1120,
-         "h": 588
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {
@@ -34450,7 +34162,7 @@
       "number": 177,
       "title": "Does This Plan Have What It Takes?",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -34460,7 +34172,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -34469,10 +34181,10 @@
         "id": "l09s16x009",
         "name": "Practice sorting",
         "box": {
-         "x": 56,
+         "x": 0,
          "y": 112,
-         "w": 1168,
-         "h": 600
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {
@@ -37657,7 +37369,7 @@
       "number": 193,
       "title": "Test Your Knowledge: Alignment Essentials",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -37672,66 +37384,30 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l10s13x002",
-        "name": "Practice panel",
-        "box": {
-         "x": 40,
-         "y": 176,
-         "w": 1200,
-         "h": 520
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "outline": "light"
-       },
-       {
-        "kind": "text",
-        "id": "l10s13x003",
-        "name": "Practice label",
-        "box": {
-         "x": 80,
-         "y": 200,
-         "w": 1120,
-         "h": 36
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Optional practice",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "size": 26
-       },
-       {
         "kind": "cards",
-        "id": "l10s13x004",
+        "id": "l10s13x005",
         "name": "Cards",
         "box": {
-         "x": 80,
-         "y": 248,
-         "w": 1120,
-         "h": 432
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
         },
+        "role": "question",
         "prompt": "Select a card to turn it over",
         "cards": [
          {
-          "id": "l10s13c005",
+          "id": "l10s13c002",
           "front": "Equity Professional’s Approval Step",
           "back": "The equity professional helps align your proposal, but the final decision remains with the responsible person or area."
          },
          {
-          "id": "l10s13c006",
+          "id": "l10s13c003",
           "front": "Timing of Alignment Conversation",
           "back": "The alignment conversation should happen before the decision is final, so any gaps can still be fixed."
          },
          {
-          "id": "l10s13c007",
+          "id": "l10s13c004",
           "front": "Handling Formal Requirements",
           "back": "If a formal path applies, follow the required process—alignment does not replace formal requirements."
          }
@@ -38054,7 +37730,7 @@
       "number": 195,
       "title": "Check Your Understanding",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -38064,7 +37740,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -38073,10 +37749,10 @@
         "id": "l10s15x006",
         "name": "Practice question",
         "box": {
-         "x": 80,
-         "y": 120,
-         "w": 1120,
-         "h": 588
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {
@@ -38119,7 +37795,7 @@
       "number": 196,
       "title": "Does This Reflect Real Alignment, or Just Compliance?",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -38138,10 +37814,10 @@
         "id": "l10s16x009",
         "name": "Practice sorting",
         "box": {
-         "x": 56,
-         "y": 168,
-         "w": 1168,
-         "h": 544
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
         },
         "role": "question",
         "question": {
@@ -43770,7 +43446,7 @@
       "number": 220,
       "title": "Test Your Knowledge: Funding, Staffing, and Data Realities",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -43785,66 +43461,30 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l11s19x002",
-        "name": "Practice panel",
-        "box": {
-         "x": 40,
-         "y": 176,
-         "w": 1200,
-         "h": 520
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "outline": "light"
-       },
-       {
-        "kind": "text",
-        "id": "l11s19x003",
-        "name": "Practice label",
-        "box": {
-         "x": 80,
-         "y": 200,
-         "w": 1120,
-         "h": 36
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Optional practice",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "size": 26
-       },
-       {
         "kind": "cards",
-        "id": "l11s19x004",
+        "id": "l11s19x005",
         "name": "Cards",
         "box": {
-         "x": 80,
-         "y": 248,
-         "w": 1120,
-         "h": 432
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
         },
+        "role": "question",
         "prompt": "Select a card to turn it over",
         "cards": [
          {
-          "id": "l11s19c005",
+          "id": "l11s19c002",
           "front": "Funding isn’t guaranteed later",
           "back": "Hope isn’t funding; change the work or the date until the plan is real."
          },
          {
-          "id": "l11s19c006",
+          "id": "l11s19c003",
           "front": "Promised data collection",
           "back": "If you can’t deliver, say so and either fund the data collection or change what you’ll measure."
          },
          {
-          "id": "l11s19c007",
+          "id": "l11s19c004",
           "front": "Documenting resource gaps",
           "back": "Recording gaps ensures the burden doesn’t land on the people the change is meant to help."
          }
@@ -43960,7 +43600,7 @@
       "number": 222,
       "title": "Check Your Understanding",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -43970,7 +43610,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -43979,10 +43619,10 @@
         "id": "l11s21x005",
         "name": "Practice question",
         "box": {
-         "x": 80,
-         "y": 120,
-         "w": 1120,
-         "h": 588
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {
@@ -46880,7 +46520,7 @@
       "number": 238,
       "title": "Test Your Knowledge: Building Real Accountability and Evaluation",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -46895,66 +46535,30 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l12s13x002",
-        "name": "Practice panel",
-        "box": {
-         "x": 40,
-         "y": 176,
-         "w": 1200,
-         "h": 520
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "outline": "light"
-       },
-       {
-        "kind": "text",
-        "id": "l12s13x003",
-        "name": "Practice label",
-        "box": {
-         "x": 80,
-         "y": 200,
-         "w": 1120,
-         "h": 36
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Optional practice",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "size": 26
-       },
-       {
         "kind": "cards",
-        "id": "l12s13x004",
+        "id": "l12s13x005",
         "name": "Cards",
         "box": {
-         "x": 80,
-         "y": 248,
-         "w": 1120,
-         "h": 432
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
         },
+        "role": "question",
         "prompt": "Select a card to turn it over",
         "cards": [
          {
-          "id": "l12s13c005",
+          "id": "l12s13c002",
           "front": "Leadership will review",
           "back": "This is too vague—real accountability requires naming roles and dates for reviews."
          },
          {
-          "id": "l12s13c006",
+          "id": "l12s13c003",
           "front": "Unresolved issues after launch",
           "back": "Name them, assign responsibility, and set follow-up actions and dates to ensure nothing falls through the cracks."
          },
          {
-          "id": "l12s13c007",
+          "id": "l12s13c004",
           "front": "Reporting back to communities",
           "back": "Builds trust and shows that input led to real change—or explains why it didn’t."
          }
@@ -47313,7 +46917,7 @@
       "number": 240,
       "title": "Check Your Understanding",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -47323,7 +46927,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -47332,10 +46936,10 @@
         "id": "l12s15x006",
         "name": "Practice question",
         "box": {
-         "x": 80,
-         "y": 120,
-         "w": 1120,
-         "h": 588
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {
@@ -47378,7 +46982,7 @@
       "number": 241,
       "title": "Sorting Activity: Real Accountability vs. Vague Promise",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -47397,10 +47001,10 @@
         "id": "l12s16x009",
         "name": "Practice sorting",
         "box": {
-         "x": 56,
-         "y": 168,
-         "w": 1168,
-         "h": 544
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
         },
         "role": "question",
         "question": {
@@ -50264,7 +49868,7 @@
       "number": 255,
       "title": "Test Your Knowledge: Conclusion and Repair Essentials",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -50279,66 +49883,30 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l13s11x002",
-        "name": "Practice panel",
-        "box": {
-         "x": 40,
-         "y": 176,
-         "w": 1200,
-         "h": 520
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "outline": "light"
-       },
-       {
-        "kind": "text",
-        "id": "l13s11x003",
-        "name": "Practice label",
-        "box": {
-         "x": 80,
-         "y": 200,
-         "w": 1120,
-         "h": 36
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Optional practice",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "size": 26
-       },
-       {
         "kind": "cards",
-        "id": "l13s11x004",
+        "id": "l13s11x005",
         "name": "Cards",
         "box": {
-         "x": 80,
-         "y": 248,
-         "w": 1120,
-         "h": 432
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
         },
+        "role": "question",
         "prompt": "Select a card to turn it over",
         "cards": [
          {
-          "id": "l13s11c005",
+          "id": "l13s11c002",
           "front": "A strong conclusion is a slogan.",
           "back": "False. A slogan is not a conclusion; you must state what changed and what’s still uncertain."
          },
          {
-          "id": "l13s11c006",
+          "id": "l13s11c003",
           "front": "What is the first step after a miss?",
           "back": "Name the miss and the affected groups—then act to restore access and fix the process."
          },
          {
-          "id": "l13s11c007",
+          "id": "l13s11c004",
           "front": "Who is responsible for follow-up?",
           "back": "Assign specific roles and dates for accountability."
          }
@@ -50593,7 +50161,7 @@
       "number": 257,
       "title": "Check Your Understanding",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -50603,7 +50171,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -50612,10 +50180,10 @@
         "id": "l13s13x006",
         "name": "Practice question",
         "box": {
-         "x": 80,
-         "y": 120,
-         "w": 1120,
-         "h": 588
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {
@@ -50658,7 +50226,7 @@
       "number": 258,
       "title": "Sorting Activity: Strong vs. Weak Conclusions",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -50677,10 +50245,10 @@
         "id": "l13s14x009",
         "name": "Practice sorting",
         "box": {
-         "x": 56,
-         "y": 168,
-         "w": 1168,
-         "h": 544
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
         },
         "role": "question",
         "question": {
@@ -51895,7 +51463,7 @@
       "number": 266,
       "title": "Question 1 of 6",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -51905,7 +51473,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -51914,10 +51482,10 @@
         "id": "l14s05x006",
         "name": "Practice question",
         "box": {
-         "x": 80,
-         "y": 120,
-         "w": 1120,
-         "h": 588
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {
@@ -51960,7 +51528,7 @@
       "number": 267,
       "title": "Question 2 of 6",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -51970,7 +51538,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -51979,10 +51547,10 @@
         "id": "l14s06x006",
         "name": "Practice question",
         "box": {
-         "x": 80,
-         "y": 120,
-         "w": 1120,
-         "h": 588
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {
@@ -52025,7 +51593,7 @@
       "number": 268,
       "title": "Question 3 of 6",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -52035,7 +51603,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -52044,10 +51612,10 @@
         "id": "l14s07x006",
         "name": "Practice question",
         "box": {
-         "x": 80,
-         "y": 120,
-         "w": 1120,
-         "h": 588
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {
@@ -52090,7 +51658,7 @@
       "number": 269,
       "title": "Question 4 of 6",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -52100,7 +51668,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -52109,10 +51677,10 @@
         "id": "l14s08x006",
         "name": "Practice question",
         "box": {
-         "x": 80,
-         "y": 120,
-         "w": 1120,
-         "h": 588
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {
@@ -52155,7 +51723,7 @@
       "number": 270,
       "title": "Question 5 of 6",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -52165,7 +51733,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -52174,10 +51742,10 @@
         "id": "l14s09x006",
         "name": "Practice question",
         "box": {
-         "x": 80,
-         "y": 120,
-         "w": 1120,
-         "h": 588
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {
@@ -52220,7 +51788,7 @@
       "number": 271,
       "title": "Question 6 of 6",
       "design": "practice",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -52230,7 +51798,7 @@
          "x": 0,
          "y": 0,
          "w": 1280,
-         "h": 96
+         "h": 112
         },
         "role": "title"
        },
@@ -52239,10 +51807,10 @@
         "id": "l14s10x006",
         "name": "Practice question",
         "box": {
-         "x": 80,
-         "y": 120,
-         "w": 1120,
-         "h": 588
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
         },
         "role": "question",
         "question": {

@@ -158,6 +158,12 @@ describe("the course look", () => {
     }
   });
 
+  it("gives practice all of the slide under its title bar", () => {
+    const [bar, question] = DESIGNS.practice.placeholders;
+    expect(DESIGNS.practice.background).toBe("light");
+    expect(question.box).toEqual({ x: 0, y: bar.box.h, w: STAGE.width, h: STAGE.height - bar.box.h });
+  });
+
   it("makes a slide from each design that fits the format", () => {
     const course = example().course as SlideCourse;
     const used = new Set(collectIds(course).map(entry => entry.id));

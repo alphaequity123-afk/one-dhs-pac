@@ -45,11 +45,15 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .stage.bg-white{background:var(--bg-white);color:var(--bg-white-text);--heading:var(--bg-white-heading);--link:var(--bg-white-link);--primary:var(--bg-white-primary);--primary-text:var(--bg-white-primary-text);--secondary:var(--bg-white-secondary);--secondary-text:var(--bg-white-secondary-text);--outline:var(--bg-white-secondary-outline)}
 .stage.bg-light{background:var(--bg-light);color:var(--bg-light-text);--heading:var(--bg-light-heading);--link:var(--bg-light-link);--primary:var(--bg-light-primary);--primary-text:var(--bg-light-primary-text);--secondary:var(--bg-light-secondary);--secondary-text:var(--bg-light-secondary-text);--outline:var(--bg-light-secondary-outline)}
 .stage.bg-navy{background:var(--bg-navy);color:var(--bg-navy-text);--heading:var(--bg-navy-heading);--link:var(--bg-navy-link);--primary:var(--bg-navy-primary);--primary-text:var(--bg-navy-primary-text);--secondary:var(--bg-navy-secondary);--secondary-text:var(--bg-navy-secondary-text);--outline:var(--bg-navy-secondary-outline)}
-.stage.bg-navy :focus-visible{outline-color:var(--p-focus-on-dark);box-shadow:none}
+/* The ring of a control has a band of the slide's colour inside it, so it shows on a field of any colour. */
+.stage.bg-navy:not(.is-reading) :focus-visible{outline-color:var(--p-focus-on-dark);box-shadow:0 0 0 5px var(--sw-navy)}
+.stage :is(.panel,.o-question) :focus-visible{outline-color:var(--p-focus);box-shadow:0 0 0 5px white}
 .stage a{color:var(--link)}
 .stage .o-shape:is([data-fill="navy"],[data-fill="blue"],[data-fill="green"],[data-fill="ink"]) a{color:inherit}
 .stage :is(h1,h2,h3,h4){color:var(--heading)}
 .stage:not(.is-reading) .o{position:absolute;left:calc(var(--x) * var(--unit));top:calc(var(--y) * var(--unit));width:calc(var(--w) * var(--unit));height:calc(var(--h) * var(--unit));margin:0;overflow:hidden}
+/* What holds links, buttons or answers cuts nothing off at its edge, so a focus ring shows whole. */
+.stage:not(.is-reading) :is(.o-text,.o-cards,.o-question,.o-video){overflow:visible}
 .stage:not(.is-reading) .o-title.is-unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .stage:not(.is-reading) .is-waiting{visibility:hidden}
 
@@ -157,39 +161,125 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 /* A tall button is a place to press: its label is as large as a heading and grows with the button, at the left. */
 .stage:not(.is-reading) .o-button.is-tall{justify-content:flex-start;padding:0 calc(40 * var(--unit));font-size:calc(clamp(40, var(--h) * .2, 52) * var(--unit));text-align:left;line-height:1.15}
 /* A "Viewed" mark takes its own line inside the button, so a selected button keeps its size. */
-.stage:not(.is-reading) .o-button,.stage:not(.is-reading) .card-front{flex-wrap:wrap;row-gap:0;line-height:1.05}
+.stage:not(.is-reading) .o-button{flex-wrap:wrap;row-gap:0;line-height:1.05}
 .stage:not(.is-reading) .viewed-mark{margin-left:.4em;font-size:calc(var(--u-minimum) * var(--unit));line-height:1.1;border-width:max(1px,calc(2 * var(--unit)))}
 .stage .button.primary{background:var(--primary);border-color:var(--primary);color:var(--primary-text)}
 .stage .button.secondary{background:var(--secondary);border-color:var(--outline);color:var(--secondary-text)}
 
-/* Reveal cards. */
-.o-cards{display:flex;flex-direction:column;gap:calc(16 * var(--unit))}
-.cards-prompt{margin:0;font-weight:600}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(160 * var(--unit)),1fr));gap:calc(16 * var(--unit));margin:0;padding:0;list-style:none}
-.card{display:flex;flex-direction:column;gap:calc(10 * var(--unit))}
-.card-front{width:100%;min-height:calc(var(--button-min) * var(--unit));padding:calc(12 * var(--unit));border:calc(3 * var(--unit)) solid var(--outline);border-radius:calc(8 * var(--unit));background:var(--secondary);color:var(--secondary-text);font:inherit;font-weight:700;cursor:pointer;text-align:left}
-.card-front[aria-expanded="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-text)}
-.card-back{margin:0;font-size:calc(var(--u-minimum) * var(--unit))}
+/* A control at the very edge of the slide, or of its panel, has its ring inside it, where that edge cannot cut it. */
+.stage:not(.is-reading) :is(.o-button.at-edge,.at-edge a,.at-edge .card-front):focus-visible{outline-color:currentColor;outline-offset:-6px;box-shadow:none}
+.stage:not(.is-reading) .o-video.at-edge video:focus-visible{outline:none;box-shadow:none}
+.stage:not(.is-reading) .o-video.at-edge:has(video:focus-visible)::after{content:'';position:absolute;inset:0;border:3px solid var(--p-focus);box-shadow:inset 0 0 0 3px white;pointer-events:none}
 
-/* Practice questions. */
-.o-question{display:flex;flex-direction:column;gap:calc(12 * var(--unit))}
-.q-set{margin:0;padding:0;border:0;min-width:0}
-.q-legend{padding:0;margin-bottom:calc(12 * var(--unit))}
-.q-label{display:block;font-size:calc(var(--u-minimum) * var(--unit));font-weight:700;color:var(--heading)}
-.q-prompt{display:block;font-weight:600}
-.q-how-many{margin:0 0 calc(8 * var(--unit))}
-.q-choices,.q-items{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(8 * var(--unit))}
-.q-choice{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:calc(14 * var(--unit))}
-.q-choice input{width:calc(32 * var(--unit));height:calc(32 * var(--unit));min-width:20px;min-height:20px;margin:0;accent-color:var(--sw-navy)}
-.q-choice label{padding:calc(6 * var(--unit)) 0}
+/* Practice: one look for cards, questions and sorting. What is asked is white on navy, answers lie on a light field, and
+   what is chosen turns navy. --px is a stage unit on the slide, and its share of the text's size in reading view. The
+   player sets --front, --back, --prompt and --answers to the largest sizes the words have room for. */
+:is(.o-cards,.o-question){--px:var(--unit);--edge:32}
+.o .q-label{display:block;margin:0 0 calc(8 * var(--px));font-size:calc(var(--u-minimum) * var(--px));line-height:1.2}
+/* On a practice slide the title bar says "Optional practice" for the eye. */
+.stage:not(.is-reading).has-practice-tag .q-label{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Practice whose words do not fit at the smallest size says so as any other object does: it runs past its box. */
+.stage:not(.is-reading) .is-overfull::after{content:'';position:absolute;left:0;top:100%;width:1px;height:8px;visibility:hidden}
+
+/* Reveal cards. The whole card is its button. Its face and its back lie in one place and turn there, only when it is
+   pressed. The corner turned up at its foot shows the other side. */
+.o-cards{display:flex;flex-direction:column;gap:calc(20 * var(--px))}
+.stage:not(.is-reading) .o-cards{padding:0 calc(var(--inset-right) * var(--unit)) 0 calc(var(--inset-left) * var(--unit))}
+.stage:not(.is-reading) .o-cards.is-full{padding-block:calc(28 * var(--unit)) calc(40 * var(--unit))}
+.o-cards .cards-prompt{margin:0;color:var(--heading);font-weight:600}
+.o-cards .cards{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:calc(28 * var(--px));margin:0;padding:0;list-style:none}
+.o-cards .card,.card-front{display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr)}
+.o-cards .card{margin:0}
+.card>*{grid-area:1/1;min-width:0}
+.stage:not(.is-reading) .is-small-cards{--edge:16}
+.card-front{padding:0;border:0;border-radius:calc(10 * var(--px));background:none;color:white;font:inherit;text-align:left;cursor:pointer}
+.card-face,.o-cards .card-back{--fold:calc(52 * var(--px));position:relative;display:flex;flex-direction:column;margin:0;padding:calc(var(--edge) * var(--px)) calc(var(--edge) * var(--px)) calc((var(--edge) + 40) * var(--px));border-radius:calc(10 * var(--px)) calc(10 * var(--px)) 0;color:var(--sw-navy);backface-visibility:hidden;transform:perspective(calc(1800 * var(--px))) rotateY(var(--turn,0deg));transition:transform .45s cubic-bezier(.45,.05,.25,1);-webkit-mask-image:linear-gradient(-45deg,transparent calc(var(--fold) * .7071),black calc(var(--fold) * .7071 + .5px));mask-image:linear-gradient(-45deg,transparent calc(var(--fold) * .7071),black calc(var(--fold) * .7071 + .5px))}
+.card-face::after,.card-back::after{content:'';position:absolute;right:0;bottom:0;width:var(--fold);height:var(--fold);background:var(--other-side)}
+.card-face{--side:var(--sw-navy);--other-side:var(--card-back);background:var(--side);color:white;font-size:calc(var(--front,36) * var(--px));font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.o-cards .card-back{--turn:-180deg;--other-side:var(--sw-navy);visibility:hidden;background:var(--card-back);box-shadow:inset 0 calc(8 * var(--px)) 0 var(--bar-green);font-size:calc(var(--back,28) * var(--px));line-height:1.3;pointer-events:none;transition:transform .45s cubic-bezier(.45,.05,.25,1),visibility 0s .45s}
+.is-turned .card-front{color:var(--sw-navy)}
+.is-turned .card-face{--turn:180deg}
+.o-cards .is-turned .card-back{--turn:0deg;visibility:visible;transition:transform .45s cubic-bezier(.45,.05,.25,1)}
+.card .label{margin-block:auto;text-wrap:pretty}
+.card-front .viewed-mark{position:absolute;left:calc(var(--edge) * var(--px));bottom:calc((var(--edge) - 6) * var(--px));margin:0;font-size:calc(var(--u-minimum) * var(--px));letter-spacing:0;line-height:1.3}
+.stage:not(.is-reading) .is-small-cards :is(.card-face,.card-back){--fold:calc(36 * var(--unit))}
+/* Low, wide cards, one under the other: the words use the whole height, and "Viewed" stands beside them. */
+.stage:not(.is-reading) .is-one-column .cards{gap:calc(12 * var(--unit))}
+.stage:not(.is-reading) .is-one-column :is(.card-face,.card-back){padding:calc(12 * var(--unit)) calc(168 * var(--unit)) calc(8 * var(--unit)) calc(24 * var(--unit))}
+.stage:not(.is-reading) .is-one-column .viewed-mark{left:auto;right:calc(44 * var(--unit));top:50%;bottom:auto;translate:0 -50%}
+.stage{--card-back:white}
+.stage.bg-white{--card-back:var(--sw-light)}
+.stage.bg-navy .card-front{color:var(--sw-navy)}
+.stage.bg-navy .card-face{--side:var(--sw-light);color:var(--sw-navy)}
+
+/* Questions. A narrow one is stacked: the question, the answers, the buttons. */
+.o-question{--row:white;--heading:var(--bg-light-heading);--primary:var(--bg-light-primary);--primary-text:var(--bg-light-primary-text);--secondary:var(--bg-light-secondary);--secondary-text:var(--bg-light-secondary-text);--outline:var(--bg-light-secondary-outline);--pad:0 calc(var(--inset-right) * var(--px)) 0 calc(var(--inset-left) * var(--px));background:var(--sw-light);color:var(--sw-light-text);line-height:1.3}
+.q-set{min-width:0;margin:0;padding:0;border:0}
+.q-legend{float:left;width:100%;padding:var(--pad);padding-block:calc(24 * var(--px));background:var(--sw-navy);color:white}
+.q-prompt{display:block;font-size:calc(var(--prompt,(var(--answers,28) + 4)) * var(--px));font-weight:700;line-height:1.15;letter-spacing:-.01em;text-wrap:pretty}
+.q-how-many{display:block;margin-top:calc(16 * var(--px));font-size:calc(var(--u-body) * var(--px))}
+.o-question :is(.q-choices,.q-items){clear:both;display:flex;flex-direction:column;margin:0;padding:var(--pad);padding-block:calc(20 * var(--px));list-style:none}
+.o-question .q-choices{gap:calc(10 * var(--px))}
+.o-question :is(.q-choice,.q-item){position:relative;margin:0;background:var(--row);font-size:calc(var(--answers,28) * var(--px))}
+.o-question .q-choice{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;gap:calc(4 * var(--px)) calc(16 * var(--px));padding:calc(12 * var(--px)) calc(24 * var(--px)) calc(12 * var(--px)) calc(20 * var(--px));border-radius:calc(8 * var(--px))}
+.q-choice label{text-wrap:pretty}
+/* All of a row, and all of a place in the table, can be pressed: the label reaches to its edges. */
+:is(.q-choice,.q-cell) label{cursor:pointer}
+:is(.q-choice,.q-cell) label::before{content:'';position:absolute;inset:0;border-radius:inherit}
+:is(.q-choice,.q-cell):hover{box-shadow:inset 0 0 0 2px var(--sw-navy)}
+:is(.q-choice,.q-cell):has(input:checked){background:var(--sw-navy);color:white}
+/* The answer that fits has a green edge, as a turned card has. */
+[data-verdict="fits"]:is(.q-choice,.q-cell):has(input:checked){box-shadow:inset calc(10 * var(--px)) 0 0 var(--bar-rule)}
+.q-choice input,.q-cell input{position:relative;z-index:1;flex:none;appearance:none;display:grid;place-content:center;width:calc(32 * var(--px));height:calc(32 * var(--px));min-width:20px;min-height:20px;margin:0;border:max(2px,calc(3 * var(--px))) solid var(--sw-navy);border-radius:50%;background:white;cursor:pointer}
+.q-choice input[type="checkbox"]{border-radius:calc(6 * var(--px))}
+.q-choice input:checked::before,.q-cell input:checked::before{content:'';width:max(9px,calc(15 * var(--px)));height:max(9px,calc(15 * var(--px)));border-radius:50%;background:var(--sw-navy)}
+.q-choice input[type="checkbox"]:checked::before{width:max(12px,calc(20 * var(--px)));height:max(12px,calc(20 * var(--px)));border-radius:0;clip-path:polygon(14% 44%,0 60%,42% 94%,100% 24%,84% 10%,40% 66%)}
+@supports selector(:has(a)){
+.stage .o-question :is(.q-choice,.q-cell) input:focus-visible{outline:none;box-shadow:none}
+:is(.q-choice,.q-cell):has(input:focus-visible){z-index:1;outline:3px solid var(--p-focus);outline-offset:2px;box-shadow:0 0 0 2px white}
+}
+.o-question .q-feedback{position:relative;margin:0;font-size:calc(max(var(--u-minimum),var(--answers,28) - 4) * var(--px));text-wrap:pretty}
 .q-choice .q-feedback{grid-column:2}
-.q-item{display:grid;grid-template-columns:1fr auto;align-items:center;gap:calc(6 * var(--unit)) calc(16 * var(--unit))}
-.q-item select{font:inherit;font-size:calc(var(--u-minimum) * var(--unit));min-height:max(44px,calc(56 * var(--unit)));padding:0 calc(10 * var(--unit));border:2px solid var(--bg-white-secondary-outline);border-radius:6px;background:white;color:var(--p-text)}
-.q-item .q-feedback{grid-column:1 / -1}
-.q-feedback{margin:0;font-size:calc(var(--u-minimum) * var(--unit))}
-.q-actions{display:flex;flex-wrap:wrap;gap:calc(16 * var(--unit))}
-.q-actions .button{font-size:calc(var(--u-body) * var(--unit));min-height:max(44px,calc(var(--button-min) * var(--unit)))}
-.q-note{margin:0;font-weight:600}
+.o-question .q-item{display:flex;flex-direction:column;gap:calc(12 * var(--px));padding:calc(16 * var(--px)) calc(20 * var(--px))}
+.q-item+.q-item{border-top:calc(2 * var(--px)) solid rgb(0 56 101 / 24%)}
+.o-question .q-item-text{margin:0;text-wrap:pretty}
+.q-places{display:flex;flex-wrap:wrap;gap:calc(8 * var(--px))}
+.q-cell{position:relative;display:flex;align-items:center;gap:calc(12 * var(--px));min-height:44px;padding:calc(8 * var(--px)) calc(18 * var(--px)) calc(8 * var(--px)) calc(14 * var(--px));border-radius:calc(8 * var(--px));background:var(--sw-light);color:var(--sw-navy)}
+.q-heads,.q-mark{display:none}
+.q-actions{display:flex;flex-wrap:wrap;align-items:center;gap:calc(12 * var(--px)) calc(16 * var(--px));padding:var(--pad);padding-bottom:calc(24 * var(--px))}
+.q-actions .button{font-size:calc(26 * var(--px));min-height:max(44px,calc(60 * var(--px)))}
+.o-question .q-note{margin:0;font-size:calc(var(--u-minimum) * var(--px));font-weight:600}
+
+/* A wide choice question: a navy panel with the question and the buttons, and beside it the answers, sharing its height.
+   When feedback opens in a row, the other rows give it their spare room, so nothing outside them moves. "Check my answer"
+   stands at the panel's foot, and what follows it opens over it, so it stays where it was pressed. */
+.stage:not(.is-reading) .o-question.is-wide::before{content:'';position:absolute;inset:0 auto 0 0;width:calc((var(--inset-left) + 352) * var(--unit));background:var(--sw-navy)}
+.stage:not(.is-reading) .is-wide .q-legend{position:absolute;float:none;top:calc(36 * var(--unit));left:calc(var(--inset-left) * var(--unit));width:calc(320 * var(--unit));padding:0;background:none}
+.stage:not(.is-reading) .is-wide .q-choices{height:calc(var(--h) * var(--unit));padding:calc(28 * var(--unit)) calc(var(--inset-right) * var(--unit)) calc(28 * var(--unit)) calc((var(--inset-left) + 384) * var(--unit))}
+.stage:not(.is-reading) .is-wide .q-choice{flex:1 0 auto}
+.stage:not(.is-reading) .is-wide .q-actions{position:absolute;left:calc(var(--inset-left) * var(--unit));bottom:calc(28 * var(--unit));padding:0}
+.stage:not(.is-reading) .is-wide:not(.is-sort) .q-actions{--primary:white;--primary-text:var(--sw-navy);--secondary:var(--sw-navy);--secondary-text:white;--outline:white;flex-direction:column-reverse;align-items:stretch;width:calc(320 * var(--unit));color:white}
+.stage:not(.is-reading) .is-wide:not(.is-sort) .q-note{margin-bottom:calc(4 * var(--unit))}
+.stage:not(.is-reading) .is-wide:not(.is-sort) .q-actions :focus-visible{outline-color:var(--p-focus-on-dark);box-shadow:0 0 0 5px var(--sw-navy)}
+
+/* A wide sorting question: a table with the question and the groups' names in a navy band over it, a row for each
+   statement and a place in every column. After checking, the places say the verdict themselves. */
+.stage:not(.is-reading) .o-question.is-sort.is-wide::before{inset:0 0 auto;width:auto;height:calc(84 * var(--unit))}
+.stage:not(.is-reading) .is-sort.is-wide .q-legend{top:0;display:flex;align-items:center;width:calc((var(--w) - var(--inset-left) - var(--inset-right) - var(--groups) * (var(--column) + 8) - 24) * var(--unit));height:calc(84 * var(--unit))}
+.stage:not(.is-reading) .is-sort.is-wide .q-heads{position:absolute;top:0;right:calc((var(--inset-right) + 8) * var(--unit));display:grid;grid-template-columns:repeat(var(--groups),calc(var(--column) * var(--unit)));align-items:center;column-gap:calc(8 * var(--unit));height:calc(84 * var(--unit));color:white;font-size:calc(var(--u-minimum) * var(--unit));font-weight:700;line-height:1.1;text-align:center}
+.stage:not(.is-reading) .is-sort.is-wide .q-items{height:calc((var(--h) - 188) * var(--unit));margin:calc(96 * var(--unit)) calc(var(--inset-right) * var(--unit)) 0 calc(var(--inset-left) * var(--unit));padding:0}
+.stage:not(.is-reading) .is-sort.is-wide .q-item{flex:1 0 auto;display:grid;grid-template:1fr auto auto 1fr / minmax(0,1fr) auto;gap:0 calc(20 * var(--unit));padding:calc(4 * var(--unit)) calc(8 * var(--unit)) calc(4 * var(--unit)) calc(24 * var(--unit))}
+.stage:not(.is-reading) .is-wide.is-measured :is(.q-choices .q-choice,.q-items .q-item){flex-grow:0}
+.stage:not(.is-reading) .is-sort.is-wide .q-item-text{grid-area:2/1}
+.stage:not(.is-reading) .is-sort.is-wide .q-feedback{grid-area:3/1}
+.stage:not(.is-reading) .is-sort.is-wide .q-places{grid-area:1/2/5/3;display:grid;grid-template-columns:repeat(var(--groups),calc(var(--column) * var(--unit)))}
+.stage:not(.is-reading) .is-sort.is-wide .q-cell{justify-content:center;gap:0;min-width:0;min-height:0;padding:0;font-size:calc(var(--u-minimum) * var(--unit));font-weight:700;line-height:1.1}
+.stage:not(.is-reading) .is-sort.is-wide .q-mark:not(:empty){display:block;white-space:nowrap}
+/* Where a statement belongs has a dashed edge: a place still to be filled. */
+.stage:not(.is-reading) .is-sort.is-wide .q-cell[data-verdict="here"]:not(:has(input:checked)){outline:calc(3 * var(--unit)) dashed var(--sw-navy);outline-offset:calc(-3 * var(--unit))}
+.stage:not(.is-reading) .is-sort.is-wide .q-cell:has(.q-mark:not(:empty)) input{position:absolute;opacity:0}
+.stage:not(.is-reading) .is-sort.is-wide :is(.q-cell-name,.q-feedback.is-in-table){position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stage:not(.is-reading) .is-sort.is-wide .q-actions{bottom:calc(16 * var(--unit))}
 
 /* Panels and dialogs on a slide. */
 .panel{background:white;color:var(--p-text);border:3px solid var(--sw-navy);border-radius:8px}
@@ -212,7 +302,7 @@ dialog.panel::backdrop{background:rgb(0 25 50 / 55%)}
 .stage.is-reading .decor{display:none!important}
 .stage.is-reading .o{position:static;width:auto;height:auto;margin:0 0 1rem;overflow:visible;min-width:0;overflow-wrap:break-word}
 .stage.is-reading .o-title{font-size:var(--r-title);color:var(--p-heading);padding:0 0 .4em;border-bottom:5px solid var(--bar-rule);margin-bottom:1.25rem}
-.stage.is-reading .o-text,.stage.is-reading .o-shape,.stage.is-reading .o-button,.stage.is-reading .card-front,.stage.is-reading .q-actions .button{font-size:var(--r-body)}
+.stage.is-reading .o-text,.stage.is-reading .o-shape,.stage.is-reading .o-button{font-size:var(--r-body)}
 .stage.is-reading .o-text.size-large,.stage.is-reading .o blockquote{font-size:var(--r-large)}
 .stage.is-reading .o-text[style*="--size"]{font-size:max(var(--r-body),calc(var(--size) / var(--u-body) * var(--r-body)))}
 .stage.is-reading .o .p-heading{font-size:var(--r-heading)}
@@ -224,12 +314,15 @@ dialog.panel::backdrop{background:rgb(0 25 50 / 55%)}
 .stage.is-reading .o-picture{max-width:100%;height:auto;max-height:70vh}
 .stage.is-reading .o-video video{height:auto;aspect-ratio:16/9}
 .stage.is-reading .o-button{display:flex;width:fit-content;min-height:44px;padding:.5em 1.1em;border-width:2px;border-radius:6px;max-width:100%}
-.stage.is-reading .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem}
-.stage.is-reading .card-front{min-height:44px;padding:.6em .8em;border-width:2px;border-radius:6px}
-.stage.is-reading .card-back,.stage.is-reading .q-feedback,.stage.is-reading .q-label{font-size:1rem}
-.stage.is-reading .q-choice input{width:1.25rem;height:1.25rem}
-.stage.is-reading .q-item{grid-template-columns:1fr}
-.stage.is-reading .q-item select{font-size:1rem;min-height:44px;max-width:100%}
+/* Practice in reading view: the same colours and the same turn, in a column. */
+.stage.is-reading :is(.o-cards,.o-question){--px:calc(var(--r-body) / var(--u-body))}
+.stage.is-reading{--card-back:var(--sw-light)}
+.stage.is-reading .o .q-label,.stage.is-reading .card-front .viewed-mark,.stage.is-reading .o-question .q-note{font-size:1rem}
+.stage.is-reading .o-cards .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));grid-auto-rows:minmax(11rem,auto);gap:.875rem}
+.stage.is-reading .card-face{font-size:var(--r-subheading)}
+.stage.is-reading .o-cards .card-back,.stage.is-reading .o-question :is(.q-choice,.q-item,.q-feedback),.stage.is-reading .q-how-many,.stage.is-reading .q-actions .button{font-size:var(--r-body)}
+.stage.is-reading .o-question{--inset-left:28!important;--inset-right:28!important}
+.stage.is-reading .q-prompt{font-size:var(--r-subheading)}
 .stage.is-reading .panel{position:static;margin:0 0 1rem;padding:1rem;border-width:3px}
 .stage.is-reading dialog.panel[open]{display:block;position:static;width:auto;inset:auto}
 .stage.is-reading .panel-head{margin-bottom:1rem;flex-wrap:wrap}
@@ -311,4 +404,4 @@ main>.page{max-width:46rem;margin:1.5rem auto 0;box-shadow:var(--lift)}
 /* A short window gives the height to the slide: the header and the bar draw closer. */
 @media (max-height:820px){body[data-slide-player] .dhs-header__row{padding-block:7px}body[data-slide-player] .dhs-header__logo{width:150px;padding:6px 11px}}
 @media (max-width:560px){main{padding:0 0 1.25rem}.player-bar{padding:.25rem .75rem}.player-tools{margin:0 -.7em}.controls{padding:0 .75rem}.under{flex-wrap:wrap;padding:.625rem .75rem .5rem}.stage.is-reading{padding:1rem .75rem}.page{padding:1.25rem .75rem 1.5rem}.start-body,.resume{padding-inline:.75rem}.page h1{font-size:1.75rem}#next{min-width:6rem}}
-@media (forced-colors:active){.button,.card-front,.o-shape{border:2px solid ButtonText}.viewed-mark{border-color:CanvasText}.slide-area,main>.page{border:1px solid CanvasText}.section-progress span{background:Highlight}#captions-toggle[aria-pressed="true"]::before{background:ButtonText}}
+@media (forced-colors:active){.button,.card-face,.o-cards .card-back,.o-shape,.q-choice,.q-cell{border:2px solid ButtonText}:is(.q-choice,.q-cell):has(input:checked){border:4px solid Highlight}.q-choice input,.q-cell input{appearance:auto}:is(.q-choice,.q-cell) input::before,.card-face::after,.card-back::after{display:none}.viewed-mark{border-color:CanvasText}.slide-area,main>.page{border:1px solid CanvasText}.section-progress span{background:Highlight}#captions-toggle[aria-pressed="true"]::before{background:ButtonText}}

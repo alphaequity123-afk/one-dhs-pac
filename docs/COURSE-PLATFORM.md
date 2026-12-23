@@ -324,9 +324,10 @@ Rules the format holds:
   and stops publishing (section 15, choice 2).
 - **Buttons.** A button is a real `<button>` with a text label and no icon-only form. It is at least 66 units tall, which
   is 44 CSS pixels at the smallest slide view. Hover, pressed and focus looks come from the course look.
-- **Reveal cards.** Two to eight cards. Each card is a button showing its front. Selecting it shows the back in place
-  (`aria-expanded`), and it can be turned back. In reading view the cards list front and back in order. This covers
-  the "flip cards" in the Toolkit slide script.
+- **Reveal cards.** Two to eight cards. Each card is a button showing its front. Selecting it turns the card over in
+  its own place (`aria-expanded`), and it can be turned back. It moves only then, and not at all with less movement
+  asked for. In reading view the cards list front and back in order. This covers the "flip cards" in the Toolkit
+  slide script.
 
 ### 5.5 Slide designs and the course look
 
@@ -510,12 +511,13 @@ type Choice = { id: Id; text: string; fits?: true; feedback: string };
 
 - The Practice design labels the slide "Optional practice".
 - A choose question is a native radio group or checkbox group inside a `fieldset`, with the prompt as its `legend`.
-- Sort items each have a labelled select of groups ("Put in group"). Dragging is not part of the first release.
+- Sort items each have a labelled radio group of the groups ("Put in group"). On the slide they are the columns of a
+  table, and in reading view each button says its group. Dragging is not part of the first release.
 
 **Checking an answer.**
 
-- "Check my answer" shows feedback inline, directly after the button. The feedback is a polite live region, and focus
-  stays on the button.
+- "Check my answer" shows feedback in the row it is about, and says it through a polite live region. Focus stays on the
+  button, and nothing else on the slide moves.
 - Feedback is given for each choice (or each item) in words, with a text marker ("Fits" or "Does not fit"), never by
   colour alone.
 - "Show the answer" is always available. Learners can change answers and check again as often as they like.
@@ -1490,7 +1492,7 @@ and in the stand-in learning system.
 | Embedded web pages and video-site embeds | They depend on other sites, break offline packages, and bring their own accessibility gaps. A plain "opens in a new tab" link comes later. |
 | SCORM 2004, xAPI, cmi5, record stores | TrainLink takes SCORM 1.2, and the other standards send more data about people. |
 | Scores, pass marks, question banks, result slides, timers, attempts | These are owner decisions: practice only, no scores, no gates. The format has no fields for them. |
-| Drag-and-drop tasks, dials, shortcut-key questions | They are hard to make equally usable by keyboard and screen reader, or are only useful for scoring. Sort questions use selects, and sliders come later. |
+| Drag-and-drop tasks, dials, shortcut-key questions | They are hard to make equally usable by keyboard and screen reader, or are only useful for scoring. Sort questions use radio buttons, and sliders come later. |
 | Stock characters, animations beyond one optional fade, slide transitions | The no-gimmicks rule and the calm style. |
 | Author-made slide designs (a master editor) | It is a large build that pays off little while one person writes. The built-in designs come first. |
 | Player keyboard shortcuts and swipe gestures | Shortcuts can clash with screen readers and keyboard layouts, and swipes can clash with scrolling and screen-reader gestures. Every action is already a labelled button. Revisit after testing with assistive technology. |

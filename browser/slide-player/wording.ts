@@ -44,8 +44,8 @@ const WORDS = {
   chooseHowMany: (n: number) => `Choose ${n === 1 ? 'one' : n === 2 ? 'two' : n === 3 ? 'three' : String(n)}.`,
   alsoFits: 'Another choice fits too. Show the answer to see it.',
   putInGroup: 'Put in group',
-  chooseGroup: 'Choose a group',
   belongsIn: (group: string) => `It belongs in ${group}.`,
+  belongsHere: 'Belongs here',
   theAnswer: 'The answer',
 
   play: 'Play narration',

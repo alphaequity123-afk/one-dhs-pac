@@ -118,7 +118,7 @@ role; objects with no matching role stay where they are.
 | `statement` | navy | at the top, with a short lime rule | title, body (one sentence, 72 units) |
 | `picture-with-caption` | white | green bar | title, picture, caption |
 | `two-columns` | white | green bar | title, body, second |
-| `practice` | white | green bar | title, question; the player adds "Optional practice" at the end of the bar |
+| `practice` | light | green bar | title, and a question or cards on all of the slide under it; the player adds "Optional practice" at the end of the bar |
 | `summary` | light | navy bar with a lime rule | title, body |
 | `blank` | white | hidden (the heading is still there for screen readers) | none |
 
@@ -170,7 +170,10 @@ The kinds:
 - **`button`**: `label`, `style` (`primary` or `secondary`), and `when`, its action rules. A button 110 units or more
   high is a place to press: its label is set large, at its left.
 - **`cards`**: reveal cards. `prompt` and two to eight `cards`, each with a `front` and a `back`. Each card is a button
-  that shows its back in place and can be turned back.
+  as large as the card. Pressing it turns the card over, in its own place, and pressing it again turns it back; with
+  less movement asked for, it changes sides at once. The words on both sides are set as large as every card has room
+  for. Cards stand in a row, or in two rows when there are more than four; in a low box they stand in the columns that
+  leave their words most room.
 - **`question`**: a practice question (see "Practice").
 - **`video`**: `media`, and an optional `poster` picture. Its captions come from the media item.
 
@@ -240,6 +243,18 @@ Practice is always optional. Nothing is scored, nothing is locked, and Next is a
 
 "Check my answer" shows each choice's feedback in place, under the choice. "Show the answer" shows what fits. The
 learner's answers are never saved and never sent.
+
+What is asked is on navy, the answers are on light blue, and what is chosen turns navy. On the slide, a question 880
+units or more wide has two layouts:
+
+- A `choose-one` or `choose-all` question stands beside its answers, with its buttons under it. The answers share the
+  height, and feedback opens inside the row it is about.
+- A `sort` is a table: a row for each statement, a column for each group, and one round button where they meet. After
+  "Check my answer" the places say "Fits", "Does not fit" and "Belongs here".
+
+A narrower question, and every question in reading view, is one column. The player sets the words as large as they fit
+with the longest feedback open, never below 24 units, so checking an answer moves nothing and keeps the slide in view.
+A question with more words than that opens in reading view, and the builder's check says so.
 
 ## Narration
 
