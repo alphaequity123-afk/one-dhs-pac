@@ -101,6 +101,8 @@
 .sb-root :is(input[type="text"], input[type="search"], input:not([type]), select, textarea):focus-visible { border-color: var(--sb-action); box-shadow: var(--sb-inset), 0 0 0 3px rgb(56 103 22 / 14%); }
 .sb-root :is(input[type="text"], input[type="search"], input:not([type]), select) { border-radius: 999px; }
 .sb-root textarea { min-height: 72px; border-radius: 16px; resize: vertical; }
+/* A box as high as the words in it, where the browser can do that; it scrolls once it would fill the window. */
+.sb-root textarea.is-growing { field-sizing: content; min-height: 6.5rem; max-height: max(12rem, 60vh); }
 /* Check boxes and the round choices are drawn here, as the websites draw them: a green mark on white. */
 .sb-root :is(input[type="checkbox"], input[type="radio"]) {
   appearance: none; display: inline-grid; place-content: center; flex: none; width: 1.15rem; height: 1.15rem; border: 2px solid var(--sb-field); border-radius: 4px;
@@ -395,6 +397,11 @@ div.sb-card { border: 1px solid #b5c9a6; border-radius: 8px; background: linear-
 .sb-guide-x { top: 0; bottom: 0; width: 1px; }
 .sb-guide-y { left: 0; right: 0; height: 1px; }
 .sb-panel-area { position: absolute; border: 2px dashed #003865; pointer-events: none; }
+/* The place a design keeps for a picture, until one is there: for the author alone, never in the slide learners see. The
+   slide shows through it, as does an object dragged across it, and only its button takes the mouse. */
+.sb-picture-place { position: absolute; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 8px; border: 2px dashed var(--sb-navy); background: rgb(224 234 243 / 74%); color: var(--sb-navy); font-weight: 600; text-align: center; pointer-events: none; }
+.sb-picture-place > * { margin: 0; pointer-events: auto; }
+.sb-picture-place > .sb-problem { max-width: 32em; padding: 6px 12px; border-radius: 6px; background: #fff; }
 /* A number stands before its object, not on it; at the slide's own edge, where there is no room before, just inside. */
 .sb-number-badge { position: absolute; transform: translateX(calc(-100% - 4px)); min-width: 26px; height: 26px; padding: 0 6px; border-radius: 999px; background: #003865; color: #fff; font-weight: 700; text-align: center; box-shadow: 0 0 0 2px #fff; pointer-events: none; }
 
@@ -456,6 +463,14 @@ div.sb-card { border: 1px solid #b5c9a6; border-radius: 8px; background: linear-
 .sb-plain-list li { margin: 0 0 6px; overflow-wrap: anywhere; }
 .sb-cues { list-style: none; margin: 0; padding: 0; }
 .sb-audio { display: block; width: 100%; margin: 0 0 12px; }
+/* The style of each line of a text, one under the other, opened where a text mixes them. */
+.sb-root .sb-lines { margin: 0 0 12px; }
+/* A picture's fields start with a small copy of it, and beside it the button that puts another in its place. */
+.sb-picture-now { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 12px; }
+.sb-picture-now > .sb-media-picture { flex: 0 1 9rem; width: 9rem; }
+.sb-picture-now > div { flex: 1 1 10rem; min-width: 0; }
+.sb-add-file { margin: 12px 0 0; }
+.sb-add-file > p { margin: 0 0 8px; }
 .sb-insert { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: flex-end; margin: 0 0 8px; }
 .sb-insert .sb-field { flex: 1 1 12rem; margin-bottom: 4px; }
 .sb-insert .sb-button { margin-bottom: 12px; }

@@ -126,7 +126,7 @@ export async function selfCheck(bridge: PageBridge): Promise<PageResult> {
     const summary = "A short course the application writes to check itself, in a folder of its own.";
     change({ do: "course-details", summary });
     const first = allSlides(course)[0];
-    change({ do: "set-paragraph", slide: first.id, object: objectOf(first.id, "text").id, index: 0, text: "Written by Slide Builder to check itself. Nobody needs to take it." });
+    change({ do: "set-words", slide: first.id, object: objectOf(first.id, "text").id, text: "Written by Slide Builder to check itself. Nobody needs to take it." });
     await keep(summary);
     const list = await host.courses.list();
     sure(list.ok && list.courses.length === 1 && list.courses[0].id === course.id && list.courses[0].title === TITLE, "The course is not in the list of courses.");
@@ -137,7 +137,7 @@ export async function selfCheck(bridge: PageBridge): Promise<PageResult> {
     slide = change({ do: "add-slide", design: "text-and-picture", after: allSlides(course)[0].id });
     change({ do: "rename-slide", slide, title: FIRST });
     const words = "The words of a slide are kept in the course's own file, in the courses folder.";
-    change({ do: "set-paragraph", slide, object: objectOf(slide, "text").id, index: 0, text: words });
+    change({ do: "set-words", slide, object: objectOf(slide, "text").id, text: words });
     await keep(words);
     return `Slide ${allSlides(course).length}, “${FIRST}”, holds ${words.length} characters of words.`;
   });

@@ -185,3 +185,7 @@ export const DESIGNS: Record<DesignId, Design> = {
 
 export const designOf = (id: DesignId): Design => DESIGNS[id];
 export const placeholderFor = (design: DesignId, role: PlaceholderRole): Placeholder | undefined => DESIGNS[design].placeholders.find(p => p.role === role);
+
+/** The place a slide's design keeps for a picture, while no object fills it. */
+export const openPicturePlace = (slide: { design: DesignId; objects: readonly { role?: PlaceholderRole }[] }): Placeholder | undefined =>
+  DESIGNS[slide.design].placeholders.find(p => p.kind === "picture" && !slide.objects.some(object => object.role === p.role));

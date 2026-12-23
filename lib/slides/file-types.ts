@@ -83,17 +83,34 @@ export function checkUpload(name: string, data: Uint8Array): Checked {
   return { ok: true, file: { ...found, name } };
 }
 
-/** A picture's width and height in pixels, from its header. */
+/** Whether a camera's note in a JPEG says to turn the picture a quarter, as a phone held upright writes: `tiff` is where the note's own numbers start, `end` where it ends. */
+function quarterTurned(view: DataView, tiff: number, end: number): boolean {
+  if (tiff + 8 > end) return false;
+  const little = view.getUint16(tiff) === 0x4949, table = tiff + view.getUint32(tiff + 4, little);
+  if (table + 2 > end) return false;
+  for (let left = view.getUint16(table, little), at = table + 2; left > 0 && at + 12 <= end; left--, at += 12) {
+    if (view.getUint16(at, little) === 0x0112) return view.getUint16(at + 8, little) >= 5;
+  }
+  return false;
+}
+
+/** A picture's width and height in pixels as it is seen, from its header. */
 export function pictureSize(data: Uint8Array, type: string): { width: number; height: number } | null {
   const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
   if (type === "image/png" && data.length >= 24) return { width: view.getUint32(16), height: view.getUint32(20) };
   if (type === "image/jpeg") {
+    let turned = false;
     for (let at = 2; at + 9 < data.length;) {
       if (data[at] !== 0xff) { at++; continue; }
       const marker = data[at + 1];
-      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return { height: view.getUint16(at + 5), width: view.getUint16(at + 7) };
+      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+        const high = view.getUint16(at + 5), wide = view.getUint16(at + 7);
+        return turned ? { width: high, height: wide } : { width: wide, height: high };
+      }
       if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) { at += 2; continue; }
-      at += 2 + view.getUint16(at + 2);
+      const next = at + 2 + view.getUint16(at + 2);
+      if (marker === 0xe1 && ascii(data, at + 4, 6) === "Exif\0\0") turned = quarterTurned(view, at + 10, Math.min(next, data.length));
+      at = next;
     }
     return null;
   }

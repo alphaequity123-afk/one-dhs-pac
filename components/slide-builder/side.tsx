@@ -11,6 +11,7 @@ import { ADD_KINDS, addKindName, locate, mediaName, mediaNames, mediaUse, type A
 import type { Added, LibraryFile } from "@/lib/slides/host";
 import { automaticOrder, panelsOpenedBy } from "@/lib/slides/reading-order";
 import type { MediaItem, Panel, SlideObject } from "@/lib/slides/schema";
+import { addFile, ChoosePicture } from "./choose-picture";
 import type { EditorApi, TabId } from "./context";
 import { CourseApplication } from "./course-application";
 import { CheckField, MediaPicture, NumberField, SelectField, TextField } from "./fields";
@@ -56,7 +57,7 @@ export function SidePanel({ api, tab, setTab, order }: { api: EditorApi; tab: Ta
 // Objects
 
 function Objects({ api, toMedia }: { api: EditorApi; toMedia: () => void }) {
-  const { course, slide, editingPanel, change } = api;
+  const { course, slide, editingPanel, change, media } = api;
   const [kind, setKind] = useState<AddKind>("text");
   const pictures = course.media.filter(item => item.kind === "picture");
   const [picture, setPicture] = useState(pictures[0]?.id ?? "");
@@ -75,18 +76,22 @@ function Objects({ api, toMedia }: { api: EditorApi; toMedia: () => void }) {
           {kinds.map(entry => <option key={entry} value={entry}>{addKindName(entry)}</option>)}
         </select>
       </div>
-      {kind === "picture" ? pictures.length ? <div className="sb-field">
-        <label htmlFor={pictureId}>{WORDS.properties.picture}</label>
+      {kind === "picture" && pictures.length ? <div className="sb-field">
+        <label htmlFor={pictureId}>{WORDS.objects.fromCourse}</label>
         <select id={pictureId} value={picture || pictures[0].id} onChange={event => setPicture(event.target.value)}>
           {pictures.map(item => <option key={item.id} value={item.id}>{names.get(item.id)}</option>)}
         </select>
-      </div> : <>
+      </div> : null}
+      {kind === "picture" && !pictures.length ? null : <button type="button" className="sb-button is-primary" onClick={add}>
+        {WORDS.objects.addButton}{panel ? ` (${WORDS.objects.inPanel(panel.name)})` : ""}
+      </button>}
+      {kind !== "picture" ? null : media.adding ? <div className="sb-add-file">
+        {pictures.length ? <p>{WORDS.objects.orFile}</p> : null}
+        <ChoosePicture key={`${slide.id}${panel?.id}`} api={api} panel={panel?.id} label={WORDS.properties.choosePicture} />
+      </div> : pictures.length ? null : <>
         <p className="sb-help">{WORDS.objects.noPicture}</p>
         <div className="sb-row"><button type="button" className="sb-button" data-to-media="" onClick={toMedia}>{WORDS.objects.toMedia}</button></div>
-      </> : null}
-      <button type="button" className="sb-button is-primary" onClick={add} disabled={kind === "picture" && !pictures.length}>
-        {WORDS.objects.addButton}{panel ? ` (${WORDS.objects.inPanel(panel.name)})` : ""}
-      </button>
+      </>}
     </div>
     <ObjectGroup api={api} title={WORDS.objects.onBase} objects={slide.objects} panel={null} />
     {slide.panels.map(entry => <ObjectGroup key={entry.id} api={api} title={WORDS.objects.inPanel(entry.name)} objects={entry.objects} panel={entry} />)}
@@ -279,20 +284,12 @@ function Media({ api }: { api: EditorApi }) {
     const file = media.adding === "field" ? input.current?.files?.[0] ?? null : null;
     if (media.adding === "field" && !file) { setProblem(WORDS.uploads.noFile); announce(WORDS.uploads.noFile); return; }
     setBusy(true); setProblem(null);
-    try {
-      let result: Added;
-      try { result = await media.add(file); } catch { result = { ok: false, why: "refused", problems: [WORDS.uploads.failed] }; }
-      if (!result.ok) {
-        if (result.why === "canceled") return;
-        const text = result.problems.join(" ") || WORDS.uploads.failed;
-        setProblem(text); announce(text);
-        return;
-      }
-      added(result.item);
-      if (input.current) input.current.value = "";
-    } finally {
-      setBusy(false);
-    }
+    const result = await addFile(media, file);
+    setBusy(false);
+    if (!result) return;
+    if ("problem" in result) { setProblem(result.problem); announce(result.problem); return; }
+    added(result.item);
+    if (input.current) input.current.value = "";
   };
   const useSiteFile = async (src: string) => {
     let result: Added;

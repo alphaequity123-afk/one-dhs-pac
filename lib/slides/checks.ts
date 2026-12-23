@@ -14,6 +14,7 @@ import { DESIGNS } from "./designs.ts";
 import { BACKGROUND, contrast, minimumContrast, PLAYER, SWATCH, TEXT_UNITS, TITLE_BAR, type Swatch } from "./look.ts";
 import { automaticOrder, orderDistance, panelsOpenedBy, type MediaLookup } from "./reading-order.ts";
 import type { Action, MediaItem, Narration, Panel, Paragraph, Slide, SlideCourse, SlideObject } from "./schema.ts";
+import { isStarter, sameWords as same, STARTER_CHOICES, STARTER_WORDS } from "./starters.ts";
 
 type Box = SlideObject["box"];
 import { avoidedWords } from "./wording.ts";
@@ -72,19 +73,6 @@ export type CheckOptions = {
 const C = WORDS.check;
 const quoted = (text: string) => `“${text}”`;
 const textOf = (paragraphs: readonly Paragraph[] | undefined) => (paragraphs ?? []).map(paragraph => paragraph.runs.map(run => run.text).join("")).join("\n");
-const same = (a: string, b: string) => a.trim().replace(/\s+/g, " ").toLowerCase() === b.trim().replace(/\s+/g, " ").toLowerCase();
-
-/** Starter words the editor writes into new objects, which the owner replaces. */
-const STARTER_WORDS: readonly string[] = [
-  ...new Set([
-    WORDS.starter.text,
-    ...Object.values(DESIGNS).flatMap(design => design.placeholders.map(placeholder => placeholder.starter ?? "")).filter(Boolean),
-  ]),
-];
-const STARTER_CHOICES: readonly string[] = [...new Set(Object.values(WORDS.starter.questions).flatMap(question => [
-  question.prompt, ...("choices" in question ? question.choices.flatMap(choice => [choice.text, choice.feedback]) : []),
-]))].filter(text => !["True", "False"].includes(text));
-const isStarter = (text: string, list: readonly string[]) => list.some(entry => same(entry, text));
 
 /** Every check, in course order: the course's own details, then each slide, then the size of the packages. */
 export function runChecks(course: SlideCourse, options: CheckOptions = {}): CheckItem[] {
@@ -185,11 +173,9 @@ export function runChecks(course: SlideCourse, options: CheckOptions = {}): Chec
         if (/\bhttp:\/\//i.test(text)) add("link", `${object.id}:${field}`, where, C.linkNotHttps(object.name), target("properties", field));
       }
       if ((object.kind === "text" || object.kind === "shape") && object.paragraphs) {
-        const starter = object.paragraphs.findIndex(paragraph => isStarter(textOf([paragraph]), STARTER_WORDS));
-        if (starter >= 0) add("starter", object.id, where, C.starterWords(object.name), target("properties", `paragraph-${starter}`));
-        object.paragraphs.forEach((paragraph, index) => {
-          if (paragraph.runs.some(run => run.href && !/^(?:https:\/\/|\/(?!\/))/.test(run.href))) add("link", `${object.id}:href:${index}`, where, C.linkNotHttps(object.name), target("properties", `paragraph-${index}`));
-        });
+        if (object.paragraphs.some(paragraph => isStarter(textOf([paragraph]), STARTER_WORDS))) add("starter", object.id, where, C.starterWords(object.name), target("properties", "words"));
+        const linked = object.paragraphs.flatMap(paragraph => paragraph.runs.flatMap(run => run.href ?? []));
+        if (linked.some(href => !/^(?:https:\/\/|\/(?!\/))/.test(href))) add("link", `${object.id}:href`, where, C.linkNotHttps(object.name), target("properties", "words"));
       }
       if (object.kind === "question") {
         const q = object.question;
@@ -254,7 +240,7 @@ export function runChecks(course: SlideCourse, options: CheckOptions = {}): Chec
 function wordsOf(object: SlideObject): [field: string, label: (name: string) => string, text: string][] {
   const P = C.places;
   const found: [string, (name: string) => string, string][] = [];
-  if (object.kind === "text" || object.kind === "shape") (object.paragraphs ?? []).forEach((paragraph, index) => found.push([`paragraph-${index}`, P.words, textOf([paragraph])]));
+  if ((object.kind === "text" || object.kind === "shape") && object.paragraphs) found.push(["words", P.words, textOf(object.paragraphs)]);
   if (object.kind === "shape" && object.description) found.push(["description", P.description, object.description]);
   if (object.kind === "button") found.push(["label", P.label, object.label]);
   if (object.kind === "picture" && object.alt) found.push(["alt", P.description, object.alt]);

@@ -40,6 +40,8 @@ export function CourseMap({ api, slideId, learner, painter }: { api: EditorApi; 
   const designId = useId();
   const fieldId = useId();
   const slides = allSlides(course);
+  /** Each slide's place in the course, which is what it is called by everywhere here. (Its own `number` is for a learner's saved progress, and stays with it wherever it goes.) */
+  const placeOf = new Map(slides.map((slide, n) => [slide.id, n + 1]));
   const stillChecked = checked.filter(id => findSlide(course, id));
   const current = findSlide(course, slideId);
 
@@ -152,7 +154,7 @@ export function CourseMap({ api, slideId, learner, painter }: { api: EditorApi; 
               <button type="button" className="sb-slide-button" aria-current={open ? "true" : undefined} onClick={() => openSlide(slide.id)} data-slide-button={slide.id} data-focus-first data-focus-key={`slide:${slide.id}`}>
                 <Thumbnail slide={slide} learner={learner} painter={painter} />
                 <span className="sb-slide-words">
-                  <span className="sb-slide-title">{slide.number}. {slide.title}</span>
+                  <span className="sb-slide-title">{placeOf.get(slide.id)}. {slide.title}</span>
                   <span className="sb-slide-design sr-only">{WORDS.map.designOf(DESIGNS[slide.design].name)}{slide.background !== "white" ? `, ${BACKGROUND_NAMES[slide.background]}` : ""}</span>
                   {slide.extra ? <span className="sb-slide-extra">{WORDS.map.extraHelp}</span> : null}
                   {goesTo(slide).map(id => findSlide(course, id)?.slide).filter(Boolean).map(target => <span className="sb-slide-goes" key={target!.id}>{WORDS.map.goesTo(target!.title)}</span>)}

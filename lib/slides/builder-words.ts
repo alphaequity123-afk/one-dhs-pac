@@ -263,7 +263,7 @@ export const WORDS = {
 
   canvas: {
     label: "Slide canvas",
-    help: "Click an object to select it; Shift+click adds to the selection. Drag to move it and drag a handle to resize it. With the keyboard: Tab to the canvas, arrow keys move by 1 (Shift by 10), Alt+arrows resize, Delete removes, Ctrl+D duplicates, Enter opens the first field, Esc returns to the Objects list, Ctrl+Z undoes and Ctrl+Shift+Z redoes.",
+    help: "Click an object to select it, and click twice to write in it; Shift+click adds to the selection. Drag to move it and drag a handle to resize it. With the keyboard: Tab to the canvas, arrow keys move by 1 (Shift by 10), Alt+arrows resize, Delete removes, Ctrl+D duplicates, Enter opens the first field, Esc returns to the Objects list, Ctrl+Z undoes and Ctrl+Shift+Z redoes.",
     picture: "Drawing of the slide",
     editingPanel: (name: string) => `Showing ${name} for editing`,
     nothingSelected: "Nothing is selected. Choose an object in the Objects list, or press Tab and use the arrow keys after selecting one.",
@@ -272,6 +272,7 @@ export const WORDS = {
     handles: { n: "top", s: "bottom", e: "right", w: "left", ne: "top right corner", nw: "top left corner", se: "bottom right corner", sw: "bottom left corner" },
     snapping: "Snap to the grid and guides",
     numbers: "Show these numbers on the slide in every tab",
+    pictureHere: "A picture goes here",
   },
 
   objects: {
@@ -282,6 +283,8 @@ export const WORDS = {
     add: "Add",
     addWhat: "Object to add",
     addButton: "Add object",
+    fromCourse: "Picture from this course",
+    orFile: "Or choose one that is not in the course yet.",
     noPicture: "This course has no picture yet. Add one in Course media, then come back here to put it on the slide.",
     toMedia: "Go to Course media",
     select: (name: string) => `Select ${name}`,
@@ -313,13 +316,13 @@ export const WORDS = {
     height: "Height",
     unitsHelp: "In units of a 1280 by 720 slide.",
     name: "Name",
-    titleNote: "The title object shows the slide title as the slide's heading. Change the words in Slide title above.",
-    paragraph: (n: number) => `Paragraph ${n}`,
+    titleHelp: "The slide's heading, and its name in Contents.",
     style: "Style",
+    styleMixed: "More than one",
+    lineStyles: "Style of each line",
+    line: (n: number, words: string) => `Line ${n}: ${words}`,
     words: "Words",
-    marks: "Marks: **bold**, *italic*, [words](address)",
-    addParagraph: "Add a paragraph",
-    removeParagraph: "Remove this paragraph",
+    wordsHelp: "Start a new line for each paragraph or list row. Marks: **bold**, *italic*, [words](address), {{Value name}}",
     size: "Text size",
     sizes: { body: "Body", large: "Large" },
     sizeUnits: (n: number) => `${n} ${n === 1 ? "unit" : "units"}`,
@@ -345,6 +348,7 @@ export const WORDS = {
     shapeDescriptionHelp: "Say what the shape means. Leave it empty when it is only decoration.",
     picture: "Picture",
     choosePicture: "Choose a picture",
+    changePicture: "Change picture",
     pictureDescription: "Description",
     pictureDescriptionHelp: "Starts from the description in Course media. Change it here for this use only.",
     decorative: "Decorative (screen readers skip it)",
@@ -392,7 +396,6 @@ export const WORDS = {
     insertValue: "Insert a value",
     insertButton: "Insert",
     insertHelp: "Adds {{Value name}} to the end of the words. Learners see the value as it is at that moment.",
-    marksWithValues: "Marks: **bold**, *italic*, [words](address), {{Value name}}",
   },
 
   actions: {
@@ -787,6 +790,9 @@ export const WORDS = {
 
   uploads: {
     refusedType: "This file's contents do not match a type the Slide builder takes. Choose a picture, a recording, captions or a document.",
+    // Where one kind of file is asked for.
+    notPicture: "This is not a picture the Slide builder can use. Choose a JPEG, PNG, WebP or AVIF file. A photo from an iPhone may end in .heic: save it as a JPEG first.",
+    notRecording: "This is not a recording the Slide builder can use. Choose an MP3 or M4A file.",
     refusedName: (name: string, found: string) => `${name} is named as one kind of file but holds ${found}. Save it with its proper type and try again.`,
     tooLarge: (kind: string, most: string) => `This ${kind.toLowerCase()} is larger than ${most}, the most the Slide builder takes. Make a smaller copy and try again.`,
     empty: "This file is empty.",
@@ -824,8 +830,6 @@ export const WORDS = {
     edited: (object: Named, field: string) => `${object.name}: ${field} changed`,
     renamed: (name: string) => `Renamed to ${quoted(name)}`,
     words: (object: Named) => `${object.name}: words changed`,
-    paragraphAdded: (object: Named) => `${object.name}: paragraph added`,
-    paragraphRemoved: (object: Named) => `${object.name}: paragraph removed`,
     action: (object: Named) => `${object.name}: action changed`,
     cards: (object: Named) => `${object.name}: cards changed`,
     lookAdded: (object: Named) => `${object.name}: look added`,
@@ -883,6 +887,7 @@ export const WORDS = {
     locked: (object: Named) => `${object.name} is locked. Unlock it in the Objects list to move or change it. Nothing was changed.`,
     notFound: "That part of the course is no longer there. Nothing was changed.",
     words: "Write some words here. Nothing was changed.",
+    picture: "Choose a picture: a JPEG, PNG, WebP or AVIF file. Nothing was changed.",
     slug: "Use 3 to 60 small letters, numbers and hyphens. Nothing was changed.",
     focus: 'Give two percentages, across then down, such as "50% 20%". Nothing was changed.',
     lastAction: "A rule keeps at least one action. Remove the rule instead. Nothing was changed.",

@@ -279,8 +279,8 @@ console.log("What the marks and the narrow columns leave to be read");
   same([await page.locator(".sb-slide-heading").innerText(), await page.locator('[data-slide-button][aria-current="true"]').getAttribute("data-slide-button")], [`Slide: ${slide.title}`, slide.id], "back from the preview, the editor is at the slide the preview was at");
   await context.close();
 
-  // A course with no picture yet says where one is added, and the way there is a button.
-  const none = await open("?courses=none");
+  // Where no file can be added, a course with no picture yet says where one comes from, and the way there is a button.
+  const none = await open("?courses=none&adding=none");
   await none.page.getByRole("button", { name: "Create course" }).click();
   await none.page.locator(".sb-editor").waitFor();
   await none.page.locator("#sb-tab-objects").click();
@@ -383,12 +383,170 @@ for (const [width, height] of [[1512, 560], [1264, 552], [1366, 656], [1093, 514
   await context.close();
 }
 
+console.log("Writing a slide by hand: its words, its pictures, its title");
+{
+  // In the window a 3440 by 1440 screen has when Windows enlarges what is on it: what a person needs first is in sight.
+  const { context, page, problems } = await open("?courses=none", { width: 1512, height: 560 });
+  await page.getByLabel("Title of the new course").fill("Written by hand");
+  await page.getByRole("button", { name: "Create course" }).click();
+  await page.locator(".sb-editor").waitFor();
+  const slide = page.frameLocator(".sb-canvas-stage iframe").locator("#frame"), panel = page.locator("#sb-panel-properties"), canvas = page.locator("[role=application]");
+  const undo = page.getByRole("button", { name: "Undo", exact: true }), redo = page.getByRole("button", { name: "Redo", exact: true });
+  const add = async design => {
+    await page.getByLabel("Design of the new slide").selectOption({ label: design });
+    await page.getByRole("button", { name: "Add slide", exact: true }).click();
+    await page.waitForTimeout(150);
+  };
+  /** Presses twice on the middle of an object, as a person does to write in it. */
+  const press = async name => {
+    const at = await slide.locator(`[data-object]`).filter({ hasText: name }).first().boundingBox();
+    await page.mouse.dblclick(at.x + at.width / 2, at.y + at.height / 2);
+    await toField();
+  };
+  /** The keyboard goes from the slide to a field a moment after it is asked to. */
+  const toField = () => page.waitForFunction(() => document.activeElement.matches("#sb-panel-properties :is(input, select, textarea)"), undefined, { timeout: 5000 });
+  /** The field that has the keyboard: its label, what is picked out in it, and whether all of it is in sight. */
+  const field = () => page.evaluate(() => {
+    const at = document.activeElement, box = at.getBoundingClientRect(), room = document.querySelector(".sb-tabpanel").getBoundingClientRect();
+    return { label: at.labels?.[0]?.textContent ?? at.textContent, picked: at.value?.slice(at.selectionStart, at.selectionEnd) ?? null, inSight: box.top >= room.top && box.bottom <= Math.min(room.bottom, innerHeight) };
+  });
+  const fields = () => panel.locator(".sb-group").first().evaluate(group => [...group.querySelectorAll("label, summary, legend")].filter(node => node.getClientRects().length && !node.closest(".sb-swatch")).map(node => node.textContent));
+  const said = async (words, why) => { await page.waitForFunction(text => document.querySelector("[data-live]").textContent.includes(text), words, { timeout: 5000 }).catch(() => {}); same((await page.locator("[data-live]").textContent()).includes(words), true, `${why}: "${await page.locator("[data-live]").textContent()}"`); };
+  const place = page.locator("[data-picture-place]");
+
+  // Every design's words can be written: each is one box, a line for each paragraph.
+  await add("Words on navy beside a photograph");
+  await press("The words for this slide.");
+  same(await field(), { label: "Words", picked: "The words for this slide.", inSight: true }, "pressing twice on the words of a slide goes to their box, in sight, with the words a new slide starts with picked out");
+  await page.keyboard.type("Say hello\nAsk what would help\nIntroduce the team");
+  same(await slide.locator("[data-object] p").allInnerTexts(), ["Say hello", "Ask what would help", "Introduce the team"], "what is typed takes their place, and each line is a paragraph on the slide");
+  same((await fields()).slice(0, 4), ["Words (Shape)", "Words", "Style", "Style of each line"], "the words come first, then how they are drawn");
+  same((await fields()).slice(-6), ["Name", "Position and size", "X", "Y", "Width", "Height"], "and the object's name and place come last");
+  await shot(page, "hand-words");
+  await undo.click();
+  same(await slide.locator("[data-object] p").allInnerTexts(), ["The words for this slide."], "one Undo takes back all of the typing");
+  await redo.click();
+  await panel.getByLabel("Style", { exact: true }).selectOption({ label: "Bulleted list" });
+  same(await slide.locator("[data-object] li").allInnerTexts(), ["Say hello", "Ask what would help", "Introduce the team"], "the style is for every line");
+  await panel.getByText("Style of each line").click();
+  await panel.getByLabel(/^Line 1: Say hello/).selectOption({ label: "Heading" });
+  same([await slide.locator("[data-object] li").count(), await panel.getByLabel("Style", { exact: true }).evaluate(node => node.selectedOptions[0].textContent)], [2, "More than one"], "or for one line, and then the field for every line says there is more than one");
+  await panel.getByLabel("Words", { exact: true }).fill("Say hello\nAsk what would help\nIntroduce the team\nShow them round");
+  same([await slide.locator("[data-object] li").count(), await slide.locator("[data-object] li").last().innerText()], [3, "Show them round"], "a line added to a list is one more row of it");
+  await shot(page, "hand-styles");
+  await runAxe(page, "the fields of a slide's words");
+  await fits(page, "the fields of a slide's words");
+
+  // The photograph: its place is on the slide, with the button that fills it.
+  const design = await place.evaluate(node => { const stage = document.querySelector(".sb-canvas-stage").getBoundingClientRect(), box = node.getBoundingClientRect(), n = value => Math.round(value / stage.width * 1280 / 4) * 4; return [n(box.left - stage.left), n(box.top - stage.top), n(box.width), n(box.height)]; });
+  same(design, [560, 112, 720, 608], "the place the design keeps for a photograph is marked where the photograph will be");
+  const choose = place.getByRole("button", { name: "Choose a picture", exact: true });
+  await canvas.focus();
+  await page.keyboard.press("Tab");
+  same(await choose.evaluate(node => [node === document.activeElement, node.getBoundingClientRect().height >= 44]), [true, true], "the next stop after the slide is the button that chooses the photograph");
+  await shot(page, "hand-place");
+  // Playwright takes over the browser's window for files only while something listens for it, and a key press is quicker
+  // than its next start: so something listens for all of this.
+  page.on("filechooser", () => {});
+  const give = async (press, files) => { const [chooser] = await Promise.all([page.waitForEvent("filechooser"), press()]); await chooser.setFiles(files); };
+  await give(() => page.keyboard.press("Enter"), { name: "notes.jpg", mimeType: "image/jpeg", buffer: Buffer.from("These are words, not a picture.") });
+  await said("This is not a picture the Slide builder can use.", "a file that is not a picture is refused, and it is said");
+  same([await place.locator(".sb-problem").count(), await choose.evaluate(node => node === document.activeElement)], [1, true], "the reason stands at the photograph's place, and the keyboard stays on the button");
+  await shot(page, "hand-refused");
+  await runAxe(page, "a photograph's place with a reason in it");
+  await give(() => page.keyboard.press("Enter"), "public/equity-toolkit-player/photos/lesson-01-b.webp");
+  await slide.locator("img[data-object]").waitFor();
+  await toField();
+  same([await place.count(), (await field()).label, (await field()).inSight], [0, "Description", true], "the photograph takes its place, and the keyboard goes on to its description, in sight");
+  await said("Added Photograph", "and it is said");
+  await page.keyboard.type("Two people talk at a table.");
+  same(await slide.locator("img[data-object]").getAttribute("alt"), "Two people talk at a table.", "what is typed describes the photograph");
+  await page.waitForTimeout(300);
+  await shot(page, "hand-photograph");
+  await give(() => panel.getByRole("button", { name: "Change picture", exact: true }).click(), "public/equity-toolkit-player/photos/lesson-02-b.webp");
+  await said("Photograph: picture changed", "another picture can take its place");
+  same([await slide.locator("img[data-object]").count(), await slide.locator("img[data-object]").getAttribute("alt"), await panel.getByLabel("Description", { exact: true }).inputValue()], [1, "", ""], "and it is not described with the words of the one before");
+  same((await panel.getByLabel("Picture", { exact: true }).locator("option").allInnerTexts()).length, 2, "both are in the course's media");
+  await undo.click(); await undo.click(); await undo.click();
+  same([await place.count(), await slide.locator("img[data-object]").count()], [1, 0], "three Undos take back the other picture, the description and the photograph, and its place is there again");
+  await page.locator("#sb-tab-media").click();
+  same(await page.locator("[data-media]").count(), 0, "with nothing left behind in the course's media");
+  await redo.click();
+  same([await place.count(), await page.locator("[data-media]").count()], [0, 1], "one Redo puts the photograph back");
+
+  // Where a person has put something else in its place, the slide is theirs: no button stands on it.
+  await add("Photograph across the slide");
+  same(await place.count(), 1, "a slide with the photograph across it marks its place");
+  await page.locator("#sb-tab-objects").click();
+  await page.locator('[data-field="add-object"]').selectOption("shape");
+  await page.getByRole("button", { name: "Add object" }).click();
+  await page.locator("#sb-tab-properties").click();
+  for (const [name, value] of [["X", "0"], ["Y", "112"], ["Width", "1280"], ["Height", "368"]]) { await panel.getByLabel(name, { exact: true }).fill(value); await panel.getByLabel(name, { exact: true }).press("Enter"); }
+  same(await place.count(), 0, "something drawn over the middle of the place takes the button away");
+  // A plain shape is given words the same way, and loses them the same way.
+  await canvas.press("Enter");
+  await toField();
+  same((await field()).label, "Words", "Enter on the slide goes to the words of a shape that has none");
+  await page.keyboard.type("Start here");
+  ok(await slide.locator("[data-object]").filter({ hasText: "Start here" }).count(), "a shape is given words by writing them");
+  await panel.getByLabel("Words", { exact: true }).fill("");
+  same(await slide.locator("[data-object]").filter({ hasText: "Start here" }).count(), 0, "and has none again when they are taken out");
+
+  // The title: one field, wherever it is looked for.
+  await press("New slide");
+  same([await field(), await page.getByLabel("Slide title", { exact: true }).count()], [{ label: "Slide title", picked: "New slide", inSight: true }, 1], "pressing twice on the title goes to the slide's title, and it is there once");
+  await page.keyboard.type("A first day");
+  same(await page.locator('[data-slide-button][aria-current="true"] .sb-slide-title').innerText(), "3. A first day", "the title is the slide's name in the course map too");
+  await runAxe(page, "the fields of a slide's title");
+  await runAxe(page, "a slide with nothing left to choose");
+
+  // The Objects tab adds a picture from a file in one step too.
+  await add("Title and text");
+  await page.locator("#sb-tab-objects").click();
+  await page.locator('[data-field="add-object"]').selectOption("picture");
+  await give(() => page.locator(".sb-add").getByRole("button", { name: "Choose a picture", exact: true }).click(), "public/equity-toolkit-player/photos/lesson-02-b.webp");
+  await slide.locator("img[data-object]").waitFor();
+  same([await page.locator("[data-object-button][aria-pressed=true]").count(), await page.locator('[role="tab"][aria-selected="true"]').innerText()], [1, "Objects"], "a picture chosen in the Objects tab is on the slide and in the list, chosen");
+  same(problems, [], "the page reports nothing wrong");
+  await context.close();
+
+  // The host's own window: closing it changes nothing, and choosing in it fills the place.
+  const windowed = await open("?courses=none&adding=window", { width: 1264, height: 552 });
+  await windowed.page.getByRole("button", { name: "Create course" }).click();
+  await windowed.page.locator(".sb-editor").waitFor();
+  await windowed.page.getByLabel("Design of the new slide").selectOption({ label: "Opening photograph" });
+  await windowed.page.getByRole("button", { name: "Add slide", exact: true }).click();
+  const there = windowed.page.locator("[data-picture-place]"), button = there.getByRole("button", { name: "Choose a picture", exact: true });
+  await runAxe(windowed.page, "a photograph's place on navy");
+  await shot(windowed.page, "hand-opening");
+  await button.click();
+  await windowed.page.waitForTimeout(300);
+  same([await there.count(), await there.locator(".sb-problem").count(), await button.evaluate(node => node === document.activeElement)], [1, 0, true], "closing the window changes nothing, says nothing is wrong, and leaves the keyboard on the button");
+  same(await windowed.page.locator(".sb-canvas input[type=file]").count(), 0, "a host with its own window gets no file field");
+  await button.click();
+  await windowed.page.frameLocator(".sb-canvas-stage iframe").locator("img[data-object]").waitFor();
+  same(await there.count(), 0, "the picture the window gave takes its place");
+  await windowed.context.close();
+
+  const no = await open("?courses=none&adding=none");
+  await no.page.getByRole("button", { name: "Create course" }).click();
+  await no.page.locator(".sb-editor").waitFor();
+  await no.page.getByLabel("Design of the new slide").selectOption({ label: "Text and picture" });
+  await no.page.getByRole("button", { name: "Add slide", exact: true }).click();
+  same([await no.page.locator("[data-picture-place]").innerText(), await no.page.locator("[data-picture-place] button").count()], ["A picture goes here", 0], "where no file can be added the place says what goes there, with no button");
+  await runAxe(no.page, "a picture's place with no way to add a file");
+  await no.context.close();
+  log("words by the line, styles, a photograph's place, another picture, a shape's words, the title");
+}
+
 console.log("Several slides at once");
 {
   const { context, page, problems } = await open();
   await openEditor(page);
   /** The slides' titles, in order, section by section. */
   const order = () => page.evaluate(() => [...document.querySelectorAll(".sb-section")].map(section => [...section.querySelectorAll(".sb-slide-title")].map(title => title.textContent.replace(/^\d+\. /, ""))));
+  /** The number each slide has in the map, from the first section to the last. */
+  const places = () => page.locator(".sb-slide-title").evaluateAll(titles => titles.map(title => parseInt(title.textContent, 10)));
   const tick = n => page.locator(".sb-slide-row > input").nth(n).check();
   const act = name => page.locator(".sb-bulk .sb-row").getByRole("button", { name, exact: true }).click();
   const choose = async name => { await page.locator(".sb-bulk .sb-menu-button").click(); await page.getByRole("menuitem", { name, exact: true }).click(); };
@@ -398,10 +556,12 @@ console.log("Several slides at once");
   same(await page.locator(".sb-bulk .sb-menu-button").evaluate(node => node.innerText.replace(/\s+/g, " ").trim()), "More More for the selected slides", "the menu says it is for the chosen slides");
   await act("Move down");
   same((await order())[0], [c, a, b], "Move down moves both slides one place, side by side");
+  same(await places(), start.flat().map((_, n) => n + 1), "and the map counts the slides in the order they are now in");
   await act("Move up");
   same((await order())[0], [a, b, c], "Move up takes them back, and they stay chosen for it");
   await choose("Duplicate");
   same([(await order())[0].length, (await order()).flat().length], [5, start.flat().length + 2], "Duplicate copies both");
+  same(await places(), [...start.flat(), a, b].map((_, n) => n + 1), "and the slides after them count on from there");
   await page.getByRole("button", { name: "Undo", exact: true }).click();
   same(await order(), start, "and one Undo takes both copies away");
   await choose("Move to section…");

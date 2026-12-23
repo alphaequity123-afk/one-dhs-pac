@@ -253,13 +253,11 @@ describe("objects", () => {
     expect(refused(next, { do: "edit-object", slide, object: text, patch: { label: "No" } })).toMatch(/Nothing was changed/);
     expect(refused(next, { do: "edit-object", slide, object: picture, patch: { focus: "middle" } })).toMatch(/two percentages/);
 
-    next = ok(apply(next, { do: "set-paragraph", slide, object: text, index: 0, style: "heading", text: "A **bold** and *quiet* [link](/learn)" }, options())).course;
-    const words = object(next, slide, text);
-    expect(words.kind === "text" && words.paragraphs[0]).toEqual({ style: "heading", runs: [{ text: "A " }, { text: "bold", strong: true }, { text: " and " }, { text: "quiet", em: true }, { text: " " }, { text: "link", href: "/learn" }] });
-    next = ok(apply(next, { do: "add-paragraph", slide, object: text, after: 0 }, options())).course;
-    next = ok(apply(next, { do: "remove-paragraph", slide, object: text, index: 1 }, options())).course;
-    expect(refused(next, { do: "remove-paragraph", slide, object: text, index: 0 })).toMatch(/Nothing was changed/);
-    expect(refused(next, { do: "set-paragraph", slide, object: text, index: 0, text: "[x](javascript:alert)" })).toMatch(/not made/);
+    // The words of a text or a shape are written in one box: tests/slides-words.test.ts.
+    next = ok(apply(next, { do: "set-words", slide, object: text, text: "A first line\nA second" }, options())).course;
+    next = ok(apply(next, { do: "line-style", slide, object: text, style: "heading", line: 0 }, options())).course;
+    expect(object(next, slide, text)).toMatchObject({ size: "large", paragraphs: [{ style: "heading" }, { style: "body" }] });
+    expect(refused(next, { do: "set-words", slide, object: picture, text: "Words on a picture" })).toMatch(/Nothing was changed/);
 
     let cardsResult = ok(apply(next, { do: "add-card", slide, object: cards }, options()));
     const card = cardsResult.created!;

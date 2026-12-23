@@ -3,19 +3,23 @@
 /**
  * The slide canvas. The slide is drawn by the learner player's own drawSlide() in a frame of its own, inert, so the
  * owner sees exactly what learners will see. Over it sits one focusable layer that takes the mouse and the keyboard:
- * selection outlines, eight resize handles, snapping guides and, when asked, reading-order numbers.
+ * selection outlines, eight resize handles, snapping guides and, when asked, reading-order numbers. Over that, where
+ * the slide's design keeps a place for a picture and the slide has none there yet, stands the button that chooses one.
  *
- * Mouse: click selects, Shift+click adds to the selection, drag moves (snapping to the 8-unit grid and to guides; Alt
+ * Mouse: click selects, a double click goes to the object's first field, Shift+click adds to the selection, drag moves (snapping to the 8-unit grid and to guides; Alt
  * turns snapping off), a handle resizes (Shift keeps a picture's shape). Keyboard: arrows move by 1 (Shift by 10),
  * Alt+arrows resize, Delete removes, Ctrl+D duplicates, Esc returns to the Objects list, Enter opens the first field.
  */
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { WORDS } from "@/lib/slides/builder-words";
+import { openPicturePlace } from "@/lib/slides/designs";
 import { areaOf, locate, type Box, type Change } from "@/lib/slides/draft";
 import { HANDLES, resizeFrom, snapMove, type Guide, type Handle } from "@/lib/slides/layout";
 import type { LearnerCourse, LearnerSlide } from "@/lib/slides/learner";
 import { MIN_BUTTON_UNITS, STAGE } from "@/lib/slides/look";
 import type { Panel, Slide, SlideObject } from "@/lib/slides/schema";
+import { ChoosePicture } from "./choose-picture";
+import type { EditorApi } from "./context";
 import type { Tried } from "./fields";
 import type { PlayerWindow } from "./thumbnail";
 
@@ -29,6 +33,8 @@ export type CanvasProps = {
   learner: LearnerCourse;
   learnerSlide: LearnerSlide;
   slide: Slide;
+  /** The open course's files, to add a picture to. */
+  media: EditorApi["media"];
   editingPanel: string | null;
   selection: string[];
   hiddenWhileEditing: ReadonlySet<string>;
@@ -38,6 +44,8 @@ export type CanvasProps = {
   announce: (text: string) => void;
   onEscape: () => void;
   onEnter: () => void;
+  /** A picture was chosen for the place the design keeps for one, and is selected. */
+  onPicture: () => void;
   /** Given the canvas page once it has loaded, so the course map can draw its slides with the same player. */
   onPlayer: (page: PlayerWindow) => void;
 };
@@ -52,7 +60,7 @@ function hitOrder(slide: Slide, editingPanel: string | null): { object: SlideObj
 const inside = (box: Box, x: number, y: number) => x >= box.x && x <= box.x + box.w && y >= box.y && y <= box.y + box.h;
 
 export function Canvas(props: CanvasProps) {
-  const { page, learner, learnerSlide, slide, editingPanel, selection, hiddenWhileEditing, numbers, select, change, announce, onEscape, onEnter, onPlayer } = props;
+  const { page, learner, learnerSlide, slide, media, editingPanel, selection, hiddenWhileEditing, numbers, select, change, announce, onEscape, onEnter, onPicture, onPlayer } = props;
   const frame = useRef<HTMLIFrameElement>(null);
   const layer = useRef<HTMLDivElement>(null);
   const helpId = useId();
@@ -240,13 +248,18 @@ export function Canvas(props: CanvasProps) {
   const selectedNames = useMemo(() => selection.map(id => locate(slide, id)?.object.name).filter(Boolean).join(", "), [selection, slide]);
   const percent = (value: number, of: number) => `${(value / of) * 100}%`;
   const place = (box: Box) => ({ left: percent(box.x, STAGE.width), top: percent(box.y, STAGE.height), width: percent(box.w, STAGE.width), height: percent(box.h, STAGE.height) });
+  // The place the design keeps for a picture, until one is there. Where something else has been put over the middle of
+  // it the author has another use for the room, and while a panel is shown for editing the slide under it waits.
+  const open = panel ? undefined : openPicturePlace(slide)?.box;
+  const pictureBox = open && !slide.objects.some(object => inside(boxOf(object.id)!, open.x + open.w / 2, open.y + open.h / 2)) ? open : undefined;
 
   return <div className="sb-canvas">
     <div className="sb-canvas-stage">
       <iframe ref={frame} src={page} title={WORDS.canvas.picture} aria-hidden="true" tabIndex={-1} />
       <div ref={layer} className="sb-canvas-layer" role="application" tabIndex={0} aria-label={`${WORDS.canvas.label}: ${slide.title}`}
         aria-describedby={`${helpId} ${helpId}-keys`} aria-roledescription={WORDS.canvas.label}
-        onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onKeyDown={onKeyDown}>
+        onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onKeyDown={onKeyDown}
+        onDoubleClick={() => { if (selection.length === 1) onEnter(); }}>
         {panel ? <div className="sb-panel-area" style={place(panel.area)} aria-hidden="true" /> : null}
         {selection.map(id => {
           const box = boxOf(id);
@@ -263,6 +276,9 @@ export function Canvas(props: CanvasProps) {
           return box ? <span key={id} className="sb-number-badge" aria-hidden="true" style={{ left: `max(34px, ${percent(box.x, STAGE.width)})`, top: percent(box.y, STAGE.height) }}>{index + 1}</span> : null;
         }) : null}
       </div>
+      {pictureBox ? <div className="sb-picture-place" style={place(pictureBox)} data-picture-place="">
+        {media.adding ? <ChoosePicture key={slide.id} api={{ slide, media, change, announce }} label={WORDS.properties.choosePicture} onPut={onPicture} /> : <p>{WORDS.canvas.pictureHere}</p>}
+      </div> : null}
     </div>
     <p className="sb-help" id={helpId}>{selection.length ? `${WORDS.editor.selection.count(selection.length)}: ${selectedNames}.` : `${WORDS.editor.selection.none}.`}</p>
     {panel ? <p className="sb-help">{WORDS.canvas.editingPanel(panel.name)}</p> : null}

@@ -196,17 +196,30 @@ the course still fits the format; otherwise nothing changes and the owner is tol
 - **Canvas.** A same-origin frame (`/manage/slide-builder/api/canvas`) draws the slide with the learner player's own
   `SlidePlayer.drawSlide`, made inert, so the canvas looks as learners see it. Objects hidden at start show faintly.
   A layer over it is the one Tab stop for the canvas:
-  - mouse: click selects, Shift+click adds, drag moves, eight handles resize (Shift keeps a picture's shape), moves
+  - mouse: click selects, two clicks go to the object's first field, Shift+click adds, drag moves, eight handles resize (Shift keeps a picture's shape), moves
     snap to 8 units with guides at the slide's edges and centre and at other objects, Alt turns snapping off;
   - keyboard: arrows move 1 unit (Shift 10), Alt+arrows resize, Delete removes, Ctrl+D duplicates, Esc goes to the
     Objects list, Enter goes to the first field, Ctrl+Z undoes, Ctrl+Shift+Z redoes;
   - each move, resize, deletion, undo and redo is announced politely: "Picture 1 moved to 128, 96".
+  Where the slide's design keeps a place for a picture and none is there yet, the place is marked on the canvas with a
+  "Choose a picture" button (`choose-picture.tsx`), the next Tab stop after the canvas: the file goes into Course media
+  and onto the slide in one step of Undo, and the focus goes on to its description. The mark is for the author alone: it
+  is not in the learner's slide, and it goes once something else is put over the middle of the place.
   There is no rotation. Under the slide is a line that says what is selected; "How to work on the slide" opens the list
   of keys, which screen readers have as the canvas's description either way.
 - **Tabs beside the canvas.**
-  - Properties: name, X, Y, Width and Height in units of a 1280 by 720 slide, then each kind's own fields, then the
-    slide's title, design (Change design, Reset to design), background and "Extra slide". Words take **bold**,
-    *italic*, [words](address) and {{Value name}}; "Insert a value" adds a value's name to the words.
+  - Properties: first what the selected object says or shows (its words, its picture, a button's label, the cards, the
+    question, or for the title the slide's title), then how that is drawn, its looks, when it appears, and last its name
+    and its X, Y, Width and Height in units of a 1280 by 720 slide; then the slide's own title, design (Change design,
+    Reset to design), background and "Extra slide". A field that still holds what the builder wrote in it ("The words for
+    this slide.") has it all selected when it is entered, so what is typed, pasted or dictated takes its place.
+    - The words of a text or a shape are in one box, a line for each paragraph or list row (`set-words` in
+      `lib/slides/draft.ts`): a line that is changed keeps its style, a new one takes the style of the line above, and
+      pasted bullets and numbers become list rows. "Style" is for every line; "Style of each line" is for a text that
+      mixes them. Words take **bold**, *italic*, [words](address) and {{Value name}}; "Insert a value" adds a value's
+      name to the words. A shape is given words by writing them, and has none once they are taken out.
+    - A picture has a small copy of itself, "Change picture" for another file, which starts with no description, and a
+      list of the course's pictures.
     - A text, or a shape with words, has its size, its alignment and "A line between the rows"; with a numbered list,
       also its first number, and with a bulleted one "Open boxes before the rows", for a list of things to do. A
       shape has its fill and outline, how thick the line is, "Dashed", which way an arrow points and, when it holds
@@ -224,7 +237,7 @@ the course still fits the format; otherwise nothing changes and the owner is tol
       groups and statements, each with its group and feedback. There are no points, tries or pass marks.
     - "Appears at": from the start, or a sentence of the slide's narration. Objects wait for their sentence only while
       the narration plays; paused, without narration or after "Show everything now", everything shows.
-  - Objects: add by kind, select, bring forward, send back, name, locked, hide while editing, skip in reading order,
+  - Objects: add by kind (a picture from the course, or one chosen from a file on the spot), select, bring forward, send back, name, locked, hide while editing, skip in reading order,
     hidden at start, duplicate, delete.
   - Panels: the base slide and each panel or dialog: show while editing, name, heading, kind, area, "Opened by" (an
     existing button or a new one), delete.

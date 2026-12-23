@@ -18,9 +18,9 @@
 import { APPLICATIONS, type Application } from "./applications.ts";
 import { KIND_NAMES, MEDIA_KIND_NAMES, QUESTION_KIND_NAMES, VALUE_KIND_NAMES, WORDS } from "./builder-words.ts";
 import { captionsFromScript, readVtt, splitSentences, srtToVtt, writeVtt, type Cue } from "./captions.ts";
-import { DESIGNS, type DesignId, type Placeholder, type PlaceholderRole } from "./designs.ts";
+import { DESIGNS, openPicturePlace, type DesignId, type Placeholder, type PlaceholderRole } from "./designs.ts";
 import { BUILT_IN_VALUES, collectIds, newId } from "./ids.ts";
-import { parseMarks, valueMarks } from "./inline.ts";
+import { parseMarks, valueMarks, writeMarks } from "./inline.ts";
 import { LOOK_ID, MIN_BUTTON_UNITS, STAGE, type SlideBackground, BACKGROUND } from "./look.ts";
 import { openSlideFile } from "./migrate.ts";
 import { automaticOrder, type MediaLookup } from "./reading-order.ts";
@@ -131,9 +131,15 @@ export type Change =
   | { do: "duplicate-objects"; slide: string; objects: string[] }
   | { do: "restack"; slide: string; object: string; to: "forward" | "back" }
   | { do: "edit-object"; slide: string; object: string; patch: ObjectPatch; field?: string }
-  | { do: "set-paragraph"; slide: string; object: string; index: number; style?: ParagraphStyle; text?: string }
-  | { do: "add-paragraph"; slide: string; object: string; after: number }
-  | { do: "remove-paragraph"; slide: string; object: string; index: number }
+  /** All the words of a text or of a shape, a line for each paragraph or list row. A shape given none has no words. */
+  | { do: "set-words"; slide: string; object: string; text: string }
+  /** How the lines of a text or of a shape are drawn: every line, or the one at `line`. */
+  | { do: "line-style"; slide: string; object: string; style: ParagraphStyle; line?: number }
+  /**
+   * A picture file put on a slide in one step: kept in the course media, and drawn in place of the picture `object`, or
+   * else as a new picture, in the place the slide's design keeps for one while that is open.
+   */
+  | { do: "use-picture"; slide: string; item: Omit<MediaItem, "id">; object?: string; panel?: string }
   | { do: "button-action"; slide: string; object: string; action: SimpleAction | null }
   | { do: "rules"; slide: string; object: string; edit: RuleEdit }
   | { do: "add-value"; type: Value["type"]; name?: string }
@@ -622,14 +628,14 @@ function starterObject(kind: AddKind, course: SlideCourse, slide: Slide, panel: 
       const placeholder = !panel && DESIGNS[slide.design].placeholders.find(entry => entry.kind === "question" && !slide.objects.some(object => object.role === entry.role));
       const question = starterQuestion(kind, fresh);
       const named = `${KIND_NAMES.question} ${count("question")}`;
-      if (placeholder && !box) return { kind: "question", id: fresh(), name: named, role: placeholder.role, box: { ...placeholder.box }, question };
+      if (placeholder && !box) return { kind: "question", id: fresh(), name: placeholder.name, role: placeholder.role, box: { ...placeholder.box }, question };
       return { kind: "question", id: fresh(), name: named, box: place({ ...inset, w: Math.min(1120, area.w - 48), h: Math.min(480, area.h - (panel ? 96 : 184)) }), question };
     }
     case "picture": {
       const item = course.media.find(entry => entry.id === mediaId);
       if (!item || item.kind !== "picture") return refuse(WORDS.refused.notFound);
-      const placeholder = !panel && DESIGNS[slide.design].placeholders.find(entry => entry.kind === "picture" && !slide.objects.some(object => object.role === entry.role));
-      if (placeholder && !box) return { kind: "picture", id: fresh(), name: name("picture"), role: placeholder.role, box: { ...placeholder.box }, media: item.id, fit: "fill" };
+      const placeholder = !panel && openPicturePlace(slide);
+      if (placeholder && !box) return { kind: "picture", id: fresh(), name: placeholder.name, role: placeholder.role, box: { ...placeholder.box }, media: item.id, fit: "fill" };
       const w = 480, h = item.width && item.height ? Math.max(8, Math.round(480 * item.height / item.width / 8) * 8) : 320;
       return { kind: "picture", id: fresh(), name: name("picture"), box: place({ ...inset, w, h: Math.min(h, area.h - (panel ? 96 : 0)) }), media: item.id, fit: "fit" };
     }
@@ -954,6 +960,11 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
               set("focus", value || undefined);
               break;
             case "label": object.label = words(value as string); break;
+            case "media":
+              // What was said of the picture before is not true of another: its description, and the part to keep in view.
+              if (value !== object.media) for (const said of ["alt", "focus", "decorative"]) if (!(said in patch)) delete object[said];
+              set("media", value);
+              break;
             case "cue":
               if (value !== null && found.panel) refuse(WORDS.refused.timedInPanel);
               set("cue", value ?? undefined);
@@ -961,38 +972,34 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
             default: set(key, value);
           }
         }
-        const field = change.field ?? (patch.name !== undefined ? "name" : patch.cue !== undefined ? WORDS.properties.appearsAt.toLowerCase() : Object.keys(patch)[0]);
+        const field = change.field ?? (patch.name !== undefined ? "name" : patch.cue !== undefined ? WORDS.properties.appearsAt.toLowerCase() : patch.media !== undefined ? WORDS.properties.picture.toLowerCase() : Object.keys(patch)[0]);
         return patch.name !== undefined && Object.keys(patch).length === 1 ? WORDS.done.renamed(patch.name) : WORDS.done.edited(found.object, field);
       });
 
-    case "set-paragraph":
+    case "set-words":
       return onSlide(course, change.slide, slide => {
-        const object = paragraphsOf(slide, change.object);
-        const paragraph = object.paragraphs[change.index] ?? refuse(WORDS.refused.notFound);
-        if (change.style) paragraph.style = change.style;
-        if (change.text !== undefined) {
-          const runs = withValues(course, words(change.text)!);
-          if (!runs.length) refuse(WORDS.refused.words);
-          paragraph.runs = runs;
-        }
-        return WORDS.done.words(object.owner);
+        const object = withWords(slide, change.object);
+        const lines = readLines(course, change.text, object.paragraphs ?? []);
+        if (lines.length) object.paragraphs = lines;
+        else if (object.kind === "shape") delete object.paragraphs;
+        else refuse(WORDS.refused.words);
+        return WORDS.done.words(object);
       });
 
-    case "add-paragraph":
+    case "line-style":
       return onSlide(course, change.slide, slide => {
-        const object = paragraphsOf(slide, change.object);
-        const style = object.paragraphs[change.after]?.style ?? "body";
-        object.paragraphs.splice(change.after + 1, 0, { style, runs: [{ text: WORDS.starter.text }] });
-        return WORDS.done.paragraphAdded(object.owner);
+        const object = withWords(slide, change.object), all = object.paragraphs ?? [];
+        const lines = change.line === undefined ? all : all.slice(change.line, change.line + 1);
+        if (!lines.length) refuse(WORDS.refused.notFound);
+        for (const line of lines) line.style = change.style;
+        return WORDS.done.edited(object, WORDS.properties.style.toLowerCase());
       });
 
-    case "remove-paragraph":
-      return onSlide(course, change.slide, slide => {
-        const object = paragraphsOf(slide, change.object);
-        if (object.paragraphs.length < 2 || !object.paragraphs[change.index]) refuse(WORDS.refused.nothing);
-        object.paragraphs.splice(change.index, 1);
-        return WORDS.done.paragraphRemoved(object.owner);
-      });
+    case "use-picture": {
+      if (change.item.kind !== "picture") refuse(WORDS.refused.picture);
+      const kept = make(course, { do: "add-media", item: change.item }, fresh), media = kept.created!, { slide, object, panel } = change;
+      return make(kept.course, object === undefined ? { do: "add-object", slide, kind: "picture", media, ...(panel ? { panel } : {}) } : { do: "edit-object", slide, object, patch: { media } }, fresh);
+    }
 
     case "button-action":
       return onSlide(course, change.slide, slide => {
@@ -1046,8 +1053,11 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
         }
         if (change.name !== undefined) look.name = words(change.name)!;
         if (change.label !== undefined) look.label = words(change.label);
-        if (change.text !== undefined) look.paragraphs = words(change.text)!.split(/\n{2,}/).filter(part => /\S/.test(part)).map(part => ({ style: "body" as const, runs: withValues(course, part) }));
-        if (change.media !== undefined) look.media = change.media;
+        if (change.text !== undefined) look.paragraphs = readLines(course, words(change.text)!, look.paragraphs ?? []);
+        if (change.media !== undefined) {
+          if (change.media !== look.media) delete look.alt;
+          look.media = change.media;
+        }
         if (change.alt !== undefined) { if (change.alt) look.alt = words(change.alt); else delete look.alt; }
         return WORDS.done.lookChanged(object);
       });
@@ -1591,16 +1601,38 @@ export function mediaNames(course: SlideCourse): Map<string, string> {
   return names;
 }
 
-/** A text's or a shape's paragraphs, for changing them. */
-function paragraphsOf(slide: Slide, objectId: string): { paragraphs: Paragraph[]; owner: SlideObject } {
-  const found = locate(slide, objectId) ?? refuse(WORDS.refused.notFound);
-  const object = found.object;
-  if (object.kind === "text") return { paragraphs: object.paragraphs, owner: object };
-  if (object.kind === "shape") {
-    object.paragraphs ??= [{ style: "body", runs: [{ text: WORDS.starter.text }] }];
-    return { paragraphs: object.paragraphs, owner: object };
-  }
-  return refuse(WORDS.refused.notFound);
+/** A text or a shape on a slide, for changing its words. */
+function withWords(slide: Slide, objectId: string): Extract<SlideObject, { kind: "text" | "shape" }> & { paragraphs?: Paragraph[] } {
+  const object = locate(slide, objectId)?.object;
+  return object?.kind === "text" || object?.kind === "shape" ? object : refuse(WORDS.refused.notFound);
+}
+
+/** The words of a text or of a shape as an author types them: a line for each paragraph or list row, with its marks. */
+export const writeLines = (course: SlideCourse, paragraphs: readonly Paragraph[] | undefined): string =>
+  (paragraphs ?? []).map(paragraph => writeMarks(paragraph.runs, id => valueName(course, id)).replace(/\s*\n\s*/g, " ")).join("\n");
+
+/** A row of a list as other programs copy one: a bullet, or a number and a tab, before its words. */
+const PASTED_ROW = /^(?:(?<bullet>[\u2022\u00b7\u25aa\u25ab\u25e6\u2023\u25cf\u25cb\uf0b7])|(?<number>\d{1,3}[.)])(?=\t))\s+(?=\S)/;
+
+/**
+ * Typed or pasted lines as paragraphs. A line that did not change keeps its paragraph as it was, and one that did keeps
+ * its style. A new line has the style of the line before it, except that body text follows a heading. Empty lines are
+ * passed over.
+ */
+function readLines(course: SlideCourse, text: string, before: readonly Paragraph[]): Paragraph[] {
+  const lines = text.split(/\r\n|\r|\n/).map(line => line.trim()).filter(Boolean);
+  const was = before.map(paragraph => writeLines(course, [paragraph]).trim());
+  const most = Math.min(lines.length, was.length);
+  let first = 0, last = 0;
+  while (first < most && lines[first] === was[first]) first++;
+  while (last < most - first && lines[lines.length - 1 - last] === was[was.length - 1 - last]) last++;
+  const kept = before.slice(before.length - last), changed = before.slice(first, before.length - last), all = before.slice(0, first);
+  lines.slice(first, lines.length - last).forEach((line, n) => {
+    const row = PASTED_ROW.exec(line)?.groups, above = all.at(-1)?.style ?? "body";
+    const style = row ? (row.bullet ? "list" : "numbered") : changed[n]?.style ?? (above === "heading" || above === "subheading" ? "body" : above);
+    all.push({ style, runs: withValues(course, line.replace(PASTED_ROW, "")) });
+  });
+  return [...all, ...kept];
 }
 
 /** Slide ids in the order the course has them. */

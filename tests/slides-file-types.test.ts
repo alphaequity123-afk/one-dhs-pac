@@ -50,6 +50,27 @@ describe("reading what a file is", () => {
     expect(audioSeconds(file("equity-toolkit-additions/audio/karen.mp3"), "audio/mpeg")).toBeGreaterThan(1);
   });
 
+  it("reads the size a phone's photo is seen at, when the phone was held upright", () => {
+    const stored = file("images/home/communities.jpg"), flat = pictureSize(stored, "image/jpeg")!;
+    expect(flat.width).toBeGreaterThan(flat.height);
+    /** The same photo with the note a camera leaves in it: which way up it was held. The numbers are written either way round. */
+    const held = (turn: number, little: boolean) => {
+      const note = new Uint8Array(36), view = new DataView(note.buffer);
+      view.setUint16(0, 0xffe1); view.setUint16(2, 34); note.set(new TextEncoder().encode("Exif\0\0"), 4);
+      view.setUint16(10, little ? 0x4949 : 0x4d4d); view.setUint16(12, 42, little); view.setUint32(14, 8, little);
+      view.setUint16(18, 1, little); view.setUint16(20, 0x0112, little); view.setUint16(22, 3, little); view.setUint32(24, 1, little); view.setUint16(28, turn, little);
+      const photo = new Uint8Array(stored.length + note.length);
+      photo.set(stored.subarray(0, 2)); photo.set(note, 2); photo.set(stored.subarray(2), 2 + note.length);
+      return pictureSize(photo, "image/jpeg");
+    };
+    for (const little of [true, false]) {
+      for (const turn of [1, 2, 3, 4]) expect(held(turn, little)).toEqual(flat);
+      for (const turn of [5, 6, 7, 8]) expect(held(turn, little)).toEqual({ width: flat.height, height: flat.width });
+    }
+    // A note cut short says nothing.
+    expect(pictureSize(new Uint8Array([0xff, 0xd8, 0xff, 0xe1, 0, 12, 0x45, 0x78, 0x69, 0x66, 0, 0, 0x49, 0x49]), "image/jpeg")).toBeNull();
+  });
+
   it("reads an AVIF picture's size, wherever its bytes sit in the memory they were read into", () => {
     expect(pictureSize(file("equity-toolkit-player/photos/lesson-01-1600.avif"), "image/avif")).toEqual({ width: 1600, height: 1067 });
     expect(pictureSize(file("equity-toolkit-player/photos/lesson-01-3840.avif"), "image/avif")).toEqual({ width: 3840, height: 2560 });

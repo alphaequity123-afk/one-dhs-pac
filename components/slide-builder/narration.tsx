@@ -11,8 +11,9 @@ import { WORDS } from "@/lib/slides/builder-words";
 import { clockTime, splitSentences, writeVtt, type Cue } from "@/lib/slides/captions";
 import { captionsToCheck } from "@/lib/slides/checks";
 import { mediaNames } from "@/lib/slides/draft";
-import type { Added, SlideHost } from "@/lib/slides/host";
+import type { SlideHost } from "@/lib/slides/host";
 import type { MediaItem, Narration } from "@/lib/slides/schema";
+import { addFile } from "./choose-picture";
 import type { EditorApi } from "./context";
 import { CheckField, NumberField, Problem, SelectField, TextField } from "./fields";
 
@@ -163,24 +164,15 @@ function UploadRecording({ api, at }: { api: EditorApi; at: At }) {
     const file = choosing ? null : input.current?.files?.[0] ?? null;
     if (!choosing && !file) { setProblem(WORDS.uploads.noFile); api.announce(WORDS.uploads.noFile); return; }
     setBusy(true); setProblem(null);
-    try {
-      let result: Added;
-      try { result = await media.add(file, ["audio"]); } catch { result = { ok: false, why: "refused", problems: [WORDS.uploads.failed] }; }
-      if (!result.ok) {
-        if (result.why === "canceled") return;
-        const text = result.problems.join(" ") || WORDS.uploads.failed;
-        setProblem(text); api.announce(text);
-        return;
-      }
-      const item = result.item;
-      if (item.kind !== "audio") { setProblem(WORDS.uploads.refusedType); api.announce(WORDS.uploads.refusedType); return; }
-      const tried = course.media.some(entry => entry.src === item.src) ? null : change({ do: "add-media", item });
-      if (tried) { setProblem(tried); return; }
-      setPending(item.src ?? "");
-      if (input.current) input.current.value = "";
-    } finally {
-      setBusy(false);
-    }
+    const result = await addFile(media, file, ["audio"]);
+    setBusy(false);
+    if (!result) return;
+    if ("problem" in result) { setProblem(result.problem); api.announce(result.problem); return; }
+    const { item } = result;
+    const tried = course.media.some(entry => entry.src === item.src) ? null : change({ do: "add-media", item });
+    if (tried) { setProblem(tried); return; }
+    setPending(item.src ?? "");
+    if (input.current) input.current.value = "";
   };
   if (choosing) {
     // The host opens the system's own window: the page never holds the recording or learns where it was.

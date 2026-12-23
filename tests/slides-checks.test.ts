@@ -47,10 +47,10 @@ describe("checks before publishing", () => {
     expect(by("slide-title")).toEqual({ tab: "properties", field: "slide-title", slide: "slidetitle1" });
     expect(by("panel-unopened")).toEqual({ tab: "panels", field: "opened-by:panelalone", slide: "slidetitle1" });
     expect(by("never-shown")).toEqual({ tab: "objects", field: "start-hidden", slide: "slidetitle1", object: "wordshide1" });
-    expect(by("link")).toEqual({ tab: "properties", field: "paragraph-0", slide: "slidetitle1", object: "wordshttp1" });
-    expect(by("wording")).toEqual({ tab: "properties", field: "paragraph-0", slide: "slidetitle1", object: "wordsavoid" });
+    expect(by("link")).toEqual({ tab: "properties", field: "words", slide: "slidetitle1", object: "wordshttp1" });
+    expect(by("wording")).toEqual({ tab: "properties", field: "words", slide: "slidetitle1", object: "wordsavoid" });
     expect(by("button-labels")).toEqual({ tab: "properties", field: "label", slide: "slidetitle1", object: "buttonmore2" });
-    expect(by("starter")).toEqual({ tab: "properties", field: "paragraph-0", slide: "slidestart1", object: "wordsstart" });
+    expect(by("starter")).toEqual({ tab: "properties", field: "words", slide: "slidestart1", object: "wordsstart" });
     expect(by("reading-order")).toEqual({ tab: "reading", field: "reading-automatic", slide: "slidestart1" });
     expect(by("to-add")).toEqual({ tab: "narration", field: "recording", slide: "slidetoadd1", narration: "" });
     expect(by("timed")).toEqual({ tab: "properties", field: "cue", slide: "slidetoadd1", object: "wordstimed" });

@@ -252,6 +252,8 @@ export function SlideEditor({ host, store, start }: {
   }, [undoNow, redoNow]);
 
   const focusLater = (selector: string) => window.setTimeout(() => document.querySelector<HTMLElement>(selector)?.focus(), 40);
+  /** Goes to the first field of what is selected: its words, a picture's description, a button's label. */
+  const toFields = () => { setTab("properties"); focusLater('#sb-panel-properties :is(input, select, textarea):not(:disabled, [tabindex="-1"])'); };
 
   const media = store.media;
   const learner = useMemo(() => learnerCourse(course, { src: item => media.address(item.src ?? ""), cues: () => undefined }), [course, media]);
@@ -348,17 +350,14 @@ export function SlideEditor({ host, store, start }: {
 
       <section className="sb-main" aria-labelledby="sb-slide-heading">
         <h2 id="sb-slide-heading" className="sb-slide-heading">{WORDS.editor.regions.canvas}: {slide.title}</h2>
-        <Canvas page={host.frames.canvas} learner={learner} learnerSlide={learnerSlide} slide={slide} editingPanel={editingPanel} selection={selection}
+        <Canvas page={host.frames.canvas} learner={learner} learnerSlide={learnerSlide} slide={slide} media={media} editingPanel={editingPanel} selection={selection}
           hiddenWhileEditing={hiddenWhileEditing} numbers={numbers || tab === "reading" ? order : null}
           select={setSelection} change={change} announce={announce} onPlayer={onPlayer}
           onEscape={() => {
             setTab("objects");
             focusLater(selection.length ? `[data-object-button="${selection[0]}"]` : "#sb-tab-objects");
           }}
-          onEnter={() => {
-            setTab("properties");
-            focusLater("#sb-panel-properties :is(input:not([type=hidden]), select, textarea, button)");
-          }} />
+          onEnter={toFields} onPicture={toFields} />
       </section>
 
       <section className="sb-side" aria-label={WORDS.editor.regions.side}>

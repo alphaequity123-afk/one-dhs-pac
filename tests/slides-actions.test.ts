@@ -249,7 +249,7 @@ describe("the engine runs what the editor wrote", () => {
     let course = exampleCourse();
     const value = ok(apply(course, { do: "add-value", type: "yes-no", name: "Planned ahead" }, options()));
     course = value.course;
-    course = ok(apply(course, { do: "set-paragraph", slide: SLIDE, object: "c4pathtxt1", index: 0, text: "Planned ahead: {{Planned ahead}}. Slide {{Slide number}} of {{Slides in the course}}." }, options())).course;
+    course = ok(apply(course, { do: "set-words", slide: SLIDE, object: "c4pathtxt1", text: "Planned ahead: {{Planned ahead}}. Slide {{Slide number}} of {{Slides in the course}}." }, options())).course;
     const yes = ok(apply(course, { do: "add-object", slide: SLIDE, kind: "button", box: { x: 664, y: 0, w: 320, h: 72 } }, options()));
     course = edit(yes.course, yes.created!, { op: "add-rule", action: { do: "set-value", value: value.created!, to: true } }).course;
     const check = ok(apply(course, { do: "add-object", slide: SLIDE, kind: "button", box: { x: 1000, y: 0, w: 200, h: 72 } }, options()));
@@ -318,10 +318,10 @@ describe("values", () => {
 
   it("go into words as {{Value name}} and come back out under their current names", () => {
     let course = exampleCourse();
-    course = ok(apply(course, { do: "set-paragraph", slide: SLIDE, object: "c4hidden01", index: 0, text: "**Ready:** {{Ready to try}}, after {{slides viewed}} slides" }, options())).course;
+    course = ok(apply(course, { do: "set-words", slide: SLIDE, object: "c4hidden01", text: "**Ready:** {{Ready to try}}, after {{slides viewed}} slides" }, options())).course;
     const runs = (locate(findSlide(course, SLIDE)!.slide, "c4hidden01")!.object as Extract<SlideObject, { kind: "text" }>).paragraphs[0].runs;
     expect(runs).toEqual([{ text: "Ready:", strong: true }, { text: " " }, { text: "Ready to try", value: "vreadyyes1" }, { text: ", after " }, { text: "Slides viewed", value: "slidesviewed" }, { text: " slides" }]);
-    expect(refused(course, { do: "set-paragraph", slide: SLIDE, object: "c4hidden01", index: 0, text: "{{No such value}}" })).toMatch(/no value named “No such value”/);
+    expect(refused(course, { do: "set-words", slide: SLIDE, object: "c4hidden01", text: "{{No such value}}" })).toMatch(/no value named “No such value”/);
     course = ok(apply(course, { do: "edit-value", value: "vreadyyes1", name: "Ready now" }, options())).course;
     expect(writeMarks(runs, id => valueName(course, id))).toBe("**Ready:** {{Ready now}}, after {{Slides viewed}} slides");
     expect(valueByName(course, "ready NOW")).toBe("vreadyyes1");

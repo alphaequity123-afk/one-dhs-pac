@@ -5,8 +5,9 @@
  * field, a confirm-style dialog, and a menu button. Each field has a visible label, shows why a change was not made
  * next to it, and keeps its own text while the owner types, so a refused value never jumps back mid-word.
  */
-import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import { WORDS } from "@/lib/slides/builder-words";
+import { isStarterText } from "@/lib/slides/starters";
 import { findPlace, placeOf, type Place } from "./focus";
 
 /** A change the editor tried: null when it was made, or the reason it was not. */
@@ -66,12 +67,17 @@ export function NumberField({ label, value, onCommit, disabled, help, min, max, 
 /**
  * A text field that changes the course as the owner types; all the typing in one visit to the field is one step of
  * Undo. Words that cannot be kept (an empty title, say) stay in the field with the reason beside it.
+ *
+ * A field that still holds what the builder wrote in it has all of it picked out when it is entered, by the keyboard or
+ * by a click, so what is typed, pasted or dictated takes its place.
  */
-export function TextField({ label, of, value, onType, onDone, multiline, help, rows, disabled, required, field }: {
+export function TextField({ label, of, value, onType, onDone, multiline, grows, help, rows, disabled, required, field }: {
   label: string;
   /** What the field belongs to, where a list has the same field for each of its items: said by screen readers after the label. */
   of?: string;
   value: string; onType: (text: string) => Tried; onDone: () => void; multiline?: boolean; help?: string; rows?: number; disabled?: boolean; required?: boolean;
+  /** Makes the box as high as the words in it. */
+  grows?: boolean;
   field?: string;
 }) {
   const id = useId();
@@ -87,12 +93,25 @@ export function TextField({ label, of, value, onType, onDone, multiline, help, r
     setDraft(null);
     setProblem(null);
   };
+  type Box = HTMLInputElement | HTMLTextAreaElement;
+  const pick = (box: Box) => { if (isStarterText(box.value)) box.select(); };
+  // The click that enters the field puts the caret where it was made, after the field has been entered.
+  const entering = useRef(false);
+  const enter = {
+    onFocus: (event: FocusEvent<Box>) => pick(event.currentTarget),
+    onPointerDown: (event: PointerEvent<Box>) => { entering.current = document.activeElement !== event.currentTarget; },
+    onClick: (event: MouseEvent<Box>) => {
+      const box = event.currentTarget;
+      if (entering.current && box.selectionStart === box.selectionEnd) pick(box);
+      entering.current = false;
+    },
+  };
   const describedBy = [problem ? `${id}-problem` : "", help ? `${id}-help` : ""].filter(Boolean).join(" ") || undefined;
-  const common = { id, value: draft ?? value, disabled, "aria-invalid": problem ? true : undefined, "aria-describedby": describedBy, "aria-required": required || undefined, onBlur: leave, "data-field": field };
+  const common = { id, value: draft ?? value, disabled, "aria-invalid": problem ? true : undefined, "aria-describedby": describedBy, "aria-required": required || undefined, onBlur: leave, "data-field": field, ...enter };
   return <div className="sb-field">
     <label htmlFor={id}>{label}<Of name={of} /></label>
     {multiline
-      ? <textarea {...common} rows={rows ?? 3} onChange={event => change(event.target.value)} />
+      ? <textarea {...common} rows={rows ?? 3} className={grows ? "is-growing" : undefined} onChange={event => change(event.target.value)} />
       : <input {...common} type="text" onChange={event => change(event.target.value)} />}
     {help ? <p className="sb-help" id={`${id}-help`}>{help}</p> : null}
     <Problem id={`${id}-problem`} text={problem} />
@@ -237,7 +256,7 @@ export function MenuButton({ label, items, className, focusKey }: { label: strin
   }, [open]);
   useEffect(() => {
     if (!open) return;
-    const away = (event: PointerEvent) => {
+    const away = (event: globalThis.PointerEvent) => {
       if (!menu.current?.contains(event.target as Node) && !button.current?.contains(event.target as Node)) setOpen(false);
     };
     document.addEventListener("pointerdown", away);

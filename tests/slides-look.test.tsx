@@ -162,7 +162,7 @@ describe("the designs built on fields of colour", () => {
     course = ok(apply(course, { do: "add-slide", design: "title-and-text" }, options())).course;
     const slide = course.sections[0].slides[1].id;
     const words = findSlide(course, slide)!.slide.objects.find(object => object.role === "body")!;
-    course = ok(apply(course, { do: "set-paragraph", slide, object: words.id, index: 0, text: "Our own words." }, options())).course;
+    course = ok(apply(course, { do: "set-words", slide, object: words.id, text: "Our own words." }, options())).course;
     const change = (from: SlideCourse, design: DesignId) => ok(apply(from, { do: "change-design", slides: [slide], design }, options())).course;
     const body = (from: SlideCourse) => findSlide(from, slide)!.slide.objects.find(object => object.id === words.id)!;
 

@@ -143,6 +143,12 @@ try {
     return course;
   });
   const course = () => onDisk(id);
+  /** The files the course names, out of all that are kept with it: one that was chosen and undone stays in its folder, to be used again, and goes along with no copy. */
+  const usedFiles = () => {
+    const kept = prints(join(folderOf(id), "files")), named = course().media.map(item => item.src!.slice("bucket:".length)).sort();
+    ok(named.every(name => kept[name]) && named.length < Object.keys(kept).length, `the course uses some of the files kept with it: ${named.length} of ${Object.keys(kept).length}`);
+    return Object.fromEntries(named.map(name => [name, kept[name]]));
+  };
 
   await step("keyboard: the course is given its summary, and is for One DSD until its author says otherwise (axe)", async () => {
     await toTab(page(), kb, "Course");
@@ -270,7 +276,7 @@ try {
     // The slide with the picture, with the picture chosen: the editor as an author has it most of the time.
     await kb.push(/^2\. Their first week/, { back: true });
     await toTab(page(), kb, "Objects");
-    await kb.push(/^Select Picture 1: /);
+    await kb.push(/^Select Picture: /);
     await toTab(page(), kb, "Properties", { back: true });
     await screen("The editor, Properties of a picture", "07-editor-with-a-slide-open");
     same(await edges(app!, ".sb-canvas-stage", [93, 107, 120]), ["top", "right", "bottom", "left"], "a line shows where the slide ends, on every side");
@@ -386,7 +392,7 @@ try {
     const from = pictureOn(), middle = [from.x + from.w / 2, from.y + from.h / 2] as const;
     await page().mouse.click(...await onSlide(page(), middle));
     await until(() => page().locator(".sb-canvas-stage .sb-selected").count(), count => count === 1, "a click on the picture chooses it");
-    ok((await page().locator(".sb-editor").innerText()).includes("1 object selected: Picture 1."), "and the page says so in words");
+    ok((await page().locator(".sb-editor").innerText()).includes("1 object selected: Picture."), "and the page says so in words");
     // Dragged as it is, it goes to the nearest line of the grid, or in line with something else on the slide.
     await drag(page(), await onSlide(page(), middle), await onSlide(page(), [middle[0] - 43, middle[1] + 5]));
     const moved = await until(pictureOn, box => box.x !== from.x, "it moves with the pointer");
@@ -400,6 +406,58 @@ try {
     await until(pictureOn, box => JSON.stringify(box) === JSON.stringify(moved), "Undo gives it its size back");
     await undo.click();
     await until(pictureOn, box => JSON.stringify(box) === JSON.stringify(from), "and then its place");
+  });
+
+  await step("by mouse and by keyboard: a slide's words are written a line at a time, and its photograph is chosen where it goes, each undone in one step (axe)", async () => {
+    await page().getByLabel("Design of the new slide").selectOption({ label: "Words on navy beside a photograph" });
+    await page().getByRole("button", { name: "Add slide", exact: true }).click();
+    const added = await until(() => slidesOf(course()).find(slide => slide.design === "words-on-navy"), slide => slide !== undefined, "the slide is there");
+    const now = () => slidesOf(course()).find(slide => slide.id === added!.id)!;
+    const lines = () => now().objects.flatMap(object => object.kind === "shape" ? (object.paragraphs ?? []).map(line => [line.style, line.runs.map(part => part.text).join("")]) : []);
+    const middleOf = (role: "title" | "body") => { const { x, y, w, h } = placeholderFor("words-on-navy", role)!.box; return onSlide(page(), [x + w / 2, y + h / 2]); };
+    const started = lines();
+    await page().mouse.dblclick(...await middleOf("body"));
+    await until(() => focus(page()), at => at.name === "Words" && at.tag === "textarea", "two clicks on the words go to their field");
+    await kb.write("Say hello\nAsk what would help\nIntroduce the team");
+    await until(lines, all => JSON.stringify(all) === JSON.stringify([["body", "Say hello"], ["body", "Ask what would help"], ["body", "Introduce the team"]]), "what is typed takes the place of the words the slide started with, a paragraph for each line");
+    await undo.click();
+    await until(lines, all => JSON.stringify(all) === JSON.stringify(started), "one Undo takes back all of it");
+    await page().getByRole("button", { name: "Redo", exact: true }).click();
+    await choose(page(), kb, "Style", "Bulleted list");
+    await until(lines, all => all.length === 3 && all.every(([style]) => style === "list"), "one choice makes every line a row of a list");
+    // The place the design keeps for a photograph is the next stop after the slide.
+    const media = course().media.length, place = page().locator("[data-picture-place]");
+    await kb.tabTo(/^Slide canvas: /, { back: true });
+    await kb.press("Tab");
+    same((await focus(page())).name, "Choose a picture", "the button that chooses the photograph comes right after the slide");
+    await screen("The editor, a photograph's place", "07-1-editor-photograph-place");
+    await answer(app!, { open: undefined });
+    await kb.press("Enter");
+    await until(async () => (await system(app!)).asked.at(-1), asked => asked === "open: Choose a file to add", "the system's Open window was asked for");
+    same([await place.count(), await place.locator(".sb-problem").count(), (await focus(page())).name], [1, 0, "Choose a picture"], "closing it changes nothing, says nothing is wrong, and the keyboard stays");
+    const other = makePhotograph(join(work, "mine", "Another field.png"), 900, 1200);
+    await answer(app!, { open: other });
+    await kb.press("Enter");
+    const pictures = () => now().objects.flatMap(object => object.kind === "picture" ? [object] : []);
+    const [put] = await until(pictures, all => all.length === 1, "the photograph is on the slide");
+    same([put.box, put.role, course().media.length, course().media.find(item => item.id === put.media)?.src], [placeholderFor("words-on-navy", "picture")!.box, "picture", media + 1, `bucket:${sha256(readFileSync(other))}.png`], "in the place kept for it, and in the course's media");
+    await until(() => focus(page()), at => at.name === "Description" && at.tag === "textarea", "the keyboard goes on to its description");
+    await kb.write("Another green field.");
+    await until(() => pictures()[0].alt, words => words === "Another green field.", "the description is on the disk");
+    await screen("The editor, a photograph just chosen", "07-2-editor-photograph");
+    await undo.click();
+    await undo.click();
+    await until(() => [pictures().length, course().media.length], counts => JSON.stringify(counts) === JSON.stringify([0, media]), "two Undos take back the description and the photograph, and nothing of it is left in the course's media");
+    same(await place.count(), 1, "its place is there again");
+    // The title is written the same way; then the slide is taken away again.
+    await page().mouse.dblclick(...await middleOf("title"));
+    await until(() => focus(page()), at => at.name === "Slide title", "two clicks on the title go to its field");
+    await kb.write("The first morning");
+    await until(() => now().title, words => words === "The first morning", "the slide has its title");
+    await page().getByRole("button", { name: "More for slide The first morning", exact: true }).click();
+    await page().getByRole("menuitem", { name: "Delete", exact: true }).click();
+    await until(() => slidesOf(course()).some(slide => slide.id === added!.id), there => !there, "and it is deleted again");
+    await saved(page(), "the course is saved");
   });
 
   await step("by mouse: a slide is duplicated, renamed and deleted from its menu, and Undo brings it back (axe on the menu and the dialog)", async () => {
@@ -484,7 +542,7 @@ try {
     const { id: mine, ...was } = course(), { id: theirs, ...now } = onDisk(other);
     same([mine, theirs], [id, other], "each course has its own id");
     same(now, was, "the second course is the same as the first");
-    same(prints(join(folderOf(other), "files")), prints(join(folderOf(id), "files")), "with the author's picture, byte for byte");
+    same(prints(join(folderOf(other), "files")), usedFiles(), "with the author's picture, byte for byte, and no file the course does not use");
     same(existsSync(join(folderOf(other), "published")), false, "and it starts with no published version of its own");
     return other;
   });
@@ -521,7 +579,7 @@ try {
     await hears(page(), `Made a copy: “${TITLE} (copy)”.`, "a copy is made, and the page says what it is called");
     same([await rows.count(), kept().length], [3, 3], "it is in the list and on the disk");
     const copy = kept().find(one => one !== id && one !== secondId)!;
-    same(prints(join(folderOf(copy), "files")), prints(join(folderOf(id), "files")), "with the picture");
+    same(prints(join(folderOf(copy), "files")), usedFiles(), "with the picture");
     await click(copy, "Delete");
     await hears(page(), `Deleted “${TITLE} (copy)”. You can restore it from Deleted courses.`, "it is deleted, and the page says how it is brought back");
     same(await rows.count(), 2, "it is not in the list");
@@ -554,7 +612,7 @@ try {
     await openCourse(id);
     await kb.push(/^2\. Their first week/);
     await toTab(page(), kb, "Objects");
-    await kb.push(/^Select Picture 1: /);
+    await kb.push(/^Select Picture: /);
     await kb.tabTo(/^Slide canvas: /, { back: true });
     const from = pictureOn();
     await kb.press("ArrowRight");

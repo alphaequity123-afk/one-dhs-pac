@@ -797,9 +797,10 @@ the only way. There is no arrow diagram at first.
 
 **Properties** shows the selected object's fields:
 
-- **Text.** Each paragraph has a style select and a text field. Bold, italic and links use three simple marks shown
-  under the field: `**bold**`, `*italic*`, `[words](address)`. The course file keeps them as structured runs, so the
-  player never reads markup.
+- **Text.** One field holds all the words, a line for each paragraph or list row. A style select is for every line, and
+  one more for each line where a text mixes styles. Bold, italic and links use three simple marks shown under the
+  field: `**bold**`, `*italic*`, `[words](address)`. The course file keeps them as structured runs, so the player never
+  reads markup. A shape's words are written the same way.
 - **Shape.** Shape, fill and outline swatches, a description (empty means decorative), and words.
 - **Picture.** The file, a description (prefilled from the media item, changeable for this use), "Decorative (screen
   readers skip it)", Fill or Fit, and the part to keep in view.

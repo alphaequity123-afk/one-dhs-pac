@@ -7,7 +7,8 @@
  *   ?courses=none      no course is kept yet
  *   ?put=failed        nothing is kept: every save fails
  *   ?put=refused       every save is refused, with a reason
- *   ?adding=window     a file is added through the host's own window (here: a small text file stands in)
+ *   ?adding=window     a file is added through the host's own window (here: a small text file stands in; where a
+ *                      picture is wanted the window is closed the first time, and gives a picture after that)
  *   ?adding=none       no file can be added
  *   ?leaving=asked     the page's own question is asked before changes that could not be kept are left for the list
  *   ?deleting=asked    a deleted course is gone for good, once the page's own question is answered
@@ -35,9 +36,20 @@ if (put === "refused") options.put = (): Kept => ({ kept: false, why: "refused",
 
 const adding = asked.get("adding");
 if (adding === "none") options.adding = null;
+/** A picture for the host's window to give: a field under a sky, drawn here. */
+async function drawnPicture(): Promise<File> {
+  const canvas = document.createElement("canvas"), pen = canvas.getContext("2d")!;
+  [canvas.width, canvas.height] = [1600, 900];
+  for (const [color, from] of [["#a9c9e2", 0], ["#5e8c3a", 560], ["#38671a", 740]] as const) { pen.fillStyle = color; pen.fillRect(0, from, 1600, 900 - from); }
+  return new File([(await new Promise<Blob | null>(done => canvas.toBlob(done, "image/png")))!], "chosen.png", { type: "image/png" });
+}
 if (adding === "window") {
   options.adding = "window";
-  options.choose = async () => new File(["WEBVTT\n\n00:00.000 --> 00:02.000\nA line of captions.\n"], "chosen.vtt", { type: "text/vtt" });
+  let asked = 0;
+  options.choose = async wanted => {
+    if (!wanted?.includes("picture")) return new File(["WEBVTT\n\n00:00.000 --> 00:02.000\nA line of captions.\n"], "chosen.vtt", { type: "text/vtt" });
+    return asked++ ? drawnPicture() : null;
+  };
 }
 if (asked.get("deleting") === "asked") options.deleting = { ask: title => window.confirm(`Delete "${title}" for good?`) };
 
