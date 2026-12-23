@@ -57,7 +57,7 @@ export async function open(own: Own, watch: Watch): Promise<Running> {
   const errors: string[] = [], page = await app.firstWindow();
   page.on("pageerror", error => errors.push(`page error: ${error.message}`));
   await page.waitForFunction(name => name in window && document.querySelector("h1") !== null, GLOBAL);
-  return { app, page, pid: app.process().pid!, errors, netLog };
+  return { app, page, pid: await app.evaluate(() => process.pid), errors, netLog };
 }
 type Calls = { [Name in keyof PageBridge as PageBridge[Name] extends (...given: never[]) => Promise<unknown> ? Name : never]: PageBridge[Name] };
 /** Asks the open program for something as its page asks, and gives back what the page is told. */

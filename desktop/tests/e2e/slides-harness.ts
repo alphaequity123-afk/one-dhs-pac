@@ -49,7 +49,7 @@ export async function start(places: Places, watch: Watch, more: string[] = []): 
     shell.openPath = async (path: string) => { state.opened.push(path); return ""; };
     shell.openExternal = async (url: string) => { state.external.push(url); };
   });
-  return { app, page, pid: app.process().pid!, errors, netLog };
+  return { app, page, pid: await app.evaluate(() => process.pid), errors, netLog };
 }
 /**
  * The engine's own record of a run that has ended. The engine writes it from a process of its own, which can still be

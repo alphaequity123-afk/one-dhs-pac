@@ -90,6 +90,7 @@ export const readNetLog = readNetRecord;
 export const netLogEntries = netRecordEntries;
 
 // ---- The application ----------------------------------------------------------------------------------------------
+/** `pid` is the program itself: on Windows the test tool starts it through a command window, and has only that one's number. */
 export type Running = { app: ElectronApplication; page: Page; pid: number; errors: string[]; netLog: string };
 /**
  * Every file of the player or the program's media that a page asked the application for and did not get, in any run.
@@ -128,7 +129,7 @@ export async function start(places: Places, watch: Watch, more: string[] = []): 
     shell.openPath = async (path: string) => { state.opened.push(path); return ""; };
     shell.openExternal = async (url: string) => { state.external.push(url); };
   });
-  open = { app, page, pid: app.process().pid!, errors, netLog };
+  open = { app, page, pid: await app.evaluate(() => process.pid), errors, netLog };
   app.process().once("exit", () => { if (open?.app === app) open = undefined; });
   return open;
 }
