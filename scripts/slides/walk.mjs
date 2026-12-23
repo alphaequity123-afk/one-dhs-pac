@@ -64,7 +64,11 @@ async function walk(name, viewport, each) {
         if (past > 4) out.push(`words run past their box by ${Math.round(past)}: ${box.textContent.trim().slice(0, 60)}`);
       }
       return out;
-    })) found.push(`${name}: slide ${n + 1} "${slide.title}": ${problem}`);
+    })) {
+      found.push(`${name}: slide ${n + 1} "${slide.title}": ${problem}`);
+      // A finding is kept with its picture, so a person can judge it.
+      if (name === "phone") writeFileSync(join(folder, `${slug}-phone-${n + 1}.jpg`), await page.screenshot({ type: "jpeg", quality: 70, fullPage: true }));
+    }
     await each?.(page, n);
     await press(["next"]);
   }
